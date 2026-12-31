@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 18:43 MST, by codex-mcp-client: P01 expanded autocrafting checks registered under #3838 in Nightly .10 Gameplay Checks rows 148–158 and Scope and Release Decisions. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 18:58 MST, by codex-mcp-client: Two filter tiers 8f51dccbd9 (#3851). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [P01 Local Observation](https://github.com/cybersicilian/exilecraft/issues/3838).** Six source confirmations, 442 reviews and ten client plus nine server omission trials are recorded. Keep 71 and 75 for saved stock. Reserve the sole build for the release owner h-359b96 after the projectile work lands. Optional `lensFixture` adds private Java probes to the dev client and excludes standalone data from its jar. Use the matched five packs, 217 settings, seed 35173 first and a separate Commons-local W3838-01. Keep hosted writes off, paired access deferred and original saves intact. Live checks remain open.
 
-**2026-12-30 · Portable Item Filters [#3851](https://github.com/cybersicilian/exilecraft/issues/3851).** Exile Compat applies programmed Create filters and Ars scrolls to routing and stock requests. Eight pinned jars and 17 adapters checked. Unbuilt.
+**2026-12-30 · Portable Item Filters [#3851](https://github.com/cybersicilian/exilecraft/issues/3851).** Filter and Routing Filter share native editors. Legacy stacks protected. Unbuilt.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Campfires and Gliders.** Keep empty lit fires ticking for fuel use. Only Lithium’s lit campfire sleep option changes. The glider check waits for open sky, roof shadow and returning light. Verify fuel exhaustion, regeneration range, rain and both lift transitions on [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
 
@@ -142,7 +142,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 ## Triage
 
-- Human, M, #3851 — Check portable rules, ghost samples and in-flight orders in the combined build.
+- Human, M, #3851 — Check both tiers, old frames and orders in P01.
 - Agents, L, #3845 — Extend the four Machine Frame profiles and compare real transfers to the retained simulation cases through the serial test owner.
 - Agents, L, #3838 — Reconcile late sources, gameplay evidence and removal decisions before the .10 pin.
 - Agents, S, #3836 — Play the Bathhouse and board tutorials on both profiles.
@@ -299,7 +299,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3851](https://github.com/cybersicilian/exilecraft/issues/3851) — Run portableRules, mixedPartitions and depotsAreTheRobotsEnds. [Rules](docs/progression/DESIGN-CALLS.md#portable-item-filters-3851).
+- [#3851](https://github.com/cybersicilian/exilecraft/issues/3851) — Run filterTiers, portableRules, mixedPartitions and depotsAreTheRobotsEnds.
 - [#3845](https://github.com/cybersicilian/exilecraft/issues/3845) — [Coverage](https://github.com/cybersicilian/exilecraft/issues/3846), [ports and simulation](https://github.com/cybersicilian/exilecraft/issues/3847), [controls](https://github.com/cybersicilian/exilecraft/issues/3848), [acceptance](https://github.com/cybersicilian/exilecraft/issues/3849).
 - [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Verify .9 carryover and .10 source, dependencies and paired checks.
 - [#3836](https://github.com/cybersicilian/exilecraft/issues/3836) — Verify the hot pool, basins and board instructions on both profiles.
@@ -501,6 +501,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 17:57 MST, December 30](docs/handoff/deltas-2026-12-30-through-1757.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-30 18:58 MST** · codex-mcp-client · `h-d6617e` — Two filter tiers 8f51dccbd9 (#3851). **Next:** P01 checks.
 - **2026-12-30 18:43 MST** · codex-mcp-client · `h-f73e52` — P01 expanded autocrafting checks registered under #3838 in Nightly .10 Gameplay Checks rows 148–158 and Scope and Release Decisions. **Next:** Use the sealed combined jars after seed 35173.
 - **2026-12-30 18:16 MST** · codex-mcp-client · `h-75c9ac` — Expanded workshop crafting landed on local main in 0e9b6eb136 and ea5db16d71 (#700 #1155 #2575 #3838). **Next:** Combined #3838 testing should run wixieLearnsExpandedRecipes, torchWorkshop and expandedOrdersKeepEveryPart and send real 5×1 and 6×6 orders to powered assemblers.
 - **2026-12-30 18:10 MST** · codex-mcp-client · `h-b3b073` — Glyph recipes c45b342700 (#3838). **Next:** Verify gathering and book selection in paired .10.
