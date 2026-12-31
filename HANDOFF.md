@@ -303,7 +303,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3851](https://github.com/cybersicilian/exilecraft/issues/3851) — Run portableRules, mixedPartitions and depotsAreTheRobotsEnds. Check loaded and absent hosts, backpack refill and void, golem pickup, Starbuncle frames, ME exports and robot deliveries. [Rules](docs/progression/DESIGN-CALLS.md#portable-item-filters-3851).
+- [#3851](https://github.com/cybersicilian/exilecraft/issues/3851) — Run portableRules, mixedPartitions and depotsAreTheRobotsEnds. [Rules](docs/progression/DESIGN-CALLS.md#portable-item-filters-3851).
 - [#3845](https://github.com/cybersicilian/exilecraft/issues/3845) — [Coverage](https://github.com/cybersicilian/exilecraft/issues/3846), [ports and simulation](https://github.com/cybersicilian/exilecraft/issues/3847), [controls](https://github.com/cybersicilian/exilecraft/issues/3848), [acceptance](https://github.com/cybersicilian/exilecraft/issues/3849).
 - [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Verify .9 carryover and .10 source, dependencies and paired checks.
 - [#3836](https://github.com/cybersicilian/exilecraft/issues/3836) — Verify the hot pool, basins and board instructions on both profiles.
@@ -502,14 +502,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
-[00:00–08:20 MST](docs/handoff/deltas-2026-12-30-through-0820.md) · [23:36–23:52 MST](docs/handoff/deltas-2026-12-29-through-2352.md) · [21:10–21:48 MST](docs/handoff/deltas-2026-12-29-through-2148.md) · [Earlier handoffs](docs/handoff/decisions-and-deltas-2026-12-29-am.md#deltas)
-
-[Late afternoon, 2026-12-29](docs/handoff/deltas-2026-12-29-late-afternoon.md)
+[Through 17:57 MST, December 30](docs/handoff/deltas-2026-12-30-through-1757.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-30 17:57 MST** · codex-mcp-client · `h-692236` — Portable Item Filters landed on local main 9ede01be24 (#3851). **Next:** Run python3 -B tools/tests/test_portable_filters.py and the three #3851 GameTests on the combined build. **Issues:** opened #3851.
-- **2026-12-30 17:50 MST** · codex-mcp-client · `h-968c50` — AE2 expanded crafting landed on local main 216cce2d62 for #3838 P01. **Next:** Use the combined #3838 run for expandedPatternsReachTheAssembler, single and batch terminal encoding, and a formed ExtendedAE Matrix job.
-- **2026-12-30 17:19 MST** · codex-mcp-client · `h-6be9ef` — Spellbuilding #3850 landed in d63d423813 and 5a42827bea. **Next:** For #3838 pair Core and exile-rules with matching Tinkers, Progression and the seven indexed Ars configs. **Issues:** opened #3850; closed #3850.
 <!-- /composite:deltas -->
 
 ## Updating this document
