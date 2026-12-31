@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 15:27 MST, by codex-mcp-client: #3857 assessed the two focus texture options; no asset or pin changed pending owner choice and asset permission. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 15:34 MST, by codex-mcp-client: Fixed metals and retired vanilla observers (9866255c72, #3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -78,7 +78,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-31 · [Guide #3774](http://exo/office/o-aed73d0a1fc9)** · Private .9 passed 38/38.
 
-**2026-12-31 · Signals #3838.** [Offline checks](tools/pack-audit/README.md). In play verify AE2 steps, Store alarms, Signal Dial, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
+**2026-12-31 · Metals and Signals #90, #3838.** [Pack audit](tools/pack-audit/README.md) clean. After hold check Smart Observer service links, old pulses, AE2 steps, Store alarms, Signal Dial, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
 
 **2026-12-31 · [Nightly .10 Source Integration](https://github.com/cybersicilian/exilecraft/issues/3838).** Local source includes Multiblock 354e8f777, panels 66f2e99df and six-tier circuits (panel188 ea0906c6d4dc), Spellforging 5c7f0f224, City Management 39def7c67, staffing a1fd24cee, labels 8e55ba8b2, district markers and roster counts 630f4af55 and custody 8daa75573. All 442 source reviews and [ten client and nine server .9 trials](https://github.com/cybersicilian/exilecraft/issues/3751) complete. Ten removals landed at b0a45f8ba. Retire the three-only plan. Both P01 stops (cf1ed0e10, 1ae29ddf0) and fixes stand. [Private Harvest H01](http://exo/office/o-9993b05f5c22) a30fea22e failed SignalTraceTest line 69. e83044c73 corrects both signal labels in the test. Full rerun pending. No usable package or film. Hold builds and publishing pending approval. [M01](http://exo/office/o-eaa991dc86d9) includes #3845 b98eacb22, models 19db42a3c, Demand 7fc40a37c, crate guard 331d2c329. Test saved supplies and haulers after fitting. 15 silent .9 clips. .10 pending. No push, hosted writes or original saves. [Full play](http://exo/office/o-4eb12b2d6f14) deferred, 35173 before solo W3838-01. Peer checks deferred.
 
@@ -495,9 +495,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-31 15:27 MST** · codex-mcp-client · `h-1ecb17` — #3857 assessed the two focus texture options; no asset or pin changed pending owner choice and asset permission. **Next:** Confirm permitted asset-only backport and owner approval; add both PNGs to always-on mod_look if cleared, verify isolated client, both Mystic Core rituals and normal-pack logs, then relay verified re…
-- **2026-12-31 15:27 MST** · codex-mcp-client · `h-72cfff` — Storage cleanup verified 915339e027ad60243107495f1ae397097a70cf3d on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
-- **2026-12-31 15:25 MST** · codex-mcp-client · `h-ec9f6c` — Storage cleanup verified 837c71fb3cdc02a1b3f45591ae509baad3946b08 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 15:34 MST** · codex-mcp-client · `h-adf5af` — Fixed metals and retired vanilla observers (9866255c72, #3838). **Next:** Test service arms after clearance.
+- **2026-12-31 15:33 MST** · codex-mcp-client · `h-4c5c56` — Storage cleanup verified 626e8a7a3ad582bddc69df63d699e6213406ff09 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
+- **2026-12-31 15:33 MST** · codex-mcp-client · `h-c51e29` — Storage cleanup verified eb13962182dffa232ae80e17aeeaa6e4be11a4dd on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
+- **2026-12-31 15:30 MST** · codex-mcp-client · `h-dbf7bb` — Storage cleanup verified 6e91ef8eaa74dd61bae75d0deb96bfffe1f1dd58 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
+- **2026-12-31 15:28 MST** · codex-mcp-client · `h-7b8a7b` — Storage cleanup verified 11699e2982ec0b858d2a05102d65cae99314d41f on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 <!-- /composite:deltas -->
 
 ## Updating this document
