@@ -33,7 +33,7 @@ public final class MachineSettings {
     /** Run (0) or Hold (1): a held machine stops where it is and keeps what it holds. */
     public static final Def RUN = new Def("run", Items.LEVER, "exile_core.machine.setting.run", 2);
     /** Always (0), only with a redstone signal (1), only without one (2), read at any cell of the machine. */
-    public static final Def REDSTONE = new Def("redstone", Items.REDSTONE, "exile_core.machine.setting.redstone", 3);
+    public static final Def REDSTONE = new Def("redstone", Items.REDSTONE_TORCH, "exile_core.machine.setting.redstone", 3);
 
     /** For machines whose signal controls transport alone, without stopping a manual process. */
     public static final Def TRANSFER = new Def(REDSTONE.id(), REDSTONE.icon(), "exile_core.machine.setting.transfer", 3);

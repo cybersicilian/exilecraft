@@ -148,8 +148,8 @@
           "name": "Logic",
           "text": "more gates per wiring block",
           "level": 25,
-          "needs": "redstone and two logic gates",
-          "how": "Place one gate. Crouch and use redstone on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack."
+          "needs": "Cinnabar Dust and two logic gates",
+          "how": "Place one gate. Crouch and use Cinnabar Dust on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack."
         },
         {
           "id": "substations",

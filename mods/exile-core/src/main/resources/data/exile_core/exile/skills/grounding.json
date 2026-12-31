@@ -43,10 +43,10 @@
         {
           "id": "wet_finger",
           "name": "Wet Finger",
-          "text": "check a redstone output or energy store with a wet, empty hand",
+          "text": "read a signal, machine dial or energy store with a wet, empty hand",
           "level": 5,
-          "needs": "a wet empty hand and a signal source or energy storage",
-          "how": "Alt + Use · Read the actual signal strength or stored FE without taking power."
+          "needs": "a wet, empty hand and a signal source, dial or energy store",
+          "how": "Alt + Use · Read the signal or dial from 0 to 15, or check stored FE without drawing power."
         },
         {
           "id": "earth_stake",

@@ -1026,7 +1026,7 @@
   },
   "grounding": {
     "current": [
-      {"id": "wet_finger", "name": "Wet Finger", "text": "check a redstone output or energy store with a wet, empty hand"},
+      {"id": "wet_finger", "name": "Wet Finger", "text": "read a signal, machine dial or energy store with a wet, empty hand"},
       {"id": "earth_stake", "name": "Earth Stake", "text": "drive a copper rod into the ground and shocks near it go to earth"},
       "rubber_soles", "jump_start", "arc", "lightning_rod", "overload"
     ]

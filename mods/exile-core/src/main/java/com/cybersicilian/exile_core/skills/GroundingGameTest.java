@@ -57,6 +57,20 @@ public final class GroundingGameTest {
     }
 
     @GameTest(template = "room7", batch = "perk_verbs")
+    public static void aDialReadsTheLocalLevelWithoutSupplyingPower(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(3, 1, 3));
+        level.setBlockAndUpdate(pos, Blocks.COMPOSTER.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.ComposterBlock.LEVEL, 3));
+        var state = level.getBlockState(pos);
+        h.assertTrue("Dial 3 / 15".equals(JumpStart.dial(level, pos, state)), "read the actual level");
+        h.assertTrue(state.getSignal(level, pos, Direction.EAST) == 0, "a reading is not a live wire");
+        level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+        h.assertTrue(JumpStart.dial(level, pos, level.getBlockState(pos)) == null, "no invented reading");
+        h.succeed();
+    }
+
+    @GameTest(template = "room7", batch = "perk_verbs")
     public static void aSealedLidDoesNotRollAndAnArcNeedsSight(GameTestHelper h) {
         var p = MockPlayers.join(h,"listener");
         try {
@@ -71,6 +85,7 @@ public final class GroundingGameTest {
             h.assertTrue(FieldObjects.lid(chest) == FieldObjects.Lid.LOADED,"a real stack");
             chest.clearContent();
             chest.setLootTable(BuiltInLootTables.EMPTY);
+            h.assertTrue(JumpStart.dial(l, pos, l.getBlockState(pos)) == null, "never probe a loot container");
             h.assertTrue(FieldObjects.lid(chest) == FieldObjects.Lid.SEALED && chest.getLootTable() != null,"do not roll treasure");
             var enemy = h.spawn(EntityType.ZOMBIE,new BlockPos(5,1,3));
             h.assertTrue(HazardPerks.nearestFoe(p,6) == enemy,"a visible target in reach");

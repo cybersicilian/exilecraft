@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
+import com.cybersicilian.exile_core.wiring.Wiring;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
@@ -65,14 +67,14 @@ public final class MachineKit {
             case ITEMS -> Items.BARREL;
             case SHELF -> Items.BOOKSHELF;
             case FLUID, FLUID_IN, FLUID_OUT -> Items.BUCKET;
-            case POWER_IN, POWER_OUT, POWER -> Items.REDSTONE;
+            case POWER_IN, POWER_OUT, POWER -> Wiring.wire(WireColour.RED);
             case SHAFT -> Items.IRON_BARS;
             case BEAM -> Items.END_ROD;
             case TRITIUM -> Items.GLASS_BOTTLE;
             case FUEL -> Items.COAL;
             case WATER -> Items.WATER_BUCKET;
             case PATIENT -> Items.STONE_PRESSURE_PLATE;
-            case DIAL -> Items.COMPARATOR;
+            case DIAL -> Items.CLOCK;
             case STATION -> Items.CRAFTING_TABLE;
             case CHIME -> Items.NOTE_BLOCK;
             case LASER -> Items.BEACON;

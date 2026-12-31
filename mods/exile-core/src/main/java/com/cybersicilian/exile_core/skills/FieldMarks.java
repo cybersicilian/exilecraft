@@ -171,7 +171,7 @@ public final class FieldMarks extends SavedData {
         add("foraging.pitch_glue", "knife or axe, then damaged gear", "Tap spruce, pine or fir. Return a day later with worn gear.",
                 c -> c.edit() && WildSurvey.conifer(c.s), FieldMarks::pitch);
         GardenBeds.init();
-        add("grounding.wet_finger", "a wet empty hand and a signal source or energy storage", "Read the actual signal strength or stored FE without taking power.",
+        add("grounding.wet_finger", "a wet, empty hand and a signal source, dial or energy store", "Read the signal or dial from 0 to 15, or check stored FE without drawing power.",
                 c -> c.h.isEmpty() && c.block && (c.p.isInWaterRainOrBubble() || FieldCraft.byWater(c))
                         && JumpStart.sense(c) != null, c -> c.say(JumpStart.sense(c)));
         add("grounding.jump_start", "an empty hand and a drained energy input",

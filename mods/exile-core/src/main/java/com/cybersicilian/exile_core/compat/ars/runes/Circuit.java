@@ -38,7 +38,7 @@ final class Circuit {
     private int count;
     Circuit(RuneEntity node){this.node=node;pos=node.getBlockPos();}
     Mark mark(){return node.parchment.isEmpty()?BLANK:node.parchment.getItem() instanceof
-        com.hollingsworth.arsnouveau.common.items.SpellParchment?BOLT:Mark.of(node.parchment);}
+        com.hollingsworth.arsnouveau.common.items.SpellParchment?BOLT:Mark.installed(node.parchment);}
     void reset(){
         version++;queue.clear();waiting=null;count=0;clock=stored=high=false;enabled=true;next=0;fade=1;
     }

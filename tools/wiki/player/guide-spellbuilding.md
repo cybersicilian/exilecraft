@@ -24,7 +24,7 @@ Plan for **Act 3 and Arcana 15**. Start with the [[guide-magic|Mana Pool and Arc
 
 A bare Arcana Bench has four places. The book needs five stacks. Put the bench in an enclosed study with a floor, walls, a roof, a door and a light. A room **five blocks across, five deep and three high inside** works. Put a lectern on one side of the bench and a candle on another, both touching it. Keep the kitchen Prep Table in a separate room. Look for **six places** along the back of the tray.
 
-For Common Ink, take [[exile_core:tannin|Tannin]], [[chemlib:iron_ii_sulfate_dust|Iron(II) Sulfate Dust]] (Green Vitriol), redstone dust and an empty glass bottle to the Chemist’s Bench with a leaching tub. A batch takes 20 seconds before bonuses.
+For Common Ink, take [[exile_core:tannin|Tannin]], [[chemlib:iron_ii_sulfate_dust|Iron(II) Sulfate Dust]] (Green Vitriol), Cinnabar Dust and an empty glass bottle to the Chemist’s Bench with a leaching tub. A batch takes 20 seconds before bonuses.
 
 ## Cast Your First Bolt
 
@@ -183,7 +183,7 @@ A **Resonance Rune** holds a written spell or one circuit instruction. It can fi
 | --- | --- |
 | Hostile Enters | Targets the nearest enemy that comes into view within five blocks. |
 | On Contact | Targets a living creature on top of the Rune. The owner is safe from this trigger. |
-| Redstone Pulse | Fires when the signal turns on. Keep it on for at least four ticks. |
+| Signal Pulse | Fires when the signal turns on. Keep it on for at least four ticks. |
 | Every 10 Seconds | Fires once per interval. |
 | Dawn or Dusk | Fires at the chosen change of day. |
 | Turning | Watch a rotating machine behind the Rune. Use a cogwheel to select it. |
@@ -209,21 +209,21 @@ Follow the turquoise arrows. A flash shows which step ran. The gold ring follows
 | Seek | Permanent Seek card | Pass the closest matching subject forward. Stop if nothing matches. |
 | Branch | Permanent Branch card | Test the subject. Turn right for a match or left for a miss. Without a subject, a block check reads the block ahead. |
 | Repeat | Permanent Repeat card | Test before each of two to five attempts, 76 ticks apart. A failed test ends the sequence. |
-| Count | Redstone comparator | Count arrivals and send them on. Use a redstone torch to reset. |
-| Switch | Lever | Use a redstone torch to toggle passage. Starts open. |
-| Store | Paper | Remember whether this Rune has redstone power when the signal arrives. |
+| Count | [[exile_core:timer_1s|1 Second Timer]] | Count each arrival and pass it on immediately. Use a Signal Torch to reset. |
+| Switch | Lever | Use a Signal Torch to toggle passage. Starts open. |
+| Store | Paper | Remember whether this Rune has an external signal when the scan arrives. |
 | Read | Book | Continue if the Rune immediately left holds a true Store, open Switch or positive Count. |
 | Call | Ender pearl | Enter a smaller program on the right. Resume forward after Return. |
 | Return | Echo shard | Resume the most recent Call. |
 | Cast | Written Circle 1 parchment | Cast at the selected subject or along the configured facing. A successful launch passes the signal forward even if the shot misses. |
 
-Use a rising redstone signal to start an instruction or toggle its **12-second clock** with a clock item. Join and Return wait for their inputs. On a parchment a clock still cycles the spell's own triggers. Choose **Redstone Pulse** and keep that Rune away from power if only the network should fire it. Only spells spend Resonance. Give each spell its own supply.
+Run Signal Wire from a powered switch to the Rune. Turning the switch on starts one scan. For regular scans, use a clock on the Rune to toggle its **12-second clock**. Join and Return wait for their inputs. On a parchment a clock still cycles the spell's own triggers. Choose **Signal Pulse** and keep external signals away from that Rune if only the network should fire it. Only spells spend Resonance. Give each spell its own supply.
 
 Write a check on the logic card before inserting it. Charged cards and When cards do not fit. Seek checks visible creatures within ten blocks while the owner is in the dimension. Ground searches reach four blocks, from one below to two above the Rune. A selected block must be within five blocks of the casting point with a clear path. Keep both ends close to the crop.
 
 ### Build a Wheat Harvester
 
-Make a level floor with the ten Runes below. North is up. The arrows show which way to face when inserting each item. Leave the center empty.
+Bring two 1 Second Timers for the counters and a Signal Torch for the Switch. Make a level floor with the ten Runes below. North is up. The arrows show which way to face when inserting each item. Leave the center empty.
 
 | West | Center | East |
 | --- | --- | --- |
@@ -235,9 +235,9 @@ Make a level floor with the ten Runes below. North is up. The arrows show which 
 
 1. Plant wheat on farmland one step east of the top-right Relay. Put another young plant beside it. Give the plants light and water.
 2. Put a **Seek** card set to **Ripe Crop** in the east side. Leave the west Switch open. Point both top Relays inward.
-3. Write **Touch → Harvest** on parchment. Insert it above Join, select Redstone Pulse and charge it. Keep the block above each Rune clear.
+3. Write **Touch → Harvest** on parchment. Insert it above Join, select Signal Pulse and charge it. Keep the block above each Rune clear.
 4. Use a clock once on Fork. Each scan increments the lower Count. Touch → Harvest spends 15 Resonance on a successful cast with the standard glyph costs. The upper Count advances only when a spell fires. Seek skips young crops. Pick up the drops or provide a separate collection system.
-5. Close the Switch with a redstone torch to pause harvests. If the lower count advances alone, check for a mature crop, an open Switch, arrows into both sides of Join and enough stored Resonance.
+5. Close the Switch with a Signal Torch to pause harvests. If the lower count advances alone, check for a mature crop, an open Switch, arrows into both sides of Join and enough stored Resonance.
 
 ### Nest a Circle
 

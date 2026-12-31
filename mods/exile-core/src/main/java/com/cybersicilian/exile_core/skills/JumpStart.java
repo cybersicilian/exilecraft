@@ -8,6 +8,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -31,12 +32,25 @@ final class JumpStart {
     static String sense(PerkAction c) {
         if (Locks.keepsOut(c.l,c.b,c.p)) return null;
         var store = energy(c.l,c.b,c.face);
-        if (store != null) return store.getEnergyStored() + " / " + store.getMaxEnergyStored() + " FE";
-        if (c.s.hasProperty(BlockStateProperties.POWER)) return "Signal " + c.s.getValue(BlockStateProperties.POWER) + " / 15";
-        if (!c.s.isSignalSource()) return null;
-        int signal = 0;
-        for (var side : Direction.values()) signal = Math.max(signal,c.s.getSignal(c.l,c.b,side));
-        return "Signal " + signal + " / 15";
+        String reading = store == null ? null : store.getEnergyStored() + " / " + store.getMaxEnergyStored() + " FE";
+        if (reading == null && c.s.isSignalSource()) {
+            // Ask the powered face, not a raw POWER property that ignores the switch's supply.
+            int signal = 0;
+            for (var side : Direction.values()) signal = Math.max(signal, c.s.getSignal(c.l, c.b, side));
+            reading = "Signal " + signal + " / 15";
+        } else if (reading == null && c.s.hasProperty(BlockStateProperties.POWER)) {
+            reading = "Signal " + c.s.getValue(BlockStateProperties.POWER) + " / 15";
+        }
+        String dial = dial(c.l, c.b, c.s);
+        return dial == null ? reading : reading == null ? dial : reading + " · " + dial;
+    }
+
+    /** A dial reports a local measurement. It does not energise an adjacent signal wire. */
+    static String dial(ServerLevel level, BlockPos pos, BlockState state) {
+        if (!state.hasAnalogOutputSignal()) return null;
+        // A container can roll unopened loot when asked for fullness, including the other half of a chest.
+        if (level.getBlockEntity(pos) instanceof RandomizableContainer) return null;
+        return "Dial " + state.getAnalogOutputSignal(level, pos) + " / 15";
     }
 
     static boolean emptyInput(IEnergyStorage store) {
