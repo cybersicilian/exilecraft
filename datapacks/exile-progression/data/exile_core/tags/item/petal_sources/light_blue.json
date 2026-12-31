@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:blue_orchid",
+    {
+      "id": "fishofthieves:light_blue_plumeria",
+      "required": false
+    },
+    {
+      "id": "undergarden:miserabell",
+      "required": false
+    }
+  ]
+}

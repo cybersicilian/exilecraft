@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:egg",
+    "#exile_core:ledger/farm_eggs"
+  ]
+}

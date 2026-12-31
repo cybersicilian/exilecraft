@@ -248,11 +248,14 @@ ever delivering sheet for a rod order. The gunsmith's vise remains a separate as
 
 | Rung | Act | Power | Setup | State |
 | --- | --- | --- | --- | --- |
-| Mortar and pestle | 0 | Hand | Wheat on the prep table, six strokes to flour (`food/kitchen/Handwork`) | Built |
+| Mortar and pestle | 0 | Hand | A flour grain on the Prep Table, six strokes to flour (`food/kitchen/Handwork`) | Built |
 | **Quern** | 1 | Crank | A stack of grain in the eye of a rotary quern (`exile_core:quern`); two turns of the handle a grain; the flour runs into the tray; hoppers, funnels, a deployer and townsfolk work it | **Built**, not yet compiled ([#2331](https://github.com/cybersicilian/exilecraft/issues/2331), `quern/`) |
 | Millstone | 3 | Rotation | Create's | Create |
 
-- **Quern** (`exile_core:quern`): a stick, four stone and two logs.
+- Wheat, barley, oats, rye, millet, sorghum, amaranth and quinoa share the [flour routes](variant-supplies.md).
+  Three grains with flint give two flour. The mortar and quern give one per grain. Powered milling can give
+  extra flour. Corn, rice and sticky rice retain their oil recipes.
+- Build the **Quern** (`exile_core:quern`) with a stick, four rough stones and two logs.
   - It is the crank stamp mill's pattern: a handle, a tray, and an eye that takes a stack. A grain is an item in
     `#exile_core:quern_grain` (the cereal crops) and gives what `create:milling` guarantees for it (`quern/Grinding`,
     `rules/work/Grain`), so the millstone keeps its chance extras and no rung beats it on yield.

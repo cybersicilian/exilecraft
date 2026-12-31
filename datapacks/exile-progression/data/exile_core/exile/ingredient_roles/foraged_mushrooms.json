@@ -1,0 +1,23 @@
+{
+  "role": "#exile_core:foraged_mushrooms",
+  "stands_for": [
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom"
+  ],
+  "recipes": [
+    "alexscaves:vesper_stew",
+    "alpinewhispers:cooked_reindeer_dish",
+    "brewinandchewin:quiche_from_mushroom",
+    "delightfulcreators:mixing/mushroom_stew",
+    "exile_core:stock/mushroom_stew",
+    "expandeddelight:cooking/asparagus_mushroom_pasta",
+    "farm_and_charm:exile/pot_cooking/rabbit_stew",
+    "farmersdelight:cooking/mushroom_rice",
+    "farmersdelight:cooking/mushroom_stew",
+    "farmersdelight:cooking/stuffed_pumpkin_block",
+    "minecraft:mushroom_stew",
+    "minersdelight:cooking/cave_soup",
+    "oceansdelight:stuffed_cod",
+    "trailandtales_delight:raw_bamboo_tube_rice"
+  ]
+}

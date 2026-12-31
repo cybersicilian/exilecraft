@@ -1,0 +1,11 @@
+{
+  "role": "#c:gravels",
+  "stands_for": [
+    "minecraft:gravel"
+  ],
+  "recipes": [
+    "createdieselgenerators:crafting/asphalt_block",
+    "createdieselgenerators:mixing/asphalt_block",
+    "exile_core:mixing/*_concrete_powder"
+  ]
+}

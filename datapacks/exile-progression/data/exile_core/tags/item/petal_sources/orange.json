@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:orange_tulip",
+    "minecraft:torchflower",
+    {
+      "id": "bloomingnature:bird_of_paradise",
+      "required": false
+    },
+    {
+      "id": "hexalia:dahlia",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:lily_of_the_valley",
+    {
+      "id": "aether:white_flower",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:christmas_rose",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:desert_lily",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:foxglove_white",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mountain_laurel",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:mountain_snowbell",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:tall_mountain_laurel",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:white_orchid",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:white_plumeria",
+      "required": false
+    },
+    {
+      "id": "meadow:eriophorum",
+      "required": false
+    }
+  ]
+}

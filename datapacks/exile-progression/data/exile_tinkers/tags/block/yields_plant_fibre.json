@@ -1,0 +1,66 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:field_grasses",
+    {
+      "id": "bloomingnature:jungle_fern",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:tall_jungle_fern",
+      "required": false
+    },
+    {
+      "id": "goety:chorus_fern",
+      "required": false
+    },
+    {
+      "id": "goety:large_chorus_fern",
+      "required": false
+    },
+    {
+      "id": "goety:sienna_fern",
+      "required": false
+    },
+    {
+      "id": "goety:large_sienna_fern",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:frosty_fern",
+      "required": false
+    },
+    {
+      "id": "fossilslegacy:jurassic_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_slime_tall_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_slime_tall_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_tall_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_tall_grass",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "farm_and_charm:barley",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:oat",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:ryeitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:milletitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:sorghumitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:amaranthitem",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:quinoaitem",
+      "required": false
+    }
+  ]
+}

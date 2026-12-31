@@ -44,7 +44,7 @@
       "parent": "awake",
       "icon": "minecraft:fern",
       "title": "With Bare Hands",
-      "description": "Punch a tree for logs and pick up a loose rock. Break tall grass or ferns by hand for a one-in-three chance of plant fibre.",
+      "description": "Punch a tree for logs and pick up a loose rock. Break grass or ferns by hand for a one-in-three chance of plant fibre. Arrange three tufts of dry grass in an L on the stump for one fibre.",
       "criteria": [
         {
           "kind": "have",
@@ -972,7 +972,7 @@
       "required": false,
       "icon": "botania:white_mystical_petal",
       "title": "Glowing Petals",
-      "description": "Collect four Mystical Petals. Pick two Mystical Flowers and put them on the crafting stump. Each flower gives two petals.",
+      "description": "Gather four Mystical Petals. On a stump, one Mystical Flower or two matching wildflowers give two petals. Try a bluebell and a cornflower. For yellow, use three wildflowers for three petals.",
       "criteria": [
         {
           "kind": "have",
@@ -1219,13 +1219,13 @@
       "required": false,
       "icon": "create:wheat_flour",
       "title": "Flour",
-      "description": "Feed wheat into a powered millstone. Stay within 12 m while it grinds the grain into flour.",
+      "description": "Feed wheat, barley, oats, rye, millet, sorghum, amaranth or quinoa into a powered millstone. Stay within 12 m while it grinds the grain into flour.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:work",
           "match": "flour",
-          "say": "Grind wheat in a millstone"
+          "say": "Mill grain into flour"
         }
       ],
       "recipe_items": [
@@ -2126,7 +2126,7 @@
       "required": false,
       "icon": "exile_core:dough_ball",
       "title": "Down to the River",
-      "description": "Carry two wheat to the stump for four balls of hook bait. Find a river where you can cast.",
+      "description": "Take two grains of wheat, barley or rye to the stump for four balls of hook bait. Find a river where you can cast.",
       "frame": "task",
       "criteria": [
         {
@@ -3243,7 +3243,7 @@
       "icon": "create:sail_frame",
       "title": "Mill flour or raise a tower mill",
       "frame": "task",
-      "description": "Grind wheat in a powered millstone or form a tower mill with a hammer. Either way, the millstone must finish a batch on wind or water power.",
+      "description": "Grind flour in a powered millstone or form a tower mill with a hammer. Either way, the millstone must finish a batch on wind or water power.",
       "criteria": [
         {
           "kind": "advancement",

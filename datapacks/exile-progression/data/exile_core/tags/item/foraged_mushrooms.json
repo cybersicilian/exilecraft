@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "pamhc2crops:whitemushroomitem",
+      "required": false
+    },
+    {
+      "id": "#exile_wilderness:edible_caps",
+      "required": false
+    }
+  ]
+}

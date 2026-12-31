@@ -1,0 +1,61 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "friendsandfoes:moobloom",
+      "required": false
+    },
+    {
+      "id": "aether:flying_cow",
+      "required": false
+    },
+    {
+      "id": "meadow:wooly_cow",
+      "required": false
+    },
+    {
+      "id": "meadow:water_buffalo",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:reindeer",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:bison",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:moose",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:gazelle",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:alpine_sheep",
+      "required": false
+    },
+    {
+      "id": "wildernature:minisheep",
+      "required": false
+    },
+    {
+      "id": "aether:sheepuff",
+      "required": false
+    },
+    {
+      "id": "wildernature:boar",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:tusklin",
+      "required": false
+    },
+    {
+      "id": "aether:phyg",
+      "required": false
+    }
+  ]
+}

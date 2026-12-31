@@ -361,7 +361,7 @@
   },
   "botania:petal_apothecary": {
     "recipe": "botania:petal_apothecary",
-    "hint": "At the Arcana Bench, set one petal between 2 cobblestones, place Resonium dust under it and span the base with 3 more cobblestones.",
+    "hint": "At the Arcana Bench, set a petal between 2 rough stones. Put Resonium dust under the petal and span the base with 3 more stones. Cobblestone and sandstone both work.",
     "choose": [
       "botania:white_mystical_petal"
     ]
@@ -391,7 +391,7 @@
   },
   "botania:white_mystical_petal": {
     "recipe": "botania:white_mystical_petal_from_white_mystical_flower",
-    "hint": "Separate one white Mystical Flower into 2 petals. Save 4 petals for the Pure Daisy."
+    "hint": "On the stump, one white Mystical Flower or two lilies of the valley give 2 white petals. Save 4 petals for the Pure Daisy."
   },
   "celestech:air_intake": {
     "recipe": "celestech:fabricador/toma_aire",
@@ -2268,7 +2268,7 @@
   },
   "exile_tinkers:plant_fibre": {
     "action": "cut",
-    "hint": "Cut grass or ferns with a dagger or bare blade. A suitable cutter gives a 75% chance of 1–2 fibres. A bare hand gives 34% for one."
+    "hint": "Cut grass or ferns with a dagger or bare blade for a 75% chance of 1–2 fibres. A bare hand gives 34% for one. Lay 3 tufts of dry grass in an L on a stump for one fibre."
   },
   "exile_tinkers:starsteel_ingot": {
     "recipe": "exile_tinkers:smeltery/casting/starsteel/star",
@@ -3232,7 +3232,7 @@
   },
   "minecraft:paper": {
     "recipe": "minecraft:paper",
-    "hint": "Set 3 reeds above a wooden frame for 3 sheets. Press cane directly, or feed pulp to a Mechanical Saw for 3 sheets per lump. Ask a scribe for paper."
+    "hint": "Set 3 stalks of cane, reed, cattail or rush above a wooden frame for 3 sheets. Press cane directly or saw pulp into sheets. A scribe also sells paper."
   },
   "minecraft:phantom_membrane": {
     "action": "hunt",

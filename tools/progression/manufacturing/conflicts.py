@@ -11,17 +11,20 @@ def collisions(inventory, prior):
     Check station assignment, tag intersections and Almost Unified aliases. A Mechanical
     Crafter with regular recipes enabled also sees ordinary crafting inputs.
     """
-    tags = inventory.tags
-    stations = StationModel(tags, grids.OUR_ROOTS)
     additions = {key for key in inventory.pack.recipes if key.startswith("exile_core:manufacturing/")}
     baseline = {k: v for k, v in prior.items() if k not in additions}
+    return added_conflicts(inventory.pack, inventory.tags, baseline, inventory.changed | additions)
+
+
+def added_conflicts(pack, tags, baseline, changed):
+    """Check the affected IDs against *all* grids, including partial tag overlaps."""
+    stations = StationModel(tags, grids.OUR_ROOTS)
     context = (Unifier(tags), stations, set(baseline))
-    changed = inventory.changed | additions
 
     def find(rows):
         indexed = []
         for key, row in rows.items():
-            if not inventory.pack.possible(row):
+            if not pack.possible(row):
                 continue
             rec = grids.read(key, tags.resolved(row), tags, {}, context)
             if rec is not None:
@@ -39,7 +42,7 @@ def collisions(inventory, prior):
     previous = grids.STATIONS
     try:
         grids.STATIONS = stations
-        now = find(inventory.pack.recipes)
+        now = find(pack.recipes)
         return sorted(now - find(baseline)) if now else []
     finally:
         grids.STATIONS = previous

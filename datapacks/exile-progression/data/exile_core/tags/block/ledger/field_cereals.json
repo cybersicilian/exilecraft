@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "pamhc2crops:pamamaranthcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pammilletcrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamquinoacrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamryecrop",
+      "required": false
+    },
+    {
+      "id": "pamhc2crops:pamsorghumcrop",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:sticky_rice_crop",
+      "required": false
+    }
+  ]
+}

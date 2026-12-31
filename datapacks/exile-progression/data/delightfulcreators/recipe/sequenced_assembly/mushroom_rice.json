@@ -29,7 +29,7 @@
           "item": "delightfulcreators:incomplete_mushroom_rice"
         },
         {
-          "item": "minecraft:brown_mushroom"
+          "tag": "exile_core:foraged_mushrooms"
         }
       ],
       "results": [
@@ -45,7 +45,7 @@
           "item": "delightfulcreators:incomplete_mushroom_rice"
         },
         {
-          "item": "minecraft:red_mushroom"
+          "tag": "exile_core:foraged_mushrooms"
         }
       ],
       "results": [

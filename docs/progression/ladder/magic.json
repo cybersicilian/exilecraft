@@ -2,7 +2,7 @@
   "pillar": "magic",
   "acts": {
     "0": {
-      "verb": "Gather mystical petals by hand: sixteen colours of wild flowers broken for petals, the seed stock every later Botania flower is grown from. No casting yet: magic starts with brass.",
+      "verb": "Gather Mystical Flowers, make petals from wildflowers or dye foraged mushrooms. Casting starts with brass.",
       "materials": [],
       "gate": "start (Landfall)",
       "by": [

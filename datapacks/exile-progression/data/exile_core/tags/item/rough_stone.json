@@ -1,0 +1,82 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:stone_crafting_materials",
+    {
+      "id": "#c:stones",
+      "required": false
+    },
+    {
+      "id": "#c:cobblestones",
+      "required": false
+    },
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    {
+      "id": "stoneworks:cobbled_sandstone",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cobbled_red_sandstone",
+      "required": false
+    },
+    {
+      "id": "create:asurine",
+      "required": false
+    },
+    {
+      "id": "create:crimsite",
+      "required": false
+    },
+    {
+      "id": "create:ochrum",
+      "required": false
+    },
+    {
+      "id": "create:scorchia",
+      "required": false
+    },
+    {
+      "id": "create:scoria",
+      "required": false
+    },
+    {
+      "id": "create:veridium",
+      "required": false
+    },
+    "exile_wilderness:cobbled_asurine",
+    "exile_wilderness:cobbled_crimsite",
+    "exile_wilderness:cobbled_larvikite",
+    "exile_wilderness:cobbled_marble",
+    "exile_wilderness:cobbled_ochrum",
+    "exile_wilderness:cobbled_scorchia",
+    "exile_wilderness:cobbled_scoria",
+    "exile_wilderness:cobbled_veridium",
+    "minecraft:basalt",
+    "minecraft:calcite",
+    {
+      "id": "stoneworks:cobbled_andesite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cobbled_basalt",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cobbled_calcite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cobbled_diorite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cobbled_granite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cobbled_tuff",
+      "required": false
+    }
+  ]
+}

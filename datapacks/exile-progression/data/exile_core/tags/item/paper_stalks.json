@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:reeds",
+      "required": false
+    },
+    "exile_wilderness:rush"
+  ]
+}

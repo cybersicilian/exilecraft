@@ -4,6 +4,10 @@
     {
       "id": "#twilightforest:darkwood_logs",
       "required": false
+    },
+    {
+      "id": "#meadow:pine_logs",
+      "required": false
     }
   ]
 }

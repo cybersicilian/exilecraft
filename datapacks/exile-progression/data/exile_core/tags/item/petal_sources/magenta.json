@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:allium",
+    "minecraft:lilac",
+    {
+      "id": "autumnity:autumn_crocus",
+      "required": false
+    }
+  ]
+}

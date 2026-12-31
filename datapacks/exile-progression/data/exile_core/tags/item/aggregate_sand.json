@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:sands",
+      "required": false
+    },
+    "#minecraft:smelts_to_glass"
+  ]
+}

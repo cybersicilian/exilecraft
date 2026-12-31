@@ -71,8 +71,11 @@ def check(pack):
             return choices(x["base"]) - choices(x["subtracted"])
         return {x["item"]} if "item" in x else set(pack.resolve(world.tag_key(x["tag"])))
 
+    # A pressed portion spends one flour for each grain the hand recipe grinds.
+    cereals = choices({"tag": "exile_core:flour_grains"})
+    expect(bool(cereals) and choices({"tag": "c:crops/wheat"}) <= cereals, "wheat must still make flour")
     portions = {("#c:milk", 250): "#c:drinks/milk", ("#c:honey", 250): "minecraft:honey_bottle",
-                (DC + "tomato_sauce", 333): FD + "tomato_sauce", "create:wheat_flour": "#c:crops/wheat"}
+                (DC + "tomato_sauce", 333): FD + "tomato_sauce", "create:wheat_flour": "#exile_core:flour_grains"}
     soups = json.loads((ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/beverages/soups.json").read_text())
     soups[FD + "glow_berry_custard"] = {"fluid": DC + "glow_berry_custard", "container": BOTTLE, "mb": 250}
     fills = [r for r in line.values() if r["type"] == "create:filling"]

@@ -1,0 +1,9 @@
+{
+  "role": "#exile_core:paper_stalks",
+  "stands_for": [
+    "#c:reeds"
+  ],
+  "recipes": [
+    "*minecraft*paper"
+  ]
+}

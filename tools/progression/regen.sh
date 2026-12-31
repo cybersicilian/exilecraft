@@ -60,6 +60,8 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/progression/check_bench.py --index "$IDX" --quiet || status=1   # one Chipped bench recipe per input (#1591)
   python3 -I tools/progression/check_weathering.py --mods "$RUN/server/mods" || status=1
   python3 -I tools/progression/check_duplicate_recipes.py --index "$IDX" --check || status=1   # no two grid recipes take the same items
+  python3 tools/progression/petals.py --check || status=1
+  python3 tools/progression/check_variant_supplies.py --index "$IDX" || status=1
   python3 tools/progression/check_roles.py --index "$IDX" --check > /dev/null || status=1   # ingredient roles still match their recipes
   python3 tools/progression/check_foods.py --index "$IDX" --species > /dev/null || { echo "check_foods.py --species fails: a food row or a flora species under two systems" >&2; status=1; }
   exit $status

@@ -6,7 +6,7 @@
       "name": "Botania",
       "subsystems": {
         "petals": {"name": "Mystical flowers and petals", "pillar": "magic", "act": 0,
-          "role": "The garden's seed stock: sixteen colours of wild mystical flowers and shimmering mushrooms, broken by hand for petals (also a plant dye), before any magic exists.",
+          "role": "Separate Mystical Flowers or combine wildflowers of one dye colour for petals. Dye foraged mushrooms to fill petal slots in all sixteen colours.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "Botania's mystical-flower biome list"}
           ]},

@@ -58,7 +58,7 @@
               "tag": "c:foods/raw_beef"
             },
             {
-              "item": "minecraft:brown_mushroom"
+              "tag": "exile_core:foraged_mushrooms"
             }
           ],
           "type": "neoforge:compound"

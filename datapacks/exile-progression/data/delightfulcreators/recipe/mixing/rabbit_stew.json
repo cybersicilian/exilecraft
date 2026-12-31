@@ -25,15 +25,7 @@
       "tag": "c:crops/carrot"
     },
     {
-      "children": [
-        {
-          "item": "minecraft:brown_mushroom"
-        },
-        {
-          "item": "minecraft:red_mushroom"
-        }
-      ],
-      "type": "neoforge:compound"
+      "tag": "exile_core:foraged_mushrooms"
     }
   ],
   "results": [

@@ -10,6 +10,7 @@ import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import check_variant_supplies
 import field_finds
 import field_goods
 import trade_stock
@@ -85,6 +86,7 @@ def main(argv=None):
     parser.add_argument("--generated", type=Path, help="Also replay an explicit dynamic-data-pack-cache capture.")
     parser.add_argument("--routes", type=Path, help="Write matching output, station, materials and final JSON to CSV.")
     parser.add_argument("--pack-materials", type=Path, help="Write every enabled Exile grid, its act and material choices to CSV.")
+    parser.add_argument("--supply-survey", type=Path, help="Write possible drops and fitted recipe counts to CSV.")
     parser.add_argument("--mixed", action="store_true", help="Check joint material flows with SciPy and exact arithmetic.")
     args = parser.parse_args(argv)
     if args.pack_materials:
@@ -92,6 +94,11 @@ def main(argv=None):
             parser.error("--pack-materials requires a pack replay")
         if args.routes and args.routes.resolve() == args.pack_materials.resolve():
             parser.error("--routes and --pack-materials need separate files")
+    if args.supply_survey:
+        if args.economy_only:
+            parser.error("--supply-survey requires a pack replay")
+        if args.supply_survey.resolve() in {p.resolve() for p in (args.routes, args.pack_materials) if p}:
+            parser.error("--supply-survey needs its own file")
     if args.mixed and args.economy_only:
         parser.error("--mixed requires a pack replay")
     economy = Economy.read()
@@ -113,6 +120,8 @@ def main(argv=None):
                   f"{len(captured & inv.changed):,} fitted in place.")
         if args.pack_materials:
             write_grids(inv, args.pack_materials)
+        regional = check_variant_supplies.audit(pack, root / "providers", args.supply_survey)
+        count += report("Regional supplies after fitting", regional)
         count += review(inv, economy, prior, args.routes)
         if args.mixed:
             from manufacturing.mixed import check

@@ -1,0 +1,13 @@
+{
+  "role": "#exile_core:dairy_pails",
+  "stands_for": [
+    "minecraft:milk_bucket"
+  ],
+  "recipes": [
+    "enderzoology:enderios",
+    "spawn:escargot",
+    "species:birtday_cake",
+    "trailandtales_delight:cooking/sniffer_egg_soup_block",
+    "ubesdelight:farmersdelight/cooking/condensed_milk_bottle_from_milk_bucket"
+  ]
+}

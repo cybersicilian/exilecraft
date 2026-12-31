@@ -61,7 +61,7 @@
           "item": "delightfulcreators:incomplete_stuffed_pumpkin"
         },
         {
-          "item": "minecraft:brown_mushroom"
+          "tag": "exile_core:foraged_mushrooms"
         }
       ],
       "results": [

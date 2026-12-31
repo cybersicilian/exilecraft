@@ -36,6 +36,7 @@
     {
       "id": "accdelight:saurian_cutlet",
       "required": false
-    }
+    },
+    "#exile_core:game_meat"
   ]
 }

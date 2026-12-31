@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:game_meat",
+    {
+      "id": "hybrid_birds:turkey",
+      "required": false
+    },
+    {
+      "id": "naturalist:venison",
+      "required": false
+    },
+    {
+      "id": "naturalist:drumstick",
+      "required": false
+    },
+    {
+      "id": "naturalist:bushmeat",
+      "required": false
+    }
+  ]
+}

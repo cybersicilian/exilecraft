@@ -7,17 +7,16 @@
   "background": "exile_core:textures/gui/advancements/backgrounds/botany.png",
   "opens": [
     {
-      "kind": "hint",
-      "trigger": "pickup",
-      "match": "botania:*_mystical_flower",
-      "say": "Pick a mystical flower"
+      "kind": "have",
+      "match": "botania:*_mystical_flower|botania:*_mystical_petal|botania:*_shimmering_mushroom",
+      "say": "Find a flower, petal or glowing mushroom"
     }
   ],
   "nodes": {
     "petals": {
       "icon": "botania:red_mystical_petal",
       "title": "Petals",
-      "description": "Mystical flowers grow wild and glow at dusk. Gather 4 of their petals.",
+      "description": "Gather four Mystical Petals. On the stump, pair blue flowers for two blue petals or mix a blue flower with green dye for two cyan petals.",
       "criteria": [
         {
           "kind": "have",
@@ -35,7 +34,7 @@
       "frame": "goal",
       "icon": "botania:petal_apothecary",
       "title": "The apothecary",
-      "description": "Place a Petal Apothecary, fill it with water and drop in petals and a seed. Grow and place a working flower: a pure daisy, endoflame or hydroangeas.",
+      "description": "Fill a Petal Apothecary with water. For Hydroangeas, add two blue petals, two cyan petals and a seed. Shimmering Mushrooms can stand in for matching petals. Place Hydroangeas, a Pure Daisy or an Endoflame.",
       "criteria": [
         {
           "kind": "hint",

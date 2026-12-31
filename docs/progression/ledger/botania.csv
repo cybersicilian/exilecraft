@@ -28,10 +28,10 @@ botania,config:botania-common.enderPickpocket,No ender chest pickpocketing,confi
 botania,biome:botania:add_mystical_flowers,Mystical flower patches,mechanic,0,found in the wild,,,,keep,none,,16 colours; the garden's petal source. Biome list #botania:mystical_flower_spawnlist
 botania,biome:botania:add_shimmering_mushrooms,Shimmering mushrooms underground,mechanic,0,found in caves,,,,keep,none,,
 botania,botania:*_mystical_flower,"Mystical flowers (16, short and tall)",block,0,found in the wild; floral fertilizer,,farming,1,keep,datapack,,
-botania,botania:*_mystical_petal,Mystical petals (16),item,0,a mystical flower broken by hand,,,,keep,datapack,,Petals also craft into vanilla dye
+botania,botania:*_mystical_petal,Mystical petals (16),item,0,Separate a Mystical Flower or combine wildflowers of one dye colour on the stump,,,,keep,datapack,,"One short Mystical Flower yields two petals, a tall one four. Two matching wildflowers yield two. Three yellow wildflowers yield three. A blue flower with green dye yields two cyan petals. Petals also make dye."
 botania,botania:*_petal_block,Petal blocks (16),block,1,"nine petals; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,construction,1,keep,datapack,,
 botania,botania:*_buried_petal,Buried petals (technical),block,0,-,,,,hide,datapack,,"Placed by the garden, never an item in play"
-botania,botania:*_shimmering_mushroom,Shimmering mushrooms (16),block,0,caves; a mushroom and dye,,,,keep,datapack,,
+botania,botania:*_shimmering_mushroom,Shimmering mushrooms (16),block,0,Find in caves or combine a foraged mushroom with dye,,,,keep,datapack,,"Each colour fills its matching petal slot in the Petal Apothecary. Red, brown and white mushrooms, chanterelles, oysters, puffballs and ink caps take dye."
 botania,botania:potted_*,Potted Botania flowers,block,3,the flower in a flower pot,,,,keep,none,,Follows its flower; cut flowers' pots never form
 botania,botania:potted_*_mystical_flower,Potted mystical flowers,block,0,a mystical flower in a pot,,,,keep,none,,
 botania,botania:potted_*_shimmering_mushroom,Potted shimmering mushrooms,block,0,a shimmering mushroom in a pot,,,,keep,none,,

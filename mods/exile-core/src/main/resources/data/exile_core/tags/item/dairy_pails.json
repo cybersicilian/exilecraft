@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:bottling_pails",
+    {
+      "id": "expandeddelight:goat_milk_bucket",
+      "required": false
+    }
+  ]
+}

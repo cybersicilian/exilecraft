@@ -62,6 +62,14 @@ combined pack. Exclude recipe results, equipment requirements, exact storage
 identities (including locked drawers and bulk cells), entity targeting, fluid
 selection, search boxes and disabled transport systems from item substitution.
 
+## Regional Supplies (#3838)
+
+When a local variant replaces a staple source, preserve the everyday use of its harvest.
+Use shared drops for like creatures, ingredient roles for specific jobs and small batches
+for exact ingredients such as Mystical Petals. Keep named dishes, local loot and specialist
+crafts distinct. Check the [source and recipe survey](variant-supplies.md) alongside the
+hand tools, machines and Ledger goals that consume each supply.
+
 ## Pack Materials and Progression (#3838)
 
 Use the job of each part and trace its first usable source in the pack. A tool that

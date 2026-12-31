@@ -1,0 +1,9 @@
+{
+  "role": "#exile_core:frying_eggs",
+  "stands_for": [
+    "minecraft:egg"
+  ],
+  "recipes": [
+    "farmersdelight:fried_egg*"
+  ]
+}

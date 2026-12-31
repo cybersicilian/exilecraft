@@ -1,0 +1,9 @@
+{
+  "role": "#exile_core:bottling_pails",
+  "stands_for": [
+    "minecraft:milk_bucket"
+  ],
+  "recipes": [
+    "farmersdelight:milk_bottle"
+  ]
+}

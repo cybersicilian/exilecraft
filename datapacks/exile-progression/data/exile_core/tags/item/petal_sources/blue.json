@@ -1,0 +1,38 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cornflower",
+    {
+      "id": "alpinewhispers:snow_gentian",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:anemone",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:bluebell",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:lupine_blue",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:myosotis",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:tall_lupine_blue",
+      "required": false
+    },
+    {
+      "id": "meadow:enzian",
+      "required": false
+    },
+    {
+      "id": "meadow:tall_eriophorum",
+      "required": false
+    }
+  ]
+}

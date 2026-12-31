@@ -125,6 +125,7 @@ FORMS = {
     "geore_large_buds": "Large Geore Bud", "tea_ingredients": "Tea Ingredient",
 }
 IRREGULAR = {
+    "grasses": "grass",
     "axes": "axe", "bookshelves": "bookshelf", "shelves": "shelf", "leaves": "leaf block",
     "fishes": "fish", "knives": "knife", "gearboxes": "gearbox", "lenses": "lens",
     "clutches": "clutch", "presses": "press", "bushes": "bush", "torches": "torch",
@@ -168,6 +169,8 @@ def family(namespace: str, path: str) -> str:
         return name
     group, _, tail = path.partition("/")
     value = tail.split("/")[-1]
+    if namespace == "exile_core" and group == "petal_sources" and value:
+        return "Flower for " + noun(value) + " Petals"
     if group in ("gems", "gens") and value in GEMS:
         return GEMS[value]
     if tail.startswith("scales/dragon/"):

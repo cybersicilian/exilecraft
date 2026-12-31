@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "friendsandfoes:moobloom",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:alpine_sheep",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#exile_core:alternative_grains",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:sticky_rice",
+      "required": false
+    }
+  ]
+}

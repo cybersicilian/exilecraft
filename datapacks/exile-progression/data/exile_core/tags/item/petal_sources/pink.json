@@ -1,0 +1,44 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:peony",
+    "minecraft:pink_tulip",
+    "minecraft:pink_petals",
+    {
+      "id": "bloomingnature:daphne",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:foxglove_pink",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:gladiolus",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:joe_pye",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:pink_plumeria",
+      "required": false
+    },
+    {
+      "id": "hexalia:begonia",
+      "required": false
+    },
+    {
+      "id": "meadow:delphinium",
+      "required": false
+    },
+    {
+      "id": "meadow:saxifrage",
+      "required": false
+    },
+    {
+      "id": "undergarden:amorous_bristle",
+      "required": false
+    }
+  ]
+}

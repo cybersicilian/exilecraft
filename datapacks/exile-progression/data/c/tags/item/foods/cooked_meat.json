@@ -44,6 +44,34 @@
     {
       "id": "accdelight:cooked_vesper_strips",
       "required": false
+    },
+    {
+      "id": "alpinewhispers:cooked_reindeer",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:cooked_goose",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:cooked_puffin",
+      "required": false
+    },
+    {
+      "id": "meadow:cooked_buffalo_meat",
+      "required": false
+    },
+    {
+      "id": "wildernature:cooked_cassowary_meat",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:cooked_moose_ribs",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:cooked_kangaroo_meat",
+      "required": false
     }
   ]
 }

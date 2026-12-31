@@ -310,7 +310,7 @@ create,create:item_vault,Item Vault,block,3,"Engineering 15; iron sheet, barrel 
 create,create:haunted_bell,,block,4,"Haunted peculiar bell (soul fire, Act 4)",create:encased_fan,engineering,22,keep,none,,
 create,create:wand_of_symmetry,Wand of Symmetry,item,5,"Construction 30; obsidian, ender pearl, precision mechanism",exile:engineering_bench,construction,30,keep,none,,"A building tool, not gear: kept"
 create,create:wand_of_symmetry/*,,item,5,Model,,,,keep,none,,
-create,create:wheat_flour,Wheat Flour,item,0,Milled wheat,,cooking,1,keep,none,,
+create,create:wheat_flour,Wheat Flour,item,0,"Grind wheat, barley, oats, rye, millet, sorghum, amaranth or quinoa",,cooking,1,keep,none,,"Three grains and flint give two flour. A pestle, quern or millstone gives one per grain. The millstone can give extra flour."
 create,create:dough,Dough,item,0,Flour and water,,cooking,1,keep,none,,
 create,create:honey,Honey (fluid),item,0,Honey,,cooking,1,keep,none,,
 create,create:honey_bucket,,item,0,Honey,,cooking,1,keep,none,,

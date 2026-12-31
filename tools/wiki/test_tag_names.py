@@ -11,6 +11,11 @@ from test_recipe_controls import recipe, sample
 
 
 class TagNames(unittest.TestCase):
+    def test_supply_tags_name_the_ingredient_and_its_job(self):
+        self.assertEqual("Any Flower for Blue Petals", tag_label("exile_core:petal_sources/blue"))
+        self.assertEqual("Any Flower for Light Blue Petals", tag_label("exile_core:petal_sources/light_blue"))
+        self.assertEqual("Any Field Grass", tag_label("exile_core:field_grasses"))
+
     def test_old_catalogue_bookmarks_do_not_replace_active_pages(self):
         from recipe_chain import bookmarks
         with TemporaryDirectory() as tmp:

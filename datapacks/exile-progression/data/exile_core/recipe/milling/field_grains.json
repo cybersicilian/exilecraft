@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "farm_and_charm"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "pamhc2crops"
+        }
+      ]
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "tag": "exile_core:alternative_grains"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "id": "create:wheat_flour"
+    },
+    {
+      "chance": 0.25,
+      "count": 2,
+      "id": "create:wheat_flour"
+    }
+  ]
+}

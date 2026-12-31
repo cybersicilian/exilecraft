@@ -63,7 +63,7 @@
       "name": "Enderman Overhaul",
       "subsystems": {
         "endermen": {"name": "Biome endermen and their pearls", "pillar": "fight", "act": 1,
-          "role": "An enderman per biome, each dropping a pearl with one verb: icy (freeze), bubble (float), summoner (call), soul (bind), corrupted (scatter).",
+          "role": "Biome endermen supply ordinary ender pearls or specialised pearls with their own uses that also convert to an ender pearl.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
             {"from": "minecraft:end", "via": "place", "what": "End variants"}
@@ -74,7 +74,7 @@
       "name": "Creeper Overhaul",
       "subsystems": {
         "creepers": {"name": "Biome creepers", "pillar": "fight", "act": 0,
-          "role": "A creeper per biome, so the threat reads the land it is in.",
+          "role": "Biome creepers supply gunpowder alongside their local drops.",
           "takes": [
             {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"}
           ]}

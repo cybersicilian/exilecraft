@@ -1,0 +1,32 @@
+{
+  "role": "#exile_core:rough_stone",
+  "stands_for": [
+    "minecraft:cobblestone",
+    "minecraft:stone",
+    "#minecraft:stone_crafting_materials",
+    "#c:cobblestones",
+    "#c:cobblestones/normal",
+    "#c:stones"
+  ],
+  "recipes": [
+    "*create*crafting/kinetics/windmill_bearing",
+    "*create*crafting/logistics/redstone_contact",
+    "*minecraft*lever",
+    "botania:petal_apothecary",
+    "create:crafting/kinetics/millstone",
+    "create:crafting/logistics/powered_latch",
+    "create:crafting/logistics/powered_toggle_latch",
+    "createhorsepower:horse_crank",
+    "exile_commons:road_tamper",
+    "exile_core:bench_vise",
+    "exile_core:crank_stamp_mill",
+    "exile_core:mortar_and_pestle",
+    "exile_core:primitive_machine_frame",
+    "exile_core:quern",
+    "exile_core:roasting_hearth",
+    "exile_core:spalling_stone",
+    "exile_core:working_part/stump/installation_grinding_hub",
+    "farm_and_charm:cattlegrid",
+    "minecraft:workbench/mason_table"
+  ]
+}

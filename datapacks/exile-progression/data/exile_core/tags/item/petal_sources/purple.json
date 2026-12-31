@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aether:purple_flower",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:freesia_pink",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:hyssop",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:lupine_purple",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:munstead",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:tall_lupine_purple",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:banana_blossom",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:lavender",
+      "required": false
+    },
+    {
+      "id": "werewolves:wolfsbane",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "botania:petal",
+  "ingredients": [
+    {
+      "tag": "exile_core:petal_sources/cyan"
+    },
+    {
+      "tag": "exile_core:petal_sources/cyan"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "botania:cyan_mystical_petal"
+  }
+}

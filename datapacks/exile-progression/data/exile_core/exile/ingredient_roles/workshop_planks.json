@@ -1,0 +1,28 @@
+{
+  "role": "#exile_core:workshop_planks",
+  "stands_for": [
+    "#minecraft:planks"
+  ],
+  "recipes": [
+    "*minecraft*bowl",
+    "*minecraft*chiseled_bookshelf",
+    "exile_core:ammo_crate",
+    "exile_core:armour_rack",
+    "exile_core:bellows",
+    "exile_core:box_trap",
+    "exile_core:crank_sawmill",
+    "exile_core:drawing_bench",
+    "exile_core:leaching_tub",
+    "exile_core:munitions_rack",
+    "exile_core:paddle",
+    "exile_core:prep_table",
+    "exile_core:primitive_machine_frame",
+    "exile_core:rocker_box",
+    "exile_core:sawhorse",
+    "exile_core:spinning_wheel",
+    "exile_core:storehouse_controller",
+    "exile_core:storehouse_rack",
+    "exile_core:weapon_rack",
+    "exile_core:work_crate"
+  ]
+}

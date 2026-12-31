@@ -1,4 +1,4 @@
-A potato and a fire are enough for the simplest recipe at a [[Cook’s Table]]. For a first meal on the road, hang meat on a [[adv:exile_core:landfall/rack|drying rack]] for jerky. Save some wheat to [[guide-mill|mill into flour]].
+A potato and a fire are enough for the simplest recipe at a [[Cook’s Table]]. For a first meal on the road, hang meat on a [[adv:exile_core:landfall/rack|drying rack]] for jerky. Save some grain to [[guide-mill|mill into flour]].
 
 For [[adv:exile_core:landfall/route_eat|Eat Well]], eat one meal in a claimed home while the host is there, or eat three meals on the road.
 
@@ -20,6 +20,17 @@ Put **nine apples** in a Basin under a Mechanical Press. Power the press to make
 ## First Meals
 
 {{meals}}
+
+## Cook With Local Ingredients
+
+Grind wheat, barley, oats, rye, millet, sorghum, amaranth or quinoa into flour. On the Prep Table, work a grain with a mortar and pestle for six strokes. A quern takes two turns per grain. A powered millstone can give extra flour.
+
+| Dish | Local Ingredients |
+| --- | --- |
+| Bread | Lay three grains in a row on the Prep Table. You can mix varieties. |
+| Fried Egg | Cook a chicken, duck or goose egg. An emu egg boils in its shell. |
+| Mushroom Stew | Use any two of the seven cooking mushrooms. Try a chanterelle and a puffball. |
+| Omelet | Chicken, duck, goose and emu eggs all work. |
 
 ## Cure Meat for a Journey
 

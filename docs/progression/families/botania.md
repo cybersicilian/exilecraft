@@ -2,10 +2,9 @@
 
 Audited 29 Nov 2026 against [../magic-roots.md](../magic-roots.md) ("The Resonant Art", #382), which is binding. Botania's
 job: a working garden. Flowers turn fuel, water, leaves, food and lava into Resonance (Botania's mana; 100 mana = 1 R),
-spreaders carry it as light, and the mana pool is the pack's one single-item infuser. It opens at Act 3. The ledger is
-`docs/progression/ledger/botania.csv` (446 rows; every item and block of the `botania` namespace covered). Generators:
-`tools/progression/generators/botania/botania_ledger.py` (writes the CSV) and `botania_gen.py` (reads the ledger's cuts
-and writes the data pack and config), both run with `python3 -I`; `botania_gen.py --index <content-index> --jar <botania.jar>`.
+spreaders carry it as light, and the mana pool is the pack's one single-item infuser. It opens at Act 3. Maintain the [ledger](../ledger/botania.csv) and datapack directly.
+[Regional Supplies](../variant-supplies.md) covers petal sources and their checks. Run
+`python3 tools/progression/petals.py` to generate the alternative flower and mushroom recipes.
 
 ## What was checked
 
@@ -23,7 +22,7 @@ and writes the data pack and config), both run with `python3 -I`; `botania_gen.p
 
 | Act | What opens |
 | --- | --- |
-| 0 | Mystical flowers (worldgen), petals and petal blocks, petal dyes, shimmering mushrooms, floral fertilizer; black lotus in chests; the lexicon |
+| 0 | Mystical flowers, petals from matching wildflowers, petal blocks and dyes, shimmering mushrooms from caves or dyed caps, floral fertilizer; black lotus in chests; the lexicon |
 | 3 | Petal apothecary (Resonium), Pure Daisy, livingrock and livingwood, mana spreader and pool (Resonium), diluted pool, pulse spreader, turntable, detector; Endoflame, Hydroangeas, Munchdew, Gourmaryllis; Hopperhock, Rannuncarpus, Bergamute, Manastar, motifs; mana powder, string, pearl, managlass, manaweave cloth; alchemy catalyst; mana tablet (hook) |
 | 4 | Manasteel (steel in a pool), runes on the apparatus (fire needs Nether brick), mana quartz and the quartz decor, Thermalily, Agricarnation, Jaded Amaranthus, Clayconia, Marimorphosis and its eight stones, Jiyuulia; mana lens and the carrier lenses; void, splitter, pump, hourglass; cirrus amulet, ring of correction, hand of ender, trinket case, monocle, sextant; band of mana (hook) |
 | 6 | Mana diamond, sin runes, terrasteel (apparatus, 5000 Source), elementium, Resonant Pixie Dust, dragonstone, alfglass, dreamwood, elven quartz (apparatus, terrasteel nugget); elven spreader, fabulous pool, shimmerrock and shimmerwood, bifrost, mana pylon, prism, spectral platform; goddess charm, third eye; mana mirror and greater band (hook) |
@@ -33,7 +32,12 @@ and writes the data pack and config), both run with `python3 -I`; `botania_gen.p
 
 ## What the data pack and config change
 
-Data pack `datapacks/exile-progression/data/botania/` (429 files):
+The Botania overrides live in `datapacks/exile-progression/data/botania/`.
+
+- **Petals.** A short Mystical Flower gives two, a tall one four. Combine two wildflowers of one dye colour
+  for two petals on the stump. Use three for yellow to keep two sunflowers available for seeds. One blue
+  bloom and green dye make two cyan petals. Seven common mushrooms take dye for any of the sixteen
+  Shimmering Mushrooms. Each can fill a matching petal slot in the Petal Apothecary.
 
 - **367 recipes off.** Every recipe that makes or needs a cut id (computed from the ledger), all 16 runic altar, 16
   elven trade, the terra plate and 20 brew recipes, 10 special recipes of cut items, the emerald Orechid outputs, the

@@ -26,15 +26,7 @@
       }
     },
     {
-      "type": "neoforge:compound",
-      "children": [
-        {
-          "item": "minecraft:brown_mushroom"
-        },
-        {
-          "item": "minecraft:red_mushroom"
-        }
-      ]
+      "tag": "exile_core:foraged_mushrooms"
     }
   ],
   "recipe_book_tab": "meals",

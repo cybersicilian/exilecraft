@@ -23,10 +23,9 @@
   },
   "criteria": {
     "c0": {
-      "trigger": "exile_core:hint",
+      "trigger": "exile_core:holding",
       "conditions": {
-        "trigger": "pickup",
-        "match": "botania:*_mystical_flower",
+        "match": "botania:*_mystical_flower|botania:*_mystical_petal|botania:*_shimmering_mushroom",
         "count": 1
       }
     }

@@ -1,0 +1,23 @@
+{
+  "role": "#exile_core:cooking_eggs",
+  "stands_for": [
+    "minecraft:egg"
+  ],
+  "recipes": [
+    "aether:skyroot_milk_bucket_cake",
+    "ars_nouveau:source_berry_pie",
+    "camping:marshmallow",
+    "crabbersdelight:cooking/coconut_pudding",
+    "crabbersdelight:cooking/crab_cakes",
+    "farm_and_charm:exile/pot_cooking/barley_soup",
+    "farm_and_charm:exile/pot_cooking/pasta_with_mozzarella",
+    "farm_and_charm:exile/roaster/bacon_with_eggs",
+    "farm_and_charm:exile/roaster/barley_patties_with_potatoes",
+    "farm_and_charm:exile/roaster/omelet",
+    "fruitsdelight:fig_pudding",
+    "garnished:pecan_pie",
+    "hexalia:chillberry_pie",
+    "seeddelight:cooking/seed_tart",
+    "seeddelight:m_milk_cherry_mouss"
+  ]
+}

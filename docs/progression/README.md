@@ -167,6 +167,9 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
    A [multiblock that scales with its size](#multiblock-size) can offer several builds within one tier.
 3. **Logical completion and congruency.** A variant exists across every family it belongs to; siblings share tags,
    fuel, compost, food, ore and tool behaviour (`data/exile_core/exile/congruency/pack.json`). Fix gaps with tags.
+   When a variant takes the place of a common source, follow its actual drop to the same everyday jobs. Check the
+   hand recipe, powered recipe and Ledger step together. Keep the original source, local specialities and progression
+   gates. See [Regional Supplies](variant-supplies.md) for examples and the pack checks.
 4. **Skeuomorphic first.** In-world surfaces over menus; menus only with a reason (AE2, Tinkers, Apotheosis, Chipped
    benches, inventory). Guide books and quest books are hidden (the Ledger replaces them). Nobody spawns with
    a guide: the Wake Hall's library keeps four copies of each on its shelves (Ian, 2026-12-01).

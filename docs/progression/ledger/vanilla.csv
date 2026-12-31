@@ -461,7 +461,7 @@ minecraft,minecraft:saddle,Saddle,item,0,"3 Dry Leather, cordage and a stick (Ex
 minecraft,minecraft:carrot_on_a_stick,Carrot on a Stick,item,0,A rod from #c:tools/fishing_rod (Tinkers' rod) and a carrot,exile:workbench,farming,1,recipe,datapack,,The vanilla rod is cut (gear)
 minecraft,minecraft:stick,Stick,item,0,Planks,,,,keep,none,,
 minecraft,minecraft:bowl,Bowl,item,0,"Carve a plank with a chisel, join three planks with a peg or form a clay bowl and fire it.",exile:carpentry_bench,construction,1,keep,none,,
-minecraft,minecraft:paper,Paper,item,0,Lay reeds over a wooden frame. Press cane directly or cut pulp into sheets.,exile:workbench,construction,1,keep,none,,Parchment stands in where paper is written on (#exile_core:writing_surfaces) (#1666)
+minecraft,minecraft:paper,Paper,item,0,"Lay cane, reeds, cattails or rushes over a wooden frame. Press cane directly or cut pulp into sheets.",exile:workbench,construction,1,keep,none,,Parchment stands in where paper is written on (#exile_core:writing_surfaces) (#1666)
 minecraft,minecraft:book,Book,item,0,Bind three writing surfaces with a cover and cordage.,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:writable_book,Book and Quill,item,0,"A book, ink and a feather",exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:written_book,Written Book,item,0,A signed book; lore books are logged in the Ledger (#45),,,,keep,none,,
@@ -529,7 +529,7 @@ minecraft,minecraft:baked_potato,Baked Potato,item,0,"Food: raw from the world, 
 minecraft,minecraft:beef,Beef,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:beetroot,Beetroot,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:beetroot_soup,Beetroot Soup,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
-minecraft,minecraft:bread,Bread,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:bread,Bread,item,0,Lay three grains in a row on the Prep Table,exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:cake,Cake,item,1,"Baked at the kitchen's oven from milk (a bucket, Act 1), sugar, eggs and wheat (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,5,keep,none,,"Act 1 by its milk (#1162)"
 minecraft,minecraft:carrot,Carrot,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:chicken,Chicken,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,

@@ -1,0 +1,10 @@
+{
+  "role": "#exile_core:aggregate_sand",
+  "stands_for": [
+    "minecraft:sand"
+  ],
+  "recipes": [
+    "createbigcannons:casting_sand",
+    "exile_core:mixing/*_concrete_powder"
+  ]
+}

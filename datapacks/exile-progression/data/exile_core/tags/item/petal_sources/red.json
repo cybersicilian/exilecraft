@@ -1,0 +1,40 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:poppy",
+    "minecraft:red_tulip",
+    "minecraft:rose_bush",
+    {
+      "id": "bloomingnature:amaryllis",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:begonie",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:bottlebrushes",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cardinal",
+      "required": false
+    },
+    {
+      "id": "candlelight:rose",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:hibiscus",
+      "required": false
+    },
+    {
+      "id": "spawn:tropical_wildflowers",
+      "required": false
+    },
+    {
+      "id": "twilightforest:thorn_rose",
+      "required": false
+    }
+  ]
+}

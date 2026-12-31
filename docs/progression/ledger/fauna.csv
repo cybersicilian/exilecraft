@@ -204,7 +204,7 @@ alexsmobs,mob:alexsmobs:void_worm,Void Worm,miniboss,8,Summoned by dropping a My
 alexsmobs,mob:alexsmobs:warped_mosco,Warped Mosco,mob,5,Found in warped forest; level band 500,,,,keep,none,,Scientific name Culex monstrosus
 alexsmobs,mob:alexsmobs:warped_toad,Warped Toad,mob,5,Found in warped forest; level band 500,,,,keep,none,,Scientific name Bufo distortus
 creeperoverhaul,mob:creeperoverhaul:badlands_creeper,Badlands Creeper,mob,3,Found in badlands; level band 300,,,,keep,none,,Scientific name Displodia sibilans rubra
-creeperoverhaul,mob:creeperoverhaul:bamboo_creeper,Bamboo Creeper,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Displodia sibilans bambusae
+creeperoverhaul,mob:creeperoverhaul:bamboo_creeper,Bamboo Creeper,mob,3,Found in jungle; level band 300,,,,loot,datapack,,Scientific name Displodia sibilans bambusae. Rolls for gunpowder alongside local drops
 creeperoverhaul,mob:creeperoverhaul:beach_creeper,Beach Creeper,mob,0,Found in beach; level band 1,,,,keep,none,,Scientific name Displodia sibilans litoralis
 creeperoverhaul,mob:creeperoverhaul:birch_creeper,Birch Creeper,mob,0,Found in birch forest; level band 1,,,,keep,none,,Scientific name Displodia sibilans betulae
 creeperoverhaul,mob:creeperoverhaul:cave_creeper,Cave Creeper,mob,3,Found in where creepers spawn; level band 300; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Displodia sibilans cavernicola
@@ -214,15 +214,15 @@ creeperoverhaul,mob:creeperoverhaul:dripstone_creeper,Dripstone Creeper,mob,3,Fo
 creeperoverhaul,mob:creeperoverhaul:hills_creeper,Hills Creeper,mob,2,Found in hill; level band 200,,,,keep,none,,Scientific name Displodia sibilans collina
 creeperoverhaul,mob:creeperoverhaul:jungle_creeper,Jungle Creeper,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Displodia sibilans silvestris
 creeperoverhaul,mob:creeperoverhaul:mushroom_creeper,Mushroom Creeper,mob,1,Found in mushroom; level band 100,,,,keep,none,,Scientific name Displodia sibilans fungicola
-creeperoverhaul,mob:creeperoverhaul:ocean_creeper,Ocean Creeper,mob,3,"Found in deep lukewarm ocean, lukewarm ocean, warm ocean; level band 300",,,,keep,none,,Scientific name Displodia sibilans marina
-creeperoverhaul,mob:creeperoverhaul:savannah_creeper,Savannah Creeper,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Displodia sibilans savannae
-creeperoverhaul,mob:creeperoverhaul:snowy_creeper,Snowy Creeper,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Displodia sibilans nivalis
+creeperoverhaul,mob:creeperoverhaul:ocean_creeper,Ocean Creeper,mob,3,"Found in deep lukewarm ocean, lukewarm ocean, warm ocean; level band 300",,,,loot,datapack,,Scientific name Displodia sibilans marina. Rolls for gunpowder alongside local drops
+creeperoverhaul,mob:creeperoverhaul:savannah_creeper,Savannah Creeper,mob,1,Found in savanna; level band 100,,,,loot,datapack,,Scientific name Displodia sibilans savannae. Rolls for gunpowder alongside local drops
+creeperoverhaul,mob:creeperoverhaul:snowy_creeper,Snowy Creeper,mob,2,Found in snowy; level band 200,,,,loot,datapack,,Scientific name Displodia sibilans nivalis. Rolls for gunpowder alongside local drops
 creeperoverhaul,mob:creeperoverhaul:spruce_creeper,Spruce Creeper,mob,2,Found in taiga; level band 200,,,,keep,none,,Scientific name Displodia sibilans piceae
 creeperoverhaul,mob:creeperoverhaul:swamp_creeper,Swamp Creeper,mob,1,Found in swamp; level band 100,,,,keep,none,,Scientific name Displodia sibilans paludosa
 endermanoverhaul,mob:endermanoverhaul:badlands_enderman,Badlands Enderman,mob,3,Found in badlands spawns; level band 300,,,,keep,none,,Scientific name Transitor longipes rubescens
 endermanoverhaul,mob:endermanoverhaul:cave_enderman,Cave Enderman,mob,3,Found in cave spawns; level band 300; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Transitor longipes cavernicola
 endermanoverhaul,mob:endermanoverhaul:coral_enderman,Coral Enderman,mob,3,Found in coral spawns; level band 300,,,,keep,none,,Scientific name Transitor longipes corallinus
-endermanoverhaul,mob:endermanoverhaul:crimson_forest_enderman,Crimson Forest Enderman,mob,5,Found in crimson forest spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes coccineus
+endermanoverhaul,mob:endermanoverhaul:crimson_forest_enderman,Crimson Forest Enderman,mob,5,Found in crimson forest spawns; level band 500,,,,loot,datapack,,Scientific name Transitor longipes coccineus. Rolls for an ender pearl alongside fungus
 endermanoverhaul,mob:endermanoverhaul:dark_oak_enderman,Dark Oak Enderman,mob,4,Found in dark oak spawns; level band 400,,,,keep,none,,Scientific name Transitor longipes umbrosus
 endermanoverhaul,mob:endermanoverhaul:desert_enderman,Desert Enderman,mob,3,Found in desert spawns; level band 300; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Transitor longipes deserti
 endermanoverhaul,mob:endermanoverhaul:end_enderman,End Enderman,mob,8,Found in end spawns; level band 800; the ziggurat: the Hissing Dark from floor 16 (Act 8),,,,keep,none,,Scientific name Transitor longipes abyssalis
@@ -237,7 +237,7 @@ endermanoverhaul,mob:endermanoverhaul:snowy_enderman,Snowy Enderman,mob,2,Found 
 endermanoverhaul,mob:endermanoverhaul:soulsand_valley_enderman,Soulsand Valley Enderman,mob,5,Found in soulsand valley spawns; level band 500; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Transitor longipes animarum
 endermanoverhaul,mob:endermanoverhaul:spirit,Spirit,mob,5,Found in soul sand valley; level band 500,,,,keep,none,,Scientific name Phantasma vallis
 endermanoverhaul,mob:endermanoverhaul:swamp_enderman,Swamp Enderman,mob,1,Found in swamp spawns; level band 100,,,,keep,none,,Scientific name Transitor longipes paludosus
-endermanoverhaul,mob:endermanoverhaul:warped_forest_enderman,Warped Forest Enderman,mob,5,Found in warped forest spawns; level band 500,,,,keep,none,,Scientific name Transitor longipes distortus
+endermanoverhaul,mob:endermanoverhaul:warped_forest_enderman,Warped Forest Enderman,mob,5,Found in warped forest spawns; level band 500,,,,loot,datapack,,Scientific name Transitor longipes distortus. Rolls for an ender pearl alongside fungus
 endermanoverhaul,mob:endermanoverhaul:windswept_hills_enderman,Windswept Hills Enderman,mob,2,Found in windswept hills spawns; level band 200,,,,keep,none,,Scientific name Transitor longipes ventosus
 enderzoology,mob:enderzoology:concussion_creeper,Concussion Creeper,mob,1,Found in overworld; level band 100; the ziggurat: the Hissing Dark from floor 7 (Act 5),,,,keep,none,,Scientific name Displodia translatrix
 enderzoology,mob:enderzoology:dire_wolf,Dire Wolf,mob,3,Found in snowy; level band 300,,,,keep,none,,Scientific name Aenocyon dirus

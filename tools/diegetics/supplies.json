@@ -237,7 +237,7 @@
   },
   "exile_core:cinderbloom": {
     "action": "gather",
-    "hint": "Look beside lava in the Nether. Pick an open bloom during Overworld daylight with lava within two blocks."
+    "hint": "Look beside lava in the Nether. Pick an open bloom during Overworld daylight with lava within 2 m."
   },
   "exile_core:clay_cauldron": {
     "action": "shape",
@@ -389,7 +389,7 @@
   },
   "exile_core:quern": {
     "recipe": "exile_core:quern",
-    "hint": "Set 4 stone blocks on 2 logs and fit a stick on top. Work the handle with the grain in place."
+    "hint": "Set 4 rough stones on 2 logs and fit a stick on top. Grind wheat, barley, oats, rye, millet, sorghum, amaranth or quinoa. Turn the handle twice for one flour."
   },
   "exile_core:rainleaf": {
     "action": "gather",
@@ -949,7 +949,7 @@
   },
   "minecraft:bread": {
     "recipe": "minecraft:bread",
-    "hint": "Lay 3 wheat in a row on the Prep Table. Keep the rest as grain for the trough."
+    "hint": "Lay 3 grains in a row on the Prep Table. Wheat, barley, oats, rye, millet, sorghum, amaranth and quinoa all work. Keep some grain for the trough."
   },
   "minecraft:brown_mushroom": {
     "action": "gather",
@@ -973,7 +973,7 @@
   },
   "minecraft:farmland": {
     "action": "place",
-    "hint": "Till dirt or grass with a kama. Keep water within four blocks and walk around the bed."
+    "hint": "Till dirt or grass with a kama. Keep water within 4 m and walk around the bed."
   },
   "minecraft:feather": {
     "action": "gather",

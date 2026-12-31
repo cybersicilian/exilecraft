@@ -10,11 +10,23 @@ A [[adv:exile_core:spellcraft/forge|Scroll Forge]] presses ink and pigment into 
 
 For protection, make a [[adv:exile_frontier:shards_and_steam/ward_ring|ward ring]] at the Arcana Bench. Combine silver with a spore blossom or flowering azalea against poison. Combine it with a Permafrost Shard against cold.
 
+## Gather Petals
+
+At the [[crafting stump]], pair two wildflowers that make the same dye for two Mystical Petals. You can mix species. Yellow takes three flowers and gives three petals. Use one cornflower on its own for blue dye.
+
+| To Make | Use on the Stump |
+| --- | --- |
+| Two blue petals | A bluebell and a cornflower, or two of either |
+| Two cyan petals | A blue flower such as a cornflower and green dye, or two pitcher plants |
+| Four white petals for a Pure Daisy | Two pairs of lilies of the valley |
+
+For **Hydroangeas**, drop two blue petals, two cyan petals and a seed into a water-filled Petal Apothecary. A Shimmering Mushroom can fill a petal slot of its colour. To make one, combine dye with a red, brown or white mushroom, chanterelle, oyster mushroom, puffball or ink cap.
+
 ## Collect Mana
 
-Mystical flowers glow at dusk. Gather their petals and mill Starglass for Resonium dust. To make an [[Arcana Bench]], put a book and candle over three planks with a log under each end.
+Mystical flowers glow at dusk. Separate a short one on the stump for two petals or a tall one for four. Mill Starglass for Resonium dust. To make an [[Arcana Bench]], put a book and candle over three planks with a log under each end.
 
-1. Put five cobblestone in one stack on the bench tray. Add a petal and Resonium dust. Use the front edge until the Petal Apothecary is ready. Fill the [[Petal Apothecary]] with water.
+1. Put five blocks of rough stone in one stack on the bench tray. Cobblestone and sandstone both work. Add a petal and Resonium dust. Use the front edge until the Petal Apothecary is ready. Fill the [[Petal Apothecary]] with water.
 2. Drop petals and a seed into the water to grow a working flower. Plant a generating flower such as an Endoflame. Set up a [[adv:exile_core:botany/mana_pool|Mana Spreader]] to carry its mana into a [[Mana Pool]].
 3. Try an infusion. Drop an ender pearl into a full pool to make a [[adv:exile_core:botany/infusion|mana pearl]]. Steel gives manasteel. Glass gives managlass.
 

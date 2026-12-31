@@ -1,0 +1,51 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dandelion",
+    "minecraft:sunflower",
+    {
+      "id": "bloomingnature:forsythia",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:freesia_yellow",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:genisteae",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:golden_rod",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:wild_sunflower",
+      "required": false
+    },
+    {
+      "id": "friendsandfoes:buttercup",
+      "required": false
+    },
+    {
+      "id": "meadow:alpine_poppy",
+      "required": false
+    },
+    {
+      "id": "meadow:fire_lily",
+      "required": false
+    },
+    {
+      "id": "spawn:sunflower",
+      "required": false
+    },
+    {
+      "id": "undergarden:butterbunch",
+      "required": false
+    },
+    {
+      "id": "werewolves:daffodil",
+      "required": false
+    }
+  ]
+}

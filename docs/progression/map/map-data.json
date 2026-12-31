@@ -2511,7 +2511,7 @@
    "name": "Mystical flowers and petals",
    "pillar": "magic",
    "act": 0,
-   "role": "The garden's seed stock: sixteen colours of wild mystical flowers and shimmering mushrooms, broken by hand for petals (also a plant dye), before any magic exists.",
+   "role": "Separate Mystical Flowers or combine wildflowers of one dye colour for petals. Dye foraged mushrooms to fill petal slots in all sixteen colours.",
    "gap": "",
    "takes": [
     {
@@ -4317,7 +4317,7 @@
    "name": "Biome creepers",
    "pillar": "fight",
    "act": 0,
-   "role": "A creeper per biome, so the threat reads the land it is in.",
+   "role": "Biome creepers supply gunpowder alongside their local drops.",
    "gap": "",
    "takes": [
     {
@@ -17578,7 +17578,7 @@
    "name": "Biome endermen and their pearls",
    "pillar": "fight",
    "act": 1,
-   "role": "An enderman per biome, each dropping a pearl with one verb: icy (freeze), bubble (float), summoner (call), soul (bind), corrupted (scatter).",
+   "role": "Biome endermen supply ordinary ender pearls or specialised pearls with their own uses that also convert to an ender pearl.",
    "gap": "",
    "takes": [
     {
@@ -32755,7 +32755,7 @@
   },
   "magic": {
    "0": {
-    "verb": "Gather mystical petals by hand: sixteen colours of wild flowers broken for petals, the seed stock every later Botania flower is grown from. No casting yet: magic starts with brass.",
+    "verb": "Gather Mystical Flowers, make petals from wildflowers or dye foraged mushrooms. Casting starts with brass.",
     "materials": [],
     "gate": "start (Landfall)",
     "status": "built",
@@ -34381,8 +34381,8 @@
   "ledger": {
    "rows": 27425,
    "byChange": {
-    "keep": 14026,
-    "loot": 525,
+    "keep": 14020,
+    "loot": 531,
     "cut": 5643,
     "hide": 2645,
     "merge": 1234,
@@ -34395,11 +34395,11 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2804,
+     "keep": 2803,
      "merge": 238,
      "recipe": 442,
      "hide": 466,
-     "loot": 48,
+     "loot": 49,
      "cut": 20,
      "worldgen": 33,
      "hook": 7,
@@ -34408,9 +34408,9 @@
      "config": 4
     },
     "2": {
-     "loot": 70,
+     "loot": 71,
      "merge": 106,
-     "keep": 1411,
+     "keep": 1410,
      "hook": 7,
      "worldgen": 25,
      "recipe": 133,
@@ -34434,8 +34434,8 @@
      "retag": 1
     },
     "5": {
-     "loot": 85,
-     "keep": 925,
+     "loot": 87,
+     "keep": 923,
      "hide": 185,
      "retag": 3,
      "recipe": 113,
@@ -34476,12 +34476,12 @@
      "worldgen": 29
     },
     "3": {
-     "keep": 1385,
+     "keep": 1383,
      "merge": 72,
      "recipe": 195,
      "gate": 115,
      "hide": 226,
-     "loot": 36,
+     "loot": 38,
      "cut": 8,
      "worldgen": 22,
      "hook": 15,

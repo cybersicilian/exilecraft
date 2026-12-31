@@ -362,15 +362,7 @@
       "required": false
     },
     {
-      "id": "alexsmobs:cooked_kangaroo_meat",
-      "required": false
-    },
-    {
       "id": "alexsmobs:cooked_lobster_tail",
-      "required": false
-    },
-    {
-      "id": "alexsmobs:cooked_moose_ribs",
       "required": false
     },
     {
@@ -390,15 +382,7 @@
       "required": false
     },
     {
-      "id": "alexsmobs:kangaroo_meat",
-      "required": false
-    },
-    {
       "id": "alexsmobs:lobster_tail",
-      "required": false
-    },
-    {
-      "id": "alexsmobs:moose_ribs",
       "required": false
     },
     {
@@ -1479,10 +1463,6 @@
     },
     {
       "id": "duckling:holiday_fruit_cake",
-      "required": false
-    },
-    {
-      "id": "duckling:raw_duck",
       "required": false
     },
     {
@@ -3382,27 +3362,11 @@
       "required": false
     },
     {
-      "id": "hybrid_birds:cooked_goose",
-      "required": false
-    },
-    {
-      "id": "hybrid_birds:cooked_puffin",
-      "required": false
-    },
-    {
       "id": "hybrid_birds:cooked_turducken",
       "required": false
     },
     {
       "id": "hybrid_birds:cooked_turkey",
-      "required": false
-    },
-    {
-      "id": "hybrid_birds:goose",
-      "required": false
-    },
-    {
-      "id": "hybrid_birds:puffin",
       "required": false
     },
     {
@@ -4334,10 +4298,6 @@
       "required": false
     },
     {
-      "id": "spawn:bluefish",
-      "required": false
-    },
-    {
       "id": "spawn:bluefish_roll",
       "required": false
     },
@@ -4398,10 +4358,6 @@
       "required": false
     },
     {
-      "id": "spawn:herring",
-      "required": false
-    },
-    {
       "id": "spawn:herring_roll",
       "required": false
     },
@@ -4415,10 +4371,6 @@
     },
     {
       "id": "spawn:steamed_clams",
-      "required": false
-    },
-    {
-      "id": "spawn:tuna_chunk",
       "required": false
     },
     {

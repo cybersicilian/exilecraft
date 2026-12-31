@@ -1,0 +1,9 @@
+{
+  "role": "#minecraft:smelts_to_glass",
+  "stands_for": [
+    "minecraft:sand"
+  ],
+  "recipes": [
+    "exile_core:mixing/glass_batch"
+  ]
+}
