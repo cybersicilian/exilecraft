@@ -74,6 +74,43 @@ public final class AutomataGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void programFiltersCargoAndYieldsToNativeWork(GameTestHelper h) {
+        floor(h, 5);
+        BlockPos post = new BlockPos(2, 2, 2);
+        h.setBlock(post.east(), Blocks.CHEST);
+        IronGolem g = golem(h, post, 5);
+        var level = h.getLevel();
+        var at = h.absolutePos(post);
+        g.getPersistentData().putLong(CellSlot.POST, at.asLong());
+        var drop = new ItemEntity(level, at.getX() + 0.5, at.getY() + 0.1, at.getZ() + 0.5, new ItemStack(Items.BONE));
+        drop.setNoPickUpDelay();
+        level.addFreshEntity(drop);
+        var owner = java.util.UUID.randomUUID();
+        var channel = WorkOrders.Channel.DUTY;
+        var now = level.getGameTime();
+        var gather = WorkProgram.parse(WorkProgram.Verb.GATHER, java.util.Map.of("item", "minecraft:stick"));
+        WorkOrders.assign(g, channel, now, new WorkOrders.Task(owner, now + 200, gather, at, pos -> true));
+        Porter.step(g, GolemBody.PLAIN, level);
+        h.assertTrue(drop.isAlive() && g.getMainHandItem().isEmpty(), "ignored selected material");
+        WorkOrders.set(g, channel, owner, now, 0);
+        Porter.step(g, GolemBody.PLAIN, level);
+        h.assertTrue(!drop.isAlive() && g.getMainHandItem().is(Items.BONE), "native carrying did not resume");
+        var patrol = WorkProgram.parse(WorkProgram.Verb.PATROL,
+                java.util.Map.of("fromX", 2, "fromY", 3, "fromZ", 4, "x", 7, "y", 8, "z", 9));
+        h.assertTrue(patrol.from().equals(new BlockPos(2, 3, 4)) && patrol.at().equals(new BlockPos(7, 8, 9)), "patrol route");
+        h.assertTrue(WorkProgram.find(WorkProgram.Role.CARRY, "attack") == null, "armed a carrier");
+        var order = WorkProgram.parse(WorkProgram.Verb.BUILD, java.util.Map.of("x", 0, "y", 1, "z", 2, "radius", 3));
+        h.assertTrue(order.includes(new BlockPos(3, 1, 2)) && !order.includes(new BlockPos(4, 1, 2)), "job radius");
+        try {
+            WorkProgram.parse(WorkProgram.Verb.DELIVER, java.util.Map.of("fromX", 7));
+            h.fail("incomplete source became an unrestricted delivery");
+            return;
+        } catch (IllegalArgumentException expected) {
+            h.succeed();
+        }
+    }
+
+    @GameTest(template = "empty")
     public static void aCellPowersAGolemAndDrainsAsItWorks(GameTestHelper h) {
         floor(h, 3);
         IronGolem g = golem(h, new BlockPos(0, 2, 0), 5);

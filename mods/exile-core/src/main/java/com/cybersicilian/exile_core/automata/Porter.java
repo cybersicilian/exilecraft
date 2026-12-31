@@ -34,7 +34,11 @@ public final class Porter {
     private Porter() {}
 
     static void step(Mob golem, GolemBody body, ServerLevel level) {
+        var task = WorkOrders.current(golem, WorkOrders.Channel.DUTY, level.getGameTime());
+        if (task != null && (task.held() || task.program().verb() != WorkProgram.Verb.GATHER
+                && task.program().verb() != WorkProgram.Verb.UNLOAD)) return;
         BlockPos post = CellSlot.post(golem);
+        if (task != null && !task.allowed().test(post)) return;
         ItemStack hand = golem.getItemBySlot(EquipmentSlot.MAINHAND);
         boolean cargo = golem.getPersistentData().getBoolean(CARGO);
         if (cargo && hand.isEmpty()) cargo = setCargo(golem, body, false); // someone took it from its hands
@@ -43,8 +47,12 @@ public final class Porter {
             else walk(golem, Vec3.atBottomCenterOf(post));
             return;
         }
+        if (task != null && task.program().verb() == WorkProgram.Verb.UNLOAD) {
+            WorkOrders.finish(golem, WorkOrders.Channel.DUTY);
+            return;
+        }
         if (!hand.isEmpty()) return; // holding a display piece
-        ItemEntity target = nearestWanted(level, post);
+        ItemEntity target = nearestWanted(level, post, task);
         if (target == null) return;
         if (golem.position().closerThan(target.position(), TOUCH)) {
             golem.setItemSlot(EquipmentSlot.MAINHAND, target.getItem().copy());
@@ -69,11 +77,18 @@ public final class Porter {
 
     /** The closest loose stack near the post that the stockpile there would take some of. */
     static ItemEntity nearestWanted(ServerLevel level, BlockPos post) {
+        return nearestWanted(level, post, null);
+    }
+
+    private static ItemEntity nearestWanted(ServerLevel level, BlockPos post, WorkOrders.Task task) {
         StockpileAccess piles = ExileServices.stockpiles();
         List<ItemEntity> loose = level.getEntitiesOfClass(ItemEntity.class, new AABB(post).inflate(REACH),
                 i -> i.isAlive() && !i.hasPickUpDelay() && !i.getItem().isEmpty());
         Vec3 at = Vec3.atBottomCenterOf(post);
         return loose.stream()
+                .filter(i -> task == null || task.program().matches(i.getItem())
+                        && i.blockPosition().distSqr(post) <= task.program().radius() * task.program().radius()
+                        && task.allowed().test(i.blockPosition()))
                 .filter(i -> piles.putNear(level, post, STORE_RADIUS, i.getItem().copy(), true).getCount() < i.getItem().getCount())
                 .min(Comparator.comparingDouble(i -> i.distanceToSqr(at)))
                 .orElse(null);

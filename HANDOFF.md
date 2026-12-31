@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 14:15 MST, by codex-mcp-client: Added Shared Lua Orders for seven targets (#3858). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 14:39 MST, by codex-mcp-client: Expanded Lua worker commands (#3858). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-31 · [Shared Lua Orders](docs/programmable-units.md) · #3858.** Source added. Standalone Lua with simulated APIs, the switch example and 17 pinned signatures passed. No Gradle build or game run.
+**2026-12-31 · [Shared Lua Orders](docs/programmable-units.md) · #3858.** Native fleet work selection, powered golem duties and Clay Soldier goals added. 35 simulated role/verb pairs and 60 pinned methods passed. No build or game run.
 
 **2026-12-31 · [Nightly .10 Memory and Seattle](docs/memory-budget.md#nightly-10-client-and-seattle-checks) · #3838.** Hold remains. Launcher 108 and server flags checked. Seattle .9 active, updates paused. Require tools/perf/check_release.py on the matched Compact 4096 MiB and dedicated 8192 MiB pair after clearance. Refresh supervisor for five packs. No .10 runtime proof.
 
@@ -136,7 +136,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 ## Triage
 
-- Blocked, M, #3858 — Verify all seven Lua targets and access limits in the next authorized combined build.
+- Blocked, M, #3858 — Check worker programs, native fallback and all seven targets in the next authorized build.
 
 - Human, M, #3851 — Check both tiers, old frames and orders in P01.
 - Agents, L, #3845 — Serial #3849 tests of circuits, lanes and hatches.
@@ -282,7 +282,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3858](https://github.com/cybersicilian/exilecraft/issues/3858) — Run `jobHoldsExpireAndKeepTheirChannelsSeparate` and check real terminals, fleets, operators, schedules, remote and reload using [Shared Lua Orders](docs/programmable-units.md).
+- [#3858](https://github.com/cybersicilian/exilecraft/issues/3858) — Run both worker GameTests and [program examples](docs/programmable-units.md). Check real launches, cargo, permissions, recovery and optional mod loading.
 
 - [#3852](https://github.com/cybersicilian/exilecraft/issues/3852) · Verify Pb on the animal lead.
 - [#3853](https://github.com/cybersicilian/exilecraft/issues/3853) · Update Pages actions for Node.js 24.
@@ -478,7 +478,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
-- #3858 · Share CC Lua through `exile.orders`. Timed holds let native work resume if a script stops. Existing saves keep their duties. Reinsert a cell once to name its operator.
+- #3858 · Lua selects native jobs before dispatch. Keep stock, power, combat and travel in native code. Release expired orders to autonomous work. A fleet order reserves no stock.
 
 - #3838 · Convert at display and entry to preserve saves. Keep 1 B = 1,000 mB. `python3 -B tools/lang/check_readouts.py`.
 
@@ -494,6 +494,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 14:39 MST** · codex-mcp-client · `h-319581` — Expanded Lua worker commands (#3858). **Next:** On authorized build run both worker GameTests and real terminal, work selection and fallback checks.
+- **2026-12-31 14:36 MST** · codex-mcp-client · `h-14663b` — Storage cleanup verified 7c874e90dc560fba42f148abd39a32d45d225501 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 - **2026-12-31 14:15 MST** · codex-mcp-client · `h-f73e2c` — Added Shared Lua Orders for seven targets (#3858). **Next:** Run the hold GameTest and verify all seven in the next authorized pack build. **Issues:** opened #3858.
 - **2026-12-31 12:52 MST** · codex-mcp-client · `h-fa941b` — Verified all three .10 systems through 331d2c329 (#3838). **Next:** Keep builds and publishing on hold.
 - **2026-12-31 11:33 MST** · codex-mcp-client · `h-1c2558` — Redstone Checks eaad25272d and f1caef82e8 (#3838). **Next:** Keep the build hold.
@@ -502,8 +504,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - **2026-12-31 11:03 MST** · codex-mcp-client · `h-099562` — Nightly .10 Compact 4 GiB and Seattle 8 GiB checks (#3838, #3709). **Next:** After clearance, h-359b96 coordinate tools/perf/check_release.py and verify five-pack supervisor, performance and restart.
 - **2026-12-31 10:27 MST** · codex-mcp-client · `h-97aeeb` — Analog Signal Wire, Powered Controls and Relay Recipes (#3838). **Next:** After the hold run SignalWireGameTest in the pack.
 - **2026-12-31 10:19 MST** · codex-mcp-client · `h-6795f6` — Chamber-gated batches (#3848). **Next:** Serial #3849 tests.
-- **2026-12-31 10:01 MST** · codex-mcp-client · `h-390664` — Machine Frame Minimums (#3845, #3846, #3838). **Next:** #3845 h-6e98eb owns the combined landing.
-- **2026-12-31 09:57 MST** · codex-mcp-client · `h-f10b6b` — Tiered Control Panels and paid parallel batches (#3846, #3848). **Next:** Serial #3849 after #3838 hold.
 <!-- /composite:deltas -->
 
 ## Updating this document

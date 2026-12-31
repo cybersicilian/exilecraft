@@ -109,7 +109,7 @@ local function worker(kind, address)
         if result.error then return nil, result.error end
         return result
     end
-    return orders.wrap(kind, {
+    local actions = {
         status = function() return send("status") end,
         hold = function(seconds)
             if type(seconds) ~= "number" or seconds % 1 ~= 0 or seconds < 1 or seconds > 60 then
@@ -118,7 +118,22 @@ local function worker(kind, address)
             return send("hold", seconds)
         end,
         resume = function() return send("resume") end,
-    })
+    }
+    if binding.commands then
+        actions.auto = actions.resume
+        local function command(verb)
+            return function(options, ...)
+                if options == nil then options = {} end
+                if type(options) ~= "table" or select("#", ...) ~= 0 then return nil, "invalid" end
+                local result = exileUnits.program(binding.key, verb, options)
+                if result.error then return nil, result.error end
+                return result
+            end
+        end
+        actions.scan = command("scan")
+        for _, verb in ipairs(binding.commands) do actions[verb] = command(verb) end
+    end
+    return orders.wrap(kind, actions)
 end
 
 local function open(kind, address)

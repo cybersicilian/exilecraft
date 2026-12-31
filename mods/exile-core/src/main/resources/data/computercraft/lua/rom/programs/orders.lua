@@ -7,6 +7,7 @@ if not kind then
     print("orders construction|logistics <direction>")
     print("orders golem|clayfolk [name]")
     print("Lua: require('exile.orders')")
+    print("Worker Programs: help orders")
     return
 end
 local hints = {

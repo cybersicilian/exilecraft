@@ -1,0 +1,49 @@
+Worker Programs
+
+Run orders <kind> [address] to see live commands.
+In edit, start a program like this:
+
+local o = require("exile.orders")
+local b = assert(o.open("construction","north"))
+local jobs = assert(b:run("scan")).jobs
+for _, j in ipairs(jobs) do
+  if j.job == "repair" then
+    assert(b:run("repair", {
+      x=j.x,y=j.y,z=j.z,seconds=20
+    }))
+    break
+  end
+end
+
+Use unit:status().mode to check the active order.
+Use unit:run("auto") to return to normal work.
+Orders expire after 30 seconds unless renewed.
+Choose seconds from 1 to 60. All coordinates
+are absolute whole block positions.
+
+Construction
+build, repair, dismantle, upgrade, module
+Select existing work. Optional x,y,z and radius
+(0 to 55). Omit the point for the network.
+
+Logistics
+deliver: optional item, x,y,z (requester),
+fromX,fromY,fromZ (provider), count (stock cap).
+collect: active or trash source x,y,z and item.
+serve: your personal requests and returns.
+scan: jobs include stock and missing counts.
+Scan another spot with {x=...,y=...,z=...}.
+
+Golems and Clayfolk
+move: x,y,z. follow: the operator. home: return.
+scan: nearby objects, item IDs and hostiles.
+gather: optional item and radius (1 to 8).
+unload: carry cargo to the original post.
+press or pulse: x,y,z of a button.
+
+Guards and Clayfolk
+guard: x,y,z. patrol: add fromX,fromY,fromZ.
+escort: guard the operator. Optional radius 1-8.
+attack: target=id of a visible hostile.
+Clayfolk can mount, dismount and equip.
+Use {item="minecraft:stick"} to pick an upgrade.
