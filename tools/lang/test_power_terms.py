@@ -31,6 +31,28 @@ class PowerTermsTest(unittest.TestCase):
             self.assertEqual(power_words.rewrite(text), expected)
             self.assertEqual(power_words.rewrite(expected), expected)
 
+    def test_penalty_anchor_uses_the_dial(self):
+        key = "block.createrailwaysnavigator.penalty_anchor.tooltip.behaviour2"
+        self.assertTrue(power_words.stale_label("A _Comparator_ reads the resulting penalty.", key))
+        label = power_words.HAND["createrailwaysnavigator"][key]
+        self.assertIn("Wet Finger", label)
+        self.assertIn("dial", label)
+        self.assertFalse(power_words.stale_label(label, key))
+        self.assertFalse(power_words.stale_label("Harrier's Repeater"))
+        self.assertFalse(power_words.stale_label("minecraft:comparator"))
+
+    def test_local_translation_does_not_hide_a_stale_jar(self):
+        shipped = {"ore": "Redstone Resource Node", "control": "Use a _Comparator_.",
+                   "title": "Unrelated title", "safe": "Cinnabar Dust"}
+        local = {"ore": "Cinnabar Resource Node", "control": "Read the dial.",
+                 "title": "Other title", "safe": "Cinnabar Dust"}
+        out, issues = power_words.language_overlay("example", shipped, local)
+        self.assertEqual(out, {"ore": local["ore"], "control": local["control"]})
+        self.assertEqual(issues, [])
+        self.assertEqual(power_words.language_overlay("example", local, local), ({}, []))
+        _, issues = power_words.language_overlay("example", shipped, {})
+        self.assertEqual(issues, ["example control: Use a _Comparator_."])
+
     def test_markup(self):
         for text, expected in [
                 ("<link;redstone_wiring;Redstone Wires;coil>", "<link;redstone_wiring;Signal Wires;coil>"),

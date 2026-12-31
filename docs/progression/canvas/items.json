@@ -297,7 +297,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "32 new: Create foods: flour, dough, honey, chocolate, sweet roll, builder's tea, Skills (21), Body: calories, stomach, continence, sickness, adrenaline, Food: calories and spoilage, The Ledger, Hints, Backgrounds and starter kits, Climate, Vermin, seeps and h…"
+  "text": "33 new: Create foods: flour, dough, honey, chocolate, sweet roll, builder's tea, Skills (21), Body: calories, stomach, continence, sickness, adrenaline, Food: calories and spoilage, The Ledger, Hints, Backgrounds and starter kits, Climate, Vermin, seeps and h…"
  },
  {
   "id": "7c94b1d5-50c7-463f-aabc-b0dbbb4f789d",
@@ -317,7 +317,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "23 new: Hats and hat bags, Rooms and home score, Market and the four coins, Chronicle, memorials, the Founding Record, Crop genetics and the Breeder's Loupe, Mob-vote creatures and the copper golem, Roosts and the fishing net on contraptions, Wild crops, cabb…"
+  "text": "25 new: Hats and hat bags, Rooms and home score, Market and Gem Beads, Chronicle, memorials, the Founding Record, Crop genetics and the Breeder's Loupe, Mob-vote creatures and the copper golem, Roosts and the fishing net on contraptions, Wild crops, cabbage,…"
  },
  {
   "id": "fb730401-20cf-41f0-80db-0b900591a14c",
@@ -337,7 +337,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "48 new: Schematics: schematic table, schematicannon, wand of symmetry, Building palette and furniture: cut stone, windows, copper roofing, industrial iron, metal doors, bars, scaffolding, seats, table cloths, toolboxes, Encased parts, machines and pipes in ev…"
+  "text": "49 new: Schematics: schematic table, schematicannon, wand of symmetry, Building palette and furniture: cut stone, windows, copper roofing, industrial iron, metal doors, bars, scaffolding, seats, table cloths, toolboxes, Encased parts, machines and pipes in ev…"
  },
  {
   "id": "39532620-dd36-408e-9f7a-109a074858a9",
@@ -377,7 +377,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "4 new: Rotation: andesite alloy, shafts, cogs, gearboxes, water wheels, windmills, hand crank, Gearboxes, clutches, shear pins, brakes, crank wheels, kinetic bridge, kinetic battery, Gears: tiny, hollow, brass, industrial, magnet, planetary, ring and worm gea…"
+  "text": "2 new: Rotation: andesite alloy, shafts, cogs, gearboxes, water wheels, windmills, hand crank, Gearboxes, clutches, shear pins, brakes, crank wheels, kinetic bridge, kinetic battery"
  },
  {
   "id": "a4ee3a45-7cd1-4d2d-a5e7-a95b0e0972b9",
@@ -417,7 +417,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "8 new: Contraptions: bearings, pistons, pulleys, gantries, elevators, minecart contraptions, drills, saws, harvesters, Faster walking on roads, Parkour moves, grappling hook, ziplines, Paraglider, Updrafts, One stamina wheel, Riding, hitching and the Copper H…"
+  "text": "9 new: Contraptions: bearings, pistons, pulleys, gantries, elevators, minecart contraptions, drills, saws, harvesters, Faster walking on roads, The road tamper and the shared road surfaces, Parkour moves, grappling hook, ziplines, Paraglider, Updrafts, One st…"
  },
  {
   "id": "6aef3e32-0ee6-4673-823f-841e3885de2d",
@@ -427,7 +427,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "✓ Gather mystical petals by hand: sixteen colours of wild flowers broken for petals, the seed stock every later Botania flower is grown from. No casting yet: magic starts with brass."
+  "text": "✓ Gather Mystical Flowers, make petals from wildflowers or dye foraged mushrooms. Casting starts with brass."
  },
  {
   "id": "6aadcfcc-4e77-448b-9cd0-19c957598b38",
@@ -477,7 +477,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "42 new: Archwood forest, sourceberries and magebloom, Terrain shape, Overworld biomes, Create ruins and treasure maps, Per-player chests, Bridges over creeks, rivers and canyons, Small ruins and dungeons, Moog's Voyager Structures, Chalk marks on any face, Se…"
+  "text": "42 new: Archwood forest, sourceberries and magebloom, Terrain shape, Overworld biomes, Create ruins and treasure maps, Per-player chests, Bridges over creeks, rivers and canyons, Small ruins and dungeons, Moog's Voyager Structures, Chalk marks and blackboard…"
  },
  {
   "id": "efdcba7e-07b3-450c-92c7-be96b0c4b27a",
@@ -537,7 +537,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "14 new: The keg, ferments and cheese, Honey and chocolate cakes, Milkshakes, World dishes: tacos, burritos, curries, rolls, toasts, muffins and the oven, Keg drinks: cola, ginger beer, spirits, cocktails, vinegar and pickles, The 1.20 finds' kitchen, The gril…"
+  "text": "15 new: The keg, ferments and cheese, Honey and chocolate cakes, Milkshakes, World dishes: tacos, burritos, curries, rolls, toasts, muffins and the oven, Keg drinks: cola, ginger beer, spirits, cocktails, vinegar and pickles, The 1.20 finds' kitchen, The gril…"
  },
  {
   "id": "dc891e3a-d9f7-4fb9-b634-b654047f33f2",
@@ -557,7 +557,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "10 new: Sprinkler and diluted bone meal, Station workers and Work Crates, Settlements and townspeople, Town folk, Folk traits, graves and the dead, The Calling and the reeve's asks, The Command Post, Ribbit villages and the Ribbits, The feeding trough, Cucumb…"
+  "text": "11 new: Sprinkler and diluted bone meal, Station workers and Work Crates, Settlements and townspeople, Town folk, Folk traits, graves and the dead, The Calling and the reeve's asks, The Command Post, Town growth, construction and town stores, Ribbit villages…"
  },
  {
   "id": "2b0bde6b-5648-48fc-9d40-ad571dadd097",
@@ -577,7 +577,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "15 new: Pattern schematics, Street and site furniture: barriers, bollards, curbs, cones, traffic lights, signs, security doors, vents, raised floor, The ornament catalogue: the Decobench and the Decomposer, Light strings, bunting and garlands, Wardrobes, book…"
+  "text": "16 new: Pattern schematics, Street and site furniture: barriers, bollards, curbs, cones, traffic lights, signs, security doors, vents, raised floor, The ornament catalogue: the Decobench and the Decomposer, Light strings, bunting and garlands, Wardrobes, book…"
  },
  {
   "id": "4c67dc1b-7005-411a-a007-c315ed593da3",
@@ -597,7 +597,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "17 new: Processing: press, mixer, crushing wheel, fan, saw, deployer, mechanical crafter, sequenced assembly (millstone from Act 0), Fan freezing, sanding and ending; dye fluids; fluid hatch, Eight extra Create recipes, Rolling mill: rods, wires and spools, F…"
+  "text": "16 new: Processing: press, mixer, crushing wheel, fan, saw, deployer, mechanical crafter, sequenced assembly (millstone from Act 0), Fan freezing, sanding and ending; dye fluids; fluid hatch, Eight extra Create recipes, Rolling mill: rods, wires and spools, F…"
  },
  {
   "id": "ace0243c-6afd-48a5-95c5-e868fcd05556",
@@ -617,7 +617,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "9 new: Blaze burner: Heated on coal, Superheated on a blaze cake, Gauges, Display Links, Nixie Tubes, Smart Observers and Signal Links, Linked Buttons, Linked Levers and Dashboard, Biomass powder, bio-pellets, mec…"
+  "text": "11 new: Blaze burner: Heated on coal, Superheated on a blaze cake, Gauges, Display Links, Nixie Tubes, Smart Observers and Signal Links, Linked Buttons, Linked Levers and Dashboard, Gears: tiny, hollow, brass, industrial, magnet, planetary, ring and worm gear…"
  },
  {
   "id": "f8faf8a3-573c-4aca-ab58-37ba98cac55b",
@@ -657,7 +657,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "3 new: Cards, card press and reader, tickets, portable whistle, Kobeko companion and Arborix mount, Charted roads, signpost fast travel and the road map"
+  "text": "3 new: Cards, card press and reader, tickets, portable whistle, Kobeko companion and Arborix mount, Charted roads, coach stops and the road map"
  },
  {
   "id": "772d6b4e-afdd-46a4-8f49-5a8f4d4c99d6",
@@ -667,7 +667,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "◐ #736 Cast from your own body: write evocation and lightning onto scrolls at the scroll forge and cast them from the one mana bar, and cut a Starglass shard whole on the Arcana bench as the first wand's crystal (Spark wand, Gale staff)."
+  "text": "✓ #1528 Cast from your own body: write evocation and lightning onto scrolls at the scroll forge and cast them from the one mana bar, and cut a Starglass shard whole on the Arcana bench as the first wand's crystal (Spark wand, Gale staff)."
  },
  {
   "id": "f3a1b2c6-8a20-41b2-b164-db8af52ef88b",
@@ -717,7 +717,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "11 new: Dungeons, Mineshafts, Overworld structures, Trek's structures (on trial), Taverns, Hollowed hideouts, ruins, shrines and keyed forts, The Scorched Caves, the fairy fountain and five structures, Cassiterite, echo ore and enderite ore, Resource scanner,…"
+  "text": "12 new: Dungeons, Mineshafts, Overworld structures, Trek's structures (on trial), Taverns, Hollowed hideouts, ruins, shrines and keyed forts, The Scorched Caves, the fairy fountain and five structures, Deep line, Cassiterite, echo ore and enderite ore, Resour…"
  },
  {
   "id": "efd99094-b550-40bd-a6c8-4648c631ba06",
@@ -737,7 +737,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "The Splinter Matriarch (drafted (#13)): Unstring her: snap web pegs to choose her lanes, snap her strand to drop her · side: The Thrummother"
+  "text": "The Splinter Matriarch (slice 1 built (#2046; arena #13)): Unstring her: snap web pegs to choose her lanes, snap her strand to drop her · side: The Thrummother"
  },
  {
   "id": "0bd3b245-e963-42da-8fb1-3a34c72fff78",
@@ -777,7 +777,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "6 new: Complex dishes and feasts, Juicer, casks, jams, cheese and dishes, The wok, stockpot, steamer, teapot and rice bowls, The fermentation barrel, wine and its ageing, cellar furniture, Cave cuisine from Alex's Caves, Stir-fries, rice, broths and cured mea…"
+  "text": "7 new: Complex dishes and feasts, Juicer, casks, jams, cheese and dishes, The wok, stockpot, steamer, teapot and rice bowls, The fermentation barrel, wine and its ageing, cellar furniture, Cave cuisine from Alex's Caves, The long dish list, Stir-fries, rice,…"
  },
  {
   "id": "52efac1b-e76b-437d-9d1d-a4b2b114bbf1",
@@ -827,7 +827,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1078 Refine a minor metal out of an ore: crushed galena heated over a bone-ash cupel gives up its silver, the pack's first refining step."
+  "text": "✓ #1078 Refine a minor metal out of an ore: crushed galena heated over a bone-ash cupel gives up its silver, the pack's first refining step."
  },
  {
   "id": "d7a46a86-10ca-466e-97fa-e1956dcd7ba3",
@@ -837,7 +837,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "2 new: Mechanical cobblestone generator, Combs, wax, honey, propolis, royal jelly, silk"
+  "text": "3 new: Mechanical cobblestone generator, Goggle fitting, Combs, wax, honey, propolis, royal jelly, silk"
  },
  {
   "id": "ce24b311-c74d-4770-b160-3a38935549c3",
@@ -907,7 +907,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "◐ #736 Prepare spells: a Field tome keeps three pages to cast again and again, and ice, nature and holy open, each with a focus of purified Shardglass (Frost needle, Rainleaf staff, Starmoss wand, the first heal). Silver ward rings turn fire, frost and poison."
+  "text": "✓ #1528 Prepare spells: a Field tome keeps three pages to cast again and again, and ice, nature and holy open, each with a focus of purified Shardglass (Frost needle, Rainleaf staff, Starmoss wand, the first heal). Silver ward rings turn fire, frost and poiso…"
  },
  {
   "id": "bfb2cccb-ea0d-4d66-b988-9f9c7126941a",
@@ -977,7 +977,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "The Mossback Engine (drafted (#13)): Lead its roll: mow the cogvines and break it on the piers"
+  "text": "The Mossback Engine (slice 1 built, uncompiled (#2297, #2578)): Lead its burrow: plough out the cogvines and break it on the piers' footings"
  },
  {
   "id": "76308451-b845-4f3b-bcca-6425af9e4318",
@@ -1097,7 +1097,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "6 new: First electricity: alternator, electric motor, connectors and spools, accumulator, capacitor, tesla coil, Fuses, breakers, fuse box, switches, sockets, meters, electric lamps, electric fence, Liquid-fuel burner, bulk fermenter, Energy wires: red, blue,…"
+  "text": "6 new: First electricity: alternator, electric motor, machine spools, accumulator, capacitor, tesla coil, Fuses, breakers, fuse box, switches, sockets, meters, electric lamps, electric fence, Liquid-fuel burner, bulk fermenter, Energy Wire in Four Colours, El…"
  },
  {
   "id": "4ee9c66f-7af4-4da2-8dce-336e12432d67",
@@ -1117,7 +1117,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "4 new: Item vaults, Shipping containers, Industrial containers, Drawers, controllers and upgrades"
+  "text": "5 new: Item vaults, Shipping containers, Industrial containers, The one belt's grades: drive pulley, beam pulley, Lumen Lens, Drawers, controllers and upgrades"
  },
  {
   "id": "3df7174f-6a96-4ad6-9ecf-9ccec6be5c85",
@@ -1167,7 +1167,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1073 Burst the wound: the amethyst broadhead (amethyst bronze, tuned by its amethyst grit) leaves crystal shards in a foe that your next hit bursts. Bronze gear never corrodes in rain or acid, and verdigris alloy grows its durability back in sunlight."
+  "text": "✓ #1073 Burst the wound: the amethyst broadhead (amethyst bronze, tuned by its amethyst grit) leaves crystal shards in a foe that your next hit bursts. Bronze gear never corrodes in rain or acid, and verdigris alloy grows its durability back in sunlight."
  },
  {
   "id": "59a5733d-6c8a-4e98-82ba-6500c55c35b5",
@@ -1177,7 +1177,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "7 new: Wilden dens and the Wilden Chimera, Biters, spitters, worms and their nests, Gun, flamethrower, laser and artillery turrets, Nailgun, gatling, blazegun, launcher, grenades, Cannons, mounts, breeches, autocannons, Shot, shells, powder charges and fuzes,…"
+  "text": "8 new: Wilden dens and the Wilden Chimera, Gob, the Trial Guardian and the two lightning-called Sniffers, Biters, spitters, worms and their nests, Gun, flamethrower, laser and artillery turrets, Nailgun, gatling, blazegun, launcher, grenades, Cannons, mounts,…"
  },
  {
   "id": "7e980679-b39e-46ab-bc84-e0c87a443e31",
@@ -1337,7 +1337,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "2 new: High voltage: steel pylons, transformers, HV battery, Combinators, circuit wire, display panel and speaker"
+  "text": "2 new: Steel pylons and medium-voltage connectors, Combinators, circuit wire, display panel and speaker"
  },
  {
   "id": "30e13cea-2dd4-4014-a538-597c6137cfbf",
@@ -1407,7 +1407,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "✓ Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: Scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes rotspawn, manast…"
+  "text": "✓ Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes the Undergarden'…"
  },
  {
   "id": "49d0de14-c5be-4fc8-b55a-cb0cefa92e29",
@@ -1427,7 +1427,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "✓ Cross into other worlds: the Descent opens the Nether, a Scorchsteel ingot opens the Twilight Forest and a steel Catalyst opens the Undergarden, whose way home is cloggrum's Crumbling Catalyst."
+  "text": "✓ Cross into other worlds: the Descent opens the Undergarden, whose floor leads on to the Nether, and a Scorchsteel ingot opens the Twilight Forest."
  },
  {
   "id": "db3b2972-9692-4584-9172-4a7fe0021990",
@@ -1457,7 +1457,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "The Slag Regent (built): Choke its draught: crank the four flue dampers shut; The Gale Orrery (built): Find the lee: put something solid between you and the gust"
+  "text": "The Slag Regent (built): Choke its draught: crank the four flue dampers shut; The Gale Orrery (built): Find the lee: put something solid between you and the gust · side: Anu, The Mother, The Keel Widow"
  },
  {
   "id": "6319ac3a-8f60-4621-b117-cffa56e52801",
@@ -1507,7 +1507,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "◐ #29 Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads."
+  "text": "✓ #29 Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads."
  },
  {
   "id": "9ed3e94d-5505-4b68-b02a-f6cc336fcb46",
@@ -1617,7 +1617,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "8 new: Moas and the Incubator; flying cows, phygs, sheepuff, Trains: track, stations, signals, bogeys, controls, schedules, Traveller's gear, Tracks, switches, gauges, fuel tanks, conductors, handcar, Bogey styles, Timetables, route search and passenger displ…"
+  "text": "9 new: Moas and the Incubator; flying cows, phygs, sheepuff, Trains: track, stations, signals, bogeys, controls, schedules, Traveller's gear, Tracks, switches, gauges, fuel tanks, conductors, handcar, Bogey styles, Timetables, route search and passenger displ…"
  },
  {
   "id": "39f7c33b-3989-44c0-a8a6-9c38413ec037",
@@ -1647,7 +1647,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "✓ Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, forgotten metal is at hom…"
+  "text": "✓ Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Underg…"
  },
  {
   "id": "5ed9e2f3-2661-45de-80e2-ff8035b6941b",
@@ -1697,7 +1697,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "The Warden (new (vanilla rework)): Pass the noise: choose who is loud and who is silent"
+  "text": "The Warden (new (vanilla rework)): Pass the noise: choose who is loud and who is silent · side: The Dread Lich, The Dread Queen"
  },
  {
   "id": "65f79f7f-e7fd-47a4-9fe5-aa3d1abda409",
@@ -1727,7 +1727,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1079 Keep your hearing: a long stay near sculk muffles sound and footsteps, and amethyst-tuned ear-cups restore it."
+  "text": "✓ #1079 Read the Otherside's floor: past the Ancient City's portal, sculk jaws bite from the ground, gloomy geysers erupt and tendrils grab, so you learn which ground is safe before you cross it."
  },
  {
   "id": "839da905-3542-45ee-978f-620a8d4ee62e",
@@ -1747,7 +1747,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1074 Bring the Delver home: freed from the Ancient City, the Act 6 resident moves into a town, maps the echo caverns and repairs sculk gadgets."
+  "text": "✓ #1074 Bring the Delver home: found bound in the first Ancient City you enter, freed once the Warden falls, he moves into a town, charts the next Ancient City for coin and sells sculk parts."
  },
  {
   "id": "24e2186d-56ac-4c51-b6c0-289c0d3fa1e4",
@@ -1777,7 +1777,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "no new parts"
+  "text": "1 new: Blueprints and construction robots"
  },
  {
   "id": "3c90f1e9-5bcc-4bdf-a403-8f1e0235ee22",
@@ -1797,7 +1797,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "2 new: Miner on rich ground, Core samples and the excavator"
+  "text": "3 new: Gas-wash plant, Miner on rich ground, Core samples and the excavator"
  },
  {
   "id": "8d229ee0-b778-43d8-900a-726237cb59cf",
@@ -1827,7 +1827,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1589 Open: Store brings nothing new at the Warden's act. The advanced backpack upgrades this cell held were folded into the plain ones (Ian, #1369), which open at Acts 1-3."
+  "text": "✓ #1589 Find by ear: ask the listening shelf for an item, and every store within 32 blocks that holds it answers with a sculk vibration, a click and sculk souls. It points, never fetches."
  },
  {
   "id": "12617566-390c-4628-be99-bfe31ad7d7c5",
@@ -1847,7 +1847,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "◐ #933 Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps."
+  "text": "✓ #933 Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps."
  },
  {
   "id": "56e26baf-38ce-4581-88da-b0e79fc0f2fe",
@@ -1857,7 +1857,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "no new parts"
+  "text": "1 new: Submarines"
  },
  {
   "id": "bde89e8f-5624-4612-886d-5c82251d14f0",
@@ -1877,7 +1877,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "2 new: The elven materials: terrasteel, elementium, dragonstone, pixie dust, dreamwood, alfglass, The eldritch school: knowledge fragments and the eldritch manuscript"
+  "text": "2 new: The elven materials: terrasteel, elementium, dragonstone, Resonant Pixie Dust, dreamwood, alfglass, The eldritch school: knowledge fragments and the eldritch manuscript"
  },
  {
   "id": "6d236ec9-c533-4a3f-a48e-be752d5913df",
@@ -1887,7 +1887,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1073 Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier."
+  "text": "✓ #2536 Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite heads throw a foe skyward, resonarium plating takes the Warden's sonic boom down a fifth per…"
  },
  {
   "id": "3fc61e15-d8c7-47ac-9746-103723ab4920",
@@ -1917,7 +1917,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "3 new: The ancient city, overhauled, Vibration mechanism, brass speaker, The Otherside"
+  "text": "4 new: The ancient city, overhauled, Vibration mechanism, brass speaker, The Otherside, Abyssal ocean"
  },
  {
   "id": "c798c85c-541a-446c-b4e4-1889f881f995",
@@ -1937,7 +1937,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "The Wither (new (vanilla rework)): Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post"
+  "text": "The Wither (new (vanilla rework)): Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post · side: The Hundredcar"
  },
  {
   "id": "6392f0f4-bfe3-4b49-9437-73fbbe1a76cd",
@@ -1967,7 +1967,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "✓ Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base."
+  "text": "✓ Fit a Nether Star to a formed Ritual Cairn to sustain an aura over the base."
  },
  {
   "id": "da01c555-dd41-454c-b0fa-a747a3be9774",
@@ -2037,7 +2037,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "8 new: Constructor, FE processing machines and the ore chain, Crude oil and the refinery, Synthetic diamond, Mechanical and brass extruders, Grist paxels, Resource crops, Certus growth and fluix"
+  "text": "10 new: Deep Bore, Catalytic Plant, Constructor, FE processing machines and the ore chain, Crude oil and the refinery, Synthetic diamond, Mechanical and brass extruders, Grist paxels, Resource crops, Certus growth and fluix"
  },
  {
   "id": "598fa484-0ef1-4781-8fc2-3c28e55e3609",
@@ -2057,7 +2057,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "5 new: The Sorcerer Blaze Burner: Source as Create heat, Diesel engine and modular engine, Grid interface, FE generators, cables and storage, Pantographs, tensioning devices, wire coils"
+  "text": "6 new: The Sorcerer Blaze Burner: Source as Create heat, Diesel engine and modular engine, Beam processing, Grid interface, FE generators, cables and storage, Pantographs, tensioning devices, wire coils"
  },
  {
   "id": "d38929be-00da-4bfc-904c-de77bb8c0f2f",
@@ -2077,7 +2077,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "4 new: Lane belts Mk1-3, splitters and mergers, The ME network: processors, cells, buses, terminals, autocrafting, Precise buses, the quartz blend and the extended machines, ME Requester and its terminals"
+  "text": "3 new: The ME network: processors, cells, buses, terminals, autocrafting, Precise buses, the quartz blend and the extended machines, ME Requester and its terminals"
  },
  {
   "id": "9341d668-c697-4372-8357-ef418afefdd6",
@@ -2127,7 +2127,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #934 Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering."
+  "text": "✓ #934 Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering."
  },
  {
   "id": "35c87de5-1f26-4a4c-91df-5a7d8ea807e9",
@@ -2207,7 +2207,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "◐ #938 Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it."
+  "text": "✓ #938 Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it."
  },
  {
   "id": "49206e77-149d-4d1d-aa26-037047a790f2",
@@ -2277,7 +2277,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "4 new: Particle accelerator and atomic forge, Deep drill on bedrock resource nodes, Arc furnace, rolling mill and gas works, Titanium ore"
+  "text": "5 new: Draconium and fusion crafting, Particle accelerator and atomic forge, Arc furnace, rolling mill and gas works, Titanium ore, Uranium processing"
  },
  {
   "id": "de5af105-9509-41d0-a2a0-7b96227b5b44",
@@ -2287,7 +2287,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "◐ #938 Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete."
+  "text": "✓ #938 Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete."
  },
  {
   "id": "59a1790c-e8a0-4b8b-b048-faaa38f32be7",
@@ -2347,7 +2347,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "✓ Fold space: the ender school opens, portal frames with electrum carrying Resonance open Iron's pocket dimension, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere."
+  "text": "✓ Fold space: the ender school opens, portal frames with electrum carrying Resonance pair into portals, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere."
  },
  {
   "id": "5f505da7-3872-4cb1-9837-d86ad97ecac8",
@@ -2367,7 +2367,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1073 Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights."
+  "text": "✓ #1073 Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights."
  },
  {
   "id": "b59e3c1c-bbe8-46c0-a097-2641ecffb458",
@@ -2387,7 +2387,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "✓ Cross the End: the main island, the outer End's broken islands and their citadels, and asteroid missions that bring back space matter."
+  "text": "✓ Cross the End: the main island, the outer End's broken islands and their citadels, asteroid missions that bring back space matter, and the alien Starwake spreading from Second Starfall craters after the Dragon falls."
  },
  {
   "id": "40313530-109d-4130-8a31-7044bdde9c1c",
@@ -2397,7 +2397,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "5 new: End structures: citadels, spires, crashed ships, shrines, The outer End, The End's main island, Structure assembler, rocket shipyard and asteroid missions, The End"
+  "text": "6 new: End structures: citadels, spires, crashed ships, shrines, The outer End, The End's main island, The Starwake, Structure assembler, rocket shipyard and asteroid missions, The End"
  },
  {
   "id": "fa695264-a13d-458d-88b0-934a28d0a49b",
@@ -2407,7 +2407,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "ACT 9 · Second wave · Orbital Age · skill 75–85"
+  "text": "ACT 9 · Second wave, then the Selenarch · Orbital Age · skill 75–85"
  },
  {
   "id": "12f75bfa-34fa-4821-966e-2383a1bd073d",
@@ -2417,7 +2417,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "The Siege Loom (new): Edit its pattern: plug the punched card's holes before it is read; The Cannon Walker (new): Get under the guns: cover to cover into its dead zone; The Drill Abbot (new): Dig in: trench the spoil deck so its Undercut stalls in the floor ·…"
+  "text": "The Sapper Leviathan (new (2026-12-03, replaces the Siege Loom by Ian's card)): Make it overreach: its ring-plates part only at full stretch, so draw its strike to the end of its reach; The Crane Foreman (new (2026-12-03, replaces the Cannon Walker)): Knot it…"
  },
  {
   "id": "04aa39d7-6357-4051-a99f-5210283fcfb8",
@@ -2447,7 +2447,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "◐ #942 Breathe in vacuum: CelesTech's hermetic seal implant, its contacts body-safe platinum, keeps you alive on the Moon and in orbit."
+  "text": "✓ Breathe in vacuum: worn air keeps you alive on the Moon and in orbit, CelesTech's hermetic seal implant (its contacts body-safe platinum) for good, or a Tinkers tank of oxygen while it lasts."
  },
  {
   "id": "cd71cf9c-1a69-4f2e-96f9-0b69516f5d2a",
@@ -2467,7 +2467,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1075 Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum."
+  "text": "✓ #1075 Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum."
  },
  {
   "id": "e94cf6b8-f72d-4ca7-8680-17f820be6e2a",
@@ -2507,7 +2507,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1080 Sinter carbide: tungsten from the Moon's wolframite, pressed with carbon and fired in the arc furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet."
+  "text": "✓ #1080 Sinter carbide: tungsten from the Moon's wolframite, pressed with carbon and fired in the arc furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet."
  },
  {
   "id": "fa411bb1-eeee-4497-a48d-9acd4bb2eb22",
@@ -2517,7 +2517,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "1 new: Titanium alloy and resilient casing"
+  "text": "4 new: Extreme crafting, Dissolving plant, Deep drill on bedrock resource nodes, Titanium alloy and resilient casing"
  },
  {
   "id": "81f63559-4585-40e1-aac6-a8089b9ac8c8",
@@ -2537,7 +2537,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "1 new: The stellar tier: star radar, Stellar Cannon, star generators, stellar foundry"
+  "text": "3 new: Fusion reactor, Daylight breeder, The stellar tier: star radar, Stellar Cannon, star generators, stellar foundry"
  },
  {
   "id": "5d753e92-e7cf-42db-b87d-08c80a9d5b32",
@@ -2547,7 +2547,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "✓ Reach your store from anywhere: Prometheum's quantum ring links networks across dimensions, wireless terminals carry the network, and spatial IO stores a room of the world."
+  "text": "✓ Reach your store from anywhere: Prometheum's quantum ring links networks across dimensions, wireless terminals carry the network, and spatial IO stores a room of the world. A worn terminal refills empty ammo slots near a powered access point."
  },
  {
   "id": "1cdcf87d-d548-4a9a-92a1-965bcc38d232",
@@ -2577,7 +2577,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "3 new: Spidertron and its remote, Crewed rockets, Every vehicle"
+  "text": "4 new: Teleporter pads, Spidertron and its remote, Crewed rockets, Every vehicle"
  },
  {
   "id": "4b7b7bb6-5ae7-4146-aeb2-4115172b3336",
@@ -2587,7 +2587,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #558 Grow the bar from within: three CelesTech implants, one each for more mana, faster regeneration and quicker casts, each a single implant slot with no tiers."
+  "text": "✓ #558 Grow the bar from within: three CelesTech implants, one each for more mana, faster regeneration and quicker casts, each a single implant slot with no tiers."
  },
  {
   "id": "77eaa5fe-c979-41a1-a8ee-581ec6ef52a9",
@@ -2607,7 +2607,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #563 Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Forema…"
+  "text": "○ #563 Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth, the Foreman's…"
  },
  {
   "id": "dc3b0403-9d3c-4f38-b69c-20c00a069a78",
@@ -2627,7 +2627,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "◐ #943 Land on the Moon: orbit and the Moon's seven biomes, reached by rocket."
+  "text": "✓ #943 Land on the Moon: orbit and the Moon's seven biomes, reached by rocket."
  },
  {
   "id": "5d499858-499d-42a3-813c-4d20423ab77e",
@@ -2667,7 +2667,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "Opens with: the Loom, Walker and Abbot Cores (the three war engines' drops)"
+  "text": "Opens with: the Lodestar (the Selenarch's drop, Act 9's own boss on the Moon; the three war engines' cores build the Stellar Cannon's frame, Ian 2026-12-05, [ages](../bosses/ages.md))"
  },
  {
   "id": "e6d67ca8-3928-43a4-858e-410ff5477eea",
@@ -2687,7 +2687,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1076 Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes."
+  "text": "✓ #2286 Weather the two hazardous Reaches (hazards only where the rule itself is the hazard): radiant heat in the Glassmelt (Core's climate) and sky strikes in the Strikefields (drawn to the tallest conductor, answered by the Act 1 Grounding band). The Stillw…"
  },
  {
   "id": "3f6bfe15-806f-4452-936a-157e83b45e5c",
@@ -2707,7 +2707,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1074 Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear."
+  "text": "✓ #1074 Rescue each Reach's stranded Iteration at its keeper's hall: the Horologist (Stillwork), Glassblower (Glassmelt), Lineman (Strikefields) and Lens-grinder (Long Noon) move into Wake Hall's lodge and repair their Reach's exotic gear."
  },
  {
   "id": "a9f75cdc-c83d-4466-b9ea-a38fab9f24ca",
@@ -2727,7 +2727,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1076 Build to a Reach's rule: in each Reach one rule changes how a base works (rotation only, free heat but costly cooling, salvage instead of ore, power carried by light along silvered mirrors)."
+  "text": "✓ #2286 Build to a Reach's rule (soft; off-rule machines run at a quarter rate, never refused): rotation only in the Stillwork, free heat with costly cooling in the Glassmelt, current only from sky strikes in the Strikefields, power only as light along mirror…"
  },
  {
   "id": "8b4094c6-3383-443c-9cb0-d3bc0b174869",
@@ -2747,7 +2747,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #52 Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens."
+  "text": "✓ #52 Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens."
  },
  {
   "id": "d95618f1-3194-49aa-ba85-9a060da671de",
@@ -2767,7 +2767,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #448 Heat without fuel: Pyrrhium coils in a furnace shell give Blazing or Starfire heat with an empty fuel input."
+  "text": "✓ Heat without fuel: Pyrrhium coils in a furnace shell give Blazing or Starfire heat with an empty fuel input."
  },
  {
   "id": "e17b7d47-0409-4703-b28d-f5422ec0e3d2",
@@ -2777,7 +2777,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "1 new: The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array"
+  "text": "1 new: The Reach doors: a rift held open by the Rift Stabilizer"
  },
  {
   "id": "c4a2e767-b576-42ec-b77e-3f96bcee3217",
@@ -2787,7 +2787,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1077 Unmake waste: a Nullium bin destroys garbage and tailings outright, the one sink that never fills and leaves no pollution."
+  "text": "✓ #1077 Unmake waste: a Nullium bin destroys garbage and tailings outright, the one sink that never fills and leaves no pollution."
  },
  {
   "id": "75d2662f-93ec-44c6-82bb-81c10489fc5d",
@@ -2807,7 +2807,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1081 Ride the Gearward's machinery: turning gear blocks carry you like Create belts, and gusts throw you unless heavy armour holds you or wings ride them."
+  "text": "✓ Cross a stabilized rift: build a Rift Stabilizer round a fallen Reach rift and feed it laser charge to step into the Stillwork, Glassmelt, Strikefields or Long Noon, and use the landing lodestone to return."
  },
  {
   "id": "f20b2e95-2992-443c-9015-7101dfa7b269",
@@ -2827,7 +2827,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #558 Cast in a Reach's school: each Reach's tech makes one focus with one verb: a Tensium spring stores a cast for the next swing, Pyrrhium kiln glass casts with no fuel or reagent, Fulgurium chains each cast to one more target, a Prismium crystal splits a…"
+  "text": "✓ #558 Cast with a Reach's focus crystal (enchanting apparatus from each Reach's tech and exotic): Stillwork Tensium (evocation), Glassmelt Pyrrhium (fire), Strikefields Fulgurium (lightning), Long Noon Prismium (holy). The Hollow seal then gives the schools…"
  },
  {
   "id": "62b767d9-abfc-4bd3-b678-36216c1142e2",
@@ -2847,7 +2847,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #564 Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium…"
+  "text": "○ #564 Take the Reaches' keeper halls (no mid-bosses, no citadel shields): the Escapement, the Crucible Wyrm, the Arc Tyrant and the Prism Choir each guard a key for the Stellar Cannon; Tensium stores a strike for the next swing, Fulgurium arms energy weapons…"
  },
  {
   "id": "d5465b44-a458-4afa-acb6-af4221d0e4cf",
@@ -2867,7 +2867,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "○ #1081 Explore the four Reaches: Nether-sized dimensions in any order, each with its own hazard, signature verb, exotic, citadel and boss key."
+  "text": "✓ #2286 Explore the four lean Reaches in any order (2,048 blocks across, one biome each): the Stillwork, the Glassmelt, the Strikefields and the Long Noon, each with its keeper's hall, exotic, stranded Iteration resident and boss key."
  },
  {
   "id": "31b92876-c5e6-438f-a53c-55f5e547ede6",
@@ -2877,7 +2877,7 @@
   "width": 200,
   "height": 120,
   "color": "accent",
-  "text": "1 new: The four Reaches: the Gearward, the Kiln, the Stormwire and the Prism"
+  "text": "1 new: The four Reaches: the Stillwork, the Glassmelt, the Strikefields and the Long Noon"
  },
  {
   "id": "1b7aad1f-6b63-454b-99fa-0e77336719c9",

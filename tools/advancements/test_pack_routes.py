@@ -3,11 +3,11 @@ import json
 import sys
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/wiki"))
 from advancements import Atlas
+from views import Site
 
 CORE = ROOT / "mods/exile-core/src/main/resources/data/exile_core"
 FRONTIER = "exile_frontier:"
@@ -16,8 +16,12 @@ FRONTIER = "exile_frontier:"
 class PackRoutes(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.public = Atlas(SimpleNamespace(w={"meta": {}}))
-        cls.reference = Atlas(SimpleNamespace(w={"meta": {"reference": True}}))
+        def atlas(reference):
+            data = {"meta": {"reference": reference}, "pages": [], "guides": []}
+            return Atlas(Site(data, lambda spec: None))
+
+        cls.public = atlas(False)
+        cls.reference = atlas(True)
 
     def test_optics_are_optional(self):
         for path, item in (("wither/mirror", "oritech:laser_mirror"),

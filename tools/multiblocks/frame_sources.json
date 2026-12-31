@@ -5,7 +5,7 @@
   },
   "ae2:advanced_card": {
     "recipe": "ae2:materials/advancedcard",
-    "hint": "Use two diamonds in place of the gold wires around the Calculation Processor. Add three iron sheets and redstone."
+    "hint": "Place Cinnabar Dust left of a Calculation Processor, with a diamond above and below the dust. Fit iron sheets above, below and right of the processor for two cards."
   },
   "ae2:annihilation_core": {
     "recipe": "ae2:materials/annihilationcore",
@@ -13,7 +13,7 @@
   },
   "ae2:basic_card": {
     "recipe": "ae2:materials/basiccard",
-    "hint": "Set a Calculation Processor between two gold wires. Add three iron sheets and redstone."
+    "hint": "Place Cinnabar Dust left of a Calculation Processor, with gold wire above and below the dust. Fit iron sheets above, below and right of the processor for two cards."
   },
   "ae2:blue_lumen_paint_ball": {
     "recipe": "ae2:tools/paintballs_lumen_blue",
@@ -241,7 +241,7 @@
   },
   "ae2:semi_dark_monitor": {
     "recipe": "ae2:network/parts/panels_semi_dark_monitor",
-    "hint": "Frame three pieces of Quartz Glass with an iron sheet. Add redstone and two piles of glowstone dust."
+    "hint": "Fill the right column with Quartz Glass. Put Cinnabar Dust in the centre, Glowstone Dust above and below it, and an iron sheet on the left for three panels."
   },
   "ae2:silicon": {
     "recipe": "extendedae:blasting/quartz_blend",
@@ -2487,7 +2487,7 @@
   },
   "extendedae:concurrent_processor": {
     "recipe": "extendedae:inscriber/concurrent_process",
-    "hint": "Inscribe the printed circuit with redstone and printed silicon."
+    "hint": "In the Inscriber, place the printed circuit above Cinnabar Dust and Printed Silicon below it."
   },
   "extendedae:concurrent_processor_press": {
     "recipe": "exile_core:assembly/concurrent_press",

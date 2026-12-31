@@ -18,6 +18,7 @@ are pinned in HAND so generation also works with just the mods directory. --chec
 """
 import glob, io, json, os, re, sys, zipfile
 
+import power_audit
 import power_terms
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
@@ -41,6 +42,27 @@ def rewrite(text, key=""):
     # Apply even the multi-word rules only to display spans. A path such
     # as mod:redstone_control must survive in a book link unchanged.
     return power_terms.prose(text, units=measured_key(key))
+
+
+def stale_label(text, key=""):
+    """A mod can name a retired part even when no automatic rewrite applies."""
+    return bool(power_audit.stale(text)) or rewrite(text, key) != text
+
+
+def language_overlay(ns, shipped, local):
+    """Keep local wording when the pack ships an upstream jar instead of the fork."""
+    out = dict(HAND.get(ns, {}))
+    left = []
+    for key, text in sorted({**shipped, **local}.items()):
+        if not isinstance(text, str):
+            continue
+        new = out.get(key) or rewrite(text, key)
+        original = shipped.get(key)
+        if new != text or (isinstance(original, str) and original != text and stale_label(original, key)):
+            out[key] = new
+        if stale_label(new, key):
+            left.append(f"{ns} {key}: {new[:120]}")
+    return out, left
 
 
 def book_text(path, text):
@@ -108,14 +130,13 @@ def check_owned():
     bad = []
     for ns, lang in owned_langs().items():
         for key, text in lang.items():
-            if isinstance(text, str) and (BANNED.search(text) or power_terms.prose(text, units=measured_key(key)) != text):
+            if isinstance(text, str) and stale_label(text, key):
                 bad.append(f"{key}: {text}")
     for file in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/resourcepacks/*/assets/*/lang/en_us.json")):
         with open(file, encoding="utf-8") as handle:
             for key, text in json.load(handle).items():
-                if isinstance(text, str) and power_terms.prose(text, units=measured_key(key)) != text:
+                if isinstance(text, str) and stale_label(text, key):
                     bad.append(f"{key}: {text}")
-    import power_audit
     bad.extend(power_audit.issues(ROOT))
     for line in bad:
         print("Use pack terminology:", line)
@@ -135,16 +156,9 @@ def main(argv):
     files, left, total, books_out = {os.path.join(PACK, "pack.mcmeta"): json.dumps(MCMETA, indent=2) + "\n"}, [], 0, 0
     for ns in sorted((set(langs) | set(HAND)) - skip):
         # An installed Exile jar can lag behind the source checkout.
-        lang = {} if ns.startswith("exile_") else langs.get(ns, {})
-        lang = {**lang, **owned.get(ns, {})}
-        out = dict(HAND.get(ns, {}))
-        for key, text in sorted(lang.items()):
-            if isinstance(text, str):
-                new = HAND.get(ns, {}).get(key) or rewrite(text, key)
-                if new != text:
-                    out[key] = new
-                if BANNED.search(new) or power_terms.prose(new, units=measured_key(key)) != new:
-                    left.append(f"{ns} {key}: {new[:120]}")
+        shipped = {} if ns.startswith("exile_") else langs.get(ns, {})
+        out, unresolved = language_overlay(ns, shipped, owned.get(ns, {}))
+        left.extend(unresolved)
         if out:
             total += len(out)
             files[os.path.join(PACK, f"assets/{ns}/lang/en_us.json")] = json.dumps(dict(sorted(out.items())), indent=2, ensure_ascii=False) + "\n"

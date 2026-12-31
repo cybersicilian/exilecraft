@@ -263,7 +263,7 @@
    "column": 1,
    "row": 7,
    "kind": "sticky",
-   "text": "25 new: Hats and hat bags, Rooms and home score, Market and the four coins, Chronicle, memorials, the Founding Record, Crop genetics and the Breeder's Loupe, Mob-vote creatures and the copper golem, Roosts and the fishing net on contraptions, Wild crops, cabb…"
+   "text": "25 new: Hats and hat bags, Rooms and home score, Market and Gem Beads, Chronicle, memorials, the Founding Record, Crop genetics and the Breeder's Loupe, Mob-vote creatures and the copper golem, Roosts and the fishing net on contraptions, Wild crops, cabbage,…"
   },
   {
    "key": "verb:build:0",
@@ -277,7 +277,7 @@
    "column": 1,
    "row": 9,
    "kind": "sticky",
-   "text": "48 new: Schematics: schematic table, schematicannon, wand of symmetry, Building palette and furniture: cut stone, windows, copper roofing, industrial iron, metal doors, bars, scaffolding, seats, table cloths, toolboxes, Encased parts, machines and pipes in ev…"
+   "text": "49 new: Schematics: schematic table, schematicannon, wand of symmetry, Building palette and furniture: cut stone, windows, copper roofing, industrial iron, metal doors, bars, scaffolding, seats, table cloths, toolboxes, Encased parts, machines and pipes in ev…"
   },
   {
    "key": "verb:make:0",
@@ -305,7 +305,7 @@
    "column": 1,
    "row": 13,
    "kind": "sticky",
-   "text": "4 new: Rotation: andesite alloy, shafts, cogs, gearboxes, water wheels, windmills, hand crank, Gearboxes, clutches, shear pins, brakes, crank wheels, kinetic bridge, kinetic battery, Gears: tiny, hollow, brass, industrial, magnet, planetary, ring and worm gea…"
+   "text": "2 new: Rotation: andesite alloy, shafts, cogs, gearboxes, water wheels, windmills, hand crank, Gearboxes, clutches, shear pins, brakes, crank wheels, kinetic bridge, kinetic battery"
   },
   {
    "key": "verb:store:0",
@@ -333,14 +333,14 @@
    "column": 1,
    "row": 17,
    "kind": "sticky",
-   "text": "8 new: Contraptions: bearings, pistons, pulleys, gantries, elevators, minecart contraptions, drills, saws, harvesters, Faster walking on roads, Parkour moves, grappling hook, ziplines, Paraglider, Updrafts, One stamina wheel, Riding, hitching and the Copper H…"
+   "text": "9 new: Contraptions: bearings, pistons, pulleys, gantries, elevators, minecart contraptions, drills, saws, harvesters, Faster walking on roads, The road tamper and the shared road surfaces, Parkour moves, grappling hook, ziplines, Paraglider, Updrafts, One st…"
   },
   {
    "key": "verb:magic:0",
    "column": 1,
    "row": 18,
    "kind": "sticky",
-   "text": "✓ Gather mystical petals by hand: sixteen colours of wild flowers broken for petals, the seed stock every later Botania flower is grown from. No casting yet: magic starts with brass."
+   "text": "✓ Gather Mystical Flowers, make petals from wildflowers or dye foraged mushrooms. Casting starts with brass."
   },
   {
    "key": "parts:magic:0",
@@ -375,7 +375,7 @@
    "column": 1,
    "row": 23,
    "kind": "sticky",
-   "text": "42 new: Archwood forest, sourceberries and magebloom, Terrain shape, Overworld biomes, Create ruins and treasure maps, Per-player chests, Bridges over creeks, rivers and canyons, Small ruins and dungeons, Moog's Voyager Structures, Chalk marks on any face, Se…"
+   "text": "42 new: Archwood forest, sourceberries and magebloom, Terrain shape, Overworld biomes, Create ruins and treasure maps, Per-player chests, Bridges over creeks, rivers and canyons, Small ruins and dungeons, Moog's Voyager Structures, Chalk marks and blackboard…"
   },
   {
    "key": "act:1",
@@ -431,7 +431,7 @@
    "column": 2,
    "row": 7,
    "kind": "sticky",
-   "text": "10 new: Sprinkler and diluted bone meal, Station workers and Work Crates, Settlements and townspeople, Town folk, Folk traits, graves and the dead, The Calling and the reeve's asks, The Command Post, Ribbit villages and the Ribbits, The feeding trough, Cucumb…"
+   "text": "11 new: Sprinkler and diluted bone meal, Station workers and Work Crates, Settlements and townspeople, Town folk, Folk traits, graves and the dead, The Calling and the reeve's asks, The Command Post, Town growth, construction and town stores, Ribbit villages…"
   },
   {
    "key": "verb:build:1",
@@ -445,7 +445,7 @@
    "column": 2,
    "row": 9,
    "kind": "sticky",
-   "text": "15 new: Pattern schematics, Street and site furniture: barriers, bollards, curbs, cones, traffic lights, signs, security doors, vents, raised floor, The ornament catalogue: the Decobench and the Decomposer, Light strings, bunting and garlands, Wardrobes, book…"
+   "text": "16 new: Pattern schematics, Street and site furniture: barriers, bollards, curbs, cones, traffic lights, signs, security doors, vents, raised floor, The ornament catalogue: the Decobench and the Decomposer, Light strings, bunting and garlands, Wardrobes, book…"
   },
   {
    "key": "verb:make:1",
@@ -459,7 +459,7 @@
    "column": 2,
    "row": 11,
    "kind": "sticky",
-   "text": "17 new: Processing: press, mixer, crushing wheel, fan, saw, deployer, mechanical crafter, sequenced assembly (millstone from Act 0), Fan freezing, sanding and ending; dye fluids; fluid hatch, Eight extra Create recipes, Rolling mill: rods, wires and spools, F…"
+   "text": "16 new: Processing: press, mixer, crushing wheel, fan, saw, deployer, mechanical crafter, sequenced assembly (millstone from Act 0), Fan freezing, sanding and ending; dye fluids; fluid hatch, Eight extra Create recipes, Rolling mill: rods, wires and spools, F…"
   },
   {
    "key": "verb:power:1",
@@ -473,7 +473,7 @@
    "column": 2,
    "row": 13,
    "kind": "sticky",
-   "text": "9 new: Blaze burner: Heated on coal, Superheated on a blaze cake, Gauges, Display Links, Nixie Tubes, Smart Observers and Signal Links, Linked Buttons, Linked Levers and Dashboard, Biomass powder, bio-pellets, mec…"
+   "text": "11 new: Blaze burner: Heated on coal, Superheated on a blaze cake, Gauges, Display Links, Nixie Tubes, Smart Observers and Signal Links, Linked Buttons, Linked Levers and Dashboard, Gears: tiny, hollow, brass, industrial, magnet, planetary, ring and worm gear…"
   },
   {
    "key": "verb:store:1",
@@ -508,7 +508,7 @@
    "column": 2,
    "row": 18,
    "kind": "sticky",
-   "text": "◐ #1528 Cast from your own body: write evocation and lightning onto scrolls at the scroll forge and cast them from the one mana bar, and cut a Starglass shard whole on the Arcana bench as the first wand's crystal (Spark wand, Gale staff)."
+   "text": "✓ #1528 Cast from your own body: write evocation and lightning onto scrolls at the scroll forge and cast them from the one mana bar, and cut a Starglass shard whole on the Arcana bench as the first wand's crystal (Spark wand, Gale staff)."
   },
   {
    "key": "parts:magic:1",
@@ -543,7 +543,7 @@
    "column": 2,
    "row": 23,
    "kind": "sticky",
-   "text": "11 new: Dungeons, Mineshafts, Overworld structures, Trek's structures (on trial), Taverns, Hollowed hideouts, ruins, shrines and keyed forts, The Scorched Caves, the fairy fountain and five structures, Cassiterite, echo ore and enderite ore, Resource scanner,…"
+   "text": "12 new: Dungeons, Mineshafts, Overworld structures, Trek's structures (on trial), Taverns, Hollowed hideouts, ruins, shrines and keyed forts, The Scorched Caves, the fairy fountain and five structures, Deep line, Cassiterite, echo ore and enderite ore, Resour…"
   },
   {
    "key": "act:2",
@@ -627,7 +627,7 @@
    "column": 3,
    "row": 11,
    "kind": "sticky",
-   "text": "2 new: Mechanical cobblestone generator, Combs, wax, honey, propolis, royal jelly, silk"
+   "text": "3 new: Mechanical cobblestone generator, Goggle fitting, Combs, wax, honey, propolis, royal jelly, silk"
   },
   {
    "key": "verb:power:2",
@@ -676,7 +676,7 @@
    "column": 3,
    "row": 18,
    "kind": "sticky",
-   "text": "◐ #1528 Prepare spells: a Field tome keeps three pages to cast again and again, and ice, nature and holy open, each with a focus of purified Shardglass (Frost needle, Rainleaf staff, Starmoss wand, the first heal). Silver ward rings turn fire, frost and poiso…"
+   "text": "✓ #1528 Prepare spells: a Field tome keeps three pages to cast again and again, and ice, nature and holy open, each with a focus of purified Shardglass (Frost needle, Rainleaf staff, Starmoss wand, the first heal). Silver ward rings turn fire, frost and poiso…"
   },
   {
    "key": "parts:magic:2",
@@ -809,7 +809,7 @@
    "column": 4,
    "row": 13,
    "kind": "sticky",
-   "text": "6 new: First electricity: alternator, electric motor, connectors and spools, accumulator, capacitor, tesla coil, Fuses, breakers, fuse box, switches, sockets, meters, electric lamps, electric fence, Liquid-fuel burner, bulk fermenter, Energy wires: red, blue,…"
+   "text": "6 new: First electricity: alternator, electric motor, machine spools, accumulator, capacitor, tesla coil, Fuses, breakers, fuse box, switches, sockets, meters, electric lamps, electric fence, Liquid-fuel burner, bulk fermenter, Energy Wire in Four Colours, El…"
   },
   {
    "key": "verb:store:3",
@@ -865,7 +865,7 @@
    "column": 4,
    "row": 21,
    "kind": "sticky",
-   "text": "7 new: Wilden dens and the Wilden Chimera, Biters, spitters, worms and their nests, Gun, flamethrower, laser and artillery turrets, Nailgun, gatling, blazegun, launcher, grenades, Cannons, mounts, breeches, autocannons, Shot, shells, powder charges and fuzes,…"
+   "text": "8 new: Wilden dens and the Wilden Chimera, Gob, the Trial Guardian and the two lightning-called Sniffers, Biters, spitters, worms and their nests, Gun, flamethrower, laser and artillery turrets, Nailgun, gatling, blazegun, launcher, grenades, Cannons, mounts,…"
   },
   {
    "key": "verb:explore:3",
@@ -977,7 +977,7 @@
    "column": 5,
    "row": 13,
    "kind": "sticky",
-   "text": "2 new: High voltage: steel pylons, transformers, HV battery, Combinators, circuit wire, display panel and speaker"
+   "text": "2 new: Steel pylons and medium-voltage connectors, Combinators, circuit wire, display panel and speaker"
   },
   {
    "key": "verb:store:4",
@@ -1026,7 +1026,7 @@
    "column": 5,
    "row": 20,
    "kind": "sticky",
-   "text": "✓ Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: Scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes rotspawn, manast…"
+   "text": "✓ Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes the Undergarden'…"
   },
   {
    "key": "parts:fight:4",
@@ -1061,7 +1061,7 @@
    "column": 6,
    "row": 1,
    "kind": "sticky",
-   "text": "The Slag Regent (built): Choke its draught: crank the four flue dampers shut; The Gale Orrery (built): Find the lee: put something solid between you and the gust · side: Anu"
+   "text": "The Slag Regent (built): Choke its draught: crank the four flue dampers shut; The Gale Orrery (built): Find the lee: put something solid between you and the gust · side: Anu, The Mother, The Keel Widow"
   },
   {
    "key": "opens:5",
@@ -1096,7 +1096,7 @@
    "column": 6,
    "row": 6,
    "kind": "sticky",
-   "text": "◐ #29 Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads."
+   "text": "✓ #29 Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads."
   },
   {
    "key": "parts:settle:5",
@@ -1173,7 +1173,7 @@
    "column": 6,
    "row": 17,
    "kind": "sticky",
-   "text": "8 new: Moas and the Incubator; flying cows, phygs, sheepuff, Trains: track, stations, signals, bogeys, controls, schedules, Traveller's gear, Tracks, switches, gauges, fuel tanks, conductors, handcar, Bogey styles, Timetables, route search and passenger displ…"
+   "text": "9 new: Moas and the Incubator; flying cows, phygs, sheepuff, Trains: track, stations, signals, bogeys, controls, schedules, Traveller's gear, Tracks, switches, gauges, fuel tanks, conductors, handcar, Bogey styles, Timetables, route search and passenger displ…"
   },
   {
    "key": "verb:magic:5",
@@ -1194,7 +1194,7 @@
    "column": 6,
    "row": 20,
    "kind": "sticky",
-   "text": "✓ Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, forgotten metal is at hom…"
+   "text": "✓ Pick the metal for the fight: cobalt heads strike light and fast on skyroot handles, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, forgotten metal is at home in the Underg…"
   },
   {
    "key": "parts:fight:5",
@@ -1285,7 +1285,7 @@
    "column": 7,
    "row": 9,
    "kind": "sticky",
-   "text": "no new parts"
+   "text": "1 new: Blueprints and construction robots"
   },
   {
    "key": "verb:make:6",
@@ -1299,7 +1299,7 @@
    "column": 7,
    "row": 11,
    "kind": "sticky",
-   "text": "2 new: Miner on rich ground, Core samples and the excavator"
+   "text": "3 new: Gas-wash plant, Miner on rich ground, Core samples and the excavator"
   },
   {
    "key": "verb:power:6",
@@ -1341,7 +1341,7 @@
    "column": 7,
    "row": 17,
    "kind": "sticky",
-   "text": "no new parts"
+   "text": "1 new: Submarines"
   },
   {
    "key": "verb:magic:6",
@@ -1355,14 +1355,14 @@
    "column": 7,
    "row": 19,
    "kind": "sticky",
-   "text": "2 new: The elven materials: terrasteel, elementium, dragonstone, pixie dust, dreamwood, alfglass, The eldritch school: knowledge fragments and the eldritch manuscript"
+   "text": "2 new: The elven materials: terrasteel, elementium, dragonstone, Resonant Pixie Dust, dreamwood, alfglass, The eldritch school: knowledge fragments and the eldritch manuscript"
   },
   {
    "key": "verb:fight:6",
    "column": 7,
    "row": 20,
    "kind": "sticky",
-   "text": "✓ #1073 Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier."
+   "text": "✓ #2536 Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite heads throw a foe skyward, resonarium plating takes the Warden's sonic boom down a fifth per…"
   },
   {
    "key": "parts:fight:6",
@@ -1383,7 +1383,7 @@
    "column": 7,
    "row": 23,
    "kind": "sticky",
-   "text": "3 new: The ancient city, overhauled, Vibration mechanism, brass speaker, The Otherside"
+   "text": "4 new: The ancient city, overhauled, Vibration mechanism, brass speaker, The Otherside, Abyssal ocean"
   },
   {
    "key": "act:7",
@@ -1397,7 +1397,7 @@
    "column": 8,
    "row": 1,
    "kind": "sticky",
-   "text": "The Wither (new (vanilla rework)): Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post"
+   "text": "The Wither (new (vanilla rework)): Settle the tithe: clear each player's timed brand by touch, or bank it at a Tithe Post · side: The Hundredcar"
   },
   {
    "key": "opens:7",
@@ -1418,7 +1418,7 @@
    "column": 8,
    "row": 4,
    "kind": "sticky",
-   "text": "✓ Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base."
+   "text": "✓ Fit a Nether Star to a formed Ritual Cairn to sustain an aura over the base."
   },
   {
    "key": "parts:survive:7",
@@ -1467,7 +1467,7 @@
    "column": 8,
    "row": 11,
    "kind": "sticky",
-   "text": "8 new: Constructor, FE processing machines and the ore chain, Crude oil and the refinery, Synthetic diamond, Mechanical and brass extruders, Grist paxels, Resource crops, Certus growth and fluix"
+   "text": "10 new: Deep Bore, Catalytic Plant, Constructor, FE processing machines and the ore chain, Crude oil and the refinery, Synthetic diamond, Mechanical and brass extruders, Grist paxels, Resource crops, Certus growth and fluix"
   },
   {
    "key": "verb:power:7",
@@ -1481,7 +1481,7 @@
    "column": 8,
    "row": 13,
    "kind": "sticky",
-   "text": "5 new: The Sorcerer Blaze Burner: Source as Create heat, Diesel engine and modular engine, Grid interface, FE generators, cables and storage, Pantographs, tensioning devices, wire coils"
+   "text": "6 new: The Sorcerer Blaze Burner: Source as Create heat, Diesel engine and modular engine, Beam processing, Grid interface, FE generators, cables and storage, Pantographs, tensioning devices, wire coils"
   },
   {
    "key": "verb:store:7",
@@ -1635,7 +1635,7 @@
    "column": 9,
    "row": 11,
    "kind": "sticky",
-   "text": "4 new: Particle accelerator and atomic forge, Deep drill on bedrock resource nodes, Arc furnace, rolling mill and gas works, Titanium ore"
+   "text": "5 new: Draconium and fusion crafting, Particle accelerator and atomic forge, Arc furnace, rolling mill and gas works, Titanium ore, Uranium processing"
   },
   {
    "key": "verb:power:8",
@@ -1684,7 +1684,7 @@
    "column": 9,
    "row": 18,
    "kind": "sticky",
-   "text": "✓ Fold space: the ender school opens, portal frames with electrum carrying Resonance open Iron's pocket dimension, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere."
+   "text": "✓ Fold space: the ender school opens, portal frames with electrum carrying Resonance pair into portals, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere."
   },
   {
    "key": "parts:magic:8",
@@ -1712,14 +1712,14 @@
    "column": 9,
    "row": 22,
    "kind": "sticky",
-   "text": "✓ Cross the End: the main island, the outer End's broken islands and their citadels, and asteroid missions that bring back space matter."
+   "text": "✓ Cross the End: the main island, the outer End's broken islands and their citadels, asteroid missions that bring back space matter, and the alien Starwake spreading from Second Starfall craters after the Dragon falls."
   },
   {
    "key": "parts:explore:8",
    "column": 9,
    "row": 23,
    "kind": "sticky",
-   "text": "5 new: End structures: citadels, spires, crashed ships, shrines, The outer End, The End's main island, Structure assembler, rocket shipyard and asteroid missions, The End"
+   "text": "6 new: End structures: citadels, spires, crashed ships, shrines, The outer End, The End's main island, The Starwake, Structure assembler, rocket shipyard and asteroid missions, The End"
   },
   {
    "key": "act:9",
@@ -1754,7 +1754,7 @@
    "column": 10,
    "row": 4,
    "kind": "sticky",
-   "text": "◐ #942 Breathe in vacuum: CelesTech's hermetic seal implant, its contacts body-safe platinum, keeps you alive on the Moon and in orbit."
+   "text": "✓ Breathe in vacuum: worn air keeps you alive on the Moon and in orbit, CelesTech's hermetic seal implant (its contacts body-safe platinum) for good, or a Tinkers tank of oxygen while it lasts."
   },
   {
    "key": "parts:survive:9",
@@ -1768,7 +1768,7 @@
    "column": 10,
    "row": 6,
    "kind": "sticky",
-   "text": "◐ #1075 Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum."
+   "text": "✓ #1075 Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum."
   },
   {
    "key": "parts:settle:9",
@@ -1796,14 +1796,14 @@
    "column": 10,
    "row": 10,
    "kind": "sticky",
-   "text": "○ #1080 Sinter carbide: tungsten from the Moon's wolframite, pressed with carbon and fired in the arc furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet."
+   "text": "✓ #1080 Sinter carbide: tungsten from the Moon's wolframite, pressed with carbon and fired in the arc furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet."
   },
   {
    "key": "parts:make:9",
    "column": 10,
    "row": 11,
    "kind": "sticky",
-   "text": "1 new: Titanium alloy and resilient casing"
+   "text": "4 new: Extreme crafting, Dissolving plant, Deep drill on bedrock resource nodes, Titanium alloy and resilient casing"
   },
   {
    "key": "verb:power:9",
@@ -1817,14 +1817,14 @@
    "column": 10,
    "row": 13,
    "kind": "sticky",
-   "text": "1 new: The stellar tier: star radar, Stellar Cannon, star generators, stellar foundry"
+   "text": "3 new: Fusion reactor, Daylight breeder, The stellar tier: star radar, Stellar Cannon, star generators, stellar foundry"
   },
   {
    "key": "verb:store:9",
    "column": 10,
    "row": 14,
    "kind": "sticky",
-   "text": "✓ Reach your store from anywhere: Prometheum's quantum ring links networks across dimensions, wireless terminals carry the network, and spatial IO stores a room of the world."
+   "text": "✓ Reach your store from anywhere: Prometheum's quantum ring links networks across dimensions, wireless terminals carry the network, and spatial IO stores a room of the world. A worn terminal refills empty ammo slots near a powered access point."
   },
   {
    "key": "parts:store:9",
@@ -1845,14 +1845,14 @@
    "column": 10,
    "row": 17,
    "kind": "sticky",
-   "text": "3 new: Spidertron and its remote, Crewed rockets, Every vehicle"
+   "text": "4 new: Teleporter pads, Spidertron and its remote, Crewed rockets, Every vehicle"
   },
   {
    "key": "verb:magic:9",
    "column": 10,
    "row": 18,
    "kind": "sticky",
-   "text": "○ #558 Grow the bar from within: three CelesTech implants, one each for more mana, faster regeneration and quicker casts, each a single implant slot with no tiers."
+   "text": "✓ #558 Grow the bar from within: three CelesTech implants, one each for more mana, faster regeneration and quicker casts, each a single implant slot with no tiers."
   },
   {
    "key": "parts:magic:9",
@@ -1866,7 +1866,7 @@
    "column": 10,
    "row": 20,
    "kind": "sticky",
-   "text": "○ #563 Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth and the Forema…"
+   "text": "○ #563 Break the war engines: the Second Starfall wakes the Sapper Leviathan (make it overreach), the Crane Foreman (knot its booms) and the Iron Harrier (make it stall), and their metals come only from the wrecks: the Leviathan's carbide teeth, the Foreman's…"
   },
   {
    "key": "parts:fight:9",
@@ -1880,7 +1880,7 @@
    "column": 10,
    "row": 22,
    "kind": "sticky",
-   "text": "◐ #943 Land on the Moon: orbit and the Moon's seven biomes, reached by rocket."
+   "text": "✓ #943 Land on the Moon: orbit and the Moon's seven biomes, reached by rocket."
   },
   {
    "key": "parts:explore:9",
@@ -1922,7 +1922,7 @@
    "column": 11,
    "row": 4,
    "kind": "sticky",
-   "text": "○ #1076 Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes."
+   "text": "✓ #2286 Weather the two hazardous Reaches (hazards only where the rule itself is the hazard): radiant heat in the Glassmelt (Core's climate) and sky strikes in the Strikefields (drawn to the tallest conductor, answered by the Act 1 Grounding band). The Stillw…"
   },
   {
    "key": "parts:survive:10",
@@ -1936,7 +1936,7 @@
    "column": 11,
    "row": 6,
    "kind": "sticky",
-   "text": "○ #1074 Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear."
+   "text": "✓ #1074 Rescue each Reach's stranded Iteration at its keeper's hall: the Horologist (Stillwork), Glassblower (Glassmelt), Lineman (Strikefields) and Lens-grinder (Long Noon) move into Wake Hall's lodge and repair their Reach's exotic gear."
   },
   {
    "key": "parts:settle:10",
@@ -1950,7 +1950,7 @@
    "column": 11,
    "row": 8,
    "kind": "sticky",
-   "text": "○ #1076 Build to a Reach's rule: in each Reach one rule changes how a base works (rotation only, free heat but costly cooling, salvage instead of ore, power carried by light along silvered mirrors)."
+   "text": "✓ #2286 Build to a Reach's rule (soft; off-rule machines run at a quarter rate, never refused): rotation only in the Stillwork, free heat with costly cooling in the Glassmelt, current only from sky strikes in the Strikefields, power only as light along mirror…"
   },
   {
    "key": "parts:build:10",
@@ -1964,7 +1964,7 @@
    "column": 11,
    "row": 10,
    "kind": "sticky",
-   "text": "○ #52 Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens."
+   "text": "✓ #52 Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens."
   },
   {
    "key": "parts:make:10",
@@ -1978,21 +1978,21 @@
    "column": 11,
    "row": 12,
    "kind": "sticky",
-   "text": "○ #448 Heat without fuel: Pyrrhium coils in a furnace shell give Blazing or Starfire heat with an empty fuel input."
+   "text": "✓ Heat without fuel: Pyrrhium coils in a furnace shell give Blazing or Starfire heat with an empty fuel input."
   },
   {
    "key": "parts:power:10",
    "column": 11,
    "row": 13,
    "kind": "sticky",
-   "text": "1 new: The four Reach gates: the Great Flywheel, the Mega Foundry, the Discharge Tower and the Prism Array"
+   "text": "1 new: The Reach doors: a rift held open by the Rift Stabilizer"
   },
   {
    "key": "verb:store:10",
    "column": 11,
    "row": 14,
    "kind": "sticky",
-   "text": "○ #1077 Unmake waste: a Nullium bin destroys garbage and tailings outright, the one sink that never fills and leaves no pollution."
+   "text": "✓ #1077 Unmake waste: a Nullium bin destroys garbage and tailings outright, the one sink that never fills and leaves no pollution."
   },
   {
    "key": "parts:store:10",
@@ -2006,7 +2006,7 @@
    "column": 11,
    "row": 16,
    "kind": "sticky",
-   "text": "○ #1081 Ride the Gearward's machinery: turning gear blocks carry you like Create belts, and gusts throw you unless heavy armour holds you or wings ride them."
+   "text": "✓ Cross a stabilized rift: build a Rift Stabilizer round a fallen Reach rift and feed it laser charge to step into the Stillwork, Glassmelt, Strikefields or Long Noon, and use the landing lodestone to return."
   },
   {
    "key": "parts:move:10",
@@ -2020,7 +2020,7 @@
    "column": 11,
    "row": 18,
    "kind": "sticky",
-   "text": "○ #558 Cast in a Reach's school: each Reach's tech makes one focus with one verb: a Tensium spring stores a cast for the next swing, Pyrrhium kiln glass casts with no fuel or reagent, Fulgurium chains each cast to one more target, a Prismium crystal splits a…"
+   "text": "✓ #558 Cast with a Reach's focus crystal (enchanting apparatus from each Reach's tech and exotic): Stillwork Tensium (evocation), Glassmelt Pyrrhium (fire), Strikefields Fulgurium (lightning), Long Noon Prismium (holy). The Hollow seal then gives the schools…"
   },
   {
    "key": "parts:magic:10",
@@ -2034,7 +2034,7 @@
    "column": 11,
    "row": 20,
    "kind": "sticky",
-   "text": "○ #564 Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium…"
+   "text": "○ #564 Take the Reaches' keeper halls (no mid-bosses, no citadel shields): the Escapement, the Crucible Wyrm, the Arc Tyrant and the Prism Choir each guard a key for the Stellar Cannon; Tensium stores a strike for the next swing, Fulgurium arms energy weapons…"
   },
   {
    "key": "parts:fight:10",
@@ -2048,14 +2048,14 @@
    "column": 11,
    "row": 22,
    "kind": "sticky",
-   "text": "○ #1081 Explore the four Reaches: Nether-sized dimensions in any order, each with its own hazard, signature verb, exotic, citadel and boss key."
+   "text": "✓ #2286 Explore the four lean Reaches in any order (2,048 blocks across, one biome each): the Stillwork, the Glassmelt, the Strikefields and the Long Noon, each with its keeper's hall, exotic, stranded Iteration resident and boss key."
   },
   {
    "key": "parts:explore:10",
    "column": 11,
    "row": 23,
    "kind": "sticky",
-   "text": "1 new: The four Reaches: the Gearward, the Kiln, the Stormwire and the Prism"
+   "text": "1 new: The four Reaches: the Stillwork, the Glassmelt, the Strikefields and the Long Noon"
   },
   {
    "key": "ideas:head",

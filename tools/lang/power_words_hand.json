@@ -246,6 +246,10 @@
   "createbigcannons": {
     "createbigcannons.ponder.cannon_crafting/cannon_casting.text_5": "Use Wet Finger to read the dial on the cast."
   },
+  "createrailwaysnavigator": {
+    "block.createrailwaysnavigator.penalty_anchor.tooltip.behaviour2": "Stronger inputs _reduce the penalty_. A full signal _switches the anchor off_. Use _Wet Finger_ to read the penalty dial.",
+    "createrailwaysnavigator.schedule.instruction.prioritized_destination_instruction.settings.avoid_signals_description": "When a control signal holds a train signal at red, the train tries the next priority. Turn this off to wait for green."
+  },
   "draconicevolution": {
     "gui.draconicevolution.reactor.rs_mode.info": "Choose which measurement appears on this reactor part’s dial.",
     "gui.draconicevolution.reactor.field_rate.info": "Power needed to maintain the current field strength. Stronger fields need exponentially more power.",

@@ -3,5 +3,7 @@
   "book.mysticalagriculture.entry.harvester.page.2": "The Harvester will use a bit of power every time it checks a crop for growth. Harvesting fully grown crops uses an increased amount of power. $(br2)These machines can upgraded with $(l:machines/machine_upgrades)Machine Upgrades$(). $(br2)The Harvester can be de-activated with a Signal.",
   "book.mysticalagriculture.entry.infusion_altar.page.1": "The Infusion Altar is a crafting structure that is $(bold)usually$() used to create Mystical Agriculture seeds. The structure consists of 1 Infusion Altar and 8 Infusion Pedestals. $(br2)Once you have a recipe put in place, you just need to activate the altar with a Wand or Signal.",
   "book.mysticalagriculture.entry.soulium_spawner.page.2": "The Spawner will spawn the mob randomly in a 3 block radius around it. $(br2)These machines can upgraded with $(l:machines/machine_upgrades)Machine Upgrades$(). $(br2)The Soulium Spawner can be de-activated with a Signal.",
+  "crop.mysticalagriculture.redstone": "Cinnabar",
+  "crop.mysticalagriculture.redstone_alloy": "Cinnabar Alloy",
   "tooltip.mysticalagriculture.activate_with_redstone": "Activate with a Wand or Signal."
 }
