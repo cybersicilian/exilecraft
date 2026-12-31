@@ -495,7 +495,8 @@
       ],
       "recipe_items": [
         "minecraft:paper",
-        "exile_core:parchment"
+        "exile_core:parchment",
+        "exile_core:wooden_frame"
       ]
     },
     "bind_book": {

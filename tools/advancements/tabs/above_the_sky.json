@@ -1011,12 +1011,12 @@
       "icon": "minecraft:bundle",
       "title": "A shulker box",
       "frame": "task",
-      "description": "Two shulker shells round a chest make a shulker box. It keeps what's in it when you pick it up.",
+      "description": "Put a chest between two shulker shells to make a box. It keeps its contents when picked up. Any dye colour counts.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:above_the_sky/shulker",
-          "say": "A chest that travels full"
+          "say": "A Chest That Travels Full"
         }
       ],
       "parent": "route_outer"
@@ -1229,12 +1229,7 @@
           "say": "Choose one: A Lunar Pantry / A ward ove…"
         }
       ],
-      "parent": "route_moon_home",
-      "recipe_items": [
-        "magnumtorch:diamond_magnum_torch",
-        "exile_core:parchment",
-        "minecraft:paper"
-      ]
+      "parent": "route_moon_home"
     },
     "route_leviathan": {
       "pillar": "fight",

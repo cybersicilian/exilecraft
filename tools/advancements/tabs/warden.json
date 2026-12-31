@@ -1003,11 +1003,7 @@
           "say": "Without a Sound"
         }
       ],
-      "parent": "route_echo",
-      "recipe_items": [
-        "exile_core:parchment",
-        "minecraft:paper"
-      ]
+      "parent": "route_echo"
     },
     "route_eldritch": {
       "pillar": "magic",

@@ -2329,10 +2329,6 @@
       "parent": "route_steam",
       "after": [
         "route_precision"
-      ],
-      "recipe_items": [
-        "exile_core:parchment",
-        "minecraft:paper"
       ]
     },
     "route_crafter": {
@@ -2341,7 +2337,7 @@
       "icon": "create:mechanical_crafter",
       "title": "Mechanical crafter",
       "frame": "task",
-      "description": "Make mechanical crafters at the workbench with electron tubes and brass casings. Place a crafter and connect shaft power. Build a grid of 21 to make a pair of crushing wheels.",
+      "description": "Power a grid of mechanical crafters. Let the drive seat a gear on its rod or bolt a chute together without a hand tool. A grid of 21 makes a pair of crushing wheels.",
       "criteria": [
         {
           "kind": "advancement",

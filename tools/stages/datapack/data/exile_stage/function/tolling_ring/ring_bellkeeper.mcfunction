@@ -3,7 +3,6 @@ gamemode survival @s
 advancement grant @s from exile_core:landfall/root
 advancement grant @s only exile_frontier:tolling_ring/root
 advancement grant @s until exile_frontier:tolling_ring/ring_recovery
-advancement grant @s until exile_frontier:tolling_ring/ring_recovery
 exile trial skill all 5
 give @s exile_core:basket 1
 give @s minecraft:campfire 1

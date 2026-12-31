@@ -3,7 +3,6 @@ gamemode survival @s
 advancement grant @s from exile_core:landfall/root
 advancement grant @s only exile_frontier:tolling_ring/root
 advancement grant @s until exile_frontier:tolling_ring/ring_guard
-advancement grant @s until exile_frontier:tolling_ring/ring_guard
 exile trial skill all 5
 give @s tconstruct:plate_shield 1
 summon minecraft:spider ~4 ~ ~

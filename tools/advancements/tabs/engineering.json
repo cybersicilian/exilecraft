@@ -358,7 +358,9 @@
       "recipe_items": [
         "minecraft:minecart",
         "create:cart_assembler",
-        "botania:mana_pool_minecart"
+        "botania:mana_pool_minecart",
+        "create:iron_sheet",
+        "createaddition:iron_rod"
       ]
     },
     "freight": {
@@ -378,7 +380,8 @@
       ],
       "recipe_items": [
         "minecraft:chest_minecart",
-        "create:cart_assembler"
+        "create:cart_assembler",
+        "create:chute"
       ]
     },
     "switch": {

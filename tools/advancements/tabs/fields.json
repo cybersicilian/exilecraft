@@ -303,7 +303,8 @@
       ],
       "recipe_items": [
         "minecraft:bone_meal",
-        "mysticalagriculture:fertilized_essence"
+        "mysticalagriculture:fertilized_essence",
+        "minecraft:composter"
       ]
     }
   }

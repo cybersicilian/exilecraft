@@ -5,7 +5,6 @@ advancement grant @s from exile_core:landfall/root
 advancement grant @s from exile_frontier:tolling_ring/root
 advancement grant @s only exile_frontier:shards_and_steam/root
 advancement grant @s until exile_frontier:shards_and_steam/amber_grove
-advancement grant @s until exile_frontier:shards_and_steam/amber_grove
 exile trial skill all 10
 give @s alexscaves:pewen_sapling 1
 give @s alexscaves:limestone 4

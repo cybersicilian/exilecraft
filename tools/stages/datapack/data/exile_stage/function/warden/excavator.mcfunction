@@ -14,7 +14,6 @@ advancement grant @s from exile_frontier:foundry_keeper/root
 advancement grant @s from exile_frontier:slag_regent/root
 advancement grant @s only exile_frontier:warden/root
 advancement grant @s until exile_frontier:warden/cinderite
-advancement grant @s until exile_frontier:warden/cinderite
 exile trial skill all 38
 give @s exile_frontier:cinderite_ingot 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Strike a Seam"}]

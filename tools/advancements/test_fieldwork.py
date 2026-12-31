@@ -50,6 +50,17 @@ class FieldWork(unittest.TestCase):
             for key in pair:
                 self.assertTrue(player.has(key), key)
 
+    def test_warehouse_works_without_drawers(self):
+        tab = "exile_frontier:first_spark/"
+        for key in ("route_vault", "vault", "storehouse"):
+            step = self.advs[tab + key]
+            self.assertNotIn("storagedrawers", [c.get("modid") for c in step.get("neoforge:conditions", [])])
+            self.assertNotEqual(step.get("parent"), tab + "drawers")
+        choices = self.advs[tab + "route_vault"]["criteria"]["c0"]["conditions"]
+        self.assertTrue(choices["any"])
+        self.assertEqual({tab + k for k in ("vault", "storehouse", "drawer_controller")},
+                         set(choices["advancements"]))
+
     def test_alternatives_do_not_turn_suppliers_into_requirements(self):
         for name, old, new in [
             ("landfall/hunt", "minecraft:cow", "#exile_core:grazers"),

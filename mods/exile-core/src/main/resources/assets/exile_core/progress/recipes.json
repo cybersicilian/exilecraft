@@ -204,7 +204,8 @@
   ],
   "exile_core:construction/paper": [
     "minecraft:paper",
-    "exile_core:parchment"
+    "exile_core:parchment",
+    "exile_core:wooden_frame"
   ],
   "exile_core:construction/plant_pot": [
     "minecraft:flower_pot",
@@ -317,7 +318,9 @@
   "exile_core:engineering/cart": [
     "minecraft:minecart",
     "create:cart_assembler",
-    "botania:mana_pool_minecart"
+    "botania:mana_pool_minecart",
+    "create:iron_sheet",
+    "createaddition:iron_rod"
   ],
   "exile_core:engineering/cobalt_upgrade": [
     "exile_core:cobalt_speed_upgrade",
@@ -349,7 +352,8 @@
   ],
   "exile_core:engineering/freight": [
     "minecraft:chest_minecart",
-    "create:cart_assembler"
+    "create:cart_assembler",
+    "create:chute"
   ],
   "exile_core:engineering/goggles": [
     "create:goggles"
@@ -418,7 +422,8 @@
   ],
   "exile_core:fields/meal": [
     "minecraft:bone_meal",
-    "mysticalagriculture:fertilized_essence"
+    "mysticalagriculture:fertilized_essence",
+    "minecraft:composter"
   ],
   "exile_core:fields/packet": [
     "exile_genomics:seed_packet"
@@ -740,7 +745,8 @@
   ],
   "exile_core:husbandry/lead": [
     "minecraft:lead",
-    "crittersandcompanions:silk_lead"
+    "crittersandcompanions:silk_lead",
+    "exile_core:rope_hinge"
   ],
   "exile_core:husbandry/loupe": [
     "exile_genomics:breeders_loupe"
@@ -1812,9 +1818,9 @@
     "rocketnautics:titanium_alloy"
   ],
   "exile_frontier:above_the_sky/route_ward": [
-    "magnumtorch:diamond_magnum_torch",
     "exile_core:parchment",
-    "minecraft:paper"
+    "minecraft:paper",
+    "magnumtorch:diamond_magnum_torch"
   ],
   "exile_frontier:above_the_sky/selenarch": [
     "exile_frontier:lodestar"
@@ -3324,10 +3330,14 @@
     "goety:dark_altar"
   ],
   "exile_frontier:slag_regent/route_fireproof": [
+    "exile_core:parchment",
+    "minecraft:paper",
+    "tconstruct:bloodshroom_planks",
     "minecraft:crimson_planks",
     "minecraft:warped_planks",
-    "exile_core:parchment",
-    "minecraft:paper"
+    "tconstruct:greenheart_planks",
+    "tconstruct:skyroot_planks",
+    "goety:haunted_planks"
   ],
   "exile_frontier:slag_regent/route_foundry": [
     "tconstruct:foundry_controller"
@@ -3552,7 +3562,16 @@
     "minecraft:bone_block",
     "create:brass_block",
     "create:zinc_block",
-    "minecraft:iron_block"
+    "minecraft:iron_block",
+    "minecraft:coal_block",
+    "minecraft:dried_kelp_block",
+    "minecraft:redstone_block",
+    "minecraft:lapis_block",
+    "minecraft:copper_block",
+    "minecraft:gold_block",
+    "minecraft:raw_iron_block",
+    "minecraft:raw_copper_block",
+    "minecraft:raw_gold_block"
   ],
   "exile_frontier:tolling_ring/retort": [
     "exile_core:retort"
@@ -3810,7 +3829,16 @@
     "minecraft:bone_block",
     "create:brass_block",
     "create:zinc_block",
-    "minecraft:iron_block"
+    "minecraft:iron_block",
+    "minecraft:coal_block",
+    "minecraft:dried_kelp_block",
+    "minecraft:redstone_block",
+    "minecraft:lapis_block",
+    "minecraft:copper_block",
+    "minecraft:gold_block",
+    "minecraft:raw_iron_block",
+    "minecraft:raw_copper_block",
+    "minecraft:raw_gold_block"
   ],
   "exile_frontier:tolling_ring/route_press": [
     "create:mechanical_press"
@@ -4191,10 +4219,10 @@
     "oritech:foundry_block"
   ],
   "exile_frontier:wither/route_engine": [
-    "createdieselgenerators:diesel_engine",
-    "createdieselgenerators:large_diesel_engine",
     "exile_core:parchment",
-    "minecraft:paper"
+    "minecraft:paper",
+    "createdieselgenerators:diesel_engine",
+    "createdieselgenerators:large_diesel_engine"
   ],
   "exile_frontier:wither/route_extruder": [
     "create_mechanical_extruder:mechanical_extruder",

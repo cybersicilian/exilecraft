@@ -138,6 +138,8 @@ def step_commands(t, nid, n, act, steps, acts_tabs):
             if o.get("kind") == "advancement":
                 lines.append(f"advancement grant @s until {o['match']}")
     deps = ([qual(t, n["parent"])] if n.get("parent") else []) + [qual(t, a) for a in n.get("after", [])]
+    # A displayed parent is often also an explicit prerequisite. Grant its path once.
+    deps = list(dict.fromkeys(deps))
     for d in deps:
         lines.append(f"advancement grant @s until {d}")
     lines.append(f"exile trial skill all {BAND[min(act, 10)]}")
@@ -159,8 +161,11 @@ def step_commands(t, nid, n, act, steps, acts_tabs):
             lines.append(f"exile boss {boss} trial")
         elif boss:
             lines += VANILLA_BOSS[boss]
-        elif kind == "kill" and PLAIN_ID.match(m):
-            lines.append(f"summon {m} ~4 ~ ~")
+        elif kind == "kill":
+            # Keep the example creature when the same hunt admits a family by tag.
+            concrete = [v.strip() for v in m.split("|") if not v.strip().startswith("#")]
+            if len(concrete) == 1 and PLAIN_ID.fullmatch(concrete[0]):
+                lines.append(f"summon {concrete[0]} ~4 ~ ~")
         elif kind == "biome" and "*" not in m:
             lines.append(f"locate biome {m}")
         elif kind == "dimension":

@@ -1007,21 +1007,15 @@
       "icon": "minecraft:crimson_fungus",
       "title": "Supply a Nether Outpost",
       "frame": "task",
-      "description": "Crouch and mark a single-item store in the Nether twice with parchment or paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot.",
+      "description": "In the Nether, crouch and mark one store twice with parchment or paper. Draw and restore stock while it stays closed. Or gather eight fireproof planks such as Bloodshroom, crimson or warped wood.",
       "criteria": [
         {
           "kind": "advancement",
           "match": "exile_frontier:slag_regent/nether_depot|exile_frontier:slag_regent/fireproof",
-          "say": "Choose one: Nether Supply Post / Wood t…"
+          "say": "Choose one: Nether Supply Post / Wood T…"
         }
       ],
-      "parent": "route_nether",
-      "recipe_items": [
-        "minecraft:crimson_planks",
-        "minecraft:warped_planks",
-        "exile_core:parchment",
-        "minecraft:paper"
-      ]
+      "parent": "route_nether"
     },
     "route_blaze": {
       "pillar": "power",

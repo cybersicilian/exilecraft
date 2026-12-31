@@ -245,7 +245,16 @@
         "minecraft:bone_block",
         "create:brass_block",
         "create:zinc_block",
-        "minecraft:iron_block"
+        "minecraft:iron_block",
+        "minecraft:coal_block",
+        "minecraft:dried_kelp_block",
+        "minecraft:redstone_block",
+        "minecraft:lapis_block",
+        "minecraft:copper_block",
+        "minecraft:gold_block",
+        "minecraft:raw_iron_block",
+        "minecraft:raw_copper_block",
+        "minecraft:raw_gold_block"
       ]
     },
     "brass": {
@@ -2498,7 +2507,7 @@
       "icon": "minecraft:iron_block",
       "title": "Press goods into blocks (cold, wet, hot)",
       "frame": "task",
-      "description": "No block of anything is packed by hand. Put nine in a basin under the press: crops and coal cold, powders with water in the basin, ingots and raw ore over a lit blaze burner.",
+      "description": "Run a basin under a mechanical press three ways. Pack rice or hay cold, add water for a sugar cube or bone block, then heat the basin over a lit blaze burner for brass, zinc or iron.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2634,10 +2643,6 @@
       "parent": "route_cast_iron",
       "after": [
         "route_press"
-      ],
-      "recipe_items": [
-        "exile_core:parchment",
-        "minecraft:paper"
       ]
     },
     "route_fan": {

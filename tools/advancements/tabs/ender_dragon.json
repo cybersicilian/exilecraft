@@ -969,13 +969,6 @@
       "parent": "route_star",
       "after": [
         "exile_frontier:wither/route_processor"
-      ],
-      "recipe_items": [
-        "exile_core:parchment",
-        "minecraft:paper",
-        "ae2:molecular_assembler",
-        "ae2:pattern_provider",
-        "create:factory_gauge"
       ]
     },
     "route_uranium": {

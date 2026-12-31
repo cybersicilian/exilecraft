@@ -1397,7 +1397,7 @@
      }
     ],
     "icon": "minecraft:crimson_fungus",
-    "description": "Crouch and mark a single-item store in the Nether twice with paper. Draw stock and restore the mark with the store closed, or gather eight crimson or warped planks for a fireproof depot."
+    "description": "In the Nether, crouch and mark one store twice with parchment or paper. Draw and restore stock while it stays closed. Or gather eight fireproof planks such as Bloodshroom, crimson or warped wood."
    },
    {
     "id": "blaze",
@@ -1940,7 +1940,7 @@
      }
     ],
     "icon": "createdieselgenerators:engine_piston",
-    "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works."
+    "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with parchment or paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works."
    },
    {
     "id": "laser",
@@ -2443,7 +2443,7 @@
      }
     ],
     "icon": "magnumtorch:diamond_magnum_torch",
-    "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch."
+    "description": "Keep a sealed lunar home supplied. With its owner present, crouch and mark a store of one food twice with parchment or paper. Draw and restore stock with it closed. Or protect the yard with a Diamond Magnum Torch."
    },
    {
     "id": "leviathan",

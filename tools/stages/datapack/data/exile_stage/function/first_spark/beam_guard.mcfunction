@@ -7,7 +7,6 @@ advancement grant @s from exile_frontier:tolling_ring/root
 advancement grant @s from exile_frontier:shards_and_steam/root
 advancement grant @s only exile_frontier:first_spark/root
 advancement grant @s until exile_frontier:first_spark/cannon
-advancement grant @s until exile_frontier:first_spark/cannon
 advancement grant @s until exile_frontier:first_spark/root
 advancement grant @s until exile_frontier:first_spark/monument
 exile trial skill all 15

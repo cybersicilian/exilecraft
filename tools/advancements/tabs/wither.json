@@ -1040,13 +1040,7 @@
           "say": "Choose one: Clean Delivery / Combustion"
         }
       ],
-      "parent": "route_oil",
-      "recipe_items": [
-        "createdieselgenerators:diesel_engine",
-        "createdieselgenerators:large_diesel_engine",
-        "exile_core:parchment",
-        "minecraft:paper"
-      ]
+      "parent": "route_oil"
     },
     "route_laser": {
       "pillar": "power",

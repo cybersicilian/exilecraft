@@ -308,7 +308,8 @@
       ],
       "recipe_items": [
         "minecraft:lead",
-        "crittersandcompanions:silk_lead"
+        "crittersandcompanions:silk_lead",
+        "exile_core:rope_hinge"
       ]
     },
     "water_trough": {

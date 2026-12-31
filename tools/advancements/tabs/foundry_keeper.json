@@ -979,7 +979,7 @@
       "icon": "minecraft:diamond",
       "title": "Superheat the press for gem blocks",
       "frame": "task",
-      "description": "Gems and crystals sinter into a block only on a superheated basin: feed the blaze burner under it a blaze cake, then press nine diamonds or emeralds.",
+      "description": "Feed a blaze cake to the burner beneath the basin. Press nine Regalium or Utherium crystals from the Undergarden. Nine emeralds, nine diamonds or four Celestial Crystals also work.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1041,13 +1041,6 @@
       "parent": "route_steel",
       "after": [
         "exile_frontier:first_spark/route_vault"
-      ],
-      "recipe_items": [
-        "create:package_frogport",
-        "create:packager",
-        "create:chain_conveyor",
-        "minecraft:paper",
-        "exile_core:parchment"
       ]
     },
     "route_hv": {

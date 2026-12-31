@@ -403,7 +403,7 @@
     },
     "vault": {
       "pillar": "store",
-      "parent": "drawers",
+      "parent": "spark",
       "icon": "create:item_vault",
       "title": "Stock a Vault",
       "description": "Feed two kinds of goods into an item vault with a funnel or hopper. Use the stocked vault to inspect it.",
@@ -2240,9 +2240,6 @@
       "icon": "create:brass_funnel",
       "title": "Stock a warehouse",
       "frame": "task",
-      "requires": [
-        "storagedrawers"
-      ],
       "description": "Put two kinds of goods into one storage system. Use a drawer controller, an item vault or a formed storehouse controller while the goods are inside.",
       "criteria": [
         {
@@ -2269,11 +2266,7 @@
           "say": "Enough Is Enough"
         }
       ],
-      "parent": "route_spark",
-      "recipe_items": [
-        "exile_core:parchment",
-        "minecraft:paper"
-      ]
+      "parent": "route_spark"
     },
     "route_wheels": {
       "pillar": "move",
