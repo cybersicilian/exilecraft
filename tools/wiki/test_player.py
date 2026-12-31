@@ -144,7 +144,8 @@ class PlayerWikiTests(unittest.TestCase):
     def test_spellbuilding_guides_link_both_ways_and_render_the_live_tables(self):
         with patch.object(build, "W", build.Wiki()), patch.object(build, "TITLE_MAP", {}):
             guides = [g for g in build.guides(None, False)
-                      if g["s"] in ("guide-magic", "guide-spellbuilding", "guide-wand-decks", "guide-glyph-recipes", "guide-rune-power")]
+                      if g["s"] in ("guide-magic", "guide-spellbuilding", "guide-wand-decks", "guide-glyph-recipes",
+                                    "guide-rune-power", "guide-signal-wiring")]
             data = {"meta": {"reference": False}, "pages": [], "guides": guides, "items": {}}
             site = Site(data, lambda spec: None)
             player_content.connect(site, Atlas(site))
@@ -168,6 +169,9 @@ class PlayerWikiTests(unittest.TestCase):
             self.assertIn("guide-rune-power.html", bodies["guide-spellbuilding"])
             power = bodies["guide-rune-power"]
             self.assertIn("guide-spellbuilding.html", power)
+            self.assertIn("guide-signal-wiring.html", power)
+            self.assertIn("Signal Links", power)
+            self.assertIn("directly under Store", power)
             for phrase in ("Hydroangeas", "Gourmaryllis", "Conduit Binder", "Resonance Distributor",
                            "Conservation", "Livingrock", "Abundance", "Fluix", "Manasteel", "Cobalt",
                            "Resonance Reclaimer", "Petal Apothecary", "Blood Altar", "Emergency"):

@@ -7,6 +7,7 @@ import power_audit as audit
 class AuditTest(unittest.TestCase):
     def test_retired(self):
         for line in ("Redstone", "§cRedstone Dust", "A _redstone_ signal", "Use a comparator here.",
+                     "Point a repeater from that receiver.", "Point the **repeater** into the block.",
                      "Insert a Repeater", "Use Cinnabar Wire.", "[Redstone](redstone.md)",
                      "[[signal|Redstone]]", "signal signal", "Lay dust as wire"):
             with self.subTest(line=line):
@@ -14,6 +15,7 @@ class AuditTest(unittest.TestCase):
 
     def test_current(self):
         for line in ("A Signal Wire carries a pulse. Energy Wire carries FE.", "Cinnabar Dust",
+                     "Point a Repeater at the target.", "[[create:redstone_link|Signal Links]]",
                      "Harrier’s Repeater", "Mechanical Repeater Modifier", "Take Test Lamp",
                      "minecraft:comparator", "control.redstone", "setting.redstone", "#c:dusts/redstone", "icon-redstone-7.png",
                      "See [Signal](books/redstone/guide.md)", "$(l:parts/comparator)Threshold Switch$(/l)"):

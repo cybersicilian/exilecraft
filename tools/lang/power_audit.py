@@ -32,6 +32,7 @@ STALE = re.compile(
     r"(?i)(?<!\w)(?:redstone|comparators?|pulse (?:extender|repeater|timer)s?|"
     r"sequenced pulse generators?|signal (?:comparators?|repeaters?|strengths?|signals?)|"
     r"cinnabar (?:wires?|wiring|signals?|power|pulses?|sensitivity|flux)|"
+    r"point (?:the |a )?repeaters? (?:from|into)|"
     r"(?:place|lay|connect|insert|wire) (?:the |an? |some )?(?:(?:cinnabar )?dust (?:as|like) wire|repeaters?))\b")
 DATA = re.compile(
     r"\$\([^)]*\)|\]\([^)\n]*\)|\[\[[^]|\n]+(?=\|)|"
