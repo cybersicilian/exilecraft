@@ -493,11 +493,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 14:39 MST** · codex-mcp-client · `h-319581` — Expanded Lua worker commands (#3858). **Next:** On authorized build run both worker GameTests and real terminal, work selection and fallback checks.
 - **2026-12-31 14:36 MST** · codex-mcp-client · `h-14663b` — Storage cleanup verified 7c874e90dc560fba42f148abd39a32d45d225501 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 - **2026-12-31 14:15 MST** · codex-mcp-client · `h-f73e2c` — Added Shared Lua Orders for seven targets (#3858). **Next:** Run the hold GameTest and verify all seven in the next authorized pack build. **Issues:** opened #3858.
 - **2026-12-31 12:52 MST** · codex-mcp-client · `h-fa941b` — Verified all three .10 systems through 331d2c329 (#3838). **Next:** Keep builds and publishing on hold.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 11:33 MST** · codex-mcp-client · `h-1c2558` — Redstone Checks eaad25272d and f1caef82e8 (#3838). **Next:** Keep the build hold.
 - **2026-12-31 11:27 MST** · codex-mcp-client · `h-433b69` — Regional Supplies (#3838). **Next:** Keep the build hold.
 - **2026-12-31 11:10 MST** · codex-mcp-client · `h-c04b32` — Production Orders (#3848). **Next:** Serial #3849.
