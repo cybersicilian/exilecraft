@@ -126,7 +126,9 @@
     ],
     "mechanical": [
       "tfmg:coke_oven",
-      "satiscraftory:miner_mk1",
+      "satiscraftory:miner_mk1"
+    ],
+    "generators": [
       "satiscraftory:biomass_burner"
     ],
     "furnaces": [
