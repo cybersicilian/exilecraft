@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-31 · [Signals and Measurements](tools/wiki/player/guide-signal-wiring.md#read-the-gauges) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Offline checks passed. No Gradle build or boot. At the next authorized cut, compare panel, goggles, Jade and recipe readings. Check a 1,000 mB fill, AE2 steps, cargo, climate, Wet Finger, Count, the one-way cell cut and framed controls.
+**2026-12-31 · [Gauges and Signals](tools/wiki/player/guide-signal-wiring.md#read-the-gauges) · #3838.** Offline only. Next authorized cut checks AE2 steps, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
 
 **2026-12-30 · [P01 Private Testing](https://github.com/cybersicilian/exilecraft/issues/3838).** Ian cancelled cf1ed0e10 at 19:39 MST. Keep the failed log and discard no original inputs. A later explicit reply approved one corrected attempt and one separate follow-up, exclusively through h-359b96. Core needs the pinned Vampirism API and Sable with its embedded companion. Recheck all six owners before admission. Keep 71 and 75 for saved stock. Private Lens runs with the actual five data packs, 217 settings and disposable seed 35173 first. Use a separate local Commons W3838-01. Keep hosted writes off and peer tests deferred. [Live checks](http://exo/office/o-4eb12b2d6f14) remain open.
 
@@ -492,7 +492,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
-- #3838 · Convert at the display and input boundaries so existing saves, recipe quantities and transfer limits keep their meaning. Use the pack scales of 100 J per FE, 10 W per SU, 20 ticks per second, 1 m per block and 1 kg per ordinary stone load. Keep 1 B = 1,000 mB. Check the pinned hooks offline with `python3 -B tools/lang/check_readouts.py pack-run/client/mods`.
+- #3838 · Convert at display and entry to preserve saves. Keep 1 B = 1,000 mB. `python3 -B tools/lang/check_readouts.py`.
 
 - #3821 · Both cabinet views use the same task bindings. A grip follows the installed rack and face revision so a reload ends it and an adjacent refit leaves it in place. Read local redstone separately from relay demand. A fitted route shares the native reading and transfer limits. Keep inventory transfers in the opened panel. Suppress the legacy lever under an active desk.
 
