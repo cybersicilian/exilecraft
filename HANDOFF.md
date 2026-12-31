@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 11:27 MST, by codex-mcp-client: Regional Supplies (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 11:33 MST, by codex-mcp-client: Redstone Checks eaad25272d and f1caef82e8 (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-31 · [Guide #3774](http://exo/office/o-aed73d0a1fc9)** · Private .9 passed 38/38.
 
-**2026-12-31 · Signals #3838.** Offline through 5128789f98. Check AE2 steps, Store alarms, Signal Dial, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
+**2026-12-31 · Signals #3838.** [Offline checks](tools/pack-audit/README.md). In play verify AE2 steps, Store alarms, Signal Dial, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
 
 **2026-12-31 · [Nightly .10 Source Integration](https://github.com/cybersicilian/exilecraft/issues/3838).** Local source includes Multiblock 354e8f777, panels 66f2e99df, Spellforging 5c7f0f224, City Management 39def7c67, staffing a1fd24cee, labels 8e55ba8b2 and custody 8daa75573. All 442 source reviews and [ten client and nine server .9 trials](https://github.com/cybersicilian/exilecraft/issues/3751) complete. Ten removals landed at b0a45f8ba. Retire the three-only plan. Both P01 stops (cf1ed0e10, 1ae29ddf0) and fixes stand. [Private Harvest H01](http://exo/office/o-9993b05f5c22) a30fea22e failed SignalTraceTest line 69. e83044c73 corrects both signal labels in the test. Full rerun pending. No usable package or film. Hold builds and publishing pending approval. [M01](http://exo/office/o-eaa991dc86d9) awaits #3845. Earlier-build footage only, Mill then Furnace. No push, hosted writes or original saves. [Full play](http://exo/office/o-4eb12b2d6f14) deferred, 35173 before solo W3838-01. Peer checks deferred.
 
@@ -519,6 +519,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 11:33 MST** · codex-mcp-client · `h-1c2558` — Redstone Checks eaad25272d and f1caef82e8 (#3838). **Next:** Keep the build hold.
 - **2026-12-31 11:27 MST** · codex-mcp-client · `h-433b69` — Regional Supplies (#3838). **Next:** Keep the build hold.
 - **2026-12-31 11:10 MST** · codex-mcp-client · `h-c04b32` — Production Orders (#3848). **Next:** Serial #3849.
 <!-- /composite:deltas -->
