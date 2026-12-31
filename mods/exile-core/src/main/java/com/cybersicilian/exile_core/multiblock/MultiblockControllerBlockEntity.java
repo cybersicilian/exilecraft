@@ -279,6 +279,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
 
         @Override public Component name() { return Component.translatable("exile_core.multiblock." + definitionId.getPath()); }
         @Override public MachinePanel.Era era() { return MachinePanel.Era.ofAct(definition().orElseThrow().act()); }
+        @Override public java.util.Set<String> upgradeKinds() { return MultiblockControllerBlockEntity.this.buildingUpgradeKinds(); }
         @Override public MultiblockDefinition.UpgradeSpec upgradeSpec() { return definition().orElseThrow().upgrades(); }
         @Override public List<BlockPos> footprint() { return be.footprint(definition().orElseThrow(), rotation); }
     }
