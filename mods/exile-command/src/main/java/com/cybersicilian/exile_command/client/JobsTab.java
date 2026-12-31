@@ -546,9 +546,13 @@ public final class JobsTab {
             var specialty = finder.skill(r);
             if (skill < lack && !specialty.isEmpty()) {
                 if (over == Cell.SKILL) g.fill(cx + skill, ry, cx + lack, ry + rowH - 1, HOVER);
-                SkillTable.heading(g, font, specialty, cx + skill + 8, ry, 16);
-                if (lack - skill >= 42) TownInk.label(g, font, SkillTable.skill(specialty).getString(),
-                        cx + skill + 17, ry + 5, lack - skill - 19, TEXT);
+                String name = SkillTable.skill(specialty).getString();
+                int room = lack - skill, text = font.width(name);
+                // Keep the whole name where it fits. The icon, tooltip and narration cover narrow columns.
+                if (text + 19 <= room || text + 4 > room)
+                    SkillTable.heading(g, font, specialty, cx + skill + 8, ry, 16);
+                if (text + 4 <= room)
+                    g.drawString(font, name, cx + skill + (text + 19 <= room ? 17 : 2), ry + 5, TEXT, false);
             }
             if (!r.closed() && !r.lack().isEmpty() && (active || hov || finder.find.filtered())) {
                 if (w - lack >= 44) TownInk.label(g, font, missing(r.lack()), cx + lack + 1, ry + 5,
