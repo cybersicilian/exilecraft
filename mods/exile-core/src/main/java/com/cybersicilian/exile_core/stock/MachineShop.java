@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -177,6 +178,8 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
     @Override
     public boolean ticks() { return true; }
 
+    @Override public int maxPanelLanes() { return 8; }
+
     @Override
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
@@ -186,14 +189,20 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
         int period = ups.ticks(BASE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) cut(m, level, ups.jobs(), laserGrade(m));
+        if (MachineSettings.running(m)) cut(m, level, PanelControl.jobs(m, ups.jobs()), laserGrade(m));
         m.changed();
     }
 
     /** How many pieces the next pass takes: what the rack holds, up to {@code jobs} x {@link #BATCH}, that the charge pays for. */
-    static int pass(FormedMachine m, FormedStock s, int jobs) {
+    static int pass(FormedMachine m, FormedStock s, int jobs, boolean laser) {
         int fe = Math.max(1, feFor(m));
-        return Math.min(Math.min(s.count(), Math.max(1, jobs) * BATCH), charge(m) / fe);
+        int pieces = Math.min(Math.min(s.count(), Math.max(1, jobs) * BATCH), charge(m) / fe);
+        // Release whole extra lanes first. A single funded pass still commits atomically.
+        if (m.level() instanceof ServerLevel level) {
+            while (pieces > BATCH && !s.fits(Machining.parts(level, s.kind(), ShopPanel.plan(m), pieces, laser)))
+                pieces = ((pieces - 1) / BATCH) * BATCH;
+        }
+        return pieces;
     }
 
     /**
@@ -204,7 +213,7 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
      */
     static int cut(FormedMachine m, ServerLevel level, int jobs, boolean laser) {
         FormedStock s = stock(m);
-        int n = pass(m, s, jobs);
+        int n = pass(m, s, jobs, laser);
         if (n <= 0) return 0;
         List<ItemStack> made = Machining.parts(level, s.kind(), ShopPanel.plan(m), n, laser);
         if (made.isEmpty() || !s.fits(made) || !FormedEnergyFaces.Charge.spend(m, CHARGE, n * feFor(m))) return 0;

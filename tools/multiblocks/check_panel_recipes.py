@@ -38,7 +38,7 @@ def check():
             assert recipe == module_recipe(panel, grade, TIERS), name
             assert recipe['result'] == {'id': full, 'count': 1} and full not in ids, name
             ids.add(full)
-            assert lang['item.exile_core.' + name] == (grade+'_'+panel.part).replace('_',' ').title()
+            assert lang['item.exile_core.' + name] == (grade+'_'+panel.part).replace('operator_panel','control_panel').replace('_',' ').title()
             assert ledger[full]['name'] == lang['item.exile_core.' + name]
             assert ledger[full]['station'] == ledger[f'exile_core:{grade}_machine_frame']['station']
             assert stations[full] == [ledger[full]['station'].replace('exile:', 'exile_core:')], name
@@ -60,17 +60,23 @@ def check():
             canonical = min(grid, tuple(row[::-1] for row in grid))
             assert canonical not in shapes, name
             shapes.add(canonical)
-            for suffix in ('','_moving') if role not in ('panel','meter','relay') else ('',):
+            for suffix in ('','_moving') if role != 'panel' else ('',):
                 assert read(ASSETS/f'models/formed/facades/{name}{suffix}.json')['elements']
             assert read(ASSETS/f'models/item/{name}.json')['elements']
-    assert len(ids) == 48
-    assert {'exile_core:'+s for s in ('operator_panel','charge_meter','charge_relay')} <= ids
-    rates = re.findall(r'^    ([A-Z]+)\(([\d_]+), ([\d_]+), ([\d_]+)\)', (JAVA/'PanelGrade.java').read_text(), re.M)
+    assert len(ids) == 36 and 'exile_core:operator_panel' in ids
+    for grade in TIERS:
+        assert lang['tooltip.exile_core.operator_panel.'+grade]
+        for part in ('charge_meter', 'charge_relay'):
+            name = part if grade == 'brass' else grade+'_'+part
+            assert 'exile_core:'+name not in ledger and 'exile_core:'+name not in stations
+            assert not (DATA/f'recipe/{name}.json').exists()
+    rates = re.findall(r'^    ([A-Z]+)\(([\d_]+), ([\d_]+), ([\d_]+), (\d)\)', (JAVA/'PanelGrade.java').read_text(), re.M)
     assert [r[0].lower() for r in rates] == list(TIERS)
     ring = read(DATA/'exile/multiblocks/fusion_reactor.json')['properties']['fusion_reactor']['fe_per_tick']
-    for i, (grade, items, fluid, power) in enumerate(rates):
+    for i, (grade, items, fluid, power, lanes) in enumerate(rates):
+        assert int(lanes) == (1, 1, 1, 2, 4, 8)[i], grade
         assert 64 // int(items) == 8000 // int(fluid) == 64 >> i, grade
-        assert int(power) > (int(rates[i-1][-1]) if i else 0), grade
+        assert int(power) > (int(rates[i-1][3]) if i else 0), grade
         if i >= 3:
             assert int(power) == (i-2)*ring, grade
     print(f'{len(ids)} unique panel recipes, six matching grids, stock Acts, labels, models and rates OK')

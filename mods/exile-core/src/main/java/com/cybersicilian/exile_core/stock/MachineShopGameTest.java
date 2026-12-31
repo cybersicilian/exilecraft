@@ -155,7 +155,27 @@ public final class MachineShopGameTest {
                 h.assertTrue(cut.is(wire.getItem()) && cut.getCount() == 4 * wire.getCount(), "the beam cuts four plates to wire");
             }
 
-            int left = MachineShop.stock(master).count();
+            // A two-lane order pays for every piece. A short bin can shed the extra lane.
+            MachineSettings.set(master, ShopPanel.PLAN, PartsPlan.PLATES.ordinal());
+            int lane = MachineShop.BATCH;
+            behaviour.use(master, MachineShop.RACK, player, InteractionHand.MAIN_HAND,
+                    new ItemStack(Items.IRON_INGOT, 2 * lane), hit);
+            feed(power, 2 * lane * cost);
+            var loaded = MachineShop.stock(master);
+            var tight = MachineShop.stock(master);
+            tight.table().clear();
+            for (int i = 0; i < tight.slots() - 1; i++) tight.lay(new ItemStack(Items.STONE, 64));
+            int lastSpace = sheet.getMaxStackSize() - lane * sheet.getCount();
+            if (lastSpace > 0) tight.lay(sheet.copyWithCount(lastSpace));
+            h.assertTrue(MachineShop.pass(master, tight, 2, false) == lane, "extra pass blocked a fitting pass");
+            int energy = MachineShop.charge(master);
+            int before = count(loaded, sheet.getItem());
+            h.assertTrue(MachineShop.cut(master, level, 2, false) == 2 * lane, "two funded passes");
+            var after = MachineShop.stock(master);
+            h.assertTrue(loaded.count() - after.count() == 2 * lane
+                    && energy - MachineShop.charge(master) == 2 * lane * cost
+                    && count(after, sheet.getItem()) - before == 2 * lane * sheet.getCount(), "parallel pass balance");
+            int left = after.count();
             level.destroyBlock(frame, true);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the frame unforms the shop");
             int dropped = level.getEntitiesOfClass(ItemEntity.class, new AABB(controller).inflate(3)).stream()

@@ -1,1 +1,0 @@
-{"type":"exile_core:shaped","category":"misc","pattern":["PAP","SCS","BPB"],"key":{"C":{"item":"exile_core:brass_machine_core"},"P":{"tag":"c:plates/brass"},"S":{"tag":"c:screws/brass"},"A":{"item":"exile_core:starglass_shard"},"B":{"item":"exile_core:brass_wire"}},"result":{"id":"exile_core:charge_meter","count":1}}

@@ -60,6 +60,7 @@ public final class MachineSettings {
         machine.data().put(TAG, all);
         PanelHost target = machine instanceof FormedHost h ? h.machine() : machine;
         if (target instanceof FormedMasterBlockEntity master) {
+            com.cybersicilian.exile_core.multiblock.form.PanelControl.changed(master, def);
             if (def.equals(RUN) || def.equals(REDSTONE)) master.body().refreshState(master);
             if (def.equals(FEED) || def.equals(EJECT)) master.invalidateFaces();
         }

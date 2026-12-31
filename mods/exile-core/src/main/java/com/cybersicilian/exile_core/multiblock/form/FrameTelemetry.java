@@ -20,11 +20,21 @@ public final class FrameTelemetry {
     public static Reading sample(Level level, BlockPos pos, Direction facing) {
         if (!level.isLoaded(pos)) return null;
         if (!(level.getBlockEntity(pos) instanceof FormedPartBlockEntity part) || !part.fitted()
-                || part.rack().role(facing)!=FrameSocket.Role.METER) return null;
+                || facing==null) return null;
+        var role=part.rack().role(facing);
+        if (role!=FrameSocket.Role.PANEL && role!=FrameSocket.Role.METER) return null;
         var m=FormedParts.loadedMaster(level,pos).orElse(null);
-        if (m==null || !FrameSocket.allows(m,pos,FrameSocket.Role.METER,facing) || m.knownLayout().isEmpty()) return null;
-        var ports=FramePlans.get(m.definition(),m.spec()).ports();
-        var cells=m.layout().cellsOf(ports.getOrDefault("receiver",ports.get("generator")));
+        return m!=null && FrameSocket.allows(m,pos,role,facing) ? local(m) : null;
+    }
+
+    static Reading local(FormedMasterBlockEntity m) {
+        var level=m.level();
+        var plan=FramePlans.get(m.definition(),m.spec());
+        if (plan==null || m.knownLayout().isEmpty()) return null;
+        var ports=plan.ports();
+        var port=ports.getOrDefault("receiver",ports.get("generator"));
+        if (port==null) return null;
+        var cells=m.layout().cellsOf(port);
         if (cells.isEmpty()) return null;
         var target=m.worldPos(cells.getFirst());
         if (FormedParts.loadedMaster(level,target).orElse(null)!=m) return null;
@@ -40,8 +50,9 @@ public final class FrameTelemetry {
                 || !part.fitted()) return false;
         var m=FormedParts.loadedMaster(level,pos).orElse(null);
         if (m!=null) for (var side:part.rack().faces()) {
-            if (part.rack().role(side)==FrameSocket.Role.RELAY && part.rack().demand(side)
-                    && FrameSocket.allows(m,pos,FrameSocket.Role.RELAY,side)) return true;
+            var role=part.rack().role(side);
+            if ((role==FrameSocket.Role.RELAY || role==FrameSocket.Role.PANEL) && part.rack().demand(side)
+                    && FrameSocket.allows(m,pos,role,side)) return true;
         }
         return false;
     }

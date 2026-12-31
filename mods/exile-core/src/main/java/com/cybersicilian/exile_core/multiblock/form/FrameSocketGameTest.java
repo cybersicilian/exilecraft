@@ -78,6 +78,8 @@ public final class FrameSocketGameTest {
             ((com.cybersicilian.exile_core.wiring.WireBundleBlockEntity)level.getBlockEntity(p)).relink();
         var reading=com.cybersicilian.exile_core.wiring.ChargeCircuit.read(level,b,front);
         h.assertTrue(reading.sources()==1 && reading.joules()==260000 && reading.demand(false,20,80),"meter to relay");
+        h.assertTrue(com.cybersicilian.exile_core.wiring.ChargeCircuit.read(level,b,front,red,m.controllerPos())
+                .sources()==0,"panel received its own reading");
         var relay=level.getBlockState(b);
         var socket=(FrameSocket)relay.getBlock();
         socket.tick(relay,level,b,level.random);
@@ -94,6 +96,30 @@ public final class FrameSocketGameTest {
         socket.tick(relay,level,b,level.random);
         h.assertTrue(!MachineSettings.powered(m) && MachineSettings.running(m),"disconnected relay still requesting work");
         h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.PANEL,PanelGrade.BRASS)) && FrameSocket.mount(m,b,front,FacadeItem.stack(Role.PANEL,PanelGrade.BRASS)),"wall fit");
+        h.assertTrue(FrameTelemetry.sample(level,a,front).charge().joules()==260000,"integrated meter");
+        MachineSettings.set(m,MachineSettings.REDSTONE,1);
+        MachineSettings.set(m,PanelControl.REQUEST,1);
+        h.assertTrue(MachineSettings.running(m),"integrated request");
+        MachineSettings.set(m,MachineSettings.RUN,1);
+        h.assertTrue(!MachineSettings.running(m),"panel bypassed hold");
+        MachineSettings.set(m,MachineSettings.RUN,0);
+        MachineSettings.set(m,PanelControl.REQUEST,0);
+        h.assertTrue(!MachineSettings.running(m),"disabled panel retained demand");
+        for (var grade:PanelGrade.values()) {
+            h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.PANEL,grade)),"panel fit "+grade);
+            h.assertTrue(PanelControl.jobs(m,2)==grade.lanes+1,"panel multiplied chambers "+grade);
+            var defs=new FormedHost(m).settings();
+            h.assertTrue(defs.contains(PanelControl.REQUEST) && defs.contains(PanelControl.BAND)
+                    && defs.contains(PanelControl.SOURCE)==(grade.compareTo(PanelGrade.BRONZE)>=0)
+                    && defs.contains(PanelControl.DELAY)==(grade.compareTo(PanelGrade.STEEL)>=0)
+                    && defs.contains(PanelControl.LEAD)==(grade==PanelGrade.DURATIUM),"control unlocks "+grade);
+        }
+        var laneCap=new FormedHost(m).settings().stream().filter(d->d.id().startsWith("panel_lanes")).findFirst().orElseThrow();
+        MachineSettings.set(m,laneCap,2);
+        h.assertTrue(PanelControl.jobs(m,1)==2,"manual two-lane cap");
+        h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.PANEL,PanelGrade.BRASS))
+                && PanelControl.jobs(m,1)==1 && !new FormedHost(m).settings().contains(laneCap),"downgrade");
+        MachineSettings.set(m,MachineSettings.REDSTONE,2);
         var wall=PanelWall.tiles(m);
         h.assertTrue(wall.size()==2 && wall.stream().filter(PanelWall.Tile::operator).count()==1,"wall must have one operator");
         var active=wall.stream().filter(PanelWall.Tile::operator).findFirst().orElseThrow();

@@ -157,8 +157,7 @@ def collect():
             cells = [[x, y, z] for y, layer in enumerate(layers)
                      for z, line in enumerate(layer) for x, ch in enumerate(line) if ch == key]
             assert all(pos in cells for pos in plan['required']), p
-            r.update(profile=plan, required=plan['required'], roles=[*plan['ports'], 'panel', 'relay',
-                     *(['meter'] if {'receiver','generator'} & plan['ports'].keys() else [])],
+            r.update(profile=plan, required=plan['required'], roles=[*plan['ports'], 'panel'],
                      sockets=[pos for pos in cells if pos not in plan['required']],
                      simulation='Geometry contract only. Live comparison pending.')
         if host not in hosts:

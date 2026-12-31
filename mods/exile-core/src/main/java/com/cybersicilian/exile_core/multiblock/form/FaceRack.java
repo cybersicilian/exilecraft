@@ -72,7 +72,7 @@ public final class FaceRack {
 
     void drop(ServerLevel level) {
         for (var mount:mounts.values()) {
-            var item=mount.stack;
+            var item=FacadeItem.recovered(mount.stack);
             mount.stack=ItemStack.EMPTY;
             mount.revision++;
             if (!item.isEmpty()) Block.popResource(level,part.getBlockPos(),item);

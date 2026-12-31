@@ -143,7 +143,7 @@ public final class FacadeGameTest {
                 && part.rack().module(front).grade()==PanelGrade.COBALT,"bad restore");
         player.setPos(Vec3.atCenterOf(at.south(2)));
         var meter=FacadeItem.stack(Role.METER,PanelGrade.BRASS);
-        var meterType=meter.getItem();
+        var meterType=FacadeItem.stack(Role.PANEL,PanelGrade.BRASS).getItem();
         use(player,at,front,meter);
         h.assertTrue(meter.isEmpty() && player.getInventory().countItem(type)==1 && part.rack().role(edge)==Role.OUTPUT
                 && level.getBlockState(at)==bound && receiver.receiveEnergy(10,false)==0,"swap did not return item exactly once");

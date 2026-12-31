@@ -34,6 +34,7 @@ public class FrameSocket extends FormedBlock {
         METER("charge_meter"), RELAY("charge_relay");
         final String id;
         Role(String id) { this.id=id; }
+        public boolean legacy() { return this==METER || this==RELAY; }
         public boolean rated() { return this==INPUT || this==OUTPUT || this==FLUID || this==RECEIVER || this==GENERATOR; }
         public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
     }
@@ -92,7 +93,7 @@ public class FrameSocket extends FormedBlock {
         var message=Component.empty();
         boolean found=false;
         if (level.getBlockState(pos).getBlock() instanceof FrameSocket) {
-            for (var role:Role.values()) if (allows(m,pos,role,face)) {
+            for (var role:Role.values()) if (!role.legacy() && allows(m,pos,role,face)) {
                 if (found) message.append(" · ");
                 message.append(Component.translatable("exile_core.frame."+role.getSerializedName()));
                 found=true;
@@ -123,7 +124,7 @@ public class FrameSocket extends FormedBlock {
             if (sp.isShiftKeyDown() || !install && role==Role.FRAME) return showFit(level,pos,player,side);
             if (!sp.mayBuild() || sp.getItemInHand(hand)!=stack) return ItemInteractionResult.FAIL;
             var previous=rack.item(side);
-            if (!mount(master,pos,side,install?stack:ItemStack.EMPTY)) return showFit(level,pos,player,side);
+            if (!mount(master,pos,side,install?FacadeItem.recovered(stack):ItemStack.EMPTY)) return showFit(level,pos,player,side);
             FrameAssembly.pay(sp,pos,stack,previous,install);
             describe(sp,master,pos,side,rack);
         } else if (role==Role.PANEL && allows(master,pos,role,side)) {

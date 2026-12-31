@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.multiblock.panel;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -41,7 +42,7 @@ public record FormedHost(FormedMachine machine) implements MachineHost {
     public MachinePanel.Era era() { return MachinePlates.era(machine); }
 
     @Override
-    public List<MachinePanel.Gauge> gauges() { return source().map(s -> s.gauges(machine)).orElse(List.of()); }
+    public List<MachinePanel.Gauge> gauges() { return PanelControl.gauges(machine, source().map(s -> s.gauges(machine)).orElse(List.of())); }
 
     @Override
     public MachinePanel.State state() {
@@ -83,7 +84,7 @@ public record FormedHost(FormedMachine machine) implements MachineHost {
 
     @Override
     public List<MachineSettings.Def> settings() {
-        return MachinePorts.withValves(machine, source().map(MachinePanelSource::settings).orElse(List.of()));
+        return PanelControl.settings(machine, MachinePorts.withValves(machine, source().map(MachinePanelSource::settings).orElse(List.of())));
     }
 
     @Override

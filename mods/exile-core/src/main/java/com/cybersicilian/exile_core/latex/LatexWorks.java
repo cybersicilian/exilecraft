@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
@@ -120,6 +121,8 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
     @Override
     public boolean ticks() { return true; }
 
+    @Override public int maxPanelLanes() { return 8; }
+
     @Override
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
@@ -131,7 +134,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
         int period = ups.ticks(CYCLE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) work(m, level, ups.jobs(), ups);
+        if (MachineSettings.running(m)) work(m, level, PanelControl.jobs(m, ups.jobs()), ups);
         m.changed();
     }
 
@@ -203,7 +206,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
     /** Capacity sizes a new hanging batch only. Already-paid sheets keep their dry time and count. */
     static int rackLimit(FormedMachine m) {
         var ups = MachinePanels.upgrades(m).stats();
-        return rackLimit(m, ups.jobs(), ups);
+        return rackLimit(m, PanelControl.jobs(m, ups.jobs()), ups);
     }
 
     private static int rackLimit(FormedMachine m, int jobs, UpgradeStats ups) {

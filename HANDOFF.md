@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 09:10 MST, by codex-mcp-client: Whole Wall Controls (#3821). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 09:57 MST, by codex-mcp-client: Tiered Control Panels and paid parallel batches (#3846, #3848). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-31 · Industry Inventory [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Reviewed the flour tag and both Signal Wire patterns. Verify all 2,598 rows with `python3 -B tools/multiblocks/industry.py`. Source only.
+**2026-12-31 · Industry Inventory [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Reviewed the flour tag and both Signal Wire patterns. Verify all 2,586 rows with `python3 -B tools/multiblocks/industry.py`. Source only.
 
 **2026-12-31 · [Wireless Controls](http://exo/office/o-bf13c91d81cc) · #3838.** Two Signal Wires per pair of links or controller. Offline checks passed. Next play check covers mixed colours, sensor power and dial outputs.
 
@@ -90,7 +90,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [Pack Materials](docs/progression/pack-materials.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The .10 source uses pack supplies across origins, field actions, production, defenses, fittings, travel gear, trinkets and tackle through `76e74ba978`. On 1,405 matched grids, vanilla-only costs fell from 78 to 35. Pinned and generated replays agree on all 1,411 current rows. Six paired large layouts, 213 production routes, 92 plans and 197 kits passed offline checks. Use the release owner’s shared build for the [fresh and migrated player checks](docs/progression/pack-materials.md#in-game-checks). No new pack pin or game run here.
 
-**2026-12-31 · [Machine Panels #3846](docs/multiblocks/machine-interfaces.md).** Eight roles across six frame grids. All 48 passed offline recipe, station and collision checks against 22,773 station recipes. Existing mixed-grade faces and IDs retained. No build or boot. Verify crafting, old saves, controls and transfer limits with the serial #3849 owner. Keep #3838 and #3751 holds.
+**2026-12-31 · [Machine Panels #3846](docs/multiblocks/machine-interfaces.md).** Six fittings × six grades. Control Panels include charge sensing, requests and 2/4/8 parallel batches (#3848). Legacy instruments convert on recovery. All 36 passed against 22,773 station recipes. Industry passed. Unbuilt. Serial #3849 tests under #3838 and #3751 holds.
 
 **2026-12-31 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All ten .9 client and nine server omissions ran. Across 135 copied-world checks, ten failures matched the control. Ian explicitly accepted loss of Freeze materials, placed fluid and Extended Wrenches in existing saves. Use fresh worlds and leave original saves untouched. Check 46 on the client HUD. Both sides remove 71, 75, 86, 87, 102, 133, 184, 185 and 186. Verify 416 Packwiz pins and fresh terrain, map and automation routes. The first 186 crashed in game-rule setup. A single background worker let it finish. Preserve both receipts. All 63 groups have findings. Thirteen had related failures.
 
@@ -153,7 +153,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 ## Triage
 
 - Human, M, #3851 — Check both tiers, old frames and orders in P01.
-- Agents, L, #3845 — Verify all six panel grades and mixed retrofits against machine transfers and retained simulation cases through the serial test owner.
+- Agents, L, #3845 — Test panel tiers, old circuits, paid parallel work and transfers in the serial #3849 run.
 - Agents, L, #3838 — Reconcile late sources, measured displays, gameplay evidence and removal decisions before the .10 pin.
 - Agents, S, #3836 — Play the Bathhouse and board tutorials on both profiles.
 - Blocked, M, #3833 — Verify the first deposit, four paid and staffed sites, two Woodlot seams and reload. Run the separate 78-block pickup and off-duty recall on the matched candidate.
@@ -516,6 +516,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-31 09:57 MST** · codex-mcp-client · `h-f10b6b` — Tiered Control Panels and paid parallel batches (#3846, #3848). **Next:** Serial #3849 after #3838 hold.
 - **2026-12-31 09:10 MST** · codex-mcp-client · `h-60e674` — Whole Wall Controls (#3821). **Next:** P01 under #3838.
 - **2026-12-31 08:31 MST** · codex-mcp-client · `h-338e7b` — Signal Dial 5128789f98 (#3821). **Next:** Keep #3838 hold.
 - **2026-12-31 08:16 MST** · codex-mcp-client · `h-1e2996` — Rune alarm 7ce63c615f (#3838). **Next:** Hold builds.

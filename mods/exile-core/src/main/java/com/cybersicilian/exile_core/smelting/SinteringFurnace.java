@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
@@ -225,6 +226,8 @@ public final class SinteringFurnace implements StockMachine {
     @Override
     public boolean ticks() { return true; }
 
+    @Override public int maxPanelLanes() { return 8; }
+
     @Override
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
@@ -232,7 +235,7 @@ public final class SinteringFurnace implements StockMachine {
         if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         var ups = MachinePanels.upgrades(m).stats();
         PanelReadings.schedule(m, NEXT, now, ups.ticks(baseTicks()));
-        if (MachineSettings.running(m)) sinter(m, ups.jobs());
+        if (MachineSettings.running(m)) sinter(m, PanelControl.jobs(m, ups.jobs()));
     }
 
     /**
@@ -304,7 +307,7 @@ public final class SinteringFurnace implements StockMachine {
         var input = stock(m).kind();
         return match(input).map(job -> PanelReadings.inlet(
                 PanelReadings.batch(input.copyWithCount(job.inCount()), job.output(), PanelReadings.period(m, baseTicks()),
-                        PanelReadings.stats(m).jobs(), job.fe(), job.argonMb(), "argon"), gasTank(m), List.of(ARGON)))
+                        PanelControl.jobs(m, PanelReadings.stats(m).jobs()), job.fe(), job.argonMb(), "argon"), gasTank(m), List.of(ARGON)))
                 .orElse(MachinePanel.Recipe.NONE);
     }
 }

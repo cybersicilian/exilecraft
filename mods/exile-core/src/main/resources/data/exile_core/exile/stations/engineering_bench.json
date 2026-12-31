@@ -25,8 +25,6 @@
     "exile_core:cobalt_power_receiver",
     "exile_core:cobalt_generator_module",
     "exile_core:cobalt_operator_panel",
-    "exile_core:cobalt_charge_meter",
-    "exile_core:cobalt_charge_relay",
     "exile_core:cobalt_machine_frame",
     "exile_core:working_part/engineering_bench/*", "exile_core:survey/resonance_theodolite", "exile_core:nullium_bin"],
   "also": [

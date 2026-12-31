@@ -4,16 +4,17 @@ import java.util.Locale;
 
 /** Frame order. Limits are per face and tick. Late power grades carry one to three fusion rings. */
 enum PanelGrade {
-    PRIMITIVE(1, 125, 625),
-    BRASS(2, 250, 2_500),
-    BRONZE(4, 500, 5_000),
-    STEEL(8, 1_000, 8_192),
-    COBALT(16, 2_000, 16_384),
-    DURATIUM(32, 4_000, 24_576);
+    PRIMITIVE(1, 125, 625, 1),
+    BRASS(2, 250, 2_500, 1),
+    BRONZE(4, 500, 5_000, 1),
+    STEEL(8, 1_000, 8_192, 2),
+    COBALT(16, 2_000, 16_384, 4),
+    DURATIUM(32, 4_000, 24_576, 8);
 
-    final int items, millibuckets, fe;
+    final int items, millibuckets, fe, lanes;
 
-    PanelGrade(int items, int millibuckets, int fe) {
+    PanelGrade(int items, int millibuckets, int fe, int lanes) {
+        this.lanes=lanes;
         this.items=items;
         this.millibuckets=millibuckets;
         this.fe=fe;

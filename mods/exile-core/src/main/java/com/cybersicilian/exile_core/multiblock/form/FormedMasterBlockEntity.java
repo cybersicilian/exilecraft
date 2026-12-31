@@ -183,10 +183,14 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         }
     }
 
+    final PanelControl controls = new PanelControl();
+
     void serverTick() {
         if (unforming) return;
         var current = FormBehaviours.of(definition).orElse(null);
         if (current != connected) reconnect(current);
+        if (level != null && !sockets.isEmpty() && (level.getGameTime() + worldPosition.asLong()) % 5 == 0)
+            controls.poll(this);
         if (current != null && current.ticks()) current.serverTick(this);
         if (level == null) return;
         long beat = level.getGameTime() + worldPosition.asLong();

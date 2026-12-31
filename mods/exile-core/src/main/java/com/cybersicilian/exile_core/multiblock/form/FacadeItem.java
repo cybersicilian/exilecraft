@@ -50,6 +50,8 @@ public sealed interface FacadeItem {
         @Override public String getDescriptionId() { return "item.exile_core."+grade.item(Role.PANEL); }
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tip, TooltipFlag flag) {
             super.appendHoverText(stack,context,tip,flag);
+            tip.add(Component.translatable("tooltip.exile_core.operator_panel."+grade.id()).withStyle(ChatFormatting.GOLD));
+            tip.add(Component.translatable("tooltip.exile_core.operator_panel.request").withStyle(ChatFormatting.GRAY));
             tip.add(Component.translatable("tooltip.exile_core.operator_panel.mount").withStyle(ChatFormatting.GRAY));
             tip.add(Component.translatable("tooltip.exile_core.operator_panel.link").withStyle(ChatFormatting.GRAY));
             tip.add(Component.translatable("tooltip.exile_core.operator_panel.adjust").withStyle(ChatFormatting.GRAY));
@@ -69,6 +71,12 @@ public sealed interface FacadeItem {
         private static final List<Supplier<? extends Item>> TYPES=new ArrayList<>();
     }
 
+    /** Preserve fitted legacy circuits until a player deliberately recovers or refits them. */
+    static ItemStack recovered(ItemStack old) {
+        return old.getItem() instanceof FacadeItem item && item.role().legacy()
+                ? stack(Role.PANEL, item.grade()) : old;
+    }
+
     static ItemStack stack(Role role, PanelGrade grade) {
         if (role==Role.FRAME) return ItemStack.EMPTY;
         for (var type:Parts.TYPES) {
@@ -85,7 +93,9 @@ public sealed interface FacadeItem {
                         () -> role==Role.PANEL ? new Operator(grade) : new Part(role,grade)));
         }
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS) Parts.TYPES.forEach(type->e.accept(type.get()));
+            if (e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS) Parts.TYPES.forEach(type->{
+                if (!((FacadeItem)type.get()).role().legacy()) e.accept(type.get());
+            });
         });
     }
 }

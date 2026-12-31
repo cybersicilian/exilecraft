@@ -10,8 +10,8 @@ class Panel:
     designs: tuple[tuple[str, str], ...]
 
     def name(self, grade):
-        # These three original IDs are in saved inventories and mounted face racks.
-        if grade == 'brass' and self.part in ('operator_panel', 'charge_meter', 'charge_relay'):
+        # Keep the original Brass Control Panel registry ID.
+        if grade == 'brass' and self.part == 'operator_panel':
             return self.part
         return grade + '_' + self.part
 
@@ -57,29 +57,13 @@ PANELS = {
         ('SPPPS/R E R/P DCP/B R B/ASPSA', 'red_wire createaddition:copper_spool steel_gear createaddition:servo_motor'),
         ('SPRRPS/B RR B/P EE P/P DC P/B RR B/ASPPSA', 'oritech:superconductor platinum_wire resonance_coil steel_gear'),
     )),
-    'panel': Panel('operator_panel', 'Operate the machine from its control wall', (
+    'panel': Panel('operator_panel', 'Control work and read or switch on charge', (
         ('ASA/BCB', 'create:hand_crank rope_hinge'),
         ('SAS/BCB/SPS', 'create:hand_crank red_signal_wire'),
         ('SAAS/BCDB/SPPS', 'red_signal_wire bronze_spring create:precision_mechanism'),
         ('SAAS/PBBP/DCRD/SPPS', 'red_signal_wire actuator steel_spring'),
         ('SPPPS/R A R/PBCBP/RD ED/SPPPS', 'create:precision_mechanism actuator red_signal_wire createaddition:servo_motor'),
         ('SPPPPS/RAAAAR/P BC P/P DD P/RE  ER/SPRRPS', 'sapphire_glass resonance_coil actuator platinum_wire'),
-    )),
-    'meter': Panel('charge_meter', 'Read the charge in the local buffer', (
-        ('SAS/BCB', 'rope_hinge woven_panel'),
-        ('PAP/SCS/BPB', 'starglass_shard brass_wire'),
-        ('PAAP/SCDS/BRRB', 'starglass_shard bronze_wire create:electron_tube'),
-        ('PAAP/R  R/SCDS/BPPB', 'starglass_shard red_signal_wire create:electron_tube'),
-        ('SPAPS/P D P/R C R/S E S/BPPPB', 'starglass_shard red_signal_wire create:electron_tube logic_gate_lamp'),
-        ('SPPPPS/PAAAAP/R D  R/R CE R/S RR S/BPPPPB', 'sapphire_glass platinum_wire ruby_rod resonance_coil'),
-    )),
-    'relay': Panel('charge_relay', 'Switch a circuit at charge thresholds', (
-        ('A B/SCS', 'rope_hinge exile_tinkers:cordage'),
-        ('A A/SBS/PCP', 'red_signal_wire brass_spring'),
-        ('A  A/SDBS/PCPR', 'red_signal_wire bronze_spring actuator'),
-        ('A  A/SBBS/RCDR/SPPS', 'red_signal_wire steel_spring and_gate'),
-        ('A P A/SB BS/RD CR/P E P/SPPPS', 'red_signal_wire steel_spring and_gate actuator'),
-        ('A PP A/SB  BS/R DD R/P CE P/R PP R/SPRRPS', 'red_signal_wire nickel_spring and_gate resonance_coil'),
     )),
 }
 

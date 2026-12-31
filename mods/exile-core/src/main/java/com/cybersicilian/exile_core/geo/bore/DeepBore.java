@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
@@ -131,6 +132,8 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource {
     @Override
     public boolean ticks() { return true; }
 
+    @Override public int maxPanelLanes() { return (int) (CHARGE_FE / CUT_FE); }
+
     @Override
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
@@ -140,7 +143,12 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource {
         int period = ups.ticks(CYCLE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) cut(m, level, ups.jobs());
+        if (MachineSettings.running(m)) {
+            int lanes = PanelControl.jobs(m, 1);
+            for (int i = 0; i < lanes; i++) {
+                if (cut(m, level, i == 0 ? ups.jobs() : 1).step() != Step.CUT) break;
+            }
+        }
         m.changed();
     }
 

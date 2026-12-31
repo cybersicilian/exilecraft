@@ -20,15 +20,26 @@ public final class ChargeCircuit {
         final List<WireGrid.End> ends;
         long tick=Long.MIN_VALUE;
         ChargeSignal value=ChargeSignal.NONE;
+        Map<BlockPos,ChargeSignal> readings=Map.of();
+        ChargeSignal without(BlockPos exclude) {
+            var own=exclude==null ? null : readings.get(exclude);
+            return own==null ? value : new ChargeSignal(value.joules()-own.joules(),
+                    value.capacity()-own.capacity(),value.sources()-own.sources());
+        }
         Channel(List<WireGrid.End> ends) { this.ends=ends; }
     }
 
     public static ChargeSignal read(Level level,BlockPos at,Direction outward) {
+        return read(level,at,outward,null,null);
+    }
+
+    /** A receiving panel may share the bus with its own meter. Exclude that controller once. */
+    public static ChargeSignal read(Level level, BlockPos at, Direction outward, WireColour wanted, BlockPos exclude) {
         var wire=at.relative(outward);
         if (level.isClientSide || !level.isLoaded(wire)
                 || !(level.getBlockEntity(wire) instanceof WireBundleBlockEntity be) || !be.isSignal()) return ChargeSignal.NONE;
         WireColour colour=null;
-        for (var c:WireColour.values()) if (be.has(c) && be.mode(c,outward.getOpposite()).inserts()) {
+        for (var c:WireColour.values()) if ((wanted==null || c==wanted) && be.has(c) && be.mode(c,outward.getOpposite()).inserts()) {
             if (colour!=null) return ChargeSignal.NONE;
             colour=c;
         }
@@ -36,7 +47,7 @@ public final class ChargeCircuit {
         var net=WireGrid.signal(level,be,colour);
         if (net.tiles().length>WireGrid.MAX_TILES) return ChargeSignal.NONE;
         Channel ch=CHANNELS.computeIfAbsent(net,n->new Channel(n.sources));
-        if (ch.tick==level.getGameTime()) return ch.value;
+        if (ch.tick==level.getGameTime()) return ch.without(exclude);
         var stores=new HashMap<BlockPos,ChargeSignal>();
         for (var end:ch.ends) {
             if (!level.isLoaded(end.wire()) || !(level.getBlockEntity(end.wire()) instanceof WireBundleBlockEntity source)
@@ -45,9 +56,10 @@ public final class ChargeCircuit {
             if (sample!=null) stores.putIfAbsent(sample.store(),sample.charge());
             if (stores.size()>WireGrid.MAX_TILES) return ChargeSignal.NONE;
         }
+        ch.readings=stores;
         ch.tick=level.getGameTime();
         ch.value=ChargeSignal.NONE;
         for (var value:stores.values()) ch.value=ch.value.plus(value);
-        return ch.value;
+        return ch.without(exclude);
     }
 }

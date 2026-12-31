@@ -7291,7 +7291,7 @@
    "name": "Stations",
    "pillar": "make",
    "act": 0,
-   "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels. Machine Frames and their eight panel types share six grids from 3×2 at the Workbench to 6×6 at the Grand Assembly Table.",
+   "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels. Machine Frames and their six panel types share six grids from 3×2 at the Workbench to 6×6 at the Grand Assembly Table.",
    "gap": "",
    "takes": [
     {
@@ -34265,9 +34265,9 @@
    "mods": 267
   },
   "ledger": {
-   "rows": 27406,
+   "rows": 27394,
    "byChange": {
-    "keep": 14043,
+    "keep": 14031,
     "loot": 530,
     "cut": 5605,
     "hide": 2644,
@@ -34281,7 +34281,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2801,
+     "keep": 2799,
      "merge": 238,
      "recipe": 442,
      "hide": 466,
@@ -34309,7 +34309,7 @@
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1180,
+     "keep": 1178,
      "recipe": 232,
      "hide": 112,
      "worldgen": 17,
@@ -34321,7 +34321,7 @@
     },
     "5": {
      "loot": 87,
-     "keep": 926,
+     "keep": 924,
      "hide": 185,
      "retag": 3,
      "recipe": 113,
@@ -34334,7 +34334,7 @@
     },
     "8": {
      "loot": 25,
-     "keep": 729,
+     "keep": 727,
      "recipe": 97,
      "gate": 160,
      "hide": 159,
@@ -34350,7 +34350,7 @@
     },
     "0": {
      "hide": 1157,
-     "keep": 4124,
+     "keep": 4122,
      "merge": 477,
      "loot": 53,
      "cut": 26,
@@ -34362,7 +34362,7 @@
      "worldgen": 29
     },
     "3": {
-     "keep": 1386,
+     "keep": 1384,
      "merge": 72,
      "recipe": 195,
      "gate": 115,
@@ -34622,14 +34622,14 @@
      "9": 1
     },
     "frameworks": {
-     "0": 31,
-     "3": 23,
-     "1": 27,
+     "0": 29,
+     "3": 21,
+     "1": 25,
      "7": 6,
      "9": 1,
-     "8": 15,
-     "5": 17,
-     "4": 10
+     "8": 13,
+     "5": 15,
+     "4": 8
     },
     "gear": {
      "1": 332,

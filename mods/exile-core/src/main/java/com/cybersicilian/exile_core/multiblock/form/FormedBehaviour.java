@@ -17,6 +17,9 @@ public interface FormedBehaviour {
     /** A player uses {@code part} holding {@code stack} (possibly empty). */
     ItemInteractionResult use(FormedMachine machine, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit);
 
+    /** Maximum independently payable passes per cycle. Single operations opt out by default. */
+    default int maxPanelLanes() { return 1; }
+
     /** Whether the master ticks on the server for this machine. A machine that waits for hands returns false. */
     default boolean ticks() { return false; }
 

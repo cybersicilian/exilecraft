@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -162,6 +163,8 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource {
     @Override
     public boolean ticks() { return true; }
 
+    @Override public int maxPanelLanes() { return 8; }
+
     @Override
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
@@ -171,7 +174,7 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource {
         int period = ups.ticks(BASE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) cut(m, level, ups.jobs());
+        if (MachineSettings.running(m)) cut(m, level, PanelControl.jobs(m, ups.jobs()));
         m.changed();
     }
 

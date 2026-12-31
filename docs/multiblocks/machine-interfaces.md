@@ -36,12 +36,11 @@ The part retains the original block. The master owns the paid palette, supplies 
 
 ## Panel Assembly and Transfer Limits
 
-All eight fittings follow the structural grades and grids above. Craft one fitting per assembly.
+All six fittings follow the structural grades and grids above. Craft one fitting per assembly.
 An Input Hatch draws stock down through its throat. An Output Hatch has its drive above the
 discharge belt. The Fluid Hatch seats a valve or pump between seals. The Power Receiver and
-Generator Module put their contacts on opposite ends. Operator Panels, Charge Meters and Charge
-Relays use controls, a gauge and a switching mechanism respectively. Each tier has its own trim
-and one to six marks. All grades of an instrument perform the same control or measurement.
+Generator Module put their contacts on opposite ends. A Control Panel operates the machine,
+reads charge and switches on charge thresholds. Each tier has its own trim and one to six marks.
 
 | Grade | Base | Items/t | mB/t | FE/t |
 |---|---|---:|---:|---:|
@@ -64,7 +63,49 @@ can still limit individual transfers and shared storage. Energy units are 100 J 
 
 Panel tiles connect along cardinal edges on one face and one master. A component starts with the existing operator plate. Subsequent tiles expand individual gauges. The server recomputes hit targets and uses the same Dusk operator handler. The client caches geometry for four ticks. Large surfaces still need instrument assignment, persistent preferences and full client tests.
 
-A Charge Meter reports the actual controller buffer. A Charge Relay reads one receiving signal-wire color on its outward face, with wire side modes controlling flow. Distinct controllers sum joules and capacity. Multiple views of one controller count once. Ambiguous receiving colors and no valid reading give no request. Every five ticks the relay requests at or below 20%, stays latched until 80% and releases on missing data. The request feeds the host's existing redstone setting and a comparator. Hold takes precedence. Ordinary wire triggers still work. Break and rejoin, save and unload, safety and permission checks require server evidence.
+The highest fitted Control Panel sets the controls for the whole machine. Extra panels extend
+the display. A loose Info Panel reads the machine remotely and grants no upgrades.
+
+| Grade | New Control | Parallel Batches |
+|---|---|---:|
+| Primitive | Local charge in joules and a 20–80% switch | 1 |
+| Brass | Choose 10–40%, 20–80%, 35–65% or 60–90% | 1 |
+| Bronze | Select red, blue, green or yellow Signal Wire | 1 |
+| Steel | Require low charge for 1, 5 or 10 seconds before starting | 2 |
+| Cobalt | Require both wired and local requests, or accept either | 4 |
+| Duratium | Request work 15, 30 or 60 seconds before projected low charge | 8 |
+
+Enable **Charge Request** and choose **On Signal** to start at the bottom of the band and
+stop at the top, or **No Signal** for the opposite behaviour. **Hold** always wins.
+The request also drives a comparator on the highest panel. External redstone still counts.
+A charge source needs a readable buffer. Missing readings cancel that source's request.
+The controller samples every five ticks. Early starts use the last second of net drain.
+The upper cutoff always releases the request.
+
+Connect Signal Wire to the outward face of a fitted panel. The selected colour reads the first
+connected panel with valid remote readings, subject to the wire's side modes. Each distinct
+remote controller contributes its stored joules and capacity once. The reader excludes its
+own store. Existing Charge Meters and Charge Relays keep working until recovered. Recovering
+one or fitting one from inventory gives a Control Panel of the same grade.
+
+## Parallel Batches
+
+**Parallel Batches** defaults to the machine's limit. Select a lower count to conserve stock.
+All lanes use the current plan and share one cycle. Chamber upgrades add their usual extra
+jobs once. Every cycle still needs the inputs, power and space for the work it performs.
+
+| Multiblock | What Runs Together |
+|---|---|
+| Machine Shop | Passes of up to eight pieces each, with whole passes dropped if bins fill |
+| Lumber Factory | Log batches, paid one log at a time |
+| Sintering Furnace | Separate charges of feedstock, argon and power |
+| Latex Works | More sheets drying together on the racks, each paid for before pressing |
+| Deep Bore | Up to two separately powered cuts, limited by the beam buffer |
+
+For example, a Cobalt Machine Shop can cut 32 pieces in one cycle. With power for 11 pieces
+and clear bins it cuts 11. With room for just one full pass it cuts eight. Reducing the
+grade leaves sheets already drying in place. Manual operations, cloning and fusion keep
+their existing process limits.
 
 ## Reproduction and Evidence
 

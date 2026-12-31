@@ -80,7 +80,7 @@ final class FrameAssembly {
             return ItemInteractionResult.SUCCESS;
         }
         if (install) {
-            var item=(FacadeItem)stack.getItem();
+            var item=(FacadeItem)FacadeItem.recovered(stack).getItem();
             if (!FrameSocket.clear(level,at,side) || !available(at,actor,side,item.role())) {
                 actor.displayClientMessage(Component.translatable(FrameSocket.clear(level,at,side)
                         ? "exile_core.frame.assembly" : "exile_core.frame.clearance"),true);
@@ -100,7 +100,7 @@ final class FrameAssembly {
         }
         if (!staged) part.set(at,state,null);
         var rack=part.rack();
-        rack.replace(side,install?stack:ItemStack.EMPTY);
+        rack.replace(side,install?FacadeItem.recovered(stack):ItemStack.EMPTY);
         pay(actor,at,stack,old,install);
         if (!install && rack.faces().stream().allMatch(f->rack.role(f)==Role.FRAME))
             level.setBlock(at,MachineFrame.loose(state),FormService.QUIET);
@@ -110,6 +110,7 @@ final class FrameAssembly {
     static void pay(ServerPlayer actor,BlockPos pos,ItemStack stack,ItemStack previous,boolean install) {
         if (!actor.getAbilities().instabuild) {
             if (install) stack.shrink(1);
+            previous=FacadeItem.recovered(previous);
             if (!previous.isEmpty() && !actor.addItem(previous)) actor.drop(previous,false);
         }
         actor.level().playSound(null,pos,SoundEvents.LEVER_CLICK,SoundSource.BLOCKS,.35f,install?1.15f:.85f);

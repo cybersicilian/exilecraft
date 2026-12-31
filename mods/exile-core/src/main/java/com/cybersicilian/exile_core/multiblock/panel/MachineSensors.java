@@ -75,7 +75,7 @@ final class MachineSensors {
     }
 
     static Point signalGate(MachineSettings.Signal input,int mode) {
-        var label=mode!=0 && input.relayOnly()?"exile_core.frame.relay":KEY+"signal";
+        var label=mode!=0 && input.relayOnly()?"exile_core.panel.control.request":KEY+"signal";
         return new Point("gate.signal",input.admits(mode)?1:0,1,1,"",label);
     }
 

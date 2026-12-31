@@ -71,6 +71,11 @@ public final class FrameCraftGameTest {
                     var part=FacadeItem.stack(role,grade);
                     var key=BuiltInRegistries.ITEM.getKey(part.getItem());
                     var recipes=h.getLevel().getRecipeManager();
+                    if (role.legacy()) {
+                        h.assertTrue(recipes.byKey(key).isEmpty() && FacadeItem.recovered(part).is(
+                                FacadeItem.stack(FrameSocket.Role.PANEL,grade).getItem()),"legacy conversion "+key);
+                        continue;
+                    }
                     var panel=recipes.byKey(key).orElseThrow();
                     var frame=recipes.byKey(ResourceLocation.parse("exile_core:"+grade.id()+"_machine_frame")).orElseThrow();
                     var shape=(GridShapedRecipe)frame.value();

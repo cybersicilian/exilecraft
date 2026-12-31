@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.stock;
 import com.cybersicilian.exile.rules.work.PartsPlan;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -36,7 +37,7 @@ final class ShopPanel {
     /** Apply exactly the controller's stock, job and energy bounds. In particular,
      * do not test bin space for an eight-piece order when only two pieces are funded. */
     private static int funded(FormedMachine m, FormedStock stock) {
-        return MachineShop.pass(m, stock, MachinePanels.upgrades(m).stats().jobs());
+        return MachineShop.pass(m, stock, PanelControl.jobs(m, MachinePanels.upgrades(m).stats().jobs()), MachineShop.laserGrade(m));
     }
 
     private static List<ItemStack> product(FormedMachine m, FormedStock s, int pieces) {

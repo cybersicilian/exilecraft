@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.lumber;
 import com.cybersicilian.exile.rules.work.CutPlan;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -87,7 +88,7 @@ final class MillPanel {
         var stock = LumberMill.stock(m);
         if (stock.count() == 0) return MachinePanel.Recipe.NONE;
         // Each log is paid for and fitted separately, even within one pass.
-        int jobs = Math.max(1, MachinePanels.upgrades(m).stats().jobs());
+        int jobs = Math.max(1, PanelControl.jobs(m, MachinePanels.upgrades(m).stats().jobs()));
         return PanelReadings.machining(stock.kind().copyWithCount(1), product(m, stock),
                 m.data().getInt(LumberMill.PERIOD), LumberMill.BATCH * jobs, LumberMill.feFor(m));
     }

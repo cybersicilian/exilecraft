@@ -10,7 +10,7 @@
           "role": "Every verb levels a skill and every skill gates a tier: the one progression clock under all the mods."},
         "stations": {"name": "Stations", "pillar": "make", "act": 0,
           "root": "The crafting stump is there at landfall, cut from a log with a knapped knife.",
-          "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels. Machine Frames and their eight panel types share six grids from 3×2 at the Workbench to 6×6 at the Grand Assembly Table.",
+          "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels. Machine Frames and their six panel types share six grids from 3×2 at the Workbench to 6×6 at the Grand Assembly Table.",
           "takes": [
             {"from": "exile_core:skills", "via": "gate", "what": "a station's tier opens at a skill level"},
             {"from": "exile_core:racks", "via": "carry", "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"},
