@@ -37,7 +37,7 @@ import net.minecraft.world.phys.*;
 
 /** Server-only activation. The sentry supplies the casting identity, never the player's mana.
  * The transferable charge, spell and trigger edges live on this block, including on reload. */
-final class RuneEntity extends BlockEntity {
+public final class RuneEntity extends BlockEntity {
     private static final ArsCards CARDS=new ArsCards();
     private ItemStack parchment=ItemStack.EMPTY;
     private RuneLogic logic=new RuneLogic();
@@ -85,20 +85,52 @@ final class RuneEntity extends BlockEntity {
     private void mode(RuneLogic.When when) {
         logic.configure(when,level.getGameTime(),level.getDayTime(),signal(when));
     }
+    private static Component label(String key,Object... args) {
+        return Component.translatable("exile_core.rune."+key,args);
+    }
     private void status(ServerPlayer p,String key) {
-        var message=Component.translatable("exile_core.rune."+key,
-            Component.translatable("exile_core.rune."+logic.mode().name().toLowerCase(Locale.ROOT)),
-            cost,logic.power(),RuneLogic.CAPACITY,Component.translatable("exile_core.rune."+face.getName()));
-        if(!parchment.isEmpty() && (key.equals("armed") || key.equals("empty"))) {
-            var written=SpellCasterRegistry.from(parchment);
-            if(written!=null && written.getSpell()!=null) {
-                String name=written.getSpell().name();
-                if(name!=null && !name.isBlank()) message=Component.literal(name).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)
-                    .append(Component.literal(" · ").withStyle(net.minecraft.ChatFormatting.GRAY))
-                    .append(message.withStyle(net.minecraft.ChatFormatting.WHITE));
-            }
+        if(key.equals("controls"))key=p.isShiftKeyDown()?"wards":"tools";
+        p.displayClientMessage(label(key),true);
+    }
+    private Component reserve() {
+        int casts=logic.power()/cost;
+        if(casts==0) return label("low",cost-logic.power()).copy().withColor(0xEDB765);
+        return (casts==1?label("one"):label("many",casts)).copy().withColor(0xB6D78B);
+    }
+    private Component trigger() {
+        String arrow=switch(face) {
+            case NORTH -> "↑";
+            case SOUTH -> "↓";
+            case EAST -> "→";
+            case WEST -> "←";
+            default -> "";
+        };
+        return label(logic.mode().name().toLowerCase(Locale.ROOT)).copy()
+                .append("   "+arrow+" ").append(label(face.getName()));
+    }
+    private Component summary() {
+        return Component.empty().append(reserve()).append(" · ").append(trigger())
+                .append(" · "+logic.power()+"/"+RuneLogic.CAPACITY);
+    }
+    /** Only the inscriber and creative players receive the spell and charge. */
+    public List<Component> inspection(ServerPlayer player) {
+        if(owner==null || (!owner.equals(player.getUUID()) && !player.isCreative()))return List.of();
+        if(parchment.isEmpty() || !validated || cost<=0)return List.of();
+        var written=SpellCasterRegistry.from(parchment);
+        var spell=written==null?null:written.getSpell();
+        String name=spell==null?null:spell.name();
+        var title=Component.empty().append(Component.literal(logic.power()>=cost?"◆ ":"◇ ")
+                .withColor(logic.power()>=cost?0xB6D78B:0xEDB765));
+        if(name!=null && !name.isBlank()) {
+            String text=name.replaceAll("[\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}§]"," ").strip();
+            if(text.codePointCount(0,text.length())>18)text=text.substring(0,text.offsetByCodePoints(0,17))+"…";
+            if(!text.isEmpty())title.append(Component.literal(text).withColor(0xD9B76C)).append("   ");
         }
-        p.sendSystemMessage(message);
+        if(logic.power()>=cost)title.append(label("ready")).append(" · ");
+        title.append(reserve());
+        return player.isShiftKeyDown()
+                ?List.of(title,trigger(),label("reserve",logic.power(),RuneLogic.CAPACITY,cost))
+                :List.of(title,trigger());
     }
     void use(ServerPlayer p,ItemStack stack) {
         if(owner!=null && !owner.equals(p.getUUID()) && !p.isCreative()) {status(p,"locked");return;}
@@ -127,6 +159,10 @@ final class RuneEntity extends BlockEntity {
         } else if(cost<=0) {
             status(p,"help");
             return;
+        } else if(stack.isEmpty()) {
+            // A deliberate empty-hand read also works with Jade hidden. Crouch-use still removes the page.
+            if(owner!=null)p.displayClientMessage(summary(),true);
+            return;
         } else if(key(stack,"cycle")) {
             var options=RuneLogic.When.values();
             mode(options[(logic.mode().ordinal()+1)%options.length]);
@@ -143,7 +179,7 @@ final class RuneEntity extends BlockEntity {
                 logic.fill(Math.min(n,(int)(before-body.mana(p))));
                 ArsSpellcraft.mirror(p);
             }
-        } else if(!stack.isEmpty()) {
+        } else {
             var choice = Arrays.stream(RuneLogic.When.values())
                     .filter(v -> v.ward().isPresent() && key(stack, v.name().toLowerCase(Locale.ROOT))).findFirst();
             if (choice.isEmpty()) {status(p,"controls");return;}
@@ -151,7 +187,6 @@ final class RuneEntity extends BlockEntity {
         }
         setChanged();
         light(cost>0 && logic.power()>=cost);
-        status(p,logic.power()>=cost?"armed":"empty");
     }
     private void light(boolean on) {
         if(!isRemoved() && level!=null && getBlockState().getValue(BlockStateProperties.LIT)!=on)
