@@ -96,11 +96,18 @@ public final class FaceRack {
 
     void write(CompoundTag tag,HolderLookup.Provider registries,boolean client) {
         var faces=new CompoundTag();
+        var usage=new CompoundTag();
         for (var e:mounts.entrySet()) {
+            if (!client) {
+                var spent=new CompoundTag();
+                e.getValue().rates.save(spent);
+                if (!spent.isEmpty()) usage.put(e.getKey().getName(),spent);
+            }
             var item=e.getValue().stack;
             if (!item.isEmpty()) faces.put(e.getKey().getName(),(client?new ItemStack(item.getItem()):item).save(registries));
         }
         tag.put(KEY,faces);
+        if (!usage.isEmpty()) tag.put("face_usage",usage);
     }
 
     static FaceRack read(FormedPartBlockEntity part,CompoundTag tag,HolderLookup.Provider registries) {
@@ -110,14 +117,17 @@ public final class FaceRack {
         if (!tag.contains(KEY)) {
             // Interpret one existing detent once. An explicitly empty rack must never respawn a stripped part.
             var role=state.getValue(FrameSocket.ROLE);
-            if (role!=Role.FRAME) {
-                int grade=part.original().getBlock() instanceof MachineFrame frame ? frame.grade:1;
+            if (role!=Role.FRAME && part.original().getBlock() instanceof MachineFrame frame) {
+                int grade=frame.grade;
                 var side=state.getValue(BlockStateProperties.HORIZONTAL_FACING);
                 rack.mounts.computeIfAbsent(side,rack::newMount).stack=FacadeItem.stack(role,role.rated()?Math.clamp(grade,1,3):1);
             }
         } else {
             var faces=tag.getCompound(KEY);
-            for (var side:Direction.values()) {
+            var usage=tag.getCompound("face_usage");
+            for (var side:Direction.Plane.HORIZONTAL) {
+                if (usage.contains(side.getName()))
+                    rack.mounts.computeIfAbsent(side,rack::newMount).rates.restore(usage.getCompound(side.getName()));
                 if (!faces.contains(side.getName())) continue;
                 var stack=ItemStack.parseOptional(registries,faces.getCompound(side.getName()));
                 if (stack.getItem() instanceof FacadeItem)

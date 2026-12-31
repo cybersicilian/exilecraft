@@ -34,7 +34,8 @@ public final class MachinePlate {
     public static void draw(FormedMasterBlockEntity be, PoseStack pose, MultiBufferSource buffers) {
         Optional<MachinePlates.Plate> found = MachinePlates.of(be.data());
         if (found.isEmpty() || be.getLevel()==null) return;
-        draw(be.getLevel(), be.getBlockPos(), found.get(), pose, buffers, be.body().state());
+        if (be.frameOffsets().isEmpty())
+            draw(be.getLevel(), be.getBlockPos(), found.get(), pose, buffers, be.body().state());
         for (var tile : PanelWall.tiles(be)) {
             var plate = tile.mount(found.get());
             if (!seen(be.getBlockPos(),plate)) continue;

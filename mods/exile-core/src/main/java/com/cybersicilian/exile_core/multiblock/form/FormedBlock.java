@@ -109,7 +109,7 @@ public abstract class FormedBlock extends BaseEntityBlock {
     /** A player breaks the cell: the rest of the frame comes back and this cell's own block drops as if mined. */
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
-        if (level instanceof ServerLevel server && FormUnform.broken(server, pos, player))
+        if (FormedParts.isFormed(state) && level instanceof ServerLevel server && FormUnform.broken(server, pos, player))
             return level.setBlock(pos, fluid.createLegacyBlock(), UPDATE_ALL);
         return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
     }
@@ -117,7 +117,7 @@ public abstract class FormedBlock extends BaseEntityBlock {
     /** Anything else took the cell (an explosion, a command): unform the same way, with no tool. */
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
-        if (!state.is(newState.getBlock()) && level instanceof ServerLevel server) FormUnform.lost(server, pos);
+        if (FormedParts.isFormed(state) && !state.is(newState.getBlock()) && level instanceof ServerLevel server) FormUnform.lost(server, pos);
         super.onRemove(state, level, pos, newState, moved);
     }
 }

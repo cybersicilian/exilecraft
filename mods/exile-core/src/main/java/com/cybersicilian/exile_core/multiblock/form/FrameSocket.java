@@ -105,7 +105,8 @@ public class FrameSocket extends FormedBlock {
 
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,
             Player player,InteractionHand hand,BlockHitResult hit) {
-        if (!FormedParts.isFormed(state)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!FormedParts.isFormed(state))
+            return FrameAssembly.use(stack,state,level,pos,player,hand,hit.getDirection());
         boolean install=stack.getItem() instanceof FacadeItem;
         var side=hit.getDirection();
         if (!install && preview(stack)) return showFit(level,pos,player,side);
@@ -123,12 +124,7 @@ public class FrameSocket extends FormedBlock {
             if (!sp.mayBuild() || sp.getItemInHand(hand)!=stack) return ItemInteractionResult.FAIL;
             var previous=rack.item(side);
             if (!mount(master,pos,side,install?stack:ItemStack.EMPTY)) return showFit(level,pos,player,side);
-            if (!sp.getAbilities().instabuild) {
-                if (install) stack.shrink(1);
-                if (!previous.isEmpty() && !sp.addItem(previous)) sp.drop(previous,false);
-            }
-            level.playSound(null,pos,net.minecraft.sounds.SoundEvents.LEVER_CLICK,
-                    net.minecraft.sounds.SoundSource.BLOCKS,.35f,install?1.15f:.85f);
+            FrameAssembly.pay(sp,pos,stack,previous,install);
             describe(sp,master,pos,side,rack);
         } else if (role==Role.PANEL && allows(master,pos,role,side)) {
             PanelWall.useExtension(sp,master,hit);

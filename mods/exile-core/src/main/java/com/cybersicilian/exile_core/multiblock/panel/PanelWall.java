@@ -87,9 +87,7 @@ public final class PanelWall {
         var plate=MachinePlates.of(master.data());
         if (plate.isEmpty()) return;
         var offset=hit.getBlockPos().subtract(master.controllerPos());
-        for (var tile:tiles(master)) if (tile.offset().equals(offset) && tile.face()==hit.getDirection()) {
-            MachinePanels.atPlate(player,new FormedHost(master),tile.mount(plate.get()),hit);
-            return;
-        }
+        var active=operator(tiles(master),plate.get(),offset,hit.getDirection());
+        if (active!=null) MachinePanels.atPlate(player,new FormedHost(master),active,hit);
     }
 }

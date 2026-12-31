@@ -161,11 +161,10 @@ public final class PlateSight {
                 || !level.mayInteract(p, cell) || !level.mayInteract(p, origin)) return null;
         var plate = base;
         var offset = cell.subtract(origin);
-        if (!base.control().equals(offset)) {
-            if (!(level.getBlockEntity(origin) instanceof FormedMasterBlockEntity master)
-                    || !master.frameOffsets().contains(offset)) return null;
+        if (level.getBlockEntity(origin) instanceof FormedMasterBlockEntity master && !master.frameOffsets().isEmpty()) {
+            if (!master.frameOffsets().contains(offset)) return null;
             plate = PanelWall.operator(PanelWall.tiles(master), base, offset, block.getDirection());
-        }
+        } else if (!base.control().equals(offset)) return null;
         if (plate == null || block.getDirection() != plate.face()) return null;
         var eye = p.getEyePosition().subtract(Vec3.atCenterOf(cell));
         return plate.aimedAtCabinet(eye, p.getLookAngle()) ? Target.of(plate, level.getBlockEntity(cell)) : null;

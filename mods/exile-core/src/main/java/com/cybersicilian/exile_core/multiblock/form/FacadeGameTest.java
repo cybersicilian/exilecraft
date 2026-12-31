@@ -34,6 +34,59 @@ public final class FacadeGameTest {
         level.getBlockState(at).useItemOn(stack,level,actor,hand,hit);
     }
 
+    @GameTest(template="empty",batch="exile_preform")
+    public static void fitBeforeFormation(GameTestHelper h) {
+        var f=FormGameTest.build(h,ResourceLocation.parse("exile_core:machine_shop"),FormGameTest.hammer());
+        var c=f.controller();
+        var level=h.getLevel();
+        var frame=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:brass_machine_frame"));
+        var cell=c.offset(-2,0,1);
+        var at=h.absolutePos(cell);
+        var actor=FakePlayerFactory.get(level,new GameProfile(UUID.randomUUID(),"FrameBuilder"));
+        actor.getInventory().clearContent();
+        actor.getInventory().selected=8;
+        actor.getAbilities().mayBuild=true;
+        actor.getAbilities().instabuild=false;
+        actor.setPos(Vec3.atCenterOf(at.south(2)));
+        h.setBlock(cell,frame);
+        var original=h.getBlockState(cell);
+        var item=FacadeItem.stack(Role.RECEIVER,2);
+        var type=item.getItem();
+        var face=Direction.SOUTH;
+        use(actor,at,face,item);
+        h.assertTrue(!item.isEmpty() && h.getBlockState(cell)==original,"incomplete frame took payment");
+        for (int x:new int[]{-1,1,2}) h.setBlock(c.offset(x,0,1),frame);
+        var wrong=FacadeItem.stack(Role.GENERATOR,1);
+        use(actor,at,face,wrong);
+        h.assertTrue(!wrong.isEmpty(),"unauthorized port");
+        use(actor,at,Direction.NORTH,item);
+        h.assertTrue(!item.isEmpty(),"buried face");
+        actor.setShiftKeyDown(true);
+        use(actor,at,face,item);
+        actor.setShiftKeyDown(false);
+        h.assertTrue(!item.isEmpty() && h.getBlockState(cell)==original,"preview charged the player");
+        use(actor,at,face,item);
+        h.assertTrue(item.isEmpty() && MachineFrame.staged(h.getBlockState(cell)) && h.getBlockState(cell).is(frame),"install before hammer");
+        var part=(FormedPartBlockEntity)h.getBlockEntity(cell);
+        var saved=part.saveWithId(level.registryAccess());
+        part.loadWithComponents(saved,level.registryAccess());
+        h.assertTrue(part.rack().units(face)==2 && !FormedParts.isFormed(part.getBlockState())
+                && level.getCapability(Capabilities.EnergyStorage.BLOCK,at,face)==null,"loose frame advertised power");
+        h.assertTrue(FormGameTest.strikeAt(h,c,f.hammer())==FormService.Outcome.FORMED,"assembled frame refused to bind");
+        var bound=(FormedPartBlockEntity)h.getBlockEntity(cell);
+        h.assertTrue(bound.rack().units(face)==2 && bound.originalData()==null && bound.original()==original,
+                "bound a second copy or lost the original");
+        var power=level.getCapability(Capabilities.EnergyStorage.BLOCK,at,face);
+        h.assertTrue(power!=null && power.receiveEnergy(700,false)==700,"preinstalled receiver unavailable");
+        h.setBlock(c,Blocks.AIR);
+        h.assertTrue(h.getBlockState(cell)==original && level.getBlockEntity(at)==null,"left a hidden attachment");
+        int drops=level.getEntitiesOfClass(ItemEntity.class,new AABB(at).inflate(2)).stream().map(ItemEntity::getItem)
+                .filter(s->s.is(type)).mapToInt(ItemStack::getCount).sum();
+        h.assertTrue(drops==1 && power.receiveEnergy(1,false)==0,"unform left a usable cable or duplicated an item");
+        FormGameTest.clear(h,f);
+        h.succeed();
+    }
+
     @GameTest(template="empty",batch="exile_facade")
     public static void mountAndRecover(GameTestHelper h) {
         var f=FormGameTest.build(h,ResourceLocation.parse("exile_core:machine_shop"),FormGameTest.hammer());

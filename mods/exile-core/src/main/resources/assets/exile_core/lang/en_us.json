@@ -1,4 +1,5 @@
 {
+  "exile_core.frame.assembly": "Complete the structure and choose an exposed Machine Frame face that accepts this part.",
   "block.exile_core.primitive_machine_frame": "Primitive Machine Frame",
   "block.exile_core.steel_machine_frame": "Steel Machine Frame",
   "block.exile_core.duratium_machine_frame": "Duratium Machine Frame",

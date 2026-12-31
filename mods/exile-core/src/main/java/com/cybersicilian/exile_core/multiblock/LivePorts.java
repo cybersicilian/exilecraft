@@ -34,6 +34,10 @@ public final class LivePorts {
         default void discharged(int amount) {}
         default int fluid(IFluidHandler h) { return Integer.MAX_VALUE; }
         default void filled(int amount) {}
+        default int outflow(IFluidHandler h) { return Integer.MAX_VALUE; }
+        default void drained(int amount) {}
+        default boolean acceptsPower() { return true; }
+        default boolean suppliesPower() { return true; }
         default int power(IEnergyStorage h) { return Integer.MAX_VALUE; }
         default void charged(int amount) {}
     }
@@ -47,7 +51,7 @@ public final class LivePorts {
         private <R> R slot(int i, R fallback, Function<IItemHandler,R> action) {
             return face.use(fallback, h -> i >= 0 && i < h.getSlots() ? action.apply(h) : fallback);
         }
-        public ItemStack getStackInSlot(int i) { return slot(i, ItemStack.EMPTY, h -> h.getStackInSlot(i)); }
+        public ItemStack getStackInSlot(int i) { return slot(i, ItemStack.EMPTY, h -> h.getStackInSlot(i).copy()); }
         public int getSlotLimit(int i) { return slot(i, 0, h -> h.getSlotLimit(i)); }
         public boolean isItemValid(int i, ItemStack s) { return slot(i, false, h -> feed.getAsBoolean() && h.isItemValid(i, s)); }
         public ItemStack insertItem(int i,ItemStack s,boolean simulate) {
@@ -80,7 +84,7 @@ public final class LivePorts {
         private <R> R tank(int i, R fallback, Function<IFluidHandler,R> action) {
             return face.use(fallback, h -> i >= 0 && i < h.getTanks() ? action.apply(h) : fallback);
         }
-        public FluidStack getFluidInTank(int i) { return tank(i, FluidStack.EMPTY, h -> h.getFluidInTank(i)); }
+        public FluidStack getFluidInTank(int i) { return tank(i, FluidStack.EMPTY, h -> h.getFluidInTank(i).copy()); }
         public int getTankCapacity(int i) { return tank(i, 0, h -> h.getTankCapacity(i)); }
         public boolean isFluidValid(int i, FluidStack f) { return tank(i, false, h -> h.isFluidValid(i, f)); }
         public int fill(FluidStack f,FluidAction a) {
@@ -93,18 +97,31 @@ public final class LivePorts {
                 return accepted;
             });
         }
-        public FluidStack drain(FluidStack f, FluidAction a) { return f.isEmpty() ? FluidStack.EMPTY : face.use(FluidStack.EMPTY, h -> h.drain(f, a)); }
-        public FluidStack drain(int n, FluidAction a) { return n <= 0 ? FluidStack.EMPTY : face.use(FluidStack.EMPTY, h -> h.drain(n, a)); }
+        public FluidStack drain(FluidStack f, FluidAction a) {
+            return f.isEmpty() ? FluidStack.EMPTY : drain(f,f.getAmount(),a);
+        }
+        public FluidStack drain(int n, FluidAction a) { return drain(FluidStack.EMPTY,n,a); }
+        private FluidStack drain(FluidStack requested,int wanted,FluidAction action) {
+            if (wanted<=0) return FluidStack.EMPTY;
+            return face.use(FluidStack.EMPTY,handler->{
+                int allowed=Math.min(wanted,limits.outflow(handler));
+                if (allowed<=0) return FluidStack.EMPTY;
+                var taken=requested.isEmpty()?handler.drain(allowed,action)
+                        :handler.drain(requested.copyWithAmount(allowed),action);
+                if (action.execute() && !taken.isEmpty()) limits.drained(taken.getAmount());
+                return taken;
+            });
+        }
     }
 
     public record Energy(Access<IEnergyStorage> face, Limits limits) implements IEnergyStorage {
         public Energy(Access<IEnergyStorage> face) { this(face,Limits.NONE); }
         public int getEnergyStored() { return face.use(0, IEnergyStorage::getEnergyStored); }
         public int getMaxEnergyStored() { return face.use(0, IEnergyStorage::getMaxEnergyStored); }
-        public boolean canReceive() { return face.use(false, IEnergyStorage::canReceive); }
-        public boolean canExtract() { return face.use(false, IEnergyStorage::canExtract); }
+        public boolean canReceive() { return limits.acceptsPower() && face.use(false, IEnergyStorage::canReceive); }
+        public boolean canExtract() { return limits.suppliesPower() && face.use(false, IEnergyStorage::canExtract); }
         public int receiveEnergy(int n,boolean simulate) {
-            if (n<=0) return 0;
+            if (n<=0 || !limits.acceptsPower()) return 0;
             return face.use(0,h -> {
                 int allowed=Math.min(n,limits.power(h));
                 if (allowed<=0) return 0;
@@ -114,7 +131,7 @@ public final class LivePorts {
             });
         }
         public int extractEnergy(int n, boolean sim) {
-            if (n<=0) return 0;
+            if (n<=0 || !limits.suppliesPower()) return 0;
             return face.use(0,h -> {
                 int allowed=Math.min(n,limits.discharge());
                 if (allowed<=0) return 0;

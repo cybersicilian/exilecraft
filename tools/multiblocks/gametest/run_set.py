@@ -109,7 +109,7 @@ def main():
     result.check_returncode()
     log=(d/'console.log').read_text(errors='replace')
     tests=re.search(r'All (\d+) required tests passed',log)
-    if not tests or int(tests[1])<13 or len(re.findall(r'^EXILE_FRAME_PART ',log,re.M))<29:
+    if not tests or int(tests[1])<16 or len(re.findall(r'^EXILE_FRAME_PART ',log,re.M))<29:
         raise SystemExit(f'Missing required tests or ingredients. See {d}/console.log')
     for script in ['compare.py','native_compare.py']:
         subprocess.run([sys.executable,'-B',HERE/script,d,opts.simulation],check=True)

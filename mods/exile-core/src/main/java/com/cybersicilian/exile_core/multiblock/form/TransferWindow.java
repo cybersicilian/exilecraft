@@ -16,6 +16,16 @@ final class TransferWindow {
         spent=(int)Math.min(Integer.MAX_VALUE,(long)spent+amount);
     }
 
+    /** A same-tick reload must not grant a second allowance. The next tick expires this naturally. */
+    long[] snapshot() { return spent>0 ? new long[]{tick,spent} : new long[0]; }
+
+    void restore(long[] saved) {
+        if (saved.length==2) {
+            tick=saved[0];
+            spent=(int)Math.clamp(saved[1],0,Integer.MAX_VALUE);
+        }
+    }
+
     static int room(int percent,int capacity,int stored) {
         if (capacity<=0 || stored<0) return 0;
         return Math.max(0,(int)((long)percent*capacity/100)-stored);

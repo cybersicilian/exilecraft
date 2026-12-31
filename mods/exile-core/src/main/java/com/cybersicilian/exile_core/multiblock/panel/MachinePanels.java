@@ -219,6 +219,8 @@ public final class MachinePanels {
     public static boolean usePlate(FormedMasterBlockEntity master, BlockPos pos, Player player, InteractionHand hand,
                                    ItemStack stack, @javax.annotation.Nullable BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND || !stack.isEmpty() || player.isShiftKeyDown()) return false;
+        // Modular builds expose their paid cabinets only through PanelWall.
+        if (!master.frameOffsets().isEmpty()) return false;
         var plate = MachinePlates.of(master.data());
         if (plate.isEmpty() || !pos.subtract(master.controllerPos()).equals(plate.get().control())) return false;
         if (player instanceof ServerPlayer sp) {

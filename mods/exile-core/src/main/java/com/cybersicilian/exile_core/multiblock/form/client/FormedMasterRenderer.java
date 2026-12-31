@@ -44,7 +44,8 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         if (level == null) return;
         com.cybersicilian.exile_core.ui.client.machine.MachinePlate.draw(be, pose, buffers);   // the control part's plate (#2552)
         FacadeRenderer.draw(be,partial,pose,buffers,blocks,light);
-        BakedModel model = FrameMaterials.apply(be, model(be.model()));
+        // A modular build shows its physical blocks. A solid shell over it could hide paid hatches.
+        BakedModel model = be.frameOffsets().isEmpty() ? FrameMaterials.apply(be, model(be.model())) : null;
         float formed = FormedBodyRenderer.ease(FormedBodyRenderer.forming(be.body(), level, partial));   // #2547
         light = surfaceLight(level, be.getBlockPos(), light);
         int glow = FormedBodyRenderer.light(be.body(), light);
@@ -124,7 +125,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
     // A camera beside the far stack may be looking away from the controller's chunk.
     @Override
     public boolean shouldRenderOffScreen(FormedMasterBlockEntity be) {
-        return be.originals().size() > 128;
+        return !be.frameOffsets().isEmpty() || be.originals().size() > 128;
     }
 
     @Override

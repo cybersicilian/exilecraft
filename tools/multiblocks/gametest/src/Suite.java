@@ -7,6 +7,14 @@ import net.minecraft.gametest.framework.GameTestHelper;
 @GameTestHolder("exile_qa")
 @PrefixGameTestTemplate(false)
 public final class Suite {
+    @GameTest(template="empty",batch="p_recovery")
+    public static void recover(GameTestHelper h) { FrameRecoveryGameTest.recover(h); }
+    @GameTest(template="empty",batch="p_liquid")
+    public static void liquid(GameTestHelper h) { FrameRecoveryGameTest.tankAndStack(h); }
+    @GameTest(template="empty",batch="p_preform",timeoutTicks=180)
+    public static void install(GameTestHelper h) {
+        FacadeGameTest.fitBeforeFormation(h);
+    }
     @GameTest(template="empty",batch="q_parts")
     public static void parts(GameTestHelper h) {
         FrameCraftGameTest.stockAndModules(h);

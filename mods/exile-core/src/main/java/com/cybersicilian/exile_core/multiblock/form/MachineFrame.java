@@ -25,25 +25,38 @@ public final class MachineFrame extends FrameSocket {
     static final String[] GRADES = {"primitive","brass","bronze","steel","cobalt","duratium"};
     static final BooleanProperty BOUND = BooleanProperty.create("bound");
     private static final List<Supplier<? extends Block>> FRAMES = new ArrayList<>();
+    static final BooleanProperty STAGED = BooleanProperty.create("staged");
     final int grade;
+
+    public static boolean staged(BlockState state) {
+        return state.getBlock() instanceof MachineFrame && state.getValue(STAGED) && !state.getValue(BOUND);
+    }
+
+    static BlockState loose(BlockState state) {
+        return state.setValue(STAGED,false).setValue(BOUND,false);
+    }
 
     private MachineFrame(int grade) {
         super(Properties.of().mapColor(MapColor.METAL).strength(3,6).sound(SoundType.METAL)
                 .pushReaction(PushReaction.BLOCK).noOcclusion());
-        registerDefaultState(defaultBlockState().setValue(BOUND,false));
+        registerDefaultState(defaultBlockState().setValue(BOUND,false).setValue(STAGED,false));
         this.grade = grade;
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) {
-        builder.add(CLEAR,WATERLOGGED,BOUND);
+        builder.add(CLEAR,WATERLOGGED,BOUND,STAGED);
     }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state) {
-        return state.getValue(BOUND) ? super.newBlockEntity(pos,state) : null;
+        return state.getValue(BOUND) || state.getValue(STAGED) ? super.newBlockEntity(pos,state) : null;
     }
 
     @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moved) {
-        if (next.is(this) && state.getValue(BOUND) && !next.getValue(BOUND)) {
+        if (staged(state) && !next.is(this) && level instanceof net.minecraft.server.level.ServerLevel server
+                && level.getBlockEntity(pos) instanceof FormedPartBlockEntity part && part.fitted()) {
+            part.rack().drop(server);
+        }
+        if (next.is(this) && (state.getValue(BOUND) || staged(state)) && !next.getValue(BOUND) && !staged(next)) {
             level.removeBlockEntity(pos);
             level.invalidateCapabilities(pos);
         }

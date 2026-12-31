@@ -33,7 +33,9 @@ final class FrameRates implements LivePorts.Limits {
 
     private void commit(TransferWindow window,int n) {
         long now=tick();
+        if (n<=0) return;
         window.commit(now,n);
+        part.setChanged();
         if (now<pulse || !(part.getLevel() instanceof ServerLevel level)) return;
         pulse=now+8;
         var at=part.getBlockPos();
@@ -46,6 +48,21 @@ final class FrameRates implements LivePorts.Limits {
                 0,step*face.getStepX(),0,step*face.getStepZ(),1);
     }
 
+    void save(net.minecraft.nbt.CompoundTag tag) {
+        if (items.snapshot().length!=0) tag.putLongArray("items",items.snapshot());
+        if (energy.snapshot().length!=0) tag.putLongArray("energy",energy.snapshot());
+        if (fluid.snapshot().length!=0) tag.putLongArray("fluid",fluid.snapshot());
+    }
+    void restore(net.minecraft.nbt.CompoundTag tag) {
+        items.restore(tag.getLongArray("items"));
+        energy.restore(tag.getLongArray("energy"));
+        fluid.restore(tag.getLongArray("fluid"));
+    }
+
+    public boolean acceptsPower() { return part.rack().role(face)==FrameSocket.Role.RECEIVER; }
+    public boolean suppliesPower() { return part.rack().role(face)==FrameSocket.Role.GENERATOR; }
+    public int outflow(IFluidHandler h) { return fluid(h); }
+    public void drained(int n) { commit(fluid,n); }
     public int insertion(IItemHandler h,int slot) { return extraction(); }
     public int extraction() { return items.remaining(tick(),units(),Integer.MAX_VALUE); }
     public void inserted(IItemHandler h,int slot,int n) { commit(items,n); }

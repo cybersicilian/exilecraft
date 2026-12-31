@@ -14,7 +14,10 @@ public final class FormEvents {
 
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !FormService.isTool(e.getItemStack())) return;
-        if (FormedParts.isFormed(level.getBlockState(e.getPos()))) return;
+        var state=level.getBlockState(e.getPos());
+        if (FormedParts.isFormed(state)) return;
+        if (MachineFrame.staged(state) && e.getFace()!=null && level.getBlockEntity(e.getPos()) instanceof FormedPartBlockEntity part
+                && part.fitted() && part.rack().role(e.getFace())!=FrameSocket.Role.FRAME) return;
         if (FormService.strike(level, e.getPos(), e.getEntity(), e.getItemStack()) == FormService.Outcome.NONE) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);

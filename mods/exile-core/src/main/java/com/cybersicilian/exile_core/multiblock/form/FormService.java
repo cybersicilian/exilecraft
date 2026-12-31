@@ -184,6 +184,13 @@ public final class FormService {
             if (FormedParts.isFormed(state)) return false;   // already part of a machine
             if ((state.getBlock() instanceof MachineFrame) != (plan != null && cell.key() == plan.frame().charAt(0))) return false;
             if (state.isAir() && !offset.equals(BlockPos.ZERO)) continue;
+            if (MachineFrame.staged(state)) {
+                if (plan==null || !(level.getBlockEntity(at) instanceof FormedPartBlockEntity part)
+                        || !FrameAssembly.fits(part,plan,offset,p.rotation())) return false;
+                // The same physical part and its rack survive binding. Never nest paid items in originalData.
+                originals.put(offset,MachineFrame.loose(state));
+                continue;
+            }
             originals.put(offset, state);
             BlockEntity be = level.getBlockEntity(at);
             if (be != null) saved.put(offset, be.saveWithId(level.registryAccess()));
@@ -192,11 +199,14 @@ public final class FormService {
         originals.forEach((offset, state) -> {
             if (offset.equals(BlockPos.ZERO)) return;
             BlockPos at = controller.offset(offset);
-            level.removeBlockEntity(at);   // so a chest in the frame doesn't spill as it goes
+            if (!MachineFrame.staged(level.getBlockState(at))) level.removeBlockEntity(at); // do not spill a chest
             var bound = state.getBlock() instanceof MachineFrame ? state.setValue(MachineFrame.BOUND,true)
                     : FormedBlock.formedFrom(FormRegistry.PART.get().defaultBlockState(),state,level,at);
             level.setBlock(at,bound,QUIET);
-            if (level.getBlockEntity(at) instanceof FormedPartBlockEntity part) part.set(controller, state, saved.get(offset));
+            if (level.getBlockEntity(at) instanceof FormedPartBlockEntity part) {
+                part.set(controller,state,saved.get(offset));
+                if (part.fitted()) level.invalidateCapabilities(at);
+            }
         });
         BlockState controllerWas = originals.get(BlockPos.ZERO);
         level.removeBlockEntity(controller);

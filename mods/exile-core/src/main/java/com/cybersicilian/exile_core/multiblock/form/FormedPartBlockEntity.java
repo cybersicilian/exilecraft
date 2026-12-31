@@ -31,6 +31,8 @@ public final class FormedPartBlockEntity extends BlockEntity {
 
     @Override public void onLoad() {
         super.onLoad();
+        if (level instanceof net.minecraft.server.level.ServerLevel world && !MachineFrame.staged(getBlockState()))
+            PendingUnforms.get(world).loaded(world,this);
         // Demand is ephemeral. A saved relay cannot enable a controller before its circuit is revalidated.
         if (rack!=null && level instanceof net.minecraft.server.level.ServerLevel server &&
                 rack.faces().stream().anyMatch(side->rack.role(side)==FrameSocket.Role.RELAY))
@@ -80,8 +82,10 @@ public final class FormedPartBlockEntity extends BlockEntity {
         toMaster = BlockPos.of(tag.getLong("master"));
         original = FormedParts.readState(registries, tag.getCompound("original"));
         originalData = FormedParts.optional(tag, "data");
+        boolean previous=rack!=null;
         rack=FaceRack.read(this,tag,registries);
         fitRevision++;
+        if (previous && level!=null && !level.isClientSide && !isRemoved()) level.invalidateCapabilities(worldPosition);
     }
 
     @Override
