@@ -4,6 +4,8 @@
 
 Start with [Spellbuilding](../../tools/wiki/player/guide-spellbuilding.md), [Glyph Recipes](../../tools/wiki/player/guide-glyph-recipes.md) and [Wands, Staves and Decks](../../tools/wiki/player/guide-wand-decks.md). The rendered player wiki adds the ingredient lists, cutting patterns and focus table. [Spellbuilding Checks](spellbuilding-checks.md) maps the live path to its rules, adapters, tests and combined-pack acceptance steps.
 
+See [Spell Schools](school-skills.md) for the ten current trees, Jev appraisals, commands and cross-school links.
+
 The sections below preserve the design history. Some ideas, including sanctums and surges, remain proposals.
 
 ## Design Brief

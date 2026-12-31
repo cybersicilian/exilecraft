@@ -49,7 +49,7 @@ public final class Mastery {
     /** Marks banked for casting one card of this circle in these schools (each school gets the full count). */
     public Mastery cast(Card.Payload card) {
         Mastery m = this;
-        for (School s : card.schools()) m = m.add(s, card.circle());
+        for (School s : card.schoolTags()) m = m.add(s, card.circle());
         return m;
     }
 

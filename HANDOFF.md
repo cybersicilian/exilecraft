@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 17:19 MST, by codex-mcp-client: Spellbuilding #3850 landed in d63d423813 and 5a42827bea. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 17:50 MST, by codex-mcp-client: AE2 expanded crafting landed on local main 216cce2d62 for #3838 P01. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -105,6 +105,8 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 **2026-12-30 · [Three Scales of Play](docs/plans/three-scales.md) · #3833 / #3828** · Local main through `1b4c6c6f0c` includes district joins and sight previews, supply trips `ee3d498662`, yard, tools, staffing, skills and Council. Command 15. P01 source checks pass. The single private game remains with #3838. Retry seed 35173 first. Keep the direct setup distinct from actual Charter controls and distant pickup. W3838-01 uses local Commons with #3820. Preserve original saves and captures. The route and checks are in the linked guide.
 
 **2026-12-30 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. The current economy audit and 37 manufacturing tests pass; all 426 provider pins verified, but the full replay needs Core's generated NeoForge development classpath. Run it in the populated combined-build checkout; settlement and Ledger checks remain with #3798. [Gem prices](http://exo/office/o-07aceb2e3208) f5b97d05b9. Map 674b2119d2 covers 27,392 entries. #3840 fixed at 2dc6112040. .9 lacks hook and sign fix 528fc57056.
+
+**2026-12-30 · [AE2 Autocrafting #2575](docs/progression/design-calls-big-grids.md#ae2-autocrafting)** · Ledger encodes all 268 expanded hand layouts in up to nine stacks. Focused compile and packing checks passed. Run `expandedPatternsReachTheAssembler` and try single and batch encoding on [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
 
 **2026-12-30 · [Mechanical Crafters #700](docs/progression/design-calls-big-grids.md#mechanical-crafters)** · 268 expanded patterns through 6×6 share hand learning and first-run credit. Create fills 12 gaps at reload. Run `expandedGridsRunInMechanicalCrafters` on [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Keep specific Ledger rows after defaults.
 
@@ -502,7 +504,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-30 17:19 MST** · codex-mcp-client · `h-6be9ef` — Spellbuilding #3850 landed in d63d423813 and 5a42827bea. **Next:** For #3838 pair Core and exile-rules with matching Tinkers, Progression and the seven indexed Ars configs. **Issues:** opened #3850; closed #3850.
+- **2026-12-30 17:50 MST** · codex-mcp-client · `h-968c50` — AE2 expanded crafting landed on local main 216cce2d62 for #3838 P01. **Next:** Use the combined #3838 run for expandedPatternsReachTheAssembler, single and batch terminal encoding, and a formed ExtendedAE Matrix job.
 <!-- /composite:deltas -->
 
 ## Updating this document
