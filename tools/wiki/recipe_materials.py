@@ -95,10 +95,34 @@ def apply_slot_roles(row: dict, name: str, value, slot: dict) -> None:
 def component_key(components: dict) -> str:
     # Key both the supplying output and the matching predicate by the same
     # component. Ignore cosmetic colour data on the output.
+    if "exile_core:salted" in components:
+        return "exile_core:salted"
     for key in ("exile_tinkers:mold_fluid", "complicated_bees:comb_type"):
         if isinstance(value := components.get(key), str):
             return value
     return ""
+
+
+def salt_bills(recipes, members, registered):
+    """Specialize SaltRecipe for required salted intermediates, preserving the base stack.
+
+    An unmodified cut is not a product of salting. Only add a path if a
+    downstream recipe requires the component, as in hide and pelt curing.
+    """
+    salt = "c:dusts/salt"
+    choices = members(salt)
+    pan = "chemlib:sodium_chloride_dust"
+    extra = [pan if registered(pan) else "exile_core:sea_salt", "exile_core:rock_salt"]
+    sources = [{"tag": salt, "o": choices}] if choices else []
+    sources.extend({"o": [rid]} for rid in extra if rid not in choices)
+    ingredient = alternatives(sources)
+    saltable = {"minecraft:rotten_flesh", "exile_core:pelt", *members("c:foods/raw_fish"), *members("c:foods/raw_meat")}
+    needed = {item for row in recipes for slot in row["in"] if slot.get("variant") == "exile_core:salted"
+              for item in slot.get("o", [])}
+    for item in sorted(needed & saltable):
+        yield {"id": "exile_core:pelt_salting/" + item.replace(":", "/"), "ty": "exile_core:pelt_salting",
+               "m": "exile_core", "bench": "exile_core:crafting_stump", "st": "Crafting Stump",
+               "in": [{"o": [item]}, ingredient], "out": [{"o": [item], "variant": "exile_core:salted"}]}
 
 
 def source_recipes(root: Path = EXILE):

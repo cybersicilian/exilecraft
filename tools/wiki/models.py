@@ -6,7 +6,8 @@ and the rest sorted far to near. The result is a list of textured quads the page
     [texture, u0, v0, u1, v1, ax, ay, bx, by, cx, cy, shade]
 
 (u0, v0)-(u1, v1) is the texture rectangle as fractions of one frame; A, B and C are where its top-left,
-top-right and bottom-left corners land on a 64x64 icon; shade darkens sides the way the game's lighting does."""
+top-right and bottom-left corners land on a 64x64 icon; shade darkens the sides.
+With depth=True the row ends with three camera depths, one for each corner."""
 from __future__ import annotations
 
 import math
@@ -89,12 +90,12 @@ def _face(tex, uv, A, B, C, rot, xf, face_n, shade):
     return [depth, tex, u0, v0, u1, v1, a, b, c, shade]
 
 
-def _finish(quads: list) -> list | None:
+def _finish(quads: list, limit: int = MAX_QUADS, *, depth=False) -> list | None:
     quads = [q for q in quads if q]
     if not quads:
         return None
     quads.sort(key=lambda q: q[0])  # far first (depth grows toward the camera)
-    quads = quads[-MAX_QUADS:]
+    quads = quads[-limit:]
     pts = []
     for q in quads:
         a, b, c = q[6], q[7], q[8]
@@ -109,11 +110,16 @@ def _finish(quads: list) -> list | None:
     for _, tex, u0, v0, u1, v1, a, b, c, shade in quads:
         p = lambda P: (round((P[0] - x0) * k + ox, 1), round((P[1] - y0) * k + oy, 1))
         (ax, ay), (bx, by), (cx, cy) = p(a), p(b), p(c)
-        out.append([tex, round(u0, 4), round(v0, 4), round(u1, 4), round(v1, 4), ax, ay, bx, by, cx, cy, shade])
+        face = [tex, round(u0, 4), round(v0, 4), round(u1, 4), round(v1, 4), ax, ay, bx, by, cx, cy, shade]
+        if depth:
+            # Intersecting boxes need the depth of each corner, e.g.
+            # a chest latch crossing the lid, or a snout over a face.
+            face.extend(round(v[2], 6) for v in (a, b, c))
+        out.append(face)
     return out
 
 
-def java_quads(elements: list, resolve) -> list | None:
+def java_quads(elements: list, resolve, *, depth=False) -> list | None:
     """elements: a Java model's "elements"; resolve("#side") -> texture id or None."""
     quads = []
     for el in elements[:200]:
@@ -136,10 +142,10 @@ def java_quads(elements: list, resolve) -> list | None:
             A, B, C = _corners(face, f, t)
             q = _face(tex, [x / 16 for x in uv], A, B, C, spec.get("rotation", 0), xf, NORMAL[face], SHADE[face])
             quads.append(q)
-    return _finish(quads)
+    return _finish(quads, depth=depth)
 
 
-def bedrock_geometry(doc: dict, name: str) -> dict | None:
+def bedrock_geometry(doc: dict, name: str, parents: dict | None = None) -> dict | None:
     """The geometry for one entity from a Bedrock file, old (1.8 "geometry.x") or new ("minecraft:geometry") format."""
     cands = []
     for g in doc.get("minecraft:geometry") or []:
@@ -154,13 +160,25 @@ def bedrock_geometry(doc: dict, name: str) -> dict | None:
         return None
     cands.sort(key=lambda c: (c[0].split(":")[0].replace("geometry.", "").split(".v")[0] != name, "armor" in c[0], len(c[0])))
     best = cands[0]
-    if ":" in best[0]:  # "geometry.sheep:geometry.sheep.sheared" is the wool layer over its parent: draw the parent
-        parent = next((c for c in cands if c[0] == best[0].split(":", 1)[1]), None)
-        best = parent or best
+    if ":" in best[0]:
+        base_id = best[0].split(":", 1)[1]
+        # The same-file sheep layer is wool over the ordinary sheared model.
+        parent = next((c for c in cands if c[0] == base_id), None)
+        if parent:
+            best = parent
+        elif parents and base_id in parents:
+            # External model extensions add cubes to existing bones. The
+            # witch's nose wart shares a joint with the villager nose.
+            bones = {b["name"]: b for b in parents[base_id]}
+            for bone in best[1]["bones"]:
+                inherited = bones.get(bone["name"], {})
+                cubes = [*inherited.get("cubes", []), *bone.get("cubes", [])]
+                bones[bone["name"]] = {**inherited, **bone, "cubes": cubes}
+            return {"minecraft:geometry": [{**best[1], "bones": list(bones.values())}]}
     return {"minecraft:geometry": [best[1]]}
 
 
-def geo_quads(geo: dict, tex: str, size: tuple | None = None) -> list | None:
+def geo_quads(geo: dict, tex: str, size: tuple | None = None, *, depth=False) -> list | None:
     """A GeckoLib / Bedrock geometry file drawn with one texture (size: the texture's real pixel size)."""
     g = (geo.get("minecraft:geometry") or [None])[0]
     if not isinstance(g, dict):
@@ -220,6 +238,9 @@ def geo_quads(geo: dict, tex: str, size: tuple | None = None) -> list | None:
                 if face not in NORMAL:
                     continue
                 A, B, C = _corners(face, f, t)
-                q = _face(tex, [fu / tw, fv / th, (fu + fw) / tw, (fv + fh) / th], A, B, C, 0, xf, NORMAL[face], SHADE[face])
+                layer = cube.get("_atlas", tex) if depth else tex
+                q = _face(layer, [fu / tw, fv / th, (fu + fw) / tw, (fv + fh) / th], A, B, C, 0, xf, NORMAL[face], SHADE[face])
                 quads.append(q)
-    return _finish(quads)
+    # A rig can have hundreds of bones. The block-model limit clips limbs
+    # and bodies behind the nearest faces of complex creatures.
+    return _finish(quads, limit=8192, depth=depth)

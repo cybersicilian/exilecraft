@@ -66,6 +66,21 @@ def row_filter(columns: tuple[str, ...], label: str, size: int, source: str = ""
             '<button type="button" class="more" hidden>Show More</button></div>')
 
 
+def illustrate_rows(out: Path, references) -> None:
+    """Apply the article resolver to rows fetched after filtering.
+
+    Only the generic tables and the member lists start out as prose.
+    Crafting, uses and process results already have ID-bound controls.
+    """
+    for suffix in ("--rows.json", "--members.json"):
+        for file in out.glob("*" + suffix):
+            slug = file.name.removesuffix(suffix)
+            rows = json.loads(file.read_text(encoding="utf-8"))
+            linked = [references(row, slug + ".html") for row in rows]
+            if linked != rows:
+                write_rows(out, file.stem, linked)
+
+
 def table_pages(out: Path, base: str, body: str, field: bool = False):
     """Slice the generated, flat data table, preserving its own header, filters and surrounding article.
 

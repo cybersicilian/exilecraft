@@ -6,6 +6,7 @@ None of the wiki input jars are installed into a game or a release.
 """
 from __future__ import annotations
 
+from collections.abc import Iterable
 import hashlib
 import json
 import os
@@ -120,8 +121,12 @@ def merge_tag(target: set[str], definition: dict, registered=None) -> None:
             update(name)
 
 
-def dependencies_of(recipes: list[dict], candidates: list[dict]) -> list[dict]:
-    """Reverse reachability, including alternative and fluid inputs, without a depth limit."""
+def dependencies_of(recipes: list[dict], candidates: list[dict], *, roots: Iterable[str] = ()) -> list[dict]:
+    """Find dependencies of recipe inputs and independently browsable products.
+
+    A category can list an item even if no current recipe takes it as input.
+    Traverse those products without adding synthetic methods or ingredients.
+    """
     from collections import defaultdict
 
     def members(slots):
@@ -137,6 +142,7 @@ def dependencies_of(recipes: list[dict], candidates: list[dict]) -> list[dict]:
         for item in members(row["out"]):
             by_result[item].append(i)
     pending = {item for r in recipes for item in members(r["in"])}
+    pending.update(roots)
     # Fluid-only methods have no item page to seed them. They are still
     # selectable products in the chain browser, including brewing outputs.
     pending.update(key for key in by_result if key.startswith("~"))

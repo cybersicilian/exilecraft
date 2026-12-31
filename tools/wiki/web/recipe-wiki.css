@@ -25,7 +25,7 @@ a.chain-link:is(:hover,:focus-visible) {
   .unfiltered > .pager:first-child { min-height: 39px; }
   .unfiltered > .tw { clear: inline-start; }
 }
-.tw:has(.recipes, .usage) { container: recipe / inline-size; }
+.tw:has(.recipes, .usage, .recipe-records) { container: recipe / inline-size; }
 :is(.wt.recipes, .wt:has(.usage)) { width: 100%; }
 :is(.recipes, .wt:has(.usage)) :is(td, th) {
   text-align: left; vertical-align: middle; border-inline: none; overflow-wrap: anywhere;
@@ -132,4 +132,63 @@ button.tag-open[data-choices] { vertical-align: middle; overflow-wrap: anywhere;
 @media (forced-colors: active) {
   .chain-link::before, .chain-symbol { background-color: LinkText; forced-color-adjust: none; }
   .gs[data-choices]::after, .tag-open[data-choices]::before { background: ButtonFace; color: ButtonText; border: 1px solid; }
+}
+
+/* Small inline objects keep prose on the same baseline as the surrounding copy. */
+a.item-ref { text-underline-offset: .18em; overflow-wrap: anywhere; }
+a.adv-ref {
+  display: inline-flex; width: 1.42em; height: 1.42em; align-items: center; justify-content: center;
+  vertical-align: middle; color: var(--brass); border-radius: 3px; margin-inline-start: 1px;
+}
+a.adv-ref svg { width: 1em; height: 1em; }
+a.adv-ref:is(:hover, :focus-visible) { outline: 2px solid currentColor; }
+@media (pointer: coarse) { a.adv-ref { width: 1.8em; height: 1.8em; } }
+a.item-ref > img {
+  display: inline-block; width: 1.18em; height: 1.18em; vertical-align: -.23em;
+  object-fit: contain; image-rendering: pixelated; margin-inline-end: .21em;
+}
+a.item-ref:is(:hover, :focus-visible) { text-decoration: underline; }
+:is(a.item-ref, a.il, .hint-examples a):focus-visible {
+  outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px;
+}
+
+/* Instructions with item links sit beside the journal field's label. */
+.fg-sheet .trial-prompt { display: flex; flex-direction: column; min-width: 0; }
+.fg-sheet .trial-prompt > span { flex: 1; margin: 4px 0 8px; }
+.inventory-uses .more {
+  cursor: pointer; font: inherit; color: var(--link); background: var(--panel-2);
+  padding: 7px 14px; border: 1px solid var(--rule); border-radius: 4px;
+}
+.inventory-uses .more:is(:hover,:focus-visible) { border-color: currentColor; }
+.inventory-uses .meta:empty { display: none; }
+.inventory .recipe-parts { flex-wrap: wrap; }
+
+/* Native, shareable permalinks for variants in long collections. */
+tr[id^="member-"] { scroll-margin-block: 6rem; }
+tr[id^="member-"]:target { background: color-mix(in srgb, var(--res) 12%, transparent); outline: 2px solid var(--res); outline-offset: -2px; }
+
+/* A fragment from a grid or member list should land below the sticky search bar. */
+.wt tr:is([id^="equivalent-"], [id^="variant-"], [id^="member-"]) { scroll-margin-top: 5.5rem; }
+.wt tr:is([id^="equivalent-"], [id^="variant-"], [id^="member-"]):target {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.fg-seal a.item-ref { display: block; line-height: 1.18; }
+.fg-seal a.item-ref > img { display: block; width: 30px; height: 30px; margin: 2px auto 4px; }
+
+.fg-flow .step-item { position: relative; padding-inline-start: 42px; min-height: 34px; }
+.fg-flow .step-item a.item-ref > img {
+  position: absolute; inset-inline-start: 0; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; margin: 0;
+}
+
+.recipe-records :is(code, .il span) { overflow-wrap: anywhere; }
+.recipe-records .tag-open { margin-block: 2px; }
+@container recipe (max-width: 660px) {
+  .recipe-records, .recipe-records tbody { display: block; }
+  .recipe-records thead { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden; }
+  .recipe-records tr { display: block; padding: 10px 5px; border-bottom: 1px solid var(--rule); }
+  .recipe-records tr td:nth-child(n) { display: block; padding: 3px; width: auto; border: 0; }
+  .recipe-records tr td:nth-child(2) { font-size: var(--step--1); color: var(--ink-soft); }
 }

@@ -165,5 +165,5 @@ class SkillPages(unittest.TestCase):
             self.assertEqual(description.count(size), 1)
             self.assertIn("inventory", description)
             self.assertIn("Passive", description)
-        self.assertIn("Logs", section("logging", "XP Examples"))
-        self.assertNotIn("Logs", section("mining", "XP Examples"))
+        self.assertIn("#minecraft:logs", section("logging", "XP Examples"))
+        self.assertNotIn("#minecraft:logs", section("mining", "XP Examples"))

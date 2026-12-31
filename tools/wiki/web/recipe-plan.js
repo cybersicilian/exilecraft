@@ -8,6 +8,7 @@ const RecipePlan = (() => {
   // Prefer ordinary stock over decorative variants when both qualify.
   function preference(item) {
     if (item.missing) return 100000;
+    if (item.hidden) return 5000;
     if (/^~[^:]+:flowing_/.test(item.id)) return 90;
     if (/^minecraft:oak_(log|planks|slab|wood)$/.test(item.id)) return 0;
     if (/^~?minecraft:/.test(item.id)) return 2;
@@ -36,15 +37,17 @@ const RecipePlan = (() => {
   function makeBook(data) {
     if (data.version !== 1) throw new Error("Please reload the wiki for current recipes.");
     const items = data.items.map(([id, name, icon, page, raw, tool, sources = []], i) => ({
-      i, id, name, icon, page, sources, raw: !!raw, tool: !!tool, fluid: id.startsWith("~"), methods: []
+      i, id, name, icon, page, url: data.rows?.[i] || (page && page + ".html"), sources,
+      raw: !!raw, tool: !!tool, fluid: id.startsWith("~"), methods: []
     }));
+    for (const index of data.hidden || []) items[index].hidden = true;
     const tags = data.tags.map(([id, members]) => ({
-      id: id.replace(/^~/, ""), fluid: id.startsWith("~"), members: members.map(i => items[i])
+      id: id.replace(/^~/, ""), label: data.tagLabels?.[id], fluid: id.startsWith("~"), members: members.map(i => items[i])
     }));
     const slots = data.slots.map(([options, names, all], i) => {
       const slot = {i, options: options.map(j => items[j]), tags: names.map(j => tags[j]), all: !!all};
       if (!options.length) {
-        const missing = {i: items.length, id: "?" + i, name: slot.tags.map(t => "#" + t.id).join(" / ") || "Unknown Input",
+        const missing = {i: items.length, id: "?" + i, name: slot.tags.map(t => t.label || "#" + t.id).join(" / ") || "Unknown Input",
           methods: [], sources: [], missing: true, fluid: !!slot.tags[0]?.fluid};
         items.push(missing);
         slot.options.push(missing);

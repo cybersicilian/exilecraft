@@ -3,7 +3,7 @@
 The same five sprite kinds the old canvas code drew in the browser, with the same geometry:
 
     {"i": tex}            a flat item (first frame, optional integer RGB "tint")
-    {"l": [tex, ...]}     a layered flat item, every layer at the first layer's size
+    {"l": [tex, ...]}     a layered item with optional per-layer RGB "tints"
     {"b": [top, side, right]}  an isometric cube from three textures
     {"q": key}            a 3D model: textured quads from models.py, drawn back to front
     {"f": tex} / {"e": tex}    the front of a skin's head (64x64 humanoid and creeper layouts)
@@ -49,12 +49,33 @@ def decode(data: bytes) -> Image | None:
             idat += body
         elif kind == b"IEND":
             break
-    if not w or interlace:
+    if not w or not h or interlace not in (0, 1):
         return None
     chans = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[ctype]
     bpp = max(1, chans * depth // 8)
-    stride = (w * chans * depth + 7) // 8
     raw = zlib.decompress(bytes(idat))
+    if not interlace:
+        return w, h, _pixels(w, h, depth, ctype, chans, bpp, raw, plte, trns)
+    # Adam7 filters restart on each pass, even on a one-pixel-wide texture.
+    out, pos = bytearray(w * h * 4), 0
+    for x, y, dx, dy in ((0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4),
+                         (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2)):
+        cols, rows = len(range(x, w, dx)), len(range(y, h, dy))
+        if not cols or not rows:
+            continue
+        end = pos + rows * (1 + (cols * chans * depth + 7) // 8)
+        pixels = _pixels(cols, rows, depth, ctype, chans, bpp, raw[pos:end], plte, trns)
+        for row in range(rows):
+            for col in range(cols):
+                src = (row * cols + col) * 4
+                dst = ((y + row * dy) * w + x + col * dx) * 4
+                out[dst:dst + 4] = pixels[src:src + 4]
+        pos = end
+    return (w, h, out) if pos == len(raw) else None
+
+
+def _pixels(w, h, depth, ctype, chans, bpp, raw, plte, trns) -> bytearray:
+    stride = (w * chans * depth + 7) // 8
     rows, prev = [], bytearray(stride)
     for y in range(h):
         f, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
@@ -95,7 +116,7 @@ def decode(data: bytes) -> Image | None:
                 al = samples[3] if ctype == 6 else 255
             o = (y * w + x) * 4
             out[o:o + 4] = bytes((r, g, b, al))
-    return w, h, out
+    return out
 
 
 def encode(img: Image) -> bytes:
@@ -132,7 +153,7 @@ def _over(dst: bytearray, o: int, r: int, g: int, b: int, a: int) -> None:
 
 
 def _quad(dst: Image, tex: Image, src: tuple[float, float, float, float], a: tuple[float, float], u: tuple[float, float],
-          v: tuple[float, float], pad: float, shade: float, atop: bool) -> None:
+          v: tuple[float, float], pad: float, shade: float, atop: bool, depths=(), buffer=None) -> None:
     """Draw texture rectangle src = (sx, sy, sw, sh) onto the parallelogram a + s*u + t*v, s and t in [-pad, 1 + pad].
     shade darkens what was drawn: atop (the model renderer) darkens only covered pixels, otherwise (the cube's
     fillRect) it lays translucent black over the whole face."""
@@ -177,6 +198,14 @@ def _quad(dst: Image, tex: Image, src: tuple[float, float, float, float], a: tup
             ty = syi if ty < syi else sym if ty > sym else ty
             q = (ty * tw + tx) * 4
             al = tp[q + 3]
+            if buffer is not None and depths:
+                if not al:
+                    continue
+                za, zb, zc = depths
+                near = za + s * (zb - za) + t * (zc - za)
+                if near < buffer[o // 4]:
+                    continue
+                buffer[o // 4] = near
             if al == 255:
                 px[o] = tp[q]
                 px[o + 1] = tp[q + 1]
@@ -215,20 +244,26 @@ def cube(top: Image, side: Image, right: Image) -> Image:
     return out
 
 
-def model(quads: list, tex: dict[str, Image]) -> Image | None:
+def uses_atlas(spec: dict) -> bool:
+    """Geometry UVs use the whole skin. Block UVs use one animation frame."""
+    return spec.get("q", "").startswith("geo:")
+
+
+def model(quads: list, tex: dict[str, Image], *, atlas=False) -> Image | None:
     """quads: [texture, u0, v0, u1, v1, ax, ay, bx, by, cx, cy, shade] in 64-unit space, drawn at 128."""
     out, k = _blank(128), 2
     drawn = False
-    for t, u0, v0, u1, v1, ax, ay, bx, by, cx, cy, shade in quads:
+    buffer = [float("-inf")] * (out[0] * out[1]) if quads and len(quads[0]) == 15 else None
+    for t, u0, v0, u1, v1, ax, ay, bx, by, cx, cy, shade, *depths in quads:
         img = tex.get(t)
         if not img:
             continue
-        w, h = img[0], min(img[1], img[0]) or img[0]
+        w, h = img[:2] if atlas else (img[0], min(img[:2]))
         src = (u0 * w, v0 * h, max((u1 - u0) * w, .01), max((v1 - v0) * h, .01))
         # a negative extent mirrors the face: start from the far edge
         sx, sy, sw, sh = src
         _quad(out, img, (min(sx, sx + sw), min(sy, sy + sh), abs(sw), abs(sh)), (ax * k, ay * k),
-              ((bx - ax) * k, (by - ay) * k), ((cx - ax) * k, (cy - ay) * k), .02, shade, True)
+              ((bx - ax) * k, (by - ay) * k), ((cx - ax) * k, (cy - ay) * k), .02, shade, True, depths, buffer)
         drawn = True
     return out if drawn else None
 
@@ -243,15 +278,27 @@ def face(skin: Image, size: int | None = None) -> Image:
     return out
 
 
-def layered(layers: list[Image]) -> Image:
-    w = layers[0][0]
-    out = _blank(w)
+def layered(layers: list[Image], *, atlas=False) -> Image:
+    w, h = layers[0][:2]
+    out = (w, h, bytearray(w * h * 4)) if atlas else _blank(w)
     for img in layers:
-        _scaled(out, img, 0, 0, img[0], img[0])
+        _scaled(out, img, 0, 0, img[0], img[1] if atlas else min(img[:2]))
     return out
 
 
 PORTRAIT = "portrait:"  # texture-key prefix for tools/wiki/portraits pictures
+
+
+def tint(img: Image, rgb: int | None) -> Image:
+    """Multiply only the selected layer. Cached pixels and the alpha channel stay intact."""
+    if rgb is None:
+        return img
+    w, h, original = img
+    pixels = original.copy()
+    for channel, shift in enumerate((16, 8, 0)):
+        factor = (rgb >> shift) & 255
+        pixels[channel::4] = bytes((v * factor + 127) // 255 for v in pixels[channel::4])
+    return w, h, pixels
 
 
 def render(spec: dict, textures: dict[str, bytes], quads: dict[str, list], cache: dict[str, Image | None] | None = None) -> bytes | None:
@@ -272,14 +319,7 @@ def render(spec: dict, textures: dict[str, bytes], quads: dict[str, list], cache
         im = img(spec["i"])
         if not im:
             return None
-        w, h, pixels = _first_frame(im)
-        if "tint" in spec:
-            # Keep the cached greyscale layer intact for every other material.
-            pixels = pixels.copy()
-            for channel, shift in enumerate((16, 8, 0)):
-                factor = (spec["tint"] >> shift) & 255
-                pixels[channel::4] = bytes((v * factor + 127) // 255 for v in pixels[channel::4])
-        return encode((w, h, pixels))
+        return encode(tint(_first_frame(im), spec.get("tint")))
     if "b" in spec:
         t, s, r = (img(x) for x in (list(spec["b"]) + [None, None])[:3])
         if not t and not s:
@@ -287,11 +327,13 @@ def render(spec: dict, textures: dict[str, bytes], quads: dict[str, list], cache
         t, s = t or s, s or t
         return encode(cube(_first_frame(t), _first_frame(s), _first_frame(r or s)))
     if "l" in spec:
-        ims = [_first_frame(i) for i in map(img, spec["l"]) if i]
+        colors = spec.get("tints", ())
+        ims = [tint(_first_frame(i), colors[n] if n < len(colors) else None)
+               for n, i in enumerate(map(img, spec["l"])) if i]
         return encode(layered(ims)) if ims else None
     if "q" in spec:
         qs = quads.get(spec["q"]) or []
-        out = model(qs, {t: i for t in {q[0] for q in qs} if (i := img(t))})
+        out = model(qs, {t: i for t in {q[0] for q in qs} if (i := img(t))}, atlas=uses_atlas(spec))
         return encode(out) if out else None
     if "f" in spec:
         im = img(spec["f"])

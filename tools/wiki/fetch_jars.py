@@ -61,11 +61,11 @@ def jobs():
 
 BEDROCK = "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/models/entity/"
 # Vanilla mob geometry (Java draws mobs from code; Mojang publishes the same models for Bedrock), for 3D portraits
-BEDROCK_FILES = """allay armadillo axolotl bat bee blaze bogged breeze camel cat cow creeper dolphin drowned ender_dragon
+BEDROCK_FILES = """allay armadillo axolotl bat bee blaze bogged breeze camel cat chicken cod cow creeper dolphin drowned ender_dragon
 enderman endermite evoker fox frog ghast glow_squid goat guardian hoglin horse_v2 husk iron_golem llama magma_cube
-mooshroom ocelot panda parrot phantom pig piglin pillager polar_bear ravager sheep shulker silverfish skeleton slime
+mooshroom ocelot panda parrot phantom pig piglin pillager polar_bear pufferfish rabbit ravager salmon sheep shulker silverfish skeleton slime
 sniffer snow_golem spider squid stray strider tadpole turtle vex villager villager_v2 vindicator warden witch
-wither_skeleton wolf zombie zombie_villager zombie_villager_v2""".split()
+wither_boss wither_skeleton wolf zombie zombie_villager zombie_villager_v2""".split()
 
 
 def bedrock_jobs():

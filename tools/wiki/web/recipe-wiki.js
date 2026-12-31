@@ -6,10 +6,12 @@
   const {hints, picker} = RecipeChoices.attach();
   const loaded = new Map(), waiting = new Map();
   window.recipeMembers = (key, [rows, allowed, names, all, kind]) => {
-    const items = rows.map(([id, name, icon, page]) => ({id, name, icon, page, fluid: id.startsWith("~")}));
+    const items = rows.map(([id, name, icon, page, hidden, address]) => ({
+      id, name, icon, page, hidden, url: address || (page && page + ".html"), fluid: id.startsWith("~")
+    }));
     const refs = indices => indices.map(i => items[i]);
-    const tags = names.map(([name, ids]) => ({
-      id: name.replace(/^~/, ""), fluid: name.startsWith("~"), members: refs(ids)
+    const tags = names.map(([name, ids, label]) => ({
+      id: name.replace(/^~/, ""), label, fluid: name.startsWith("~"), members: refs(ids)
     }));
     loaded.set(key, {options: refs(allowed), tags, all, kind});
   };
@@ -39,7 +41,7 @@
       const tag = active(source, slot);
       const info = hints.examples(tag, slot, source.dataset.amount);
       if (!tag && slot.tags.length) {
-        info[0] = el("div", "hint-tags", ...slot.tags.map(hints.tagName));
+        info[0] = el("div", "hint-tags", ...slot.tags.map(hints.tagTitle));
         info.splice(1, 0, slot.all ? "Match all tags" : "Match any tag");
       }
       return info;
@@ -64,9 +66,8 @@
     if (recipe) return {base: action.href, key: "use." + recipe + "@" + pos};
   }
   function renderMember(item, enabled, route) {
-    const id = item.id.replace(/^~/, "").replace("|", " · ");
-    const label = el("span", "pick-text", el("strong", "", item.name), el("small", "", id));
-    const entry = item.page ? link(item.page + ".html", icon(item), label) : el("span", "", icon(item), label);
+    const label = RecipeChoices.memberLabel(item);
+    const entry = item.url ? link(item.url, icon(item), label) : el("span", "", icon(item), label);
     entry.className = "choice-option";
     const row = el("div", "member-row", entry);
     row.dataset.item = item.id;
@@ -111,7 +112,7 @@
       intro.append("Select ", symbol, " to use an ingredient in the recipe chain.");
     }
     picker({
-      title: tag ? hints.tagName(tag) : "Ingredient Choices",
+      title: tag ? hints.tagTitle(tag) : "Ingredient Choices",
       hint: intro, origin: source, replace, entries, prompt: "Filter by name or ID",
       key: item => item.name + " " + item.id,
       row: item => renderMember(item, allowed.has(item), route)

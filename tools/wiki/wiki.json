@@ -1,5 +1,7 @@
 {
   "title": "Starfall Wiki",
+  "catalogue_tags": {"Food": "c:foods"},
+  "article_tags": {"loose": "exile_tinkers:loose_rocks"},
   "tagline": "A field guide to Exilecraft",
   "design_doc": "https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm",
   "compendium": "https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m",
@@ -305,9 +307,6 @@
     },
     "neovitae:foreman": {
       "entity": "neovitae:entity/daemonium_doloris"
-    },
-    "ae2:annihilation_plane": {
-      "item": "ae2:annihilation_core"
     },
     "ars_nouveau:novice_spell_book": {
       "item": "ars_nouveau:worn_notebook"
