@@ -18,6 +18,7 @@ import frame_stock as stock
 import working_parts as parts
 import installation_stock as installation
 import stellar_stock
+import supply_checks
 
 sys.path.insert(0, str(parts.ROOT / "tools/progression"))
 sys.path.insert(0, str(parts.ROOT / "tools/advancements"))
@@ -166,9 +167,15 @@ class Pack:
         result = next((out for out in results if self.result(item, out)), None)
         require(result, f"{rid} does not produce {item}")
         count = result.get("count", 1) if isinstance(result, dict) else 1
-        if kind in {"celestech:fabricador", "celestech:plasma_arc_furnace"}:
+        if rid in {supply_checks.BELL, supply_checks.ANVIL}:
+            cells, where = supply_checks.inputs(self, rid, row)
+        elif kind in {"celestech:fabricador", "celestech:plasma_arc_furnace"}:
             cells = [self.cell(v) for v in row["entradas"] for _ in range(v.get("count", 1))]
             where = kind
+        elif kind == "extendedae:crystal_assembler":
+            where = kind
+            cells = [self.cell(slot["ingredient"]) for slot in row["input_items"]
+                     for _ in range(slot.get("amount", 1))]
         elif kind == "draconicevolution:fusion_crafting":
             catalyst = row["catalyst"]
             if catalyst.get("type") == "draconicevolution:stack":
@@ -303,10 +310,26 @@ def graph(pack, plans, sources, services):
             if heat != "none":
                 deps.add("job:superheat" if heat == "superheated" else "job:heat")
             evidence[key] = dict(station=where, count=count, cells=Counter(picked), requires=sorted(deps))
+            # Tool wear is separate from the stock spent per batch.
+            if recipe["type"] == "exile_core:tool_shapeless":
+                require({"tag": "exile_core:tools/files"} in recipe["ingredients"]
+                        and "exile_tinkers:file" in picked, f"model the tool for {key}")
+                retained = {"exile_tinkers:file"}
+            elif where == "ae2:inscriber" and recipe["mode"] == "inscribe":
+                retained = {k for k in picked if k.endswith("_press")}
+            else:
+                retained = set()
+            for tool in sorted(retained):
+                evidence[key]["cells"].pop(tool)
+                evidence[key]["requires"].append(tool)
             deps.update(picked)
         else:
             require(deps or row["action"] in GATHER, f"{key} is not a raw material")
             evidence[key] = dict(action=row["action"], requires=sorted(deps))
+            if paid := row.get("consumes"):
+                require(all(type(n) is int and n > 0 for n in paid.values()), f"bad quantity for {key}")
+                evidence[key].update(count=1, cells=paid)
+                deps.update(paid)
         needs[key] = deps
     missing = set().union(*needs.values()) - set(needs)
     require(not missing, f"missing sources: {sorted(missing)}")
@@ -448,6 +471,29 @@ def available_by(plans, needs, depth, ledger):
     return early
 
 
+def hand_feeds(plans, early):
+    """Price optional feeds separately so late materials never gate the first stroke."""
+    rows = {}
+    for name, frame in plans.items():
+        base = frame.get("form", {}).get("process", {})
+        if "alternatives" not in base:
+            continue
+        choices = rows[name] = {}
+        for row in [base, *base["alternatives"]]:
+            key, product = row["input"], row["output"]
+            require(key not in choices and key != product and "effect" not in row, f"{name}: ambiguous feed {key}")
+            require(row is base or "alternatives" not in row, f"{name}: nested feeds")
+            require(all(type(row[k]) is int and 0 < row[k] <= limit
+                        for k, limit in (("cost", 64), ("count", 64), ("recovery", 72000))), f"{name}: bad charge")
+            require("requires_mod" not in row or row["requires_mod"] == product.split(":")[0],
+                    f"{name}: wrong supplier")
+            available = max(early["frame:" + name], early[key])
+            require(early[product] <= available, f"{name}: {key} skips the gate for {product}")
+            choices[key] = dict(act=available, cost=row["cost"], product=product,
+                                count=row["count"], ticks=row["recovery"])
+    return rows
+
+
 def batches(plans):
     """Use the live batch costs. Template and companion stay seated after the run."""
     out = {}
@@ -482,14 +528,25 @@ def audit(pack, plans, sources, services, report=None):
     first_tools()
     pack.supply()
     stellar_stock.check(pack.raw)
+    sources, services = supply_checks.extend(pack, sources, services)
     stock.check_routes(sources, plans)
     needs, evidence = graph(pack, plans, sources, services)
     depth = solve(needs)
+    supply_checks.native(services, needs, evidence)
+    import production_routes
+    import production_balance
+    routes = {f"{p.stem}/{k}": r for p in production_routes.ROUTES.glob("*.json")
+              for k, r in production_routes.read(p).items()}
+    production_balance.validate(routes, evidence)
     controls(needs)
+    supply_checks.controls(needs, layers)
     for name, doc in plans.items():
         for item in stock.inputs(name, doc):
             require(item in depth, f"{name} cannot get {item}")
     early = available_by(plans, needs, depth, Ids.load())
+    feeds = hand_feeds(plans, early)
+    production_balance.check_access(routes, early)
+    comparisons = production_balance.compare_lines(routes, evidence, pack)
     for part in installation.fittings():
         key = installation.item(part)
         require(early[key] <= part["act"], f"{key} is not reachable in act {part['act']}")
@@ -503,7 +560,8 @@ def audit(pack, plans, sources, services, report=None):
         require(when <= example["act"], f"{name} cannot be built until act {when}")
     lots = batches(plans)
     if report:
-        payload = dict(depth=depth, rows=evidence, batches=lots, acts=early, examples=services["examples"],
+        payload = dict(hand_feeds=feeds, comparisons=comparisons, quotes=production_balance.quotes(services["examples"], depth, evidence),
+                       rates=production_balance.rates(routes), depth=depth, rows=evidence, batches=lots, acts=early, examples=services["examples"],
                        needs={k: sorted(v) for k, v in needs.items()})
         Path(report).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(len(plans), "plans checked by act,", len(lots), "batches,", len(sources), "directions,",

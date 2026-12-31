@@ -70,7 +70,7 @@ or the act of opening the panel does not count as production.
 Use ordered layers on a 160 × 112 surface. `box` gives x, y, width and height. `art` is a lower-case
 `InstrumentSprite` name or a complete texture location such as
 `example:textures/instruments/head.png`. Custom PNGs need no atlas edit. `when` may be
-`always`, `working`, `loaded`, `output` or `fault`. For example, the Gravel Riddle shows gravel
+`always`, `working`, `loaded`, `output` or `fault`. For example, the Sifter shows gravel
 during a paid stroke or while there is material in the inlet.
 
 - Set `motion` to `fixed`, `turn`, `swing`, `slide`, `lift`, `extend`, `stamp`, `strike`, `impact`,
@@ -297,7 +297,7 @@ Check the registration from above and below as well as head on.
 ## Configure Working Tabs
 
 Set `windows.tabs` in each assembly. The Sintering Furnace uses Input, Power, Gas, Output
-and Automation. The Blast Furnace uses separate input and fuel wells. The Gravel Riddle
+and Automation. The Blast Furnace uses separate input and fuel wells. The Sifter
 puts the crank beside its cycle instruments on Drive. The built-in pages are `work`, `process`,
 `meters`, `checks`, `tune`, `ports`, `jobs` and `setup`. Names in the configuration are IDs.
 Use the shared sections in `cabinet.json` or define a local section. A local definition of

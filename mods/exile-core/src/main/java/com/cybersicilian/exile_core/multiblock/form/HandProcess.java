@@ -11,7 +11,10 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelResource;
 import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -34,10 +37,19 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * A single operation per frame. The hand and the feed share one interlock, recovery clock
+ * One feed selects one operation. The hand and the feed share one interlock, recovery clock
  * and record. Feeding a machine never manufactures a player, a dose or advancement credit.
  */
-record HandProcess(Item input, int cost, Result result, int recovery) implements StockMachine {
+record HandProcess(Item input, int cost, Result result, int recovery, List<HandProcess> alternatives) implements StockMachine {
+    HandProcess(Item input, int cost, Result result, int recovery) {
+        this(input, cost, result, recovery, List.of());
+    }
+
+    HandProcess {
+        alternatives = List.copyOf(alternatives);
+    }
+
+    private static final String PAID = "stroke_input", MADE = "stroke_output", FREE = "stroke_free";
     static final String MARKER = "hand_process";
     static final String WORKED = "exile_core:worked_frame";
     private static final String READY = "stroke_ready", PERIOD = "stroke_period";
@@ -86,6 +98,31 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
     }
 
     static HandProcess parse(JsonObject o) {
+        var base = operation(o);
+        if (!o.has("alternatives")) return base;
+        var choices = new ArrayList<HandProcess>();
+        var seen = new HashSet<Item>();
+        seen.add(base.input);
+        for (var element : GsonHelper.getAsJsonArray(o, "alternatives")) {
+            var row = element.getAsJsonObject();
+            if (row.has("alternatives") || !(base.result instanceof Product) || !row.has("output"))
+                throw new IllegalArgumentException("Alternate feeds require single products");
+            // An optional companion can supply a yield without becoming a dependency of the frame.
+            var ns = ResourceLocation.parse(GsonHelper.getAsString(row, "output")).getNamespace();
+            if (row.has("requires_mod")) {
+                if (!ns.equals(GsonHelper.getAsString(row, "requires_mod")))
+                    throw new IllegalArgumentException("Wrong optional supplier");
+                if (!net.neoforged.fml.ModList.get().isLoaded(ns)) continue;
+            }
+            var alternate = operation(row);
+            if (!seen.add(alternate.input) || alternate.payment().getMaxStackSize() != base.payment().getMaxStackSize())
+                throw new IllegalArgumentException("Duplicate feed or incompatible bed capacity");
+            choices.add(alternate);
+        }
+        return new HandProcess(base.input, base.cost, base.result, base.recovery, choices);
+    }
+
+    private static HandProcess operation(JsonObject o) {
         if (o.has("output") == o.has("effect")) throw new IllegalArgumentException("Choose one result");
         Item input = item(o, "input");
         Result result;
@@ -100,6 +137,40 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
         }
         return new HandProcess(input, count(o, "cost", new ItemStack(input).getMaxStackSize()),
                 result, count(o, "recovery", 72000));
+    }
+
+    @Nullable private HandProcess select(ItemStack stack) {
+        if (stack.is(input)) return this;
+        for (var choice : alternatives) if (stack.is(choice.input)) return choice;
+        return null;
+    }
+
+    // Receipts are display-only. Never return them as stock, including after reload or dismantling.
+    private static ItemStack receipt(FormedMachine m, String key) {
+        return ItemStack.parseOptional(m.level().registryAccess(), m.data().getCompound(key));
+    }
+
+    private HandProcess shown(FormedMachine m) {
+        return alternatives.isEmpty() ? this : shown(m, stock(m));
+    }
+
+    private HandProcess shown(FormedMachine m, FormedStock stock) {
+        if (alternatives.isEmpty()) return this;
+        if (progress(m) < 1) {
+            var paid = receipt(m, PAID);
+            var made = receipt(m, MADE);
+            if (paid.isEmpty() || made.isEmpty()) return this; // Legacy single-feed stroke.
+            return new HandProcess(paid.getItem(), paid.getCount(), new Product(made.getItem(), made.getCount()), recovery);
+        }
+        var next = select(stock.kind());
+        return next == null ? this : next;
+    }
+
+    @Override public List<PanelResource> panelContents(FormedMachine m) {
+        if (alternatives.isEmpty() || progress(m) >= 1 || m.data().getBoolean(FREE)) return List.of();
+        var paid = receipt(m, PAID);
+        if (paid.isEmpty()) return List.of();
+        return List.of(PanelResource.item("stroke.input", -1, 0, paid, paid.getCount(), paid.getCount()));
     }
 
     private ItemStack payment() { return new ItemStack(input, cost); }
@@ -132,10 +203,13 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
 
     /** Panel crank and world stroke share payment, protection, obstruction and recovery. */
     private boolean stroke(FormedMachine m, Player player, ItemStack stack, BlockPos at) {
+        var choice = select(stack);
+        var job = choice == null ? shown(m) : choice;
+        var result = job.result;
         Why refusal;
         if (!MachineSettings.running(m)) refusal = Why.CHOOSE;
         else if (progress(m) < 1) refusal = Why.BUSY;
-        else if (!stack.is(input) || stack.getCount() < cost) refusal = Why.EMPTY;
+        else if (choice == null || stack.getCount() < job.cost) refusal = Why.EMPTY;
         else {
             BlockPos blocked = obstruction(m);
             if (blocked != null) {
@@ -145,22 +219,23 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
             refusal = Dispatch.deliver(m, result, player);
         }
         if (refusal == null) {
-            stack.consume(cost, player);
-            finish(m);
+            var paid = stack.copyWithCount(job.cost);
+            stack.consume(job.cost, player);
+            finish(m, job, paid, player.getAbilities().instabuild);
             if (player instanceof ServerPlayer sp) {
                 if (result instanceof Product && Dispatch.chute(m).isEmpty())
                     Cue.made(sp.serverLevel(), at, result.display(), sp);
                 if (result instanceof Treatment)
                     Cue.stirred(sp.serverLevel(), Fittings.fitted(m, "patient").map(Fittings.Site::at).orElse(at));
                 // Keep the cue on its owning cell, including hits on the upper, south and east boundaries.
-                Cue.glance(sp, at, Cue.Gauge.PROGRESS, 1, result instanceof Product ? result.display() : payment());
+                Cue.glance(sp, at, Cue.Gauge.PROGRESS, 1, result instanceof Product ? result.display() : job.payment());
                 ExileHints.fire(sp, WORKED, m.definition().toString());
                 if (!m.spec().group().isEmpty() && !m.spec().group().equals(m.definition().getPath()))
                     ExileHints.fire(sp, WORKED, m.definition().getNamespace() + ":" + m.spec().group());
             }
             return true;
         }
-        if (player instanceof ServerPlayer sp) Cue.no(sp, at, refusal, payment());
+        if (player instanceof ServerPlayer sp) Cue.no(sp, at, refusal, job.payment());
         return false;
     }
 
@@ -188,7 +263,7 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
 
     @Override public StockPort ports(FormedMachine m) {
         return new StockPort("plate", result instanceof Product ? "bed" : "", 1,
-                () -> stock(m), s -> save(m, s), s -> s.is(input), () -> new ItemStack(input).getMaxStackSize());
+                () -> stock(m), s -> save(m, s), s -> select(s) != null, () -> new ItemStack(input).getMaxStackSize());
     }
 
     /** Verify the same clearance for a stroke and a visible interlock. Never load a missing chunk. */
@@ -201,8 +276,15 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
         return null;
     }
 
-    private void finish(FormedMachine m) {
-        int ticks = MachinePanels.upgrades(m).stats().ticks(recovery);
+    private void finish(FormedMachine m, HandProcess job, ItemStack paid, boolean free) {
+        var result = job.result;
+        if (!alternatives.isEmpty()) {
+            var registries = m.level().registryAccess();
+            m.data().putBoolean(FREE, free);
+            m.data().put(PAID, paid.save(registries));
+            m.data().put(MADE, result.display().save(registries));
+        }
+        int ticks = CycleRemainder.take(m.data(), job.recovery * MachinePanels.upgrades(m).stats().workTime());
         m.data().putInt(PERIOD, ticks);
         m.data().putLong(READY, m.level().getGameTime() + ticks);
         m.data().remove(BLOCKED);
@@ -213,16 +295,25 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
     }
 
     @Override public void serverTick(FormedMachine m) {
-        if (!(m.level() instanceof ServerLevel level) || !m.data().contains(STOCK)) return;
+        if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
-        if (Math.floorMod(now + m.controllerPos().asLong(), 5) == 0) work(m, level);
+        if (m.data().contains(PAID) && now >= m.data().getLong(READY)) {
+            m.data().remove(PAID);
+            m.data().remove(MADE);
+            m.data().remove(FREE);
+            m.changed();
+        }
+        if (!m.data().contains(STOCK)) return;
+        if (WorkDeadline.due(now, m.data().getLong(READY), m.controllerPos().asLong(), 5)) work(m, level);
     }
 
     /** One scheduled attempt. A stalled stroke leaves payment in the inlet. */
     void work(FormedMachine m, ServerLevel level) {
         if (level.getGameTime() < m.data().getLong(READY)) return;
         FormedStock stock = stock(m);
-        if (stock.count() < cost || !stock.kind().is(input) || !MachineSettings.running(m)) return;
+        var job = select(stock.kind());
+        if (job == null || stock.count() < job.cost || !MachineSettings.running(m)) return;
+        var result = job.result;
         var socket = MachineSettings.ejects(m) ? Fittings.port(m, "deliver").orElse(null) : null;
         if (socket != null && !level.isLoaded(socket.at())) return;
         var outlet = Dispatch.chute(m).orElse(null);
@@ -248,9 +339,10 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
             if (!result.deliver(patient)) return;
             Cue.stirred(level, pad.at());
         } else if (outlet == null) stock.lay(result.display());
-        stock.use(cost);
+        var paid = stock.kind().copyWithCount(job.cost);
+        stock.use(job.cost);
         writeStock(m, stock);
-        finish(m);
+        finish(m, job, paid, false);
         if (result instanceof Product && outlet != null) Dispatch.deliver(level, m, outlet, result.display());
     }
 
@@ -264,17 +356,21 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
     }
 
     @Override public Tell tell(FormedMachine m, String part) {
-        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, progress(m), payment()));
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, progress(m), shown(m).payment()));
     }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
         float share = progress(m);
-        return List.of(new MachinePanel.Gauge(Cue.Gauge.PROGRESS, input, share, Math.round(share * 100) + "%", "", KEY + "ready"));
+        return List.of(new MachinePanel.Gauge(Cue.Gauge.PROGRESS, shown(m).input, share, Math.round(share * 100) + "%", "", KEY + "ready"));
     }
 
     @Override public MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         var stock = stock(m);
+        return shown(m, stock).status(m, stock);
+    }
+
+    private MachinePanel.State status(FormedMachine m, FormedStock stock) {
         var stroke = Component.translatable(KEY + "stroke", cost, payment().getHoverName(), result.label());
         if (progress(m) < 1) return MachinePanel.State.of(MachinePanel.Kind.WORKING, stroke);
         if (stock.count() == 0) return MachinePanel.State.of(MachinePanel.Kind.IDLE, stroke);
@@ -310,6 +406,10 @@ record HandProcess(Item input, int cost, Result result, int recovery) implements
     }
 
     @Override public MachinePanel.Recipe recipe(FormedMachine m) {
+        return shown(m).batch(m);
+    }
+
+    private MachinePanel.Recipe batch(FormedMachine m) {
         int ticks = progress(m) < 1 && m.data().getInt(PERIOD) > 0 ? m.data().getInt(PERIOD)
                 : PanelReadings.stats(m).ticks(recovery);
         if (result instanceof Product) return PanelReadings.batch(payment(), result.display(), ticks, 1, 0, 0, "");

@@ -16,6 +16,7 @@ Output: mods/exile-core/src/main/resources/data/exile_core/exile/multiblocks/eva
 from __future__ import annotations
 
 import json
+import engineering
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,7 +58,7 @@ def tower(h: int) -> dict:
                      "stays the real block. The plate (P) is the first stage's front. Act 5."),
         "controller": "I",
         "layers": layers,
-        "keys": KEYS,
+        "keys": engineering.construction("evaporation_tower", KEYS),
         "form": {
             "group": "evaporation_tower",
             "keep": ["H"],

@@ -12,24 +12,15 @@
     "K": "create:shaft",
     "S": "create:mechanical_saw",
     "B": [
-      "minecraft:smooth_stone",
-      "minecraft:polished_andesite",
-      "minecraft:stone_bricks"
+      "exile_core:stone_feed_bed",
+      "exile_core:tuned_stone_feed_bed"
     ],
     "T": [
       "chipped:mason_table",
       "minecraft:stonecutter"
     ],
-    "F": [
-      "create:andesite_casing",
-      "minecraft:stripped_oak_log",
-      "#minecraft:logs"
-    ],
-    "P": [
-      "create:andesite_casing",
-      "minecraft:stripped_oak_log",
-      "#minecraft:logs"
-    ]
+    "F": "create:metal_girder",
+    "P": "create:andesite_casing"
   },
   "form": {
     "model": "exile_core:formed/stoneworks_yard",

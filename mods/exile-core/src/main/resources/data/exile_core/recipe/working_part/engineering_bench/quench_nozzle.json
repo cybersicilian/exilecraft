@@ -2,16 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    " C ",
-    "ABA"
+    "B B",
+    "ACA"
   ],
   "key": {
     "C": {
       "item": "create:fluid_pipe"
     },
     "A": {
-      "item": "exile_core:bronze_rod"
+      "item": "create:fluid_valve"
     },
     "B": {
       "tag": "c:plates/steel"

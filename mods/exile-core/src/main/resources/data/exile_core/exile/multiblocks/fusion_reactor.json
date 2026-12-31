@@ -11,17 +11,10 @@
     ]
   ],
   "keys": {
-    "F": [
-      "oritech:reactor_wall",
-      "minecraft:iron_block",
-      "#c:storage_blocks/iron"
-    ],
+    "F": "oritech:reactor_wall",
     "L": "exile_core:injection_lens",
-    "T": [
-      "minecraft:copper_block",
-      "#c:storage_blocks/copper"
-    ],
-    "O": "minecraft:redstone_block",
+    "T": "create:fluid_valve",
+    "O": "oritech:flux_gate",
     "m": "oritech:accelerator_motor",
     "g": "oritech:accelerator_ring",
     "w": "exile_core:resonance_coil",

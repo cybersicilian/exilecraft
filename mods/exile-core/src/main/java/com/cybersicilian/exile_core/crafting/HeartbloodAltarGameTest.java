@@ -257,6 +257,10 @@ public final class HeartbloodAltarGameTest {
                 if(corner) h.setBlock(at.offset(x,0,z),Blocks.FLOWER_POT);
             }
             h.setBlock(at,CraftingRegistry.STATIONS.get(StationKind.HEARTBLOOD_ALTAR).get());
+            h.assertTrue(FormGameTest.strikeAt(h,at.below(),FormGameTest.hammer())!=FormService.Outcome.FORMED,
+                    "masonry must not conduct the ritual in place of copper channels");
+            for (var side : net.minecraft.core.Direction.Plane.HORIZONTAL)
+                h.setBlock(at.below().relative(side),Blocks.CUT_COPPER);
             h.assertTrue(FormGameTest.strikeAt(h,at.below(),FormGameTest.hammer())==FormService.Outcome.FORMED,"form on the courses");
             var level=h.getLevel();
             var pos=h.absolutePos(at);

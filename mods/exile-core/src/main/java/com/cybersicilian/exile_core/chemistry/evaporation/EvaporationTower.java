@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
+import com.cybersicilian.exile_core.multiblock.form.CycleRemainder;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -174,10 +175,11 @@ public final class EvaporationTower implements FormedBehaviour, MachinePanelSour
         long now = level.getGameTime();
         if (now < m.data().getLong(NEXT)) return;
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
-        int period = ups.ticks(Evaporation.CYCLE_TICKS);
+        int period = CycleRemainder.take(m.data(), Evaporation.CYCLE_TICKS * ups.workTime());
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
         if (MachineSettings.running(m)) boil(m, level, 1);
+        m.changed();
     }
 
     /**

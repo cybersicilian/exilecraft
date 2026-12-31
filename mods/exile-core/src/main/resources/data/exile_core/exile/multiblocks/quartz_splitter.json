@@ -16,13 +16,20 @@
     ]
   ],
   "keys": {
-    "B": "minecraft:polished_blackstone",
+    "B": [
+      "minecraft:blackstone",
+      "minecraft:deepslate",
+      "minecraft:polished_blackstone"
+    ],
     "S": "minecraft:quartz_block",
     "C": "exile_core:cleaving_vise",
-    "a": "exile_core:steel_tiles",
+    "a": "create:metal_girder",
     "b": "create:gearbox",
     "c": "create:mechanical_press",
-    "d": "create:metal_girder"
+    "d": [
+      "exile_core:cleaving_guide",
+      "exile_core:tuned_cleaving_guide"
+    ]
   },
   "form": {
     "parts": {

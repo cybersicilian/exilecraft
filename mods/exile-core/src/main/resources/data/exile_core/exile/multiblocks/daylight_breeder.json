@@ -11,18 +11,13 @@
   ],
   "keys": {
     "B": "exile_core:solar_collector",
-    "F": [
-      "exile_core:silver_bricks",
-      "minecraft:iron_block",
-      "#c:storage_blocks/iron"
-    ],
-    "G": [
-      "minecraft:daylight_detector",
-      "minecraft:glass",
-      "#c:glass_blocks"
-    ],
+    "F": "chemlib:silver_metal_block",
+    "G": "minecraft:daylight_detector",
     "l": "exile_core:lumen_lens",
-    "h": "exile_core:lead_bricks"
+    "h": [
+      "exile_core:flux_shutter",
+      "exile_core:tuned_flux_shutter"
+    ]
   },
   "form": {
     "model": "exile_core:formed/daylight_breeder",

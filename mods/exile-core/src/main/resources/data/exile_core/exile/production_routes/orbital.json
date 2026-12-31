@@ -14,7 +14,7 @@
     "ticks": 200,
     "name": "Orbital cold storage",
     "steps": [["celestech:nebula_condenser"],["celestech:cryogenizer"],["exile_core:vacuum_freezer"]],
-    "feed": {"item":"minecraft:ice","count":18},
+    "feed": {"item":"minecraft:ice","count":15},
     "extra": {"item":"oritech:quartz_dust","count":2},
     "kind": "PRODUCT",
     "product": {"item":"minecraft:packed_ice","count":3}
@@ -287,7 +287,7 @@
     "feed": {"item":"exile_core:lumen_lens","count":4},
     "extra": {"item":"oritech:quartz_dust","count":4},
     "kind": "PRODUCT",
-    "product": {"item":"exile_core:sapphire_glass","count":3}
+    "product": {"item":"exile_core:sapphire_glass","count":1}
   },
   "closed_water_circuit": {
     "act": 9,

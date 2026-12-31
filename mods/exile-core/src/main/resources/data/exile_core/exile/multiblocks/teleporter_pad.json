@@ -32,39 +32,24 @@
     ]
   ],
   "keys": {
-    "F": [
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
-    ],
-    "T": [
-      "exile_core:resonance_coil",
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
-    ],
+    "F": "oritech:iron_plating_block",
+    "T": "exile_core:resonance_coil",
     "P": [
-      "minecraft:smooth_quartz",
-      "minecraft:quartz_block",
-      "minecraft:quartz_bricks"
+      "exile_core:transit_resonator",
+      "exile_core:tuned_transit_resonator"
     ],
     "G": [
       "botania:managlass",
-      "minecraft:glass",
-      "create:framed_glass",
-      "#c:glass_blocks"
+      "botania:alfglass"
     ],
-    "V": [
-      "exile_core:logic_gate_lamp",
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
-    ],
-    "K": [
-      "ars_nouveau:arcane_core",
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
-    ],
+    "V": "exile_core:logic_gate_lamp",
+    "K": "ars_nouveau:arcane_core",
     "I": "air",
     "a": "ars_nouveau:source_gem_block",
-    "s": "minecraft:chiseled_quartz_block",
+    "s": [
+      "exile_core:phase_winding",
+      "exile_core:tuned_phase_winding"
+    ],
     "t": "minecraft:crying_obsidian"
   },
   "form": {

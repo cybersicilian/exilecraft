@@ -4,11 +4,11 @@
   "pattern": [
     "ABA",
     "DCD",
-    "ABA"
+    " B "
   ],
   "key": {
     "C": {
-      "item": "minecraft:quartz_block"
+      "item": "exile_core:starglass"
     },
     "A": {
       "item": "minecraft:amethyst_block"
@@ -17,7 +17,7 @@
       "item": "exile_core:silver_wire"
     },
     "D": {
-      "item": "exile_core:resonance_coil"
+      "item": "ae2:quartz_glass"
     }
   },
   "result": {

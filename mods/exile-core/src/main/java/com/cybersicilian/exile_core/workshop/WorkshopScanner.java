@@ -89,6 +89,8 @@ public final class WorkshopScanner {
             BlockState s = level.getBlockState(cursor.set(p.x(), p.y(), p.z()));
             if (isTable.test(s)) return Set.of(COUNTER);
             if (!s.is(appliances)) return null;
+            if (prefix.equals("workshop/smithy/") && s.is(com.cybersicilian.exile_core.alchemy.AlchemyRegistry.CAULDRON.get())
+                    && !com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlockEntity.isWaterBath(level, cursor)) return null;
             Set<String> k = new HashSet<>(kinds(s, prefix));
             if (heat && burning(level, cursor, s)) {
                 k.add(HEAT);

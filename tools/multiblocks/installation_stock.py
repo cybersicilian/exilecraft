@@ -7,6 +7,7 @@ No replacement changes the recipe id, station, output count, original footprint 
 from collections import Counter
 from copy import deepcopy
 import json
+import engineering
 
 import installations
 
@@ -29,6 +30,8 @@ def part_rows():
     for spec in fittings():
         path, piece = installations.recipe(spec)
         station = STATIONS[path.split("/")[1]]
+        if engineering.station(spec["part"], "") == "grand_assembly_table":
+            station = "the Grand Assembly Table"
         name = spec["name"]
         skill = installations.title(spec["skill"])
         level = installations.LEVEL[spec["act"]]

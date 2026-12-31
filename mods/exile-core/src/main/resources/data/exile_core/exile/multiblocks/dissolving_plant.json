@@ -10,18 +10,13 @@
     ]
   ],
   "keys": {
-    "T": [
-      "create:fluid_tank",
-      "minecraft:copper_block",
-      "#c:storage_blocks/copper"
-    ],
+    "T": "create:fluid_tank",
     "W": "exile_core:acid_impeller",
     "C": [
-      "exile_core:sapphire_glass",
-      "minecraft:glass",
-      "#c:glass_blocks"
+      "exile_core:acid_sight_glass",
+      "exile_core:tuned_acid_sight_glass"
     ],
-    "E": "minecraft:redstone_block"
+    "E": "oritech:reactor_energy_port"
   },
   "form": {
     "model": "exile_core:formed/dissolving_plant",

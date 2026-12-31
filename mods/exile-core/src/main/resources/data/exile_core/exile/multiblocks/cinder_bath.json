@@ -19,13 +19,25 @@
     ]
   ],
   "keys": {
-    "B": "minecraft:nether_bricks",
+    "B": [
+      "tfmg:fireproof_bricks",
+      "immersiveengineering:blastbrick_reinforced"
+    ],
     "S": "minecraft:magma_block",
     "C": "exile_core:bath_jacket",
-    "a": "exile_core:cast_iron_bricks",
+    "a": [
+      "tfmg:cast_iron_block",
+      "create:industrial_iron_block"
+    ],
     "b": "create:mechanical_pump",
-    "c": "create:fluid_pipe",
-    "d": "exile_core:copper_bricks"
+    "c": [
+      "exile_core:quench_nozzle",
+      "exile_core:tuned_quench_nozzle"
+    ],
+    "d": [
+      "minecraft:copper_block",
+      "minecraft:waxed_copper_block"
+    ]
   },
   "form": {
     "parts": {

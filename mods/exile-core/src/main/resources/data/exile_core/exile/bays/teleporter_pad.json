@@ -13,7 +13,10 @@
     ],
     "limit": 3,
     "keys": {
-      "F": "minecraft:iron_block",
+      "F": [
+        "minecraft:iron_block",
+        "oritech:iron_plating_block"
+      ],
       "S": "minecraft:smooth_quartz",
       "G": "minecraft:glass",
       "A": "minecraft:air",

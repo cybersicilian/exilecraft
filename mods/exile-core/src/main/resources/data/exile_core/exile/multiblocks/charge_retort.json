@@ -24,10 +24,16 @@
     ]
   ],
   "keys": {
-    "B": "minecraft:obsidian",
-    "S": "exile_core:lead_bricks",
+    "B": [
+      "tfmg:fireproof_bricks",
+      "immersiveengineering:blastbrick_reinforced"
+    ],
+    "S": "chemlib:lead_metal_block",
     "C": "exile_core:retort_throat",
-    "a": "exile_core:steel_grate",
+    "a": [
+      "exile_core:ion_grid",
+      "exile_core:tuned_ion_grid"
+    ],
     "b": "exile_core:resonance_coil",
     "c": "oritech:machine_core_2",
     "d": "create:mechanical_pump",

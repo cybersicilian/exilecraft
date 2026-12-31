@@ -51,16 +51,17 @@
   ],
   "keys": {
     "F": [
-      "minecraft:deepslate_bricks",
-      "#exile_core:factory_shell"
+      "minecraft:deepslate",
+      "minecraft:polished_deepslate"
     ],
     "W": [
-      "minecraft:bricks",
-      "#exile_core:factory_shell"
+      "minecraft:terracotta",
+      "minecraft:bricks"
     ],
     "R": [
-      "create:industrial_iron_block",
-      "#exile_core:factory_shell"
+      "immersiveengineering:steel_scaffolding_standard",
+      "create:metal_girder",
+      "exile_core:steel_grate"
     ],
     "D": "air"
   },

@@ -34,30 +34,18 @@
   ],
   "keys": {
     "W": [
-      "minecraft:mud_bricks",
-      "minecraft:stone_bricks",
-      "minecraft:bricks",
-      "minecraft:cobblestone",
       "minecraft:packed_mud",
-      "#minecraft:planks",
-      "#minecraft:logs"
+      "minecraft:terracotta",
+      "minecraft:mud_bricks"
     ],
     "P": [
-      "minecraft:stone_bricks",
-      "minecraft:mud_bricks",
-      "minecraft:bricks",
-      "minecraft:cobblestone",
-      "minecraft:packed_mud",
-      "#minecraft:planks",
+      "minecraft:stripped_spruce_log",
+      "minecraft:stripped_oak_log",
       "#minecraft:logs"
     ],
     "R": [
       "minecraft:spruce_planks",
-      "#minecraft:planks",
-      "#minecraft:wooden_slabs",
-      "minecraft:mud_bricks",
-      "minecraft:stone_bricks",
-      "minecraft:cobblestone"
+      "#minecraft:planks"
     ],
     "B": "exile_core:drying_beam",
     "H": "minecraft:chain",

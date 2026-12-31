@@ -1,23 +1,23 @@
 {
-  "exile_core:abattoir": {"name": "Hook return", "assembly": "recovery_assembly", "keys": {"A": ["minecraft:andesite", "minecraft:stone", "minecraft:cobblestone", "minecraft:polished_andesite"], "B": "minecraft:iron_bars", "C": "minecraft:iron_block", "D": "minecraft:chain", "E": "create:chute"}, "layers": [
+  "exile_core:abattoir": {"extension": {"max_sections": 2, "layers": [["AEA"], ["BDB"], ["CCC"]], "scale": 0.25}, "name": "Hook return", "assembly": "recovery_assembly", "keys": {"A": ["minecraft:andesite", "minecraft:stone", "minecraft:cobblestone", "minecraft:polished_andesite"], "B": "minecraft:iron_bars", "C": ["minecraft:iron_block", "create:metal_girder"], "D": "minecraft:chain", "E": "create:chute"}, "layers": [
     ["AEA", "A A", "A A"],
     ["B B", "   ", "B B"],
     ["DCD", "BBB", "CCC"]
   ]},
-  "exile_core:biogas_digester": {"name": "Gas holder", "assembly": "pressure_vessel", "keys": {"A": ["minecraft:terracotta", "minecraft:stone", "minecraft:andesite", "minecraft:bricks"], "B": "minecraft:green_stained_glass", "C": "create:copper_casing", "D": "create:fluid_pipe", "E": "create:fluid_tank", "F": "create:mechanical_pump"}, "layers": [
+  "exile_core:biogas_digester": {"extension": {"max_sections": 2, "layers": [["ADA"], ["CEC"], ["BEB"], ["CDC"]], "scale": 0.25}, "grade": {"key": "C", "blocks": ["immersiveengineering:sheetmetal_iron"], "scale": 0.25}, "name": "Gas holder", "assembly": "pressure_vessel", "keys": {"A": ["minecraft:terracotta", "minecraft:stone", "minecraft:andesite", "minecraft:bricks"], "B": "minecraft:green_stained_glass", "C": ["create:copper_casing", "immersiveengineering:sheetmetal_iron"], "D": "create:fluid_pipe", "E": "create:fluid_tank", "F": "create:mechanical_pump"}, "layers": [
     [" D ", "AFA", " A "],
     [" B ", "BEB", " B "],
     [" B ", "B B", " B "],
     [" D ", "CCC", " C "]
   ]},
-  "exile_core:bloomery": {"name": "Hot blast riser", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:terracotta", "minecraft:stone", "minecraft:andesite", "minecraft:bricks"], "B": ["minecraft:blackstone", "minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:polished_blackstone"], "C": "create:copper_casing", "D": "create:encased_fan", "E": ["tfmg:cast_iron_block", "create:industrial_iron_block", "exile_core:cast_iron_bricks"]}, "layers": [
+  "exile_core:bloomery": {"extension": {"max_sections": 2, "layers": [["AAA"], ["BDB"], ["ECE"]], "scale": 0.25}, "grade": {"key": "B", "blocks": ["tfmg:fireproof_bricks"], "scale": 0.25}, "name": "Hot blast riser", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:terracotta", "minecraft:stone", "minecraft:andesite", "minecraft:bricks"], "B": ["minecraft:blackstone", "minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:polished_blackstone", "tfmg:fireproof_bricks"], "C": "create:copper_casing", "D": "create:encased_fan", "E": ["tfmg:cast_iron_block", "create:industrial_iron_block", "exile_core:cast_iron_bricks"]}, "layers": [
     [" D ", "AAA"],
     [" C ", "ABA"],
     ["   ", "EAE"],
     ["   ", " B "],
     ["   ", " A "]
   ]},
-  "exile_core:catalytic_plant": {"name": "Fractionating train", "assembly": "condenser", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": "minecraft:orange_stained_glass", "C": ["minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"], "D": "create:fluid_pipe", "E": "minecraft:amethyst_block", "F": "exile_core:steel_grate", "G": "create:mechanical_pump", "X": ["create:fluid_pipe", "minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"]}, "layers": [
+  "exile_core:catalytic_plant": {"extension": {"max_sections": 2, "layers": [["AFA"], ["CDC"], ["BGB"], ["FDF"]], "scale": 0.25}, "grade": {"key": "C", "blocks": ["immersiveengineering:sheetmetal_steel"], "scale": 0.25}, "name": "Fractionating train", "assembly": "condenser", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": "minecraft:orange_stained_glass", "C": ["minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks", "immersiveengineering:sheetmetal_steel"], "D": "create:fluid_pipe", "E": "minecraft:amethyst_block", "F": "exile_core:steel_grate", "G": "create:mechanical_pump", "X": ["create:fluid_pipe", "minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"]}, "layers": [
     ["AAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAA"],
     ["                 ", " CGX XGX XGX XGX ", " XEX XEX XEX XEX ", " CXX XXX XXX XXX ", "                 "],
     ["                 ", " BBB BBB BBB BBB ", " BDB BDB BDBXBDB ", " BBB BBB BBB BBB ", "                 "],
@@ -32,19 +32,19 @@
     ["                 ", " BBB             ", " BDB             ", " BBB             ", "                 "],
     ["                 ", " XXX             ", " XFX             ", " XXX             ", "                 "]
   ]},
-  "exile_core:cloning_vat": {"name": "Sterile lock", "assembly": "air_handler", "keys": {"A": "minecraft:smooth_quartz", "B": "minecraft:cyan_stained_glass", "C": "minecraft:sea_lantern", "D": "exile_core:lead_glass", "E": "oritech:machine_core_2", "F": "exile_core:logic_gate_lamp"}, "layers": [
+  "exile_core:cloning_vat": {"extension": {"max_sections": 2, "layers": [["AAA"], ["BFB"], ["DCD"], ["ACA"]], "scale": 0.25}, "grade": {"key": "B", "blocks": ["oritech:industrial_glass_block"], "scale": 0.25}, "name": "Sterile lock", "assembly": "air_handler", "keys": {"A": "minecraft:smooth_quartz", "B": ["minecraft:cyan_stained_glass", "oritech:industrial_glass_block"], "C": "minecraft:sea_lantern", "D": "exile_core:lead_glass", "E": "oritech:machine_core_2", "F": "exile_core:logic_gate_lamp"}, "layers": [
     ["AEA", "AAA"],
     ["BCB", "B B"],
     ["B B", "D D"],
     ["AFA", "ACA"]
   ]},
-  "exile_core:curing_chamber": {"name": "Slatted smoke hood", "assembly": "air_handler", "keys": {"A": "minecraft:spruce_log", "B": "minecraft:spruce_slab", "C": "minecraft:spruce_fence", "D": "minecraft:iron_bars", "E": "minecraft:spruce_trapdoor"}, "layers": [
+  "exile_core:curing_chamber": {"extension": {"max_sections": 2, "layers": [["AAA"], ["CDC"], ["BEB"]], "scale": 0.25}, "name": "Slatted smoke hood", "assembly": "air_handler", "keys": {"A": ["minecraft:spruce_log", "minecraft:stripped_spruce_log"], "B": "minecraft:spruce_slab", "C": "minecraft:spruce_fence", "D": "minecraft:iron_bars", "E": "minecraft:spruce_trapdoor"}, "layers": [
     ["AAA", "B B", "AAA"],
     ["C C", "   ", "C C"],
     ["BEB", "BDB", "BEB"],
     ["   ", " A ", "   "]
   ]},
-  "exile_core:daylight_breeder": {"name": "Heliostat field", "assembly": "condenser", "keys": {"A": "minecraft:smooth_quartz", "B": "minecraft:iron_block", "C": "minecraft:daylight_detector", "D": "create:shaft", "E": "create:gearbox", "F": "exile_core:resonance_coil", "G": "exile_core:lead_glass", "X": ["minecraft:light_blue_stained_glass", "minecraft:daylight_detector"], "Y": ["minecraft:glass", "minecraft:smooth_quartz"], "Z": ["minecraft:iron_bars", "minecraft:iron_block"]}, "layers": [
+  "exile_core:daylight_breeder": {"extension": {"max_sections": 2, "layers": [["AAA"], ["BDB"], ["GEG"], ["CCC"]], "scale": 0.25}, "name": "Heliostat field", "assembly": "condenser", "keys": {"A": "minecraft:smooth_quartz", "B": ["minecraft:iron_block", "oritech:metal_beam_block"], "C": "minecraft:daylight_detector", "D": "create:shaft", "E": "create:gearbox", "F": "exile_core:resonance_coil", "G": "exile_core:lead_glass", "X": ["minecraft:light_blue_stained_glass", "minecraft:daylight_detector"], "Y": ["minecraft:glass", "minecraft:smooth_quartz"], "Z": ["minecraft:iron_bars", "minecraft:iron_block"]}, "layers": [
     ["            A            ", "YYYYYYYYYAYYFYYYYYYYAYYYY", "            Y            ", "            Y            ", "            Y            ", "            Y            ", "YAYYYYYYYYYAFYYYYYYYYYAYY", "            Y            ", "            Y            ", "            Y            ", "            Y            ", "YYYAYYYYYYYYFYAYYYYYYYYYA", "            Y            "],
     ["                         ", "  D    D    D    D    D  ", "                         ", "                         ", "                         ", "                         ", "  D    D    D    D    D  ", "                         ", "                         ", "                         ", "                         ", "  D    D    D    D    D  ", "                         "],
     ["GCXXGGXXXGGXXXGGXXXGGXCXG", "  E    E    E    E    E  ", "                         ", "                         ", "                         ", "                         ", "  B    Z    Z    Z    Z  ", "                         ", "                         ", "                         ", "                         ", "  Z    Z    Z    Z    Z  ", "                         "],
@@ -55,7 +55,7 @@
     ["                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "XXXXXXXXXXXCXXXXXXXXXXXXC", "                         "],
     ["                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "                         ", "XXXXXXXXXXXXCXXXXXXXXXXXX"]
   ]},
-  "exile_core:deep_bore": {"name": "Headframe", "assembly": "auxiliary_chamber", "keys": {"A": ["minecraft:deepslate", "minecraft:blackstone", "minecraft:polished_blackstone", "minecraft:polished_deepslate"], "B": "minecraft:iron_bars", "C": "minecraft:iron_block", "D": "create:shaft", "E": "create:gearbox", "F": "create:metal_girder", "G": "create:mechanical_drill", "H": ["alloyed:steel_block", "exile_core:cut_steel", "exile_core:steel_bricks", "exile_core:steel_tiles"], "I": "create:flywheel", "X": ["immersiveengineering:steel_scaffolding_standard", "minecraft:iron_block"], "Y": ["minecraft:iron_bars", "alloyed:steel_block", "exile_core:cut_steel", "exile_core:steel_bricks", "exile_core:steel_tiles"]}, "layers": [
+  "exile_core:deep_bore": {"extension": {"max_sections": 2, "layers": [["AAA"], ["FGF"], ["FDF"], ["HEH"]], "units": 1}, "name": "Headframe", "assembly": "auxiliary_chamber", "keys": {"A": ["minecraft:deepslate", "minecraft:blackstone", "minecraft:polished_blackstone", "minecraft:polished_deepslate"], "B": "minecraft:iron_bars", "C": ["minecraft:iron_block", "immersiveengineering:steel_scaffolding_standard"], "D": "create:shaft", "E": "create:gearbox", "F": "create:metal_girder", "G": "create:mechanical_drill", "H": ["alloyed:steel_block", "exile_core:cut_steel", "exile_core:steel_bricks", "exile_core:steel_tiles"], "I": "create:flywheel", "X": ["immersiveengineering:steel_scaffolding_standard", "minecraft:iron_block"], "Y": ["minecraft:iron_bars", "alloyed:steel_block", "exile_core:cut_steel", "exile_core:steel_bricks", "exile_core:steel_tiles"]}, "layers": [
     ["HAAAAAAAAAAAY", "YAAAAAAAAAAAY", "YAAAAAAAAAAAY", "HAAAAAAAAAAAY", "YAAAAAAAAAAAY", "YAAAAAGAAAAAY", "HAAAAAAAAAAAY", "YAAAAAAAAAAAY", "YAAAAAAAAAAAY", "HAAAAAAAAAAAY", "YAAAAAAAAAAAY"],
     ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
     ["             ", " BB       BB ", " BB       BB ", "             ", "             ", "      D      ", "             ", "             ", " BB       BB ", " BB       BB ", "             "],
@@ -83,7 +83,7 @@
     ["             ", "             ", "             ", "             ", "     AAA     ", "     IAI     ", "     AAA     ", "             ", "             ", "             ", "             "],
     ["             ", "             ", "             ", "             ", "     AAA     ", "     AAA     ", "     AAA     ", "             ", "             ", "             ", "             "]
   ]},
-  "exile_core:dissolving_plant": {"name": "Leach battery", "assembly": "condenser", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": "minecraft:purple_stained_glass", "C": ["minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"], "D": "create:fluid_pipe", "E": "create:fluid_tank", "F": "exile_core:steel_grate", "G": "create:mechanical_pump", "X": ["create:fluid_pipe", "minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"]}, "layers": [
+  "exile_core:dissolving_plant": {"extension": {"max_sections": 2, "layers": [["AFA"], ["CDC"], ["BEB"], ["FDF"]], "scale": 0.25}, "grade": {"key": "B", "blocks": ["oritech:industrial_glass_block"], "scale": 0.25}, "name": "Leach battery", "assembly": "condenser", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": ["minecraft:purple_stained_glass", "oritech:industrial_glass_block"], "C": ["minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"], "D": "create:fluid_pipe", "E": "create:fluid_tank", "F": "exile_core:steel_grate", "G": "create:mechanical_pump", "X": ["create:fluid_pipe", "minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"]}, "layers": [
     ["AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA"],
     ["             ", " CGX XGX XGX ", " XEX XEX XEX ", " CXX XXX XXX ", "             "],
     ["             ", " BBB BBB BBB ", " BDB BDB BDB ", " BBB BBB BBB ", "             "],
@@ -94,7 +94,7 @@
     ["             ", "         BBB ", "         BDB ", "         BBB ", "             "],
     ["             ", "         XXX ", "         XFX ", "         CXX ", "             "]
   ]},
-  "exile_core:evaporation_tower": {"name": "Brine return", "assembly": "condenser", "keys": {"A": "minecraft:terracotta", "B": "create:copper_casing", "C": "minecraft:light_blue_stained_glass", "D": "create:fluid_pipe", "E": "create:mechanical_pump", "F": "exile_core:steel_grate"}, "layers": [
+  "exile_core:evaporation_tower": {"extension": {"max_sections": 2, "layers": [["AAA"], ["BDB"], ["BCB"], ["FEF"]], "scale": 0.25}, "grade": {"key": "B", "blocks": ["immersiveengineering:sheetmetal_steel"], "scale": 0.25}, "name": "Brine return", "assembly": "condenser", "keys": {"A": "minecraft:terracotta", "B": ["create:copper_casing", "immersiveengineering:sheetmetal_steel"], "C": "minecraft:light_blue_stained_glass", "D": "create:fluid_pipe", "E": "create:mechanical_pump", "F": "exile_core:steel_grate"}, "layers": [
     ["ADA", "AAA"],
     ["C C", "B B"],
     ["C C", "B B"],
@@ -102,7 +102,7 @@
     ["C C", "B B"],
     ["FDF", "BEB"]
   ]},
-  "exile_core:factory_hall": {"name": "Roof ventilators", "assembly": "air_handler", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": "minecraft:iron_bars", "C": ["minecraft:andesite", "minecraft:stone", "minecraft:cobblestone", "minecraft:polished_andesite"], "D": "create:encased_fan", "E": "create:industrial_iron_block", "F": "create:metal_girder"}, "layers": [
+  "exile_core:factory_hall": {"extension": {"max_sections": 2, "layers": [["AAAAA"], ["BDFDB"], ["EFFFE"]], "scale": 0.25}, "grade": {"key": "B", "blocks": ["exile_core:steel_grate"], "scale": 0.25}, "name": "Roof ventilators", "assembly": "air_handler", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": ["minecraft:iron_bars", "exile_core:steel_grate"], "C": ["minecraft:andesite", "minecraft:stone", "minecraft:cobblestone", "minecraft:polished_andesite"], "D": "create:encased_fan", "E": "create:industrial_iron_block", "F": "create:metal_girder"}, "layers": [
     ["AAAAA", "AAAAA", "AAAAA"],
     ["B   B", "F   F", "B   B"],
     ["ECCCE", "CCCCC", "ECCCE"],
@@ -110,16 +110,16 @@
     [" B B ", " B B ", " B B "],
     [" D D ", " C C ", " D D "]
   ]},
-  "exile_core:field_gantry": {"name": "Cable tensioner", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:spruce_planks", "B": "minecraft:iron_block", "C": "create:shaft", "D": "create:gearbox", "E": "create:cogwheel"}, "layers": [
+  "exile_core:field_gantry": {"extension": {"max_sections": 2, "layers": [["AAA"], ["BCB"], ["EDE"]], "units": 1}, "name": "Cable tensioner", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:spruce_planks", "B": ["minecraft:iron_block", "create:metal_girder"], "C": "create:shaft", "D": "create:gearbox", "E": "create:cogwheel"}, "layers": [
     ["AAA", "ADA", "AAA"],
     ["B B", "ACA", "B B"],
     ["   ", "ECE", "   "]
   ]},
-  "exile_core:fish_weir": {"name": "Sorting sluice", "assembly": "recovery_assembly", "keys": {"A": "minecraft:stripped_oak_log", "B": "minecraft:oak_slab", "C": "minecraft:iron_bars", "D": "create:chute", "E": "minecraft:spruce_trapdoor"}, "layers": [
+  "exile_core:fish_weir": {"extension": {"max_sections": 2, "layers": [["ADA"], ["CEC"], ["BBB"]], "scale": 0.25}, "name": "Sorting sluice", "assembly": "recovery_assembly", "keys": {"A": "minecraft:stripped_oak_log", "B": "minecraft:oak_slab", "C": ["minecraft:iron_bars", "minecraft:spruce_fence"], "D": "create:chute", "E": "minecraft:spruce_trapdoor"}, "layers": [
     ["EAE", "BDB", "AAA"],
     ["C C", "   ", "C C"]
   ]},
-  "exile_core:fusion_reactor": {"name": "Toroidal confinement bank", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:blackstone", "minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:polished_blackstone"], "B": "minecraft:sea_lantern", "C": "minecraft:iron_block", "D": "exile_core:resonance_coil", "E": "exile_core:lead_glass", "F": "oritech:machine_core_3", "G": ["alloyed:steel_block", "exile_core:cut_steel", "exile_core:steel_bricks", "exile_core:steel_tiles"], "H": "exile_core:starsteel_block", "I": "exile_core:logic_gate_lamp", "X": ["minecraft:cyan_stained_glass", "minecraft:sea_lantern"], "Y": ["minecraft:iron_bars", "minecraft:iron_block"], "Z": ["immersiveengineering:steel_scaffolding_standard", "alloyed:steel_block", "exile_core:cut_steel", "exile_core:steel_bricks", "exile_core:steel_tiles"]}, "layers": [
+  "exile_core:fusion_reactor": {"grade": {"key": "C", "blocks": ["oritech:metal_beam_block"], "scale": 0.25}, "name": "Toroidal confinement bank", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:blackstone", "minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:polished_blackstone"], "B": "minecraft:sea_lantern", "C": ["minecraft:iron_block", "oritech:metal_beam_block"], "D": "exile_core:resonance_coil", "E": "exile_core:lead_glass", "F": "oritech:machine_core_3", "G": ["alloyed:steel_block", "exile_core:cut_steel", "exile_core:steel_bricks", "exile_core:steel_tiles"], "H": "exile_core:starsteel_block", "I": "exile_core:logic_gate_lamp", "X": ["minecraft:cyan_stained_glass", "minecraft:sea_lantern"], "Y": ["minecraft:iron_bars", "minecraft:iron_block"], "Z": ["immersiveengineering:steel_scaffolding_standard", "alloyed:steel_block", "exile_core:cut_steel", "exile_core:steel_bricks", "exile_core:steel_tiles"]}, "layers": [
     ["               IFI               ", "               BXX               ", "          GZZZZXXXZZZZZ          ", "         ZZAAAAAAAAAAAZZ         ", "        ZAAAAAAAAAAAAAAAZ        ", "     GZZAAAAA   A   AAAAAZZZ     ", "     ZZAAAA A       A AAAAZZ     ", "     ZAAA               AAAZ     ", "    ZAAAAA             AAAAAZ    ", "   ZAAA A               A AAAZ   ", "  GZAAA                   AAAZZ  ", "  ZAAA                     AAAZ  ", "  ZAAAA                   AAAAZ  ", "  ZAA                       AAZ  ", "  ZAA                       AAZ  ", " ZZAA                       AAZZ ", " GAAAA                     AAAAZ ", " ZZAA                       AAZZ ", "  ZAA                       AAZ  ", "  ZAA                       AAZ  ", "  ZAAAA                   AAAAZ  ", "  ZAAA                     AAAZ  ", "  ZZAAA                   AAAGZ  ", "   ZAAA A               A AAAZ   ", "    ZAAAAA             AAAAAZ    ", "     ZAAA               AAAZ     ", "     ZZAAAA A       A AAAAZZ     ", "     ZZZAAAAA   A   AAAAAZGZ     ", "        ZAAAAAAAAAAAAAAAZ        ", "         ZZAAAAAAAAAAAZZ         ", "          ZZZZZZAZZGZZZ          ", "               ZZZ               ", "                                 "],
     ["                                 ", "               CYY               ", "          YY         YY          ", "                                 ", "                                 ", "     YY         Y         YY     ", "     Y      Y       Y      Y     ", "                                 ", "         Y             Y         ", "        Y               Y        ", "  Y                           Y  ", "  Y                           Y  ", "      C                   Y      ", "                                 ", "                                 ", " Y                             Y ", " Y   Y                     Y   Y ", " Y                             Y ", "                                 ", "                                 ", "      Y                   Y      ", "  Y                           Y  ", "  Y                           Y  ", "        Y               Y        ", "         Y             Y         ", "                                 ", "     Y      Y       Y      Y     ", "     CY         Y         YY     ", "                                 ", "                                 ", "          YY         YY          ", "               YYY               ", "                                 "],
     ["                                 ", "               YYY               ", "          YY         YY          ", "                                 ", "                                 ", "     YY         Y         YY     ", "     C      Y       Y      Y     ", "                                 ", "         Y             Y         ", "        Y               Y        ", "  Y                           Y  ", "  Y                           Y  ", "      Y                   Y      ", "                                 ", "                                 ", " Y                             Y ", " Y   Y                     Y   Y ", " Y                             Y ", "                                 ", "                                 ", "      Y                   Y      ", "  C                           Y  ", "  Y                           Y  ", "        Y               Y        ", "         Y             Y         ", "                                 ", "     Y      Y       Y      Y     ", "     YY         Y         YY     ", "                                 ", "                                 ", "          YY         YY          ", "               YYY               ", "                                 "],
@@ -130,7 +130,7 @@
     ["                                 ", "               CYY               ", "          YY         YY          ", "                                 ", "                                 ", "     YY         Y         YY     ", "     Y      Y       Y      Y     ", "                                 ", "         Y             Y         ", "        Y               Y        ", "  Y                           Y  ", "  Y                           Y  ", "      C                   Y      ", "                                 ", "                                 ", " Y                             Y ", " Y   Y                     Y   Y ", " Y                             Y ", "                                 ", "                                 ", "      Y                   Y      ", "  Y                           Y  ", "  Y                           Y  ", "        Y               Y        ", "         Y             Y         ", "                                 ", "     Y      Y       Y      Y     ", "     CY         Y         YY     ", "                                 ", "                                 ", "          YY         YY          ", "               YYY               ", "                                 "],
     ["                                 ", "               YHY               ", "          YY    Y    YY          ", "          YY    D    YY          ", "           D    Y    D           ", "     CY    YY   Y   YY    YY     ", "     YYD    Y       Y    DYY     ", "      DDY               YDD      ", "       YYY             YYY       ", "        Y               C        ", "  YY                         YY  ", "  YYDY                     YDYY  ", "     YY                   YY     ", "                                 ", "                                 ", " Y                             Y ", " HYDYY                     YYDYH ", " Y                             C ", "                                 ", "                                 ", "     YY                   YY     ", "  YYDY                     YDYY  ", "  YY                         YY  ", "        Y               Y        ", "       YYY             YYY       ", "      DDY               CDD      ", "     YYD    Y       Y    DYY     ", "     YY    YY   Y   YY    YY     ", "           D    Y    D           ", "          YY    D    YY          ", "          YY    Y    CY          ", "               YHY               ", "                                 "]
   ]},
-  "exile_core:gas_wash_plant": {"name": "Counterflow scrubber", "assembly": "condenser", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": "minecraft:green_stained_glass", "C": ["minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"], "D": "create:fluid_pipe", "E": "create:encased_fan", "F": "exile_core:steel_grate", "G": "create:mechanical_pump", "X": ["create:fluid_pipe", "minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"]}, "layers": [
+  "exile_core:gas_wash_plant": {"extension": {"max_sections": 2, "layers": [["AFA"], ["CDC"], ["BEB"], ["FDF"]], "scale": 0.25}, "grade": {"key": "C", "blocks": ["immersiveengineering:sheetmetal_steel"], "scale": 0.25}, "name": "Counterflow scrubber", "assembly": "condenser", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": "minecraft:green_stained_glass", "C": ["minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks", "immersiveengineering:sheetmetal_steel"], "D": "create:fluid_pipe", "E": "create:encased_fan", "F": "exile_core:steel_grate", "G": "create:mechanical_pump", "X": ["create:fluid_pipe", "minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"]}, "layers": [
     ["AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA", "AAAAAAAAA"],
     ["         ", " CGX XGX ", " XEX XEX ", " XXX XCX ", "         "],
     ["         ", " BBB BBB ", " BDB BDB ", " BBB BBB ", "         "],
@@ -144,7 +144,7 @@
     ["         ", "     BBB ", "     BDB ", "     BBB ", "         "],
     ["         ", "     XCX ", "     XFX ", "     XXX ", "         "]
   ]},
-  "exile_core:grain_silo": {"name": "Side bin", "assembly": "pressure_vessel", "keys": {"A": "minecraft:spruce_planks", "B": "minecraft:stripped_spruce_log", "C": "minecraft:hay_block", "D": "create:chute", "E": "minecraft:spruce_trapdoor"}, "layers": [
+  "exile_core:grain_silo": {"extension": {"max_sections": 2, "layers": [["ADA"], ["BCB"], ["BCB"], ["AEA"]], "scale": 0.25}, "name": "Side bin", "assembly": "pressure_vessel", "keys": {"A": ["minecraft:spruce_planks", "minecraft:oak_planks"], "B": "minecraft:stripped_spruce_log", "C": "minecraft:hay_block", "D": "create:chute", "E": "minecraft:spruce_trapdoor"}, "layers": [
     ["ADA", "AAA", "AAA"],
     ["BEB", "ACA", "BAB"],
     ["BEB", "ACA", "BAB"],
@@ -152,56 +152,56 @@
     ["AAA", "AAA", "AAA"],
     ["   ", " D ", "   "]
   ]},
-  "exile_core:grand_assembly": {"name": "Parts carousel", "assembly": "pressure_vessel", "keys": {"A": ["minecraft:andesite", "minecraft:stone", "minecraft:cobblestone", "minecraft:polished_andesite"], "B": "minecraft:iron_bars", "C": "create:brass_casing", "D": "create:depot", "E": "create:gearbox", "F": "create:shaft", "G": "create:deployer", "H": "create:metal_girder"}, "layers": [
+  "exile_core:grand_assembly": {"extension": {"max_sections": 2, "layers": [["AAA"], ["HDH"], ["CFC"]], "scale": 0.5}, "name": "Parts carousel", "assembly": "pressure_vessel", "keys": {"A": ["minecraft:andesite", "minecraft:stone", "minecraft:cobblestone", "minecraft:polished_andesite"], "B": ["minecraft:iron_bars", "exile_core:steel_grate"], "C": "create:brass_casing", "D": "create:depot", "E": "create:gearbox", "F": "create:shaft", "G": "create:deployer", "H": "create:metal_girder"}, "layers": [
     [" AAA ", "AAAAA", " AAA "],
     [" B B ", " BEB ", " B B "],
     [" ADA ", "ACCCA", " AAA "],
     [" H H ", " BFB ", " H H "],
     [" AAA ", "AAGAA", " AAA "]
   ]},
-  "exile_core:great_cauldron": {"name": "Bottling bench", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:oak_planks", "B": "minecraft:glass", "C": "create:copper_casing", "D": "exile_core:cauldron", "E": "create:fluid_pipe"}, "layers": [
+  "exile_core:great_cauldron": {"extension": {"max_sections": 1, "layers": [["AAA"], ["CDC"], ["BEB"]], "units": 1}, "name": "Bottling bench", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:oak_planks", "B": "minecraft:glass", "C": ["create:copper_casing", "immersiveengineering:sheetmetal_steel"], "D": "exile_core:cauldron", "E": "create:fluid_pipe"}, "layers": [
     ["AEA", "AAA"],
     ["BCB", "CDC"]
   ]},
-  "exile_core:greenhouse": {"name": "Thermal bed", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:packed_mud", "minecraft:terracotta", "minecraft:clay", "minecraft:mud_bricks"], "B": "create:copper_casing", "C": "minecraft:glass", "D": "create:fluid_pipe", "E": "exile_core:steel_grate"}, "layers": [
+  "exile_core:greenhouse": {"extension": {"max_sections": 2, "layers": [["ADA"], ["CBC"], ["EDE"]], "scale": 0.25}, "name": "Thermal bed", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:packed_mud", "minecraft:terracotta", "minecraft:clay", "minecraft:mud_bricks"], "B": "create:copper_casing", "C": "minecraft:glass", "D": "create:fluid_pipe", "E": "exile_core:steel_grate"}, "layers": [
     ["ADA", "AAA", "ADA"],
     ["CBC", "CBC", "CBC"],
     ["   ", " E ", "   "]
   ]},
-  "exile_core:heartblood_circle": {"name": "Votive shrine", "assembly": "pressure_vessel", "keys": {"A": ["minecraft:stone", "minecraft:andesite", "minecraft:chiseled_stone_bricks"], "B": "minecraft:chiseled_polished_blackstone", "C": "minecraft:red_stained_glass", "D": "neovitae:bloodstone", "E": "neovitae:rune_blank", "F": ["minecraft:basalt", "minecraft:blackstone", "minecraft:nether_bricks", "minecraft:red_nether_bricks"]}, "layers": [
+  "exile_core:heartblood_circle": {"extension": {"max_sections": 2, "layers": [["FAF"], ["BDB"], ["CEC"]], "scale": 0.25}, "name": "Votive shrine", "assembly": "pressure_vessel", "keys": {"A": ["minecraft:stone", "minecraft:andesite", "minecraft:chiseled_stone_bricks", "minecraft:polished_blackstone"], "B": "minecraft:chiseled_polished_blackstone", "C": "minecraft:red_stained_glass", "D": "neovitae:bloodstone", "E": "neovitae:rune_blank", "F": ["minecraft:basalt", "minecraft:blackstone", "minecraft:nether_bricks", "minecraft:red_nether_bricks"]}, "layers": [
     ["FAF", "ADA", "FAF"],
     ["B B", " C ", "B B"],
     ["   ", " C ", "   "],
     ["   ", " E ", "   "]
   ]},
-  "exile_core:kiln": {"name": "Recuperator", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:andesite", "minecraft:stone", "minecraft:terracotta", "minecraft:bricks"], "B": "minecraft:terracotta", "C": "create:copper_casing", "D": "create:encased_fan", "E": ["tfmg:cast_iron_block", "create:industrial_iron_block", "exile_core:cast_iron_bricks"]}, "layers": [
+  "exile_core:kiln": {"extension": {"max_sections": 2, "layers": [["ACA"], ["BDB"], ["EBE"]], "scale": 0.25}, "grade": {"key": "B", "blocks": ["tfmg:fireproof_bricks"], "scale": 0.25}, "name": "Recuperator", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:andesite", "minecraft:stone", "minecraft:terracotta", "minecraft:bricks"], "B": ["minecraft:terracotta", "tfmg:fireproof_bricks"], "C": "create:copper_casing", "D": "create:encased_fan", "E": ["tfmg:cast_iron_block", "create:industrial_iron_block", "exile_core:cast_iron_bricks"]}, "layers": [
     ["ADA", "ACA"],
     ["B B", "ACA"],
     ["AAA", "EBE"],
     ["   ", " B "]
   ]},
-  "exile_core:latex_works": {"name": "Drying harp", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:jungle_planks", "B": "minecraft:iron_bars", "C": "minecraft:stripped_jungle_log", "D": "minecraft:chain", "E": "create:shaft"}, "layers": [
+  "exile_core:latex_works": {"extension": {"max_sections": 2, "layers": [["AAA"], ["CDC"], ["CDC"], ["AEA"]], "units": 1}, "name": "Drying harp", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:jungle_planks", "B": ["minecraft:iron_bars", "create:metal_girder"], "C": "minecraft:stripped_jungle_log", "D": "minecraft:chain", "E": "create:shaft"}, "layers": [
     ["AAA", "AAA", "AAA"],
     ["C C", "D D", "C C"],
     ["C C", "B B", "C C"],
     ["AEA", "B B", "AEA"]
   ]},
-  "exile_core:lumber_factory": {"name": "Log magazine", "assembly": "pressure_vessel", "keys": {"A": "minecraft:spruce_log", "B": "minecraft:spruce_planks", "C": "minecraft:oak_fence", "D": "create:chute", "E": "create:andesite_casing"}, "layers": [
+  "exile_core:lumber_factory": {"extension": {"max_sections": 2, "layers": [["BDB"], ["CAC"], ["BEB"]], "scale": 0.25}, "name": "Log magazine", "assembly": "pressure_vessel", "keys": {"A": ["minecraft:spruce_log", "minecraft:stripped_spruce_log"], "B": "minecraft:spruce_planks", "C": "minecraft:oak_fence", "D": "create:chute", "E": "create:andesite_casing"}, "layers": [
     ["BDB", "BBB", "BBB", "BBB"],
     ["CAC", "EAE", "EAE", "CAC"],
     ["CAC", " A ", " A ", "CAC"]
   ]},
-  "exile_core:machine_shop": {"name": "Change gear rack", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:iron_block", "B": "create:andesite_casing", "C": "create:cogwheel", "D": "create:gearbox", "E": "create:shaft"}, "layers": [
+  "exile_core:machine_shop": {"extension": {"max_sections": 2, "layers": [["BBB"], ["AEA"], ["CDC"]], "units": 1}, "name": "Change gear rack", "assembly": "auxiliary_chamber", "keys": {"A": ["minecraft:iron_block", "create:metal_girder"], "B": "create:andesite_casing", "C": "create:cogwheel", "D": "create:gearbox", "E": "create:shaft"}, "layers": [
     ["ADA", "BBB"],
     ["BCB", "BEB"],
     ["   ", " C "]
   ]},
-  "exile_core:milking_parlour": {"name": "Chilled header", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:oak_planks", "B": "create:copper_casing", "C": "minecraft:white_stained_glass", "D": "create:fluid_tank", "E": "create:fluid_pipe"}, "layers": [
+  "exile_core:milking_parlour": {"extension": {"max_sections": 2, "layers": [["AAA"], ["BDB"], ["CEC"]], "units": 1}, "name": "Chilled header", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:oak_planks", "B": ["create:copper_casing", "immersiveengineering:sheetmetal_iron"], "C": "minecraft:white_stained_glass", "D": "create:fluid_tank", "E": "create:fluid_pipe"}, "layers": [
     ["AAAAA", "AAAAA"],
     ["CBCBC", "BBDBB"],
     ["  E  ", "  E  "]
   ]},
-  "exile_core:observatory": {"name": "Meridian sight", "assembly": "auxiliary_chamber", "keys": {"A": "ars_nouveau:sourcestone", "B": "minecraft:amethyst_block", "C": "minecraft:tinted_glass", "D": "ars_nouveau:arcane_core", "E": "ars_nouveau:arcane_pedestal", "F": "ars_nouveau:scryers_crystal", "G": "botania:managlass"}, "layers": [
+  "exile_core:observatory": {"extension": {"max_sections": 1, "layers": [["AAA"], ["EDE"], ["CFC"]], "units": 1}, "name": "Meridian sight", "assembly": "auxiliary_chamber", "keys": {"A": "ars_nouveau:sourcestone", "B": "minecraft:amethyst_block", "C": ["minecraft:tinted_glass", "botania:managlass"], "D": "ars_nouveau:arcane_core", "E": "ars_nouveau:arcane_pedestal", "F": "ars_nouveau:scryers_crystal", "G": "botania:managlass"}, "layers": [
     [" A ", "ADA", " A "],
     ["   ", "AAA", "   "],
     ["   ", " E ", "   "],
@@ -209,18 +209,18 @@
     ["   ", "GCG", "   "],
     ["   ", " F ", "   "]
   ]},
-  "exile_core:power_loom": {"name": "Warp creel", "assembly": "auxiliary_chamber", "keys": {"A": "minecraft:spruce_planks", "B": "minecraft:white_wool", "C": "minecraft:stripped_birch_log", "D": "create:shaft", "E": "create:cogwheel", "F": "minecraft:red_wool"}, "layers": [
+  "exile_core:power_loom": {"extension": {"max_sections": 2, "layers": [["AAAAA"], ["CDDDC"], ["CBFBC"], ["CDEDC"]], "units": 1}, "name": "Warp creel", "assembly": "auxiliary_chamber", "keys": {"A": ["minecraft:spruce_planks", "minecraft:oak_planks"], "B": "minecraft:white_wool", "C": "minecraft:stripped_birch_log", "D": "create:shaft", "E": "create:cogwheel", "F": "minecraft:red_wool"}, "layers": [
     ["AAAAA", "AAAAA"],
     ["CBCBC", "C C C"],
     ["CBCFC", "C C C"],
     ["DAEAD", "     "]
   ]},
-  "exile_core:reclaimer": {"name": "Magnetic separator", "assembly": "condenser", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": "minecraft:iron_block", "C": "minecraft:redstone_block", "D": "create:chute", "E": "exile_core:resonance_coil", "F": "create:shaft"}, "layers": [
+  "exile_core:reclaimer": {"extension": {"max_sections": 2, "layers": [["AAA"], ["BDB"], ["EFE"]], "scale": 0.25}, "grade": {"key": "B", "blocks": ["immersiveengineering:heavy_engineering"], "scale": 0.25}, "name": "Magnetic separator", "assembly": "condenser", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": ["minecraft:iron_block", "immersiveengineering:heavy_engineering"], "C": "minecraft:redstone_block", "D": "create:chute", "E": "exile_core:resonance_coil", "F": "create:shaft"}, "layers": [
     ["AFA", "ADA", "AAA"],
     ["B B", "B B", "B B"],
     ["ECE", "   ", "ECE"]
   ]},
-  "exile_core:sintering_furnace": {"name": "Flue battery", "assembly": "condenser", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": ["minecraft:terracotta", "minecraft:stone", "minecraft:andesite", "minecraft:bricks"], "C": ["minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"], "D": "minecraft:iron_bars", "E": "create:blaze_burner", "F": "exile_core:steel_grate", "G": "create:encased_fan", "X": ["minecraft:blackstone", "minecraft:terracotta", "minecraft:stone", "minecraft:andesite", "minecraft:bricks"], "Y": ["create:fluid_pipe", "minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"]}, "layers": [
+  "exile_core:sintering_furnace": {"extension": {"max_sections": 2, "layers": [["AAAAA"], ["BFCFB"], ["DGYGD"], ["BFCFB"]], "scale": 0.25}, "grade": {"key": "Y", "blocks": ["create:fluid_pipe"], "scale": 0.25}, "name": "Flue battery", "assembly": "condenser", "keys": {"A": ["minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:blackstone", "minecraft:deepslate_bricks"], "B": ["minecraft:terracotta", "minecraft:stone", "minecraft:andesite", "minecraft:bricks"], "C": ["minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks", "create:copper_casing"], "D": "minecraft:iron_bars", "E": "create:blaze_burner", "F": "exile_core:steel_grate", "G": "create:encased_fan", "X": ["minecraft:blackstone", "minecraft:terracotta", "minecraft:stone", "minecraft:andesite", "minecraft:bricks"], "Y": ["create:fluid_pipe", "minecraft:copper_block", "minecraft:waxed_copper_block", "minecraft:cut_copper", "exile_core:copper_bricks"]}, "layers": [
     ["AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA", "AAAAAAAAAAAAA"],
     ["             ", " CGY YGY YGY ", " YEY YEY CEY ", " YYY YYY YYC ", "             "],
     ["             ", " BXX XXX XXB ", " XDX XDX XDX ", " XBX XXX XXX ", "             "],
@@ -233,24 +233,24 @@
     ["             ", " YYY     YYC ", " YDY     YDY ", " YYY     YYC ", "             "],
     ["             ", " YYY     YYY ", " YFY     YFC ", " YYY     YYY ", "             "]
   ]},
-  "exile_core:spring_house": {"name": "Ice crib", "assembly": "condenser", "keys": {"A": ["minecraft:stone", "minecraft:cobblestone", "minecraft:andesite", "minecraft:deepslate", "minecraft:stone_bricks"], "B": "minecraft:packed_ice", "C": "minecraft:spruce_slab", "D": "create:fluid_pipe", "E": "minecraft:glass"}, "layers": [
+  "exile_core:spring_house": {"extension": {"max_sections": 2, "layers": [["ADA"], ["EBE"], ["CCC"]], "scale": 0.25}, "name": "Ice crib", "assembly": "condenser", "keys": {"A": ["minecraft:stone", "minecraft:cobblestone", "minecraft:andesite", "minecraft:deepslate", "minecraft:stone_bricks", "minecraft:terracotta"], "B": "minecraft:packed_ice", "C": "minecraft:spruce_slab", "D": "create:fluid_pipe", "E": "minecraft:glass"}, "layers": [
     ["ADA", "ADA"],
     ["ABA", "EBE"],
     ["CCC", "CCC"]
   ]},
-  "exile_core:stoneworks_yard": {"name": "Slab return", "assembly": "auxiliary_chamber", "keys": {"A": ["minecraft:andesite", "minecraft:stone", "minecraft:cobblestone", "minecraft:polished_andesite"], "B": "minecraft:smooth_stone", "C": "minecraft:iron_bars", "D": "create:shaft", "E": "create:andesite_casing"}, "layers": [
+  "exile_core:stoneworks_yard": {"extension": {"max_sections": 2, "layers": [["ADA"], ["CEC"], ["BBB"]], "units": 1}, "name": "Slab return", "assembly": "auxiliary_chamber", "keys": {"A": ["minecraft:andesite", "minecraft:stone", "minecraft:cobblestone", "minecraft:polished_andesite"], "B": "minecraft:smooth_stone", "C": ["minecraft:iron_bars", "create:metal_girder"], "D": "create:shaft", "E": "create:andesite_casing"}, "layers": [
     ["ADA", "EBE", "EBE", "ADA"],
     ["C C", "   ", "   ", "C C"],
     ["BBB", "   ", "   ", "BBB"]
   ]},
-  "exile_core:storehouse": {"name": "High bay", "assembly": "pressure_vessel", "keys": {"A": "minecraft:spruce_planks", "B": "minecraft:stripped_spruce_log", "C": "minecraft:spruce_fence", "D": "create:chute", "E": "create:item_vault", "F": "minecraft:spruce_trapdoor"}, "layers": [
+  "exile_core:storehouse": {"extension": {"max_sections": 2, "layers": [["AAEAA"], ["BCFCB"], ["AAEAA"]], "scale": 0.25}, "name": "High bay", "assembly": "pressure_vessel", "keys": {"A": "minecraft:spruce_planks", "B": ["minecraft:stripped_spruce_log", "minecraft:stripped_oak_log"], "C": "minecraft:spruce_fence", "D": "create:chute", "E": "create:item_vault", "F": "minecraft:spruce_trapdoor"}, "layers": [
     ["AADAA", "AAEAA"],
     ["BCBCB", "B B B"],
     ["AFAFA", "AAAAA"],
     ["BCBCB", "B B B"],
     ["AAAAA", "AAAAA"]
   ]},
-  "exile_core:teleporter_pad": {"name": "Phase arch", "assembly": "heat_exchanger", "keys": {"A": "minecraft:obsidian", "B": "minecraft:crying_obsidian", "C": "minecraft:purple_stained_glass", "D": "ars_nouveau:arcane_core", "E": "ars_nouveau:source_gem_block", "F": "botania:managlass", "G": "exile_core:resonance_coil"}, "layers": [
+  "exile_core:teleporter_pad": {"extension": {"max_sections": 2, "layers": [["AAA"], ["BDB"], ["CEC"]], "scale": 0.25}, "grade": {"key": "C", "blocks": ["ae2:quartz_glass"], "scale": 0.25}, "name": "Phase arch", "assembly": "heat_exchanger", "keys": {"A": "minecraft:obsidian", "B": "minecraft:crying_obsidian", "C": ["minecraft:purple_stained_glass", "ae2:quartz_glass"], "D": "ars_nouveau:arcane_core", "E": "ars_nouveau:source_gem_block", "F": "botania:managlass", "G": "exile_core:resonance_coil"}, "layers": [
     ["AAGAA", " AAA "],
     ["E   E", "     "],
     ["A   A", "     "],
@@ -258,25 +258,25 @@
     ["BFDFB", "     "],
     ["  C  ", "     "]
   ]},
-  "exile_core:trip_hammer_forge": {"name": "Drop weight", "assembly": "air_handler", "keys": {"A": ["minecraft:stone", "minecraft:cobblestone", "minecraft:andesite", "minecraft:deepslate", "minecraft:stone_bricks"], "B": "minecraft:iron_block", "C": "minecraft:stripped_oak_log", "D": "create:mechanical_piston", "E": "create:shaft", "F": "create:metal_girder"}, "layers": [
+  "exile_core:trip_hammer_forge": {"extension": {"max_sections": 2, "layers": [["AAA"], ["FDF"], ["CEC"]], "scale": 0.25}, "grade": {"key": "B", "blocks": ["immersiveengineering:heavy_engineering"], "scale": 0.25}, "name": "Drop weight", "assembly": "air_handler", "keys": {"A": ["minecraft:stone", "minecraft:cobblestone", "minecraft:andesite", "minecraft:deepslate", "minecraft:stone_bricks"], "B": ["minecraft:iron_block", "immersiveengineering:heavy_engineering"], "C": "minecraft:stripped_oak_log", "D": "create:mechanical_piston", "E": "create:shaft", "F": "create:metal_girder"}, "layers": [
     ["AAA", "AAA"],
     ["C C", "F F"],
     ["CBC", "C C"],
     ["ADA", "CEC"]
   ]},
-  "exile_core:windmill": {"name": "Gear loft", "assembly": "air_handler", "keys": {"A": "minecraft:stripped_spruce_log", "B": "minecraft:spruce_planks", "C": "create:cogwheel", "D": "create:gearbox", "E": "create:shaft", "F": "create:andesite_casing"}, "layers": [
+  "exile_core:windmill": {"extension": {"max_sections": 2, "layers": [["ABA"], ["BCB"], ["EDE"]], "scale": 0.25}, "name": "Gear loft", "assembly": "air_handler", "keys": {"A": ["minecraft:stripped_spruce_log", "minecraft:stripped_oak_log"], "B": "minecraft:spruce_planks", "C": "create:cogwheel", "D": "create:gearbox", "E": "create:shaft", "F": "create:andesite_casing"}, "layers": [
     ["AEA", "A A"],
     ["FCF", "B B"],
     ["ADA", "BBB"]
   ]},
-  "exile_frontier:rift_stabilizer": {"name": "Reference crystal", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:blackstone", "minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:polished_blackstone"], "B": "minecraft:amethyst_block", "C": "minecraft:tinted_glass", "D": "ars_nouveau:source_gem_block", "E": "ars_nouveau:arcane_pedestal", "F": "exile_core:resonance_coil", "G": "botania:managlass"}, "layers": [
+  "exile_frontier:rift_stabilizer": {"extension": {"max_sections": 2, "layers": [["AFA"], ["CDC"], ["GEG"]], "scale": 0.25}, "grade": {"key": "C", "blocks": ["botania:alfglass"], "scale": 0.25}, "name": "Reference crystal", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:blackstone", "minecraft:deepslate", "minecraft:polished_deepslate", "minecraft:polished_blackstone"], "B": "minecraft:amethyst_block", "C": ["minecraft:tinted_glass", "botania:alfglass"], "D": "ars_nouveau:source_gem_block", "E": "ars_nouveau:arcane_pedestal", "F": "exile_core:resonance_coil", "G": "botania:managlass"}, "layers": [
     [" AFA ", "AAEAA", " AFA "],
     [" C C ", "AGDGA", " C C "],
     ["     ", " BBB ", "     "],
     ["     ", " BDB ", "     "],
     ["     ", "  B  ", "     "]
   ]},
-  "hbm:rbmk": {"name": "Emergency condenser bank", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:deepslate", "minecraft:blackstone", "minecraft:polished_blackstone", "minecraft:polished_deepslate"], "B": "minecraft:light_gray_concrete", "C": "minecraft:iron_block", "D": "create:fluid_pipe", "E": "exile_core:steel_grate", "F": "create:mechanical_pump", "G": ["chemlib:lead_metal_block", "exile_core:lead_bricks"], "X": ["minecraft:iron_bars", "minecraft:iron_block"]}, "layers": [
+  "hbm:rbmk": {"extension": {"max_sections": 2, "layers": [["AAA"], ["CDC"], ["EFE"], ["CGC"]], "scale": 0.25}, "grade": {"key": "C", "blocks": ["immersiveengineering:radiator"], "scale": 0.25}, "name": "Emergency condenser bank", "assembly": "heat_exchanger", "keys": {"A": ["minecraft:deepslate", "minecraft:blackstone", "minecraft:polished_blackstone", "minecraft:polished_deepslate"], "B": "minecraft:light_gray_concrete", "C": ["minecraft:iron_block", "immersiveengineering:radiator"], "D": "create:fluid_pipe", "E": "exile_core:steel_grate", "F": "create:mechanical_pump", "G": ["chemlib:lead_metal_block", "exile_core:lead_bricks"], "X": ["minecraft:iron_bars", "minecraft:iron_block"]}, "layers": [
     ["GGGGGGGGGGGGGGG", "AAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAA", "AAFAAAAFAAAAFAA", "AAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAA"],
     ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],
     ["               ", "               ", " BBB  BBB  BBB ", " BDB  BDB  BDB ", " BBB  BBB  BBB ", "               ", "               "],

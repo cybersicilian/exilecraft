@@ -24,10 +24,17 @@
     ]
   ],
   "keys": {
-    "B": "minecraft:polished_blackstone",
+    "B": [
+      "minecraft:blackstone",
+      "minecraft:deepslate",
+      "minecraft:polished_blackstone"
+    ],
     "S": "exile_core:lead_glass",
     "C": "exile_core:condensing_coil",
-    "a": "neovitae:bloodstone_brick",
+    "a": [
+      "exile_core:spirit_trap",
+      "exile_core:tuned_spirit_trap"
+    ],
     "b": "botania:managlass",
     "c": "ars_nouveau:arcane_core",
     "d": "neovitae:blood_stained_glass",

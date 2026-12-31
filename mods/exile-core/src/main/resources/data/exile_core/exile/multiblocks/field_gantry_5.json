@@ -23,25 +23,16 @@
   ],
   "keys": {
     "S": [
-      "minecraft:stone_bricks",
-      "minecraft:polished_andesite",
-      "create:andesite_casing",
-      "minecraft:cobblestone",
-      "minecraft:smooth_stone"
+      "minecraft:smooth_stone",
+      "minecraft:polished_andesite"
     ],
-    "R": [
-      "create:metal_girder",
-      "minecraft:iron_bars"
-    ],
+    "R": "create:metal_girder",
     "F": [
-      "minecraft:spruce_fence",
-      "#minecraft:fences"
+      "exile_core:planter_carriage",
+      "exile_core:tuned_planter_carriage"
     ],
     "K": "create:shaft",
-    "C": [
-      "create:brass_casing",
-      "create:andesite_casing"
-    ],
+    "C": "create:brass_casing",
     "B": [
       "exile_core:oak_chest",
       "#c:chests/wooden",

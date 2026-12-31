@@ -23,20 +23,12 @@
   ],
   "keys": {
     "L": [
-      "minecraft:spruce_planks",
-      "#minecraft:planks",
-      "minecraft:hay_block",
-      "minecraft:cobblestone",
-      "minecraft:stone_bricks",
-      "minecraft:packed_mud"
+      "minecraft:bricks",
+      "minecraft:smooth_stone"
     ],
     "W": [
       "minecraft:spruce_planks",
-      "#minecraft:planks",
-      "#minecraft:logs",
-      "minecraft:cobblestone",
-      "minecraft:stone_bricks",
-      "minecraft:mud_bricks"
+      "#minecraft:planks"
     ],
     "F": [
       "minecraft:spruce_fence",
@@ -57,8 +49,8 @@
       "#minecraft:logs"
     ],
     "P": [
-      "minecraft:spruce_log",
-      "#minecraft:logs"
+      "exile_core:milk_manifold",
+      "exile_core:tuned_milk_manifold"
     ],
     "I": "any"
   },

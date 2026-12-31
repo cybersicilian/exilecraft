@@ -33,6 +33,7 @@ def apply(p, look):
     if not drawing:
         return
     look.architecture = True
+    look.keep_transform = drawing.get("keep_transform", False)
     colours = {code:swatch(code, rgb) for code,rgb in palette(drawing).items()}
 
     def draw(shape, commands):

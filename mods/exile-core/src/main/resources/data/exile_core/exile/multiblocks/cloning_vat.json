@@ -19,33 +19,11 @@
     ]
   ],
   "keys": {
-    "F": [
-      "minecraft:smooth_quartz",
-      "minecraft:quartz_block",
-      "minecraft:quartz_bricks"
-    ],
-    "P": [
-      "oritech:machine_core_2",
-      "minecraft:smooth_quartz",
-      "minecraft:quartz_block",
-      "minecraft:quartz_bricks"
-    ],
-    "L": [
-      "exile_core:lumen_lens",
-      "minecraft:smooth_quartz",
-      "minecraft:quartz_block",
-      "minecraft:quartz_bricks"
-    ],
-    "G": [
-      "exile_core:sapphire_glass",
-      "minecraft:glass",
-      "#c:glass_blocks"
-    ],
-    "R": [
-      "exile_core:logic_gate_lamp",
-      "create:content_observer",
-      "minecraft:observer"
-    ],
+    "F": "oritech:iron_plating_block",
+    "P": "oritech:machine_core_2",
+    "L": "exile_core:lumen_lens",
+    "G": "exile_core:sapphire_glass",
+    "R": "exile_core:logic_gate_lamp",
     "O": [
       "exile_core:oak_barrel",
       "#c:barrels/wooden",
@@ -57,7 +35,10 @@
     ],
     "I": "air",
     "m": "exile_core:resonance_coil",
-    "b": "exile_core:steel_grate"
+    "b": [
+      "exile_core:culture_diffuser",
+      "exile_core:tuned_culture_diffuser"
+    ]
   },
   "form": {
     "model": "exile_core:formed/cloning_vat",

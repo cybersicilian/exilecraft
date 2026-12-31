@@ -16,6 +16,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces.Tank;
 import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
@@ -207,8 +208,7 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
 
     @Override public void serverTick(FormedMachine m) {
         long now = m.level().getGameTime();
-        if (!m.data().contains(SAMPLE) || now < m.data().getLong(NEXT)
-                || Math.floorMod(now + m.controllerPos().asLong(), 5) != 0) return;
+        if (!m.data().contains(SAMPLE) || !WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), 5)) return;
         if (!MachineSettings.running(m)) return;
         var r = route(m);
         if (r == null) return;

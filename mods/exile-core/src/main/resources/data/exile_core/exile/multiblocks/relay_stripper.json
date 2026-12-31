@@ -19,8 +19,14 @@
     ]
   ],
   "keys": {
-    "B": "exile_core:steel_bricks",
-    "S": "minecraft:copper_block",
+    "B": [
+      "immersiveengineering:sheetmetal_steel",
+      "alloyed:steel_block"
+    ],
+    "S": [
+      "exile_core:contact_bank",
+      "exile_core:tuned_contact_bank"
+    ],
     "C": "exile_core:contact_comb",
     "a": "exile_core:resonance_coil",
     "b": "create:mechanical_piston",

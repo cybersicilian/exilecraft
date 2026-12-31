@@ -36,6 +36,7 @@ from ids import Ids  # noqa: E402
 MULTIBLOCKS = ROOT / "mods" / "*" / "src/main/resources/data" / "*" / "exile/multiblocks"
 sys.path.insert(0, str(ROOT / "tools/multiblocks"))
 import working_parts  # noqa: E402
+import engineering  # noqa: E402
 import frame_components as internals  # noqa: E402
 import frame_stock  # noqa: E402
 ASSETS = ROOT / "mods" / "exile-core" / "src" / "main" / "resources" / "assets" / "exile_core"
@@ -133,7 +134,7 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
             for x, y1, z, b in course:
                 if b == item:
                     age = data["act"] if "act" in data else data["upgrades"]["act"]
-                    where = working_parts.station(age).replace("_", " ")
+                    where = engineering.station(part["id"], working_parts.station(age)).replace("_", " ")
                     label = part["name"]
                     beat.update(item=item, focus=[x, y1, z], say=f"Make the {label} at the {where}. Fit it here.")
         beats.append(beat)
@@ -145,7 +146,7 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
     strike = {"item": "tconstruct:sledge_hammer" if act >= 5 else "minecraft:flint", "smoke": True,
               "focus": ctl_at or beats[-1]["focus"], "say": "Use a hammer to finish the frame."}
     if name == "gravel_riddle":
-        strike.update(item="exile_tinkers:loose_stone", say="Strike it with a loose stone. Feed three gravel for one flint.")
+        strike.update(item="exile_tinkers:loose_stone", say="Strike the mesh with a loose stone. Sift 3 gravel for 1 flint.")
     if sizes > 1:
         strike["say"] = "Use a hammer to finish the frame. The same step works for larger sizes."
     # Highlight one example per distinct internal. Count its repetitions across this whole size.
@@ -156,7 +157,7 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
         if data["keys"].get(symbol) != block or not places:
             raise ValueError(f"{name}: missing {block} in {symbol}")
         socket_items.extend((block, working_parts.identifier("tuned_" + spec["id"])))
-        bench = working_parts.station(act).replace("_", " ")
+        bench = engineering.station(spec["id"], working_parts.station(act)).replace("_", " ")
         skill = working_parts.skill(act).title()
         level = internals.PRICES[str(act)]["rating"]
         label = internals.title(spec["id"])

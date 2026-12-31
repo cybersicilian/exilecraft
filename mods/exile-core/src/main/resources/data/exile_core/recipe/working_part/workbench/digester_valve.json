@@ -2,19 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    " A ",
-    "BCB",
-    "AAA"
+    " B ",
+    "ACA",
+    "B B"
   ],
   "key": {
     "C": {
-      "item": "create:mechanical_pump"
+      "item": "create:fluid_valve"
     },
     "A": {
       "item": "exile_core:bronze_rod"
     },
     "B": {
-      "item": "exile_core:bronze_wire"
+      "item": "create:copper_sheet"
     }
   },
   "result": {

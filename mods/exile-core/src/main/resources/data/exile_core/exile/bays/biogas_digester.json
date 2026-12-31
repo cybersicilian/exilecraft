@@ -13,7 +13,10 @@
     ],
     "limit": 3,
     "keys": {
-      "C": "create:copper_casing",
+      "C": [
+        "create:copper_casing",
+        "immersiveengineering:sheetmetal_iron"
+      ],
       "G": "minecraft:green_stained_glass",
       "P": "create:fluid_pipe",
       "A": "minecraft:air"

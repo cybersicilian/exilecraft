@@ -94,7 +94,17 @@ public class GeneratorBlock extends AbstractDirectionalFactoryBlock {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         FactoryNetwork network = FactoryNetwork.get(level);
         GlobalPos globalPos = GlobalPos.of(level.dimension(), pos);
+        var buffer = network.getGenerator(globalPos);
         network.removeGenerator(globalPos);
+        if (this instanceof io.github.stainlessstasis.manifold.multiblock.Multiblock<?>
+                && buffer != null && buffer.getHeldCount() > 0) {
+            var id = buffer.getHeldItemId();
+            if (id != null) {
+                var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+                int returned = buffer.tryExtractHeld(buffer.getHeldCount());
+                popResource(level, pos, new net.minecraft.world.item.ItemStack(item, returned));
+            }
+        }
         network.getPowerGrid().unregisterProducer(globalPos);
     }
 

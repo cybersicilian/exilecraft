@@ -366,8 +366,7 @@
   ],
   "keys": {
     "!": [
-      "ars_nouveau:arcane_core",
-      "minecraft:beacon"
+      "ars_nouveau:arcane_core"
     ],
     "A": [
       "minecraft:amethyst_block"
@@ -401,10 +400,7 @@
       "minecraft:barrel"
     ],
     "N": [
-      "minecraft:polished_deepslate",
-      "minecraft:blackstone",
-      "minecraft:polished_blackstone",
-      "minecraft:polished_blackstone_bricks"
+      "tfmg:fireproof_bricks"
     ],
     "O": [
       "minecraft:glass",

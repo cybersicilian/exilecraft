@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "BCB",
-    " D "
+    "A A",
+    "BDB",
+    " C "
   ],
   "key": {
     "C": {
@@ -17,7 +17,7 @@
       "item": "create:mechanical_drill"
     },
     "D": {
-      "item": "exile_core:steel_gear"
+      "item": "immersiveengineering:component_steel"
     }
   },
   "result": {

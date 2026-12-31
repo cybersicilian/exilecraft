@@ -26,6 +26,8 @@ public final class Fortification {
     private ResourceLocation id;
     private int turn;
     private final FrameRepairs repairs = new FrameRepairs();
+    private final com.cybersicilian.exile_core.multiblock.SavedMaterials installed =
+            new com.cybersicilian.exile_core.multiblock.SavedMaterials();
     private long nextSurvey, nextAction, burstUntil, nextSupport, nextAlarm;
     boolean raiseAlarm(long now) {
         if (now<nextAlarm) return false;
@@ -87,6 +89,7 @@ public final class Fortification {
         site.putInt("turn",turn);
         reserve.save(site);
         repairs.save(site);
+        installed.save(site);
         tag.put("fortification",site);
     }
 
@@ -107,6 +110,7 @@ public final class Fortification {
         turn=site.getInt("turn") & 3;
         reserve.load(site);
         repairs.load(site);
+        installed.load(site, id != null);
         plan=null;
         survey=null;
         active=false;
@@ -219,7 +223,7 @@ public final class Fortification {
             var raid=level.getRaidAt(be.getBlockPos());
             repairs.checkRaid(raid==null || raid.isOver() ? -1 : raid.getId());
         }
-        survey=plan!=null && plan.accepts(be.getBlockState()) ? plan.scan(level,be.getBlockPos(),turn,repairs) : null;
+        survey=plan!=null && plan.accepts(be.getBlockState()) ? plan.scan(level,be.getBlockPos(),turn,repairs,installed,be::setChanged) : null;
         if(repairs.changed())be.setChanged();
         if (survey!=null && plan.job()==SEISMIC) ListeningDrums.register(level,be.getBlockPos());
         else ListeningDrums.forget(level,be.getBlockPos());

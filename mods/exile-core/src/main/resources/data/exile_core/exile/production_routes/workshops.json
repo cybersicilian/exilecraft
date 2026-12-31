@@ -7,7 +7,7 @@
     "feed": {"item":"minecraft:gravel","count":12},
     "extra": {"item":"exile_tinkers:cordage","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"minecraft:flint","count":5}
+    "product": {"item":"minecraft:flint","count":9}
   },
   "dry_stores": {
     "act": 2,
@@ -35,7 +35,7 @@
     "name": "Cast drive parts",
     "steps": [["exile_core:bloomery"],["tconstruct:seared_melter","tconstruct:smeltery_controller"],["create:mechanical_press"]],
     "feed": {"item":"createaddition:iron_rod","count":2},
-    "extra": {"item":"create:iron_sheet","count":8},
+    "extra": {"item":"create:iron_sheet","count":7},
     "kind": "PRODUCT",
     "product": {"item":"exile_core:iron_gear","count":2}
   },
@@ -51,13 +51,13 @@
   },
   "haulage_shafts": {
     "act": 2,
-    "ticks": 80,
+    "ticks": 100,
     "name": "Haulage shafts",
     "steps": [["create:crushing_wheel","create:crushing_wheel_controller"],["create:gantry_carriage","create:rope_pulley","create:elevator_pulley","create:cart_assembler"]],
-    "feed": {"item":"create:andesite_alloy","count":6},
+    "feed": {"item":"create:andesite_alloy","count":3},
     "extra": {"item":"createaddition:iron_rod","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"create:shaft","count":16}
+    "product": {"item":"create:shaft","count":20}
   },
   "herbal_recovery": {
     "act": 2,
@@ -111,14 +111,14 @@
     "feed": {"item":"create:copper_sheet","count":6},
     "extra": {"item":"create:shaft","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"create:fluid_pipe","count":8}
+    "product": {"item":"create:fluid_pipe","count":10}
   },
   "clock_trains": {
     "act": 2,
     "ticks": 120,
     "name": "Clock trains",
     "steps": [["create:clockwork_bearing","create:display_board"],["create:mechanical_crafter"]],
-    "feed": {"item":"create:golden_sheet","count":8},
+    "feed": {"item":"create:golden_sheet","count":7},
     "extra": {"item":"createaddition:gold_rod","count":2},
     "kind": "PRODUCT",
     "product": {"item":"exile_core:gold_gear","count":2}
@@ -208,7 +208,7 @@
     "ticks": 180,
     "name": "Steel fasteners",
     "steps": [["immersiveengineering:blast_furnace"],["exile_core:machine_shop"],["createbigcannons:cannon_builder"]],
-    "feed": {"item":"alloyed:steel_sheet","count":8},
+    "feed": {"item":"alloyed:steel_sheet","count":7},
     "extra": {"item":"exile_core:steel_rod","count":2},
     "kind": "PRODUCT",
     "product": {"item":"exile_core:steel_gear","count":2}
@@ -397,7 +397,7 @@
     "feed": {"item":"minecraft:oak_planks","count":4},
     "extra": {"item":"create:andesite_alloy","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"create:shaft","count":8}
+    "product": {"item":"create:shaft","count":12}
   },
   "apothecary_rolls": {
     "act": 3,

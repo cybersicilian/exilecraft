@@ -25,7 +25,10 @@
   ],
   "keys": {
     "B": "exile_core:lead_glass",
-    "S": "minecraft:quartz_block",
+    "S": [
+      "exile_core:collimator",
+      "exile_core:tuned_collimator"
+    ],
     "C": "exile_core:sighting_lens",
     "a": "ars_nouveau:sourcestone",
     "b": "ars_nouveau:arcane_core",

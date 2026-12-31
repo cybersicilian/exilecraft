@@ -60,9 +60,9 @@ public final class StorehouseGameTest {
                     char c = LAYERS[y][z].charAt(x);
                     BlockPos p = offset(x, y, z, rotation);
                     switch (c) {
-                        case 'F' -> h.setBlock(p, Blocks.OAK_PLANKS);
+                        case 'F' -> h.setBlock(p, Blocks.COBBLESTONE);
                         case 'W' -> h.setBlock(p, Blocks.OAK_LOG);
-                        case 'R' -> h.setBlock(p, Blocks.OAK_SLAB);
+                        case 'R' -> h.setBlock(p, Blocks.OAK_STAIRS);
                         case 'C' -> h.setBlock(p, StorehouseRegistry.CONTROLLER.get());
                         case 'I' -> {
                             lo = lo == null ? p : new BlockPos(Math.min(lo.getX(), p.getX()), Math.min(lo.getY(), p.getY()), Math.min(lo.getZ(), p.getZ()));

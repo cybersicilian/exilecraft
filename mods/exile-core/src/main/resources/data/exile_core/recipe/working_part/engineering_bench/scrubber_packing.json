@@ -1,20 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "BCB",
-    " A "
+    " ABA ",
+    "B M B",
+    " ACA "
   ],
   "key": {
     "C": {
-      "item": "createaddition:electric_motor"
+      "item": "create:fluid_valve"
     },
     "A": {
-      "item": "create:mechanical_pump"
+      "item": "create:fluid_pipe"
     },
     "B": {
       "item": "exile_core:steel_grate"
+    },
+    "M": {
+      "item": "createaddition:electric_motor"
     }
   },
   "result": {

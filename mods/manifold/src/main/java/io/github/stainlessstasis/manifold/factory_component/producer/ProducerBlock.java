@@ -61,7 +61,20 @@ public class ProducerBlock extends AbstractDirectionalFactoryBlock {
     @Override
     protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
-        FactoryNetwork.get(level).removeProducer(GlobalPos.of(level.dimension(), pos));
+        FactoryNetwork network = FactoryNetwork.get(level);
+        GlobalPos globalPos = GlobalPos.of(level.dimension(), pos);
+        var buffer = network.getProducer(globalPos);
+        network.removeProducer(globalPos);
+        if (this instanceof io.github.stainlessstasis.manifold.multiblock.Multiblock<?>
+                && buffer != null && buffer.getBufferedCount() > 0) {
+            var id = buffer.getItemId();
+            if (id != null) {
+                var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+                buffer.setActive(false);
+                int returned = buffer.tryExtractBuffered(buffer.getBufferedCount());
+                popResource(level, pos, new net.minecraft.world.item.ItemStack(item, returned));
+            }
+        }
     }
 
     @Override

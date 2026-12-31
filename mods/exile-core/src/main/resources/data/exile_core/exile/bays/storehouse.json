@@ -13,7 +13,10 @@
     ],
     "limit": 3,
     "keys": {
-      "L": "minecraft:oak_log",
+      "L": [
+        "minecraft:oak_log",
+        "minecraft:stripped_oak_log"
+      ],
       "P": "minecraft:oak_planks",
       "B": "minecraft:bookshelf"
     },
@@ -55,7 +58,10 @@
     ],
     "limit": 3,
     "keys": {
-      "L": "minecraft:oak_log",
+      "L": [
+        "minecraft:oak_log",
+        "minecraft:stripped_oak_log"
+      ],
       "P": "minecraft:oak_planks",
       "B": "minecraft:bookshelf"
     },

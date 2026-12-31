@@ -11,7 +11,7 @@
       "tag": "c:ingots/steel"
     },
     "L": {
-      "tag": "c:ingots/lead"
+      "item": "chemlib:lead_plate"
     }
   },
   "result": {

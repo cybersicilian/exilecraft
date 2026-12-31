@@ -7,6 +7,7 @@ The full acquisition test is check_frame_sources.py, which also reads the pack i
 from argparse import ArgumentParser
 from collections import Counter
 import json
+import engineering
 from pathlib import Path
 import re
 
@@ -158,12 +159,14 @@ def extensions(plans):
 
 def part_rows():
     labels = {"crafting_stump": "crafting stump", "workbench": "Workbench",
-              "engineering_bench": "Engineering Bench"}
+              "engineering_bench": "Engineering Bench", "grand_assembly_table": "Grand Assembly Table"}
     for machine, row, age in parts.records():
         part = row["id"]
         brief = row["role"]
         station = parts.station(age)
-        target = machine.replace("_", " ").title()
+        if engineering.station(part, station) == "grand_assembly_table":
+            station = "grand_assembly_table"
+        target = row.get("machine_name", machine.replace("_", " ").title())
         yield parts.identifier(part), {
             "recipe": parts.identifier(parts.recipe_path(age, part)),
             "hint": f"Make this at the {labels[station]} for the {target}. {brief}"
@@ -171,6 +174,7 @@ def part_rows():
 
     for machine, age, part, spec, _, _ in internals.recipes(internals.catalog()[1]):
         station = parts.station(age)
+        station = engineering.station(part, station)
         benefit = internals.EFFECT[spec["effect"]]
         target = internals.title(machine)
         hint = (f"Each tuned part adds a share of the 25% {benefit} bonus." if part.startswith("tuned_")

@@ -1,5 +1,5 @@
 {
-  "_comment": "The sintering furnace (#3294, follow-up from #1080; docs/progression/design-calls-ages.md A9/A11): Act 9's Orbital Age multiblock building, larger than Act 8's particle accelerator ring, uniting the compaction press and plasma arc hearth in one 5x5x4 structure. Base plinth of refractory masonry (B) round a 3x3 plasma hearth (H); metal corner columns (F); front Sintering Die (C, where raw carbide powder loads); west copper argon gas manifold (G, fluid face taking #c:argon) beneath a redstone power port (E, FE in); east hopper output chute (O, sintered ingots land there; hand, funnels and hoppers take them); viewing windows (V) looking onto the suspended mechanical press ram (P) and the copper arc crown (A) in the roof. Each sintering batch spends properties.sintering_furnace.argon_mb of #c:argon and fe from the power port to fire raw cemented carbide powder into cemented carbide ingots (2 -> 2, 100 mB argon, 48,000 FE, 600 ticks). Formed with any hammer. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "_comment": "Sintering Furnace. A refractory lining surrounds nine graphite elements. The power port sits above the argon valve.",
   "controller": "C",
   "layers": [
     [
@@ -33,46 +33,65 @@
   ],
   "keys": {
     "B": [
-      "minecraft:nether_bricks",
-      "minecraft:bricks",
-      "#c:storage_blocks/steel"
+      "tfmg:fireproof_bricks",
+      "immersiveengineering:blastbrick_reinforced"
     ],
     "F": [
-      "minecraft:iron_block",
-      "#c:storage_blocks/steel",
-      "#c:storage_blocks/iron"
+      "oritech:metal_beam_block",
+      "immersiveengineering:heavy_engineering"
     ],
-    "H": [
-      "minecraft:magma_block",
-      "minecraft:blast_furnace"
-    ],
+    "H": "exile_core:sintering_element",
     "C": "exile_core:sintering_die",
-    "G": [
-      "minecraft:copper_block",
-      "#c:storage_blocks/copper"
-    ],
-    "E": "minecraft:redstone_block",
-    "O": "minecraft:hopper",
-    "V": [
-      "minecraft:glass",
-      "#c:glass_blocks"
-    ],
-    "P": [
-      "create:mechanical_press",
-      "minecraft:piston"
-    ],
-    "A": [
-      "create:gearbox",
-      "minecraft:copper_block",
-      "#c:storage_blocks/copper"
-    ]
+    "G": "create:fluid_valve",
+    "E": "oritech:reactor_energy_port",
+    "O": "create:chute",
+    "V": "oritech:industrial_glass_block",
+    "P": "create:mechanical_press",
+    "A": "create:gearbox"
   },
   "form": {
     "model": "exile_core:formed/sintering_furnace",
-    "body": {"scale": 1.705, "at": [8, 18.76, -23.08]},
-    "signature": {"part": "ram", "model": "exile_core:formed/sintering_furnace_ram", "pivot": [8, 24, -24], "axis": "y", "motion": "slide", "swing": -10, "scale": 1},
-    "dress": [{"model": "exile_core:formed/sintering_furnace_hearth", "when": ["working"], "lit": true}, {"model": "exile_core:formed/sintering_furnace_active", "when": ["working"], "lit": true}],
-    "control": {"part": "window", "face": "north"},
+    "body": {
+      "scale": 1.705,
+      "at": [
+        8,
+        18.76,
+        -23.08
+      ]
+    },
+    "signature": {
+      "part": "ram",
+      "model": "exile_core:formed/sintering_furnace_ram",
+      "pivot": [
+        8,
+        24,
+        -24
+      ],
+      "axis": "y",
+      "motion": "slide",
+      "swing": -10,
+      "scale": 1
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/sintering_furnace_hearth",
+        "when": [
+          "working"
+        ],
+        "lit": true
+      },
+      {
+        "model": "exile_core:formed/sintering_furnace_active",
+        "when": [
+          "working"
+        ],
+        "lit": true
+      }
+    ],
+    "control": {
+      "part": "window",
+      "face": "north"
+    },
     "parts": {
       "B": "casing",
       "F": "frame",

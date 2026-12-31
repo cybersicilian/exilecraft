@@ -10,28 +10,21 @@
   ],
   "keys": {
     "E": [
-      "minecraft:copper_block",
-      "#c:storage_blocks/copper"
+      "exile_core:saw_arbor",
+      "exile_core:tuned_saw_arbor"
     ],
-    "S": [
-      "create:mechanical_saw",
-      "minecraft:stonecutter"
-    ],
+    "S": "create:mechanical_saw",
     "D": [
       "exile_core:sawhorse"
     ],
     "T": [
       "exile_core:oak_crafting_stump",
-      "#exile_core:crafting_stumps",
-      "minecraft:crafting_table",
-      "minecraft:barrel"
+      "#exile_core:crafting_stumps"
     ],
-    "F": [
-      "minecraft:stripped_spruce_log",
-      "#minecraft:logs"
-    ],
+    "F": "create:andesite_casing",
     "P": [
       "minecraft:stripped_spruce_log",
+      "minecraft:stripped_oak_log",
       "#minecraft:logs"
     ]
   },

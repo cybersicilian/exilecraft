@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
@@ -180,7 +181,7 @@ public final class DaylightBreeder implements StockMachine {
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
-        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
+        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         PanelReadings.schedule(m, NEXT, now, MachinePanels.upgrades(m).stats().ticks(breedTicks()));
         if (!MachineSettings.running(m) || LocalSky.nightAt(level, m.controllerPos())) return;
         if (shaded(m).isEmpty() && !breed(m)) return;

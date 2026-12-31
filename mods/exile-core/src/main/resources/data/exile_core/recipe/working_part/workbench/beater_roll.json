@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    " S ",
+    "BSB",
     "RGR",
-    "BSB"
+    " S "
   ],
   "key": {
     "B": [

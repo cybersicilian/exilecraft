@@ -7,7 +7,32 @@ import java.util.Set;
 /** Absolute blueprint coordinates in the file, controller-relative world offsets at the boundary.
  * Frame cells are explicit. Empty space, trim, casings and working parts are never sockets. */
 public record InterfacePlan(String controller, List<List<String>> layers, String frame,
-                            List<List<Integer>> required, Map<String,String> ports) {
+                            List<List<Integer>> required, Map<String,String> ports,
+                            List<ReservedFace> reservedFaces) {
+    /** A fitting occupies only one exterior face, independently of the frame's other sockets. */
+    public record ReservedFace(List<Integer> at, String side) {
+        public ReservedFace {
+            at = List.copyOf(at);
+            if (at.size()!=3 || side==null || !Set.of("north","east","south","west").contains(side))
+                throw new IllegalArgumentException("Expected a position and horizontal fitting face");
+        }
+
+        private boolean outward(int width, int depth) {
+            return switch (side) {
+                case "north" -> at.get(2)==0;
+                case "east" -> at.get(0)==width-1;
+                case "south" -> at.get(2)==depth-1;
+                case "west" -> at.get(0)==0;
+                default -> false;
+            };
+        }
+    }
+
+    public InterfacePlan(String controller, List<List<String>> layers, String frame,
+                         List<List<Integer>> required, Map<String,String> ports) {
+        this(controller, layers, frame, required, ports, List.of());
+    }
+
     public record Offset(int x, int y, int z) {
         public Offset turn(int turns) {
             return switch (Math.floorMod(turns,4)) {
@@ -38,6 +63,18 @@ public record InterfacePlan(String controller, List<List<String>> layers, String
         for (var p:required) if (p.size()!=3 ||
                 layers.get(p.get(1)).get(p.get(2)).charAt(p.get(0))!=frame.charAt(0))
             throw new IllegalArgumentException("Required position is not a frame");
+        reservedFaces = reservedFaces == null ? List.of() : List.copyOf(reservedFaces);
+        if (Set.copyOf(reservedFaces).size()!=reservedFaces.size())
+            throw new IllegalArgumentException("Duplicate fitting face");
+        for (var face:reservedFaces) {
+            var p=face.at();
+            int x=p.get(0), y=p.get(1), z=p.get(2);
+            int depth=layers.getFirst().size(), width=layers.getFirst().getFirst().length();
+            if (x<0 || x>=width || y<0 || y>=layers.size() || z<0 || z>=depth
+                    || layers.get(y).get(z).charAt(x)!=frame.charAt(0) || required.contains(p)
+                    || !face.outward(width,depth))
+                throw new IllegalArgumentException("Fitting needs an exterior socket: "+face);
+        }
     }
 
     public Offset origin() {
@@ -61,6 +98,17 @@ public record InterfacePlan(String controller, List<List<String>> layers, String
     /** Ports face out of the envelope, never into its working space. */
     public boolean allows(Offset at, int rotation, String role, int dx, int dz) {
         if (!((dx==0 && (dz==1 || dz==-1)) || (dz==0 && (dx==1 || dx==-1)))) return false;
+        if (!reservedFaces.isEmpty()) {
+            var local=at.turn(-rotation);
+            var direction=new Offset(dx,0,dz).turn(-rotation);
+            String side=direction.x<0 ? "west" : direction.x>0 ? "east" : direction.z<0 ? "north" : "south";
+            var o=origin();
+            for (var face:reservedFaces) {
+                var p=face.at();
+                if (side.equals(face.side()) && p.get(0)==o.x+local.x
+                        && p.get(1)==o.y+local.y && p.get(2)==o.z+local.z) return false;
+            }
+        }
         return (role.equals("panel") || role.equals("relay") || role.equals("meter")
                 && (ports.containsKey("receiver") || ports.containsKey("generator")) || ports.containsKey(role)) && slot(at, rotation)==Slot.SOCKET
                 && slot(new Offset(at.x+dx,at.y,at.z+dz),rotation)==Slot.OUTSIDE;

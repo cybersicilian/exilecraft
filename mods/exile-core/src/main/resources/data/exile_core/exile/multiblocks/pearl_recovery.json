@@ -25,9 +25,12 @@
   ],
   "keys": {
     "B": "minecraft:obsidian",
-    "S": "minecraft:glass",
+    "S": "ae2:quartz_glass",
     "C": "exile_core:pearl_cradle",
-    "a": "ars_nouveau:sourcestone",
+    "a": [
+      "exile_core:pearl_separator",
+      "exile_core:tuned_pearl_separator"
+    ],
     "b": "ars_nouveau:source_gem_block",
     "c": "botania:managlass",
     "d": "ars_nouveau:arcane_pedestal",

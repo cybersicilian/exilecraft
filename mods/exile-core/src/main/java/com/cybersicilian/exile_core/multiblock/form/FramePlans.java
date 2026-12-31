@@ -35,6 +35,7 @@ public final class FramePlans {
     public static void reload(ResourceManager manager, Map<ResourceLocation,MultiblockDefinition> definitions) {
         var file=manager.getResource(ResourceLocation.parse("exile_core:exile/interface_frames.json"));
         Map<ResourceLocation,InterfacePlan> next=new HashMap<>();
+        Map<ResourceLocation,Integer> minimumGrades = new HashMap<>();
         if (file.isPresent()) try (var reader=file.get().openAsReader()) {
             Gson gson=new Gson();
             for (var e:JsonParser.parseReader(reader).getAsJsonObject().entrySet()) {
@@ -42,6 +43,14 @@ public final class FramePlans {
                 var def=definitions.get(id);
                 if (def==null) continue;
                 var p=gson.fromJson(e.getValue(),InterfacePlan.class);
+                // The four legacy profiles accept every grade. New profiles can specify
+                // a load-bearing minimum without changing the rack or the saved pattern.
+                var data=e.getValue().getAsJsonObject();
+                if (data.has("minimum_grade")) {
+                    int grade=Arrays.asList(MachineFrame.GRADES).indexOf(data.get("minimum_grade").getAsString());
+                    if (grade<0) throw new IllegalArgumentException("Unregistered frame grade for "+id);
+                    minimumGrades.put(id,grade);
+                }
                 var pattern=def.pattern();
                 if (pattern.layers().equals(p.layers()) && pattern.controller()==p.controller().charAt(0)
                         && pattern.keys().containsKey(p.frame().charAt(0))) next.put(id,p);
@@ -52,7 +61,7 @@ public final class FramePlans {
         var variants=new HashMap<ResourceLocation,MultiblockDefinition>();
         var sites=new EnumMap<Direction,List<FrameAssembly.Site>>(Direction.class);
         next.forEach((id,plan)->{
-            var variant=compile(definitions.get(id),plan);
+            var variant=compile(definitions.get(id),plan,minimumGrades.getOrDefault(id,0));
             variants.put(id,variant);
             var pattern=variant.pattern();
             var controller=pattern.keys().get(pattern.controller());
@@ -87,10 +96,10 @@ public final class FramePlans {
         return get(def.id(),spec)==null ? null : index.variants().get(def.id());
     }
 
-    private static MultiblockDefinition compile(MultiblockDefinition def, InterfacePlan p) {
+    private static MultiblockDefinition compile(MultiblockDefinition def, InterfacePlan p, int minimum) {
         var base=def.pattern();
         var keys=new HashMap<>(base.keys());
-        keys.put(p.frame().charAt(0),Arrays.stream(MachineFrame.GRADES)
+        keys.put(p.frame().charAt(0),Arrays.stream(MachineFrame.GRADES).skip(minimum)
                 .map(g -> BlockMatcher.parse("exile_core:"+g+"_machine_frame")).toList());
         var variant=new MultiblockPattern(base.layers(),base.controller(),Map.copyOf(keys),base.addonSlots(),base.addons());
         return new MultiblockDefinition(def.id(),variant,def.recheckTicks(),def.properties(),def.upgrades(),def.act());

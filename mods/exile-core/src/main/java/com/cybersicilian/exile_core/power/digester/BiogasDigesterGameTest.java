@@ -68,6 +68,17 @@ public final class BiogasDigesterGameTest {
             h.assertTrue(ItemHandlerHelper.insertItemStacked(hatch, new ItemStack(ExileFood.ROT.get(), 8), false).isEmpty(), "rot goes in the hatch");
             h.assertTrue(ItemHandlerHelper.insertItemStacked(hatch, new ItemStack(Items.IRON_INGOT, 2), false).isEmpty(), "iron goes in the hatch too");
 
+            float cap = BiogasDigester.loadCap(master);
+            var offer = new ItemStack(ExileFood.ROT.get(), 3);
+            for (float held : new float[]{cap + 4, cap - .25f}) {
+                master.data().putFloat(BiogasDigester.LOAD_TAG, held);
+                BiogasDigester.intake(master, level);
+                h.assertTrue(BiogasDigester.feed(master, offer) == 0 && offer.getCount() == 3
+                        && BiogasDigester.load(master) == held && hatch.getStackInSlot(0).getCount() == 8,
+                        "shrink or fractional space consumed unaccepted feed");
+            }
+            h.assertTrue(BiogasDigester.fitting(8, 64, 62.75f, .5f) == 2, "only whole portions fit");
+            master.data().putFloat(BiogasDigester.LOAD_TAG, 0);
             h.assertTrue(BiogasDigester.cycle(master, level, 1) == BiogasDigester.Step.DIGESTED, "a cycle digests a unit");
             IFluidHandler dome = BiogasDigester.dome(master, level);
             h.assertTrue(dome != null && dome.getFluidInTank(0).getAmount() == 250, "250 mB of methane rise into the dome");

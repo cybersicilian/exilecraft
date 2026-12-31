@@ -770,7 +770,7 @@
       ],
       "icon": "exile_core:sample_prism",
       "title": "Catalytic Plant",
-      "description": "Fit the Sample Prism under the hopper. Hammer the frame. Keep the original in its socket and add feed, power and Liquid Resonance for each batch. Some routes also need a catalyst.",
+      "description": "Fit the Sample Prism under the Chute. Hammer the frame. Keep the original in its socket and add feed, power and Liquid Resonance for each batch. Some routes also need a catalyst.",
       "criteria": [
         {
           "kind": "hint",

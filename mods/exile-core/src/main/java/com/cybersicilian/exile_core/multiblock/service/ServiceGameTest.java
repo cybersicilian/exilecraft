@@ -59,6 +59,19 @@ public final class ServiceGameTest {
         var yard = ServiceYards.plan(link, link.module(level));
         for (var cell : yard.cells()) level.setBlockAndUpdate(cell.at(link), block(cell.block().toString()).defaultBlockState());
         h.assertTrue(com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat) == before + 2, "complete bottling bench");
+        var courses = yard.sections().courses();
+        h.assertTrue(courses.size() == 1, "the cauldron accepts one extra bench");
+        for (var course : courses) {
+            for (var c : course) level.setBlockAndUpdate(c.at(link), block(c.block().toString()).defaultBlockState());
+            int n = 1;
+            h.assertTrue(ServiceYards.installed(level, link).sections() == n, "counted beyond a gap");
+            h.assertTrue(com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat) == before + 2 + n, "bench batch");
+        }
+        var joint = courses.getFirst().getFirst();
+        level.removeBlock(joint.at(link), false);
+        h.assertTrue(ServiceYards.installed(level, link).sections() == 0, "retained detached bench");
+        level.setBlockAndUpdate(joint.at(link), block(joint.block().toString()).defaultBlockState());
+        h.assertTrue(ServiceYards.installed(level, link).sections() == 1, "failed recovery");
         level.removeBlock(yard.cells().getLast().at(link), false);
         h.assertTrue(com.cybersicilian.exile_core.alchemy.GreatCauldron.batch(level, vat) == before + 1, "incomplete bench");
         level.setBlockAndUpdate(core, block("exile_core:cobalt_machine_core").defaultBlockState());

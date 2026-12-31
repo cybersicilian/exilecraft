@@ -1,14 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "DCD",
-    "ABA"
+    "AB BA",
+    "D C D"
   ],
   "key": {
     "C": {
-      "item": "exile_core:steel_grate"
+      "item": "oritech:superconductor"
     },
     "A": {
       "item": "exile_core:lead_rod"
@@ -17,7 +16,7 @@
       "item": "exile_core:lead_wire"
     },
     "D": {
-      "item": "exile_core:resonance_coil"
+      "item": "pantographsandwires:graphite_ingot"
     }
   },
   "result": {

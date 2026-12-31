@@ -3,8 +3,17 @@
   "accept_mirrored": true,
   "category": "misc",
   "key": {
-    "R": {
+    "B": {
+      "item": "immersiveengineering:blastbrick"
+    },
+    "C": {
+      "item": "immersiveengineering:coil_lv"
+    },
+    "I": {
       "tag": "c:rods/iron"
+    },
+    "R": {
+      "tag": "c:rods/steel"
     },
     "S": {
       "tag": "c:plates/steel"
@@ -14,10 +23,11 @@
     }
   },
   "pattern": [
-    "SWSWS",
-    "R   R",
-    "R   R",
-    "SSSSS"
+    " SWWS",
+    " RCR ",
+    " B B ",
+    "SIIIS",
+    " SSS "
   ],
   "result": {
     "count": 1,
@@ -28,6 +38,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
     },
     {
       "type": "neoforge:mod_loaded",

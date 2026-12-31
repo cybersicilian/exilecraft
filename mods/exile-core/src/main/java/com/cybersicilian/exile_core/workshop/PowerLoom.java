@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
 import com.cybersicilian.exile_core.multiblock.form.StockPort;
@@ -185,7 +186,7 @@ public final class PowerLoom implements StockMachine {
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
-        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
+        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         float rpm = speed(m);
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
         PanelReadings.schedule(m, NEXT, now, passTicks(rpm, ups));

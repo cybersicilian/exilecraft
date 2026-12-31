@@ -3,21 +3,44 @@
   "controller": "C",
   "keys": {
     "B": "minecraft:obsidian",
-    "S": "minecraft:smooth_quartz",
+    "S": [
+      "minecraft:quartz_block",
+      "minecraft:smooth_quartz",
+      "minecraft:chiseled_quartz_block"
+    ],
     "C": "exile_core:tempering_tuyere",
-    "a": "exile_core:steel_tiles",
-    "b": "minecraft:deepslate_tiles",
-    "c": "minecraft:red_nether_bricks",
-    "d": "minecraft:nether_bricks",
-    "e": "exile_core:steel_grate",
+    "a": "alloyed:steel_block",
+    "b": [
+      "minecraft:deepslate",
+      "minecraft:polished_deepslate"
+    ],
+    "c": [
+      "minecraft:basalt",
+      "minecraft:polished_basalt",
+      "minecraft:smooth_basalt"
+    ],
+    "d": [
+      "tfmg:fireproof_bricks",
+      "immersiveengineering:blastbrick_reinforced"
+    ],
+    "e": [
+      "exile_core:temper_baffle",
+      "exile_core:tuned_temper_baffle"
+    ],
     "f": "exile_core:steel_pillar",
     "g": "exile_core:cut_steel",
-    "h": "exile_core:cast_iron_bricks",
-    "i": "minecraft:magma_block",
+    "h": "tfmg:cast_iron_block",
+    "i": [
+      "exile_core:starfire_injector",
+      "exile_core:tuned_starfire_injector"
+    ],
     "j": "create:metal_girder",
     "k": "create:gearbox",
     "l": "create:mechanical_press",
-    "m": "create:shaft",
+    "m": [
+      "exile_core:quench_cam",
+      "exile_core:tuned_quench_cam"
+    ],
     "n": "exile_core:resonance_coil",
     "o": "create:mechanical_pump",
     "p": "minecraft:waxed_cut_copper",

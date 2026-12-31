@@ -15,15 +15,12 @@
   ],
   "keys": {
     "S": [
-      "minecraft:oak_fence",
-      "#minecraft:fences",
-      "#minecraft:logs",
-      "minecraft:bamboo_block"
+      "minecraft:spruce_fence",
+      "#minecraft:wooden_fences"
     ],
     "P": [
-      "minecraft:spruce_fence",
-      "minecraft:oak_fence",
-      "#minecraft:fences"
+      "exile_core:weir_tripline",
+      "exile_core:tuned_weir_tripline"
     ],
     "B": [
       "exile_core:oak_barrel",

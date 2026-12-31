@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    " A ",
-    "BCB",
-    "AAA"
+    "ABA",
+    " C ",
+    "A A"
   ],
   "key": {
     "C": {
@@ -14,7 +14,7 @@
       "item": "exile_core:bronze_gear"
     },
     "B": {
-      "item": "minecraft:iron_ingot"
+      "item": "create:mechanical_bearing"
     }
   },
   "result": {

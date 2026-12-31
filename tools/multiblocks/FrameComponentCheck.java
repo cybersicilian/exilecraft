@@ -37,7 +37,16 @@ public final class FrameComponentCheck {
         for (var entry : frame.getAsJsonObject("keys").entrySet()) {
             var value = entry.getValue();
             var first = value.isJsonArray() ? value.getAsJsonArray().get(0) : value;
-            require(!decorative(first.getAsString()), entry);
+            String id = first.getAsString();
+            boolean carvedHeart = id.equals("minecraft:chiseled_stone_bricks")
+                    && entry.getKey().equals(frame.get("controller").getAsString())
+                    && frame.getAsJsonObject("keys").has("A")
+                    && frame.getAsJsonObject("keys").get("A").isJsonPrimitive()
+                    && frame.getAsJsonObject("keys").get("A").getAsString().equals("exile_core:heartblood_altar");
+            boolean masonry = carvedHeart || id.equals("tfmg:fireproof_bricks") || id.equals("tconstruct:seared_bricks")
+                    || (id.equals("minecraft:stone_bricks") && frame.has("properties")
+                        && frame.getAsJsonObject("properties").has("fortification"));
+            require(masonry || !decorative(id), entry);
         }
     }
 

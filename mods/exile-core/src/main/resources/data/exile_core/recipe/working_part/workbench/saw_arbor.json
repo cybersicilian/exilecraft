@@ -2,19 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    " A ",
+    "A A",
     "BCB",
-    "AAA"
+    " A "
   ],
   "key": {
     "C": {
-      "item": "create:precision_mechanism"
+      "item": "create:mechanical_bearing"
     },
     "A": {
       "item": "exile_core:bronze_gear"
     },
     "B": {
-      "item": "exile_core:bronze_rod"
+      "item": "create:shaft"
     }
   },
   "result": {

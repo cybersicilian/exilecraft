@@ -42,6 +42,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public abstract class MultiblockControllerBlockEntity extends BlockEntity implements FormedMultiblock, MachineHost.Hosted {
     private final ResourceLocation definitionId;
     private boolean formed;
+    private final SavedMaterials installed = new SavedMaterials();
     private int rotation;
     private Map<String, Integer> addons = Map.of();
     /** The upgrades standing against the formed structure (read on every check; not saved, the first check re-reads them). */
@@ -135,8 +136,14 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
         if (def.isEmpty() || !MultiblockService.loaded(sl, worldPosition, def.get())) return;
         nextCheck = sl.getGameTime() + def.get().recheckTicks();
 
-        int first = formed ? rotation : Facing.valueOf(facingOfState().name()).rotation();
-        Optional<MultiblockMatch> m = def.get().pattern().match(MultiblockService.lookup(sl, worldPosition), first);
+        int first = (formed || installed.active()) ? rotation : Facing.valueOf(facingOfState().name()).rotation();
+        var lookup = MultiblockService.lookup(sl, worldPosition);
+        if (installed.active() && installed.survey(sl, worldPosition, def.get(), rotation,
+                cell -> lookup.at(cell.dx(), cell.dy(), cell.dz()))) setChanged();
+        var pattern = def.get().pattern();
+        Optional<MultiblockMatch> m = installed.active()
+                ? pattern.match(lookup, first, installed::allows) : pattern.match(lookup, first);
+        if (m.isPresent() && m.get().rotation() != first) installed.clear();
         if (m.isEmpty()) {
             if (formed) {
                 formed = false;
@@ -189,6 +196,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
     /** Block removed: the structure is no longer this controller's. */
     void dispose() {
         if (level instanceof ServerLevel sl) MultiblockWatcher.untrack(sl, worldPosition);
+        installed.clear();
         if (formed) {
             formed = false;
             addons = Map.of();
@@ -229,6 +237,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putBoolean("formed", formed);
+        installed.save(tag);
         tag.putInt("rotation", rotation);
         CompoundTag a = new CompoundTag();
         addons.forEach(a::putInt);
@@ -239,6 +248,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         formed = tag.getBoolean("formed");
+        installed.load(tag, formed);
         rotation = Math.floorMod(tag.getInt("rotation"), 4);
         Map<String, Integer> read = new LinkedHashMap<>();
         CompoundTag a = tag.getCompound("addons");

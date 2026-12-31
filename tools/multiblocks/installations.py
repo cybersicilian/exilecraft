@@ -12,6 +12,7 @@ import io
 import fnmatch
 import re
 import json
+import engineering
 from pathlib import Path
 import sys
 import zipfile
@@ -50,7 +51,8 @@ def recipe(plan):
     pattern = GRIDS[act]
     if 'included' in plan:
         pattern = [*pattern,plan['included']['row']]
-    kind = 'exile_core:shaped' if len(pattern) > 3 else 'minecraft:crafting_shaped'
+    pattern = engineering.joinery(plan['part'], pattern, stock) if 'included' not in plan else pattern
+    kind = engineering.serializer(pattern)
     return path, {'type':kind,'category':'building',
                   'pattern':pattern, 'key':{k:ingredient(v) for k,v in stock.items()},
                   'result':{'id':'exile_core:installation_'+plan['part'],'count':1}}
@@ -115,6 +117,7 @@ def outputs():
         station_id = path.split('/')[1]
         if station_id == 'stump':
             station_id = 'crafting_stump'
+        station_id = engineering.station(part, station_id)
         station = title(station_id)
         skill = p['skill']
         item_id = 'exile_core:'+name

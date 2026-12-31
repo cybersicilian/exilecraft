@@ -1,23 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "DCD",
-    "ABA"
+    "  A  ",
+    " BCB ",
+    "D A D"
   ],
   "key": {
     "C": {
-      "item": "minecraft:copper_ingot"
+      "item": "minecraft:lightning_rod"
     },
     "A": {
       "item": "minecraft:quartz"
     },
     "B": {
-      "item": "exile_core:silver_wire"
+      "item": "oritech:superconductor"
     },
     "D": {
-      "item": "exile_core:resonance_coil"
+      "item": "createaddition:capacitor"
     }
   },
   "result": {

@@ -13,7 +13,10 @@
     ],
     "limit": 3,
     "keys": {
-      "P": "minecraft:spruce_planks",
+      "P": [
+        "minecraft:spruce_planks",
+        "minecraft:oak_planks"
+      ],
       "T": "animal_feeding_trough:feeding_trough",
       "F": "minecraft:spruce_fence",
       "G": "minecraft:spruce_fence_gate",

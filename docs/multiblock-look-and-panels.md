@@ -5,8 +5,8 @@ For the resource definitions and the offline texture press see [Machine Instrume
 [Connecting a Machine](multiblock-fittings.md#connecting-a-machine) lists the receiving and delivery parts.
 
 The earlier [look study](media/gui/multiblock-look-mock.html) and its
-[render](media/gui/multiblock-look-mock.jpg) cover the model kit. The control reference is the Gravel
-Riddle and Sintering Furnace cabinet in [#3821](https://github.com/cybersicilian/exilecraft/issues/3821).
+[render](media/gui/multiblock-look-mock.jpg) cover the model kit. The control reference is the Sifter
+and Sintering Furnace cabinet in [#3821](https://github.com/cybersicilian/exilecraft/issues/3821).
 
 ## Original Survey
 
@@ -190,7 +190,7 @@ The lower strip names the part under your crosshair. A lit switch shows the last
 A machine can have permission to run and still be waiting for fuel, a signal or a clear outlet.
 
 - Use an empty main hand. Hold **Alt** to magnify the face or to operate it while holding material.
-  This lets you turn the Gravel Riddle with gravel in hand. Pointing away releases the close view.
+  This lets you turn the Sifter with gravel in hand. Pointing away releases the close view.
 - Use a button once. Lift a guard before pressing **Reset**. For a moving control, hold Use, move
   your aim and release over the face. A preview is a proposed setting. Wait for the latch or lamp.
 - With **Alt** held, use the wheel over a dial or slider. Control selects larger steps where supported.
@@ -227,7 +227,7 @@ contains several stacks, scroll over it or select its numbered tab.
   **Always** ignores redstone. **Signal** requires power. **Invert** requires an unpowered machine.
   A dial marked **Automatic Transfers** controls transport at that station.
 - On a hand machine, hold the listed material in your main hand and turn **Crank** for one stroke.
-  The Gravel Riddle's rod rocks the screen during recovery. Automatic work drives the same mechanism.
+  The Sifter's rod rocks the screen during recovery. Automatic work drives the same mechanism.
   For a continuous supply, fill the inlet. The inlet and the player's hand are separate sources.
 - The Sintering Furnace shows argon, energy and what one batch needs. The needle shows the level,
   the register below gives the exact reading, and the warning names the shortfall. The window glows

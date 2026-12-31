@@ -35,13 +35,7 @@
       "exile_core:listening_drum"
     ],
     "F": [
-      "minecraft:stone_bricks",
-      "tconstruct:seared_bricks",
-      "minecraft:deepslate_bricks",
-      "minecraft:bricks",
-      "minecraft:polished_andesite",
-      "minecraft:cobblestone",
-      "minecraft:mud_bricks"
+      "tconstruct:seared_bricks"
     ],
     "K": [
       "minecraft:waxed_cut_copper",

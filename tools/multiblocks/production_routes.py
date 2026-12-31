@@ -42,18 +42,21 @@ def families():
 
 def tuning(acts):
     steps = read(HERE / 'route_tuning.json')
+    # A tuning line needs every upstream station. Its bench alternative stays at the part's own act.
+    loaders = read(DATA.parents[1] / 'assets/exile_core/loader_stock.json')
     routes = {}
     for machine, parts in read(HERE / 'frame_components.json').items():
         host = 'exile_core:' + machine
-        act = acts[host]
         for spec in parts.values():
             part = spec['id']
             recipe, = (DATA / 'recipe/working_part').glob('*/tuned_' + part + '.json')
             row = read(recipe)
             assert row['result']['id'] == 'exile_core:tuned_' + part
             assert ''.join(row['pattern']).count('D') == 4 and row['key']['C']['item'] == 'exile_core:' + part
+            stops = [*steps.pop(part), host]
+            act = max(max(acts.get(key, 0), loaders.get(key, {}).get('act', 0)) for key in stops)
             routes[part] = dict(name='Tune ' + part.replace('_', ' '), act=act, ticks=40 + 10 * act,
-                                steps=[[s] for s in [*steps.pop(part), host]],
+                                steps=[[s] for s in stops],
                                 feed=dict(item=row['key']['C']['item'], count=1),
                                 extra=dict(item=row['key']['D']['item'], count=3), kind='PRODUCT',
                                 product=dict(item=row['result']['id'], count=1))
@@ -163,7 +166,12 @@ def book(rows):
              'A controller can hold one boost at a time. Keep the fitting connected. Storage and chamber limits stay fixed.',
              '', 'Craft standard parts first. Each tuning route uses three tuning ingredients, saving one per part. '
              'You can still tune on the bench before building the line.', '']
+    import working_parts
     def label(s):
+        if s.startswith("exile_core:"):
+            row = working_parts.FIT.get(s.split(":")[1], {})
+            if "machine_name" in row:
+                return row["machine_name"]
         return s.split(':')[-1].replace('_',' ').title()
     def name(s):
         return label(s) + ' (' + s.split(':')[0] + ')'

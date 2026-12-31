@@ -1,10 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "BCB",
-    "DAD"
+    "A B A",
+    "D C D",
+    " A A "
   ],
   "key": {
     "C": {
@@ -17,7 +17,7 @@
       "item": "minecraft:tinted_glass"
     },
     "D": {
-      "item": "exile_core:silver_gear"
+      "item": "oritech:processing_unit"
     }
   },
   "result": {

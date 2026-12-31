@@ -34,6 +34,50 @@ public final class ChamberRacks {
 
     CuringRack remove(BlockPos offset) { return byOffset.remove(offset); }
 
+    // A detached chain is neither a live hook nor a second inventory.
+    // Its exact offset is unique, so removing another storey cannot overwrite it.
+    private static final String RESERVE = "loft_reserve";
+
+    static int reserveCount(CompoundTag data) {
+        int count = 0;
+        for (Tag t : data.getList(RESERVE, Tag.TAG_COMPOUND))
+            count += ((CompoundTag)t).getList(HOOKS, Tag.TAG_COMPOUND).size();
+        return count;
+    }
+
+    static ChamberRacks reserve(CompoundTag data, HolderLookup.Provider registries) {
+        var held = new CompoundTag();
+        held.put(RACKS, data.getList(RESERVE, Tag.TAG_COMPOUND));
+        return read(held, registries);
+    }
+
+    void storeReserve(CompoundTag data, HolderLookup.Provider registries) {
+        var held = new CompoundTag();
+        write(held, registries);
+        var rows = held.getList(RACKS, Tag.TAG_COMPOUND);
+        rows.removeIf(t -> ((CompoundTag)t).getList(HOOKS, Tag.TAG_COMPOUND).isEmpty());
+        if (rows.isEmpty()) data.remove(RESERVE);
+        else data.put(RESERVE, rows);
+    }
+
+    void park(BlockPos at, CuringRack original) {
+        if (!original.marks(false).isEmpty() && byOffset.putIfAbsent(at.immutable(),original) != null)
+            throw new IllegalStateException("Duplicate stored chain at " + at);
+    }
+
+    void restore(BlockPos at, ChamberRacks held, HolderLookup.Provider registries, long today) {
+        var stored = held.remove(at);
+        add(at);
+        if (stored == null) return;
+        // Keep earned cure, salt, components and stocker, without counting time off the hook.
+        var hooks = stored.save(registries);
+        for (Tag t : hooks) {
+            var hook = (CompoundTag)t;
+            hook.putLong("last", Math.max(today, hook.getLong("last")));
+        }
+        byOffset.get(at).load(hooks, registries);
+    }
+
     public static ChamberRacks read(CompoundTag data, HolderLookup.Provider registries) {
         ChamberRacks out = new ChamberRacks();
         for (Tag t : data.getList(RACKS, Tag.TAG_COMPOUND)) {

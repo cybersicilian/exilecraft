@@ -5108,7 +5108,7 @@
   "betteradvancements.criterion.exile_frontier:wither/frame_soul_condenser.c0": "Work the Soul Condenser",
   "betteradvancements.criterion.exile_frontier:wither/frame_soul_condenser.after": "After: The Wither",
   "exile_frontier.adv.wither.frame_catalytic_plant": "Catalytic Plant",
-  "exile_frontier.adv.wither.frame_catalytic_plant.desc": "Fit the Sample Prism under the hopper. Hammer the frame. Keep the original in its socket and add feed, power and Liquid Resonance for each batch. Some routes also need a catalyst.",
+  "exile_frontier.adv.wither.frame_catalytic_plant.desc": "Fit the Sample Prism under the Chute. Hammer the frame. Keep the original in its socket and add feed, power and Liquid Resonance for each batch. Some routes also need a catalyst.",
   "betteradvancements.criterion.exile_frontier:wither/frame_catalytic_plant.c0": "Form the Catalytic Plant",
   "betteradvancements.criterion.exile_frontier:wither/frame_catalytic_plant.after": "After: Current",
   "exile_frontier.adv.wither.frame_deep_bore": "Deep Bore",

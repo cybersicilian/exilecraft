@@ -144,25 +144,10 @@
       "exile_core:fire_control"
     ],
     "F": [
-      "minecraft:stone_bricks",
-      "tconstruct:seared_bricks",
-      "minecraft:deepslate_bricks",
-      "minecraft:bricks",
-      "minecraft:polished_andesite",
-      "minecraft:cobblestone",
-      "minecraft:mud_bricks"
+      "tconstruct:seared_bricks"
     ],
     "I": [
-      "minecraft:iron_block",
-      "create:industrial_iron_block",
-      "minecraft:waxed_cut_copper",
-      "minecraft:waxed_exposed_cut_copper",
-      "minecraft:waxed_weathered_cut_copper",
-      "minecraft:waxed_oxidized_cut_copper",
-      "minecraft:cut_copper",
-      "minecraft:exposed_cut_copper",
-      "minecraft:weathered_cut_copper",
-      "minecraft:oxidized_cut_copper"
+      "create:industrial_iron_block"
     ],
     "K": [
       "minecraft:waxed_cut_copper",
@@ -190,10 +175,7 @@
       "minecraft:barrel"
     ],
     "N": [
-      "minecraft:polished_deepslate",
-      "minecraft:blackstone",
-      "minecraft:polished_blackstone",
-      "minecraft:polished_blackstone_bricks"
+      "tfmg:fireproof_bricks"
     ],
     "O": [
       "minecraft:glass",

@@ -1089,6 +1089,10 @@ def build(p: Pattern, look: Look, res: Path):
     hi = tuple(max(s.bounds()[1][i] for s in shapes) for i in range(3))
     centre = tuple((lo[i] + hi[i]) / 2 for i in range(3))
     scale = max(1.0, math.ceil(max(hi[i] - lo[i] for i in range(3)) / 3 * 10000) / 10000)
+    if getattr(look, 'keep_transform', False):
+        frame = p.form["body"]
+        scale = frame["scale"]
+        centre = tuple(v + d / 16 for v, d in zip(p.ctrl, frame["at"], strict=True))
     space = Space(centre, scale)
     what = name.replace("_", " ")
     files[folder / f"{name}.json"] = model_json(with_panel(p, look), space, look.era,

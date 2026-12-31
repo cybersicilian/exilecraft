@@ -58,20 +58,10 @@
     ]
   ],
   "keys": {
-    "F": [
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
-    ],
-    "P": [
-      "exile_core:lumen_lens",
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
-    ],
+    "F": "oritech:iron_plating_block",
+    "P": "exile_core:lumen_lens",
     "A": "minecraft:crying_obsidian",
-    "V": [
-      "exile_core:logic_gate_lamp",
-      "minecraft:crying_obsidian"
-    ],
+    "V": "exile_core:logic_gate_lamp",
     "W": [
       "air",
       "#exile_frontier:rifts"

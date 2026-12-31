@@ -26,6 +26,20 @@ public final class BuildGunDemolition {
         DemolitionTarget target = DemolitionResolver.resolve(level, targetPos, groupAsLane);
         if (target == null) return false;
 
+        // Removing a filler directly invokes the ordinary break path, which also drops
+        // the controller. Remove the canonical block once and pay only on success.
+        if (target.isMultiblock()) {
+            BlockPos origin = target.canonicalPos();
+            if (!(level.getBlockEntity(origin) instanceof MultiblockControllerAccess controller)
+                    || (!origin.equals(targetPos) && !controller.getMultiblockFillerPositions().contains(targetPos))) return false;
+            boolean paid = !player.isCreative() && SatiscraftoryConfig.BUILDING_COSTS.getAsBoolean();
+            if (paid && target.cost() == null) return false;
+            List<RecipeIngredient> bill = paid ? DemolitionResolver.computeRefund(level, target) : List.of();
+            if (!level.removeBlock(origin, false)) return false;
+            refund(player, bill);
+            return true;
+        }
+
         if (!player.isCreative() && SatiscraftoryConfig.BUILDING_COSTS.getAsBoolean()) {
             List<RecipeIngredient> refund = DemolitionResolver.computeRefund(level, target);
             refund(player, refund);

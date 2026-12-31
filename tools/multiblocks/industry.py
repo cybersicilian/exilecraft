@@ -43,6 +43,37 @@ def human(s):
     return s.split(':')[-1].replace('_', ' ').title()
 
 
+def check_fitting_clearance(frame, plan, mounts):
+    """Match Fittings.locate's first exposed part. Never discard other sides of a corner."""
+    layers = frame['layers']
+    parts = frame['form']['parts']
+    cells = [((x, y, z), key) for y, layer in enumerate(layers)
+             for z, line in enumerate(layer) for x, key in enumerate(line) if key != ' ']
+    cells.sort(key=lambda pair: pair[1] != frame['controller'])
+    sockets = {p for p, key in cells if key == plan['frame'] and list(p) not in plan['required']}
+    blocked = {(tuple(f['at']), f['side']) for f in plan.get('reservedFaces', [])}
+    for mount in mounts or ():
+        side = mount['face']
+        if side not in ('west', 'east', 'north', 'south') or mount['part'] != 'frame':
+            continue
+        axis = 0 if side in ('west', 'east') else 2
+        extreme = min if side in ('west', 'north') else max
+        edge = extreme(p[axis] for p, _ in cells)
+        for pos, key in cells:
+            if pos[axis] != edge or key in frame['form'].get('keep', []):
+                continue
+            options = frame['keys'].get(key, [])
+            if isinstance(options, str):
+                options = [options]
+            if not set(options) - {'air', 'minecraft:air', 'any', '*'}:
+                continue
+            if parts.get(key, 'core' if key == frame['controller'] else 'frame') != 'frame':
+                continue
+            if pos in sockets and (pos, side) not in blocked:
+                raise ValueError(f"{mount['role']} shares a socket face at {pos} {side}")
+            break
+
+
 def collect():
     rows = {}
     hosts = defaultdict(list)
@@ -118,6 +149,7 @@ def collect():
         r['alternatives'] = components.get(r['id'], components.get(host))
         plan = profiles.pop(r['id'], None)
         if plan:
+            check_fitting_clearance(data, plan, r.get('mounts'))
             key = plan['frame']
             assert (plan['layers'], plan['controller']) == (layers, data['controller']), p
             assert form['parts'][key] == 'frame' and key not in r['retained'], p
@@ -125,11 +157,25 @@ def collect():
             cells = [[x, y, z] for y, layer in enumerate(layers)
                      for z, line in enumerate(layer) for x, ch in enumerate(line) if ch == key]
             assert all(pos in cells for pos in plan['required']), p
-            r.update(profile=plan, required=plan['required'], roles=[*plan['ports'], 'panel', 'meter', 'relay'],
+            r.update(profile=plan, required=plan['required'], roles=[*plan['ports'], 'panel', 'relay',
+                     *(['meter'] if {'receiver','generator'} & plan['ports'].keys() else [])],
                      sockets=[pos for pos in cells if pos not in plan['required']],
                      simulation='Geometry contract only. Live comparison pending.')
         if host not in hosts:
             raise ValueError('uncovered layout ' + host)
+    for p, ns, data in tables('multiblocks/fortifications/*'):
+        ident = ns + ':fortifications/' + p.stem
+        r = add('fortification', ident, p, data, act=data['act'])
+        r.update(geometry=data['layers'], construction=data['keys'], alternatives=components.get(ident),
+                 function=data['properties']['fortification'], controls=data['controller'])
+    for p, ns, data in tables('bays/*'):
+        for role, module in data.items():
+            r = add('extension', ns + ':' + p.stem + '/' + role, p, module, ns + ':' + p.stem)
+            r.update(geometry=module['layers'], construction=module['keys'], function=module['effect'])
+    for p, ns, data in tables('service_yards/*'):
+        for host, yard in data.items():
+            r = add('yard', host, p, yard, host, yard['name'])
+            r.update(geometry=yard['layers'], construction=yard['keys'], function=yard['assembly'])
     if profiles:
         raise ValueError('No source layout for ' + str(list(profiles)))
     for host, references in hosts.items():
@@ -140,11 +186,16 @@ def collect():
             r.update(function=row['kind'], materials=[row.get('feed'), row.get('extra')],
                      steps=row['steps'], ticks=row['ticks'], energy=row.get('fe'))
     for p, _, data in tables('station_ladders/*'):
+        # StationLadders.parse inherits the previous block only for a formed tier.
+        station = None
         for n, tier in enumerate(data['tiers']):
-            if tier.get('station'):
-                r = add('station', f"{tier['station']}/{data['domain']}/{n}", p, tier,
-                        tier['station'], act=tier.get('act'))
-                r['skills'] = tier.get('skill')
+            if 'station' in tier:
+                station = tier['station']
+            elif 'formed' not in tier or not station:
+                raise ValueError(f"missing station in {p} tier {n + 1}")
+            r = add('station', f"{station}/{data['domain']}/{n}", p, tier,
+                    station, act=tier.get('act'))
+            r['skills'] = tier.get('skill')
     path = CORE / 'assets/exile_core/installations.json'
     for row in read(path):
         host = row.get('host') or next(iter(row.get('recipes', {}).values()), None)

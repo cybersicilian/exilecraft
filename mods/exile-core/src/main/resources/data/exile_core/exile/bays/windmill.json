@@ -14,7 +14,10 @@
     "limit": 2,
     "keys": {
       "W": "minecraft:white_wool",
-      "F": "minecraft:oak_fence"
+      "F": [
+        "minecraft:oak_fence",
+        "minecraft:spruce_fence"
+      ]
     },
     "layers": [
       [
@@ -37,7 +40,10 @@
     ],
     "limit": 3,
     "keys": {
-      "C": "minecraft:cobblestone"
+      "C": [
+        "minecraft:cobblestone",
+        "minecraft:andesite"
+      ]
     },
     "layers": [
       [

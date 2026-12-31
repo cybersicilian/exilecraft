@@ -88,7 +88,11 @@ def check():
                  if key in keep or not interior(data['keys'][key])}
         assert p['instrument'] in parts.values(), (path.name, p['instrument'])
         control = form['control']
-        plate = next(pos for pos, name in parts.items() if name == control['part'])
+        # The action part can stay centered while the classic display occupies an upright.
+        station = control.get('station', control['part'])
+        for role in (control['part'], station):
+            assert any(name == role and cells[pos] not in keep for pos, name in parts.items()), (path, role)
+        plate = next(pos for pos, name in parts.items() if name == station)
         assert cells[plate] not in keep, (path, control)
         for part, connections in p.get('ports', {}).items():
             assert part in parts.values(), (path, part)
@@ -122,7 +126,7 @@ def check():
             assert above not in {rotate(pos, turns) for pos in parts}, (path, control, turns)
             sites = {above}
             for role, mount in mounts.items():
-                assert (control.get('part'), control.get('face')) != (mount['part'], mount['face']), path
+                assert (station, control.get('face')) != (mount['part'], mount['face']), path
                 delta = rotate(DELTAS[mount['face']], turns)
                 def projection(pos):
                     return sum(a*b for a,b in zip(pos,delta))

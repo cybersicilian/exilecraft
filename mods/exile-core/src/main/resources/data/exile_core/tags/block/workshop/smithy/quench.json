@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "minecraft:water_cauldron"
+    "minecraft:water_cauldron",
+    "exile_core:cauldron"
   ]
 }

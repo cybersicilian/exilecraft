@@ -25,16 +25,10 @@
   ],
   "keys": {
     "C": [
-      "create:industrial_iron_block",
-      "minecraft:iron_block",
-      "#c:storage_blocks/iron",
-      "create:copper_casing"
+      "immersiveengineering:sheetmetal_iron",
+      "create:industrial_iron_block"
     ],
-    "V": [
-      "create:copper_casing",
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
-    ],
+    "V": "create:copper_casing",
     "H": [
       "exile_core:oak_chest",
       "#c:chests/wooden",
@@ -49,7 +43,10 @@
       "create:fluid_tank"
     ],
     "I": "any",
-    "p": "create:fluid_pipe",
+    "p": [
+      "exile_core:digester_valve",
+      "exile_core:tuned_digester_valve"
+    ],
     "m": "create:mechanical_pump",
     "g": "minecraft:green_stained_glass"
   },

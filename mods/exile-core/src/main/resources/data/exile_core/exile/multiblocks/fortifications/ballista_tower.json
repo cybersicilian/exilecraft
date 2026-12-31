@@ -95,24 +95,16 @@
   ],
   "keys": {
     "!": [
-      "tconstruct:tinkers_anvil",
-      "minecraft:anvil"
+      "tconstruct:tinkers_anvil"
     ],
     "B": [
-      "minecraft:iron_bars",
       "create:metal_girder"
     ],
     "C": [
       "exile_core:arrow_turret"
     ],
     "F": [
-      "minecraft:stone_bricks",
-      "tconstruct:seared_bricks",
-      "minecraft:deepslate_bricks",
-      "minecraft:bricks",
-      "minecraft:polished_andesite",
-      "minecraft:cobblestone",
-      "minecraft:mud_bricks"
+      "tconstruct:seared_bricks"
     ],
     "M": [
       "exile_core:oak_barrel",
@@ -127,9 +119,9 @@
       "minecraft:tinted_glass"
     ],
     "P": [
-      "minecraft:spruce_log",
-      "#minecraft:logs",
-      "#minecraft:planks"
+      "minecraft:stripped_spruce_log",
+      "minecraft:stripped_oak_log",
+      "#minecraft:logs"
     ],
     "T": [
       "minecraft:waxed_copper_block",
@@ -142,9 +134,8 @@
       "minecraft:oxidized_copper"
     ],
     "W": [
-      "minecraft:spruce_planks",
-      "#minecraft:planks",
-      "#minecraft:logs"
+      "minecraft:oak_planks",
+      "#minecraft:planks"
     ],
     "b": [
       "minecraft:iron_bars",

@@ -1,10 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "BCB",
-    " D "
+    " ABA ",
+    "B C B",
+    "  D  "
   ],
   "key": {
     "C": {
@@ -17,7 +17,7 @@
       "item": "ars_nouveau:scryers_crystal"
     },
     "D": {
-      "item": "exile_core:steel_gear"
+      "item": "ars_nouveau:source_gem_block"
     }
   },
   "result": {

@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -123,9 +124,10 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
-        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0) return;
-        m.data().putInt(PENNED, stock(m, level).size());
-        if (now < m.data().getLong(NEXT)) return;
+        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) == 0) {
+            m.data().putInt(PENNED, stock(m, level).size());
+        }
+        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
         int period = ups.ticks(CYCLE_TICKS);
         m.data().putLong(NEXT, now + period);

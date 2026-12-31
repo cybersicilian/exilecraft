@@ -6,6 +6,7 @@ bill of materials. A change to a plan never silently changes a registry name.
 import argparse
 from collections import Counter, defaultdict
 import json
+import engineering
 from pathlib import Path
 import re
 import sys
@@ -57,10 +58,11 @@ def part_recipe(row):
         if value in STOCK:
             return [{"item": item} for item in STOCK[value]]
         return {"tag": value[1:]} if value.startswith("#") else {"item": value}
+    pattern = engineering.joinery(row["id"], row["pattern"], row["key"])
     return {
-        "type": "minecraft:crafting_shaped",
+        "type": engineering.serializer(pattern),
         "category": "building",
-        "pattern": row["pattern"],
+        "pattern": pattern,
         "key": {k: cell(v) for k, v in row["key"].items()},
         "result": {"id": identifier(row["id"]), "count": 1},
     }
@@ -155,10 +157,11 @@ def resources():
 
 def ledger_rows():
     for machine, row, act in records():
+        bench = engineering.station(row["id"], station(act))
         yield dict(mod="exile_core", item=identifier(row["id"]), name=row["name"], kind="block", act=act,
-                   gate=f'{skill(act).title()} {LEVELS[act]} at the {station(act).replace("_", " ")}',
-                   station="exile:" + station(act), skill=skill(act), level=LEVELS[act], change="recipe",
-                   mechanism="datapack", notes=f'Build the {machine.replace("_", " ")}. {row["role"]}')
+                   gate=f'{skill(act).title()} {LEVELS[act]} at the {bench.replace("_", " ")}',
+                   station="exile:" + bench, skill=skill(act), level=LEVELS[act], change="recipe",
+                   mechanism="datapack", notes=f'Build the {row.get("machine_name", machine.replace("_", " "))}. {row["role"]}')
 
 
 def ledger_text():

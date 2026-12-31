@@ -1,20 +1,20 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "BCB",
-    " A "
+    "A   A",
+    "B C B",
+    " A A "
   ],
   "key": {
     "C": {
-      "item": "minecraft:spruce_fence"
+      "item": "immersiveengineering:component_steel"
     },
     "A": {
       "item": "exile_core:steel_gear"
     },
     "B": {
-      "tag": "c:plates/steel"
+      "item": "create:shaft"
     }
   },
   "result": {

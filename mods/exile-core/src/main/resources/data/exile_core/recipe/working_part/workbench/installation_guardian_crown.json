@@ -3,8 +3,8 @@
   "category": "building",
   "pattern": [
     "ABA",
-    "BCB",
-    "ABA"
+    " C ",
+    "B B"
   ],
   "key": {
     "C": {

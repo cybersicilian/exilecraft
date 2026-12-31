@@ -3,6 +3,7 @@ Run with --check to compare the shipped data. Dimensions are width, depth, heigh
 The front is south. X and Z are signed offsets from the centre of the footprint.
 """
 import json
+import engineering
 from pathlib import Path
 import sys
 
@@ -125,6 +126,7 @@ class Drawing:
         assert set('Of')<=present and len(present & UPGRADES.keys())>=4,self.name
         palette={**PALETTE,'C':self.anchor,'!':[DRIVES[self.drive],self.drive] if self.drive in DRIVES else self.drive}
         keys={k:ids(palette[k]) for k in sorted(present)}
+        keys=engineering.fort_stock(self.name,keys,UPGRADES)
         mods={}
         for k,v in UPGRADES.items():
             if k not in keys: continue

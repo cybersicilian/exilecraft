@@ -140,14 +140,26 @@ public class MinerBlockEntity extends ProducerBlockEntity
     }
 
     /** Sets the producer's item and pace from the cached scan and the player's pick; lean ground idles it. */
+    // Recomputed on load from the saved choice, ground scan and actual buffer.
+    private boolean awaitingDrain;
+
     private void applyScan(ServerLevel level) {
         Producer producer = getFactoryComponent();
         if (producer == null) return;
+        awaitingDrain = false;
         GroundScan.Vein vein = vein();
         if (vein == null) {
             producer.setActive(false);
         } else {
-            producer.setItemId(GroundScan.yieldOf(level, BuiltInRegistries.BLOCK.get(vein.block()), drillHead()));
+            var next = GroundScan.yieldOf(level, BuiltInRegistries.BLOCK.get(vein.block()), drillHead());
+            if (producer.getBufferedCount() > 0 && !next.equals(producer.getItemId())) {
+                // Keep the previous stack extractable under its original item id.
+                producer.setActive(false);
+                awaitingDrain = true;
+                syncToClients();
+                return;
+            }
+            producer.setItemId(next);
             producer.setInterval(OreRichness.intervalTicks(vein.ore()));
             producer.setActive(true);
         }
@@ -275,6 +287,7 @@ public class MinerBlockEntity extends ProducerBlockEntity
             miner.syncToClients();
         }
 
+        if (miner.awaitingDrain && producer.getBufferedCount() == 0) miner.applyScan(level);
         miner.tickPowerIndicator(level);
         if (level.getGameTime() - miner.lastScanTick >= RESCAN_INTERVAL_TICKS) miner.scanGround(level);
     }

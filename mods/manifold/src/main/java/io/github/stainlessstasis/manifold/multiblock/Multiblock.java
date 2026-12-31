@@ -36,6 +36,6 @@ public interface Multiblock<B extends BaseEntityBlock & Multiblock<B>> {
 
     default void demolishMultiblockFillers(Level level, BlockPos controllerPos, Direction facing) {
         if (MultiblockDemolition.isInProgress(level)) return;
-        MultiblockDemolition.demolishFillers(level, getMultiblockShape().absoluteFillerPositions(controllerPos, facing));
+        MultiblockDemolition.demolishFillers(level, controllerPos, getMultiblockShape().absoluteFillerPositions(controllerPos, facing));
     }
 }

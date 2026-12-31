@@ -50,27 +50,20 @@
   ],
   "keys": {
     "F": [
-      "minecraft:bricks",
-      "minecraft:stone_bricks",
-      "minecraft:mud_bricks",
-      "minecraft:cobblestone",
-      "#minecraft:planks"
+      "minecraft:terracotta",
+      "minecraft:bricks"
     ],
     "P": [
-      "minecraft:oak_log",
+      "minecraft:stripped_oak_log",
       "#minecraft:logs"
     ],
     "G": [
       "minecraft:glass",
-      "#c:glass_blocks",
-      "#c:glass_panes",
-      "#sereneseasons:greenhouse_glass"
+      "#c:glass_blocks"
     ],
     "R": [
       "minecraft:glass",
-      "#c:glass_blocks",
-      "#c:glass_panes",
-      "#sereneseasons:greenhouse_glass"
+      "#c:glass_blocks"
     ],
     "S": [
       "exile_core:electric_heater",

@@ -12,12 +12,18 @@
     ]
   ],
   "keys": {
-    "B": "minecraft:bricks",
+    "B": [
+      "minecraft:smooth_stone",
+      "minecraft:terracotta"
+    ],
     "S": "minecraft:oak_log",
     "C": "exile_core:beater_roll",
     "a": "create:andesite_casing",
     "b": "create:shaft",
-    "c": "create:cogwheel",
+    "c": [
+      "exile_core:pulp_cam",
+      "exile_core:tuned_pulp_cam"
+    ],
     "d": "create:gearbox"
   },
   "form": {

@@ -1,10 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "BCB",
-    " D "
+    " BBB ",
+    "A C A",
+    "  D  "
   ],
   "key": {
     "C": {
@@ -17,7 +17,7 @@
       "item": "exile_core:lead_glass"
     },
     "D": {
-      "item": "exile_core:steel_gear"
+      "item": "oritech:industrial_glass_block"
     }
   },
   "result": {

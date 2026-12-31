@@ -13,15 +13,10 @@
     ]
   ],
   "keys": {
-    "C": [
-      "minecraft:bricks",
-      "minecraft:mud_bricks",
-      "minecraft:nether_bricks"
-    ],
+    "C": "minecraft:terracotta",
     "B": [
-      "minecraft:bricks",
-      "minecraft:mud_bricks",
-      "minecraft:nether_bricks"
+      "tfmg:fireproof_bricks",
+      "immersiveengineering:blastbrick_reinforced"
     ],
     "H": [
       "minecraft:campfire",

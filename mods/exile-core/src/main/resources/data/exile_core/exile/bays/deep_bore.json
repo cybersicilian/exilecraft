@@ -13,7 +13,10 @@
     ],
     "limit": 3,
     "keys": {
-      "G": "create:gearbox"
+      "G": [
+        "create:gearbox",
+        "create:mechanical_bearing"
+      ]
     },
     "layers": [
       [

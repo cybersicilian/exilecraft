@@ -10,18 +10,8 @@
     ]
   ],
   "keys": {
-    "C": [
-      "exile_core:steel_tiles",
-      "minecraft:iron_block",
-      "#c:storage_blocks/steel",
-      "#c:storage_blocks/iron"
-    ],
-    "E": [
-      "create:gearbox",
-      "minecraft:iron_block",
-      "#c:storage_blocks/steel",
-      "#c:storage_blocks/iron"
-    ],
+    "C": "alloyed:steel_block",
+    "E": "immersiveengineering:heavy_engineering",
     "T": "exile_core:grand_assembly_table",
     "P": "create:mechanical_press",
     "A": "create:deployer"

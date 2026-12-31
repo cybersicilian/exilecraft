@@ -11,19 +11,10 @@
   ],
   "keys": {
     "C": "exile_core:orrery_mount",
-    "P": [
-      "ars_nouveau:sourcestone",
-      "minecraft:stone_bricks",
-      "minecraft:polished_andesite",
-      "minecraft:polished_deepslate"
-    ],
-    "T": [
-      "ars_nouveau:scryers_crystal",
-      "minecraft:lightning_rod",
-      "minecraft:end_rod"
-    ],
+    "P": "ars_nouveau:sourcestone",
+    "T": "ars_nouveau:scryers_crystal",
     "O": "minecraft:daylight_detector",
-    "a": ["ars_nouveau:arcane_pedestal", "minecraft:stone_bricks", "minecraft:polished_andesite", "minecraft:polished_deepslate"]
+    "a": "ars_nouveau:arcane_pedestal"
   },
   "form": {
     "model": "exile_core:formed/observatory",

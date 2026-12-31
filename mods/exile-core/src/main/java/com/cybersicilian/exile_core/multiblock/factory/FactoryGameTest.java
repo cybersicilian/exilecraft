@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.multiblock.factory;
 
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.crafting.MetalFamily;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
@@ -51,13 +52,23 @@ public final class FactoryGameTest {
 
     private FactoryGameTest() {}
 
-    /** The shell built at rotation 0 in stone bricks, the doorway left open; returns the controller's place. */
+    private static Block shellBlock(char key) {
+        return switch (key) {
+            case 'F' -> Blocks.DEEPSLATE;
+            case 'W' -> Blocks.TERRACOTTA;
+            case 'R' -> MetalFamily.DECOR.get("steel_grate").get();
+            case 'D' -> Blocks.AIR;
+            default -> throw new IllegalArgumentException("Unexpected hall role " + key);
+        };
+    }
+
+    /** Build the shell with a steel roof and an open doorway. */
     private static BlockPos shell(GameTestHelper h, MultiblockPattern pattern) {
         MultiblockPattern.Bounds b = pattern.bounds(0);
         BlockPos controller = new BlockPos(2 - b.minX(), 1 - b.minY(), 2 - b.minZ());
         for (MultiblockPattern.Cell c : pattern.cells(0)) {
             BlockPos at = controller.offset(c.dx(), c.dy(), c.dz());
-            h.setBlock(at, c.key() == 'D' ? Blocks.AIR : Blocks.STONE_BRICKS);
+            h.setBlock(at, shellBlock(c.key()));
         }
         return controller;
     }
@@ -65,7 +76,7 @@ public final class FactoryGameTest {
     /** The same shell in a level at an absolute place (the room, which the test helper cannot reach). */
     private static void shellAt(ServerLevel level, BlockPos controller, MultiblockPattern pattern) {
         for (MultiblockPattern.Cell c : pattern.cells(0)) {
-            Block b = c.key() == 'D' ? Blocks.AIR : Blocks.STONE_BRICKS;
+            Block b = shellBlock(c.key());
             level.setBlock(controller.offset(c.dx(), c.dy(), c.dz()), b.defaultBlockState(), Block.UPDATE_ALL);
         }
     }

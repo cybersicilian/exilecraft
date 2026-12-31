@@ -41,9 +41,11 @@ below level 10. Construction 1 rates the screen.
   make a Tool Binding. Seat the head, handle and binding on the stump to make a Pickaxe.
 - Mine two cobblestones and put an oak log between them. Stand upright and use an empty
   hand to strip that log. Lay two sticks over the other two Cordage in the free 2×2
-  square to make a Woven Riddle. Set it between the remaining two logs on the upper row.
+  square to make a Sifter Mesh. Set it between the remaining two logs on the upper row.
 - Strike the frame with the stone. Offer two gravel first. Both should stay in hand.
   Offer three. Check for one flint and a two-second wait before the next stroke.
+- Put two coarse dirt in the inlet. Collect one gravel from the tray. Leave that gravel
+  in place on a second run and feed two mud. The mud waits until the gravel is removed.
 
 For the first metalwork, start with pit-fired bricks. A short Bloomery uses seven brick
 blocks plus a copper ingot in the hearth, with twelve more brick blocks around the open shaft.
@@ -63,7 +65,7 @@ Other machines use specialist stations, an altar, a hatch or a controller alread
 
 | Act | Machine | Part | Recipe rating | Ingredients |
 | ---: | --- | --- | --- | --- |
-| 0 | Gravel Riddle | Woven Riddle | Construction 1 | 2 × rods / wooden, 2 × cordage |
+| 0 | Sifter | Sifter Mesh | Construction 1 | 2 × rods / wooden, 2 × cordage |
 | 2 | Curing Chamber | Drying Beam | Construction 10 | 2 × cordage, 1 × Larder, 1 × logs |
 | 3 | Glazing Lehr | Annealing Rack | Engineering 15 | 4 × Bronze Rod, 1 × Glass, 1 × Bronze Block |
 | 3 | Pulp Beater | Beater Roll | Engineering 15 | 2 × plates / bronze, 2 × Bronze Rod, 1 × Bronze Gear, 2 × Bronze Block |

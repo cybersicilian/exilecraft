@@ -13,21 +13,20 @@
   ],
   "keys": {
     "K": "create:shaft",
-    "H": [
-      "create:andesite_casing",
-      "#minecraft:logs"
-    ],
+    "H": "create:andesite_casing",
     "W": [
+      "minecraft:stripped_spruce_log",
       "minecraft:stripped_oak_log",
       "#minecraft:logs"
     ],
     "C": [
       "minecraft:stripped_spruce_log",
+      "minecraft:stripped_oak_log",
       "#minecraft:logs"
     ],
     "F": [
-      "minecraft:oak_fence",
-      "#minecraft:wooden_fences"
+      "exile_core:loom_heddle",
+      "exile_core:tuned_loom_heddle"
     ]
   },
   "form": {

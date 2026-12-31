@@ -1,14 +1,14 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "DCD",
-    "ABA"
+    "  B  ",
+    "A C A",
+    " D D "
   ],
   "key": {
     "C": {
-      "item": "alloyed:bronze_ingot"
+      "item": "oritech:carbon_fibre_strands"
     },
     "A": {
       "item": "exile_core:bronze_gear"
@@ -17,7 +17,7 @@
       "tag": "c:plates/steel"
     },
     "D": {
-      "item": "exile_core:resonance_coil"
+      "item": "exile_core:steel_rod"
     }
   },
   "result": {

@@ -1,10 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "WFW",
-    "RLR",
-    " C "
+    "W FF W",
+    " RLLR ",
+    "  CC  "
   ],
   "key": {
     "F": {

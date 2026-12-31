@@ -14,7 +14,8 @@
       "input": "rack",
       "output": "bins",
       "receiver": "power"
-    }
+    },
+    "minimum_grade": "steel"
   },
   "exile_core:lumber_factory": {
     "controller": "S",
@@ -31,7 +32,8 @@
       "input": "deck",
       "output": "tables",
       "receiver": "power"
-    }
+    },
+    "minimum_grade": "steel"
   },
   "exile_core:sintering_furnace": {
     "controller": "C",
@@ -93,7 +95,8 @@
       "output": "output",
       "receiver": "power",
       "fluid": "gas"
-    }
+    },
+    "minimum_grade": "duratium"
   },
   "exile_core:fusion_reactor": {
     "controller": "L",
@@ -116,6 +119,228 @@
     ],
     "ports": {
       "generator": "power_port"
+    },
+    "minimum_grade": "duratium"
+  },
+  "exile_core:gravel_riddle": {
+    "minimum_grade": "primitive",
+    "controller": "C",
+    "layers": [
+      [
+        "BaB"
+      ],
+      [
+        "SCS"
+      ]
+    ],
+    "frame": "S",
+    "required": [],
+    "ports": {
+      "input": "plate",
+      "output": "bed"
+    },
+    "reservedFaces": [
+      {
+        "at": [
+          0,
+          1,
+          0
+        ],
+        "side": "north"
+      }
+    ]
+  },
+  "exile_core:stoneworks_yard": {
+    "minimum_grade": "bronze",
+    "controller": "S",
+    "layers": [
+      [
+        "  K  ",
+        "BBSTT",
+        "FFPFF"
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "ports": {
+      "input": "bed",
+      "output": "tables"
     }
+  },
+  "exile_core:latex_works": {
+    "minimum_grade": "steel",
+    "controller": "C",
+    "layers": [
+      [
+        "FFFFF",
+        "WCRRD",
+        "IFVFO"
+      ],
+      [
+        "    E",
+        "  RRP",
+        "     "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "ports": {
+      "receiver": "power"
+    },
+    "reservedFaces": [
+      {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "side": "north"
+      }
+    ]
+  },
+  "exile_core:ballast_breaker": {
+    "minimum_grade": "steel",
+    "controller": "C",
+    "layers": [
+      [
+        "aBbBa",
+        " BBCB"
+      ],
+      [
+        "d c d",
+        " S   "
+      ],
+      [
+        "  e  ",
+        "     "
+      ]
+    ],
+    "frame": "d",
+    "required": [],
+    "ports": {
+      "input": "plate",
+      "output": "bed"
+    },
+    "reservedFaces": [
+      {
+        "at": [
+          0,
+          1,
+          0
+        ],
+        "side": "north"
+      }
+    ]
+  },
+  "exile_core:descent_rig": {
+    "minimum_grade": "cobalt",
+    "controller": "C",
+    "layers": [
+      [
+        "eBBBe",
+        " BCB "
+      ],
+      [
+        "a   a",
+        " S S "
+      ],
+      [
+        "S   S",
+        "     "
+      ],
+      [
+        "bcBdc",
+        "     "
+      ]
+    ],
+    "frame": "S",
+    "required": [],
+    "ports": {
+      "input": "plate"
+    }
+  },
+  "exile_core:void_anchor": {
+    "minimum_grade": "cobalt",
+    "controller": "C",
+    "layers": [
+      [
+        "a B a",
+        "BdbdB",
+        "BBCBB"
+      ],
+      [
+        "c S c",
+        "B   B",
+        "     "
+      ],
+      [
+        "S B S",
+        "     ",
+        "     "
+      ],
+      [
+        "  e  ",
+        "     ",
+        "     "
+      ]
+    ],
+    "frame": "S",
+    "required": [],
+    "ports": {
+      "input": "plate"
+    }
+  },
+  "exile_core:cloning_vat": {
+    "minimum_grade": "duratium",
+    "controller": "L",
+    "layers": [
+      [
+        "bFb",
+        "RIO",
+        "FDF"
+      ],
+      [
+        "GGG",
+        "GIG",
+        "GDG"
+      ],
+      [
+        "FmF",
+        "FLF",
+        "FPF"
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "ports": {}
+  },
+  "exile_core:deep_bore": {
+    "minimum_grade": "steel",
+    "controller": "T",
+    "layers": [
+      [
+        "PCP",
+        "CHC",
+        "WOP"
+      ],
+      [
+        "P P",
+        " L ",
+        "PVP"
+      ],
+      [
+        "P P",
+        "   ",
+        "P P"
+      ],
+      [
+        "CsC",
+        "aTa",
+        "CCC"
+      ]
+    ],
+    "frame": "C",
+    "required": [],
+    "ports": {}
   }
 }

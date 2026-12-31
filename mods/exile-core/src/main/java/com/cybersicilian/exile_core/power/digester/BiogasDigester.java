@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -109,7 +110,7 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
-        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
+        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
         int vessels = Bays.count(m);
         int warm = m.data().getInt("warm_vessels");
@@ -156,20 +157,32 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
             ItemStack in = hatch.getStackInSlot(slot);
             float v = DigesterFeed.value(in);
             if (v <= 0) continue;
-            int n = Math.min(in.getCount(), (int) Math.ceil((cap - load) / v));
+            int n = fitting(in.getCount(), cap, load, v);
+            if (n == 0) continue;
             ItemStack took = hatch.extractItem(slot, n, false);
             load += took.getCount() * v;
         }
-        m.data().putFloat(LOAD_TAG, Math.min(cap, load));
+        if (load != load(m)) {
+            m.data().putFloat(LOAD_TAG, load);
+            m.changed();
+        }
+    }
+
+    /** Admit whole items only. Never round a fractional space up and discard the excess feed. */
+    static int fitting(int count, float cap, float load, float value) {
+        if (!(value > 0) || !Float.isFinite(value) || !(load < cap) || count <= 0) return 0;
+        int n = Math.min(count, (int) Math.ceil((cap - load) / value));
+        return n > 0 && load + n * value > cap ? n - 1 : n;
     }
 
     /** Feeds {@code stack} straight into the tank (the panel's put); how many went in. */
     static int feed(FormedMachine m, ItemStack stack) {
         float v = DigesterFeed.value(stack), cap = loadCap(m), load = load(m);
         if (v <= 0 || load >= cap) return 0;
-        int n = Math.min(stack.getCount(), (int) Math.ceil((cap - load) / v));
+        int n = fitting(stack.getCount(), cap, load, v);
+        if (n == 0) return 0;
         stack.shrink(n);
-        m.data().putFloat(LOAD_TAG, Math.min(cap, load + n * v));
+        m.data().putFloat(LOAD_TAG, load + n * v);
         m.changed();
         return n;
     }

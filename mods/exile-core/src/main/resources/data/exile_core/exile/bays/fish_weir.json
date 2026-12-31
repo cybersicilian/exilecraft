@@ -14,7 +14,10 @@
     "limit": 3,
     "keys": {
       "W": "minecraft:water",
-      "F": "minecraft:oak_fence"
+      "F": [
+        "minecraft:oak_fence",
+        "minecraft:spruce_fence"
+      ]
     },
     "layers": [
       [

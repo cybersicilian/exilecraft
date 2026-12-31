@@ -1,10 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "DCD",
-    "ABA"
+    "A B A",
+    " DCD ",
+    "B   B"
   ],
   "key": {
     "C": {
@@ -17,7 +17,7 @@
       "item": "exile_core:resonance_coil"
     },
     "D": {
-      "item": "exile_core:resonance_coil"
+      "item": "oritech:industrial_glass_block"
     }
   },
   "result": {

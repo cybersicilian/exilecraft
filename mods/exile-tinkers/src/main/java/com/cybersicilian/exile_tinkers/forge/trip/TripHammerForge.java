@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
+import com.cybersicilian.exile_core.multiblock.form.CycleRemainder;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -138,8 +139,9 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
         CompoundTag data = machine.data();
         long now = machine.level().getGameTime();
         if (Math.floorMod(now, UPGRADE_TICKS) == 0) data.putDouble(WORK_TIME, upgrades(machine).stats().workTime());
-        int period = MachineSettings.running(machine)
-                ? period(speed(machine), MachineSettings.get(machine, TripHammerPanel.PACE) + 1, workTime(data)) : 0;
+        double interval = MachineSettings.running(machine)
+                ? intervalTicks(speed(machine), MachineSettings.get(machine, TripHammerPanel.PACE) + 1, workTime(data)) : 0;
+        int period = CycleRemainder.preview(data, interval);
         if (period != data.getInt(PERIOD)) {   // started, stopped or changed pace: the lift starts over
             data.putInt(PERIOD, period);
             data.putFloat(ARM, period > 0 ? RAISE : 0f);
@@ -151,6 +153,9 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
             return;
         }
         data.putLong(STRUCK, now);
+        // Commit once per completed turn, then expose the next period before the next tick.
+        CycleRemainder.take(data, interval);
+        data.putInt(PERIOD, CycleRemainder.preview(data, interval));
         strike(machine, now);
         machine.changed();
     }
@@ -172,8 +177,12 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
 
     /** Ticks per blow striking every {@code turns} cam turns, the period scaled by the upgrades' {@code workTime}. */
     static int period(float rpm, int turns, double workTime) {
+        return (int) Math.round(intervalTicks(rpm, turns, workTime));
+    }
+
+    private static double intervalTicks(float rpm, int turns, double workTime) {
         if (rpm <= 0f) return 0;
-        return Math.max(WorkpieceBlockEntity.STRIKE_TICKS, (int) Math.round(TICKS_PER_MINUTE / rpm * turns * workTime));
+        return Math.max(WorkpieceBlockEntity.STRIKE_TICKS, TICKS_PER_MINUTE / rpm * turns * workTime);
     }
 
     private static double workTime(CompoundTag data) {

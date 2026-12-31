@@ -2,6 +2,9 @@
   "type": "exile_core:shaped",
   "category": "misc",
   "key": {
+    "L": {
+      "item": "immersiveengineering:connector_lv_relay"
+    },
     "R": {
       "tag": "c:rods/steel"
     },
@@ -16,17 +19,21 @@
     }
   },
   "pattern": [
-    "WXW",
-    "SRS",
-    " R ",
-    "SRS",
-    " R "
+    "LWXWL",
+    " R R ",
+    "S X S",
+    " R R ",
+    "S   S"
   ],
   "result": {
     "count": 1,
     "id": "satiscraftory:power_tower"
   },
   "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
     {
       "type": "neoforge:mod_loaded",
       "modid": "satiscraftory"

@@ -1,23 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "BCB",
-    "DAD"
+    "A   A",
+    "B C B",
+    " D D "
   ],
   "key": {
     "C": {
-      "item": "minecraft:magma_block"
+      "item": "pantographsandwires:graphite_ingot"
     },
     "A": {
       "tag": "c:plates/steel"
     },
     "B": {
-      "item": "exile_core:lead_wire"
+      "item": "createaddition:electrum_wire"
     },
     "D": {
-      "item": "exile_core:silver_gear"
+      "item": "tfmg:fireproof_brick"
     }
   },
   "result": {

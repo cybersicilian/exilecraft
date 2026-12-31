@@ -21,8 +21,8 @@ public class GeneratorFuelSlot extends Slot {
 
     @Override
     public @NotNull ItemStack safeInsert(@NotNull ItemStack stack, int amount) {
+        if (!mayPlace(stack)) return stack;
         ResourceLocation stackItemId = ItemUtils.idOf(stack.getItem());
-        if (!ManifoldGeneratorFuels.isValidFuel(generator.getGeneratorType(), stackItemId)) return stack;
 
         int toInsert = Math.min(amount, stack.getCount());
         int room = generator.getRoomFor(stackItemId);
@@ -46,8 +46,9 @@ public class GeneratorFuelSlot extends Slot {
 
     @Override
     public boolean mayPlace(@NotNull ItemStack stack) {
-        ResourceLocation stackItemId = ItemUtils.idOf(stack.getItem());
-        return ManifoldGeneratorFuels.isValidFuel(generator.getGeneratorType(), stackItemId);
+        // The saved buffer holds only a registry ID and count. Match the automation port.
+        return !stack.isEmpty() && stack.getComponentsPatch().isEmpty()
+                && ManifoldGeneratorFuels.isValidFuel(generator.getGeneratorType(), ItemUtils.idOf(stack.getItem()));
     }
 
     @Override

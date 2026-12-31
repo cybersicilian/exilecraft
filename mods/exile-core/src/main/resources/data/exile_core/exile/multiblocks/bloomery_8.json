@@ -57,26 +57,27 @@
   "keys": {
     "C": [
       "minecraft:bricks",
-      "#exile_core:blast_furnace_walls"
+      "#exile_core:refractory_walls"
     ],
     "B": [
-      "minecraft:stone_bricks",
       "minecraft:bricks",
-      "#exile_core:blast_furnace_walls"
+      "#exile_core:refractory_walls"
     ],
     "R": [
-      "minecraft:deepslate_bricks",
       "minecraft:bricks",
-      "#exile_core:blast_furnace_walls"
+      "#exile_core:refractory_walls",
+      "minecraft:nether_bricks",
+      "minecraft:polished_blackstone_bricks"
     ],
     "W": [
       "minecraft:bricks",
-      "#exile_core:blast_furnace_walls"
+      "#exile_core:refractory_walls",
+      "minecraft:nether_bricks",
+      "minecraft:polished_blackstone_bricks"
     ],
     "P": [
-      "minecraft:stone_bricks",
       "minecraft:bricks",
-      "#exile_core:blast_furnace_walls"
+      "#exile_core:refractory_walls"
     ],
     "T": [
       "exile_core:blast_furnace"

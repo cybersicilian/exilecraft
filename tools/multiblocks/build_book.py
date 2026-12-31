@@ -61,12 +61,26 @@ def supplies():
     for _, row, age in parts.records():
         patterns[parts.identifier(row["id"])] = dict(
             name=row["name"], skill=parts.skill(age), level=parts.LEVELS[age],
-            station=parts.station(age), pattern=row["pattern"], key=row["key"])
+            station=parts.station(age), pattern=parts.part_recipe(row)["pattern"], key=row["key"])
     internal = frame_stock.internals
     for _, age, name, _, pattern, key in internal.recipes(internal.catalog()[1]):
         patterns[parts.identifier(name)] = dict(
             name=internal.title(name), skill=parts.skill(age), level=parts.LEVELS[age],
             station=parts.station(age), pattern=pattern, key=key)
+    for spec in frame_stock.installation.fittings():
+        path_id, recipe = frame_stock.installation.installations.recipe(spec)
+        key = {k:v for k,v in zip("CAB", spec["stock"])}
+        patterns[recipe["result"]["id"]] = dict(name=internal.title(spec["part"]),
+            skill=spec["skill"], level=parts.LEVELS[spec["act"]], pattern=recipe["pattern"],
+            station=path_id.split("/")[1].replace("stump", "crafting_stump"), key=key)
+    for entry in patterns.values():
+        side = max(len(entry["pattern"]), len(entry["pattern"][0]))
+        if side == 6:
+            entry["station"] = "grand_assembly_table"
+        elif side == 5:
+            entry["station"] = "engineering_bench"
+        elif side == 4 and entry["station"] != "engineering_bench":
+            entry["station"] = "workbench"
     known = {**patterns, "create:content_observer":{"name":"Smart Observer"},
              "minecraft:redstone":{"name":"Cinnabar Dust"}, "minecraft:redstone_block":{"name":"Cinnabar Block"}}
     for path in sorted(ROOT.glob("mods/*/src/main/resources/assets/*/lang/en_us.json")):

@@ -1,17 +1,17 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    " C ",
-    "ABA"
+    " BB ",
+    " C  ",
+    "A  A"
   ],
   "key": {
     "C": {
       "item": "create:mechanical_pump"
     },
     "A": {
-      "item": "exile_core:bronze_gear"
+      "item": "create:fluid_pipe"
     },
     "B": {
       "item": "minecraft:glass"

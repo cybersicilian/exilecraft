@@ -12,12 +12,33 @@
     ["   ", "RRR", "   "]
   ],
   "keys": {
-    "W": ["minecraft:cobblestone", "#c:cobblestones", "#minecraft:stone_bricks", "minecraft:bricks", "minecraft:mud_bricks", "#minecraft:planks", "#minecraft:logs"],
-    "P": ["minecraft:cobblestone", "#c:cobblestones", "#minecraft:stone_bricks", "minecraft:bricks", "minecraft:mud_bricks", "#minecraft:planks", "#minecraft:logs"],
-    "D": ["minecraft:oak_door", "minecraft:spruce_door", "#minecraft:doors"],
-    "C": ["minecraft:oak_planks", "minecraft:spruce_planks", "#minecraft:planks", "#minecraft:logs"],
-    "K": ["minecraft:oak_planks", "minecraft:spruce_planks", "#minecraft:planks", "#minecraft:logs"],
-    "R": ["minecraft:oak_stairs", "minecraft:spruce_stairs", "#minecraft:wooden_stairs", "#minecraft:wooden_slabs", "#minecraft:planks"],
+    "W": [
+      "minecraft:cobblestone",
+      "#c:cobblestones",
+      "minecraft:bricks",
+      "minecraft:mud_bricks"
+    ],
+    "P": [
+      "minecraft:oak_log",
+      "#minecraft:logs"
+    ],
+    "D": [
+      "minecraft:oak_door",
+      "minecraft:spruce_door",
+      "#minecraft:doors"
+    ],
+    "C": [
+      "minecraft:oak_planks",
+      "#minecraft:planks"
+    ],
+    "K": [
+      "minecraft:oak_planks",
+      "#minecraft:planks"
+    ],
+    "R": [
+      "minecraft:oak_stairs",
+      "#minecraft:wooden_stairs"
+    ],
     "B": "create:windmill_bearing"
   },
   "form": {

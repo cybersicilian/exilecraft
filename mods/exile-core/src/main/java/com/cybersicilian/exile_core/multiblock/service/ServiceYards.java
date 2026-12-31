@@ -31,14 +31,35 @@ public final class ServiceYards extends SimpleJsonResourceReloadListener {
     private ServiceYards() { super(new Gson(), "exile/service_yards"); }
     @SubscribeEvent public static void register(AddReloadListenerEvent event) { event.addListener(INSTANCE); }
 
-    record Cell(int right, int up, int out, BlockChoices choices) {
+    public record Cell(int right, int up, int out, BlockChoices choices, String key) {
         ResourceLocation block() { return choices.options().getFirst(); }
-        BlockPos at(ServiceLink link) {
+        public BlockPos at(ServiceLink link) {
             return link.core().relative(link.side(), out).relative(link.side().getClockWise(), right).above(up);
         }
     }
 
-    record Plan(String name, String assembly, List<Cell> cells, List<Cell> crest) {
+    public record Installed(boolean built, int sections, int maximum, boolean upgraded,
+                            double scaleBonus, int unitBonus, Cell next) {
+        static final Installed NONE = new Installed(false, 0, 0, false, 0, 0, null);
+    }
+
+    /** Inspect the same loaded positions used by the server's tier calculation. */
+    public static Installed installed(ServerLevel level, ServiceLink link) {
+        var actual = ServiceLink.from(level, link.core(), link.side());
+        if (!link.equals(actual)) return Installed.NONE;
+        var module = link.module(level);
+        var yard = module == null ? null : plan(link, module);
+        return yard == null ? Installed.NONE : yard.inspect(level, link);
+    }
+
+    record Plan(String name, String assembly, List<Cell> cells, List<Cell> crest, YardSections sections) {
+        Installed inspect(ServerLevel level, ServiceLink link) {
+            return sections.inspect(cells, c -> {
+                var at = c.at(link);
+                return level.isLoaded(at) ? ServiceLink.id(level.getBlockState(at)) : null;
+            });
+        }
+
         // A traveling light along the top course indicates a complete connection.
         void signal(ServerLevel level, ServiceLink link, long phase) {
             if (missing(level, link) != null) return;
@@ -58,6 +79,11 @@ public final class ServiceYards extends SimpleJsonResourceReloadListener {
             }
             return null;
         }
+    }
+
+    /** Guide data only. A host without a loaded definition has no plan. */
+    static Plan definition(ResourceLocation host) {
+        return plans.get(host);
     }
 
     static Plan plan(ServiceLink link, ServiceBook.Module module) {
@@ -85,7 +111,7 @@ public final class ServiceYards extends SimpleJsonResourceReloadListener {
                         for (int x = 0; x < width; x++) {
                             if (text.charAt(x) == ' ') continue;
                             var block = BlockChoices.parse(keys.get(text.substring(x, x + 1)));
-                            cells.add(new Cell(x - width / 2, y, z, block));
+                            cells.add(new Cell(x - width / 2, y, z, block, text.substring(x, x + 1)));
                         }
                     }
                     if (depth == 0) depth = z;
@@ -99,7 +125,7 @@ public final class ServiceYards extends SimpleJsonResourceReloadListener {
                 var crest = cells.stream().filter(c -> c.up == top)
                         .sorted(java.util.Comparator.comparingInt(Cell::out).thenComparingInt(Cell::right)).toList();
                 var plan = new Plan(GsonHelper.getAsString(obj, "name"), GsonHelper.getAsString(obj, "assembly"),
-                        List.copyOf(cells), crest);
+                        List.copyOf(cells), crest, YardSections.parse(obj, cells, depth, GsonHelper.getAsString(obj, "assembly")));
                 if (out.putIfAbsent(host, plan) != null) throw new IllegalArgumentException("Duplicate yard " + host);
             }
         }

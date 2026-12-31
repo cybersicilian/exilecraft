@@ -1,10 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "DCD",
-    "ABA"
+    "A B A",
+    "B   B",
+    " DCD "
   ],
   "key": {
     "C": {
@@ -17,7 +17,7 @@
       "tag": "c:plates/steel"
     },
     "D": {
-      "item": "exile_core:resonance_coil"
+      "item": "tfmg:fireproof_brick"
     }
   },
   "result": {

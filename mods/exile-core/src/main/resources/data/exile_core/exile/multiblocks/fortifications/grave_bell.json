@@ -179,10 +179,7 @@
       "minecraft:barrel"
     ],
     "N": [
-      "minecraft:polished_deepslate",
-      "minecraft:blackstone",
-      "minecraft:polished_blackstone",
-      "minecraft:polished_blackstone_bricks"
+      "tfmg:fireproof_bricks"
     ],
     "O": [
       "minecraft:glass",
@@ -192,9 +189,9 @@
       "minecraft:tinted_glass"
     ],
     "P": [
-      "minecraft:spruce_log",
-      "#minecraft:logs",
-      "#minecraft:planks"
+      "minecraft:stripped_spruce_log",
+      "minecraft:stripped_oak_log",
+      "#minecraft:logs"
     ],
     "S": [
       "minecraft:soul_sand"

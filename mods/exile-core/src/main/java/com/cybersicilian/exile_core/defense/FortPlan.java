@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern.Cell;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
+import com.cybersicilian.exile_core.multiblock.SavedMaterials;
 import com.cybersicilian.exile_core.multiblock.MultiblockService;
 import com.cybersicilian.exile_core.multiblock.service.BatchFuel;
 import java.util.*;
@@ -140,8 +141,16 @@ public record FortPlan(MultiblockDefinition definition, Job job, int range, int 
     }
 
     Survey scan(ServerLevel level, BlockPos at, int turn, FrameRepairs repairs) {
+        return scan(level, at, turn, repairs, null, () -> {});
+    }
+
+    Survey scan(ServerLevel level, BlockPos at, int turn, FrameRepairs repairs,
+                SavedMaterials installed, Runnable changed) {
         var bounds = bounds().get(turn);
         if (!level.hasChunksAt(at.offset(bounds.minX(),0,bounds.minZ()),at.offset(bounds.maxX(),0,bounds.maxZ()))) return null;
+        if (installed != null && installed.active() && installed.survey(level, at, definition, turn,
+                cell -> MultiblockService.info(repairs.effective(cell,
+                        level.getBlockState(at.offset(cell.dx(),cell.dy(),cell.dz())))))) changed.run();
         var seen = new IdentityHashMap<BlockState,BlockInfo>();
         var keys = definition.pattern().keys();
         return inspect(turn, c -> {
@@ -151,10 +160,14 @@ public record FortPlan(MultiblockDefinition definition, Job job, int range, int 
             if (repairs != null && !state.isAir() && BlockMatcher.anyMatches(keys.get(c.key()), info))
                 repairs.observe(c, state.getBlock());
             return info;
-        });
+        }, installed);
     }
 
     Survey inspect(int turn, java.util.function.Function<Cell,BlockInfo> read) {
+        return inspect(turn, read, null);
+    }
+
+    private Survey inspect(int turn, java.util.function.Function<Cell,BlockInfo> read, SavedMaterials installed) {
         int missing=0;
         BlockPos fault=null;
         var broken = new HashSet<Character>();
@@ -163,7 +176,8 @@ public record FortPlan(MultiblockDefinition definition, Job job, int range, int 
         var keys = definition.pattern().keys();
         for (Cell c : cells) {
             var info = read.apply(c);
-            if (!BlockMatcher.anyMatches(keys.get(c.key()),info)) {
+            if (!BlockMatcher.anyMatches(keys.get(c.key()),info)
+                    && (installed == null || !installed.allows(c, info))) {
                 missing++;
                 broken.add(c.key());
                 if (fault==null) fault=new BlockPos(c.dx(),c.dy(),c.dz());

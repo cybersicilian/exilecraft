@@ -681,8 +681,8 @@
   },
   "descent_pawl": {
     "name": "Tune descent pawl",
-    "act": 8,
-    "ticks": 120,
+    "act": 9,
+    "ticks": 130,
     "steps": [
       [
         "celestech:rocket_shipyard"

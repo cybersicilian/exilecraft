@@ -21,11 +21,21 @@ public final class FrameSocketGameTest {
     @GameTest(template="empty", batch="exile_machine_frame")
     public static void sharedHatches(GameTestHelper h) {
         var f=FormGameTest.build(h,ResourceLocation.parse("exile_core:machine_shop"),FormGameTest.hammer());
-        var frame=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:brass_machine_frame"));
+        var frame=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:steel_machine_frame"));
         var c=f.controller();
         h.setBlock(c.offset(-2,0,1),frame);
         h.assertTrue(FormGameTest.strikeAt(h,c,f.hammer())!=FormService.Outcome.FORMED,"mixed patterns formed");
         for (int x:new int[]{-1,1,2}) h.setBlock(c.offset(x,0,1),frame);
+        // All four members are frames. Isolate the material check from mixed-pattern rejection.
+        var brass=BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("exile_core:brass_machine_frame")).orElseThrow();
+        var weak=c.offset(-2,0,1);
+        h.setBlock(weak,brass);
+        h.assertTrue(FormGameTest.strikeAt(h,c,f.hammer())!=FormService.Outcome.FORMED,"one undergrade frame formed");
+        h.assertTrue(h.getBlockState(weak).is(brass) && h.getBlockState(c.offset(2,0,1)).is(frame),
+                "rejected strike altered paid stock");
+        for (int x:new int[]{-1,1,2}) h.setBlock(c.offset(x,0,1),brass);
+        h.assertTrue(FormGameTest.strikeAt(h,c,f.hammer())!=FormService.Outcome.FORMED,"all brass formed");
+        for (int x:new int[]{-2,-1,1,2}) h.setBlock(c.offset(x,0,1),frame);
         h.assertTrue(FormGameTest.strikeAt(h,c,f.hammer())==FormService.Outcome.FORMED,"frame failed to form");
         var m=(FormedMasterBlockEntity)h.getBlockEntity(c);
         var level=h.getLevel();

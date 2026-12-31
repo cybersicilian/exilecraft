@@ -21,24 +21,15 @@
   "keys": {
     "S": [
       "minecraft:smooth_stone",
-      "minecraft:polished_andesite",
-      "minecraft:stone_bricks",
-      "create:industrial_iron_block"
+      "minecraft:polished_andesite"
     ],
-    "T": [
-      "minecraft:glass",
-      "create:framed_glass",
-      "#c:glass_blocks"
-    ],
+    "T": "oritech:industrial_glass_block",
     "D": "minecraft:composter",
     "F": [
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
+      "exile_core:reclamation_auger",
+      "exile_core:tuned_reclamation_auger"
     ],
-    "V": [
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
-    ],
+    "V": "create:industrial_iron_block",
     "M": "create:mechanical_press",
     "W": "create:fluid_tank",
     "I": [

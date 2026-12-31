@@ -2780,14 +2780,14 @@
         "root"
       ],
       "icon": "exile_core:riddle_mesh",
-      "title": "Gravel Riddle",
-      "description": "Set a stripped oak log between two cobblestones. Stand a log on each stone and fit the Woven Riddle between them. Strike it with a loose stone. Use 3 × Gravel on the Gravel Riddle to get 1 × Flint.",
+      "title": "Sifter",
+      "description": "Set a stripped oak log between two cobblestones. Stand a log on each stone and fit the Sifter Mesh between them. Strike it with a loose stone. Sift gravel, coarse dirt, sand or mud. Try 3 gravel for 1 flint.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:worked_frame",
           "match": "exile_core:gravel_riddle",
-          "say": "Work the Gravel Riddle"
+          "say": "Work the Sifter"
         }
       ],
       "recipe_items": [

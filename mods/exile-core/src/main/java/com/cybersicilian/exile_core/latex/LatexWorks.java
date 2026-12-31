@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -53,7 +54,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  *       to one batch a rack cell (and the jobs upgrades' share), and hangs them on the racks.</li>
  *   <li><b>Drying racks</b>: the batches dry for {@link Spec#dryTicks}.</li>
  *   <li><b>Press</b>: dry batches are pressed into sheets ({@code oritech:plastic_sheet} by default), one a batch, into
- *       the kept <b>output</b> barrel, each spending {@link Spec#fePerSheet} (times the upgrades' draw) from the
+ *       the kept <b>output</b> barrel, each spending {@link Spec#fePerSheet} (times the upgrades' fuel factor) from the
  *       charge; a full barrel or a short charge leaves them hanging.</li>
  * </ol>
  * Power (#2618): Act 7 runs on electricity, so the press draws FE through the <b>power</b> block behind it (a copper
@@ -122,7 +123,9 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
-        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
+        // Drying is a second clock. Keep its paid duration even when the press cadence changes.
+        boolean dryNow = m.data().getInt(HANGING) > 0 && now == m.data().getLong(DRY_AT);
+        if (!dryNow && !WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
         int period = ups.ticks(CYCLE_TICKS);
         m.data().putLong(NEXT, now + period);
@@ -185,9 +188,10 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
 
     static int charge(FormedMachine m) { return FormedEnergyFaces.Charge.stored(m, CHARGE); }
 
+    // Speed already changes the interval. Only apply the per-job fuel factor here.
     /** FE one sheet costs under the machine's upgrades. */
     static int feFor(FormedMachine m, Spec spec) {
-        return (int) Math.ceil(spec.fePerSheet() * MachinePanels.upgrades(m).stats().draw());
+        return (int) Math.ceil(spec.fePerSheet() * MachinePanels.upgrades(m).stats().fuel());
     }
 
     /** The tapped latex's bowls go back: into the output barrel, else the intake, else onto the ground by the tank. */

@@ -7,10 +7,10 @@
   ],
   "key": {
     "S": {
-      "tag": "c:ingots/steel"
+      "item": "alloyed:steel_sheet"
     },
     "L": {
-      "tag": "c:ingots/lead"
+      "item": "chemlib:lead_plate"
     }
   },
   "result": {

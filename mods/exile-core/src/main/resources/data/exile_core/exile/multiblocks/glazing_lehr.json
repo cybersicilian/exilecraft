@@ -16,12 +16,15 @@
     ]
   ],
   "keys": {
-    "B": "minecraft:bricks",
+    "B": "tfmg:fireproof_bricks",
     "S": "minecraft:glass",
     "C": "exile_core:annealing_rack",
     "a": "minecraft:terracotta",
     "b": "minecraft:magma_block",
-    "c": "minecraft:copper_grate"
+    "c": [
+      "exile_core:lehr_damper",
+      "exile_core:tuned_lehr_damper"
+    ]
   },
   "form": {
     "parts": {

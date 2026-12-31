@@ -17,6 +17,7 @@ Output: mods/exile-core/src/main/resources/data/exile_core/exile/multiblocks/gre
 from __future__ import annotations
 
 import json
+import engineering
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -76,7 +77,7 @@ def greenhouse(w: int, d: int, h: int) -> dict:
                     "climate and the burn, and opens the panel. Act 3, the Mill era's look.",
         "controller": "S",
         "layers": layers,
-        "keys": KEYS,
+        "keys": engineering.construction("greenhouse", KEYS),
         "form": {"group": "greenhouse", "keep": ["D", "V", "C"], "parts": PARTS,
                  "control": {"part": "stove", "face": "south"}},
         "upgrades": {"slots": 4, "act": 3},

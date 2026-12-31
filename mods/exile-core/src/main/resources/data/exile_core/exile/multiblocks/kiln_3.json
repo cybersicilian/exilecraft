@@ -41,27 +41,32 @@
   ],
   "keys": {
     "C": [
+      "minecraft:terracotta",
+      "#minecraft:terracotta",
       "minecraft:bricks",
-      "#exile_core:kiln_walls"
+      "#exile_core:refractory_walls"
     ],
     "W": [
+      "minecraft:terracotta",
+      "#minecraft:terracotta",
       "minecraft:bricks",
-      "#exile_core:kiln_walls"
+      "#exile_core:refractory_walls"
     ],
     "F": [
-      "minecraft:stone_bricks",
       "minecraft:bricks",
-      "#exile_core:kiln_walls"
+      "#exile_core:refractory_walls"
     ],
     "L": [
       "minecraft:terracotta",
+      "#minecraft:terracotta",
       "minecraft:bricks",
-      "#exile_core:kiln_walls"
+      "#exile_core:refractory_walls"
     ],
     "P": [
-      "minecraft:mud_bricks",
+      "minecraft:terracotta",
+      "#minecraft:terracotta",
       "minecraft:bricks",
-      "#exile_core:kiln_walls"
+      "#exile_core:refractory_walls"
     ],
     "H": [
       "exile_core:kiln_hatch"

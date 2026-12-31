@@ -1,7 +1,7 @@
 """Generate the registered internals, recipe book and server pattern substitutions.
 
 python3 -B tools/multiblocks/frame_components.py [--check]
-An unchanged key keeps its old matchers. A finish adds options. An internal is a
+Only optional directory templates inherit generic finishes. An internal is a
 required block in an existing part, with two grades that can be mixed independently.
 """
 from collections import Counter, defaultdict
@@ -9,6 +9,7 @@ import csv
 import io
 from pathlib import Path
 import json
+import engineering
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -17,8 +18,9 @@ MAIN = ROOT/'mods/exile-core/src/main'
 DATA = MAIN/'resources/data/exile_core'
 ASSETS = MAIN/'resources/assets/exile_core'
 SOURCE = MAIN/'java/com/cybersicilian/exile_core/multiblock/form'
-PARTS, FINISHES, PRICES = (json.loads((HERE/f'frame_{name}.json').read_text())
-                            for name in ('components', 'finishes', 'prices'))
+PARTS = engineering.PARTS
+FINISHES, PRICES = (json.loads((HERE/f'frame_{name}.json').read_text())
+                            for name in ('finishes', 'prices'))
 EFFECT = {'speed': 'work rate', 'efficiency': 'energy efficiency', 'capacity': 'capacity'}
 SHELLS = {
     'drive': 'foundry/bolted_flange',
@@ -45,7 +47,8 @@ def inputs(part, price, tuned):
     # Changing the layout can distinguish identical bills without changing their price.
     pattern = part.get('pattern',price['pattern'])
     assert Counter(''.join(pattern)) == Counter(''.join(price['pattern'])),part['id']
-    return pattern, key
+    key = engineering.stock(part['id'], key)
+    return engineering.joinery(part['id'], pattern, key), key
 
 
 def quantities(pattern, key):
@@ -58,6 +61,14 @@ def layout(frame, family):
     slots = {}
     form = frame.get('form', {})
     parts = PARTS.get(family, {})
+    if family not in (None, 'sintering_furnace'):
+        expected = engineering.construction(family, frame['keys'])
+        if expected != frame['keys']:
+            raise ValueError((family, 'definition and construction stock differ'))
+        for key in engineering.DATA['structure'].get(family, {}):
+            assert key not in form.get('keep', [])
+            base = expected[key]
+            slots[key] = dict(base=base, choices=[base] if isinstance(base, str) else base)
     assert parts.keys() <= frame['keys'].keys()
     counts = Counter(''.join(row for layer in frame.get('layers', []) for row in layer))
     for symbol, base in frame['keys'].items():
@@ -71,20 +82,11 @@ def layout(frame, family):
             assert counts[symbol] > 0 and not set(choices) & {'air', 'any', 'minecraft:air'}
             name = parts[symbol]['id']
             options = ['exile_core:'+name, 'exile_core:tuned_'+name]
-        elif family == 'heartblood_circle' and symbol == frame['controller']:
-            options = ['minecraft:stone', *choices]
-        elif family in ('kiln', 'bloomery'):
-            # Keep wall tags and refractory bonuses. Use ordinary fired clay for the bill.
-            if not set(choices) & {'#exile_core:kiln_walls', '#exile_core:blast_furnace_walls'}:
-                continue
-            # The first kiln fires the terracotta used in larger chambers.
-            stock = 'minecraft:terracotta' if family == 'kiln' and len(frame['layers']) > 3 else 'minecraft:bricks'
-            options = list(dict.fromkeys([stock, *choices]))
-        elif choices[0] in FINISHES:
+        elif family in (None, 'gravel_riddle', 'sintering_furnace') and choices[0] in FINISHES:
             options = list(dict.fromkeys(FINISHES[choices[0]] + choices))
         else:
             continue
-        if options != choices:
+        if symbol in parts or options != choices:
             slots[symbol] = {'base': base, 'choices': options}
     return {'controller': frame['controller'], 'slots': slots}, counts
 
@@ -165,6 +167,7 @@ def ledger(records):
         skill = 'construction' if act == 2 else 'engineering'
         level = PRICES[str(act)]['rating']
         station = 'workbench' if act < 5 else 'engineering_bench'
+        station = engineering.station(name, station)
         rows.writerow(['exile_core', 'exile_core:'+name, title(name), 'block', act,
                        f"{skill.title()} {level} at the {station.replace('_', ' ')}", 'exile:'+station,
                        skill, level, 'recipe', 'datapack', '', f"Build the {title(family)}. Tune for {EFFECT[part['effect']]}."])
@@ -188,7 +191,7 @@ def resources(records):
         quantities(pattern, ingredients)
         skills[act].append('exile_core:'+path)
         yield DATA/f'recipe/{path}.json', {
-            'type':'minecraft:crafting_shaped', 'category':'building', 'pattern':pattern,
+            'type':engineering.serializer(pattern), 'category':'building', 'pattern':pattern,
             'key':{k:({'tag':v[1:]} if v.startswith('#') else {'item':v}) for k,v in ingredients.items()},
             'result':{'id':item, 'count':1}}
         yield ASSETS/f'blockstates/{key}.json', {'variants':{'':{'model':'exile_core:block/'+key}}}
@@ -215,7 +218,7 @@ def documentation(bills, records):
         'Pad add 12.5% efficiency. The sender and receiver each use their own efficiency. '
         'External fittings keep their slots. A 25% work rate increase takes a 10-second operation to 8 seconds '
         'before any other upgrades.', '',
-        'Dress the masonry to taste. Start with ordinary fired bricks. Larger kilns can use terracotta. Both kilns and bloomeries '
+        'Lay fired bricks at the firebox and bellows. Larger kiln walls can use terracotta. Both kilns and bloomeries '
         'accept refractory linings. A controller recipe showing bronze, steel or lead bricks '
         'can take the corresponding metal block. Steel tiles can take steel blocks and End stone bricks '
         'can take End stone. These choices apply to machine part recipes only.', '',
@@ -226,7 +229,8 @@ def documentation(bills, records):
     for (act, family), bill in sorted(bills.items()):
         effect = next(iter(PARTS[family].values()))['effect']
         pieces = ', '.join(f'{n} × {title(key)}' for key,n in bill.items())
-        total = sum(bill.values()) * sum(c != ' ' for row in PRICES[str(act)]['pattern'] for c in row)
+        total = sum(n * sum(quantities(*inputs(records[key][2], PRICES[str(act)], False)).values())
+                    for key,n in bill.items())
         lines.append(f'| {act} | {title(family)} | {pieces} | {total:,} | {EFFECT[effect].capitalize()} |')
     lines.extend(['', '## Stock per part', '',
         'Counts include the centre block and all surrounding materials for one craft. '
@@ -257,6 +261,16 @@ def catalog():
     for folder, template in json.loads((HERE/'frame_directories.json').read_text()).items():
         assert folder.endswith('/')
         tables[folder] = layout(template, None)[0]
+    # Generated forts have machine-specific palettes. Check exact bases before applying finishes.
+    for path in sorted((DATA/'exile/multiblocks/fortifications').glob('*.json')):
+        frame = json.loads(path.read_text())
+        slots = {}
+        keys = frame['keys']
+        upgrades = frame['properties']['fortification']['upgrades']
+        assert engineering.fort_stock(path.stem, keys, upgrades) == keys
+        for key in engineering.DATA['forts'][path.stem]:
+            slots[key] = dict(base=keys[key], choices=keys[key])
+        tables['exile_core:fortifications/'+path.stem] = dict(controller=frame['controller'], slots=slots)
     for path in sorted(ROOT.glob('mods/*/src/main/resources/data/*/exile/multiblocks/*.json')):
         frame = json.loads(path.read_text())
         family = frame.get('form', {}).get('group', path.stem)

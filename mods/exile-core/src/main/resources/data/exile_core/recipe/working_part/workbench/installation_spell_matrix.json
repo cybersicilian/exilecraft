@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "ABA",
+    "BAB",
     " C ",
-    " A "
+    "A A"
   ],
   "key": {
     "C": {

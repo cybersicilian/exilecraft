@@ -14,10 +14,10 @@
     "ticks": 160,
     "name": "Crystal fines",
     "steps": [["oritech:centrifuge_block"],["exile_core:quartz_splitter"]],
-    "feed": {"item":"ae2:certus_quartz_crystal","count":12},
+    "feed": {"item":"ae2:certus_quartz_crystal","count":24},
     "extra": {"item":"ae2:sky_dust","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"ae2:certus_quartz_dust","count":12}
+    "product": {"item":"ae2:certus_quartz_dust","count":24}
   },
   "processor_salvage": {
     "act": 7,
@@ -54,8 +54,8 @@
     "ticks": 180,
     "name": "Clock drive cleanroom",
     "steps": [["oritech:foundry_block"],["exile_core:grand_assembly"],["ae2:crafting_unit","ae2:crafting_accelerator"]],
-    "feed": {"item":"create:precision_mechanism","count":4},
-    "extra": {"item":"oritech:magnetic_coil","count":2},
+    "feed": {"item":"create:precision_mechanism","count":1},
+    "extra": {"item":"alloyed:steel_ingot","count":12},
     "kind": "PRODUCT",
     "product": {"item":"exile_core:steel_gear","count":3}
   },
@@ -120,10 +120,10 @@
     "ticks": 160,
     "name": "Clean carbon",
     "steps": [["oritech:pulverizer_block"],["exile_core:gas_wash_plant"]],
-    "feed": {"item":"minecraft:coal","count":8},
+    "feed": {"item":"minecraft:coal","count":16},
     "extra": {"item":"oritech:quartz_dust","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"oritech:coal_dust","count":8}
+    "product": {"item":"oritech:coal_dust","count":16}
   },
   "powered_compaction": {
     "act": 7,
@@ -133,17 +133,17 @@
     "feed": {"item":"minecraft:gravel","count":16},
     "extra": {"item":"oritech:coal_dust","count":4},
     "kind": "PRODUCT",
-    "product": {"item":"minecraft:flint","count":8}
+    "product": {"item":"minecraft:flint","count":16}
   },
   "assembly_winder": {
     "act": 7,
-    "ticks": 200,
+    "ticks": 160,
     "name": "Spindle teardown",
     "steps": [["oritech:assembler_block"],["exile_core:machine_shop"],["create:mechanical_press"]],
-    "feed": {"item":"create:precision_mechanism","count":4},
-    "extra": {"item":"exile_core:steel_rod","count":8},
+    "feed": {"item":"create:precision_mechanism","count":1},
+    "extra": {"item":"minecraft:iron_ingot","count":12},
     "kind": "PRODUCT",
-    "product": {"item":"exile_core:iron_gear","count":2}
+    "product": {"item":"exile_core:iron_gear","count":3}
   },
   "freight_traction": {
     "act": 7,

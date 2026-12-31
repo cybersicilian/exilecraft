@@ -1,6 +1,6 @@
 {
   "bay": {
-    "effect": "Nine more chains per loft, four hooks each. Use the panel to load and collect. Keep each loft cool. Broken lofts return cuts inside the chamber.",
+    "effect": "Nine chains per loft, four hooks each. Keep each loft cool. Dismantled lofts store their cuts without curing. Rebuild or use an empty hand on an empty lower chain. The Take setting applies.",
     "start": [
       -2,
       1,
@@ -13,9 +13,17 @@
     ],
     "limit": 3,
     "keys": {
-      "W": ["minecraft:packed_mud", "minecraft:terracotta", "minecraft:clay", "minecraft:mud_bricks"],
+      "W": [
+        "minecraft:packed_mud",
+        "minecraft:terracotta",
+        "minecraft:clay",
+        "minecraft:mud_bricks"
+      ],
       "H": "minecraft:chain",
-      "P": "minecraft:spruce_planks",
+      "P": [
+        "minecraft:spruce_planks",
+        "minecraft:oak_planks"
+      ],
       "A": "minecraft:air"
     },
     "layers": [

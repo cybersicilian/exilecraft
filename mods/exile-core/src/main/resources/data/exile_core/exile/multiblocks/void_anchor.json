@@ -25,12 +25,15 @@
   ],
   "keys": {
     "B": "minecraft:obsidian",
-    "S": "minecraft:iron_block",
+    "S": "oritech:metal_beam_block",
     "C": "exile_core:anchor_yoke",
     "a": "minecraft:crying_obsidian",
     "b": "ars_nouveau:arcane_core",
-    "c": "minecraft:purpur_pillar",
-    "d": "neovitae:bloodstone_brick",
+    "c": [
+      "exile_core:phase_insulator",
+      "exile_core:tuned_phase_insulator"
+    ],
+    "d": "neovitae:bloodstone",
     "e": "ars_nouveau:source_gem_block"
   },
   "form": {

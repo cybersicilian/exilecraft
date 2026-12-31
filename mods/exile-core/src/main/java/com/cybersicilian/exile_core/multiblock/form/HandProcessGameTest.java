@@ -30,7 +30,7 @@ public final class HandProcessGameTest {
         try {
             player.getInventory().selected = 8;
             var goal = player.server.getAdvancements().get(ResourceLocation.parse("exile_core:landfall/frame_gravel_riddle"));
-            if (goal == null) throw new AssertionError("missing Gravel Riddle goal");
+            if (goal == null) throw new AssertionError("missing Sifter goal");
             var credit = player.getAdvancements().getOrStartProgress(goal).getCriterion("c0");
             if (credit == null) throw new AssertionError("missing work criterion");
             int checked = 0, unavailable = 0;
@@ -83,6 +83,7 @@ public final class HandProcessGameTest {
                             && panel.settings().contains(MachineSettings.EJECT) == (job.result() instanceof HandProcess.Product),
                             id + " incorrect automation switches");
                     automate(h, job, master);
+                    if (riddle) sift(h, job, master);
                     if (riddle) h.assertFalse(credit.isDone(), "forming, refusing or automating awarded work credit");
                     int before = job.result() instanceof HandProcess.Product p ? player.getInventory().countItem(p.item()) : 0;
                     if (riddle) {
@@ -102,6 +103,17 @@ public final class HandProcessGameTest {
                         h.assertTrue(player.getInventory().countItem(p.item()) == before + p.count(), id + " wrong yield");
                     if (job.result() instanceof HandProcess.Treatment t)
                         h.assertTrue(player.removeEffect(t.effect()), id + " missing effect");
+                    if (riddle) {
+                        master.data().remove("stroke_ready");
+                        int clay = player.getInventory().countItem(Items.CLAY_BALL);
+                        var mud = new ItemStack(Items.MUD, 3);
+                        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, mud);
+                        h.assertTrue(panel.act(player, MachinePanels.CRANK, MachinePanels.IN, 0)
+                                && mud.getCount() == 1 && player.getInventory().countItem(Items.CLAY_BALL) == clay + 1,
+                                "Sifter crank spent the wrong feed");
+                        h.assertFalse(panel.act(player, MachinePanels.CRANK, MachinePanels.IN, 0), "second crank");
+                        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    }
                     checked++;
                 } finally {
                     FormGameTest.clear(h, frame);
@@ -119,6 +131,53 @@ public final class HandProcessGameTest {
         } finally {
             MockPlayers.leave(player);
         }
+    }
+
+    private static void sift(GameTestHelper h, HandProcess job, FormedMasterBlockEntity m) {
+        var ports = job.ports(m);
+        var in = ports.face(ports.inlet());
+        var out = ports.face(ports.outlet());
+        var level = h.getLevel();
+        var stock = new ItemStack(Items.COARSE_DIRT);
+        h.assertTrue(in.insertItem(0, stock, false).isEmpty()
+                && !in.insertItem(0, new ItemStack(Items.MUD), false).isEmpty(), "mixed Sifter bed");
+        job.work(m, level);
+        h.assertTrue(in.getStackInSlot(0).getCount() == 1 && job.state(m).wanted().is(Items.COARSE_DIRT)
+                && job.state(m).wanted().getCount() == 1, "short Sifter load");
+        in.insertItem(0, stock, false);
+        job.work(m, level);
+        h.assertTrue(in.getStackInSlot(0).isEmpty() && out.getStackInSlot(0).is(Items.GRAVEL), "Sifter first catch");
+        h.assertTrue(in.insertItem(0, new ItemStack(Items.MUD, 3), false).isEmpty(), "refill during recovery");
+        job.work(m, level);
+        var batch = job.recipe(m).batch();
+        var tray = job.panelContents(m).getFirst();
+        h.assertTrue(tray.key().equals("stroke.input") && tray.item().is(Items.COARSE_DIRT) && tray.amount() == 2
+                && batch.costs().getFirst().icon().is(Items.COARSE_DIRT) && batch.costs().getFirst().amount() == 2
+                && batch.products().getFirst().icon().is(Items.GRAVEL) && in.getStackInSlot(0).getCount() == 3,
+                "refill relabelled or repaid the previous stroke");
+        m.data().remove("stroke_ready");
+        job.work(m, level);
+        h.assertTrue(job.panelContents(m).isEmpty() && in.getStackInSlot(0).getCount() == 3
+                && job.state(m).kind() == com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind.BLOCKED
+                && out.extractItem(0, 64, false).getCount() == 1, "spent mud into incompatible tray");
+        job.work(m, level);
+        var clay = out.extractItem(0, 64, false);
+        h.assertTrue(clay.is(Items.CLAY_BALL) && clay.getCount() == 1 && in.getStackInSlot(0).getCount() == 1,
+                "lost remainder or clay");
+        m.data().remove("stroke_ready");
+        ports.save().accept(FormedStock.empty(ports.slots()));
+        if (net.neoforged.fml.ModList.get().isLoaded("exile_tinkers")) {
+            var sand = new ItemStack(Items.SAND, 3);
+            sand.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Beach"));
+            h.assertTrue(in.insertItem(0, sand, false).isEmpty(), "sand rejected");
+            job.work(m, level);
+            var stone = out.extractItem(0, 64, false);
+            h.assertTrue(stone.getCount() == 1 && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stone.getItem())
+                    .equals(ResourceLocation.parse("exile_tinkers:loose_stone"))
+                    && ItemStack.isSameItemSameComponents(sand, job.panelContents(m).getFirst().item()),
+                    "wrong sand catch or missing paid components");
+            m.data().remove("stroke_ready");
+        } else h.assertFalse(in.isItemValid(0, new ItemStack(Items.SAND)), "missing companion still charged sand");
     }
 
     private static void automate(GameTestHelper h, HandProcess job, FormedMasterBlockEntity m) {

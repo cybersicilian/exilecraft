@@ -1,0 +1,952 @@
+{
+  "joinery": {
+    "riddle_mesh": "SS/CC",
+    "drying_beam": "CWC/.L.",
+    "weir_tripline": "A.A/BCB",
+    "silo_meter": ".B./ACA",
+    "lehr_damper": "A.A/BCB",
+    "milk_manifold": "B.B/ACA",
+    "pulp_cam": ".B./ACA/.B.",
+    "carcass_trolley": "ABA/.C./A.A",
+    "digester_valve": ".B./ACA/B.B",
+    "saw_arbor": "A.A/BCB/.A.",
+    "lathe_spindle": "A.A/BCB/A.A",
+    "stone_feed_bed": ".B./ACA/BAB",
+    "jaw_bearing": "A.A/BCB",
+    "quench_nozzle": "B.B/ACA",
+    "vapour_riser": ".BB./.C../A..A",
+    "cleaving_guide": "A..A/.CB./.BB.",
+    "spirit_baffle": "B..B/.CA./.AA.",
+    "planter_carriage": "A...A/B.C.B/.A.A.",
+    "scrubber_packing": ".ABA./B.M.B/.ACA.",
+    "loom_heddle": "BSSSB/A.C.A/BSSSB",
+    "hammer_trunnion": "A...A/.BCB./.A.A.",
+    "catalyst_window": ".BBB./A.C.A/..D..",
+    "drill_coupling": "A.A/BDB/.C.",
+    "press_platen": "A.D.A/.BCB./.A.A.",
+    "contact_bank": "AB.BA/..C../..D..",
+    "spirit_trap": ".ABA./B.C.B/..D..",
+    "ion_grid": "A.B.A/.DCD./A.B.A",
+    "descent_pawl": "D...D/A.C.A/.B.B.",
+    "collimator": "..B../.ACA./D...D",
+    "pearl_separator": ".ABA./D.C.D/.B.B.",
+    "phase_insulator": "D...D/.ACA./.B.B.",
+    "flux_shutter": "A.B.A/D.C.D/.A.A.",
+    "acid_sight_glass": "A..A/BCCB/.DD.",
+    "reclamation_auger": ".ABA./D.M.D/B.C.B",
+    "sintering_element": "A...A/B.C.B/.D.D.",
+    "phase_winding": ".ABA./D...D/.BCB.",
+    "transit_resonator": "A...A/.BCB./D...D",
+    "vacuum_header": "B.B/ACA/.D.",
+    "culture_diffuser": "A.B.A/.DCD./B...B",
+    "ember_register": "B...B/.ACA./D...D",
+    "escapement_tooth": "..B../A.C.A/.D.D.",
+    "governor_axle": "D.A.D/B.C.B/.A.A.",
+    "flywheel_counterweight": "D...D/.BCB./.A.A.",
+    "prism_socket": "ABA/DCD/.B.",
+    "veil_emitter": "D...D/.ACA./B...B",
+    "refraction_cell": "AB.BA/..C../D...D",
+    "starfire_injector": ".B.B./A.C.A/D...D",
+    "temper_baffle": "A.B.A/B...B/.DCD.",
+    "quench_cam": "D.A.D/.BCB./A...A",
+    "grounding_braid": "A...A/.BCB./.D.D.",
+    "arc_gap": "AB.BA/D.C.D",
+    "surge_arrester": "..A../.BCB./D.A.D",
+    "annealing_rack": "RGR/R.R/.B.",
+    "beater_roll": "BSB/RGR/.S.",
+    "breaker_jaw": "S..S/.GG./BTTB",
+    "bath_jacket": "W..W/WMMW/.BB.",
+    "cleaving_vise": "S..S/.CV./.BB.",
+    "winnowing_fan": "NPPN/.GG./TWWT",
+    "scrubber_drum": "SWS/WGW/SWS",
+    "sample_prism": "..S../W.A.W/.LLL.",
+    "orrery_mount": "..L../R.G.R/.SSS.",
+    "contact_comb": "W.W.W/.LGL.",
+    "condensing_coil": "W.L.W/.WSW./L...L",
+    "retort_throat": "L...L/S.B.S/.EEE.",
+    "descent_brake": "W...W/S.P.S/.SES.",
+    "sighting_lens": "..Q../W.L.W/.QEQ.",
+    "pearl_cradle": "R...R/W.R.W/.EEE.",
+    "anchor_yoke": "B...B/.SES./..O..",
+    "solar_collector": "L.LL.L/.WDDW./..PP..",
+    "acid_impeller": "L.GG.L/.BWWB./..PP..",
+    "injection_lens": "..PP../.WLLW./F.B..F/.W..W.",
+    "sintering_die": "SQICQS/RBPPBR/.SGGS.",
+    "vacuum_trap": "W.LL.W/.P..P./..EE..",
+    "draught_valve": "..SS../R.GG.R/.T..T.",
+    "index_wheel": "..RR../P.GG.P/.B..B.",
+    "veil_prism": "..TT../W.CC.W/.L..L.",
+    "tempering_tuyere": "W.SS.W/.C..C./..QQ..",
+    "earth_bus": "W.FF.W/.RLLR./..CC..",
+    "sail_boss": "A.C/.B.",
+    "tank_hoop": "A.A/BCB",
+    "grinding_hub": "ABA/.C.",
+    "transfer_pawl": "AC./.BA",
+    "steam_eccentric": "AC/BA",
+    "rifling_chuck": "A.A/BCB",
+    "vault_runner": "B.B/ACA",
+    "brood_tray": "ACA/B.B",
+    "coke_flue": "A.A/BCB/.A.",
+    "tuyere_liner": "B.B/ACA/.B.",
+    "barrel_clamp": "A.A/BCB/A.A",
+    "source_prism": "..A/BCA/.B.",
+    "spell_matrix": "BAB/.C./A.A",
+    "hot_blast_winding": "ABA/C.A/BAB",
+    "injector_bell": "B.B/ACA/.A.",
+    "vitae_siphon": "AB./.C./.BA",
+    "nocturne_chalice": "A.A/.C./BBB",
+    "shade_reliquary": ".A./BCB/A.A",
+    "germination_focus": "B.B/ACA/B.B",
+    "essence_cup": "A.A/BCB/AAA",
+    "guardian_crown": "ABA/.C./B.B",
+    "ember_throat": "A.A/BCB/ABA",
+    "frost_throat": "B.B/ACA/BAB",
+    "storm_throat": "ABA/BCB/.A.",
+    "dredge_gearbox": "A...A/.BCB./.A.A.",
+    "indexing_carriage": "A...A/.BCB./.A.A.",
+    "split_anvil": "A...A/.BCB./.A.A.",
+    "governor_rotor": "A...A/.BCB./.A.A.",
+    "induction_cradle": "A.B.A/.ACA./B...B",
+    "resistance_bank": "A.B.A/.ACA./B...B",
+    "reflux_head": "A...A/B.C.B/.A.A.",
+    "brine_manifold": "A...A/B.C.B/.A.A.",
+    "separator_spindle": "B...B/.ACA./.B.B.",
+    "crank_web": "B...B/.ACA./.B.B.",
+    "beam_collimator": "..A../B.C.B/.A.A.",
+    "sorting_optic": "..A../B.C.B/.A.A.",
+    "loss_recovery_coil": "AB.BA/.ACA.",
+    "virtual_bus": "AB.BA/.ACA.",
+    "channel_backplane": "B.A.B/.ACA./B...B",
+    "scheduler_array": "B.A.B/.ACA./B...B",
+    "flux_yoke": "A.B.A/B.C.B/.A.A.",
+    "phase_clock": "A.B.A/B.C.B/.A.A.",
+    "pattern_bus": "A.B.A/B.C.B/.A.A.",
+    "containment_gyre": "A.B.A/B.C.B/.A.A.",
+    "splice_die": ".ABA./A.C.A/.B.B.",
+    "launch_gantry": ".ABA./A.C.A/.B.B.",
+    "tracking_inverter": ".A./BCB/A.A",
+    "neutron_monitor": ".A./BCB/A.A",
+    "field_vane": ".A./BCB/A.A",
+    "fusion_pedestal": ".A./BCB/A.A",
+    "ignition_tower": "B...B/A.C.A/.B.B.",
+    "bedrock_crown": "A....A/.B..B./..CA..",
+    "sortie_rack": "A....A/.B..B./..CA..",
+    "density_ram": "A....A/.B..B./..CA..",
+    "tidal_lock": "A....A/.B..B./..CA..",
+    "entanglement_frame": "B....B/.A..A./..CB..",
+    "parallax_array": "B....B/.A..A./..CB..",
+    "shadow_aperture": "B....B/.A..A./..CB..",
+    "plasma_tuyere": "A.BB.A/.AC.A./.B..B.",
+    "shock_baffle": "A.BB.A/.AC.A./.B..B.",
+    "stellar_spindle": "A...A/B.C.B/.A.A.",
+    "dewpoint_tube": "A.BB.A/.AC.A.",
+    "stellar_bottle": ".A.A./B.C.B/.A.A.",
+    "ergosphere_coupler": ".A.A./B.C.B/.A.A.",
+    "chaos_cage": ".A.A./B.C.B/.A.A."
+  },
+  "materials": {
+    "lathe_spindle": {
+      "C": "immersiveengineering:coil_lv",
+      "B": "create:shaft"
+    },
+    "jaw_bearing": {
+      "C": "create:mechanical_bearing"
+    },
+    "carcass_trolley": {
+      "B": "create:mechanical_bearing",
+      "A": "exile_core:bronze_gear"
+    },
+    "quench_nozzle": {
+      "A": "create:fluid_valve"
+    },
+    "scrubber_packing": {
+      "A": "create:fluid_pipe",
+      "C": "create:fluid_valve",
+      "M": "createaddition:electric_motor"
+    },
+    "planter_carriage": {
+      "C": "immersiveengineering:component_steel",
+      "B": "create:shaft"
+    },
+    "catalyst_window": {
+      "D": "oritech:industrial_glass_block"
+    },
+    "contact_bank": {
+      "D": "createaddition:capacitor",
+      "B": "createaddition:electrum_wire"
+    },
+    "drill_coupling": {
+      "D": "immersiveengineering:component_steel"
+    },
+    "phase_insulator": {
+      "D": "ae2:quartz_glass"
+    },
+    "descent_pawl": {
+      "D": "oritech:carbon_fibre_strands"
+    },
+    "pearl_separator": {
+      "D": "ae2:engineering_processor"
+    },
+    "collimator": {
+      "D": "oritech:enderic_lens"
+    },
+    "vacuum_header": {
+      "D": "immersiveengineering:radiator"
+    },
+    "flux_shutter": {
+      "D": "oritech:processing_unit"
+    },
+    "acid_sight_glass": {
+      "D": "oritech:polymer_resin"
+    },
+    "sintering_element": {
+      "D": "tfmg:fireproof_brick",
+      "C": "pantographsandwires:graphite_ingot",
+      "B": "createaddition:electrum_wire"
+    },
+    "phase_winding": {
+      "D": "oritech:superconductor"
+    },
+    "transit_resonator": {
+      "D": "ae2:engineering_processor"
+    },
+    "culture_diffuser": {
+      "D": "oritech:industrial_glass_block"
+    },
+    "ember_register": {
+      "D": "tfmg:fireproof_brick"
+    },
+    "governor_axle": {
+      "D": "create:mechanical_bearing"
+    },
+    "quench_cam": {
+      "D": "create:fluid_valve"
+    },
+    "grounding_braid": {
+      "D": "oritech:superconductor"
+    },
+    "refraction_cell": {
+      "D": "botania:alfglass"
+    },
+    "temper_baffle": {
+      "D": "tfmg:fireproof_brick"
+    },
+    "lehr_damper": {
+      "B": "minecraft:terracotta"
+    },
+    "digester_valve": {
+      "C": "create:fluid_valve",
+      "B": "create:copper_sheet"
+    },
+    "saw_arbor": {
+      "C": "create:mechanical_bearing",
+      "B": "create:shaft"
+    },
+    "stone_feed_bed": {
+      "A": "create:shaft",
+      "B": "exile_core:bronze_gear"
+    },
+    "vapour_riser": {
+      "A": "create:fluid_pipe"
+    },
+    "loom_heddle": {
+      "A": "exile_core:steel_gear",
+      "B": "create:shaft",
+      "S": "minecraft:string"
+    },
+    "press_platen": {
+      "D": "immersiveengineering:component_steel"
+    },
+    "spirit_trap": {
+      "D": "ars_nouveau:source_gem_block"
+    },
+    "ion_grid": {
+      "D": "pantographsandwires:graphite_ingot"
+    },
+    "reclamation_auger": {
+      "D": "create:mechanical_bearing",
+      "M": "oritech:motor"
+    },
+    "escapement_tooth": {
+      "D": "exile_core:steel_rod",
+      "C": "oritech:carbon_fibre_strands"
+    },
+    "flywheel_counterweight": {
+      "C": "chemlib:lead_ingot",
+      "D": "exile_core:steel_rod",
+      "B": "oritech:carbon_fibre_strands"
+    },
+    "prism_socket": {
+      "D": "ae2:quartz_glass",
+      "C": "exile_core:starglass"
+    },
+    "veil_emitter": {
+      "D": "oritech:processing_unit"
+    },
+    "starfire_injector": {
+      "B": "exile_core:steel_rod",
+      "D": "tfmg:fireproof_brick",
+      "C": "oritech:superconductor"
+    },
+    "arc_gap": {
+      "D": "pantographsandwires:graphite_ingot",
+      "C": "oritech:superconductor"
+    },
+    "surge_arrester": {
+      "C": "minecraft:lightning_rod",
+      "D": "createaddition:capacitor",
+      "B": "oritech:superconductor"
+    }
+  },
+  "structure": {
+    "storehouse": {
+      "F": [
+        "minecraft:cobblestone",
+        "#c:cobblestones",
+        "minecraft:stone_bricks"
+      ],
+      "W": [
+        "minecraft:oak_log",
+        "#minecraft:logs"
+      ],
+      "R": [
+        "minecraft:oak_stairs",
+        "#minecraft:wooden_stairs"
+      ]
+    },
+    "windmill": {
+      "W": [
+        "minecraft:cobblestone",
+        "#c:cobblestones",
+        "minecraft:bricks",
+        "minecraft:mud_bricks"
+      ],
+      "P": [
+        "minecraft:oak_log",
+        "#minecraft:logs"
+      ],
+      "C": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "K": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "R": [
+        "minecraft:oak_stairs",
+        "#minecraft:wooden_stairs"
+      ]
+    },
+    "heartblood_circle": {
+      "C": "minecraft:chiseled_stone_bricks",
+      "S": [
+        "minecraft:cut_copper",
+        "minecraft:waxed_cut_copper"
+      ]
+    },
+    "spring_house": {
+      "W": [
+        "minecraft:terracotta",
+        "minecraft:bricks"
+      ],
+      "P": [
+        "minecraft:oak_fence",
+        "#minecraft:wooden_fences"
+      ],
+      "R": [
+        "minecraft:oak_slab",
+        "#minecraft:wooden_slabs"
+      ]
+    },
+    "fish_weir": {
+      "S": [
+        "minecraft:spruce_fence",
+        "#minecraft:wooden_fences"
+      ]
+    },
+    "curing_chamber": {
+      "W": [
+        "minecraft:packed_mud",
+        "minecraft:terracotta",
+        "minecraft:mud_bricks"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "R": [
+        "minecraft:spruce_planks",
+        "#minecraft:planks"
+      ]
+    },
+    "grain_silo": {
+      "C": "create:chute",
+      "F": [
+        "minecraft:smooth_stone",
+        "minecraft:polished_andesite"
+      ],
+      "W": [
+        "minecraft:spruce_planks",
+        "#minecraft:planks"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "R": [
+        "minecraft:spruce_stairs",
+        "#minecraft:wooden_stairs"
+      ]
+    },
+    "greenhouse": {
+      "F": [
+        "minecraft:terracotta",
+        "minecraft:bricks"
+      ],
+      "P": [
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "G": [
+        "minecraft:glass",
+        "#c:glass_blocks"
+      ],
+      "R": [
+        "minecraft:glass",
+        "#c:glass_blocks"
+      ]
+    },
+    "milking_parlour": {
+      "L": [
+        "minecraft:bricks",
+        "minecraft:smooth_stone"
+      ],
+      "W": [
+        "minecraft:spruce_planks",
+        "#minecraft:planks"
+      ],
+      "F": [
+        "minecraft:spruce_fence",
+        "#minecraft:wooden_fences"
+      ]
+    },
+    "glazing_lehr": {
+      "B": "tfmg:fireproof_bricks"
+    },
+    "pulp_beater": {
+      "B": [
+        "minecraft:smooth_stone",
+        "minecraft:terracotta"
+      ]
+    },
+    "abattoir": {
+      "S": [
+        "minecraft:smooth_stone",
+        "minecraft:polished_andesite"
+      ],
+      "C": "create:industrial_iron_block",
+      "X": "create:metal_girder",
+      "T": "farmersdelight:cutting_board"
+    },
+    "biogas_digester": {
+      "V": "create:copper_casing",
+      "C": [
+        "immersiveengineering:sheetmetal_iron",
+        "create:industrial_iron_block"
+      ]
+    },
+    "machine_shop": {
+      "T": [
+        "exile_core:oak_barrel",
+        "#c:barrels/wooden",
+        "minecraft:barrel"
+      ],
+      "P": [
+        "exile_core:cut_steel",
+        "create:andesite_casing"
+      ],
+      "F": [
+        "exile_core:steel_pillar",
+        "create:metal_girder"
+      ]
+    },
+    "lumber_factory": {
+      "S": "create:mechanical_saw",
+      "F": "create:andesite_casing",
+      "T": [
+        "exile_core:oak_crafting_stump",
+        "#exile_core:crafting_stumps"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ]
+    },
+    "stoneworks_yard": {
+      "F": "create:metal_girder",
+      "P": "create:andesite_casing",
+      "T": [
+        "chipped:mason_table",
+        "minecraft:stonecutter"
+      ]
+    },
+    "quartz_splitter": {
+      "a": "create:metal_girder",
+      "B": [
+        "minecraft:blackstone",
+        "minecraft:deepslate",
+        "minecraft:polished_blackstone"
+      ]
+    },
+    "evaporation_tower": {
+      "I": "create:copper_casing",
+      "B": [
+        "immersiveengineering:sheetmetal_steel",
+        "alloyed:steel_block"
+      ],
+      "G": [
+        "minecraft:glass",
+        "#c:glass_blocks"
+      ],
+      "C": "exile_core:steel_grate",
+      "O": "create:mechanical_pump"
+    },
+    "cinder_bath": {
+      "a": [
+        "tfmg:cast_iron_block",
+        "create:industrial_iron_block"
+      ],
+      "B": [
+        "tfmg:fireproof_bricks",
+        "immersiveengineering:blastbrick_reinforced"
+      ],
+      "d": [
+        "minecraft:copper_block",
+        "minecraft:waxed_copper_block"
+      ]
+    },
+    "soul_winnower": {
+      "S": [
+        "minecraft:basalt",
+        "minecraft:polished_basalt",
+        "minecraft:smooth_basalt"
+      ]
+    },
+    "field_gantry": {
+      "S": [
+        "minecraft:smooth_stone",
+        "minecraft:polished_andesite"
+      ],
+      "R": "create:metal_girder",
+      "C": "create:brass_casing"
+    },
+    "power_loom": {
+      "W": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "C": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "H": "create:andesite_casing"
+    },
+    "great_cauldron": {
+      "C": "minecraft:terracotta",
+      "B": [
+        "tfmg:fireproof_bricks",
+        "immersiveengineering:blastbrick_reinforced"
+      ]
+    },
+    "trip_hammer_forge": {
+      "F": "create:blaze_burner",
+      "R": "immersiveengineering:heavy_engineering"
+    },
+    "gas_wash_plant": {
+      "E": "immersiveengineering:coil_lv",
+      "X": "create:mechanical_pump",
+      "C": "create:chute"
+    },
+    "grand_assembly": {
+      "C": "alloyed:steel_block",
+      "E": "immersiveengineering:heavy_engineering"
+    },
+    "catalytic_plant": {
+      "T": "create:fluid_tank",
+      "E": "immersiveengineering:coil_lv",
+      "O": "create:mechanical_pump",
+      "F": "create:chute"
+    },
+    "deep_bore": {
+      "P": [
+        "immersiveengineering:steel_scaffolding_standard",
+        "create:metal_girder"
+      ],
+      "C": "create:brass_casing",
+      "L": "minecraft:tinted_glass",
+      "V": "exile_core:logic_gate_lamp"
+    },
+    "latex_works": {
+      "F": [
+        "immersiveengineering:steel_scaffolding_standard",
+        "create:metal_girder"
+      ],
+      "R": [
+        "minecraft:oak_fence",
+        "#minecraft:wooden_fences"
+      ],
+      "V": "create:andesite_casing"
+    },
+    "relay_stripper": {
+      "B": [
+        "immersiveengineering:sheetmetal_steel",
+        "alloyed:steel_block"
+      ]
+    },
+    "soul_condenser": {
+      "B": [
+        "minecraft:blackstone",
+        "minecraft:deepslate",
+        "minecraft:polished_blackstone"
+      ]
+    },
+    "observatory": {
+      "P": "ars_nouveau:sourcestone",
+      "a": "ars_nouveau:arcane_pedestal",
+      "T": "ars_nouveau:scryers_crystal"
+    },
+    "descent_rig": {
+      "B": "chemlib:lead_metal_block"
+    },
+    "charge_retort": {
+      "S": "chemlib:lead_metal_block",
+      "B": [
+        "tfmg:fireproof_bricks",
+        "immersiveengineering:blastbrick_reinforced"
+      ]
+    },
+    "void_anchor": {
+      "S": "oritech:metal_beam_block",
+      "d": "neovitae:bloodstone"
+    },
+    "pearl_recovery": {
+      "S": "ae2:quartz_glass"
+    },
+    "daylight_breeder": {
+      "F": "chemlib:silver_metal_block",
+      "G": "minecraft:daylight_detector"
+    },
+    "dissolving_plant": {
+      "T": "create:fluid_tank",
+      "E": "oritech:reactor_energy_port"
+    },
+    "factory_hall": {
+      "F": [
+        "minecraft:deepslate",
+        "minecraft:polished_deepslate"
+      ],
+      "W": [
+        "minecraft:terracotta",
+        "minecraft:bricks"
+      ],
+      "R": [
+        "immersiveengineering:steel_scaffolding_standard",
+        "create:metal_girder",
+        "exile_core:steel_grate"
+      ]
+    },
+    "fusion_reactor": {
+      "F": "oritech:reactor_wall",
+      "T": "create:fluid_valve",
+      "O": "oritech:flux_gate"
+    },
+    "teleporter_pad": {
+      "F": "oritech:iron_plating_block",
+      "T": "exile_core:resonance_coil",
+      "G": [
+        "botania:managlass",
+        "botania:alfglass"
+      ],
+      "V": "exile_core:logic_gate_lamp",
+      "K": "ars_nouveau:arcane_core"
+    },
+    "reclaimer": {
+      "S": [
+        "minecraft:smooth_stone",
+        "minecraft:polished_andesite"
+      ],
+      "T": "oritech:industrial_glass_block",
+      "V": "create:industrial_iron_block"
+    },
+    "cloning_vat": {
+      "L": "exile_core:lumen_lens",
+      "F": "oritech:iron_plating_block",
+      "G": "exile_core:sapphire_glass",
+      "R": "exile_core:logic_gate_lamp",
+      "P": "oritech:machine_core_2"
+    },
+    "rift_stabilizer": {
+      "P": "exile_core:lumen_lens",
+      "F": "oritech:iron_plating_block",
+      "V": "exile_core:logic_gate_lamp"
+    },
+    "ember_chimney": {
+      "a": [
+        "minecraft:basalt",
+        "minecraft:polished_basalt",
+        "minecraft:smooth_basalt"
+      ],
+      "B": [
+        "minecraft:basalt",
+        "minecraft:polished_basalt",
+        "minecraft:smooth_basalt"
+      ]
+    },
+    "escapement_mill": {
+      "a": [
+        "immersiveengineering:sheetmetal_steel",
+        "alloyed:steel_block"
+      ],
+      "B": [
+        "minecraft:blackstone",
+        "minecraft:deepslate",
+        "minecraft:polished_blackstone"
+      ],
+      "b": "tfmg:cast_iron_block",
+      "S": [
+        "minecraft:waxed_copper_block",
+        "minecraft:copper_block"
+      ]
+    },
+    "starfire_temper": {
+      "a": "alloyed:steel_block",
+      "b": [
+        "minecraft:deepslate",
+        "minecraft:polished_deepslate"
+      ],
+      "S": [
+        "minecraft:quartz_block",
+        "minecraft:smooth_quartz",
+        "minecraft:chiseled_quartz_block"
+      ],
+      "c": [
+        "minecraft:basalt",
+        "minecraft:polished_basalt",
+        "minecraft:smooth_basalt"
+      ],
+      "h": "tfmg:cast_iron_block",
+      "d": [
+        "tfmg:fireproof_bricks",
+        "immersiveengineering:blastbrick_reinforced"
+      ]
+    },
+    "storm_ground": {
+      "B": "exile_core:cut_steel",
+      "a": [
+        "minecraft:deepslate",
+        "minecraft:polished_deepslate"
+      ],
+      "b": [
+        "immersiveengineering:sheetmetal_steel",
+        "alloyed:steel_block"
+      ],
+      "j": "chemlib:lead_metal_block"
+    },
+    "prism_veil": {
+      "B": [
+        "minecraft:quartz_block",
+        "minecraft:smooth_quartz",
+        "minecraft:chiseled_quartz_block"
+      ],
+      "c": "ae2:quartz_glass",
+      "g": "chemlib:silver_metal_block"
+    }
+  },
+  "panels": {
+    "gravel_riddle": "S",
+    "stoneworks_yard": "F",
+    "latex_works": "F",
+    "ballast_breaker": "d",
+    "descent_rig": "S",
+    "void_anchor": "S",
+    "cloning_vat": "F",
+    "deep_bore": "C"
+  },
+  "forts": {
+    "anti_air_battery": {
+      "F": [
+        "tconstruct:seared_bricks"
+      ],
+      "I": [
+        "immersiveengineering:sheetmetal_steel"
+      ],
+      "N": [
+        "tfmg:fireproof_bricks"
+      ],
+      "B": [
+        "create:metal_girder"
+      ],
+      "!": [
+        "create:content_observer"
+      ],
+      "E": [
+        "minecraft:lightning_rod"
+      ]
+    },
+    "arcane_shield_generator": {
+      "N": [
+        "tfmg:fireproof_bricks"
+      ],
+      "!": [
+        "ars_nouveau:arcane_core"
+      ]
+    },
+    "archers_nest": {
+      "F": [
+        "minecraft:stone_bricks",
+        "minecraft:deepslate_bricks"
+      ],
+      "W": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "!": [
+        "exile_core:arrow_rack"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ]
+    },
+    "artillery_battery": {
+      "F": [
+        "tconstruct:seared_bricks"
+      ],
+      "N": [
+        "tfmg:fireproof_bricks"
+      ],
+      "I": [
+        "create:industrial_iron_block"
+      ]
+    },
+    "ballista_tower": {
+      "F": [
+        "tconstruct:seared_bricks"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "W": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "!": [
+        "tconstruct:tinkers_anvil"
+      ],
+      "B": [
+        "create:metal_girder"
+      ]
+    },
+    "frost_spire": {
+      "Q": [
+        "minecraft:smooth_quartz"
+      ]
+    },
+    "gatehouse": {
+      "F": [
+        "minecraft:stone_bricks",
+        "minecraft:deepslate_bricks"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "G": [
+        "minecraft:oak_fence_gate",
+        "#minecraft:fence_gates"
+      ],
+      "B": [
+        "minecraft:iron_bars"
+      ],
+      "W": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "!": [
+        "create:gearbox"
+      ]
+    },
+    "grave_bell": {
+      "N": [
+        "tfmg:fireproof_bricks"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ]
+    },
+    "musket_emplacement": {
+      "F": [
+        "minecraft:stone_bricks",
+        "minecraft:deepslate_bricks"
+      ],
+      "!": [
+        "exile_core:ammo_crate"
+      ],
+      "W": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ]
+    },
+    "seismic_listening_station": {
+      "F": [
+        "tconstruct:seared_bricks"
+      ]
+    },
+    "storm_coil": {
+      "N": [
+        "tfmg:fireproof_bricks"
+      ],
+      "I": [
+        "immersiveengineering:sheetmetal_steel"
+      ]
+    },
+    "strategic_defense_array": {
+      "N": [
+        "tfmg:fireproof_bricks"
+      ],
+      "I": [
+        "immersiveengineering:sheetmetal_steel"
+      ]
+    },
+    "watchtower": {
+      "F": [
+        "minecraft:stone_bricks",
+        "minecraft:deepslate_bricks"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "W": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "B": [
+        "minecraft:iron_bars"
+      ]
+    }
+  }
+}

@@ -40,45 +40,27 @@
   ],
   "keys": {
     "F": [
-      "minecraft:cobblestone",
-      "minecraft:stone_bricks",
-      "minecraft:mud_bricks",
-      "minecraft:bricks",
-      "#minecraft:planks"
+      "minecraft:smooth_stone",
+      "minecraft:polished_andesite"
     ],
     "W": [
       "minecraft:spruce_planks",
-      "#minecraft:planks",
-      "#minecraft:logs",
-      "minecraft:mud_bricks",
-      "minecraft:packed_mud",
-      "minecraft:bricks"
+      "#minecraft:planks"
     ],
     "P": [
       "minecraft:stripped_spruce_log",
-      "minecraft:spruce_planks",
-      "#minecraft:planks",
-      "#minecraft:logs",
-      "minecraft:mud_bricks",
-      "minecraft:packed_mud",
-      "minecraft:bricks"
+      "minecraft:stripped_oak_log",
+      "#minecraft:logs"
     ],
     "R": [
       "minecraft:spruce_stairs",
-      "minecraft:spruce_planks",
-      "#minecraft:planks",
-      "#minecraft:wooden_slabs",
       "#minecraft:wooden_stairs"
     ],
     "H": [
-      "minecraft:spruce_trapdoor",
-      "#minecraft:trapdoors"
+      "exile_core:silo_meter",
+      "exile_core:tuned_silo_meter"
     ],
-    "C": [
-      "create:chute",
-      "minecraft:barrel",
-      "minecraft:hopper"
-    ],
+    "C": "create:chute",
     "I": "any"
   },
   "form": {

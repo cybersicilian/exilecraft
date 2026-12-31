@@ -23,20 +23,14 @@
   ],
   "keys": {
     "!": [
-      "exile_core:ammo_crate",
-      "minecraft:smithing_table"
+      "exile_core:ammo_crate"
     ],
     "C": [
       "exile_core:musket_turret"
     ],
     "F": [
       "minecraft:stone_bricks",
-      "tconstruct:seared_bricks",
-      "minecraft:deepslate_bricks",
-      "minecraft:bricks",
-      "minecraft:polished_andesite",
-      "minecraft:cobblestone",
-      "minecraft:mud_bricks"
+      "minecraft:deepslate_bricks"
     ],
     "H": [
       "minecraft:hay_block"
@@ -54,9 +48,8 @@
       "minecraft:tinted_glass"
     ],
     "W": [
-      "minecraft:spruce_planks",
-      "#minecraft:planks",
-      "#minecraft:logs"
+      "minecraft:oak_planks",
+      "#minecraft:planks"
     ],
     "b": [
       "minecraft:iron_bars",

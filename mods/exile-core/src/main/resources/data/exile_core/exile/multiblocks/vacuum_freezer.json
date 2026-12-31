@@ -36,7 +36,10 @@
     "c": "oritech:machine_core_2",
     "d": "create:mechanical_pump",
     "e": "exile_core:steel_pillar",
-    "f": "create:fluid_pipe"
+    "f": [
+      "exile_core:vacuum_header",
+      "exile_core:tuned_vacuum_header"
+    ]
   },
   "form": {
     "parts": {

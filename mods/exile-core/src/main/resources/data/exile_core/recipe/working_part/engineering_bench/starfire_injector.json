@@ -1,23 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "DCD",
-    "ABA"
+    " B B ",
+    "A C A",
+    "D   D"
   ],
   "key": {
     "C": {
-      "item": "minecraft:magma_block"
+      "item": "oritech:superconductor"
     },
     "A": {
       "tag": "c:plates/steel"
     },
     "B": {
-      "item": "exile_core:bronze_rod"
+      "item": "exile_core:steel_rod"
     },
     "D": {
-      "item": "exile_core:resonance_coil"
+      "item": "tfmg:fireproof_brick"
     }
   },
   "result": {

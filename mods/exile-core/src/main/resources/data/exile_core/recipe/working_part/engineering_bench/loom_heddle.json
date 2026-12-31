@@ -1,20 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "BCB",
-    " A "
+    "BSSSB",
+    "A C A",
+    "BSSSB"
   ],
   "key": {
     "C": {
       "item": "create:precision_mechanism"
     },
     "A": {
-      "item": "minecraft:string"
+      "item": "exile_core:steel_gear"
     },
     "B": {
-      "item": "exile_core:steel_gear"
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "minecraft:string"
     }
   },
   "result": {

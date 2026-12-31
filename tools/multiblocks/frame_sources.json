@@ -3,6 +3,26 @@
     "recipe": "ae2:network/crafting/1k_cpu_crafting_storage",
     "hint": "Fit a 1k storage component to a Crafting Unit. Join the block to the solid CPU body. Add another for larger crafting jobs."
   },
+  "ae2:advanced_card": {
+    "recipe": "ae2:materials/advancedcard",
+    "hint": "Use two diamonds in place of the gold wires around the Calculation Processor. Add three iron sheets and redstone."
+  },
+  "ae2:annihilation_core": {
+    "recipe": "ae2:materials/annihilationcore",
+    "hint": "Set Nether Quartz beside Fluix Dust and a Logic Processor."
+  },
+  "ae2:basic_card": {
+    "recipe": "ae2:materials/basiccard",
+    "hint": "Set a Calculation Processor between two gold wires. Add three iron sheets and redstone."
+  },
+  "ae2:blue_lumen_paint_ball": {
+    "recipe": "ae2:tools/paintballs_lumen_blue",
+    "hint": "Surround glowstone dust with eight blue paint balls."
+  },
+  "ae2:blue_paint_ball": {
+    "recipe": "ae2:tools/paintballs_blue",
+    "hint": "Surround blue dye with eight Matter Balls."
+  },
   "ae2:calculation_processor": {
     "recipe": "ae2:inscriber/calculation_processor",
     "hint": "Place a Printed Calculation Circuit over Cinnabar Dust with Printed Silicon underneath. Let the Inscriber finish."
@@ -10,6 +30,10 @@
   "ae2:calculation_processor_press": {
     "action": "find",
     "hint": "Open the Mysterious Cube in a Starfall crater. Keep this press to stamp calculation circuits."
+  },
+  "ae2:capacity_card": {
+    "recipe": "ae2:materials/cardcapacity",
+    "hint": "Fit a Basic Card for capacity. Supply three for each Extended Pattern Provider."
   },
   "ae2:cell_component_1k": {
     "recipe": "ae2:network/cells/item_storage_components_cell_1k_part",
@@ -54,6 +78,10 @@
   "ae2:crafting_accelerator": {
     "recipe": "ae2:network/crafting/cpu_crafting_accelerator",
     "hint": "Combine a Crafting Unit and an Engineering Processor. Add this block to the CPU for another simultaneous crafting task."
+  },
+  "ae2:crafting_terminal": {
+    "recipe": "ae2:network/parts/terminals_crafting",
+    "hint": "Fit three Calculation Processors to a terminal with two steel sheets and two plastic sheets."
   },
   "ae2:crafting_unit": {
     "recipe": "ae2:network/crafting/cpu_crafting_unit",
@@ -111,6 +139,10 @@
     "recipe": "ae2:network/cables/dense_smart_fluix",
     "hint": "Add Cinnabar Dust and Glowstone Dust to a dense covered Fluix cable. Watch the illuminated channels after connection."
   },
+  "ae2:formation_core": {
+    "recipe": "ae2:materials/formationcore",
+    "hint": "Set a Certus Quartz Crystal beside Fluix Dust and a Logic Processor."
+  },
   "ae2:inscriber": {
     "recipe": "ae2:network/blocks/inscribers",
     "hint": "Build a frame of 7 steel ingots, 2 steel sheets and a nickel ingot around a Mechanical Press and a Precision Mechanism."
@@ -122,6 +154,25 @@
   "ae2:logic_processor_press": {
     "action": "find",
     "hint": "Recover a Logic Press from a Mysterious Cube in a Starfall crater. Keep the press for further prints."
+  },
+  "ae2:matter_ball": {
+    "action": "condense",
+    "hint": "Fit a 1k Storage Component in the Matter Condenser. Select Matter Ball and feed it 256 spare blocks.",
+    "consumes": {
+      "minecraft:cobblestone": 256
+    },
+    "requires": [
+      "ae2:condenser",
+      "ae2:cell_component_1k"
+    ]
+  },
+  "ae2:molecular_assembler": {
+    "recipe": "ae2:network/crafting/molecular_assembler",
+    "hint": "Combine the two cores in a Molecular Assembler. Supply four for each Matrix Crafter."
+  },
+  "ae2:pattern_provider": {
+    "recipe": "ae2:network/blocks/pattern_providers_interface",
+    "hint": "Fit both cores around the logic circuit. Keep the block form for the Crystal Assembler."
   },
   "ae2:printed_calculation_processor": {
     "recipe": "ae2:inscriber/calculation_processor_print",
@@ -138,6 +189,14 @@
   "ae2:printed_silicon": {
     "recipe": "ae2:inscriber/silicon_print",
     "hint": "Put silicon in an Inscriber fitted with the Silicon Press."
+  },
+  "ae2:purple_lumen_paint_ball": {
+    "recipe": "ae2:tools/paintballs_lumen_purple",
+    "hint": "Surround glowstone dust with eight purple paint balls."
+  },
+  "ae2:purple_paint_ball": {
+    "recipe": "ae2:tools/paintballs_purple",
+    "hint": "Surround purple dye with eight Matter Balls."
   },
   "ae2:quantum_entangled_singularity": {
     "recipe": "ae2:transform/entangled_singularity",
@@ -168,6 +227,22 @@
       "minecraft:glass"
     ]
   },
+  "ae2:quartz_vibrant_glass": {
+    "recipe": "ae2:decorative/quartz_vibrant_glass",
+    "hint": "Combine a piece of Quartz Glass with two piles of glowstone dust."
+  },
+  "ae2:red_lumen_paint_ball": {
+    "recipe": "ae2:tools/paintballs_lumen_red",
+    "hint": "Surround glowstone dust with eight red paint balls."
+  },
+  "ae2:red_paint_ball": {
+    "recipe": "ae2:tools/paintballs_red",
+    "hint": "Surround red dye with eight Matter Balls."
+  },
+  "ae2:semi_dark_monitor": {
+    "recipe": "ae2:network/parts/panels_semi_dark_monitor",
+    "hint": "Frame three pieces of Quartz Glass with an iron sheet. Add redstone and two piles of glowstone dust."
+  },
   "ae2:silicon": {
     "recipe": "extendedae:blasting/quartz_blend",
     "hint": "Blast one portion of quartz blend for 4 silicon. Keep two pieces for each Beam Face."
@@ -195,6 +270,14 @@
   "ae2:smooth_sky_stone_block": {
     "recipe": "ae2:smelting/smooth_sky_stone_block",
     "hint": "Fire one Sky Stone Block in a kiln to smooth it. Save the smooth blocks for your ME Controller."
+  },
+  "ae2:speed_card": {
+    "recipe": "ae2:materials/cardspeed",
+    "hint": "Fit an Advanced Card for speed. Supply eight for each Matrix Speed module."
+  },
+  "ae2:terminal": {
+    "recipe": "ae2:network/parts/terminals",
+    "hint": "Fit an illuminated panel between the two cores for the terminal."
   },
   "alexscaves:azure_neodymium_ingot": {
     "recipe": "alexscaves:azure_neodymium_ingot",
@@ -472,6 +555,10 @@
       "job:electricity"
     ]
   },
+  "celestech:cryogenizer": {
+    "recipe": "celestech:fabricador/criogenizador",
+    "hint": "At the Stellar Fabricator use four steel ingots, three Basic Circuits, two titanium plates, two Containment Crystals and a copper coil."
+  },
   "celestech:dark_matter_collector": {
     "action": "place",
     "hint": "Start at tier 5. 12 × Shadow Aperture. Allow 9 steel sheets for 25 wall blocks. Load the full bill and supply 60 MJ.",
@@ -637,6 +724,10 @@
     "recipe": "celestech:crushing/raw_titanium",
     "hint": "Pass raw titanium through powered Crushing Wheels. Collect 1 guaranteed dust and a possible second."
   },
+  "celestech:implant_table": {
+    "recipe": "celestech:mesa/mesa_implantes",
+    "hint": "Assemble the implant table with platinum, silver plates, a copper coil, a Basic Circuit and a Containment Crystal."
+  },
   "celestech:iridium_alloy": {
     "action": "fuse",
     "hint": "Heat one Netherite Scrap in a tier 2 Stellar Foundry with a White Dwarf. Reach 7,726.85 °C and watch for the finished alloy.",
@@ -784,6 +875,10 @@
       "job:electricity",
       "celestech:stellar_matter"
     ]
+  },
+  "celestech:pem_electrolyzer": {
+    "recipe": "celestech:mesa/electrolizador",
+    "hint": "Fit a fluid pipe, glass and plastic plates to the platinum and iron assembly. Use this station to reclaim feedwater."
   },
   "celestech:penrose_engine": {
     "action": "place",
@@ -984,6 +1079,10 @@
       "minecraft:redstone",
       "job:electricity"
     ]
+  },
+  "celestech:tracking_antenna": {
+    "recipe": "celestech:mesa/antena_rastreo",
+    "hint": "Mount the lightning rod above a Basic Circuit. The Tracking Antenna is an alternative to the Launch Platform for navigation."
   },
   "celestech:unfired_ceramic_crucible": {
     "recipe": "celestech:mesa/crisol_ceramico_crudo",
@@ -1627,6 +1726,10 @@
     "recipe": "createaddition:rolling/electrum_plate",
     "hint": "Cut a sheet of electrum for one wire or roll it for 2. A linear motor takes 3."
   },
+  "createaddition:gold_wire": {
+    "recipe": "createaddition:rolling/gold_plate",
+    "hint": "Pass a gold plate through the Rolling Mill to make two gold wires."
+  },
   "createaddition:iron_rod": {
     "recipe": "exile_core:stock/hand/rod/iron",
     "hint": "File an iron ingot for one rod. For 2 rods, clamp the ingot in the Bench Vise and pull 5 times, or feed it into a rolling mill."
@@ -1650,6 +1753,10 @@
   "createbigcannons:casting_sand": {
     "recipe": "createbigcannons:casting_sand",
     "hint": "Combine 2 sand, 2 clay balls and a dirt block to make one Casting Sand. Shape it around a mould before you pour."
+  },
+  "createbigcannons:sliding_breech_cast_mould": {
+    "recipe": "createbigcannons:cutting/sliding_breech_cast_mould",
+    "hint": "Cut a log at the Mechanical Saw. Choose the Sliding Breech Cast Mould and press it into casting sand."
   },
   "createdieselgenerators:diesel_engine": {
     "recipe": "createdieselgenerators:crafting/diesel_engine",
@@ -1691,9 +1798,20 @@
     "recipe": "cyberspace:synthetic_capsule_recipe",
     "hint": "Set one plastic sheet between two pieces of Graphene Mesh in a column."
   },
+  "cyberspace:virtual_machine_casing": {
+    "recipe": "cyberspace:virtual_machine_casing_recipe",
+    "hint": "Prepare twenty casings before closing the Virtual Machine around its core."
+  },
   "cyberspace:virtual_machine_core": {
     "recipe": "cyberspace:virtual_machine_core_recipe",
     "hint": "Put a Virtual Bus above a Fluix Crystal. Add Quartz Fibre on the three other sides and 4 graphene-coated iron ingots in the corners."
+  },
+  "draconicevolution:awakened_core": {
+    "recipe": "draconicevolution:components/awakened_core",
+    "hint": "Use Wyvern injectors around the Fusion Crafting Core. Power each injector before starting.",
+    "requires": [
+      "draconicevolution:wyvern_crafting_injector"
+    ]
   },
   "draconicevolution:awakened_crafting_injector": {
     "recipe": "draconicevolution:machines/awakened_crafting_injector",
@@ -1721,6 +1839,13 @@
     "action": "hunt",
     "hint": "Defeat the Chaos Guardian on a Chaos Island. Collect the shard from its crystal and leave the island promptly."
   },
+  "draconicevolution:chaotic_core": {
+    "recipe": "draconicevolution:components/chaotic_core",
+    "hint": "Use Awakened injectors around the Fusion Crafting Core. Power each injector before starting.",
+    "requires": [
+      "draconicevolution:awakened_crafting_injector"
+    ]
+  },
   "draconicevolution:chaotic_crafting_injector": {
     "recipe": "draconicevolution:machines/chaotic_crafting_injector",
     "hint": "Fuse an awakened injector with 4 diamonds, 4 large chaos fragments and a Dragon Egg. Use Draconic injectors and 8 million energy.",
@@ -1731,6 +1856,10 @@
   "draconicevolution:crafting_core": {
     "recipe": "draconicevolution:machines/crafting_core",
     "hint": "At the Grand Assembly Table, set Crystal Glass beside a Fusion Pedestal. Fit 4 lapis blocks, 4 diamonds, 4 steel rods and 4 copper wires."
+  },
+  "draconicevolution:draconic_energy_core": {
+    "recipe": "draconicevolution:components/draconic_energy_core",
+    "hint": "Prepare Draconic Energy Core before assembling the containment system. Keep spares for the four stabilizers."
   },
   "draconicevolution:draconium_block": {
     "recipe": "draconicevolution:compress/draconium_block",
@@ -1774,6 +1903,26 @@
     "requires": [
       "draconicevolution:chaotic_crafting_injector"
     ]
+  },
+  "draconicevolution:reactor_prt_focus_ring": {
+    "recipe": "draconicevolution:machines/reactor_prt_focus_ring",
+    "hint": "Prepare Reactor Focus Ring before assembling the containment system. Keep spares for the four stabilizers."
+  },
+  "draconicevolution:reactor_prt_in_rotor": {
+    "recipe": "draconicevolution:machines/reactor_prt_in_rotor",
+    "hint": "Prepare Reactor In Rotor before assembling the containment system. Keep spares for the four stabilizers."
+  },
+  "draconicevolution:reactor_prt_out_rotor": {
+    "recipe": "draconicevolution:machines/reactor_prt_out_rotor",
+    "hint": "Prepare Reactor Out Rotor before assembling the containment system. Keep spares for the four stabilizers."
+  },
+  "draconicevolution:reactor_prt_rotor_full": {
+    "recipe": "draconicevolution:machines/reactor_prt_rotor_full",
+    "hint": "Prepare Reactor Rotor Full before assembling the containment system. Keep spares for the four stabilizers."
+  },
+  "draconicevolution:reactor_prt_stab_frame": {
+    "recipe": "draconicevolution:machines/reactor_prt_stab_frame",
+    "hint": "Prepare Reactor Stab Frame before assembling the containment system. Keep spares for the four stabilizers."
   },
   "draconicevolution:wyvern_core": {
     "recipe": "draconicevolution:components/wyvern_core",
@@ -1908,6 +2057,14 @@
     "recipe": "exile_core:cobalt_machine_core",
     "hint": "Set a Bronze Machine Core between screws above and a capacitor below. Use 6 cobalt plates for the side columns."
   },
+  "exile_core:conduit_binder": {
+    "recipe": "exile_core:wiring/conduit_binder_from_smelting",
+    "hint": "Fire each piece of Conduit Binder Composite for two portions of binder."
+  },
+  "exile_core:conduit_binder_composite": {
+    "recipe": "exile_core:wiring/conduit_binder_composite",
+    "hint": "Lay five gravel in an X. Put clay above and below the centre and sand at the sides."
+  },
   "exile_core:copper_bricks": {
     "recipe": "exile_core:metal_family/bricks/copper",
     "hint": "Select Copper Bricks at the side of a Mason Table. Each copper block gives 4 bricks."
@@ -1974,7 +2131,7 @@
   },
   "exile_core:kiln_hatch": {
     "recipe": "exile_core:kiln_hatch",
-    "hint": "Hinge 6 fired bricks with 2 iron rods. Fire your first bricks in a pit kiln."
+    "hint": "Place two iron rods on the hinge side of six fired bricks. Fire the first bricks in a pit kiln."
   },
   "exile_core:larder": {
     "recipe": "exile_core:larder",
@@ -2089,6 +2246,10 @@
   "exile_core:ruby_rod": {
     "recipe": "exile_core:laser/ruby_rod",
     "hint": "Pass a Red Corundum Cluster through a powered Mechanical Saw. Keep the rod for the laser."
+  },
+  "exile_core:rumble_sac": {
+    "action": "hunt",
+    "hint": "Defeat a cave or dripstone creeper yourself to recover its Rumble Sac."
   },
   "exile_core:sapphire_glass": {
     "recipe": "exile_core:laser/sapphire_glass",
@@ -2304,9 +2465,41 @@
     "action": "pick",
     "hint": "Use a fully grown coppice stool in the Grove of Einhar with an empty hand. Leave the stool to grow more withies."
   },
+  "extendedae:assembler_matrix_crafter": {
+    "recipe": "extendedae:assembler/assembler_matrix_crafter",
+    "hint": "Load a Matrix Wall into the Crystal Assembler. Use six purple lumen paint balls for the crafter module."
+  },
   "extendedae:assembler_matrix_frame": {
     "recipe": "extendedae:assembler_matrix_frame",
     "hint": "Surround a Pattern Bus with lapis on each side and Nether Quartz in each corner. Keep the blocks for the outer frame."
+  },
+  "extendedae:assembler_matrix_pattern": {
+    "recipe": "extendedae:assembler/assembler_matrix_pattern",
+    "hint": "Load a Matrix Wall into the Crystal Assembler. Use six blue lumen paint balls for the pattern module."
+  },
+  "extendedae:assembler_matrix_speed": {
+    "recipe": "extendedae:assembler/assembler_matrix_speed",
+    "hint": "Load a Matrix Wall into the Crystal Assembler. Use six red lumen paint balls for the speed module."
+  },
+  "extendedae:assembler_matrix_wall": {
+    "recipe": "extendedae:assembler_matrix_wall",
+    "hint": "Fill the faces between the frame rails. Reserve spaces for the matrix modules."
+  },
+  "extendedae:concurrent_processor": {
+    "recipe": "extendedae:inscriber/concurrent_process",
+    "hint": "Inscribe the printed circuit with redstone and printed silicon."
+  },
+  "extendedae:concurrent_processor_press": {
+    "recipe": "exile_core:assembly/concurrent_press",
+    "hint": "On the Grand Assembly Table fit a spare Silicon Press to an Extended Machine Frame. Align four Entro Crystals, three Eyes of Ender and two Logic Processors."
+  },
+  "extendedae:concurrent_processor_print": {
+    "recipe": "extendedae:inscriber/concurrent_print",
+    "hint": "Press an Entro Crystal under the Concurrent Processor Press in the Inscriber. Keep the press."
+  },
+  "extendedae:crystal_assembler": {
+    "recipe": "extendedae:crystal_assembler",
+    "hint": "Set a Crafting Terminal next to the Concurrent Processor over the frame on the Grand Assembly Table."
   },
   "extendedae:entro_crystal": {
     "action": "grow",
@@ -2330,6 +2523,10 @@
   "extendedae:entro_seed": {
     "recipe": "extendedae:entro_seed",
     "hint": "Mix sand, 3 crushed pearls, 2 Cinnabar Dust, 2 Glowstone Dust and one Sky Dust. Grow the two resulting seeds in water."
+  },
+  "extendedae:ex_pattern_provider": {
+    "recipe": "extendedae:assembler/ex_pattern_provider",
+    "hint": "Fit three Capacity Cards to a Pattern Provider in the Crystal Assembler."
   },
   "extendedae:machine_frame": {
     "recipe": "extendedae:machine_frame",
@@ -2487,19 +2684,19 @@
   },
   "hbm:rbmk_blank": {
     "recipe": "hbm:rbmk/blank",
-    "hint": "Combine 4 steel and 4 lead ingots to make 4 blank columns."
+    "hint": "Frame four pressed lead plates with four steel ingots to make four blank columns."
   },
   "hbm:rbmk_console": {
     "recipe": "hbm:rbmk/console",
-    "hint": "Fit a Threshold Switch with 5 steel ingots, a glass pane and 2 Cinnabar Dust."
+    "hint": "Set four panes over a Threshold Switch. Fit two Cinnabar Dust, two copper wires and five steel ingots at the Grand Assembly."
   },
   "hbm:rbmk_lid": {
     "recipe": "hbm:rbmk/lid",
-    "hint": "Use 3 steel and 3 lead ingots for 4 lids."
+    "hint": "Lay three steel sheets over three pressed lead plates for four lids."
   },
   "hbm:rbmk_shield": {
     "recipe": "hbm:rbmk/shield",
-    "hint": "Ring 1 lead ingot with 8 stone bricks for 8 shield blocks."
+    "hint": "Ring one pressed lead plate with eight stone bricks for eight shield blocks."
   },
   "iceandfire:dragon_bone_block": {
     "recipe": "exile_core:pressing/iceandfire/dragon_bone_block",
@@ -2658,6 +2855,19 @@
     "recipe": "immersiveengineering:crafting/wirecoil_copper",
     "hint": "Coil 4 copper wires around a stick for 4 coils. Touch one connector with the coil, then touch the other to join them."
   },
+  "irons_artifice:musket": {
+    "action": "assemble",
+    "hint": "Lay the barrel, lock, stock and flint on the stump. Choose Musket before taking it.",
+    "consumes": {
+      "exile_tinkers:gun_barrel": 1,
+      "exile_tinkers:gun_lock": 1,
+      "exile_tinkers:gun_stock": 1,
+      "minecraft:flint": 1
+    },
+    "requires": [
+      "exile_core:oak_crafting_stump"
+    ]
+  },
   "minecraft:amethyst_block": {
     "recipe": "minecraft:amethyst_block",
     "hint": "Set 4 amethyst shards in a square. Keep this block for the Sample Prism."
@@ -2685,6 +2895,10 @@
   "minecraft:basalt": {
     "action": "mine",
     "hint": "Mine the tall columns in a basalt delta. Keep loose basalt for the Ballast Breaker."
+  },
+  "minecraft:bell": {
+    "recipe": "exile_core:casting/bell",
+    "hint": "Place an iron rod in the Casting Basin for a clapper. Pour four ingots of molten gold over it. Let the bell cool before lifting it out."
   },
   "minecraft:birch_log": {
     "action": "fell",
@@ -2840,12 +3054,20 @@
     "action": "mine",
     "hint": "Mine deepslate with a normal pick to break it into cobbled deepslate. Keep whole deepslate separate for the Ara Vitae."
   },
+  "minecraft:coarse_dirt": {
+    "action": "dig",
+    "hint": "Dig coarse dirt in a windswept savanna or old growth taiga. Sift 2 coarse dirt for 1 gravel."
+  },
   "minecraft:cobblestone": {
     "action": "mine",
-    "hint": "Mine stone with the bound flint pickaxe. Set one cobblestone on either side of a stripped oak log to start the Gravel Riddle.",
+    "hint": "Mine stone with the bound flint pickaxe. Set one cobblestone on either side of a stripped oak log to start the Sifter.",
     "requires": [
       "tconstruct:pickaxe"
     ]
+  },
+  "minecraft:compass": {
+    "recipe": "minecraft:compass",
+    "hint": "Place four iron ingots around Cinnabar Dust in a cross."
   },
   "minecraft:composter": {
     "recipe": "minecraft:composter",
@@ -2998,7 +3220,7 @@
   },
   "minecraft:gravel": {
     "action": "dig",
-    "hint": "Dig a gravel bank or riverbed. Each stroke of the riddle takes 3 gravel."
+    "hint": "Dig a gravel bank or riverbed. Sift 3 gravel for 1 flint."
   },
   "minecraft:green_dye": {
     "recipe": "minecraft:green_dye",
@@ -3122,6 +3344,10 @@
   "minecraft:lightning_rod": {
     "recipe": "minecraft:lightning_rod",
     "hint": "Stand 3 copper ingots in a column to make the rod."
+  },
+  "minecraft:lodestone": {
+    "recipe": "minecraft:lodestone",
+    "hint": "Surround one netherite ingot with eight chiseled stone bricks."
   },
   "minecraft:magma_block": {
     "action": "mine",
@@ -3282,6 +3508,10 @@
     "action": "hunt",
     "hint": "Defeat guardians in and around an ocean monument. Save 4 shards and 5 crystals for each Sea Lantern."
   },
+  "minecraft:purple_dye": {
+    "recipe": "minecraft:purple_dye",
+    "hint": "Mix red and blue dye to make purple dye."
+  },
   "minecraft:purple_stained_glass": {
     "recipe": "exile_core:mixing/purple_stained_glass",
     "hint": "Mix one manganese oxide dust into 8 glass in a heated Basin for 8 purple glass."
@@ -3403,6 +3633,15 @@
     "action": "dig",
     "hint": "Dig the firm, dark floor of a soul sand valley. The Soul Winnower takes soil and separates out soul sand."
   },
+  "minecraft:soul_torch": {
+    "recipe": "minecraft:soul_torch",
+    "hint": "Place coal, a stick and soul sand in a column to make four soul torches.",
+    "choose": [
+      "minecraft:coal",
+      "minecraft:stick",
+      "minecraft:soul_sand"
+    ]
+  },
   "minecraft:spruce_door": {
     "recipe": "minecraft:spruce_door",
     "hint": "Set two rope hinges above and below a frame. Fill the middle column with spruce planks. Put a peg, spruce plank and rawhide strip down the right."
@@ -3441,7 +3680,7 @@
   },
   "minecraft:stick": {
     "recipe": "minecraft:stick",
-    "hint": "Stack 2 planks upright for 4 sticks. Keep a pair for the Woven Riddle."
+    "hint": "Stack 2 planks upright for 4 sticks. Keep a pair for the Sifter Mesh."
   },
   "minecraft:stone": {
     "recipe": "minecraft:stone",
@@ -3475,7 +3714,7 @@
   },
   "minecraft:stripped_oak_log": {
     "action": "strip",
-    "hint": "Stand upright and use an empty main hand on a placed oak log. The bark drops. Leave the log in place for the Riddle or a casing.",
+    "hint": "Stand upright and use an empty main hand on a placed oak log. The bark drops. Leave the log in place for the Sifter or a casing.",
     "requires": [
       "minecraft:oak_log"
     ]
@@ -3512,6 +3751,14 @@
     "hint": "Put gunpowder in the four corners and centre with sand in the four gaps. For an entangled pair, set the game block away from your machines.",
     "choose": [
       "minecraft:sand"
+    ]
+  },
+  "minecraft:torch": {
+    "recipe": "minecraft:torch",
+    "hint": "Place coal above a stick to make four torches.",
+    "choose": [
+      "minecraft:coal",
+      "minecraft:stick"
     ]
   },
   "minecraft:water": {
@@ -3613,6 +3860,10 @@
   "oritech:accelerator_ring": {
     "recipe": "oritech:crafting/acceleratorring",
     "hint": "Fit 3 steel plates around a Signal Torch. Set one superconductor and 2 Industrial Glass beneath to make a Guide Ring."
+  },
+  "oritech:accelerator_sensor": {
+    "recipe": "oritech:crafting/particlesensor",
+    "hint": "Fit crystal glass to the detector and route its signal outside the ring."
   },
   "oritech:adamant_ingot": {
     "recipe": "oritech:foundry/alloy/adamant",
@@ -3761,6 +4012,10 @@
     "recipe": "oritech:particle/overcharged_crystal",
     "hint": "Collide a Fluix Crystal and Energite Dust in the particle accelerator for one Overcharged Crystal."
   },
+  "oritech:particle_collector_block": {
+    "recipe": "oritech:crafting/particlecollector",
+    "hint": "Place the collector by the beam path with space to take out the product."
+  },
   "oritech:plastic_sheet": {
     "action": "latex",
     "hint": "At the Latex Works, supply 4 bowls of latex and 250 mB water. Dry for 60 seconds. Feed the copper block 100 kJ to press each sheet.",
@@ -3811,9 +4066,33 @@
     "action": "mine",
     "hint": "Mine uranium ore with the required protection. Set aside raw pieces for the Flux Gates."
   },
+  "oritech:reactor_absorber_port": {
+    "recipe": "oritech:crafting/absorberport",
+    "hint": "Fit a fluid valve to a reactor wall for the absorber supply."
+  },
   "oritech:reactor_controller": {
     "recipe": "oritech:crafting/controller",
     "hint": "At the Grand Assembly Table put a Neutron Monitor beside a Reactor Wall. Add 8 lead plates, 2 plastic sheets and 2 processing units."
+  },
+  "oritech:reactor_energy_port": {
+    "recipe": "oritech:crafting/energyport",
+    "hint": "Set a red wire into the wall for the power outlet. Keep the outer face clear."
+  },
+  "oritech:reactor_fuel_port": {
+    "recipe": "oritech:crafting/fuelport",
+    "hint": "Fit a brass funnel to a reactor wall. Route fuel to this port."
+  },
+  "oritech:reactor_redstone_port": {
+    "recipe": "oritech:crafting/redstoneport",
+    "hint": "Fit the control lead to a reactor wall and connect a shutdown signal."
+  },
+  "oritech:reactor_rod": {
+    "recipe": "oritech:crafting/singlerod",
+    "hint": "Wrap Energite in plastic plates for the single reactor rod."
+  },
+  "oritech:reactor_vent": {
+    "recipe": "oritech:crafting/reactorvent",
+    "hint": "Fit the bearing and shaft to the vent and keep the airflow clear."
   },
   "oritech:reactor_wall": {
     "recipe": "oritech:crafting/reactorplatingcrafting",
@@ -3933,6 +4212,36 @@
     "action": "gather",
     "hint": "Gather ash left by burning wood. Leach 4 portions in a heated tub for potash."
   },
+  "tconstruct:bow_grip": {
+    "action": "carve",
+    "hint": "Lay a stick on a solid surface. Select Bow Grip and carve along the grain with a bare blade.",
+    "consumes": {
+      "minecraft:stick": 1
+    },
+    "requires": [
+      "tconstruct:small_blade"
+    ]
+  },
+  "tconstruct:bow_limb": {
+    "action": "carve",
+    "hint": "Lay a stick on a solid surface. Select Bow Limb and carve along the grain with a bare blade.",
+    "consumes": {
+      "minecraft:stick": 1
+    },
+    "requires": [
+      "tconstruct:small_blade"
+    ]
+  },
+  "tconstruct:bowstring": {
+    "action": "cut",
+    "hint": "Set down string and choose Bowstring. Trim it with a bare blade.",
+    "consumes": {
+      "minecraft:string": 1
+    },
+    "requires": [
+      "tconstruct:small_blade"
+    ]
+  },
   "tconstruct:cobalt_ingot": {
     "recipe": "tconstruct:common/materials/cobalt_ingot_blasting",
     "hint": "Blast raw cobalt from the Nether and tap one ingot. Reserve it for the Cleaving Vise."
@@ -3958,6 +4267,18 @@
       "tconstruct:tool_handle",
       "exile_core:oak_crafting_stump",
       "exile_tinkers:loose_stone"
+    ]
+  },
+  "tconstruct:longbow": {
+    "action": "assemble",
+    "hint": "On the stump, lay two bow limbs, a grip and a bowstring. Choose Longbow before taking the bow.",
+    "consumes": {
+      "tconstruct:bow_limb": 2,
+      "tconstruct:bow_grip": 1,
+      "tconstruct:bowstring": 1
+    },
+    "requires": [
+      "exile_core:oak_crafting_stump"
     ]
   },
   "tconstruct:nether_grout": {
@@ -4150,5 +4471,13 @@
   "vampirism:altar_infusion": {
     "recipe": "vampirism:vampire/altar_infusion",
     "hint": "Set Crying Obsidian between 2 Nocturne Chalices. Add a full row of 3 Crying Obsidian below."
+  },
+  "vampirism:altar_pillar": {
+    "recipe": "vampirism:vampire/altar_pillar",
+    "hint": "Build the pillar from stone brick. Cap each finished column with an iron tip."
+  },
+  "vampirism:altar_tip": {
+    "recipe": "vampirism:vampire/altar_tip",
+    "hint": "Build the pillar from stone brick. Cap each finished column with an iron tip."
   }
 }

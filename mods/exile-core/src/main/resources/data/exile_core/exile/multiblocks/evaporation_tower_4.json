@@ -25,31 +25,16 @@
   ],
   "keys": {
     "B": [
-      "create:industrial_iron_block",
-      "#c:storage_blocks/steel",
-      "#c:storage_blocks/iron"
+      "immersiveengineering:sheetmetal_steel",
+      "alloyed:steel_block"
     ],
-    "C": [
-      "exile_core:steel_grate",
-      "create:industrial_iron_block",
-      "#c:storage_blocks/steel",
-      "#c:storage_blocks/iron"
-    ],
+    "C": "exile_core:steel_grate",
     "P": [
-      "create:fluid_pipe",
-      "create:industrial_iron_block",
-      "#c:storage_blocks/steel",
-      "#c:storage_blocks/iron"
+      "exile_core:vapour_riser",
+      "exile_core:tuned_vapour_riser"
     ],
-    "I": [
-      "create:copper_casing",
-      "#c:storage_blocks/copper"
-    ],
-    "O": [
-      "create:mechanical_pump",
-      "create:copper_casing",
-      "#c:storage_blocks/copper"
-    ],
+    "I": "create:copper_casing",
+    "O": "create:mechanical_pump",
     "G": [
       "minecraft:glass",
       "#c:glass_blocks"

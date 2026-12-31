@@ -2,19 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "AAA",
+    "A A",
     "BCB",
-    " A "
+    "A A"
   ],
   "key": {
     "C": {
-      "item": "minecraft:copper_block"
+      "item": "immersiveengineering:coil_lv"
     },
     "A": {
       "item": "exile_core:bronze_gear"
     },
     "B": {
-      "item": "exile_core:bronze_rod"
+      "item": "create:shaft"
     }
   },
   "result": {

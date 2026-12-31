@@ -3,12 +3,15 @@
   "controller": "S",
   "layers": [["TSO"], ["EFC"]],
   "keys": {
-    "T": "minecraft:copper_block",
+    "T": "create:fluid_tank",
     "S": "exile_core:sample_prism",
-    "O": "minecraft:iron_block",
-    "E": "minecraft:redstone_block",
-    "F": "minecraft:hopper",
-    "C": "minecraft:glass"
+    "O": "create:mechanical_pump",
+    "E": "immersiveengineering:coil_lv",
+    "F": "create:chute",
+    "C": [
+      "exile_core:catalyst_window",
+      "exile_core:tuned_catalyst_window"
+    ]
   },
   "form": {
     "model": "exile_core:formed/catalytic_plant",

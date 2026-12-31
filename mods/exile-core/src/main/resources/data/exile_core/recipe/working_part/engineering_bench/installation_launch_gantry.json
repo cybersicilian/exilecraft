@@ -1,10 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "exile_core:shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "BCB",
-    "ABA"
+    " ABA ",
+    "A C A",
+    " B B "
   ],
   "key": {
     "C": {

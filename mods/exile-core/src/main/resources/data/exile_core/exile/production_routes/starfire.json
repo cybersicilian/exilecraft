@@ -7,7 +7,7 @@
     "feed": {"item":"exile_frontier:raw_tensium","count":16},
     "extra": {"item":"superbwarfare:cemented_carbide_ingot","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"exile_core:tensium_dust","count":14}
+    "product": {"item":"exile_core:tensium_dust","count":44}
   },
   "clockwork_mass_production": {
     "act": 10,
@@ -15,9 +15,9 @@
     "name": "Clockwork mass production",
     "steps": [["create:mechanical_crafter"],["oritech:assembler_block"],["exile_core:escapement_mill"],["extendedae:assembler_matrix_frame"]],
     "feed": {"item":"alloyed:steel_ingot","count":48},
-    "extra": {"item":"exile_core:tensium_dust","count":8},
+    "extra": {"item":"exile_core:tensium_dust","count":4},
     "kind": "PRODUCT",
-    "product": {"item":"exile_core:steel_gear","count":14}
+    "product": {"item":"exile_core:steel_gear","count":12}
   },
   "shift_synchronization": {
     "act": 10,
@@ -49,7 +49,7 @@
     "feed": {"item":"exile_frontier:fulgurium_wire","count":48},
     "extra": {"item":"oritech:quartz_dust","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"exile_core:fulgurium_dust","count":11}
+    "product": {"item":"exile_core:fulgurium_dust","count":10}
   },
   "surge_reserve": {
     "act": 10,
@@ -101,7 +101,7 @@
     "feed": {"item":"exile_frontier:raw_prismium","count":12},
     "extra": {"item":"botania:mana_powder","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"exile_core:prismium_dust","count":10}
+    "product": {"item":"exile_core:prismium_dust","count":33}
   },
   "veiled_expedition": {
     "act": 10,
@@ -145,7 +145,7 @@
     "feed": {"item":"exile_core:lumen_lens","count":4},
     "extra": {"item":"exile_frontier:prismium_ingot","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"oritech:superconductor","count":3}
+    "product": {"item":"oritech:superconductor","count":2}
   },
   "starfire_overhaul": {
     "act": 10,

@@ -104,17 +104,25 @@ public record MultiblockPattern(List<List<String>> layers, char controller, Map<
      * first that fits: every cell holds a block one of its key's matchers accepts, or (in an addon slot) an addon.
      */
     public Optional<MultiblockMatch> match(BlockLookup world, int firstRotation) {
+        return match(world, firstRotation, (cell, state) -> false);
+    }
+
+    /** Only the recorded orientation may reuse a previously installed cell. All other turns
+     * are construction attempts and must satisfy the current material rules. */
+    public Optional<MultiblockMatch> match(BlockLookup world, int firstRotation,
+            java.util.function.BiPredicate<Cell, BlockInfo> installed) {
         Map<Long, BlockInfo> seen = new HashMap<>();
         BlockLookup cached = (x, y, z) -> seen.computeIfAbsent(pack(x, y, z), k -> world.at(x, y, z));
         for (int i = 0; i < 4; i++) {
             int rotation = Math.floorMod(firstRotation + i, 4);
-            MultiblockMatch m = tryRotation(cached, rotation);
+            MultiblockMatch m = tryRotation(cached, rotation, i == 0 ? installed : (cell, state) -> false);
             if (m != null) return Optional.of(m);
         }
         return Optional.empty();
     }
 
-    private MultiblockMatch tryRotation(BlockLookup world, int rotation) {
+    private MultiblockMatch tryRotation(BlockLookup world, int rotation,
+            java.util.function.BiPredicate<Cell, BlockInfo> installed) {
         Map<String, Integer> found = new LinkedHashMap<>();
         for (Cell c : cells(rotation)) {
             BlockInfo b = world.at(c.dx(), c.dy(), c.dz());
@@ -122,7 +130,7 @@ public record MultiblockPattern(List<List<String>> layers, char controller, Map<
                 AddonKind kind = addonOf(b);
                 if (kind != null) { found.merge(kind.name(), 1, Integer::sum); continue; }
             }
-            if (!BlockMatcher.anyMatches(keys.get(c.key()), b)) return null;
+            if (!BlockMatcher.anyMatches(keys.get(c.key()), b) && !installed.test(c, b)) return null;
         }
         Map<String, Integer> counted = new LinkedHashMap<>();
         for (AddonKind k : addons) counted.put(k.name(), Math.min(found.getOrDefault(k.name(), 0), k.max()));

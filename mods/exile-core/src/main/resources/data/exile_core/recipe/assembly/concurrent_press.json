@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    " EOOE ",
+    "L PMOL",
+    " E  E "
+  ],
+  "key": {
+    "E": {
+      "item": "extendedae:entro_crystal"
+    },
+    "O": {
+      "item": "minecraft:ender_eye"
+    },
+    "L": {
+      "item": "ae2:logic_processor"
+    },
+    "P": {
+      "item": "ae2:silicon_press"
+    },
+    "M": {
+      "item": "extendedae:machine_frame"
+    }
+  },
+  "result": {
+    "id": "extendedae:concurrent_processor_press",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedae"
+    }
+  ]
+}

@@ -25,30 +25,18 @@
   ],
   "keys": {
     "P": [
-      "create:metal_girder",
-      "minecraft:iron_bars"
+      "immersiveengineering:steel_scaffolding_standard",
+      "create:metal_girder"
     ],
-    "C": [
-      "create:brass_casing",
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
-    ],
-    "V": [
-      "exile_core:logic_gate_lamp",
-      "create:brass_casing",
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
-    ],
+    "C": "create:brass_casing",
+    "V": "exile_core:logic_gate_lamp",
     "T": [
       "oritech:machine_core_1",
       "create:brass_casing",
       "minecraft:iron_block"
     ],
     "H": "create:mechanical_drill",
-    "L": [
-      "minecraft:tinted_glass",
-      "minecraft:glass"
-    ],
+    "L": "minecraft:tinted_glass",
     "O": [
       "exile_core:oak_chest",
       "#c:chests/wooden",
@@ -57,7 +45,10 @@
     ],
     "W": "create:fluid_tank",
     "s": "create:gearbox",
-    "a": "create:shaft"
+    "a": [
+      "exile_core:drill_coupling",
+      "exile_core:tuned_drill_coupling"
+    ]
   },
   "form": {
     "model": "exile_core:formed/deep_bore",

@@ -27,18 +27,10 @@
   "keys": {
     "S": [
       "minecraft:smooth_stone",
-      "minecraft:polished_andesite",
-      "minecraft:stone_bricks",
-      "minecraft:polished_deepslate"
+      "minecraft:polished_andesite"
     ],
-    "X": [
-      "minecraft:iron_bars",
-      "#minecraft:fences"
-    ],
-    "T": [
-      "farmersdelight:cutting_board",
-      "minecraft:smooth_stone_slab"
-    ],
+    "X": "create:metal_girder",
+    "T": "farmersdelight:cutting_board",
     "B": [
       "exile_core:oak_chest",
       "#c:chests/wooden",
@@ -48,11 +40,11 @@
       "minecraft:spruce_fence_gate",
       "#minecraft:fence_gates"
     ],
-    "H": "minecraft:chain",
-    "C": [
-      "create:industrial_iron_block",
-      "minecraft:iron_block"
+    "H": [
+      "exile_core:carcass_trolley",
+      "exile_core:tuned_carcass_trolley"
     ],
+    "C": "create:industrial_iron_block",
     "I": "any"
   },
   "form": {

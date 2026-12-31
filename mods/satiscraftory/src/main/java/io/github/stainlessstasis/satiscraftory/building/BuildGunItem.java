@@ -172,6 +172,11 @@ public class BuildGunItem extends Item {
 
         BuildingCost cost = BuildingCosts.get(selectedId);
         boolean buildingCostsEnabled = SatiscraftoryConfig.BUILDING_COSTS.getAsBoolean();
+        if (buildingCostsEnabled && cost == null && !player.isCreative()
+                && selected.getBlock() instanceof io.github.stainlessstasis.manifold.multiblock.Multiblock<?>) {
+            Cues.no(player, context.getClickedPos());
+            return InteractionResult.FAIL;
+        }
         boolean isLaneable = selected.getBlock() instanceof Laneable;
 
         List<CostInput> inputs = (buildingCostsEnabled && cost != null)

@@ -11,18 +11,13 @@
   ],
   "keys": {
     "M": [
-      "create:fluid_pipe",
-      "minecraft:cut_copper",
-      "#c:storage_blocks/copper"
+      "exile_core:scrubber_packing",
+      "exile_core:tuned_scrubber_packing"
     ],
     "D": "exile_core:scrubber_drum",
-    "X": [
-      "create:mechanical_pump",
-      "minecraft:iron_block",
-      "#c:storage_blocks/iron"
-    ],
-    "C": "minecraft:hopper",
-    "E": "minecraft:redstone_block"
+    "X": "create:mechanical_pump",
+    "C": "create:chute",
+    "E": "immersiveengineering:coil_lv"
   },
   "form": {
     "model": "exile_core:formed/gas_wash_plant",

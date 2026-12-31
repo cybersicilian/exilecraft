@@ -11,12 +11,11 @@ import com.cybersicilian.exile_core.pottery.KilnGameTest;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
@@ -134,10 +133,14 @@ public final class BenchTierGameTest {
             CraftingStumpBlockEntity table = station(h, StationKind.GRAND_ASSEMBLY_TABLE);
             expectRing(h, table, 5, "a grand table without its press and arm");
             if (!ModList.get().isLoaded("create") || !FormGameTest.placeable(GrandAssemblyForm.ID)) { h.succeed(); return; }
-            h.setBlock(BENCH.west(), Blocks.IRON_BLOCK);
-            h.setBlock(BENCH.east(), Blocks.IRON_BLOCK);
-            h.setBlock(BENCH.west().above(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:mechanical_press")));
-            h.setBlock(BENCH.east().above(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:deployer")));
+            var pattern = MultiblockTable.INSTANCE.get(GrandAssemblyForm.ID).orElseThrow().pattern();
+            // Keep the player's actual table, including the inlaid rings and shelf.
+            var controller = BENCH.west();
+            FormGameTest.place(h,controller,pattern.keys().get(pattern.controller()));
+            for (var cell : pattern.cells(0)) {
+                var at = controller.offset(cell.dx(),cell.dy(),cell.dz());
+                if (!at.equals(BENCH)) FormGameTest.place(h,at,pattern.keys().get(cell.key()));
+            }
             expectRing(h, table, 5, "a grand table with a loose press and deployer");
             if (FormGameTest.strikeAt(h, BENCH.west(), FormGameTest.hammer()) != FormService.Outcome.FORMED)
                 throw new GameTestAssertException("the grand table with its ends, press and arm did not form");

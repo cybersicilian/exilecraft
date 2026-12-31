@@ -22,26 +22,17 @@
   "keys": {
     "C": "exile_core:rain_cistern",
     "W": [
-      "minecraft:stone_bricks",
-      "minecraft:mossy_stone_bricks",
-      "minecraft:cracked_stone_bricks",
-      "minecraft:cobblestone",
-      "minecraft:mossy_cobblestone",
-      "minecraft:mud_bricks",
-      "minecraft:bricks",
-      "#c:cobblestones"
+      "minecraft:terracotta",
+      "minecraft:bricks"
     ],
     "S": "create:fluid_pipe",
     "P": [
       "minecraft:oak_fence",
-      "#minecraft:fences",
-      "#minecraft:logs"
+      "#minecraft:wooden_fences"
     ],
     "R": [
       "minecraft:oak_slab",
-      "#minecraft:wooden_slabs",
-      "#minecraft:slabs",
-      "#minecraft:stairs"
+      "#minecraft:wooden_slabs"
     ]
   },
   "form": {

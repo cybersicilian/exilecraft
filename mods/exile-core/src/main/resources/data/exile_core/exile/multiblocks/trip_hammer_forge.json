@@ -17,19 +17,14 @@
   ],
   "keys": {
     "S": "create:shaft",
-    "F": [
-      "minecraft:campfire",
-      "minecraft:soul_campfire",
-      "create:blaze_burner"
-    ],
+    "F": "create:blaze_burner",
     "B": "create:encased_fan",
-    "R": [
-      "minecraft:iron_block",
-      "#c:storage_blocks/steel",
-      "#c:storage_blocks/iron"
-    ],
+    "R": "immersiveengineering:heavy_engineering",
     "a": "create:gearbox",
-    "b": "create:metal_girder",
+    "b": [
+      "exile_core:hammer_trunnion",
+      "exile_core:tuned_hammer_trunnion"
+    ],
     "c": "create:mechanical_press"
   },
   "form": {

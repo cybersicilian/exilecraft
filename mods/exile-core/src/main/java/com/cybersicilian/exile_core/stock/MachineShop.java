@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
@@ -56,7 +57,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  *   <li><b>Plate</b>: rack, bins and charge; opens the panel ({@link ShopPanel}), whose Plan setting picks the bill.</li>
  * </ul>
  * Each pass cuts up to {@link #BATCH} pieces (times jobs upgrades) every {@link #BASE_TICKS} (shortened by speed
- * upgrades), spending {@link #FE_PER_PIECE} each (times the upgrades' draw), and only when the bins take all the pass
+ * upgrades), spending {@link #FE_PER_PIECE} each (times the upgrades' fuel factor), and only when the bins take all the pass
  * gives. Funnels reach the rack and the bins ({@link ShopItems}). Unformed, the rack and the bins drop.
  * <p>
  * <b>Laser grade</b> (Act 7): with a laser on the lathe, it cuts with a beam, which needs no bar to grip: the rack takes
@@ -105,9 +106,10 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
 
     static int charge(FormedMachine m) { return FormedEnergyFaces.Charge.stored(m, CHARGE); }
 
+    // Speed already changes the interval. Only apply the per-job fuel factor here.
     /** FE one piece costs under the machine's upgrades. */
     static int feFor(FormedMachine m) {
-        return (int) Math.ceil(FE_PER_PIECE * MachinePanels.upgrades(m).stats().draw());
+        return (int) Math.ceil(FE_PER_PIECE * MachinePanels.upgrades(m).stats().fuel());
     }
 
     static int rackCap(FormedMachine m) { return MachinePanels.upgrades(m).stats().scaled(RACK_PIECES); }
@@ -179,7 +181,7 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
-        if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) != 0 || now < m.data().getLong(NEXT)) return;
+        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
         int period = ups.ticks(BASE_TICKS);
         m.data().putLong(NEXT, now + period);

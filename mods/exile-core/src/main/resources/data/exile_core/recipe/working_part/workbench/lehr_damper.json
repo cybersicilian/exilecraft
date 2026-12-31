@@ -2,9 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    " A ",
-    "BCB",
-    " A "
+    "A A",
+    "BCB"
   ],
   "key": {
     "C": {
@@ -14,7 +13,7 @@
       "item": "exile_core:bronze_rod"
     },
     "B": {
-      "item": "minecraft:glass"
+      "item": "minecraft:terracotta"
     }
   },
   "result": {

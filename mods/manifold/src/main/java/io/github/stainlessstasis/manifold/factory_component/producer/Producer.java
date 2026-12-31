@@ -209,8 +209,14 @@ public class Producer implements PowerConsumingFactoryComponent, Steppable {
 
     /** Manually extract from the buffer (from GUI) */
     public int tryExtractBuffered(int amount) {
+        if (amount <= 0 || bufferedCount <= 0) return 0;
+        boolean wasFull = isBufferFull();
         int taken = Math.min(amount, bufferedCount);
         bufferedCount -= taken;
+        // Funnels and manual extraction bypass step(). Wake a stalled, full producer once.
+        if (wasFull && active && powered && productionTask == null) {
+            scheduleNextProduction(scheduler.getCurrentTick() + interval);
+        }
         return taken;
     }
 

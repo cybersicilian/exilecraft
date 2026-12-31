@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    "BCB",
-    "DAD"
+    "B B",
+    "ACA",
+    " D "
   ],
   "key": {
     "C": {
@@ -17,7 +17,7 @@
       "tag": "c:plates/steel"
     },
     "D": {
-      "item": "exile_core:silver_gear"
+      "item": "immersiveengineering:radiator"
     }
   },
   "result": {

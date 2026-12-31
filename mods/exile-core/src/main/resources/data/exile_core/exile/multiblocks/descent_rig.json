@@ -20,10 +20,13 @@
     ]
   ],
   "keys": {
-    "B": "exile_core:lead_bricks",
+    "B": "chemlib:lead_metal_block",
     "S": "minecraft:iron_bars",
     "C": "exile_core:descent_brake",
-    "a": "create:metal_girder",
+    "a": [
+      "exile_core:descent_pawl",
+      "exile_core:tuned_descent_pawl"
+    ],
     "b": "create:gearbox",
     "c": "create:shaft",
     "d": "create:flywheel",

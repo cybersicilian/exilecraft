@@ -116,6 +116,10 @@ public final class ForgeEvents {
         BlockState state = level.getBlockState(pos);
         FluidState fluid = level.getFluidState(pos);
         long now = level.getGameTime();
+        // Match the same bath the smithy reads, without replacing the vessel or consuming a brew.
+        if (com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlockEntity.isWaterBath(level, pos)) {
+            fluid = net.minecraft.world.level.material.Fluids.WATER.defaultFluidState();
+        }
         Optional<ForgeTable.Quench> bath = ForgeTable.quenchAt(state, fluid);
         if (bath.isPresent()) {
             return quench(player, held, metal.get(), bath.get(), pos, now);

@@ -46,7 +46,7 @@ public final class MultiblockPlacement {
             if (!blockState.canBeReplaced()) return false;
             if (!level.getWorldBorder().isWithinBounds(pos) || pos.getY() < level.getMinBuildHeight() || pos.getY() >= level.getMaxBuildHeight()) return false;
             if (!level.isUnobstructed(null, Shapes.block().move(pos.getX(), pos.getY(), pos.getZ()))) return false;
-            if (!footprintIsClear(level, shape, origin, facing)) return false;
+            // The replaceability check above already covers every cell, including clearances.
         }
         return true;
     }

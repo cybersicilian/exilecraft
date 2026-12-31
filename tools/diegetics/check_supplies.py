@@ -102,10 +102,10 @@ def court(kit):
 
 
 def transfers(kits):
-    """A structural hopper is inert until formed. No demonstration may use one as transport."""
+    """No kit should rely on disabled hopper transfer."""
     hopper = "minecraft:hopper"
     holders = {key for key, kit in kits.items() if not key.startswith("_") and hopper in fixture(kit)}
-    require(holders == {"exile_core:catalytic_plant"}, "check every hopper socket, vanilla transfer is off")
+    require(not holders, "check every hopper socket, vanilla transfer is off")
     factory = kits["exile_core:process_factory"]
     blocks = {tuple(b["at"]): b["block"] for b in factory["blocks"] if "to" not in b}
     require(blocks.get((3, 0, 3)) == "exile_core:factory_port[role=item_in]"

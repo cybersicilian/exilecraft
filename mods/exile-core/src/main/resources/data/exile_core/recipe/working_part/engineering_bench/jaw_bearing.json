@@ -2,13 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "ABA",
-    " C ",
-    "ABA"
+    "A A",
+    "BCB"
   ],
   "key": {
     "C": {
-      "item": "create:andesite_casing"
+      "item": "create:mechanical_bearing"
     },
     "A": {
       "item": "exile_core:steel_gear"

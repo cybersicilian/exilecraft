@@ -1,43 +1,52 @@
 {
  "mod": "satiscraftory",
- "about": "Big-grid recipes (#700) for Satiscraftory's buildings (factory-sim, #1141). Ian, 2026-11-30: move the factory stuff into normal crafting. Each building is made at the bench from the materials its old building cost asked for; the build gun now spends the crafted building (its building_costs data name the building itself) and demolishing refunds it. Generated into the data pack by tools/progression/big_recipes.py; ledger rows from tools/progression/generators/minetorio/gen_minetorio.py.",
+ "about": "Act 6 factory buildings. One paid assembly per placement. Bench and mechanical routes share the component layout and output count. The gun and demolition use building_costs.",
  "recipes": [
   {
    "item": "satiscraftory:miner_mk1",
    "id": "satiscraftory:miner_mk1",
    "new": true,
    "pattern": [
-    "SXSXS",
-    "SE ES",
-    "SXSXS",
+    " XCX ",
+    "SEAES",
+    "XGMGX",
+    " SRS ",
     "  R  "
    ],
    "key": {
     "S": "#c:plates/steel",
     "X": "satiscraftory:screws",
+    "R": "#c:rods/steel",
     "E": "minecraft:echo_shard",
-    "R": "#c:rods/steel"
+    "A": "create:shaft",
+    "G": "create:cogwheel",
+    "M": "immersiveengineering:component_steel",
+    "C": "immersiveengineering:coil_lv"
    },
    "category": "misc",
-   "why": "A steel frame bolted with screws over a steel drill rod; echo shards listen for the node under it (5x4, Act 6)."
+   "why": "Centre the winding over the shaft. Set echo pickups on either side. Twin gears turn the bolted steel drive and its two-section drill rod."
   },
   {
    "item": "satiscraftory:biomass_burner",
    "id": "satiscraftory:biomass_burner",
    "new": true,
    "pattern": [
-    "SWSWS",
-    "R   R",
-    "R   R",
-    "SSSSS"
+    " SWWS",
+    " RCR ",
+    " B B ",
+    "SIIIS",
+    " SSS "
    ],
    "key": {
     "S": "#c:plates/steel",
+    "R": "#c:rods/steel",
     "W": "#c:wires/copper",
-    "R": "#c:rods/iron"
+    "I": "#c:rods/iron",
+    "C": "immersiveengineering:coil_lv",
+    "B": "immersiveengineering:blastbrick"
    },
    "category": "misc",
-   "why": "An open steel firebox on iron-rod grates, copper wire across the top to carry the power out (5x4, Act 6)."
+   "why": "Set the copper winding between the uprights. Leave the fuel throat open between two refractory cheeks over the iron grate. Lead both wires through the steel cap."
   },
   {
    "item": "satiscraftory:power_pole_mk1",
@@ -45,18 +54,40 @@
    "new": true,
    "count": 4,
    "pattern": [
-    "WRW",
-    " R ",
-    " R ",
-    " R ",
-    " R "
+    "LWRWL",
+    "  R  ",
+    "  R  ",
+    "  R  ",
+    "  R  "
    ],
    "key": {
+    "R": "#c:rods/steel",
     "W": "#c:wires/copper",
-    "R": "#c:rods/steel"
+    "L": "immersiveengineering:connector_lv_relay"
    },
    "category": "misc",
-   "why": "A steel mast with copper wire at its head; four to a craft, since poles go up in lines (3x5, Act 6)."
+   "why": "Seat the two insulated wire ends on the crossarm. The five rods still make a four-pole line."
+  },
+  {
+   "item": "satiscraftory:power_tower",
+   "id": "satiscraftory:power_tower",
+   "new": true,
+   "category": "misc",
+   "pattern": [
+    "LWXWL",
+    " R R ",
+    "S X S",
+    " R R ",
+    "S   S"
+   ],
+   "why": "Suspend two insulated terminals from a bolted crossarm. Brace both legs through the second bolt and seat them on separate steel feet.",
+   "key": {
+    "S": "#c:plates/steel",
+    "X": "satiscraftory:screws",
+    "R": "#c:rods/steel",
+    "W": "#c:wires/copper",
+    "L": "immersiveengineering:connector_lv_relay"
+   }
   }
  ]
 }

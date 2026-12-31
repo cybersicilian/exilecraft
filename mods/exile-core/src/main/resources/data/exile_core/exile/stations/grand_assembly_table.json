@@ -23,6 +23,26 @@
     }
   },
   "recipes": [
+    "exile_core:working_part/engineering_bench/acid_impeller",
+    "exile_core:working_part/engineering_bench/draught_valve",
+    "exile_core:working_part/engineering_bench/earth_bus",
+    "exile_core:working_part/engineering_bench/index_wheel",
+    "exile_core:working_part/engineering_bench/injection_lens",
+    "exile_core:working_part/engineering_bench/installation_bedrock_crown",
+    "exile_core:working_part/engineering_bench/installation_density_ram",
+    "exile_core:working_part/engineering_bench/installation_dewpoint_tube",
+    "exile_core:working_part/engineering_bench/installation_entanglement_frame",
+    "exile_core:working_part/engineering_bench/installation_parallax_array",
+    "exile_core:working_part/engineering_bench/installation_plasma_tuyere",
+    "exile_core:working_part/engineering_bench/installation_shadow_aperture",
+    "exile_core:working_part/engineering_bench/installation_shock_baffle",
+    "exile_core:working_part/engineering_bench/installation_sortie_rack",
+    "exile_core:working_part/engineering_bench/installation_tidal_lock",
+    "exile_core:working_part/engineering_bench/sintering_die",
+    "exile_core:working_part/engineering_bench/solar_collector",
+    "exile_core:working_part/engineering_bench/tempering_tuyere",
+    "exile_core:working_part/engineering_bench/vacuum_trap",
+    "exile_core:working_part/engineering_bench/veil_prism",
     "exile_core:duratium_machine_frame"
   ],
   "also": [

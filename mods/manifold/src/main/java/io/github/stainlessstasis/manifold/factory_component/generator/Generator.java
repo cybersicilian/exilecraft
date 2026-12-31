@@ -87,6 +87,7 @@ public class Generator implements Port, PowerProducingFactoryComponent {
     }
 
     public int tryExtractHeld(int amount) {
+        if (amount <= 0 || heldCount <= 0) return 0;
         int taken = Math.min(amount, heldCount);
         heldCount -= taken;
         if (heldCount == 0) heldItemId = null;
@@ -102,11 +103,9 @@ public class Generator implements Port, PowerProducingFactoryComponent {
         if (burning || heldItemId == null || heldCount <= 0) return;
 
         GeneratorFuel fuel = ManifoldGeneratorFuels.get(generatorType, heldItemId);
-        if (fuel == null) {
-            heldItemId = null;
-            heldCount = 0;
-            return;
-        }
+        // A pack reload may withdraw a fuel recipe while an earlier load is still burning.
+        // Keep the remaining stack available for withdrawal. Only a valid burn spends it.
+        if (fuel == null) return;
 
         burningItemId = heldItemId;
         burnDurationTicks = fuel.burnTicks();

@@ -19,7 +19,10 @@
     "B": "minecraft:blackstone",
     "S": "minecraft:iron_bars",
     "C": "exile_core:breaker_jaw",
-    "a": "create:andesite_casing",
+    "a": [
+      "exile_core:jaw_bearing",
+      "exile_core:tuned_jaw_bearing"
+    ],
     "b": "create:gearbox",
     "c": "create:mechanical_piston",
     "d": "exile_core:steel_pillar",

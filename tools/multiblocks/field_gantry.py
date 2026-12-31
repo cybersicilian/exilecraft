@@ -16,6 +16,7 @@ Output: mods/exile-core/src/main/resources/data/exile_core/exile/multiblocks/fie
 from __future__ import annotations
 
 import json
+import engineering
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,7 +50,7 @@ def gantry(length: int) -> dict:
                      "kept chest. The plot (I) is soil below and crops above. Act 6."),
         "controller": "C",
         "layers": [soil, plot],
-        "keys": KEYS,
+        "keys": engineering.construction("field_gantry", KEYS),
         "form": {
             "group": "field_gantry",
             "keep": ["K", "B"],

@@ -14,7 +14,10 @@
     "limit": 3,
     "keys": {
       "P": "create:fluid_pipe",
-      "E": "minecraft:copper_block"
+      "E": [
+        "minecraft:copper_block",
+        "immersiveengineering:coil_lv"
+      ]
     },
     "layers": [
       [

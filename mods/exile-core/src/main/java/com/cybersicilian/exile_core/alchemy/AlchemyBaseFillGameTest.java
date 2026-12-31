@@ -78,6 +78,10 @@ public final class AlchemyBaseFillGameTest {
         use(h, p, at, new ItemStack(Items.WATER_BUCKET));
         AlchemistCauldronBlockEntity be = (AlchemistCauldronBlockEntity) h.getLevel().getBlockEntity(at);
         h.assertTrue(be != null && be.plainWater() && be.waterLevels() == 3, "a bucket fills the pot with three thirds");
+        h.assertTrue(AlchemistCauldronBlockEntity.isWaterBath(h.getLevel(), at), "filled iron bath");
+        var station = at.east();
+        h.assertTrue(com.cybersicilian.exile_core.workshop.WorkshopScanner.room(h.getLevel(), station, "smithy")
+                .kinds().contains("quench"), "the smithy should see the bath");
         be.drawWater();
         use(h, p, at, new ItemStack(Items.WATER_BUCKET));
         ItemStack held = p.getMainHandItem();
@@ -91,6 +95,9 @@ public final class AlchemyBaseFillGameTest {
                 + be.waterLevels() + " thirds, hand " + p.getMainHandItem());
         be.drawWater();
         use(h, p, at, p.getMainHandItem());
+        h.assertFalse(AlchemistCauldronBlockEntity.isWaterBath(h.getLevel(), at), "empty bath");
+        h.assertFalse(com.cybersicilian.exile_core.workshop.WorkshopScanner.room(h.getLevel(), station, "smithy")
+                .kinds().contains("quench"), "empty iron should not grant a tier");
         h.assertTrue(!be.hasLiquid() && Measure.contents(p.getMainHandItem()).getAmount() == 667,
                 "an empty bucket draws two thirds as 667 mB, hand " + p.getMainHandItem());
         h.succeed();

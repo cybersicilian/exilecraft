@@ -8,7 +8,10 @@
   "keys": {
     "C": "minecraft:chiseled_stone_bricks",
     "G": "minecraft:copper_grate",
-    "S": "minecraft:stone_bricks",
+    "S": [
+      "minecraft:cut_copper",
+      "minecraft:waxed_cut_copper"
+    ],
     "P": "minecraft:flower_pot",
     "A": "exile_core:heartblood_altar"
   },

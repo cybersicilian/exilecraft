@@ -34,12 +34,23 @@
     ]
   ],
   "keys": {
-    "B": "minecraft:polished_basalt",
+    "B": [
+      "minecraft:basalt",
+      "minecraft:polished_basalt",
+      "minecraft:smooth_basalt"
+    ],
     "S": "minecraft:magma_block",
     "C": "exile_core:draught_valve",
-    "a": "minecraft:red_nether_bricks",
+    "a": [
+      "minecraft:basalt",
+      "minecraft:polished_basalt",
+      "minecraft:smooth_basalt"
+    ],
     "b": "exile_core:pyrrhium_coil",
-    "c": "exile_core:steel_grate",
+    "c": [
+      "exile_core:ember_register",
+      "exile_core:tuned_ember_register"
+    ],
     "d": "neovitae:bloodstone",
     "e": "neovitae:rune_blank"
   },

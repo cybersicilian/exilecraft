@@ -35,6 +35,33 @@ import java.util.List;
 public final class EdgeGameTests {
     private EdgeGameTests() {}
 
+    @GameTest(template = "empty_5x3x5", timeoutTicks = 40)
+    public static void extractingFromAFullProducerWakesItOnce(GameTestHelper helper) {
+        var clock = new io.github.stainlessstasis.manifold.util.Scheduler();
+        var producer = new io.github.stainlessstasis.manifold.factory_component.producer.Producer(
+                io.github.stainlessstasis.manifold.util.ItemUtils.idOf(Items.RAW_IRON), 10, FactoryNetwork.NO_OP_PORT, clock);
+        var port = io.github.stainlessstasis.manifold.factory_component.PortItemHandlers.producer(() -> producer);
+        int cap = producer.getBufferCapacity();
+        producer.restoreBuffered(cap);
+        clock.tick(10);
+        if (port.extractItem(0, 2, true).getCount() != 2 || producer.getBufferedCount() != cap
+                || !clock.isEmpty()) helper.fail("a quote mutated the full output");
+        port.extractItem(0, 1, false);
+        port.extractItem(0, 1, false);
+        if (clock.pendingCount() != 1) helper.fail("expected a single restart");
+        clock.tick(19);
+        if (producer.getBufferedCount() != cap - 2) helper.fail("early output");
+        producer.setPowered(false);
+        clock.tick(30);
+        if (producer.getBufferedCount() != cap - 2) helper.fail("output without power");
+        producer.setPowered(true);
+        clock.tick(31);
+        if (producer.getBufferedCount() != cap - 1) helper.fail("lost remaining cycle");
+        clock.tick(41);
+        if (producer.getBufferedCount() != cap) helper.fail("wrong refill");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty_5x3x5", timeoutTicks = 200)
     public static void feIntoTheGridInterfacePowersAMachine(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();

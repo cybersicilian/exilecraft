@@ -39,7 +39,7 @@ public final class FacadeGameTest {
         var f=FormGameTest.build(h,ResourceLocation.parse("exile_core:machine_shop"),FormGameTest.hammer());
         var c=f.controller();
         var level=h.getLevel();
-        var frame=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:brass_machine_frame"));
+        var frame=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:steel_machine_frame"));
         var cell=c.offset(-2,0,1);
         var at=h.absolutePos(cell);
         var actor=FakePlayerFactory.get(level,new GameProfile(UUID.randomUUID(),"FrameBuilder"));
@@ -92,7 +92,7 @@ public final class FacadeGameTest {
         var f=FormGameTest.build(h,ResourceLocation.parse("exile_core:machine_shop"),FormGameTest.hammer());
         var c=f.controller();
         var level=h.getLevel();
-        var frame=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:brass_machine_frame"));
+        var frame=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:steel_machine_frame"));
         for (int x:new int[]{-2,-1,1,2}) h.setBlock(c.offset(x,0,1),frame);
         var cell=c.offset(-2,0,1);
         var at=h.absolutePos(cell);
@@ -129,7 +129,7 @@ public final class FacadeGameTest {
         h.assertTrue(receiver!=null && level.getCapability(power,at,edge)==null,"cross-face leak");
         int moved=0;
         for (int i=0;i<8;i++) moved+=receiver.receiveEnergy(1200,false);
-        h.assertTrue(moved==7500,"brass frame throttled cobalt receiver "+moved);
+        h.assertTrue(moved==7500,"steel frame throttled cobalt receiver "+moved);
         var hatch=FacadeItem.stack(Role.OUTPUT,1);
         var hatchType=hatch.getItem();
         player.setPos(Vec3.atCenterOf(at.west(2)));

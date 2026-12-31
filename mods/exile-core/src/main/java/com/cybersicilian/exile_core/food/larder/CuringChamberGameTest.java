@@ -89,6 +89,36 @@ public final class CuringChamberGameTest {
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, salted, hit);
             h.assertTrue(salted.isEmpty(), "two salted cuts hang on one chain");
 
+            // Two lofts emptied in sequence and saved between removals. No world drops or extra live hooks.
+            var storage = new net.minecraft.nbt.CompoundTag();
+            var lo = new BlockPos(0,2,0);
+            var hi = new BlockPos(0,5,0);
+            var registry = level.registryAccess();
+            var held = new ChamberRacks();
+            var active = new ChamberRacks();
+            var stocker = player.getUUID();
+            for (var spot : java.util.List.of(hi, lo)) {
+                var meat = new ItemStack(Items.BEEF);
+                meat.set(Pelts.SALTED.get(), Unit.INSTANCE);
+                active.add(spot);
+                h.assertTrue(active.at(spot).hang(meat, 10L, stocker), "fixture failed to hang meat");
+                held.park(spot, active.remove(spot));
+                held.storeReserve(storage, registry);
+                held = ChamberRacks.reserve(storage.copy(),registry);
+            }
+            h.assertTrue(ChamberRacks.reserveCount(storage) == 2 && active.all().isEmpty(), "lost or shared hook");
+            active.restore(lo, held, registry, 40L);
+            held.storeReserve(storage, registry);
+            var hook = active.at(lo).save(registry).getCompound(0);
+            h.assertTrue(hook.getLong("last") == 40 && hook.getDouble("cool") == 0
+                    && hook.getUUID("stocker").equals(stocker), "storage aged or changed ownership");
+            h.assertTrue(ChamberRacks.reserveCount(storage) == 1 && held.at(hi) != null, "wrong offset restored");
+            var recovered = held.at(hi).takeDown(level,null);
+            h.assertTrue(recovered.has(Pelts.SALTED.get()) && !recovered.has(ExileFood.CURED.get())
+                    && held.at(hi).takeDown(level,null).isEmpty(), "wrong cut or double collection");
+            held.storeReserve(storage,registry);
+            h.assertTrue(ChamberRacks.reserveCount(storage) == 0, "removed hook retained");
+
             MachinePlates.refresh(master);
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
             h.assertTrue(plate.isPresent(), "the wall by the door carries the chamber's plate");

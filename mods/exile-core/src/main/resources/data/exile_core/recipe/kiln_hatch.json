@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "BIB",
+    "IBB",
     "B B",
-    "BIB"
+    "IBB"
   ],
   "key": {
     "B": {

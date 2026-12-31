@@ -182,6 +182,13 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
 
     public static final int WATER_FULL = 3;
 
+    /** A filled iron bath is reusable just like a water cauldron. Clay and active brews are excluded. */
+    public static boolean isWaterBath(net.minecraft.world.level.Level level, BlockPos pos) {
+        return level.getBlockState(pos).is(AlchemyRegistry.CAULDRON.get())
+                && level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity bath
+                && bath.waterLevels() > 0 && bath.plainWater();
+    }
+
     /** Water with nothing added yet: it still serves as a cauldron of water (bottles, buckets, washing). */
     public boolean plainWater() {
         if (!"water".equals(mapId) || bottling()) return false;

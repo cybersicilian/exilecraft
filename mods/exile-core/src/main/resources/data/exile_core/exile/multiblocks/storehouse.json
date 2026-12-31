@@ -34,22 +34,16 @@
   ],
   "keys": {
     "F": [
-      "minecraft:oak_planks",
-      "minecraft:stone_bricks",
-      "#minecraft:planks",
-      "minecraft:cobblestone"
+      "minecraft:cobblestone",
+      "#c:cobblestones",
+      "minecraft:stone_bricks"
     ],
     "W": [
       "minecraft:oak_log",
-      "minecraft:spruce_log",
-      "#minecraft:logs",
-      "#minecraft:planks"
+      "#minecraft:logs"
     ],
     "R": [
       "minecraft:oak_stairs",
-      "minecraft:spruce_stairs",
-      "#minecraft:planks",
-      "#minecraft:wooden_slabs",
       "#minecraft:wooden_stairs"
     ],
     "D": [

@@ -1,8 +1,9 @@
 {
   "gravel_riddle": {
     "id": "riddle_mesh",
-    "name": "Woven Riddle",
-    "role": "Catch flint in a knotted screen.",
+    "machine_name": "Sifter",
+    "name": "Sifter Mesh",
+    "role": "Separate loose material with a knotted screen.",
     "pattern": [
       "SS",
       "CC"
@@ -354,15 +355,19 @@
     "name": "Sintering Die",
     "role": "Hold powder under the ram while the arc fires.",
     "pattern": [
-      "S S",
-      "BPB",
-      "SGS"
+      "SQICQS",
+      "RBPPBR",
+      " SGGS "
     ],
     "key": {
       "S": "#c:plates/steel",
       "B": "alloyed:steel_block",
       "P": "#c:ingots/platinum",
-      "G": "exile_core:steel_gear"
+      "G": "exile_core:steel_gear",
+      "Q": "oritech:magnetic_coil",
+      "I": "oritech:accelerator_sensor",
+      "C": "oritech:processing_unit",
+      "R": "immersiveengineering:radiator"
     },
     "casing": "exile_core:block/steel_tiles"
   },

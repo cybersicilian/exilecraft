@@ -1,0 +1,790 @@
+{
+  "fortStock": [
+    "createbigcannons:cannon_mount",
+    "exile_command:alarm_bell",
+    "exile_core:ammo_crate",
+    "exile_core:arrow_rack",
+    "exile_core:arrow_turret",
+    "exile_core:fire_control",
+    "exile_core:listening_drum",
+    "exile_core:musket_turret",
+    "minecraft:bell",
+    "minecraft:lantern",
+    "minecraft:lodestone",
+    "minecraft:soul_lantern",
+    "tconstruct:tinkers_anvil"
+  ],
+  "directions": {
+    "exile_tinkers:gun_stock": {
+      "consumes": {
+        "minecraft:stick": 1
+      },
+      "requires": [
+        "tconstruct:small_blade"
+      ]
+    },
+    "exile_tinkers:gun_barrel": {
+      "consumes": {
+        "minecraft:copper_ingot": 3
+      },
+      "requires": [
+        "exile_tinkers:loose_stone",
+        "minecraft:andesite"
+      ]
+    },
+    "exile_tinkers:gun_lock": {
+      "consumes": {
+        "minecraft:copper_ingot": 1
+      },
+      "requires": [
+        "exile_tinkers:loose_stone",
+        "minecraft:andesite"
+      ]
+    },
+    "exile_core:arrow_rack": {},
+    "exile_core:arrow_turret": {},
+    "exile_core:musket_turret": {},
+    "exile_core:ammo_crate": {},
+    "exile_core:fire_control": {},
+    "exile_core:listening_drum": {},
+    "exile_command:alarm_bell": {},
+    "createbigcannons:cannon_mount": {},
+    "minecraft:lantern": {},
+    "minecraft:soul_lantern": {},
+    "tconstruct:tinkers_anvil": {},
+    "exile_core:red_wire": {},
+    "draconicevolution:reactor_stabilizer": {
+      "requires": [
+        "draconicevolution:chaotic_crafting_injector"
+      ]
+    },
+    "draconicevolution:reactor_injector": {
+      "requires": [
+        "draconicevolution:chaotic_crafting_injector"
+      ]
+    }
+  },
+  "examples": {
+    "preheater": {
+      "act": 5,
+      "bill": {
+        "immersiveengineering:blastbrick_reinforced": 27,
+        "minecraft:hopper": 1,
+        "immersiveengineering:blastfurnace_preheater": 2
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "reactor": {
+      "act": 8,
+      "bill": {
+        "oritech:reactor_controller": 1,
+        "oritech:reactor_wall": 21,
+        "oritech:reactor_rod": 1,
+        "oritech:reactor_energy_port": 1,
+        "oritech:reactor_fuel_port": 1,
+        "oritech:reactor_absorber_port": 1,
+        "oritech:reactor_redstone_port": 1
+      }
+    },
+    "accelerator": {
+      "act": 8,
+      "bill": {
+        "oritech:accelerator_controller": 2,
+        "oritech:accelerator_ring": 1,
+        "oritech:accelerator_motor": 1,
+        "oritech:accelerator_sensor": 1,
+        "oritech:particle_collector_block": 1
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "speed_addon": {
+      "act": 7,
+      "bill": {
+        "oritech:fragment_forge_block": 1,
+        "oritech:machine_core_1": 7,
+        "oritech:machine_speed_addon": 1
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "efficiency_addon": {
+      "act": 7,
+      "bill": {
+        "oritech:fragment_forge_block": 1,
+        "oritech:machine_core_1": 7,
+        "oritech:machine_efficiency_addon": 1
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "yield_addon": {
+      "act": 7,
+      "bill": {
+        "oritech:fragment_forge_block": 1,
+        "oritech:machine_core_1": 7,
+        "oritech:machine_yield_addon": 1
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "diesel": {
+      "act": 7,
+      "bill": {
+        "createdieselgenerators:large_diesel_engine": 2,
+        "create:shaft": 2,
+        "create:fluid_pipe": 2
+      }
+    },
+    "casting": {
+      "act": 3,
+      "bill": {
+        "createbigcannons:casting_sand": 1,
+        "createbigcannons:sliding_breech_cast_mould": 1
+      }
+    },
+    "drill": {
+      "act": 3,
+      "bill": {
+        "createbigcannons:cannon_drill": 1,
+        "create:piston_extension_pole": 1,
+        "create:mechanical_pump": 1,
+        "create:shaft": 1,
+        "create:mechanical_bearing": 1
+      },
+      "requires": [
+        "job:rotation"
+      ]
+    },
+    "builder": {
+      "act": 4,
+      "bill": {
+        "createbigcannons:cannon_builder": 1,
+        "create:piston_extension_pole": 1,
+        "create:shaft": 1
+      },
+      "requires": [
+        "job:rotation"
+      ]
+    },
+    "network": {
+      "act": 7,
+      "bill": {
+        "ae2:controller": 1,
+        "ae2:fluix_glass_cable": 1
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "matrix": {
+      "act": 8,
+      "bill": {
+        "extendedae:assembler_matrix_frame": 44,
+        "extendedae:assembler_matrix_wall": 52,
+        "extendedae:assembler_matrix_pattern": 16,
+        "extendedae:assembler_matrix_crafter": 3,
+        "extendedae:assembler_matrix_speed": 5
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "virtual_machine": {
+      "act": 7,
+      "bill": {
+        "cyberspace:virtual_machine_core": 1,
+        "cyberspace:virtual_machine_casing": 20
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "blood_altar": {
+      "act": 5,
+      "bill": {
+        "neovitae:ara_vitae": 1,
+        "neovitae:rune_blank": 8
+      }
+    },
+    "infusion": {
+      "act": 5,
+      "bill": {
+        "vampirism:altar_infusion": 1,
+        "vampirism:altar_pillar": 2,
+        "vampirism:altar_tip": 1
+      }
+    },
+    "apparatus": {
+      "act": 4,
+      "bill": {
+        "ars_nouveau:arcane_core": 1,
+        "ars_nouveau:enchanting_apparatus": 1,
+        "ars_nouveau:arcane_pedestal": 8,
+        "ars_nouveau:source_jar": 1
+      },
+      "requires": [
+        "job:resonance"
+      ]
+    },
+    "dark_altar": {
+      "act": 5,
+      "bill": {
+        "goety:dark_altar": 1,
+        "goety:pedestal": 8
+      },
+      "requires": [
+        "job:resonance"
+      ]
+    },
+    "energy_core_1": {
+      "act": 8,
+      "bill": {
+        "draconicevolution:energy_core": 1,
+        "draconicevolution:energy_core_stabilizer": 4
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "energy_core_2": {
+      "act": 8,
+      "bill": {
+        "draconicevolution:energy_core": 1,
+        "draconicevolution:energy_core_stabilizer": 4,
+        "draconicevolution:draconium_block": 6
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "energy_core_3": {
+      "act": 8,
+      "bill": {
+        "draconicevolution:energy_core": 1,
+        "draconicevolution:energy_core_stabilizer": 4,
+        "draconicevolution:draconium_block": 26
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "energy_core_4": {
+      "act": 8,
+      "bill": {
+        "draconicevolution:energy_core": 1,
+        "draconicevolution:energy_core_stabilizer": 4,
+        "draconicevolution:draconium_block": 54,
+        "minecraft:redstone_block": 26
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "energy_core_5": {
+      "act": 8,
+      "bill": {
+        "draconicevolution:energy_core": 1,
+        "draconicevolution:energy_core_stabilizer": 4,
+        "draconicevolution:draconium_block": 90,
+        "minecraft:redstone_block": 80
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "energy_core_6": {
+      "act": 8,
+      "bill": {
+        "draconicevolution:energy_core": 1,
+        "draconicevolution:energy_core_stabilizer": 4,
+        "draconicevolution:draconium_block": 150,
+        "minecraft:redstone_block": 178
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "energy_core_7": {
+      "act": 8,
+      "bill": {
+        "draconicevolution:energy_core": 1,
+        "draconicevolution:energy_core_stabilizer": 4,
+        "draconicevolution:draconium_block": 210,
+        "minecraft:redstone_block": 328
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "energy_core_8": {
+      "act": 9,
+      "bill": {
+        "draconicevolution:energy_core": 1,
+        "draconicevolution:energy_core_stabilizer": 4,
+        "draconicevolution:draconium_block": 786,
+        "draconicevolution:awakened_draconium_block": 378
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "draconic_reactor": {
+      "act": 10,
+      "bill": {
+        "draconicevolution:reactor_core": 1,
+        "draconicevolution:reactor_stabilizer": 4,
+        "draconicevolution:reactor_injector": 1
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "fusion": {
+      "act": 8,
+      "bill": {
+        "draconicevolution:crafting_core": 1,
+        "draconicevolution:basic_crafting_injector": 8
+      },
+      "requires": [
+        "job:electricity"
+      ]
+    },
+    "boiler": {
+      "act": 2,
+      "bill": {
+        "create:steam_engine": 1,
+        "create:fluid_tank": 4,
+        "create:mechanical_pump": 1,
+        "create:fluid_pipe": 1,
+        "create:blaze_burner": 1,
+        "create:shaft": 1
+      },
+      "requires": [
+        "job:rotation"
+      ]
+    },
+    "tanks": {
+      "act": 1,
+      "bill": {
+        "create:fluid_tank": 2
+      }
+    },
+    "vault": {
+      "act": 3,
+      "bill": {
+        "create:item_vault": 3
+      }
+    },
+    "thruster_2": {
+      "act": 5,
+      "bill": {
+        "createpropulsion:thruster": 8
+      }
+    },
+    "thruster_3": {
+      "act": 5,
+      "bill": {
+        "createpropulsion:thruster": 27
+      }
+    }
+  },
+  "installations": {
+    "Smeltery": {
+      "examples": [
+        "smeltery"
+      ],
+      "scope": "Reference build"
+    },
+    "Scorched Foundry": {
+      "examples": [
+        "scorched_foundry"
+      ],
+      "scope": "Reference build"
+    },
+    "Coke Oven": {
+      "examples": [
+        "coke_oven"
+      ],
+      "scope": "Reference build"
+    },
+    "Crude Blast Furnace": {
+      "examples": [
+        "blast_furnace"
+      ],
+      "scope": "Reference build"
+    },
+    "Improved Blast Furnace": {
+      "examples": [
+        "improved_blast_furnace"
+      ],
+      "scope": "Reference build"
+    },
+    "Blast Furnace Preheater": {
+      "examples": [
+        "preheater"
+      ],
+      "scope": "Reference build"
+    },
+    "Excavator and Bucket Wheel": {
+      "examples": [
+        "excavator_full"
+      ],
+      "scope": "Reference build"
+    },
+    "Assembler": {
+      "examples": [
+        "assembler"
+      ],
+      "scope": "Reference build"
+    },
+    "Fragment Forge": {
+      "examples": [
+        "fragment_forge"
+      ],
+      "scope": "Reference build"
+    },
+    "Oritech Foundry": {
+      "examples": [
+        "foundry"
+      ],
+      "scope": "Reference build"
+    },
+    "Refinery": {
+      "examples": [
+        "refinery"
+      ],
+      "scope": "Reference build"
+    },
+    "Centrifuge": {
+      "examples": [
+        "centrifuge"
+      ],
+      "scope": "Reference build"
+    },
+    "Industrial Chiller": {
+      "examples": [
+        "cooler"
+      ],
+      "scope": "Reference build"
+    },
+    "Atomic Forge": {
+      "examples": [
+        "atomic_forge"
+      ],
+      "scope": "Reference build"
+    },
+    "Powered Furnace": {
+      "examples": [
+        "powered_furnace"
+      ],
+      "scope": "Reference build"
+    },
+    "Addon Splicer": {
+      "examples": [
+        "shrinker"
+      ],
+      "scope": "Reference build"
+    },
+    "Enderic Laser": {
+      "examples": [
+        "laser_arm"
+      ],
+      "scope": "Reference build"
+    },
+    "Bedrock Extractor": {
+      "examples": [
+        "deep_drill"
+      ],
+      "scope": "Reference build"
+    },
+    "Big Solar Panel": {
+      "examples": [
+        "big_solar_panel"
+      ],
+      "scope": "Reference build"
+    },
+    "Nuclear Reactor": {
+      "examples": [
+        "reactor"
+      ],
+      "scope": "Cold 3×3×3 stock with four ports and a rod"
+    },
+    "Particle Accelerator": {
+      "examples": [
+        "accelerator"
+      ],
+      "scope": "Two controllers, one ring segment, motor, sensor and collector. Extend to close the path"
+    },
+    "Speed Addon": {
+      "examples": [
+        "speed_addon"
+      ],
+      "scope": "Reference build"
+    },
+    "Efficiency Addon": {
+      "examples": [
+        "efficiency_addon"
+      ],
+      "scope": "Reference build"
+    },
+    "Yield Addon": {
+      "examples": [
+        "yield_addon"
+      ],
+      "scope": "Reference build"
+    },
+    "Modular Diesel Engine": {
+      "examples": [
+        "diesel"
+      ],
+      "scope": "Two sections plus shaft and pipe stock"
+    },
+    "Cannon Casting": {
+      "examples": [
+        "casting"
+      ],
+      "scope": "One mould and one sand stage before metal"
+    },
+    "Cannon Drill": {
+      "examples": [
+        "drill"
+      ],
+      "scope": "One extension with pump and bearing"
+    },
+    "Cannon Builder": {
+      "examples": [
+        "builder"
+      ],
+      "scope": "One extension stage"
+    },
+    "ME Controller": {
+      "examples": [
+        "network"
+      ],
+      "scope": "One powered node and a cable"
+    },
+    "Crafting CPU": {
+      "examples": [
+        "crafting_cpu"
+      ],
+      "scope": "Reference build"
+    },
+    "Quantum Network Bridge": {
+      "examples": [
+        "bridge_pair"
+      ],
+      "scope": "Reference build"
+    },
+    "Assembler Matrix": {
+      "examples": [
+        "matrix"
+      ],
+      "scope": "6×4×5 guide layout with 24 modules"
+    },
+    "Virtual Machine": {
+      "examples": [
+        "virtual_machine"
+      ],
+      "scope": "Twenty casing checks around the core"
+    },
+    "Mellarium": {
+      "examples": [
+        "mellarium"
+      ],
+      "scope": "Reference build"
+    },
+    "Fire Dragonforge": {
+      "examples": [
+        "dragonforge_fire"
+      ],
+      "scope": "Reference build"
+    },
+    "Ice Dragonforge": {
+      "examples": [
+        "dragonforge_ice"
+      ],
+      "scope": "Reference build"
+    },
+    "Lightning Dragonforge": {
+      "examples": [
+        "dragonforge_lightning"
+      ],
+      "scope": "Reference build"
+    },
+    "Blood Altar": {
+      "examples": [
+        "blood_altar"
+      ],
+      "scope": "First ring of eight runes"
+    },
+    "Altar of Infusion": {
+      "examples": [
+        "infusion"
+      ],
+      "scope": "One capped pillar module with the altar. Repeat pillars to suit the rite"
+    },
+    "Arcane Core": {
+      "examples": [
+        "apparatus"
+      ],
+      "scope": "Shared apparatus and eight pedestals"
+    },
+    "Enchanting Apparatus": {
+      "examples": [
+        "apparatus"
+      ],
+      "scope": "Same installation as Arcane Core"
+    },
+    "Infusion Altar": {
+      "examples": [
+        "crop_altar"
+      ],
+      "scope": "Same build as Infusion Pedestal"
+    },
+    "Infusion Pedestal": {
+      "examples": [
+        "crop_altar"
+      ],
+      "scope": "Same build as Infusion Altar"
+    },
+    "Dark Altar": {
+      "examples": [
+        "dark_altar"
+      ],
+      "scope": "Altar with eight pedestal positions"
+    },
+    "Gaia Guardian Arena": {
+      "examples": [
+        "gaia_arena"
+      ],
+      "scope": "Reference build"
+    },
+    "Energy Core": {
+      "examples": [
+        "energy_core_1",
+        "energy_core_2",
+        "energy_core_3",
+        "energy_core_4",
+        "energy_core_5",
+        "energy_core_6",
+        "energy_core_7",
+        "energy_core_8"
+      ],
+      "scope": "Tiers 1–8 with four external stabilizers"
+    },
+    "Core Stabilizer": {
+      "examples": [
+        "energy_core_1",
+        "energy_core_2",
+        "energy_core_3",
+        "energy_core_4",
+        "energy_core_5",
+        "energy_core_6",
+        "energy_core_7",
+        "energy_core_8"
+      ],
+      "scope": "Shared with Energy Core"
+    },
+    "Draconic Reactor": {
+      "examples": [
+        "draconic_reactor"
+      ],
+      "scope": "Cold containment hardware only"
+    },
+    "Fusion Crafting": {
+      "examples": [
+        "fusion"
+      ],
+      "scope": "Eight basic injector positions"
+    },
+    "Steam Boiler and Engines": {
+      "examples": [
+        "boiler"
+      ],
+      "scope": "Four tanks, pump, burner and one engine"
+    },
+    "Mechanical Crafter Wall": {
+      "examples": [
+        "wheel_crafters"
+      ],
+      "scope": "Shared wall and wheel pair"
+    },
+    "Fluid Tank": {
+      "examples": [
+        "tanks"
+      ],
+      "scope": "Two linked tanks"
+    },
+    "Item Vault": {
+      "examples": [
+        "vault"
+      ],
+      "scope": "Three linked vaults"
+    },
+    "Crushing Wheels": {
+      "examples": [
+        "wheel_crafters"
+      ],
+      "scope": "Shared wall and wheel pair"
+    },
+    "Windmill": {
+      "examples": [
+        "windmill"
+      ],
+      "scope": "Reference build"
+    },
+    "Large Thruster": {
+      "examples": [
+        "thruster_2",
+        "thruster_3"
+      ],
+      "scope": "2×2×2 and 3×3×3 banks"
+    },
+    "Rocket Shipyard": {
+      "loader": "celestech:rocket_shipyard"
+    },
+    "Launch Platform": {
+      "loader": "celestech:launch_platform"
+    },
+    "Drone Hangar": {
+      "loader": "celestech:drone_hangar"
+    },
+    "Star Radar": {
+      "loader": "celestech:star_radar"
+    },
+    "Giant Crucible": {
+      "loader": "celestech:giant_crucible"
+    },
+    "Stellar Fabricator": {
+      "loader": "celestech:stellar_fabricator"
+    },
+    "Nebula Condenser": {
+      "loader": "celestech:nebula_condenser"
+    },
+    "Matter Compactor": {
+      "loader": "celestech:matter_compactor"
+    },
+    "Dwarf Reactor": {
+      "loader": "celestech:dwarf_reactor"
+    },
+    "Penrose Engine": {
+      "loader": "celestech:penrose_engine"
+    },
+    "Gravitational Collapser": {
+      "loader": "celestech:gravitational_collapser"
+    },
+    "Supernova Chamber": {
+      "loader": "celestech:supernova_chamber"
+    },
+    "Dark Matter Collector": {
+      "loader": "celestech:dark_matter_collector"
+    }
+  }
+}

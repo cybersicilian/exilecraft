@@ -16,6 +16,7 @@ Output: mods/exile-core/src/main/resources/data/exile_core/exile/multiblocks/gra
 from __future__ import annotations
 
 import json
+import engineering
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,7 +54,7 @@ def silo(h: int) -> dict:
                      f"{9 * (h - 2)} blocks of grain space. Act 2, the Hearth era's look."),
         "controller": "C",
         "layers": layers,
-        "keys": KEYS,
+        "keys": engineering.construction("grain_silo", KEYS),
         "form": {
             "group": "grain_silo",
             "parts": PARTS,

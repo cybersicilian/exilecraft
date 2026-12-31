@@ -50,17 +50,17 @@ exile_core,exile_core:installation_storm_throat,Storm Throat,block,8,Smithing 55
 exile_core,exile_core:installation_neutron_monitor,Neutron Monitor,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Nuclear Reactor.
 exile_core,exile_core:installation_phase_clock,Phase Clock,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Particle Accelerator.
 exile_core,exile_core:installation_launch_gantry,Launch Gantry,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Rocket Shipyard.
-exile_core,exile_core:installation_bedrock_crown,Bedrock Crown,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Bedrock Extractor.
-exile_core,exile_core:installation_shadow_aperture,Shadow Aperture,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Dark Matter Collector.
-exile_core,exile_core:installation_sortie_rack,Sortie Rack,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Drone Hangar.
+exile_core,exile_core:installation_bedrock_crown,Bedrock Crown,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Bedrock Extractor.
+exile_core,exile_core:installation_shadow_aperture,Shadow Aperture,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Dark Matter Collector.
+exile_core,exile_core:installation_sortie_rack,Sortie Rack,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Drone Hangar.
 exile_core,exile_core:installation_stellar_bottle,Stellar Bottle,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Dwarf Reactor.
-exile_core,exile_core:installation_plasma_tuyere,Plasma Tuyere,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Giant Crucible.
-exile_core,exile_core:installation_tidal_lock,Tidal Lock,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Gravitational Collapser.
-exile_core,exile_core:installation_density_ram,Density Ram,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Matter Compactor.
-exile_core,exile_core:installation_dewpoint_tube,Dewpoint Tube,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Nebula Condenser.
+exile_core,exile_core:installation_plasma_tuyere,Plasma Tuyere,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Giant Crucible.
+exile_core,exile_core:installation_tidal_lock,Tidal Lock,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Gravitational Collapser.
+exile_core,exile_core:installation_density_ram,Density Ram,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Matter Compactor.
+exile_core,exile_core:installation_dewpoint_tube,Dewpoint Tube,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Nebula Condenser.
 exile_core,exile_core:installation_ergosphere_coupler,Ergosphere Coupler,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Penrose Engine.
-exile_core,exile_core:installation_entanglement_frame,Entanglement Frame,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Quantum Network Bridge.
-exile_core,exile_core:installation_parallax_array,Parallax Array,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Star Radar.
+exile_core,exile_core:installation_entanglement_frame,Entanglement Frame,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Quantum Network Bridge.
+exile_core,exile_core:installation_parallax_array,Parallax Array,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Star Radar.
 exile_core,exile_core:installation_stellar_spindle,Stellar Spindle,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Stellar Fabricator.
-exile_core,exile_core:installation_shock_baffle,Shock Baffle,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Supernova Chamber.
+exile_core,exile_core:installation_shock_baffle,Shock Baffle,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Supernova Chamber.
 exile_core,exile_core:installation_chaos_cage,Chaos Cage,block,10,Engineering 75 at the Engineering Bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Draconic Reactor.

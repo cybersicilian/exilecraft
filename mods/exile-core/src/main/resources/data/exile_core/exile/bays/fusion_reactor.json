@@ -17,7 +17,10 @@
       "G": "oritech:accelerator_ring",
       "F": "oritech:reactor_wall",
       "W": "exile_core:resonance_coil",
-      "S": "exile_core:lead_glass",
+      "S": [
+        "exile_core:lead_glass",
+        "oritech:industrial_glass_block"
+      ],
       "A": "minecraft:air"
     },
     "layers": [

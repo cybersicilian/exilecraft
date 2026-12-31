@@ -10,7 +10,7 @@
     "fe": 350000
   },
   "emergency_quench": {
-    "act": 8,
+    "act": 9,
     "ticks": 200,
     "name": "Emergency quench",
     "steps": [["oritech:reactor_controller"],["celestech:cryogenizer"],["exile_core:cinder_bath"]],
@@ -22,7 +22,7 @@
     "radius": 32
   },
   "flight_harness": {
-    "act": 8,
+    "act": 9,
     "ticks": 200,
     "name": "Flight harness",
     "steps": [["celestech:rocket_shipyard"],["celestech:launch_platform"],["exile_core:descent_rig"]],
@@ -34,7 +34,7 @@
     "radius": 40
   },
   "black_sky_navigation": {
-    "act": 8,
+    "act": 9,
     "ticks": 200,
     "name": "Black sky navigation",
     "steps": [["celestech:tracking_antenna","celestech:launch_platform"],["exile_core:horizon_scope"],["exile_core:observatory"]],
@@ -58,7 +58,7 @@
     "radius": 32
   },
   "pressurised_rescue": {
-    "act": 8,
+    "act": 9,
     "ticks": 240,
     "name": "Pressurised rescue",
     "steps": [["celestech:pem_electrolyzer"],["celestech:gas_centrifuge"],["exile_core:gas_wash_plant"],["exile_core:descent_rig"]],
@@ -70,7 +70,7 @@
     "radius": 32
   },
   "flight_armour_refit": {
-    "act": 8,
+    "act": 9,
     "ticks": 300,
     "name": "Flight armour refit",
     "steps": [["celestech:magnetic_rolling_mill"],["celestech:structure_loader"],["celestech:rocket_shipyard"]],
@@ -109,7 +109,7 @@
     "feed": {"item":"oritech:magnetic_coil","count":4},
     "extra": {"item":"createaddition:iron_rod","count":2},
     "kind": "PRODUCT",
-    "product": {"item":"createaddition:copper_spool","count":3}
+    "product": {"item":"createaddition:copper_spool","count":1}
   },
   "solar_maintenance": {
     "act": 8,
@@ -122,7 +122,7 @@
     "fe": 250000
   },
   "rehabilitation": {
-    "act": 8,
+    "act": 9,
     "ticks": 240,
     "name": "Rehabilitation",
     "steps": [["celestech:implant_table","celestech:implant_table_2","celestech:implant_table_3","celestech:implant_table_4","celestech:implant_table_5"],["celestech:surgery_chair"],["exile_core:soul_condenser"]],
@@ -146,7 +146,7 @@
     "radius": 48
   },
   "frost_scale_mantle": {
-    "act": 8,
+    "act": 9,
     "ticks": 240,
     "name": "Frost scale mantle",
     "steps": [["iceandfire:dragonforge_ice_core"],["celestech:cryogenizer"],["botania:gaia_pylon"]],
@@ -216,13 +216,13 @@
     "ticks": 240,
     "name": "Feedwater reclaim",
     "steps": [["hbm:rbmk_cooling_tower"],["celestech:pem_electrolyzer"],["oritech:cooler_block"]],
-    "feed": {"item":"minecraft:ice","count":8},
+    "feed": {"item":"minecraft:ice","count":12},
     "extra": {"item":"oritech:quartz_dust","count":4},
     "kind": "PRODUCT",
     "product": {"item":"minecraft:packed_ice","count":2}
   },
   "launch_reserve": {
-    "act": 8,
+    "act": 9,
     "ticks": 200,
     "name": "Launch reserve",
     "steps": [["celestech:structure_loader"],["celestech:tracking_antenna","celestech:launch_platform"],["draconicevolution:energy_core_stabilizer"]],
@@ -232,7 +232,7 @@
     "fe": 800000
   },
   "vector_thruster_overhaul": {
-    "act": 8,
+    "act": 9,
     "ticks": 220,
     "name": "Vector thruster overhaul",
     "steps": [["createpropulsion:thruster","createpropulsion:vector_thruster","createpropulsion:ion_thruster"],["celestech:magnetic_rolling_mill"],["celestech:rocket_shipyard"]],

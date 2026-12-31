@@ -15,15 +15,10 @@
   ],
   "keys": {
     "F": [
-      "create:andesite_casing",
-      "minecraft:stone_bricks",
-      "minecraft:bricks"
+      "immersiveengineering:steel_scaffolding_standard",
+      "create:metal_girder"
     ],
-    "V": [
-      "create:andesite_casing",
-      "minecraft:stone_bricks",
-      "minecraft:bricks"
-    ],
+    "V": "create:andesite_casing",
     "C": [
       "exile_core:cauldron",
       "minecraft:cauldron",
@@ -49,8 +44,8 @@
     "D": "create:depot",
     "P": "create:mechanical_press",
     "E": [
-      "minecraft:copper_block",
-      "#c:storage_blocks/copper"
+      "exile_core:press_platen",
+      "exile_core:tuned_press_platen"
     ]
   },
   "form": {
