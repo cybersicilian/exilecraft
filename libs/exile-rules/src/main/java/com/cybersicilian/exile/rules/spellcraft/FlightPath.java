@@ -36,6 +36,13 @@ public final class FlightPath {
     private final List<Trace> traces = new ArrayList<>();
     private final int count;
     private int tick, paths, hits;
+    // Report the operation itself. A beat can also be a waiting mine, a turn can be
+    // a disc, and hits on different rays do not prove a chain or penetration.
+    private Flight.Mod demonstrated;
+    public Optional<Flight.Mod> demonstrated() { return Optional.ofNullable(demonstrated); }
+    private void observe(Flight.Mod mod) {
+        if (demonstrated == null && plan.has(mod)) demonstrated = mod;
+    }
 
     private final class Ray {
         final int id = paths++;
@@ -46,6 +53,7 @@ public final class FlightPath {
         int bounces, pierce, chains, age, wait, drills;
         double lift, distance;
         boolean inbound, dead;
+        Flight.Mod follow;
         Contact attached;
         Ray(V3 pos, V3 dir, double phase, boolean shard) {
             this.pos = pos; this.dir = unit(dir); this.phase = phase; this.shard = shard;
@@ -53,7 +61,8 @@ public final class FlightPath {
             bounces = min(4, glyphs.bounce + (plan.has(BOUNCE) ? 2 : 0));
             pierce = min(5, glyphs.pierce + (plan.has(PIERCE) ? 2 : 0) + (plan.form() == LANCE ? 3 : plan.form() == ORB ? 1 : 0));
             chains = plan.has(CHAIN) ? 2 : 0;
-            lift = plan.form() == MORTAR ? .32 : 0;
+            // Arc back through a standing target at the ten-block practice mark.
+            lift = plan.form() == MORTAR ? .28 : 0;
         }
     }
 
@@ -172,6 +181,7 @@ public final class FlightPath {
     }
 
     private void turn(Ray r) {
+        if (plan.form() != DISC) observe(RETURN);
         r.inbound = true;
         r.dir = unit(origin.sub(r.pos));
         r.lift = 0;
@@ -224,8 +234,20 @@ public final class FlightPath {
         }
         if (!r.shard && (plan.has(PULSE) || plan.form()==ORB) && r.age % 8==0) {
             traces.add(new Trace(r.id,r.pos,r.pos,Mark.BEAT));
+            if (plan.form()!=ORB) observe(PULSE);
             Body b = target(w,r,1.6,false,false);
             if (b!=null && !strike(w,r,new Contact(b.id(),b.center(),V3.ZERO))) return;
+        }
+        if (demonstrated==null && !r.shard) {
+            if (r.id>0) {
+                observe(FAN); observe(SCATTER); observe(HELIX); observe(WALL); observe(CONSTELLATION);
+                if (!plan.splits()) observe(RING);
+            }
+            if (r.age>=2) {
+                observe(SPIRAL); observe(ZIGZAG); observe(WAVE); observe(CORKSCREW);
+                observe(ACCELERATE); observe(DECELERATE);
+                if (!r.inbound) observe(GRAVITY);
+            }
         }
         V3 extra = offset(r);
         if (!r.inbound && !r.shard) {
@@ -252,6 +274,7 @@ public final class FlightPath {
             return;
         }
         if (hit.solid() && r.bounces>0) {
+            if (r.bounces>glyphs.bounce) observe(BOUNCE);
             r.bounces--;
             r.dir = unit(r.dir.sub(hit.normal().scale(2*dot(r.dir,hit.normal()))));
             r.pos = r.pos.add(hit.normal().scale(.05));
@@ -293,6 +316,8 @@ public final class FlightPath {
     private boolean strike(FlightField w, Ray r, Contact hit) {
         if (hits>=MAX_HITS || !w.resolve(hit)) { r.dead=true; return false; }
         hits++;
+        if (!hit.solid() && r.follow!=null) observe(r.follow);
+        r.follow=null;
         if (!hit.solid()) r.struck.add(hit.id());
         traces.add(new Trace(r.id,r.pos,hit.point(),Mark.STRIKE));
         return true;
@@ -302,9 +327,13 @@ public final class FlightPath {
         if (plan.splits()) scatter(r);
         if (!hit.solid() && r.chains>0) {
             var b = target(w,r,6,false,false);
-            if (b!=null) { r.chains--; r.dir=unit(b.center().sub(r.pos)); return; }
+            if (b!=null) { r.follow=CHAIN; r.chains--; r.dir=unit(b.center().sub(r.pos)); return; }
         }
-        if (!hit.solid() && r.pierce>0) { r.pierce--; return; }
+        if (!hit.solid() && r.pierce>0) {
+            int nativePasses = glyphs.pierce + (plan.form()==LANCE ? 3 : plan.form()==ORB ? 1 : 0);
+            if (r.pierce>nativePasses) r.follow=PIERCE;
+            r.pierce--; return;
+        }
         if (!r.inbound && (plan.form()==DISC || plan.has(RETURN) || plan.has(BOOMERANG))) { turn(r); return; }
         r.dead=true;
     }
@@ -323,6 +352,8 @@ public final class FlightPath {
         for (int i=0; i<n && paths<MAX_PATHS; i++) {
             V3 direction = plan.has(RING) ? radial(i*PI*2/n,1).add(r.dir.scale(.16))
                     : r.dir.add(radial(i*PI*2/n,.62));
+            if (plan.form()!=SHARD) observe(FRAGMENT);
+            observe(RING);
             Ray fragment = new Ray(r.pos, direction, 0, true);
             fragment.struck.addAll(r.struck);
             rays.add(fragment);

@@ -12,6 +12,12 @@ import net.minecraft.world.item.ItemStack;
  * hammer blows and graded by the same rule.
  */
 public interface Plan {
+    /** Checked again for the actual maker before each blow, including the one that locks the joint. */
+    default boolean maySeat(net.minecraft.server.level.ServerPlayer maker) { return true; }
+
+    /** Re-seating the same piece must not mint crafting XP. */
+    default boolean trains() { return true; }
+
     /** Stable id the bench remembers its choice by. */
     ResourceLocation id();
 

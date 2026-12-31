@@ -1,0 +1,6 @@
+{
+  "parent": "exile_core:block/resonance_solar_collector",
+  "textures": {
+    "lamp": "minecraft:block/glowstone"
+  }
+}

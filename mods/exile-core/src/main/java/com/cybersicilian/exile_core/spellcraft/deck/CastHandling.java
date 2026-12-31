@@ -8,7 +8,7 @@ import com.cybersicilian.exile_core.skills.FightSync;
 import com.cybersicilian.exile_core.skills.SentinelPerks;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
+import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -75,7 +75,7 @@ public final class CastHandling {
         slot.putLong("seed",st.seed());
         CustomData.update(DataComponents.CUSTOM_DATA,wand,tag -> tag.put(KEY,slot));
         var held = preview(wand,VesselHolder.of(wand),cards).getLast();
-        p.displayClientMessage(Component.literal("↷ ").append(held.getHoverName()),true);
+        Cue.show(p,Cue.hands(p),held);
     }
 
     static boolean beam(ServerPlayer player) { return beaming == player; }

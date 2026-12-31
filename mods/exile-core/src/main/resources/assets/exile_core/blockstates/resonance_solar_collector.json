@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_core:block/resonance_solar_collector"
+    },
+    "lit=true": {
+      "model": "exile_core:block/resonance_solar_collector_lit"
+    }
+  }
+}

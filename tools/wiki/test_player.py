@@ -144,7 +144,7 @@ class PlayerWikiTests(unittest.TestCase):
     def test_spellbuilding_guides_link_both_ways_and_render_the_live_tables(self):
         with patch.object(build, "W", build.Wiki()), patch.object(build, "TITLE_MAP", {}):
             guides = [g for g in build.guides(None, False)
-                      if g["s"] in ("guide-magic", "guide-spellbuilding", "guide-wand-decks", "guide-glyph-recipes")]
+                      if g["s"] in ("guide-magic", "guide-spellbuilding", "guide-wand-decks", "guide-glyph-recipes", "guide-rune-power")]
             data = {"meta": {"reference": False}, "pages": [], "guides": guides, "items": {}}
             site = Site(data, lambda spec: None)
             player_content.connect(site, Atlas(site))
@@ -165,13 +165,33 @@ class PlayerWikiTests(unittest.TestCase):
                            "Winter’s Return", "Fireworks", "Thunderloom", "Will-o’-the-Wisp", "Dormant",
                            "E1-BJAES-ANAES-ANSQ6-9HJBJ-SB2BG-JACAE-ZJ9DH-A"):
                 self.assertIn(phrase, bodies["guide-spellbuilding"])
+            self.assertIn("guide-rune-power.html", bodies["guide-spellbuilding"])
+            power = bodies["guide-rune-power"]
+            self.assertIn("guide-spellbuilding.html", power)
+            for phrase in ("Hydroangeas", "Gourmaryllis", "Conduit Binder", "Resonance Distributor",
+                           "Conservation", "Livingrock", "Abundance", "Fluix", "Manasteel", "Cobalt",
+                           "Resonance Reclaimer", "Petal Apothecary", "Blood Altar", "Emergency"):
+                self.assertIn(phrase, power)
+            self.assertNotIn("{{", power)
+            spellbook = bodies["guide-spellbuilding"]
+            for phrase in ("2 m east", "36 Resonance", "46/450", "Train Arcana and Channeling"):
+                self.assertIn(phrase, spellbook)
+            for stale in ("Only spells spend", "directly underneath it", "one step east of the top-right"):
+                self.assertNotIn(stale, spellbook)
             decks = bodies["guide-wand-decks"]
+            for phrase in ("Check a Spell Against Your Wand", "Adept Focus", "Mage Conduit", "Familiar Inscription",
+                           "Upgrade Wand", "3 power", "9 complexity", "3 parallel", "Machine Gun", "Summoner"):
+                self.assertIn(phrase, decks)
             for phrase in ("Choose What to Test", "Build a Working Deck", "When Ripe Crop", "Is Not Powered",
                            "Growing Crop", "Seek Foe", "When Wet", "Repeat Ripe Crop", "Nature-tuned"):
                 self.assertIn(phrase, decks)
             self.assertNotIn("16 blocks each way", decks)
             topics = {g["s"]: g["topics"] for g in guides}
             for phrase in ("logic card", "when ripe crop", "growing crop", "is not powered", "seek foe", "when wet"):
+                self.assertIn(phrase, topics["guide-wand-decks"])
+            for phrase in ("priority", "hydroangeas", "gourmaryllis", "conduit", "blackstone"):
+                self.assertIn(phrase, topics["guide-rune-power"])
+            for phrase in ("wand capacity", "complexity", "parallel", "sockets"):
                 self.assertIn(phrase, topics["guide-wand-decks"])
             for phrase in ("spellforging", "resonance rune", "spell flights", "inscription", "recall"):
                 self.assertIn(phrase, topics["guide-spellbuilding"])

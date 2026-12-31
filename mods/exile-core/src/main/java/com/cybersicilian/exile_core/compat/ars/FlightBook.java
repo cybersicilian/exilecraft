@@ -52,6 +52,7 @@ public final class FlightBook {
         if (FMLEnvironment.dist.isClient()) FlightEditor.install(bus);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> last.clear());
         FlightCast.init(bus);
+        WandBook.init(bus);
     }
 
     public static int stamp(ItemStack stack,AbstractCaster<?> book) {

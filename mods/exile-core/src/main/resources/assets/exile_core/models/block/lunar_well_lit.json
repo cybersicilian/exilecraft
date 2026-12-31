@@ -1,0 +1,6 @@
+{
+  "parent": "exile_core:block/lunar_well",
+  "textures": {
+    "lamp": "minecraft:block/sea_lantern"
+  }
+}

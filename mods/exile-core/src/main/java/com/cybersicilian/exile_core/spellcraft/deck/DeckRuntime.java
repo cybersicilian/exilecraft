@@ -80,6 +80,17 @@ public final class DeckRuntime {
     }
 
     /** Whether a stack is a found card (it has charges); a deck card or a card written from known words isn't. */
+    static Optional<CardSource> binding(ItemStack stack) {
+        for (CardSource source:SOURCES) if (source.bound(stack).isPresent()) return Optional.of(source);
+        return Optional.empty();
+    }
+
+    static Optional<Card> inVessel(ItemStack vessel,ItemStack stack) {
+        var loose=card(stack);
+        if (loose.isPresent() || vessel==null || VesselHolder.inspect(vessel)==null) return loose;
+        return binding(stack).flatMap(source -> source.bound(stack)).map(p -> (Card)p);
+    }
+
     public static boolean found(ItemStack s) {
         return sourceOf(s).map(src -> src.found(s)).orElse(false);
     }
@@ -159,6 +170,8 @@ public final class DeckRuntime {
         if (player.getCooldowns().isOnCooldown(vessel.getItem())) return InteractionResultHolder.fail(vessel);
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.success(vessel);
         if (sp.isShiftKeyDown() && com.cybersicilian.exile_core.skills.ExileSkills.has(sp, CUT_THE_DECK)) return cutTheDeck(sp, vessel);
+        var live=VesselHolder.of(vessel);
+        if (live!=null) stats=live;
         Played r = play(sp, vessel, stats, empowered);
         if (r.outcome() == Outcome.BEYOND) return InteractionResultHolder.fail(vessel);
         player.getCooldowns().addCooldown(vessel.getItem(),
@@ -174,28 +187,37 @@ public final class DeckRuntime {
     /** One use, its cards {@code empowered} levels up for free (a charged staff). */
     public static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats, int empowered) {
         CastCards laid = CastCards.deck(wand);
+        if (laid.frame()!=null) stats=laid.frame().stats();
         DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
         int deferred = CastHandling.deferred(wand,st);
         boolean fusion = com.cybersicilian.exile_core.skills.ExileSkills.has(p,"channeling.spell_fusion");
         Deck.Cast cast = Vessel.deck(stats, laid.cards(), Optional.empty(), st.seed())
                 .at(st.cursor(), st.cycle()).cast(deferred, fusion ? 2 : 1);
+        if (!WandCheck.admit(p,laid,cast,false)
+                || cast.shot().isPresent() && !CircleGate.mayCast(p,Circles.ofShot(cast.shot().get())))
+            return new Played(Outcome.BEYOND,0,false);
         Deck after = cast.after();
-        wand.set(DeckItems.STATE.get(), new DeckItems.State(after.cursor(), after.cycle(), st.seed()));
-        if (cast.shot().isEmpty()) {
+        var next=new DeckItems.State(after.cursor(),after.cycle(),st.seed());
+        boolean staged=laid.modern() && cast.shot().isPresent();
+        if (!staged) {
+            wand.set(DeckItems.STATE.get(),next);
             if (cast.recharge()) CastHandling.clear(wand);
+        }
+        if (cast.shot().isEmpty()) {
             return new Played(Outcome.EMPTY, 0, cast.recharge());
         }
         Shot shot = cast.shot().get();
-        if (!CircleGate.mayCast(p, Circles.ofShot(shot))) {
-            wand.set(DeckItems.STATE.get(), st);
-            return new Played(Outcome.BEYOND, 0, false);
-        }
-        if (cast.recharge()) CastHandling.clear(wand);
         Cast c = new Cast(p, laid, stats.binding().burn(), stats.shaft().spread(), Math.max(0, empowered));
         walk(c, shot, Origin.caster(p), 1f);
         // Reprise plays the last draw again without spending a second card charge.
         if (cast.recharge() && com.cybersicilian.exile_core.skills.ExileSkills.has(p, REPRISE)) {
             walk(c, shot, Origin.caster(p), 1f);
+        }
+        if (staged) {
+            // A denied native play spends no turn. A deliberately skipped branch still moves to the next card.
+            if (laid.fired()==0 && laid.fizzles()>0) return new Played(Outcome.BEYOND,0,false);
+            wand.set(DeckItems.STATE.get(),next);
+            if (cast.recharge()) CastHandling.clear(wand);
         }
         return new Played(Outcome.CAST, laid.fired(), cast.recharge());
     }
@@ -234,12 +256,25 @@ public final class DeckRuntime {
     public static void playAll(ServerPlayer p, InteractionHand hand, Vessel.Stats stats, int empowered) {
         ItemStack vessel = p.getItemInHand(hand);
         if (p.getCooldowns().isOnCooldown(vessel.getItem())) return;
+        var hadState=vessel.has(DeckItems.STATE.get());
         var previous = vessel.getOrDefault(DeckItems.STATE.get(),DeckItems.State.TOP);
+        var all=CastCards.deck(vessel);
+        if (all.modern()) {
+            stats=all.frame().stats();
+            int minimum=com.cybersicilian.exile_core.skills.ExileSkills.has(p,"channeling.spell_fusion")?2:1;
+            var first=Vessel.deck(stats,all.cards(),Optional.empty(),previous.seed())
+                    .at(0,previous.cycle()).cast(CastHandling.deferred(vessel,previous),minimum);
+            if (!WandCheck.admit(p,all,first,true)) return;
+        }
         vessel.set(DeckItems.STATE.get(),new DeckItems.State(0,previous.cycle(),previous.seed()));
         for (int i = 0; i < Math.max(MOST_CASTS,stats.crystal().capacity()); i++) {
             Played r = play(p, vessel, stats, empowered);
             if (r.outcome() == Outcome.BEYOND) {
-                if (i==0) vessel.set(DeckItems.STATE.get(),previous);
+                if (i==0) {
+                    if (hadState) vessel.set(DeckItems.STATE.get(),previous);
+                    else vessel.remove(DeckItems.STATE.get());
+                    return;
+                }
                 break;
             }
             if (r.recharge()) break;
@@ -295,7 +330,8 @@ public final class DeckRuntime {
         List<Projectile> out = new ArrayList<>();
         switch (shot) {
             case Shot.Leaf l -> c.cards().play(c.caster(), l.card(),
-                    (source, card) -> fire(c, source, card, spread(c, from, source, card), strength, out));
+                    (source, card) -> fire(c, l.card(), source, card, spread(c, from, source, card),
+                            strength*c.cards().parts().strength(l.card().schoolTags()), out));
             case Shot.Together t -> t.shots().forEach(x -> out.addAll(walk(c, x, from, strength)));
             case Shot.Fanned f -> {
                 List<Shot> parts = f.shot() instanceof Shot.Together t ? t.shots() : List.of(f.shot());
@@ -345,7 +381,7 @@ public final class DeckRuntime {
         return from.aimed(from.dir().xRot(pitch).yRot(yaw).normalize());
     }
 
-    private static boolean fire(Cast c, CardSource source, ItemStack card, Origin from, float strength,
+    private static boolean fire(Cast c, Card.Payload payload, CardSource source, ItemStack card, Origin from, float strength,
                                 List<Projectile> out) {
         ServerPlayer p = c.caster();
         List<Projectile> caught = new ArrayList<>();
@@ -356,8 +392,10 @@ public final class DeckRuntime {
         int outerEmpowered = empowering;
         catching = caught;
         catchingFor = p;
+        var parent=active;
+        active=new LoadedCard(c.cards(),payload,card,from);
         firing = strength;
-        burning = c.burn();
+        burning = c.cards().parts().burn(c.burn(),payload.schoolTags());
         empowering = c.empowered();
         // A source that casts from the caster's eyes (Iron's) goes off at another point with the caster stood in there.
         var aim = SpellWounds.begin(p,from);
@@ -369,11 +407,14 @@ public final class DeckRuntime {
             if (back != null) back.restore(p);
             catching = outerCatch;
             catchingFor = outerFor;
+            active=parent;
             firing = outerStrength;
             burning = outerBurn;
             empowering = outerEmpowered;
         }
-        if (!from.atCaster() && back == null) relocate(caught, Origin.caster(p), from);
+        if (back==null && (!from.atCaster() || from.dir().distanceToSqr(p.getLookAngle())>1.0e-8)) relocate(caught, Origin.caster(p), from);
+        float reach=c.cards().parts().reach();
+        if (reach!=1f) caught.forEach(pr -> pr.setDeltaMovement(pr.getDeltaMovement().scale(reach)));
         if (strength != 1f) caught.forEach(pr -> STRENGTH.put(pr, strength));
         out.addAll(caught);
         return true;
@@ -419,6 +460,9 @@ public final class DeckRuntime {
      * otherwise. Each mod's cost hook multiplies by it (Ars' cost event; Iron's cards settle the difference after the
      * cast, {@code compat/irons/IronsCards}).
      */
+    private static LoadedCard active;
+    public static LoadedCard active(ServerPlayer player) { return catchingFor==player ? active : null; }
+    public static float reach() { return active==null?1f:active.parts().reach(); }
     public static float burn() { return burning; }
 
     /** The free Empowered levels on the card being fired: a source raises its spell that many levels, at no cost. */

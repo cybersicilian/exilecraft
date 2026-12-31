@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_core:block/soul_furnace"
+    },
+    "lit=true": {
+      "model": "exile_core:block/soul_furnace_lit"
+    }
+  }
+}

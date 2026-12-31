@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_core:block/lunar_well"
+    },
+    "lit=true": {
+      "model": "exile_core:block/lunar_well_lit"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "skill": "arcana",
+  "level": 20,
+  "recipes": [
+    "exile_core:lunar_well",
+    "exile_core:resonance_solar_collector"
+  ]
+}

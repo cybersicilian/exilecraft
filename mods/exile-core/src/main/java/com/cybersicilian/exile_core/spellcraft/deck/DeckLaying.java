@@ -52,7 +52,8 @@ public final class DeckLaying {
     public static boolean click(ItemStack vessel, Vessel.Stats stats, ItemStack other, Slot slot, ClickAction action,
                                 Player player, SlotAccess cursor, boolean benchOnly) {
         if (action != ClickAction.SECONDARY || !slot.allowModification(player)) return false;
-        boolean isCard = other.isEmpty() || DeckRuntime.card(other).isPresent();
+        var candidate=other.isEmpty()?Optional.<Card>empty():DeckRuntime.inVessel(vessel,other);
+        boolean isCard = other.isEmpty() || candidate.isPresent();
         if (!isCard) return false;
         // Channeling's Field Shuffle (#2421): a campfire or a bed serves as the bench. The server decides; it syncs the slot.
         if (benchOnly && !atBench(player) && !com.cybersicilian.exile_core.skills.ChannelingPerks.fieldShuffle(player)) {
@@ -66,12 +67,14 @@ public final class DeckLaying {
         } else {
             int act = player instanceof net.minecraft.server.level.ServerPlayer sp
                     ? com.cybersicilian.exile_core.progress.Acts.of(sp) : Integer.MAX_VALUE;
-            var refusal = refusal(cards, stats, DeckRuntime.card(other).orElseThrow(), act);
+            var refusal = refusal(cards, stats, candidate.orElseThrow(), act);
             if (refusal.isPresent()) {
                 no(player, refusal.get());
                 return true;
             }
+            if (!WandCheck.adding(player,vessel,other).accept(player)) return true;
             cards.add(other.split(1));
+            checkFutureDraws(vessel);
         }
         relay(vessel, cards);
         player.playSound(SoundEvents.BOOK_PAGE_TURN, 0.8f, 1.2f);
@@ -91,6 +94,27 @@ public final class DeckLaying {
             case NOT_YET -> Why.UNSKILLED;
             case WRONG_SCHOOL -> Why.WRONG_TOOL;
         });
+    }
+
+    /** Move one intact book from the hand after validating the prospective deck. Never copy it into two inventories. */
+    public static boolean bind(net.minecraft.server.level.ServerPlayer player,ItemStack wand,
+                               ItemStack expected,ItemStack selected) {
+        if (player.getMainHandItem()!=expected || expected.getCount()!=1 || selected.getCount()!=1
+                || VesselHolder.inspect(wand)==null || DeckRuntime.binding(selected).isEmpty()) return false;
+        if (!atBench(player) && !com.cybersicilian.exile_core.skills.ChannelingPerks.fieldShuffle(player)) return false;
+        if (!WandCheck.adding(player,wand,selected).accept(player)) return false;
+        var cards=DeckRuntime.cards(wand);
+        cards.add(selected);
+        checkFutureDraws(wand);
+        relay(wand,cards);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        player.getInventory().setChanged();
+        player.inventoryMenu.broadcastChanges();
+        return true;
+    }
+
+    static void checkFutureDraws(ItemStack vessel) {
+        if(vessel.getItem() instanceof VesselHolder holder)holder.checkFutureDraws(vessel);
     }
 
     /** Lays {@code cards} on {@code vessel} in place of its deck and starts the deck from the top. */

@@ -1,0 +1,6 @@
+{
+  "parent": "exile_core:block/leyline_tap",
+  "textures": {
+    "lamp": "minecraft:block/crying_obsidian"
+  }
+}

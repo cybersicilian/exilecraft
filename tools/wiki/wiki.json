@@ -982,7 +982,15 @@
       "title": "Spellbuilding",
       "blurb": "Write a bolt, test its flight and share a spell as a runic inscription.",
       "section": "Beyond Landfall",
-      "topics": "spell editor spell order amplify augment ledger precision spellbuilding spell building spells glyphs spellcraft channeling arcana resonance novice spell book ars nouveau scribe table parchment harm projectile scroll tome magic circle spellforging forge ward echo resonance rune wand spell flights runic inscription seed recall live preview trajectory forms modifiers cosmetics dragonfly black sun winter fireworks thunderloom wisp"
+      "topics": "spell editor spell order amplify augment ledger precision spellbuilding spell building spells glyphs spellcraft channeling arcana resonance novice spell book ars nouveau scribe table parchment harm projectile scroll tome magic circle spellforging forge ward echo resonance rune wand spell flights runic inscription seed recall live preview trajectory forms modifiers cosmetics dragonfly black sun winter fireworks thunderloom wisp survey train arcana mastery commissioning channeling experience wand capacity rune power upkeep charging"
+    },
+    {
+      "slug": "guide-rune-power",
+      "player_only": true,
+      "title": "Rune Power and Materials",
+      "blurb": "Power a circle, set reserve priorities and keep beds planted with marked Runes.",
+      "section": "Beyond Landfall",
+      "topics": "spellbuilding runic circle rune power resonance distributor priority reserve emergency conduit source jar attunement blackstone materials copper cobalt andesite alloy brass fluix manasteel source gem livingwood livingrock solar collector lunar well lightning rod geothermal crucible leyline tap soul furnace reclaimer hydroangeas endoflame munchdew gourmaryllis thermalily blood altar create water wheel pipe pump petal apothecary composter feeder nursery harvest plot wheat potato carrot"
     },
     {
       "slug": "guide-glyph-recipes",
@@ -998,7 +1006,7 @@
       "title": "Wands, Staves and Decks",
       "blurb": "Cut a focus, lay cards safely and combine spells with timing and logic.",
       "section": "Beyond Landfall",
-      "topics": "spellbuilding spell building wand staff staves deck cards magic focus crystal shaft binding starglass arcana bench twin cast timer trigger expiry echo divide fan branch seek repeat logic school charges liquid resonance unravel logic card when ripe crop growing crop is not powered lever switch harvest wheat field grow creature foe ally player undead arthropod wounded stained animal sheep shear seek foe when wet stain oiled chilled burning shocked bloody hallowed cursed ore log block water lava gather timber freeze crossing drain pool cut wool dispel leap"
+      "topics": "spellbuilding spell building wand staff staves deck cards magic focus crystal shaft binding starglass arcana bench twin cast timer trigger expiry echo divide fan branch seek repeat logic school charges liquid resonance unravel logic card when ripe crop growing crop is not powered lever switch harvest wheat field grow creature foe ally player undead arthropod wounded stained animal sheep shear seek foe when wet stain oiled chilled burning shocked bloody hallowed cursed ore log block water lava gather timber freeze crossing drain pool cut wool dispel leap wand capacity fittings focus conduit binding sockets inscription upgrade machine gun siege programmer summoner elementalist artificer dragonfly parallel complexity"
     },
     {
       "slug": "guide-automation",

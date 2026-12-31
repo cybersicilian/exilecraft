@@ -33,6 +33,11 @@ public final class Salvage implements PlanSource {
 
     /** A single Tinkers piece built from parts: ammo and other stacking tools would come apart into more than went in. */
     static boolean salvageable(ItemStack stack) {
+        if (stack.getItem() instanceof com.cybersicilian.exile_tinkers.vessel.VesselItem item) {
+            var frame=item.frame(stack);
+            if (!frame.valid() || !frame.build().parts().isEmpty()
+                    || !com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime.cards(stack).isEmpty()) return false;
+        }
         return stack.getItem() instanceof IModifiable modifiable && stack.getMaxStackSize() == 1
                 && !ToolPartsHook.parts(modifiable.getToolDefinition()).isEmpty();
     }

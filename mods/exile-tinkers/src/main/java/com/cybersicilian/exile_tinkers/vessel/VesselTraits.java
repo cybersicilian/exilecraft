@@ -121,17 +121,26 @@ public final class VesselTraits {
      * Blighted withers on a blood one.
      */
     static void answer(ServerPlayer p, LivingEntity hit, DamageSource src, float amount, boolean lightning, boolean holy) {
-        if (lightning && !leaping && holds(p, CONDUCTIVE)) leap(p, hit, src, amount);
+        if (lightning && !leaping) {
+            boolean socket=false;
+            for (InteractionHand hand:InteractionHand.values()) {
+                var stack=p.getItemInHand(hand);
+                if (WandFittings.has(stack,com.cybersicilian.exile.rules.spellcraft.WandParts.Part.COPPER_SOCKET)
+                        && !slimeknights.tconstruct.library.tools.nbt.ToolStack.from(stack).isBroken()) socket=true;
+            }
+            boolean nativeTrait=holds(p,CONDUCTIVE);
+            if (nativeTrait || socket) leap(p,hit,src,amount,nativeTrait && socket?LEAP*1.5:LEAP);
+        }
         if (holy && hit.getType().is(EntityTypeTags.UNDEAD) && holds(p, HALLOWED)) hit.igniteForSeconds(HOLY_BURN);
         int blight = src.is(BLOOD) ? level(p, BLIGHTED) : 0;
         if (blight > 0) hit.addEffect(new MobEffectInstance(MobEffects.WITHER, BLIGHT_TICKS, blight - 1), p);
     }
 
     /** Conductive: the same hit, once, on the nearest other living thing in reach (never the caster). */
-    private static void leap(ServerPlayer p, LivingEntity from, DamageSource src, float amount) {
+    private static void leap(ServerPlayer p, LivingEntity from, DamageSource src, float amount,double reach) {
         LivingEntity next = null;
-        double best = LEAP * LEAP;
-        for (LivingEntity l : from.level().getEntitiesOfClass(LivingEntity.class, new AABB(from.blockPosition()).inflate(LEAP),
+        double best = reach * reach;
+        for (LivingEntity l : from.level().getEntitiesOfClass(LivingEntity.class, new AABB(from.blockPosition()).inflate(reach),
                 l -> l != from && l != p && l.isAlive() && !l.isAlliedTo(p))) {
             double d = l.distanceToSqr(from);
             if (d < best) { best = d; next = l; }

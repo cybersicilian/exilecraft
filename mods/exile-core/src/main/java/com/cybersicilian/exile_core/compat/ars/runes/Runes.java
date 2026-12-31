@@ -25,6 +25,9 @@ public final class Runes {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
+        RuneSites.init();
+        RuneFeeder.init();
+        CropSignals.init();
         if(net.neoforged.fml.loading.FMLEnvironment.dist.isClient())CircleInk.init(bus);
         if (ModList.get().isLoaded(LiquidResonance.MOD)) {
             bus.addListener((RegisterCapabilitiesEvent event) ->

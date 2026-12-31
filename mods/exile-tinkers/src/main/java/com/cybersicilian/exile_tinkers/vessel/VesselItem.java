@@ -46,6 +46,13 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
     @Override
     public Vessel.Stats stats(ItemStack stack) { return Vessels.stats(stack, staff); }
 
+    @Override public void checkFutureDraws(ItemStack stack) {
+        WandFittings.read(stack).ifPresent(parts->WandFittings.write(stack,parts));
+    }
+    @Override public Frame frame(ItemStack stack) { return WandFittings.frame(stack,staff); }
+    @Override public List<ItemStack> cuts(ItemStack stack) { return FittingPlans.cuts(stack); }
+    @Override public List<Fitting> fittings() { return WandFittings.catalogue(); }
+
     /** A staff is held in two hands (#2460): it neither casts nor draws while the other hand holds anything. */
     static boolean bothHandsFree(Player player, InteractionHand hand) {
         InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
@@ -120,6 +127,17 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
         Vessel.Stats s = stats(stack);
         DeckLaying.tooltip(stack, s, lines);
+        var fittings=frame(stack);
+        var cap=fittings.limits();
+        lines.add(Component.literal("◇ Circle "+cap.power()+" · Complexity "+cap.complexity()+" · Parallel "+cap.parallel())
+                .withStyle(ChatFormatting.AQUA));
+        if (!fittings.valid()) lines.add(Component.literal("Unreadable fittings").withStyle(ChatFormatting.RED));
+        else {
+            lines.add(Component.literal("◈ Sockets "+fittings.build().sockets()+"/"+cap.sockets())
+                    .withStyle(ChatFormatting.GOLD));
+            for (var part:fittings.build().parts()) lines.add(Component.literal("  "+part.label())
+                    .withStyle(ChatFormatting.GRAY));
+        }
         lines.add(Component.translatable("item.exile_tinkers.vessel.timing",
                 String.format("%.2f", s.shaft().castDelay() / 20f), String.format("%.2f", s.binding().recharge() / 20f),
                 Math.round(s.binding().burn() * 100)).withStyle(ChatFormatting.DARK_AQUA));

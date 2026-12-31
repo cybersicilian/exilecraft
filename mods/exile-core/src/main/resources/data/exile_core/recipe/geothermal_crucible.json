@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_enchantment_industry"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "XSX",
+    "MFM"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "exile_core:cauldron"
+    },
+    "X": {
+      "item": "minecraft:obsidian"
+    },
+    "S": {
+      "item": "exile_core:starglass_shard"
+    },
+    "M": {
+      "item": "minecraft:magma_block"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "exile_core:geothermal_crucible",
+    "count": 1
+  }
+}

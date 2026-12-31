@@ -26,6 +26,16 @@ public final class GlyphSchools extends SimpleJsonResourceReloadListener {
 
     private final Map<ResourceLocation, School> byGlyph = new HashMap<>();
 
+    /** A remote client has no server datapack listeners. Keep its read-only replica apart from an integrated server. */
+    private volatile Map<ResourceLocation,School> replica;
+    private volatile int revision;
+    public int revision(){return revision;}
+    public Map<ResourceLocation,School> snapshot() { return Map.copyOf(byGlyph); }
+    public void accept(Map<ResourceLocation,School> schools) { replica=Map.copyOf(schools);revision++; }
+    private Map<ResourceLocation,School> current() {
+        return replica!=null && net.neoforged.fml.util.thread.EffectiveSide.get().isClient()?replica:byGlyph;
+    }
+
     private GlyphSchools() { super(new Gson(), "exile/spellcraft/glyph_schools"); }
 
     @Override
@@ -46,7 +56,7 @@ public final class GlyphSchools extends SimpleJsonResourceReloadListener {
     }
 
     /** The school this glyph belongs to; empty for shapes, inflections and glyphs no file names. */
-    public Optional<School> of(ResourceLocation glyph) { return Optional.ofNullable(byGlyph.get(glyph)); }
+    public Optional<School> of(ResourceLocation glyph) { return Optional.ofNullable(current().get(glyph)); }
 
     /** Every school among these glyphs. */
     public Set<School> of(Iterable<ResourceLocation> glyphs) {

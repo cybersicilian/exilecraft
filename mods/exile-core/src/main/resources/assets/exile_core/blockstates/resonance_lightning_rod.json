@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_core:block/resonance_lightning_rod"
+    },
+    "lit=true": {
+      "model": "exile_core:block/resonance_lightning_rod_lit"
+    }
+  }
+}

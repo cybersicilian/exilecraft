@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_core:block/leyline_tap"
+    },
+    "lit=true": {
+      "model": "exile_core:block/leyline_tap_lit"
+    }
+  }
+}

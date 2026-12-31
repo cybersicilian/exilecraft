@@ -16,7 +16,6 @@ import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import com.hollingsworth.arsnouveau.api.event.ManaRegenCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.MaxManaCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellCastEvent;
-import com.cybersicilian.exile_core.data.ActXpTable;
 import com.hollingsworth.arsnouveau.api.event.SpellCostCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellDamageEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellModifierEvent;
@@ -66,12 +65,22 @@ public final class ArsSpellcraft {
     /** What Ars' pool was set to at the last mirror, per player. */
     private static final Map<UUID, Double> MIRROR = new ConcurrentHashMap<>();
 
+    static final String SUMMON_TIME="exile_core:summon_time", EXTRA_ZONE="exile_core:extra_zone",
+            FROM_DECK="exile_core:from_deck";
+
     public static void init() {
+        NeoForge.EVENT_BUS.addListener((com.hollingsworth.arsnouveau.api.event.SummonEvent e) -> {
+            if (e.world.isClientSide || !(e.shooter instanceof ServerPlayer) || e.context==null || e.summon==null) return;
+            float factor=e.context.tag.getFloat(SUMMON_TIME);
+            int life=e.summon.getTicksLeft();
+            if (life>0 && factor>1 && factor<=1.75f) e.summon.setTicksLeft(Math.round(life*factor));
+        });
         GlyphContact.init();
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p) mirror(p);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> MIRROR.remove(e.getEntity().getUUID()));
+        ArsPractice.init();
         NeoForge.EVENT_BUS.addListener(ArsSpellcraft::maxMana);
         NeoForge.EVENT_BUS.addListener(ArsSpellcraft::regen);
         NeoForge.EVENT_BUS.addListener(ArsSpellcraft::onDamage);
@@ -80,6 +89,13 @@ public final class ArsSpellcraft {
         NeoForge.EVENT_BUS.addListener((SpellCostCalcEvent.Pre e) -> cost(e));
         NeoForge.EVENT_BUS.addListener((SpellCostCalcEvent.Post e) -> cost(e));
         NeoForge.EVENT_BUS.addListener(ArsSpellcraft::zone);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent e) -> {
+            var zone=e.getEntity();
+            if(e.getLevel().isClientSide || !(zone instanceof EntityLingeringSpell || zone instanceof EntityWallSpell)
+                    || zone.getRemovalReason()==null || !zone.getRemovalReason().shouldDestroy())return;
+            if(((Projectile)zone).getOwner() instanceof ServerPlayer p)
+                Concentrating.drop(p,new Sustained(Kind.ZONE,zone.getUUID().toString()));
+        });
         ArsCards.init();
         com.cybersicilian.exile_core.spellcraft.deck.Sentries.bank(new ArsSentries());   // a sentry pays in Source (#3398)
         Concentrating.ender(Kind.ZONE, (p, s) -> {
@@ -144,18 +160,17 @@ public final class ArsSpellcraft {
         List<String> parts = new ArrayList<>();
         for (AbstractSpellPart part : e.spell.recipe()) parts.add(part.getRegistryName().toString());
         SchoolSkills.cast(p, new SpellTags.Recipe(parts, schools(e.spell)));
-        ActXpTable.award(p, CAST, null, e.spell.size()); // Channeling, a little more per glyph (#99)
+        ArsPractice.begin(p,e);
     }
 
-    private static final net.minecraft.resources.ResourceLocation CAST =
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ars_nouveau", "cast");
 
     // ------------------------------------------------------------------ dual-cast
 
     /** This resolution's dual-cast terms: a spell book cast with a same-school focus in the off hand. */
     public static Optional<Casting.Dual> dual(SpellContext ctx) {
         LivingEntity caster = ctx.getUnwrappedCaster();
-        if (caster == null || !(ctx.getCasterTool().getItem() instanceof SpellBook)) return Optional.empty();
+        if (caster == null || ctx.tag.getBoolean(FROM_DECK)
+                || !(ctx.getCasterTool().getItem() instanceof SpellBook)) return Optional.empty();
         return Spellcraft.dual(caster, schools(ctx.getSpell()));
     }
 
@@ -183,7 +198,9 @@ public final class ArsSpellcraft {
         if (e.getLevel().isClientSide || e.loadedFromDisk()) return;
         if (!(en instanceof EntityLingeringSpell || en instanceof EntityWallSpell)) return;
         if (((Projectile) en).getOwner() instanceof ServerPlayer p) {
-            Concentrating.begin(p, new Sustained(Kind.ZONE, en.getUUID().toString()));
+            var spell=(com.hollingsworth.arsnouveau.common.entity.EntityProjectileSpell)en;
+            boolean familiar=spell.resolver()!=null && spell.resolver().spellContext.tag.getBoolean(EXTRA_ZONE);
+            Concentrating.begin(p,new Sustained(Kind.ZONE,en.getUUID().toString()),familiar);
         }
     }
 }

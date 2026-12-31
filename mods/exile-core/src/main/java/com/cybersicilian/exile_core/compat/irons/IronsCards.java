@@ -82,6 +82,12 @@ public final class IronsCards implements CardSource {
         });
     }
 
+    @Override
+    public com.cybersicilian.exile.rules.spellcraft.WandLoad.Demand demand(ItemStack stack,Card.Payload card,float burn) {
+        int cost=scrollSpell(stack).map(d -> d.getSpell().getManaCost(d.getLevel())).orElse(0);
+        return com.cybersicilian.exile.rules.spellcraft.WandLoad.nativeCard(card,Vessel.burned(burn,cost));
+    }
+
     /** With no holder to ask, a scroll is a found card. */
     @Override
     public boolean found(ItemStack card) { return true; }

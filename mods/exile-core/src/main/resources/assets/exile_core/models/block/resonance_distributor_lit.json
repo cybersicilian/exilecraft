@@ -1,0 +1,6 @@
+{
+  "parent": "exile_core:block/resonance_distributor",
+  "textures": {
+    "lamp": "minecraft:block/sea_lantern"
+  }
+}

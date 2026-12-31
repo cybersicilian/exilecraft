@@ -1,0 +1,6 @@
+{
+  "parent": "exile_core:block/geothermal_crucible",
+  "textures": {
+    "lamp": "minecraft:block/magma"
+  }
+}

@@ -70,6 +70,7 @@ public final class Vessels {
     }
 
     public static void register(IEventBus modBus) {
+        WandFittings.register(ITEMS,COMPONENTS);
         ITEMS.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() ->
@@ -79,6 +80,7 @@ public final class Vessels {
     /** The creative tab's vessels: each part in every material that has its stats, then the two tools. */
     public static void fillTab(Consumer<ItemStack> out) {
         PARTS.forEach(p -> p.get().addVariants(out, ""));
+        for (var part:com.cybersicilian.exile.rules.spellcraft.WandParts.Part.values()) out.accept(WandFittings.item(part));
         ToolBuildHandler.addVariants(out, WAND.get(), "");
         ToolBuildHandler.addVariants(out, STAFF.get(), "");
     }
@@ -100,6 +102,10 @@ public final class Vessels {
      * type's default). Assembled as a staff when {@code staff}; an Unstable part shuffles the deck (#2401).
      */
     public static Vessel.Stats stats(ItemStack stack, boolean staff) {
+        return WandFittings.frame(stack,staff).stats();
+    }
+
+    static Vessel.Stats cut(ItemStack stack, boolean staff) {
         ToolStack tool = ToolStack.from(stack);
         List<MaterialStatsId> slots = ToolMaterialHook.stats(tool.getDefinition());
         MaterialNBT materials = tool.getMaterials();

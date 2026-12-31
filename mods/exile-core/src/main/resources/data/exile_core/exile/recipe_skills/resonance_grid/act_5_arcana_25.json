@@ -1,0 +1,9 @@
+{
+  "skill": "arcana",
+  "level": 25,
+  "recipes": [
+    "exile_core:resonance_lightning_rod",
+    "exile_core:soul_furnace",
+    "exile_core:soul_phial"
+  ]
+}

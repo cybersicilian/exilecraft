@@ -11,6 +11,8 @@ import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.PlayerCaster;
 import com.hollingsworth.arsnouveau.common.entity.EntityProjectileSpell;
 import com.hollingsworth.arsnouveau.common.items.SpellBook;
 import java.util.*;
+import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
+import com.cybersicilian.exile_core.spellcraft.deck.LoadedCard;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -29,8 +31,12 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Server-only, one first impact per projectile and one short echo chain per caster. */
 final class ForgeImpact {
-    private record Shot(ItemStack book, Weave weave, int stamp, int price) {}
-    private record Echo(Shot shot, HitResult hit, ServerLevel level, int row, int left, long due) {}
+    private record Shot(ItemStack book, Weave weave, int stamp, int price, LoadedCard link, ArsPractice.Trial study) {
+        boolean held(ServerPlayer p) {
+            return link==null?book==p.getMainHandItem():link.seated(p,book);
+        }
+    }
+    private record Echo(Shot shot, HitResult hit, ServerLevel level, int row, int left, int iteration, long due) {}
     private static final Map<EntityProjectileSpell, Shot> shots = new WeakHashMap<>();
     private static final Map<UUID, Echo> pending = new HashMap<>();
     private static final ThreadLocal<Map<SpellContext, Integer>> fees = ThreadLocal.withInitial(IdentityHashMap::new);
@@ -57,25 +63,31 @@ final class ForgeImpact {
         if (!(event.getLevel() instanceof ServerLevel) || event.loadedFromDisk()
                 || !(event.getEntity() instanceof EntityProjectileSpell bolt)
                 || !(bolt.getOwner() instanceof ServerPlayer p) || bolt.resolver() == null) return;
-        ItemStack book = p.getMainHandItem();
+        track(bolt,p);
+    }
+
+    /** Paid mechanical flights intercept the carrier at join. Track it before another listener cancels that join. */
+    static void track(EntityProjectileSpell bolt,ServerPlayer p) {
+        if (shots.containsKey(bolt) || bolt.resolver()==null) return;
+        var context=bolt.resolver().spellContext;
+        if (context==null) return;
+        var book=BoundSpell.tool(p,context);
         if (!(book.getItem() instanceof SpellBook)) return;
-        var context = bolt.resolver().spellContext;
-        if (context == null || !ItemStack.isSameItemSameComponents(context.getCasterTool(), book)) return;
         var tag = Spellforge.data(book);
         var weave = Weave.decode(tag.getString("pattern")).orElse(null);
         var caster = SpellCasterRegistry.from(book);
         if (weave == null || caster == null || caster.getCurrentSlot() != weave.source()
-                || !caster.getSpell().unsafeList().equals(context.getSpell().unsafeList())
+                || !BoundSpell.matches(p,caster.getSpell(),context)
                 || tag.getInt("stamp") != Spellforge.stamp(caster)
                 || !Spellforge.allowed(p, book, caster.getSpell(), true)) return;
-        shots.put(bolt, new Shot(book, weave, tag.getInt("stamp"), tag.getInt("price")));
+        shots.put(bolt, new Shot(book, weave, tag.getInt("stamp"), tag.getInt("price"),DeckRuntime.active(p),ArsPractice.find(context)));
     }
 
     private static void impact(SpellProjectileHitEvent event) {
         var bolt = event.getProjectile();
         if (!(bolt.getOwner() instanceof ServerPlayer p)) return;
         Shot shot = shots.remove(bolt);
-        if (shot == null || shot.book != p.getMainHandItem() || pending.containsKey(p.getUUID())) return;
+        if (shot == null || !shot.held(p) || pending.containsKey(p.getUUID())) return;
         var hit = event.getHitResult();
         if (hit == null || hit.getType() == HitResult.Type.MISS) return;
         var level = p.serverLevel();
@@ -89,7 +101,7 @@ final class ForgeImpact {
         int index = shot.weave.match(signs);
         if (index < 0) return;
         int count = shot.weave.strands().get(index).count(signs);
-        if (count > 0) pending.put(p.getUUID(), new Echo(shot, hit, level, index, count, level.getGameTime() + 1));
+        if (count > 0) pending.put(p.getUUID(), new Echo(shot, hit, level, index, count, 1, level.getGameTime() + 1));
     }
 
     private static void drops(ItemStack book, int delta) {
@@ -110,14 +122,14 @@ final class ForgeImpact {
         }
         var echo = pending.get(p.getUUID());
         if (echo == null) return;
-        if (echo.level != level || !p.isAlive() || p.isSpectator() || book != echo.shot.book) {
+        if (echo.level != level || !p.isAlive() || p.isSpectator() || !echo.shot.held(p)) {
             pending.remove(p.getUUID());
             return;
         }
         if (now < echo.due) return;
         pending.remove(p.getUUID());
         if (play(p, echo) && echo.left > 1)
-            pending.put(p.getUUID(), new Echo(echo.shot, echo.hit, level, echo.row, echo.left - 1, now + 12));
+            pending.put(p.getUUID(), new Echo(echo.shot, echo.hit, level, echo.row, echo.left - 1, echo.iteration + 1, now + 12));
     }
 
     private static boolean play(ServerPlayer p, Echo echo) {
@@ -126,6 +138,7 @@ final class ForgeImpact {
         var tag = Spellforge.data(book);
         var caster = SpellCasterRegistry.from(book);
         if (caster == null || caster.getCurrentSlot() != shot.weave.source() || shot.stamp != Spellforge.stamp(caster)
+                || tag.getInt("stamp") != shot.stamp
                 || !shot.weave.encode().equals(tag.getString("pattern")) || tag.getInt("price") != shot.price) return false;
         HitResult hit = echo.hit;
         if (hit instanceof EntityHitResult e) {
@@ -141,13 +154,17 @@ final class ForgeImpact {
                 !CircleGate.mayCast(p, ArsCards.circle(spell) + strand.limit() - 1)) return false;
         ArsSpellcraft.mirror(p);
         var context = new SpellContext(echo.level, spell, p, new PlayerCaster(p), book);
+        ArsPractice.echo(shot.study,context,strand,echo.row,echo.iteration);
         fees.get().put(context, Spellforge.fee(caster, shot.weave, echo.row, shot.price));
         try {
             var resolver = new SpellResolver(context);
             if (!resolver.canCast(p) || resolver.postEvent().isCanceled()) return false;
             resolver.onResolveEffect(echo.level, hit);
             resolver.expendMana();
-            if (rain) drops(book, -1);
+            if (rain) {
+                if (shot.link==null) drops(book,-1);
+                else if (!shot.link.update(p,b -> drops(b,-1))) return false;
+            }
             var v = hit.getLocation();
             echo.level.sendParticles(ParticleTypes.ENCHANT, v.x, v.y + .25, v.z, 12, .3, .3, .3, .5);
             return true;

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_core:block/geothermal_crucible"
+    },
+    "lit=true": {
+      "model": "exile_core:block/geothermal_crucible_lit"
+    }
+  }
+}

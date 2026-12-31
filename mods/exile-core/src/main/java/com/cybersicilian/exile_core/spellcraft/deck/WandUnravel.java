@@ -56,6 +56,10 @@ final class WandUnravel {
 
     /** Takes {@code vessel} apart for {@code p} at the bench at {@code at}; false when it stays whole. */
     static boolean unravel(ServerPlayer p, ItemStack vessel, BlockPos at) {
+        if (CastCards.deck(vessel).protectsItems()) {
+            com.cybersicilian.exile_core.cue.Cue.no(p,at,com.cybersicilian.exile_core.cue.Why.FULL);
+            return false;
+        }
         List<ItemStack> taught = new ArrayList<>(), back = new ArrayList<>();
         Set<String> words = new LinkedHashSet<>();
         boolean beyond = false;

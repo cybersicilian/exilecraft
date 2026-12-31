@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_tinkers:item/tool/parts/wand_shaft_exile_tinkers_bellwood"
+  }
+}

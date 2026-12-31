@@ -1,0 +1,6 @@
+{
+  "parent": "exile_core:block/resonance_reclaimer",
+  "textures": {
+    "lamp": "minecraft:block/amethyst_block"
+  }
+}

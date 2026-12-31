@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "exile_core:block/resonance_reclaimer"
+    },
+    "lit=true": {
+      "model": "exile_core:block/resonance_reclaimer_lit"
+    }
+  }
+}

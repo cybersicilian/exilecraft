@@ -12,11 +12,11 @@ A spell book lets you change what a spell does. A wand or staff lets you decide 
 
 ## Prepare Your First Book
 
-Plan for **Act 3 and Arcana 15**. Start with the [[guide-magic|Mana Pool and Arcana Bench]]. If you also want a wand, keep one [[exile_core:starglass_shard|Starglass Shard]] aside before milling the rest into Resonium dust.
+Plan for **Act 3 and Arcana 15**. Start with the [[guide-magic|Resonance Pool and Arcana Bench]]. If you also want a wand, keep one [[exile_core:starglass_shard|Starglass Shard]] aside before milling the rest into Resonium dust.
 
 | Make | What to Gather | Where to Put It |
 | --- | --- | --- |
-| Three [[ars_nouveau:source_gem|Source Gems]] | Three portions of Resonium dust, 15,000 mana in total | Drop the dust into the Mana Pool. Each gem takes 5,000 mana. |
+| Three [[ars_nouveau:source_gem|Resonance Gems]] | Three portions of Resonium dust, 15,000 mana in total | Drop the dust into the Resonance Pool. Each gem takes 5,000 mana. |
 | Novice Spell Book | Two of the gems, a book, leather, a gold ingot and [[irons_spellbooks:common_ink|Common Ink]] | Lay five stacks on the [[Arcana Bench]], with both gems in one stack. Use the front edge twice on a six-place tray. |
 | [[ars_nouveau:scribes_table|Scribe’s Table]] | The last gem, three Archwood Slabs, two gold nuggets and two Archwood logs | On a [[guide-crafting|3×3 crafting stump]], fill the top row with slabs. Put the gem between the nuggets in the middle. Put a log under each nugget. |
 
@@ -65,6 +65,21 @@ For a long spell, point at a glyph in the bottom row to read what it does. When 
 
 Save **Projectile → Harm** and **Touch → Conjure Magelight** in separate slots. Choose **Forge**. Click the title to choose the bolt. Drag the Magelight seal onto the gold thread, then choose **On Ground**. Use **Preview** to test the spell against a monster and a block. Select **Appraise**, review the cost and choose **Bind Spell**. Cast the original bolt against a wall to light it.
 
+The **Novice Spell Book** opens at Act 3 and Arcana 15. Start with the book’s **Projectile**, **Touch** and **Harm** glyphs. A **Projectile → Harm** bolt costs 25 R. Give it one **Touch → Harm** seal with **Against Monsters** and one **Sun Amber** echo. At the standard appraisal, a monster hit costs 25 + 20 + 4 = **49 R**. A miss costs only the bolt’s 25 R. Skills, equipment and appraisal can change the price.
+
+A saved Flight changes the bolt. For example, **Dragonfly** on that same Projectile → Harm page raises the carrier to **Circle 3** and **74 R**. The same single monster echo brings the total to **98 R**. A miss costs 74 R. The Flight surcharge applies once to the bolt. Each echo still pays its own seal and weaving fee.
+
+Bring one thread and one vessel ingredient per new strand in your inventory. The Forge shows the exact plain items it will take when you bind. Preview and appraisal are free.
+
+| Part | Supply One |
+| --- | --- |
+| Thread | [[botania:mana_string|Resonance Infused String]] or [[irons_spellbooks:magic_cloth|Arcane Cloth]] |
+| Sun Amber | Beeswax, Amberwax or Fire Essence |
+| Rain Pearl | Water Essence or Resonance Pearl |
+| Blood Ruby | [[botania:redstone_root|Cinnabar Root]] or Congealed Blood |
+
+The book reuses its existing threads and matching vessels when you change the pattern. Taking a strand apart gives no refund. Keep the supplies in the main inventory or hotbar, outside your selected slot.
+
 - **Wards** on one strand must all pass. The first matching strand wins. Add a second strand to handle another kind of hit.
 - **Echo** sets a limit of one to three casts. Each extra echo raises the seal’s circle by one. Stay on the same slot until the echoes finish.
 - **Sun Amber** supplies every echo. **Rain Pearl** stores one drop every two seconds while you hold the book in rain. Each echo uses one drop. **Blood Ruby** draws on missing health without taking more.
@@ -75,7 +90,7 @@ Save **Projectile → Harm** and **Touch → Conjure Magelight** in separate slo
 
 With an Ars spell book in your main hand, press **F6** in the world. To work on an unfinished spell, open the book with **C**, arrange a valid set of glyphs and choose **Flight**. Use the page arrows to change the page you will write. Selecting the page number restores that page and drops your draft edits.
 
-The right page is a practice range. Use **−** and **+** to move the target from 4 to 32 m away. Click the target name to switch between **Dummy**, **Moving**, **Group** and **Cover**. Try **Intercept** against a moving target, then **Serpent** against cover. Press **R** to replay or change between half speed and full speed. A hit at **10t** takes half a second at normal speed. The range shows the path and an indication of the effect. Your actual damage depends on the target, gear and surroundings.
+The right page is a practice range. Use **−** and **+** to move the target from 4 to 32 m away. Click the target name to switch between **Dummy**, **Moving**, **Group** and **Cover**. Try **Intercept** against a moving target, then **Serpent** against cover. Press **R** to replay or change between half speed and full speed. **Hit** shows travel time in seconds at normal speed. The range shows the path and an indication of the effect. Your actual damage depends on the target, gear and surroundings.
 
 | Page | What You Can Change |
 | --- | --- |
@@ -87,6 +102,8 @@ The right page is a practice range. Use **−** and **+** to move the target fro
 Hover over the spell summary to read the glyphs and modifiers in order. **C** next to the price is the circle. The number in parentheses is the flight surcharge already included in the displayed Resonance. Extra paths and stronger mechanics raise the cost. Gear, dual casting and Forge echoes can change the final amount.
 
 Hover over the ingredient row for exact counts. Each new non-default finish setting costs one item. Two slots using the same dye need two dyes. Keep plain items in your inventory or hotbar. **Write** shows a confirmation for materials or an occupied page. Choose **Seal** to accept. An unchanged finish costs nothing to keep. Removing a setting returns no materials. Appearance alone adds no Resonance.
+
+**Compare a wand.** Press **K** in the editor. Select a wand or staff with **[** or **]**. The same preview works on a recalled or over-limit spell. See [[guide-wand-decks|Wands, Staves and Decks]] to check power, complexity and schools and move the saved book at the Arcana Bench.
 
 ### Six Spells to Try
 
@@ -151,12 +168,12 @@ Use the book you already carry so the upgrade keeps its spells. Group duplicate 
 
 | Book to Make | Add to the Previous Book | Where and When |
 | --- | --- | --- |
-| [[ars_nouveau:apprentice_spell_book|Mage’s Spell Book]] | Obsidian, two gold ingots, Rare Ink, two Source Gem Blocks and two blaze rods | Work the front edge three times at the six-place Arcana Bench. |
-| [[ars_nouveau:archmage_spell_book|Archmage Spell Book]] | Popped chorus fruit or a shulker shell, two gold ingots, Legendary Ink, a nether star, Wilden Tribute and two Source Gem Blocks | **At night**, on a tray with at least seven places. Keep the study and add a Scribe’s Table, Inscription Table or Scroll Forge touching the bench to reach nine. Work the front edge twice. |
+| [[ars_nouveau:apprentice_spell_book|Mage’s Spell Book]] | Obsidian, two gold ingots, Rare Ink, two Resonance Gem Blocks and two blaze rods | Work the front edge three times at the six-place Arcana Bench. |
+| [[ars_nouveau:archmage_spell_book|Archmage Spell Book]] | Popped chorus fruit or a shulker shell, two gold ingots, Legendary Ink, a nether star, Wilden Tribute and two Resonance Gem Blocks | **At night**, on a tray with at least seven places. Keep the study and add a Scribe’s Table, Inscription Table or Scroll Forge touching the bench to reach nine. Work the front edge twice. |
 
 ## Copy a Spell to Parchment
 
-1. Infuse a Sourceberry in a Mana Pool with 2,000 mana to get Magebloom Seeds. Grow the crop. Turn two [[ars_nouveau:magebloom|Mageblooms]] into eight Magebloom Fibers.
+1. Infuse a Sourceberry in a Resonance Pool with 2,000 mana to get Magebloom Seeds. Grow the crop. Turn two [[ars_nouveau:magebloom|Mageblooms]] into eight Magebloom Fibers.
 2. On a 3×3 crafting stump, surround one sheet of paper with the eight fibers to make one [[ars_nouveau:blank_parchment|Blank Parchment]]. Make two if you want two bolts on the same cast.
 3. Use the blank parchment on the Scribe’s Table. It should be resting on the table before you pick up your book.
 4. Select **Harm Bolt** in the book. **Sneak and use the book on the table.** Take the written [[ars_nouveau:spell_parchment|Spell Parchment]] with an empty hand. Your spell stays in the book.
@@ -171,13 +188,17 @@ A glyph filter applies within a spell. A logic card tests whether to play a whol
 
 ## Set a Resonance Rune
 
-A **Resonance Rune** holds a written spell or one circuit instruction. It can fire while you are away if its chunk stays active. For a guard at the gate, copy **Projectile → Harm → Amplify** onto parchment. Leave the space above the Rune clear.
+A **Resonance Rune** holds one written spell or one circuit instruction. For a guard at the gate, copy **Projectile → Harm → Amplify** onto parchment. The spell costs **45 Resonance** on stone. Keep power coming while the guard listens.
 
-1. Place a **Glyph of Rune** above a **Source Gem**, with an **amethyst shard** on either side of the gem and **chiseled stone bricks** below. This makes the block. Keep the trigger separate from the spell you write.
-2. Place the block and use a written **Circle 1** parchment on it. Start with Projectile or Touch. Use a clock to cycle triggers and a compass to set the direction you are facing.
-3. Place a **Source Jar** against a face. The Rune draws enough for one cast. To charge it yourself, use an amethyst shard. Each use transfers up to 50 Resonance and leaves the shard in your hand.
-4. Aim at your Rune. Jade shows **◆ Armed** with the number of casts or **◇ Dormant** with the missing Resonance. The next line gives the trigger and direction. Crouch while looking to see the charge out of 450 and the cost per cast. Look away to dismiss it.
-5. With Jade hidden, use an empty hand while standing for the same reading above the hotbar. **Sneak and use** an empty hand to take the parchment out. The Rune keeps its charge until you break the block.
+1. Place a **Glyph of Rune** above a **Resonance Gem**, with an **amethyst shard** on either side of the gem and **chiseled stone bricks** below.
+2. Lay the Rune flush with a full-height floor on a solid full block. Leave air immediately above it. Use the parchment on it. Start with Projectile or Touch. Use a clock to cycle triggers and a compass to aim where you face.
+3. Place a filled **Resonance Jar** against a side. On stone the Rune accepts up to 20 Resonance per second and asks for a cast plus 1 for upkeep. Greater Bolt settles at **46/450**. With an amethyst shard in hand, you can also transfer up to 50 from your own bar per use. Keep the shard.
+4. Look at your Rune. Jade shows **◆ Armed** and the available casts or **◇ Dormant** and the deficit. Check the trigger and direction. Crouch to read charge, cast price, upkeep and material bonuses. Look away to dismiss.
+5. With Jade hidden, use an empty hand while standing for a detailed reading and counters. Sneak and use an empty hand to recover the instruction and any fitted binder. The Rune retains its stored charge until broken.
+
+Every active Rune on stone spends **1 Resonance per 10 s** of loaded listening time, including sensors, Relays and controls. Greater Bolt with exactly 45 can fire once now. If it listens long enough to spend 1 first, it goes dormant at 44. Partial upkeep carries over. A dormant Rune keeps its spell, settings and direction. Restore the supply and wait for the next fresh trigger.
+
+**Higher circles.** The spell must have a positive price within the Rune’s capacity. The Rune checks Arcana for writing and Channeling for casting. Above Circle 1, stay in the dimension and learn every glyph. Tier I, II and III require Act 3, 5 and 8 and Arcana 15, 30 and 55 respectively. Check the school’s act as well. A Circle 4 spell with a tier II word can reach the limit at Act 5, Arcana 30 and Channeling 25. Level 37 in both puts it in normal reach.
 
 | Trigger | What Happens |
 | --- | --- |
@@ -187,19 +208,21 @@ A **Resonance Rune** holds a written spell or one circuit instruction. It can fi
 | Every 10 Seconds | Fires once per interval. |
 | Dawn or Dusk | Fires at the chosen change of day. |
 | Turning | Watch a rotating machine behind the Rune. Use a cogwheel to select it. |
-| Resonant | Watch for liquid Resonance behind the Rune. Use a Source Jar. |
+| Resonant | Watch for liquid Resonance behind the Rune. Use a Resonance Jar. |
 | Powered | Watch energy storage behind the Rune. Use a capacitor. |
-| Ripe | Watch the crop ahead. Use a Harvest glyph or organic compost. |
+| Ripe | Use a Harvest glyph or organic compost. Watch the crop ahead, or all nine plants of each marked plot with Touch → Harvest → Area of Effect ×2. |
 
 For a signal, timer or time of day, Projectile flies horizontally. Touch targets the block beside the Rune in the chosen direction. Leave a clear line of fire. A missed bolt still costs Resonance.
 
 The Rune holds **450 Resonance** and rests for **three seconds** after a cast. A creature that entered while the Rune was empty must leave and come back. A steady signal must switch off before it can trigger another cast.
 
+For a [[guide-rune-power|multi-plot harvester]], use a feather on the Rune, mark the center plant in each 3×3, then use the feather on the Rune again. Select **Ripe**. The Rune wakes for a whole ripe plot. It checks the nine crops again before spending a cast. A dedicated Gather sleeps between jobs too.
+
 ## Connect Runes Into a Circle
 
 Set Resonance Runes side by side at the same height. Face the direction you want to send the signal and use the item in the table on an empty Rune. Each Rune holds one item. Use a compass to turn an instruction. Look at it with Jade or use an empty hand to inspect it. Sneak and use an empty hand to recover the item.
 
-Follow the turquoise arrows. A flash shows which step ran. The gold ring follows a Fork's reachable paths to their Join. The violet ring follows a Call and its connected steps. The dotted violet line joins a Read to its stored condition. Only the arrows carry pulses. Removing or rotating a step changes the route, even when the surrounding ring stays the same size.
+Follow the turquoise arrows. A faint line shows the route at rest. Each step flares when it runs. An unbroken boundary passes across connections. The gold ring follows a Fork's reachable paths to their Join. The violet ring follows a Call and its connected steps. The dotted violet line joins a Read to its stored condition. Only the arrows carry pulses. Removing or rotating a step changes the route, even when the surrounding ring stays the same size.
 
 | Instruction | Insert | What It Does |
 | --- | --- | --- |
@@ -216,44 +239,48 @@ Follow the turquoise arrows. A flash shows which step ran. The gold ring follows
 | Call | Ender pearl | Enter a smaller program on the right. Resume forward after Return. |
 | Return | Echo shard | Resume the most recent Call. |
 | Gather | Wheat seeds | Finish the route by depositing fresh crop drops in a chest one step ahead. |
-| Cast | Written Circle 1 parchment | Cast at the selected subject or along the configured facing. A successful launch passes the signal forward even if the shot misses. |
+| Match | Flint | Check every marked block against its saved block and state. |
+| Place | Flower pot | Plant from a barrel in designated beds. |
+| Nursery | Bowl | Compost, tend petals or advance a Petal Apothecary. |
+| Feed | Carrot | Serve one Gourmaryllis when it is ready. |
+| Cast | Written parchment | Cast at the selected subject or along the configured facing. A successful launch passes the signal forward even if the shot misses. |
 
-Run [[guide-signal-wiring|Signal Wire from a powered switch]] to the Rune. Turning the switch on starts one scan. For regular scans, use a clock on the Rune to toggle its **12-second clock**. Join, Return and Gather wait for their inputs. On a parchment a clock still cycles the spell's own triggers. Choose **Signal Pulse** and keep external signals away from that Rune if only the network should fire it. Only spells spend Resonance. Give each spell its own supply.
+Run [[guide-signal-wiring|Signal Wire from a powered switch]] to the Rune. Turning the switch on starts one scan. For regular scans, use a clock on the Rune to toggle its **12-second clock**. Join, Return and Gather wait for their inputs. Feed listens to its own flower. On a parchment a clock still cycles the spell's own triggers. Choose **Signal Pulse** and keep external signals away from that Rune if only the network should fire it. Every active step needs power. Use a **Conduit Binder** on an inscribed Rune beside the supply to feed up to 32 loaded, face-connected Runes of your own, nearest first. Keep uninscribed gaps and other players’ circuits off the route. See [[guide-rune-power|Rune Power and Materials]] for generators, priority, floor bonuses, feather controls and flower care.
 
-Write a check on the logic card before inserting it. Charged cards and When cards do not fit. Seek checks visible creatures within 10 m while the owner is in the dimension. Ground searches reach four blocks, from one below to two above the Rune. A selected block must be within 5 m of the casting point with a clear path. Keep both ends close to the crop.
+Write a check on the logic card before inserting it. Charged cards and When cards do not fit. Seek checks visible creatures within 10 m while the owner is in the dimension. A ground search reaches 4 m on stone, from 1 m below to 2 m above the Rune. A selected block must be within 5 m of the casting point with a clear path. Keep both ends close to the crop.
 
 ### Build a Wheat Harvester
 
-Bring two 1 Second Timers for the counters and a Signal Torch for the Switch. Make a level floor with the eleven Runes below. North is up. The arrows show which way to face when inserting each item. Leave the center empty.
+Set **eleven Runes** flush in a level platform. Fill every gap with full blocks. Keep the entire circle clear overhead, including the empty center, links and both ring strokes. North is up. Face the arrows while inserting the pieces. The top row is the power supply.
 
 | West | Center | East |
 | --- | --- | --- |
-| | Chest | |
-| | Gather ↑ | |
-| | Count ↑ | |
+| | Resonance Jar | |
+| | Count ↑ with Conduit Binder | |
 | | Touch → Harvest ↑ | |
+| | Relay ↑ | |
 | Relay → | Join ↑ | Relay ← |
-| Switch ↑ | | Seek ↑ |
+| Switch ↑ | Solid floor | Seek ↑ |
 | Count ↑ | Fork ↑ | Relay ↑ |
 
-1. Plant wheat on farmland one step east of the top-right Relay. Put another young plant beside it. Give the plants light and water.
-2. Put a **Seek** card set to **Ripe Crop** in the east side. Leave the west Switch open. Point both top Relays inward.
-3. Write **Touch → Harvest** on parchment. Insert it above Join, select Signal Pulse and place a filled Source Jar directly underneath it. Keep the jar supplied. Keep the block above each Rune clear.
-4. Face north and use wheat seeds on the Rune beyond the upper Count. Put a chest on the floor 1 m farther north. Its base should sit level with the top of Gather. Leave the lid clear.
-5. Use a clock once on Fork. Each scan increments the lower Count. Touch → Harvest spends 15 Resonance on a successful cast with the standard glyph costs. The upper Count advances only when a spell fires. Seek skips young crops. Follow the drops into the chest.
-6. Close the Switch with a Signal Torch to pause harvests. If the lower count advances alone, check for a mature crop, an open Switch, arrows into both sides of Join and enough stored Resonance.
+1. Plant the first wheat **2 m east of the upper right Relay**. Leave the 1 m strip beside that Relay paved. Plant a second row of young wheat outside the circle. Give the crops light and water. Wheat or farmland touching the boundary invalidates the circle.
+2. Put **Seek → Ripe Crop** on the east arm. Point both upper side Relays inward. Leave the Switch open. Set both Counts with 1 Second Timers.
+3. Insert **Touch → Harvest** north of the straight Relay. Select **Signal Pulse**. Keep wires away from the spell so it listens only to the network.
+4. Use a **Conduit Binder** on the top Count and place a filled Resonance Jar beside it as shown. With stone, budget **36 Resonance** for the first fill. Ten controls request 2 each. Harvest requests 16. Wait for all eleven to wake.
+5. Use a clock once on Fork. The lower Count records each scan. The upper Count records successful launches. A ripe crop and an open Switch let both paths reach Join. A standard harvest costs 15 Resonance on top of upkeep. Young crops stay in place.
+6. Close the Switch with a Signal Torch. The lower count keeps moving. If the upper count stays still when you reopen, check ripeness, both arrows, the paved ring and the power readings.
 
 ### Collect the Harvest
 
-Gather follows drops created by the network's crop spell. Use **Seek → Ripe Crop** and **Touch → Harvest**. Keep the drops within 6 m of Gather and the whole path loaded. Gather leaves existing items alone. It ends the path, so put Count before it. Count measures casts, not the number of items stored.
+For a collecting version, replace the top Count with **Gather** and face it north. Put a chest in front of Gather, level with its top. Leave its lid clear. Place the Resonance Jar against a free side of Gather and fit the binder there. The lower Count still records scans. If you need both counters, keep the upper Count, extend the floor and put Gather just beyond it. Keep the drops in range.
 
-If the chest fills or goes missing, the remaining drops stay in the world. Make room or replace the chest within 30 seconds. Gather retries once per second without casting again. Check Gather with an empty hand to see how many stacks still need delivery. After the retry window, collect leftovers yourself before they despawn. Breaking Gather cancels any transfers still waiting.
+Gather follows fresh drops from the network’s crop spell within 6 m on stone. Keep the path loaded. A full or missing chest leaves items on the ground. Gather retries once per second for 30 s without another cast. Read Gather to see how many stacks still need delivery. After that, collect leftovers before they despawn. Breaking Gather stops the retries.
 
 ### Nest a Circle
 
 Place Repeat before Call. Put a Relay to the right of Call, turn the path through a spell and finish with Return. Put Count directly ahead of Call. The counter now records completed calls. For a ward, put Seek with **Foe** before Repeat and use the same check on Repeat to stop if the selected creature dies. Leave a clear path from the spell to its target.
 
-Only adjacent loaded Runes from the same owner connect. Signals travel one step in 0.4 s. A route cannot revisit a Rune in the same pass. Each scan allows 96 steps and four nested calls. Busy Runes hold up to eight incoming events. A Join remembers one unmatched arrival, so keep scans apart. Stored conditions, switches, counts and timer settings survive a reload. In-flight signals do not.
+Only adjacent loaded Runes from the same owner connect. On stone, signals travel one step in 0.4 s. A route cannot revisit a Rune in the same pass. Each scan allows 96 steps and four nested calls. On stone a busy Rune holds up to eight incoming events. A Join remembers one unmatched arrival, so keep scans apart. Stored conditions, switches, counts and timer settings survive a reload. In-flight signals do not.
 
 ## Put a Spell in a Tome
 
@@ -271,16 +298,30 @@ A tome holds individual spells. Put [[exile_core:deck_card|Twin Cast]], Timer an
 
 - **Glyph spell.** Start at circle 1, 3 or 5 for the highest glyph tier I, II or III. Add one circle per pair of augments. A tier I spell with two augments is circle 2.
 - **Named scroll.** Common covers circles 1–2, Uncommon 3–4, Rare 5–6, Epic 7–8 and Legendary 9. The upper part of a rarity’s spell levels uses the higher circle.
-- **Deck.** Start with the highest circle among the spells in this cast. Add the costs of the [[guide-wand-decks|cards that combine or test them]]. Count both possible branches when checking the limit. The highest circle is 9.
+- **Deck.** Start with the highest circle among the spells in this cast. Add the costs of the [[guide-wand-decks|cards that combine or test them]]. Count both possible branches when checking the limit. The highest spell circle is 9. A wand also checks the combined power of simultaneous spells. Twin Cast with two Circle 1 spells needs 3 power.
 
 For example, a caster at Channeling 13 normally casts circle 2 and can reach circle 3. A single circle 3 spell fits. Pair it with another spell under [[exile_core:deck_card|Twin Cast]] and the combination reaches circle 4. Cast the spells separately or raise Channeling to 25.
+
+## Train Arcana and Channeling
+
+Start with useful work. Harvest a mature crop, heal an actual wound or defend yourself against a hostile creature. Cast with your own supply. A spread of shots counts as one cast.
+
+| First or Repeatable | Base Reward |
+| --- | --- |
+| First useful demonstration of a new delivery, effect, form and working modifier combination | 300 Arcana |
+| First demonstration of a distinct logic challenge, such as a second loop pass or a successful chain | 300 Arcana |
+| First commissioning of a working kind of machinery, such as a closed circle or a delivery through Gather | 1,500 Arcana |
+| Qualifying paid cast by the player | 20 Channeling per circle |
+| First qualifying success at each circle | 250 extra Channeling |
+
+Use an empty hand on your working Rune or machine to register a commissioning. A lit circuit needs a real result. Rebuilding it elsewhere, changing dyes, renaming a spell, importing it again or leaving a farm running earns no new firsts. A practice target is free. The skill modifiers still apply.
 
 ## When Something Does Not Work
 
 | Symptom | What to Check |
 | --- | --- |
 | The book ingredients do not fit | Count the tray places. Check that the lectern and candle touch the Arcana Bench, close any gaps in the study and move the Prep Table out. |
-| The last book upgrade will not start | Check for nine tray places and wait for night. Count the two Source Gem Blocks and both gold ingots. |
+| The last book upgrade will not start | Check for nine tray places and wait for night. Count the two Resonance Gem Blocks and both gold ingots. |
 | The table opens a glyph list instead of writing | Put blank parchment down first. Select your spell, then sneak while using the book. |
 | Touch does nothing | Aim directly at a nearby block or creature. For a distant wall, try Projectile instead. |
 | A glyph is missing | Check the selected book tier, the glyph’s school and whether you used the finished glyph. |

@@ -59,14 +59,17 @@ public final class DeckWorktop {
             DeckLaying.relay(vessel, cards);
             p.setItemInHand(InteractionHand.MAIN_HAND, last);
         } else {
-            Optional<Card> card = DeckRuntime.card(held);
+            Optional<Card> card = DeckRuntime.inVessel(vessel,held);
             if (card.isEmpty()) return false;   // anything else is laid on the cell as usual
             var refusal = DeckLaying.refusal(cards, stats, card.get(), act);
             if (refusal.isPresent()) {
                 Cue.no(p, at, refusal.get());
                 return true;
             }
-            cards.add(p.getAbilities().instabuild ? held.copyWithCount(1) : held.split(1));
+            if (!WandCheck.adding(p,vessel,held).accept(p)) return true;
+            boolean loose=DeckRuntime.card(held).isPresent();
+            cards.add(loose && p.getAbilities().instabuild ? held.copyWithCount(1) : held.split(1));
+            DeckLaying.checkFutureDraws(vessel);
             DeckLaying.relay(vessel, cards);
         }
         bench.setAt(row, col, vessel);   // saved and sent, so the worktop draws the new deck

@@ -29,15 +29,17 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 import static com.cybersicilian.exile_core.compat.client.Gilt.*;
 
-/** A detached draft layered over the Ars book. Only Write sends a request to the server. */
+/** A detached draft layered over the Ars book. Only Write and a confirmed Equip send a request to the server. */
 public final class FlightEditor extends Screen {
-    private enum Tab { FORM, MODS, LOOK, SPELLS, INK }
+    private enum Tab { FORM, MODS, LOOK, SPELLS, INK, WAND, UPGRADE }
     private static final String[] PARTS={"Core","Trail","Motion","Impact","Primary","Second","Blend","Sound"};
     private static final String[] HELP={"Core symbol","Trail behind the shot","Movement of the symbol",
             "Impact pattern","Core dye","Highlight dye","Color transition","Click to hear the sound"};
     private static final FlightProgram BOLT=new FlightProgram(new FlightProgram.Page("Greater Bolt",List.of(
             "ars_nouveau:glyph_projectile","ars_nouveau:glyph_harm","ars_nouveau:glyph_amplify")),Flight.DEFAULT);
     private static int sequence;
+    private final WandPanel wand=new WandPanel();
+    private Tab previous=Tab.FORM;
     private final FlightLetter letter=new FlightLetter();
     private final FlightPreview preview=new FlightPreview();
     private final int hand;
@@ -129,7 +131,7 @@ public final class FlightEditor extends Screen {
         else if (!projectile()) { tab=Tab.INK; note="Copy or recall this spell."; }
     }
     private String title() { return draft.page().name().isBlank() ? "Spell "+(slot+1) : draft.page().name(); }
-    private static String label(Enum<?> e) {
+    static String label(Enum<?> e) {
         var s=new StringJoiner(" ");
         for (var word:e.name().split("_")) s.add(word.charAt(0)+word.substring(1).toLowerCase(Locale.ROOT));
         return s.toString();
@@ -141,6 +143,7 @@ public final class FlightEditor extends Screen {
     private boolean projectile() { return spell!=null && spell.getCastMethod() instanceof MethodProjectile; }
     private void change(FlightProgram program) {
         confirm=false; note="";
+        wand.cancel();
         draft=program;
         spell=FlightPages.spell(program.page()).orElse(null);
         preview.reset(program,spell==null?FlightPath.Glyphs.PLAIN:FlightPages.traits(spell));
@@ -223,13 +226,56 @@ public final class FlightEditor extends Screen {
             }
             tip+="\nBind recalled strands in the Forge.";
         }
-        return tip;
+        return tip+wand.writeAdvice();
     }
     private String writeHint() {
         String overwrite=caster.getSpell(slot).size()>0 ? "Replace page "+(slot+1) : "Write page "+(slot+1);
         return overwrite+"\n"+review()+"\n"+supplies()+"\nNo refunds on removal.";
     }
+    private boolean comparing(){return tab==Tab.WAND || tab==Tab.UPGRADE;}
+    private boolean syncWand(){
+        return wand.sync(minecraft.player,draft,slot,book,hand);
+    }
+    private void compare(){
+        if(comparing())tab=previous;
+        else {previous=tab;tab=Tab.WAND;}
+        note="";confirm=false;wand.cancel();
+        if(comparing()){
+            syncWand();
+            minecraft.getNarrator().sayNow(Component.literal(wand.hint()));
+        }
+        rebuildWidgets();
+    }
+    private void upgrades(){
+        tab=tab==Tab.UPGRADE?Tab.WAND:Tab.UPGRADE;
+        wand.cancel();confirm=false;note="";rebuildWidgets();
+    }
+    private void equip(){
+        if(waiting>0 || !comparing())return;
+        if(syncWand()){say("Equipment changed.");rebuildWidgets();return;}
+        confirm=false;
+        if(!wand.canEquip()){say("Check wand fit and write the page first.");return;}
+        if(!wand.confirm()){
+            say("Move the whole book?");
+            rebuildWidgets();return;
+        }
+        waiting=120;request=++sequence;note="Equipping…";
+        PacketDistributor.sendToServer(new WandBook.Message(WandBook.Status.EQUIP,request,hand,slot,wand.selected(),
+                WandBook.stamp(minecraft.player,book),wand.wandStamp(minecraft.player),draft.inscription(true)));
+        rebuildWidgets();
+    }
+    public static void receive(WandBook.Message reply){
+        var mc=Minecraft.getInstance();
+        if(!(mc.screen instanceof FlightEditor ui) || ui.waiting==0 || reply.request()!=ui.request
+                || reply.hand()!=ui.hand || reply.page()!=ui.slot || mc.player==null)return;
+        ui.waiting=0;
+        if(reply.status()==WandBook.Status.EQUIPPED){
+            if(ui.editor!=null)mc.popGuiLayer();
+            mc.setScreen(null);
+        }else{ui.say(reply.status().text);ui.rebuildWidgets();}
+    }
     private void write() {
+        wand.cancel();
         if (waiting>0) return;
         if (spell==null || !FlightPages.compatible(draft,spell)) { say("Check spell and modifiers."); return; }
         if (!FlightPages.fits(caster,slot,draft)) { say("Check page space."); return; }
@@ -268,6 +314,8 @@ public final class FlightEditor extends Screen {
     }
 
     @Override public void tick() {
+        if(minecraft.player==null){onClose();return;}
+        if(waiting==0 && syncWand()) { confirm=false;note="";rebuildWidgets(); }
         preview.step();
         if (waiting>0 && --waiting==0) { say("Check the book before retrying."); rebuildWidgets(); }
         if (--stockTimer<=0 && waiting==0) {
@@ -290,6 +338,20 @@ public final class FlightEditor extends Screen {
         if (key>=GLFW.GLFW_KEY_1 && key<=GLFW.GLFW_KEY_6 && mods==0) {
             example(key-GLFW.GLFW_KEY_1); return true;
         }
+        if (key==GLFW.GLFW_KEY_K && mods==0) { compare();return true; }
+        if(comparing() && mods==0){
+            if(key==GLFW.GLFW_KEY_LEFT_BRACKET || key==GLFW.GLFW_KEY_RIGHT_BRACKET){
+                wand.cycle(key==GLFW.GLFW_KEY_LEFT_BRACKET?-1:1,this::rebuildWidgets);
+                minecraft.getNarrator().sayNow(Component.literal(wand.hint()));
+                return true;
+            }
+            if(key==GLFW.GLFW_KEY_U && wand.upgradable()){
+                if(tab==Tab.WAND)wand.suggest();
+                upgrades();return true;
+            }
+            if(tab==Tab.WAND && (key==GLFW.GLFW_KEY_E && !wand.pending()
+                    || key==GLFW.GLFW_KEY_ENTER && wand.pending())){equip();return true;}
+        }
         if (key==GLFW.GLFW_KEY_I && mods==0) { tab=Tab.INK; confirm=false; rebuildWidgets(); return true; }
         if (key==GLFW.GLFW_KEY_L && mods==0) {
             tab=Tab.LOOK; confirm=false; note=""; rebuildWidgets();
@@ -301,7 +363,7 @@ public final class FlightEditor extends Screen {
         return super.keyPressed(key,scan,mods);
     }
 
-    private Gilt button(int left,int top,int width,int height,String text,String tip,int color,boolean picked,Runnable action) {
+    Gilt button(int left,int top,int width,int height,String text,String tip,int color,boolean picked,Runnable action) {
         var b=addRenderableWidget(new Gilt(left,top,width,height,text,tip,ItemStack.EMPTY,color,picked,true,action));
         b.active=waiting==0;
         return b;
@@ -315,6 +377,10 @@ public final class FlightEditor extends Screen {
         x=width/2-leaf; y=(height-h)/2; end=y+h;
         l=x+10; r=l+leaf+1; w=leaf-21;
         firstLook=null;
+        syncWand();
+        if(!comparing())wand.cancel();
+        if(!comparing() || tab==Tab.UPGRADE)preview.reach(1);
+        else preview.reach(wand.reach());
         letter.prepare(draft,font,w-4,h-104);
         missing=FlightBook.payment(minecraft.player,due)==null;
         small(l,y+9,16,"‹","Previous saved page",()->{ select(slot-1); rebuildWidgets(); });
@@ -332,11 +398,13 @@ public final class FlightEditor extends Screen {
             },PLUM,tab==part,()->{ tab=part; confirm=false; note=""; rebuildWidgets(); });
         }
         leftControls();
-        button(l,end-26,w,16,tab==Tab.INK?(letter.latin?"Latin · Show Runes":"Runes · Show Latin"):"Inscription",
+        int split=w*11/20;
+        button(l,end-26,split,16,tab==Tab.INK?(letter.latin?"Latin ↻":"Runes ↻"):"Inscription",
                 "Open the spell seed. Switch between runes and plain text. I",TEAL,tab==Tab.INK,()->{
                     if (tab==Tab.INK) letter.latin=!letter.latin;
                     tab=Tab.INK; confirm=false; rebuildWidgets();
                 });
+        wand.badge(button(l+split+2,end-26,w-split-2,16,wand.badge(),wand.hint(),wand.color(),comparing(),this::compare));
         rightControls();
     }
 
@@ -344,6 +412,11 @@ public final class FlightEditor extends Screen {
         var f=draft.flight();
         int top=y+50, space=h-80;
         switch (tab) {
+            case WAND,UPGRADE -> wand.controls(this,l,top,w,space,tab==Tab.UPGRADE,this::rebuildWidgets,
+                    this::compare,this::upgrades,this::equip,()->{
+                        if(projectile()){preview.restart();say("Free preview · Wand");}
+                        else say("Choose a projectile for flight practice.");
+                    });
             case SPELLS -> {
                 int pitch=space/6;
                 for (var e:FlightExample.values()) {
@@ -414,11 +487,10 @@ public final class FlightEditor extends Screen {
         small(r+w-15,y+9,15,"×","Close Flight",this::onClose);
         if (projectile()) {
             int t=end-116;
-            small(r,t,14,"−","Move target two blocks closer",()->distance(-2));
-            small(r+15,t,14,"+","Move target two blocks farther",()->distance(2));
+            small(r,t,14,"−","Move target 2 m closer",()->distance(-2));
+            small(r+15,t,14,"+","Move target 2 m farther",()->distance(2));
             small(r+30,t,w-76,label(preview.target),"Cycle dummy, moving, group and cover",()->{
-                var list=FlightRange.Target.values();
-                preview.target=list[(preview.target.ordinal()+1)%list.length]; preview.restart(); rebuildWidgets();
+                preview.nextTarget(); rebuildWidgets();
             });
             small(r+w-45,t,26,preview.slow?"1×":"½×","Change playback speed",()->{
                 preview.slow=!preview.slow; preview.restart(); rebuildWidgets();
@@ -432,7 +504,7 @@ public final class FlightEditor extends Screen {
                 missing?RUST:PLUM,true,this::write);
     }
 
-    private void line(GuiGraphics g,String text,int x,int y,int width,int color) {
+    void line(GuiGraphics g,String text,int x,int y,int width,int color) {
         if (font.width(text)>width) text=font.plainSubstrByWidth(text,width-6)+"…";
         g.drawString(font,text,x,y,color,false);
     }
@@ -460,7 +532,8 @@ public final class FlightEditor extends Screen {
         leaf(g,x,y,leaf-1,h); leaf(g,x+leaf+1,y,leaf-1,h);
         g.fill(x+leaf-2,y,x+leaf+2,end,0xffad7745);
         for (int v:new int[]{y,y+h/2,end}) gem(g,x+leaf,v,PLUM);
-        if (tab==Tab.LOOK) {
+        if(comparing())wand.draw(this,g,font,l,y+50,w,h-80,tab==Tab.UPGRADE);
+        else if (tab==Tab.LOOK) {
             int pitch=(h-80)/8;
             for (int i=0;i<8;i++) line(g,PARTS[i],l,y+46+i*pitch+pitch/2,w*2/5-4,INK);
         } else if (tab==Tab.INK) {
@@ -494,6 +567,10 @@ public final class FlightEditor extends Screen {
     }
     @Override public void render(GuiGraphics g,int mx,int my,float tick) {
         super.render(g,mx,my,tick);
+        if(comparing()){
+            var detail=wand.hover(mx,my,l,y+50,w,h-80,tab==Tab.UPGRADE);
+            if(detail!=null)setTooltipForNextRenderPass(Component.literal(detail));
+        }
         if (mx<r || mx>=r+w) return;
         String tip=null;
         if (my>=end-98 && my<end-73) tip=review()+"\nBase Resonance before discounts, dual casting or Forge echoes.";

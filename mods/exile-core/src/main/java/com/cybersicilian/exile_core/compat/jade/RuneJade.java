@@ -29,7 +29,7 @@ public final class RuneJade implements IWailaPlugin {
         INSTANCE;
         private static final ResourceLocation ID=ResourceLocation.fromNamespaceAndPath(ExileCore.MODID,"rune");
         private static final StreamCodec<RegistryFriendlyByteBuf,List<Component>> CODEC=
-                ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list(3));
+                ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list(18));
 
         @Override public void appendTooltip(ITooltip tooltip,BlockAccessor accessor,IPluginConfig config) {
             decodeFromData(accessor).ifPresent(lines->lines.forEach(line->tooltip.add(line)));

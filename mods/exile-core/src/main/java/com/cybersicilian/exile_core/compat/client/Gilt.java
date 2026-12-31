@@ -14,7 +14,7 @@ final class Gilt extends AbstractButton {
     static final int BLUE = 0xff2a557b, RUST = 0xff963934, IVORY = 0xfffff5d6;
     private final Runnable press;
     private final ItemStack icon;
-    private final int tint;
+    private int tint;
     private final boolean filled, centered;
     Gilt(int x, int y, int w, int h, String name, String help, ItemStack icon, int tint, boolean filled,
          boolean centered, Runnable action) {
@@ -25,6 +25,12 @@ final class Gilt extends AbstractButton {
         this.centered = centered;
         this.press = action;
         if (!help.isEmpty()) setTooltip(Tooltip.create(Component.literal(help)));
+    }
+    /** Update a live comparison without discarding keyboard focus or a pending confirmation. */
+    void present(String label,String help,int color) {
+        tint=color;
+        setMessage(Component.literal(label));
+        setTooltip(help.isEmpty()?null:Tooltip.create(Component.literal(help)));
     }
     public void onPress() { press.run(); }
     protected void updateWidgetNarration(NarrationElementOutput out) { defaultButtonNarrationText(out); }

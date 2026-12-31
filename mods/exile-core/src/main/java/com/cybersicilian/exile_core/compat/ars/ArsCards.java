@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.compat.ars;
 
 import com.cybersicilian.exile.rules.spellcraft.Card;
+import com.cybersicilian.exile.rules.spellcraft.WandLoad;
+import com.cybersicilian.exile.rules.spellcraft.Vessel;
+import com.hollingsworth.arsnouveau.common.items.SpellBook;
 import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.cybersicilian.exile_core.spellcraft.deck.CardSource;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
@@ -82,9 +85,25 @@ public final class ArsCards implements CardSource {
         return spell == null || spell.size() == 0 ? Optional.empty() : Optional.of(spell);
     }
 
+    private static Optional<Spell> written(ItemStack card) {
+        return card.getItem() instanceof SpellBook?BoundSpell.read(card).map(BoundSpell::source):sentence(card);
+    }
+    @Override public Optional<Card.Payload> bound(ItemStack card) {
+        return BoundSpell.read(card).map(b -> card(b.source()));
+    }
+    @Override public boolean unlocked(ServerPlayer player,ItemStack card) {
+        return !(card.getItem() instanceof SpellBook) || BoundSpell.read(card).filter(b -> b.learned(player,card)).isPresent();
+    }
+    @Override public WandLoad.Demand demand(ItemStack stack,Card.Payload payload,float burn) {
+        if (stack.getItem() instanceof SpellBook) return BoundSpell.read(stack).orElseThrow().demand(burn);
+        var spell=sentence(stack).orElseThrow();
+        return WandLoad.flight((Card.Sentence)payload,com.cybersicilian.exile.rules.spellcraft.Flight.DEFAULT,
+                FlightPages.traits(spell).split(),Vessel.burned(burn,spell.getCost()));
+    }
+
     @Override
     public boolean usesSpread(ItemStack card) {
-        return sentence(card).map(spell -> !(spell.getCastMethod() instanceof MethodTouch)).orElse(true);
+        return written(card).map(spell -> !(spell.getCastMethod() instanceof MethodTouch)).orElse(true);
     }
 
     @Override
@@ -128,7 +147,11 @@ public final class ArsCards implements CardSource {
 
     @Override
     public boolean fire(ServerPlayer caster, ItemStack card, Origin origin) {
-        Optional<Spell> written = sentence(card);
+        if (card.getItem() instanceof SpellBook) {
+            var link=DeckRuntime.active(caster);
+            if (link==null || !link.seated(caster,card) || !unlocked(caster,card)) return false;
+        }
+        Optional<Spell> written = written(card);
         if (written.isEmpty()) return false;
         Spell spell = empowered(written.get(), DeckRuntime.empowered());
         // A deck can alternate between Ars and other sources several times in one tick.
@@ -136,8 +159,16 @@ public final class ArsCards implements CardSource {
         int outer = free;
         free = Math.max(0, spell.getCost() - written.get().getCost());
         try {
-            SpellResolver r = new SpellResolver(new SpellContext(caster.serverLevel(), spell, caster,
-                    new PlayerCaster(caster), card));
+            SpellContext context=new SpellContext(caster.serverLevel(),spell,caster,new PlayerCaster(caster),card);
+            var active=DeckRuntime.active(caster);
+            if (active!=null) {
+                var parts=active.parts();
+                if (parts.duration()>1) context.tag.putFloat(ArsSpellcraft.SUMMON_TIME,parts.duration());
+                if (parts.has(com.cybersicilian.exile.rules.spellcraft.WandParts.Part.FAMILIAR_INSCRIPTION))
+                    context.tag.putBoolean(ArsSpellcraft.EXTRA_ZONE,true);
+                context.tag.putBoolean(ArsSpellcraft.FROM_DECK,true);
+            }
+            SpellResolver r = new SpellResolver(context);
             if (origin.atCaster()) return castFromHand(caster, card, spell, r);
             if (spell.getCastMethod() instanceof MethodProjectile) {
                 return r.onCast(card, caster.serverLevel());
@@ -155,7 +186,7 @@ public final class ArsCards implements CardSource {
     /** Match Ars' book dispatch. Touch has no in-air cast, even when the player faces a target. */
     private static boolean castFromHand(ServerPlayer caster, ItemStack card, Spell spell, SpellResolver resolver) {
         boolean sensitive = spell.getBuffsAtIndex(0, caster, AugmentSensitive.INSTANCE) > 0;
-        double reach = caster.blockInteractionRange() + 0.5;
+        double reach = (caster.blockInteractionRange() + 0.5)*DeckRuntime.reach();
         HitResult hit = SpellUtil.rayTrace(caster, reach, 1, sensitive);
         // Ars checks entities separately. A Touch directed at a crop, log or switch must not pass through it.
         if (spell.getCastMethod() instanceof MethodTouch && hit instanceof EntityHitResult) {

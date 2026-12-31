@@ -1,0 +1,6 @@
+{
+  "parent": "exile_core:block/resonance_lightning_rod",
+  "textures": {
+    "lamp": "minecraft:block/sea_lantern"
+  }
+}

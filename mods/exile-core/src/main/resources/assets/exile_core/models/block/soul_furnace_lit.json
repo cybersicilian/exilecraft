@@ -1,0 +1,6 @@
+{
+  "parent": "exile_core:block/soul_furnace",
+  "textures": {
+    "lamp": "minecraft:block/sea_lantern"
+  }
+}

@@ -2,12 +2,13 @@ package com.cybersicilian.exile_core.compat.client;
 
 import com.cybersicilian.exile.rules.spellcraft.Weave;
 import com.cybersicilian.exile.rules.spellcraft.Weave.*;
-import com.cybersicilian.exile_core.compat.ars.ArsCards;
 import com.cybersicilian.exile_core.compat.ars.Spellforge;
 import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
 import com.hollingsworth.arsnouveau.api.spell.AbstractCaster;
 import com.hollingsworth.arsnouveau.common.items.SpellBook;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -70,6 +71,7 @@ public final class ForgeBook extends Screen {
                 .orElse(Items.BARRIER).getDefaultInstance();
     }
     private final AbstractCaster<?> caster;
+    private final Map<Integer,Spellforge.Carrier> carriers = new HashMap<>();
     private final List<Integer> bolts = new ArrayList<>(), seals = new ArrayList<>();
     private final List<Strand> rows = new ArrayList<>();
     private final int stamp;
@@ -182,10 +184,14 @@ public final class ForgeBook extends Screen {
 
     private ForgeBook(ItemStack stack) {
         super(Component.literal("Spellforging"));
-        caster = SpellCasterRegistry.from(stack);
-        stamp = Spellforge.stamp(caster);
+        var book = stack.copy();
+        caster = SpellCasterRegistry.from(book);
+        stamp = Spellforge.requestStamp(book, caster);
         for (int i=0; i<Math.min(10,caster.getMaxSlots()); i++) {
-            if (Spellforge.fits(caster.getSpell(i),true)) bolts.add(i);
+            if (Spellforge.fits(caster.getSpell(i),true)) {
+                bolts.add(i);
+                carriers.put(i, Spellforge.carrier(book, caster, i));
+            }
             if (Spellforge.fits(caster.getSpell(i),false)) seals.add(i);
         }
         var data = Spellforge.data(stack);
@@ -195,7 +201,7 @@ public final class ForgeBook extends Screen {
             source = saved.source();
             rows.addAll(saved.strands());
             price = data.getInt("price");
-            if (data.getInt("stamp") != stamp) note = "Spells changed. Bind again.";
+            if (data.getInt("stamp") != Spellforge.stamp(caster)) note = "Spells changed. Bind again.";
         } else if (!bolts.isEmpty() && !seals.isEmpty()) {
             source = bolts.contains(caster.getCurrentSlot()) ? caster.getCurrentSlot() : bolts.getFirst();
             rows.add(new Strand(List.of(), Vessel.AMBER, 1, seals.getFirst()));
@@ -209,7 +215,10 @@ public final class ForgeBook extends Screen {
     private String details(int slot) {
         var spell = caster.getSpell(slot);
         String words = String.join(" → ",spell.unsafeList().stream().map(p -> p.getLocaleName()).toList());
-        return (slot+1) + ". " + name(slot) + "\n" + words + "\n" + spell.getCost() + " base Resonance";
+        var bolt = carriers.get(slot);
+        String price = bolt == null ? spell.getCost()+" base Resonance"
+                : bolt.cost()+" R · Circle "+bolt.circle()+" before modifiers";
+        return (slot+1) + ". " + name(slot) + "\n" + words + "\n" + price;
     }
     private ItemStack glyph(int slot) {
         var item = caster.getSpell(slot).unsafeList().get(1).getGlyph();
@@ -437,14 +446,14 @@ public final class ForgeBook extends Screen {
         }
         int fee=Spellforge.fee(caster,weave(),shown,price);
         long cost=Math.max(0,caster.getSpell(row.seal()).getCost())+(long)fee;
-        int circle=ArsCards.circle(caster.getSpell(source));
-        for (var path:rows) circle=Math.max(circle, ArsCards.circle(caster.getSpell(path.seal()))+path.limit()-1);
-        String result=(quoted?"":"~")+cost+" R ×"+row.limit()+" · Max "+Spellforge.maximum(caster,weave(),price)+" R";
+        var bolt=carriers.get(source);
+        int circle=Spellforge.circle(bolt,caster,weave());
+        String result=(quoted?"":"~")+cost+" R ×"+row.limit()+" · Max "+Spellforge.maximum(bolt,caster,weave(),price)+" R";
         if (preview) {
             cut(g,x+8,y+8,leaf-16,184,IVORY);
             line(g,"Divination",x+14,y+15,w,PLUM);
             line(g,"Circle "+circle+(match<0?" · No Match":" · Strand "+(match+1)),x+14,y+32,w,TEAL);
-            line(g,"Bolt    "+caster.getSpell(source).getCost()+" R",x+14,y+50,w,INK);
+            line(g,"Bolt    "+bolt.cost()+" R",x+14,y+50,w,INK);
             line(g,match<0?"Seal    —":"Seal    "+caster.getSpell(row.seal()).getCost()+" R",x+14,y+64,w,INK);
             line(g,match<0?"Weave   —":"Weave   +"+fee+" R each",x+14,y+78,w,PLUM);
             int path = match;
@@ -453,10 +462,10 @@ public final class ForgeBook extends Screen {
                 var strand = rows.get(path);
                 outcome = name(strand.seal())+" ×"+strand.count(vision());
             }
-            long total = caster.getSpell(source).getCost() + (match<0?0L:cost*row.count(vision()));
+            long total = bolt.total(cost, match<0?0:row.count(vision()));
             result = (quoted?"":"~")+total+" R this cast";
             line(g,outcome,x+14,y+122,w,TEAL);
-            line(g,"Peak "+Spellforge.maximum(caster,weave(),price)+" R",x+14,y+135,w,PLUM);
+            line(g,"Peak "+Spellforge.maximum(bolt,caster,weave(),price)+" R",x+14,y+135,w,PLUM);
             g.drawWordWrap(font,Component.literal("Open sky now. Full pearl, two wounds. Base costs before modifiers."),x+14,y+149,w,INK);
         }
         line(g,note.isEmpty()?result:note,r,y+183,w,note.isEmpty()?PLUM:RUST);

@@ -66,6 +66,7 @@ public final class IronsSpellcraft {
         });
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onDamage);
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onHeal);
+        IronsPractice.init();
         IronsCards.init();
         ScrollUnravel.init();   // unravel a found scroll at the Arcana bench (#1028)
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onInscribe);
@@ -87,7 +88,9 @@ public final class IronsSpellcraft {
     /** A cast: marks, and a dual-cast's level and cost. Iron's charges the event's cost after this. */
     static void onCast(SpellOnCastEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) {
-            ActXpTable.award(p, CAST, ResourceLocation.tryParse(e.getSpellId()), e.getSpellLevel());
+            // Keep named spell rewards such as Summoning. Channeling is paid on a verified result.
+            ActXpTable.award(p, CAST, ResourceLocation.tryParse(e.getSpellId()), e.getSpellLevel(),
+                    skill -> skill==com.cybersicilian.exile.rules.Skill.CHANNELING?0:1);
             // The legion flask (#86): one more summon, on the spells whose level is their count of summons.
             if (LEGION_SPELLS.contains(e.getSpellId())
                     && com.cybersicilian.exile_core.alchemy.AlchemyEffects.level(p, com.cybersicilian.exile_core.alchemy.FieldVerbs.LEGION) > 0) {

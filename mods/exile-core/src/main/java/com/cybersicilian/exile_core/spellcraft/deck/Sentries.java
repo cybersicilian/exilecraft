@@ -139,6 +139,16 @@ public final class Sentries {
         return Circles.reach(circle, casting) != Circles.Reach.BEYOND;
     }
 
+    /** A Rune has checked its own live owner and page. Scope its authorized circle to this
+     * synchronous resolver only. Neither a second Rune nor a nested turret inherits the cap. */
+    public static boolean castPage(ServerPlayer sentry,int circle,java.util.function.BooleanSupplier resolve) {
+        if (!is(sentry) || !sentry.serverLevel().getServer().isSameThread() || circle<1 || circle>Circles.MAX) return false;
+        int outer=casting;
+        casting=circle-1; // within() includes the single permitted overreach
+        try {return resolve.getAsBoolean();}
+        finally {casting=outer;}
+    }
+
     // ------------------------------------------------------------------ the deck on a turret
 
     /** Whether the block at {@code pos} is a turret that plays a deck. */

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "exile_core:item/parchment",
+    "layer1": "exile_tinkers:item/tool/parts/jewel_setting_exile_tinkers_gale_brass"
+  }
+}

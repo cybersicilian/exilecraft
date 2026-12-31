@@ -10,6 +10,7 @@ import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.PlayerCaster;
 import com.hollingsworth.arsnouveau.common.entity.EntityProjectileSpell;
 import com.hollingsworth.arsnouveau.common.spell.method.MethodProjectile;
 import java.util.*;
+import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -34,12 +35,15 @@ final class FlightCast {
         final Flight flight;
         final SpellCastEvent event;
         final V3 aim;
+        final float reach;
         int lanes;
         EntityProjectileSpell first;
         boolean charged;
         Launch(ServerPlayer owner,Flight flight,SpellCastEvent event) {
             this.owner=owner; this.flight=flight; this.event=event;
-            aim=FlightWorld.point(owner.getLookAngle());
+            var card=DeckRuntime.active(owner);
+            aim=FlightWorld.point(card==null?owner.getLookAngle():card.origin().dir());
+            reach=DeckRuntime.reach();
         }
     }
 
@@ -60,23 +64,21 @@ final class FlightCast {
         FlightWorld.init();
     }
 
-    private static Flight match(SpellContext context) {
+    static Flight match(SpellContext context) {
         if (context==null || !(context.getCaster() instanceof PlayerCaster)
                 || !(context.getUnwrappedCaster() instanceof ServerPlayer p) || p.isSpectator()
                 || !(context.getSpell().getCastMethod() instanceof MethodProjectile)) return Flight.DEFAULT;
-        var stack=p.getMainHandItem();
-        if (!ItemStack.isSameItemSameComponents(stack,context.getCasterTool())) return Flight.DEFAULT;
+        var stack=BoundSpell.tool(p,context);
         var caster=FlightPages.open(stack).orElse(null);
-        if (caster==null || !caster.getSpell().unsafeList().equals(context.getSpell().unsafeList())) return Flight.DEFAULT;
-        var page=FlightPages.page(caster.getSpell()).orElse(null);
-        return page==null ? Flight.DEFAULT : FlightPages.saved(stack,caster.getCurrentSlot(),page);
+        if (caster==null || !BoundSpell.matches(p,caster.getSpell(),context)) return Flight.DEFAULT;
+        return Spellforge.saved(stack,caster.getCurrentSlot(),caster.getSpell());
     }
     private static void cost(SpellCostCalcEvent event,boolean debit) {
         if (event.context==null || !(event.context.getUnwrappedCaster() instanceof ServerPlayer)) return;
         var launch=pending.get(event.context);
         Flight flight=launch==null ? match(event.context) : launch.flight;
         if (!flight.mechanical()) return;
-        int fee=flight.fee(event.context.getSpell().getCost());
+        int fee=flight.fee(event.context.getSpell().getCost()-ArsCards.free());
         event.currentCost=Math.clamp((long)event.currentCost+fee,fee,Integer.MAX_VALUE);
         if (debit && launch!=null && launch.first!=null) launch.charged=true;
     }
@@ -84,8 +86,10 @@ final class FlightCast {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         Flight flight=match(e.context);
         if (flight.equals(Flight.DEFAULT)) return;
-        if (flight.mechanical() && (!Spellforge.allowed(p,p.getMainHandItem(),e.spell,true)
-                || !CircleGate.mayCast(p,flight.circle(ArsCards.circle(e.spell))))) {
+        var book=BoundSpell.tool(p,e.context);
+        var caster=FlightPages.open(book).orElse(null);
+        if (caster==null || flight.mechanical() && (!Spellforge.allowed(p,book,caster.getSpell(),true)
+                || !CircleGate.mayCast(p,Spellforge.carrier(caster.getSpell(),flight).circle()))) {
             e.setCanceled(true);
             return;
         }
@@ -99,7 +103,10 @@ final class FlightCast {
         if (launch==null || launch.event.isCanceled() || launch.owner!=bolt.getOwner()) return;
         // A cosmetic-only page always keeps the original Ars entity, motion, resolution and cost.
         if (!launch.flight.mechanical()) { finishes.put(bolt,launch.flight); return; }
-        if (launch.first==null) launch.first=bolt;
+        if (launch.first==null) {
+            launch.first=bolt;
+            ForgeImpact.track(bolt,launch.owner);
+        }
         launch.lanes++;
         e.setCanceled(true);
     }
@@ -109,7 +116,7 @@ final class FlightCast {
         pending.clear();
         for (var l:ready) {
             if (l.charged && !l.event.isCanceled() && l.first!=null && l.owner.serverLevel()==l.first.level())
-                live.add(new FlightWorld(l.owner,l.first,l.flight,l.lanes,l.aim));
+                live.add(new FlightWorld(l.owner,l.first,l.flight,l.lanes,l.aim,l.reach));
         }
         live.removeIf(world -> !world.tick());
     }

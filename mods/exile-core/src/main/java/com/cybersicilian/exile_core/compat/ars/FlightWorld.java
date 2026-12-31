@@ -56,11 +56,11 @@ final class FlightWorld implements FlightField {
         });
     }
 
-    FlightWorld(ServerPlayer owner,EntityProjectileSpell bolt,Flight flight,int lanes,V3 aim) {
+    FlightWorld(ServerPlayer owner,EntityProjectileSpell bolt,Flight flight,int lanes,V3 aim,float reach) {
         this.world=owner.serverLevel(); this.owner=owner; this.bolt=bolt; this.plan=flight;
         var base=FlightPages.traits(bolt.resolver().spellContext.getSpell());
         var traits=new FlightPath.Glyphs(Math.min(lanes-1,base.split()),bolt.pierceLeft,base.bounce(),
-                base.speed(),bolt.numSensitive>0);
+                base.speed()*reach,bolt.numSensitive>0);
         shape=traits.sensitive() ? ClipContext.Block.OUTLINE : ClipContext.Block.COLLIDER;
         path=new FlightPath(plan,point(bolt.position()),aim,traits);
     }
@@ -70,7 +70,14 @@ final class FlightWorld implements FlightField {
     boolean tick() {
         if (!owner.isAlive() || owner.isRemoved() || owner.isSpectator() || owner.serverLevel()!=world) return false;
         var frame=path.step(this);
+        ArsPractice.frame(bolt.resolver().spellContext,path);
         if (!frame.isEmpty()) FlightFrame.show(world,plan,path.age(),frame);
+        if (!frame.isEmpty()) {
+            var head=frame.getFirst();
+            bolt.setPos(vec(head.to()));
+            bolt.setDeltaMovement(vec(head.to().sub(head.from())));
+        }
+        if (path.done()) bolt.discard();
         return !path.done();
     }
 

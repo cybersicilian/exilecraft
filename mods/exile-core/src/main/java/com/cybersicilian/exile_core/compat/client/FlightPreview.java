@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.spellcraft.*;
 import com.cybersicilian.exile.rules.spellcraft.FlightPath.*;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import static java.lang.Math.*;
@@ -16,18 +17,33 @@ final class FlightPreview {
     private FlightRange range;
     private FlightProgram draft;
     private Glyphs traits;
+    private float reach=1;
+    void reach(float next) {
+        if(next==reach)return;
+        reach=next;
+        restart();
+    }
     private int clock,frame,rest;
     int distance=10;
     boolean slow=true;
+    private boolean selectedTarget;
     FlightRange.Target target=FlightRange.Target.DUMMY;
+    void nextTarget(){
+        selectedTarget=true;
+        var list=FlightRange.Target.values();
+        target=list[(target.ordinal()+1)%list.length];
+        restart();
+    }
 
     void reset(FlightProgram program,Glyphs glyphs) {
         draft=program; traits=glyphs;
+        if(!selectedTarget)target=FlightRange.course(program.flight());
         restart();
     }
     void restart() {
         strokes.clear(); clock=0; frame=0; rest=0;
-        range=new FlightRange(draft.flight(),traits,distance,target);
+        var shot=reach==1?traits:new Glyphs(traits.split(),traits.pierce(),traits.bounce(),traits.speed()*reach,traits.sensitive());
+        range=new FlightRange(draft.flight(),shot,distance,target);
         advance();
     }
     private void advance() {
@@ -42,7 +58,7 @@ final class FlightPreview {
     }
     private record Projection(GuiGraphics g,int start,int ground,double depth,double scale) implements FlightArt.Pen {
         int x(V3 p) { return start+(int)round(p.z()*depth+p.x()*scale*.39); }
-        int y(V3 p) { return ground+(int)round(-p.y()*scale+p.x()*scale*.55); }
+        int y(V3 p) { return ground+(int)round(-p.y()*scale+p.x()*scale*.28); }
         public V3 right() { return new V3(0,0,scale/depth); }
         public V3 up() { return new V3(0,1,0); }
         @Override public void line(V3 a,V3 b,double width,int color) {
@@ -109,7 +125,12 @@ final class FlightPreview {
     void render(GuiGraphics g,Font font,int x,int y,int w,int h,float delta) {
         int floor=y+h-16;
         int scale=clamp((h-20)/4,9,19);
-        double depth=(w-34.)/(distance+1);
+        // Reserve room for the second chain target and for the moving dummy at the far edge.
+        double depth=switch(target) {
+            case GROUP -> (w-24.-1.9*scale*.39)/(distance+2);
+            case MOVING -> (w-24.-1.75*scale*.39)/distance;
+            default -> (w-34.)/(distance+1);
+        };
         var p=new Projection(g,x+12,floor,depth,scale);
         Gilt.cut(g,x-2,y-2,w+4,h+4,0xff76502e);
         g.enableScissor(x,y,x+w,y+h);
@@ -140,23 +161,23 @@ final class FlightPreview {
         plinth(g,x+12,floor,7);
         g.fill(x+11,p.y(FlightRange.ORIGIN),x+14,floor,0xff755674);
         Gilt.gem(g,x+12,p.y(FlightRange.ORIGIN),0xff66d8dc);
-        int elapsed=range.lastHit()<0 ? 999 : frame-range.lastHit();
         for (var body:range.bodies()) {
             V3 v=body.center();
-            boolean hit=elapsed<FlightArt.FADE && !range.results().isEmpty()
-                    && range.results().getLast().id()==body.id();
+            int last=range.lastHit(body.id());
+            int elapsed=last<0?Integer.MAX_VALUE:frame-last;
+            boolean hit=elapsed<FlightArt.FADE;
             target(g,p.x(v),p.y(v)+scale,scale,body.ally(),hit);
             if (hit) effect(p,v,elapsed);
         }
         double fraction=(clock+clamp(delta,0,1))/(slow ? 2. : 1.);
         for (var s:strokes) FlightArt.draw(p,draft.flight(),s.trace,s.age,frame-s.age+fraction);
         boolean surface=range.results().stream().anyMatch(FlightField.Contact::solid);
-        String result=range.lastHit()>=0 ? "Hit · "+range.lastHit()+"t" :
+        String result=range.lastHit()>=0 ? "Hit · "+PhysicalUnits.duration(range.lastHit()) :
                 surface ? "Surface" : range.done() ? "Miss" : "In Flight";
         g.drawString(font,result,x+5,y+5,range.lastHit()>=0?0xff9ef8c5:0xffffdfa2,true);
         String speed=slow ? "½×" : "1×";
         g.drawString(font,speed,x+w-font.width(speed)-5,y+5,0xffdbc5fb,true);
-        String label=distance+" blocks";
+        String label=PhysicalUnits.METRES.show(distance);
         g.drawCenteredString(font,label,x+w/2,y+h-10,0xfff6dca2);
         g.disableScissor();
     }

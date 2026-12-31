@@ -1,13 +1,15 @@
 package com.cybersicilian.exile_core.compat.ars;
 
 import com.cybersicilian.exile.rules.spellcraft.Weave;
+import com.cybersicilian.exile.rules.spellcraft.Flight;
+import com.cybersicilian.exile.rules.spellcraft.FlightProgram;
+import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.compat.client.ForgeBook;
 import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.hollingsworth.arsnouveau.api.ArsNouveauAPI;
-import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
 import com.hollingsworth.arsnouveau.common.spell.validation.GlyphKnownValidator;
 import com.hollingsworth.arsnouveau.api.spell.*;
 import com.hollingsworth.arsnouveau.common.items.SpellBook;
@@ -79,6 +81,50 @@ public final class Spellforge {
         return h;
     }
 
+    /** An offer is about the actual saved Flight as well as the recipe. Keep the durable
+     * glyph stamp separate so loading an older bound book never detaches its weave. */
+    public static int requestStamp(ItemStack book, AbstractCaster<?> caster) {
+        int h = FlightBook.stamp(book, caster);
+        for (int slot = 0; slot < FlightPages.slots(caster); slot++)
+            h = 31 * h + saved(book, slot, caster.getSpell(slot)).encode().hashCode();
+        return h;
+    }
+
+    static Flight saved(ItemStack book, int slot, Spell spell) {
+        if (spell.size() < 2 || !(spell.getCastMethod() instanceof MethodProjectile)) return Flight.DEFAULT;
+        var page = FlightPages.page(spell).orElse(null);
+        if (page == null) return Flight.DEFAULT;
+        var flight = FlightPages.saved(book, slot, page);
+        return FlightPages.compatible(new FlightProgram(page, flight), spell) ? flight : Flight.DEFAULT;
+    }
+
+    /** Add the Flight surcharge once to the carrier. The weaving premium still uses native
+     * glyph values. Gear changes only the native share at the point of casting. */
+    public record Carrier(int base, int nativeCircle, Flight flight) {
+        public int circle() { return flight.circle(nativeCircle); }
+        public int cost() { return cost(1f); }
+        public int cost(float burn) {
+            return Math.clamp((long)Vessel.burned(burn,base) + flight.fee(base), 0, Integer.MAX_VALUE);
+        }
+        public long total(long each, int count) { return cost() + each * count; }
+    }
+
+    static Carrier carrier(Spell spell, Flight flight) {
+        return new Carrier(spell.getCost(), ArsCards.circle(spell), flight);
+    }
+
+    public static Carrier carrier(ItemStack book, AbstractCaster<?> caster, int slot) {
+        var spell = caster.getSpell(slot);
+        return carrier(spell, saved(book, slot, spell));
+    }
+
+    public static int circle(Carrier bolt, AbstractCaster<?> caster, Weave weave) {
+        int circle = bolt.circle();
+        for (var row : weave.strands())
+            circle = Math.max(circle, ArsCards.circle(caster.getSpell(row.seal())) + row.limit() - 1);
+        return circle;
+    }
+
     private static List<String> ids(Spell spell) {
         return spell.unsafeList().stream().map(p -> p.getRegistryName().toString()).toList();
     }
@@ -99,7 +145,8 @@ public final class Spellforge {
     }
 
     static boolean allowed(ServerPlayer p, ItemStack book, Spell spell, boolean source) {
-        return fits(spell, source) && learned(p, book, spell);
+        return fits(spell, source) && learned(p, book, spell)
+                && ArsSpellcraft.schools(spell).stream().allMatch(s -> CircleGate.mayBind(p, s));
     }
 
     static boolean learned(ServerPlayer p, ItemStack book, Spell spell) {
@@ -122,20 +169,22 @@ public final class Spellforge {
         return weave.fee(index, price, bolt.getCost(), spell.getCost(), Math.max(ArsCards.circle(bolt), ArsCards.circle(spell)));
     }
 
-    public static long maximum(AbstractCaster<?> caster, Weave weave, int price) {
+    public static long maximum(Carrier bolt, AbstractCaster<?> caster, Weave weave, int price) {
         long max = 0;
         for (int i = 0; i < weave.strands().size(); i++) {
             var row = weave.strands().get(i);
             long each = Math.max(0, caster.getSpell(row.seal()).getCost()) + (long)fee(caster, weave, i, price);
             max = Math.max(max, row.limit() * each);
         }
-        return max + Math.max(0, caster.getSpell(weave.source()).getCost());
+        return bolt.cost() + max;
     }
 
-    private static String summary(AbstractCaster<?> caster, Weave weave) {
+    private static String summary(Carrier bolt, AbstractCaster<?> caster, Weave weave) {
         var question = new JsonObject();
         question.addProperty("rule", "Balance Resonance per echo. Native costs always apply. Lower or raise the extra fee by one only for unusually weak or strong synergy. First matching path only.");
         question.addProperty("carrier", String.join(",", ids(caster.getSpell(weave.source()))));
+        question.addProperty("carrierCost", bolt.cost());
+        question.addProperty("carrierCircle", bolt.circle());
         var rows = new JsonArray();
         for (var row : weave.strands()) {
             Spell spell = caster.getSpell(row.seal());
@@ -170,8 +219,8 @@ public final class Spellforge {
         long tick = p.serverLevel().getGameTime();
         if (tick < lastRequest.getOrDefault(p, 0L)) return;
         lastRequest.put(p, tick + 2);
-        var caster = SpellCasterRegistry.from(stack);
-        if (caster == null || stamp(caster) != m.stamp) { fail(p, m); return; }
+        var caster = FlightPages.open(stack).orElse(null);
+        if (caster == null || requestStamp(stack, caster) != m.stamp) { fail(p, m); return; }
         if (m.action == REMOVE) {
             if (!data(stack).getString("pattern").equals(m.pattern)) { fail(p, m); return; }
             CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.remove(KEY));
@@ -182,21 +231,20 @@ public final class Spellforge {
         var weave = Weave.decode(m.pattern).orElse(null);
         if (weave == null || weave.source() >= caster.getMaxSlots()
                 || !allowed(p, stack, caster.getSpell(weave.source()), true)) { fail(p, m); return; }
-        int circle = ArsCards.circle(caster.getSpell(weave.source()));
+        var bolt = carrier(stack, caster, weave.source());
         for (int i = 0; i < weave.strands().size(); i++) {
             var row = weave.strands().get(i);
             if (row.seal() >= caster.getMaxSlots() || row.impossible() || weave.shadowed(i)
                     || !allowed(p, stack, caster.getSpell(row.seal()), false)) { fail(p, m); return; }
-            circle = Math.max(circle, ArsCards.circle(caster.getSpell(row.seal())) + row.limit() - 1);
         }
-        if (!CircleGate.mayWrite(p, circle)) { fail(p, m); return; }
+        if (!CircleGate.mayWrite(p, circle(bolt, caster, weave))) { fail(p, m); return; }
         var offer = offers.get(p);
         if (offer != null && tick <= offer.expires && offer.pattern.equals(m.pattern)
                 && sameBook(stack, offer.book)) {
             if (m.action == PREVIEW || m.price != offer.price) { reply(p, m, QUOTE, offer.price); return; }
             var saved = new CompoundTag();
             saved.putString("pattern", m.pattern);
-            saved.putInt("stamp", m.stamp);
+            saved.putInt("stamp", stamp(caster));
             saved.putInt("price", offer.price);
             saved.putInt("drops", Math.clamp(data(stack).getInt("drops"), 0, 3));
             if (!ForgeStock.pay(p, weave, stack, m.shown)) { reply(p, m, MISSING, offer.price); return; }
@@ -210,7 +258,7 @@ public final class Spellforge {
         offers.remove(p);
         var snapshot = stack.copy();
         var server = p.serverLevel().getServer();
-        Weave.appraise(ExileServices.judge(), summary(caster, weave)).completeOnTimeout(Optional.empty(), 6, TimeUnit.SECONDS)
+        Weave.appraise(ExileServices.judge(), summary(bolt, caster, weave)).completeOnTimeout(Optional.empty(), 6, TimeUnit.SECONDS)
             .thenAccept(result -> server.execute(() -> {
                 if (server.getPlayerList().getPlayer(p.getUUID()) != p) return;
                 if (!sameBook(snapshot, p.getMainHandItem())

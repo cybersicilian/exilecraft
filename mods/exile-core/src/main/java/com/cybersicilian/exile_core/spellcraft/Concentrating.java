@@ -45,6 +45,7 @@ public final class Concentrating {
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "spellguard"));
 
     private static final Map<UUID, Sustained> HELD = new ConcurrentHashMap<>();
+    private static final Map<UUID,Sustained> EXTRA_ZONE=new ConcurrentHashMap<>();
     private static final Map<Kind, BiConsumer<ServerPlayer, Sustained>> ENDERS = new EnumMap<>(Kind.class);
 
     /** Whether a player's concentration always holds through a heavy hit (wears a {@link #SPELLGUARD} charm). */
@@ -60,16 +61,37 @@ public final class Concentrating {
 
     /** {@code p} starts {@code next}; whatever they held before ends. */
     public static void begin(ServerPlayer p, Sustained next) {
-        Concentration.Change c = Concentration.begin(held(p), next);
-        HELD.put(p.getUUID(), c.held());
-        c.ended().ifPresent(s -> end(p, s));
+        begin(p,next,false);
+    }
+
+    /** A Familiar inscription can keep the previous zone. Buffs, sigils and ordinary casts remain exclusive. */
+    public static void begin(ServerPlayer p,Sustained next,boolean familiar) {
+        var c=Concentration.begin(held(p),next);
+        if (c.ended().isEmpty() && held(p).isPresent()) return;
+        var id=p.getUUID();
+        var reserve=EXTRA_ZONE.remove(id);
+        HELD.put(id,c.held());
+        if (reserve!=null && !reserve.equals(next)) end(p,reserve);
+        c.ended().ifPresent(previous -> {
+            if (familiar && previous.kind()==Kind.ZONE && next.kind()==Kind.ZONE) EXTRA_ZONE.put(id,previous);
+            else end(p,previous);
+        });
     }
 
     /** {@code s} ended by itself (switched off, ran out): {@code p} holds nothing, if it was what they held. */
-    public static void drop(ServerPlayer p, Sustained s) { HELD.remove(p.getUUID(), s); }
+    public static void drop(ServerPlayer p, Sustained s) {
+        var id=p.getUUID();
+        EXTRA_ZONE.remove(id,s);
+        if (HELD.remove(id,s)) {
+            var other=EXTRA_ZONE.remove(id);
+            if (other!=null) HELD.put(id,other);
+        }
+    }
 
     /** Ends whatever {@code p} holds. */
     public static void breakOff(ServerPlayer p) {
+        Sustained reserve=EXTRA_ZONE.remove(p.getUUID());
+        if (reserve!=null) end(p,reserve);
         Sustained s = HELD.remove(p.getUUID());
         if (s != null) end(p, s);
     }
@@ -85,7 +107,12 @@ public final class Concentrating {
         NeoForge.EVENT_BUS.addListener((MobEffectEvent.Remove e) -> ended(e.getEntity(), e.getEffectInstance()));
         NeoForge.EVENT_BUS.addListener((MobEffectEvent.Expired e) -> ended(e.getEntity(), e.getEffectInstance()));
         NeoForge.EVENT_BUS.addListener(Concentrating::hurt);
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> HELD.remove(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+            var id=e.getEntity().getUUID();
+            var extra=EXTRA_ZONE.remove(id);
+            if (extra!=null && e.getEntity() instanceof ServerPlayer p) end(p,extra);
+            HELD.remove(id);
+        });
     }
 
     private static void added(MobEffectEvent.Added e) {

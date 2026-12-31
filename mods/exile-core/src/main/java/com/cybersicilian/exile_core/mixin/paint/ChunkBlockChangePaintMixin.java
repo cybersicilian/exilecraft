@@ -47,6 +47,11 @@ abstract class ChunkBlockChangePaintMixin {
                 RoomWeathering.clear(chunk, pos);
                 if (!was.isAir()) Bookcases.release(chunk, pos);
             }
+            // Crop growth and replanting often use client-only updates. Observe the section write,
+            // including fertilizer and changes with no neighbour notification.
+            if (was.getBlock() instanceof net.minecraft.world.level.block.CropBlock
+                    || now.getBlock() instanceof net.minecraft.world.level.block.CropBlock)
+                com.cybersicilian.exile_core.compat.ars.runes.CropSignals.changed(chunk, pos, was, now);
             ChunkStamps.mark(chunk, pos, was, now);   // room and house caches (#3419)
         }
         return was;

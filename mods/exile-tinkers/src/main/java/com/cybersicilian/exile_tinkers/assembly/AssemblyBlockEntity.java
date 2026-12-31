@@ -136,6 +136,7 @@ public class AssemblyBlockEntity extends BlockEntity {
             Cue.no(player, worldPosition, Why.MISSING);   // these parts don't make a tool yet
             return false;
         }
+        if (!chosen.get().maySeat(player)) return false;
         boolean steady = TableEffects.has(player, TableEffects.STEADY_HANDS);
         double sway = Fitting.sway(now, phase());
         boolean seating = !joint.seated();
@@ -187,7 +188,7 @@ public class AssemblyBlockEntity extends BlockEntity {
             return;
         }
         ForgeQuality grade = ForgedTools.grade(chosen.ordered(), Optional.of(fit));
-        ExileXp.awardFirst(player, chosen.skill(), XP_PER_TOOL * parts.size() * (1.0 + 0.25 * grade.ordinal()),
+        if (chosen.trains()) ExileXp.awardFirst(player, chosen.skill(), XP_PER_TOOL * parts.size() * (1.0 + 0.25 * grade.ordinal()),
                 "assemble:" + BuiltInRegistries.ITEM.getKey(tool.getItem()));
         List<ItemStack> byproducts = chosen.byproducts(player);
         chosen.act().ifPresent(act -> NicheActs.credit(player, act,

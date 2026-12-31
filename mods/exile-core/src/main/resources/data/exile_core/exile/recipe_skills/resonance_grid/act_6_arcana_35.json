@@ -1,0 +1,8 @@
+{
+  "skill": "arcana",
+  "level": 35,
+  "recipes": [
+    "exile_core:geothermal_crucible",
+    "exile_core:leyline_tap"
+  ]
+}

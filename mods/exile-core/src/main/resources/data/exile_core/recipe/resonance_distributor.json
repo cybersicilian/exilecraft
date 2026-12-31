@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_enchantment_industry"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "FSF",
+    "CBC"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:compass"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "item": "exile_core:starglass_shard"
+    },
+    "B": {
+      "item": "exile_core:conduit_binder"
+    }
+  },
+  "result": {
+    "id": "exile_core:resonance_distributor",
+    "count": 1
+  }
+}

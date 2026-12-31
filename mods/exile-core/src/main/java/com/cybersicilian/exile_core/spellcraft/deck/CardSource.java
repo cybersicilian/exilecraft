@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
 import com.cybersicilian.exile.rules.spellcraft.Card;
+import com.cybersicilian.exile.rules.spellcraft.WandLoad;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +15,13 @@ import net.minecraft.world.item.ItemStack;
 public interface CardSource {
     /** What the rules see of {@code card}, if it is one of this source's cards. */
     Optional<Card.Payload> read(ItemStack card);
+
+    /** A seated book is only a payload inside a modular vessel. Loose cards, runes and tomes keep their old inputs. */
+    default Optional<Card.Payload> bound(ItemStack book) { return Optional.empty(); }
+    default boolean unlocked(ServerPlayer holder,ItemStack stack) { return true; }
+    default WandLoad.Demand demand(ItemStack stack,Card.Payload card,float burn) {
+        return WandLoad.nativeCard(card,0);
+    }
 
     /**
      * Whether {@code card} was found rather than written from words its holder knows: a found card has charges

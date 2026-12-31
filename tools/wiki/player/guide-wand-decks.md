@@ -1,4 +1,4 @@
-For your first deck, use **one Starglass wand and one Harm Bolt parchment**. Fire once before adding more cards. When the bolt works, add a second copy and try both orders below. You can see exactly what [[exile_core:deck_card|Twin Cast]] changes.
+For your first deck, use **one Starglass wand and one Harm Bolt parchment**. Fire once before adding more cards. When the bolt works, add a second copy. Fit an **Adept Focus** before trying Twin Cast. You can see exactly what [[exile_core:deck_card|Twin Cast]] changes.
 
 | Cards in Order | First Use | Second Use |
 | --- | --- | --- |
@@ -19,6 +19,88 @@ Find [[exile_core:starglass_shard|Starglass]] in the core of a Starfall crater. 
 {{wand-parts}}
 
 The **crystal** sets capacity, draw and schools. The **shaft** sets the wait between casts and how far they can stray from your aim. The **binding** sets the recharge after the last cast and how much Resonance the spells use. Waiting for a recharge resets the deck. It does not restore a scroll’s charges.
+
+## Check a Spell Against Your Wand
+
+Hold the book, carry a wand or staff and press **F6**, then **K**. The off hand is checked first. Use **[** and **]** to compare the same draft against other vessels. Change a word, recall an inscription or change the fitted parts to refresh the figures. Read each row as **required / available**. Hover for details. **✓** fits, **×** needs a change, **!** warns of low Resonance and **◇** means there is no vessel to check.
+
+| Row | What Counts | If It Fails |
+| --- | --- | --- |
+| Slots | Every physical card in the deck. A written book takes one place. | Remove a card, use a staff or fit a larger focus. |
+| Power | The heaviest draw. Add simultaneous spell circles, then the control cost. A delayed pair uses the larger spell. Both arms of a choice must fit. | Cast separately or choose a stronger focus. Check Channeling too. |
+| Complexity | One per ordinary spell plus augments, flight weight and logic. Include both branches, triggers and repeats. | Simplify the program or change the conduit. |
+| Parallel | Spells that must start together, including the spread of a flight. | Use a narrower formation or add channels. |
+| Resonance | The largest demand against your current supply. A repeat can need several payments. | Refill, choose a cheaper spell or change the binding. |
+| Schools | All schools on the draw against the focus cut. | Change the cut or remove the conflicting spell. |
+
+**Preview** replays even a spell that is too large. **Modify Spell** returns to the draft. **Upgrade Wand** or **U** shows your parts and the materials for replacements. None of these spends ingredients. To equip a flight, **write** the spell first. Stand within 4 m of the Arcana Bench. Choose **Equip** or press **E**, then confirm with **Enter**. This moves the **whole book** into the selected vessel. Lift that card at the bench to get the book back.
+
+**Try Dragonfly.** Recall it on an empty deck. It takes one slot, 3 power, 9 complexity and 3 parallel channels. Try the preview on a plain Starglass wand, then compare an Adept Focus and a Mage Conduit on the same cut. An Adept Conduit alone tops out at 8 complexity. You can also keep both Adept parts and add a Starglass Socket for 4 more complexity. Hover over Power to check the Arcana for writing and Channeling for the heaviest draw. Dragonfly reaches Circle 3, which starts at level 13 with overreach and level 25 normally. You still need the right school, glyphs, skill and ingredients to use the spell. Appearance changes leave the limits alone.
+
+## Fit a Better Wand
+
+At the [[crafting stump]], sneak-use a **plain Starglass Shard** first. Add one of each material in the listed order. Check the ghost and seat the joint. This makes **one loose fitting**. To install it, start again with the **wand or staff**, then the fitting. Cycle with an empty hand to choose the socket or part to change. The displaced piece comes back. Use **flint** in place of the fitting to lift a piece. Remove excess cards and stones before fitting a smaller focus.
+
+To change the underlying cut, lay the vessel and a newly cut Focus Crystal, Wand Shaft or Wand Binding on the stump. Changing the focus cut changes the schools. A ranked fitting keeps that cut’s schools and draw. A matching fitted part can only be worn once. A wand can carry one passive inscription and several **different** socket stones. A passive inscription stays on the wand. A [[guide-spellbuilding|spell inscription]] carries a program you can recall in the editor.
+
+### Choose Two Ranks
+
+Increase capacity with the **focus** and room for logic with the **conduit**. Pick the ranks independently. Check the act and the Arcana needed to write at the rank’s power. A bare focus uses its cut’s slot count to set the rank. Without a conduit you have 4 complexity and 2 parallel channels. A staff doubles the focus slots. Obsidian adds two slots after that.
+
+| Rank | Earliest Act | Wand Slots | Power | Sockets | Complexity | Parallel |
+| --- | --- | --- | --- | --- | --- | --- |
+| Apprentice | 1 | 3 | 2 | 1 | 4 | 2 |
+| Adept | 2 | 5 | 3 | 2 | 8 | 3 |
+| Mage | 4 | 7 | 5 | 3 | 14 | 4 |
+| Archmage | 6 | 10 | 7 | 4 | 22 | 5 |
+| Astral | 8 | 13 | 8 | 5 | 32 | 6 |
+| Mythic | 10 | 16 | 9 | 6 | 48 | 8 |
+
+**After the shard**, use the materials in one column. Copper and gold here are ingots. For higher ranks that say “add”, keep the whole preceding row’s ingredients and append the new one. Each recipe starts from loose materials.
+
+| Rank | Focus | Conduit |
+| --- | --- | --- |
+| Apprentice | Glass → copper | Copper → iron nugget |
+| Adept | Glass → amethyst shard → copper | Add gold |
+| Mage | Glass → amethyst shard → gold → obsidian | Add lapis lazuli |
+| Archmage | Add diamond → echo shard | Add diamond |
+| Astral | Add ender pearl | Add ender pearl |
+| Mythic | Add nether star | Add nether star |
+
+### Pick the Other Parts
+
+Each row starts with a fresh Starglass Shard. For an inscription put paper and an ink sac between the shard and the listed ingredient.
+
+| Part | Act | After the Shard | Trait |
+| --- | --- | --- | --- |
+| Willow Shaft | 1 | Stick → willow planks | Flexible cuts the time between draws by 30% and adds 1° of spread. |
+| Oak Shaft | 1 | Stick → oak planks | Steady cuts spread to a quarter and adds 10% reach. |
+| Blaze Rod Shaft | 4 | Stick → blaze rod | Volatile adds 25% Fire strength and 4° of scatter. |
+| Obsidian Shaft | 4 | Stick → obsidian | Anchored adds two slots and takes 35% longer between draws. |
+| Amethyst Binding | 2 | String → amethyst shard | Harmonic uses 15% less Resonance with 15% longer recharge. |
+| Silk Binding | 1 | String → feather | Quick cuts recharge by 35% for 10% more Resonance. |
+| Copper Socket | 1 | Flint → copper ingot | Conductive lets Lightning jump to another nearby target. |
+| Ender Pearl Socket | 8 | Flint → ender pearl | Spatial adds 25% reach and cuts Ender costs by 25%. |
+| Starglass Socket | 1 | Flint → another Starglass Shard | Celestial adds 4 complexity. |
+| Nether Star Socket | 9 | Flint → nether star | Transcendent adds 1 power up to 9. Skill limits still apply. |
+| Quartz Socket | 4 | Flint → nether quartz | Prism halves spread. |
+| Hive Socket | 3 | Flint → honeycomb | Hive adds one parallel cast and 25% summon duration. |
+| Swift Inscription | 2 | Feather | Quick Verse cuts delay and recharge by 15%. |
+| Echo Inscription | 3 | Cinnabar Dust | Echo adds 3 complexity and one parallel cast. |
+| Elemental Inscription | 4 | Blaze powder | Accord cuts single-school costs by 15%. |
+| Familiar Inscription | 4 | Bone | Familiar adds 50% summon duration, one parallel cast and a second zone. |
+| Artificer Inscription | 2 | Wheat | Workshop cuts Artifice and Nature costs by 20%. |
+
+### Build Around a Job
+
+| Build | Pair These Parts | How to Use It |
+| --- | --- | --- |
+| Machine Gun | Willow, Silk and Swift | Fire cheap single bolts in sequence. Watch the bar on long volleys. |
+| Siege | Oak, Amethyst and a high-power focus | Aim one heavy cast from range. Give the binding time to recover. |
+| Programmer | Mage Conduit, Starglass Socket and Echo | Fit conditional branches and follow-ups. Keep the draw order stable. |
+| Summoner | Hive and Familiar | Sustain summons and a second zone. Check channels before adding more spells. |
+| Elementalist | Copper Socket and Elemental | Chain a Lightning spell on a matching cut. Use Blaze Rod for a separate Fire build. |
+| Artificer | Amethyst and Artificer | Use a matching cut to harvest, collect or work blocks. |
 
 ## Load and Edit Cards Safely
 
@@ -67,10 +149,10 @@ The town **Scribe** sells a changing selection of deck cards. Bosses can drop mo
 | Build | Lay These Cards in Order | What to Watch |
 | --- | --- | --- |
 | Delayed second shot | Timer → Harm Bolt → Harm Bolt | The second bolt starts out in front of you. A failed first cast cannot start the timer. |
-| Wide pair | Fan → [[exile_core:deck_card|Twin Cast]] → Harm Bolt → Harm Bolt | Use a Starglass staff for the four slots. Two bolts leave on different headings. Put Fan before the group. |
+| Wide pair | Fan → [[exile_core:deck_card|Twin Cast]] → Harm Bolt → Harm Bolt | Use an Adept Focus for 3 power and room for all four cards. Two bolts leave on different headings. Put Fan before the group. |
 | Conditional pair | Branch set to Foe → Harm Bolt → a parchment with Projectile → Conjure Magelight | Aim at a hostile creature for Harm. Aim at a wall to leave a light. Check that both parchments fit the focus. |
 
-For the [[guide-spellbuilding|circle check]], take the highest spell circle in the draw, including both sides of a Branch. Add one per [[exile_core:deck_card|Twin Cast]], Triple Cast, Trigger, Timer, Expiry, Branch, When, Seek or Repeat. Repeat also adds one for each play above two. Fan, Echo, Last Echo and Divide add none. A plain Harm Bolt is circle 1. A [[exile_core:deck_card|Twin Cast]] pair is circle 2, and adding Fan leaves it at 2.
+For the [[guide-spellbuilding|circle check]], take the highest spell circle in the draw, including both sides of a Branch. Add one per [[exile_core:deck_card|Twin Cast]], Triple Cast, Trigger, Timer, Expiry, Branch, When, Seek or Repeat. Repeat also adds one for each play above two. Fan, Echo, Last Echo and Divide add none. A plain Harm Bolt is circle 1. The card sequence for a [[exile_core:deck_card|Twin Cast]] pair is circle 2. The **wand** has to carry both bolts at once. It checks **1 + 1 + 1 = 3 power**, 3 complexity and 2 parallel casts. At Channeling 13 you can reach 3. At 25 it is in your normal range. Fan adds 1 complexity. A Timer pair needs only 2 power and 1 channel, with 4 complexity.
 
 ## Set a Logic Card
 
@@ -101,7 +183,7 @@ Start with a **Branch** card and a parchment holding **Touch → Harvest → Ite
 
 ### Build a Working Deck
 
-Each **→** separates physical cards. The words inside **[brackets]** go together on one parchment, in the order shown. Start with a Starglass focus, a wooden shaft and a string binding. Use the listed focus if a spell needs another school. Costs are base Resonance per successful play. The circle covers the whole draw.
+Each **→** separates physical cards. The words inside **[brackets]** go together on one parchment, in the order shown. Start with a Starglass focus, a wooden shaft and a string binding. Use the listed focus if a spell needs another school. Costs are base Resonance per successful play. The circle covers the whole draw. For the rows above 2, use a **Mage Focus and Mage Conduit** on the indicated cut. An Adept Focus and Adept Conduit also handle the wet foe.
 
 | Goal | Cards in Order | Circle · Cost | What to Look For |
 | --- | --- | --- | --- |
@@ -114,7 +196,7 @@ Each **→** separates physical cards. The words inside **[brackets]** go togeth
 | Freeze a crossing | Seek Water → [Touch + Freeze] | 2 · 20 | Use an Ice-tuned focus. Try a still water source with open air above it. |
 | Cross water | When Water → [Self + Leap + Slowfall] | 4 · 65 | Aim across a shallow pool at the water. You leap in the direction you face and gain Slow Falling. A stone path skips the leap. |
 | Lift a curse | When Cursed → [Touch + Dispel] | 2 · 35 | Use a Holy-tuned focus. Aim at a cursed creature in reach. Dispel can clear other effects as well. |
-| Strike a wet foe | Seek Foe → When Wet → [Touch + Harm] | 3 · 20 | All three slots fit on one Starglass wand. A dry first match takes no damage. |
+| Strike a wet foe | Seek Foe → When Wet → [Touch + Harm] | 3 · 20 | Use the Starglass cut with room for 3 power and 5 complexity. A dry first match takes no damage. |
 | Tend a field | Branch Ripe Crop → [Touch + Harvest] → When Growing Crop → [Touch + Grow] | 5 · 15 or 75 | Use a Nature-tuned Starglass **staff**. Harvest ripe wheat, grow young wheat and skip other targets. |
 | Stop after the harvest | When Ripe Crop → Repeat Ripe Crop 3× → [Touch + Harvest + Item Pickup] | 4 · 25 per play | Keep pointing at the replanted wheat. It fails the next check, so the three-play limit costs only one harvest. |
 
@@ -146,8 +228,8 @@ Empty your other hand. Hold Use and release. A tap casts normally. From **Channe
 | Symptom | What to Try |
 | --- | --- |
 | The card stays in your hand | Check capacity, every school on the spell and the card’s act. In the inventory, move closer to the bench. |
-| The arrow stays on the same group | Check the combined circle. Try a spell by itself or take a control card out. |
-| The deck advances without a spell | Check your Resonance and the scroll’s charges. Look for an incomplete group, a When whose test failed or a Seek without a target. |
+| The arrow stays on the same group | Check power, complexity, channels, Resonance and charges. A rejected draw keeps the same card ready. |
+| The deck advances without a spell | Check for a failed When or a Seek without a target. These can skip a draw for free. |
 | A staff does nothing | Empty the other hand, check durability and release Use. Wait for recharge if you just emptied the deck. |
 | The wrong spell goes next | Read the arrow and check for Unstable. Editing restarts the draw. A group can wrap once to the beginning. |
 
