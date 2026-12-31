@@ -33,7 +33,17 @@ public final class ScrollRules extends FilterItemStack {
         if (!(sample.getItem() instanceof FilterItem) || !ItemRules.configured(sample)) return sample;
         if (FilterMode.of(sample) == FilterMode.MIMIC)
             return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("ars_nouveau:mimic_scroll")));
-        ItemStack scroll = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("ars_nouveau:allow_scroll")));
+        return entry(sample, "ars_nouveau:allow_scroll");
+    }
+
+    /** A Whirlisprig records exclusions. Its own list applies the inversion once. */
+    public static ItemStack asExclusion(ItemStack sample) {
+        return sample.getItem() instanceof FilterItem && ItemRules.configured(sample)
+                ? entry(sample, "ars_nouveau:deny_scroll") : sample;
+    }
+
+    private static ItemStack entry(ItemStack sample, String id) {
+        ItemStack scroll = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
         scroll.set(DataComponentRegistry.ITEM_SCROLL_DATA.get(), new ItemScrollData(List.of(sample.copyWithCount(1))));
         return scroll;
     }

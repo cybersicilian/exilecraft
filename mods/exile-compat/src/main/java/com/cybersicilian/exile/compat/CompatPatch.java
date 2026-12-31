@@ -14,8 +14,16 @@ import net.neoforged.fml.loading.LoadingModList;
  */
 public enum CompatPatch {
     // #3851. Each adapter loads only alongside the native filter engine and its own host.
+    FLOWER_ITEM_RULES(Set.of("FlowerRulesMixin"),
+            Set.of(), "create", "botania"),
+    SALEPOINT_ITEM_RULES(Set.of("SalepointRulesMixin"),
+            Set.of(), "create", Mods.NUMISMATICS),
+    READOUT_ITEM_RULES(Set.of("LevelEmitterMixin", "StorageWatcherMixin", "MonitorRulesMixin", "MonitorRefreshMixin", "MonitorWatcherMixin"),
+            Set.of(), "create", "ae2"),
+    EXPRESSION_ITEM_RULES(Set.of("ExpressionBusMixin", "StorageRefreshMixin", "BusInteractionMixin", "ExpressionNoticeMixin"),
+            Set.of(), "create", "ae2", "extendedae"),
     FILTER_TIERS(Set.of("TieredFilterMixin", "FilterTabsMixin"), Set.of(), "create"),
-    ARS_ITEM_RULES(Set.of("ArsFrameMixin", "ArsDetectorMixin", "ArsRepositoryMixin", "CreateScrollMixin", "ScrollEntriesMixin", "StarbuncleRulesMixin"),
+    ARS_ITEM_RULES(Set.of("CatalogRulesMixin", "AllayJarMixin", "WhirlisprigMixin", "RewardRulesMixin", "ArsFrameMixin", "ArsDetectorMixin", "ArsRepositoryMixin", "CreateScrollMixin", "ScrollEntriesMixin", "StarbuncleRulesMixin"),
             Set.of(), "create", Mods.ARS_NOUVEAU),
     BACKPACK_ITEM_RULES(Set.of("BackpackRulesMixin", "BackpackSamplesMixin"),
             Set.of(), "create", "sophisticatedcore"),

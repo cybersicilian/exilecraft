@@ -32,6 +32,36 @@ Scrolls retain their native data and behavior. Hide their recipes and use Filter
 for glyphs. The optional exile_filter_mode field selects an editor without
 replacing a held item or changing the sample returned when a machine breaks.
 
+### Item Selection Convention
+
+Every player-programmed selector for physical goods accepts both tiers. New Exile
+consumers call `ExileServices.itemSelectors().compile(level, sample)` once per
+scan. An empty optional delegates to the original literal test. Exile Compat
+installs the matcher and supplies thin adapters for third-party selectors.
+Use the actual candidate stack with components intact. Leave direction, amounts,
+simulation, priority, and outer inversion with the host.
+
+Work Crates filter sided transfer and hauling. Input lids preview one available
+variant without withdrawal. Haulers top up the same stack while it remains.
+Output rules restrict pickup and skip recipe selection. A literal product
+still requests crafting. Local station workers keep their internal access.
+
+Botania's framed flowers share Hopperhock's comparison. Ars adapters cover
+frames, Starbuncles, allay jars, detector counts, repository catalogs and
+Whirlisprig exclusions. ME partitions cover storage cells, buses, planes,
+vacuum interfaces and wireless magnets. Storage monitors and stock emitters
+sum matching positive quantities. Use either tier directly on Tag and Mod
+buses for a saved ghost rule. A blank filter restores the underlying text.
+Salepoints select actual goods. A town prices and withdraws one concrete
+variant, and a vendor's literal merchandise comparison stays local.
+
+For each new selector, check both tiers, mixed literal and programmed samples,
+empty inputs, inversion, reload, and removal. Add the owning method or
+delegation to `tools/tests/test_portable_filters.py` and exercise it in the
+combined pack. Exclude recipe results, equipment requirements, exact storage
+identities (including locked drawers and bulk cells), entity targeting, fluid
+selection, search boxes and disabled transport systems from item substitution.
+
 ## Pack Materials and Progression (#3838)
 
 Use the job of each part and trace its first usable source in the pack. A tool that

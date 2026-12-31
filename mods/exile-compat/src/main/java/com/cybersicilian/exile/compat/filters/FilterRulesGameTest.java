@@ -67,6 +67,17 @@ public final class FilterRulesGameTest {
         destination.setStackInSlot(0, iron);
         h.assertTrue(live.getSortPref(log, mimic, destination) == SortPref.INVALID
                 && live.getSortPref(iron, mimic, destination) == SortPref.HIGHEST, "Mimic follows changes");
+        for (String tier : List.of("create:filter", "create:package_filter")) {
+            var sample = item(tier);
+            FilterMode.TRAITS.select(sample);
+            sample.set(AllDataComponents.ATTRIBUTE_FILTER_MATCHED_ATTRIBUTES,
+                    List.of(new ItemAttributeEntry(new InTagAttribute(ItemTags.LOGS), false)));
+            var jar = ScrollRules.asScroll(sample);
+            var ignore = ScrollRules.asExclusion(sample);
+            h.assertTrue(ItemRules.matches(jar, log) && !ItemRules.matches(jar, iron), "allay collects logs");
+            h.assertTrue(!ItemRules.matches(ignore, log) && ItemRules.matches(ignore, iron), "ignore logs once");
+            h.assertTrue(FilterMode.of(sample) == FilterMode.TRAITS, "teaching keeps the original");
+        }
         var nested = item("create:filter");
         nested.set(AllDataComponents.FILTER_ITEMS, ItemContainerContents.fromItems(List.of(scroll)));
         var saved = nested.save(h.getLevel().registryAccess());

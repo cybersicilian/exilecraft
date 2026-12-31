@@ -149,12 +149,17 @@ public final class WorkCrateBlockEntity extends BlockEntity implements WorldlyCo
 
     @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
-        return mark() == WorkMark.IN && canPlaceItem(slot, stack);
+        return mark() == WorkMark.IN && canPlaceItem(slot, stack) && passesLid(stack);
     }
 
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return mark() == WorkMark.OUT;
+        return mark() == WorkMark.OUT && passesLid(stack);
+    }
+
+    private boolean passesLid(ItemStack stack) {
+        return !(level instanceof ServerLevel server)
+                || WorkCrates.selector(server, worldPosition).map(rule -> rule.test(stack)).orElse(true);
     }
 
     @Override

@@ -1,6 +1,9 @@
 {
   "item.create.filter": "Filter",
   "item.create.package_filter": "Routing Filter",
+  "exile_compat.filter.bus.set": "%s · %s active. Use a blank filter to restore the text rule.",
+  "exile_compat.filter.bus.clear": "Bus text rule restored.",
+  "exile_compat.filter.bus.active": "A filter is active. Use a blank filter on the bus to restore the text rule.",
   "exile_compat.filter.items": "Items",
   "exile_compat.filter.traits": "Traits",
   "exile_compat.filter.address": "Address",

@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 
 /** Compile once per partition. A rule never rewrites an AE key or its stored amount. */
 public final class NetworkRules {
-    public record Entry(FilterItemStack filter, long amount) {}
+    public record Entry(AEItemKey sample, FilterItemStack filter, long amount) {}
 
     private NetworkRules() {}
 
@@ -20,12 +20,43 @@ public final class NetworkRules {
         return key instanceof AEItemKey item && ItemRules.configured(item.getReadOnlyStack());
     }
 
+    /** Match positive stored items only. A rule is never counted as its own stock. */
+    public static boolean matches(AEKey sample, AEKey candidate) {
+        return candidate instanceof AEItemKey item && !candidate.equals(sample) && sample instanceof AEItemKey rule
+                && ItemRules.matches(rule.getReadOnlyStack(), item.getReadOnlyStack());
+    }
+
+    public static long total(KeyCounter stock, AEKey sample) {
+        if (!(sample instanceof AEItemKey item)) return 0;
+        FilterItemStack filter = ItemRules.compile(item.getReadOnlyStack());
+        Level level = ItemRules.context();
+        long total = 0;
+        for (var entry : stock) {
+            long amount = entry.getLongValue();
+            if (amount <= 0 || !(entry.getKey() instanceof AEItemKey candidate) || sample.equals(candidate)) continue;
+            if (filter.test(level, candidate.getReadOnlyStack())) {
+                if (Long.MAX_VALUE - total < amount) return Long.MAX_VALUE;
+                total += amount;
+            }
+        }
+        return total;
+    }
+
+    /** Keep AE's exact/fuzzy readout and ExtendedAE's upper/lower thresholds on a private one-key view. */
+    public static KeyCounter reading(KeyCounter stock, AEKey sample) {
+        if (!configured(sample)) return stock;
+        var reading = new KeyCounter();
+        long matched = total(stock, sample);
+        if (matched > 0) reading.add(sample, matched);
+        return reading;
+    }
+
     public static List<Entry> entries(KeyCounter keys) {
         List<Entry> rules = new ArrayList<>();
         for (var entry : keys) {
             if (entry.getLongValue() > 0 && configured(entry.getKey())) {
                 var item = (AEItemKey) entry.getKey();
-                rules.add(new Entry(ItemRules.compile(item.getReadOnlyStack()), entry.getLongValue()));
+                rules.add(new Entry(item, ItemRules.compile(item.getReadOnlyStack()), entry.getLongValue()));
             }
         }
         return List.copyOf(rules);
@@ -36,7 +67,7 @@ public final class NetworkRules {
         Level level = ItemRules.context();
         long max = 0;
         for (Entry rule : rules) {
-            if (rule.filter.test(level, item.getReadOnlyStack())) max = Math.max(max, rule.amount);
+            if (!rule.sample.equals(item) && rule.filter.test(level, item.getReadOnlyStack())) max = Math.max(max, rule.amount);
         }
         return max;
     }

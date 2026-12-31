@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.work;
 
+import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.worktop.Worktop;
+import java.util.function.Predicate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -87,9 +89,14 @@ public final class WorkCrates {
         for (WorkCrateBlockEntity crate : around(level, station)) {
             if (crate.mark() != WorkMark.OUT) continue;
             ItemStack s = sample(level, crate.getBlockPos());
-            if (!s.isEmpty()) return s;
+            if (!s.isEmpty() && ExileServices.itemSelectors().compile(level, s).isEmpty()) return s;
         }
         return ItemStack.EMPTY;
+    }
+
+    /** A programmed lid controls transfers. Ordinary lids still name the stock request or recipe. */
+    public static Optional<Predicate<ItemStack>> selector(ServerLevel level, BlockPos crate) {
+        return ExileServices.itemSelectors().compile(level, sample(level, crate));
     }
 
     /** The sample set on a crate's lid, or empty. */

@@ -159,6 +159,7 @@ public final class Hauler extends Work {
             return claim(Trip.FEED, f.crate(), List.of(new CoreWork.Want(f.wants(), ItemStack.EMPTY, f.missing())));
         }
         CoreWork.Crate stock = null, wantAt = null;
+        CoreWork.Want refill = null;
         List<CoreWork.Want> wants = new ArrayList<>();
         for (CoreWork.Crate c : board.crates(mob.blockPosition(), CRATES)) {
             if (taken(null, c.pos()) || !inTown(level, c.pos())) continue;
@@ -168,16 +169,17 @@ public final class Hauler extends Work {
                 wants.addAll(board.wants(c.pos()));   // all of them in one trip (#2824)
                 if (!wants.isEmpty()) wantAt = c;
             }
-            if (stock == null && c.missing() > 0 && board.holds(c.sample())) stock = c;
+            if (stock == null && wantAt == null && !c.sample().isEmpty()) {
+                refill = board.refill(c).orElse(null);
+                if (refill != null) stock = c;
+            }
         }
         if (wantAt != null) {
             CoreWork.showWants(level, wantAt.pos(), mob, wants);   // the whole load's ghosts over the station (#2813, #2827)
             return claim(Trip.STOCK, wantAt.pos(), wants);
         }
         if (stock == null) return false;
-        ItemStack sample = stock.sample().copy();
-        Predicate<ItemStack> same = s -> ItemStack.isSameItem(s, sample);
-        return claim(Trip.STOCK, stock.pos(), List.of(new CoreWork.Want(same, sample, stock.missing())));
+        return claim(Trip.STOCK, stock.pos(), List.of(refill));
     }
 
     private boolean claim(Trip t, BlockPos at, List<CoreWork.Want> what) {

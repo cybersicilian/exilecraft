@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -37,6 +38,7 @@ final class HaulBoard {
     private List<CoreTurrets.Feed> feeds;
     private Map<ResourceLocation, Long> stock;
     private final Map<BlockPos, List<CoreWork.Want>> wants = new HashMap<>();
+    private final Map<BlockPos, Optional<CoreWork.Want>> refills = new HashMap<>();
     private final Map<BlockPos, Boolean> rounds = new HashMap<>();
 
     private HaulBoard(ServerLevel level, BlockPos drop, long tick) {
@@ -90,6 +92,11 @@ final class HaulBoard {
     /** Whether the stores hold a round the turret of {@code f} takes. */
     boolean rounds(CoreTurrets.Feed f) {
         return rounds.computeIfAbsent(f.turret(), t -> CoreStores.locate(level, drop, Hauler.STORES, f.wants()).isPresent());
+    }
+
+    /** Cache negative results too, so only one hauler has to preview each crate per board. */
+    Optional<CoreWork.Want> refill(CoreWork.Crate crate) {
+        return refills.computeIfAbsent(crate.pos(), p -> CoreWork.refill(level, drop, Hauler.STORES, crate, this::holds));
     }
 
     /** Whether the stores hold any of {@code sample}'s item. */
