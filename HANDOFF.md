@@ -495,11 +495,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 15:34 MST** · codex-mcp-client · `h-adf5af` — Fixed metals and retired vanilla observers (9866255c72, #3838). **Next:** Test service arms after clearance.
 - **2026-12-31 15:33 MST** · codex-mcp-client · `h-4c5c56` — Storage cleanup verified 626e8a7a3ad582bddc69df63d699e6213406ff09 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 - **2026-12-31 15:33 MST** · codex-mcp-client · `h-c51e29` — Storage cleanup verified eb13962182dffa232ae80e17aeeaa6e4be11a4dd on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 - **2026-12-31 15:30 MST** · codex-mcp-client · `h-dbf7bb` — Storage cleanup verified 6e91ef8eaa74dd61bae75d0deb96bfffe1f1dd58 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 15:28 MST** · codex-mcp-client · `h-7b8a7b` — Storage cleanup verified 11699e2982ec0b858d2a05102d65cae99314d41f on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 <!-- /composite:deltas -->
 
