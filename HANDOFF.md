@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 07:19 MST, by codex-mcp-client: Regional Supplies (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 07:59 MST, by codex-mcp-client: Signals 859d6c2019 (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-31 · [Guide #3774](http://exo/office/o-aed73d0a1fc9)** · Private .9 passed 38/38.
 
-**2026-12-31 · [Gauges and Signals](tools/wiki/player/guide-signal-wiring.md#read-the-gauges) · #3838.** Offline only. Next authorized cut checks AE2 steps, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
+**2026-12-31 · Signals #3838.** 859d6c2019 offline. Check AE2 steps, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
 
 **2026-12-31 · [Nightly .10 Source Integration](https://github.com/cybersicilian/exilecraft/issues/3838).** Ian authorized shared source only. Prioritize Multiblock, Spellforging and City Management. Keep both stopped attempts (cf1ed0e10, 1ae29ddf0) and private fixes. No build, staging, launch, push, publication or hosted writes. Check both construction order interfaces after loss of local authority. [All ten removals](https://github.com/cybersicilian/exilecraft/issues/3751) approved for source review. Preserve original saves. [Play checks](http://exo/office/o-4eb12b2d6f14) remain open, seed 35173 before solo W3838-01. Peer tests deferred.
 
@@ -513,11 +513,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 07:59 MST** · codex-mcp-client · `h-90498c` — Signals 859d6c2019 (#3838). **Next:** Hold builds.
 - **2026-12-31 07:19 MST** · codex-mcp-client · `h-823b0e` — Regional Supplies (#3838). **Next:** Keep .10 held.
 - **2026-12-31 05:47 MST** · codex-mcp-client · `h-9e7803` — Starfall Wiki #3842 live at e09876271b. **Next:** Track #3852 and #3853. **Issues:** opened #3842, #3852, #3853; closed #3842.
 - **2026-12-31 05:43 MST** · codex-mcp-client · `h-21d56a` — Field Guide 248/248 (#3774). **Next:** Check D280 on the next approved pack.
 - **2026-12-31 03:53 MST** · codex-mcp-client · `h-c29084` — Player measurements a9c2ababc7 (#3838). **Next:** At the next authorized #3838 combined test, compare Jade, goggles, machine panels and recipe units.
-- **2026-12-30 22:05 MST** · codex-mcp-client · `h-293694` — Act 5 Rare Ink cda871c813 (#3838). **Next:** Verify 118 glyphs in survival after hold.
 <!-- /composite:deltas -->
 
 ## Updating this document
