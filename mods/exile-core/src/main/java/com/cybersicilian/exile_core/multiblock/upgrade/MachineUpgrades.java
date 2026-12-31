@@ -61,6 +61,13 @@ public final class MachineUpgrades {
 
     public static Result read(ServerLevel level, Collection<BlockPos> footprint, int slots, int fallbackAct,
                               java.util.function.Predicate<String> accepts) {
+        return read(level, footprint, slots, fallbackAct, accepts, accepts);
+    }
+
+    /** Determine attachment eligibility before spending slots, with the same grade and reach for both sources. */
+    public static Result read(ServerLevel level, Collection<BlockPos> footprint, int slots, int fallbackAct,
+                              java.util.function.Predicate<String> accepts,
+                              java.util.function.Predicate<String> acceptsLoose) {
         if (footprint.isEmpty()) return Result.NONE;
         Set<Pos> cells = new HashSet<>(footprint.size() * 2);
         List<Integer> cores = new ArrayList<>();
@@ -80,18 +87,19 @@ public final class MachineUpgrades {
         return UpgradeSearch.search(cells, slots, quality, grade, pos -> {
             m.set(pos.x(), pos.y(), pos.z());
             if (!level.isLoaded(m)) return null;
-            return candidate(level, m, cells).filter(u -> accepts.test(u.kind())).orElse(null);
+            return candidate(level, m, cells, accepts, acceptsLoose).orElse(null);
         });
     }
 
     private static java.util.Optional<com.cybersicilian.exile.rules.multiblock.upgrade.Upgrade> candidate(
-            ServerLevel level, BlockPos pos, Set<Pos> cells) {
+            ServerLevel level, BlockPos pos, Set<Pos> cells,
+            java.util.function.Predicate<String> accepts, java.util.function.Predicate<String> acceptsLoose) {
         BlockState state = level.getBlockState(pos);
         if (com.cybersicilian.exile_core.multiblock.service.ServiceEye.isEye(state)) {
             var service = com.cybersicilian.exile_core.multiblock.service.ServiceLink.attachment(level, pos, state, cells);
-            if (service != null) return java.util.Optional.of(service);
+            if (service != null) return java.util.Optional.of(service).filter(u -> accepts.test(u.kind()));
         }
-        return UpgradeTable.INSTANCE.upgrade(state);
+        return UpgradeTable.INSTANCE.upgrade(state).filter(u -> acceptsLoose.test(u.kind()));
     }
 
     /**

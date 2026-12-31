@@ -52,7 +52,15 @@ public final class Fittings extends SimpleJsonResourceReloadListener {
     public record Connection(String part, MachinePanel.Link link) {}
 
     public record Profile(String instrument, int gauge, Set<String> accepts, List<Mount> mounts, StrokeTrack stroke,
-                          List<Connection> ports) {
+                          List<Connection> ports, Set<String> serviceOnly) {
+        public Profile(String instrument, int gauge, Set<String> accepts, List<Mount> mounts, StrokeTrack stroke,
+                       List<Connection> ports) {
+            this(instrument, gauge, accepts, mounts, stroke, ports, Set.of());
+        }
+
+        /** Some upgrades work only at the eye of a complete service assembly. */
+        public boolean acceptsLoose(String kind) { return accepts(kind) && !serviceOnly.contains(kind); }
+
         static final Profile EMPTY = new Profile("", 0, Set.of(), List.of(), StrokeTrack.NONE, List.of());
         public boolean accepts(String kind) { return accepts.isEmpty() || accepts.contains(kind); }
     }
@@ -220,6 +228,12 @@ public final class Fittings extends SimpleJsonResourceReloadListener {
     static Profile parse(JsonObject o) {
         Set<String> accepts = new HashSet<>();
         if (o.has("accepts")) for (var e : o.getAsJsonArray("accepts")) accepts.add(e.getAsString());
+        Set<String> serviceOnly = new HashSet<>();
+        if (o.has("service_only")) for (var e : o.getAsJsonArray("service_only")) {
+            String kind = e.getAsString();
+            if (!accepts.contains(kind) || kind.isBlank() || kind.equals("extender") || !serviceOnly.add(kind))
+                throw new IllegalArgumentException("Invalid service-only upgrade " + kind);
+        }
         List<Mount> mounts = new ArrayList<>();
         if (o.has("mounts")) for (var e : o.getAsJsonArray("mounts")) {
             var a = e.getAsJsonObject();
@@ -245,7 +259,7 @@ public final class Fittings extends SimpleJsonResourceReloadListener {
         int[] keys = new int[stroke.size()];
         for (int i = 0; i < keys.length; i++) keys[i] = stroke.get(i).getAsBigDecimal().intValueExact();
         return new Profile(GsonHelper.getAsString(o, "instrument"), gauge, Set.copyOf(accepts), List.copyOf(mounts),
-                StrokeTrack.of(keys), List.copyOf(ports));
+                StrokeTrack.of(keys), List.copyOf(ports), Set.copyOf(serviceOnly));
     }
 
     @Override protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
