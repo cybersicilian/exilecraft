@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 18:16 MST, by codex-mcp-client: Expanded workshop crafting landed on local main in 0e9b6eb136 and ea5db16d71 (#700 #1155 #2575 #3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 18:43 MST, by codex-mcp-client: P01 expanded autocrafting checks registered under #3838 in Nightly .10 Gameplay Checks rows 148–158 and Scope and Release Decisions. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -106,7 +106,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-30 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. The current economy audit and 37 manufacturing tests pass; all 426 provider pins verified, but the full replay needs Core's generated NeoForge development classpath. Run it in the populated combined-build checkout; settlement and Ledger checks remain with #3798. [Gem prices](http://exo/office/o-07aceb2e3208) f5b97d05b9. Map 674b2119d2 covers 27,392 entries. #3840 fixed at 2dc6112040. .9 lacks hook and sign fix 528fc57056.
 
-**2026-12-30 · [Workshop Autocrafting #700 #2575](docs/progression/design-calls-big-grids.md#workshop-autocrafting)** · 268 hand layouts through 6×6. Create fills 12 gaps. AE2, Wixies, Create orders and Oritech parcels use learned patterns. [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) covers the four expanded recipe GameTests in the guide, single and batch encoding and powered delivery. Keep specific Ledger rows after defaults.
+**2026-12-30 · [Workshop Autocrafting #700 #2575](docs/progression/design-calls-big-grids.md#workshop-autocrafting)** · 268 hand layouts through 6×6. Create fills 12 gaps. AE2, Wixies, Create orders and Oritech parcels use learned patterns. [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) requires [P01 checks 148–158](http://exo/office/o-4eb12b2d6f14). Four expanded tests and six controls selected. Verify the sealed build on the wall, Create logistics, AE2 encoding and delivery, formed ExtendedAE Matrix, Wixie and powered Oritech. Planks alone cannot verify Matrix assembly. Keep specific Ledger rows after defaults.
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
 
@@ -502,11 +502,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-30 18:43 MST** · codex-mcp-client · `h-f73e52` — P01 expanded autocrafting checks registered under #3838 in Nightly .10 Gameplay Checks rows 148–158 and Scope and Release Decisions. **Next:** Use the sealed combined jars after seed 35173.
 - **2026-12-30 18:16 MST** · codex-mcp-client · `h-75c9ac` — Expanded workshop crafting landed on local main in 0e9b6eb136 and ea5db16d71 (#700 #1155 #2575 #3838). **Next:** Combined #3838 testing should run wixieLearnsExpandedRecipes, torchWorkshop and expandedOrdersKeepEveryPart and send real 5×1 and 6×6 orders to powered assemblers.
 - **2026-12-30 18:10 MST** · codex-mcp-client · `h-b3b073` — Glyph recipes c45b342700 (#3838). **Next:** Verify gathering and book selection in paired .10.
-- **2026-12-30 17:57 MST** · codex-mcp-client · `h-692236` — Portable Item Filters landed on local main 9ede01be24 (#3851). **Next:** Run python3 -B tools/tests/test_portable_filters.py and the three #3851 GameTests on the combined build. **Issues:** opened #3851.
-- **2026-12-30 17:50 MST** · codex-mcp-client · `h-968c50` — AE2 expanded crafting landed on local main 216cce2d62 for #3838 P01. **Next:** Use the combined #3838 run for expandedPatternsReachTheAssembler, single and batch terminal encoding, and a formed ExtendedAE Matrix job.
-- **2026-12-30 17:19 MST** · codex-mcp-client · `h-6be9ef` — Spellbuilding #3850 landed in d63d423813 and 5a42827bea. **Next:** For #3838 pair Core and exile-rules with matching Tinkers, Progression and the seven indexed Ars configs. **Issues:** opened #3850; closed #3850.
 <!-- /composite:deltas -->
 
 ## Updating this document
