@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-31 · Industry Inventory [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Reviewed the flour tag and both Signal Wire patterns. Verify all 2,586 rows with `python3 -B tools/multiblocks/industry.py`. Source only.
+**2026-12-31 · Industry #3838.** Flour and Signal Wires reviewed. Check 2,586 rows with `python3 -B tools/multiblocks/industry.py`.
 
 **2026-12-31 · [Wireless Controls](http://exo/office/o-bf13c91d81cc) · #3838.** Two Signal Wires per pair of links or controller. Offline checks passed. Next play check covers mixed colours, sensor power and dial outputs.
 
@@ -90,7 +90,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [Pack Materials](docs/progression/pack-materials.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The .10 source uses pack supplies across origins, field actions, production, defenses, fittings, travel gear, trinkets and tackle through `76e74ba978`. On 1,405 matched grids, vanilla-only costs fell from 78 to 35. Pinned and generated replays agree on all 1,411 current rows. Six paired large layouts, 213 production routes, 92 plans and 197 kits passed offline checks. Use the release owner’s shared build for the [fresh and migrated player checks](docs/progression/pack-materials.md#in-game-checks). No new pack pin or game run here.
 
-**2026-12-31 · [Machine Panels #3846](docs/multiblocks/machine-interfaces.md).** Six fittings × six grades. Control Panels include charge sensing, requests and 2/4/8 parallel batches (#3848). Legacy instruments convert on recovery. All 36 passed against 22,773 station recipes. Industry passed. Unbuilt. Serial #3849 tests under #3838 and #3751 holds.
+**2026-12-31 · [Control Panels](docs/multiblocks/machine-interfaces.md) 0846b57c0.** Charge and 2/4/8 batches. 36 crafts passed offline. Unbuilt.
 
 **2026-12-31 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All ten .9 client and nine server omissions ran. Across 135 copied-world checks, ten failures matched the control. Ian explicitly accepted loss of Freeze materials, placed fluid and Extended Wrenches in existing saves. Use fresh worlds and leave original saves untouched. Check 46 on the client HUD. Both sides remove 71, 75, 86, 87, 102, 133, 184, 185 and 186. Verify 416 Packwiz pins and fresh terrain, map and automation routes. The first 186 crashed in game-rule setup. A single background worker let it finish. Preserve both receipts. All 63 groups have findings. Thirteen had related failures.
 
@@ -153,7 +153,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 ## Triage
 
 - Human, M, #3851 — Check both tiers, old frames and orders in P01.
-- Agents, L, #3845 — Test panel tiers, old circuits, paid parallel work and transfers in the serial #3849 run.
+- Agents, L, #3845 — Serial #3849 tests of circuits, lanes and hatches.
 - Agents, L, #3838 — Reconcile late sources, measured displays, gameplay evidence and removal decisions before the .10 pin.
 - Agents, S, #3836 — Play the Bathhouse and board tutorials on both profiles.
 - Blocked, M, #3833 — Verify the first deposit, four paid and staffed sites, two Woodlot seams and reload. Run the separate 78-block pickup and off-duty recall on the matched candidate.
@@ -313,7 +313,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#3853](https://github.com/cybersicilian/exilecraft/issues/3853) · Update Pages actions for Node.js 24.
 
 - [#3851](https://github.com/cybersicilian/exilecraft/issues/3851) — Run filterTiers, portableRules, mixedPartitions and depotsAreTheRobotsEnds.
-- [#3845](https://github.com/cybersicilian/exilecraft/issues/3845) — [Coverage](https://github.com/cybersicilian/exilecraft/issues/3846), [ports and simulation](https://github.com/cybersicilian/exilecraft/issues/3847), [controls](https://github.com/cybersicilian/exilecraft/issues/3848), [acceptance](https://github.com/cybersicilian/exilecraft/issues/3849).
+- [#3845](https://github.com/cybersicilian/exilecraft/issues/3845) · [#3846–49](docs/multiblocks/machine-interfaces.md#remaining-work)
 - [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Verify .9 carryover and .10 source, dependencies and paired checks.
 - [#3836](https://github.com/cybersicilian/exilecraft/issues/3836) — Verify the hot pool, basins and board instructions on both profiles.
 - [#3833](https://github.com/cybersicilian/exilecraft/issues/3833) — Check empty founding, districts, worker priorities, drafts, paid construction, permissions, rooms, reload and away growth. See [Three Scales of Play](docs/plans/three-scales.md).
