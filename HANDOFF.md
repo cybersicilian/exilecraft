@@ -501,7 +501,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Late afternoon, 2026-12-29](docs/handoff/deltas-2026-12-29-late-afternoon.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 17:19 MST** · codex-mcp-client · `h-6be9ef` — Spellbuilding #3850 landed in d63d423813 and 5a42827bea. **Next:** For #3838 pair Core and exile-rules with matching Tinkers, Progression and the seven indexed Ars configs. **Issues:** opened #3850; closed #3850.
 <!-- /composite:deltas -->
 
