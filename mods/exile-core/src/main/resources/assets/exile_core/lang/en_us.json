@@ -1,4 +1,9 @@
 {
+  "item.exile_core.assembly_pattern": "Assembly Pattern",
+  "exile_core.assembly_pattern.encode": "Encode this layout on one Blank Pattern. Stored ingredients take priority.",
+  "exile_core.assembly_pattern.occupied": "Take the encoded pattern first.",
+  "exile_core.assembly_pattern.blank": "Insert a Blank Pattern or add one to the network.",
+  "exile_core.assembly_pattern.unavailable": "This layout cannot be encoded. Check the ingredients and the nine-stack limit.",
   "exile_core.frame.assembly": "Complete the structure and choose an exposed Machine Frame face that accepts this part.",
   "block.exile_core.primitive_machine_frame": "Primitive Machine Frame",
   "block.exile_core.steel_machine_frame": "Steel Machine Frame",

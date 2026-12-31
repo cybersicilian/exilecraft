@@ -49,6 +49,7 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Applied Energistics' screens and the Ledger: a recipe laid out at a terminal or encoded as a pattern, and filters sketched. */
 public final class Ae2Screens implements RecipeBook.Screens {
@@ -144,8 +145,15 @@ public final class Ae2Screens implements RecipeBook.Screens {
             at = menu;
             WORK.clear();
             for (Leaf.Fill f : all) {
-                WORK.add(() -> f.go(false));
-                WORK.add(menu::encode);
+                WORK.add(() -> {
+                    if (menu.getSlots(SlotSemantics.ENCODED_PATTERN).stream().anyMatch(s -> s.hasItem())) {
+                        clear();
+                        return;
+                    }
+                    f.go(false);
+                });
+                // Expanded recipes are encoded directly by the server. Never encode a stale ghost grid over one.
+                if (!(f instanceof Encode encode && encode.expanded())) WORK.add(menu::encode);
                 WORK.add(() -> menu.getSlots(SlotSemantics.ENCODED_PATTERN).stream().findFirst().ifPresent(s -> {
                     Minecraft mc = Minecraft.getInstance();
                     mc.gameMode.handleInventoryMouseClick(menu.containerId, s.index, 0, ClickType.QUICK_MOVE, mc.player);
@@ -181,15 +189,22 @@ public final class Ae2Screens implements RecipeBook.Screens {
 
     /** A pattern of it: of a crafting recipe, else of what goes in and what comes out. */
     private record Encode(PatternEncodingTermMenu menu, Leaf leaf, @Nullable RecipeHolder<?> crafting) implements Leaf.Fill {
-        @Override
-        public boolean ready() { return fits(crafting) && !leaf.inputs().isEmpty(); }
+        boolean expanded() { return AssemblyPattern.supports(crafting); }
 
         @Override
-        public List<Component> why() { return fits(crafting) ? List.of() : List.of(ItemModText.RECIPE_TOO_LARGE.text()); }
+        public boolean ready() { return (fits(crafting) || expanded()) && !leaf.inputs().isEmpty(); }
+
+        @Override
+        public List<Component> why() {
+            if (expanded()) return List.of(Component.translatable("exile_core.assembly_pattern.encode"));
+            return fits(crafting) ? List.of() : List.of(ItemModText.RECIPE_TOO_LARGE.text());
+        }
 
         @Override
         public void go(boolean most) {
-            if (crafting != null && EncodingHelper.isSupportedCraftingRecipe(crafting.value())) {
+            if (expanded()) {
+                PacketDistributor.sendToServer(new AssemblyEncoder.Encode(menu.containerId, crafting.id()));
+            } else if (crafting != null && EncodingHelper.isSupportedCraftingRecipe(crafting.value())) {
                 List<List<GenericStack>> in = CraftingRecipeUtil.ensure3by3CraftingMatrix(crafting.value()).stream()
                         .map(i -> Arrays.stream(i.getItems()).map(GenericStack::fromItemStack).filter(Objects::nonNull).toList()).toList();
                 EncodingHelper.encodeCraftingRecipe(menu, crafting, in, s -> true);

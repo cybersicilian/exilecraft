@@ -22,6 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class MatrixPatternMixin {
     @Inject(method = "pushJob", at = @At("HEAD"), cancellable = true, require = 0)
     private void exile$patternOnPush(IPatternDetails details, KeyCounter[] inputs, CallbackInfoReturnable<Boolean> cir) {
-        if (!Ae2Patterns.mayRun((BlockEntity) (Object) this, details)) cir.setReturnValue(false);
+        if (!Ae2Patterns.mayPush((BlockEntity) (Object) this, details, inputs)) cir.setReturnValue(false);
     }
 }

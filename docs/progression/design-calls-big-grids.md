@@ -45,6 +45,23 @@ tries its mechanical lookup after declining a regular craft. Keep custom assembl
 Run `LargeGridRecipesTest` for dimension boundaries and `expandedGridsRunInMechanicalCrafters` with
 Create in the combined pack for loaded shapes, mirrors, owner checks and 6×6 results.
 
+## AE2 Autocrafting
+
+At an ME Pattern Encoding Terminal, leave the output slot empty and choose the expanded recipe in
+the Ledger. Encoding takes one Blank Pattern from the terminal or network. Put the resulting Assembly
+Pattern in a Pattern Provider facing a Molecular Assembler or use an ExtendedAE Assembler Matrix.
+The machine owner must know the original hand recipe. The ME Crafting Terminal still uses a 3×3 grid.
+
+The Ledger can encode one recipe or a batch. For each ingredient the terminal chooses the most
+abundant stored option, then a craftable option, then the first valid option. That choice stays fixed
+until you encode a new pattern. Repeated parts share stacks up to each item's stack limit. A layout
+that needs more than nine stacks leaves the blank untouched.
+
+The pattern records every cell of the loaded `exile_core:shaped` recipe, including gaps and fitted
+parts. The assembler checks the full layout and makes the hand recipe's base batch, including container
+returns. Run `PackedGridTest` for slot and quantity checks and `expandedPatternsReachTheAssembler` in
+the combined pack for saved patterns, loaded recipes, owner checks and powered 6×6 crafting.
+
 ## Machinery and Assemblies
 
 The machinery pass expands 140 small crafting recipes for 138 items. The two additional paths are
