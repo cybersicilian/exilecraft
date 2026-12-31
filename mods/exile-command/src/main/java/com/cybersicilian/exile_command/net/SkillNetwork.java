@@ -116,10 +116,15 @@ public final class SkillNetwork {
     static void register(PayloadRegistrar r) {
         r.playToClient(Book.TYPE, Book.CODEC, (m, ctx) -> ctx.enqueueWork(() -> ClientBridge.skills(m)));
         r.playToServer(Request.TYPE, Request.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
-            if (!(ctx.player() instanceof ServerPlayer p)) return;
-            var session = Sessions.civic(p);
-            if (session == null || p.serverLevel().dimension() != session.dimension()) return;
-            PacketDistributor.sendToPlayer(p, PostRules.commons() ? CommonsSkills.request(p, session, m) : Book.unavailable(m));
+            if (ctx.player() instanceof ServerPlayer p) answer(p, m, WorkDirectory.Filter.ALL);
         }));
+        WorkDirectory.register(r);
+    }
+
+    static void answer(ServerPlayer p, Request request, WorkDirectory.Filter filter) {
+        var session = Sessions.civic(p);
+        if (session == null || p.serverLevel().dimension() != session.dimension()) return;
+        PacketDistributor.sendToPlayer(p, PostRules.commons()
+                ? CommonsSkills.request(p, session, request, filter) : Book.unavailable(request));
     }
 }

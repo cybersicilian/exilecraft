@@ -48,8 +48,20 @@ final class ClientBridge {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.JobsTab.received(msg);
     }
 
+    static void catalog(WorkDirectory.Catalog msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.JobsTab.received(msg);
+    }
+
     static void jobs(JobNetwork.Book msg) {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.JobsTab.received(msg);
+    }
+
+    static void reading(PostingNetwork.Reading msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.CampTab.reading(msg);
+    }
+
+    static void roll(WorkDirectory.Roll msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.CampTab.roll(msg);
     }
 
     static void camp(CampNetwork.Book msg) {
@@ -58,6 +70,10 @@ final class ClientBridge {
 
     static void works(BuildNetwork.Works msg) {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.WorksTab.received(msg);
+    }
+
+    static void costs(PlanCosts msg) {
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_command.client.StampTray.costs(msg);
     }
 
     static void stamps(StampNetwork.Book msg) {

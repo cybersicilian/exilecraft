@@ -111,12 +111,18 @@ public final class JobNetwork {
             return new Order(Act.ASK, "", 0, List.of(), Book.NONE.town(), 0);
         }
 
+        /** Closing clears posts. On a close, compare the count being surrendered. On a reopen the trade must still be closed. */
+        public static Order toggle(UUID town, Row row) {
+            return new Order(Act.CLOSE, row.trade(), row.closed() ? 0 : 1, List.of(), town, row.closed() ? 1 : row.posts());
+        }
+
         /** Compare the field the player saw. A later reply must not revert another commander's order. */
         public boolean current(UUID land, JobBook jobs) {
             if (!town.equals(land)) return false;
             return switch (act) {
                 case POSTS -> !jobs.closed(id) && before == jobs.posts(id) && value >= 0 && value <= JobBook.MAX_POSTS;
-                case CLOSE -> before == (jobs.closed(id) ? 1 : 0) && value == 1 - before;
+                case CLOSE -> value == 1 ? !jobs.closed(id) && before == jobs.posts(id)
+                        : value == 0 && jobs.closed(id) && before == 1;
                 case TASK -> before == (jobs.off(id) ? 1 : 0) && value == 1 - before;
                 case PIN -> !units.isEmpty() && before == jobs.pinVersion();
                 case ASK -> false;
@@ -149,6 +155,8 @@ public final class JobNetwork {
         boolean changed = msg.act() != Act.ASK && (!allowed || !CommonsJobs.apply(level, s.post(), msg));
         if (changed) Cue.no(p, allowed ? Why.CHOOSE : Why.OWNED);
         var latest = book(level, s.post());
+        if (latest.jobless() >= 0 && p.connection.hasChannel(WorkDirectory.Catalog.TYPE))
+            PacketDistributor.sendToPlayer(p, CommonsJobs.catalog(latest, level, s.post(), allowed));
         PacketDistributor.sendToPlayer(p, new Book(latest.town(), latest.jobless(), latest.rows(), allowed, changed, latest.pinVersion()));
     }
 }

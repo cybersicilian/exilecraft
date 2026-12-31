@@ -37,8 +37,9 @@ final class SuccessionBrief {
         String family = ruler.spouse().map(names::person).map(n -> "Consort  " + n + "\n").orElse("");
         if (!ix.seated(ruler.id())) {
             var choice = Heirs.forecast(ix, title, ruler);
-            return family + "House custom  " + words(ix.cultureOf(ruler.house()).law().name())
-                    + "\nFirst in line  " + choice.map(p -> names.person(p.heir().id())).orElse("Unsettled")
+            return "House Custom  " + words(ix.cultureOf(ruler.house()).law().name())
+                    + "\nFirst in Line  " + choice.map(p -> names.person(p.heir().id())).orElse("Unsettled")
+                    + (family.isEmpty() ? "" : "\n" + family.stripTrailing())
                     + choice.filter(Heirs.Pick::viaMarriage).map(p -> "\nMarriage succession sets legitimacy to 40.").orElse("");
         }
         var roster = new ArrayList<Candidate>();
@@ -48,8 +49,9 @@ final class SuccessionBrief {
                     .ifPresent(p -> roster.add(new Candidate(p, member.leader(), company.heir().filter(member.character()::equals).isPresent())));
         }
         var forecast = vacancy(company.law(), roster, ruler.id());
-        return family + "Succession  " + words(company.law().name())
-                + "\nOn vacancy  " + forecast.successor.map(p -> names.person(p.id())).orElse("Unsettled")
+        return "On Vacancy  " + forecast.successor.map(p -> names.person(p.id())).orElse("Unsettled")
+                + "\nSuccession  " + words(company.law().name())
+                + (family.isEmpty() ? "" : "\n" + family.stripTrailing())
                 + "\n" + forecast.reason + (forecast.successor.isEmpty()
                 ? "\nReview leadership and eligible seats in the Company Ledger before the next succession." : "");
     }

@@ -41,12 +41,21 @@ public final class SettlementData extends SavedData {
         public final Settlement settlement;
         public final String dimension;
         public final BlockPos center;
+        // Latest complete room survey. A saved estimate of free bedrooms is not a count of beds.
+        int surveyedBeds = -1;
+        public int surveyedBeds() { return surveyedBeds; }
         final StoreCount shelves = new StoreCount();
         final FinanceNotices notices = new FinanceNotices();
         final CounterEscrow counterEscrow = new CounterEscrow();
         final TownAnthem anthem = new TownAnthem();
         com.cybersicilian.exile_commons.finance.Exchange finance = new com.cybersicilian.exile_commons.finance.Exchange();
         public final Map<UUID, Long> accounts = new HashMap<>();
+
+        /** A work offer can check today's ledger without exposing the mutable exchange or scanning other towns. */
+        public boolean paidShift(UUID person, long day) {
+            return finance.paidShift(person, day);
+        }
+
         /** Specialist definition to the first settlement day on which it may return. */
         public final Map<String, Long> specialistReturnDay = new HashMap<>();
         /** Specialist wares sold today ("exile_frontier:peddler#0" to count), and the settlement day they count for. */

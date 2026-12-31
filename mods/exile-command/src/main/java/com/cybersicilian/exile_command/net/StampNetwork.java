@@ -158,6 +158,7 @@ public final class StampNetwork {
     }
 
     static void register(PayloadRegistrar r) {
+        r.optional().playToClient(PlanCosts.TYPE, PlanCosts.CODEC, (m, ctx) -> ctx.enqueueWork(() -> ClientBridge.costs(m)));
         r.playToServer(Capture.TYPE, Capture.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer p) capture(p, msg);
         }));
@@ -169,6 +170,10 @@ public final class StampNetwork {
 
     /** The post's town's templates, or {@link Book#NONE} without Commons or a town round the post. */
     public static Book book(ServerLevel level, BlockPos post) {
+        return book(level, post, null);
+    }
+
+    private static Book book(ServerLevel level, BlockPos post, List<PlanCosts.Quote> quotes) {
         if (!PostRules.commons()) return Book.NONE;
         Optional<CommonsTowns.View> town = Stamps.townAt(level, post);
         if (town.isEmpty()) return Book.NONE;
@@ -187,10 +192,14 @@ public final class StampNetwork {
             var scores = new java.util.HashMap<String, Long>();
             if (t.blueprint().tags().contains("local_timber")) {
                 for (var choice : Stamps.choices(t, town.get().act())) {
-                    var lack = stock.shortages(level, choice);
-                    if (lack.isEmpty()) continue;
+                    var stage = com.cybersicilian.exile_command.role.growth.Fittings.steps(
+                            level,choice.blueprint(),choice.variant(),choice.first());
+                    if (stage.isEmpty()) continue;
+                    var cost = stage.get().cost();
+                    var lack = stock.shortages(cost);
+                    PlanCosts.append(quotes,choice,cost,stock);
                     String wood = choice.variant().name();
-                    var timber = Stamps.timberShortage(level, choice, stock);
+                    var timber = Stamps.timberShortage(choice, stock, cost);
                     scores.put(wood, TimberFit.cost(lack.getFirst() - timber.blocks(), timber.logs(),
                             local.getOrDefault(MaterialBill.species(wood), 0), timber.stone(), pit));
                     options.add(new Timber(wood, lack, timber.logs(), timber.stone(),
@@ -222,21 +231,29 @@ public final class StampNetwork {
         return counts;
     }
 
+    private static void sendBook(ServerPlayer player, Sessions.Session session, String feedback, int count) {
+        var level = player.serverLevel();
+        List<PlanCosts.Quote> lines = player.connection.hasChannel(PlanCosts.TYPE) ? new ArrayList<>() : null;
+        var page = book(level,session.post(),lines);
+        PacketDistributor.sendToPlayer(player, feedback.isEmpty() ? page : page.reply(feedback,count));
+        if (lines != null && page.town() && CommonsBuilding.maySetPolicy(player, session, page.townId()))
+            PacketDistributor.sendToPlayer(player, new PlanCosts(page.townId(), List.copyOf(lines)));
+    }
+
     static void order(ServerPlayer p, Order msg) {
         Sessions.Session s = Sessions.civic(p);
         if (s == null || p.serverLevel().dimension() != s.dimension()) return;
         ServerLevel level = p.serverLevel();
         if (!PostRules.commons()) return;
         if (msg.id().isEmpty()) {
-            PacketDistributor.sendToPlayer(p, book(level, s.post()));
+            sendBook(p, s, "", 0);
             return;
         }
         var town = Stamps.townAt(level, s.post());
         boolean sign = town.isPresent() && CommonsBuilding.mayPlan(p, s, town.get());
         int count = sign ? stamp(p, s, msg, town.get()) : 0;
         if (count == 0) Cue.no(p, s.post(), Why.PLACE);
-        var current = book(level, s.post());
-        PacketDistributor.sendToPlayer(p, current.reply(!sign ? "rank" : count == 0 ? "blocked" : msg.draft() ? "drafted" : "planned", count));
+        sendBook(p, s, !sign ? "rank" : count == 0 ? "blocked" : msg.draft() ? "drafted" : "planned", count);
     }
 
     /** Keeps a copy of the boxed building when the post can see both corners and the box is the town's. */
@@ -251,7 +268,7 @@ public final class StampNetwork {
                 && com.cybersicilian.exile_command.role.growth.TownTemplates.get(level)
                         .capture(level, town.get(), msg.a(), msg.b(), Math.min(town.get().act(), 9)).isPresent();
         if (!kept) Cue.no(p, s.post(), Why.PLACE);
-        PacketDistributor.sendToPlayer(p, book(level, s.post()).reply(!sign ? "rank" : kept ? "captured" : "uncopied", 0));
+        sendBook(p, s, !sign ? "rank" : kept ? "captured" : "uncopied", 0);
     }
 
     private static int stamp(ServerPlayer p, Sessions.Session s, Order msg, CommonsTowns.View town) {

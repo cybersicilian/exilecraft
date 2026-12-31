@@ -119,7 +119,7 @@ final class TacticalInput {
             case GLFW.GLFW_KEY_B -> arm(OrderKind.SHIELD_WALL);
             case GLFW.GLFW_KEY_V -> stance();
             case GLFW.GLFW_KEY_PERIOD -> nextIdle();
-            case GLFW.GLFW_KEY_TAB -> screen.roster.open = !screen.roster.open;
+            case GLFW.GLFW_KEY_TAB -> screen.roster.toggle();
             case GLFW.GLFW_KEY_T -> TerritoryLayer.toggle();
             case GLFW.GLFW_KEY_L -> DefenceLayer.toggle();
             case GLFW.GLFW_KEY_G -> WatchTool.toggle();
@@ -362,12 +362,21 @@ final class TacticalInput {
     Entity entityAt(double x, double y, List<? extends Entity> candidates) {
         Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
         if (ray == null) return null;
-        Vec3 end = ray[0].add(ray[1].scale(screen.range + 16));
+        double depth=screen.range+16;
+        if (screen.planning && screen.lookout()!=null)
+            depth=ZoneDraft.depth(screen.range,ray[0].distanceTo(screen.lookout().eye()));
+        Vec3 end=ray[0].add(ray[1].scale(depth));
         Entity best = null;
         double bestD = Double.MAX_VALUE;
         for (Entity e : candidates) {
             var hit = e.getBoundingBox().inflate(0.25).clip(ray[0], end);
             if (hit.isPresent() && hit.get().distanceToSqr(ray[0]) < bestD) {
+                if (screen.planning) {
+                    var mc=Minecraft.getInstance();
+                    if (mc.level==null || mc.player==null || !e.isAlive() || e.isInvisibleTo(mc.player)
+                            || !CameraSight.visible(ray[0],hit.get(),mc.level::hasChunk,
+                                    (from,to)->Sight.clear(mc.level,from,to))) continue;
+                }
                 bestD = hit.get().distanceToSqr(ray[0]);
                 best = e;
             }

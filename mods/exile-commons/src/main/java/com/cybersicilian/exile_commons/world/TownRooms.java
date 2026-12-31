@@ -290,6 +290,7 @@ public final class TownRooms {
         ownWorkrooms(town, placed, bedrooms);
         int beds = bedrooms.stream().mapToInt(Bedroom::beds).sum();
         int idle = (int) town.settlement.people.stream().filter(p -> p.post == null).count();
+        town.surveyedBeds = beds;
         town.settlement.freeBeds = Math.max(0, beds - idle);
         town.placedRooms = List.copyOf(placed);
         if (!placed.isEmpty() && !town.lastDay.containsKey("cried:first_room")) {

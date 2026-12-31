@@ -25,6 +25,11 @@ public final class CoreTrees {
         return CoreWork.loaded() && ModList.get().isLoaded("dynamictrees") ? TreeWork.radius(state) : 0;
     }
 
+    /** A visible trunk can identify a wood type even before a complete harvest survey. */
+    public static net.minecraft.world.level.block.Block visibleLog(BlockState state) {
+        return radius(state)>=4 ? TreeWork.timber(state) : null;
+    }
+
     public static Optional<Stand> inspect(ServerLevel level, BlockPos base, Predicate<BlockPos> permits, int limit) {
         var stem = level.getBlockState(base);
         if (radius(stem) < 4 || radius(level.getBlockState(base.below())) > 0) return Optional.empty();

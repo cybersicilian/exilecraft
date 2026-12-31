@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.realm.calc.Index;
 import com.cybersicilian.exile.rules.realm.trade.TradeLaw;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
+import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade.Barrier;
 import com.cybersicilian.exile_commons.economy.trade.TownTrade.Quote;
@@ -23,6 +24,7 @@ import java.util.stream.Collectors;
 import java.util.Optional;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import static com.cybersicilian.exile_legends.realm.CouncilFolio.amount;
 import static com.cybersicilian.exile_legends.realm.CouncilFolio.share;
 import static com.cybersicilian.exile_legends.realm.CouncilFolio.words;
 import static com.cybersicilian.exile_legends.realm.CouncilNetwork.Tab.ROADS;
@@ -76,7 +78,7 @@ final class CouncilRoads {
         String route = words(link.built.name()) + " · " + cost + ". " + border(a, b);
         if (caravan) route += traffic(a, b);
         else route += (int) link.built.cargoPerDay + " units shared per day · " + Math.round(link.built.loss * 100)
-                + "% lost. " + receipt(a, b);
+                + "% lost.\n" + receipt(a, b, mayRelease);
         if (!terms.open()) route += " Reserves cannot reopen this border.";
         else if (!caravan) route += "\n" + cargo(goods, seller, buyer, delivery, terms);
         book.note(ROADS, title, cost, route);
@@ -103,14 +105,20 @@ final class CouncilRoads {
                     continue;
                 }
             }
-            String before = change.before() == Settlement.KEEP_ALL ? "all" : Integer.toString(change.before());
             book.offer(ROADS, words(c.id()) + " · " + title, "+" + plan.get().extra() + " Open",
-                    title + " · " + cost + ". " + b.name + " needs " + (int) Math.ceil(gap) + " " + words(c.id())
-                    + ". Keep " + before + " → " + change.after() + " in " + a.name + ". This frees "
-                    + plan.get().extra() + " more for trade while protecting one shift. "
-                    + "Applies to all roads until changed. Other buyers may take the goods.\n" + check,
+                    release(a.name, b.name, gap, cost, plan.get(), check),
                     "Release Surplus", new CouncilFolio.Reserve(a.id, b.id, change));
         }
+    }
+
+    /** Report exactly what this reserve revision would change. Sending cargo is a separate event. */
+    static String release(String origin, String destination, double gap, String cost, ExportPlan.Release plan, String quote) {
+        var change = plan.change();
+        String before = change.before() == Settlement.KEEP_ALL ? "all" : Integer.toString(change.before());
+        return origin + " · Keep " + before + " → " + change.after() + " on all roads.\n"
+                + destination + " needs " + amount(gap) + " " + words(change.good()) + " · " + cost + ".\n"
+                + "Opens " + plan.extra() + " more for sale and protects one shift. "
+                + "Other buyers can take the goods. Applies until changed.\n" + quote;
     }
 
     private String traffic(Settlement a, Settlement b) {
@@ -123,19 +131,44 @@ final class CouncilRoads {
                 + (int) (next.progress(tick) * 100) + "% of the way. Cargo can be lost before arrival.";
     }
 
-    private static String receipt(Settlement a, Settlement b) {
+    private static String receipt(Settlement a, Settlement b, boolean mayRelease) {
         var last = TownLinks.flowsOf(a.id).stream().filter(sh -> sh.from().equals(a.id) && sh.to().equals(b.id)).toList();
+        return receipt(last) + balance(last, mayRelease, b.name, TownTrade.stall(b), DailyTick.goods);
+    }
+
+    /** Only the two-charter decision maker can compare the recorded load with current local stock.
+     * Today's stock may include consumption or other receipts after the displayed haul. */
+    static String balance(List<TownTrade.Shipment> last, boolean allowed, String name, Stall buyer, CommodityRegistry goods) {
+        if (!allowed || last.isEmpty()) return "";
+        String good = last.getFirst().commodity();
+        if (last.stream().anyMatch(load -> !load.to().equals(buyer.id()) || !load.commodity().equals(good))) return "";
+        var c = goods.get(good).orElse(null);
+        if (c == null) return "";
+        double now = buyer.market().stock(good);
+        double target = buyer.target().applyAsDouble(c);
+        if (target <= 0) return "";
+        double gap = target - now;
+        String remaining = gap < 1e-8 ? "Target met" : (gap < 0.01 - 1e-8 ? "<0.01" : amount(gap)) + " short";
+        return "\n" + name + " now · " + amount(now) + " of " + amount(target) + " · " + remaining + ".";
+    }
+
+    static String receipt(List<TownTrade.Shipment> last) {
         if (last.isEmpty()) return "Nothing sent on the last local haul.";
         long gross = 0, credit = 0, toll = 0;
         int units = 0;
+        double delivered = 0;
         for (var sh : last) {
             gross += sh.paid();
             credit += sh.owed();
             toll += sh.toll();
             units += sh.units();
+            delivered += sh.received();
         }
-        return "Last haul · " + units + " sent · " + Coins.format(gross - credit) + " paid · "
-                + Coins.format(credit) + " on credit · " + Coins.format(toll) + " toll.";
+        String good = last.getFirst().commodity();
+        String cargo = last.stream().allMatch(s -> s.commodity().equals(good)) ? words(good) : "Mixed Cargo";
+        return "Last Haul · " + cargo + "\n" + units + " sent → " + amount(delivered) + " received\n"
+                + Coins.format(gross - credit) + " paid · " + Coins.format(credit) + " on credit · "
+                + Coins.format(toll) + " toll.";
     }
 
     /** Prefer the cargo an agreement could unblock, then the widest available margin. */
@@ -167,7 +200,7 @@ final class CouncilRoads {
     }
 
     static String explain(Commodity c, Quote q, Stall a, Stall b, double delivery) {
-        String line = words(c.id()) + " now · ask " + Coins.format(q.ask()) + " · worth " + Coins.format(q.worth())
+        String line = "Quote · " + words(c.id()) + " · ask " + Coins.format(q.ask()) + " · worth " + Coins.format(q.worth())
                 + " after losses. ";
         return line + switch (q.barrier()) {
             case NONE -> "One unit could trade at " + Coins.format(q.price()) + (q.credit() ? " on credit." : " before tolls.");

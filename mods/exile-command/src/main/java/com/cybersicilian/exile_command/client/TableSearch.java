@@ -12,7 +12,7 @@ final class TableSearch<T> {
     private final Runnable changed;
     private List<T> last, visible;
     private String query = "";
-    private boolean typing;
+    private boolean typing, retain;
 
     TableSearch(Function<T, String> name, Runnable changed) {
         this.name = name;
@@ -32,7 +32,18 @@ final class TableSearch<T> {
         return visible;
     }
 
+    TableSearch<T> retainOnBack() { retain = true; return this; }
+    String value() { return query; }
     boolean filtered() { return !query.isEmpty(); }
+
+    void replace(String value) {
+        blur();
+        String text = value.strip().replace('_', ' ');
+        if (text.length() > 48) text = text.substring(0, 48);
+        if (!query.equals(text)) set(text);
+    }
+
+    void invalidate() { last = visible = null; }
     boolean typing() { return typing; }
     void start() { typing = true; }
     void blur() { typing = false; }
@@ -40,6 +51,12 @@ final class TableSearch<T> {
     String title(String label) {
         if (!filtered() && !typing) return label + "   /";
         return "/ " + query + (typing ? "_" : "");
+    }
+
+    void reset() {
+        blur();
+        query = "";
+        invalidate();
     }
 
     void clear() {
@@ -58,7 +75,7 @@ final class TableSearch<T> {
             start();
             return true;
         }
-        if (key == GLFW.GLFW_KEY_ESCAPE && (typing || filtered())) {
+        if (key == GLFW.GLFW_KEY_ESCAPE && (typing || filtered() && !retain)) {
             clear();
             return true;
         }

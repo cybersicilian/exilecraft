@@ -43,12 +43,17 @@ record ZoneMark(int color, int shape) {
     void draw(Rect out, int cx, int cy) {
         out.fill(cx - 4, cy - 4, cx + 5, cy + 5, INK);
         out.fill(cx - 3, cy - 3, cx + 4, cy + 4, color);
+        symbol(out, cx, cy, INK);
+    }
+
+    /** Keep the cut of the seal at its native pixel size, including on the land. */
+    void symbol(Rect out, int cx, int cy, int ink) {
         int y = cy - 2;
         for (int bits : SIGNS[shape]) {
             while (bits != 0) {
                 int from = Integer.numberOfTrailingZeros(bits);
                 int to = from + Integer.numberOfTrailingZeros(~(bits >>> from));
-                out.fill(cx - 2 + from, y, cx - 2 + to, y + 1, INK);
+                out.fill(cx - 2 + from, y, cx - 2 + to, y + 1, ink);
                 bits &= -1 << to;
             }
             y++;

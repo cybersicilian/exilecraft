@@ -3,13 +3,16 @@ package com.cybersicilian.exile_command.client;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.IdentityHashMap;
 
 /**
  * A frame of ground polygons in GUI pixels. All plots use the very same projected vertex at a
  * shared corner. Paint washes first, then the dark casing of every edge, then its two inner rails.
  */
 final class ZoneMesh {
-    record Point(double x, double y) {}
+    record Point(double x, double y, double near) {
+        Point(double x, double y) { this(x, y, 1); }
+    }
     @FunctionalInterface interface Project { Point at(int x, int z); }
     @FunctionalInterface interface Quads {
         void put(double ax, double ay, double bx, double by, double cx, double cy, double dx, double dy, int argb);
@@ -17,13 +20,45 @@ final class ZoneMesh {
     private record Rail(Point a, Point b, int color, boolean focus, boolean paused, int step) {}
     private static final int MAX_EDGES = 6000, MAX_TILES = 16384;
     private final int width, height;
+    private final double pen;
     private final Project projection;
     private final Quads quads;
     private final Long2ObjectOpenHashMap<Point> vertices = new Long2ObjectOpenHashMap<>();
+    private final IdentityHashMap<ZoneShape, ZoneFootprint> visible = new IdentityHashMap<>();
     private final List<Rail> rails = new ArrayList<>();
     private int tiles, edges;
+    private ZonePick surface;
+    private int index;
+    private boolean crossing;
+
+    /** Context only during placement. No picking surface, fill, hatch, name or glow over the active plan. */
+    void guide(ZoneShape plot,boolean paused) {
+        if (edges+plot.sides().size()>MAX_EDGES) return;
+        edges+=plot.sides().size();
+        for (var e:plot.sides()) {
+            if (paused && ((e.x()+e.z())&1)==1) continue;
+            var a=corner(e.x(),e.z());
+            var b=corner(e.x()+e.dx(),e.z()+e.dz());
+            if(a==null || b==null || !visible(a,b)) continue;
+            line(a,b,-.8,1.5,.4,0x78121917);
+            line(a,b,.12,1.05,.3,alpha(plot.mark().color(),134));
+        }
+    }
+
+    void district(ZoneShape plot, boolean focus, boolean paused, boolean quiet, ZonePick target, int at, boolean road) {
+        surface = target;
+        index = at;
+        crossing = road;
+        add(plot, focus, paused, quiet);
+        surface = null; // A preview cannot become a selectable order.
+    }
 
     ZoneMesh(int width, int height, Project projection, Quads quads) {
+        this(width, height, projection, quads, 1);
+    }
+
+    ZoneMesh(int width, int height, Project projection, Quads quads, double pen) {
+        this.pen = Math.clamp(pen, .25, 1);
         this.width = width;
         this.height = height;
         this.projection = projection;
@@ -47,6 +82,17 @@ final class ZoneMesh {
         return a == null || b == null ? null : new Point((a.x + b.x) / 2, (a.y + b.y) / 2);
     }
 
+    boolean clearFor(ZoneShape plot, MapCaptions.Bounds b) {
+        var own = visible.get(plot);
+        for (var other : visible.values()) if (other != own && other.overlaps(b)) return false;
+        return true;
+    }
+
+    ZoneFootprint.Pin pin(ZoneShape plot, MapCaptions space) {
+        var positions = visible.get(plot);
+        return positions == null ? null : positions.pin(space);
+    }
+
     /** Budget whole plots, focused first. Never show a half-drawn area as a real border. */
     void add(ZoneShape plot, boolean focus, boolean paused, boolean quiet) {
         if (plot.cells().isEmpty() || edges + plot.sides().size() > MAX_EDGES) return;
@@ -54,14 +100,19 @@ final class ZoneMesh {
         int tint = plot.mark().color();
         if (tiles + plot.cells().size() <= MAX_TILES) {
             tiles += plot.cells().size();
-            int wash = alpha(tint, focus ? 73 : quiet ? 13 : paused ? 18 : 39);
-            plot.cells().forEach((x, z) -> wash(x, z, wash));
+            int wash = alpha(tint, focus ? 73 : quiet ? 22 : paused ? 24 : 53);
+            var land = new ZoneFootprint(plot.cells().size());
+            visible.put(plot, land);
+            plot.cells().forEach((x, z) -> wash(plot, land, x, z, wash, !paused && !quiet));
         }
+        var footprint = visible.get(plot);
         for (var e : plot.sides()) {
             var a = corner(e.x(), e.z());
             var b = corner(e.x() + e.dx(), e.z() + e.dz());
-            if (a != null && b != null && visible(a, b))
+            if (a != null && b != null && visible(a, b)) {
+                if (footprint != null) footprint.side(a, b);
                 rails.add(new Rail(a, b, alpha(tint, quiet ? 176 : 255), focus, paused, e.x() + e.z()));
+            }
         }
     }
 
@@ -85,17 +136,41 @@ final class ZoneMesh {
                 || Math.min(a.x, b.x) > width + 4 || Math.min(a.y, b.y) > height + 4);
     }
 
-    private void wash(int x, int z, int color) {
+    private void wash(ZoneShape plot, ZoneFootprint land, int x, int z, int color, boolean marked) {
         var a = corner(x, z);
         var b = corner(x + 1, z);
         var c = corner(x + 1, z + 1);
         var d = corner(x, z + 1);
         if (a == null || b == null || c == null || d == null) return;
         if (!visible(a, c) && !visible(b, d) && !visible(a, b) && !visible(c, d)) return;
+        // A surface facing away from the camera folds back over the tiles in front of it.
+        double area = ((c.x - a.x) * (d.y - b.y) - (c.y - a.y) * (d.x - b.x)) * 0.5;
+        if (area <= .01) return;
         quads.put(a.x, a.y, d.x, d.y, c.x, c.y, b.x, b.y, color);
+        if (surface != null) surface.tile(index, crossing, a, b, c, d);
+        var cells = plot.cells();
+        boolean inner = cells.contains(x - 1, z) && cells.contains(x + 1, z)
+                && cells.contains(x, z - 1) && cells.contains(x, z + 1);
+        land.include(a, b, c, d, inner, width, height);
+        if (inner && marked && area >= 16) stipple(plot.mark(), x, z, a, c, area);
+    }
+
+    /** Stagger the same seal on plots large enough for its silhouette. A world-locked pattern
+     * follows the camera without crawling over the terrain or implying a different job state. */
+    private void stipple(ZoneMark mark, int x, int z, Point a, Point c, double area) {
+        int spacing = area >= 576 ? 2 : area >= 144 ? 4 : area >= 36 ? 8 : 16;
+        if (Math.floorMod(z, spacing) != 0 || Math.floorMod(x + (z & spacing) / 2, spacing) != 0) return;
+        int cx = (int) Math.round((a.x + c.x) / 2), cy = (int) Math.round((a.y + c.y) / 2);
+        ZoneMark.Rect brush = (l, t, r, b, ink) -> quads.put(l, t, l, b, r, b, r, t, ink);
+        mark.symbol(brush, cx, cy + 1, 0x99100C08);
+        mark.symbol(brush, cx, cy, alpha(mark.color(), 166));
     }
 
     void finish() {
+        for (var r : rails) {
+            if (!r.paused) line(r.a, r.b, 2.1, r.focus ? 7 : 5, 0,
+                    alpha(r.color, r.focus ? 106 : r.color >>> 24 < 255 ? 36 : 68));
+        }
         for (var r : rails) line(r.a, r.b, -2.75, r.focus ? 3.9 : 2.75, 1.05, ZoneMark.INK);
         for (var r : rails) if (!r.focus) stripe(r);
         for (var r : rails) if (r.focus) stripe(r);
@@ -140,6 +215,9 @@ final class ZoneMesh {
     private void line(Point a, Point b, double lo, double hi, double cap, int color) {
         double dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
         if (len < 0.01 || !Double.isFinite(len)) return;
+        lo *= pen;
+        hi *= pen;
+        cap *= pen;
         double u = dx / len, v = dy / len;
         double x = a.x - u * cap, y = a.y - v * cap, x1 = b.x + u * cap, y1 = b.y + v * cap;
         quads.put(x - v * lo, y + u * lo, x - v * hi, y + u * hi,

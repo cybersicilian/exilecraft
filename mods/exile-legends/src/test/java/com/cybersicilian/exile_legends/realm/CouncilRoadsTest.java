@@ -13,6 +13,56 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CouncilRoadsTest {
+    @Test void openingAReserveDoesNotGuaranteeItsDelivery() {
+        var plan = com.cybersicilian.exile_commons.town.ExportPlan.release("ingots",16,3.94,2,2,0.70).orElseThrow();
+        String effect = CouncilRoads.release("Alderwick","Millford",0.70,"Open",plan,"Quote pending.");
+        assertTrue(effect.contains("Keep 16 → 2 on all roads"));
+        assertTrue(effect.contains("Millford needs 0.7 Ingots"));
+        assertTrue(effect.contains("Other buyers"));
+        assertTrue(effect.contains("Opens 1 more"));
+        assertFalse(effect.contains("received"));
+        assertTrue(effect.endsWith("Quote pending."));
+    }
+
+    @Test void liveShortfallNeedsBothChartersAndOneCommodity() {
+        var goods = com.cybersicilian.exile_commons.economy.CommodityRegistry.defaults();
+        var a = UUID.randomUUID();
+        var b = UUID.randomUUID();
+        var buyer = new Stall(b, new Market(29), g -> 1.16);
+        var load = new TownTrade.Shipment(a,b,"ingots",1,0.85,29,0,0);
+        var timber = new TownTrade.Shipment(a,b,"timber",1,0.85,28,0,0);
+        var last = java.util.List.of(load);
+        buyer.market().setStock("ingots",0.30+0.85);
+        assertEquals("",CouncilRoads.balance(last,false,"Millford",buyer,goods));
+        assertEquals("",CouncilRoads.balance(java.util.List.of(),true,"Millford",buyer,goods));
+        assertEquals("",CouncilRoads.balance(java.util.List.of(load,timber),true,"Millford",buyer,goods));
+        assertEquals("",CouncilRoads.balance(last,true,"Millford",new Stall(a,new Market(29),g->1),goods));
+        assertTrue(CouncilRoads.balance(last,true,"Millford",buyer,goods).contains("1.15 of 1.16 · 0.01 short"));
+        buyer.market().setStock("ingots",1.159);
+        assertTrue(CouncilRoads.balance(last,true,"Millford",buyer,goods).contains("<0.01 short"));
+        buyer.market().setStock("ingots",1.16);
+        assertTrue(CouncilRoads.balance(last,true,"Millford",buyer,goods).contains("Target met"));
+        assertEquals(1.16,buyer.market().stock("ingots"));
+        assertEquals(29,buyer.market().treasury());
+    }
+
+    @Test void deliveryShowsTheActualAmountAfterLoss() {
+        var a = UUID.randomUUID();
+        var b = UUID.randomUUID();
+        var load = new TownTrade.Shipment(a, b, "ingots", 1, 0.85, 29, 0, 0);
+        var one = CouncilRoads.receipt(java.util.List.of(load));
+        assertTrue(one.contains("Ingots"));
+        assertTrue(one.contains("1 sent → 0.85 received"));
+        var another = new TownTrade.Shipment(a, b, "timber", 1, 0.85, 28, 0, 0);
+        var both = CouncilRoads.receipt(java.util.List.of(load, another));
+        assertTrue(both.contains("Mixed Cargo"));
+        assertTrue(both.contains("2 sent → 1.7 received"));
+        assertTrue(CouncilRoads.receipt(java.util.List.of()).startsWith("Nothing sent"));
+        assertEquals("1.15", CouncilFolio.amount(0.3 + 0.85));
+        assertEquals("≈0.86", CouncilFolio.amount(0.855));
+        assertEquals("2.94", CouncilFolio.amount(3.94 - 1));
+    }
+
     @Test void aPactCannotFixAnEmptyPurseOrARoadThatLosesTooMuch() {
         Commodity c = new Commodity("ingots", 100, 1, false, Tier.HAMLET, CommodityKind.CRAFTED);
         Stall seller = new Stall(UUID.randomUUID(), new Market(0), x -> 5);

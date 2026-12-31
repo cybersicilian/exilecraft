@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile_command.net.JobNetwork;
+import com.cybersicilian.exile_command.net.WorkDirectory;
+import com.cybersicilian.exile_core.ui.client.dusk.CivicGlyph;
 import com.cybersicilian.exile.rules.district.DistrictKind;
 import org.lwjgl.glfw.GLFW;
 import java.util.ArrayList;
@@ -20,8 +22,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * The town page's Jobs tab (docs/townsfolk-jobs.md): one row per trade, with who works it, the posts the town keeps at
  * it, whether it is open, and its tasks, each an icon with the goods it gives on hover.
  * <ul>
- *   <li>Click a row's posts to keep one more person at the trade; right-click for one fewer, shift-right-click for none.</li>
- *   <li>Click its lamp to close the trade (its people are let go and nobody takes it) or open it again.</li>
+ *   <li>Use + and − to change a trade's posts. Shift-right-click reviews clearing all of them.</li>
+ *   <li>Use the pause control to review a staffed trade before it closes. Reopen it with the play control.</li>
  *   <li>Click a task to stop it for the whole town, or start it again.</li>
  *   <li>With townsfolk selected in the view, click a row's name to pin them to that trade; shift-click lets the
  *       selected go back to the job market.</li>
@@ -33,14 +35,69 @@ public final class JobsTab {
     private static final int X_NAME = 16;
     private int hands = 88, posts = 121, open = 166, tasks = 185, lack = 282, taskWidth = 12;
 
+    private int width, skill;
+    private static WorkDirectory.Catalog catalog;
+    private final JobFinder finder = new JobFinder(this::filter);
+
+    public static void received(WorkDirectory.Catalog index) {
+        if (TacticalView.active) catalog = index;
+    }
+
+    JobNetwork.Book page() { return book; }
+    WorkDirectory.Catalog directory(java.util.UUID town) {
+        return catalog!=null && catalog.town().equals(town) ? catalog : null;
+    }
+    WorkDirectory.Trade entry(String trade) { finder.bind(book, catalog); return finder.trade(trade); }
+    String target() { return focus; }
+    void filterSkill(String skill) { finder.toggle(skill); }
+    void available(JobNetwork.Row row) {
+        if (row.duty()) return;
+        focus = row.trade();
+        review.cancel();
+        selectedTask = null;
+        finder.find.blur();
+        skills.candidates(book.town(), focus);
+    }
+
+    List<JobNetwork.Row> visible() {
+        finder.bind(book, catalog);
+        return finder.rows(book);
+    }
+
+    TableSearch<?> search() { return skills.open() ? skills.filter() : finder.find; }
+    SkillsTab crew() { return skills; }
+
+    private void filter() {
+        review.cancel();
+        intent.reset();
+        selectedTask = null;
+        var matches = visible();
+        if (focusIndex() < 0) focus = matches.isEmpty() ? "" : matches.getFirst().trade();
+        screen.townPage.topOfJobs();
+        screen.townPage.resumeJob();
+        TownInk.announce(List.of(TownInk.word("trade_matches", matches.size())));
+    }
+
+    private void reveal(String trade) {
+        if (!trade.isEmpty() && finder.find.filtered() && visible().stream().noneMatch(r -> r.trade().equals(trade)))
+            finder.find.clear();
+        focus = trade;
+    }
+
     void size(int width) {
+        this.width = width;
         int extra = Math.max(0, width - 298);
         hands = 88 + extra / 4;
         posts = hands + 33 + extra / 16;
         open = posts + 45;
         tasks = open + 19;
         taskWidth = 12 + extra / 40;
-        lack = tasks + taskWidth * JobNetwork.MAX_TASKS + 1;
+        // Keep the buttons anchored when a filter hides the busiest profession.
+        int slots = book.rows().stream().mapToInt(r -> r.tasks().size()).max().orElse(0);
+        int end = tasks + taskWidth * slots + 1;
+        lack = Math.max(end, width - Math.min(84, 16 + extra / 2));
+        skill = Math.min(lack, tasks + Math.max(20, end - tasks));
+        if (catalog == null || !catalog.town().equals(book.town()) || lack - skill < 16) skill = lack;
     }
     private static final int HEAD = TownInk.HEAD, LINE = TownInk.RULE, HOVER = 0x28FFFFFF, TEXT = TownInk.INK, DIM = TownInk.DIM,
             GOLD = TownInk.GOLD, GOOD = TownInk.GREEN, WARN = TownInk.WARN, BAD = 0xFFFF6050, STRUCK = 0xC0FF6050;
@@ -75,6 +132,7 @@ public final class JobsTab {
     /** The view closed: forget the town's sheets. */
     static void end() {
         book = JobNetwork.Book.NONE;
+        catalog = null;
         SkillsTab.end();
     }
 
@@ -89,6 +147,37 @@ public final class JobsTab {
 
     private String focus = "";
     private JobNetwork.Book shown;
+    private com.cybersicilian.exile_command.net.SkillNetwork.Row candidate;
+    private final TableIntent<JobNetwork.Row, JobNetwork.Row> intent = new TableIntent<>(r -> r);
+    private final StaffingReview review = new StaffingReview();
+    private java.util.UUID paintedTown;
+    private String selectedTask;
+
+    private void change(StaffingChange change) {
+        if (change == null) return;
+        if (change.review()) review.ask(change);
+        else send(change.order());
+    }
+
+    private void confirm(int at) {
+        var order = review.finish(book, visible(), at);
+        if (order != null) send(order);
+        else screen.toast(TownInk.word("pick_again"));
+    }
+
+    void forWorker(com.cybersicilian.exile_command.net.SkillNetwork.Row person) {
+        review.cancel();
+        selectedTask = null;
+        candidate = person;
+        reveal(person.pin().isEmpty() ? person.job() : person.pin());
+    }
+
+    void tick() { if (skills.open()) skills.tick(); }
+
+    boolean resume(java.util.UUID worker) {
+        if (worker == null || focusIndex() < 0) return false;
+        return skills.resume(book.town(), focus, worker);
+    }
 
     void refresh() {
         if (skills.open()) skills.refresh();
@@ -97,19 +186,32 @@ public final class JobsTab {
 
     private void compare(JobNetwork.Row row) {
         if (row.duty()) return;
+        review.cancel();
+        selectedTask = null;
         focus = row.trade();
+        finder.find.blur();
         screen.townPage.topOfJobs();
-        skills.open(book.town(), focus);
+        skills.open(book.town(), focus, candidate == null ? null : candidate.worker());
     }
 
     boolean back() {
+        if (review.cancel()) return true;
+        if (selectedTask != null) { selectedTask = null; return true; }
         if (!skills.close()) return false;
         screen.townPage.resumeJob();
         ask();
         return true;
     }
 
-    void header(int dx) {
+    void header(int dx) { header(dx, 0); }
+
+    void header(int dx, int button) {
+        if (!skills.open() && dx >= 0 && dx < hands) {
+            if (button == 0) finder.find.start();
+            else if (button == 1) finder.find.clear();
+            return;
+        }
+        if (button != 0) return;
         if (skills.open()) {
             if (skills.header(dx)) {
                 screen.townPage.resumeJob();
@@ -120,9 +222,10 @@ public final class JobsTab {
 
     private void compare() {
         int i = focusIndex();
-        if (i >= 0 && !book.rows().get(i).duty()) compare(book.rows().get(i));
-        else book.rows().stream().filter(r -> r.trade().equals("builder")).findFirst()
-                .or(() -> book.rows().stream().filter(r -> !r.duty()).findFirst()).ifPresent(this::compare);
+        if (i >= 0 && !visible().get(i).duty()) compare(visible().get(i));
+        else if (candidate != null || finder.find.filtered() && visible().isEmpty()) screen.toast(TownInk.word("choose_trade"));
+        else visible().stream().filter(r -> r.trade().equals("builder")).findFirst()
+                .or(() -> visible().stream().filter(r -> !r.duty()).findFirst()).ifPresent(this::compare);
     }
 
     boolean comparing() { return skills.open(); }
@@ -130,14 +233,35 @@ public final class JobsTab {
     boolean refreshed() {
         if (skills.open()) return skills.refreshed();
         if (shown == book) return false;
+        if (shown != null && !shown.town().equals(book.town())) {
+            candidate = null;
+            finder.find.clear();
+            review.cancel();
+            selectedTask = null;
+            intent.reset();
+        }
         shown = book;
+        if (review.expired(book)) {
+            review.cancel();
+            screen.toast(TownInk.word("pick_again"));
+        }
         if (book.changed()) screen.toast(Component.translatable("city.exile_command.jobs_changed"));
         return true;
     }
 
     boolean key(int key, int first, int visible) {
+        if (review.active()) {
+            if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
+                int index = focusIndex();
+                if (TableIntent.selected(index, first, visible, rows())) confirm(index);
+                else review.cancel();
+                return true;
+            }
+            review.cancel();
+        }
         if (key == GLFW.GLFW_KEY_V) {
-            if (!back()) compare();
+            if (skills.open()) back();
+            else compare();
             return true;
         }
         if (skills.open()) return skills.key(key, first, visible);
@@ -152,43 +276,84 @@ public final class JobsTab {
         if (rows() == 0) return false;
         int at = focusIndex();
         if (delta != 0) {
-            focus = book.rows().get(Math.clamp(at < 0 ? first : at + delta, 0, rows() - 1)).trade();
+            var r = visible().get(Math.clamp(at < 0 ? first : at + delta, 0, rows() - 1));
+            focus = r.trade();
+            selectedTask = null;
+            var voice = new ArrayList<Component>();
+            voice.add(Component.translatable("jobs.exile_command.access", SkillTable.trade(focus), r.people(), r.posts()));
+            if (!finder.skill(r).isBlank()) voice.add(finder.detail(r));
+            if (r.closed()) voice.add(Component.translatable("jobs.exile_command.closed"));
+            if (!r.lack().isEmpty()) voice.add(lack(r.lack()));
+            if (!r.tasks().isEmpty()) voice.add(Component.translatable("jobs.exile_command.tasks_keys"));
+            TownInk.announce(voice);
             return true;
         }
-        if (at < 0 || at < first || at >= first + visible) return false;
+        if (!TableIntent.selected(at, first, visible, visible().size())) return false;
+        var row = visible().get(at);
+        int t = -1;
+        if (selectedTask != null) {
+            for (int i = 0; i < row.tasks().size(); i++) {
+                if (row.tasks().get(i).id().equals(selectedTask)) { t = i; break; }
+            }
+        }
         switch (key) {
+            case GLFW.GLFW_KEY_S -> finder.toggle(finder.skill(row));
+            case GLFW.GLFW_KEY_LEFT_BRACKET, GLFW.GLFW_KEY_RIGHT_BRACKET -> {
+                if (row.tasks().isEmpty()) return true;
+                int next = key == GLFW.GLFW_KEY_RIGHT_BRACKET ? t + 1 : t < 0 ? -1 : t - 1;
+                t = Math.floorMod(next, row.tasks().size());
+                selectedTask = row.tasks().get(t).id();
+                TownInk.announce(tip(row, Cell.TASK, tasks + t * taskWidth));
+            }
+            case GLFW.GLFW_KEY_SPACE -> {
+                if (t >= 0) click(at, tasks + t * taskWidth, 0);
+                else screen.toast(Component.translatable("jobs.exile_command.tasks_keys"));
+            }
             case GLFW.GLFW_KEY_EQUAL, GLFW.GLFW_KEY_KP_ADD -> click(at, open - 7, 0);
             case GLFW.GLFW_KEY_MINUS, GLFW.GLFW_KEY_KP_SUBTRACT -> click(at, posts, 1);
             case GLFW.GLFW_KEY_X -> click(at, open, 0);
-            case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> click(at, lack, 0);
+            case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER -> {
+                if (!row.closed() && !row.lack().isEmpty()) click(at, lack, 0);
+                else if (!row.duty()) compare(row);
+            }
             default -> { return false; }
         }
         return true;
     }
 
     void focus(String trade) {
+        review.cancel();
+        selectedTask = null;
         skills.close();
-        focus = trade;
-        ask();
+        reveal(trade);
     }
 
     void clearFocus() {
+        review.cancel();
+        selectedTask = null;
         if (skills.open()) skills.unfocus();
         else focus = "";
     }
 
-    void leave() { skills.close(); focus = ""; }
+    void leave() {
+        finder.find.blur();
+        review.cancel();
+        selectedTask = null;
+        skills.close();
+        candidate = null;
+        intent.reset();
+    }
 
     int focusIndex() {
         if (skills.open()) return skills.index();
         if (!focus.isEmpty()) {
-            for (int i = 0; i < rows(); i++) if (book.rows().get(i).trade().equals(focus)) return i;
+            for (int i = 0; i < rows(); i++) if (visible().get(i).trade().equals(focus)) return i;
         }
         return -1;
     }
 
     int rows() {
-        return skills.open() ? skills.rows() : book.rows().size();
+        return skills.open() ? skills.rows() : visible().size();
     }
 
     private static void send(JobNetwork.Order order) {
@@ -196,7 +361,7 @@ public final class JobsTab {
     }
 
     /** What a point on a row is over. */
-    private enum Cell { NAME, HANDS, POSTS, OPEN, TASK, LACK, NONE }
+    private enum Cell { NAME, HANDS, POSTS, OPEN, TASK, SKILL, LACK, NONE }
 
     private Cell cell(int dx) {
         if (dx < 0) return Cell.NONE;
@@ -204,7 +369,8 @@ public final class JobsTab {
         if (dx < posts) return Cell.HANDS;
         if (dx < open) return Cell.POSTS;
         if (dx < tasks) return Cell.OPEN;
-        if (dx < lack) return Cell.TASK;
+        if (dx < skill) return Cell.TASK;
+        if (dx < lack) return Cell.SKILL;
         return Cell.LACK;
     }
 
@@ -220,11 +386,26 @@ public final class JobsTab {
             skills.click(index, dx, button);
             return;
         }
-        if (index < 0 || index >= book.rows().size() || button > 1) return;
-        JobNetwork.Row row = book.rows().get(index);
+        if (index < 0 || index >= visible().size() || button > 1) return;
+        JobNetwork.Row row = visible().get(index);
+        if (!book.town().equals(paintedTown) || !intent.accept(index, row)) {
+            review.cancel();
+            screen.toast(TownInk.word("pick_again"));
+            return;
+        }
+        if (review.active()) {
+            if (button == 0 && StaffingChange.confirm(dx, width)) confirm(index);
+            else review.cancel();
+            return;
+        }
+        selectedTask = null;
         focus = row.trade();
-        if (button == 0 && !row.duty() && (cell(dx) == Cell.HANDS || cell(dx) == Cell.NAME && screen.selected.isEmpty())) {
+        if (button == 0 && !row.duty() && (cell(dx) == Cell.HANDS || cell(dx) == Cell.NAME && (candidate != null || screen.selected.isEmpty()))) {
             compare(row);
+            return;
+        }
+        if (cell(dx) == Cell.SKILL) {
+            if (button == 0) finder.toggle(finder.skill(row));
             return;
         }
         if (!book.mayEdit() && cell(dx) != Cell.LACK) {
@@ -235,10 +416,7 @@ public final class JobsTab {
         switch (cell(dx)) {
             case LACK -> {
                 if (!left || row.lack().isEmpty()) return;
-                String[] need = row.lack().split(":");
-                if (need.length < 2) return;
-                if (need[0].equals("no_room")) screen.stamps.forRoom(need[1]);
-                else if (need[0].equals("no_district")) DistrictKind.of(need[1]).ifPresent(screen.districts::forJob);
+                followRequirement(row);
             }
             case NAME -> {
                 if (!left) return;
@@ -250,19 +428,13 @@ public final class JobsTab {
                 if (units.size() > JobNetwork.MAX_UNITS) units = units.subList(0, JobNetwork.MAX_UNITS);
                 send(new JobNetwork.Order(JobNetwork.Act.PIN, shift ? "" : row.trade(), 0, units, book.town(), book.pinVersion()));
             }
-            case POSTS -> {
-                if (row.duty() || row.closed()) return;
-                boolean remove = !left || dx < posts + 14;
-                int target = remove ? shift ? 0 : Math.max(0, row.posts() - 1) : row.posts() + 1;
-                if (target != row.posts()) send(new JobNetwork.Order(JobNetwork.Act.POSTS, row.trade(), target, List.of(), book.town(), row.posts()));
-            }
-            case OPEN -> {
-                if (left && !row.duty()) send(new JobNetwork.Order(JobNetwork.Act.CLOSE, row.trade(), row.closed() ? 0 : 1, List.of(), book.town(), row.closed() ? 1 : 0));
-            }
+            case POSTS -> change(StaffingChange.adjust(book, row, dx - posts, button, shift));
+            case OPEN -> { if (left) change(StaffingChange.toggle(book, row)); }
             case TASK -> {
                 int t = task(row, dx);
-                if (left && t >= 0) {
+                if (left && t >= 0 && !row.closed()) {
                     JobNetwork.Task task = row.tasks().get(t);
+                    selectedTask = task.id();
                     send(new JobNetwork.Order(JobNetwork.Act.TASK, task.id(), task.off() ? 0 : 1, List.of(), book.town(), task.off() ? 1 : 0));
                 }
             }
@@ -274,25 +446,42 @@ public final class JobsTab {
 
     void render(GuiGraphics g, Font font, int cx, int y, int w, int rowH, int scroll, int maxRows, int mouseX, int mouseY) {
         if (skills.open()) {
+            skills.size(new TownGrid(w));
             skills.render(g, font, cx, y, w, rowH, scroll, maxRows, mouseX, mouseY);
             return;
         }
         size(w);
         g.fill(cx, y, cx + w, y + rowH - 1, HEAD);
-        TownInk.label(g, font, Component.translatable("jobs.exile_command.col.trade").getString(),
+        if (finder.find.typing() || finder.find.filtered()) g.fill(cx, y, cx + hands, y + rowH - 1, TownInk.SELECT);
+        TownInk.label(g, font, finder.find.title(Component.translatable("jobs.exile_command.col.trade").getString()),
                 cx + 4, y + 5, hands - 7, GOLD);
         g.drawCenteredString(font, TownInk.word("crew"), cx + (hands + posts) / 2, y + 5, GOLD);
         g.drawCenteredString(font, Component.translatable("jobs.exile_command.col.posts"),
                 cx + (posts + open) / 2, y + 5, GOLD);
-        g.drawString(font, Component.translatable("jobs.exile_command.col.tasks"), cx + tasks, y + 5, GOLD);
-        if (book.jobless() >= 0 && (!book.mayEdit() || book.jobless() > 0)) {
+        if (skill - tasks >= 37)
+            g.drawString(font, Component.translatable("jobs.exile_command.col.tasks"), cx + tasks, y + 5, GOLD);
+        else CivicGlyph.JOBS.draw(g, cx + tasks + 3, y + 3);
+        if (candidate != null) {
+            TownInk.label(g, font, SkillTable.name(candidate), cx + skill + 1, y + 5, w - skill - 4, GOLD);
+        } else if (skill < lack) {
+            if (lack - skill >= 40) TownInk.label(g, font, TownInk.word("skill_col").getString(),
+                    cx + skill + 2, y + 5, lack - skill - 4, GOLD);
+            else CivicGlyph.SKILLS.draw(g, cx + skill + 1, y + 3);
+            if (w - lack >= 38) TownInk.label(g, font, TownInk.word("need_col").getString(),
+                    cx + lack + 1, y + 5, w - lack - 2, GOLD);
+            else CivicGlyph.ROOMS.draw(g, cx + lack + 1, y + 3);
+        } else if (book.jobless() >= 0 && (!book.mayEdit() || book.jobless() > 0)) {
             var note = book.mayEdit() ? TownInk.word("unposted", book.jobless()) : SkillTable.words("readonly");
             TownInk.label(g, font, note.getString(), cx + tasks + 41, y + 5, w - tasks - 44, DIM);
         }
-        List<JobNetwork.Row> rows = book.rows();
+        List<JobNetwork.Row> rows = visible();
+        int overRow = mouseX < cx || mouseX >= cx + w ? -1 : TableIntent.at(scroll, maxRows, rowH, mouseY - y - rowH);
+        paintedTown = book.town();
+        intent.paint(rows, scroll, maxRows, overRow, mouseX, mouseY);
         if (rows.isEmpty()) {
             String key = book.jobless() < 0 ? "town_page.exile_command.no_town" : "jobs.exile_command.none";
-            g.drawString(font, Component.translatable(key), cx + 4, y + rowH + 4, DIM);
+            g.drawString(font, finder.find.filtered() ? TownInk.word("trade_empty") : Component.translatable(key),
+                    cx + 4, y + rowH + 4, DIM);
             return;
         }
         List<Component> tip = null;
@@ -309,19 +498,26 @@ public final class JobsTab {
             icon(g, r.icon(), cx + 4, ry + 5);
             TownInk.label(g, font, Component.translatable("exile_commons.trade." + r.trade()).getString(),
                     cx + X_NAME, ry + 5, hands - X_NAME - 4, ink);
+            if (review.draw(g, font, cx, ry, w, rowH, hands, r, i, hov ? dx : -1)) {
+                if (hov) tip = review.details();
+                continue;
+            }
             if (over == Cell.HANDS && !r.duty()) g.fill(cx + hands, ry, cx + posts, ry + rowH - 1, HOVER);
-            String staff = r.pinned() > 0 ? r.people() + "+" + r.pinned() : Integer.toString(r.people());
-            int staffWidth = font.width(staff);
-            TownInk.label(g, font, staff, cx + hands + Math.max(1, (posts - hands - staffWidth) / 2),
-                    ry + 5, posts - hands - 1, r.pinned() > 0 ? GOLD : ink);
+            // A pin can already belong to a working hand. Count only actual appointments.
+            String staff = Integer.toString(r.people());
+            int mark = r.pinned() > 0 ? 9 : 0;
+            int space = posts - hands - mark;
+            TownInk.label(g, font, staff, cx + hands + Math.max(1, (space - font.width(staff)) / 2),
+                    ry + 5, space - 1, ink);
+            if (mark > 0) TownInk.pin(g, cx + posts - 9, ry + 4);
             if (r.duty()) {
                 g.drawCenteredString(font, "—", cx + posts + 22, ry + 5, DIM);
             } else {
                 if (!r.closed() && book.mayEdit()) {
                     for (int j = 0; j < 2; j++) {
-                        int a = cx + posts + j * 31;
-                        boolean hot = over == Cell.POSTS && mouseX >= a && mouseX < a + 14;
-                        g.fill(a, ry + 2, a + 14, ry + rowH - 2, hot ? TownInk.SELECT : TownInk.HEAD);
+                        int a = cx + posts + j * StaffingChange.PLUS;
+                        boolean hot = over == Cell.POSTS && mouseX >= a && mouseX < a + StaffingChange.POST_BUTTON;
+                        g.fill(a, ry + 2, a + StaffingChange.POST_BUTTON, ry + rowH - 2, hot ? TownInk.SELECT : TownInk.HEAD);
                         g.drawCenteredString(font, j > 0 ? "+" : "−", a + 7, ry + 5, j == 0 && r.posts() == 0 ? DIM : GOLD);
                     }
                 }
@@ -342,11 +538,20 @@ public final class JobsTab {
                 int tx = cx + tasks + t * taskWidth;
                 if (over == Cell.TASK && task(r, dx) == t) g.fill(tx - 1, ry, tx + taskWidth - 1, ry + rowH - 1, HOVER);
                 icon(g, task.icon(), tx, ry + 4);
+                if (focus.equals(r.trade()) && task.id().equals(selectedTask))
+                    g.renderOutline(tx - 1, ry + 1, taskWidth, rowH - 3, GOLD);
                 if (task.off() || r.closed()) g.fill(tx - 1, ry + 7, tx + 9, ry + 9, STRUCK);
             }
 
-            if (!r.closed() && !r.lack().isEmpty() && (active || hov)) {
-                if (w - lack >= 44) TownInk.label(g, font, lack(r.lack()).getString(), cx + lack + 1, ry + 5,
+            var specialty = finder.skill(r);
+            if (skill < lack && !specialty.isEmpty()) {
+                if (over == Cell.SKILL) g.fill(cx + skill, ry, cx + lack, ry + rowH - 1, HOVER);
+                SkillTable.heading(g, font, specialty, cx + skill + 8, ry, 16);
+                if (lack - skill >= 42) TownInk.label(g, font, SkillTable.skill(specialty).getString(),
+                        cx + skill + 17, ry + 5, lack - skill - 19, TEXT);
+            }
+            if (!r.closed() && !r.lack().isEmpty() && (active || hov || finder.find.filtered())) {
+                if (w - lack >= 44) TownInk.label(g, font, missing(r.lack()), cx + lack + 1, ry + 5,
                         w - lack - 2, active ? WARN : DIM);
                 else TownInk.icon(g, r.lack().startsWith("no_room:") ? net.minecraft.world.item.Items.OAK_DOOR
                         : net.minecraft.world.item.Items.MAP, cx + lack + 8, ry + 9);
@@ -354,15 +559,23 @@ public final class JobsTab {
             if (hov) tip = tip(r, over, dx);
         }
         if (tip != null && !tip.isEmpty()) g.renderComponentTooltip(font, tip, mouseX, mouseY);
+        else if (mouseX >= cx && mouseX < cx + hands && mouseY >= y && mouseY < y + rowH)
+            g.renderComponentTooltip(font, List.of(TownInk.word("trade_find"), TownInk.word("trade_matches", rows.size()),
+                    TownInk.word("filter_clear")), mouseX, mouseY);
         else if (mouseX >= cx && mouseX < cx + w && mouseY >= y && mouseY < y + rowH)
             g.renderComponentTooltip(font, List.of(Component.translatable("city.exile_command.job_keys"),
-                    SkillTable.words("hint"), Component.translatable("city.exile_command.job_plan")), mouseX, mouseY);
+                    SkillTable.words("hint"), Component.translatable("jobs.exile_command.tasks_keys"),
+                    Component.translatable("city.exile_command.job_plan")), mouseX, mouseY);
     }
 
     /** Words on hover: the row's trade, and how the cell under the pointer answers clicks. */
     private List<Component> tip(JobNetwork.Row r, Cell over, int dx) {
         List<Component> tip = new ArrayList<>();
         Component trade = Component.translatable("exile_commons.trade." + r.trade());
+        if (!finder.skill(r).isBlank() && (over == Cell.NAME || over == Cell.SKILL)) {
+            tip.add(finder.detail(r));
+            tip.add(TownInk.word("same_skill", SkillTable.skill(finder.skill(r))));
+        }
         switch (over) {
             case NAME -> {
                 tip.add(trade);
@@ -402,6 +615,22 @@ public final class JobsTab {
     }
 
     /** A lack's words: {@code no_room:<room>[:<building>]} (the building an outline raises for the trade) or {@code no_district:<kind>}. */
+    void followRequirement(JobNetwork.Row row) {
+        String[] need = row.lack().split(":");
+        if (need.length < 2 || need[1].isBlank() || row.closed() || !book.rows().contains(row)) return;
+        if (need[0].equals("no_room")) screen.stamps.forRoom(need[1]);
+        else if (need[0].equals("no_district")) DistrictKind.of(need[1]).ifPresent(screen.districts::forJob);
+    }
+
+    static String missing(String lack) {
+        var words = lack.split(":");
+        if (words.length < 2 || words[1].isEmpty()) return lack(lack).getString();
+        String id = words[1];
+        if (words[0].equals("no_district")) return Component.translatable("district.exile_command." + id).getString();
+        return Component.translatableWithFallback("room.exile_commons." + id,
+                id.substring(0,1).toUpperCase(Locale.ROOT)+id.substring(1).replace('_',' ')).getString();
+    }
+
     private static Component lack(String lack) {
         String[] parts = lack.split(":");
         String kind = parts[0], what = parts.length > 1 ? parts[1] : "";

@@ -81,6 +81,12 @@ final class CouncilFolio {
         return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
+    /** Road losses leave fractional goods. Round the sum once, never the individual loads. */
+    static String amount(double n) {
+        var shown = java.math.BigDecimal.valueOf(n).setScale(2, java.math.RoundingMode.HALF_UP).stripTrailingZeros();
+        return (Math.abs(shown.doubleValue() - n) > 1e-8 ? "≈" : "") + shown.toPlainString();
+    }
+
     static String share(int permille) {
         return permille % 10 == 0 ? (permille / 10) + "%" : String.format(Locale.ROOT, "%.1f%%", permille / 10.0);
     }

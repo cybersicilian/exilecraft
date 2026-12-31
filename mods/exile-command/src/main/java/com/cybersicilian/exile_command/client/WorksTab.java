@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile.rules.command.BuildQueue;
+import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile_command.net.BuildNetwork;
 import com.cybersicilian.exile_command.net.BuildNetwork.Row;
 import com.cybersicilian.exile_command.net.BuildNetwork.Site;
@@ -9,13 +10,16 @@ import com.cybersicilian.exile_command.role.growth.MaterialDelivery;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import com.cybersicilian.exile_core.ui.client.dusk.CivicGlyph;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
@@ -31,6 +35,7 @@ public final class WorksTab {
         priority = w - 44;
         hold = w - 22;
         pageStart = w - 50;
+        giveAt = w - 72 - (w - 298) / 5;
     }
     private record Line(Row work, BuildNetwork.Need need) {}
     private static BuildNetwork.Works book = BuildNetwork.Works.NONE, news;
@@ -40,13 +45,41 @@ public final class WorksTab {
     private static String inspecting = "";
     private static BuildNetwork.Order pendingErase;
     private static long eraseUntil;
-    private static final int GIVE = 226;
+    private int giveAt = 226;
+    private record Target(String site, String item) {}
+    private final TableIntent<Line, Target> intent = new TableIntent<>(line ->
+            new Target(line.work().site().key(), line.need() == null ? "" : line.need().item()));
     private static Delivery pendingGift;
     private static long giftUntil;
-    private static boolean enterHeld;
 
-    static void released(int key) {
-        if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) enterHeld = false;
+    private static DistrictKind ground(String id) {
+        ItemStack item = stack(id);
+        if (item.isEmpty()) return null;
+        if (item.is(ItemTags.LOGS)) return DistrictKind.WOODLOT;
+        if (item.is(Items.COBBLESTONE) || item.is(Items.COAL)) return DistrictKind.MINE;
+        if (item.is(Items.WHEAT)) return DistrictKind.FIELD;
+        return null;
+    }
+
+    private static MaterialSource source(Line line) {
+        return MaterialSource.find(line.need(), book.batches(), WorksTab::ground);
+    }
+
+    private static Component sourceTip(MaterialSource source) {
+        return text("source", stack(source.item()).getHoverName(), Component.translatable(DistrictTray.kindKey(source.kind())));
+    }
+
+    boolean source(TownPage page, int first, int visible) {
+        return !lostSelection && focus >= first && focus < first + visible && focus < lines.size()
+                && openSource(page, lines.get(focus));
+    }
+
+    private static boolean openSource(TownPage page, Line line) {
+        var lead = source(line);
+        if (lead == null) return false;
+        cancelErase();
+        page.source(book.townId(), lead);
+        return true;
     }
 
     private static Delivery offer(Line line) {
@@ -58,13 +91,11 @@ public final class WorksTab {
         return gift != null && net.minecraft.Util.getMillis() < giftUntil && gift.equals(pendingGift);
     }
 
-    private static void give(TownPage page, Line line, boolean confirm) {
-        Delivery gift = offer(line);
+    private static void give(TownPage page, Line line, Delivery gift) {
         boolean reviewed = reviewing(gift);
         cancelErase();
-        if (gift == null) return;
         var mc = Minecraft.getInstance();
-        if (reviewed && confirm) {
+        if (reviewed) {
             if (mc.getConnection() != null) PacketDistributor.sendToServer(gift);
             return;
         }
@@ -112,6 +143,7 @@ public final class WorksTab {
         }
         String previous = focus >= 0 && focus < lines.size() && lines.get(focus).need() != null
                 && lines.get(focus).work().site().key().equals(selected) ? lines.get(focus).need().item() : "";
+        StampTray.orders(msg);
         book = msg;
         if (pendingErase != null && msg.rows().stream().noneMatch(r -> confirming(r.site()))) cancelErase();
         if (msg.townId().equals(inspectTown) && !inspecting.isEmpty()) {
@@ -160,7 +192,6 @@ public final class WorksTab {
 
     static void end() {
         cancelErase();
-        enterHeld = false;
         book = BuildNetwork.Works.NONE;
         lines = List.of();
         news = null;
@@ -217,13 +248,24 @@ public final class WorksTab {
 
     void click(TownPage page, int at, int x) {
         if (at < 0 || at >= lines.size()) return;
+        if (!intent.accept(at, lines.get(at))) {
+            cancelErase();
+            page.notice(TownInk.word("pick_again"));
+            return;
+        }
+        act(page, at, x);
+    }
+
+    private void act(TownPage page, int at, int x) {
         focus = at;
         var line = lines.get(at);
         Site site = line.work().site();
         selected = site.key();
         lostSelection = false;
         if (line.need() != null) {
-            give(page, line, x >= GIVE);
+            Delivery gift = x >= giveAt ? offer(line) : null;
+            if (gift != null) give(page, line, gift);
+            else if (!openSource(page, line)) cancelErase();
             return;
         }
         boolean confirm = confirming(site);
@@ -284,10 +326,6 @@ public final class WorksTab {
             default -> -1;
         };
         if (x < 0) return false;
-        if (x == 0) {
-            if (enterHeld) return true;
-            enterHeld = true;
-        }
         // If a completed site vanished or a different page arrived, focus the row before changing its orders.
         if (focus < scroll || focus >= scroll + visible || x >= priority && lostSelection) {
             lostSelection = false;
@@ -298,7 +336,7 @@ public final class WorksTab {
         }
         int at = focus;
         if (x == 0 && lines.get(at).need() != null) {
-            click(page, at, GIVE);
+            act(page, at, giveAt);
             return true;
         }
         while (at > 0 && lines.get(at).need() != null) at--;
@@ -308,7 +346,7 @@ public final class WorksTab {
             cancelErase(); // Holding X never confirms. Require a separate Enter or a click on the check mark.
         } else if (key == GLFW.GLFW_KEY_I && target.mode() == BuildQueue.Mode.DRAFT) return true;
         if (x == 0 && confirming(target)) x = priority;
-        click(page, at, x);
+        act(page, at, x);
         return true;
     }
 
@@ -330,15 +368,24 @@ public final class WorksTab {
         g.drawString(f, f.width(s) <= w ? s : f.plainSubstrByWidth(s, w - f.width("…")) + "…", x, y, ink);
     }
 
-    void render(GuiGraphics g, Font f, int cx, int y, int w, int h, int scroll, int maxRows, int mouseX, int mouseY) {
+    void render(GuiGraphics g, Font f, int cx, int y, int w, int h, int scroll, int maxRows, int mouseX, int mouseY,
+                boolean founding) {
         size(w);
         g.fill(cx, y, cx + w, y + h - 1, HEAD);
         int mx = mouseX - cx, my = mouseY - y;
         boolean inside = mx >= 0 && mx < w;
-        TownInk.icon(g, net.minecraft.world.item.Items.BRICKS, cx + 9, y + 9);
+        int over = inside ? TableIntent.at(scroll, maxRows, h, my - h) : -1;
+        intent.paint(lines, scroll, maxRows, over, mouseX, mouseY);
+        int ready = book.builders() + book.crew();
+        if (inside && my >= 0 && my < h && mx < 145) {
+            g.fill(cx + (mx < 56 ? 0 : 56), y, cx + (mx < 56 ? 55 : 144), y + h - 1, FOCUS);
+        }
+        CivicGlyph.BUILD.draw(g, cx + 3, y + 3);
         fit(g, f, TownInk.word("build"), cx + 18, y + 5, 37, GOLD);
-        fit(g, f, text("builders", book.builders() + book.crew(), book.helpers()), cx + 59, y + 4, 81,
-                book.builders() + book.crew() == 0 ? WARN : GOLD);
+        (founding ? CivicGlyph.CAMP : CivicGlyph.WORKERS).draw(g, cx + 59, y + 3);
+        var crew = founding ? text("camp_link") : ready == 0 && book.helpers() == 0
+                ? text("post_link") : text("builders", ready, book.helpers());
+        fit(g, f, crew, cx + 74, y + 5, 68, ready == 0 ? WARN : GOLD);
         fit(g, f, TownInk.word("queue", book.total(), book.completed()), cx + 147, y + 5, pageStart - 150, DIM);
         if (book.first() > 0) g.drawCenteredString(f, "‹", cx + pageStart + 11, y + 4, GOLD);
         if (book.first() + book.rows().size() < book.total()) g.drawCenteredString(f, "›", cx + pageStart + 36, y + 4, GOLD);
@@ -346,9 +393,12 @@ public final class WorksTab {
         if (inside && my >= 0 && my < h) {
             if (mx < 56) tip.add(text("build_help"));
             else if (mx < 145) {
-                tip.add(text("party", book.builders(), book.crew(), book.helpers()));
-                tip.add(text("volunteers"));
-                tip.add(text("crew_help"));
+                if (founding) tip.add(text("camp_help"));
+                else {
+                    tip.add(text("party", book.builders(), book.crew(), book.helpers()));
+                    tip.add(text("volunteers"));
+                    tip.add(text("crew_help"));
+                }
             }
             else if (mx < pageStart) tip.add(text("refresh"));
             else tip.add(text("more", book.first() + Math.min(1, book.total()), book.first() + book.rows().size(), book.total()));
@@ -365,13 +415,13 @@ public final class WorksTab {
             int ry = y + h * (i - scroll + 1);
             boolean hover = inside && mouseY >= ry && mouseY < ry + h;
             TownInk.row(g, cx, ry, w, h - 1, i, hover, i == focus);
-            if (l.need() == null) project(g, f, cx, ry, l.work(), mx, hover ? tip : null);
+            if (l.need() == null) project(g, f, cx, ry, l.work(), mx, hover ? tip : null, founding);
             else material(g, f, cx, ry, w, l, hover ? tip : null);
         }
         if (!tip.isEmpty()) g.renderComponentTooltip(f, tip, mouseX, mouseY);
     }
 
-    private void project(GuiGraphics g, Font f, int x, int y, Row r, int mx, List<Component> tip) {
+    private void project(GuiGraphics g, Font f, int x, int y, Row r, int mx, List<Component> tip, boolean founding) {
         Site s = r.site();
         int ink = s.mode().held() ? DIM : s.mode() == BuildQueue.Mode.FIRST ? GOLD : TEXT;
         int progress = location - 45, phase = 110 + (location - 232) / 3;
@@ -381,7 +431,7 @@ public final class WorksTab {
         fit(g, f, name(r), x + 31, y + 5, phase - 33, ink);
         String state = state(s);
         var shortfall = r.needs().stream().filter(n -> n.have() < n.need()).findFirst().orElse(null);
-        if (!s.mode().held() && shortfall != null && !state.equals("crew") && !state.equals("call")) {
+        if (!s.mode().held() && shortfall != null && !state.equals("call") && !state.equals("unavailable") && !state.equals("unloaded")) {
             var item = stack(shortfall.item());
             if (!item.isEmpty()) TownInk.icon(g, item.getItem(), x + phase + 7, y + 9);
             String count = "−" + (shortfall.need() - shortfall.have());
@@ -427,7 +477,7 @@ public final class WorksTab {
         else {
             tip.add(text("assigned", s.hands(), r.done(), s.shortBy()));
             if (state.equals("crew")) {
-                tip.add(text("crew_help"));
+                tip.add(text(founding ? "camp_help" : "crew_help"));
                 tip.add(text("hours"));
             }
             if (state.equals("call")) tip.add(text("volunteers"));
@@ -444,6 +494,8 @@ public final class WorksTab {
         var announcement = Component.empty().append(stack(need.item()).getHoverName()).append(". ")
                 .append(text("free", need.have(), need.need()));
         var detail = new ArrayList<Component>();
+        var lead = source(line);
+        if (lead != null) detail.add(sourceTip(lead));
         batch(need, detail);
         for (var part : detail) announcement.append(". ").append(part);
         Minecraft.getInstance().getNarrator().sayNow(announcement);
@@ -463,7 +515,7 @@ public final class WorksTab {
         }
     }
 
-    private static void material(GuiGraphics g, Font f, int x, int y, int w, Line line, List<Component> tip) {
+    private void material(GuiGraphics g, Font f, int x, int y, int w, Line line, List<Component> tip) {
         BuildNetwork.Need n = line.need();
         Delivery gift = offer(line);
         g.fill(x, y + 15, x + w, y + 16, LINE);
@@ -471,21 +523,32 @@ public final class WorksTab {
         if (!stack.isEmpty()) DefenceIcons.small(g, stack, x + 9, y + 4);
         var title = stack.isEmpty() ? Component.literal(n.item()) : stack.getHoverName();
         boolean enough = n.have() >= n.need();
-        fit(g, f, title, x + 22, y + 4, 129, enough ? DIM : TEXT);
+        int count = 155 + (w - 298) / 2;
+        var lead = source(line);
+        int right = lead == null ? count : count - 22;
+        fit(g, f, title, x + 22, y + 4, right - 26, enough ? DIM : TEXT);
+        if (lead != null) {
+            g.fill(x + right, y + 1, x + count - 2, y + 15, HEAD);
+            FieldGlyph.of(lead.kind()).center(g, x + right + 7, y + 8);
+            g.drawString(f, "›", x + right + 14, y + 4, GOLD, false);
+        }
+        TownInk.meter(g, x + 22, y + 13, right - 29, Math.clamp(100L * n.have() / Math.max(1, n.need()), 0, 100),
+                enough ? GOOD : WARN);
         int mark = enough ? GOOD : n.makes() && (book.crewCrafts() || book.craftsfolk() > 0) ? GOLD : BAD;
         if (gift != null) {
-            fit(g, f, Component.literal(n.have() + " / " + n.need()), x + 155, y + 4, GIVE - 158, mark);
+            fit(g, f, Component.literal(n.have() + " / " + n.need()), x + count, y + 4, giveAt - count - 3, mark);
             boolean confirm = reviewing(gift);
-            g.fill(x + GIVE, y + 1, x + w - 2, y + 15, HEAD);
-            fit(g, f, text(confirm ? "give_check" : "give", gift.quantity()), x + GIVE + 3, y + 4,
-                    w - GIVE - 7, confirm ? WARN : GOLD);
+            g.fill(x + giveAt, y + 1, x + w - 2, y + 15, HEAD);
+            fit(g, f, text(confirm ? "give_check" : "give", gift.quantity()), x + giveAt + 3, y + 4,
+                    w - giveAt - 7, confirm ? WARN : GOLD);
         } else {
-            fit(g, f, text("free", n.have(), n.need()), x + 155, y + 4, 118, mark);
-            g.drawCenteredString(f, enough ? "✔" : n.makes() ? "+" : "!", x + 285, y + 4, mark);
+            fit(g, f, text("free", n.have(), n.need()), x + count, y + 4, w - count - 22, mark);
+            g.drawCenteredString(f, enough ? "✔" : n.makes() ? "+" : "!", x + w - 12, y + 4, mark);
         }
         if (tip != null) {
             tip.add(title);
-            tip.add(Component.translatable(enough ? "works.exile_command.covered" : !n.makes() ? "works.exile_command.bring"
+            if (lead != null) tip.add(sourceTip(lead));
+            if (lead == null || n.makes()) tip.add(Component.translatable(enough ? "works.exile_command.covered" : !n.makes() ? "works.exile_command.bring"
                     : book.crewCrafts() ? "works.exile_command.crew_craft" : book.craftsfolk() > 0
                     ? "works.exile_command.made" : "works.exile_command.no_craftsfolk", n.need() - n.have()));
             if (gift != null) {
@@ -498,6 +561,34 @@ public final class WorksTab {
     }
 
     /** A work's name: its commissioned kind, else its blueprint's. */
+    /** Only the current charter can expose its open bill. A missing row is not proof of completion. */
+    static Row tracked(java.util.UUID town, String key) {
+        if (!book.town() || !town.equals(book.townId())) return null;
+        for (var r : book.rows()) if (key.equals(r.site().key())) return r;
+        return null;
+    }
+
+    static MaterialSource lead(Row order, int index) {
+        if (order == null || index < 0 || index >= order.needs().size()) return null;
+        return source(new Line(order, order.needs().get(index)));
+    }
+
+    static void follow(Row row, String item) {
+        expanded = selected = row.site().key();
+        rebuild();
+        for (int i=0; i<lines.size(); i++) {
+            var line = lines.get(i);
+            if (line.need() != null && selected.equals(line.work().site().key()) && item.equals(line.need().item())) {
+                focus = i;
+                reveal = true;
+                lostSelection = false;
+                return;
+            }
+        }
+    }
+
+    static String material(String item) { return stack(item).getHoverName().getString(); }
+
     private static Component name(BuildNetwork.Row r) {
         if (!r.kind().isEmpty()) return Component.translatable("commission.exile_command.kind." + r.kind());
         ResourceLocation rl = ResourceLocation.tryParse(r.blueprint());

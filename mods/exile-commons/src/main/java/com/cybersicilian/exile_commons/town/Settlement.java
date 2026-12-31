@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.town;
 
+import com.cybersicilian.exile.rules.work.ShiftIssue;
 import com.cybersicilian.exile.rules.economy.SeasonYield;
 import com.cybersicilian.exile.rules.hunt.Ward;
 import com.cybersicilian.exile.rules.sky.LocalSeason;
@@ -37,6 +38,34 @@ public final class Settlement {
     public boolean workedToday(UUID person) { return workedToday.contains(person); }
 
     void recordWork(UUID person) { workedToday.add(person); }
+
+    /** A resident's local production for this day. A reservation, forecast, room bonus or wage is not a delivery.
+     * Transient just like workedToday. A save reopened mid-day must wait for another observed shift. */
+    public record Output(long day, String trade, String good, double units) {}
+    private record Miss(long day, String trade, ShiftIssue issue) {}
+    private final Map<UUID, Miss> missed = new HashMap<>();
+    void recordMiss(UUID person, String trade, ShiftIssue issue) {
+        if (outputToday(person).isEmpty()) missed.put(person, new Miss(day,trade,issue));
+    }
+    /** A historical constraint at the worker's turn. A later delivery may already have resolved it. */
+    public Optional<ShiftIssue> missedToday(UUID person, String trade) {
+        var row=missed.get(person);
+        return row!=null && row.day()==day && row.trade().equals(trade)
+                ? Optional.of(row.issue()) : Optional.empty();
+    }
+
+    private final Map<UUID, Output> output = new HashMap<>();
+
+    void recordOutput(UUID person, String trade, String good, double units) {
+        if (Double.isFinite(units) && units > 0) {
+            missed.remove(person);
+            output.put(person, new Output(day, trade, good, units));
+        }
+    }
+    public Optional<Output> outputToday(UUID person) {
+        var row = output.get(person);
+        return row == null || row.day() != day ? Optional.empty() : Optional.of(row);
+    }
 
     /** Called after the customer paid for an outgoing sale. Never used for purchases by the town. */
     public java.util.function.ObjLongConsumer<UUID> retailReceipt=(keeper,copper)->{};
@@ -285,6 +314,8 @@ public final class Settlement {
         // here it only reads how fed its people are, for their needs, and leaves its stores to the simulation.
         boolean simulated = SIMULATED.test(this);
         workedToday.clear();
+        output.clear();
+        missed.clear();
         if (!simulated) spoil(goods, market);
         Map<String, Double> produced = simulated ? Map.of() : produce(goods, professions);
         Map<String, Double> stores = simulated ? Map.copyOf(market.stockView()) : Map.of();
@@ -504,7 +535,7 @@ public final class Settlement {
     }
 
     /** Free places by work room: each room of a kind holds {@link #WORKERS_PER_ROOM}, less those who work in one now. */
-    private Map<RoomType, Integer> places(Map<String, Profession> professions) {
+    public Map<RoomType, Integer> places(Map<String, Profession> professions) {
         Map<RoomType, Integer> free = new EnumMap<>(RoomType.class);
         rooms.forEach((type, n) -> free.put(type, n * WORKERS_PER_ROOM));
         for (Townsperson p : people) {

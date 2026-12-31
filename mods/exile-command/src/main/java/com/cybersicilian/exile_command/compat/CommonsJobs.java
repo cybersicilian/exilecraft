@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.district.DistrictKind;
 import com.cybersicilian.exile.rules.work.goal.WorkGoal;
 import com.cybersicilian.exile.rules.work.job.JobBook;
 import com.cybersicilian.exile_command.net.JobNetwork;
+import com.cybersicilian.exile_command.net.WorkDirectory;
 import com.cybersicilian.exile_command.role.work.WorkGoals;
 import com.cybersicilian.exile_commons.town.Duties;
 import com.cybersicilian.exile_commons.town.Profession;
@@ -34,18 +35,43 @@ import net.minecraft.world.item.ItemStack;
 public final class CommonsJobs {
     private CommonsJobs() {}
 
+    public static WorkDirectory.Catalog catalog(JobNetwork.Book book, ServerLevel level, BlockPos post, boolean authorized) {
+        var entries = new ArrayList<WorkDirectory.Trade>();
+        var town = authorized ? SettlementData.get(level.getServer()).townAt(level, post).map(t -> t.settlement)
+                .filter(t -> t.id.equals(book.town())).orElse(null) : null;
+        var peers = new HashMap<String, Townsperson>();
+        if (town != null) for (var person : town.people) {
+            var role = person.profession;
+            if (role == null || person.isChild(town.day) || person.isSpecialist()) continue;
+            var job = DailyTick.professions.get(role);
+            if (job != null) peers.merge(role, person, (a, b) -> a.level(job.skill()) >= b.level(job.skill()) ? a : b);
+        }
+        var places = town == null ? null : town.places(DailyTick.professions);
+        for (var row : book.rows()) {
+            var job = DailyTick.professions.get(row.trade());
+            if (job == null || row.duty()) continue;
+            var id = job.workRoom().id();
+            if (job.skill().length() > 64 || id.length() > 64 || job.product().length() > 64) continue;
+            var peer = Optional.ofNullable(peers.get(row.trade())).map(p ->
+                    new WorkDirectory.Peer(p.id, CommonsSkills.name(p,
+                            level.getEntity(p.id) instanceof TownspersonEntity e ? e : null), p.level(job.skill())));
+            var inputs = job.inputs().keySet().stream().filter(key -> key.length() <= 64).sorted().limit(8).toList();
+            var context = places == null ? Optional.<WorkDirectory.Workplace>empty() :
+                    Optional.of(new WorkDirectory.Workplace(Math.max(0, places.getOrDefault(job.workRoom(), 0)), inputs, peer));
+            entries.add(new WorkDirectory.Trade(row.trade(), job.skill(), id, job.product(), context));
+        }
+        var index=town==null ? List.<String>of() :
+                com.cybersicilian.exile_commons.town.Workforce.columns(town,DailyTick.professions,WorkDirectory.ROSTER);
+        // Preserve ordinary paging on very large packs. A truncated index would omit valid results.
+        return new WorkDirectory.Catalog(book.town(), List.copyOf(entries),
+                index.size()<=WorkDirectory.MAX_SKILLS ? index : List.of());
+    }
+
     /** The sheets of the town round {@code post}, or empty when it stands in none. */
     public static Optional<JobNetwork.Book> book(ServerLevel level, BlockPos post) {
         return SettlementData.get(level.getServer()).townAt(level, post).map(t -> {
             Settlement s = t.settlement;
-            Map<String, Integer> people = new HashMap<>(), pinned = new HashMap<>();
-            int jobless = 0;
-            for (Townsperson p : s.people) {
-                if (p.isSpecialist() || p.isChild(s.day)) continue;
-                if (p.profession == null) jobless++;
-                else people.merge(p.profession, 1, Integer::sum);
-                s.jobs.pin(p.id).ifPresent(trade -> pinned.merge(trade, 1, Integer::sum));
-            }
+            var seats = Workforce.seats(s);
             TreeSet<String> trades = new TreeSet<>(DailyTick.professions.keySet());
             trades.addAll(Duties.ids);
             List<JobNetwork.Row> rows = new ArrayList<>();
@@ -68,12 +94,12 @@ public final class CommonsJobs {
                     }
                 }
                 String icon = Workplaces.INSTANCE.held(trade).map(i -> BuiltInRegistries.ITEM.getKey(i).toString()).orElse("");
-                rows.add(new JobNetwork.Row(trade, icon, people.getOrDefault(trade, 0), s.jobs.posts(trade),
-                        pinned.getOrDefault(trade, 0), s.jobs.closed(trade), duty, lack, List.copyOf(tasks)));
+                rows.add(new JobNetwork.Row(trade, icon, seats.workers(trade), s.jobs.posts(trade),
+                        seats.reserved(trade), s.jobs.closed(trade), duty, lack, List.copyOf(tasks)));
             }
             // The trades the town works first, most hands first; then the rest by name.
             rows.sort(Comparator.comparingInt((JobNetwork.Row r) -> -r.people()).thenComparing(JobNetwork.Row::trade));
-            return new JobNetwork.Book(s.id, jobless, List.copyOf(rows.subList(0, Math.min(rows.size(), JobNetwork.MAX_ROWS))),
+            return new JobNetwork.Book(s.id, seats.jobless(), List.copyOf(rows.subList(0, Math.min(rows.size(), JobNetwork.MAX_ROWS))),
                     false, false, s.jobs.pinVersion());
         });
     }

@@ -59,6 +59,39 @@ public final class TacticalScreen extends Screen {
                 p -> level.hasChunkAt(p) && view.reachesBlock(level, p.below()));
     }
 
+    // The charter can inspect residents who are not enlisted. Keep this out of military selection.
+    private final Map<java.util.UUID, Boolean> residentSight = new HashMap<>();
+    private final Map<java.util.UUID, Boolean> cameraSight = new HashMap<>();
+    private Vec3 pinCamera=Vec3.ZERO;
+
+    @Nullable double[] projectResident(com.cybersicilian.exile_command.net.WorkDirectory.Face face, boolean recheck) {
+        var mc=Minecraft.getInstance();
+        var view=lookout();
+        if (!planning || view==null || mc.level==null || mc.player==null) return null;
+        if (!(mc.level.getEntity(face.person().entity()) instanceof PathfinderMob e)
+                || !face.worker().equals(e.getUUID()) || !e.isAlive() || e.isInvisibleTo(mc.player)) return null;
+        var p=TacticalView.project(e.position().add(0,e.getBbHeight()+.12,0),width,height);
+        if (p==null || p[0]<0 || p[0]>=ground.mapWidth() || p[1]<0 || p[1]>=height) return null;
+        var camera=TacticalView.camera();
+        if (!camera.equals(pinCamera)) { cameraSight.clear(); pinCamera=camera; }
+        if (recheck) { residentSight.remove(face.worker()); cameraSight.remove(face.worker()); }
+        if (!residentSight.computeIfAbsent(face.worker(), id -> view.sees(mc.level,e))) return null;
+        if (!cameraSight.computeIfAbsent(face.worker(), id -> CameraSight.visible(camera,e.getEyePosition(),
+                mc.level::hasChunk,(from,to)->Sight.clear(mc.level,from,to)))) return null;
+        return p;
+    }
+
+    /** A held bench may be across town while its worker fetches supplies. Only label a visible visit. */
+    boolean atStation(com.cybersicilian.exile_command.net.WorkDirectory.Face face, BlockPos at) {
+        var mc=Minecraft.getInstance();
+        var view=lookout();
+        if (!planning || mc.level==null || mc.player==null || view==null || !mc.level.hasChunkAt(at)
+                || !FogOfWar.sees(at) || mc.level.getBlockState(at).isAir()) return false;
+        if (!(mc.level.getEntity(face.person().entity()) instanceof PathfinderMob mob)
+                || !face.worker().equals(mob.getUUID()) || !mob.isAlive() || mob.isInvisibleTo(mc.player)) return false;
+        return mob.distanceToSqr(Vec3.atCenterOf(at))<=16 && view.reachesBlock(mc.level,at);
+    }
+
     final List<PathfinderMob> inSight = new ArrayList<>();
     final Set<Integer> selected = new LinkedHashSet<>();
     final TacticalInput input = new TacticalInput(this);
@@ -75,6 +108,7 @@ public final class TacticalScreen extends Screen {
     final WatchTool watch = new WatchTool(this);
     /** The strategy bar: the layers, the posts tool and the town's watch (#1923). */
     final LayerBar layers = new LayerBar(this);
+    final TownGround ground = new TownGround(this);
     /** Trade orders (M): the town's goods and the keep levels it holds back from trade (#1926). */
     final TradePage trade = new TradePage(this);
     /** Town page (O): treasury, people, mood, safety, tier, goods chain, rooms/stores and stations (#753). */
@@ -107,12 +141,12 @@ public final class TacticalScreen extends Screen {
     public static void open(BlockPos post, int range, Territory land, boolean planning) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
-        TacticalView.begin(post, range, mc.player.getYRot());
+        TacticalView.begin(post, range, mc.player.getYRot(), planning);
         FogOfWar.begin(post, range);
         TerritoryLayer.begin(land);
         var screen = new TacticalScreen(post, range, land, planning);
         mc.setScreen(screen);
-        if (planning) screen.townPage.camp();
+        if (planning) screen.townPage.camp.ask();
     }
 
     public static void closeFromServer() {
@@ -150,9 +184,12 @@ public final class TacticalScreen extends Screen {
     @Override
     public void tick() {
         trade.tick();
+        ground.tick();
         townPage.tick();
         stamps.tick();
         seenGround.clear();
+        residentSight.clear();
+        cameraSight.clear();
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null && mc.player != null) {
             lookout = Lookout.of(mc.level, mc.player, post, range, land);
@@ -219,27 +256,47 @@ public final class TacticalScreen extends Screen {
             }
         }
         input.draw.frame(g);   // a drawn formation's ghost and snap (#2366)
-        Draw.compass(g, font, width, TacticalView.yaw);
+        boolean shortLedger = (townPage.open || trade.open) && TownGrid.ledgerTop(height) < TownGrid.TOP;
+        boolean charter = ground.showing() && ground.desk();
+        if (!shortLedger && !charter) Draw.compass(g, font, width, TacticalView.yaw);
         boolean notice = toast != null && Util.getMillis() - toastAt < 2400;
-        if (!notice) g.drawString(font, planning ? CampTab.text("controls")
+        if (!notice && !ground.showing() && !shortLedger) g.drawString(font, planning ? CampTab.text("controls")
                 : Component.translatable("screen.exile_command.selected", selected.size(), inSight.size()), 6, 22, 0xFFFFFFFF);
         if (input.armed != null) {
             g.drawCenteredString(font, Component.translatable("screen.exile_command.armed", Component.translatable(input.armed.langKey())),
                     width / 2, height / 2 + 12, 0xFFFFD27F);
         }
-        if (notice) g.drawCenteredString(font, font.plainSubstrByWidth(toast.getString(), width - 12), width / 2, 22, 0xFFFFFFFF);
+        if (notice && !charter) g.drawCenteredString(font, font.plainSubstrByWidth(toast.getString(), width - 12), width / 2, ground.showing() ? 40 : shortLedger ? 2 : 22, 0xFFFFFFFF);
         plans.render(g, font, mouseX, mouseY);
-        stamps.render(g, font, mouseX, mouseY);
-        districts.render(g, font, mouseX, mouseY);
+        if (ground.showing()) {
+            // Put land under the plans. Place names around the exact hulls painted in this frame.
+            var labels = new MapCaptions(width,height);
+            var nameDistricts = districts.render(g, font, mouseX, mouseY, labels);
+            stamps.render(g, font, mouseX, mouseY, labels);
+            nameDistricts.run();
+        } else {
+            stamps.render(g, font, mouseX, mouseY, null);
+            districts.render(g, font, mouseX, mouseY, null);
+        }
         if (!planning) {
             roster.render(g, font, mouseX, mouseY);
             prep.render(g, font, mouseX, mouseY);
             card.render(g, font, mouseX, mouseY);
         }
-        layers.render(g, font, mouseX, mouseY);
+        if (ground.showing()) ground.render(g, font, mouseX, mouseY);
+        else layers.render(g, font, mouseX, mouseY);
         trade.render(g, font, mouseX, mouseY);
         townPage.render(g, font, mouseX, mouseY);
+        if (townPage.fullDesk()) {
+            if (notice) TownInk.planningHint(g,font,new TownFrame(width,height).map(),new TownFrame(width,height).top()+1,toast,false);
+            return;
+        }
         if (overGround(mouseX, mouseY)) hover(g, mouseX, mouseY);
+        if (notice && charter && ground.showing()) {
+            var b=new TownFrame(width,height);
+            TownInk.planningHint(g,font,ground.mapWidth(),b.top()+b.pad()+20,toast,false);
+        }
+        if (ground.showing()) return; // Charter help is on the tools and the Camp header.
         int mark = width - 12, foot = height - 14;   // the keys wait on the mark's hover
         g.drawString(font, "?", mark, foot, 0xFFDDDDDD);
         if (mouseX >= mark - 6 && mouseY >= foot - 6) {
@@ -303,7 +360,7 @@ public final class TacticalScreen extends Screen {
                 && !townPage.contains(x, y) && !trade.contains(x, y) && !roster.contains(x, y)
                 && !plans.contains(x, y) && !stamps.contains(x, y) && !stamps.inspecting(x, y)
                 && !districts.contains(x, y) && !prep.contains(x, y) && !card.contains(x, y)
-                && !layers.contains(x, y) && !watch.claimsHover(x, y);
+                && !ground.contains(x, y) && !layers.contains(x, y) && !watch.claimsHover(x, y);
     }
 
     /** Arrows or edges pan, Q/E turn, W/S tilt. Speeds are per second. */
@@ -318,10 +375,14 @@ public final class TacticalScreen extends Screen {
         if (down(w, GLFW.GLFW_KEY_E)) yaw += 90;
         if (down(w, GLFW.GLFW_KEY_W)) pitch += 45;
         if (down(w, GLFW.GLFW_KEY_S)) pitch -= 45;
-        if (down(w, GLFW.GLFW_KEY_LEFT) || mouseX <= 1) right -= PAN;
-        if (down(w, GLFW.GLFW_KEY_RIGHT) || mouseX >= width - 2) right += PAN;
-        if (down(w, GLFW.GLFW_KEY_UP) || mouseY <= 1) forward += PAN;
-        if (down(w, GLFW.GLFW_KEY_DOWN) || mouseY >= height - 2) forward -= PAN;
+        boolean reading=ground.reading();
+        boolean edge=!reading || !ground.contains(mouseX,mouseY);
+        if (down(w, GLFW.GLFW_KEY_LEFT) || edge && mouseX<=1) right-=PAN;
+        if (down(w, GLFW.GLFW_KEY_RIGHT) || edge && mouseX>=width-2) right+=PAN;
+        // The charter uses Up and Down to read the bill. Middle drag still pans in both axes.
+        boolean pan=!reading || hasAltDown();
+        if (pan && down(w, GLFW.GLFW_KEY_UP) || edge && mouseY<=1) forward+=PAN;
+        if (pan && down(w, GLFW.GLFW_KEY_DOWN) || edge && mouseY>=height-2) forward-=PAN;
         if (yaw != 0 || pitch != 0) TacticalView.turn(yaw * dt, pitch * dt);
         if (right != 0 || forward != 0) TacticalView.pan(right * dt, forward * dt);
     }
@@ -332,6 +393,7 @@ public final class TacticalScreen extends Screen {
 
     /** Only one ground tool can own the next click. A panel must never leave an armed brush behind it. */
     void closeTools() {
+        ground.clear();
         stamps.drop();
         plans.drop();
         districts.drop();
@@ -347,7 +409,7 @@ public final class TacticalScreen extends Screen {
         closeTools();
         if (close) return;
         trade.close();
-        townPage.open = false;
+        townPage.close();
         input.armed = null;
         if (key == GLFW.GLFW_KEY_N) stamps.openTray();
         if (key == GLFW.GLFW_KEY_C) plans.open = true;
@@ -360,7 +422,7 @@ public final class TacticalScreen extends Screen {
     public boolean mouseClicked(double x, double y, int button) {
         if (search() != null) search().blur();
         if (planning) {
-            panelPress = townPage.click(x, y, button) || layers.click(x, y, button)
+            panelPress = townPage.click(x, y, button) || ground.click(x, y, button) || layers.click(x, y, button)
                     || stamps.click(x, y, button) || districts.click(x, y, button);
             if (!panelPress && button != 0) input.clicked(x, y, button);
             return true;
@@ -373,12 +435,20 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
+        if (panelPress && button == 2 && townPage.dragMap(dx, dy)) return true;
         if (!panelPress) input.dragged(button, x, y, dx, dy);
         return true;
     }
 
     @Override
     public boolean mouseReleased(double x, double y, int button) {
+        if (button == 2) townPage.releaseMap();
+        if (panelPress && button == 1) { panelPress = false; return true; }
+        if (button == 1 && ground.active() && !input.turned()) {
+            closeTools();
+            panelPress = false;
+            return true;
+        }
         if (!plans.released(x, y, button) && !stamps.released(x, y, button) && !districts.released(x, y, button) && !panelPress && !planning) input.released(x, y, button);
         panelPress = false;
         return true;
@@ -386,7 +456,7 @@ public final class TacticalScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
-        if (!townPage.scroll(x, y, scrollY) && !trade.scroll(x, y, scrollY) && !roster.scroll(x, y, scrollY)
+        if (!ground.scroll(x, y, scrollY) && !townPage.scroll(x, y, scrollY) && !trade.scroll(x, y, scrollY) && !roster.scroll(x, y, scrollY)
                 && !districts.scroll(x, y, scrollY) && !stamps.scroll(x, y, scrollY)) TacticalView.zoom(scrollY > 0 ? 1.25 : 0.8);
         return true;
     }
@@ -401,21 +471,31 @@ public final class TacticalScreen extends Screen {
         super.mouseMoved(x, y);
     }
 
+    private final CommandKeys keys = new CommandKeys();
+
     @Override
     public boolean keyReleased(int key, int scan, int modifiers) {
-        townPage.camp.released(key);
-        WorksTab.released(key);
+        keys.release(key);
+        trade.released(key);
         return super.keyReleased(key, scan, modifiers);
     }
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
+        if (keys.repeated(key)) return true;
         var search = search();
         if (search != null && !roster.typing() && search.key(key, hasControlDown())) return true;
+        if (!roster.typing() && !townPage.open && !stamps.open && !plans.open && !districts.open
+                && townPage.shortcut(key)) return true;
         if (planning) {
-            if (townPage.key(key) || stamps.key(key) || districts.key(key)) return true;
+            if (ground.key(key) || townPage.key(key) || stamps.key(key) || districts.key(key)) return true;
             if (key == GLFW.GLFW_KEY_T || key == GLFW.GLFW_KEY_Y) return input.key(key);
             return super.keyPressed(key, scan, modifiers);
+        }
+        // The material toggle and Trade both use M. An active stamp owns it, even during a drag.
+        if (stamps.open && !roster.typing() && key == GLFW.GLFW_KEY_M) {
+            stamps.key(key);
+            return true;
         }
         return roster.key(key) || townPage.key(key) || trade.key(key) || prep.key(key) || watch.key(key) || card.key(key) || stamps.key(key) || plans.key(key) || districts.key(key) || input.key(key) || super.keyPressed(key, scan, modifiers);
     }

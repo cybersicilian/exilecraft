@@ -30,6 +30,39 @@ class CouncilLayoutTest {
             }
     }
 
+    @Test void tallRowsAndTheirActionsFitAtTheBreakpoints() {
+        for (int width : new int[]{320,410,480,520,548,549,632,800,980,1600}) {
+            for (int height : new int[]{180,214,249,255,256,257,360,480,800}) {
+                for (int n=1;n<=3;n++) {
+                    var drawn=CouncilLayout.fit(width,height).withLines(n).compact(12,120);
+                    assertEquals(drawn.body()>drawn.y()+50,drawn.roomy());
+                    assertTrue(drawn.tabY()+drawn.tabHeight()<drawn.body());
+                    assertTrue(drawn.rowHeight()>=10*n+2);
+                    assertTrue(drawn.body()+drawn.rowHeight()*drawn.rows()<drawn.footer());
+                    assertTrue(drawn.pager()*2+66<=drawn.entryWidth());
+                    assertTrue(drawn.textWidth(false)>=130);
+                    assertTrue(drawn.footer()+drawn.actionHeight()<drawn.y()+drawn.height());
+                    assertTrue(drawn.rows()>=2);
+                }
+            }
+        }
+    }
+
+    @Test void shortReceiptsUseThePagerSpaceAndLongOnesKeepTheControlsClear() {
+        var small=CouncilLayout.fit(320,180).compact(1,80);
+        assertTrue(small.textRows(false,10,8)>=8);
+        assertTrue(small.textRows(false,10,9)<8);
+        for (int h=180;h<=550;h++) {
+            var full=CouncilLayout.fit(820,h);
+            int line=full.roomy()?15:10;
+            for (var review:new boolean[]{true,false}) for(int lines=1;lines<48;lines++) {
+                int rows=full.textRows(review,line,lines);
+                int bottom=full.detailY(review)+full.detailPad()-1+(Math.min(lines,rows)-1)*line+9;
+                assertTrue(bottom<=full.footer()-(lines>rows?20:3));
+            }
+        }
+    }
+
     @Test void everyRowCanBeReachedInBothDirections() {
         for (int count : new int[]{1, 7, 95, 96, 97, 701}) for (int rows : new int[]{5, 6, 10, 15}) {
             int top = 0;

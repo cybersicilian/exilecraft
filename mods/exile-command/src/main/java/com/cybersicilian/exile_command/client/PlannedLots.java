@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile.rules.command.BuildQueue.Mode;
-import com.cybersicilian.exile_command.net.StampNetwork;
 import com.cybersicilian.exile_command.net.StampNetwork.Pin;
 import java.util.List;
 import net.minecraft.client.gui.Font;
@@ -21,11 +20,18 @@ final class PlannedLots {
                 at.getY() + 2.5, at.getZ() + pin.depth() * 0.5), screen.width, screen.height);
     }
 
+    static void reserve(List<Pin> pins, TacticalScreen screen, MapCaptions places) {
+        for (Pin pin : pins) {
+            double[] p = center(pin,screen);
+            if (p != null) places.reserve((int)p[0]-RADIUS,(int)p[1]-RADIUS,RADIUS*2+1,RADIUS*2+1);
+        }
+    }
+
     /** Pick the closest visible marker. Clicking beside it is still a unit selection. */
-    static Pin hit(StampNetwork.Book book, TacticalScreen screen, double x, double y) {
+    static Pin hit(List<Pin> pins, TacticalScreen screen, double x, double y) {
         double best = RADIUS * RADIUS;
         Pin found = null;
-        for (Pin pin : book.pins()) {
+        for (Pin pin : pins) {
             double[] at = center(pin, screen);
             if (at == null) continue;
             double dx = at[0] - x, dy = at[1] - y, d = dx * dx + dy * dy;
@@ -37,30 +43,52 @@ final class PlannedLots {
         return found;
     }
 
-    static void render(StampNetwork.Book book, TacticalScreen screen, GuiGraphics g, Font f, int mx, int my, boolean pick) {
-        Pin hovered = pick ? hit(book, screen, mx, my) : null;
-        for (Pin pin : book.pins()) {
+    static void render(List<Pin> pins, TacticalScreen screen, GuiGraphics g, Font f, int mx, int my, boolean pick, MapCaptions labels) {
+        Pin hovered = pick ? hit(pins, screen, mx, my) : null;
+        if (pins.isEmpty()) return;
+        var frame = ZoneLayer.lots(g, screen.width, screen.height);
+        for (Pin pin : pins) {
+            if (center(pin,screen) == null) continue; // Exactly the same lookout test as picking.
+            var at = pin.origin();
+            frame.paint(at.getX(),at.getY()+1.12,at.getZ(),pin.width(),pin.depth(),-1,
+                    color(pin,hovered),false,false,labels);
+        }
+        g.flush();
+        if (!pick) return;
+        for (Pin pin : pins) {
             double[] at = center(pin, screen);
-            if (at == null) continue;
+            if (at == null || screen.ground.contains(at[0],at[1])) continue;
             int x = (int) Math.round(at[0]), y = (int) Math.round(at[1]);
             if (x < 0 || y < 0 || x >= screen.width || y >= screen.height) continue;
-            int ink = pin.mode().held() ? 0xFFD1C8B4 : pin.mode() == Mode.FIRST ? 0xFFFFD27F : 0xFF91DFE1;
-            var symbol = switch (pin.mode()) { case DRAFT -> "□"; case PAUSED -> "⏸"; case FIRST -> "↑"; case NORMAL -> "◇"; };
-            Vec3 corner = Vec3.atLowerCornerOf(pin.origin()).add(0, 1.12, 0);
-            Vec3 east = corner.add(pin.width(), 0, 0);
-            Vec3 south = corner.add(0, 0, pin.depth());
-            Vec3 opposite = east.add(0, 0, pin.depth());
-            int color = pin == hovered ? 0xFFFFFFFF : ink;
-            Draw.path(g, screen.width, screen.height, corner, east, color);
-            Draw.path(g, screen.width, screen.height, east, opposite, color);
-            Draw.path(g, screen.width, screen.height, opposite, south, color);
-            Draw.path(g, screen.width, screen.height, south, corner, color);
-            if (!pick) continue;
-            g.fill(x - 7, y - 7, x + 7, y + 7, 0xEA201C1A);
-            g.renderOutline(x - 7, y - 7, 14, 14, color);
-            g.drawCenteredString(f, symbol, x, y - 4, color);
+            if (labels!=null) labels.reserve(x-RADIUS,y-RADIUS,2*RADIUS+1,2*RADIUS+1);
+            badge(g,pin,x,y,color(pin,hovered));
         }
         if (hovered != null) g.renderComponentTooltip(f, List.of(StampTray.name(hovered.blueprint()),
                 Component.translatable("city.exile_command.inspect")), mx, my);
+    }
+
+    private static int color(Pin pin, Pin hovered) {
+        return pin == hovered ? 0xFFFFFFFF : pin.mode().held() ? 0xFFD1C8B4
+                : pin.mode() == Mode.FIRST ? 0xFFFFD27F : 0xFF91DFE1;
+    }
+
+    static void badge(GuiGraphics g, Pin pin, int x, int y, int color) {
+        g.fill(x-8,y-8,x+8,y+8,TownDesk.BLACK);
+        g.renderOutline(x-8,y-8,16,16,color);
+        var c = TownPlan.BRUSHES.stream().filter(t -> !t.plan.isEmpty() && t.plan.equals(pin.blueprint()))
+                .findFirst().orElse(TownPlan.Choice.WORKS);
+        c.icon(g,x,y);
+        if (pin.mode() == Mode.NORMAL) return;
+        // A paused site and a draft do not share a state mark.
+        g.fill(x+3,y-10,x+11,y-2,TownDesk.BLACK);
+        if (pin.mode() == Mode.DRAFT) g.renderOutline(x+4,y-9,6,6,color);
+        else if (pin.mode() == Mode.PAUSED) {
+            g.fill(x+4,y-9,x+6,y-3,color);
+            g.fill(x+8,y-9,x+10,y-3,color);
+        } else {
+            g.fill(x+6,y-9,x+8,y-3,color);
+            g.fill(x+5,y-8,x+9,y-6,color);
+            g.fill(x+4,y-7,x+10,y-6,color);
+        }
     }
 }

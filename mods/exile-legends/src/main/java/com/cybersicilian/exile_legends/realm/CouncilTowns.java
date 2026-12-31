@@ -23,6 +23,7 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import static com.cybersicilian.exile_legends.realm.CouncilFolio.words;
+import static com.cybersicilian.exile_legends.realm.CouncilFolio.amount;
 import static com.cybersicilian.exile_legends.realm.CouncilNetwork.Tab.TOWNS;
 
 /** Remote policy only for the player's own charters. Never open a distant chunk, warehouse or NPC town account. */
@@ -78,17 +79,19 @@ final class CouncilTowns {
         Settlement s = v.s();
         String days = s.population() == 0 ? "No Residents" : (int) v.food + "d Food";
         String where = v.town.dimension.replace("minecraft:", "") + " · " + v.town.center.getX() + ", " + v.town.center.getZ();
-        int sent = 0, got = 0;
+        int sent = 0;
+        double got = 0;
         for (var sh : TownLinks.flowsOf(s.id)) {
             if (s.id.equals(sh.from())) sent += sh.units();
-            else got += (int) Math.round(sh.received());
+            else got += sh.received();
         }
         String need = v.goods.stream().filter(r -> r.supply() > 0).findFirst()
                 .map(r -> "Supply " + r.supply() + " × " + words(r.good()) + " at the Export Post."
                         + (r.shortDays() > 0 ? " Short for " + r.shortDays() + " days." : ""))
                 .orElse("No outstanding stock or workshop requests.");
         book.note(TOWNS, s.name, days, where + "\n" + s.population() + " residents · " + Coins.format(s.market.treasury())
-                + " in treasury. " + need + "\nLast local haul · " + sent + " sent, " + got + " received. " + volume + " units traded locally since posting."
+                + " in treasury.\n" + need + "\nLast Haul · " + sent + " sent · " + amount(got) + " received."
+                + "\n" + volume + " units traded locally since posting."
                 + (Settlement.SIMULATED.test(s) ? " Estimates exclude caravan receipts." : "")
                 + (!v.sign ? " Only the founder or a house officer can change reserves here." : ""));
     }
@@ -139,10 +142,10 @@ final class CouncilTowns {
             if (before == after) continue;
             String good = words(c.id());
             String verb = after == 0 ? "Clear Reserve" : before < after ? "Keep One Shift" : "Reduce Reserve";
-            String body = s.name + " · " + good + " · " + (int) row.stock() + " in store. Households need "
-                    + floor + ", plus " + (row.reserve() - floor) + " for the next shift.\nKeep " + keep(before)
-                    + " → " + keep(after) + " on all roads until changed. The household floor always applies. "
-                    + "This changes exports only.";
+            String body = "In Storage  " + amount(row.stock()) + " " + good
+                    + "\nHouseholds  " + floor + "    Next Shift  " + Math.max(0, row.reserve() - floor)
+                    + "\nKeep " + keep(before) + " → " + keep(after) + " on all roads until changed. "
+                    + "The household floor always applies. This changes exports only.";
             book.offer(TOWNS, s.name + " · " + good, keep(before) + " → " + keep(after), body, verb,
                     new Reserve(s.id, s.id, new ExportPlan.Revision(c.id(), before, after)));
         }

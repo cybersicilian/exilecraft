@@ -135,10 +135,12 @@ final class CouncilPolitics {
             String duty = g.liege().map(ix::holding).map(l -> "Owes " + share(g.titheRatePermille())
                     + " of income to " + names.holding(l) + ".").orElse("Independent title.");
             String who = g.holder().map(names::person).orElse("Vacant");
-            book.note(TITLES, names.holding(g), "Power ~" + ix.power(g), "Holder  " + who + "    Legitimacy  " + g.legitimacy()
-                    + "\n" + duty + "\nDirect Vassals  " + ix.vassals(g).size() + "\n\n"
-                    + g.holder().map(ix::person).map(ruler -> SuccessionBrief.describe(ix, company, names, g, ruler))
-                            .orElse("Vacant title."));
+            String succession = g.holder().map(ix::person)
+                    .map(ruler -> SuccessionBrief.describe(ix, company, names, g, ruler))
+                    .orElse("Vacant title.");
+            book.note(TITLES, names.holding(g), "Power ~" + ix.power(g), "Holder  " + who + "\n" + succession
+                    + "\nLegitimacy  " + g.legitimacy() + "    Direct Vassals  " + ix.vassals(g).size()
+                    + "\n" + duty);
             for (var v : ix.vassals(g)) court.vassal(g, v);
             if (court.petition(g)) demands = true;
         }
@@ -154,8 +156,8 @@ final class CouncilPolitics {
                 String result = o.grant() ? "Your leader would receive " + title + " as a vassal."
                         : title + " would give up independence.";
                 book.decree(TITLES, liege, share(o.tithePermille()) + " Tithe",
-                        "Swear to " + liege + ". " + result + " The title will owe " + share(o.tithePermille())
-                        + " of its seat's income each season. The oath lasts beyond this season.",
+                        "Liege  " + liege + "\n" + result + "\nSeasonal Tithe  " + share(o.tithePermille())
+                        + " of the seat’s income. The oath lasts beyond this season.",
                         "Swear Fealty", h, Kind.SWEAR, ruler.id().v());
             });
         }

@@ -1,192 +1,186 @@
 package com.cybersicilian.exile_command.client;
 
+import static com.cybersicilian.exile_command.client.CommandStrip.*;
+import static com.cybersicilian.exile_command.client.TownInk.*;
+
+import com.cybersicilian.exile_command.client.CommandStrip.Tool;
+import com.cybersicilian.exile_command.client.TownPage.Tab;
 import com.cybersicilian.exile_command.net.DefenceView;
 import com.cybersicilian.exile_command.net.TownView;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import org.lwjgl.glfw.GLFW;
 
-/**
- * The view's strategy bar, bottom left: one click per layer, lit while it shows (the town's edge, T; the weak points,
- * L; the guard posts, G; the town's stations and rooms, Y, #2440), then the posts tool and the trade page (M, #1926),
- * then the town's watch as its books see it: guards on watch against guards wanted, posts manned against posts set,
- * and the safety its people feel (green from 60, amber from 35, red below); then the town itself: people against free
- * beds, mood, and its tier (the next tier's lacks on hover). Clicking the watch's figures picks the posts tool up, the town's figures show its layer.
- * Words wait on hover.
- */
+/** Field tools, ledgers and map layers. Persistent readouts take the player straight to the matching table. */
 final class LayerBar {
-    private static final int CELL = 18, PAD = 3, H = 22;
-    private static final int BG = 0xB0101418, LIT = 0x60FFD27F, HOVER = 0x30FFFFFF, TEXT = 0xFFE8E8E8, SHORT = 0xFFFFB030,
-            SAFE = 0xFF55DD55, UNEASY = 0xFFFFB030, AFRAID = 0xFFFF5050;
-    private static final int TERRITORY = 0, WEAK = 1, WATCH = 2, TOWN = 3, TOOL = 4, TRADE = 5, PAGE = 6,
-            BUILD = 7, DISTRICTS = 8, WALLS = 9, WORKS = 10, GUARDS = 11, POSTS = 12,
-            SAFETY = 13, PEOPLE = 14, MOOD = 15, TIER = 16, NONE = -1;
-    private static final int TOGGLES = 11, FIGURES = 6;
-    private static final int CAMP = 17;
-    private static final int[] CIVIC = {CAMP, DISTRICTS, BUILD, WORKS, PAGE, TOWN, TERRITORY};
-
     private final TacticalScreen screen;
+    private int width = -1;
+    private CommandStrip strip;
 
-    LayerBar(TacticalScreen screen) {
-        this.screen = screen;
+    LayerBar(TacticalScreen screen) { this.screen = screen; }
+
+    private CommandStrip grid() {
+        if (width != screen.width) {
+            width = screen.width;
+            strip = CommandStrip.fit(width, screen.planning);
+        }
+        return strip;
     }
 
-    private int y0() {
-        return screen.height - TableWindow.STRIP;
-    }
-
-    private int figureWidth() {
-        return Math.clamp((screen.width - 24 - PAD * 2 - TOGGLES * CELL) / FIGURES, 15, 42);
-    }
-
-    private int width() {
-        if (screen.planning) return PAD * 2 + CIVIC.length * CELL;
-        return PAD * 2 + TOGGLES * CELL + FIGURES * figureWidth();
-    }
-
-    /** Cell under (x, y): the tool buttons, then the six figures. */
-    private int cellAt(double x, double y) {
-        int x0 = 6 + PAD;
-        if (y < y0() + 2 || y >= y0() + 2 + CELL || x < x0) return NONE;
-        int dx = (int) (x - x0);
-        if (screen.planning) return dx < CIVIC.length * CELL ? CIVIC[dx / CELL] : NONE;
-        if (dx < TOGGLES * CELL) return dx / CELL;
-        int f = (dx - TOGGLES * CELL) / figureWidth();
-        return f < FIGURES ? GUARDS + f : NONE;
-    }
+    private int y0() { return screen.height - TableWindow.STRIP; }
 
     boolean contains(double x, double y) {
-        return x >= 6 && x < 6 + width() && y >= y0() && y < y0() + H;
+        return !screen.ground.showing() && x >= LEFT && x < LEFT + grid().width() && y >= y0() && y < y0() + HEIGHT;
+    }
+
+    private static Tab page(Tool tool) {
+        return switch (tool) {
+            case CAMP, MOOD, TIER -> Tab.CAMP;
+            case ZONES -> Tab.ZONES;
+            case WORKERS, PEOPLE -> Tab.WORKERS;
+            case JOBS -> Tab.JOBS;
+            case GOODS -> Tab.GOODS;
+            case BEDS -> Tab.ROOMS;
+            case WORKS -> Tab.WORKS;
+            default -> null;
+        };
     }
 
     boolean click(double x, double y, int button) {
         if (!contains(x, y)) return false;
-        switch (cellAt(x, y)) {
-            case CAMP -> screen.townPage.camp();
+        var tool = grid().at(x);
+        if (button != 0 || tool == null) return true;
+        var page = page(tool);
+        if (page != null) {
+            if (screen.townPage.watching(page)) screen.townPage.close();
+            else screen.townPage.openAt(page);
+            return true;
+        }
+        switch (tool) {
             case TERRITORY -> TerritoryLayer.toggle();
             case WEAK -> DefenceLayer.toggle();
             case WATCH -> WatchTool.toggle();
             case TOWN -> TownLayer.toggle();
-            case PAGE, PEOPLE, MOOD, TIER -> screen.townPage.toggle();
+            case PAGE -> screen.townPage.toggle();
             case TOOL, GUARDS, POSTS, SAFETY -> screen.watch.pickUp(!screen.watch.posting);
             case TRADE -> screen.trade.toggle();
             case BUILD -> screen.tool(GLFW.GLFW_KEY_N);
             case WALLS -> screen.tool(GLFW.GLFW_KEY_C);
-            case DISTRICTS -> screen.tool(GLFW.GLFW_KEY_K);
-            case WORKS -> screen.townPage.toggleWorks();
-            default -> {
-            }
+            case PAINT -> screen.tool(GLFW.GLFW_KEY_K);
+            default -> { }
         }
         return true;
     }
 
+    private boolean lit(Tool tool) {
+        var page = page(tool);
+        if (page != null) return !tool.metric() && screen.townPage.watching(page);
+        return switch (tool) {
+            case TERRITORY -> TerritoryLayer.shown();
+            case WEAK -> DefenceLayer.shown();
+            case WATCH -> WatchTool.shown();
+            case TOWN -> TownLayer.shown();
+            case TOOL -> screen.watch.posting;
+            case TRADE -> screen.trade.open;
+            case PAGE -> screen.townPage.open;
+            case BUILD -> screen.stamps.open;
+            case WALLS -> screen.plans.open;
+            case PAINT -> screen.districts.open;
+            default -> false;
+        };
+    }
+
     void render(GuiGraphics g, Font font, int mouseX, int mouseY) {
-        int x = 6, y = y0();
-        g.fill(x, y, x + width(), y + H, BG);
-        boolean[] lit = {TerritoryLayer.shown(), DefenceLayer.shown(), WatchTool.shown(), TownLayer.shown(), screen.watch.posting,
-                screen.trade.open, screen.townPage.open, screen.stamps.open, screen.districts.open, screen.plans.open,
-                screen.townPage.watchingWorks()};
-        ItemStack[] icons = {new ItemStack(Items.FILLED_MAP), new ItemStack(Items.CRACKED_STONE_BRICKS), new ItemStack(Items.SPYGLASS),
-                new ItemStack(Items.BELL), new ItemStack(Items.ARMOR_STAND), new ItemStack(Items.BARREL), new ItemStack(Items.BOOK),
-                new ItemStack(Items.OAK_DOOR), new ItemStack(Items.WHEAT), new ItemStack(Items.STONE_BRICK_WALL),
-                new ItemStack(Items.SCAFFOLDING)};
-        int hovered = cellAt(mouseX, mouseY);
-        for (int i = 0; i < (screen.planning ? CIVIC.length : TOGGLES); i++) {
-            int cx = x + PAD + i * CELL;
-            int which = screen.planning ? CIVIC[i] : i;
-            boolean on = which == CAMP ? screen.townPage.watchingCamp() : lit[which];
-            if (on) g.fill(cx - 1, y + 1, cx + 17, y + 19, LIT);
-            else if (hovered == which) g.fill(cx - 1, y + 1, cx + 17, y + 19, HOVER);
-            g.renderItem(which == CAMP ? new ItemStack(Items.CAMPFIRE) : icons[which], cx, y + 2);
-            if (on) g.fill(cx, y + H - 3, cx + 16, y + H - 1, SHORT);
+        var grid = grid();
+        int y = y0(), x = LEFT + PAD;
+        var hover = contains(mouseX, mouseY) ? grid.at(mouseX) : null;
+        g.fill(LEFT, y, LEFT + grid.width(), y + HEIGHT, BG);
+        g.renderOutline(LEFT, y, grid.width(), HEIGHT, SEAM);
+        var view = UnitBook.defence();
+        var town = TownLayer.view().figures();
+        for (var tool : grid.tools()) {
+            int w = grid.span(tool);
+            boolean active = lit(tool);
+            if (active || tool == hover) {
+                g.fill(x, y + 1, x + w - 1, y + HEIGHT - 1, active ? SELECT : HEAD);
+                g.fill(x + 1, y + HEIGHT - 3, x + w - 2, y + HEIGHT - 1, active ? GOLD : SEAM);
+            }
+            if (tool == Tool.PAGE || tool == Tool.WALLS || tool == Tool.GUARDS || tool == Tool.PEOPLE)
+                g.fill(x - 1, y + 4, x, y + HEIGHT - 4, SEAM);
+            if (tool.metric()) figure(g, font, tool, view, town, x, y, w);
+            else if (w > grid.cell()) {
+                var tab = page(tool);
+                var title = tab == null ? word(tool == Tool.PAINT ? "paint" : "place") : word("short." + tab.id);
+                tool.glyph.draw(g, x + 4, y + 5);
+                label(g, font, title.getString(), x + 18, y + 7, w - 20, active ? GOLD : INK);
+            } else tool.glyph.draw(g, x + (w - 12) / 2, y + 5);
+            x += w;
         }
-        DefenceView v = UnitBook.defence();
-        if (screen.planning) {
-            tooltip(g, font, v, hovered, mouseX, mouseY);
-            return;
-        }
-        DefenceView.Ward w = v.ward();
-        int fx = x + PAD + TOGGLES * CELL;
-        figure(g, font, new ItemStack(Items.IRON_HELMET), w.guards() + "/" + w.wanted(), fx, y, w.guards() < w.wanted() ? SHORT : TEXT);
-        int manned = v.posts().size() - v.unmanned();
-        figure(g, font, new ItemStack(Items.ARMOR_STAND), manned + "/" + v.posts().size(), fx + figureWidth(), y, v.unmanned() > 0 ? SHORT : TEXT);
-        String safety = w.safety() < 0 ? "?" : Integer.toString(w.safety());
-        int sc = w.safety() < 0 ? TEXT : w.safety() >= 60 ? SAFE : w.safety() >= 35 ? UNEASY : AFRAID;
-        figure(g, font, new ItemStack(Items.SHIELD), safety, fx + 2 * figureWidth(), y, sc);
-        TownView.Figures t = TownLayer.view().figures();
-        figure(g, font, new ItemStack(Items.WHITE_BED), t.people() + "/" + t.freeBeds(), fx + 3 * figureWidth(), y, t.freeBeds() == 0 ? SHORT : TEXT);
-        int mc = t.mood() < 0 ? TEXT : t.mood() >= 60 ? SAFE : t.mood() >= 35 ? UNEASY : AFRAID;
-        figure(g, font, new ItemStack(Items.CAKE), t.mood() < 0 ? "?" : Integer.toString(t.mood()), fx + 4 * figureWidth(), y, mc);
-        figure(g, font, new ItemStack(Items.BELL), t.tier().isEmpty() ? "?" : Integer.toString(tierNumber(t.tier())), fx + 5 * figureWidth(), y, TEXT);
-        tooltip(g, font, v, hovered, mouseX, mouseY);
+        if (hover != null) g.renderComponentTooltip(font, tip(hover, view, town), mouseX, mouseY);
     }
 
-    private void figure(GuiGraphics g, Font font, ItemStack icon, String n, int x, int y, int color) {
-        int width = figureWidth();
-        if (font.width(n) + 11 > width) {
-            DefenceIcons.small(g, icon, x + (width - 8) / 2, y + 1);
-            String compact = n.contains("/") ? n.substring(0, n.indexOf('/')) : n;
-            g.drawCenteredString(font, font.plainSubstrByWidth(compact, width), x + width / 2, y + 11, color);
+    private static void figure(GuiGraphics g, Font font, Tool tool, DefenceView v, TownView.Figures t,
+                               int x, int y, int width) {
+        var ward = v.ward();
+        String value = switch (tool) {
+            case GUARDS -> ward.guards() + "/" + ward.wanted();
+            case POSTS -> (v.posts().size() - v.unmanned()) + "/" + v.posts().size();
+            case SAFETY -> ward.safety() < 0 ? "?" : Integer.toString(ward.safety());
+            case PEOPLE -> TownBar.Figure.PEOPLE.value(t);
+            case BEDS -> TownBar.Figure.BED_SPACE.value(t);
+            case MOOD -> TownBar.Figure.MOOD.value(t);
+            case TIER -> t.tier().isEmpty() ? "?" : Integer.toString(tierNumber(t.tier()));
+            default -> "";
+        };
+        int color = switch (tool) {
+            case GUARDS -> ward.guards() < ward.wanted() ? WARN : INK;
+            case POSTS -> v.unmanned() > 0 ? WARN : INK;
+            case MOOD -> tone(t.mood());
+            case BEDS -> TownBar.Figure.BED_SPACE.color(t);
+            case SAFETY -> tone(ward.safety());
+            default -> INK;
+        };
+        if (font.width(value) + 16 > width) {
+            tool.glyph.draw(g, x + (width - 12) / 2, y + 1);
+            String shortValue = value.contains("/") ? value.substring(0, value.indexOf('/')) : value;
+            if (font.width(shortValue) > width - 1) shortValue = "…";
+            g.drawString(font, shortValue, x + (width - font.width(shortValue)) / 2, y + 13, color, false);
         } else {
-            DefenceIcons.small(g, icon, x, y + 7);
-            g.drawString(font, n, x + 10, y + 7, color);
+            int left = x + (width - 14 - font.width(value)) / 2;
+            tool.glyph.draw(g, left, y + 6);
+            g.drawString(font, value, left + 14, y + 7, color, false);
         }
     }
 
-    private static void tooltip(GuiGraphics g, Font font, DefenceView v, int cell, int mouseX, int mouseY) {
-        List<Component> tip = new ArrayList<>();
-        DefenceView.Ward w = v.ward();
-        switch (cell) {
-            case CAMP -> tip.add(CampTab.text("roster"));
-            case TERRITORY -> tip.add(Component.translatable("layers.exile_command.territory"));
-            case WEAK -> tip.add(Component.translatable("layers.exile_command.weak_points"));
-            case WATCH -> tip.add(Component.translatable("layers.exile_command.watch"));
-            case TOWN -> tip.add(Component.translatable("layers.exile_command.town"));
-            case PEOPLE, MOOD, TIER -> townTip(tip, TownLayer.view().figures(), cell);
-            case TOOL -> tip.add(Component.translatable("layers.exile_command.posts_tool"));
-            case TRADE -> tip.add(Component.translatable("layers.exile_command.trade"));
-            case PAGE -> tip.add(Component.translatable("layers.exile_command.town_page"));
-            case BUILD -> tip.add(Component.translatable("city.exile_command.build_help"));
-            case WALLS -> tip.add(Component.translatable("city.exile_command.walls"));
-            case DISTRICTS -> tip.add(Component.translatable("city.exile_command.districts"));
-            case WORKS -> tip.add(Component.translatable("city.exile_command.works"));
-            case GUARDS -> tip.add(Component.translatable("layers.exile_command.guards", w.guards(), w.wanted()));
-            case POSTS -> tip.add(Component.translatable("layers.exile_command.posts", v.posts().size() - v.unmanned(), v.posts().size()));
-            case SAFETY -> tip.add(w.safety() < 0 ? Component.translatable("layers.exile_command.safety_unknown")
-                    : Component.translatable("layers.exile_command.safety", w.safety()));
-            default -> {
-                return;
-            }
-        }
-        g.renderComponentTooltip(font, tip, mouseX, mouseY);
+    private static List<Component> tip(Tool tool, DefenceView v, TownView.Figures t) {
+        if (tool == Tool.PEOPLE) return TownBar.Figure.PEOPLE.describe(t);
+        if (tool == Tool.BEDS) return TownBar.Figure.BED_SPACE.describe(t);
+        if (tool == Tool.MOOD) return TownBar.Figure.MOOD.describe(t);
+        if (tool == Tool.TIER) return TownBar.Figure.RANK.describe(t);
+        if (page(tool) != null) return TownBar.describe(page(tool));
+        var w = v.ward();
+        Component hint = switch (tool) {
+            case TERRITORY -> Component.translatable("layers.exile_command.territory");
+            case WEAK -> Component.translatable("layers.exile_command.weak_points");
+            case WATCH -> Component.translatable("layers.exile_command.watch");
+            case TOWN -> Component.translatable("layers.exile_command.town");
+            case TOOL -> Component.translatable("layers.exile_command.posts_tool");
+            case TRADE -> Component.translatable("layers.exile_command.trade");
+            case PAGE -> Component.translatable("layers.exile_command.town_page");
+            case BUILD -> Component.translatable("city.exile_command.build_help");
+            case WALLS -> Component.translatable("city.exile_command.walls");
+            case PAINT -> Component.translatable("city.exile_command.districts");
+            case GUARDS -> Component.translatable("layers.exile_command.guards", w.guards(), w.wanted());
+            case POSTS -> Component.translatable("layers.exile_command.posts", v.posts().size() - v.unmanned(), v.posts().size());
+            case SAFETY -> w.safety() < 0 ? Component.translatable("layers.exile_command.safety_unknown")
+                    : Component.translatable("layers.exile_command.safety", w.safety());
+            default -> Component.empty();
+        };
+        return List.of(hint);
     }
 
-    /** The town figures' hover: people and beds, mood, or the tier with what the next one lacks. */
-    private static void townTip(List<Component> tip, TownView.Figures t, int cell) {
-        switch (cell) {
-            case PEOPLE -> tip.add(Component.translatable("layers.exile_command.people", t.people(), t.freeBeds()));
-            case MOOD -> tip.add(t.mood() < 0 ? Component.translatable("layers.exile_command.mood_unknown")
-                    : Component.translatable("layers.exile_command.mood", t.mood()));
-            default -> {
-                if (t.tier().isEmpty()) {
-                    tip.add(Component.translatable("layers.exile_command.tier_unknown"));
-                    return;
-                }
-                tip.add(Component.translatable("layers.exile_command.tier", Component.translatable("layers.exile_command.tier_name." + t.tier())));
-                if (t.next().isEmpty()) return;
-                tip.add(Component.translatable("layers.exile_command.next_tier", Component.translatable("layers.exile_command.tier_name." + t.next())));
-                if (t.lacksPeople() > 0) tip.add(Component.translatable("layers.exile_command.lacks_people", t.lacksPeople()));
-                for (String f : t.lacks()) tip.add(Component.translatable("layers.exile_command.lacks_feature", Component.translatable("layers.exile_command.feature." + f)));
-            }
-        }
-    }
-
-    /** A tier's place in the ladder, 1 for a hamlet. */
     static int tierNumber(String tier) {
         return switch (tier) {
             case "village" -> 2;

@@ -67,6 +67,17 @@ public final class YardPlan {
         return Optional.empty();
     }
 
+    /** Shape-only test for plan previews. Terrain, range and reservations still belong to choose. */
+    public static boolean hasSquare(Cells cells, List<Cells> roads, int side) {
+        if (side < 1 || side > Districts.MAX_SIDE || cells.size() < side*side) return false;
+        boolean[] found = {false};
+        cells.forEach((x,z) -> {
+            if (!found[0] && cells.contains(x + side - 1,z + side - 1))
+                found[0] = covers(cells,roads,new Point(x,z),side);
+        });
+        return found[0];
+    }
+
     private static boolean covers(Cells cells, List<Cells> roads, Point corner, int side) {
         for (int x = corner.x; x < corner.x + side; x++) for (int z = corner.z; z < corner.z + side; z++) {
             if (!cells.contains(x, z)) return false;

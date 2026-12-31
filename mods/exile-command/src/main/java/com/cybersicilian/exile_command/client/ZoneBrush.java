@@ -15,8 +15,11 @@ final class ZoneBrush {
     private Key last;
     private List<DistrictTray.Shown> plots;
     private ZoneDraft draft;
+    private ZoneStroke stroke;
 
-    void clear() { last = null; plots = null; draft = null; }
+    ZoneStroke stroke() { return stroke; }
+
+    void clear() { last = null; plots = null; draft = null; stroke = null; }
 
     @Nullable ZoneDraft preview(TacticalScreen screen, BlockPos a, BlockPos b, DistrictKind kind, boolean erase) {
         var view = screen.lookout();
@@ -28,6 +31,7 @@ final class ZoneBrush {
             plots = DistrictTray.book();
             draft = ZoneDraft.trace(a.getX(), a.getZ(), b.getX(), b.getZ(), kind, erase, seen,
                     Zoning.ground(screen.land, view.eye(), screen.range), plots);
+            stroke = ZoneStroke.of(kind, a.getX(), a.getZ(), b.getX(), b.getZ(), draft, plots);
         }
         return draft;
     }

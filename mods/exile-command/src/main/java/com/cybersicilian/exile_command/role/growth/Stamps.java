@@ -127,8 +127,11 @@ public final class Stamps {
     public static TimberNeed timberShortage(ServerLevel level, Template t, Inventory stock) {
         var stage = Fittings.steps(level, t.blueprint(), t.variant(), t.first());
         if (stage.isEmpty()) return new TimberNeed(0, 0, 0);
+        return timberShortage(t, stock, stage.get().cost());
+    }
+
+    public static TimberNeed timberShortage(Template t, Inventory stock, Map<Item, Integer> bill) {
         String wood = MaterialBill.species(t.variant().name());
-        var bill = stage.get().cost();
         int blocks = 0;
         for (String raw : List.of(wood + "_log", wood + "_planks", wood + "_stairs", "cobblestone", "cobblestone_stairs")) {
             var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(raw));
@@ -173,14 +176,21 @@ public final class Stamps {
         public List<Integer> shortages(ServerLevel level, Template t) {
             var steps = Fittings.steps(level, t.blueprint(), t.variant(), t.first());
             if (steps.isEmpty()) return List.of();
-            var cost = steps.get().cost();
+            return shortages(steps.get().cost());
+        }
+
+        /** Only stock not already owed to previous orders may be quoted. */
+        public long free(Item item) {
+            var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+            return Math.max(0L, stock.getOrDefault(key, 0L) - claims.getOrDefault(item, 0));
+        }
+
+        public List<Integer> shortages(Map<Item,Integer> cost) {
             List<Integer> gaps = new ArrayList<>();
             for (int i = 1; i <= StreetPlan.LIMIT; i++) {
                 long missing = 0;
                 for (var line : cost.entrySet()) {
-                    var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(line.getKey());
-                    long free = Math.max(0L, stock.getOrDefault(key, 0L) - claims.getOrDefault(line.getKey(), 0));
-                    missing += Math.max(0L, (long) i * line.getValue() - free);
+                    missing += Math.max(0L, (long) i * line.getValue() - free(line.getKey()));
                 }
                 gaps.add((int) Math.min(missing, Integer.MAX_VALUE));
             }

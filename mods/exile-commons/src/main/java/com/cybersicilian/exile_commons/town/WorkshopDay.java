@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.town;
 
+import com.cybersicilian.exile.rules.work.ShiftIssue;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.room.RoomType;
@@ -66,6 +67,7 @@ final class WorkshopDay {
             int used = seats.merge(job.workRoom(), 1, Integer::sum);
             if (used > s.rooms.getOrDefault(job.workRoom(), 0) * Settlement.WORKERS_PER_ROOM) {
                 if (forecast != null) forecast.missingRoom.putIfAbsent(s.today(goods, job).getKey(), job.workRoom().id());
+                else s.recordMiss(person.id,job.id(),new ShiftIssue(ShiftIssue.Kind.NO_SEAT,job.workRoom().id()));
                 continue;
             }
             var work = s.today(goods, job);
@@ -75,7 +77,13 @@ final class WorkshopDay {
             double capacity = job.output() * Profession.levelFactor(person.level(job.skill())) * Mood.outputFactor(person.needs.mood())
                     * RoomVerbs.yieldFactor(s, person.profession) * Settlement.WORK.applyAsDouble(s, person);
             double amount = consume(s, goods, stock, work.getKey(), capacity, job.inputs(), job.surplus(), forecast);
-            if (amount <= 0) continue;
+            if (amount <= 0) {
+                if (forecast==null && capacity>0 && Double.isFinite(capacity) && work.getValue()>0) {
+                    var blocker=blockedInput(s, goods, stock, job);
+                    if (blocker!=null) s.recordMiss(person.id, job.id(), blocker);
+                }
+                continue;
+            }
             if (forecast == null) {
                 s.recordWork(person.id);
                 person.practice(job.skill(), Math.round(amount * 10));
@@ -84,10 +92,27 @@ final class WorkshopDay {
             if (amount <= 0) continue;
             if (forecast != null) forecast.hands.merge(work.getKey(), 1, Integer::sum);
             stock.addStock(work.getKey(), amount);
+            if (forecast == null) s.recordOutput(person.id, job.id(), work.getKey(), amount);
             made.merge(work.getKey(), amount, Double::sum);
         }
         RoomVerbs.work(s, goods, jobs, stock, forecast).forEach((good, n) -> made.merge(good, n, Double::sum));
         return made;
+    }
+
+    /** Only examine a zero draw, before the next person can consume or replenish its inputs.
+     * Prefer an empty store to a protected reserve, then use stable order across recipe reloads.
+     */
+    private static ShiftIssue blockedInput(Settlement s, CommodityRegistry goods, Market stock, Profession job) {
+        ShiftIssue cause=null;
+        for (var in:job.inputs().entrySet()) {
+            String id=in.getKey();
+            if (!(in.getValue()>0) || !(spare(s,goods,stock,id,job.surplus())<=0)) continue;
+            var kind=stock.stock(id)>0?ShiftIssue.Kind.PROTECTED:ShiftIssue.Kind.NO_INPUT;
+            if (cause==null || kind==ShiftIssue.Kind.NO_INPUT && cause.kind()!=kind
+                    || cause.kind()==kind && id.compareTo(cause.subject())<0)
+                cause=new ShiftIssue(kind,id);
+        }
+        return cause;
     }
 
     /** A recipe can run only as far as its scarcest ingredient, respecting surplus-only inputs. */

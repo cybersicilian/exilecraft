@@ -1,7 +1,8 @@
 package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile.rules.work.WorkPriority;
-import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import com.cybersicilian.exile_core.ui.client.dusk.CivicStyle;
+import com.cybersicilian.exile_core.ui.client.dusk.CivicGlyph;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -10,11 +11,10 @@ import net.minecraft.world.item.ItemStack;
 
 /** Dusk's palette, restrained alternating rows and common controls for the town tables. */
 final class TownInk {
-    static final int BG = 0xFF000000 | Dusk.PANEL, EDGE = 0xFF000000 | Dusk.EDGE,
-            HEAD = 0xFF000000 | Dusk.SLOT_HI, BED = 0xFF000000 | Dusk.SLOT, RULE = 0xFF000000 | Dusk.SLOT_EDGE,
-            SELECT = 0xFF000000 | Dusk.BUTTON_LIT, GOLD = 0xFF000000 | Dusk.GILT_HI,
-            INK = 0xFF000000 | Dusk.TEXT, DIM = 0xFF000000 | Dusk.MUTED, SEAM = 0xFF000000 | Dusk.LINE,
-            WARN = 0xFFFFBB70, GREEN = 0xFF000000 | Dusk.UNCOMMON, PALE = 0xFFB6D3DD;
+    static final int BG = CivicStyle.BASE, EDGE = CivicStyle.DIVIDER, HEAD = CivicStyle.ROW,
+            BED = CivicStyle.SURFACE, RULE = CivicStyle.DIVIDER, SELECT = CivicStyle.FOCUS,
+            GOLD = CivicStyle.ACCENT, INK = CivicStyle.TEXT, DIM = CivicStyle.SECONDARY, SEAM = CivicStyle.DIVIDER,
+            WARN = CivicStyle.CAUTION, GREEN = CivicStyle.POSITIVE, PALE = CivicStyle.LINK;
     private TownInk() {}
 
     static Component word(String key, Object... args) {
@@ -40,6 +40,9 @@ final class TownInk {
         g.drawString(f, s, x, y, ink, false);
     }
 
+    private static int lead(boolean warn,boolean join) { return (warn?17:5)+(join?14:0); }
+    static int hintRoom(int width,boolean warn,boolean join) { return width-16-lead(warn,join); }
+
     /** Keep the cursor and the ground free. Both planning trays use the same narrow status strip. */
     static void planningHint(GuiGraphics g, Font font, int width, int y, Component message, boolean warn) {
         planningHint(g, font, width, y, message, warn, false);
@@ -47,7 +50,7 @@ final class TownInk {
 
     static void planningHint(GuiGraphics g, Font font, int width, int y, Component message, boolean warn, boolean join) {
         String text = message.getString();
-        int pad = (warn ? 17 : 5) + (join ? 14 : 0);
+        int pad = lead(warn,join);
         int w = Math.min(width - 12, font.width(text) + pad + 5);
         int x = (width - w) / 2;
         g.fill(x, y, x + w, y + 14, BG);
@@ -84,6 +87,15 @@ final class TownInk {
         if (focus || over) g.fill(x, y + 1, x + 2, y + h - 1, focus ? GOLD : SEAM);
     }
 
+    static void buildRow(GuiGraphics g, Font font, int x, int y, int w, int mx, int my, Component note) {
+        int top = y + TownGrid.ROW;
+        boolean over = mx >= x && mx < x + w && my >= top && my < top + TownGrid.ROW;
+        row(g, x, top, w, TownGrid.ROW - 1, 0, over, false);
+        CivicGlyph.BUILD.draw(g, x + 4, top + 3);
+        label(g, font, note.getString(), x + 20, top + 5, w - 81, INK);
+        label(g, font, word("build_link").getString(), x + w - 55, top + 5, 52, GOLD);
+    }
+
     static void meter(GuiGraphics g, int x, int y, int w, int n, int color) {
         g.fill(x, y, x + w, y + 2, RULE);
         int mark = Math.clamp((long) n * w / 100, 0, w);
@@ -109,6 +121,37 @@ final class TownInk {
             String value = Integer.toString(rank.number);
             g.drawString(f, value, cx - f.width(value) / 2, cy - 4, color, false);
         }
+    }
+
+    /** Tiny work orders leave the numeral for the level. Triangles, a dash and pause distinguish ranks. */
+    static void order(GuiGraphics g, int cx, int cy, WorkPriority rank, boolean editable) {
+        int ink = !editable ? DIM : switch (rank) {
+            case FIRST -> GOLD;
+            case NORMAL, OFF -> DIM;
+            case LAST -> PALE;
+        };
+        switch (rank) {
+            case FIRST, LAST -> {
+                int step = rank == WorkPriority.FIRST ? 1 : -1;
+                for (int r = 0; r < 3; r++) {
+                    int y = cy + (r - 1) * step;
+                    g.fill(cx - r, y - 1, cx - r + 1, y + 2, ink);
+                    if (r > 0) g.fill(cx + r, y - 1, cx + r + 1, y + 2, ink);
+                }
+            }
+            case NORMAL -> g.fill(cx, cy, cx + 2, cy + 2, ink);
+            case OFF -> {
+                g.fill(cx - 2, cy - 2, cx, cy + 3, ink);
+                g.fill(cx + 1, cy - 2, cx + 3, cy + 3, ink);
+            }
+        }
+    }
+
+    static void pin(GuiGraphics g, int x, int y) {
+        g.fill(x, y, x + 6, y + 2, GOLD);
+        g.fill(x + 1, y + 2, x + 5, y + 4, GOLD);
+        g.fill(x, y + 4, x + 6, y + 5, GOLD);
+        g.fill(x + 2, y + 5, x + 3, y + 9, INK);
     }
 
     static void target(GuiGraphics g, int x, int y, int color) {

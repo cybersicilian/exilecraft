@@ -2,8 +2,7 @@ package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile_command.net.TownView;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import com.cybersicilian.exile_core.ui.client.dusk.CivicGlyph;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -53,9 +52,20 @@ public final class TownLayer {
                 case IDLE -> IDLE;
             };
             Draw.ring(g, w, h, c, 0.7, color, 12);
-            if (s.state() == TownView.State.IDLE) continue;
             double[] p = TacticalView.project(c.add(0, 1.2, 0), w, h);
-            if (p != null) DefenceIcons.small(g, new ItemStack(Items.PLAYER_HEAD), (int) p[0] - 4, (int) p[1] - 4);
+            if (p == null) continue;
+            int x = (int) p[0], y = (int) p[1];
+            g.fill(x - 7, y - 7, x + 7, y + 7, TownInk.BG);
+            if (s.state() == TownView.State.WORKED) {
+                var mark = StationTab.working(s) ? CivicGlyph.WORKS : CivicGlyph.WORKERS;
+                mark.draw(g, x - 5, y - 5);
+            } else if (s.state() == TownView.State.SHORT) {
+                g.fill(x - 1, y - 5, x + 1, y + 1, TownInk.WARN);
+                g.fill(x - 1, y + 3, x + 1, y + 5, TownInk.WARN);
+            } else {
+                g.fill(x - 5, y - 1, x + 5, y + 1, TownInk.INK);
+                g.fill(x - 1, y - 5, x + 1, y + 5, TownInk.INK);
+            }
         }
     }
 
@@ -71,15 +81,19 @@ public final class TownLayer {
         Draw.path(g, w, h, d, a, color);
         if (!r.freeBed()) return;
         double[] p = TacticalView.project(a.lerp(c, 0.5).add(0, 0.5, 0), w, h);
-        if (p != null) g.renderItem(new ItemStack(Items.WHITE_BED), (int) p[0] - 8, (int) p[1] - 8);
+        if (p != null) {
+            int x = (int) p[0], z = (int) p[1];
+            g.fill(x - 7, z - 7, x + 7, z + 7, TownInk.BG);
+            CivicGlyph.BEDS.draw(g, x - 5, z - 5);
+        }
     }
 
-    /** A room type's colour: homes blue, food warm, work grey, the watch red, the town's seats gold. */
+    /** Homes, food, work, watch and seats of government. */
     static int color(String type) {
         return switch (type) {
-            case "bedroom" -> 0xD05A9BFF;
+            case "bedroom", "bunkroom" -> 0xD05A9BFF;
             case "kitchen", "tavern", "farmhouse" -> 0xD0FF9A3C;
-            case "workshop", "storehouse" -> 0xD0B0B0B0;
+            case "workshop", "storehouse", "joinery" -> 0xD0B0B0B0;
             case "guardhouse", "cell" -> 0xD0FF5050;
             case "command_post", "town_hall", "market_hall" -> 0xD0FFD27F;
             case "study", "shrine", "clinic", "museum" -> 0xD0C08CFF;

@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile_command.net.TownView.Good;
+import com.cybersicilian.exile_core.ui.client.dusk.CivicGlyph;
+import static com.cybersicilian.exile_command.client.TownInk.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -10,10 +12,6 @@ import net.minecraft.network.chat.Component;
 
 /** Goods opens trade on the good itself. Its last column follows the bottleneck to the relevant desk. */
 final class SupplyTable {
-    static final int FIND = 82, NEXT = 205;
-    private static final int TEXT = 0xFFE8E8E8, GOLD = 0xFFFFD27F, DIM = 0xFFB4B4B4, WARN = 0xFFFFB030;
-    private static final int[] EDGES = {2, FIND, 113, 146, 177, NEXT, 298};
-
     private SupplyTable() {}
 
     static Component label(String id) {
@@ -21,6 +19,25 @@ final class SupplyTable {
         String words = id.replace('_', ' ');
         return Component.literal(Character.toUpperCase(words.charAt(0)) + words.substring(1));
     }
+
+    static String good(String id) {
+        String localized=Component.translatableWithFallback("exile_commons.good."+id,label(id).getString()).getString();
+        return title(localized);
+    }
+
+    static String title(String localized) {
+        var text=new StringBuilder(localized.length());
+        boolean start=true;
+        for (int i=0;i<localized.length();) {
+            int point=localized.codePointAt(i);
+            text.appendCodePoint(start?Character.toTitleCase(point):point);
+            start=Character.isWhitespace(point);
+            i+=Character.charCount(point);
+        }
+        return text.toString();
+    }
+
+    static String query(String id) { return id + " " + good(id); }
 
     static Component action(Good row) {
         Component subject = label(row.subject());
@@ -41,10 +58,10 @@ final class SupplyTable {
             case INPUT -> "← " + what;
             case ROOM -> "+ " + what;
             case STAFF -> "+ " + what;
-            case CLOSED -> "× " + what;
-            case PHYSICAL -> "◆ " + what;
+            case CLOSED -> word("reopen", what).getString();
+            case PHYSICAL -> what;
             case BUSY -> "… " + what;
-            case NONE -> row.supply() > 0 ? "↓ " + row.supply() : "→";
+            case NONE -> row.supply() > 0 ? word("missing_units", row.supply()).getString() : word("trade").getString();
         };
     }
 
@@ -52,14 +69,24 @@ final class SupplyTable {
         return Component.translatableWithFallback("town_page.exile_command.supply." + key, english, args);
     }
 
-    private static String rate(int v) {
+    static String rate(int v) {
         return v % 10 == 0 ? Integer.toString(v / 10) : String.format(Locale.ROOT, "%.1f", v / 10.0);
     }
 
-    private static void cell(GuiGraphics g, Font f, String text, int x, int y, int i, int color) {
-        int width = EDGES[i + 1] - EDGES[i] - 4;
-        String shown = f.width(text) <= width ? text : f.plainSubstrByWidth(text, width - f.width("…")) + "…";
-        g.drawString(f, shown, x + EDGES[i], y + 4, color);
+    private static CivicGlyph destination(Good row) {
+        return switch (row.cause()) {
+            case STAFF, CLOSED, BUSY -> CivicGlyph.JOBS;
+            case ROOM -> CivicGlyph.BUILD;
+            case PHYSICAL -> CivicGlyph.STATIONS;
+            case INPUT -> CivicGlyph.TRADE;
+            case NONE -> row.supply() > 0 ? CivicGlyph.DELIVERY : CivicGlyph.TRADE;
+        };
+    }
+
+    static void number(GuiGraphics g, Font font, int x, int y, int start, int end, String text, int ink) {
+        int room = end - start - 4;
+        int left = x + end - 3 - Math.min(room, font.width(text));
+        TownInk.label(g, font, text, left, y + 5, room, ink);
     }
 
     static void findHint(GuiGraphics g, Font f, TableSearch<?> find, int mx, int my, int x, int y, int width, int h) {
@@ -71,47 +98,54 @@ final class SupplyTable {
 
     static void render(GuiGraphics g, Font f, TableSearch<Good> find, List<Good> goods, int x, int y, int w, int step, int scroll,
                        int rows, String selected, boolean keyboard, int mx, int my) {
-        g.fill(x, y, x + w, y + step - 1, 0xFF2A2218);
-        String[] headers = {find.title("Good"), "Make", "Need", "Stock", "Crew", "Next"};
-        for (int i = 0; i < headers.length; i++) cell(g, f, headers[i], x, y, i, GOLD);
-        findHint(g, f, find, mx, my, x, y, FIND, step);
+        var grid = new MarketGrid(w);
+        g.fill(x, y, x + w, y + step - 1, HEAD);
+        TownInk.label(g, f, find.title(word("good").getString()), x + 3, y + 5, grid.nameEnd() - 6, GOLD);
+        number(g, f, x, y, grid.nameEnd(), grid.makeEnd(), word("made").getString(), INK);
+        number(g, f, x, y, grid.makeEnd(), grid.needEnd(), word("used").getString(), INK);
+        number(g, f, x, y, grid.needEnd(), grid.stockEnd(), word("stock").getString(), INK);
+        CivicGlyph.WORKERS.draw(g, x + grid.next() - 15, y + 3);
+        TownInk.label(g, f, word("next").getString(), x + grid.next() + 4, y + 5, 30, GOLD);
+        findHint(g, f, find, mx, my, x, y, grid.nameEnd(), step);
         if (goods.isEmpty()) {
-            g.drawString(f, find.filtered() ? msg("empty", "No matching goods. Esc clears the filter.")
-                    : Component.translatable("trade.exile_command.no_goods"), x + 4, y + step + 4, DIM);
+            TownInk.label(g, f, (find.filtered() ? msg("empty", "No matching goods. Esc clears the filter.")
+                    : Component.translatable("trade.exile_command.no_goods")).getString(), x + 4, y + step + 4, w - 8, DIM);
             return;
         }
         int end = Math.min(goods.size(), scroll + rows);
-        if (goods.size() > rows) {
-            String page = (scroll + 1) + "–" + end + "/" + goods.size();
-            g.drawString(f, page, x + w - 2 - f.width(page), y + 4, DIM);
-        }
-        Good hover = null, focus = null;
-        int fy = 0;
+        if (goods.size() > rows) number(g, f, x, y, grid.next() + 33, w,
+                (scroll + 1) + "–" + end + "/" + goods.size(), DIM);
+        int over = mx < x || mx >= x + w ? -1 : TableIntent.at(scroll, rows, step, my - y - step);
+        int focus = -1;
         for (int i = scroll; i < end; i++) {
             Good r = goods.get(i);
             int ry = y + step * (i - scroll + 1);
-            if (mx >= x && mx < x + w && my >= ry && my < ry + step) {
-                hover = r;
-                g.fill(x, ry, x + w, ry + step, 0x28FFFFFF);
+            if (selected.equals(r.id())) focus = i;
+            row(g, x, ry, w, step - 1, i, i == over, i == focus);
+            int a = x + grid.next();
+            if (over == i && mx >= a) g.fill(a + 1, ry, x + w, ry + step - 1, SELECT);
+            if (r.shortDays() > 0) {
+                g.fill(x + 5, ry + 3, x + 7, ry + 9, WARN);
+                g.fill(x + 5, ry + 11, x + 7, ry + 13, WARN);
             }
-            if (selected.equals(r.id())) {
-                focus = r;
-                fy = ry;
-                g.renderOutline(x, ry, w, step, GOLD);
-            }
-            g.fill(x, ry + step - 1, x + w, ry + step, 0x30FFFFFF);
-            String risk = r.shortDays() > 0 ? "! " : "";
-            cell(g, f, risk + label(r.id()).getString(), x, ry, 0, r.shortDays() > 0 ? WARN : TEXT);
-            cell(g, f, rate(r.madeTenths()), x, ry, 1, r.madeTenths() > 0 ? TEXT : DIM);
-            cell(g, f, rate(r.usedTenths()), x, ry, 2, r.netTenths() < 0 ? WARN : TEXT);
-            cell(g, f, Integer.toString(r.stock()), x, ry, 3, TEXT);
-            cell(g, f, Integer.toString(r.makers()), x, ry, 4, DIM);
-            cell(g, f, mark(r), x, ry, 5, r.subject().isEmpty() && r.supply() == 0 ? DIM : GOLD);
+            TownInk.label(g, f, good(r.id()), x + 11, ry + 5, grid.nameEnd() - 13,
+                    r.shortDays() > 0 ? WARN : INK);
+            number(g, f, x, ry, grid.nameEnd(), grid.makeEnd(), rate(r.madeTenths()), r.madeTenths() > 0 ? INK : DIM);
+            number(g, f, x, ry, grid.makeEnd(), grid.needEnd(), rate(r.usedTenths()), r.netTenths() < 0 ? WARN : INK);
+            number(g, f, x, ry, grid.needEnd(), grid.stockEnd(), Integer.toString(r.stock()), INK);
+            number(g, f, x, ry, grid.stockEnd(), grid.next(), Integer.toString(r.makers()), r.makers() == 0 ? DIM : INK);
+            destination(r).draw(g, a + 5, ry + 3);
+            TownInk.label(g, f, mark(r), a + 19, ry + 5, w - grid.next() - 23, GOLD);
         }
-        Good r = hover != null ? hover : keyboard && (mx < x || mx >= x + w || my < y || my >= y + (rows + 1) * step) ? focus : null;
-        if (r == null) return;
+        int at = over >= 0 ? over : keyboard ? focus : -1;
+        if (at >= 0 && at < end) g.renderComponentTooltip(f, describe(goods.get(at)),
+                over >= 0 ? mx : x + grid.next(), over >= 0 ? my : y + (at - scroll + 1) * step);
+    }
+
+    static List<Component> describe(Good r) {
         List<Component> tip = new ArrayList<>();
-        tip.add(msg("rates", "%s · shift estimate %s made / %s needed", label(r.id()), rate(r.madeTenths()), rate(r.usedTenths())));
+        tip.add(msg("rates", "%s · shift estimate %s made / %s needed", good(r.id()), rate(r.madeTenths()), rate(r.usedTenths())));
+        tip.add(word("whole_stock", r.stock(), r.makers()));
         if (r.traded() > 0) tip.add(msg("volume", "%s traded at local markets since posting", r.traded()));
         if (r.metPercent() >= 0) {
             tip.add(msg("met", "Last household demand met · %s", r.metPercent() + "%"));
@@ -122,6 +156,6 @@ final class SupplyTable {
         if (r.supply() > 0) tip.add(msg("deliver", "Supply gap · %s. Check the Export Post scroll.", r.supply()));
         tip.add(action(r));
         tip.add(msg("keys", "Good → Trade    Next / Enter → follow advice"));
-        g.renderComponentTooltip(f, tip, hover != null ? mx : x + NEXT, hover != null ? my : fy);
+        return tip;
     }
 }

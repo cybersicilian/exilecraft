@@ -20,7 +20,7 @@ class JobOrderTest {
         jobs.posts("builder", 2);
         assertFalse(hire.current(town, jobs));
         assertFalse(new Order(Act.POSTS, "builder", JobBook.MAX_POSTS + 1, List.of(), town, 2).current(town, jobs));
-        var close = new Order(Act.CLOSE, "builder", 1, List.of(), town, 0);
+        var close = new Order(Act.CLOSE, "builder", 1, List.of(), town, 2);
         assertTrue(close.current(town, jobs));
         jobs.close("builder", true);
         assertFalse(close.current(town, jobs));
@@ -29,6 +29,37 @@ class JobOrderTest {
         assertTrue(stop.current(town, jobs));
         jobs.off("cut", true);
         assertFalse(stop.current(town, jobs));
+    }
+
+    @Test void closingATradeReviewsPreciselyThePostsBeingRemoved() {
+        for (int n = 0; n <= JobBook.MAX_POSTS; n++) {
+            jobs.close("miner", false);
+            jobs.posts("miner", n);
+            var row = new JobNetwork.Row("miner", "", 1, n, 0, false, false, "", List.of());
+            var close = Order.toggle(town, row);
+            var reopen = Order.toggle(town, new JobNetwork.Row("miner", "", 0, 0, 0, true, false, "", List.of()));
+            assertFalse(reopen.current(town, jobs));
+            assertTrue(close.current(town, jobs));
+            assertFalse(close.current(UUID.randomUUID(), jobs));
+            assertFalse(new Order(Act.CLOSE, "miner", 2, List.of(), town, n).current(town, jobs));
+            jobs.posts("miner", n == 0 ? 1 : n - 1);
+            assertFalse(close.current(town, jobs));
+            jobs.posts("miner", n);
+            jobs.posts("builder", 2);
+            var buf = Unpooled.buffer();
+            try {
+                Order.CODEC.encode(buf, close);
+                Order.CODEC.encode(buf, reopen);
+                assertEquals(close, Order.CODEC.decode(buf));
+                assertTrue(close.current(town, jobs));
+                jobs.close("miner", true);
+                assertEquals(0, jobs.posts("miner"));
+                assertEquals(2, jobs.posts("builder"));
+                assertFalse(close.current(town, jobs));
+                assertTrue(Order.CODEC.decode(buf).current(town, jobs));
+                assertFalse(buf.isReadable());
+            } finally { buf.release(); }
+        }
     }
 
     @Test void anotherCommanderCannotMoveOrReleaseAnUpdatedGroup() {

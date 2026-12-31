@@ -245,24 +245,14 @@ public enum CardGlyph {
             "....###....",
             "...........");
 
-    public static final int SIZE = 11;
-    private final int[] body = new int[SIZE], highlight = new int[SIZE];
-    private final int ink, light;
+    public static final int SIZE = PixelMark.SIZE;
+    final PixelMark mark;
 
     CardGlyph(int ink, int light, String... rows) {
-        this.ink = DuskArt.opaque(ink);
-        this.light = DuskArt.opaque(light);
-        for (int y = 0; y < SIZE; y++) {
-            for (int x = 0; x < SIZE; x++) {
-                char pixel = rows[y].charAt(x);
-                if (pixel == '#') body[y] |= 1 << x;
-                if (pixel == '+') highlight[y] |= 1 << x;
-            }
-        }
+        mark = new PixelMark(ink, light, rows);
     }
 
     void draw(GuiGraphics g, int x, int y) {
-        DuskArt.bitmap(g, x, y, body, SIZE, SIZE, ink);
-        DuskArt.bitmap(g, x, y, highlight, SIZE, SIZE, light);
+        mark.draw(g, x, y);
     }
 }

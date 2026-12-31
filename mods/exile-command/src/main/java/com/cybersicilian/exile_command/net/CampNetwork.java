@@ -158,7 +158,12 @@ public final class CampNetwork {
             if (!(ctx.player() instanceof ServerPlayer p)) return;
             var session = Sessions.civic(p);
             if (session == null) return;
-            PacketDistributor.sendToPlayer(p, PostRules.commons() ? CommonsCamp.order(p, session, m) : Book.EMPTY);
+            var page = PostRules.commons() ? CommonsCamp.order(p, session, m) : Book.EMPTY;
+            PacketDistributor.sendToPlayer(p, page);
+            if (page.result() != Result.DENIED && p.connection.hasChannel(WorkDirectory.Roll.TYPE)) {
+                var roll = com.cybersicilian.exile_command.compat.CommonsSkills.roll(p, session, page);
+                if (roll != null) PacketDistributor.sendToPlayer(p, roll);
+            }
         }));
     }
 }

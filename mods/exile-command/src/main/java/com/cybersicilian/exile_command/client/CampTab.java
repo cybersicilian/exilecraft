@@ -9,6 +9,7 @@ import com.cybersicilian.exile_command.net.CampNetwork.Result;
 import com.cybersicilian.exile_command.role.Task;
 import java.util.ArrayList;
 import java.util.List;
+import com.cybersicilian.exile_command.net.WorkDirectory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -24,15 +25,48 @@ import org.lwjgl.glfw.GLFW;
 
 /** A live checklist on the town page. Every actionable row goes straight to the corresponding tool. */
 public final class CampTab {
-    private static final int GOLD = TownInk.GOLD, TEXT = TownInk.INK, WARN = TownInk.WARN;
+    private record Target(java.util.UUID town, CampRows kind, int entity, String name, int operation) {}
+    private List<Target> targets = List.of();
+    private final TableIntent<Target, Target> intent = new TableIntent<>(r -> r);
     private List<CampRows> actions = List.of();
     private CampRows entry(int index) { return index < actions.size() ? actions.get(index) : CampRows.PERSON; }
 
     private final TacticalScreen screen;
     private Book book = Book.EMPTY;
+    private WorkDirectory.Roll survey;
+
+    static boolean accepts(Book page, WorkDirectory.Roll roll) {
+        return roll != null && page.result() != Result.DENIED && page.town().equals(roll.town())
+                && page.revision() == roll.revision();
+    }
+
+    public static void reading(com.cybersicilian.exile_command.net.PostingNetwork.Reading msg) {
+        if (Minecraft.getInstance().screen instanceof TacticalScreen t && t.townPage.posting.accept(msg) && msg.accepted()) {
+            if (t.townPage.hiring()) {
+                t.townPage.close();
+                t.closeTools();
+            }
+            t.townPage.camp.ask();
+            JobsTab.ask();
+        }
+    }
+
+    public static void roll(WorkDirectory.Roll roll) {
+        if (Minecraft.getInstance().screen instanceof TacticalScreen t) {
+            var tab = t.townPage.camp;
+            if (accepts(tab.book, roll)) {
+                tab.survey = roll;
+                var follow = t.townPage.posting.next(roll.town());
+                if (follow != null) PacketDistributor.sendToServer(follow);
+            }
+        }
+    }
+
+    WorkDirectory.Roll survey() { return survey; }
+    boolean authorized() { return received && book.result() != Result.DENIED; }
     private Order review;
     private int age, focus = -1;
-    private boolean pending, received, enterHeld, keyboard;
+    private boolean pending, received, keyboard;
 
     CampTab(TacticalScreen screen) { this.screen = screen; }
 
@@ -42,6 +76,39 @@ public final class CampTab {
 
     public static void received(Book message) {
         if (Minecraft.getInstance().screen instanceof TacticalScreen t) t.townPage.camp.update(message);
+    }
+
+    private Target target(int at) {
+        var sett = book.settlement();
+        var kind = entry(at);
+        if (kind == CampRows.PERSON) {
+            var r = book.people().get(at - actions.size());
+            return new Target(book.town(), kind, r.entity(), r.name(), 0);
+        }
+        int operation = switch (kind) {
+            case ARRIVALS -> sett.empty() ? 0 : sett.recruiting() ? 1 : 2;
+            case INVITATION -> book.offer().ready() ? 0 : book.offer().left() == 0 ? 1 : 2;
+            case GATHERING -> sett.scouting() ? 1 : 0;
+            case CREW -> book.state().active() ? 1 : 0;
+            case GROWTH -> book.state().directed() ? 1 : 0;
+            case WOODLOT, PIT -> {
+                var s = kind == CampRows.WOODLOT ? book.timber() : book.stone();
+                yield s.allowed() ? s.source().ordinal() : -1;
+            }
+            case YARD -> camp() && book.yard().usable() == 0 && book.yard().planned() ? 0 : paintYard() ? 1 : 2;
+            case SHOP, LODGE -> camp() ? 0 : 1;
+            default -> 0;
+        };
+        return new Target(book.town(), kind, -1, "", operation);
+    }
+
+    Book latest() { return book; }
+    boolean founding() { return received && book.result() != Result.DENIED && camp(); }
+    boolean confirmingStart() { return reviewing(Act.PIONEER); }
+    boolean waiting() { return pending; }
+
+    void settle() {
+        if (founding() && book.settlement().empty() && book.offer().space() && !pending) act(Act.PIONEER);
     }
 
     private void update(Book latest) {
@@ -67,6 +134,9 @@ public final class CampTab {
         }
         actions = next;
         book = latest;
+        if (!accepts(latest, survey)) survey = null;
+        targets = latest.result() == Result.DENIED ? List.of()
+                : java.util.stream.IntStream.range(0, rows()).mapToObj(this::target).toList();
         if (latest.result() != Result.VIEW) pending = false;
         if (review != null && !review.equals(Order.from(latest, review.act()))) {
             review = null;
@@ -100,10 +170,6 @@ public final class CampTab {
 
     void pointer() { keyboard = false; }
 
-    void released(int key) {
-        if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) enterHeld = false;
-    }
-
     private void readFocus() {
         if (book.result() == Result.DENIED || focus < 0 || focus >= rows()) return;
         Row r = row(focus);
@@ -128,10 +194,8 @@ public final class CampTab {
             return true;
         }
         if (key != GLFW.GLFW_KEY_ENTER && key != GLFW.GLFW_KEY_KP_ENTER) return false;
-        if (enterHeld) return true;
-        enterHeld = true;
         if (focus < first || focus >= first + visible || focus >= rows()) focus = first;
-        else click(focus);
+        else activate(focus);
         keyboard = true;
         if (screen.townPage.watchingCamp()) readFocus();
         return true;
@@ -156,6 +220,15 @@ public final class CampTab {
     }
 
     void click(int row) {
+        if (row < 0 || row >= targets.size()) return;
+        if (intent.accept(row, targets.get(row))) activate(row);
+        else {
+            cancel();
+            screen.toast(TownInk.word("pick_again"));
+        }
+    }
+
+    private void activate(int row) {
         if (row < 0 || row >= rows() || book.result() == Result.DENIED || pending) return;
         keyboard = false;
         if (focus != row) cancel();
@@ -232,7 +305,7 @@ public final class CampTab {
         return cost();
     }
 
-    private record Row(Item icon, Component title, Component state, Component action, Component detail, boolean warn) {}
+    record Row(Item icon, Component title, Component state, Component action, Component detail, boolean warn) {}
 
     private Component shortage(boolean timber, Component fallback) {
         var lack = book.lacking().stream().filter(l -> l.timber() == timber).findFirst();
@@ -300,7 +373,7 @@ public final class CampTab {
                 if (!lots.isEmpty()) {
                     if (lots.stream().allMatch(d -> d.view().priority() == 0))
                         return new Row(Items.REDSTONE_TORCH, text("yard"), text("yard_paused"), text("zones"), text("yard_resume"), true);
-                    if (lots.stream().noneMatch(d -> d.view().priority() != 0 && d.cells().size() >= 36))
+                    if (lots.stream().noneMatch(d -> d.view().priority() != 0 && d.fitsYard()))
                         return new Row(Items.LEAD, text("yard"), text("yard_small"), text("zones"), text("yard_pending_tip"), true);
                 }
                 String key = book.settlement().empty() ? "yard_ready" : !book.state().active() ? "resting" : "yard_pending";
@@ -400,7 +473,13 @@ public final class CampTab {
 
     private boolean reviewing(Act act) { return review != null && review.act() == act; }
 
-    private Row person(int index) {
+    int visibleResident(int entity) {
+        if (entity >= 0) for (int i = 0; i < book.people().size(); i++)
+            if (book.people().get(i).entity() == entity) return i;
+        return -1;
+    }
+
+    Row person(int index) {
         var r = book.people().get(index);
         var label = r.name().isEmpty() ? text("person", index + 1) : Component.literal(r.name());
         var job = r.trade().isEmpty() ? text("hand") : SupplyTable.label(r.trade());
@@ -412,11 +491,12 @@ public final class CampTab {
     }
 
     void render(GuiGraphics g, Font font, int x, int y, int w, int h, int first, int count, int mx, int my) {
-        g.fill(x, y, x + w, y + h - 1, TownInk.HEAD);
-        var head = text("header", first + 1, Math.min(rows(), first + count), rows());
-        g.drawString(font, font.plainSubstrByWidth(head.getString(), w - 6), x + 3, y + 4, GOLD);
+        var grid = new CampTable(w);
+        int over = mx >= x && mx < x + w && my >= y + h ? first + (my - y - h) / h : -1;
+        intent.paint(targets, first, count, over, mx, my);
+        grid.head(g, font, x, y, h, first, count, rows(), pending);
         if (book.result() == Result.DENIED) {
-            g.drawString(font, text(received ? "denied" : "loading"), x + 3, y + h + 4, WARN);
+            TownInk.label(g, font, text(received ? "denied" : "loading").getString(), x + 3, y + h + 4, w - 6, TownInk.WARN);
             return;
         }
         List<Component> tip = new ArrayList<>();
@@ -424,25 +504,14 @@ public final class CampTab {
             int at = first + i, top = y + (i + 1) * h;
             Row row = row(at);
             boolean hover = mx >= x && mx < x + w && my >= top && my < top + h;
-            g.fill(x, top, x + w, top + h - 1, focus == at ? TownInk.SELECT : hover ? TownInk.HEAD
-                    : (at & 1) == 0 ? TownInk.BED : TownInk.BG);
-            if (focus == at) g.fill(x, top, x + 2, top + h - 1, GOLD);
-            int middle = top + h / 2;
-            TownInk.icon(g, row.icon, x + 10, middle);
-            int col = 106 + (w - 298) / 4;
-            TownInk.label(g, font, row.title.getString(), x + 19, middle - 4, col - 22, TEXT);
-            if (row.warn) g.drawString(font, "!", x + col, middle - 4, WARN, false);
-            TownInk.label(g, font, row.state.getString(), x + col + 8, middle - 4, w - col - 71, row.warn ? WARN : TownInk.PALE);
-            boolean primary = book.settlement().empty() && entry(at) == CampRows.ARRIVALS;
-            g.fill(x + w - 60, top + 1, x + w, top + h - 2, review != null && focus == at ? 0xFF744528
-                    : primary ? TownInk.SELECT : TownInk.HEAD);
-            if (primary) g.renderOutline(x + w - 60, top + 1, 60, h - 3, GOLD);
-            g.drawCenteredString(font, font.plainSubstrByWidth(row.action.getString(), 56), x + w - 30, middle - 4, GOLD);
-            g.fill(x, top + h - 1, x + w, top + h, TownInk.SEAM);
+            boolean primary = book.settlement().empty() && entry(at) == CampRows.ARRIVALS && book.offer().space();
+            grid.line(g, font, x, top, h, at, entry(at), row, hover, focus == at,
+                    primary, review != null && focus == at, pending);
             if (keyboard ? focus == at : hover) {
                 tip.add(row.title);
                 tip.add(row.state);
                 tip.add(row.detail);
+                tip.add(row.action);
             }
         }
         if (!tip.isEmpty()) {
