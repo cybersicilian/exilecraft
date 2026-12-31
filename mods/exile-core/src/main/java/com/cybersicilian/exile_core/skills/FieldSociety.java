@@ -282,26 +282,15 @@ public final class FieldSociety {
         var d=state(p);
         var keeper=p.serverLevel().getEntity(resident);
         if (!d.getBoolean("tab") && keeper!=null) state(keeper).remove("tally"+Characters.id(p));
-        for (String key:List.of("debt","creditor","leftCounter","onLoan","tab","grace","dashUntil","dashRoom",
+        CounterCredit.clear(p,d);
+        for (String key:List.of("debt","creditor","leftCounter","tab","grace","dashUntil","dashRoom",
                 "dashHost","dashWorld","dashDebt")) d.remove(key);
     }
 
-    static boolean borrow(PerkAction c,boolean drink) {
-        if(c.data.getLong("debt")>0 || !(c.mob instanceof Merchant trader) || trader.getTradingPlayer()!=null) return false;
-        for(var offer:trader.getOffers()) {
-            long due=ShopPrice.coins(offer);
-            if(due<=0 || due>128 || !ShopPrice.goods(offer).isEmpty() || offer.isOutOfStock() || ShopPrice.buysFromPlayer(offer)) continue;
-            if(drink && !TavernPerks.round(offer.getResult())) continue;
-            c.data.putLong("debt",due); c.data.putUUID("creditor",c.mob.getUUID());
-            c.data.putBoolean("tab",drink); start(c.p,"grace",200);
-            if(!drink) {
-                c.data.remove("leftCounter");
-                state(c.mob).putLong("tally"+Characters.id(c.p),due);
-                c.h.shrink(1); c.data.putString("onLoan",name(offer.getResult())); }
-            give(c.p,offer.getResult().copy()); trader.notifyTrade(offer);
-            return c.say("−"+Purse.format(due));
-        } return false;
+    static boolean borrow(PerkAction c, boolean drink) {
+        return CounterCredit.borrow(c, drink);
     }
+
     static boolean wave(PerkAction c) {
         c.mob.swing(InteractionHand.MAIN_HAND); c.mob.getLookControl().setLookAt(c.p);
         if(!state(c.mob).getBoolean("met"+Characters.id(c.p))) {
@@ -416,8 +405,9 @@ public final class FieldSociety {
             if (!tab && !atCounter) d.putBoolean("leftCounter", true);
             boolean due = tab ? !active(p,"grace") && LocalSky.nightAt(p.serverLevel(),p.blockPosition())
                     : atCounter && d.getBoolean("leftCounter")
-                    && !(FeatKit.feat(p,"borrower") && d.getString("onLoan").equals(name(p.getMainHandItem())));
-            if (due && Purse.pay(p,d.getLong("debt"))) {
+                    && !CounterCredit.inUse(p,d);
+            if (due && CounterCredit.pay(p,d)) {
+                CounterCredit.clear(p,d);
                 if (!tab) state(keeper).remove("tally"+Characters.id(p));
                 if (tab) {
                     d.remove("dashUntil");

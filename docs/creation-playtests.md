@@ -282,7 +282,7 @@ Use a disposable account with two sleepers. Log the character ID, remaining time
 | Stranger's Welcome | `stranger_s_welcome` | Knock at your first door in town. Compare with the control character. The first house you knock at in a new town gives you a bed for the night. |
 | Guest Right | `guest_right` | Compare both characters under the same conditions. Under a roof where you have eaten, no one may lay a hand on you. |
 | Hearth Friend | `hearth_friend` | Rest at a lit hearth. Compare with the control character. Any lit hearth counts as your own for warming, drying and resting. |
-| Borrower | `borrower` | Compare both characters under the same conditions. Tools lent to you by a townsperson are never asked back while you use them. |
+| Borrower | `borrower` | Start without Tally Stick. Pick a quoted tool with an empty hand. Compare a refusal and a changed price. Leave, return with the loan in hand, then switch to an identical tool. Count purse, loose beads, stock and treasury on issue, payment and discharge. Check an older debt separately. |
 | Free Sample | `free_sample` | Sample one item. Compare stock and gem beads, then request another sample that day. |
 | Good Tipper | `good_tipper` | Compare stock and purse before and after one tip. Try an empty purse. |
 | Regular | `regular` | Visit the same tavern three times. Follow the seat guide. Return wet by day and try sleeping there at night. |

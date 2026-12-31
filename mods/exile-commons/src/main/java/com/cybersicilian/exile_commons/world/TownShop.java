@@ -125,6 +125,7 @@ public final class TownShop {
 
     /** Mod init (#2514): townsfolk answer for their shop counter (#2508) and post everyday errands (#2279). */
     public static void init() {
+        com.cybersicilian.exile_core.skills.CounterCredit.register(new TownCredit());
         CounterTrade.answer(new CounterParty());
         TownHaggle.init();   // their prices can be talked down, by temper, custom and tongue (#2280)
         TownErrands.init();

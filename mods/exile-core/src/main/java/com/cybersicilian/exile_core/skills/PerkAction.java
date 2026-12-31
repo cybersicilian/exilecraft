@@ -102,7 +102,7 @@ final class PerkAction {
     // A menu is a short-lived offer, never authority to run an action on another target.
     record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world,
             UUID owner, UUID target, UUID vehicle, Hitchhiking.Target ride, BlockPos block, BlockPos fluid, ItemStack main, ItemStack off, Set<String> ids,
-            boolean crouched, ItemStack selected, Map<String,ItemStack> hats) {
+            boolean crouched, ItemStack selected, Map<String,ItemStack> hats, CounterCredit.Quote loan) {
         boolean valid(PerkAction c,String id) {
             if (!world.equals(c.l.dimension()) || expires < c.now || !ids.contains(id)
                     || !owner.equals(Characters.id(c.p)) || !ItemStack.matches(main,c.h) || !ItemStack.matches(off,c.o))
@@ -172,6 +172,7 @@ final class PerkAction {
             }
             var hats = HatTricks.options(c,rows,ids);
             RescueLine.options(c,rows,ids);
+            var loan = CounterCredit.options(c,rows,ids);
             HoardStock.options(c,rows,ids);
             GiftHorse.options(c,rows,ids);
             Moonsworn.options(c,rows,ids);
@@ -180,7 +181,7 @@ final class PerkAction {
             else {
                 offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
                         c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.ride,c.block?c.b:null,c.fluid,
-                        c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats));
+                        c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats,loan));
                 ToClient.send(p,new Choices(rows));
             }
             return;
@@ -196,7 +197,7 @@ final class PerkAction {
             if (hats.isEmpty()) { Cue.no(p); return; }
             offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
                     c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.ride,c.block?c.b:null,c.fluid,
-                    c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats));
+                    c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats,null));
             ToClient.send(p,new Choices(rows));
             return;
         }
@@ -207,6 +208,11 @@ final class PerkAction {
         }
         if (id.startsWith(RescueLine.PREFIX)) {
             if (!RescueLine.pick(c.p,id)) Cue.no(p);
+            else p.swing(InteractionHand.MAIN_HAND,true);
+            return;
+        }
+        if (id.startsWith(CounterCredit.PREFIX)) {
+            if (!CounterCredit.accept(c,offer.loan(),id)) Cue.no(p);
             else p.swing(InteractionHand.MAIN_HAND,true);
             return;
         }

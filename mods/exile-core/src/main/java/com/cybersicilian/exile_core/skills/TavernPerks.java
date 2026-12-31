@@ -61,7 +61,7 @@ final class TavernPerks {
     }
 
     static boolean tab(PerkAction c) {
-        if (c.data.getLong("debt") > 0) return false;
+        if (c.data.getLong("debt") > 0 || !CounterCredit.serves(c)) return false;
         if (FieldSociety.borrow(c, true)) return true;
         // A counter with no strong drink in its ordinary offers can pour the house mug.
         c.data.putLong("debt", 2);
@@ -105,6 +105,7 @@ final class TavernPerks {
         if (Buildings.venue(p,"tavern").filter(room -> room.key()==d.getLong("dashRoom")).isPresent()) return;
         if (!ready(p,"dashDay",24000)) return;
         long skipped=d.getLong("debt");
+        CounterCredit.clear(p,d);
         d.remove("debt");
         d.remove("tab");
         d.remove("creditor");
