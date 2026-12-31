@@ -518,14 +518,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 11:03 MST** · codex-mcp-client · `h-099562` — Nightly .10 Compact 4 GiB and Seattle 8 GiB checks (#3838, #3709). **Next:** After clearance, h-359b96 coordinate tools/perf/check_release.py and verify five-pack supervisor, performance and restart.
-- **2026-12-31 10:27 MST** · codex-mcp-client · `h-97aeeb` — Analog Signal Wire, Powered Controls and Relay Recipes (#3838). **Next:** After the hold run SignalWireGameTest in the pack.
-- **2026-12-31 10:19 MST** · codex-mcp-client · `h-6795f6` — Chamber-gated batches (#3848). **Next:** Serial #3849 tests.
-- **2026-12-31 09:57 MST** · codex-mcp-client · `h-f10b6b` — Tiered Control Panels and paid parallel batches (#3846, #3848). **Next:** Serial #3849 after #3838 hold.
-- **2026-12-31 09:10 MST** · codex-mcp-client · `h-60e674` — Whole Wall Controls (#3821). **Next:** P01 under #3838.
-- **2026-12-31 08:31 MST** · codex-mcp-client · `h-338e7b` — Signal Dial 5128789f98 (#3821). **Next:** Keep #3838 hold.
-- **2026-12-31 08:16 MST** · codex-mcp-client · `h-1e2996` — Rune alarm 7ce63c615f (#3838). **Next:** Hold builds.
-- **2026-12-31 08:09 MST** · codex-mcp-client · `h-247222` — Dial Clearance (#3821) after connected panels 90c61d1ca. **Next:** Check panel joins and both Use routes in P01.
 <!-- /composite:deltas -->
 
 ## Updating this document
