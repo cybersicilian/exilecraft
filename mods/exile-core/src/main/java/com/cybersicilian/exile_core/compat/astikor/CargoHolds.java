@@ -61,7 +61,11 @@ public final class CargoHolds {
         if (cart.level().isClientSide()) return;
         VehicleKind kind = kind(cart).orElse(null);
         if (kind == null) return;
-        ((CartLoad) cart).exile$setLoad(Math.min(1.0F, Loads.of(cart, kind.slots) / kind.capacity));
+        CartLoad load = (CartLoad) cart;
+        float share = Math.min(1.0F, Loads.of(cart, kind.slots) / kind.capacity);
+        // The last stretch is still priced at the old weight, even when a barrow tips before its next tick.
+        if (share != load.exile$load() && cart instanceof CartLoad.Travel trip) trip.exile$settleHaul();
+        load.exile$setLoad(share);
         drag(cart);
     }
 

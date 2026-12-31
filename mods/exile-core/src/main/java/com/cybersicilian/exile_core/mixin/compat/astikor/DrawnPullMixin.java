@@ -1,14 +1,16 @@
 package com.cybersicilian.exile_core.mixin.compat.astikor;
 
-import com.cybersicilian.exile_core.progress.WorkEvidence;
-import com.cybersicilian.exile_core.compat.astikor.CartLoad;
-import net.minecraft.world.phys.Vec3;
 import com.cybersicilian.exile_core.compat.astikor.CargoHolds;
+import com.cybersicilian.exile_core.compat.astikor.CartLoad;
+import com.cybersicilian.exile_core.progress.WorkEvidence;
 import com.jusipat.astikorcartsredux.entity.AbstractDrawnEntity;
 import com.jusipat.astikorcartsredux.entity.HandCartEntity;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,14 +19,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * A load drags on whoever draws the cart: taken off the one who lets go, put on the one who takes hold. A person
- * drawing it also pays calories for the ground covered, summed each tick and charged once a second (#912). Also lets
- * townsfolk ({@link PathfinderMob}) pull a {@link HandCartEntity} on town errands (#1859).
+ * Apply drag to the current puller. Charge a player for horizontal distance once per second and
+ * whenever the load or puller changes (#912, #3774). Townsfolk can draw hand carts on errands (#1859).
  */
 @Mixin(value = AbstractDrawnEntity.class, remap = false)
-abstract class DrawnPullMixin {
-    @Unique
-    private double exile$hauled;
+abstract class DrawnPullMixin implements CartLoad.Travel {
+    @Unique private double exile$hauled;
+    @Unique private Vec3 exile$drawnAt;
     @Unique private Vec3 exile$loadedAt;
     @Unique private java.util.UUID exile$hauler;
 
@@ -39,16 +40,30 @@ abstract class DrawnPullMixin {
         }
     }
 
+    // A second player may try to take an occupied cart. Only a real change ends a trip.
     @Inject(method = "setPulling", at = @At("HEAD"))
-    private void exile$letGo(Entity next, CallbackInfo ci) {
-        Entity now = ((AbstractDrawnEntity) (Object) this).pulling;
-        if (now != null && now != next) CargoHolds.release(now);
+    private void exile$beforeHitch(Entity next, CallbackInfo ci, @Share("oldPuller") LocalRef<Entity> before) {
+        before.set(((AbstractDrawnEntity) (Object) this).getPulling());
     }
 
-    @Inject(method = "setPulling", at = @At("TAIL"))
-    private void exile$takeHold(Entity next, CallbackInfo ci) {
+    @Inject(method = "setPulling", at = @At("RETURN"))
+    private void exile$afterHitch(Entity next, CallbackInfo ci, @Share("oldPuller") LocalRef<Entity> before) {
+        AbstractDrawnEntity self = (AbstractDrawnEntity) (Object) this;
+        Entity old = before.get();
+        Entity current = self.getPulling();
+        if (old == current || self.level().isClientSide()) return;
+        if (old instanceof ServerPlayer player) exile$measure(self, player, true);
+        if (old != null) CargoHolds.release(old);
+        exile$hauled = 0;
+        exile$drawnAt = current instanceof ServerPlayer ? self.position() : null;
         exile$loadedAt = null;
-        CargoHolds.drag((AbstractDrawnEntity) (Object) this);
+        CargoHolds.drag(self);
+    }
+
+    @Override
+    public void exile$settleHaul() {
+        AbstractDrawnEntity self = (AbstractDrawnEntity) (Object) this;
+        if (self.getPulling() instanceof ServerPlayer player) exile$measure(self, player, true);
     }
 
     /** At every return: the wheelbarrow's own pulled tick skips Astikor's, but the entity tick runs for all. */
@@ -68,13 +83,24 @@ abstract class DrawnPullMixin {
             WorkEvidence.credit(hauler, "haul");
             exile$loadedAt = self.position();
         }
-        if (!(puller instanceof ServerPlayer player)) {
-            exile$hauled = 0;
-            return;
+        if (puller instanceof ServerPlayer player) exile$measure(self, player, self.tickCount % 20 == 0);
+    }
+
+    /**
+     * Astikor moves the cart in pulledTick, outside its entity tick. By the time we sample it,
+     * vanilla can already have reset xo and zo. Measure successive horizontal positions instead.
+     * Settle on release as well, so a short trip belongs to the player who drew the cart.
+     */
+    @Unique
+    private void exile$measure(AbstractDrawnEntity self, ServerPlayer player, boolean settle) {
+        Vec3 here = self.position();
+        if (exile$drawnAt != null && here != exile$drawnAt) {
+            exile$hauled += Math.hypot(here.x - exile$drawnAt.x, here.z - exile$drawnAt.z);
         }
-        exile$hauled += Math.hypot(self.getX() - self.xo, self.getZ() - self.zo);
-        if (self.tickCount % 20 != 0) return;
-        CargoHolds.haul(player, self, exile$hauled);
-        exile$hauled = 0;
+        exile$drawnAt = here;
+        if (settle && exile$hauled > 0) {
+            CargoHolds.haul(player, self, exile$hauled);
+            exile$hauled = 0;
+        }
     }
 }

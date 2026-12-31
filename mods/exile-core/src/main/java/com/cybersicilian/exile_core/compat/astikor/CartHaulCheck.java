@@ -46,7 +46,38 @@ final class CartHaulCheck {
         }
         double twenty = CargoHolds.haul(player, cart, 20);
         if (Math.abs(twenty - 2 * ten) > 1e-6) { helper.fail("Twenty blocks cost " + twenty + ", ten cost " + ten); return; }
-        cart.discard();
+        try {
+            shortHauls(helper, cart, player, reserve);
+        } finally {
+            if (cart.getPulling() != null) cart.setPulling(null);
+            cart.discard();
+        }
         helper.succeed();
+    }
+
+    /** Exercise the hitch and the real position samples, including trips shorter than the 20-tick debit. */
+    private static void shortHauls(GameTestHelper helper, AbstractCargoCart cart, ServerPlayer player, CalorieReserve reserve) {
+        cart.setItem(0, new ItemStack(Items.STONE, 24));
+        CargoHolds.weigh(cart);
+        var home = cart.position();
+        double start = reserve.calories();
+        cart.setPulling(player);
+        helper.assertTrue(cart.getPulling() == player, "First hitch refused");
+        cart.setPos(home.add(0.6, 0.5, 0.8));
+        cart.setPulling(null);
+        // One horizontal block with a quarter of the hand cart's 96-stone capacity.
+        helper.assertTrue(Math.abs(start - reserve.calories() - 0.125) < 1e-6, "Short haul lost or height billed");
+
+        cart.setPulling(player);
+        helper.assertTrue(cart.getPulling() == player, "Second hitch refused");
+        cart.setPos(home);
+        cart.setItem(0, ItemStack.EMPTY);
+        CargoHolds.weigh(cart);
+        helper.assertTrue(Math.abs(start - reserve.calories() - 0.25) < 1e-6, "Unloading erased the return trip");
+        cart.setPos(home.add(0, 0, 1));
+        cart.setItem(0, new ItemStack(Items.STONE, 24));
+        CargoHolds.weigh(cart);
+        cart.setPulling(null);
+        helper.assertTrue(Math.abs(start - reserve.calories() - 0.25) < 1e-6, "A new load charged an empty leg");
     }
 }

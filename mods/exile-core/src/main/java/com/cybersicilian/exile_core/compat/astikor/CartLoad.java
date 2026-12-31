@@ -8,4 +8,9 @@ public interface CartLoad {
     float exile$load();
 
     void exile$setLoad(float share);
+
+    /** Drawn vehicles settle the ground already covered before the cargo changes weight. */
+    interface Travel {
+        void exile$settleHaul();
+    }
 }
