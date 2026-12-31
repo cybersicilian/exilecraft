@@ -104,9 +104,11 @@ final class ConsoleFace {
         ink.text(name,W*.5,-22,471,39,CREAM);
         if(ink.close && !ink.shell.skin().radiance().press()) {
             CaseFittings.well(ink,33,12,462,347,16,32,12,cast,shade(brass,.79));
+            EtchedBus.drive(ink);
             int pipe=era==Era.HEARTH?cast:brass;
             for(int i=0;i<2;i++) {
                 double x=i==0?1:W-67;
+                if(PanelHardware.coupling(ink,i==0)) continue;
                 tube(ink,x,151,66,42,pipe);
                 ink.mould.shoe(i==0?12:W-40,136,28,72,2.5,21,pipe,shade(pipe,1.42));
                 ink.mould.shoe(i==0?42:W-58,144,16,56,2.5,16,shade(pipe,.79),pipe);
@@ -118,7 +120,7 @@ final class ConsoleFace {
         engine(ink,m.rig,view,m.phase(),moving,(load&1)!=0,(load&2)!=0,
                 PlateMotion.fault(kind),heating,m.glass);
         CaseFittings.well(ink,38,370,452,58,10,16,6.7,cast,shade(brass,.86));
-        progress(ink,52,386,424,24,m.progress(),kind);
+        PanelHardware.gauge(ink,m.progress(),kind);
     }
 
     private static void gauges(WorldInk ink,Plate plate,Kind kind,PlateMotion m) {
@@ -127,10 +129,15 @@ final class ConsoleFace {
             diagnostics(ink,state(plate,kind),kind);
             return;
         }
-        if(ink.close) SightRail.draw(ink,plate,m,count);
+        double seat=count==1?357:count==2?326:242;
+        if(ink.close) {
+            if (m.sights.isEmpty())
+                EtchedBus.dials(ink,dialBox(count,0),dialBox(count,count-1),seat);
+            SightRail.draw(ink,plate,m,count);
+        }
         for(int i=0;i<count;i++) {
             var box=dialBox(count,i);
-            if(ink.close) CaseFittings.dialSeat(ink,box.cx(),box.cy(),box.w(),count==1?357:count==2?326:242);
+            if(ink.close) CaseFittings.dialSeat(ink,box.cx(),box.cy(),box.w(),seat);
             PanelMeters.console(ink,box,m.scale(i,plate.gauges().get(i)),m.travel(i),m.needle(i));
         }
     }
@@ -153,6 +160,7 @@ final class ConsoleFace {
 
     private static void stock(WorldInk ink,Plate plate,Kind kind) {
         int load=plate.glance().load();
+        if(ink.close) EtchedBus.stock(ink,stockBox(0));
         for(int i=0;i<2;i++) {
             boolean present=(load&(1<<i))!=0;
             var box=stockBox(i);

@@ -97,7 +97,7 @@ final class WallView {
         deck.beginFront();
         for (var seat:layout.seats()) {
             var tile=seat.tile();
-            ink.shape=tile.shape();
+            ink.fitted(master==null?null:master.level(),panel.at(),tile);
             ink.push(seat.x(),seat.y(),1,1);
             if (tile.operator()) {
                 ConsoleFace.operate(ink,panel,motion,deck.switches,hits,now,null);

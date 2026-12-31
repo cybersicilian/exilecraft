@@ -7,6 +7,7 @@ import static com.cybersicilian.exile_core.ui.client.machine.WorldInk.*;
 import static java.lang.Math.*;
 
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Era;
+import net.minecraft.util.FastColor;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -29,10 +30,28 @@ final class CabinetSeam {
         return contours;
     }
 
-    static int alloy(WorldInk ink) { return ink.shell.skin().trim(); }
-    static int iron(WorldInk ink) { return ink.shell.skin().casting(); }
+    static int alloy(WorldInk ink) {
+        int trim=ink.shell.skin().trim();
+        return ink.metal==null?trim:FastColor.ARGB32.lerp(.88f,trim,ink.metal.metal());
+    }
+    static int iron(WorldInk ink) {
+        int casting=ink.shell.skin().casting();
+        return ink.metal==null?casting:FastColor.ARGB32.lerp(.54f,casting,shade(ink.metal.metal(),.48));
+    }
 
     static void connect(WorldInk ink,Era era) {
+        var local=ink.metal;
+        if (!ink.receiver) {
+            ink.sharedEdges=ink.shape.joins() & (LEFT|RIGHT|TOP|BOTTOM);
+            ink.metal=ink.rim;
+        }
+        casing(ink);
+        // Both halves of a connector need the same footprint on mixed-grade walls.
+        if (!ink.receiver && ink.close && ink.shape.joined()) EtchedBus.draw(ink,era);
+        ink.metal=local;
+    }
+
+    private static void casing(WorldInk ink) {
         var shell=ink.shell;
         var mould=ink.mould;
         var p=profile(new Key(ink.shape.joins(),shell.corner(),shell.lip()));
@@ -51,8 +70,7 @@ final class CabinetSeam {
         p[6].sweep(mould,crown,p[7],crown-1.5,shade(gold,1.24));
         p[7].sweep(mould,crown-1.5,p[7],1,shade(gold,.39));
         p[7].close(ink);
-        if (!ink.receiver && ink.close) EtchedBus.draw(ink,era);
-        // One web across each joint. The narrow mating faces end on the same plane.
+        // A receiver can still have independent, unlinked neighbours.
         boolean l=ink.joins(LEFT),r=ink.joins(RIGHT),t=ink.joins(TOP),b=ink.joins(BOTTOM);
         double half=clamp(shell.lip()*1.28,14,19);
         for(int side=0;side<2;side++) {

@@ -45,7 +45,10 @@ final class ConsoleStation {
         for(int i=0;i<controls.size();i++) {
             var h=controls.get(i);
             var box=sockets.get(i);
-            painter.accept(h,fit(ink,h,box));
+            var plane=fit(ink,h,box);
+            if (ink.close && controls.size()<=2 && h.binding.spec().shape()==ControlRack.Shape.RUN_HOLD)
+                EtchedBus.lever(ink,plane,i==0,i==controls.size()-1);
+            painter.accept(h,plane);
             if (ink.close && (i<2 || controls.size()<3)) {
                 if (ink.joins(PanelShape.TOP))
                     ink.mould.shoe(box.x()+2,-8,box.w()-4,44,1.4,6,0x211916,iron);

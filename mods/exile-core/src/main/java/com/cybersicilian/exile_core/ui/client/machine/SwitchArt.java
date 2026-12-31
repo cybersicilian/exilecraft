@@ -27,9 +27,12 @@ final class SwitchArt {
                 double ax=GRIP_X;
                 double y=10+40*clamp(v+test,-.016,1.016);
                 ink.mounted(SLIDE,ax-16.5,2.5,33,55,3.5);
+                if(ink instanceof WorldInk world && world.close) PanelHardware.guides(world,ax);
                 ink.mounted(ARM,ax-4.6,min(30,y)-1,9.2,abs(y-30)+3.2,y<30?10:6,y<30?6:10);
                 ink.mounted(CROWN,ax-6.5,23.5,13,13,8.5);
-                ink.mounted(LEVER,ax-GRIP_HALF,y-8,2*GRIP_HALF,16,14-q);
+                if(ink instanceof WorldInk world && world.metal!=null)
+                    PanelHardware.handle(world,ax,y,14-q);
+                else ink.mounted(LEVER,ax-GRIP_HALF,y-8,2*GRIP_HALF,16,14-q);
                 // Fixed lamp sockets on the right of the entire swept and projected envelope.
                 ink.elevation(3);
                 int run=on?0xff96f32d:0xff827459,hold=on?0xff827459:0xffffb71c;

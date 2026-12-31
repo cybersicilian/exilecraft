@@ -2,6 +2,10 @@ package com.cybersicilian.exile_core.ui.client.machine;
 
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.PanelShape;
+import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
+import com.cybersicilian.exile_core.multiblock.form.PanelStock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import static java.lang.Math.*;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentSprite.DETAIL;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentSprite.SIZE;
@@ -41,6 +45,22 @@ class WorldInk extends InstrumentCanvas {
     private boolean clipped;
     HousingBook.Shell shell=HousingBook.STANDARD;
     PanelShape shape;
+    PanelStock rim,metal;
+    private boolean flipU,flipV;
+
+    /** A single rim follows the operator, including on a mixed-grade wall. */
+    void fitted(Level level,BlockPos origin,PanelWall.Tile tile) {
+        shape=tile.shape();
+        // Mirror the grain about each shared edge. Both halves sample the same
+        // texels, even with a non-repeating backing from a resource pack.
+        var delta=tile.offset().subtract(shape.cells().getFirst());
+        flipU=((delta.getX()+delta.getZ())&1)!=0;
+        flipV=(delta.getY()&1)!=0;
+        if(level==null) return;
+        metal=PanelStock.at(level,origin.offset(tile.offset()),tile.face());
+        rim=tile.operator()?metal:PanelStock.at(level,origin.offset(shape.cells().getFirst()),tile.face());
+    }
+
     /** Edges sharing a signal bus can carry a continuous run of tube instead of a partition. */
     int sharedEdges;
     boolean receiver,energized;
@@ -149,7 +169,7 @@ class WorldInk extends InstrumentCanvas {
         solid(x,y,width,height,next(),argb,print);
     }
 
-    private double altitude(double height) {
+    double altitude(double height) {
         return capDepth(height,hypot(m.m10,m.m11));
     }
 
@@ -458,10 +478,12 @@ class WorldInk extends InstrumentCanvas {
     void lining(ConsoleSkin skin,double x,double y,double u,double v) {
         double dx=ConsoleOutline.X,dy=ConsoleOutline.Y;
         double w=PlateFrame.W+2*dx,h=PlateFrame.H+2*dy;
+        double s=(flipU?-1:1)/w,t=(flipV?-1:1)/h;
+        double left=flipU?1:0,top=flipV?1:0;
         var batch=mesh.batch(skin.backing(),0xff000000|skin.glaze(),false,light);
-        batch.point(m,x,y,1,(x+dx)/w,(y+dy)/h,0,0,1);
+        batch.point(m,x,y,1,left+(x+dx)*s,top+(y+dy)*t,0,0,1);
         for(int i=0;i<2;i++) batch.point(m,PlateFrame.W*.5,PlateFrame.H*.5,1,.5,.5,0,0,1);
-        batch.point(m,u,v,1,(u+dx)/w,(v+dy)/h,0,0,1);
+        batch.point(m,u,v,1,left+(u+dx)*s,top+(v+dy)*t,0,0,1);
     }
 
     /** Mount the scale on two layers. The glass clears the spindle. The number

@@ -58,7 +58,7 @@ final class WorldCabinet {
         project(level,origin,plate,pose,buffers,book,operator!=null,(ink,distant) -> {
             var face=plate.face();
             var cell=origin.offset(plate.control());
-            if (tile!=null) ink.shape=tile.shape();
+            if (tile!=null) ink.fitted(level,origin,tile);
             if (operator!=null) operator.render(ink);
             else {
                 Kind kind=state!=null?state:source.glance().state();

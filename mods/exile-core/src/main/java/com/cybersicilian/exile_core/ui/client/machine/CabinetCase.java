@@ -22,6 +22,10 @@ final class CabinetCase {
         double back=-shape.drawingDepth(),c=shape.corner(),lip=shape.lip(),e=lip+5;
         double w=W+2*e,h=H+2*e;
         int frame=metal.face(),edge=metal.accent(),joint=metal.rim();
+        if (ink.metal!=null) {
+            edge=CabinetSeam.alloy(ink);
+            joint=CabinetSeam.iron(ink);
+        }
         int dark=shade(joint,.48);
         if (ink.console()) {
             CabinetSeam.connect(ink,era);
