@@ -52,7 +52,7 @@ public sealed interface Shot permits Shot.Leaf, Shot.Together, Shot.Fanned, Shot
 
     /**
      * How many circles the deck cards that shaped this shot add: one each for Twin, Triple, Trigger, Timer, Expiry,
-     * Branch and Seek; a Repeat adds one more per repetition past its second ({@link LogicCard#raises}).
+     * Branch (including When) and Seek; a Repeat adds one more per repetition past its second ({@link LogicCard#raises}).
      */
     default int raisers() {
         return switch (this) {

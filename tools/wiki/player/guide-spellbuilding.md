@@ -122,6 +122,12 @@ Use the book you already carry so the upgrade keeps its spells. Group duplicate 
 
 Use the parchment as a card in a [[guide-wand-decks|wand or staff]], or set it on a tome as a page. You can give another player the parchment. They need a suitable book or vessel and enough Channeling to cast the spell.
 
+## Make a Spell Decide
+
+For a lever that only turns on, write **Touch → Interact** in the book. Copy it to one parchment. In Act 6, hold a Branch card near the Arcana Bench and use it in the air. Choose **When**, **Is Not** and **Powered**. Lay that card on a Starglass wand, then add the parchment. Aim at an unpowered lever and cast twice. The first cast turns it on for 15 base Resonance. The second skips the spell.
+
+A glyph filter applies within a spell. A logic card tests whether to play a whole spell or group of cards. See [[guide-wand-decks|Wands, Staves and Decks]] for the 24 tests, growing and harvesting crops, gathering timber, controlling water and combining conditions.
+
 ## Set a Resonance Rune
 
 A **Resonance Rune** holds one written spell. It can fire while you are away if its chunk stays active. For a guard at the gate, copy **Projectile → Harm → Amplify** onto parchment. Leave the space above the Rune clear.

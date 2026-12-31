@@ -126,7 +126,11 @@ class LogicCardTest {
         assertEquals(3, r.nextSetting().count());
         LogicCard r5 = new LogicCard(LogicCard.Kind.REPEAT, Check.FOE, false, 5);
         assertEquals(new LogicCard(LogicCard.Kind.REPEAT, Check.FOE, true, 2), r5.nextSetting());
-        LogicCard last = new LogicCard(LogicCard.Kind.BRANCH, Check.LIQUID, false, 1);
+        LogicCard last = b;
+        for (int i = 1; i < Check.values().length; i++) {
+            last = last.nextCheck();
+            assertEquals(Check.values()[i], last.check());
+        }
         assertEquals(Check.FOE, last.nextCheck().check());
     }
 

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.spellcraft;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.ars.ArsConditionChecks;
 import com.cybersicilian.exile_core.compat.ars.ArsDeckChecks;
 import com.cybersicilian.exile_core.compat.ars.ArsSpellcraftChecks;
 import com.cybersicilian.exile_core.compat.irons.IronsDeckChecks;
@@ -155,6 +156,21 @@ public final class SpellcraftGameTest {
     @GameTest(template = "empty")
     public static void arsCirclesAndATwinWand(GameTestHelper helper) {
         if (!skipped(helper, IRONS, ARS)) ArsDeckChecks.arsCirclesAndATwinWand(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void harvestingLeavesTheNextShootAlone(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, ARS)) ArsConditionChecks.harvestingLeavesTheNextShootAlone(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void aSwitchThatIsAlreadyOnStaysOn(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, ARS)) ArsConditionChecks.aSwitchThatIsAlreadyOnStaysOn(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void guardedTouchRespectsTheNearerBlock(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, ARS)) ArsConditionChecks.guardedTouchRespectsTheNearerBlock(helper);
     }
 
     @GameTest(template = "empty")

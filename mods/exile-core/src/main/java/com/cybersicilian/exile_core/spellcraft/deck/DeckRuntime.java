@@ -295,7 +295,7 @@ public final class DeckRuntime {
         List<Projectile> out = new ArrayList<>();
         switch (shot) {
             case Shot.Leaf l -> c.cards().play(c.caster(), l.card(),
-                    (source, card) -> fire(c, source, card, spread(c, from), strength, out));
+                    (source, card) -> fire(c, source, card, spread(c, from, source, card), strength, out));
             case Shot.Together t -> t.shots().forEach(x -> out.addAll(walk(c, x, from, strength)));
             case Shot.Fanned f -> {
                 List<Shot> parts = f.shot() instanceof Shot.Together t ? t.shots() : List.of(f.shot());
@@ -337,8 +337,8 @@ public final class DeckRuntime {
     private static int empowering;
 
     /** {@code from} turned a random amount within the vessel's spread, each way: a shaft's aim, shot by shot. */
-    private static Origin spread(Cast c, Origin from) {
-        if (c.spread() <= 0) return from;
+    private static Origin spread(Cast c, Origin from, CardSource source, ItemStack card) {
+        if (c.spread() <= 0 || !source.usesSpread(card)) return from;
         var rnd = c.caster().getRandom();
         float yaw = (float) Math.toRadians((rnd.nextFloat() * 2 - 1) * c.spread());
         float pitch = (float) Math.toRadians((rnd.nextFloat() * 2 - 1) * c.spread());

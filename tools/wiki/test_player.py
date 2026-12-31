@@ -131,6 +131,12 @@ class PlayerWikiTests(unittest.TestCase):
             self.assertNotIn("{{", bodies["guide-glyph-recipes"])
             self.assertIn("Starglass</th>", bodies["guide-wand-decks"])
             self.assertNotIn("{{", bodies["guide-wand-decks"])
+            self.assertIn("Make a Spell Decide", bodies["guide-spellbuilding"])
+            decks = bodies["guide-wand-decks"]
+            for phrase in ("Choose What to Test", "Build a Working Deck", "When Ripe Crop", "Is Not Powered",
+                           "Growing Crop", "Seek Foe", "When Wet", "Repeat Ripe Crop", "Nature-tuned"):
+                self.assertIn(phrase, decks)
+            self.assertNotIn("16 blocks each way", decks)
 
     def test_map_omits_pending_steps_and_links(self):
         atlas = Atlas(Site({"meta": {"reference": False}, "pages": [], "guides": []}, lambda spec: None))

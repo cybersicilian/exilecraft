@@ -104,6 +104,7 @@ public final class DeckItems {
     public static void init(IEventBus modBus) {
         ITEMS.register(modBus);
         COMPONENTS.register(modBus);
+        LogicChoice.init(modBus);
     }
 
     /** A deck card of this kind. */

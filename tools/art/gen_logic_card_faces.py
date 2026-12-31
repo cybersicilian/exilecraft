@@ -41,7 +41,7 @@ CARD = """
 ...DDDDDDDDDD...
 ................"""
 
-# The order is LogicCard.Kind's and Check's, which the item property encodes.
+# Append only. The item property uses LogicCard.Kind and Check ordinals. When is Branch with one arm.
 KINDS = {
     "branch": ("19463e", "24816b", (
         "DDDDDDDDDDDDDDDD", "DggwggggggggwggD", ".DggwwwggwwwggD.",
@@ -52,6 +52,9 @@ KINDS = {
     "repeat": ("192e58", "355eb4", (
         "...DDDDDDDDDD...", "..DggwwwwwgggD..", "..DgwgggggwggD..",
         "..DggwggggwggD..", "..DgwwwwwwgggD..", "...DDDDDDDDDD...")),
+    "when": ("512044", "9A4975", (
+        "..DDDDDDDDDDDD..", ".DggggggggggggD.", ".DgggwgggggwggD.",
+        ".DggggwgggwgggD.", "..DggggwwwgggD..", "...DDDDDDDDDD...")),
 }
 
 
@@ -78,6 +81,19 @@ CHECKS = {
     "log": [".PPPPP.", "PP...PP", "P.PPP.P", "P.P.P.P", "P.PPP.P", "PP...PP", ".PPPPP."],
     "ripe_crop": ["...P...", "..PPP..", "...P...", "..PPP..", "...P...", "..PPP..", "...P..."],
     "liquid": [".......", ".PP..PP", "P..PP..", ".......", ".PP..PP", "P..PP..", "......."],
+    "animal": [".P...P.", "PP...PP", ".PPPPP.", ".PPPPP.", ".P.P.P.", ".PPPPP.", "..PPP.."],
+    "wet": ["...P...", "..PP...", "..PPP..", ".PPPPP.", "PP..PPP", ".PPPPP.", "..PPP.."],
+    "oiled": ["....PP.", "..PPPPP", "..PP...", ".P..P..", "P....P.", "PP..PP.", ".PPPP.."],
+    "chilled": ["P..P..P", ".P.P.P.", "..PPP..", "PPPPPPP", "..PPP..", ".P.P.P.", "P..P..P"],
+    "burning": ["...P...", "..PP...", "..PPP.P", "P.PPPPP", "PPPPPPP", "PPP.PP.", ".P..P.."],
+    "shocked": ["...PPP.", "..PPP..", ".PPP...", "PPPPPPP", "...PPP.", "..PPP..", ".PPP..."],
+    "bloody": ["...P...", "...P...", ".P.P.P.", "..PPP..", "..PPP..", ".P.P.P.", "...P..."],
+    "hallowed": ["..PPP..", ".PP.PP.", "..PPP..", "...P...", ".PPPPP.", "...P...", "...P..."],
+    "cursed": [".PPPP..", "PP..PP.", "P..PP..", "P.P.P.P", "..PP..P", ".PP..PP", "..PPPP."],
+    "growing_crop": ["....PPP", "PP.PP.P", "PPP.PP.", ".PPP...", "...P...", "...P...", ".PPPPP."],
+    "water": ["...P...", "..P.P..", ".P...P.", ".P...P.", "..PPP..", ".......", "PP..PP."],
+    "lava": ["..P..P.", ".P..P..", "..P..P.", ".......", ".PP..PP", "PPP.PPP", "PPPPPPP"],
+    "powered": ["...P...", "...P...", ".P.P.P.", "P.....P", "P.....P", ".P...P.", "..PPP.."],
 }
 NOT = [(4 + i, 6) for i in range(7)]   # struck through: a red line across the sigil's middle
 

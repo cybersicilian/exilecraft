@@ -68,6 +68,22 @@ public final class DeckPlaybackGameTest {
     }
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
+    public static void aSkippedWhenLeavesTheScrollAndFollowingDrawAlone(GameTestHelper h) {
+        var p = ready(h, "when");
+        var w = wand(logicCard(new LogicCard(LogicCard.Kind.WHEN, Check.WET, false, 1)), bolt(), bolt());
+        float before = Spellcraft.body().mana(p);
+        var skipped = DeckRuntime.play(p, w, TEST_WAND);
+        expectTrue(skipped.fired() == 0 && !skipped.recharge(), "miss skips a single unit");
+        expect(before, Spellcraft.body().mana(p), "miss keeps Resonance");
+        expect(10, left(w, 1), "skipped scroll stays charged");
+        var next = DeckRuntime.play(p, w, TEST_WAND);
+        expectTrue(next.fired() == 1 && next.recharge(), "next draw is independent");
+        expect(10, left(w, 1), "skipped scroll remains charged");
+        expect(9, left(w, 2), "only the last scroll fired");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
     public static void noManaSpendsNoCardOrPage(GameTestHelper h) {
         var p = ready(h, "empty");
         var bar = Spellcraft.body();

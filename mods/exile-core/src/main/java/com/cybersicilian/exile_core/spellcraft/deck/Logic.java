@@ -23,16 +23,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -143,7 +145,7 @@ final class Logic {
     /** What a check reads at {@code from}: the struck creature or block, or what the caster looks at. */
     static Subject subject(ServerPlayer caster, Origin from) {
         Optional<HitResult> hit = from.atCaster()
-                ? Follows.reach(caster.serverLevel(), caster, from, ClipContext.Fluid.ANY).hit()
+                ? Follows.sight(caster, from).hit()
                 : from.hit();
         if (hit.isEmpty()) return Subject.NOTHING;
         return switch (hit.get()) {
@@ -161,17 +163,29 @@ final class Logic {
                 || l instanceof Player && caster.getLastHurtByMob() == l);
         return Subject.of(new Subject.Creature(foe, ally, l instanceof Player,
                 l.getType().is(EntityTypeTags.UNDEAD), l.getType().is(EntityTypeTags.ARTHROPOD),
-                l.getHealth() / Math.max(1f, l.getMaxHealth()), Stains.on(l)));
+                l.getHealth() / Math.max(1f, l.getMaxHealth()), Stains.on(l), l instanceof Animal));
     }
 
     static Subject read(ServerLevel level, BlockPos pos) {
+        if (!level.isLoaded(pos)) return Subject.NOTHING;
         BlockState s = level.getBlockState(pos);
+        if (s.isAir()) return Subject.NOTHING;
         Set<Subject.Ground> g = EnumSet.noneOf(Subject.Ground.class);
         if (s.is(Tags.Blocks.ORES)) g.add(Subject.Ground.ORE);
         if (s.is(BlockTags.LOGS)) g.add(Subject.Ground.LOG);
-        if (s.getBlock() instanceof CropBlock crop && crop.isMaxAge(s)) g.add(Subject.Ground.RIPE_CROP);
-        if (!s.getFluidState().isEmpty()) g.add(Subject.Ground.LIQUID);
-        return Subject.of(g);
+        if (s.getBlock() instanceof CropBlock crop)
+            g.add(crop.isMaxAge(s) ? Subject.Ground.RIPE_CROP : Subject.Ground.GROWING_CROP);
+        var fluid = s.getFluidState();
+        if (!fluid.isEmpty()) g.add(Subject.Ground.LIQUID);
+        if (fluid.is(FluidTags.WATER)) g.add(Subject.Ground.WATER);
+        if (fluid.is(FluidTags.LAVA)) g.add(Subject.Ground.LAVA);
+        // Read the control itself. Probing all its neighbours would both change the question and make Seek expensive.
+        if (s.hasProperty(BlockStateProperties.POWERED) || s.hasProperty(BlockStateProperties.POWER)) {
+            boolean on = s.getOptionalValue(BlockStateProperties.POWERED).orElse(false)
+                    || s.getOptionalValue(BlockStateProperties.POWER).orElse(0) > 0;
+            g.add(on ? Subject.Ground.POWERED : Subject.Ground.UNPOWERED);
+        }
+        return g.isEmpty() ? Subject.NOTHING : Subject.of(g);
     }
 
     /** Seek's mark: the nearest creature or block within {@link #SEEK_RANGE} that passes, as an origin aimed at it. */
@@ -179,8 +193,7 @@ final class Logic {
         ServerLevel level = caster.serverLevel();
         Vec3 here = from.pos();
         if (card.check().ofGround()) {
-            return BlockPos.findClosestMatch(BlockPos.containing(here), SEEK_RANGE, SEEK_RANGE,
-                    pos -> card.passes(read(level, pos))).map(pos -> {
+            return nearestBlock(level, here, card).map(pos -> {
                         Vec3 at = Vec3.atCenterOf(pos);
                         Vec3 dir = towards(here, at);
                         return Origin.at(at.subtract(dir.scale(1.5)), dir, Optional.of(new BlockHitResult(at,
@@ -188,7 +201,8 @@ final class Logic {
                     });
         }
         return level.getEntitiesOfClass(LivingEntity.class, new AABB(here, here).inflate(SEEK_RANGE),
-                        e -> e != caster && e.isAlive() && card.passes(read(caster, e))).stream()
+                        e -> e != caster && e.isAlive() && e.distanceToSqr(here) <= SEEK_RANGE * SEEK_RANGE
+                                && card.passes(read(caster, e))).stream()
                 .min(Comparator.comparingDouble(e -> e.distanceToSqr(here)))
                 .map(e -> {
                     Vec3 at = e.getBoundingBox().getCenter();
@@ -196,6 +210,23 @@ final class Logic {
                     return Origin.at(at.subtract(dir.scale(Math.max(1.5, e.getBbWidth()))), dir,
                             Optional.of(new EntityHitResult(e, at)));
                 });
+    }
+
+    /** Manhattan order finds nearby candidates quickly, but the nearest block centre wins, including on diagonals. */
+    private static Optional<BlockPos> nearestBlock(ServerLevel level, Vec3 here, LogicCard card) {
+        BlockPos centre = BlockPos.containing(here);
+        double best = SEEK_RANGE * SEEK_RANGE;
+        BlockPos found = null;
+        for (BlockPos pos : BlockPos.withinManhattan(centre, SEEK_RANGE, SEEK_RANGE, SEEK_RANGE)) {
+            int distance = pos.distManhattan(centre);
+            // The origin can be at most 1.5 taxicab units from the centre of its own block.
+            if (distance > 1.5 + Math.sqrt(3 * best)) break;
+            double d = pos.distToCenterSqr(here);
+            if (d > best || (d == best && found != null) || !card.passes(read(level, pos))) continue;
+            found = pos.immutable();
+            best = d;
+        }
+        return Optional.ofNullable(found);
     }
 
     private static Vec3 towards(Vec3 from, Vec3 to) {

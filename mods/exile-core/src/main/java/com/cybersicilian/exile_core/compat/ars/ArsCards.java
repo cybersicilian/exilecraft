@@ -25,6 +25,7 @@ import com.hollingsworth.arsnouveau.common.items.SpellParchment;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentAmplify;
 import com.hollingsworth.arsnouveau.common.spell.augment.AugmentSensitive;
 import com.hollingsworth.arsnouveau.common.spell.method.MethodProjectile;
+import com.hollingsworth.arsnouveau.common.spell.method.MethodTouch;
 import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
 import java.util.ArrayList;
 import java.util.List;
@@ -79,6 +80,11 @@ public final class ArsCards implements CardSource {
         AbstractCaster<?> caster = SpellCasterRegistry.from(stack);
         Spell spell = caster == null ? null : caster.getSpell();
         return spell == null || spell.size() == 0 ? Optional.empty() : Optional.of(spell);
+    }
+
+    @Override
+    public boolean usesSpread(ItemStack card) {
+        return sentence(card).map(spell -> !(spell.getCastMethod() instanceof MethodTouch)).orElse(true);
     }
 
     @Override
@@ -149,7 +155,15 @@ public final class ArsCards implements CardSource {
     /** Match Ars' book dispatch. Touch has no in-air cast, even when the player faces a target. */
     private static boolean castFromHand(ServerPlayer caster, ItemStack card, Spell spell, SpellResolver resolver) {
         boolean sensitive = spell.getBuffsAtIndex(0, caster, AugmentSensitive.INSTANCE) > 0;
-        HitResult hit = SpellUtil.rayTrace(caster, caster.blockInteractionRange() + 0.5, 1, sensitive);
+        double reach = caster.blockInteractionRange() + 0.5;
+        HitResult hit = SpellUtil.rayTrace(caster, reach, 1, sensitive);
+        // Ars checks entities separately. A Touch directed at a crop, log or switch must not pass through it.
+        if (spell.getCastMethod() instanceof MethodTouch && hit instanceof EntityHitResult) {
+            var front = caster.pick(reach, 1, sensitive);
+            var eye = caster.getEyePosition();
+            if (front.getType() == HitResult.Type.BLOCK
+                    && eye.distanceToSqr(front.getLocation()) < eye.distanceToSqr(hit.getLocation())) hit = front;
+        }
         if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof LivingEntity) {
             return resolver.onCastOnEntity(card, entity.getEntity(), InteractionHand.MAIN_HAND);
         }

@@ -97,7 +97,7 @@ A test that grants every registered spell part may give 121 glyphs and 330 augme
 
 | In an Isolated Client | Pass Condition |
 | --- | --- |
-| Press **J**, open **Guides** and search for **Spellbuilding** in Magic and Alchemy. | The twelve chapters open under The Ledger. Follow the [Spellforging checks](spellforging.md) for wards, echoes and pricing. Search the chapters for **Spell Order**. The first chapter follows the player’s assigned book, Use and slot keys. Run `python3 -B tools/guides/check_journal.py` to check section order and chapter links. |
+| Press **J**, open **Guides** and search for **Spellbuilding** in Magic and Alchemy. | The sixteen chapters open under The Ledger. Follow the [Spellforging checks](spellforging.md) for wards, echoes and pricing. Search the chapters for **Spell Order**. The first chapter follows the player’s assigned book, Use and slot keys. Run `python3 -B tools/guides/check_journal.py` to check section order and chapter links. |
 | Open the book, resize it and visit the guide. Check the left edge with mouse and Tab. | Four gilt bookmarks open Ars Nouveau Guide, Spell Style, Familiars and Settings. Neither screen has a Discord or merchandise button, tooltip or focus stop. All ten numbered spell slots still work. |
 | Hold a Novice Spell Book and press **C**. Select a spare slot. | **Build a Spell** suggests Projectile and Harm. The usual glyph buttons, spell slots and name field work. |
 | With no discounts, choose Projectile, then Harm, then Amplify. Repeat with two Amplifies. | At Precision 45 the costs are 10, 25, 45 and 65 Resonance. Circle 1 becomes circle 2 on the second Amplify. A new character sees estimates. The Projectile step keeps the Harm example in sight. Self must never suggest Harm. A complete spell says that Create saves changes. Point at a short draft’s bottom glyph for the removal hint. The third step says **Boost Harm**. |
@@ -105,6 +105,22 @@ A test that grants every registered spell part may give 121 glyphs and 330 augme
 | Name a working spell, choose **Create**, switch slots, close and reopen. | The spell keeps its name and order. The cost and circle match the selected slot. Hover a step of a long spell, including the first one across the binding. |
 | Open a full Archmage catalogue. Page forward and back, search for Harm and change GUI scale. | Keep the order above Search while glyphs occupy the right page. Recover the full preview when the page clears. No glyph, slot, search box or tooltip should be covered. Check both native and scaled text. |
 | Check the optional dependency boundary separately. | With no Ars Nouveau, the client mixin is skipped. A dedicated server never applies it. Check a copy with the same Core jar and without Ars Nouveau, Ars Additions or Not Enough Glyphs. Reach the title screen. In the live guide index, Spellbuilding and the Worn Notebook must be absent. Survivalist and the Bug Bible must remain available. |
+
+### Check Logic Cards
+
+Use an empty test world with matching Core and rules. Keep the game slot and build queue instructions above.
+
+| Surface | What to Verify |
+| --- | --- |
+| Pure rules | `SpellComponentsTest` exercises the original wire order, nesting, wrap, slot use, act and circle gates, all eight stains, empty subjects, inversion and the three groups of eight. |
+| Save and packet | `LogicComponentsGameTest` round-trips 336 settings through the data component and selection stream. Changed slot, size, card family, stale choice and missing station must fail. Both hands can write. |
+| Aim and Seek | Point at a seedling, wheat and an unpowered plate. Check a waterlogged block, lava, a positive analog level and inert stone. At equal height, a (2,2) diagonal beats a (3,0) axial match. Include exactly 16 blocks and exclude 16.1. |
+| Payment | `aSkippedWhenLeavesTheScrollAndFollowingDrawAlone` skips one scroll at no cost. A separate next draw still fires and charges only its own scroll. |
+| Client | Use a Branch in the air near a bench. Choose When, then Ripe Crop. Read the updated stack in both inventories and reopen it. Verify Seek on a stack, inversion, Escape, Tab, arrows, Enter, count buttons and cancel. Move away from the bench and try again. |
+| Target and spread | `guardedTouchRespectsTheNearerBlock` checks a sheep behind a log. Before breaking it the animal test fails. Touch takes the log first, then Cut shears the visible sheep. Touch opts out of shaft spread while Projectile retains it. |
+| Field and circuit | `harvestingLeavesTheNextShootAlone` and `aSwitchThatIsAlreadyOnStaysOn` compare the second cast to the first and assert conservation of the bar. |
+| Face models | `python3 tools/art/test_logic_card_faces.py` follows the enum order, the 192 overrides, all layers and both polarities of the help text. |
+| In the field | On a Starglass wand put When Ripe Crop before Touch, Harvest and Item Pickup on one parchment. Cast on age-7 wheat and again on the shoot. Check age 1, one wheat collected and a single 25 Resonance debit in total. |
 
 ### Combined Pack and Client Acceptance
 

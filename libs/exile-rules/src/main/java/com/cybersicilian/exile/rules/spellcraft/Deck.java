@@ -152,6 +152,7 @@ public final class Deck {
                     Optional<Shot> otherwise = unit(true);
                     yield then.map(t -> new Shot.Branch(l, t, otherwise));
                 }
+                case WHEN -> unit(true).map(t -> new Shot.Branch(l, t, Optional.empty()));
                 case SEEK -> unit(true).map(t -> new Shot.Seek(l, t));
                 case REPEAT -> unit(true).map(t -> new Shot.Repeat(l, t));
             };

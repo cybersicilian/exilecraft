@@ -41,9 +41,14 @@ final class LogicCardWriting {
         e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         LogicCard written = p.isShiftKeyDown() ? card.nextSetting() : card.nextCheck();
+        write(p, stack, written);
+    }
+
+    /** Both the worktop and the direct picker use the same card, sound, and once-per-kind credit. */
+    static void write(ServerPlayer p, ItemStack stack, LogicCard written) {
         stack.set(DeckItems.LOGIC.get(), written);
-        p.level().playSound(null, e.getPos(), SoundEvents.VILLAGER_WORK_CARTOGRAPHER, SoundSource.PLAYERS, 0.7f, 1.3f);
-        String first = "write:logic_card:" + name(written.kind()) + ":" + name(written.check());
+        p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_WORK_CARTOGRAPHER, SoundSource.PLAYERS, 0.7f, 1.3f);
+        String first = "write:logic_card:" + name(written.kind().family()) + ":" + name(written.check());
         if (!ExileXp.of(p).progress().seen(first)) ExileXp.awardFirst(p, Skill.ARCANA, FIRST_XP, first);
     }
 

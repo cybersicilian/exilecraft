@@ -134,55 +134,56 @@ Ian, 2026-12-01, after looking at Hex Casting: keep its one new verb, spells tha
 as deck cards here, and leave the mod out (DESIGN-CALLS § "Logic cards, not Hex Casting"; #1477). Ars stays the one
 composer and Resonance the one bar; a logic card makes no spell of its own, like every other deck card.
 
-Each logic card carries one **test**, chosen when the card is written at the Arcana bench and drawn as a sigil on the
-card's face. The tests are one shared list, and any of them can be written inverted ("not a
-foe"):
+Three physical cards share 24 tests. Branch has a second mode, **When**, for a single conditional unit. Each test
+reads one subject and returns yes or no. A unit includes its operands, so a Branch can choose between a single
+parchment and a When with its own parchment. See [Wands, Staves and Decks](../../tools/wiki/player/guide-wand-decks.md#set-a-logic-card).
 
-| Test | Passes for |
-| --- | --- |
-| Foe | a hostile mob, or a player you are fighting |
-| Ally | you, your party, your tamed and summoned things, your constructs |
-| Player | any player |
-| Undead, Arthropod | the vanilla mob tags (`#minecraft:undead`, `#minecraft:arthropod`) |
-| Wounded | a living thing under half its health |
-| Stained | a thing carrying any stain: wet, oiled, chilled, burning, shocked, bloody, hallowed, cursed (§ Stains and liquids) |
-| Block | a block in one tag, picked from a short list: ores (`#c:ores`), logs, ripe crops, liquids |
-
-The **subject** a test reads is what the carrier hit when the logic card sits under a Trigger, Timer or Expiry, and
-otherwise what the caster is looking at within the wand's reach (nothing, if the wand points at air).
-
-| Logic card | Takes | What it does | Opens |
+| Card or Mode | Takes | Result | Act |
 | --- | --- | --- | --- |
-| Branch | 2 units | Plays the first unit if the subject passes the test, the second if it fails | 6 |
-| Seek | 1 unit | Moves the next unit's origin to the nearest thing within 16 blocks that passes the test and aims it there; fizzles if there is none | 6 |
-| Repeat | 1 unit | Plays the next unit again a beat (10 ticks) later while the test still holds of its subject, up to the count written on the card (2 to 5) | 7 |
+| Branch | 2 units | Play the first on a match or the second on a miss. | 6 |
+| When | 1 unit | Play on a match. Otherwise consume the unit in the draw and spend nothing on it. | 6 |
+| Seek | 1 unit | Move the next unit’s origin to the nearest matching target within 16 blocks. An empty search skips it. | 6 |
+| Repeat | 1 unit | Play once, then check every 10 ticks. Stop at a miss, failed play, lost mark or the selected total of 2–5 plays. | 7 |
 
-- **Only what goes off is paid for.** A Branch's untaken unit costs nothing; each Repeat pays in full, and stops when
-  the bar can't pay. Nothing loops for free before Act 7, and Repeat's cap keeps it finite after.
-- **Circles.** Each logic card adds one to the deck's circle, as Twin and Trigger do; a Repeat also adds one for every
-  repetition past the second.
-- **Skills.** Writing a logic card trains Arcana, once per kind and test. A cast that takes a branch or a repeat
-  trains **Programming**, once per caster per Minecraft day: the same daily rule as a CC: Tweaked program you wrote
-  (skills-niche-4), so the skill covers magic too.
-- **Writing.** A card is written at the Arcana bench (#1499): use it on the bench to turn its test to the next on the
-  list, sneak-use to turn its setting (plain or inverted; Repeat's count). The first time you write each kind of card
-  with each test, Arcana trains. The card's face shows its kind's mark, its test's sigil and, inverted, a red strike
-  (`tools/art/gen_logic_card_faces.py`); its name reads it too ("Branch Card: Not Undead").
-- **Found.** Act 6 and later bosses drop Branch and Seek cards, Act 7 and later Repeat, in the same pool as deck cards.
-- **Sentries.** A sentry holding logic cards is the spell circle: a turret that heals allies and burns foes from one
-  deck. No new block.
-- **What it doesn't do.** No variables, no stored values, no reading of numbers: a test is yes or no. Ars' filters still
-  decide which targets an effect touches; a test decides which card plays and from where.
+### Reading a Target
 
-A deck that shows the verb: Trigger → (bolt of Harm, Branch Undead → (Holy word, Ignite)). The bolt lands, and the
-deck answers a zombie with holy light and anything else with fire.
+| Group | Tests | Source |
+| --- | --- | --- |
+| Creature | Foe, Ally, Player, Undead, Arthropod, Wounded, Stained, Animal | Living entities. Allies include owned creatures. Wounded means strictly below half health. Animal uses the game’s Animal class. |
+| Stain | Wet, Oiled, Chilled, Burning, Shocked, Bloody, Hallowed, Cursed | A single member of the set returned by `Stains.on`. Burning and Chilled use fire and frozen ticks. |
+| Block | Ore, Log, Ripe Crop, Liquid, Growing Crop, Water, Lava, Powered | The shared ore and vanilla log tags, a CropBlock’s age, fluid state and tags, and the block’s own POWERED or POWER value. |
 
-*Built* (#1477): `LogicCard`, `Check` and `Subject` in `libs/exile-rules` (tests in `LogicCardTest`), three `Shot`
-records (`Branch`, `Seek`, `Repeat`) read by `Deck`; in Exile Core, `spellcraft/deck/Logic` builds the `Subject` from
-the world (hit or crosshair, `#minecraft:undead` and `#minecraft:arthropod`, health, `Stains.on`, `#c:ores`, logs, ripe
-crops, fluids) and plays the cards, and `LogicCardItem` is the card, its check in the `exile_core:logic_card` component.
-A Repeat stops when its test fails, its mark is gone, it reaches its count, or one of its plays fizzles. Found cards'
-charges are spent once per cast, as for every deck.
+- A direct test reads the first selectable target out to 32 blocks. The outline includes young crops, fluid and switches.
+  A test under another card reads the recorded hit if present. An empty point fails both polarities. Projectiles retain
+  their collision shapes. A spell cast from the hand still follows its own range and targeting rules.
+- A shaft applies its spread to each card through `CardSource.usesSpread`. A Touch parchment opts out so a valid
+  target does not drift to a different block. The Ars adapter respects a nearer selectable block when its separate
+  entity trace sees a creature behind it. Fan still chooses an intentional heading for each shot.
+- Inversion needs the right subject. Block tests consider recognized blocks. An inverted Powered test specifically
+  needs a switch or analog power property with an off or zero value. No adjacent power sources are queried.
+- Seek measures from its origin. It compares loaded block centers or live entity positions by squared distance and
+  skips the caster. A When nested under Seek can reject the first match but cannot ask for a second match.
+- Use When before Repeat to test the first play too. A Repeat from the hand reads the current aim each beat.
+  One following a creature tracks the same creature. Repeated casts pay Resonance each time and use at most one
+  charge per found card in the draw. Both arms contribute to the circle calculation. Each control adds one circle,
+  with an additional circle for each Repeat play above two.
+
+### Writing and Compatibility
+
+Hold a logic card and use it in the air within four blocks of an Arcana Bench. Select settings, then a test.
+Escape cancels. Using a free area on the bench cycles tests. Sneak-use turns the setting. On a vessel the card
+still joins the deck. Branch and Seek enter the boss pool at Act 6 and Repeat at Act 7. A sentry can use a laid deck.
+
+- `Check`, `LogicCard`, `Subject`, `Deck` and `Shot` are pure rules. When reuses `Shot.Branch` with no fallback.
+  Core’s `Logic` reads world facts. `LogicCardScreen` previews the held stack, and the server applies one
+  `LogicChoice` only for the same hand slot, count, card value and family near the bench. The client sends no
+  inventory, coordinates or skill awards. Both gestures use `LogicCardWriting`.
+- The first Arcana credit uses the physical family and test, including for When. A branch or repeat decision
+  can train Programming once per Minecraft day per caster. The deck never stores variables or executes arbitrary code.
+- Preserve original names and ordinal order. Saves store names in `exile_core:logic_card`. The wire and generated face
+  models use enum order. Append new IDs, add both help strings and the face art, then run
+  `tools/art/gen_logic_card_faces.py`. A new screen group must fit the supported GUI sizes. Pair matching Core
+  versions on client and server. Older builds do not understand new settings.
 
 ## 2b. What Psi lends (#2393)
 
