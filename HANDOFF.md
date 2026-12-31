@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 05:43 MST, by codex-mcp-client: Field Guide 248/248 (#3774). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 05:47 MST, by codex-mcp-client: Starfall Wiki #3842 live at e09876271b. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -120,7 +120,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-30 · [Nightly .9 Guides](https://cybersicilian.github.io/exilecraft/guide-crafting.html) · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Pages b49e33ff3 verified four guides and nine item links. [Gameplay ledger](http://exo/office/o-ccf1884fa338) L–M tracks private .9 trials. Ten Standard omissions recorded 190 scenes. Bare Diamond Factory removal broke two recipes. Same-client reload and local return passed. #42 still needs another speaker and visible dialogue. Server control 136/150, 13 of 63 groups had failing methods. See ~/Documents/Codex/2026-12-29/alr/work/trials/client-evidence.json and trial111. Keep .10 corrections separate.
 
-**2026-12-30 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Four starter steps, 163 skill graphs and 60 entries per page. [Chains #3835](https://github.com/cybersicilian/exilecraft/issues/3835) and [Processes #3839](https://github.com/cybersicilian/exilecraft/issues/3839) live. [Grid Tags #3841](https://github.com/cybersicilian/exilecraft/issues/3841) live at `71dad888d2`. Select a marked slot for the full list. Station names and graph icons link separately. [Checks](tools/wiki/README.md#recipe-chains).
+**2026-12-31 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Item References #3842](https://github.com/cybersicilian/exilecraft/issues/3842) live at `e09876271b`.
 
 **2026-12-29 · Metal Sprites #3838** · Local `c7a7a1dfbc` adds 16 `mod_look` icons. Check Andesite Alloy in the next pack and published wiki.
 
@@ -302,6 +302,9 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3852](https://github.com/cybersicilian/exilecraft/issues/3852) · Verify Pb on the animal lead.
+- [#3853](https://github.com/cybersicilian/exilecraft/issues/3853) · Update Pages actions for Node.js 24.
 
 - [#3851](https://github.com/cybersicilian/exilecraft/issues/3851) — Run filterTiers, portableRules, mixedPartitions and depotsAreTheRobotsEnds.
 - [#3845](https://github.com/cybersicilian/exilecraft/issues/3845) — [Coverage](https://github.com/cybersicilian/exilecraft/issues/3846), [ports and simulation](https://github.com/cybersicilian/exilecraft/issues/3847), [controls](https://github.com/cybersicilian/exilecraft/issues/3848), [acceptance](https://github.com/cybersicilian/exilecraft/issues/3849).
@@ -508,6 +511,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 05:47 MST** · codex-mcp-client · `h-9e7803` — Starfall Wiki #3842 live at e09876271b. **Next:** Track #3852 and #3853. **Issues:** opened #3842, #3852, #3853; closed #3842.
 - **2026-12-31 05:43 MST** · codex-mcp-client · `h-21d56a` — Field Guide 248/248 (#3774). **Next:** Check D280 on the next approved pack.
 - **2026-12-31 03:53 MST** · codex-mcp-client · `h-c29084` — Player measurements a9c2ababc7 (#3838). **Next:** At the next authorized #3838 combined test, compare Jade, goggles, machine panels and recipe units.
 - **2026-12-30 22:05 MST** · codex-mcp-client · `h-293694` — Act 5 Rare Ink cda871c813 (#3838). **Next:** Verify 118 glyphs in survival after hold.
