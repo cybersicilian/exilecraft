@@ -86,8 +86,13 @@ public final class PlateSight {
     // Only the identity of the physical mount and its installation invalidate the grip.
     record Target(BlockPos offset, Direction face, MachinePlates.Mount mount, Object part, long revision) {
         static Target of(MachinePlates.Plate plate, Object part) {
-            return new Target(plate.control(), plate.face(), plate.mount(), part,
-                    part instanceof FormedPartBlockEntity f && f.fitted() ? f.rack().revision(plate.face()) : 0);
+            // Reload replaces the rack on the same part and restarts face counters.
+            // Keep the rack identity and the chosen face revision independent of adjacent refits.
+            if (part instanceof FormedPartBlockEntity f && f.fitted()) {
+                var rack = f.rack();
+                return new Target(plate.control(), plate.face(), plate.mount(), rack, rack.revision(plate.face()));
+            }
+            return new Target(plate.control(), plate.face(), plate.mount(), part, 0);
         }
     }
 
