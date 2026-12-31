@@ -126,7 +126,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-30 · #1821 #3838** · 0 catalog reviews open. Historical checks ongoing. Pair-test Borrower credit, Moonsworn consent, rocket rows and combat.
 
-**2026-12-29 · #3838 #3749 #3461 #1821** [Boon audit](tools/skills/mechanics_review.tsv) · 356 reviewed, 66 mechanical changes, 49 clarifications. Stable IDs and gem beads. Paired perk_verbs and hand_work pending.
+**2026-12-30 · #3838 #3749 #3813** [Creation Trials](docs/creation-playtests.md) · 356 boons and 356 flaws retain grant IDs. P01 pending for draws, payment, Last Stand, fatigue, consent, meal and animal links across character switches.
 
 [December 29 current state and paired-play checks](docs/handoff/current-state-checks-2026-12-29.md)
 

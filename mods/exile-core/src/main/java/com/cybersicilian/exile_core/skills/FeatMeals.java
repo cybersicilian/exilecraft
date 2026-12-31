@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.character.Characters;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
@@ -44,7 +45,7 @@ public final class FeatMeals {
             for (ServerPlayer p : near(c.p, ServerPlayer.class, 8)) {
                 if (p == c.p || !Fellows.sameParty(c.p, p)) continue;
                 var data = state(p);
-                data.putUUID("graceHost", c.p.getUUID());
+                data.putUUID("graceHostBody", Characters.id(c.p));
                 data.putInt("graceCalories", food.calories());
                 data.putDouble("graceQuality", quality);
                 start(p, "graceMeal", 600);
@@ -58,7 +59,7 @@ public final class FeatMeals {
                         give(q, bread);
                     else
                         c.living.heal(2);
-                    c.data.putUUID("fedFriend", c.target.getUUID());
+                    c.data.putUUID("fedGuest", Characters.idOf(c.target));
                     return c.buff("truceMeal", 24000);
                 });
         act("taster", "Sample food or drink.", c -> edible(c.h), c -> taste(c));
@@ -165,10 +166,11 @@ public final class FeatMeals {
     public record Meal(int calories, double quality) {}
     public static Meal share(ServerPlayer guest, int calories, double quality) {
         var data = state(guest);
-        if (active(guest, "graceMeal") && data.hasUUID("graceHost")) {
-            var host = guest.serverLevel().getPlayerByUUID(data.getUUID("graceHost"));
-            if (host instanceof ServerPlayer speaker && speaker.distanceToSqr(guest) <= 64
-                    && Fellows.sameParty(guest, speaker)) {
+        // Legacy account-only invitations did not identify the host. A fresh meal binds both bodies.
+        if (active(guest, "graceMeal") && data.hasUUID("graceHostBody")) {
+            var host = Characters.awake(guest.server, data.getUUID("graceHostBody"));
+            if (host != null && host.level() == guest.level() && host.isAlive() && !host.isSpectator()
+                    && host.distanceToSqr(guest) <= 64 && Fellows.sameParty(guest, host)) {
                 data.remove("graceMeal");
                 return new Meal(Math.max(calories, data.getInt("graceCalories")), Math.max(quality, data.getDouble("graceQuality")));
             }
@@ -190,7 +192,8 @@ public final class FeatMeals {
         if (!(e.getEntity() instanceof ServerPlayer p))
             return;
         if (e.getSource().getEntity() instanceof LivingEntity attacker
-                && (active(p, "truceMeal") && attacker.getUUID().equals(state(p).getUUID("fedFriend"))
+                && (active(p, "truceMeal") && state(p).hasUUID("fedGuest")
+                        && Characters.idOf(attacker).equals(state(p).getUUID("fedGuest"))
                         || feat(p, "guest_right") && com.cybersicilian.exile_core.house.RoomUses.sharesRoom(
                                 p.serverLevel(), p.blockPosition(), pin(p, "guest"))))
             e.setCanceled(true);
