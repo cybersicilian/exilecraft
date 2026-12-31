@@ -31,7 +31,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Barter and haggling at a townsperson's counter (#2280): goods a town is short of buy more across the counter than
  * the same goods where there is plenty; the same trader gives more to a customer fluent in their tongue and practised
- * at Bartering; a deal taken lowers the price for the visit; a fixed-price people takes any ask as an offence,
+ * at Bartering; a deal applies for the visit up to the resale floor; a fixed-price people takes any ask as an offence,
  * remembers it, and forgives the regard it cost when its days are up.
  */
 @GameTestHolder(ExileCommons.MOD_ID)
@@ -117,7 +117,7 @@ public final class TownHaggleGameTest {
     /**
      * The same trader, the same ask: taken from a customer fluent in their tongue with Bartering 50, not from one
      * who gets by in broken common with no skill. Then at the counter, the customer the trader likes best gets what
-     * the trader gives, and the offer's price drops by it for the visit.
+     * the trader gives, and the price drops for the visit without crossing the resale floor.
      */
     @GameTest(template = "empty")
     public static void aHaggleGoesBetterInTheirTongueAndWithBartering(GameTestHelper helper) {
@@ -149,7 +149,19 @@ public final class TownHaggleGameTest {
             MerchantMenu m = new MerchantMenu(1, p.getInventory(), s.entity());
             p.containerMenu = m;
             int index = sells(m.getOffers(), meat);
-            long before = ShopPrice.coins(m.getOffers().get(index));
+            if (index < 0) {
+                helper.fail("The butcher must offer meat before bargaining");
+                return;
+            }
+            MerchantOffer listed = m.getOffers().get(index);
+            long before = ShopPrice.coins(listed);
+            TownShop.Stall stall = s.entity().stall();
+            if (stall == null || !stall.lots().containsKey(listed)) {
+                helper.fail("No listed lot for the meat");
+                return;
+            }
+            // Save the original cost and limit. The agreement replaces this lot on the stall.
+            ShopLots.Lot lot = stall.lots().get(listed);
             int gives = Haggle.gives(temper, Haggle.Custom.OPEN, mood, TownHaggle.buyer(p, m, s.town(), s.person()));
             Optional<Haggle.Reply> reply = Haggling.ask(p, m, index, Math.max(1, gives));
             if (reply.isEmpty()) {
@@ -160,8 +172,10 @@ public final class TownHaggleGameTest {
                 MerchantOffer now = m.getOffers().get(index);
                 long after = ShopPrice.coins(now);
                 int[] terms = Haggling.terms(p, m).orElse(new int[0]);
-                if (reply.get().answer() != Haggle.Answer.TAKEN || after != ShopLots.off(before, gives) || after > before
-                        || terms[index] != gives) {
+                long expected = ShopLots.charge(ShopLots.off(before, gives), lot.limit(), true);
+                if (reply.get().answer() != Haggle.Answer.TAKEN || reply.get().percent() != gives
+                        || before != lot.copper() || after != expected || after < lot.limit() || after > before
+                        || terms[index] != gives || !stall.lots().containsKey(now) || stall.lots().get(now).copper() != after) {
                     helper.fail(gives + "% off " + before + "c should be taken and stand on the offer: " + reply.get().answer()
                             + ", now " + after + "c, terms " + terms[index]);
                     return;
@@ -175,8 +189,8 @@ public final class TownHaggleGameTest {
                     helper.fail("The meat should sell at the agreed " + after + "c, paid " + (purse - Purse.balance(p)));
                     return;
                 }
-            } else if (reply.get().answer() == Haggle.Answer.TAKEN) {
-                helper.fail("A trader who gives nothing took an ask");
+            } else {
+                helper.fail("The buyer must negotiate a positive discount to exercise payment");
                 return;
             }
             helper.succeed();

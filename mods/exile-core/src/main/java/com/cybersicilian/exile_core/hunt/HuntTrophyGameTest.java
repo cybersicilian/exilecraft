@@ -206,12 +206,15 @@ public final class HuntTrophyGameTest {
         Arena.whenLoaded(helper, new BlockPos(-3, 0, -3), new BlockPos(5, 6, 5), () -> {
             Spider spider = helper.spawn(EntityType.SPIDER, new BlockPos(1, 2, 1));
             spider.setNoAi(true);
-            ItemStack t = HuntTrophies.trophyFor(spider);
-            // Without Just Mob Heads (as here) a spider has no head; with it, the spider's head is its trophy.
-            if (!(t.getItem() instanceof BannerItem) || !SPIDER.equals(t.get(HuntTrophies.TROPHY.get()))) {
-                helper.fail("Expected a hunt banner marked minecraft:spider, got " + t);
-                return;
+            ItemStack trophy = HuntTrophies.trophyFor(spider);
+            helper.assertTrue(SPIDER.equals(trophy.get(HuntTrophies.TROPHY.get())), "lost spider species on " + trophy);
+            // Just Mob Heads can supply a spider head. Exercise the banner artwork in either pack.
+            ItemStack t = trophy;
+            if (trophy.is(net.minecraft.world.item.Items.PLAYER_HEAD)) {
+                helper.assertTrue(trophy.has(DataComponents.PROFILE), "the spider head has no skin");
+                t = HuntBanners.banner(helper.getLevel().registryAccess(), spider.getType());
             }
+            helper.assertTrue(t.getItem() instanceof BannerItem, "expected a spider banner, got " + t);
             BannerPatternLayers layers = t.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY);
             if (layers.layers().size() != 1 || !layers.layers().get(0).pattern().is(HuntTrophies.PATTERN)) {
                 helper.fail("The hunt banner should carry one hunt trophy charge, got " + layers);

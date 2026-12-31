@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.gametest.Arena;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import java.util.List;
@@ -27,8 +28,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
@@ -145,16 +144,24 @@ public final class LockpickGameTest {
         }
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "room7")
     public static void aStrangerPicksATownLockAndASeenPickIsReported(GameTestHelper helper) {
+        // Sight consults the level's live entity index. Wait until the witness and the door are in it.
+        Arena.whenLoaded(helper, DOOR.north().east(), DOOR.south(), () -> pickWhileWatched(helper));
+    }
+
+    private static void pickWhileWatched(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos abs = door(helper);
         UUID townsperson = UUID.randomUUID();
         Locks.fit(level, abs, new LockRecord(townsperson, LockTier.IRON, false, false, 1431));
         ServerPlayer thief = at(helper, "lk_thief", DOOR.north());
-        Villager witness = helper.spawn(EntityType.VILLAGER, DOOR.north().east());
-        witness.setNoAi(true);
-        witness.lookAt(thief, 360, 360);
+        // A second joined player stays in the world even in packs which replace villagers.
+        ServerPlayer witness = at(helper, "lk_witness", DOOR.north().east());
+        // Face the picker's centre. Looking horizontally at their eyes can leave the body in peripheral vision.
+        Vec3 middle = thief.position().add(0, thief.getBbHeight() * 0.5, 0);
+        witness.moveTo(thief.getX() + 1, thief.getY(), thief.getZ(), 90, 0);
+        witness.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, middle);
         witness.setYHeadRot(witness.getYRot());
         CrimeAccess was = ExileServices.crimes();
         List<Crime> crimes = new CopyOnWriteArrayList<>();
@@ -171,6 +178,10 @@ public final class LockpickGameTest {
             public Optional<UUID> ownerOf(ServerLevel l, BlockPos pos) { return was.ownerOf(l, pos); }
         });
         try {
+            helper.assertTrue(ExileServices.sight().sees(witness, thief), "picker is out of sight, notice "
+                    + ExileServices.sight().noticed(witness, thief) + ", facing " + witness.getViewVector(1f));
+            helper.assertTrue(ExileServices.sight().witnesses(level, thief, LockPicking.WITNESS_RADIUS).contains(witness),
+                    "player outside the live witness search");
             helper.assertFalse(use(thief, abs, ItemStack.EMPTY), "the town lock keeps a stranger out");
             helper.assertFalse(use(thief, abs, new ItemStack(LockItems.LOCKPICK.get())), "a pick doesn't open it outright");
             PickSession s = LockPicking.session(thief).orElse(null);
@@ -185,7 +196,7 @@ public final class LockpickGameTest {
 
             helper.assertTrue(crimes.size() == 1 && crimes.get(0).kind() == CrimeKind.LOCKPICK
                     && crimes.get(0).victim().equals(Optional.of(townsperson)), "the pick is reported against the owner");
-            helper.assertTrue(seen.get(0).contains(witness.getUUID()), "with the villager who watched as witness");
+            helper.assertTrue(seen.get(0).contains(witness.getUUID()), "with the player who watched as witness");
 
             Vec3 inside = Vec3.atBottomCenterOf(helper.absolutePos(DOOR.south()));
             thief.moveTo(inside.x, inside.y, inside.z);
@@ -194,6 +205,7 @@ public final class LockpickGameTest {
             helper.succeed();
         } finally {
             ExileServices.installCrimes(was);
+            MockPlayers.leave(witness);
             LockPicking.stop(thief);
             MockPlayers.leave(thief);
         }

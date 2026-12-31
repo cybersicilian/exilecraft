@@ -115,6 +115,8 @@ public final class PrismChoirRulesGameTest {
     public static void aPaneFacingTheCentreReturnsASolo(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos at = helper.absolutePos(new BlockPos(1, 1, 1));
+        // The short inbound leg starts north of this template. Clear the test barrier from its path.
+        Arena.open(helper, new BlockPos(1, 2, -2), new BlockPos(1, 2, 0));
         // The pane stands six blocks south of the Choir's centre and faces north, at it: home.
         level.setBlock(at, PrismRegistry.CHOIR_MIRROR.get().defaultBlockState().setValue(ChoirMirrorBlock.BEARING, 8), 3);
         Vec3 pane = Vec3.atBottomCenterOf(at).add(0.0, LightBeam.PANE_UP, 0.0);

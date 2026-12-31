@@ -54,6 +54,17 @@ public final class StoneLadderGameTest {
         return stacks.stream().filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
     }
 
+    /** Extra stonecutting recipes can add a polished face before brick, or a different block for the same finish. */
+    private static Item select(GameTestHelper helper, ServerLevel level, BlockPos pos, StoneDressing.Face face) {
+        ItemStack wanted = StoneDressing.cut(level, new ItemStack(Items.STONE), face.word);
+        helper.assertTrue(!wanted.isEmpty(), "no loaded stonecutting recipe for " + face);
+        for (int i = 0; i < StoneDressing.Face.values().length; i++) {
+            if (MasonTable.product(level, pos).is(wanted.getItem())) return wanted.getItem();
+            helper.assertTrue(MasonTable.turn(level, pos), "could not turn to " + face);
+        }
+        throw new net.minecraft.gametest.framework.GameTestAssertException("missing face " + face + " for " + wanted);
+    }
+
     @GameTest(template = "room7")
     public static void cobblestoneDressesToBricksAtTheMasonTable(GameTestHelper helper) {
         helper.setBlock(AT, Blocks.SMOOTH_STONE.defaultBlockState());
@@ -66,11 +77,10 @@ public final class StoneLadderGameTest {
         helper.assertTrue(MasonTable.lay(level, pos, cobble, who), "the cobblestone goes on the table");
         helper.assertTrue(!MasonTable.lay(level, pos, cobble, who), "one block at a time");
         helper.assertTrue(cobble.getCount() == 1, "the block left the hand");
-        helper.assertTrue(MasonTable.product(level, pos).is(Items.STONE_BRICKS), "rubble dresses to bricks first, got "
-                + MasonTable.product(level, pos));
+        Item brick = select(helper, level, pos, StoneDressing.Face.BRICK);
         ItemStack chisel = new ItemStack(Items.SHEARS);
         for (int i = 0; i < Stone.MASON_TABLE.strokes(); i++) helper.assertTrue(MasonTable.chisel(level, pos, chisel, who), "stroke " + i);
-        helper.assertTrue(count(got, Items.STONE_BRICKS) == 1, "one stone brick block, got " + count(got, Items.STONE_BRICKS));
+        helper.assertTrue(got.size() == 1 && count(got, brick) == 1, "expected one " + brick + ", got " + got);
         helper.assertTrue(chisel.getDamageValue() == 1, "the chisel wore by one");
         helper.assertTrue(!MasonTable.chisel(level, pos, chisel, who), "nothing left to dress");
         helper.assertTrue(MasonTable.tellAt(level, pos) == null, "a bare table reads nothing at rest");
@@ -89,14 +99,16 @@ public final class StoneLadderGameTest {
         helper.assertTrue(!MasonTable.turn(level, pos), "nothing laid, nothing to turn");
         helper.assertTrue(MasonTable.lay(level, pos, new ItemStack(Items.STONE), who), "the stone goes on the table");
         ItemStack chisel = new ItemStack(Items.SHEARS);
+        select(helper, level, pos, StoneDressing.Face.BRICK);
         helper.assertTrue(MasonTable.chisel(level, pos, chisel, who), "a first stroke");
         helper.assertTrue(MasonTable.turn(level, pos), "the face turns");
-        helper.assertTrue(MasonTable.product(level, pos).is(Items.CHISELED_STONE_BRICKS), "brick turns to carved, got "
-                + MasonTable.product(level, pos));
+        ItemStack carved = StoneDressing.cut(level, new ItemStack(Items.STONE), StoneDressing.Face.CARVED.word);
+        helper.assertTrue(!carved.isEmpty() && MasonTable.product(level, pos).is(carved.getItem()),
+                "brick turns to carved, got " + MasonTable.product(level, pos));
         for (int i = 0; i < Stone.MASON_TABLE.strokes() - 1; i++) MasonTable.chisel(level, pos, chisel, who);
         helper.assertTrue(got.isEmpty(), "turning the face started the strokes over");
         MasonTable.chisel(level, pos, chisel, who);
-        helper.assertTrue(count(got, Items.CHISELED_STONE_BRICKS) == 1, "one carved block");
+        helper.assertTrue(got.size() == 1 && count(got, carved.getItem()) == 1, "one carved block");
         helper.succeed();
     }
 

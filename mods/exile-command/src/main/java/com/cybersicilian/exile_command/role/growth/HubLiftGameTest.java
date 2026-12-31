@@ -1,19 +1,23 @@
 package com.cybersicilian.exile_command.role.growth;
 
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.compat.KineticSpeed;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.GameType;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -145,16 +149,36 @@ public final class HubLiftGameTest {
         var level = h.getLevel();
         BlockPos pulley = new BlockPos(l.x(), l.floor() + 3, l.z());
         BlockPos roof = pulley.below(), high = new BlockPos(l.x() + 2, l.floor(), l.z()), low = new BlockPos(l.x() + 2, l.bottom(), l.z());
-        Player p = h.makeMockPlayer(GameType.SURVIVAL);
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(KineticSpeed.at(level, pulley) >= 16, "the spring does not turn the pulley"))
-                .thenExecute(() -> h.useBlock(h.relativePos(pulley), p))
+                .thenExecute(() -> press(h, pulley, Direction.NORTH))
                 .thenWaitUntil(() -> h.assertTrue(level.getBlockState(roof).isAir(), "the pulley did not assemble the car"))
-                .thenExecute(() -> h.pressButton(h.relativePos(low.above())))
-                .thenWaitUntil(() -> h.assertTrue(flag(level.getBlockState(low), "powering"), "the car did not reach the landing"))
-                .thenExecute(() -> h.pressButton(h.relativePos(high.above())))
-                .thenWaitUntil(() -> h.assertTrue(flag(level.getBlockState(high), "powering"), "the car did not come back to the hall"))
+                .thenExecute(() -> press(h, low.above(), Direction.UP))
+                .thenWaitUntil(() -> h.assertTrue(flag(level.getBlockState(low), "powering")
+                        && !flag(level.getBlockState(high), "powering"), "the car did not reach the landing"))
+                .thenExecute(() -> press(h, high.above(), Direction.UP))
+                .thenWaitUntil(() -> h.assertTrue(flag(level.getBlockState(high), "powering")
+                        && !flag(level.getBlockState(low), "powering"), "the car did not come back to the hall"))
                 .thenSucceed();
+    }
+
+    /** Stand beside the actual fitting. These positions are already in world coordinates. */
+    private static void press(GameTestHelper h, BlockPos at, Direction face) {
+        var player = MockPlayers.join(h, "LiftRider");
+        try {
+            var level = h.getLevel();
+            boolean button = face == Direction.UP;
+            if (button) h.assertTrue(level.getBlockState(at).is(Blocks.STONE_BUTTON), "no button at " + at);
+            player.moveTo(Vec3.atBottomCenterOf(button ? at.south(2).below() : at.north(2).below(2)));
+            player.getInventory().clearContent();
+            Vec3 aim = button ? at.getBottomCenter().add(0, .125, 0) : at.getCenter().relative(face, .499);
+            var hit = new BlockHitResult(aim, face, at, false);
+            h.assertTrue(player.mayBuild() && player.canInteractWithBlock(at, 0), "out of reach at " + at);
+            var result = player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(result.consumesAction(), "empty hand refused at " + at + ": " + result);
+        } finally {
+            MockPlayers.leave(player);
+        }
     }
 
     private static String id(BlockState s) {

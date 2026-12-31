@@ -32,6 +32,11 @@ abstract class ReplantMixin {
             original.call(state, level, pos, who, tool, pay);
             return;
         }
+        // A hanging fruit isn't a field. Its pick-block can even be vanilla wheat seed.
+        if (state.is(HarvestEvents.REGROWS)) {
+            original.call(state, level, pos, who, tool, false);
+            return;
+        }
         ItemStack seed = crop.getCloneItemStack(level, pos, state);
         if (seed.isEmpty()) {
             original.call(state, level, pos, who, tool, pay);

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.gametest;
 
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.mojang.authlib.GameProfile;
 import java.util.ArrayList;
 import java.util.List;
@@ -7,6 +8,8 @@ import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.level.Level;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -25,7 +28,7 @@ public final class TestPlayers {
     private TestPlayers() {
     }
 
-    /** A teleport the game asked for: FakePlayers have no connection to carry one out, so it is recorded. */
+    /** The teleport requested for an actor, including cross-level destinations. */
     public record Teleport(ResourceKey<Level> dimension, Vec3 to) {
     }
 
@@ -37,14 +40,11 @@ public final class TestPlayers {
 
         TestPlayer(ServerLevel level, GameProfile profile) {
             super(level, profile);
-            // A joining player is safe for 60 ticks, counted down in tick(), which a FakePlayer never runs.
-            try {
-                java.lang.reflect.Field field = net.minecraft.server.level.ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
-                field.setAccessible(true);
-                field.setInt(this, 0);
-            } catch (ReflectiveOperationException e) {
-                throw new IllegalStateException("ServerPlayer has no spawnInvulnerableTime field", e);
-            }
+            // Optional payload checks run even on actors outside the player list. Never change
+            // FakePlayer's shared dummy connection, which has no channel for those checks.
+            connection = new ServerGamePacketListenerImpl(level.getServer(), MockPlayers.testConnection(),
+                    this, CommonListenerCookie.createInitial(profile, false));
+            MockPlayers.vulnerable(this);
         }
 
         @Override

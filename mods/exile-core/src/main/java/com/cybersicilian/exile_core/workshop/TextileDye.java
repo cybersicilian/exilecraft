@@ -109,7 +109,7 @@ final class TextileDye {
         return Optional.empty();
     }
 
-    private static DyeColor nearest(int rgb) {
+    static DyeColor nearest(int rgb) {
         DyeColor best = DyeColor.WHITE;
         long d = Long.MAX_VALUE;
         for (DyeColor c : DyeColor.values()) {

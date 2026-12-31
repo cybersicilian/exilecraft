@@ -8,13 +8,13 @@ import com.cybersicilian.exile_core.food.DishIngredients;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.inventory.RecipeCraftingHolder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -28,8 +28,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * A cooking pot meal trains Cooking (#497), as the keg's batches do ({@link KegFermentingMixin}). Farmer's Delight's
- * {@code processCooking} returns true only when a meal finishes, after it records the recipe through the vanilla
- * {@link RecipeCraftingHolder}; that recipe's result goes to {@link Vessels#batchDone}, crediting the last player who
+ * {@code processCooking} returns true when a meal finishes. Read its recipe argument directly. Farmer's Delight
+ * records counts by recipe ID but its {@code getRecipeUsed()} returns null. Credit the last player who
  * used the pot. The pot also pays the soft Cooking gate (#1085): a meal whose recipe a recipe_skills rule names (the
  * pacing keys: fine dining, the stockpot) may botch for a cook below its level ({@link Vessels#botches}); the meal just
  * made is taken back, its ingredients spent. Only vanilla types are named, so Exile Core needs no compile dependency.
@@ -96,10 +96,8 @@ abstract class CookingPotMealMixin extends BlockEntity {
     }
 
     @Inject(method = "processCooking", at = @At("RETURN"), require = 0)
-    private void exile$mealCooked(CallbackInfoReturnable<Boolean> cir) {
+    private void exile$mealCooked(CallbackInfoReturnable<Boolean> cir, @Local(argsOnly = true) RecipeHolder<?> recipe) {
         if (!cir.getReturnValueZ() || level == null || level.isClientSide()) return;
-        RecipeHolder<?> recipe = ((RecipeCraftingHolder) (Object) this).getRecipeUsed();
-        if (recipe == null) return;
         ItemStack meal = recipe.value().getResultItem(level.registryAccess());
         if (exile$lost) {
             int loss = Math.min(meal.getCount(), getMeal().getCount()-exile$mealBefore);

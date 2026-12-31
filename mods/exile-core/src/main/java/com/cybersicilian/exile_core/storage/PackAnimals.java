@@ -39,6 +39,11 @@ public final class PackAnimals {
             TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("exile_core", "mobile_storage"));
     public record MobileStorage(Entity entity, IItemHandler handler) {}
 
+    /** A carrier unloading into nearby stores must not count itself as one of its own destinations. */
+    public interface Unloading {
+        boolean unloading();
+    }
+
     /** Another kind of moving storage: adds what stands in {@code box} to {@code out}. Called on the server only. */
     @FunctionalInterface
     public interface Source {
@@ -73,7 +78,10 @@ public final class PackAnimals {
     /** The packs of every pack animal in the box. */
     public static List<IItemHandler> handlers(Level level, BlockPos min, BlockPos max) {
         List<IItemHandler> out = new ArrayList<>();
-        for (MobileStorage storage : mobileStorage(level, min, max)) out.add(storage.handler());
+        for (MobileStorage storage : mobileStorage(level, min, max)) {
+            if (storage.entity() instanceof Unloading source && source.unloading()) continue;
+            out.add(storage.handler());
+        }
         return out;
     }
 

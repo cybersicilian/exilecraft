@@ -10,14 +10,17 @@ import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.hunt.pelt.Pelts;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -45,6 +48,30 @@ public final class LarderGameTest {
         h.setBlock(AT, ExileFood.LARDER.get());
         if (!(h.getLevel().getBlockEntity(h.absolutePos(AT)) instanceof LarderBlockEntity be)) throw new AssertionError("no larder block entity");
         return be;
+    }
+
+    @GameTest(template = "room7")
+    public static void emptyHandTakesDownOneCut(GameTestHelper h) {
+        var rack = larder(h);
+        var player = MockPlayers.join(h, "RackCook");
+        try {
+            var at = h.absolutePos(AT);
+            player.moveTo(at.north(2).getBottomCenter());
+            player.getInventory().clearContent();
+            var hit = new BlockHitResult(at.getCenter().relative(Direction.NORTH, 0.499), Direction.NORTH, at, false);
+            var hand = InteractionHand.MAIN_HAND;
+            var held = salted();
+            player.setItemInHand(hand, held);
+            player.gameMode.useItemOn(player, h.getLevel(), held, hand, hit);
+            h.assertTrue(held.isEmpty() && rack.rack().marks(false).size() == 1, "a salted cut leaves the hand for the hook");
+            player.setItemInHand(hand, ItemStack.EMPTY);
+            player.gameMode.useItemOn(player, h.getLevel(), ItemStack.EMPTY, hand, hit);
+            h.assertTrue(player.getInventory().countItem(Items.BEEF) == 1 && rack.rack().marks(false).isEmpty(),
+                    "an empty hand takes one cut off the hook");
+        } finally {
+            MockPlayers.leave(player);
+        }
+        h.succeed();
     }
 
     @GameTest(template = "empty")

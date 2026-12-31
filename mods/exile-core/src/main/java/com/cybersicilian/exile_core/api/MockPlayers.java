@@ -46,13 +46,18 @@ public final class MockPlayers {
         var server = helper.getLevel().getServer();
         var cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), name), false);
         ServerPlayer player = new ServerPlayer(server, helper.getLevel(), cookie.gameProfile(), ClientInformation.createDefault());
-        Connection connection = new Connection(PacketFlow.SERVERBOUND);
-        new EmbeddedChannel(new MockClientSink(), connection);
-        NetworkRegistry.configureMockConnection(connection);
-        server.getPlayerList().placeNewPlayer(connection, player, cookie);
+        server.getPlayerList().placeNewPlayer(testConnection(), player, cookie);
         player.setGameMode(GameType.SURVIVAL);
         Sleepers.wakeUnmade(player);
         return vulnerable(player);
+    }
+
+    /** A fresh, payload-aware transport for a test player, including actors added directly to a level. */
+    public static Connection testConnection() {
+        Connection connection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(new MockClientSink(), connection);
+        NetworkRegistry.configureMockConnection(connection);
+        return connection;
     }
 
     /**

@@ -91,8 +91,10 @@ public final class WildHarvest extends LootModifier {
 
     /** A seasonal plant that never grows: in a season tag, not year-round, and without random ticks (crops and bushes tick). */
     public static boolean seasonalPatch(BlockState state) {
-        return !state.isRandomlyTicking() && !state.is(YEAR_ROUND)
-                && (state.is(SPRING) || state.is(SUMMER) || state.is(AUTUMN) || state.is(WINTER));
+        // An age crop such as a pineapple stops ticking when ripe. Its younger form still grows.
+        // Only static forage needs a second season check at harvest.
+        return !state.isRandomlyTicking() && !state.getBlock().defaultBlockState().isRandomlyTicking()
+                && !state.is(YEAR_ROUND) && (state.is(SPRING) || state.is(SUMMER) || state.is(AUTUMN) || state.is(WINTER));
     }
 
     /** Food by the pack's food table (the same test grow-clean stamping uses), or in {@code c:foods}. */

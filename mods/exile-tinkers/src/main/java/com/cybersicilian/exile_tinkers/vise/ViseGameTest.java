@@ -123,13 +123,13 @@ public final class ViseGameTest {
     }
 
     /**
-     * NTGL (Create: Gunsmithing's runtime, #490): two attachments of different types seated on a clamped nailgun come
-     * back out last first ({@code NtglGuns.unseat}). Skipped without CGS.
+     * Two gun fittings of different types seated on a clamped nailgun come
+     * back out last first (#490). Either Gunsmithing or the native pack may register the parts.
      */
     @GameTest(template = "empty")
     public static void viseUnseatsTheLastNtglAttachment(GameTestHelper helper) {
-        if (!ModList.get().isLoaded("cgs") || !ModList.get().isLoaded("ntgl")) {
-            ExileTinkers.LOGGER.info("Vise NTGL GameTest skipped: CGS not on the runtime (ORG_GRADLE_PROJECT_withGuns=true)");
+        if (item("cgs:nailgun") == net.minecraft.world.item.Items.AIR) {
+            ExileTinkers.LOGGER.info("Vise NTGL GameTest skipped: no registered nailgun");
             helper.succeed();
             return;
         }
@@ -155,7 +155,13 @@ public final class ViseGameTest {
         List<Item> seated = new java.util.ArrayList<>();
         for (int n = 0; n < 2; n++) {
             // The vise takes one fitting per attachment type, so the second differs in type from the first.
-            ItemStack next = BuiltInRegistries.ITEM.stream().filter(i -> !seated.contains(i)).map(ItemStack::new)
+            // Limit this check to gun parts. The vise can also consume upgrade materials like sigils.
+            ItemStack next = BuiltInRegistries.ITEM.stream()
+                    .filter(i -> {
+                        String ns = BuiltInRegistries.ITEM.getKey(i).getNamespace();
+                        return ns.equals("cgs") || ns.equals("ntgl");
+                    })
+                    .filter(i -> !seated.contains(i)).map(ItemStack::new)
                     .filter(vise::takes).findFirst().orElse(ItemStack.EMPTY);
             if (next.isEmpty() || !vise.lay(smith, next.copy()) || !vise.strike(smith)) {
                 helper.fail("could not seat attachment " + (n + 1) + " on the nailgun (seated " + seated + ")");

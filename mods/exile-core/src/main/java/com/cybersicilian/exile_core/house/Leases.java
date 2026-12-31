@@ -38,7 +38,8 @@ public final class Leases {
         String dim = level.dimension().location().toString();
         long today = OthersBeds.today(level);
         boolean same = old != null && old.dimension().equals(dim) && old.bed().equals(bed);
-        long left = same ? old.until() : 0;
+        // Day zero is a real day. A new room has no paid days left to carry forward.
+        long left = same ? old.until() : today - 1;
         long until = BedRights.leaseUntil(left, today, days);
         if (old != null && !same) unspawn(player, old);   // the room they gave up is no longer their spawn (#2765)
         // Other tenants' lapsed leases stay until each is next online ({@link #lapse}), so their spawn can be cleared too;

@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.vanity;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
+import com.cybersicilian.exile_core.workshop.BottledLeatherRecipe;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -75,6 +76,9 @@ public final class Clothes {
             .map(p -> ITEMS.register("clothes/" + p.id(), () -> new ClothesItem(p, new Item.Properties().stacksTo(1)))).toList();
     public static final Supplier<RecipeSerializer<DyeClothesRecipe>> DYE_RECIPE =
             SERIALIZERS.register("dye_clothes", () -> new SimpleCraftingRecipeSerializer<>(DyeClothesRecipe::new));
+
+    public static final Supplier<RecipeSerializer<BottledLeatherRecipe>> BOTTLED_LEATHER =
+            SERIALIZERS.register("bottled_leather", () -> new SimpleCraftingRecipeSerializer<>(BottledLeatherRecipe::new));
 
     private Clothes() {}
 

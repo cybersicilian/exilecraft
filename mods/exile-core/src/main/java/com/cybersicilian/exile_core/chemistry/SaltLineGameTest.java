@@ -73,14 +73,41 @@ public final class SaltLineGameTest {
         helper.setBlock(at.below(), Blocks.STONE);
         helper.setBlock(at, SaltLine.BLOCK.get());
         ServerLevel level = helper.getLevel();
-        // setWeatherParameters only fades rain in over ticks; isRainingAt reads the rain level, so set it at once
-        level.setWeatherParameters(0, 200, true, false);
-        level.setRainLevel(1);
         BlockPos abs = helper.absolutePos(at);
-        level.getBlockState(abs).randomTick(level, abs, level.getRandom());
-        level.setWeatherParameters(6000, 0, false, false);
-        level.setRainLevel(0);
-        helper.assertBlockNotPresent(SaltLine.BLOCK.get(), at);
+        // A cold or dry biome can never supply rain here. Give just this test cell a temperate biome.
+        var biomes = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        var old = biomes.getKey(level.getBiome(abs).value());
+        String xyz = abs.getX() + " " + abs.getY() + " " + abs.getZ();
+        var source = level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
+        var commands = level.getServer().getCommands();
+        String fill = "fillbiome " + xyz + " " + xyz + " ";
+        var data = level.getServer().getWorldData().overworldData();
+        int clear = data.getClearWeatherTime(), rain = data.getRainTime(), thunder = data.getThunderTime();
+        boolean wet = data.isRaining(), storm = data.isThundering();
+        float intensity = level.getRainLevel(1);
+        try {
+            commands.performPrefixedCommand(source, fill + "minecraft:plains");
+            level.setWeatherParameters(0, 200, true, false);
+            level.setRainLevel(1);
+            BlockPos roof = abs.above(2);
+            var original = level.getBlockState(roof);
+            try {
+                level.setBlockAndUpdate(roof, Blocks.STONE.defaultBlockState());
+                helper.assertFalse(level.isRainingAt(abs), "the roof should keep the line dry");
+                level.getBlockState(abs).randomTick(level, abs, level.getRandom());
+                helper.assertBlockPresent(SaltLine.BLOCK.get(), at);
+            } finally {
+                level.setBlockAndUpdate(roof, original);
+            }
+            helper.assertTrue(level.isRainingAt(abs), "rain must reach the exposed salt");
+            level.getBlockState(abs).randomTick(level, abs, level.getRandom());
+            helper.assertBlockNotPresent(SaltLine.BLOCK.get(), at);
+        } finally {
+            if (old != null) commands.performPrefixedCommand(source, fill + old);
+            level.setWeatherParameters(clear, rain, wet, storm);
+            data.setThunderTime(thunder);
+            level.setRainLevel(intensity);
+        }
         helper.succeed();
     }
 

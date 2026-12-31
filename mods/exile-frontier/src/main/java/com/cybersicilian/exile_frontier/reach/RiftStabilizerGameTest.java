@@ -2,6 +2,7 @@ package com.cybersicilian.exile_frontier.reach;
 
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
@@ -14,11 +15,9 @@ import java.util.LinkedHashMap;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -43,7 +42,6 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class RiftStabilizerGameTest {
-    private static final ResourceLocation INDUSTRIAL_IRON = ResourceLocation.fromNamespaceAndPath("create", "industrial_iron_block");
 
     private RiftStabilizerGameTest() {}
 
@@ -257,6 +255,8 @@ public final class RiftStabilizerGameTest {
     public static void aReturnChecksTheWholeStandingBodyAndFloor(GameTestHelper h) {
         var level = h.getLevel();
         var body = EntityDimensions.scalable(0.6F, 1.8F);
+        // The runner's barriers and platform can offer an unintended pad one block down.
+        Arena.open(h, new BlockPos(0, 1, 0), new BlockPos(4, 7, 4));
         BlockPos at = h.absolutePos(new BlockPos(2, 3, 2));
         var before = new java.util.LinkedHashMap<BlockPos, net.minecraft.world.level.block.state.BlockState>();
         for (var pad : java.util.List.of(at.below(), at.east(), at.above(2), at.east().below())) {
@@ -306,30 +306,21 @@ public final class RiftStabilizerGameTest {
         MultiblockPattern pattern = defOpt.get().pattern();
         MultiblockPattern.Bounds b = pattern.bounds(turns);
         BlockPos controllerRel = new BlockPos(2 - b.minX(), 1 - b.minY(), 2 - b.minZ());
-        Block frame = BuiltInRegistries.BLOCK.getOptional(INDUSTRIAL_IRON).orElse(Blocks.IRON_BLOCK);
+        Arena.open(h, new BlockPos(0, 1, 0),
+                controllerRel.offset(b.maxX() + 2, b.maxY() + 2, b.maxZ() + 2));
         BlockPos plateRel = null;
         BlockPos riftRel = null;
         try {
             // Place controller (P) and every pattern cell; keep W cells air except one long_noon_rift in the window.
-            h.setBlock(controllerRel, frame);
+            FormGameTest.place(h, controllerRel, pattern.keys().get(pattern.controller()));
             for (MultiblockPattern.Cell c : pattern.cells(turns)) {
                 BlockPos at = controllerRel.offset(c.dx(), c.dy(), c.dz());
-                switch (c.key()) {
-                    case 'F', 'P' -> h.setBlock(at, frame);
-                    case 'A' -> h.setBlock(at, Blocks.CRYING_OBSIDIAN);
-                    case 'V' -> {
-                        h.setBlock(at, Blocks.CRYING_OBSIDIAN);
-                        plateRel = at;
-                    }
-                    case 'W' -> {
-                        if (riftRel == null) {
-                            h.setBlock(at, ReachRegistry.rift(Reach.LONG_NOON));
-                            riftRel = at;
-                        } else {
-                            h.setBlock(at, Blocks.AIR);
-                        }
-                    }
-                    default -> { }
+                if (c.key() == 'V') plateRel = at;
+                if (c.key() == 'W' && riftRel == null) {
+                    h.setBlock(at, ReachRegistry.rift(Reach.LONG_NOON));
+                    riftRel = at;
+                } else {
+                    FormGameTest.place(h, at, pattern.keys().get(c.key()));
                 }
             }
             h.assertTrue(plateRel != null && riftRel != null, "rift_stabilizer pattern has plate and window cells");

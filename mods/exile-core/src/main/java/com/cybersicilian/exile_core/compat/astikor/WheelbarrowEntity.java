@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.astikor;
 
+import com.cybersicilian.exile_core.storage.PackAnimals;
 import com.cybersicilian.exile_core.storage.StockpileService;
 import com.jusipat.astikorcartsredux.AstikorCartsReduxConfig;
 import com.jusipat.astikorcartsredux.entity.AbstractCargoCart;
@@ -43,7 +44,8 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * whoever pushes it, facing where they face, and is solid only when parked so the pusher never walks into it.
  * Players push it, and so does anything in {@code #exile_core:pushes_wheelbarrows} (townsfolk).
  */
-public final class WheelbarrowEntity extends AbstractCargoCart {
+public final class WheelbarrowEntity extends AbstractCargoCart implements PackAnimals.Unloading {
+    private boolean unloading;
     public static final int SLOTS = 9;
     public static final TagKey<EntityType<?>> PUSHERS =
             TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("exile_core", "pushes_wheelbarrows"));
@@ -117,6 +119,21 @@ public final class WheelbarrowEntity extends AbstractCargoCart {
 
     /** Tips the load out at the nose: onto the stockpile and into its chests, then into any container there; false when nothing went. */
     public boolean tip() {
+        if (unloading) return false;
+        unloading = true;
+        try {
+            return unload();
+        } finally {
+            unloading = false;
+        }
+    }
+
+    @Override
+    public boolean unloading() {
+        return unloading;
+    }
+
+    private boolean unload() {
         Vec3 ahead = Vec3.directionFromRotation(0.0F, getYRot());
         BlockPos nose = BlockPos.containing(position().add(ahead.scale(NOSE)).add(0, 0.4, 0));
         Direction facing = Direction.fromYRot(getYRot());

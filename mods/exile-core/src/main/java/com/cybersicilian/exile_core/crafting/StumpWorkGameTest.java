@@ -76,23 +76,23 @@ public final class StumpWorkGameTest {
 
     @GameTest(template = "room7")
     public static void aWorkerRefusesAnotherStationsRecipe(GameTestHelper h) {
-        var pie = h.getLevel().getRecipeManager().byKey(ResourceLocation.withDefaultNamespace("pumpkin_pie")).orElse(null);
-        h.assertTrue(pie != null, "the pumpkin pie recipe is loaded");
-        ResourceLocation owner = StationAssignments.INSTANCE.assign(pie, h.getLevel().registryAccess()).station();
-        h.assertTrue(owner.equals(StationAssignments.PREP), "pumpkin pie belongs to the prep table, not " + owner);
-        BlockPos at = station(h, new ItemStack(Items.PUMPKIN_PIE),
-                new ItemStack(Items.PUMPKIN), new ItemStack(Items.SUGAR), new ItemStack(Items.EGG));
+        var stew = h.getLevel().getRecipeManager().byKey(ResourceLocation.withDefaultNamespace("mushroom_stew")).orElse(null);
+        h.assertTrue(stew != null, "the mushroom stew recipe is loaded");
+        ResourceLocation owner = StationAssignments.INSTANCE.assign(stew, h.getLevel().registryAccess()).station();
+        h.assertTrue(owner.equals(StationAssignments.PREP), "mushroom stew belongs to the prep table, not " + owner);
+        BlockPos at = station(h, new ItemStack(Items.MUSHROOM_STEW),
+                new ItemStack(Items.RED_MUSHROOM), new ItemStack(Items.BROWN_MUSHROOM), new ItemStack(Items.BOWL));
         if (!(h.getLevel().getBlockEntity(at) instanceof CraftingStumpBlockEntity stump)) {
             h.fail("no stump");
             return;
         }
-        h.assertTrue(stump.next() instanceof Step.Blocked, "the stump should refuse the pie, wants " + stump.next());
+        h.assertTrue(stump.next() instanceof Step.Blocked, "the stump should refuse the stew, wants " + stump.next());
         List<StationWork.Outcome> did = work(h, at);
         h.assertTrue(did.stream().allMatch(o -> o == StationWork.Outcome.BLOCKED), "every step should be refused: " + did);
         h.assertTrue(stump.gridEmpty(), "nothing should go on the grid");
         IItemHandler in = WorkCrates.supply(h.getLevel(), at);
-        h.assertTrue(count(in, Items.PUMPKIN) == 1 && count(in, Items.SUGAR) == 1 && count(in, Items.EGG) == 1,
-                "the in crate should keep the pie's ingredients");
+        h.assertTrue(count(in, Items.RED_MUSHROOM) == 1 && count(in, Items.BROWN_MUSHROOM) == 1 && count(in, Items.BOWL) == 1,
+                "the in crate should keep the stew's ingredients");
         h.succeed();
     }
 }

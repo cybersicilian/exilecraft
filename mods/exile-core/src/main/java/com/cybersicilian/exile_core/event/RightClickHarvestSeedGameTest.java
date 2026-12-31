@@ -24,7 +24,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * drops when the seed is there, so a crop whose ripe loot can yield its seed costs one seed per harvest; a crop whose
  * loot never yields it would replant for free. This test rolls every RightClickHarvest-covered crop's ripe loot
  * {@value #ROLLS} times (no tool) and fails on any whose seed (its pick-block item) never drops. Fix such a crop's
- * loot table, or put it in {@code #rightclickharvest:blacklist} or {@code exile/right_click_harvest.json}'s
+ * loot table. A fruit that regrows on the same plant must yield produce. For other exceptions, use {@code #rightclickharvest:blacklist} or {@code exile/right_click_harvest.json}'s
  * {@code exempt} with its reason. Crops Exile Core harvests itself ({@link HarvestEvents}) are not RightClickHarvest's.
  */
 @GameTestHolder(ExileCore.MODID)
@@ -43,13 +43,23 @@ public final class RightClickHarvestSeedGameTest {
         for (Block block : BuiltInRegistries.BLOCK) {
             BlockState ripe = ripe(block);
             if (ripe == null || RightClickHarvestGameTest.exempted(ripe, exempt)) continue;
+            if (ripe.is(HarvestEvents.REGROWS)) {
+                // This is a picking surface on a living plant. Test the actual produce, not its pick-block.
+                boolean fruit = false;
+                for (int i = 0; i < ROLLS && !fruit; i++) {
+                    fruit = Block.getDrops(ripe, level, pos, null, null, ItemStack.EMPTY).stream()
+                            .anyMatch(stack -> !stack.isEmpty() && !stack.is(Items.WHEAT_SEEDS));
+                }
+                if (!fruit) free.add(BuiltInRegistries.BLOCK.getKey(block) + " (no produce on the stem)");
+                continue;
+            }
             Item seed = seed(level, pos, ripe);
             if (seed == Items.AIR || !drops(level, pos, ripe, seed)) {
                 free.add(BuiltInRegistries.BLOCK.getKey(block) + " (seed " + BuiltInRegistries.ITEM.getKey(seed) + ")");
             }
         }
         if (free.isEmpty()) helper.succeed();
-        else helper.fail(free.size() + " crops replant without dropping their seed: " + String.join(", ", free));
+        else helper.fail(free.size() + " crops missing planting stock or produce: " + String.join(", ", free));
     }
 
     /** The ripe state of a crop RightClickHarvest replants, or null for any other block. */
@@ -72,7 +82,7 @@ public final class RightClickHarvestSeedGameTest {
 
     private static boolean drops(ServerLevel level, BlockPos pos, BlockState ripe, Item seed) {
         for (int i = 0; i < ROLLS; i++) {
-            for (ItemStack stack : Block.getDrops(ripe, level, pos, null)) {
+            for (ItemStack stack : Block.getDrops(ripe, level, pos, null, null, ItemStack.EMPTY)) {
                 if (stack.is(seed)) return true;
             }
         }

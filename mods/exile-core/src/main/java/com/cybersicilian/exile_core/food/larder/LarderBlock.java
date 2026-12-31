@@ -67,6 +67,8 @@ public final class LarderBlock extends FacingEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
+        // Only an empty hand reaches useWithoutItem. An unrelated block may still be placed against the rack.
+        if (held.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!CuringRack.hangable(held)) {
             // an unsalted or already-cured cut is told why (#2549); anything else passes on
             if (!CuringRack.refused(held)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;

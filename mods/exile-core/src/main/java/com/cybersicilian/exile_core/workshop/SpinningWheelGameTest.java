@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.workshop;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.part.PartState;
 import com.cybersicilian.exile_core.work.HeldPieceBlockEntity;
 import com.cybersicilian.exile_core.work.Worker;
 import com.mojang.authlib.GameProfile;
@@ -81,7 +82,10 @@ public final class SpinningWheelGameTest {
         wheel.work(12); // Also covers a wheel saved with the old excessive carry.
         SpinningWheelBlock.spin(helper.getLevel(), helper.absolutePos(AT), wool, who);
         helper.assertTrue(got.size() == 1 && wool.getCount() == 1, "one result and one replacement wool");
-        helper.assertTrue(wheel.worked() == 3 && wheel.parts().target(SpinningWheelBlock.YARN) == 0.75f, "surplus is capped below a finished wool");
+        // The network stores part targets as a fraction of 254. Three quarters is between two ticks.
+        float wound = new PartState(1).rest(0, 0.75f).target(0);
+        helper.assertTrue(wheel.worked() == 3 && wheel.parts().target(SpinningWheelBlock.YARN) == wound,
+                "surplus is capped one stroke short and the bobbin shows three quarters");
         SpinningWheelBlock.spin(helper.getLevel(), helper.absolutePos(AT), ItemStack.EMPTY, who);
         helper.assertTrue(got.size() == 2 && wheel.piece().isEmpty(), "empty hand finishes the loaded wool without spending another");
         SpinningWheelBlock.spin(helper.getLevel(), helper.absolutePos(AT), wool, who);
