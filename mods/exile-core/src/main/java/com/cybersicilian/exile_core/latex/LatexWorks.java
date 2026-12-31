@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.google.gson.JsonObject;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -130,12 +131,16 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
         int period = ups.ticks(CYCLE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) work(m, level, ups.jobs());
+        if (MachineSettings.running(m)) work(m, level, ups.jobs(), ups);
         m.changed();
     }
 
     /** One look at the line: press what is dry, else wait for it to dry, else hang new batches. */
     static Step work(FormedMachine m, ServerLevel level, int jobs) {
+        return work(m, level, jobs, MachinePanels.upgrades(m).stats());
+    }
+
+    private static Step work(FormedMachine m, ServerLevel level, int jobs, UpgradeStats ups) {
         Spec spec = Spec.of(m.definition());
         int hanging = m.data().getInt(HANGING);
         if (hanging > 0) {
@@ -143,8 +148,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
             IItemHandler out = items(m, level, OUTPUT);
             int pressed = 0, fe = feFor(m, spec);
             boolean shortCharge = false;
-            while (out != null && pressed < hanging
-                    && ItemHandlerHelper.insertItemStacked(out, new ItemStack(spec.sheet()), true).isEmpty()) {
+            while (pressed < hanging && outletReady(out, spec)) {
                 if (!FormedEnergyFaces.Charge.spend(m, CHARGE, fe)) {
                     shortCharge = true;
                     break;
@@ -160,18 +164,30 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
             return Step.PRESSED;
         }
         IItemHandler intake = items(m, level, INTAKE);
-        IFluidHandler water = cell(m, WATER).map(p -> level.getCapability(Capabilities.FluidHandler.BLOCK, p, null)).orElse(null);
-        int room = Math.max(1, rackCells(m)) * Math.max(1, jobs);
+        IFluidHandler water = water(m, level, spec);
+        int room = rackLimit(m, jobs, ups);
         int batches = 0;
         boolean noWater = false;
-        while (batches < room && intake != null && count(intake, spec.latex()) >= spec.perSheet()) {
-            FluidStack need = new FluidStack(Fluids.WATER, spec.waterMb());
-            if (spec.waterMb() > 0 && (water == null || water.drain(need, IFluidHandler.FluidAction.SIMULATE).getAmount() < spec.waterMb())) {
+        while (batches < room && intake != null && availableLatex(intake, spec.latex()) >= spec.perSheet()) {
+            if (!waterReady(water, spec)) {
                 noWater = true;
                 break;
             }
-            if (spec.waterMb() > 0) water.drain(need, IFluidHandler.FluidAction.EXECUTE);
-            take(intake, spec.latex(), spec.perSheet());
+            var paid = new ArrayList<ItemStack>();
+            if (!take(intake, spec.latex(), spec.perSheet(), paid)) {
+                restore(m, level, intake, paid);
+                break;
+            }
+            if (spec.waterMb() > 0) {
+                var need = new FluidStack(Fluids.WATER, spec.waterMb());
+                var drained = water.drain(need, IFluidHandler.FluidAction.EXECUTE);
+                if (drained.getAmount() != spec.waterMb() || !FluidStack.isSameFluidSameComponents(need, drained)) {
+                    if (!drained.isEmpty()) water.fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                    restore(m, level, intake, paid);
+                    noWater = true;
+                    break;
+                }
+            }
             giveBack(m, level, intake, new ItemStack(spec.container(), spec.perSheet()));
             batches++;
         }
@@ -182,6 +198,45 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
         level.playSound(null, m.controllerPos(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.6f, 0.8f);
         m.changed();
         return Step.HUNG;
+    }
+
+    /** Capacity sizes a new hanging batch only. Already-paid sheets keep their dry time and count. */
+    static int rackLimit(FormedMachine m) {
+        var ups = MachinePanels.upgrades(m).stats();
+        return rackLimit(m, ups.jobs(), ups);
+    }
+
+    private static int rackLimit(FormedMachine m, int jobs, UpgradeStats ups) {
+        int places = Math.max(1, rackCells(m)) * Math.max(1, jobs);
+        // A fractional extra place needs one hook even on a short rack.
+        return (int) Math.ceil(places * ups.capacity());
+    }
+
+    @Nullable
+    private static IFluidHandler water(FormedMachine m, ServerLevel level, Spec spec) {
+        if (spec.waterMb() <= 0) return null;
+        return cell(m, WATER).filter(level::isLoaded)
+                .map(p -> level.getCapability(Capabilities.FluidHandler.BLOCK, p, null)).orElse(null);
+    }
+
+    static boolean waterReady(FormedMachine m, ServerLevel level, Spec spec) {
+        return waterReady(water(m, level, spec), spec);
+    }
+
+    private static boolean waterReady(@Nullable IFluidHandler water, Spec spec) {
+        if (spec.waterMb() <= 0) return true;
+        if (water == null) return false;
+        var need = new FluidStack(Fluids.WATER, spec.waterMb());
+        var sample = water.drain(need, IFluidHandler.FluidAction.SIMULATE);
+        return sample.getAmount() == spec.waterMb() && FluidStack.isSameFluidSameComponents(sample, need);
+    }
+
+    static boolean outletReady(FormedMachine m, ServerLevel level, Spec spec) {
+        return outletReady(items(m, level, OUTPUT), spec);
+    }
+
+    private static boolean outletReady(@Nullable IItemHandler out, Spec spec) {
+        return out != null && ItemHandlerHelper.insertItemStacked(out, new ItemStack(spec.sheet()), true).isEmpty();
     }
 
     static int rackCells(FormedMachine m) { return m.layout().cellsOf(RACKS).size(); }
@@ -212,8 +267,40 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
         return n;
     }
 
-    private static void take(IItemHandler h, Item item, int n) {
-        for (int i = 0; i < h.getSlots() && n > 0; i++) if (h.getStackInSlot(i).is(item)) n -= h.extractItem(i, n, false).getCount();
+    static int availableLatex(FormedMachine m, ServerLevel level, Spec spec) {
+        var intake = items(m, level, INTAKE);
+        return intake == null ? 0 : availableLatex(intake, spec.latex());
+    }
+
+    private static int availableLatex(IItemHandler h, Item item) {
+        int n = 0;
+        for (int i = 0; i < h.getSlots(); i++) {
+            ItemStack visible = h.getStackInSlot(i);
+            if (!visible.is(item)) continue;
+            ItemStack sample = h.extractItem(i, visible.getCount(), true);
+            if (sample.is(item)) n += sample.getCount();
+        }
+        return n;
+    }
+
+    private static boolean take(IItemHandler h, Item item, int n, List<ItemStack> paid) {
+        for (int i = 0; i < h.getSlots() && n > 0; i++) {
+            if (!h.getStackInSlot(i).is(item)) continue;
+            ItemStack part = h.extractItem(i, n, false);
+            if (part.isEmpty()) continue;
+            paid.add(part);
+            if (!part.is(item) || part.getCount() > n) return false;
+            n -= part.getCount();
+        }
+        return n == 0;
+    }
+
+    /** Keep the original stacks and components if a handler changes between quote and debit. */
+    private static void restore(FormedMachine m, ServerLevel level, IItemHandler intake, List<ItemStack> paid) {
+        for (var stack : paid) {
+            var left = ItemHandlerHelper.insertItemStacked(intake, stack, false);
+            if (!left.isEmpty()) giveBack(m, level, intake, left);
+        }
     }
 
     static Optional<BlockPos> cell(FormedMachine m, String part) {
@@ -222,7 +309,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
 
     @Nullable
     static IItemHandler items(FormedMachine m, Level level, String part) {
-        return cell(m, part).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, part).filter(level::isLoaded).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
     }
 
     @Override

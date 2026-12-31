@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces.Way;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.FormedTableFace;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +16,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** Only feed and finished goods reach item handlers. The two removable samples retain their components. */
@@ -45,8 +47,28 @@ final class PlantStores {
 
     static Charge charge(FormedMachine m) { return new Charge(m, POWER, Catalysis.POWER, 32000); }
 
-    static Tank carrier(FormedMachine m) {
-        return new Tank(m, LIQUID, Catalysis.TANK, f -> f == LiquidResonance.fluid(), Way.IN);
+    static int carrierLimit(FormedMachine m) {
+        return MachinePanels.upgrades(m).stats().scaled(Catalysis.TANK);
+    }
+
+    static IFluidHandler carrier(FormedMachine m) { return new Carrier(m); }
+
+    /** A cached pipe sees the installed limit on every fill. A smaller tank retains its
+     * original contents and refuses further intake until production makes room. */
+    private record Carrier(FormedMachine machine) implements IFluidHandler {
+        private Tank inlet() {
+            return new Tank(machine, LIQUID, carrierLimit(machine), f -> f == LiquidResonance.fluid(), Way.IN);
+        }
+
+        @Override public int getTanks() { return 1; }
+        @Override public FluidStack getFluidInTank(int tank) { return Tank.held(machine, LIQUID); }
+        @Override public int getTankCapacity(int tank) {
+            return Math.max(carrierLimit(machine), getFluidInTank(tank).getAmount());
+        }
+        @Override public boolean isFluidValid(int tank, FluidStack stack) { return inlet().isFluidValid(tank, stack); }
+        @Override public int fill(FluidStack stack, FluidAction action) { return inlet().fill(stack, action); }
+        @Override public FluidStack drain(FluidStack stack, FluidAction action) { return FluidStack.EMPTY; }
+        @Override public FluidStack drain(int amount, FluidAction action) { return FluidStack.EMPTY; }
     }
 
     static Tank product(FormedMachine m) {

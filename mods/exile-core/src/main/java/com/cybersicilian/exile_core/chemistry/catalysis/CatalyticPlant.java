@@ -23,6 +23,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.cybersicilian.exile_core.progress.Acts;
 import java.util.List;
 import java.util.Map;
@@ -214,7 +215,7 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         if (r == null) return;
         var upgrades = MachinePanels.upgrades(m).stats();
         if (!m.data().contains(NEXT) || produce(m, upgrades.jobs()) > 0) {
-            m.data().putLong(NEXT, now + upgrades.ticks(r.ticks()));
+            PanelReadings.schedule(m, NEXT, now, upgrades.ticks(r.ticks()));
             m.changed();
         }
     }
@@ -246,10 +247,13 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         var supply = supply(m);
         int mb = supply.fluid(f -> true).getAmount(), fe = supply.fe();
         var s = stock(m);
-        return List.of(new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BUCKET, mb / (float) Catalysis.TANK,
-                        Integer.toString(mb), "exile_core.machine.unit.mb", KEY + "carrier"),
-                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, fe / (float) Catalysis.POWER,
-                        Integer.toString(fe), "exile_core.machine_shop.panel.unit.fe", "exile_core.machine_shop.panel.gauge.charge"),
+        // The numerator already includes connected peers. Read the same line for both denominators.
+        long volume = supply.line().stream().mapToLong(PlantStores::carrierLimit).sum();
+        long energy = (long) Catalysis.POWER * supply.line().size();
+        return List.of(new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BUCKET, Math.min(1f, mb / (float) Math.max(1L, volume)),
+                        mb + "/" + volume, "exile_core.machine.unit.mb", KEY + "carrier"),
+                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, Math.min(1f, fe / (float) Math.max(1L, energy)),
+                        fe + "/" + energy, "exile_core.machine_shop.panel.unit.fe", "exile_core.machine_shop.panel.gauge.charge"),
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, s.kind().isEmpty() ? Items.HOPPER : s.kind().getItem(), s.count() / 64f,
                         Integer.toString(s.count()), "", KEY + "stock"));
     }
@@ -273,7 +277,8 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         float fill = r.fluid() == null ? (float) s.table().stream().mapToDouble(i -> (double) i.getCount() / i.getMaxStackSize()).sum() / s.slots()
                 : Tank.held(m, PRODUCT).getAmount() / (float) Catalysis.TANK;
         long left = m.data().getLong(NEXT) - m.level().getGameTime();
-        int duration = MachinePanels.upgrades(m).stats().ticks(r.ticks());
+        int forecast = MachinePanels.upgrades(m).stats().ticks(r.ticks());
+        int duration = m.data().contains(NEXT) ? PanelReadings.period(m, forecast) : forecast;
         float progress = left <= 0 ? 0f : Math.max(0f, 1f - left / (float) duration);
         return new MachinePanel.Flow(inputs, progress,
                 List.of(new MachinePanel.Buffer(output, fill, Cue.Gauge.FILL.tint, false, output.getHoverName())));
