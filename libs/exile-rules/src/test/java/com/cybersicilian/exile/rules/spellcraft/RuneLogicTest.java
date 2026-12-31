@@ -105,4 +105,25 @@ class RuneLogicTest {
         check(p.request(25),0);
         System.out.println(tests+" checks passed for the six original triggers");
     }
+
+    @org.junit.jupiter.api.Test void linkedAndLocalCastsShareBudgetAndCooldown() {
+        var rune = new RuneLogic();
+        var id = UUID.randomUUID();
+        check(rune.receive(0, 45, never), DORMANT);
+        rune.fill(100);
+        check(rune.sample(4, 4, false, List.of(id), 45, () -> 0), FAILED);
+        check(rune.target(), id);
+        check(rune.receive(5, 45, () -> {
+            check(rune.target(), null);
+            check(rune.receive(5, 45, never), COOLING);
+            return 45;
+        }), FIRED);
+        var loaded = new RuneLogic(rune.save());
+        check(loaded.power(), 55);
+        loaded.configure(PULSE, 6, 6, false);
+        check(loaded.sample(7, 7, true, List.of(), 45, never), COOLING);
+        check(loaded.receive(64, 45, never), COOLING);
+        check(loaded.receive(65, 45, () -> 45), FIRED);
+        check(loaded.power(), 10);
+    }
 }

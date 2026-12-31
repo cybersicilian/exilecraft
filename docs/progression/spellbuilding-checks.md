@@ -157,3 +157,15 @@ Use the same combined candidate on client and server. Keep a fresh profile, defa
 7. Search the wiki for **spellbuilding**, **glyph recipes** and **wand deck**. On desktop and a narrow screen, follow Magic → Spellbuilding → Glyph Recipes → Wands, Staves and Decks. Check the three diagrams, school list, card order and the warning before unravelling. Confirm Twin Cast links to the deck card.
 
 When adding a glyph, check its actual item namespace, its supplying mod, the recipe ID and the enabled spell part separately. Not Enough Glyphs supplies multiple namespaces. Verify the loaded output, XP, tier, school, each ingredient tag and available substitutes. An item still registered by Minecraft can have no survival recipe in this pack. Check the progression ledger and the live crafting station before updating the guide.
+
+## Rune Network Acceptance
+
+Use the [ten-Rune farm](../../tools/wiki/player/guide-spellbuilding.md#build-a-wheat-harvester) in a loaded chunk. Freeze random ticks in a disposable test world to separate growth from harvest. Place age-seven wheat one step east of the inward east Relay and age-three wheat next to it. Record both ages, dropped wheat, spell charge and both counters.
+
+1. Start the Fork clock. After 240 ticks the lower counter advances once. Allow 48 more ticks for the two paths, cast and completion. Verify a wheat drop, a harvested mature plant, unchanged young wheat and one spell charge spent. Pulse again before the plants mature. Only the scan count should rise.
+2. Remove the western Relay or close Switch. A matching target alone must not trigger a spell. Rotate the Relay and inspect the arrow, then restore the connection. Test both outcomes of a Branch with a Log check.
+3. Use the nested ward example with two stationary enemies. Check two launches 76 ticks apart, the nearer target alone damaged, two returns and a 90 Resonance debit for two Greater Bolts. Remove the child path and check that the violet ring redraws.
+4. Save and reopen the world. Confirm item, count, switch, saved bit, clock, reserve and cooldown persistence. Pending arrivals expire. Test chunk boundaries and a second owner. Confirm that foreign Runes cannot join or expose private charge data. Check protected land and player permissions before multiplayer sign-off.
+5. Run RuneLogicTest with the combined Core and rules revision. Check all ten standalone triggers, Jade, source jars and liquid inlets. Confirm ordinary casts and linked arrivals share one cooldown and failed launches do not debit the reserve.
+
+The server checks each loaded Rune's visible links every five ticks. The renderer limits each enclosing ring to 40 reachable positions and skips radii above eight blocks. Rings are visual. The event budget, ownership check and loaded-neighbor test govern actual execution.

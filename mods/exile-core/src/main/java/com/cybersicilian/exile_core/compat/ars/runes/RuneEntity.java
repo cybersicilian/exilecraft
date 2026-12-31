@@ -39,17 +39,29 @@ import net.minecraft.world.phys.*;
  * The transferable charge, spell and trigger edges live on this block, including on reload. */
 public final class RuneEntity extends BlockEntity {
     private static final ArsCards CARDS=new ArsCards();
-    private ItemStack parchment=ItemStack.EMPTY;
+    ItemStack parchment=ItemStack.EMPTY;
     private RuneLogic logic=new RuneLogic();
-    private UUID owner;
-    private Direction face=Direction.NORTH;
+    UUID owner;
+    Direction face=Direction.NORTH;
     private int cost;
     private boolean validated;
 
+    final Circuit circuit=new Circuit(this);
+    boolean receive(ServerLevel l,long now,UUID target,BlockPos block){
+        if(!validated)validatePage();
+        if(logic.receive(now,cost,()->cast(l,worldPosition.getCenter().add(0,1.25,0),target,block,true))!=RuneLogic.Result.FIRED)return false;
+        setChanged();
+        light(logic.power()>=cost);
+        return true;
+    }
+    void flash(boolean on) {
+        if(!isRemoved())level.setBlock(worldPosition,getBlockState().setValue(RuneBlock.ACTIVE,on),Block.UPDATE_CLIENTS);
+    }
     RuneEntity(BlockPos pos,BlockState state) {super(Runes.TYPE.get(),pos,state);}
     ItemStack removeSpell() {
         ItemStack previous=parchment;
         parchment=ItemStack.EMPTY;
+        circuit.reset();
         owner=null;
         cost=0;
         setChanged();
@@ -115,6 +127,7 @@ public final class RuneEntity extends BlockEntity {
     /** Only the inscriber and creative players receive the spell and charge. */
     public List<Component> inspection(ServerPlayer player) {
         if(owner==null || (!owner.equals(player.getUUID()) && !player.isCreative()))return List.of();
+        if(circuit.mark()!=Mark.BOLT && !parchment.isEmpty())return List.of(Component.literal(circuit.summary()));
         if(parchment.isEmpty() || !validated || cost<=0)return List.of();
         var written=SpellCasterRegistry.from(parchment);
         var spell=written==null?null:written.getSpell();
@@ -136,6 +149,22 @@ public final class RuneEntity extends BlockEntity {
         if(owner!=null && !owner.equals(p.getUUID()) && !p.isCreative()) {status(p,"locked");return;}
         if(!p.mayBuild()) return;
         if(!validated && !parchment.isEmpty())validatePage();
+        if(parchment.isEmpty() && Mark.of(stack)!=Mark.BLANK){
+            owner=p.getUUID();
+            face=p.getDirection();
+            parchment=stack.copyWithCount(1);
+            if(!p.isCreative())stack.shrink(1);
+            validated=true;
+            circuit.bind();
+            light(true);
+            setChanged();
+            p.sendSystemMessage(Component.literal(circuit.use(p,ItemStack.EMPTY)));
+            return;
+        }
+        if(!parchment.isEmpty() && circuit.mark()!=Mark.BOLT && !(stack.isEmpty()&&p.isShiftKeyDown())){
+            p.sendSystemMessage(Component.literal(circuit.use(p,stack)));
+            return;
+        }
         if(parchment.isEmpty()) {
             Spell s=spell(stack);
             if(s==null) {status(p,"help");return;}
@@ -210,7 +239,7 @@ public final class RuneEntity extends BlockEntity {
         }
     };
 
-    private boolean clear(ServerLevel l,Vec3 from,Vec3 to) {
+    boolean clear(ServerLevel l,Vec3 from,Vec3 to) {
         return l.clip(new ClipContext(from,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,
             net.minecraft.world.phys.shapes.CollisionContext.empty())).getType()==HitResult.Type.MISS;
     }
@@ -239,7 +268,9 @@ public final class RuneEntity extends BlockEntity {
         light(cost>0 && logic.power()>=cost);
     }
     void tick() {
-        if(!(level instanceof ServerLevel l) || parchment.isEmpty() || owner==null)return;
+        if(!(level instanceof ServerLevel l))return;
+        circuit.tick(l,l.getGameTime());
+        if(owner==null || circuit.mark()!=Mark.BOLT)return;
         long now=l.getGameTime();
         if(Math.floorMod(now+worldPosition.asLong(),4)!=0)return;
         if(!validated)validatePage();
@@ -260,26 +291,34 @@ public final class RuneEntity extends BlockEntity {
         }
         var before=logic.save();
         var result=logic.sample(now,l.getDayTime(),observed,
-                ids,cost,()->cast(l,origin));
+                ids,cost,()->cast(l,origin,logic.target(),null,false));
         if(!before.equals(logic.save()))setChanged();
         if(result==RuneLogic.Result.FIRED) {
+            circuit.launched(l);
             light(logic.power()>=cost);
             l.sendParticles(ParticleTypes.ENCHANT,origin.x,origin.y,origin.z,16,.25,.12,.25,.3);
         }
     }
-    private int cast(ServerLevel l,Vec3 origin) {
+    private int cast(ServerLevel l,Vec3 origin,UUID target,BlockPos focus,boolean linked) {
         HitResult hit;
         boolean crop = logic.mode() == RuneLogic.When.RIPE;
-        if(logic.target()!=null) {
-            if(!(l.getEntity(logic.target()) instanceof LivingEntity e) || !e.isAlive())return 0;
-            hit=new EntityHitResult(e,e.getEyePosition());
+        if(target!=null) {
+            if(!(l.getEntity(target) instanceof LivingEntity e) || !e.isAlive())return 0;
+            Vec3 spot=linked?e.getBoundingBox().getCenter():e.getEyePosition();
+            if(linked && (!clear(l,origin,spot)||spot.distanceToSqr(origin)>256))return 0;
+            hit=new EntityHitResult(e,spot);
         } else {
-            BlockPos to=worldPosition.relative(face);
+            BlockPos to=focus==null?worldPosition.relative(face):focus;
             if(!l.hasChunkAt(to))return 0;
-            hit = new BlockHitResult(crop ? to.getCenter() : to.getCenter().add(0,.5,0), Direction.UP, to, false);
+            if(focus!=null){
+                if(to.getCenter().distanceToSqr(origin)>25)return 0;
+                var ray=l.clip(new ClipContext(origin,to.getCenter(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,net.minecraft.world.phys.shapes.CollisionContext.empty()));
+                if(ray.getType()!=HitResult.Type.MISS&&!to.equals(ray.getBlockPos()))return 0;
+            }
+            hit = new BlockHitResult(crop || focus!=null ? to.getCenter() : to.getCenter().add(0,.5,0), Direction.UP, to, false);
         }
         // Projectiles leave above the rune. Level flight would pass over the crop that tripped it.
-        Vec3 aim = logic.target() == null && !crop ? Vec3.atLowerCornerOf(face.getNormal())
+        Vec3 aim = target == null && focus==null && !crop ? Vec3.atLowerCornerOf(face.getNormal())
                 : hit.getLocation().subtract(origin).normalize();
         ServerPlayer caster=Sentries.caster(l);
         SpellBody body=Spellcraft.body();
@@ -308,6 +347,7 @@ public final class RuneEntity extends BlockEntity {
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider lookup) {
         super.saveAdditional(tag,lookup);
         var s=logic.save();
+        circuit.save(tag);
         tag.putInt("Energy",s.power());
         tag.putString("When",s.when().name());
         tag.putString("Face",face.getName());
@@ -332,6 +372,7 @@ public final class RuneEntity extends BlockEntity {
         face=Optional.ofNullable(Direction.byName(tag.getString("Face"))).orElse(Direction.NORTH);
         parchment=ItemStack.parseOptional(lookup,tag.getCompound("Spell"));
         owner=tag.hasUUID("Owner")?tag.getUUID("Owner"):null;
-        validated=false;
+        circuit.load(tag);
+        validated=circuit.mark()!=Mark.BOLT;
     }
 }

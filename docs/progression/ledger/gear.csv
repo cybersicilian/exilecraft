@@ -1074,7 +1074,7 @@ exile_core,exile_core:clay_forming,Clay Being Formed,block,0,Not an item: clay b
 exile_core,exile_core:resonance_cell_charged,Resonance Cell Charged,item,0,Not an item: the charged resonance cell's model,,,,hide,none,,
 exile_core,exile_core:fallen_star,Fallen Star,item,0,Falls in the open near players on clear nights; fades at dawn,,,,keep,none,,"verb: refills the mana bar a fixed amount; three brew a mana flask (spellcraft.md, Casting feel)"
 exile_core,exile_core:deck_card,Deck Card,item,3,"Buy from a town Scribe or find cards in libraries and boss loot. Twin Cast, Trigger and Timer open at Act 3.",,,,keep,none,,verb: combines or redirects spells in a wand or staff deck
-exile_core,exile_core:resonance_rune,Resonance Rune,block,3,"Craft a Rune glyph, a Source Gem, two amethyst shards and chiseled stone bricks into a Resonance Rune.",,,,keep,none,,verb: binds a written spell to a trigger and draws Resonance from a jar
+exile_core,exile_core:resonance_rune,Resonance Rune,block,3,"Craft a Rune glyph, a Source Gem, two amethyst shards and chiseled stone bricks into a Resonance Rune.",,,,keep,none,,verb: links spell triggers, logic cards and memory into automated circles
 exile_core,exile_core:logic_card,Logic Card,item,6,"Found: boss loot by act (Branch and Seek from Act 6, Repeat 7)",,,,keep,none,,"verb: decides which card in a wand's deck plays, and from where, by a yes-or-no test (#1477)"
 exile_core,exile_core:test_wand,Test Wand,item,0,Hidden test vessel for deck checks.,,,,hide,none,,
 exile_core,exile_core:optic_lens,Optic Lens,item,7,Cut from code (#2969): CelesTech owns implants,,,,cut,none,celestech implants (mana: docs/implants.md),Stat-only placeholder (reach; rule 2); CelesTech's and Oritech's implants are the real ones (#240)

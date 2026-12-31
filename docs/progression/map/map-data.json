@@ -22253,7 +22253,7 @@
    "name": "Glyph spellcraft: spell books, the scribe's table, turrets and runes",
    "pillar": "magic",
    "act": 3,
-   "role": "Build spells from glyphs in three tiers of books. A Resonance Rune holds one written spell and casts it on contact, hostile entry, a redstone pulse, a timer, dawn or dusk. An adjacent Source Jar supplies Resonance.",
+   "role": "Build spells from glyphs in three tiers of books. Use a Resonance Rune for a triggered spell or link several into a circuit with logic cards, memory and nested calls. An adjacent Source Jar supplies Resonance.",
    "gap": "",
    "takes": [
     {
