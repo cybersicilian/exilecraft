@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 09:57 MST, by codex-mcp-client: Tiered Control Panels and paid parallel batches (#3846, #3848). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 10:19 MST, by codex-mcp-client: Chamber-gated batches (#3848). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -90,7 +90,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [Pack Materials](docs/progression/pack-materials.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The .10 source uses pack supplies across origins, field actions, production, defenses, fittings, travel gear, trinkets and tackle through `76e74ba978`. On 1,405 matched grids, vanilla-only costs fell from 78 to 35. Pinned and generated replays agree on all 1,411 current rows. Six paired large layouts, 213 production routes, 92 plans and 197 kits passed offline checks. Use the release owner’s shared build for the [fresh and migrated player checks](docs/progression/pack-materials.md#in-game-checks). No new pack pin or game run here.
 
-**2026-12-31 · [Control Panels](docs/multiblocks/machine-interfaces.md) 0846b57c0.** Charge and 2/4/8 batches. 36 crafts passed offline. Unbuilt.
+**2026-12-31 · [Control Panels](docs/multiblocks/machine-interfaces.md).** Processing Upgrades supply extra batches up to 2/4/8. Unbuilt.
 
 **2026-12-31 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All ten .9 client and nine server omissions ran. Across 135 copied-world checks, ten failures matched the control. Ian explicitly accepted loss of Freeze materials, placed fluid and Extended Wrenches in existing saves. Use fresh worlds and leave original saves untouched. Check 46 on the client HUD. Both sides remove 71, 75, 86, 87, 102, 133, 184, 185 and 186. Verify 416 Packwiz pins and fresh terrain, map and automation routes. The first 186 crashed in game-rule setup. A single background worker let it finish. Preserve both receipts. All 63 groups have findings. Thirteen had related failures.
 
@@ -516,6 +516,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2026-12-31 10:19 MST** · codex-mcp-client · `h-6795f6` — Chamber-gated batches (#3848). **Next:** Serial #3849 tests.
 - **2026-12-31 09:57 MST** · codex-mcp-client · `h-f10b6b` — Tiered Control Panels and paid parallel batches (#3846, #3848). **Next:** Serial #3849 after #3838 hold.
 - **2026-12-31 09:10 MST** · codex-mcp-client · `h-60e674` — Whole Wall Controls (#3821). **Next:** P01 under #3838.
 - **2026-12-31 08:31 MST** · codex-mcp-client · `h-338e7b` — Signal Dial 5128789f98 (#3821). **Next:** Keep #3838 hold.

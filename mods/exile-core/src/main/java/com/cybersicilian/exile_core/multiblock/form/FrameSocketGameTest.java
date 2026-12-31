@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.multiblock.form;
 
 import com.cybersicilian.exile_core.multiblock.panel.FormedHost;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
 import com.cybersicilian.exile_core.ExileCore;
@@ -107,7 +108,9 @@ public final class FrameSocketGameTest {
         h.assertTrue(!MachineSettings.running(m),"disabled panel retained demand");
         for (var grade:PanelGrade.values()) {
             h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.PANEL,grade)),"panel fit "+grade);
-            h.assertTrue(PanelControl.jobs(m,2)==grade.lanes+1,"panel multiplied chambers "+grade);
+            for (int installed=1; installed<=10; installed++)
+                h.assertTrue(PanelControl.jobs(m,installed)==Math.min(installed,grade.lanes),
+                        "processing chamber or panel limit ignored "+grade+" "+installed);
             var defs=new FormedHost(m).settings();
             h.assertTrue(defs.contains(PanelControl.REQUEST) && defs.contains(PanelControl.BAND)
                     && defs.contains(PanelControl.SOURCE)==(grade.compareTo(PanelGrade.BRONZE)>=0)
@@ -115,10 +118,22 @@ public final class FrameSocketGameTest {
                     && defs.contains(PanelControl.LEAD)==(grade==PanelGrade.DURATIUM),"control unlocks "+grade);
         }
         var laneCap=new FormedHost(m).settings().stream().filter(d->d.id().startsWith("panel_lanes")).findFirst().orElseThrow();
+        var host=new FormedHost(m);
+        var chamber=c.offset(-2,0,2);
+        var upgrade=BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("exile_core:brass_processing_upgrade")).orElseThrow();
+        h.assertTrue(PanelControl.jobs(m,MachinePanels.upgrades(m).stats().jobs())==1,"free panel capacity");
+        h.setBlock(chamber,upgrade);
+        h.assertTrue(PanelControl.jobs(m,MachinePanels.upgrades(m).stats().jobs())==2
+                && host.gauges().stream().anyMatch(g->g.label().equals(laneCap.key()) && g.figure().equals("2/8")),
+                "fitted chamber or displayed capacity");
+        MachineSettings.set(m,laneCap,1);
+        h.assertTrue(PanelControl.jobs(m,2)==1,"single-batch selection");
         MachineSettings.set(m,laneCap,2);
-        h.assertTrue(PanelControl.jobs(m,1)==2,"manual two-lane cap");
+        h.assertTrue(PanelControl.jobs(m,8)==2 && PanelControl.jobs(m,1)==1,"manual cap created work");
+        h.setBlock(chamber,net.minecraft.world.level.block.Blocks.AIR);
+        h.assertTrue(PanelControl.jobs(m,MachinePanels.upgrades(m).stats().jobs())==1,"removed chamber retained");
         h.assertTrue(FrameSocket.mount(m,a,front,FacadeItem.stack(Role.PANEL,PanelGrade.BRASS))
-                && PanelControl.jobs(m,1)==1 && !new FormedHost(m).settings().contains(laneCap),"downgrade");
+                && PanelControl.jobs(m,8)==1 && !new FormedHost(m).settings().contains(laneCap),"downgrade");
         MachineSettings.set(m,MachineSettings.REDSTONE,2);
         var wall=PanelWall.tiles(m);
         h.assertTrue(wall.size()==2 && wall.stream().filter(PanelWall.Tile::operator).count()==1,"wall must have one operator");

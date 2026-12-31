@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.wiring.ChargeSignal;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings.Def;
 import com.cybersicilian.exile_core.wiring.ChargeCircuit;
@@ -72,17 +73,23 @@ public final class PanelControl {
         return new Def("panel_lanes_" + limit, Items.PISTON, KEY + "lanes", 1 + Integer.numberOfTrailingZeros(limit));
     }
 
-    /** Extra chambers and parallel passes add. Neither can multiply the other. */
-    public static int jobs(FormedMachine machine, int nativeJobs) {
-        if (!(machine instanceof FormedMasterBlockEntity m)) return nativeJobs;
-        return nativeJobs + lanes(m, best(faces(m))) - 1;
+    /** Conventional builds keep their original chamber rules. On a modular build each
+     * extra batch needs both a physical processing chamber and a controller channel. */
+    public static boolean modular(FormedMachine machine) {
+        return machine instanceof FormedMasterBlockEntity m && !m.frameOffsets().isEmpty();
     }
 
-    private static int lanes(FormedMasterBlockEntity m, Face face) {
-        int max = limit(m, face);
+    public static int jobs(FormedMachine machine, int installedJobs) {
+        if (!modular(machine) || installedJobs <= 1) return installedJobs;
+        var master = (FormedMasterBlockEntity) machine;
+        return lanes(master, limit(master, best(faces(master))), installedJobs);
+    }
+
+    private static int lanes(FormedMasterBlockEntity m, int max, int installedJobs) {
         if (max <= 1) return 1;
         int setting = MachineSettings.get(m, cap(max));
-        return setting == 0 ? max : 1 << (setting - 1);
+        int selected = setting == 0 ? max : 1 << (setting - 1);
+        return Math.min(installedJobs, selected);
     }
 
     public static List<Def> settings(FormedMachine machine, List<Def> base) {
@@ -204,7 +211,7 @@ public final class PanelControl {
         }
         int max = limit(m, face);
         if (max > 1) {
-            int lanes = lanes(m, face);
+            int lanes = lanes(m, max, MachinePanels.upgrades(m).stats().jobs());
             result.add(new MachinePanel.Gauge(Cue.Gauge.FILL, Items.PISTON, (float) lanes / max,
                     lanes + "/" + max, "", KEY + "lanes"));
         }

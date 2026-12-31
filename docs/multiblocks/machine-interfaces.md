@@ -66,7 +66,7 @@ Panel tiles connect along cardinal edges on one face and one master. A component
 The highest fitted Control Panel sets the controls for the whole machine. Extra panels extend
 the display. A loose Info Panel reads the machine remotely and grants no upgrades.
 
-| Grade | New Control | Parallel Batches |
+| Grade | New Control | Maximum Batches With Chambers |
 |---|---|---:|
 | Primitive | Local charge in joules and a 20–80% switch | 1 |
 | Brass | Choose 10–40%, 20–80%, 35–65% or 60–90% | 1 |
@@ -90,9 +90,14 @@ one or fitting one from inventory gives a Control Panel of the same grade.
 
 ## Parallel Batches
 
-**Parallel Batches** defaults to the machine's limit. Select a lower count to conserve stock.
-All lanes use the current plan and share one cycle. Chamber upgrades add their usual extra
-jobs once. Every cycle still needs the inputs, power and space for the work it performs.
+A modular machine starts with one batch. Place a **Processing Upgrade** against the machine
+to add a chamber. Brass, Bronze and Cobalt each add one, with different energy costs.
+A compatible **Auxiliary Chamber** assembly can supply several chambers through its core.
+
+**Parallel Batches** shows the usable batch count over the control limit. Automatic uses
+the lowest of installed capacity, panel grade and machine limit. Select a lower count to
+conserve stock. All batches share one plan and one cycle. Each still needs its own inputs,
+power and output space. Conventional builds keep their original upgrade rules.
 
 | Multiblock | What Runs Together |
 |---|---|
@@ -102,10 +107,10 @@ jobs once. Every cycle still needs the inputs, power and space for the work it p
 | Latex Works | More sheets drying together on the racks, each paid for before pressing |
 | Deep Bore | Up to two separately powered cuts, limited by the beam buffer |
 
-For example, a Cobalt Machine Shop can cut 32 pieces in one cycle. With power for 11 pieces
-and clear bins it cuts 11. With room for just one full pass it cuts eight. Reducing the
-grade leaves sheets already drying in place. Manual operations, cloning and fusion keep
-their existing process limits.
+A Cobalt Control Panel on a Machine Shop reads 1/4 with no upgrades, 2/4 with one extra
+chamber and 4/4 with three extra chambers. With power for 11 pieces and two passes available,
+the shop cuts 11. With room for just one full pass it cuts eight. Removing an upgrade leaves
+sheets already drying in place. Manual operations, cloning and fusion keep their existing limits.
 
 ## Reproduction and Evidence
 

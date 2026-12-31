@@ -6,9 +6,9 @@
 six frame grids. Use a wooden support first, then the latest available core and grade-specific
 mechanisms. Keep saved Brass instrument IDs and mixed-grade retrofits. Scale hatches by the time
 to move a stack or tank and power by the output of one to three fusion rings.
-Control Panels include charge sensing and switching. Only the highest grade fitted to the
-machine sets the number of parallel batches. Steel, Cobalt and Duratium support up to two,
-four and eight passes on the current plan where each pass can pay its own costs (#3848).
+Control Panels include charge sensing and switching. Each additional batch needs an installed
+processing chamber. Steel, Cobalt and Duratium panels can control up to two, four and eight
+batches on the current plan. Use the highest fitted grade once per machine (#3848).
 
 ## Portable Item Filters (#3851)
 

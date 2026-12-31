@@ -144,10 +144,14 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource {
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
         if (MachineSettings.running(m)) {
-            int lanes = PanelControl.jobs(m, 1);
-            for (int i = 0; i < lanes; i++) {
-                if (cut(m, level, i == 0 ? ups.jobs() : 1).step() != Step.CUT) break;
-            }
+            // A conventional bore spends one beam charge for its upgraded roll count.
+            // A modular head spends one charge per cut and never reuses a chamber for extra rolls.
+            if (PanelControl.modular(m)) {
+                int lanes = PanelControl.jobs(m, ups.jobs());
+                for (int i = 0; i < lanes; i++) {
+                    if (cut(m, level, 1).step() != Step.CUT) break;
+                }
+            } else cut(m, level, ups.jobs());
         }
         m.changed();
     }
