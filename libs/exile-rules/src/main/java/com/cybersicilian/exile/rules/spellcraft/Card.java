@@ -16,8 +16,13 @@ public sealed interface Card permits Card.Payload, DeckCard, LogicCard {
         /** This card's circle, 1 to 9 ({@link Circles}). */
         int circle();
 
-        /** The schools its words belong to; empty for a school-less card. */
+        /** Native focus requirements. Utility spells and flasks can require no focus. */
         Set<School> schools();
+
+        /** Local skill tags before appraisal. A flask is an item, not a spell. */
+        default Set<School> schoolTags() {
+            return this instanceof Sentence && schools().isEmpty() ? Set.of(School.ARTIFICE) : schools();
+        }
     }
 
     /**
