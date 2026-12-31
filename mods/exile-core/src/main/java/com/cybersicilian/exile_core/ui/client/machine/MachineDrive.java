@@ -85,7 +85,7 @@ final class MachineDrive {
         };
     }
 
-    private static boolean stocked(java.util.List<MachinePanel.Buffer> wells) {
+    static boolean stocked(java.util.List<MachinePanel.Buffer> wells) {
         for (var well:wells) if (!well.stack().isEmpty() || well.fill()>0) return true;
         return false;
     }

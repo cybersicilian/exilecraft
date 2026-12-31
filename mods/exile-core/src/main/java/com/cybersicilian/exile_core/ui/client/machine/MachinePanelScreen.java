@@ -54,6 +54,7 @@ public final class MachinePanelScreen extends Screen {
     private List<Row> rows=List.of();
     private final HashMap<MachinePage,Integer> heights=new HashMap<>();
     private MachinePage page=WORK;
+    private WallView wall;
     private PortTable.Sort sort = new PortTable.Sort(PortTable.Column.TYPE, false);
     private boolean closed, stoppedOnly;
     private int focus=-1, peek;
@@ -99,7 +100,11 @@ public final class MachinePanelScreen extends Screen {
             open.refresh(p);
         } else if (p.opens()) {
             var screen=new MachinePanelScreen(p);
-            screen.page=PlateOperator.selected(mc,p.at());
+            var tile=PlateOperator.opened(mc,p.at());
+            if (tile!=null && tile.size()>1) {
+                screen.wall=new WallView(tile);
+                screen.page=WALL;
+            } else screen.page=PlateOperator.selected(mc,p.at());
             mc.setScreen(screen);
             Moves.moment(WorkBeat.PLATE.moment());
             Moves.play(WorkBeat.PLATE.moment());
@@ -159,7 +164,7 @@ public final class MachinePanelScreen extends Screen {
     private List<Row> rows(int width) {
         var sheet=new MachineRows(font,width,panel,send);
         return switch(page.kind) {
-            case WORK, METERS, CHECKS, TUNE, SERVICE -> List.of();
+            case WORK, WALL, METERS, CHECKS, TUNE, SERVICE -> List.of();
             case PROCESS -> sheet.work(this::locate,()->selectPage(PORTS),false);
             case PORTS -> new PortTable(font,width,panel.at(),this::locate,open("feed"),open("eject"))
                     .arrange(panel.ports(),sort,this::sort);
@@ -171,6 +176,12 @@ public final class MachinePanelScreen extends Screen {
     private void arrange() {
         hits.clear();
         pages=MachinePage.pages(panel,deck);
+        if (wall!=null) {
+            wall.observe(panel);
+            var tabs=new ArrayList<>(pages);
+            tabs.add(1,WALL);
+            pages=List.copyOf(tabs);
+        }
         if (!pages.contains(page) && page!=PROCESS) {
             deck.leave();
             input.cancel();
@@ -283,7 +294,8 @@ public final class MachinePanelScreen extends Screen {
         double x=localX(mx),y=localY(my);
         ink.ground();
         head.draw(ink,hits);
-        if (page.deck()) {
+        if (page==WALL) wall.draw(ink,input.motion,panel,hits);
+        else if (page.deck()) {
             deck.draw(ink,page,hits,model,this::locate,this::locateController,x,y,this::scroll);
             if (page.inventory()) {
                 drawers.draw(ink,hits,minecraft,bag);
@@ -430,7 +442,7 @@ public final class MachinePanelScreen extends Screen {
 
     private boolean scroll(int delta) {
         if (page.deck()) {
-            if (!deck.scroll(page,delta)) return false;
+            if (!(page==WALL?wall.scroll(delta):deck.scroll(page,delta))) return false;
             focus=-1;
             hits.clear();
             return true;

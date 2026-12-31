@@ -98,8 +98,8 @@ final class PanelMeters {
     }
 
     /** Three textured pieces per remote reading. Omit lettering, illuminated divisions and glass. */
-    static void distant(WorldInk ink,Area box,Travel travel,double amount) {
-        ink.plane(2);
+    static void distant(InstrumentCanvas ink,Area box,Travel travel,double amount) {
+        if (ink instanceof WorldInk world) world.plane(2);
         ink.push(box.x(),box.y(),box.w()/106.,box.h()/106.);
         ink.die(DIAL,0,0,106,106);
         hand(ink,travel,amount,false);

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile_core.multiblock.form.FormedParts;
+import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
 import com.cybersicilian.exile_core.multiblock.panel.PanelKnowledge;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -34,6 +36,32 @@ final class PlateOperator {
     private static PlateOperator current;
     private static int sequence;
     private static boolean held;
+    private record Opening(ClientLevel level,BlockPos origin,PanelWall.Tile tile,long time) {}
+    private static Opening opening;
+
+    // A presentation hint only. The server still decides whether a screen opens at all.
+    static PanelWall.Tile opened(Minecraft mc,BlockPos origin) {
+        var hint=opening;
+        opening=null;
+        if (hint==null || mc.level!=hint.level || !origin.equals(hint.origin)
+                || Util.getMillis()-hint.time>2500) return null;
+        var master=FormedParts.loadedMaster(mc.level,origin).orElse(null);
+        return master!=null && PanelWall.tiles(master).contains(hint.tile)?hint.tile:null;
+    }
+
+    private static boolean openWall(Minecraft mc) {
+        opening=null;
+        if (mc.level==null || mc.player==null || !mc.player.getMainHandItem().isEmpty()
+                || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType()!=HitResult.Type.BLOCK) return false;
+        var master=FormedParts.loadedMaster(mc.level,hit.getBlockPos()).orElse(null);
+        if (master==null || master.frameOffsets().isEmpty()) return false;
+        var origin=master.controllerPos();
+        var tile=PanelWall.find(PanelWall.tiles(master),hit.getBlockPos().subtract(origin),hit.getDirection());
+        if (tile==null || tile.operator() && Screen.hasAltDown()) return false;
+        opening=new Opening(mc.level,origin,tile,Util.getMillis());
+        return true;
+    }
+
     private static double zoom=1;
     private static long lastZoom;
 
@@ -70,6 +98,7 @@ final class PlateOperator {
             leave();
             held=false;
             zoom=1;
+            opening=null;
             PanelKnowledge.clear();
         });
         bus.addListener((ClientTickEvent.Post e)->tick());
@@ -141,6 +170,7 @@ final class PlateOperator {
         var t=current;
         boolean down=mc.options.keyUse.isDown();
         if (!down) held=false;
+        if (opening!=null && (mc.level!=opening.level || Util.getMillis()-opening.time>2500)) opening=null;
         if (t==null) return;
         if (Util.getMillis()-t.seen>550 || !t.aligned(mc)
                 || t.desk!=null && t.desk.book()!=InstrumentAssets.current()) {
@@ -193,7 +223,7 @@ final class PlateOperator {
         var mc=Minecraft.getInstance();
         var t=current;
         if (!held) {
-            if (e.getHand()!=InteractionHand.MAIN_HAND || t==null || t.desk==null
+            if (e.getHand()!=InteractionHand.MAIN_HAND || openWall(mc) || t==null || t.desk==null
                     || !canTouch(mc) || !t.aligned(mc) || !t.desk.press(t.x,t.y)) return;
             held=true;
         }

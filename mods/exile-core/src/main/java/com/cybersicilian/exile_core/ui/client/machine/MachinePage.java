@@ -11,9 +11,10 @@ import net.minecraft.network.chat.Component;
 
 /** A tab exists only when the host has something to read or operate there. */
 final class MachinePage {
-    enum PageType { WORK, PROCESS, METERS, CHECKS, TUNE, PORTS, JOBS, SETUP, SERVICE }
+    enum PageType { WORK, WALL, PROCESS, METERS, CHECKS, TUNE, PORTS, JOBS, SETUP, SERVICE }
     static final MachinePage
         WORK=new MachinePage(PageType.WORK,HudGlyph.DIAL),
+        WALL=new MachinePage(PageType.WALL,HudGlyph.of("##.##","##.##",".###.","##.##","##.##")),
         PROCESS=new MachinePage(PageType.PROCESS,HudGlyph.TALLY),
         METERS=new MachinePage(PageType.METERS,HudGlyph.of("....#", "..#.#", "#.#.#", "#.#.#", "#####")),
         CHECKS=new MachinePage(PageType.CHECKS,HudGlyph.of("....#", "...#.", "#.#..", ".#...", ".....")),
@@ -41,6 +42,7 @@ final class MachinePage {
     static MachinePage stock(String id) {
         return switch (id.toLowerCase(Locale.ROOT)) {
             case "work" -> WORK;
+            case "wall" -> WALL;
             case "process" -> PROCESS;
             case "meters" -> METERS;
             case "checks" -> CHECKS;
@@ -54,7 +56,7 @@ final class MachinePage {
 
     String name() { return service!=null?service.id().toUpperCase(Locale.ROOT):kind.name(); }
     @Override public String toString() { return name(); }
-    boolean deck() { return this==METERS || this==CHECKS || controls(); }
+    boolean deck() { return this==WALL || this==METERS || this==CHECKS || controls(); }
     boolean controls() { return this==TUNE || service!=null; }
     boolean inventory() { return service!=null && service.inventory(); }
 
@@ -83,7 +85,7 @@ final class MachinePage {
 
     String count(MachinePanel p) {
         return switch (kind) {
-            case WORK, PROCESS, METERS, CHECKS, TUNE, SERVICE -> "";
+            case WORK, WALL, PROCESS, METERS, CHECKS, TUNE, SERVICE -> "";
             case PORTS -> Integer.toString(p.ports().size());
             case JOBS -> Long.toString(p.jobs().stream().filter(MachinePanel.Job::stopped).count()) + "/" + p.jobs().size();
             case SETUP -> p.upgrades().slots() > 0 ? p.upgrades().fitted().size() + "/" + p.upgrades().slots() : "";
@@ -94,7 +96,7 @@ final class MachinePage {
         return switch (kind) {
             case SERVICE -> service.description();
             case WORK -> tr("tab.work.help");
-            case METERS, CHECKS, TUNE -> tr("tab."+name().toLowerCase(Locale.ROOT)+".help");
+            case WALL, METERS, CHECKS, TUNE -> tr("tab."+name().toLowerCase(Locale.ROOT)+".help");
             case PROCESS -> tr("hardware.inspector");
             case PORTS -> tr("tab.ports.help", p.ports().size(), p.at().toShortString());
             case JOBS -> tr("tab.jobs.help", count(p));

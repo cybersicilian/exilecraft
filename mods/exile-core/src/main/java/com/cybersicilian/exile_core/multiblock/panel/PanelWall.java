@@ -20,7 +20,10 @@ public final class PanelWall {
     private PanelWall() {}
     /** A wall's first cell carries the working desk. Other cells enlarge one public reading.
      * Keep the original gauge index through projection and calibration. */
-    public record Tile(BlockPos offset,Direction face,int index) {
+    public record Tile(BlockPos offset,Direction face,int index,int size,boolean right,boolean below) {
+        public Tile(BlockPos offset,Direction face,int index) {
+            this(offset,face,index,index+1,false,false);
+        }
         public boolean operator() { return index==0; }
         public Plate mount(Plate base) {
             var all=base.gauges();
@@ -47,6 +50,12 @@ public final class PanelWall {
             if (client) CLIENT.put(m,saved);
         }
         return saved.tiles();
+    }
+
+    /** Any fitted face can open the shared cabinet. Only its operator accepts direct gestures. */
+    public static Tile find(List<Tile> tiles,BlockPos offset,Direction side) {
+        for (var tile:tiles) if (tile.offset().equals(offset) && tile.face()==side) return tile;
+        return null;
     }
 
     /** Resolve only a currently fitted operator. A passive dial is never an input target. */
@@ -78,16 +87,21 @@ public final class PanelWall {
 
     static List<Tile> arrange(Map<BlockPos,Direction> cells) {
         var result=new ArrayList<Tile>();
-        for (var group:PanelTopology.groups(cells)) for (int i=0;i<group.size();i++)
-            result.add(new Tile(group.get(i),cells.get(group.get(i)),i));
+        // Each seam belongs to its left or upper cabinet, in the same axes used for picking.
+        for (var group:PanelTopology.groups(cells)) for (int i=0;i<group.size();i++) {
+            var at=group.get(i);
+            var face=cells.get(at);
+            result.add(new Tile(at,face,i,group.size(),
+                    cells.get(at.relative(face.getCounterClockWise()))==face,cells.get(at.below())==face));
+        }
         return List.copyOf(result);
     }
 
     public static void useExtension(ServerPlayer player, FormedMasterBlockEntity master,BlockHitResult hit) {
-        var plate=MachinePlates.of(master.data());
-        if (plate.isEmpty()) return;
+        // FrameSocket checks the empty hand, reach and both claims before dispatch.
+        // Never reinterpret an opening click as a hit on the legacy lever.
         var offset=hit.getBlockPos().subtract(master.controllerPos());
-        var active=operator(tiles(master),plate.get(),offset,hit.getDirection());
-        if (active!=null) MachinePanels.atPlate(player,new FormedHost(master),active,hit);
+        if (MachinePlates.of(master.data()).isPresent() && find(tiles(master),offset,hit.getDirection())!=null)
+            MachinePanels.open(player,master);
     }
 }

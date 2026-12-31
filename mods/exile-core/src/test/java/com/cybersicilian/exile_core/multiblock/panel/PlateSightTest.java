@@ -129,6 +129,14 @@ class PlateSightTest {
             cells.put(right.above(),face.getOpposite());
             var wall=PanelWall.arrange(cells);
             assertEquals(5,wall.size());
+            var desk=PanelWall.find(wall,left,face);
+            assertEquals(3,desk.size());
+            assertTrue(desk.right() && desk.below());
+            assertEquals(1,PanelWall.find(wall,right,face).index());
+            assertEquals(2,PanelWall.find(wall,left.below(),face).index());
+            assertNull(PanelWall.find(wall,right,face.getOpposite()));
+            assertEquals(1,wall.stream().filter(PanelWall.Tile::right).count());
+            assertEquals(1,wall.stream().filter(PanelWall.Tile::below).count());
             assertEquals(3,wall.stream().filter(PanelWall.Tile::operator).count());
             assertEquals(Lever.RUN,PanelWall.operator(wall,base,left).lever());
             assertEquals(face.getOpposite(),PanelWall.operator(wall,base,right.above()).face());
@@ -142,6 +150,8 @@ class PlateSightTest {
             cells.remove(left);
             var split=PanelWall.arrange(cells);
             assertEquals(4,split.stream().filter(PanelWall.Tile::operator).count());
+            assertNull(PanelWall.find(split,left,face));
+            assertTrue(split.stream().allMatch(tile->tile.size()==1 && !tile.right() && !tile.below()));
             assertNotNull(PanelWall.operator(split,base,right));
             assertNull(PanelWall.operator(split,base,left));
         }

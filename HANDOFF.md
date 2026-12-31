@@ -118,7 +118,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
 
-**2026-12-30 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [World cabinets](tools/gui/machine/README.md) for #3838. Configured tabs on 78 assemblies, raised housings, real port contents and opt-in [Lens](tools/lens/README.md) timing. Checked #3845 and #3847 paid panels and relay interlocks. Guarded native drawer clicks and ended stale grips on rack reload. Run PanelRefreshGameTest.reloadingAFrameEndsTheOldGrip with the paired candidate. Offline checks cover 65 tests, 180 variants, 216 wall projections and 6,128 rotated port views. The earlier private furnace film is silent. Verify both Jade targets, crouch cues, remote demand with local zero, both plate distances, permissions, automation and 45 devices with sound on M3838-Devices in the paired P01 test.
+**2026-12-31 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** · [World cabinets](tools/gui/machine/README.md) for #3838. Fitted neighbors share rails and a live Wall close-up. Check empty-hand Use on both Lumber Factory faces and Alt + Use on its operator in P01. 22 isolated tests and offline screen preview passed. Configured tabs on 78 assemblies, raised housings, real port contents and opt-in [Lens](tools/lens/README.md) timing. Checked #3845 and #3847 paid panels and relay interlocks. Guarded native drawer clicks and ended stale grips on rack reload. Run PanelRefreshGameTest.reloadingAFrameEndsTheOldGrip with the paired candidate. Offline checks cover 65 tests, 180 variants, 216 wall projections and 6,128 rotated port views. The earlier private furnace film is silent. Verify both Jade targets, crouch cues, remote demand with local zero, both plate distances, permissions, automation and 45 devices with sound on M3838-Devices in the paired P01 test.
 
 [December 29 materials, item tooltips, Emporium, Rhev, map menus and cargo checks](docs/handoff/items-and-maps-2026-12-29.md)
 
@@ -515,6 +515,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 07:59 MST** · codex-mcp-client · `h-994714` — Connected Panels (#3821, #3838). **Next:** P01 owner checks both fitted faces, Alt + Use, split and refit.
 - **2026-12-31 08:00 MST** · codex-mcp-client · `h-f40799` — Six Machine Panel grades (#3846). **Next:** Run panel GameTests and saved-face checks in the next authorized #3849 build.
 - **2026-12-31 07:59 MST** · codex-mcp-client · `h-07af89` — Signal Wire for Create links and controllers (#3838). **Next:** At the next authorized #3838 play check, verify mixed-colour crafts, switch supply transitions and Oritech dials.
 - **2026-12-31 07:59 MST** · codex-mcp-client · `h-90498c` — Signals 859d6c2019 (#3838). **Next:** Hold builds.

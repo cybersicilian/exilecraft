@@ -9,6 +9,7 @@ import static java.lang.Math.*;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
 import com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -35,14 +36,15 @@ final class WorldCabinet {
 
     static void draw(Level level,BlockPos origin,Plate plate,PoseStack pose,MultiBufferSource buffers,
                         Kind state,PlateOperator operator) {
-        drawMount(level,origin,plate,pose,buffers,state,operator,-1,plate);
+        drawMount(level,origin,plate,pose,buffers,state,operator,null,plate);
     }
 
-    /** -1 is the original cabinet, 0 an island operator, positive indices are passive dials.
+    /** A null tile denotes an original cabinet, index zero an operator, positive indices passive dials.
      * Project onto the mounted cell, but drive every moving part from the complete controller
      * sample. A single enlarged dial still needs the real Hold state and the original gearing. */
     static void drawMount(Level level,BlockPos origin,Plate plate,PoseStack pose,MultiBufferSource buffers,
-                          Kind state,PlateOperator operator,int tileIndex,Plate source) {
+                          Kind state,PlateOperator operator,PanelWall.Tile tile,Plate source) {
+        int tileIndex=tile==null?-1:tile.index();
         var mc=Minecraft.getInstance();
         if (mc.level!=level || rendering) return;
         var cell=origin.offset(plate.control());
@@ -76,6 +78,7 @@ final class WorldCabinet {
                     drawDistant(ink,source,kind,book,rig,tileIndex);
                 } else glance(mc,ink,origin,cell,source,kind,book,tileIndex);
             }
+            if (tile!=null) CabinetCase.join(ink,tile);
             mesh.emit(pose.last(),buffers);
         } finally {
             mesh.reset();

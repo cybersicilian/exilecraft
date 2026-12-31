@@ -3,6 +3,11 @@ package com.cybersicilian.exile_core.ui.client.machine;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Era;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
+import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import com.google.gson.JsonParser;
 import java.util.stream.IntStream;
 import org.joml.Matrix3x2f;
@@ -58,8 +63,42 @@ class SurfaceTest {
         assertEquals(0,mesh.quads());
     }
 
+    @Test void railsSpanEachSeamWithoutCoveringEitherFace() {
+        for (boolean close:new boolean[]{false,true}) for (boolean down:new boolean[]{false,true}) {
+            var mesh=new SurfaceMesh();
+            var ink=new WorldInk(null,null,null,mesh,parse("{}").finish(Era.MILL),Dusk.BRASS,0,close,0,0);
+            CabinetCase.join(ink,new PanelWall.Tile(BlockPos.ZERO,Direction.SOUTH,0,1,false,false));
+            assertEquals(0,mesh.quads());
+            CabinetCase.join(ink,new PanelWall.Tile(BlockPos.ZERO,Direction.SOUTH,0,2,!down,down));
+            assertTrue(ink.balanced());
+            var batch=mesh.batch(SurfaceMesh.WHITE,-1,false,0);
+            double face=down?PlateFrame.H:PlateFrame.W;
+            double pitch=face/(2*(down?MachinePlates.HALF_H:MachinePlates.HALF_W));
+            double first=pitch,last=0;
+            for (int i=down?1:0;i<batch.size;i+=8) {
+                first=Math.min(first,batch.vertices[i]);
+                last=Math.max(last,batch.vertices[i]);
+            }
+            assertTrue(first>face && last<pitch);
+            assertTrue(first<=face+ink.shell.lip()+5 && last>=pitch-ink.shell.lip()-5);
+        }
+    }
+
+    @Test void wallSelectorsStayInTheCabinetAndClearTheEnlargedInstrument() {
+        for (int count=1;count<=1+MachinePlates.MAX_GAUGES;count++) {
+            int bottom=28;
+            for (int i=0;i<count;i++) {
+                var box=WallView.row(i,count);
+                assertTrue(box.x()>322 && box.end()<=InstrumentBook.WIDTH-10);
+                assertTrue(box.y()>bottom && box.bottom()<=InstrumentBook.HEIGHT-10);
+                assertTrue(box.h()>=70);
+                bottom=box.bottom();
+            }
+        }
+    }
+
     @Test void distantDialsClearTheLampProgressAndEachOther() {
-        for (int count=1;count<=com.cybersicilian.exile_core.multiblock.panel.MachinePlates.MAX_GAUGES;count++) {
+        for (int count=1;count<=MachinePlates.MAX_GAUGES;count++) {
             int edge=12;
             for (int i=0;i<count;i++) {
                 var box=PlateFrame.distantGauge(count,i);

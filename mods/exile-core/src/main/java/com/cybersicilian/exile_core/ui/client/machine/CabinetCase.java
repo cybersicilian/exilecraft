@@ -5,6 +5,8 @@ import static com.cybersicilian.exile_core.ui.client.machine.WorldInk.*;
 import static java.lang.Math.*;
 
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Era;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
 import net.minecraft.client.renderer.LightTexture;
 
 /** Flanged mounting box. The front of the existing work surface stays at zero, the back
@@ -65,6 +67,35 @@ final class CabinetCase {
         if (shape.fasteners()) for(int i=0;i<4;i++) {
             double y=53+i*(H-106)/3.;
             bolt(ink,W+e-lip*.51-1,y,face,lip*.34);
+        }
+    }
+
+    /** A recessed spine and two bright rails between flanges. Both gaps are one block
+     * pitch less the face and lips. Keep all metal outside the aimable rectangle. */
+    static void join(WorldInk ink,PanelWall.Tile tile) {
+        if (tile.right()) bridge(ink,W,H*.5,W/(2.*MachinePlates.HALF_W)-W);
+        if (tile.below()) {
+            ink.pivot(W*.5,H,90);
+            bridge(ink,W*.5,H,H/(2.*MachinePlates.HALF_H)-H);
+            ink.pop();
+        }
+    }
+
+    private static void bridge(WorldInk ink,double x,double y,double gap) {
+        double lip=ink.shell.lip()+5, span=gap-2*lip, back=-ink.shell.drawingDepth();
+        x+=lip;
+        int rim=ink.stock.rim(),metal=ink.stock.face(),trim=ink.stock.accent();
+        ink.slab(x-2,y-49,span+4,98,back,back*.28,rim,shade(rim,.64));
+        for (int side=-1;side<=1;side+=2) {
+            double center=y+side*26;
+            ink.slab(x-1,center-11,span+2,22,back*.28,1,metal,trim);
+            if (ink.close) ink.solid(x,center-7,span,3,1.4,shade(trim,1.24),ink.print);
+            double collar=side<0?x:x+span-12;
+            ink.mould.shoe(collar,y-53,12,106,back*.32,5,rim,metal);
+            if (ink.close && ink.shell.fasteners()) {
+                bolt(ink,collar+6,y-40,5,4);
+                bolt(ink,collar+6,y+40,5,4);
+            }
         }
     }
 

@@ -232,8 +232,11 @@ On machines enabled by `interface_frames.json`, fit panels to eligible outward f
 Each connected group on one face has a working cabinet at its upper left as seen by the player.
 The next cells enlarge individual public readings in order. Extra cells show the mechanism,
 then the public dials beyond the mechanism range. Hold, failures and calibration follow the
-original controller. Aim at the operator for direct controls. Use an empty hand on another
-panel to open the full interface. An installation change cancels an active grip.
+original controller. Twin rails join panels sharing an edge on the same machine face.
+Right-click any fitted panel with an empty hand to open the cabinet. On a connected wall,
+**Wall** enlarges the selected dial or mechanism. Select another row or scroll to switch
+instruments. **Work** operates the same machine. Hold Alt while using the upper-left panel
+to operate controls directly in the world. An installation change cancels an active grip.
 
 Locate shows each loaded transport hatch on its fitted side. The primary store owns the
 reading and transfer limits. A matching hatch can show that reading on hover. An ambiguous
