@@ -289,8 +289,11 @@ function advancementTree() {
     if (recipePreview) recipePreview.hidden = false;
     $("b", info).textContent = node.getAttribute("aria-label");
     const copy = $(":scope > span", info);
-    const runs = window.advancementNotes?.[node.id.slice(5)];
-    if (runs) copy.replaceChildren(...runs.map(part => {
+    const key = node.id.slice(5);
+    const template = document.getElementById("about-" + key);
+    const runs = window.advancementNotes?.[key];
+    if (template instanceof HTMLTemplateElement) copy.replaceChildren(template.content.cloneNode(true));
+    else if (runs) copy.replaceChildren(...runs.map(part => {
       if (typeof part === "string") return part;
       const [href, icon, kind, name, label] = part;
       const anchor = document.createElement("a");

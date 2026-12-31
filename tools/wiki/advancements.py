@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from hashlib import sha256
+from functools import cached_property
 import base64
 import re
 import json
@@ -16,6 +17,7 @@ from pathlib import Path
 from views import Site, esc
 from power_terms import prose
 from step_recipes import StepRecipes
+from wiki_stations import StationMentions
 from player_text import gameplay_text
 
 
@@ -162,6 +164,20 @@ class Atlas:
         (self.out / name).write_text("window.advancementNotes=" + data + ";\n", encoding="utf-8")
         return f'<script src="{name}" defer></script>'
 
+    @cached_property
+    def station_mentions(self):
+        return StationMentions(self.site)
+
+    def rich_description(self, key: str, text: str) -> str:
+        """Use article controls for recipe tags and stations, even in offline map previews.
+
+        Only these cases need a template. Other descriptions use the compact
+        text and item data shared between views of the same advancement.
+        """
+        linked = self.station_mentions(esc(text), key + ".html")
+        body = self.site.references(linked, key)
+        return body if "data-choices=" in body or 'class="station-link"' in body else ""
+
     def screen(self, root):
         """Left-to-right display tree. Pack disjoint subtrees into the same rows."""
         def layout(rid):
@@ -183,7 +199,7 @@ class Atlas:
         points = {k: (64 + x * 100, 60 + round(y * 70)) for k, (x, y) in layout(root).items()}
         width = max(x for x, y in points.values()) + 64
         height = max(y for x, y in points.values()) + 60
-        edges, nodes, previews, notes = [], [], [], {}
+        edges, nodes, previews, notes, descriptions = [], [], [], {}, []
         for rid in [root, *self.tabs[root]["nodes"]]:
             x, y = points[rid]
             # Keep the first small diagram available offline. Other steps already
@@ -202,9 +218,12 @@ class Atlas:
                 edges.append((role, f"M{px} {py}h50V{y}H{x}"))
             title = self.text(rid)
             about = prose(self.about(rid))
-            runs = self.site.references.segments(about, slug(rid)) if self.out else []
-            if runs:
-                notes[slug(rid)] = [
+            key = slug(rid)
+            if self.out and (body := self.rich_description(key, about)):
+                descriptions.append(f'<template id="about-{esc(key)}">{body}</template>')
+                detail = ""
+            elif self.out and (runs := self.site.references.segments(about, key)):
+                notes[key] = [
                     run if isinstance(run, str) else
                     [run[0].url or run[0].slug + ".html", run[0].icon, run[0].kind, run[0].name, run[1]]
                     for run in runs]
@@ -251,7 +270,8 @@ class Atlas:
                 f'<svg width="{width}" height="{height}" aria-hidden="true">{lines}</svg>'
                 + "".join(nodes) + '</div></div>'
                 '<div class="adv-info"><b>Drag or scroll to explore</b><span>'
-                'Select an icon to see what you need.</span>' + "".join(previews) + '</div>' + tabs(False) + '</section>' + self.notes(notes))
+                'Select an icon to see what you need.</span>' + "".join(previews) + '</div>' + tabs(False) + '</section>'
+                + ''.join(descriptions) + self.notes(notes))
 
     def directory(self):
         acts, trades = [], []

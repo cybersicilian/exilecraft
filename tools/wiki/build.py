@@ -3473,6 +3473,11 @@ def export(reference: bool = False) -> dict:
 
     if not reference:
         from player_tables import glyph_references
+        from reference_context import replaced_references
+        # The removal ledger exists at export time. Its paged destinations
+        # are assigned by player_guides after the inventory snapshot.
+        for rid in replaced_references({row["id"] for row in REMOVED}):
+            need(rid)
         for kind, key in glyph_references():
             if kind == "tag":
                 if key not in tags:

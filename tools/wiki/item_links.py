@@ -11,46 +11,14 @@ from html import escape, unescape
 import re
 
 from field_items import bind_steps, share_icons
-from recipe_parts import RESOURCE, TEXT, map_text
-from reference_context import (FIELD_DRINKS, GUIDED, GUIDES, GUIDE_GROUPS, KIT_NAMES, QUALIFIED, QUALIFIED_ITEMS,
-                               SEAL_MATERIALS, TEA_GUIDES, starting_supplies)
+from recipe_parts import LINKED_PREVIEW, RESOURCE, TEXT, map_text
+from reference_context import (ACTIONS, CONTEXT_ONLY, DESCRIPTIVE, DESCRIPTORS, FIELD_DRINKS, GENERIC,
+                               GUIDED, GUIDES, GUIDE_GROUPS, KIT_NAMES, LEAD, NAMED_INPUTS, QUALIFIED,
+                               QUALIFIED_ITEMS, SEAL_MATERIALS, TEA_GUIDES, starting_supplies)
 from power_terms import display
 
 
 OBJECTS = frozenset(("item", "block", "food", "ingredient", "material", "potion", "vehicle"))
-# Single words used as labels, actions, qualities or perk names in the same wiki.
-DESCRIPTORS = set("""active ancient basic black blue bright brown burning charred chopped clean closed cold
-    common cool coppery cracked creative cut dark deep dry empty enchanted extra fast fired first fresh full
-    giant gilt glazed glowing golden great green grey hard heavy high hot large last light linked little long
-    loose low medium natural new normal old orange open other polished present pure purple quick raw red
-    regular reinforced rich rough round sealed sharp short simple small smooth soft solid spent square
-    standard steep strong stripped tall tiny true warm weak wet white wide wild wooden yellow""".split())
-GENERIC = set("""atlas back bar beam block board bottle branch brick camp cap card cell cloud column container
-    core counter crate crop cross cut dust eye field file gem ingot jar layer mark mould note pack panel piece
-    pile pipe post record seal shell sign slab slice socket source spring stairs throne tile tip trap well
-    advancement air armor arrow attack bag base basic bed blue body bone book boots bowl box break
-    button cast charge chest class coating cold cooking craft crafting damage death defense door draw drop dye
-    effect empty end energy equipment experience eye farm fire flow focus food form fuel gate gear glass green
-    growth hand head heat helmet hit home hook iron item jump key kit lead light lock luck magic mana map master
-    metal mine mod name open ore output pack page paper part path pattern place plate point power range raw red
-    recipe repair research result ring room root salt sand saw scale seed set shield skill skin slot speed staff
-    stand star station step stone strength string table tag target tier time tool top trade tree use village
-    wall water wave white wood work world""".split())
-# These short labels name several objects or actions in the pack. Even a
-# number in front ("one cell", "3 plates") does not identify the mod.
-CONTEXT_ONLY = frozenset("hammer forge ingot plate shell cloud bin cell essence cask lure throne".split())
-# Capitalized verbs often introduce an exact object. Other capitalized words
-# can be part of a longer name, such as "Polished Gold Block".
-LEAD = set("""a an the and or your in at by on for from into to through under beside above below over of with
-    without before after near return get produce gain unlock select interact activate output run read a each one two three four five six eight first then next finally any all more new another every
-    add apply attach bring brew break build buy carry charge collect combine connect consume cook craft create
-    cut deliver drink drop earn eat equip exchange feed fill find form gather get give grow harvest have hold
-    insert install keep kill light make mine mix obtain offer open pick place plant pour power prepare press
-    produce put reach remove replace research reward rewards run set show smelt spend start take trade turn
-    unlock use using visit wear yield needs need requires feed fed bind dig grind separate winnow leach
-    inspect rub bake ripen heat try shape choose hang lay recover infuse weave fit shear nine salvage pass
-    ferment melt roast wash work polish mill eats strike sow distil seat reclaim load wire throw toss
-    brush roll insulate its dry blast burn coat crouch-use dyeing flees less link no pan salt thin wind storm-struck""".split())
 CONTEXT = re.compile(r"\b(?:a|an|the|your|one|two|some|each|wear|equip|pick up|craft|hold|make|place|"
                      r"take|bring|use|using|add|with|from|into|collect|brew|harvest|eat|drink|mine|gather|"
                      r"requires?|need|needs|costs?|of|for|gives?|yields?|buy|sell|trade|find|drop|drops) $", re.I)
@@ -64,12 +32,6 @@ QUALIFIER = re.compile(r" (?:blocks?|ingots?|ores?|slabs?|logs?|piles?|plates?|t
                        r"nuggets?|rods?|rocks?|shards?|dust|planks?|chests?|gears?|helmets?|wire|"
                        r"essence|panes?|bottles?|tubes?|cables?|sheets?|press|mill|pulp|frames?|"
                        r"bags?|covers?|handles?|arms?|heads?|powder|machine|beads?)\b", re.I)
-# "Brush suspicious sand" and "bait a trap" use the name of a tool
-# or ingredient as an action. Leave the action alone and inspect its object.
-ACTIONS = {
-    "brush": re.compile(r" (?:other|one|same|ineligible|just|the|it|a|an|suspicious|off|for|your)\b| of grass", re.I),
-    "bait": re.compile(r" (?:a|an|the|your|it|each|with|jar|checks?)\b", re.I),
-}
 COUNT = re.compile(r"(?:\d+\s*[×x]?\s*|[×+]\s*)$")
 WORD = re.compile(r"(?<![\w#:/-])[\w]+(?:['-]\w+)*")
 PREFIX = re.compile(r"\b([A-Z][\w'-]*) $")
@@ -81,7 +43,8 @@ SPECIAL = re.compile(r'^<(?:th(?!\b[^>]*\bscope=[\x22\x27]row[\x22\x27])|kbd|sam
 # complete anchors, code, headings, navigation and controls in one token.
 EMPH = re.compile(r"<(b|strong|em|i)>([^<>]+)</\1>")
 RUNS = re.compile(
-    r'<!--.*?-->|<div class="perk-heading">.*?</strong>'
+    LINKED_PREVIEW
+    + r'|<!--.*?-->|<div class="perk-heading">.*?</strong>'
     r"|<(a|button|code|pre|script|style|svg|select|label|textarea|h[1-6]|nav|summary|th|dt)\b[^>]*>.*?</\1>"
     r"|(?:[^<]+|<(b|strong|em|i)>[^<>]+</\2>)+|<[^>]*>", re.S)
 TRIAL = re.compile(r'<label>(.*?</strong>)<span>([^<]+)</span>(<textarea name="([a-z]+)"[^>]*></textarea>)</label>', re.S)
@@ -126,10 +89,11 @@ class ItemLinks:
         if site.w.get("meta", {}).get("reference"):
             return
         choices = defaultdict(dict)
-        blockers = set()
+        # Names of equipment categories do not identify the raw ingredient.
+        blockers = {"leather armour", "leather armor", "leather gear"}
         # Family headings such as "Loose" and "Crop" summarize several
         # registry entries. Their full variants are the useful text targets.
-        self.groups = set()
+        self.groups, families = set(), set()
         for page in (*site.pages, *getattr(site, "inventory", ())):
             title, slug = page["t"], page["s"]
             self.providers[slug] = page.get("m") or (page.get("id") or "").partition(":")[0]
@@ -145,8 +109,10 @@ class ItemLinks:
             self.pages[slug] = target
             if page.get("id"):
                 self.ids[("~" if page["k"] == "fluid" else "") + page["id"]] = target
-            if page.get("var") and " " not in title and not page.get("id") and page["k"] in {"item", "block"}:
-                self.groups.add(slug)
+            if page.get("var") and not page.get("id") and page["k"] in {"item", "block"}:
+                families.add(slug)
+                if " " not in title:
+                    self.groups.add(slug)
             choices[key][slug] = target
             for name, texture in page.get("brews", {}).items():
                 icon = site.icon({"i": texture}) or target.icon
@@ -222,7 +188,7 @@ class ItemLinks:
                 self.register_kit(classes.get(role), caption, items)
         for scope, groups in GUIDE_GROUPS.items():
             for label, slug in groups.items():
-                if slug in self.groups and (group := self.pages.get(slug)):
+                if slug in families and (group := self.pages.get(slug)):
                     title = "Loose Rocks" if slug == "loose" else group.name
                     self.names.setdefault(label, None)
                     self.scopes.setdefault(scope, {})[label] = Target(slug, group.icon, group.kind, title)
@@ -368,6 +334,13 @@ class ItemLinks:
             return (label == target.name and target.slug.partition(":")[0] != "simplehats"
                     and bool(COUNT.search(before) or re.search(
                         r"\b(?:use|place|craft|equip|hold|obtain|collect|make) (?:a |an |the )?$", before, re.I)))
+        term = normalize(label)
+        if term in DESCRIPTIVE.get(here, ()):
+            return False
+        if term in {"cut stone", "clear glass"} and label != target.name:
+            return False
+        if term == "cut stone" and after.lower().startswith(" at "):
+            return False
         if " " in label:
             # A purely descriptive phrase, or a category heading, must not
             # redirect readers to one of several mod-specific variants.
@@ -377,7 +350,12 @@ class ItemLinks:
             return False
         if key == "basin" and not re.search(r"(?:[Cc]reate|[Pp]ress \+|[Mm]ixer \+) $", before):
             return False
-        if key in ACTIONS and ACTIONS[key].match(after):
+        if key in {"shielded", "tinted"} and re.match(r" (?:or|lenses)\b", after, re.I):
+            return False
+        if key in {"bell", "rose", "cherry", "cork"} and re.match(
+                r" (?:peppers?|gold|cup|hearts|groves?|oak)\b", after, re.I):
+            return False
+        if label == "Sticks" and not before.strip() and after.startswith((" to ", " when ")):
             return False
         if key == "pump" and after.lower().startswith(" the "):
             return False
@@ -436,6 +414,14 @@ class ItemLinks:
                 end = i + len(term)
                 if end < len(raw) and (lower[end].isalnum() or lower[end] in "_/-"):
                     continue
+                # Even in a page about the right tool, "saw a log" is an
+                # instruction. Keep the action plain and inspect its object.
+                if term in ACTIONS and ACTIONS[term].match(lower[end:]):
+                    until = end
+                    break
+                if term == "diamond" and lower[:i].endswith("in a ") and here == "guide-crafting":
+                    until = end
+                    break
                 exact = scope.get(term)
                 # These materials are unified as the Create sheet in the
                 # pack. Quark's decorative block has the same English name.
@@ -455,6 +441,10 @@ class ItemLinks:
                     # gear, a candle holder or the name of a longer item.
                     if re.match(r"(?:$|[.,;!?)]| (?:on|to|in|for|from|at|under|over|and|or|with|deep|into)\b)", lower[end:]):
                         exact = self.ids.get("minecraft:" + term)
+                if here in {"skill-riding", "skill-rustling"} and term == "lead" and lower[:i].endswith("one "):
+                    exact = self.ids.get("minecraft:lead")
+                if here == "skill-masonry" and term == "chisel" and lower[end:].startswith(" or flint"):
+                    exact = self.ids.get("exile_tinkers:chisel")
                 if term == "book" and here == "guide-magic" and re.search(r"\ba $", lower[:i]):
                     exact = self.ids.get("minecraft:book")
                 target = exact or self.names[term]
@@ -567,6 +557,7 @@ class ItemLinks:
             markup = self.field_materials(markup, here)
         if any(tag in markup for tag in ("<strong>", "<b>", "<em>", "<i>")):
             markup = self.emphasis(markup, here) if not removed else markup
+        named_input = NAMED_INPUTS.get(here)
         skip, depth = "", 0
         def token(match):
             nonlocal skip, depth
@@ -574,8 +565,10 @@ class ItemLinks:
             if not part.startswith("<"):
                 if depth or removed:
                     return part
-                if ":" in part and self.ingredients:
-                    tagged = self.ingredients.prose(part, known_only=True)
+                if self.ingredients and (named_input or ":" in part):
+                    tagged = self.ingredients.named(part, *named_input) if named_input else part
+                    if ":" in part:
+                        tagged = self.ingredients.prose(tagged, known_only=True)
                     if tagged != part:
                         return map_text(tagged, lambda text: self.prose(text, here))
                 return self.prose(part, here)

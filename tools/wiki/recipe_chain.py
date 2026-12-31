@@ -246,7 +246,50 @@ MOD_MOVES = {
 }
 
 
+# Retain bookmarks when a player-facing name changes. These URLs use
+# the same registry entry or the renamed mechanic, including paged uses.
+RENAMED_PAGES = {
+    "computer-redstone-runs-on-electricity": "computer-signals-need-power",
+    "glyph-redstone-signal": "glyph-power-source",
+    "guanostone-redstone-ore": "guanostone-cinnabar-ore",
+    "incendium-s-minecraft-overrides-wither-ghast-and-log-loot-redstone-recipes": "incendium-s-world-and-loot-overrides",
+    "list-filter": "filter",
+    "mana-detector": "resonance-detector",
+    "package-filter": "routing-filter",
+    "pulse-mana-spreader": "pulse-resonance-spreader",
+    "redstone-air": "temporary-signal-source",
+    "redstone-breaker": "signal-breaker",
+    "redstone-converter": "signal-converter",
+    "redstone-crop": "cinnabar-crop",
+    "redstone-detector-tube-attachment": "signal-detector-tube-attachment",
+    "redstone-grist": "cinnabar-grist",
+    "redstone-jack-o-lanterns": "signal-jack-o-lanterns",
+    "redstone-lantern": "signal-lantern",
+    "redstone-link": "signal-link",
+    "redstone-magnet": "signal-magnet",
+    "redstone-relay": "signal-relay",
+    "redstone-relay-block": "signal-relay-block",
+    "redstone-requester": "signal-requester",
+    "redstone-root": "cinnabar-root",
+    "redstone-seeds": "cinnabar-seeds",
+    "redstone-torch": "signal-torch",
+    "redstone-torch--uses--p2": "signal-torch--uses--p2",
+    "redstone-wall-torch": "signal-wall-torch",
+}
+
+# The removed-content ledger sends saved legacy filters to these two
+# supported filters. Keep old bookmarks out of the search catalogue.
+FILTER_REPLACEMENTS = {
+    "attribute-filter": "filter",
+    "item-scroll-allow": "filter",
+    "item-scroll-deny": "filter",
+    "mimic-scroll": "routing-filter",
+}
+
+
 def moved_pages():
+    yield from RENAMED_PAGES.items()
+    yield from FILTER_REPLACEMENTS.items()
     yield "traced-signature-of-s", "skill-forgery"
     yield from MOD_MOVES.items()
     for old, new in CATEGORY_MOVES.items():

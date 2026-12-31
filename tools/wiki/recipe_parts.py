@@ -20,8 +20,14 @@ TAG = re.compile(r"(?<![\w/])#([a-z0-9_.-]+:[a-z0-9_./-]*[a-z0-9_-])")
 RESOURCE = re.compile(r"(?<![\w#:/.-])([a-z][a-z0-9_.-]*:[a-z0-9_./-]*[a-z0-9_-])(?![\w/-])")
 # Only transform visible copy. Consume complete links and controls even when
 # they contain nested text or an icon. Keep literal examples and metadata intact.
+# Advancement descriptions already have links for their own page. Other
+# templates, including element panels, need the enclosing page's normal pass.
+LINKED_PREVIEW = r'<template id="about-[^"]+">.*?</template>'
 TEXT = re.compile(
-    r"<!--.*?-->|<(a|button|code|pre|script|style|svg|select|label|textarea|h[1-6]|nav)\b[^>]*>.*?</\1>"
+    LINKED_PREVIEW
+    + r"|<!--.*?-->|<(a|button|code|pre|script|style|svg|select|label|textarea|h[1-6]|nav)\b[^>]*>.*?</\1>"
+    # A perk name can be a station name. Its instructions still take links.
+    r'|<div id="perk-[^"]+"><strong>[^<]*</strong>'
     r"|<[^>]*>|[^<]+", re.S | re.I)
 
 
@@ -96,6 +102,18 @@ class IngredientControls:
         return (f'<button type="button" class="tag-open" data-choices="{key}" data-tag="{escape(name)}" '
                 f'aria-label="{escape(tag_label(name, kind))} · #{escape(name)} ({len(members)})" aria-haspopup="dialog">'
                 f'<strong>{escape(tag_label(name, kind))}</strong><span class="tag-size">{len(members):,}</span></button>')
+
+    def named(self, text: str, pattern: re.Pattern, tag: str, quantities: dict[str, int]) -> str:
+        """A guide may use a common name for the exact tag accepted by its recipe."""
+        if not (members := self.site.w.get("tags", {}).get(tag)):
+            return text
+
+        def render(match):
+            count = (match.groupdict().get("count") or "1").lower()
+            quantity = int(count) if count.isdigit() else quantities[count]
+            return self.controls({"tag": tag, "o": members, "n": quantity})
+
+        return pattern.sub(render, text)
 
     def prose(self, markup: str, *, known_only=False) -> str:
         if ":" not in markup:
