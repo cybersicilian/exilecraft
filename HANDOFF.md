@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 21:58 MST, by codex-mcp-client: Aligned Cinnabar, Signal Wire, Energy Wire, dials, timers and Rune ingredients across recipes, skills, shops, artwork, manuals and the player wiki on local main f8bbe71117 and 11fd1ad166. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-30 21:58 MST, by codex-mcp-client: Signals and Energy on local main. See Deltas.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-30 · [Signals and Energy](tools/wiki/player/guide-signal-wiring.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Local main `f8bbe71117` and `11fd1ad166` align Cinnabar, Signal Wire, Energy Wire and dials. Offline checks only. P01 remains on hold. When authorized, verify Wet Finger, Count, the Tinkering Table and framed controls in play.
+**2026-12-30 · [Signals and Energy](tools/wiki/player/guide-signal-wiring.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** P01 on hold. Unbuilt. Check Wet Finger, Count, the one-way cell cut and framed controls when authorized.
 
 **2026-12-30 · [P01 Private Testing](https://github.com/cybersicilian/exilecraft/issues/3838).** Ian cancelled cf1ed0e10 at 19:39 MST. Keep the failed log and discard no original inputs. A later explicit reply approved one corrected attempt and one separate follow-up, exclusively through h-359b96. Core needs the pinned Vampirism API and Sable with its embedded companion. Recheck all six owners before admission. Keep 71 and 75 for saved stock. Private Lens runs with the actual five data packs, 217 settings and disposable seed 35173 first. Use a separate local Commons W3838-01. Keep hosted writes off and peer tests deferred. [Live checks](http://exo/office/o-4eb12b2d6f14) remain open.
 
@@ -500,14 +500,10 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
-[Through 17:57 MST, December 30](docs/handoff/deltas-2026-12-30-through-1757.md)
+[Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-12-30 21:58 MST** · codex-mcp-client · `h-26f881` — Aligned Cinnabar, Signal Wire, Energy Wire, dials, timers and Rune ingredients across recipes, skills, shops, artwork, manuals and the player wiki on local main f8bbe71117 and 11fd1ad166. **Next:** Keep P01 on hold under #3838.
-- **2026-12-30 18:58 MST** · codex-mcp-client · `h-d6617e` — Two filter tiers 8f51dccbd9 (#3851). **Next:** P01 checks.
-- **2026-12-30 18:43 MST** · codex-mcp-client · `h-f73e52` — P01 expanded autocrafting checks registered under #3838 in Nightly .10 Gameplay Checks rows 148–158 and Scope and Release Decisions. **Next:** Use the sealed combined jars after seed 35173.
-- **2026-12-30 18:16 MST** · codex-mcp-client · `h-75c9ac` — Expanded workshop crafting landed on local main in 0e9b6eb136 and ea5db16d71 (#700 #1155 #2575 #3838). **Next:** Combined #3838 testing should run wixieLearnsExpandedRecipes, torchWorkshop and expandedOrdersKeepEveryPart and send real 5×1 and 6×6 orders to powered assemblers.
-- **2026-12-30 18:10 MST** · codex-mcp-client · `h-b3b073` — Glyph recipes c45b342700 (#3838). **Next:** Verify gathering and book selection in paired .10.
 <!-- /composite:deltas -->
 
 ## Updating this document
