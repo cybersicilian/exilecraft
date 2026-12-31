@@ -43,7 +43,22 @@ const RecipeChoices = (() => {
   const percent = chance => (100 * chance).toLocaleString("en-US", {maximumSignificantDigits: 4}) + "%";
   const runs = n => fmt(n) + (n === 1n ? " run" : " runs");
   const id = item => item.id.replace(/^~/, "").replace("|", " · ");
-  const label = item => item.page ? link(item.page + ".html", item.name) : item.name;
+  function label(item, illustrated = false) {
+    const children = [illustrated ? icon(item) : null, item.name];
+    if (!item.url) return el("span", illustrated ? "inline-item" : "", ...children);
+    const a = link(item.url, ...children);
+    a.className = "item-article" + (illustrated ? " inline-item" : "");
+    return a;
+  }
+  // Selection and visiting an article are independent actions.
+  function option(item, button, cls) {
+    if (!item.url) return button;
+    const a = link(item.url, "↗");
+    a.className = "item-article open-article";
+    a.dataset.name = item.name;
+    a.setAttribute("aria-label", (item.url.includes("#equivalent-") ? "View Equivalent for " : "Read About ") + item.name);
+    return el("div", cls, button, a);
+  }
   const canSwap = edge => edge.input.slot.tags.length || edge.input.slot.options.length > 1;
   const outsideTags = slot => slot.options.some(i => !i.missing && !slot.tags.some(t => t.members.includes(i)));
   const methodName = m => m.recipe.station + " · " + amount(m.item, m.n) +
@@ -59,6 +74,11 @@ const RecipeChoices = (() => {
     return target;
   }
 
+  // Preserve the registry path and its short spelling in every ingredient filter.
+  function tagTerms({id, label}) {
+    const path = id.slice(id.indexOf(":") + 1), leaf = path.split("/").pop();
+    return [label, "#" + id, "#" + path, "#" + leaf, "#" + label].join(" ");
+  }
   function attach(book, actions) {
     const pop = el("div", "recipe-pop");
     pop.setAttribute("role", "dialog");
@@ -68,7 +88,7 @@ const RecipeChoices = (() => {
     dialog.setAttribute("aria-labelledby", "choice-title");
     document.body.append(pop, dialog);
     const hints = RecipeHints.attach(dialog, {el, btn, icon, fmt});
-    hints.delegate(".station-link", link => [el("strong", "", link.textContent),
+    hints.delegate(".station-link", link => [el("strong", "hint-item", link.querySelector("img")?.cloneNode(), link.textContent),
       el("span", "hint-note", link.pathname.split("/").pop().startsWith("process-") ? "Browse Recipes" : "View Station")]);
     let back;
     let anchor, returnTo, timer, pinned = false, restoring = false;
@@ -93,7 +113,8 @@ const RecipeChoices = (() => {
       if (!pinned) {
         clearTimeout(timer);
         timer = setTimeout(() => {
-          if (!pop.matches(":hover, :focus-within") && !anchor?.matches(":focus-visible")) close();
+          if (!pop.matches(":hover, :focus-within") && !anchor?.matches(":focus-visible") &&
+              !document.querySelector(".recipe-hint:is(:hover, :focus-within)")) close();
         }, 260);
       }
     }
@@ -151,7 +172,9 @@ const RecipeChoices = (() => {
       button.addEventListener("click", e => {
         if (anchor === button && pinned) return close(true);
         show(true);
-        if (e.detail === 0) targetButtons()[0]?.focus();
+        // Enter leads straight to the ingredient or process selector. Tab
+        // follows document order, including the article links above it.
+        if (e.detail === 0) (pop.querySelector('button[aria-haspopup="dialog"]') || targetButtons()[0])?.focus();
       });
       button.addEventListener("keydown", e => {
         if (e.key === "Tab" && !e.shiftKey && anchor === button && targetButtons().length) {
@@ -173,7 +196,7 @@ const RecipeChoices = (() => {
       }
     });
     function outside(e) {
-      if (anchor && !pop.contains(e.target) && !anchor.contains(e.target)) close();
+      if (anchor && !hints.inside(e.target) && !pop.contains(e.target) && !anchor.contains(e.target)) close();
     }
     document.addEventListener("pointerdown", outside, true);
     document.addEventListener("focusin", outside, true);
@@ -311,12 +334,12 @@ const RecipeChoices = (() => {
     function itemButton(item, selected, enabled, onChoose) {
       const mark = !enabled ? "Excluded Here" : selected ? "✓" : "›";
       const b = btn("choice-option", "", choose(onChoose), icon(item),
-        el("span", "pick-text", el("strong", "", item.name), el("small", "", id(item))),
+        memberLabel(item),
         el("span", "pick-mark", mark));
       if (selected) b.setAttribute("aria-current", "true");
       b.disabled = !enabled;
       b.dataset.item = item.id;
-      return b;
+      return option(item, b, "pick-option");
     }
     const itemKey = item => item.name + " " + id(item);
     function alternatives(edge, tag, process) {
@@ -327,11 +350,11 @@ const RecipeChoices = (() => {
       const use = item => process ? actions.make(process.node, process.product, process.method,
         {input: edge.input, item}) : actions.swap(edge, item);
       const hint = process ? el("span", "", "Choose an ingredient to use ", station(process.method.recipe),
-        " for " + process.product.item.name + ".") :
-        el("span", "", "Choose " + units(edge.item, edge.qty) + " for " + edge.parent.item.name + ".");
+        " for ", label(process.product.item, true), ".") :
+        el("span", "", "Choose " + units(edge.item, edge.qty) + " for ", label(edge.parent.item, true), ".");
       if (other) hint.append(" Greyed entries are in the tag but don’t match this recipe.");
       picker({
-        title: tag ? hints.tagName(tag) : "Ingredient Choices",
+        title: tag ? hints.tagTitle(tag) : "Ingredient Choices",
         hint,
         entries, key: itemKey, prompt: "Filter by name or ID",
         row: item => itemButton(item, item === edge.item && allowed.has(item), allowed.has(item), () => use(item))
@@ -360,7 +383,7 @@ const RecipeChoices = (() => {
         if (slot.tags.length) part.append(" / ");
         const first = slot.options[0];
         if (slot.options.length > 1) part.append(hints.swapButton(slot, () => select(null)));
-        else part.append(icon(first), first.name);
+        else part.append(label(first, true));
       } else if (!slot.tags.length) part.append("Unknown Input");
       if (n > 1n || slot.options[0].fluid) part.append(el("b", "process-amount", amount(slot.options[0], n)));
       if (input.keep) part.append(el("small", "process-keep", "Reusable"));
@@ -370,7 +393,7 @@ const RecipeChoices = (() => {
       const item = product.item;
       const entries = item.methods.map(m => {
         const parts = m.recipe.inputs.map(({slot, n, keep}) => {
-          const names = slot.tags.length ? slot.tags.map(t => "#" + t.id).join(slot.all ? " & " : " / ")
+          const names = slot.tags.length ? slot.tags.map(t => t.label || "#" + t.id).join(slot.all ? " & " : " / ")
             : slot.options.slice(0, 2).map(i => i.name).join(" / ") + (slot.options.length > 2 ? "…" : "");
           return names + (n > 1n || slot.options[0].fluid ? " " + amount(slot.options[0], n) : "") +
             (keep ? " reusable" : "");
@@ -379,10 +402,10 @@ const RecipeChoices = (() => {
       });
       if (!top) entries.unshift({m: null, heading: "Use Stock", details: "Supply this item from your inventory.", name: ""});
       picker({
-        title: item.name + " · Processes", hint: "Choose a process or open a tag to see its ingredients.",
+        title: el("span", "", label(item, true), " · Processes"), hint: "Choose a process or open a tag to see its ingredients.",
         prompt: "Filter processes or ingredients",
         entries, key: entry => {
-          const names = entry.m?.recipe.inputs.flatMap(i => i.slot.tags.length ? [] : i.slot.options.map(itemKey)) || [];
+          const names = entry.m?.recipe.inputs.flatMap(i => i.slot.tags.length ? i.slot.tags.map(tagTerms) : i.slot.options.map(itemKey)) || [];
           return [entry.heading, entry.details, entry.name, ...names].join(" ");
         },
         row: ({m, heading, details, name}) => {
@@ -446,10 +469,12 @@ const RecipeChoices = (() => {
         const provider = duplicate ? id(item).split(":")[0] : "";
         const title = el("span", "", item.name);
         if (provider) title.append(el("small", "", provider));
+        if (item.hidden) title.append(el("small", "viewer-hidden", "Hidden from the recipe viewer"));
         const b = btn("swap-item", "Use " + item.name + (provider ? " from " + provider : ""),
           choose(() => actions.swap(edge, item)), icon(item), title);
+        if (item.hidden) b.setAttribute("aria-label", b.getAttribute("aria-label") + ", hidden from the recipe viewer");
         b.dataset.item = item.id;
-        options.append(b);
+        options.append(option(item, b, "swap-option"));
       }
       if (!examples.length) {
         options.append(el("small", "", !members.length ? "No members in this tag." :
@@ -466,8 +491,8 @@ const RecipeChoices = (() => {
         const incoming = node.consumers.filter(e => e.item === p.item && canSwap(e));
         for (const edge of incoming) {
           const slot = edge.input.slot;
-          const caption = "For " + edge.parent.item.name + " " + amount(edge.item, edge.qty);
-          parts.push(el("div", "swap-caption", caption + (slot.all ? " · Match all tags" : "")));
+          parts.push(el("div", "swap-caption", "For ", label(edge.parent.item, true),
+            " " + amount(edge.item, edge.qty) + (slot.all ? " · Match all tags" : "")));
           for (const tag of slot.tags) parts.push(group(edge, tag));
           if (!slot.tags.length || outsideTags(slot)) {
             parts.push(group(edge, null));
@@ -498,5 +523,11 @@ const RecipeChoices = (() => {
       close();
     }};
   }
-  return {attach, el, btn, link, icon, amount, units, percent, fmt, label, runs, canSwap, outsideTags, status};
+  function memberLabel(item) {
+    const text = el("span", "pick-text", el("strong", "", item.name), el("small", "", id(item)));
+    if (item.hidden) text.append(el("small", "viewer-hidden",
+      item.url?.includes("#equivalent-") ? "Hidden · View Equivalent" : "Hidden from the recipe viewer"));
+    return text;
+  }
+  return {attach, memberLabel, tagTerms, el, btn, link, icon, amount, units, percent, fmt, label, runs, canSwap, outsideTags, status};
 })();

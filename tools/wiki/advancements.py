@@ -7,12 +7,14 @@ the authoring tools nor a second copy of the progression rules are needed.
 from __future__ import annotations
 
 from collections import defaultdict
+from hashlib import sha256
 import base64
 import re
 import json
 from pathlib import Path
 
 from views import Site, esc
+from power_terms import prose
 from step_recipes import StepRecipes
 from player_text import gameplay_text
 
@@ -37,6 +39,7 @@ def slug(rid: str) -> str:
 class Atlas:
     def __init__(self, site: Site, mods: Path = Path(__file__).resolve().parents[2] / "mods"):
         self.site = site
+        self.out = None
         self.reference = site.w["meta"].get("reference")
         self.nodes = {}
         self.pending = set()
@@ -87,6 +90,8 @@ class Atlas:
                         if rid not in self.next[dep]:
                             self.next[dep].append(rid)
 
+        for rid in self.nodes:
+            self.site.references.bind(slug(rid), self.related_ids(rid))
         for rid in self.pending:
             self.next.pop(rid, None)
         for root, tab in self.tabs.items():
@@ -144,6 +149,19 @@ class Atlas:
             title = f"{self.text(self.roots[rid])} · {title}"
         return self.site.link(slug(rid), title)
 
+    def notes(self, notes):
+        """One small lookup per tree. External data also works in offline copies.
+
+        Store plain strings and exact destinations. Text is never parsed as
+        markup by the browser. Multiple views of the same tree reuse the file.
+        """
+        if not notes or self.out is None:
+            return ""
+        data = json.dumps(notes, ensure_ascii=False, separators=(",", ":"))
+        name = "adv-notes-" + sha256(data.encode()).hexdigest()[:16] + ".js"
+        (self.out / name).write_text("window.advancementNotes=" + data + ";\n", encoding="utf-8")
+        return f'<script src="{name}" defer></script>'
+
     def screen(self, root):
         """Left-to-right display tree. Pack disjoint subtrees into the same rows."""
         def layout(rid):
@@ -165,7 +183,7 @@ class Atlas:
         points = {k: (64 + x * 100, 60 + round(y * 70)) for k, (x, y) in layout(root).items()}
         width = max(x for x, y in points.values()) + 64
         height = max(y for x, y in points.values()) + 60
-        edges, nodes, previews = [], [], []
+        edges, nodes, previews, notes = [], [], [], {}
         for rid in [root, *self.tabs[root]["nodes"]]:
             x, y = points[rid]
             # Keep the first small diagram available offline. Other steps already
@@ -183,10 +201,20 @@ class Atlas:
                 px, py = points[self.nodes[rid]["parent"]]
                 edges.append((role, f"M{px} {py}h50V{y}H{x}"))
             title = self.text(rid)
+            about = prose(self.about(rid))
+            runs = self.site.references.segments(about, slug(rid)) if self.out else []
+            if runs:
+                notes[slug(rid)] = [
+                    run if isinstance(run, str) else
+                    [run[0].url or run[0].slug + ".html", run[0].icon, run[0].kind, run[0].name, run[1]]
+                    for run in runs]
+                detail = ""
+            else:
+                detail = f' data-about="{esc(about)}"'
             slot = self.site.slot(self.icon(rid), title, "item")
             nodes.append(f'<a class="adv-node {esc(frame)} {role}" href="{slug(rid)}.html" id="node-{slug(rid)}" '
-                         f'style="left:{x}px;top:{y}px" aria-label="{esc(title)} · {kind}" '
-                         f'data-about="{esc(self.about(rid))}"{deferred}>{slot}<i aria-hidden="true">{symbol}</i></a>')
+                         f'style="left:{x}px;top:{y}px" aria-label="{esc(title)} · {kind}"'
+                         f'{detail}{deferred}>{slot}<i aria-hidden="true">{symbol}</i></a>')
 
         # Main paths paint last on coincident sections. The node and its incoming
         # branch always use the same role, independent of its challenge frame.
@@ -223,7 +251,7 @@ class Atlas:
                 f'<svg width="{width}" height="{height}" aria-hidden="true">{lines}</svg>'
                 + "".join(nodes) + '</div></div>'
                 '<div class="adv-info"><b>Drag or scroll to explore</b><span>'
-                'Select an icon to see what you need.</span>' + "".join(previews) + '</div>' + tabs(False) + '</section>')
+                'Select an icon to see what you need.</span>' + "".join(previews) + '</div>' + tabs(False) + '</section>' + self.notes(notes))
 
     def directory(self):
         acts, trades = [], []
@@ -278,14 +306,17 @@ class Atlas:
         key = f"betteradvancements.criterion.{rid}.{name}"
         return esc(self.lang[rid.split(":")[0]][key])
 
-    def related(self, rid):
+    def related_ids(self, rid):
         ids = [self.nodes[rid]["display"]["icon"]["id"]]
         for c in self.nodes[rid]["criteria"].values():
             match = c.get("conditions", {}).get("match", "")
             if isinstance(match, str):
                 ids.extend(match.split("|"))
+        return ids
+
+    def related(self, rid):
         pages = {}
-        for item in ids:
+        for item in self.related_ids(rid):
             info = self.site.info(item)
             target = info["s"] or self.site.w.get("ids", {}).get(item)
             if target in self.site.by_slug:
@@ -338,7 +369,8 @@ class Atlas:
             parts.append('<h2>Counts Toward</h2><p>' + " · ".join(links) + '</p>')
         return "".join(parts) + "</article>"
 
-    def write(self, write, title):
+    def write(self, write, title, out=None):
+        self.out = out
         write("advancements.html", f"Advancement Map · {title}", self.directory())
         rows = [["Advancement Map", "advancements", "Guide", "", ""]]
         for rid, root in self.roots.items():

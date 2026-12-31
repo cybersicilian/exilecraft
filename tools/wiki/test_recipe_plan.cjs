@@ -131,3 +131,14 @@ test("an intermediate can switch processes, use stock and return without changin
   assert.equal(amounts(current()).willow, 3n);
   assert.equal(p.get("qty"), "5");
 });
+
+test("hidden members stay selectable without becoming the default", () => {
+  const graph = makeBook({
+    version: 1, public: 0, hidden: [0], recipes: [],
+    items: [["minecraft:oak_planks", "Oak", "", "", 1], ["mod:ash", "Ash", "", "", 0]],
+    tags: [["minecraft:planks", [0, 1]]], slots: [[[0, 1], [0], 0]]
+  });
+  assert.deepEqual(graph.slots[0].options.map(item => item.name), ["Ash", "Oak"]);
+  assert.equal(graph.tags[0].members[0].hidden, true);
+  assert.equal(graph.tags[0].members.length, 2);
+});

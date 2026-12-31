@@ -38,7 +38,7 @@
     const product = methodFor(graph.top), recipe = root.recipe;
     const changeItem = btn("chain-control", "", picker.items, "Change Item");
     changeItem.id = "change-item";
-    const heading = el("div", "chain-title", icon(root.item), el("h1", "", root.item.name), changeItem);
+    const heading = el("div", "chain-title", icon(root.item), el("h1", "", label(root.item)), changeItem);
     const count = el("input", "chain-count");
     count.id = "quantity";
     count.type = "text";

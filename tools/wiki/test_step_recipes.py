@@ -34,7 +34,7 @@ class RecipeHelpTests(unittest.TestCase):
         self.assertIn(f'hidden id="make-{slug(STEP)}"', tree)
         for html in (tree, atlas.hub(STEP)):
             self.assertIn('class="cgrid"', html)
-            self.assertIn("2 × silver ingots", html)
+            self.assertIn("2 × Any Silver Ingot", html)
             self.assertIn("ender pearl", html)
 
     def test_sail_grid_beats_an_item_named_conversion(self):
@@ -63,7 +63,7 @@ class RecipeHelpTests(unittest.TestCase):
         rows = []
         build.add_recipe("create:" + name, json.loads(path.read_text()), "create", rows)
         guide = StepRecipes(site_with(rows), {"alloy": ["create:andesite_alloy"]})
-        self.assertIn("2 × iron nuggets or copper nuggets", guide.section("alloy"))
+        self.assertIn("2 × Any Iron Nugget or Any Copper Nugget", guide.section("alloy"))
 
     def test_process_and_unordered_recipe(self):
         rows = []

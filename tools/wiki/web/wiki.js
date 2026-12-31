@@ -73,7 +73,11 @@ async function search(q, lim) {
   for (const p of await index()) { const s = score(p, q, words); if (s) out.push([s, p]); }
   return out.sort((a, b) => b[0] - a[0]).slice(0, lim).map(x => x[1]);
 }
-const slot = p => `<span class="slot">${p.i ? `<img src="icons/${esc(p.i)}" alt="" loading="lazy">` : ""}</span>`;
+function slot(p) {
+  const symbol = p.s === "recipe-chain" ? '<span class="chain-symbol" aria-hidden="true"></span>' : "";
+  const icon = p.i ? '<img src="icons/' + esc(p.i) + '" alt="" loading="lazy">' : symbol;
+  return '<span class="slot">' + icon + '</span>';
+}
 function rows(list) {
   return `<div class="tw"><table class="wt list"><thead><tr><th>Page</th><th>Type</th></tr></thead><tbody>${list.map(p =>
     `<tr><td><a class="il" href="${esc(p.s)}.html">${slot(p)}<span>${esc(p.t)}</span></a></td><td>${esc(p.k)}</td></tr>`).join("")}</tbody></table></div>`;
@@ -284,7 +288,26 @@ function advancementTree() {
     recipePreview = document.getElementById(node.id.replace(/^node-/, "make-"));
     if (recipePreview) recipePreview.hidden = false;
     $("b", info).textContent = node.getAttribute("aria-label");
-    $("span", info).textContent = node.dataset.about || "See your Ledger for the skill requirement.";
+    const copy = $(":scope > span", info);
+    const runs = window.advancementNotes?.[node.id.slice(5)];
+    if (runs) copy.replaceChildren(...runs.map(part => {
+      if (typeof part === "string") return part;
+      const [href, icon, kind, name, label] = part;
+      const anchor = document.createElement("a");
+      anchor.className = "item-ref";
+      anchor.href = href;
+      anchor.dataset.name = name;
+      anchor.dataset.kind = kind;
+      if (icon) {
+        const img = new Image();
+        img.src = "icons/" + icon;
+        img.alt = "";
+        anchor.append(img);
+      }
+      anchor.append(label);
+      return anchor;
+    }));
+    else copy.textContent = node.dataset.about || "See your Ledger for the skill requirement.";
     if (!node.hasAttribute("data-preview") || location.protocol === "file:") return;
     // Passing across a whole branch shouldn't load each recipe along the way.
     timer = setTimeout(async () => {

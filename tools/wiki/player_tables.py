@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Iterable
 
+from item_links import ItemLinks, Target
 from paging import row_filter
 from views import Site, esc
 from wiki_symbols import mark
@@ -32,9 +33,9 @@ def read(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def table(columns: tuple[str, ...], rows: Iterable[tuple[str, ...]]) -> str:
+def table(columns: tuple[str, ...], rows: Iterable[tuple[str, ...]], *, headings: dict[str, str] | None = None) -> str:
     """Cells are preformatted. Keep header relationships for narrow, scrollable views."""
-    head = "".join(f'<th scope="col">{esc(name)}</th>' for name in columns)
+    head = "".join(f'<th scope="col">{(headings or {}).get(name, esc(name))}</th>' for name in columns)
     body = "".join(f'<tr><th scope="row">{label}</th>' +
                    "".join(f"<td>{value}</td>" for value in values) + "</tr>" for label, *values in rows)
     if not body:
@@ -44,8 +45,11 @@ def table(columns: tuple[str, ...], rows: Iterable[tuple[str, ...]]) -> str:
 
 
 def item(site: Site, rid: str, label: str) -> str:
-    slug = site.info(rid)["s"]
-    return site.link(slug, label) if slug in site.by_slug else esc(label)
+    info = site.info(rid)
+    if href := site.item_url(rid, info):
+        sprite = site.icon(info["sp"]) if info["sp"] else ""
+        return ItemLinks.inline(Target(info["s"], sprite, site.kind(info), info["t"], href), esc(label))
+    return esc(label)
 
 
 def clock(ticks: int) -> str:
@@ -105,36 +109,32 @@ def focus_crystals(site: Site) -> str:
         schools = ", ".join(words[f"exile_core.spellcraft.school.{key}"] for key in stats["schools"])
         rows.append((esc(name), str(stats["capacity"]), str(stats["draw"]), esc(schools or "All")))
     return table(("Focus Crystal", "Wand Slots", "Draw", "Schools"),
-                 sorted(rows, key=lambda row: (int(row[2]), int(row[1]), row[0])))
+                 sorted(rows, key=lambda row: (int(row[2]), int(row[1]), row[0])),
+                 headings={"Focus Crystal": item(site, "exile_tinkers:focus_crystal", "Focus Crystal")})
 
 
-# The school tags vary with the pack. Short labels are enough for broad ingredient families.
-GLYPH_FAMILIES = {
-    "c:cobblestones": "Cobblestone", "c:crops/nether_wart": "Nether Wart", "c:dyes": "Any Dye",
-    "c:dyes/black": "Black Dye", "c:eggs": "Egg", "c:ender_pearls": "Ender Pearl",
-    "c:feathers": "Feather", "c:foods": "Food", "c:gems/certus_quartz": "Certus Quartz Crystal",
-    "c:gems/diamond": "Diamond", "c:gems/source": "Source Gem", "c:glass_blocks": "Glass Block",
-    "c:ingots/bronze": "Bronze Ingot", "c:ingots/iron": "Iron Ingot", "c:ingots/netherite": "Netherite Ingot",
-    "c:leathers": "Leather", "c:nuggets/iron": "Iron Nugget", "c:rods/blaze": "Blaze Rod",
-    "c:seeds": "Seeds", "c:slime_balls": "Slimeball", "c:storage_blocks/diamond": "Block of Diamond",
-    "exile_core:cordage": "Cordage", "minecraft:arrows": "Arrow", "minecraft:boats": "Boat",
-    "minecraft:buttons": "Button", "minecraft:coals": "Coal or Charcoal", "minecraft:skulls": "Skull",
-    "minecraft:wooden_pressure_plates": "Wooden Pressure Plate", "minecraft:wool": "Wool",
-}
+def glyph_costs(rid: str) -> Counter[tuple[str, str]]:
+    ns, key = rid.split(":")
+    recipe = read(ROOT / "datapacks/exile-progression/data" / ns / "recipe" / f"{key}.json")
+    if recipe["type"] != "ars_nouveau:glyph" or recipe["output"]["id"] != rid or recipe["exp"] != 0:
+        raise ValueError(f"Check scribing output and cost for {rid}")
+    if any(len(i) != 1 or not ({"item", "tag"} & i.keys()) for i in recipe["inputs"]):
+        raise ValueError(f"Check scribing ingredients for {rid}")
+    return Counter(next(iter(i.items())) for i in recipe["inputs"])
 
 
-def glyph_ingredient(site: Site, kind: str, rid: str) -> str:
-    def link(key: str) -> str:
-        return item(site, key, site.info(key)["t"])
+def glyph_references():
+    """Some glyph materials occur only in the scribing book. Keep them in the same registry."""
+    for rid in read(ROOT / "tools/wiki/player/glyphs.json"):
+        yield "item", rid
+        yield from glyph_costs(rid)
 
-    if kind == "item":
-        return link(rid)
-    if rid in GLYPH_FAMILIES:
-        return esc(GLYPH_FAMILIES[rid])
-    choices = site.w.get("tags", {}).get(rid, [])
-    if choices:
-        return " or ".join(link(key) for key in choices)
-    return esc(rid.split(":")[-1].replace("_", " ").title())
+
+def glyph_ingredient(site: Site, kind: str, rid: str, count: int) -> str:
+    if kind == "tag":
+        return site.tag_link(rid, count)
+    prefix = f"{count} × " if count > 1 else ""
+    return prefix + item(site, rid, site.info(rid)["t"])
 
 
 GLYPH_COLUMNS = ("Glyph", "What It Does", "Ingredients")
@@ -165,13 +165,8 @@ def glyph_recipes(site: Site) -> str:
         rows = []
         for row in sorted(by_tier[tier], key=lambda r: glossary[r["item"]]["name"].casefold()):
             rid = row["item"]
-            ns, key = rid.split(":")
-            recipe = read(data / ns / "recipe" / f"{key}.json")
-            if recipe["type"] != "ars_nouveau:glyph" or recipe["output"]["id"] != rid or recipe["exp"] != 0:
-                raise ValueError(f"Check scribing output and cost for {rid}")
-            needs = Counter(next(iter(i.items())) for i in recipe["inputs"])
-            ingredients = ", ".join((f"{n} × " if n > 1 else "") + glyph_ingredient(site, *spec)
-                                    for spec, n in needs.items())
+            ingredients = ", ".join(glyph_ingredient(site, kind, key, count)
+                                    for (kind, key), count in glyph_costs(rid).items())
             word = glossary[rid]
             name = item(site, rid, word["name"])
             school = esc(schools.get(rid, "—").title())

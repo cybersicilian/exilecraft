@@ -44,7 +44,8 @@ its article or its recipe list. To change a process in the graph, open the numbe
 the station. The number counts available recipes. An intermediate can also use stock. Changing its
 process updates every use of that item. The batch size and other choices stay in the URL.
 
-Hover or focus a **#** tag to preview members. Click or tap the tag or the marked square to search the
+Tags lead with a plain name such as **Any Wood Plank**. Hover or focus the label for examples and
+the exact ID. Click or tap the label or a marked square to search the
 full list. In **Used In**, filter by item, station or tag, including full IDs like #exile_core:tools/saws.
 **⇄** marks alternatives that aren't a single tag. A greyed entry belongs to the tag but
 fails another requirement. On an article, the name opens the member's page when available. The graph
@@ -72,6 +73,46 @@ layered layout accepts node sizes from the view. The recipe tag list and accepte
 Run `node --test tools/wiki/test_recipe_plan.cjs` in addition to the Python tests. To preserve older page
 numbers when lists shrink, keep their slugs under `EARLIER_PAGES`. The shared script checks the current
 recipe routes only if a saved fragment is absent.
+
+## Item References and Tag Names
+
+- `tag_names.py` supplies the same name to the grid, guides, tooltip, search, picker and graph.
+  Use the full registry key when membership changes across namespaces or registries. Keep the ID
+  for matching, sharing and verification. Empty groups and ingredient restrictions remain visible.
+- `item_links.py` decorates existing destinations and repeated, unambiguous mentions. Prefer structured
+  IDs and full names. `reference_context.py` supplies the few contexts that identify a namesake.
+  `field_items.py` pairs a short step caption with its illustration. Preserve explicit destinations,
+  code, IDs, labels and controls. Validate repeated prose and the filtered version of the same table.
+- `inventory_pages.py` gives otherwise unlisted ingredients their recipes and tags. An exact member,
+  variant, replacement or recipe reference opens its own row. Hidden members are still inspectable.
+  Add a category and its item tag to "catalogue_tags" in wiki.json to make the whole family
+  browsable. Its recipes remain available even when no current recipe requires that family.
+  Keep them out of the active catalogue and prefer visible alternatives when choosing an input.
+- Wildcard member lists can include model parts, block states or names found only in language files.
+  Preserve these IDs for search and saved links without suggesting that a player can hold them.
+  For runtime models, `collection_art.py` uses the model's own layers or a captioned in-game example.
+  Check the rendered member row as well as the icon on its article.
+- Use the game's item model, texture layers, material and tint data. `brew_art.py` applies bottle and
+  coating colors. `inventory_art.py` handles liquids and spawn eggs. `egg_art.json` records egg models
+  and registered base and spot colors. `model_boxes.py` and `wildlife_models.py` read static Java model
+  definitions, with no game launch. Caption representative images. Private Terramity art stays out of
+  Pages. `pack_figures.py` supplies original diagrams and identifies pictured ingredients.
+- `special_models.py` projects the block entity atlases used by beds, chests, heads and banners.
+  Keep the model's particle texture separate from the inventory image. Check colour variants and
+  overlapping parts such as chest latches against the client models at inventory size.
+- Run `python3 -m unittest discover -s tools/wiki -p 'test_*.py'` and the Node tests above. Check the
+  generated site with `tools/wiki/check_links.py`. Try a repeated guide reference, a colored brew,
+  a recipe with two processes and a tag with both visible and hidden members. Check desktop hover,
+  touch, Tab and Escape, the tag ID and ordinary name, and the final URL after a substitution.
+
+### Image Credits
+
+Oritech uses assets from [YCar, Gecko and the Techarium team](https://github.com/Ycarx/artoftecharium)
+under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) and
+[malcolmriley](https://github.com/malcolmriley/unused-textures) under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the
+[pack fork's image credits](../../mods/oritech/README.md#credits). Icons show these in-game assets
+rendered at inventory size, with cropping, tinting and model projection where applicable.
 
 ## Wiki Inputs
 

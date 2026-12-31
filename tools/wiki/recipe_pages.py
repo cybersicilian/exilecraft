@@ -17,10 +17,16 @@ class RecipePages:
         self.site, self.write, self.out = site, write, out
         self.title = site.w["meta"].get("title", "Starfall Wiki")
         self.recipes = site.w.get("recipes", [])
+        self.all_recipes = site.recipes
+        self.lists, self.rows, self.fluid_members = {}, {}, {}
+        for recipe in self.all_recipes:
+            for slot in recipe["in"]:
+                if name := slot.get("ft"):
+                    self.fluid_members.setdefault(name, slot.get("fo", []))
         self.anchors: dict[int, str] = {}
         self.targets: dict[int, str] = {}
         taken = set()
-        for i, recipe in enumerate(self.recipes):
+        for i, recipe in enumerate(self.all_recipes):
             key = "recipe-" + slugify(recipe.get("id") or str(i))
             if key in taken:
                 key += f"--{i}"
@@ -29,9 +35,12 @@ class RecipePages:
 
         # Resolve cross-references before writing the first page. Multi-output recipes
         # are listed at every result, but an ingredient needs just one destination.
-        for p in site.pages:
+        self.by_result: dict[tuple[int, str], str] = {}
+        for p in (*site.pages, *site.inventory):
             for pos, i in enumerate(p.get("rc") or []):
-                self.targets.setdefault(i, page_url(p["s"], pos // GRIDS + 1) + "#" + self.anchors[i])
+                url = page_url(p["s"], pos // GRIDS + 1) + "#" + self.anchors[i]
+                self.by_result[i, p["s"]] = url
+                self.targets.setdefault(i, url)
         # Fluid-only outputs and some byproducts don't have a result article.
         for p in site.pages:
             ids = p.get("ru") or []
@@ -48,13 +57,29 @@ class RecipePages:
         crumbs = self.site.crumbs(self.site.link(p["s"], p["t"]))
         self.write(name, f"{heading} · {self.title}", f'<article class="page">{crumbs}<h1>{esc(heading)}</h1>{body}</article>')
 
+    def products(self, i: int) -> str:
+        """Link each product individually, including secondary outputs.
+
+        Prefer its own recipe grid, falling back to its article or the
+        common grid for outputs without their own article.
+        """
+        products = []
+        for slot in self.all_recipes[i]["out"]:
+            key = next(iter(recipe_chain.keys(slot, output=True)), "").partition("|")[0]
+            slug = self.site.info(key)["s"]
+            target = self.by_result.get((i, slug))
+            if slug not in self.site.by_slug:
+                target = self.targets.get(i)
+            products.append(self.site.ingredients.item(slot, target=target))
+        return " ".join(products) or "Recipe"
+
     def compact(self, i: int, owner: str = "") -> str:
-        r = self.recipes[i]
+        r = self.all_recipes[i]
         parts = self.site.ingredients
-        result = "".join(parts.item(o, result=True) for o in r["out"]) or "Recipe"
+        result = f"<div>{self.products(i)}</div>"
         station = self.site.stations.link(r, illustrated=True)
         chain = self.site.chain_link(r, owner)
-        return (f'<tr class="usage"><td><div class="result-set"><a href="{self.targets[i]}">{result}</a>{chain}</div></td>'
+        return (f'<tr class="usage"><td><div class="result-set">{result}{chain}</div></td>'
                 f'<td>{parts.parts(r["in"])}</td><td class="st">{station}</td></tr>')
 
     def section(self, p: Page, ids: list[int], making: bool) -> str:
@@ -88,7 +113,7 @@ class RecipePages:
         if ids := p.get("rc"):
             # A material article may cover several forms. Prefer a primary
             # output and always leave a method-specific link at each grid.
-            choices = [self.recipes[i] for i in ids]
+            choices = [self.all_recipes[i] for i in ids]
             keys = [x for r in choices for x in recipe_chain.results(r)
                     if recipe_chain.for_article(self.site, x, p["s"])]
             if keys:
@@ -102,10 +127,18 @@ class RecipePages:
                 links.append(f'<a href="#{anchor}">{label} ({count:,}) ↓</a>')
         return '<nav class="related" aria-label="Recipes">' + " ".join(links) + '</nav>' if links else ""
 
+    def use_row(self, i: int) -> str:
+        if i not in self.rows:
+            self.rows[i] = self.compact(i)
+        return self.rows[i]
+
     def render(self, p: Page) -> str:
         made, used = p.get("rc") or [], p.get("ru") or []
         crafting = (self.site.recipe_table(made, "Crafting", self.anchors, p["s"]) if len(made) <= GRIDS
                     else self.section(p, made, True))
+        if p.get("inventory"):
+            import inventory_pages
+            return crafting + inventory_pages.uses(self, used)
         uses = (self.site.recipe_table(used, "Used In") if len(used) <= GRIDS
                 else self.section(p, used, False))
         return crafting + uses

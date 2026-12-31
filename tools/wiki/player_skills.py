@@ -32,7 +32,7 @@ def unlocks(data: dict) -> str:
     return table(("Level", "Total XP", "Unlock"), rows)
 
 
-def player_skill(page: dict, growth_link: str) -> None:
+def player_skill(page: dict, growth_link: str, target_link=None) -> None:
     data = page.pop("skill_data")
     page["ib"] = [(k, v) for k, v in page["ib"] if k != "Trained by" and v != "None"]
     sections = dict(page["sec"])
@@ -57,6 +57,6 @@ def player_skill(page: dict, growth_link: str) -> None:
     if examples:
         rows = []
         for target, values, _ in examples:
-            label = tag_name(target).capitalize() if target.startswith("#") else target.split(":")[-1].replace("_", " ").title()
-            rows.append((esc(label), esc(values["xp"]), esc(values.get("calories", "—"))))
+            label = tag_name(target) if target.startswith("#") else target.split(":")[-1].replace("_", " ").title()
+            rows.append((target_link(target) if target_link else esc(label), esc(values["xp"]), esc(values.get("calories", "—"))))
         page["sec"].append(["XP Examples", table(("Target", "Base XP", "Calories"), rows)])

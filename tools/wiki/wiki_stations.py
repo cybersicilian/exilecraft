@@ -112,15 +112,19 @@ class Stations:
             name = source
         return name.strip("\x05\x06")
 
+    @staticmethod
+    def machine_id(name: str) -> str:
+        """Only a registered ID can disambiguate a namesake in prose."""
+        rid = "exile_core:cooks_table" if name.startswith("Kitchen: ") else MACHINES.get(name, name)
+        return rid if re.fullmatch(r"[\w.-]+:[\w./-]+", rid) else ""
+
     def resolve(self, source) -> tuple[str, str]:
         name = self.key(source)
         if name in self.cache:
             return self.cache[name]
         site = self.site
-        rid = MACHINES.get(name, name)
-        if name.startswith("Kitchen: "):
-            rid = "exile_core:cooks_table"
-        info = site.info(rid) if re.fullmatch(r"[\w.-]+:[\w./-]+", rid) else None
+        rid = self.machine_id(name)
+        info = site.info(rid) if rid else None
         text = TITLES.get(name) or (info["t"] if rid == name and info else name)
         if text.islower():
             text = text.replace("_", " ").title()
@@ -159,7 +163,7 @@ class Stations:
         for i, row in enumerate([*book.recipes, *site.w.get("intermediates", [])]):
             text, url = self.resolve(row)
             if url.startswith("process-"):
-                groups[text, url].append((row, book.targets.get(i)))
+                groups[text, url].append((row, i))
         for page in site.pages:
             station = page.get("led", {}).get("station")
             if not station:
@@ -170,10 +174,8 @@ class Stations:
         for title, url in sorted(groups.keys() | related.keys()):
             rows, seen = [], set()
             columns = ("Result", "Ingredients") if groups[title, url] else ("Items",)
-            for recipe, grid in groups[title, url]:
-                result = "".join(site.ingredients.item(s, result=True) for s in recipe["out"]) or "Recipe"
-                if grid:
-                    result = f'<a href="{escape(grid)}">{result}</a>'
+            for recipe, index in groups[title, url]:
+                result = book.products(index)
                 for slot in recipe["out"]:
                     seen.update(site.info(k)["s"] for k in slot.get("o", ()))
                 rows.append(f'<tr class="usage"><td><div class="result-set"><div>{result}</div>'

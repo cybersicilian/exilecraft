@@ -11,10 +11,14 @@ import json
 import random
 import re
 from collections import defaultdict
+from functools import cached_property
+
+from item_links import ItemLinks
 from typing import Any, Callable
 
 import wiki_symbols
 import recipe_chain
+from tag_names import tag_label as tag_name
 from recipe_parts import IngredientControls, choices, signature
 from wiki_stations import Stations
 
@@ -30,7 +34,7 @@ ONE = {"item": "Item", "block": "Block", "mob": "Mob", "boss": "Boss", "biome": 
        "chest": "Loot chest", "guide": "Guide", "set": "Set", "structure": "Structure", "mechanic": "Mechanic"}
 BROWSE = ["item", "block", "material", "mob", "boss", "biome", "npc", "potion", "ingredient", "food", "species", "skill", "perk", "feat",
           "background", "station", "vehicle", "room", "set", "structure", "mechanic", "chest", "mod"]
-RESERVED = {"recipe-chain", "index", "all", "search", "random", "404"}
+RESERVED = {"recipe-references", "recipe-chain", "index", "all", "search", "random", "404"}
 
 
 def esc(s: Any) -> str:
@@ -50,11 +54,6 @@ def cap(s: Any) -> str:
     return s[:1].upper() + s[1:]
 
 
-def tag_name(tag: str) -> str:
-    p = tag.split(":")[-1].split("/")
-    return (" ".join(p[1:]) + " " + p[0] if len(p) > 1 else p[0]).replace("_", " ")
-
-
 def order_key(p: Page) -> tuple[str, str]:
     return p["t"].casefold().removeprefix("the "), p["s"]
 
@@ -69,7 +68,9 @@ class Site:
 
     def __init__(self, w: dict, icon: Callable[[dict | None], str | None], extra: dict[str, list[tuple[str, str]]] | None = None):
         self.w, self.icon = w, icon
-        self.pages: list[Page] = w["pages"]
+        self.pages: list[Page] = [p for p in w["pages"] if not p.get("inventory")]
+        self.inventory = [p for p in w["pages"] if p.get("inventory")]
+        self.recipes = [*w.get("recipes", ()), *w.get("intermediates", ())]
         self.by_slug: dict[str, Page] = {}
         self.by_id: dict[str, Page] = {}
         self.by_title: dict[str, Page] = {}
@@ -81,6 +82,16 @@ class Site:
             self.by_title[p["t"].lower()] = p
             for c in p.get("c") or []:
                 self.cats[c].append(p)
+        from inventory_pages import ENTITIES
+        self.entities = {rid: p for rid, p in self.by_id.items() if p["k"] in ENTITIES}
+        for p in self.inventory:
+            self.by_slug[p["s"]] = p
+            key = ("~" if p["k"] == "fluid" else "") + p["id"]
+            self.by_id[key] = p
+            # Direct references to fluids still work in the absence of
+            # an item, block or creature with the same registry name.
+            if p["k"] == "fluid":
+                self.by_id.setdefault(p["id"], p)
         self.guide_links: dict[str, list[str]] = defaultdict(list)
         for g in w["guides"]:
             self.by_slug[g["s"]] = g
@@ -96,6 +107,38 @@ class Site:
         self.extra = extra or {}  # slug -> [(heading, html)] sections added by the site builder (the matrix)
 
     # ------------------------------------------------ links and slots
+    @cached_property
+    def member_links(self) -> dict[str, str]:
+        from inventory_pages import member_targets
+        return member_targets(self.pages)
+
+    @cached_property
+    def row_links(self) -> dict[str, str]:
+        """Permanent addresses for variants and named replacements, bound by registry ID."""
+        from paging import PAGE_SIZE, page_url
+        links = {rid: self.href(p["s"]) + "#variant-" + rid for p in self.pages for rid, *_ in p.get("var", [])}
+        for rid, (i, owner) in self.w.get("equivalents", {}).items():
+            links.setdefault(rid, page_url("removed-content", i // PAGE_SIZE + 1) + "#equivalent-" + owner)
+        return links
+
+    @cached_property
+    def recipe_records(self) -> dict[str, str]:
+        from inventory_pages import recipe_records
+        return recipe_records(self)
+
+    def item_url(self, rid, info) -> str:
+        if info["s"] in self.by_slug:
+            page = self.href(info["s"])
+            row = self.row_links.get(rid, "")
+            return row if row.startswith(page + "#variant-") else page
+        active = self.w.get("items", {}).get(rid, {}).get("member")
+        return (self.member_links.get(active) or self.member_links.get(rid)
+                or self.row_links.get(rid) or self.recipe_records.get(rid, ""))
+
+    @cached_property
+    def references(self) -> ItemLinks:
+        return ItemLinks(self)
+
     def category_label(self, name: str) -> str:
         # Keep the old category slug so existing bookmarks and game links still work.
         if name == "Backgrounds" and not self.w["meta"].get("reference"):
@@ -106,6 +149,8 @@ class Site:
     def kind(self, p: Page) -> str:
         if p["k"] == "background" and not self.w["meta"].get("reference"):
             return "Class"
+        if p["k"] == "fluid":
+            return "Fluid"
         return "Resident" if p["k"] == "npc" else ONE.get(p["k"], p["k"])
 
     def href(self, slug: str) -> str:
@@ -140,7 +185,16 @@ class Site:
 
     def info(self, rid: str) -> dict:
         p = self.by_id.get(rid)
-        it = self.w["items"].get(rid) or {}
+        if rid.startswith("~"):
+            raw = rid[1:]
+            # Existing bucket, drink and material articles cover a fluid
+            # until an exact fluid article is available. Never use a mob.
+            fallback = self.info(raw)
+            slug = fallback["s"] if fallback["k"] not in ("mob", "boss", "npc") else ""
+            return {"t": self.w.get("fluids", {}).get(raw) or fallback["t"],
+                    "s": p["s"] if p else slug,
+                    "sp": self.w.get("fluid_icons", {}).get(raw), "k": "fluid"}
+        it = self.w.get("items", {}).get(rid) or {}
         return {"t": p["t"] if p else (it.get("t") or rid.split(":")[-1].replace("_", " ")), "s": p["s"] if p else (it.get("s") or self.w.get("ids", {}).get(rid)),
                 "sp": p.get("sp") if p else it.get("sp"), "k": p["k"] if p else "item"}
 
@@ -148,9 +202,13 @@ class Site:
         if rid.startswith("#"):
             return self.tag_link(rid[1:], n)
         i = self.info(rid)
-        name = self.link(i["s"], i["t"]) if i["s"] in self.by_slug else f"<span>{esc(i['t'])}</span>"
         cnt = f' <span class="c">×{esc(n)}</span>' if n not in (None, "", 1, "1") else ""
-        return f'<span class="il">{self.slot(i["sp"], i["t"], i["k"])}{name}{cnt}</span>'
+        label = self.slot(i["sp"], i["t"], i["k"]) + f'<span>{esc(i["t"])}</span>' + cnt
+        if target := self.item_url(rid, i):
+            sample = self.w.get("items", {}).get(rid, {}).get("pictured")
+            note = f' data-kind="Pictured · {esc(sample)}"' if sample else ""
+            return f'<a class="il" href="{esc(target)}"{note}>{label}</a>'
+        return f'<span class="il">{label}</span>'
 
     def cycle(self, mem: list[str]) -> str:
         """data-cyc for slots that cycle through a tag's members: [icon file, name] pairs, first dozen."""
@@ -212,7 +270,7 @@ class Site:
         rows = []
         for i in ids:
             anchor = f' id="{anchors[i]}"' if anchors else ""
-            r = self.w["recipes"][i]
+            r = self.recipes[i]
             outs = "".join(self.slot_for(o) for o in r["out"])
             chain = self.chain_link(r, owner)
             names = self.ingredients.parts(r["in"])
@@ -249,6 +307,8 @@ class Site:
 
         def row(k: str, v: Any) -> None:
             if v not in (None, ""):
+                if k in {"Type", "Tier", "Group"}:
+                    v = f'<span class="category-name">{v}</span>'
                 rows.append(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>")
         img = ""
         if p.get("art") and art(p["art"]["src"]):
@@ -259,6 +319,13 @@ class Site:
             img = self.slot(p.get("sp"), p["t"], p["k"])
         grp("Details")
         row("Type", esc(self.sub(p)))
+        if p.get("pictured"):
+            caption = esc(p["pictured"])
+            if p.get("pictured_item"):
+                caption = self.item_link(p["pictured_item"])
+            elif actor := self.references.pages.get(p.get("pictured_actor")):
+                caption = self.references.inline(actor, caption)
+            row("Pictured", caption)
         if p.get("m") and p["k"] != "mod" and (p["m"] in self.w["mods"] or p["m"] in self.mod_page):
             row("Mod", self.mod_link(p["m"]))
         if p.get("a") is not None and p["k"] != "act":
@@ -266,7 +333,8 @@ class Site:
         led = p.get("led") or {}
         if led.get("gate"):
             label = "Where to Look" if p["k"] == "structure" and not self.w["meta"].get("reference") else "Gate"
-            row(label, self.ingredients.prose(esc(led["gate"])))
+            gate = self.references.gate(led.get("gate_item", ""), esc(led["gate"]), p["s"])
+            row(label, self.ingredients.prose(gate))
         if p.get("min"):
             row("Mineral", esc(p["min"]))
         if p.get("fm"):
@@ -319,10 +387,14 @@ class Site:
                 if k == "skill" and (sp := self.by_title.get(led[k].lower())):
                     v = self.link(sp["s"], sp["t"])
                 row(label, v)
-        rid = f'<div class="id">{self.ingredients.prose(esc(p["id"]))}</div>' if p.get("id") else ""
+        identifier = self.ingredients.reference(p["fluid_tag"]) if p.get("fluid_tag") else self.ingredients.prose(esc(p.get("id", "")))
+        rid = f'<div class="id">{identifier}</div>' if identifier else ""
         return f'<aside class="ib"><div class="ib-h">{esc(p["t"])}</div><div class="ib-img">{img}</div><table>{"".join(rows)}</table>{rid}</aside>'
 
     def sub(self, p: Page) -> str:
+        if p.get("inventory"):
+            mod = self.w["mods"].get(p["m"], p["m"].replace("_", " ").title())
+            return f"{self.kind(p)} · {mod}"
         return " · ".join(x for x in (self.kind(p), p.get("sub") if p.get("sub") and p["k"] != "item" else None) if x)
 
     def list_labels(self, p: Page) -> tuple[str, str, str]:
