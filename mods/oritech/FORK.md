@@ -163,3 +163,6 @@ The fork only changes what data cannot:
    paints that select them are cut. `--check` fails if a sheet is stale; `--sheet DIR` writes before/after contact
    sheets with the working clip (`docs/media/oritech-machines/machines-268.png`). Not yet: a dev-client look, the
    other machines and the cables.
+
+18. **Control Unit Readings (#3838).** The addon resolves its loaded controller for each sample. Input mode and
+    a missing controller clear the dial. A wire on an Extract socket can then follow the reading down to zero.

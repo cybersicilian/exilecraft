@@ -24,7 +24,6 @@ import rearth.oritech.util.ComparatorOutputProvider;
 
 public class RedstoneAddonBlockEntity extends AddonBlockEntity implements BlockEntityTicker<RedstoneAddonBlockEntity>, ExtendedMenuProvider, ComparatorOutputProvider {
     
-    private RedstoneControllable cachedController;
     public RedstoneMode activeMode = RedstoneMode.INPUT_CONTROL;
     public int monitoredSlot = 0;
     
@@ -36,24 +35,22 @@ public class RedstoneAddonBlockEntity extends AddonBlockEntity implements BlockE
     
     @Override
     public void tick(Level world, BlockPos pos, BlockState state, RedstoneAddonBlockEntity blockEntity) {
-        if (world.isClientSide || !isConnected() || activeMode == RedstoneMode.INPUT_CONTROL) return;
-        
-        var lastOutput = currentOutput;
-        
-        switch (activeMode) {
-            case OUTPUT_POWER -> currentOutput = cachedController.getComparatorEnergyAmount();
-            case OUTPUT_SLOT -> currentOutput = cachedController.getComparatorSlotAmount(monitoredSlot);
-            case OUTPUT_PROGRESS -> currentOutput = cachedController.getComparatorProgress();
-            case OUTPUT_ACTIVE -> currentOutput = cachedController.getComparatorActiveState();
-            case INPUT_CONTROL -> currentOutput = 0;
+        if (world.isClientSide) return;
+        var controller = activeMode == RedstoneMode.INPUT_CONTROL || !state.getValue(MachineAddonBlock.ADDON_USED)
+                ? null : getCachedController();
+        int next = controller == null ? 0 : switch (activeMode) {
+            case OUTPUT_POWER -> controller.getComparatorEnergyAmount();
+            case OUTPUT_SLOT -> controller.getComparatorSlotAmount(monitoredSlot);
+            case OUTPUT_PROGRESS -> controller.getComparatorProgress();
+            case OUTPUT_ACTIVE -> controller.getComparatorActiveState();
+            case INPUT_CONTROL -> 0;
+        };
+        if (currentOutput != next) {
+            currentOutput = next;
+            setChanged();
         }
-        
-        if (currentOutput != lastOutput) {
-            this.setChanged();
-        }
-        
     }
-    
+
     @Override
     protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
         super.saveAdditional(nbt, registryLookup);
@@ -76,36 +73,28 @@ public class RedstoneAddonBlockEntity extends AddonBlockEntity implements BlockE
         NetworkManager.sendToServer(new RedstoneAddonServerUpdate(worldPosition, getControllerPos(), monitoredSlot, activeMode.ordinal(), currentOutput));
     }
     
-    private boolean isConnected() {
-        var isUsed = this.getBlockState().getValue(MachineAddonBlock.ADDON_USED);
-        return isUsed && getCachedController() != null;
-    }
-    
+    /** Read only a loaded controller. A disconnected or replaced machine must not hold a line high. */
+    @Nullable
     public RedstoneControllable getCachedController() {
-        
-        if (cachedController != null)
-            return cachedController;
-        
-        if (level.getBlockEntity(getControllerPos()) instanceof RedstoneControllable redstoneControllable) {
-            cachedController = redstoneControllable;
-        }
-        
-        return cachedController;
+        var pos = getControllerPos();
+        if (level == null || !level.isLoaded(pos)) return null;
+        var entity = level.getBlockEntity(pos);
+        return entity instanceof RedstoneControllable controller && !entity.isRemoved() ? controller : null;
     }
-    
+
     public void setRedstonePowered(boolean isPowered) {
         this.setChanged();
         
         if (activeMode != RedstoneMode.INPUT_CONTROL) return;
         
-        if (getCachedController() != null)
-            cachedController.onRedstoneEvent(isPowered);
+        var controller = getCachedController();
+        if (controller != null) controller.onRedstoneEvent(isPowered);
         
     }
 
     @Override
     public int getComparatorOutput() {
-        return currentOutput;
+        return activeMode == RedstoneMode.INPUT_CONTROL ? 0 : currentOutput;
     }
     
     @Override
@@ -129,6 +118,7 @@ public class RedstoneAddonBlockEntity extends AddonBlockEntity implements BlockE
         if (player.level().getBlockEntity(message.position) instanceof RedstoneAddonBlockEntity addonEntity) {
             addonEntity.activeMode = RedstoneMode.values()[message.targetMode()];
             addonEntity.monitoredSlot = message.targetSlot();
+            addonEntity.setChanged();
         }
     }
     
