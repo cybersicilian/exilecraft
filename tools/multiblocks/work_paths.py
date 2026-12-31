@@ -49,7 +49,7 @@ def routes():
     profiles['gas_wash_plant'] = path('wash', 'WASH', (-5,17,14), (8,23,16), (15,19,15), (24,13,13), .4)
     profiles['dissolving_plant'] = path('dissolve', 'MIX', (-6,19,14), (8,24,15), (14,23,14), (23,26,13), .38)
     profiles['catalytic_plant'] = path('stock', 'MIX', (9,33,11), (8,26,14), (17,18,12), (24,13,10), .38)
-    profiles['sintering_furnace'] = path('sinter', 'PRESS', (-16,10,-24), (8,6,-23), (22,7,-23), (39,13,-24), .66)
+    profiles['sintering_furnace'] = path('sinter', 'PRESS', (-16,10,-24), (8,6,-23), (18,6,-31), (21,6,-40), .66)
     profiles['daylight_breeder'] = path('blanket', 'FOCUS', (-6,14,13), (8,18,12), (15,16,12), (22,13,10), .41)
     profiles['reclaimer'] = path('', 'RECLAIM', (8,21,11), (24,21,-2), (31,17,-2), (40,13,11), .48)
     # Kept controllers still own the contents. Co-ordinates are in the
