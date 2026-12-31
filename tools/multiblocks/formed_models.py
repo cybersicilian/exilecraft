@@ -1081,6 +1081,8 @@ def with_panel(p: Pattern, look: Look):
 
 def build(p: Pattern, look: Look, res: Path):
     """The model files (path -> text) and the form block's look keys for one machine."""
+    import architecture
+    look = architecture.detailed(p, look)
     ns, name = p.namespace, p.name
     files: dict[Path, str] = {}
     folder = res / f"assets/{ns}/models/formed"

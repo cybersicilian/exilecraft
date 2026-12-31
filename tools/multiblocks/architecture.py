@@ -3,15 +3,16 @@
 Recipes keep their own cell keys. The drawing shares the pattern's width, height
 and depth and the behaviour's moving group, reservoirs and instrument layers.
 """
+from copy import copy
 import json
 from pathlib import Path
 
-from stock_materials import swatch
+from stock_materials import stock, swatch
 from works import expand
 from workshop_mesh import skin
 
 DRAWINGS = json.loads(Path(__file__).with_name('architecture.json').read_text())
-
+MECHANISMS = json.loads(Path(__file__).with_name('mechanisms.json').read_text())
 
 FITTINGS = json.loads(Path(__file__).with_name('fittings.json').read_text())
 
@@ -90,3 +91,50 @@ def apply(p, look):
             return colours.get(DRAWINGS['tiles'].get(tile), tile)
         shape.boxes = [(*b[:6],quiet(b[6]),*b[7:]) for b in shape.boxes]
         shape.cubes = {pos:quiet(tex) for pos,tex in shape.cubes.items()}
+
+
+def detailed(p, look):
+    """Attach stock details in the same space as the original working part.
+
+    Each row contains a material and two corners in pattern blocks. As in
+    architecture.json, dimensions can follow the chosen height, width or depth.
+    A detail moves with its parent, including a carriage or tilted tool. Keep
+    the input reusable for the editor and for a second export of the same look.
+    """
+    if p.namespace != 'exile_core':
+        return look
+    plan = MECHANISMS.get(p.form.get('group', p.name))
+    if not plan:
+        return look
+    result = copy(look)
+    target = plan['on']
+    if target == 'body':
+        original = look.body
+    elif look.sig and target == look.sig[0]:
+        original = look.sig[1]
+    else:
+        matching = [part for name, part, _ in look.dress if name == target]
+        if not matching or any(part is not matching[0] for part in matching):
+            raise ValueError(f'{p.name}: no single moving part named {target}')
+        original = matching[0]
+
+    shape = copy(original)
+    shape.boxes = list(original.boxes)
+    turn = None
+    if plan.get('tilted'):
+        turns = {box[7] for box in shape.boxes}
+        if len(turns) != 1 or None in turns:
+            raise ValueError(f'{p.name}: expected a single tilt on {target}')
+        turn = turns.pop()
+    palette = {code: swatch(code, value) for code, value in stock(look.era).items()}
+    for material, *coords in plan['boxes']:
+        tile = palette[material] if len(material) == 1 else material
+        shape.box(*(coordinate(v, p) for v in coords), tile, turn)
+    if original is look.body:
+        result.body = shape
+    elif look.sig and original is look.sig[1]:
+        result.sig = (target, shape, *look.sig[2:])
+    else:
+        result.dress = [(key, shape if part is original else part, opts)
+                        for key, part, opts in look.dress]
+    return result

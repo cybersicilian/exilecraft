@@ -44,7 +44,7 @@
   },
   "form": {
     "model": "exile_core:formed/windmill",
-    "body": {"scale": 2.2709, "at": [8, -25.5, 25.23]},
+    "body": {"scale": 2.3267, "at": [8, -24.16, 25.23]},
     "parts": { "W": "tower", "P": "plate", "D": "door", "C": "cap", "K": "cap", "R": "cap", "B": "windshaft" },
     "keep": ["D", "B"],
     "control": { "part": "plate", "face": "south" },

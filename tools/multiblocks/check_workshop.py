@@ -3,6 +3,7 @@ import json
 import math
 from hashlib import sha256
 
+import architecture
 import hand_models as h
 from workshop_mesh import skin
 
@@ -63,6 +64,7 @@ def check():
             spec = json.loads(path.read_text())
         p = h.fm.Pattern(path.stem, data)
         look = h.geometry(p, spec, {k:k for k in 'BFGTJPCAEL'}, h.fm.era_of(p.data['upgrades']['act']))
+        look = architecture.detailed(p, look)
         _,axis,motion,step,*pin = spec['drive']
         track = works['exile_core:'+family]['stroke']
         travel = [t*step/100 for t in track] if motion == 'slide' else None

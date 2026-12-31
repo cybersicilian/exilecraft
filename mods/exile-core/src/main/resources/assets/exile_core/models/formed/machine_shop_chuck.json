@@ -2,7 +2,7 @@
   "__comment": "The formed machine shop's chuck, its signature part: authored about its pin and drawn at scale 1.32 (FormLook.Signature). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
-  "textures": {"particle": "exile_core:formed/mill/stock_p_8d9ba2", "t0": "exile_core:formed/mill/stock_p_8d9ba2", "t1": "exile_core:formed/mill/stock_j_af6134", "t2": "exile_core:formed/mill/stock_g_414651"},
+  "textures": {"particle": "exile_core:formed/mill/stock_p_8d9ba2", "t0": "exile_core:formed/mill/stock_p_8d9ba2", "t1": "exile_core:formed/mill/stock_j_af6134", "t2": "exile_core:formed/mill/stock_g_414651", "t3": "exile_core:formed/mill/stock_j_985432"},
   "elements": [
     {"from": [5.8182, 3.1515, 5.9636], "to": [5.83, 12.8485, 10.0364], "faces": {"west": {"uv": [5.312, 2.4, 10.688, 15.2], "texture": "#t0"}}},
     {"from": [5.8182, 4.0242, 4.0242], "to": [5.83, 11.9758, 5.9636], "faces": {"west": {"uv": [2.752, 3.552, 5.312, 14.048], "texture": "#t0"}}},
@@ -107,6 +107,10 @@
     {"from": [17.2121, 6.8364, 6.0606], "to": [29.3333, 9.1636, 6.0724], "faces": {"north": {"uv": [0, 7.264, 16, 10.336], "texture": "#t1"}}},
     {"from": [29.3333, 6.8364, 6.0606], "to": [32.0, 9.1636, 6.0724], "faces": {"north": {"uv": [0, 7.264, 3.52, 10.336], "texture": "#t1"}}},
     {"from": [7.7576, 6.9091, 2.4242], "to": [11.6364, 9.0909, 2.4361], "faces": {"north": {"uv": [3.52, 7.36, 8.64, 10.24], "texture": "#t2"}}},
-    {"from": [7.7576, 6.9091, 13.5639], "to": [11.6364, 9.0909, 13.5758], "faces": {"south": {"uv": [3.52, 7.36, 8.64, 10.24], "texture": "#t2"}}}
+    {"from": [7.7576, 6.9091, 13.5639], "to": [11.6364, 9.0909, 13.5758], "faces": {"south": {"uv": [3.52, 7.36, 8.64, 10.24], "texture": "#t2"}}},
+    {"from": [10.4242, 5.5758, 6.6667], "to": [11.0303, 6.4242, 9.3333], "faces": {"north": {"uv": [7.04, 10.88, 7.84, 12.0], "texture": "#t3"}, "south": {"uv": [7.04, 10.88, 7.84, 12.0], "texture": "#t3"}, "west": {"uv": [6.24, 10.88, 9.76, 12.0], "texture": "#t3"}, "east": {"uv": [6.24, 10.88, 9.76, 12.0], "texture": "#t3"}, "down": {"uv": [7.04, 6.24, 7.84, 9.76], "texture": "#t3"}, "up": {"uv": [7.04, 6.24, 7.84, 9.76], "texture": "#t3"}}},
+    {"from": [10.4242, 10.7879, 6.6667], "to": [11.0303, 11.6364, 9.3333], "faces": {"north": {"uv": [7.04, 4.0, 7.84, 5.12], "texture": "#t3"}, "south": {"uv": [7.04, 4.0, 7.84, 5.12], "texture": "#t3"}, "west": {"uv": [6.24, 4.0, 9.76, 5.12], "texture": "#t3"}, "east": {"uv": [6.24, 4.0, 9.76, 5.12], "texture": "#t3"}, "down": {"uv": [7.04, 6.24, 7.84, 9.76], "texture": "#t3"}, "up": {"uv": [7.04, 6.24, 7.84, 9.76], "texture": "#t3"}}},
+    {"from": [10.4242, 6.4242, 5.4545], "to": [11.0303, 10.7879, 6.303], "faces": {"north": {"uv": [7.04, 5.12, 7.84, 10.88], "texture": "#t3"}, "south": {"uv": [7.04, 5.12, 7.84, 10.88], "texture": "#t3"}, "west": {"uv": [4.64, 5.12, 5.76, 10.88], "texture": "#t3"}, "east": {"uv": [4.64, 5.12, 5.76, 10.88], "texture": "#t3"}, "down": {"uv": [7.04, 4.64, 7.84, 5.76], "texture": "#t3"}, "up": {"uv": [7.04, 4.64, 7.84, 5.76], "texture": "#t3"}}},
+    {"from": [10.4242, 6.4242, 9.697], "to": [11.0303, 10.7879, 10.5455], "faces": {"north": {"uv": [7.04, 5.12, 7.84, 10.88], "texture": "#t3"}, "south": {"uv": [7.04, 5.12, 7.84, 10.88], "texture": "#t3"}, "west": {"uv": [10.24, 5.12, 11.36, 10.88], "texture": "#t3"}, "east": {"uv": [10.24, 5.12, 11.36, 10.88], "texture": "#t3"}, "down": {"uv": [7.04, 10.24, 7.84, 11.36], "texture": "#t3"}, "up": {"uv": [7.04, 10.24, 7.84, 11.36], "texture": "#t3"}}}
   ]
 }
