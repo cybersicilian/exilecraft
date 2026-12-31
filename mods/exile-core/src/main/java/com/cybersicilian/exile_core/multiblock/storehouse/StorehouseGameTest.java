@@ -154,6 +154,20 @@ public final class StorehouseGameTest {
             while (slot < counter.getSlots() && counter.getStackInSlot(slot).isEmpty()) slot++;
             h.assertTrue(slot < counter.getSlots() && counter.extractItem(slot, 1, true).is(Items.COBBLESTONE),
                     "counter cannot see its remaining order");
+            desk.frameSite().close();
+            for (int mode=0; mode<3; mode++) {
+                MachineSettings.set(panel,MachineSettings.TRANSFER,mode);
+                h.assertTrue(!MachineSettings.running(panel) && counter.extractItem(slot,1,true).isEmpty()
+                        && counter.extractItem(slot,1,false).isEmpty()
+                        && counter.insertItem(slot,sample,true).getCount()==sample.getCount()
+                        && counter.insertItem(slot,sample,false).getCount()==sample.getCount(),
+                        "an interrupted survey must block both directions even on inverse signal");
+            }
+            MachineSettings.set(panel,MachineSettings.TRANSFER,0);
+            desk.recheck();
+            counter=level.getCapability(Capabilities.ItemHandler.BLOCK,desk.controllerPos(),Direction.NORTH);
+            h.assertTrue(counter!=null && counter.extractItem(slot,1,true).is(Items.COBBLESTONE),
+                    "a complete legacy survey permits automation again");
             MachineSettings.set(panel, MachineSettings.TRANSFER, MachineSettings.powered(panel) ? 2 : 1);
             h.assertTrue(counter.extractItem(slot, 1, false).isEmpty(), "counter bypassed redstone stop");
             MachineSettings.set(panel, MachineSettings.TRANSFER, 0);

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
 import java.util.EnumMap;
+import com.cybersicilian.exile_core.wiring.WireBundleBlockEntity;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.Direction;
@@ -16,7 +17,7 @@ import static com.cybersicilian.exile_core.multiblock.form.FrameSocket.Role;
  * module cannot reset it. Cached grips expire on edits to their face, never on a neighbour's. */
 public final class FaceRack {
     private static final String KEY="facades";
-    static final int MOVE=61;
+    static final int MOVE=61, DIAL=62;
     private final FormedPartBlockEntity part;
     private final Map<Direction,Mount> mounts=new EnumMap<>(Direction.class);
 
@@ -26,6 +27,9 @@ public final class FaceRack {
         long revision;
         long motion=Long.MIN_VALUE;
         boolean demand;
+        int dial=-1, previous=-1;
+        long adjusted=Long.MIN_VALUE;
+        SignalPlate signal;
         Mount(Direction face) { rates=new FrameRates(part,face); }
     }
 
@@ -54,34 +58,126 @@ public final class FaceRack {
         part.getLevel().updateNeighbourForOutputSignal(part.getBlockPos(),part.getBlockState().getBlock());
     }
 
+    SignalPlate signal(Direction face) {
+        var mount=mounts.get(face);
+        return mount==null?null:mount.signal;
+    }
+
+    boolean program(Direction face,com.cybersicilian.exile.rules.wiring.SignalProgram config) {
+        var previous=signal(face);
+        if (previous==null || !(part.getLevel() instanceof ServerLevel)) return false;
+        if (!previous.invalid() && previous.program.equals(config)) return true;
+        var mount=mounts.get(face);
+        mount.signal=new SignalPlate(config);
+        mount.revision++;
+        demand(face,false);
+        FrameSignals.changed(part);
+        part.setChanged();
+        return true;
+    }
+
+    boolean teach(Direction face,ItemStack held,boolean deny) {
+        if (role(face)!=Role.INPUT && role(face)!=Role.OUTPUT || !(part.getLevel() instanceof ServerLevel)) return false;
+        var old=rates(face).policy();
+        var next=HatchPolicy.decode(role(face),module(face).grade(),deny?HatchPolicy.Mode.DENY:HatchPolicy.Mode.ALLOW,
+                "@sample",old.rate(),old.batch(),old.reserve());
+        return configure(face,next,held);
+    }
+
+    boolean configure(Direction face,HatchPolicy policy) { return configure(face,policy,ItemStack.EMPTY); }
+
+    private boolean configure(Direction face,HatchPolicy policy,ItemStack held) {
+        if (!role(face).rated() || !(part.getLevel() instanceof ServerLevel level)) return false;
+        var mount=mounts.get(face);
+        if (!held.isEmpty()) {
+            if (!mount.rates.sample(held)) return false;
+        } else if (mount.rates.policy().equals(policy)) return true;
+        if (!mount.rates.policy(policy)) return false;
+        mount.revision++;
+        part.setChanged();
+        level.invalidateCapabilities(part.getBlockPos());
+        return true;
+    }
+
     void replace(Direction face, ItemStack stack) {
         var mount=mounts.computeIfAbsent(face,Mount::new);
         mount.stack=stack.copyWithCount(1);
+        mount.rates.policy(HatchPolicy.OPEN);
+        mount.signal=role(face)==Role.SIGNAL?new SignalPlate(com.cybersicilian.exile.rules.wiring.SignalProgram.DEFAULT):null;
         mount.revision++;
         mount.motion=Long.MIN_VALUE;
+        mount.dial=mount.previous=-1;
+        mount.adjusted=Long.MIN_VALUE;
         demand(face,false);
         part.refitted();
+        FrameSignals.changed(part);
+        FrameDrives.changed(part);
+        NativeWork.changed(part);
         part.setChanged();
         var level=part.getLevel();
         var pos=part.getBlockPos();
         var state=part.getBlockState();
         level.invalidateCapabilities(pos);
         level.sendBlockUpdated(pos,state,state,Block.UPDATE_CLIENTS);
+        var adjacent=pos.relative(face);
+        if (!level.isClientSide && level.isLoaded(adjacent)
+                && level.getBlockEntity(adjacent) instanceof WireBundleBlockEntity wire
+                && !wire.isRemoved() && wire.isSignal()) wire.relink();
         if (role(face)==Role.RELAY) level.scheduleTick(pos,state.getBlock(),1);
     }
 
     void drop(ServerLevel level) {
+        FrameDrives.forget(part);
         for (var mount:mounts.values()) {
             var item=FacadeItem.recovered(mount.stack);
             mount.stack=ItemStack.EMPTY;
+            mount.signal=null;
             mount.revision++;
             if (!item.isEmpty()) Block.popResource(level,part.getBlockPos(),item);
         }
     }
 
+    // Publish only changes to the visible detent. An unknown reading parks the pointer below zero.
+    void dial(Direction face,int mark) {
+        var mount=mounts.get(face);
+        if (mount==null || mark< -1 || mark>15 || mount.dial==mark || part.getLevel()==null) return;
+        mount.previous=mount.dial;
+        mount.dial=mark;
+        mount.adjusted=part.getLevel().getGameTime();
+        if (part.getLevel() instanceof ServerLevel level)
+            level.blockEvent(part.getBlockPos(),part.getBlockState().getBlock(),DIAL,(mark+1)*8+face.get3DDataValue());
+    }
+
+    public float pointer(Direction face,float partial) {
+        var mount=mounts.get(face);
+        if (mount==null || part.getLevel()==null) return -1;
+        if (mount.adjusted==Long.MIN_VALUE) return mount.dial;
+        long ticks=part.getLevel().getGameTime()-mount.adjusted;
+        if (ticks>=4 || ticks<0) return mount.dial;
+        return net.minecraft.util.Mth.lerp((ticks+partial)*.25f,mount.previous,mount.dial);
+    }
+
+    // A new cargo description can arrive in the same tick as a gate
+    // event. Preserve a stroke only for the same physical fitting.
+    void continueMotion(FaceRack previous) {
+        mounts.forEach((face,mount)->{
+            var before=previous.mounts.get(face);
+            if (before!=null && before.revision==mount.revision && ItemStack.isSameItemSameComponents(before.stack,mount.stack))
+                mount.motion=before.motion;
+        });
+    }
+
     void move(Direction face) {
         var mount=mounts.get(face);
         if (mount!=null && part.getLevel()!=null) mount.motion=part.getLevel().getGameTime();
+    }
+    public float turn(Direction face,float partial) {
+        var mount=mounts.get(face);
+        if (mount==null || mount.motion==Long.MIN_VALUE || part.getLevel()==null) return 0;
+        long elapsed=part.getLevel().getGameTime()-mount.motion;
+        if (elapsed<0 || elapsed>=16) return 0;
+        float u=Math.clamp((elapsed+partial)/16,0f,1f);
+        return u*u*(3-2*u);
     }
     public float progress(Direction face,float partial) {
         var mount=mounts.get(face);
@@ -93,16 +189,33 @@ public final class FaceRack {
     void write(CompoundTag tag,HolderLookup.Provider registries,boolean client) {
         var faces=new CompoundTag();
         var usage=new CompoundTag();
+        var programs=new CompoundTag();
+        var settings=new CompoundTag();
+        var pointers=new CompoundTag();
+        var revisions=new CompoundTag();
         for (var e:mounts.entrySet()) {
             if (!client) {
+                var policy=e.getValue().rates.policy();
+                if (!policy.equals(HatchPolicy.OPEN)) {
+                    var saved=policy.save();
+                    if (policy.usesSample()) saved.put("sample",e.getValue().rates.sample().save(registries));
+                    settings.put(e.getKey().getName(),saved);
+                }
+                if (e.getValue().signal!=null) programs.put(e.getKey().getName(),e.getValue().signal.save());
                 var spent=new CompoundTag();
                 e.getValue().rates.save(spent);
                 if (!spent.isEmpty()) usage.put(e.getKey().getName(),spent);
             }
+            if (client && e.getValue().dial>=0) pointers.putByte(e.getKey().getName(),(byte)e.getValue().dial);
+            if (client && e.getValue().revision!=0) revisions.putLong(e.getKey().getName(),e.getValue().revision);
             var item=e.getValue().stack;
             if (!item.isEmpty()) faces.put(e.getKey().getName(),(client?new ItemStack(item.getItem()):item).save(registries));
         }
         tag.put(KEY,faces);
+        if (!pointers.isEmpty()) tag.put("dials",pointers);
+        if (!revisions.isEmpty()) tag.put("mount_serial",revisions);
+        if (!settings.isEmpty()) tag.put("hatch_settings",settings);
+        if (!programs.isEmpty()) tag.put("signal_programs",programs);
         if (!usage.isEmpty()) tag.put("face_usage",usage);
     }
 
@@ -130,6 +243,27 @@ public final class FaceRack {
                     rack.mounts.computeIfAbsent(side,rack::newMount).stack=stack.copyWithCount(1);
             }
         }
+        // The display copy carries only the needle, never a stored filter or a trusted command.
+        if (part.getLevel()!=null && part.getLevel().isClientSide) {
+            var pointers=tag.getCompound("dials");
+            var revisions=tag.getCompound("mount_serial");
+            for (var side:rack.faces()) rack.mounts.get(side).revision=revisions.getLong(side.getName());
+            for (var side:rack.faces()) if (pointers.contains(side.getName()))
+                rack.mounts.get(side).dial=Math.clamp(pointers.getByte(side.getName()),-1,15);
+            return rack;
+        }
+        var settings=tag.getCompound("hatch_settings");
+        for (var side:rack.faces()) if (rack.role(side).rated() && settings.contains(side.getName())) {
+            var saved=settings.getCompound(side.getName());
+            var policy=HatchPolicy.restore(rack.role(side),rack.module(side).grade(),saved);
+            var rates=rack.rates(side);
+            if (policy.usesSample() && !rates.sample(ItemStack.parseOptional(registries,saved.getCompound("sample"))))
+                policy=HatchPolicy.CLOSED;
+            rates.policy(policy);
+        }
+        var programs=tag.getCompound("signal_programs");
+        for (var side:rack.faces()) if (rack.role(side)==Role.SIGNAL)
+            rack.mounts.get(side).signal=SignalPlate.restore(programs.getCompound(side.getName()));
         return rack;
     }
     private Mount newMount(Direction face) { return new Mount(face); }

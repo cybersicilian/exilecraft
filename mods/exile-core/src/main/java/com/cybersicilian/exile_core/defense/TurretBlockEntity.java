@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.defense;
 
+import com.cybersicilian.exile_core.multiblock.form.SiteFrames;
+
 import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
 import net.minecraft.util.Mth;
 import net.minecraft.nbt.CompoundTag;
@@ -46,7 +48,18 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * <p>What it keeps is its card's {@link Settings} (#1924), set from a Command Post: whom it shoots first, whether it
  * stands down, and whether the town's haulers keep its crate fed. They travel on the item, so a turret moved keeps them.
  */
-public final class TurretBlockEntity extends BlockEntity implements Moves, KeepsState, MachineHost.Hosted {
+public final class TurretBlockEntity extends BlockEntity implements Moves, KeepsState, MachineHost.Hosted, SiteFrames.Owner {
+    private final SiteFrames.Binding frameSite=new SiteFrames.Binding(this);
+    @Override public SiteFrames.Binding frameSite() { return frameSite; }
+    @Override public void checkSiteSoon() { fort.refresh(); }
+    public boolean supplyOpen() {
+        return trap==null && !settings.stoodDown() && fort.online() && !fort.broken('M');
+    }
+    public boolean acceptsSupply(ItemStack offered) {
+        if (!supplyOpen() || offered.isEmpty()) return false;
+        var fuel=fort.plan().fuel();
+        return fuel!=null ? fuel.accepts(offered) : launcher()!=null && launcher().accepts(offered);
+    }
     public static final int YAW = 0, PITCH = 1, KICK = 2, LOADED = 3, ROUNDS = 4, READY = 5, LEVER = 6;
 
     /**
@@ -78,11 +91,13 @@ public final class TurretBlockEntity extends BlockEntity implements Moves, Keeps
     }
 
     @Override public void setRemoved() {
+        frameSite.close();
         if (level instanceof ServerLevel server) ListeningDrums.forget(server,worldPosition);
         super.setRemoved();
     }
 
     @Override public void onChunkUnloaded() {
+        frameSite.close();
         if (level instanceof ServerLevel server) ListeningDrums.forget(server,worldPosition);
         super.onChunkUnloaded();
     }

@@ -26,10 +26,22 @@ public final class LivePorts {
     /** A limit can narrow a handler's offer. Only amounts actually accepted spend a tick allowance. */
     public interface Limits {
         Limits NONE = new Limits() {};
+        default boolean permits(ItemStack stack) { return true; }
+        default boolean permits(FluidStack stack) { return true; }
+        default boolean fills(FluidStack stack) { return permits(stack); }
+        default boolean filtersOutput() { return false; }
+        default int extraction(IItemHandler h,int slot) { return extraction(); }
+        default int discharge(IEnergyStorage h) { return discharge(); }
         default int insertion(IItemHandler h,int slot) { return Integer.MAX_VALUE; }
         default void inserted(IItemHandler h,int slot,int count) {}
         default int extraction() { return Integer.MAX_VALUE; }
         default void extracted(int amount) {}
+        /** Observes an accepted payload. The callback may not mutate that stack. */
+        default void moved(ItemStack stack,int count,boolean outgoing) {}
+        default void moved(FluidStack stack,int mb,boolean outgoing) {}
+        /** Read access is scoped to the existing binding and ends on return. */
+        default void dispatched(IItemHandler from,ItemStack stack) { moved(stack,stack.getCount(),true); }
+        default void dispatched(IFluidHandler from,FluidStack stack,int mb) { moved(stack,mb,true); }
         default int discharge() { return Integer.MAX_VALUE; }
         default void discharged(int amount) {}
         default int fluid(IFluidHandler h) { return Integer.MAX_VALUE; }
@@ -53,26 +65,33 @@ public final class LivePorts {
         }
         public ItemStack getStackInSlot(int i) { return slot(i, ItemStack.EMPTY, h -> h.getStackInSlot(i).copy()); }
         public int getSlotLimit(int i) { return slot(i, 0, h -> h.getSlotLimit(i)); }
-        public boolean isItemValid(int i, ItemStack s) { return slot(i, false, h -> feed.getAsBoolean() && h.isItemValid(i, s)); }
+        public boolean isItemValid(int i, ItemStack s) { return slot(i, false, h -> feed.getAsBoolean() && limits.permits(s) && h.isItemValid(i, s)); }
         public ItemStack insertItem(int i,ItemStack s,boolean simulate) {
             if (s.isEmpty()) return s;
             return slot(i,s,h -> {
-                if (!feed.getAsBoolean()) return s;
+                if (!feed.getAsBoolean() || !limits.permits(s)) return s;
                 int count=Math.min(s.getCount(),limits.insertion(h,i));
                 if (count<=0) return s;
                 var left=h.insertItem(i,count==s.getCount()?s:s.copyWithCount(count),simulate);
                 int accepted=Math.clamp(count-left.getCount(),0,count);
-                if (accepted>0 && !simulate) limits.inserted(h,i,accepted);
+                if (accepted>0 && !simulate) {
+                    limits.inserted(h,i,accepted);
+                    limits.moved(s,accepted,false);
+                }
                 return count==s.getCount()?left:accepted==0?s:s.copyWithCount(s.getCount()-accepted);
             });
         }
         public ItemStack extractItem(int i,int n,boolean simulate) {
             if (n<=0) return ItemStack.EMPTY;
             return slot(i,ItemStack.EMPTY,h -> {
-                int allowed=Math.min(n,limits.extraction());
-                if (!eject.getAsBoolean() || allowed<=0) return ItemStack.EMPTY;
+                int allowed=Math.min(n,limits.extraction(h,i));
+                if (!eject.getAsBoolean() || allowed<=0 || limits.filtersOutput() && !limits.permits(h.getStackInSlot(i)))
+                    return ItemStack.EMPTY;
                 var result=h.extractItem(i,allowed,simulate);
-                if (!simulate && !result.isEmpty()) limits.extracted(result.getCount());
+                if (!simulate && !result.isEmpty()) {
+                    limits.extracted(result.getCount());
+                    limits.dispatched(h,result);
+                }
                 return result;
             });
         }
@@ -86,14 +105,17 @@ public final class LivePorts {
         }
         public FluidStack getFluidInTank(int i) { return tank(i, FluidStack.EMPTY, h -> h.getFluidInTank(i).copy()); }
         public int getTankCapacity(int i) { return tank(i, 0, h -> h.getTankCapacity(i)); }
-        public boolean isFluidValid(int i, FluidStack f) { return tank(i, false, h -> h.isFluidValid(i, f)); }
+        public boolean isFluidValid(int i, FluidStack f) { return tank(i, false, h -> limits.fills(f) && h.isFluidValid(i, f)); }
         public int fill(FluidStack f,FluidAction a) {
-            if (f.isEmpty()) return 0;
+            if (f.isEmpty() || !limits.fills(f)) return 0;
             return face.use(0,h -> {
                 int n=Math.min(f.getAmount(),limits.fluid(h));
                 if (n<=0) return 0;
                 int accepted=h.fill(n==f.getAmount()?f:f.copyWithAmount(n),a);
-                if (accepted>0 && a.execute()) limits.filled(accepted);
+                if (accepted>0 && a.execute()) {
+                    limits.filled(accepted);
+                    limits.moved(f,accepted,false);
+                }
                 return accepted;
             });
         }
@@ -106,9 +128,23 @@ public final class LivePorts {
             return face.use(FluidStack.EMPTY,handler->{
                 int allowed=Math.min(wanted,limits.outflow(handler));
                 if (allowed<=0) return FluidStack.EMPTY;
-                var taken=requested.isEmpty()?handler.drain(allowed,action)
-                        :handler.drain(requested.copyWithAmount(allowed),action);
-                if (action.execute() && !taken.isEmpty()) limits.drained(taken.getAmount());
+                // Resolve an amount-only request to a permitted fluid before committing anything.
+                var match=requested;
+                if (limits.filtersOutput()) {
+                    if (match.isEmpty()) {
+                        for (int i=0;i<handler.getTanks();i++) {
+                            var candidate=handler.getFluidInTank(i);
+                            if (!candidate.isEmpty() && limits.permits(candidate)) { match=candidate; break; }
+                        }
+                    }
+                    if (match.isEmpty() || !limits.permits(match)) return FluidStack.EMPTY;
+                }
+                var taken=match.isEmpty()?handler.drain(allowed,action)
+                        :handler.drain(match.copyWithAmount(allowed),action);
+                if (action.execute() && !taken.isEmpty()) {
+                    limits.drained(taken.getAmount());
+                    limits.dispatched(handler,taken,taken.getAmount());
+                }
                 return taken;
             });
         }
@@ -133,7 +169,7 @@ public final class LivePorts {
         public int extractEnergy(int n, boolean sim) {
             if (n<=0 || !limits.suppliesPower()) return 0;
             return face.use(0,h -> {
-                int allowed=Math.min(n,limits.discharge());
+                int allowed=Math.min(n,limits.discharge(h));
                 if (allowed<=0) return 0;
                 int taken=h.extractEnergy(allowed,sim);
                 if (!sim && taken>0) limits.discharged(taken);

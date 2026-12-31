@@ -29,7 +29,24 @@ public final class KineticSpeed {
         return best;
     }
 
+    /** At the actual remote face. Read the unloaded speed to declare load, then settle with
+     * the network speed. A neighbouring gear showing its rim is not a shaft. */
+    public static float shaft(Level level, BlockPos pos, net.minecraft.core.Direction toward, boolean loaded) {
+        return CREATE && level.isLoaded(pos) && level.shouldTickBlocksAt(pos) ? Create.shaft(level,pos,toward,loaded) : 0;
+    }
+
     private static final class Create {
+        static float shaft(Level level, BlockPos pos, net.minecraft.core.Direction toward, boolean loaded) {
+            var state=level.getBlockState(pos);
+            if (!(state.getBlock() instanceof com.simibubi.create.content.kinetics.base.IRotate drive)
+                    || !drive.hasShaftTowards(level,pos,state,toward)
+                    || !(level.getBlockEntity(pos) instanceof KineticBlockEntity k) || !k.hasNetwork()) return 0;
+            if (!loaded) return k.getTheoreticalSpeed();
+            float bill=FormedStress.at(level,pos);
+            if (bill<=0 || k.isOverStressed() || k.getOrCreateNetwork().members.getOrDefault(k,0f)<bill) return 0;
+            return k.getSpeed();
+        }
+
         static float speed(@Nullable BlockEntity be) {
             return be instanceof KineticBlockEntity k ? Math.abs(k.getSpeed()) : 0f;
         }

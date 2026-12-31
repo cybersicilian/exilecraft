@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.food.husbandry.parlour;
 
+import com.cybersicilian.exile_core.multiblock.form.WorkPass;
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile_core.multiblock.panel.PanelResource;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -75,6 +77,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * what each round takes; on its own it trains nobody. Unformed, the troughs, rack and gate stand as they were with what they hold.
  */
 public final class MilkingParlour implements FormedBehaviour, MachinePanelSource {
+    @Override public boolean acceptsFeed(FormedMachine machine,ItemStack stack) {
+        return stack.is(Livestock.PAILS) || stack.is(Items.BOWL) || stack.is(Tags.Items.TOOLS_SHEAR);
+    }
+
+
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "milking_parlour");
     static final String TROUGH = "trough", RACK = "rack", GATE = "gate", POST = "post";
     /** Base ticks between rounds: thirty seconds, before upgrades. */
@@ -153,9 +160,10 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
         int young = sortYoung(m, level);
         IItemHandler rack = rack(m, level);
         if (rack == null) return new Round(0, 0, 0, 0, young, Step.NO_RACK);
-        int eggs = gatherEggs(m, level, rack);
+        var pass = new WorkPass(m);
+        int eggs = gatherEggs(m, level, rack, pass);
         List<Animal> herd = herd(m, level);
-        if (herd.isEmpty()) return done(m, level, new Round(0, 0, 0, eggs, young, eggs > 0 ? Step.TOOK : Step.EMPTY_STALLS));
+        if (herd.isEmpty()) return done(m, level, pass, new Round(0, 0, 0, eggs, young, eggs > 0 ? Step.TOOK : Step.EMPTY_STALLS));
         long today = FoodStacks.today(level);
         int milk = 0, stew = 0, wool = 0, seen = 0, fed = 0;
         int headLimit = HEAD * Math.max(1, jobs) * (1 + Bays.count(m));
@@ -167,7 +175,7 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
             boolean due = false;
             if (a.getType().is(Livestock.MILKED) && a.getPersistentData().getLong(MILKED_DAY) != today + 1) {
                 due = true;
-                switch (draw(a, level, rack, it -> it.is(Livestock.PAILS))) {
+                switch (draw(a, level, rack, pass, it -> it.is(Livestock.PAILS))) {
                     case TOOK -> { milk++; a.getPersistentData().putLong(MILKED_DAY, today + 1); }
                     case FULL -> full = true;
                     case NONE -> {}
@@ -175,7 +183,7 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
             }
             if (!full && a instanceof MushroomCow && a.getPersistentData().getLong(STEWED_DAY) != today + 1) {
                 due = true;
-                switch (draw(a, level, rack, it -> it.is(Items.BOWL))) {
+                switch (draw(a, level, rack, pass, it -> it.is(Items.BOWL))) {
                     case TOOK -> { stew++; a.getPersistentData().putLong(STEWED_DAY, today + 1); }
                     case FULL -> full = true;
                     case NONE -> {}
@@ -183,7 +191,7 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
             }
             if (!full && shearable(a, level)) {
                 due = true;
-                switch (shear(a, level, rack)) {
+                switch (shear(a, level, rack, pass)) {
                     case TOOK -> wool++;
                     case FULL -> full = true;
                     case NONE -> {}
@@ -193,11 +201,12 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
             if (full) break;
         }
         Step step = milk + stew + wool + eggs > 0 ? Step.TOOK : full ? Step.RACK_FULL : fed == 0 ? Step.NONE_FED : Step.NOTHING_DUE;
-        return done(m, level, new Round(milk, stew, wool, eggs, young, step));
+        return done(m, level, pass, new Round(milk, stew, wool, eggs, young, step));
     }
 
-    private static Round done(FormedMachine m, ServerLevel level, Round r) {
+    private static Round done(FormedMachine m, ServerLevel level, WorkPass pass, Round r) {
         if (r.taken() > 0) {
+            pass.finish(m.data().getInt(PERIOD));
             MachineRecord.add(m, r.taken());
             Tending.pay(m, level, Tending.PARLOUR, r.taken());
             level.playSound(null, m.controllerPos(), r.milk() + r.stew() > 0 ? SoundEvents.COW_MILK : SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.6f, 1.0f);
@@ -213,24 +222,32 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
      * a hand would ({@code mobInteract}), so Meadow's milkers work too. It took something if anything came back that
      * isn't the vessel.
      */
-    private static Took draw(Animal a, ServerLevel level, IItemHandler rack, Predicate<ItemStack> vessel) {
+    private static Took draw(Animal a, ServerLevel level, IItemHandler rack, WorkPass pass, Predicate<ItemStack> vessel) {
         int slot = find(rack, vessel);
         if (slot < 0) return Took.NONE;
         if (!hasRoom(rack)) return Took.FULL;
+        var hand = FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(
+                java.util.UUID.fromString("92d42ecf-6ee2-423d-a224-3193af5fb163"), "[ExileParlour]"));
+        if (!hand.getInventory().isEmpty()) return Took.NONE;
         ItemStack pail = rack.extractItem(slot, 1, false);
-        FakePlayer hand = FakePlayerFactory.getMinecraft(level);
+        if (pail.isEmpty()) return Took.NONE;
+        var supplied = pail.copy();
         List<ItemStack> got = new ArrayList<>();
         try {
             hand.setItemInHand(InteractionHand.MAIN_HAND, pail);
             a.interact(hand, InteractionHand.MAIN_HAND);
-            got.add(hand.getItemInHand(InteractionHand.MAIN_HAND).copy());
+            // The selected inventory slot already is the main hand. Collect it once.
             for (int i = 0; i < hand.getInventory().getContainerSize(); i++) got.add(hand.getInventory().getItem(i).copy());
         } finally {
             hand.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             hand.getInventory().clearContent();
         }
         boolean milked = got.stream().anyMatch(s -> !s.isEmpty() && !vessel.test(s));
-        for (ItemStack s : got) put(rack, s, a);
+        if (milked && got.stream().noneMatch(vessel)) pass.leg(a.blockPosition(), false, supplied, 1);
+        for (ItemStack s : got) {
+            int stored = put(rack, s, a);
+            if (milked && !vessel.test(s)) pass.leg(a.blockPosition(), true, s, stored);
+        }
         return milked ? Took.TOOK : Took.NONE;
     }
 
@@ -243,7 +260,7 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
     }
 
     /** Clips one animal with shears from the rack, which wear as in a hand; the fleece goes to the rack. */
-    private static Took shear(Animal a, ServerLevel level, IItemHandler rack) {
+    private static Took shear(Animal a, ServerLevel level, IItemHandler rack, WorkPass pass) {
         int slot = shearsSlot(rack);
         if (slot < 0 || !(a instanceof IShearable s)) return Took.NONE;
         if (!hasRoom(rack)) return Took.FULL;
@@ -255,16 +272,18 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
         List<ItemStack> fleece = s.onSheared(null, shears, level, a.blockPosition());
         shears.hurtAndBreak(1, level, (ServerPlayer) null, item -> {});
         put(rack, shears, a);
-        for (ItemStack f : fleece) put(rack, f.copy(), a);
+        for (ItemStack f : fleece) pass.leg(a.blockPosition(), true, f, put(rack, f, a));
         return fleece.isEmpty() ? Took.NONE : Took.TOOK;
     }
 
     /** Eggs lying in the stalls go to the rack. */
-    private static int gatherEggs(FormedMachine m, ServerLevel level, IItemHandler rack) {
+    private static int gatherEggs(FormedMachine m, ServerLevel level, IItemHandler rack, WorkPass pass) {
         int n = 0;
         for (Pen pen : pens(m)) for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, pen.box().inflate(0.5), it -> it.isAlive() && it.getItem().is(Tags.Items.EGGS))) {
             ItemStack left = ItemHandlerHelper.insertItemStacked(rack, e.getItem().copy(), false);
-            n += e.getItem().getCount() - left.getCount();
+            int accepted = e.getItem().getCount() - left.getCount();
+            pass.leg(e.blockPosition(), true, e.getItem(), accepted);
+            n += accepted;
             if (left.isEmpty()) e.discard();
             else e.setItem(left);
         }
@@ -346,10 +365,12 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
     }
 
     /** Into the rack; what won't fit drops at the animal. */
-    private static void put(IItemHandler rack, ItemStack s, Animal at) {
-        if (s.isEmpty()) return;
-        ItemStack left = ItemHandlerHelper.insertItemStacked(rack, s, false);
+    private static int put(IItemHandler rack, ItemStack s, Animal at) {
+        if (s.isEmpty()) return 0;
+        ItemStack left = ItemHandlerHelper.insertItemStacked(rack, s.copy(), false);
+        int accepted = s.getCount() - left.getCount();
         if (!left.isEmpty()) at.spawnAtLocation(left);
+        return accepted;
     }
 
     static Optional<BlockPos> cell(FormedMachine m, String part) {
@@ -358,7 +379,7 @@ public final class MilkingParlour implements FormedBehaviour, MachinePanelSource
 
     @Nullable
     static IItemHandler rack(FormedMachine m, Level level) {
-        return cell(m, RACK).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, RACK).map(p -> KeptStores.access(m,Capabilities.ItemHandler.BLOCK,p)).orElse(null);
     }
 
     @Override

@@ -64,7 +64,11 @@ public final class PanelRefreshGameTest {
 
     @GameTest(template = "empty", batch = "exile_recovery")
     public static void reloadingAFrameEndsTheOldGrip(GameTestHelper h) {
-        var shop = FormGameTest.build(h, ResourceLocation.parse("exile_core:machine_shop"), FormGameTest.hammer());
+        checkGrip(h, BlockPos.ZERO);
+    }
+
+    public static void checkGrip(GameTestHelper h, BlockPos corner) {
+        var shop = FormGameTest.buildAt(h, ResourceLocation.parse("exile_core:machine_shop"), FormGameTest.hammer(), corner);
         var c = shop.controller();
         var frame = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_core:steel_machine_frame"));
         for (int x : new int[]{-2, -1, 1, 2}) h.setBlock(c.offset(x, 0, 1), frame);
@@ -86,6 +90,12 @@ public final class PanelRefreshGameTest {
         h.assertTrue(part.rack().role(Direction.WEST) == FrameSocket.Role.PANEL, "side panel missing");
         h.assertTrue(held.equals(PlateSight.Target.of(plate, part)), "side installation dislodged front grip");
 
+        // The server must see a ray through the selected cabinet. A grip on the same
+        // rack becomes stale when its island expands, even if that rack did not change.
+        var origin = h.absolutePos(c);
+        if (level.getWorldBorder().isWithinBounds(origin)) checkSight(h, actor, c, origin, plate, offset, at);
+        else h.assertTrue(aim(actor, at, origin, plate) == null, "remote test escaped the world border");
+
         // Both loads restart the front counter at zero on the same block entity.
         var registries = level.registryAccess();
         var save = part.saveWithId(registries);
@@ -97,7 +107,52 @@ public final class PanelRefreshGameTest {
         h.assertTrue(level.getBlockEntity(at) == part && part.rack().role(face) == FrameSocket.Role.PANEL
                 && first.revision() == 0 && next.revision() == 0, "failed to restore the same panel twice");
         h.assertTrue(!first.equals(next), "old grip survived a replaced rack");
+        FormGameTest.clear(h, shop);
         h.succeed();
+    }
+
+    private static void checkSight(GameTestHelper h, ServerPlayer actor, BlockPos c, BlockPos origin,
+                                   MachinePlates.Plate plate, BlockPos offset, BlockPos at) {
+        var face = Direction.SOUTH;
+        var one = aim(actor, at, origin, plate);
+        h.assertTrue(one != null && one.offset().equals(offset), "single panel rejected sight");
+        var adjacent = at.east();
+        h.assertTrue(aim(actor, adjacent, origin, plate) == null, "bare frame accepted sight");
+        installPanel(actor, adjacent, face);
+        var master=(com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity)
+                actor.serverLevel().getBlockEntity(origin);
+        var wall=PanelWall.tiles(master).stream().filter(t->t.face()==face).toList();
+        h.assertTrue(wall.size()==2 && wall.stream().filter(PanelWall.Tile::operator).count()==1,
+                "connected panels must share one station");
+        var station=wall.stream().filter(PanelWall.Tile::operator).findFirst().orElseThrow();
+        var dial=wall.stream().filter(t->!t.operator()).findFirst().orElseThrow();
+        h.assertTrue(station.shape().cells().size()==2 && station.shape().cells().equals(dial.shape().cells()),
+                "inconsistent connected cells");
+        var cell=origin.offset(station.offset());
+        var joined=aim(actor,cell,origin,plate);
+        h.assertTrue(joined!=null && !joined.equals(one), "grip survived change to the wall");
+        h.assertTrue(aim(actor,origin.offset(dial.offset()),origin,plate)==null, "passive dial accepted a drag");
+        var cover=c.offset(station.offset()).south();
+        h.setBlock(cover,net.minecraft.world.level.block.Blocks.STONE);
+        h.assertTrue(aim(actor,cell,origin,plate)==null, "aim passed through a solid neighbour");
+        h.setBlock(cover,net.minecraft.world.level.block.Blocks.AIR);
+        h.assertTrue(joined.equals(aim(actor,cell,origin,plate)), "uncovered station cannot be used");
+        System.out.println("M3845-WALL station, dial, merge, occlusion, restoration");
+    }
+
+    private static PlateSight.Target aim(ServerPlayer actor, BlockPos cell, BlockPos origin, MachinePlates.Plate base) {
+        var eye = Vec3.atCenterOf(cell.south(2));
+        actor.moveTo(eye.x, eye.y - actor.getEyeHeight(), eye.z, 180f, 0f);
+        actor.setYHeadRot(180f);
+        var target = PlateSight.aimed(actor, origin, base);
+        if (target == null) {
+            var hit = actor.pick(actor.blockInteractionRange() + .25, 1, false);
+            System.out.println("M3845-AIM " + actor.getEyePosition() + " ray=" + actor.getViewVector(1f) + " head=" + actor.getYHeadRot()
+                    + " hit=" + hit.getLocation() + " cell=" + cell + " range=" + actor.canInteractWithBlock(cell, .25)
+                    + " allowed=" + actor.serverLevel().mayInteract(actor, cell) + " border="
+                    + actor.serverLevel().getWorldBorder().getSize());
+        }
+        return target;
     }
 
     private static void installPanel(ServerPlayer actor, BlockPos pos, Direction face) {

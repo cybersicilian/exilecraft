@@ -95,6 +95,8 @@ public class FactoryNetwork extends SavedData {
     private final Map<GlobalPos, Producer> producers = new HashMap<>();
     private final Map<GlobalPos, Consumer> consumers = new HashMap<>();
     private final Map<GlobalPos, Machine> machines = new HashMap<>();
+    // Legacy saves without a bill cannot be interpreted until that exact id loads again.
+    private final Map<GlobalPos, Persisted.Machine> unavailable = new HashMap<>();
     private final Map<GlobalPos, Container> containers = new HashMap<>();
     private final Map<GlobalPos, Splitter> splitters = new HashMap<>();
     private final Map<GlobalPos, Merger> mergers = new HashMap<>();
@@ -185,6 +187,7 @@ public class FactoryNetwork extends SavedData {
     public Machine getOrCreateMachine(GlobalPos pos, Supplier<Machine> factory) {
         return getOrCreate(machines, pos, () -> {
             Machine machine = factory.get();
+            if (unavailable.containsKey(pos)) machine.waitForRecipe(-1, true);
             machine.setRunMeter(new PollutionMeter(pos));
             return machine;
         });
@@ -750,13 +753,17 @@ public class FactoryNetwork extends SavedData {
     @Nullable FactoryLine suspend(String lineId, long time, @Nullable List<GlobalPos> places) {
         List<Object> nodes = places != null && !places.isEmpty() ? nodesAt(places) : lineNodes().get(lineId);
         if (nodes == null || nodes.isEmpty() || suspendedLines.contains(lineId)) return null;
+        if (places == null) for (Object node : nodes) {
+            Machine machine = machines.get(node);
+            if (machine != null && !machine.available()) return null;
+        }
         FactoryLine data = LineExport.exportLine(view(), nodes, time);
         for (Object node : nodes) {
             if (!(node instanceof GlobalPos pos)) continue;
             Producer producer = producers.get(pos);
             if (producer != null) producer.pauseForPowerLoss();
             Machine machine = machines.get(pos);
-            if (machine != null) machine.pauseForPowerLoss();
+            if (machine != null) machine.handOver();
             Generator generator = generators.get(pos);
             if (generator != null) generator.suspend();
         }
@@ -778,14 +785,17 @@ public class FactoryNetwork extends SavedData {
     /** As {@link #resume(String, FactoryLine)}, the line found by the places it was handed with (#2638). */
     void resume(String lineId, @Nullable FactoryLine replayed, @Nullable List<GlobalPos> places) {
         List<Object> nodes = places != null && !places.isEmpty() ? nodesAt(places) : lineNodes().get(lineId);
-        if (nodes == null || !suspendedLines.remove(lineId)) return;
+        if (nodes == null || !suspendedLines.contains(lineId)) return;
+        if (replayed != null && replayed.stages.stream().anyMatch(s -> s.craft != null)
+                && !LineExport.compatible(view(), nodes, replayed)) return;
         if (replayed != null) LineExport.write(view(), nodes, replayed);
+        suspendedLines.remove(lineId);
         for (Object node : nodes) {
             if (!(node instanceof GlobalPos pos)) continue;
             Producer producer = producers.get(pos);
             if (producer != null) producer.resumeFromPowerLoss();
             Machine machine = machines.get(pos);
-            if (machine != null) machine.resumeFromPowerLoss();
+            if (machine != null) machine.takeBack();
             Generator generator = generators.get(pos);
             if (generator != null) generator.resume();
         }
@@ -990,10 +1000,13 @@ public class FactoryNetwork extends SavedData {
             );
         }
 
-        List<Persisted.Machine> persistedMachines = new ArrayList<>();
+        List<Persisted.Machine> persistedMachines = new ArrayList<>(unavailable.values());
         for (Map.Entry<GlobalPos, Machine> entry : machines.entrySet()) {
             GlobalPos pos = entry.getKey();
+            if (unavailable.containsKey(pos)) continue;
             Machine machine = entry.getValue();
+            var recipe = machine.getRecipe();
+            var bill = new MachineRecipe.Data(recipe.machineType(), recipe.inputs(), recipe.outputs(), recipe.durationTicks());
 
             Map<Integer, GlobalPos> outputPositions = new HashMap<>();
             List<GlobalPos> slots = machineOutputPos.get(pos);
@@ -1012,7 +1025,8 @@ public class FactoryNetwork extends SavedData {
                     outputPositions,
                     machine.isPowered(),
                     machine.getPausedRemainingTicks(),
-                    machine.getPace()
+                    machine.getPace(),
+                    Optional.of(new Persisted.Work(bill, machine.remainingWork(), machine.measuredWindow()))
             ));
         }
 
@@ -1138,8 +1152,14 @@ public class FactoryNetwork extends SavedData {
         }
 
         for (Persisted.Machine machineData : snapshot.machines()) {
-            MachineRecipe recipe = ManifoldMachineRecipes.get(machineData.recipeId());
-            if (recipe == null) continue;
+            MachineRecipe registered = ManifoldMachineRecipes.get(machineData.recipeId());
+            var work = machineData.work();
+            MachineRecipe recipe = work.map(w -> w.bill().withId(machineData.recipeId())).orElse(registered);
+            if (recipe == null || recipe.inputCount() != machineData.inputCounts().length
+                    || recipe.outputCount() != machineData.outputCounts().length) {
+                network.unavailable.put(machineData.pos(), machineData);
+                continue;
+            }
 
             List<Port> outputPorts = new ArrayList<>();
             for (int i = 0; i < recipe.outputCount(); i++) outputPorts.add(NO_OP_PORT);
@@ -1150,6 +1170,9 @@ public class FactoryNetwork extends SavedData {
                     machineData.inputFaces(), machineData.outputFaces(),
                     machineData.powered(), machineData.pausedRemainingTicks());
             machine.setPace(machineData.pace());
+            work.ifPresent(w -> machine.setMeasuredWindow(w.window()));
+            if (!recipe.equals(registered))
+                machine.waitForRecipe(work.map(Persisted.Work::remaining).orElse(-1L), false);
             machine.setRunMeter(new PollutionMeter(machineData.pos()));
             network.machines.put(machineData.pos(), machine);
 

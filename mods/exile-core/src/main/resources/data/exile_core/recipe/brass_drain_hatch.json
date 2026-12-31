@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["PCP","SBS"," A "],"key":{"C":{"item":"exile_core:brass_machine_core"},"P":{"tag":"c:plates/brass"},"S":{"tag":"c:screws/brass"},"A":{"item":"create:fluid_pipe"},"B":{"item":"create:fluid_valve"}},"result":{"id":"exile_core:brass_drain_hatch","count":1}}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.fishing.weir;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
@@ -110,6 +111,10 @@ public final class FishWeirGameTest {
             int caught = FishWeir.cycle(master, level, x -> roll, true, 0);
             WeirBasket basket = WeirBasket.read(master.data(), level.registryAccess());
             h.assertTrue(caught == 1 && basket.items() == 1 && basket.stacks().get(0).is(Items.COD), "a lift keeps the cod, not the stick");
+            var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
+            h.assertTrue(FishWeir.stock(master, level) == stock - caught && scene.legs().size() == 1
+                    && scene.legs().getFirst().outward() && scene.legs().getFirst().cargo().sample().is(Items.COD)
+                    && scene.legs().getFirst().cargo().units() == caught, "only paid river fish enter the basket");
             h.assertTrue(level.getFluidState(water).is(Fluids.WATER), "the river runs on through the weir");
 
             MachinePlates.refresh(master);

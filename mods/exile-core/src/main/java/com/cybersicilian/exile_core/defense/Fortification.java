@@ -25,6 +25,7 @@ public final class Fortification {
     public record Display(FortPlan.Motion motion, BlockPos drive, int turn, boolean running, Map<String,BlockPos> surfaces) {}
     private ResourceLocation id;
     private int turn;
+    private boolean framed;
     private final FrameRepairs repairs = new FrameRepairs();
     private final com.cybersicilian.exile_core.multiblock.SavedMaterials installed =
             new com.cybersicilian.exile_core.multiblock.SavedMaterials();
@@ -44,6 +45,7 @@ public final class Fortification {
     private boolean needsFuel;
     private boolean active;
 
+    void refresh() { nextSurvey=0; }
     public Display display() { return display; }
     FortPlan plan() { return plan; }
     boolean has(FortPlan.Effect effect) { return survey != null && survey.has(effect); }
@@ -87,6 +89,7 @@ public final class Fortification {
         var site = new CompoundTag();
         site.putString("id",id.toString());
         site.putInt("turn",turn);
+        if (framed) site.putBoolean("machineFrames",true);
         reserve.save(site);
         repairs.save(site);
         installed.save(site);
@@ -108,6 +111,7 @@ public final class Fortification {
         var site=tag.getCompound("fortification");
         id=site.contains("id")?ResourceLocation.tryParse(site.getString("id")):null;
         turn=site.getInt("turn") & 3;
+        framed=site.getBoolean("machineFrames");
         reserve.load(site);
         repairs.load(site);
         installed.load(site, id != null);
@@ -138,6 +142,9 @@ public final class Fortification {
                 if (!BlockMatcher.anyMatches(candidate.definition().pattern().keys().get('M'),magazine)) continue;
                 for (int r=0;r<4;r++) {
                     var check=candidate.scan(level,pos,r);
+                    if (check==null) continue;
+                    boolean alternative=check.missing()!=0;
+                    if (alternative) check=candidate.scan(level,pos,r,null,true);
                     if (check==null || check.missing()!=0) continue;
                     int act=candidate.definition().act();
                     if (!player.isCreative() && Acts.of(player)<act) {
@@ -146,6 +153,7 @@ public final class Fortification {
                     }
                     id=candidate.definition().id();
                     turn=r;
+                    framed=alternative;
                     be.setChanged();
                     break;
                 }
@@ -185,7 +193,7 @@ public final class Fortification {
         if(raid==null || raid.isOver())return false;
         survey(controller,level);
         if(survey==null || (survey.missing()==0 && (part==null || !repairs.braced())))return false;
-        var keys=plan.definition().pattern().keys();
+        var keys=plan.construction(framed).pattern().keys();
         var actual=part==null ? null : MultiblockService.info(part.getBlock().defaultBlockState());
         for(var cell:plan.rotations().get(turn)){
             var at=origin.offset(cell.dx(),cell.dy(),cell.dz());
@@ -223,7 +231,8 @@ public final class Fortification {
             var raid=level.getRaidAt(be.getBlockPos());
             repairs.checkRaid(raid==null || raid.isOver() ? -1 : raid.getId());
         }
-        survey=plan!=null && plan.accepts(be.getBlockState()) ? plan.scan(level,be.getBlockPos(),turn,repairs,installed,be::setChanged) : null;
+        survey=plan!=null && plan.accepts(be.getBlockState()) ? plan.scan(level,be.getBlockPos(),turn,repairs,framed,installed,be::setChanged) : null;
+        be.frameSite().select(framed && survey!=null && survey.works() ? id : null,turn);
         if(repairs.changed())be.setChanged();
         if (survey!=null && plan.job()==SEISMIC) ListeningDrums.register(level,be.getBlockPos());
         else ListeningDrums.forget(level,be.getBlockPos());

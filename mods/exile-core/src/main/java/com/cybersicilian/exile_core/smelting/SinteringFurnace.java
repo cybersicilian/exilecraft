@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import com.cybersicilian.exile_core.multiblock.form.OrderBook;
 import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.StockLine;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
@@ -263,6 +264,8 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
      */
     public static int sinter(FormedMachine m, int jobs) {
         FormedStock s = stock(m);
+        var input = new ProcessWork.Batch();
+        var output = new ProcessWork.Batch();
         int made = 0;
         for (int i = 0; i < Math.max(1, jobs) && s.count() > 0; i++) {
             Recipe r = match(s.kind()).orElse(null);
@@ -270,12 +273,14 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
             ItemStack out = r.output().copy();
             if (argon(m) < r.argonMb() || FormedEnergyFaces.Charge.stored(m, CHARGE) < r.fe() || !s.fits(List.of(out))) break;
             if (r.fe() > 0 && !FormedEnergyFaces.Charge.spend(m, CHARGE, r.fe())) break;
-            FormedFluidFaces.Tank.use(m, GAS_KEY, r.argonMb());
+            input.fluid(FormedFluidFaces.Tank.use(m, GAS_KEY, r.argonMb()),r.argonMb()).add(s.kind(),r.inCount());
+            output.add(out);
             s.use(r.inCount());
             s.lay(out);
             made += out.getCount();
         }
         if (made == 0) return 0;
+        ProcessWork.commit(m,PanelReadings.period(m,baseTicks()),input,output);
         MachineRecord.add(m, made);
         save(m, s);
         m.level().playSound(null, m.controllerPos(), SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.8f, 0.85f);

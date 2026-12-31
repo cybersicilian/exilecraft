@@ -181,7 +181,7 @@ public final class PlateSight {
         var plate = base;
         var offset = cell.subtract(origin);
         var footprint = List.of(offset);
-        boolean console=false;
+        boolean console=false, fitted=false;
         if (level.getBlockEntity(origin) instanceof FormedMasterBlockEntity master && !master.frameOffsets().isEmpty()) {
             if (!master.frameOffsets().contains(offset)) return null;
             var tile = PanelWall.active(PanelWall.tiles(master), offset, block.getDirection());
@@ -189,10 +189,12 @@ public final class PlateSight {
             plate = tile.mount(base);
             footprint = tile.shape().cells();
             console=tile.shape().console();
+            fitted=true;
         } else if (!base.control().equals(offset)) return null;
         if (plate == null || block.getDirection() != plate.face()) return null;
         var eye = p.getEyePosition().subtract(Vec3.atCenterOf(cell));
-        return plate.aimedAtCabinet(eye, p.getLookAngle()) ? Target.of(plate, level.getBlockEntity(cell), footprint,console) : null;
+        if (fitted) eye=PanelWall.localEye(eye,plate.face());
+        return plate.aimedAtCabinet(eye, p.getViewVector(1f)) ? Target.of(plate, level.getBlockEntity(cell), footprint,console) : null;
     }
 
     private static boolean passive(ServerPlayer p,BlockPos pos) {

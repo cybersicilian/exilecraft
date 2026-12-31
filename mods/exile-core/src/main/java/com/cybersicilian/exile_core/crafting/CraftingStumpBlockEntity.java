@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+
 import com.cybersicilian.exile_core.skills.Teaching;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -485,6 +487,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             if (!TrayWork.stroke(player, this, first.fit())) return;
         }
         int made = 0, botched = 0;
+        var operation=assembly();
         ItemStack shown = ItemStack.EMPTY;
         for (int n = 0; n < (all ? BATCH_CAP : 1); n++) {
             Match m = matchNow(batch);
@@ -521,7 +524,9 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 // Stop this batch. Retrying immediately would turn a saved set into unlimited rolls or XP.
                 if (Teaching.patient(player)) break;
                 // reaching above your skill (ReachRules): the set is spent, the lesson is kept
-                int spentSet = spend(layout, h, back -> give(player, back), true).used();
+                Spent lost = spend(layout, h, back -> give(player, back), true);
+                if (operation!=null) operation.input().addAll(lost.consumed());
+                int spentSet = lost.used();
                 com.cybersicilian.exile.rules.Skill learns = rule != null ? rule.skill() : station.skill();
                 if (learns != null) ExileXp.award(player, learns, rule != null && rule.xp() > 0 ? rule.xp() : spentSet * station.xpPerIngredient());
                 if (botched++ == 0) {
@@ -566,7 +571,12 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             com.cybersicilian.exile_core.skills.TextileWork.sew(player,out,consumed);
             com.cybersicilian.exile_core.skills.Workshop.crafted(player, out);
             if (shown.isEmpty()) shown = out.copy();
-            give(player, TierWork.extra(player, this, out, level.random.nextDouble()));   // finer work wastes less
+            var extra=TierWork.extra(player, this, out, level.random.nextDouble());
+            if (operation!=null) {
+                operation.input().addAll(consumed);
+                operation.output().add(out).add(extra);
+            }
+            give(player, extra);   // finer work wastes less
             give(player, out);
             Teaching.finish(player);
             if (dish) { /* Cooking.dishCooked trained it */ }
@@ -575,6 +585,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             com.cybersicilian.exile_core.recipes.Patterns.handCrafted(player, h.id(), trains);   // toward its pattern (#2570)
             made++;
         }
+        if (operation!=null) operation.retained(this,30,ProcessWork.Destination.PLAYER);
         if (made == 0) {
             if (botched > 0) changed();
             else if (all && last != null) Cue.no(player, worldPosition, Why.MISSING);
@@ -585,6 +596,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         com.cybersicilian.exile_core.multiblock.panel.MachineRecord.add(
                 com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost.store(this), made);   // the panel's Record band (#2556)
         changed();
+    }
+
+    @Nullable ProcessWork.Operation assembly() {
+        return kind==StationKind.GRAND_ASSEMBLY_TABLE || kind==StationKind.HEARTBLOOD_ALTAR
+                ? new ProcessWork.Operation() : null;
     }
 
     /** What one craft took off the grid: how many items, and those that didn't come back as a remainder. */

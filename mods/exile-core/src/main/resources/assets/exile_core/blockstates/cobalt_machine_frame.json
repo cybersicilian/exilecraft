@@ -1,1 +1,1 @@
-{"variants":{"":{"model":"exile_core:block/cobalt_machine_frame"}}}
+{"variants":{"bound=false":{"model":"exile_core:block/cobalt_machine_frame"},"bound=true":{"model":"exile_core:block/cobalt_machine_frame_joined"}}}

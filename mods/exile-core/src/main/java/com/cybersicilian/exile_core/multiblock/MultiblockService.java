@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock;
 
+import com.cybersicilian.exile_core.multiblock.form.SiteFrames;
 import com.cybersicilian.exile.rules.multiblock.BlockInfo;
 import com.cybersicilian.exile.rules.multiblock.BlockLookup;
 import com.cybersicilian.exile.rules.multiblock.Facing;
@@ -55,7 +56,10 @@ public final class MultiblockService implements MultiblockAccess {
         Optional<MultiblockDefinition> def = MultiblockTable.INSTANCE.get(definition);
         if (def.isEmpty() || !loaded(level, controller, def.get())) return Optional.empty();
         int first = facingHint == null || facingHint.getAxis().isVertical() ? 0 : Facing.valueOf(facingHint.name()).rotation();
-        return def.get().pattern().match(lookup(level, controller), first);
+        var original=def.get().pattern().match(lookup(level, controller), first);
+        var variant=original.isPresent() ? null : SiteFrames.variant(definition);
+        return variant==null ? original : variant.pattern().match(lookup(level,controller),first)
+                .filter(hit->SiteFrames.fits(level,controller,definition,hit.rotation()));
     }
 
     @Override

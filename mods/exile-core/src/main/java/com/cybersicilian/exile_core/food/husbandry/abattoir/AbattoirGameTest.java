@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.husbandry.abattoir;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.gametest.TestMultiblocks;
@@ -76,12 +77,21 @@ public final class AbattoirGameTest {
             named.setCustomName(Component.literal("Bess"));
             Animal calf = spawn(level, EntityType.COW, middle, true);
 
+            var unrelated=new ItemEntity(level,middle.x,middle.y,middle.z,new ItemStack(Items.EMERALD));
+            h.assertTrue(level.addFreshEntity(unrelated),"test bystander");
             Abattoir.Kill k = Abattoir.kill(master, level, 3, 0.0);
             h.assertTrue(k.carcasses() == 1, "one carcass: the named cow and the calf are spared (got " + k.carcasses() + ")");
+            h.assertTrue(unrelated.isAlive() && count(bin,Items.EMERALD)==0,"only this animal's drops");
+            unrelated.discard();
             h.assertTrue(cow.isDeadOrDying(), "the penned cow is killed");
             h.assertTrue(named.isAlive() && calf.isAlive(), "the named cow and the calf live");
             h.assertTrue(count(bin, Items.BEEF) > 0, "the carcass's own beef is in the bin");
             h.assertTrue(count(bin, Items.BONE) == 2, "the tables dress out two bones");
+            var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
+            h.assertTrue(scene.outputs().stream().noneMatch(g -> g.sample().is(Items.EMERALD))
+                    && scene.outputs().stream().mapToInt(ProcessWork.Goods::units).sum() == k.items()
+                    && scene.legs().stream().allMatch(l -> l.outward() && l.offset().equals(cow.blockPosition().subtract(controller))),
+                    "only the collected cuts leave the occupied pen");
             h.assertTrue(level.getEntitiesOfClass(ExperienceOrb.class, box.inflate(4)).isEmpty(), "no XP");
             // #2605: a species' own cuts ride on every carcass's: a pig's and a goat's hide, a pig's second fat
             List<Abattoir.Cut> cowCuts = Abattoir.cuts(master, EntityType.COW), pigCuts = Abattoir.cuts(master, EntityType.PIG);

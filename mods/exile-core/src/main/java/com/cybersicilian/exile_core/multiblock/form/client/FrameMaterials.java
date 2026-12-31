@@ -35,7 +35,8 @@ import org.jetbrains.annotations.Nullable;
 /** Local-space construction surfaces for the still body. The bindings are client resources
  * generated from the patterns. Remote clients need only the existing synced block states. */
 final class FrameMaterials extends BakedModelWrapper<BakedModel> {
-    private record Entry(BakedModel source, long revision, FormLook.Body space, BakedModel result) {}
+    private record Entry(BakedModel source, long revision, long housing, FormLook.Body space,
+                         BakedModel painted, BakedModel result) {}
     // Values never reference the master or its level. Drop atlas references at renderer reload.
     private static final Map<FormedMasterBlockEntity, Entry> CACHE = new WeakHashMap<>();
     private static Map<String, Map<String, int[][]>> bindings;
@@ -45,6 +46,7 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
     static void reset() {
         CACHE.clear();
         bindings = null;
+        ProcessDisplay.reset();
     }
 
     private static Map<String, Map<String, int[][]>> read() {
@@ -64,34 +66,53 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
         if (source == null) return null;
         var space = master.body().look().body().orElse(UNIT);
         var last = CACHE.get(master);
-        if (last != null && last.source == source && last.revision == master.materialRevision()
-                && last.space.equals(space)) return last.result;
-        if (bindings == null) bindings = read();
-        var slots = bindings.get(master.model());
-        BakedModel result = source;
-        if (slots != null && !slots.isEmpty()) {
-            var skin = new FrameMaterials(source, master, space, slots);
-            if (!skin.faces.isEmpty()) result = skin;
+        boolean same = last != null && last.source == source && last.revision == master.materialRevision()
+                && last.space.equals(space);
+        if (same && last.housing == master.housingRevision()) return last.result;
+        // Static material projection can be expensive on a large machine. Moving a fitting
+        // only changes the second pass. Never project an already cut housing again.
+        BakedModel painted = same ? last.painted : source;
+        if (!same) {
+            if (bindings == null) bindings = read();
+            var slots = bindings.get(master.model());
+            if (slots != null && !slots.isEmpty()) {
+                var skin = new FrameMaterials(source, master, space, slots, null);
+                if (!skin.faces.isEmpty()) painted = skin;
+            }
         }
-        CACHE.put(master, new Entry(source, master.materialRevision(), space, result));
+        var openings = FaceOpenings.of(master);
+        BakedModel result = openings.empty() ? painted
+                : new FrameMaterials(painted, master, space, Map.of(), openings);
+        CACHE.put(master, new Entry(source, master.materialRevision(), master.housingRevision(), space, painted, result));
         return result;
     }
 
     private FrameMaterials(BakedModel source, FormedMasterBlockEntity master, FormLook.Body space,
-                           Map<String, int[][]> slots) {
+                           Map<String, int[][]> slots, @Nullable FaceOpenings openings) {
         super(source);
         var surfaces = new HashMap<String, Surface>();
         slots.forEach((name, cells) -> surfaces.put(name, new Surface(master, cells)));
         var sprites = new IdentityHashMap<BlockState, EnumMap<Direction, Tile>>();
         var quads = source.getQuads(null, null, RandomSource.create(42), ModelData.EMPTY, null);
         var output = new ArrayList<BakedQuad>(quads.size());
+        var route=ProcessRoutes.get(master.model());
+        var prop=route==null || openings!=null?null:route.prop();
         for (var quad : quads) {
             String path = quad.getSprite().contents().name().getPath();
             String name = path.substring(path.lastIndexOf('/') + 1);
             if (name.startsWith("stock_") && name.length() > 7 && name.charAt(7) == '_')
                 name = String.valueOf(Character.toUpperCase(name.charAt(6)));
+            if (prop!=null && prop.material().equals(name)) {
+                boolean enclosed=true;
+                for (int i=0;i<4;i++) if (!prop.includes(read(quad.getVertices(),i,space))) {
+                    enclosed=false;
+                    break;
+                }
+                if (enclosed) continue;
+            }
             var surface = surfaces.get(name);
-            if (surface == null || surface.first == null) {
+            boolean painted=surface!=null && surface.first!=null;
+            if (!painted && openings == null) {
                 output.add(quad);
                 continue;
             }
@@ -102,11 +123,23 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
             final Direction face = normal;
             var points = new ArrayList<Vertex>(4);
             for (int i = 0; i < 4; i++) points.add(read(quad.getVertices(), i, space).turn(turns));
+            if (openings != null && !openings.touches(points)) {
+                output.add(quad);
+                continue;
+            }
             BlockFaceGrid.cut(points, face.getStepX(), face.getStepY(), face.getStepZ(), (x,y,z,a,b,c,d) -> {
                 var cell = new BlockPos(x, y, z);
-                var state = surface.at(cell);
-                var byFace = sprites.computeIfAbsent(state, s -> new EnumMap<>(Direction.class));
-                var tile = byFace.computeIfAbsent(face, side -> Tile.from(state, side));
+                if (openings != null) {
+                    openings.fit(cell, a, b, c, d, (i,j,k,v0,v1,v2,v3) ->
+                            output.add(piece(quad, face, space, turns, cell, null, v0, v1, v2, v3)));
+                    return;
+                }
+                Tile tile=null;
+                if (painted) {
+                    var state = surface.at(cell);
+                    var byFace = sprites.computeIfAbsent(state, s -> new EnumMap<>(Direction.class));
+                    tile = byFace.computeIfAbsent(face, side -> Tile.from(state, side));
+                }
                 output.add(piece(quad, face, space, turns, cell, tile, a, b, c, d));
             });
         }

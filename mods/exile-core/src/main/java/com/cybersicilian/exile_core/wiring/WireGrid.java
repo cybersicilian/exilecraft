@@ -74,6 +74,27 @@ public final class WireGrid {
         }
     }
 
+    /** No matching wire is disconnected. Multiple input colours conflict at this face.
+     * Share one topology across charge meters, instruments and all their consumers. */
+    record Receive(Net net,WireColour colour) {}
+    static Receive receive(Level level,BlockPos at,Direction outward) {
+        return receive(level,at,outward,null);
+    }
+
+    /** An explicit selector subscribes to one colour. An unselected receiver rejects ambiguous input. */
+    static Receive receive(Level level,BlockPos at,Direction outward,WireColour wanted) {
+        var wire=at.relative(outward);
+        if (level.isClientSide || !level.isLoaded(wire)
+                || !(level.getBlockEntity(wire) instanceof WireBundleBlockEntity be) || !be.isSignal()) return null;
+        WireColour colour=null;
+        for (var c:WireColour.values()) if ((wanted==null || c==wanted) && be.has(c) && be.mode(c,outward.getOpposite()).inserts()) {
+            if (colour!=null) return new Receive(null,null);
+            colour=c;
+        }
+        if (colour==null) return null;
+        return new Receive(signal(level,be,colour),colour);
+    }
+
     /** Walks colour {@code c}'s network through {@code from} and keeps the walk until a tile on it changes. */
     static Net walk(Level level, BlockPos from, WireColour c) {
         List<End> out = new ArrayList<>(), sources = new ArrayList<>();

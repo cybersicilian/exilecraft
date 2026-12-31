@@ -29,13 +29,15 @@ import net.minecraft.world.phys.BlockHitResult;
  * stay registered so their single existing fitting can be read into a rack on first load. */
 public class FrameSocket extends FormedBlock {
     public enum Role implements StringRepresentable {
-        FRAME(""), INPUT("input_hatch"), OUTPUT("output_hatch"), FLUID("fluid_hatch"),
+        FRAME(""), INPUT("input_hatch"), OUTPUT("output_hatch"), FLUID("fluid_hatch"), DRAIN("drain_hatch"),
         RECEIVER("power_receiver"), GENERATOR("generator_module"), PANEL("operator_panel"),
-        METER("charge_meter"), RELAY("charge_relay");
+        METER("charge_meter"), RELAY("charge_relay"), SIGNAL("signal_interface"), CRANK("hand_crank"),
+        SHAFT("mechanical_power_receiver"), DYNAMO("alternator_module");
         final String id;
         Role(String id) { this.id=id; }
         public boolean legacy() { return this==METER || this==RELAY; }
-        public boolean rated() { return this==INPUT || this==OUTPUT || this==FLUID || this==RECEIVER || this==GENERATOR; }
+        boolean rotary() { return this==SHAFT || this==DYNAMO; }
+        public boolean rated() { return this==INPUT || this==OUTPUT || this==FLUID || this==DRAIN || this==RECEIVER || this==GENERATOR; }
         public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
     }
 
@@ -111,7 +113,9 @@ public class FrameSocket extends FormedBlock {
         boolean install=stack.getItem() instanceof FacadeItem;
         var side=hit.getDirection();
         if (!install && preview(stack)) return showFit(level,pos,player,side);
-        if (hand!=InteractionHand.MAIN_HAND || !install && !stack.isEmpty() && !FormService.isTool(stack))
+        boolean sample=!install && !stack.isEmpty() && !FormService.isTool(stack)
+                && com.cybersicilian.exile_core.api.ExileServices.itemSelectors().compile(level,stack).isPresent();
+        if (hand!=InteractionHand.MAIN_HAND || !install && !sample && !stack.isEmpty() && !FormService.isTool(stack))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(player instanceof ServerPlayer sp)) return ItemInteractionResult.SUCCESS;
         var master=FormedParts.loadedMaster(level,pos).orElse(null);
@@ -120,15 +124,32 @@ public class FrameSocket extends FormedBlock {
                 || !(level.getBlockEntity(pos) instanceof FormedPartBlockEntity part)) return ItemInteractionResult.FAIL;
         var rack=part.rack();
         var role=rack.role(side);
-        if (!stack.isEmpty()) {
+        if (sample) {
+            if (role!=Role.INPUT && role!=Role.OUTPUT) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (!sp.mayBuild() || sp.getItemInHand(hand)!=stack || !allows(master,pos,role,side)
+                    || !rack.teach(side,stack,sp.isShiftKeyDown())) return ItemInteractionResult.FAIL;
+            sp.displayClientMessage(Component.translatable(sp.isShiftKeyDown()?"exile_core.face.denied":"exile_core.face.allowed",
+                    stack.getHoverName()),true);
+        } else if (!stack.isEmpty()) {
             if (sp.isShiftKeyDown() || !install && role==Role.FRAME) return showFit(level,pos,player,side);
             if (!sp.mayBuild() || sp.getItemInHand(hand)!=stack) return ItemInteractionResult.FAIL;
             var previous=rack.item(side);
             if (!mount(master,pos,side,install?FacadeItem.recovered(stack):ItemStack.EMPTY)) return showFit(level,pos,player,side);
             FrameAssembly.pay(sp,pos,stack,previous,install);
             describe(sp,master,pos,side,rack);
+        } else if (role==Role.CRANK && !sp.isShiftKeyDown()) {
+            if (!clear(level,pos,side)) {
+                sp.displayClientMessage(Component.translatable("exile_core.frame.clearance"),true);
+                return ItemInteractionResult.FAIL;
+            }
+            if (!sp.mayBuild() || !allows(master,pos,role,side)
+                    || !(FormBehaviours.of(master.definition()).orElse(null) instanceof HandProcess job))
+                return ItemInteractionResult.FAIL;
+            if (job.turn(master,sp)) level.blockEvent(pos,state.getBlock(),FaceRack.MOVE,side.get3DDataValue());
         } else if (role==Role.PANEL && allows(master,pos,role,side)) {
             PanelWall.useExtension(sp,master,hit);
+        } else if ((role.rated() || role==Role.SIGNAL) && !sp.isShiftKeyDown() && sp.mayBuild() && allows(master,pos,role,side)) {
+            FaceConsole.open(sp,master,part,side);
         } else describe(sp,master,pos,side,rack);
         return ItemInteractionResult.SUCCESS;
     }
@@ -136,7 +157,7 @@ public class FrameSocket extends FormedBlock {
     @Override protected boolean isSignalSource(BlockState state) { return FormedParts.isFormed(state); }
     @Override protected boolean hasAnalogOutputSignal(BlockState state) { return FormedParts.isFormed(state); }
     @Override protected int getAnalogOutputSignal(BlockState state,Level level,BlockPos pos) {
-        return FrameTelemetry.demand(level,pos) ? 15 : 0;
+        return FrameTelemetry.demand(level,pos,true) ? 15 : 0;
     }
 
     @Override protected void tick(BlockState state,ServerLevel level,BlockPos pos,net.minecraft.util.RandomSource random) {
@@ -145,8 +166,10 @@ public class FrameSocket extends FormedBlock {
         boolean listen=false;
         for (var face:rack.faces()) if (rack.role(face)==Role.RELAY) {
             var master=FormedParts.loadedMaster(level,pos).orElse(null);
-            boolean active=master!=null && allows(master,pos,Role.RELAY,face)
-                    && ChargeCircuit.read(level,pos,face).demand(rack.demand(face),20,80);
+            var supply=master!=null && allows(master,pos,Role.RELAY,face)
+                    ? ChargeCircuit.read(level,pos,face) : com.cybersicilian.exile.rules.wiring.ChargeSignal.NONE;
+            boolean active=supply.demand(rack.demand(face),20,80);
+            rack.dial(face,supply.sources()==0?-1:active?15:0);
             rack.demand(face,active);
             listen=true;
         }
@@ -159,6 +182,7 @@ public class FrameSocket extends FormedBlock {
         var label=module==null ? Component.translatable("exile_core.frame.frame")
                 : module.getDescription().copy().append(FrameRates.rating(module));
         var level=master.level();
+        if (role.rotary()) label.append(FrameDrives.describe(master,pos,face));
         if (role==Role.METER || role==Role.RELAY) {
             var local=role==Role.METER ? FrameTelemetry.sample(level,pos,face) : null;
             var signal=role==Role.RELAY ? ChargeCircuit.read(level,pos,face)

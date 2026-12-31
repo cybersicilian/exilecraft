@@ -3,7 +3,8 @@ package rearth.oritech.block.entity;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.energy.EnergyApi;
 import rearth.oritech.api.energy.containers.DelegatingEnergyStorage;
-import rearth.oritech.api.energy.containers.SimpleEnergyStorage;
+import rearth.oritech.api.fluid.containers.DelegatingFluidStorage;
+import rearth.oritech.api.item.containers.DelegatingInventoryStorage;
 import rearth.oritech.api.fluid.FluidApi;
 import rearth.oritech.api.item.ItemApi;
 import rearth.oritech.OritechPlatform;
@@ -34,6 +35,9 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
     private final Map<Direction, FluidApi.FluidStorage> delegatedFluid = new HashMap<>(6);
     private final Map<Direction, ItemApi.InventoryStorage> delegatedItem = new HashMap<>(6);
     private PortRole role = PortRole.NONE;
+    public static final String LEGACY_LINK = "oritech:legacy_controller_link";
+    private boolean legacy;
+    private long revision;
     
     public MachineCoreEntity(BlockPos pos, BlockState state) {
         super(BlockEntitiesContent.MACHINE_CORE_ENTITY, pos, state);
@@ -46,6 +50,7 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
         nbt.putInt("controller_y", controllerOffset.getY());
         nbt.putInt("controller_z", controllerOffset.getZ());
         if (role != PortRole.NONE) nbt.putString("port_role", role.id());
+        if (legacy) nbt.putBoolean(LEGACY_LINK, true);
     }
     
     @Override
@@ -54,6 +59,11 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
         var storedPosition = new BlockPos(nbt.getInt("controller_x"), nbt.getInt("controller_y"), nbt.getInt("controller_z"));
         controllerOffset = RelativePosition.normalizeOffset(storedPosition, worldPosition);
         role = PortRole.of(nbt.getString("port_role"));
+        legacy = nbt.getBoolean(LEGACY_LINK) && !nbt.contains("port_role")
+                && !controllerOffset.equals(BlockPos.ZERO) && getBlockState().getValue(MachineCoreBlock.USED)
+                && getBlockState().getValue(MachineCoreBlock.PORT) == PortRole.NONE;
+        controllerEntity = null;
+        resetCaches();
     }
 
     /** Pack change (#449): this core's port role; a plain core passes nothing. */
@@ -63,7 +73,8 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
 
     /** Sets the port role, and tells neighbours (pipes, belts, wires) that what this block offers has changed. */
     public void setPortRole(PortRole role) {
-        if (this.role == role) return;
+        if (this.role == role && !legacy) return;
+        legacy = false;
         this.role = role;
         resetCaches();
         setChanged();
@@ -88,6 +99,8 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
         var newOffset = RelativePosition.toOffset(controllerPos, worldPosition);
         if (controllerOffset.equals(newOffset)) return;
 
+        legacy = false;
+        resetCaches();
         this.controllerOffset = newOffset;
         this.controllerEntity = null;    // forces cache reload
         this.setChanged();
@@ -95,7 +108,8 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
     
     @Nullable
     public MultiblockMachineController getCachedController() {
-        if (level == null || !this.getBlockState().getValue(MachineCoreBlock.USED)) return null;
+        if (level == null || isRemoved() || !getBlockState().getValue(MachineCoreBlock.USED)
+                || !level.hasChunkAt(getControllerPos())) return null;
         
         if (controllerEntity == null || ((BlockEntity) controllerEntity).isRemoved()) {
             var candidate = Objects.requireNonNull(level).getBlockEntity(getControllerPos());
@@ -106,7 +120,24 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
             }
         }
         
+        if (legacy && controllerEntity != null && !controllerEntity.getConnectedCores().contains(worldPosition)) return null;
         return controllerEntity;
+    }
+
+    @Override
+    public void setBlockState(BlockState state) {
+        if (legacy && !state.getValue(MachineCoreBlock.USED)) {
+            legacy = false;
+            resetCaches();
+            setChanged();
+        }
+        super.setBlockState(state);
+    }
+
+    /** Cached transport handles are valid for one binding and one role only. */
+    private java.util.function.BooleanSupplier binding() {
+        long current = revision;
+        return () -> revision == current && isEnabled() && !isRemoved();
     }
     
     @Nullable
@@ -116,7 +147,7 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
         if (!isUsed) return null;
         
         var controllerEntity = getCachedController();
-        if (controllerEntity == null) return new SimpleEnergyStorage(0, 0, 0);    // this should never happen
+        if (controllerEntity == null) return null;
         return controllerEntity.getEnergyStorageForMultiblock(direction);
     }
     
@@ -142,30 +173,33 @@ public class MachineCoreEntity extends BlockEntity implements ItemApi.BlockProvi
     
     @Nullable
     private EnergyApi.EnergyStorage getEnergyStorageDelegated(Direction direction) {
-        if (role != PortRole.POWER) return null;
+        if (!legacy && role != PortRole.POWER) return null;
         return delegatedEnergy.computeIfAbsent(direction, dir -> {
             if (getMainEnergyStorage(dir) == null) return null;
-            return new DelegatingEnergyStorage(() -> getMainEnergyStorage(dir), this::isEnabled);
+            return new DelegatingEnergyStorage(() -> getMainEnergyStorage(dir), binding());
         });
     }
     
     private FluidApi.FluidStorage getFluidStorageDelegated(Direction direction) {
-        if (!role.fluids()) return null;
+        if (!legacy && !role.fluids()) return null;
         return delegatedFluid.computeIfAbsent(direction, dir -> {
             if (getMainFluidStorage(dir) == null) return null;
-            return PortStorages.fluids(() -> getMainFluidStorage(dir), this::isEnabled, role.takesIn());
+            if (legacy) return new DelegatingFluidStorage(() -> getMainFluidStorage(dir), binding());
+            return PortStorages.fluids(() -> getMainFluidStorage(dir), binding(), role.takesIn());
         });
     }
     
     private ItemApi.InventoryStorage getItemStorageDelegated(Direction direction) {
-        if (!role.items()) return null;
+        if (!legacy && !role.items()) return null;
         return delegatedItem.computeIfAbsent(direction, dir -> {
             if (getMainItemStorage(dir) == null) return null;
-            return PortStorages.items(() -> getMainItemStorage(dir), this::isEnabled, role.takesIn(), this::controllerAccepts);
+            if (legacy) return new DelegatingInventoryStorage(() -> getMainItemStorage(dir), binding());
+            return PortStorages.items(() -> getMainItemStorage(dir), binding(), role.takesIn(), this::controllerAccepts);
         });
     }
     
     public void resetCaches() {
+        revision++;
         delegatedItem.clear();
         delegatedFluid.clear();
         delegatedEnergy.clear();

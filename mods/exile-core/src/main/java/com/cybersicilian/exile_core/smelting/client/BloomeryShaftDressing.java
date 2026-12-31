@@ -26,13 +26,12 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 /**
  * The charge going down a formed bloomery's shaft (#2306): the ore the hearth holds, drawn as a column of it inside the
- * shaft, as high as the charge fills the shaft's room, sinking a block every {@value #SINK_TICKS} ticks toward the
- * hearth while it works (heating or smelting), still otherwise. The hearth is the kept cell under the shaft; its block
+ * shaft, as high as the charge fills the shaft's room. Each layer follows
+ * the hearth's actual smelting progress, including residual heat, stops
+ * and speed upgrades. The hearth is the kept cell under the shaft. Its block
  * entity's charge is synced with it, so the client needs nothing more. The bricks' glow is {@code FormedGlow}'s.
  */
 public final class BloomeryShaftDressing implements FormedDressings.Dressing {
-    /** Ticks the charge takes to sink one block while the bloomery works. */
-    static final int SINK_TICKS = 80;
     private static final float SCALE = 0.7f;
 
     private BloomeryShaftDressing() {}
@@ -70,6 +69,7 @@ public final class BloomeryShaftDressing implements FormedDressings.Dressing {
         }
         int cx = (int) Math.round(sx / n), cz = (int) Math.round(sz / n);
         BlockPos origin = be.getBlockPos();
+        if (!level.hasChunkAt(origin.offset(cx, low - 1, cz))) return;
         if (!(level.getBlockEntity(origin.offset(cx, low - 1, cz)) instanceof BlastFurnaceBlockEntity hearth)) return;
         List<ItemStack> charge = hearth.chargeView();
         if (charge.isEmpty()) return;
@@ -78,7 +78,7 @@ public final class BloomeryShaftDressing implements FormedDressings.Dressing {
         int height = high - low + 1;
         int layers = Math.min(height, (int) Math.ceil(count * (double) height / Math.max(1, BlastRules.capacity(height))));
         boolean working = be.body().state() == MachinePanel.Kind.WORKING;
-        float sink = working ? ((level.getGameTime() % SINK_TICKS) + partial) / SINK_TICKS : 0f;
+        float sink = hearth.visibleProgress();
         var items = Minecraft.getInstance().getItemRenderer();
         for (int i = 0; i < layers; i++) {
             ItemStack shown = charge.get(i % charge.size());

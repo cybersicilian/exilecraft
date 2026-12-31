@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
 import com.cybersicilian.exile_core.multiblock.form.ControlPart;
+import com.cybersicilian.exile_core.multiblock.form.SiteFrames;
 import net.minecraft.core.RegistryAccess;
 import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
 import net.minecraft.network.chat.HoverEvent;
@@ -319,7 +320,8 @@ public final class MachinePanels {
     public static boolean inReach(Player player, BlockPos pos) {
         if (player.distanceToSqr(Vec3.atCenterOf(pos)) <= REACH * REACH) return true;
         var level = player.level();
-        if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof FormedMasterBlockEntity master)) return false;
+        if (!level.isLoaded(pos)) return false;
+        if (!(level.getBlockEntity(pos) instanceof FormedMasterBlockEntity master)) return SiteFrames.inReach(player,pos);
         var base = MachinePlates.of(master.data());
         if (base.isEmpty()) return false;
         if (player.distanceToSqr(Vec3.atCenterOf(pos.offset(base.get().control()))) <= REACH * REACH) return true;
@@ -424,10 +426,19 @@ public final class MachinePanels {
     static Common common(MachineHost h, boolean inWorld) {
         // The face needs no fitting search, crew list or viewer inventory. Work data still comes from the live host.
         Optional<BlockPos> cell = inWorld ? Optional.empty() : h.workCell();
-        var panel = new MachinePanel(h.controllerPos(), h.name(), h.era(), h.state(), h.gauges(), h.flow(), h.recipe(),
+        var panel = samplePanel(h,cell,inWorld);
+        return new Common(MachinePanelCodec.encode(h.level().registryAccess(), panel), cell, MachineSensors.observe(h,panel));
+    }
+
+    /** The plate's own readings without a viewer, packet, graph history or crew query. */
+    public static PanelSignals instruments(MachineHost h) {
+        return MachineSensors.observe(h,samplePanel(h,Optional.empty(),true)).values();
+    }
+
+    private static MachinePanel samplePanel(MachineHost h,Optional<BlockPos> cell,boolean inWorld) {
+        return new MachinePanel(h.controllerPos(), h.name(), h.era(), h.state(), h.gauges(), h.flow(), h.recipe(),
                 MachineSettings.shown(h, h.settings()), inWorld ? MachinePanel.Upgrades.NONE : upgradeBand(h), List.of(),
                 cell.isPresent() && CrewAccess.any(), MachineRecord.series(h), h.jobs(), h.ports(), false);
-        return new Common(MachinePanelCodec.encode(h.level().registryAccess(), panel), cell, MachineSensors.observe(h,panel));
     }
 
     /** The cell a machine's crew works (#2583): its source's {@link MachinePanelSource#workCell}, else its kept station. */

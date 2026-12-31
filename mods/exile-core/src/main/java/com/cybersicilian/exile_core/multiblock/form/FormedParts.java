@@ -31,7 +31,7 @@ public final class FormedParts {
     public static Optional<FormedMasterBlockEntity> master(BlockGetter level, BlockPos pos) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof FormedMasterBlockEntity master) return Optional.of(master);
-        if (be instanceof FormedPartBlockEntity part
+        if (be instanceof FormedPartBlockEntity part && !MachineFrame.staged(part.getBlockState())
                 && level.getBlockEntity(part.masterPos()) instanceof FormedMasterBlockEntity master) return Optional.of(master);
         return Optional.empty();
     }
@@ -54,7 +54,7 @@ public final class FormedParts {
         if (!level.isLoaded(pos)) return Optional.empty();
         var be = level.getBlockEntity(pos);
         if (be instanceof FormedPartBlockEntity part) {
-            if (part.isRemoved() || !level.isLoaded(part.masterPos())) return Optional.empty();
+            if (part.isRemoved() || MachineFrame.staged(part.getBlockState()) || !level.isLoaded(part.masterPos())) return Optional.empty();
             be = level.getBlockEntity(part.masterPos());
         }
         return be instanceof FormedMasterBlockEntity master && !master.isRemoved() && !master.unforming()

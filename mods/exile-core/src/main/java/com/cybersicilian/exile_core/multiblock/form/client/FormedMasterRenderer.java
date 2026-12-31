@@ -44,8 +44,8 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         if (level == null) return;
         com.cybersicilian.exile_core.ui.client.machine.MachinePlate.draw(be, pose, buffers);   // the control part's plate (#2552)
         FacadeRenderer.draw(be,partial,pose,buffers,blocks,light);
-        // A modular build shows its physical blocks. A solid shell over it could hide paid hatches.
-        BakedModel model = be.frameOffsets().isEmpty() ? FrameMaterials.apply(be, model(be.model())) : null;
+        // Draw the authored body, adapted to its actual stock and occupied faces.
+        BakedModel model = FrameMaterials.apply(be, model(be.model()));
         float formed = FormedBodyRenderer.ease(FormedBodyRenderer.forming(be.body(), level, partial));   // #2547
         light = surfaceLight(level, be.getBlockPos(), light);
         int glow = FormedBodyRenderer.light(be.body(), light);
@@ -62,7 +62,10 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
             pose.popPose();
             if (formed >= 1f) FormedBodyRenderer.dressings(be, blocks, partial, pose, buffers, glow);   // state on the body, once it has settled
         }
-        if (formed >= 1f) FormedBodyRenderer.signature(be, blocks, partial, pose, buffers, glow);
+        if (formed >= 1f) {
+            FormedBodyRenderer.signature(be, blocks, partial, pose, buffers, glow);
+            ProcessDisplay.draw(be,partial,pose,buffers,glow);
+        }
         pose.popPose();
         FormedBodyRenderer.dress(be, blocks, partial, pose, buffers, light);
         FormedDressings.draw(be, partial, pose, buffers, light, overlay);
@@ -79,14 +82,20 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
         boolean hot = com.cybersicilian.exile_core.multiblock.form.FormedGlow.glows(be.definition());   // a kiln's bricks (#2305)
         for (Map.Entry<BlockPos, BlockState> cell : be.originals().entrySet()) {
             BlockState state = cell.getValue();
-            if (state.getRenderShape() == RenderShape.INVISIBLE
-                    || state.getBlock() instanceof com.cybersicilian.exile_core.multiblock.form.MachineFrame) continue;
+            if (state.getRenderShape() == RenderShape.INVISIBLE) continue;
             BlockPos o = cell.getKey();
+            if (state.getBlock() instanceof com.cybersicilian.exile_core.multiblock.form.MachineFrame
+                    && (!level.hasChunkAt(origin.offset(o)) || !com.cybersicilian.exile_core.multiblock.form.MachineFrame
+                        .clad(level.getBlockState(origin.offset(o))))) continue;
             pose.pushPose();
             pose.translate(o.getX() + 0.5, o.getY() + 0.5, o.getZ() + 0.5);
             pose.scale(scale, scale, scale);
             pose.translate(-0.5, -0.5, -0.5);
-            int lit = o.equals(BlockPos.ZERO) ? light : LevelRenderer.getLightColor(level, origin.offset(o));
+            BlockPos at = origin.offset(o);
+            if (!level.hasChunkAt(at)) { pose.popPose(); continue; }
+            int lit = o.equals(BlockPos.ZERO) ? light : LevelRenderer.getLightColor(level, at);
+            // A formed part can be opaque even with a bright sky above its saved beam.
+            if (lit == 0 && !o.equals(BlockPos.ZERO)) lit = surfaceLight(level, at, lit);
             if (hot) lit = FormedBodyRenderer.light(be.body(), lit);   // the fire inside shows through the walls
             blocks.renderSingleBlock(state, pose, buffers, lit, OverlayTexture.NO_OVERLAY);
             pose.popPose();
@@ -95,7 +104,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
 
     // The controller can be an opaque cell with zero light inside. Sample its faces for the
     // shared model and fittings, keeping daylight and nearby lamps independent of one another.
-    private static int surfaceLight(Level level, BlockPos pos, int light) {
+    static int surfaceLight(Level level, BlockPos pos, int light) {
         int block = LightTexture.block(light);
         int sky = LightTexture.sky(light);
         BlockPos.MutableBlockPos sample = new BlockPos.MutableBlockPos();
@@ -135,7 +144,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
     }
 
     @Override
-    public AABB getRenderBoundingBox(FormedMasterBlockEntity be) { return FormedDressings.bounds(be); }
+    public AABB getRenderBoundingBox(FormedMasterBlockEntity be) { return ProcessDisplay.bounds(be,FormedDressings.bounds(be)); }
 
     /** Draw only the model and its moving parts. No controller overlay, particles or world sound loop in a GUI. */
     public static boolean inset(FormedMasterBlockEntity be, GuiGraphics graphics, float phase, boolean moving) {
@@ -157,6 +166,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
             pose.popPose();
             FormedBodyRenderer.dressings(be, blocks, 0, pose, buffers, LightTexture.FULL_BRIGHT, phase,moving);
             FormedBodyRenderer.signature(be, blocks, 0, pose, buffers, LightTexture.FULL_BRIGHT, phase);
+            ProcessDisplay.draw(be,0,pose,buffers,LightTexture.FULL_BRIGHT);
             // GuiGraphics.flush() disables the depth test. Flush the inset directly so rear faces
             // stay behind the body. The following pin is intentionally on top.
             buffers.endBatch();

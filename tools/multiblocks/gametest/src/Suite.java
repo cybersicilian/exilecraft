@@ -7,6 +7,28 @@ import net.minecraft.gametest.framework.GameTestHelper;
 @GameTestHolder("exile_qa")
 @PrefixGameTestTemplate(false)
 public final class Suite {
+    @GameTest(template="empty",batch="a_grip")
+    public static void grip(GameTestHelper h) {
+        // The default test origin may be millions of cells outside Exilecraft's playing area.
+        var zero=net.minecraft.core.BlockPos.ZERO;
+        var base=new net.minecraft.core.BlockPos(76,202,76);
+        h.assertTrue(h.getLevel().getWorldBorder().isWithinBounds(base),"aim test outside border");
+        var at=base.subtract(h.absolutePos(zero));
+        com.cybersicilian.exile_core.gametest.Arena.whenLoaded(h,at,at.offset(15,9,13),()->
+                com.cybersicilian.exile_core.multiblock.panel.PanelRefreshGameTest.checkGrip(h,at));
+    }
+    @GameTest(template="empty",batch="b_refresh")
+    public static void delta(GameTestHelper h) {
+        com.cybersicilian.exile_core.multiblock.panel.PanelRefreshGameTest.progressAndCrewRefreshSeparately(h);
+    }
+    @GameTest(template="empty",batch="n_designs")
+    public static void designs(GameTestHelper h) { FrameDesignGameTest.designTable(h); }
+    @GameTest(template="empty",batch="n_grade")
+    public static void load(GameTestHelper h) { FrameDesignGameTest.loadGrade(h); }
+    @GameTest(template="empty",batch="n_riddle",timeoutTicks=150)
+    public static void riddle(GameTestHelper h) { FrameDesignGameTest.primitive(h); }
+    @GameTest(template="empty",batch="n_multi")
+    public static void tanks(GameTestHelper h) { FrameDesignGameTest.twoTanks(h); }
     @GameTest(template="empty",batch="p_recovery")
     public static void recover(GameTestHelper h) { FrameRecoveryGameTest.recover(h); }
     @GameTest(template="empty",batch="p_liquid")

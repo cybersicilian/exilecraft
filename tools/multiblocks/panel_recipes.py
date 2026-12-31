@@ -10,8 +10,11 @@ class Panel:
     designs: tuple[tuple[str, str], ...]
 
     def name(self, grade):
-        # Keep the original Brass Control Panel registry ID.
-        if grade == 'brass' and self.part == 'operator_panel':
+        # Retain unprefixed identifiers in saved inventories and mounted face racks.
+        if grade == 'primitive' and self.part == 'hand_crank':
+            return self.part
+        if grade == 'brass' and self.part in ('operator_panel', 'signal_interface',
+                                               'mechanical_power_receiver', 'alternator_module'):
             return self.part
         return grade + '_' + self.part
 
@@ -64,6 +67,46 @@ PANELS = {
         ('SAAS/PBBP/DCRD/SPPS', 'red_signal_wire actuator steel_spring'),
         ('SPPPS/R A R/PBCBP/RD ED/SPPPS', 'create:precision_mechanism actuator red_signal_wire createaddition:servo_motor'),
         ('SPPPPS/RAAAAR/P BC P/P DD P/RE  ER/SPRRPS', 'sapphire_glass resonance_coil actuator platinum_wire'),
+    )),
+    'drain': Panel('drain_hatch', 'Draw liquid and gas out of a sealed vessel', (
+        ('BCB/SAS', 'create:spout clay_cauldron'),
+        ('PCP/SBS/ A ', 'create:fluid_pipe create:fluid_valve'),
+        (' PP /BCDB/SAAS', 'create:fluid_pipe create:fluid_valve bronze_spring'),
+        ('S  S/RCDR/PBBP/SAAS', 'create:fluid_pipe create:mechanical_pump steel_spring'),
+        (' S S / PEP / RDC /PBBBP/SA AS', 'create:fluid_pipe create:mechanical_pump actuator createaddition:servo_motor'),
+        (' S  S / RPPR / PEC P/ RDDR /PBBBBP/SA  AS', 'create:fluid_pipe create:mechanical_pump actuator sapphire_glass'),
+    )),
+    'signal': Panel('signal_interface', 'Read and emit named numerical signals', (
+        ('ASB/ C ', 'woven_panel rope_hinge'),
+        ('A A/SCS/ B ', 'red_signal_wire starglass_shard'),
+        ('A  A/SCBS/ RDR', 'red_signal_wire create:electron_tube blue_signal_wire'),
+        ('A  A/SBBS/RCDR/ PP ', 'red_signal_wire create:electron_tube and_gate'),
+        ('A P A/SB BS/RD CR/ PEP /SPPPS', 'red_signal_wire create:electron_tube and_gate logic_gate_lamp'),
+        ('A PP A/SB  BS/R DD R/P CE P/R PP R/SPRRPS', 'platinum_wire sapphire_glass and_gate resonance_coil'),
+    )),
+    'shaft': Panel('mechanical_power_receiver', 'Connect a turning shaft to the machine drive', (
+        ('SAS/BCB', 'create:shaft create:mechanical_bearing'),
+        ('SAS/BCB/RPR', 'create:shaft copper_gear'),
+        ('SAAS/BCDB/PRRP', 'create:shaft bronze_gear bronze_spring'),
+        ('SPPS/RAAR/BCDB/SRRS', 'create:shaft steel_gear create:mechanical_bearing'),
+        ('SPAPS/R A R/PBCBP/RD ED/SPPPS', 'create:shaft steel_gear create:mechanical_bearing steel_spring'),
+        ('SPPPPS/RAAAAR/P BC P/P DD P/RE  ER/SPRRPS', 'create:shaft steel_gear nickel_spring oritech:superconductor'),
+    )),
+    'dynamo': Panel('alternator_module', 'Convert shaft work into electrical output', (
+        ('BCB/SAS', 'create:shaft create:belt_connector'),
+        ('RPR/BCB/SAS', 'create:shaft copper_gear'),
+        ('PRRP/BCDB/SAAS', 'create:shaft bronze_wire createaddition:alternator'),
+        ('SRRS/BCDB/RAAR/SPPS', 'create:shaft red_wire createaddition:alternator'),
+        ('SPPPS/RD ER/PBCBP/R A R/SPAPS', 'create:shaft red_wire createaddition:alternator steel_gear'),
+        ('SPRRPS/RE  ER/P DD P/P BC P/RAAAAR/SPPPPS', 'create:shaft platinum_wire createaddition:alternator resonance_coil'),
+    )),
+    'crank': Panel('hand_crank', 'Apply hand power at an exposed crank', (
+        ('SA /BCS', 'create:hand_crank rope_hinge'),
+        ('SA /BCS/RPR', 'create:hand_crank copper_gear'),
+        ('SAA /BCDS/PRRP', 'create:hand_crank bronze_gear bronze_spring'),
+        ('SPPS/RAA /BCDS/SRRS', 'create:hand_crank steel_gear steel_spring'),
+        ('SPAPS/R A R/PBCBP/RD ED/SPPPS', 'create:hand_crank steel_gear steel_spring create:mechanical_bearing'),
+        ('SPPPPS/RAAAAR/P BC P/P DD P/RE  ER/SPRRPS', 'create:hand_crank steel_gear nickel_spring sapphire_glass'),
     )),
 }
 

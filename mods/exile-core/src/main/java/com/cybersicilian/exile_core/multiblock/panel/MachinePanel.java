@@ -200,7 +200,7 @@ public record MachinePanel(BlockPos at, Component name, Era era, State state, Li
          * different part, direction or ambiguous store. Only the hatch location changes. */
         public boolean sharedHatch() {
             return access==Access.FITTED && face!=null && !part.isBlank() && switch (link) {
-                case ITEM_IN, ITEM_OUT, POWER_IN, POWER_OUT, FLUID_IN -> true;
+                case ITEM_IN, ITEM_OUT, POWER_IN, POWER_OUT, FLUID_IN, FLUID_OUT -> true;
                 default -> false;
             };
         }

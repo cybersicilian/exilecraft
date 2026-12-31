@@ -23,6 +23,27 @@ public final class KeptUse {
         return machine.layout().kept().stream().filter(c -> c.part().equals(part)).findFirst().map(machine::worldPos);
     }
 
+    /**
+     * Resolve a kept work block through a touching part of the same pattern.
+     * Handles edge and corner contact (the smallest kiln and the hearth).
+     * A neighboring machine, unloaded controller or a loose frame cannot
+     * claim work. Called on transactions, never per frame or block tick.
+     */
+    public static Optional<FormedMasterBlockEntity> owner(net.minecraft.world.level.block.entity.BlockEntity cell) {
+        Level level=cell.getLevel();
+        BlockPos at=cell.getBlockPos();
+        if (level==null || level.isClientSide() || cell.isRemoved() || !level.hasChunkAt(at)
+                || level.getBlockEntity(at)!=cell) return Optional.empty();
+        for (var near:BlockPos.betweenClosed(at.offset(-1,-1,-1),at.offset(1,1,1))) {
+            var master=FormedParts.loadedMaster(level,near).orElse(null);
+            if (master==null) continue;
+            var layout=master.knownLayout().orElse(null);
+            if (layout==null) continue;
+            for (var kept:layout.kept()) if (master.worldPos(kept).equals(at)) return Optional.of(master);
+        }
+        return Optional.empty();
+    }
+
     /** Uses {@code stack} on the kept part's block (its {@code useItemOn}). */
     public static ItemInteractionResult item(FormedMachine machine, String part, Player player, InteractionHand hand,
                                              ItemStack stack, BlockHitResult hit) {

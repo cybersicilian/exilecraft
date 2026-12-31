@@ -1,0 +1,50 @@
+{
+  "boundary": [
+    "M3845-RESTORED furnace,8550,1,0,25",
+    "M3845-RESTORED pulverizer,39250,1,0,0.0,ARRANQUE,0,true",
+    "M3845-DISK resume,25.0,celestech:triturador/adoquin_a_arena,0.0,false",
+    "M3845-LOAD-PORTS true,false",
+    "M3845-NATIVE-WAIT 1,true",
+    "M3845-NATIVE furnace,26,8492,1,0,26",
+    "M3845-NATIVE pulverizer,26,39220,1,0,0.065,ARRANQUE,0,true",
+    "M3845-PORTS sealed fresh, six wrench detents, stale handles closed",
+    "M3845-MIGRATION resume OK"
+  ],
+  "harness": "915b555ab7eeb1c70d71520538cf5c26de2e206d76aeecfba669ae5687b51c9f",
+  "mods": {
+    "celestech-0.1.10-alpha-1.21.1-neoforge.jar": "b62633ee0ed5bb03969355b7edfc7c4e0e5a883c6ff26d2d70892c8ad8914659",
+    "oritech-neoforge-1.21.1-1.2.14.jar": "7bc5ebfaea9217d445e5a65f9a784795dab0fdf4441d08f3381cbc26e6cd9c8b",
+    "oritech-neoforge-1.21.1-1.2.15.jar": "e2420816929b7d734c7122bcfbb2566c5dd24afd148d72f3f203044bda1690b3"
+  },
+  "world": {
+    "world/DIM-1/data/neoforge_data_attachments.dat": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+    "world/DIM-1/data/raids.dat": "bb41db087a91cfbbd4740cc108e0d0da1a8949e4d86ec9fa4a981e2759874f78",
+    "world/DIM1/data/neoforge_data_attachments.dat": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+    "world/DIM1/data/raids_end.dat": "bb41db087a91cfbbd4740cc108e0d0da1a8949e4d86ec9fa4a981e2759874f78",
+    "world/data/celestech_firmamento.dat": "dcd7dd1b45e3047bbbba0b66745900056570c31b4daa78508d578d05dba46f23",
+    "world/data/chunks.dat": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf",
+    "world/data/exile_core_calendar.dat": "dd7a99844ebb28075d149c473d0ba97fcf9674e531970552524c4c03e0d1abb1",
+    "world/data/neoforge_data_attachments.dat": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+    "world/data/raids.dat": "bb41db087a91cfbbd4740cc108e0d0da1a8949e4d86ec9fa4a981e2759874f78",
+    "world/dimensions/ae2/spatial_storage/data/neoforge_data_attachments.dat": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+    "world/dimensions/ae2/spatial_storage/data/raids.dat": "bb41db087a91cfbbd4740cc108e0d0da1a8949e4d86ec9fa4a981e2759874f78",
+    "world/dimensions/exile_core/factory/data/neoforge_data_attachments.dat": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+    "world/dimensions/exile_core/factory/data/raids.dat": "bb41db087a91cfbbd4740cc108e0d0da1a8949e4d86ec9fa4a981e2759874f78",
+    "world/entities/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/entities/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/entities/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/entities/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/entities/r.28069.-12856.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/level.dat": "6ca097d037d30a14cfc468a47d987f908759de54e492586c8a4991852e01ba2d",
+    "world/region/r.-1.-1.mca": "45b647e74e40682a043ca185b68c87feb6ca84e065f7dde594ac784d327c36f6",
+    "world/region/r.-1.0.mca": "b96d010b75e2435943c7f4c4f1a14faccc7c34e499b0710b88283cf917f527dc",
+    "world/region/r.0.-1.mca": "071b296bfdee9e99143cc8cfa06e5b35cd81ede5dd99fa823f16a37a8c6dff72",
+    "world/region/r.0.0.mca": "e49280886db233180ac5ffa569484ac6a26b16b2ef8068e495c249a4ee27afea",
+    "world/region/r.28069.-12855.mca": "4b403456653a9259a01f8f81ba7ea0d872c9cb3c4f16afbc4baf3c915d05e829",
+    "world/region/r.28069.-12856.mca": "2e21ce54e3c3e836e8f8972a22c7553d474d18c9812025ae573c505eaffb63d5",
+    "world/region/r.28070.-12855.mca": "92fcb5f2a4bd528de9f5dae8eac6f473f2d1a44bb4407cd51190461bf36cdb10",
+    "world/region/r.28070.-12856.mca": "5744e16983e1d20f744851bc2dee6acd0472c1cd596f223a4a214696165c2ee5",
+    "world/serverconfig/readme.txt": "b1022ab932f8f0ea0cf78d9f312e95b85a4f96f59ca430e63f9a435e512d1186",
+    "world/session.lock": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+  }
+}

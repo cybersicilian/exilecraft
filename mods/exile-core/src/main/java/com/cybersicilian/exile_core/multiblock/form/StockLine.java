@@ -15,7 +15,14 @@ import net.minecraft.world.item.ItemStack;
 /** One shared inventory snapshot per deadline. Commit each successful lane before quoting the next. */
 public record StockLine(FormedMachine machine, FormedStock stock, String unit, @Nullable MachineSettings.Def selector,
                         int width, int period, String charge, @Nullable String gas, Predicate<ItemStack> acceptsInput,
-                        Quote quote, IntConsumer finishPasses) implements QueuedProcessor.Line {
+                        Quote quote, IntConsumer finishPasses, ProcessWork.Operation work) implements QueuedProcessor.Line {
+    public StockLine(FormedMachine machine, FormedStock stock, String unit, @Nullable MachineSettings.Def selector,
+                     int width, int period, String charge, @Nullable String gas, Predicate<ItemStack> acceptsInput,
+                     Quote quote, IntConsumer finishPasses) {
+        this(machine, stock, unit, selector, width, period, charge, gas, acceptsInput, quote, finishPasses,
+                new ProcessWork.Operation());
+    }
+
     public record Cost(int inputs, List<ItemStack> products, int fe, int fluid) {}
     public interface Quote {
         @Nullable Cost make(ItemStack input, int plan, int units);
@@ -32,7 +39,11 @@ public record StockLine(FormedMachine machine, FormedStock stock, String unit, @
         for (int i = 0; i < stock.kinds(); i++) inputs.add(stock.kind(i));
         return inputs;
     }
-    @Override public void finish(int units) { finishPasses.accept(units); }
+    @Override public void finish(int units) {
+        if (units <= 0) return;
+        ProcessWork.commit(machine, period, work.input(), work.output());
+        finishPasses.accept(units);
+    }
 
     @Override public Pass pass(int plan, ItemStack filter, int budget, int target, boolean execute) {
         // The last input may already have been used to meet a pinned target.
@@ -76,7 +87,12 @@ public record StockLine(FormedMachine machine, FormedStock stock, String unit, @
                 return new Pass(Status.READY, used, bill);
             }
             if (best.fe > 0 && !FormedEnergyFaces.Charge.spend(machine, charge, best.fe)) return Pass.stop(Status.POWER);
-            if (best.fluid > 0) FormedFluidFaces.Tank.use(machine, gas, best.fluid);
+            if (best.fluid > 0) {
+                var drained = FormedFluidFaces.Tank.use(machine, gas, best.fluid);
+                work.input().fluid(drained, drained.getAmount());
+            }
+            work.input().add(input, best.inputs);
+            work.output().addAll(best.products);
             stock.use(i, best.inputs);
             for (var product : best.products) stock.lay(product.copy());
             return Pass.ready(used);

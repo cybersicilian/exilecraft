@@ -60,10 +60,10 @@ def check():
             canonical = min(grid, tuple(row[::-1] for row in grid))
             assert canonical not in shapes, name
             shapes.add(canonical)
-            for suffix in ('','_moving') if role != 'panel' else ('',):
+            for suffix in ('','_moving') if role != 'panel' else ('','_base','_rim','_bolt','_bridge'):
                 assert read(ASSETS/f'models/formed/facades/{name}{suffix}.json')['elements']
             assert read(ASSETS/f'models/item/{name}.json')['elements']
-    assert len(ids) == 36 and 'exile_core:operator_panel' in ids
+    assert len(PANELS) == 11 and len(ids) == 66 and 'exile_core:operator_panel' in ids
     for grade in TIERS:
         assert lang['tooltip.exile_core.operator_panel.'+grade]
         for part in ('charge_meter', 'charge_relay'):

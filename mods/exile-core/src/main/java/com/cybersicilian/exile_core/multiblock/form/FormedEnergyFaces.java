@@ -53,6 +53,7 @@ public final class FormedEnergyFaces {
     @Nullable
     private static IEnergyStorage routed(FormedPartBlockEntity be, net.minecraft.core.Direction side) {
         var level=be.getLevel();
+        if (MachineFrame.staged(be.getBlockState())) return NativeAccess.energy(be,side);
         if (!(be.getBlockState().getBlock() instanceof FrameSocket))
             return FormedConnection.external(level,be.getBlockPos()) ? at(level,be.getBlockPos()) : null;
         var port=FramePort.resolve(level,be.getBlockPos(),side,FrameSocket.Role.RECEIVER,FrameSocket.Role.GENERATOR);

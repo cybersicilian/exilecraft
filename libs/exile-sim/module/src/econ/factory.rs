@@ -29,6 +29,16 @@ pub struct FactoryLine {
     pub time: i64,
 }
 
+/// The row is independent of the legacy measured stages. Slots use the
+/// existing stable stage indices, including nulls for adjacent rate stages.
+#[table(accessor = factory_schedule, public)]
+#[derive(Clone, PartialEq)]
+pub struct FactorySchedule {
+    #[primary_key]
+    pub line: u64,
+    pub crafts: String,
+}
+
 /// What one place in a line holds of one good (a container slot, a belt lane, a grid's energy).
 #[table(accessor = factory_store, public)]
 #[derive(Clone, PartialEq)]
@@ -127,6 +137,13 @@ pub fn factory_hand(ctx: &ReducerContext, name: String, seq: i64, hand: String) 
     Ok(())
 }
 
+/// Only software supporting scheduled batches exposes this entry point. An older
+/// keeper cannot reinterpret a paid workpiece as an ordinary measured flow.
+#[reducer]
+pub fn factory_hand_discrete(ctx: &ReducerContext, name: String, seq: i64, hand: String) -> Result<(), String> {
+    factory_hand(ctx, name, seq, hand)
+}
+
 /// The game takes a line back (a piece of it loaded): the clock stops running it, and its rows stand as the game reads
 /// them. The number must be the line's own hand-over's; the next hand-over needs a newer one.
 #[reducer]
@@ -140,11 +157,18 @@ pub fn factory_take(ctx: &ReducerContext, name: String, line: String, seq: i64) 
     Ok(())
 }
 
+/// Also tells the requesting game it can read the optional schedule table.
+/// An original module has only factory_take and no new table.
+#[reducer]
+pub fn factory_take_discrete(ctx: &ReducerContext, name: String, line: String, seq: i64) -> Result<(), String> {
+    factory_take(ctx, name, line, seq)
+}
+
 /// Every line the database holds in a world, run to the world's time.
 pub fn run(ctx: &ReducerContext, w: &EconWorld) {
     let lines: Vec<FactoryLine> = ctx.db.factory_line().world().filter(w.id).filter(|l| l.held && l.time < w.time).collect();
     for l in lines {
-        let (mut line, was) = load(ctx, &l);
+        let Some((mut line, was)) = load(ctx, &l) else { continue; };
         line.advance(w.time);
         write(ctx, l.id, &line, Some(was));
         ctx.db.factory_line().id().update(FactoryLine { time: line.time, ..l });
@@ -154,6 +178,7 @@ pub fn run(ctx: &ReducerContext, w: &EconWorld) {
 pub fn forget(ctx: &ReducerContext, line: u64) {
     ctx.db.factory_store().line().delete(line);
     ctx.db.factory_stage().line().delete(line);
+    ctx.db.factory_schedule().line().delete(line);
     ctx.db.factory_belt().line().delete(line);
     ctx.db.factory_line().id().delete(line);
 }
@@ -165,7 +190,7 @@ struct Rows {
     belts: Vec<FactoryBelt>,
 }
 
-fn load(ctx: &ReducerContext, l: &FactoryLine) -> (Line, Rows) {
+fn load(ctx: &ReducerContext, l: &FactoryLine) -> Option<(Line, Rows)> {
     let mut stores: Vec<FactoryStore> = ctx.db.factory_store().line().filter(l.id).collect();
     stores.sort_by_key(|s| s.index);
     let mut stages: Vec<FactoryStage> = ctx.db.factory_stage().line().filter(l.id).collect();
@@ -174,23 +199,37 @@ fn load(ctx: &ReducerContext, l: &FactoryLine) -> (Line, Rows) {
     belts.sort_by_key(|b| b.index);
     let flows = |s: &str| -> Vec<Flow> { serde_json::from_str(s).unwrap_or_default() };
     let nums = |s: &str| -> Vec<f64> { serde_json::from_str(s).unwrap_or_default() };
-    let line = Line {
+    let mut line = Line {
         id: l.line.clone(), time: l.time,
         stores: stores.iter().map(|s| Store { id: s.store.clone(), good: s.good.clone(), amount: s.amount, capacity: s.capacity, whole: s.whole }).collect(),
         stages: stages.iter().map(|s| Stage {
             id: s.stage.clone(), kind: s.kind.clone(), takes: flows(&s.takes), gives: flows(&s.gives),
             stock: nums(&s.stock), credit: nums(&s.credit), running: s.running,
+            craft: None,
         }).collect(),
         belts: belts.iter().map(|b| Belt {
             id: b.belt.clone(), length: b.length, body: serde_json::from_str(&b.body).unwrap_or(None), drive: serde_json::from_str(&b.drive).unwrap_or(Drive::Shaft { rpm: 0.0 }),
             lanes: serde_json::from_str(&b.lanes).unwrap_or_default(), dark: b.dark,
         }).collect(),
     };
-    (line, Rows { stores, stages, belts })
+    if let Some(row) = ctx.db.factory_schedule().line().find(l.id) {
+        let parts: Vec<Option<exile_sim_rules::factory::craft::Craft>> = serde_json::from_str(&row.crafts).ok()?;
+        if parts.len() != line.stages.len() || parts.iter().all(Option::is_none) { return None; }
+        for (st, part) in line.stages.iter_mut().zip(parts) { st.craft = part; }
+    }
+    line.check().ok()?;
+    Some((line, Rows { stores, stages, belts }))
 }
 
 /// Writes a line's stores, stages and belts: fresh rows, or only the ones that changed.
 fn write(ctx: &ReducerContext, id: u64, line: &Line, old: Option<Rows>) {
+    if line.stages.iter().any(|s| s.craft.is_some()) {
+        let crafts = json(&line.stages.iter().map(|s| &s.craft).collect::<Vec<_>>());
+        let row = FactorySchedule { line: id, crafts };
+        let schedules = ctx.db.factory_schedule();
+        if old.is_none() { schedules.insert(row); }
+        else { schedules.line().update(row); }
+    }
     let stores = line.stores.iter().enumerate().map(|(i, s)| FactoryStore {
         id: 0, line: id, index: i as i32, store: s.id.clone(), good: s.good.clone(), amount: s.amount, capacity: s.capacity,
         whole: s.whole,

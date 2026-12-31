@@ -55,11 +55,13 @@ public final class FormedItemFaces {
     @Nullable
     private static IItemHandler routed(FormedPartBlockEntity be, net.minecraft.core.Direction side) {
         var level=be.getLevel();
+        if (MachineFrame.staged(be.getBlockState()))
+            return be.nativeDesign().isEmpty()?SitePort.items(be,side):NativeAccess.items(be,side);
         if (!(be.getBlockState().getBlock() instanceof FrameSocket))
             return FormedConnection.external(level,be.getBlockPos()) ? at(level,be.getBlockPos()) : null;
         var port=FramePort.resolve(level,be.getBlockPos(),side,FrameSocket.Role.INPUT,FrameSocket.Role.OUTPUT);
         if (port==null) return null;
-        var handler=at(level,port.target());
+        var handler=port.items();
         return handler==null ? null : new LivePorts.Items(new LivePorts.Bound<>(handler,port::open), () -> port.role()==FrameSocket.Role.INPUT,
                 () -> port.role()==FrameSocket.Role.OUTPUT, port.rates());
     }

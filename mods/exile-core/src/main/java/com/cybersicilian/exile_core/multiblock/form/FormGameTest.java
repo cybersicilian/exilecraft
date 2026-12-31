@@ -283,10 +283,14 @@ public final class FormGameTest {
 
     /** Builds the machine's frame at rotation 0 from each key's first matcher. */
     public static Frame build(GameTestHelper h, ResourceLocation id, ItemStack hammer) {
+        return buildAt(h, id, hammer, BlockPos.ZERO);
+    }
+
+    public static Frame buildAt(GameTestHelper h, ResourceLocation id, ItemStack hammer, BlockPos corner) {
         MultiblockPattern pattern = MultiblockTable.INSTANCE.get(id).orElseThrow().pattern();
         FormSpec spec = FormTable.INSTANCE.get(id).orElseThrow();
         MultiblockPattern.Bounds b = pattern.bounds(0);
-        BlockPos controller = new BlockPos(2 - b.minX(), 1 - b.minY(), 2 - b.minZ());
+        BlockPos controller = corner.offset(2 - b.minX(), 1 - b.minY(), 2 - b.minZ());
         place(h, controller, pattern.keys().get(pattern.controller()));
         for (MultiblockPattern.Cell c : pattern.cells(0)) place(h, controller.offset(c.dx(), c.dy(), c.dz()), pattern.keys().get(c.key()));
         Map<BlockPos, BlockState> placed = new LinkedHashMap<>();
@@ -323,7 +327,7 @@ public final class FormGameTest {
     }
 
     /** Puts a cell's first matcher's block there (a tag's first block); air and "any" cells are left empty. */
-    public static void place(GameTestHelper h, BlockPos p, @Nullable List<BlockMatcher> matchers) {
+    private static void place(GameTestHelper h, BlockPos p, @Nullable List<BlockMatcher> matchers) {
         if (matchers == null || matchers.isEmpty()) return;
         BlockMatcher m = matchers.get(0);
         ResourceLocation id = ResourceLocation.tryParse(m.value());

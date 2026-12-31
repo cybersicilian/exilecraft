@@ -57,11 +57,12 @@ public final class FormedFluidFaces {
     @Nullable
     private static IFluidHandler routed(FormedPartBlockEntity be, net.minecraft.core.Direction side) {
         var level=be.getLevel();
+        if (MachineFrame.staged(be.getBlockState())) return NativeAccess.fluids(be,side);
         if (!(be.getBlockState().getBlock() instanceof FrameSocket))
             return FormedConnection.external(level,be.getBlockPos()) ? at(level,be.getBlockPos()) : null;
-        var port=FramePort.resolve(level,be.getBlockPos(),side,FrameSocket.Role.FLUID,FrameSocket.Role.FLUID);
+        var port=FramePort.resolve(level,be.getBlockPos(),side,FrameSocket.Role.FLUID,FrameSocket.Role.DRAIN);
         if (port==null) return null;
-        var handler=at(level,port.target());
+        var handler=port.fluids();
         return handler==null ? null : new LivePorts.Fluids(new LivePorts.Bound<>(handler,port::open), port.rates());
     }
 

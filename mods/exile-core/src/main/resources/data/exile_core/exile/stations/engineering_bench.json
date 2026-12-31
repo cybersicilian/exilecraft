@@ -26,7 +26,15 @@
     "exile_core:cobalt_generator_module",
     "exile_core:cobalt_operator_panel",
     "exile_core:cobalt_machine_frame",
-    "exile_core:working_part/engineering_bench/*", "exile_core:survey/resonance_theodolite", "exile_core:nullium_bin"],
+    "exile_core:working_part/engineering_bench/*",
+    "exile_core:survey/resonance_theodolite",
+    "exile_core:nullium_bin",
+    "exile_core:cobalt_drain_hatch",
+    "exile_core:cobalt_signal_interface",
+    "exile_core:cobalt_mechanical_power_receiver",
+    "exile_core:cobalt_alternator_module",
+    "exile_core:cobalt_hand_crank"
+  ],
   "also": [
     "exile_core:workbench",
     "exile_core:crafting_stump"

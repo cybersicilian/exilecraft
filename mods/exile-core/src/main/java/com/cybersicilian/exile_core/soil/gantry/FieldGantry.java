@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.soil.gantry;
 
+import com.cybersicilian.exile_core.multiblock.form.WorkPass;
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
@@ -58,6 +60,12 @@ import net.neoforged.neoforge.items.IItemHandler;
  * second road beside Create's harvester, which only reaps (rule 13). Unformed, the drive and bin stand as they were.
  */
 public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
+    @Override public boolean acceptsFeed(FormedMachine machine,ItemStack stack) {
+        return stack.getItem() instanceof net.minecraft.world.item.BlockItem seed
+                && GantryCrops.sowable(seed.getBlock().defaultBlockState());
+    }
+
+
     static final int[] LENGTHS = {5, 9, 13};
     static final String HEAD = "head", DRIVE = "drive", BIN = "bin", RAIL = "rail";
     /** The slowest drive that moves the gantry. */
@@ -134,18 +142,21 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
         if (bin == null) return new Pass(0, 0, Step.NO_BIN);
         List<List<BlockPos>> plot = rows(m);
         if (plot.isEmpty()) return new Pass(0, 0, Step.IDLE_ROW);
+        var travel = new WorkPass(m);
         int reaped = 0, sown = 0;
         boolean full = false;
         for (int i = 0; i < Math.max(1, rows) && !full; i++) {
             int row = Math.floorMod(m.data().getInt(ROW), plot.size());
             for (BlockPos p : plot.get(row)) {
                 if (!hasRoom(bin)) { full = true; break; }
-                if (GantryCrops.reap(level, p, bin)) reaped++;
-                else if (GantryCrops.sow(level, p, bin)) sown++;
+                var tray = travel.new Tray(p, bin);
+                if (GantryCrops.reap(level, p, tray)) { tray.accept(); reaped++; }
+                else if (GantryCrops.sow(level, p, tray)) { tray.accept(); sown++; }
             }
             if (!full) m.data().putInt(ROW, (row + 1) % plot.size());
         }
         if (reaped + sown > 0) {
+            travel.finish(m.data().getInt(PERIOD));
             MachineRecord.add(m, reaped + sown);
             level.playSound(null, m.controllerPos(), SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.6f, 0.9f);
         }
@@ -202,7 +213,7 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
 
     @Nullable
     static IItemHandler bin(FormedMachine m, Level level) {
-        return cell(m, BIN).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, BIN).map(p -> KeptStores.access(m,Capabilities.ItemHandler.BLOCK,p)).orElse(null);
     }
 
     @Override

@@ -479,10 +479,6 @@
     "recipe": "exile_core:wheelbarrow/oak",
     "hint": "Fit 5 oak planks above 2 sticks and a wheel. Set the barrow down, then take hold of the handles."
   },
-  "exile_core:work_crate": {
-    "recipe": "exile_core:work_crate",
-    "hint": "Place a rope hinge and charcoal over two planks. Set the crate against a station. Turn the arrow down for input or up for output."
-  },
   "exile_frontier:cannon_frame": {
     "recipe": "exile_frontier:cannon_frame",
     "hint": "On the Ritual Cairn, cage the Leviathan, Foreman and Harrier cores with 4 tungsten ingots and 2 chiseled deepslate."

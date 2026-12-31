@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["BCB","SAS"],"key":{"C":{"item":"exile_core:wooden_frame"},"S":{"item":"exile_core:wooden_peg"},"A":{"item":"create:shaft"},"B":{"item":"create:belt_connector"}},"result":{"id":"exile_core:primitive_alternator_module","count":1}}

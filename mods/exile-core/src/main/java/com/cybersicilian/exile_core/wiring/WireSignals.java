@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.wiring;
 import com.cybersicilian.exile.rules.wiring.SignalLevels;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.multiblock.form.FrameTelemetry;
+import com.cybersicilian.exile_core.multiblock.form.MachineFrame;
 import com.cybersicilian.exile_core.multiblock.panel.InfoPanelBlock;
 import com.cybersicilian.exile_core.power.PowerCells;
 import java.util.ArrayList;
@@ -66,6 +68,18 @@ public final class WireSignals {
         if (level instanceof ServerLevel server) Actuators.around(server, pos);
     }
 
+    /** Read the installed panel's cable only. Use the same side and colour rules as
+     * instruments, without evaluating programs or reading the controller's output. */
+    public static boolean drives(Level level, BlockPos panel, Direction outward) {
+        var wire=panel.relative(outward);
+        if (!level.isLoaded(wire) || !level.shouldTickBlocksAt(wire)) return false;
+        var input=WireGrid.receive(level,panel,outward);
+        return input!=null && input.net()!=null && input.net().tiles().length<=WireGrid.MAX_TILES
+                && level.getBlockEntity(wire) instanceof WireBundleBlockEntity tile && !tile.isRemoved()
+                && !input.net().stale() && input.net().settled && tile.look().toBlock(input.colour(),outward.getOpposite())
+                && tile.lit(input.colour());
+    }
+
     private static void refresh(Level level, WireBundleBlockEntity from, WireColour c) {
         var net = WireGrid.signal(level, from, c);
         if (net.settled && from.inputs.get(c) == input(level, from, c)) return;
@@ -103,6 +117,7 @@ public final class WireSignals {
             if (!level.isLoaded(pos)) continue;
             var state = level.getBlockState(pos);
             if (state.getBlock() instanceof WireBundleBlock) continue;
+            if (state.getBlock() instanceof MachineFrame && !FrameTelemetry.contact(level, pos, side.getOpposite())) continue;
             int value;
             if (mode == WireMode.EXTRACT && dial(state, side.getOpposite())) {
                 if (PowerCells.unpowered(state, level, pos)) continue;

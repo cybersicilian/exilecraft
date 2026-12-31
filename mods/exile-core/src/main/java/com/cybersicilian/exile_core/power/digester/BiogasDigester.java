@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.power.digester;
 
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+
 import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
@@ -61,6 +64,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * what they hold, and the load in the tank comes out as rot.
  */
 public final class BiogasDigester implements FormedBehaviour, MachinePanelSource {
+    @Override public boolean acceptsFeed(FormedMachine machine,ItemStack stack) {
+        return DigesterFeed.value(stack)>0;
+    }
+
+
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "biogas_digester");
     static final String HATCH = "hatch", DOME = "dome", OUTLET = "outlet", TANK = "tank", VALVE = "valve";
     /** Base ticks between digestions: twenty seconds, before upgrades. */
@@ -126,29 +134,51 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
 
     /** One digestion: draw feed from the hatch, then digest up to {@code jobs} units into the dome and the outlet. */
     static Step cycle(FormedMachine m, ServerLevel level, int jobs) {
-        intake(m, level);
+        var flow=new ProcessWork.Operation();
+        intake(m,level,flow.input());
+        Step result=digest(m,level,jobs,flow.output());
+        flow.publish(m,Math.clamp(m.data().getInt(PERIOD),20,100),ProcessWork.Destination.CHUTE);
+        return result;
+    }
+
+    private static Step digest(FormedMachine m,ServerLevel level,int jobs,ProcessWork.Batch products) {
         DigesterFeed.Spec spec = DigesterFeed.Spec.of(ID);
         float load = load(m);
         int units = Math.min((int) Math.floor(load), Math.max(1, jobs));
         if (units < 1) return Step.NO_FEED;
-        Optional<FluidStack> gas = spec.gas(units * spec.gasPerUnit());
+        // A tank may accept less than it quoted. Account for that partial unit
+        // before asking again, including across save/load and speed changes.
+        int perUnit=spec.gasPerUnit();
+        int delivered=Math.clamp(m.data().getInt("gas_delivered"),0,perUnit-1);
+        Optional<FluidStack> gas = spec.gas(Math.clamp((long)units*perUnit-delivered,1,Integer.MAX_VALUE));
         if (gas.isEmpty()) return Step.NO_GAS;
         IFluidHandler dome = dome(m, level);
         if (dome == null || dome.fill(gas.get(), IFluidHandler.FluidAction.SIMULATE) < gas.get().getAmount()) return Step.DOME_FULL;
         float sludge = m.data().getFloat(SLUDGE);
-        if (sludge >= 2 * spec.unitsPerSludge() && !emptySludge(m, level, spec)) return Step.OUTLET_FULL;
-        dome.fill(gas.get(), IFluidHandler.FluidAction.EXECUTE);
+        if (sludge >= 2 * spec.unitsPerSludge() && !emptySludge(m, level, spec, products)) return Step.OUTLET_FULL;
+        int accepted=dome.fill(gas.get(), IFluidHandler.FluidAction.EXECUTE);
+        if (accepted<=0) return Step.DOME_FULL;
+        products.fluid(gas.get(),accepted);
+        long supplied=(long)accepted+delivered;
+        units=(int)(supplied/perUnit);
+        m.data().putInt("gas_delivered",(int)(supplied%perUnit));
+        if (units==0) return Step.DOME_FULL;
         m.data().putFloat(LOAD_TAG, load - units);
         m.data().putFloat(SLUDGE, m.data().getFloat(SLUDGE) + units);
-        emptySludge(m, level, spec);
+        emptySludge(m, level, spec, products);
         MachineRecord.add(m, units);
-        m.changed();
         level.playSound(null, m.controllerPos(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.5f, 0.7f);
         return Step.DIGESTED;
     }
 
     /** Draws feed from the hatch until the load is full; anything that won't rot stays in the hatch. */
     static void intake(FormedMachine m, ServerLevel level) {
+        var flow=new ProcessWork.Operation();
+        intake(m,level,flow.input());
+        flow.publish(m,36,ProcessWork.Destination.EFFECT);
+    }
+
+    private static void intake(FormedMachine m,ServerLevel level,ProcessWork.Batch fed) {
         IItemHandler hatch = items(m, level, HATCH);
         if (hatch == null) return;
         float cap = loadCap(m), load = load(m);
@@ -160,6 +190,7 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
             int n = fitting(in.getCount(), cap, load, v);
             if (n == 0) continue;
             ItemStack took = hatch.extractItem(slot, n, false);
+            fed.add(took);
             load += took.getCount() * v;
         }
         if (load != load(m)) {
@@ -181,19 +212,22 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
         if (v <= 0 || load >= cap) return 0;
         int n = fitting(stack.getCount(), cap, load, v);
         if (n == 0) return 0;
+        var paid=new ProcessWork.Batch().add(stack,n);
         stack.shrink(n);
-        m.data().putFloat(LOAD_TAG, load + n * v);
+        m.data().putFloat(LOAD_TAG, load+n*v);
+        ProcessWork.commit(m,36,paid,new ProcessWork.Batch(),ProcessWork.Destination.EFFECT);
         m.changed();
         return n;
     }
 
     /** Moves whole sludge items into the outlet while they fit; false when the outlet took none it had to. */
-    private static boolean emptySludge(FormedMachine m, ServerLevel level, DigesterFeed.Spec spec) {
+    private static boolean emptySludge(FormedMachine m, ServerLevel level, DigesterFeed.Spec spec, ProcessWork.Batch paid) {
         IItemHandler outlet = items(m, level, OUTLET);
         float sludge = m.data().getFloat(SLUDGE);
         boolean moved = false;
         while (sludge >= spec.unitsPerSludge() && outlet != null) {
             if (!ItemHandlerHelper.insertItemStacked(outlet, new ItemStack(spec.sludge()), false).isEmpty()) break;
+            paid.add(new ItemStack(spec.sludge()));
             sludge -= spec.unitsPerSludge();
             moved = true;
         }
@@ -226,12 +260,12 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
 
     @Nullable
     static IFluidHandler dome(FormedMachine m, Level level) {
-        return cell(m, DOME).map(p -> level.getCapability(Capabilities.FluidHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, DOME).map(p -> KeptStores.access(m,Capabilities.FluidHandler.BLOCK,p)).orElse(null);
     }
 
     @Nullable
     static IItemHandler items(FormedMachine m, Level level, String part) {
-        return cell(m, part).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, part).map(p -> KeptStores.access(m,Capabilities.ItemHandler.BLOCK,p)).orElse(null);
     }
 
     @Override
@@ -243,7 +277,8 @@ public final class BiogasDigester implements FormedBehaviour, MachinePanelSource
     /** The undigested load comes out as rot, a whole item a unit, at the valve (#2600); a fraction of a unit is lost. */
     @Override
     public void unforming(FormedMachine m) {
-        int units = (int) Math.floor(load(m));
+        int units = Math.max(0,(int)Math.floor(load(m))-(m.data().getInt("gas_delivered")>0?1:0));
+        m.data().remove("gas_delivered");
         m.data().putFloat(LOAD_TAG, 0);
         BlockPos at = m.controllerPos();
         int max = new ItemStack(ExileFood.ROT.get()).getMaxStackSize();

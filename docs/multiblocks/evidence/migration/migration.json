@@ -1,0 +1,42 @@
+{
+  "disk": [
+    [
+      "save",
+      "25.0",
+      "celestech:triturador/adoquin_a_arena",
+      "0.0625",
+      "true"
+    ],
+    [
+      "resume",
+      "25.0",
+      "celestech:triturador/adoquin_a_arena",
+      "0.0",
+      "false"
+    ]
+  ],
+  "links": "north,north,23639500357706,23639500357704,north,1,2.0,0.33333334",
+  "boundary": {
+    "furnace": {
+      "original": "8550,1,0,25",
+      "restored": "8550,1,0,25"
+    },
+    "pulverizer": {
+      "original": "39250,1,0,0.0625,ARRANQUE,0,true",
+      "restored": "39250,1,0,0.0,ARRANQUE,0,true"
+    }
+  },
+  "changes": [
+    "oritech-neoforge-1.21.1-1.2.14.jar",
+    "oritech-neoforge-1.21.1-1.2.15.jar"
+  ],
+  "world_files": 29,
+  "manifests": [
+    "fcd52119eda84a4a2727779677c2da4057358eb8e83246aa6a58e0acd0afee7a",
+    "8f8d015cc8ed812c40d9978afcbbb0d0ebfb1709273040e062c2f9ca5f3a8741"
+  ],
+  "logs": [
+    "a8fdbc77817d8c3813e609714b422b70d4f94fbe15ad3524621dfb3cd5d07c82",
+    "720ae90f9e19fce57510b870876160a1ad9be834b2c3aa064f5ddd0fe879c93e"
+  ]
+}

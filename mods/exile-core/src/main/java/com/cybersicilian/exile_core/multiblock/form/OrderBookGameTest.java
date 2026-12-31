@@ -70,6 +70,8 @@ public final class OrderBookGameTest {
         OrderBook.run(m);
         h.assertTrue(desk.view().active() == 2 && desk.deck().total() == 3 && m.data().getInt("charge") == 16000, "hold or preview paid");
         MachineSettings.set(m, MachineSettings.RUN, 0);
+        h.assertTrue(!m.data().contains(ProcessWork.JOB), "preview or hold published material");
+        h.assertTrue(OrderBook.nextStockSlot(m) == 1, "the idle birch stack hid the selected spruce");
         var save = m.saveWithId(registries);
         m.loadWithComponents(save, registries);
         h.assertTrue(desk.view().rows().size() == 3 && desk.view().rows().getLast().filter().is(Items.SPRUCE_LOG),
@@ -78,6 +80,9 @@ public final class OrderBookGameTest {
         h.assertTrue(desk.deck().total() == 2 && desk.deck().kind().is(Items.BIRCH_LOG) && desk.deck().made() > 0
                 && m.data().getInt("charge") < 16000 && desk.view().rows().size() == 2
                 && desk.view().rows().getFirst().status() == QueueView.Status.INPUT, "missing oak stalled spruce");
+        var paid = ProcessWork.Job.read(m.data(), registries);
+        h.assertTrue(paid.inputs().size() == 1 && paid.inputs().getFirst().sample().is(Items.SPRUCE_LOG)
+                && paid.inputs().getFirst().units() == 1 && !paid.outputs().isEmpty(), "wrong paid material");
         desk.fit(PanelGrade.COBALT);
         h.assertTrue(desk.view().lanes() == 4 && desk.edit("priority:0:0") && !desk.edit("gate:0:0"), "cobalt limits");
         actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BIRCH_LOG));
@@ -110,6 +115,9 @@ public final class OrderBookGameTest {
         h.assertTrue(desk.edit("gate-:0:0") && desk.edit("mode:0:0"), "repeat setup");
         OrderBook.run(m);
         h.assertTrue(desk.deck().total() == 1, "auto assign exceeded or missed the idle chamber");
+        var paired = ProcessWork.Job.read(m.data(), registries);
+        h.assertTrue(paired.inputs().size() == 1 && paired.inputs().getFirst().sample().is(Items.OAK_LOG)
+                && paired.inputs().getFirst().units() == 2, "one paid lane overwrote another");
         h.setBlock(chamber, net.minecraft.world.level.block.Blocks.AIR);
         h.assertTrue(desk.view().active() == 1, "removed chamber still available");
         FormGameTest.clear(h, f);

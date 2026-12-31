@@ -4,20 +4,19 @@
 
 ## Construction Contract
 
-The original patterns and controller IDs remain available. The alternate patterns in `exile/interface_frames.json` require **all** their F positions to be paid Machine Frames. The controller, size, layers, clearance, working parts and dedicated control cells stay fixed. A frame part label alone confers no rights. In the Fusion Reactor, several different keys have that label. Only the specified F positions participate. Positions in `required` remain structural.
+The [layout inventory](frame_layouts.csv) lists 105 fixed designs. 90 have formed controllers. Thirteen defense structures and two workrooms use separate, unformed logic. Each row includes the selected size, minimum structural grade, number of frame blocks, fixed braces, exposed horizontal faces, mapped connections, upgrade and an alternative layout. Each example places the operator and all required transports together. An extra route can feed the same store or add a second control tile. A +2 suffix marks a second fitting. The Control Panel reads charge on powered machines, leaving the former meter face clear for expansion. Other drawings can use a Signal Interface. The compact riddle reserves its chime and shows both an extra inlet and a signal route in separate examples. Each route needs two clear cells. Controls need a two-deep aisle from the floor to eye height. Raw spares count eligible faces beyond required fittings. Remaining routes use the smaller count after the two sample installations. These are geometric checks. Particular pumps, powered connectors, player reach and recipe paths still need in-world verification.
 
-| Alternate Pattern | Eligible | Fixed Frames | Additional Roles |
-|---|---:|---:|---|
-| Machine Shop | 4 | 0 | Input, output, receiver |
-| Lumber Factory | 4 | 0 | Input, output, receiver |
-| Sintering Furnace | 20 | 4 | Input, output, receiver, gas inlet |
-| Fusion Reactor | 2 | 1 | Generator |
+Original structures and IDs remain loadable. Select the modular drawing before construction. A drawing can use existing uprights or footings. Where those cannot carry all the fittings it specifies a fixed lower course. Two vertical supports keep the hopper column open for washing and dissolving. A partial course prevents the upper structure from forming on its own. The well, anvil, drives, doors and retained workstations keep their functions. Changes of size or orientation require rebuilding.
 
-Layers increase upwards. Coordinates use zero-based x, y, z from the array origin. Rotate controller-relative offsets clockwise in quarter turns. Each eligible exposed horizontal face accepts one façade. Two accessible sides of one corner frame can hold two independently rated parts. Required positions, buried faces, dedicated parts and cells outside the selected pattern reject mounting. A missing or incompatible profile disables fitting.
+Each interface is a paid panel on a real frame. The frame stays in place when the face changes. A corner can carry separate panels facing different directions. Greater structural strength leaves the rating of a mounted hatch unchanged. Digits in the inventory are absolute drawing coordinates in x, y, z order, beginning at zero. Layers build upwards from the bottom and increase towards the south in z. Each connection uses an outward horizontal face named N, E, S or W. The shared game and simulation file uses controller-relative offsets. Rotate a whole arrangement by quarter turns.
 
-After formation, hold a Machine Frame against a cell to inspect its roles. Use the actual part on a clear outward face to install or exchange it. Use the forming hammer to recover it. Sneak with a fitting for a preview. Empty hand reads the rating or operates the panel. A refit keeps the supporting block and inventory in place, invalidates the affected capability and returns the old part in Survival. Older fitted block states still load. An explicitly empty saved face stays empty.
+Right-click a clear exposed face with a fitting to install it. A complete structure can hold paid parts before formation. They become active on a successful hammer strike. Sneak with the fitting to preview. Use the forming hammer on a fitting to recover it. A second input or receiver shares the same controller stock or charge. A distinct drain routes to a native fluid output. Cables cannot continue to use an old handler after the part changes. The server retains per-face rate spending across a save within the same tick.
 
 ## Structural Grades
+
+Each drawing sets a minimum Machine Frame grade. You can mix grades in the same build. For example, a Machine Shop accepts Steel, Cobalt and Duratium in any combination. A single Bronze frame prevents formation, even if every other frame is Duratium. The mounted panel sets its own transfer rate.
+
+The `minimum_grade` field sets the first permitted grade. Older drawings name it first in `grades`. The rest of the list is generated for older readers. Both the game and Exile Sim accept every grade from the minimum upwards.
 
 | Act | Grade | Joinery | Grid | Frames | Pattern |
 |---:|---|---|---|---:|---|
@@ -36,11 +35,14 @@ The part retains the original block. The master owns the paid palette, supplies 
 
 ## Panel Assembly and Transfer Limits
 
-All six fittings follow the structural grades and grids above. Craft one fitting per assembly.
+All eleven fittings follow the structural grades and grids above. Craft one fitting per assembly.
 An Input Hatch draws stock down through its throat. An Output Hatch has its drive above the
 discharge belt. The Fluid Hatch seats a valve or pump between seals. The Power Receiver and
 Generator Module put their contacts on opposite ends. A Control Panel operates the machine,
-reads charge and switches on charge thresholds. Each tier has its own trim and one to six marks.
+reads charge and switches on charge thresholds. The Drain Hatch exports
+liquid or gas. The Signal Interface processes numerical channels. The Hand Crank and Mechanical
+Power Receiver drive the mechanism directly. The Alternator Module converts shaft work to charge.
+Each tier has its own trim and one to six marks.
 
 | Grade | Base | Items/t | mB/t | FE/t |
 |---|---|---:|---:|---:|
@@ -58,6 +60,11 @@ rings at full output. One standard wire connection carries at most 10,000 FE/t. 
 power over those wires, use independent connections and enough compatible faces. A machine
 can still limit individual transfers and shared storage. Energy units are 100 J per FE and
 2,000 W per FE/t at 20 TPS.
+
+The [direct construction bills](frame-prices.csv) count the whole crafts needed for each structural
+drawing, including surplus frames. They exclude machine-specific parts and paid interfaces. Wooden
+Input and Output Hatches move at most one item every eight ticks. The basic Wooden Operator Panel
+stays mounted on its frame. The six graded Control Panels also work as detached information displays.
 
 ## Controls and Signals
 
@@ -151,11 +158,14 @@ Latex Works counts sheets drying towards its target. Each batch keeps its own dr
 deadline. A Deep Bore requires a matching installed lens on its linked line for a
 pinned order. A fluid target counts full cuts of the selected fluid.
 
+Loaded batch machines wake on their scheduled tick. After a missed deadline they use the next staggered poll and schedule forward once. The mill, signal line, restart, wet process and vessel comparisons use the same rule in Exile Sim. Historical client recordings retain their original polling rule. The reference files below predate the new timing and grade limits.
+
 ## Reproduction and Evidence
 
 Run from the repository root with Java 21, NeoForge 21.1.267 development artifacts and the Rust cache. Use the existing machine budget and testing queues.
 
 ```sh
+python3 -B tools/multiblocks/frame_designs.py
 python3 -B tools/multiblocks/industry.py
 python3 -B tools/multiblocks/industry.py --csv > /tmp/exile-industry.csv
 python3 -B tools/multiblocks/machine_frames.py --check
@@ -167,7 +177,45 @@ Review additions, removals, altered definitions and missing evidence before refr
 
 The retained [transfer trace](interface-parity.csv) is a **component test**. Each line contains initial left and right FE, room in a 100 FE sink, the two limits, zero-based tick, request bit, remaining left and right FE and stored FE. Sweep 324 cases for six ticks, consume up to 13 FE before tick 2, serialize and restore on the Rust side, then compare every tick in order. Demand samples on ticks 0 and 5. The paired Java path uses NeoForge EnergyStorage, PowerTransfer and Manifold FactoryLine. Rust uses exile-sim Line with the same event sequence. Compare bytes exactly. SHA-256 is `4ce4a22ada673f2fc89332dcbbdee610d024907926a00f8df78cabbaf16c134f`.
 
-Private NeoForge 21.1.267 GameTests exercised mounted hatches, blocked installation, material selection, tools, room tiers, stored state, panel exchange, two independent energy sources and actual machine output. Paired traces cover the Machine Shop, two Lumber Factory configurations, an Oritech powered furnace and a CelesTech resonant pulverizer. The native tests exercise their original controllers and required parts. A Survival route through every unlock, restart, multi-client and full client evidence remain separate checks. Preserve failures and keep predicted and observed traces separate.
+[Server checks and repeat instructions](../../tools/multiblocks/gametest/README.md) cover placement, tags, tools, powered recipes, machine output and failures. T16 passed 20 required tests. The compact set loaded 70 Core designs. It omits the two processes requiring Frontier materials and the 18 companion definitions. The geometry checks include every design and four rotations. A passing geometry check cannot establish loaded block behavior.
+
+The [reboot observations](evidence/restart/restart-server.csv) and [predictions](evidence/restart/restart-simulation.csv) record 262 tick steps and two initial samples. They matched through a pause, save, shutdown, verified copy, reload and restart. A separate unloaded part was refunded exactly once. Each GameTest server starts fresh level metadata. The two launch clocks are independent inputs. The test covers chunk and dimension storage. A normal dedicated world clock requires its own check.
+
+## Native World Upgrade
+
+In a private NeoForge 21.1.267 GameTest world, the Oritech furnace and the CelesTech Resonant Pulverizer ran together for 25 ticks. A second JVM loaded a checksum-verified copy of all 29 world files. The only jar change was the Oritech fork from 1.2.14 to a private 1.2.15 candidate. CelesTech reported 0.601.2 in both processes. GameTest starts a fresh world clock. The comparison uses working ticks and records the load interval separately.
+
+| Controller | Live Ticks | Completed At | FE Spent | Differences |
+| --- | ---: | ---: | ---: | ---: |
+| Powered Furnace | 400 | 67 | 3,886 | 0 |
+| Resonant Pulverizer | 750 | 400 | 12,000 | 0 |
+
+[Server](evidence/migration/native-server.csv) · [Independent Simulation](evidence/migration/native-simulation.csv) · [World And Load Boundary](evidence/migration/inputs.json) · [Comparison](evidence/migration/native-comparison.json)
+
+The initial 1.2.15 check found that the new plain-core policy disconnected previously working 1.2.14 cores. The compatibility reader checks the saved section palette before the loader adds a default port property. A legacy core keeps its existing access only when the controller still lists it. Explicit roles, the new plain state and ambiguous palettes receive no exception. A wrench change closes all cached old handlers. The test checks the controller, core, upper part, all six sides, fresh sealed core, all six wrench positions, inventory and energy.
+
+On read, the pulverizer retained its recipe ID and exactly 25 work units. Its normalized display temporarily read zero and its upper member was unavailable before the mod's load callback. One startup sample had no change. By the first processing tick both parts exposed all expected faces and progress agreed with the uninterrupted run. No player save was opened or rewritten. This exercise covers these two native constructions in a controlled world. Full-pack behavior and older saves with different mod histories remain separate checks.
+
+## Numerical Control
+
+[Signal Reference](evidence/controls/inputs.json) · [In Game](evidence/controls/signal-server.csv) · [Exile Sim](evidence/controls/signal-simulation.csv) · [Comparison](evidence/controls/signal-comparison.json)
+
+All 21 tests in the controlled run passed. Each of the two faces reported the same shared output table. One interlock stopped work at high stock, failed closed on loss of its signal and obeyed Hold despite demand. The wired Lumber Factory produced 72 oak planks from 12 stripped oak logs using 4,800 FE. A reserve left one on the table and 71 in the destination. Across 550 recorded ticks, the independently configured Rust factory simulation matched all 14 fields per tick. The reference machine and native tests added 1,815 matching observations in the same run. Fifteen edited copies of the logs were rejected. This test used two server-side fake players and a live wire network.
+
+## Manual Operation
+
+[In Game](evidence/manual/hand-server.csv) · [Exile Sim](evidence/manual/hand-simulation.csv) · [Comparison](evidence/manual/hand-comparison.json) · [Fixture](evidence/manual/inputs.json)
+
+The first operator fixture moved gravel but produced no flint. After selecting the empty slot and passing the held stack, the survival server player paid for four turns. The controller stayed still through Hold, refused an out-of-reach attempt and recovered after the crank was taken off and refitted. The initial 40-tick recovery fell to 36 with steady timing. Engineering 50 and steady timing together reduced it to 32. All 196 states, amounts and costs matched the Rust simulation. This used an embedded test connection.
+
+## Create Power
+
+| Rig | Minecraft | Exile Sim | Comparison |
+| --- | --- | --- | --- |
+| Gravel Riddle | [Shaft](evidence/rotation/rotor-server.csv) | [Work](evidence/rotation/rotor-simulation.csv) | [242 ticks](evidence/rotation/rotor-comparison.json) |
+| Shared receiver | [Alternators](evidence/rotation/dynamo-server.csv) | [Charge](evidence/rotation/dynamo-simulation.csv) | [242 ticks](evidence/rotation/dynamo-comparison.json) |
+
+The [fixtures](evidence/rotation/inputs.json) matched at every observed tick. The direct shaft used 2,432 J for two pieces of flint, including 32 J lost at disengagement. Two alternators supplied 16,000 FE from 1,836,544 J of shaft work, accounting for 236,544 J of heat. Both unloaded when the shared battery filled. The sources were Creative Motors used as controlled test equipment.
 
 ## Remaining Work
 

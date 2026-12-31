@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.geo.bore;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
@@ -95,7 +96,8 @@ public final class DeepBoreGameTest {
             DeepBore.setLens(master, samples.split(1));
             var drilled = DeepBore.cut(master, level, 80);
             h.assertTrue(drilled.items() == 80 && count(DeepBore.items(master, level), Items.ANCIENT_DEBRIS) > 0,
-                    "the barrel receives debris");
+                    "the spoil bin receives debris, got "+drilled+" with "+DeepBore.lens(master)+
+                            " and "+count(DeepBore.items(master,level),Items.ANCIENT_DEBRIS)+" debris");
             h.assertTrue(DeepBore.lens(master).is(Items.NETHERITE_INGOT) && DeepBore.lens(master).getCount() == 1,
                     "cutting retains the sample");
             BeamCharge.fill(master, DeepBore.CUT_FE, DeepBore.CHARGE_FE);
@@ -106,6 +108,10 @@ public final class DeepBoreGameTest {
             IItemHandler spoil = DeepBore.items(master, level);
             h.assertTrue(spoil != null && count(spoil, Items.RAW_IRON) > 0, "the hematite lens brings up raw iron");
             h.assertTrue(count(spoil, Items.RAW_IRON) < 40, "mixed: rubble comes up too");
+            var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
+            h.assertTrue(scene.inputs().isEmpty() && scene.outputs().stream().mapToInt(ProcessWork.Goods::units).sum() == 40
+                    && scene.outputs().stream().filter(g -> g.sample().is(Items.RAW_IRON)).mapToInt(ProcessWork.Goods::units).sum()
+                    == count(spoil, Items.RAW_IRON), "the cut carries the accepted mix and leaves the lens in place");
             h.assertTrue(BeamCharge.get(master) == DeepBore.CHARGE_FE - DeepBore.CUT_FE, "the cut spent its charge");
 
             MachinePlates.refresh(master);
@@ -116,7 +122,7 @@ public final class DeepBoreGameTest {
             level.destroyBlock(roof, true);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the roof unforms the bore");
             IItemHandler standing = level.getCapability(Capabilities.ItemHandler.BLOCK, spoilAt, null);
-            h.assertTrue(standing != null && count(standing, Items.RAW_IRON) > 0, "the barrel stands with its spoil");
+            h.assertTrue(standing != null && count(standing, Items.RAW_IRON) > 0, "the bin stands with its spoil");
             boolean lensDropped = level.getEntitiesOfClass(ItemEntity.class, new AABB(controller).inflate(6),
                     e -> GemStacks.gem(e.getItem()).map("apotheosis:core/ballast"::equals).orElse(false)).size() > 0;
             h.assertTrue(lensDropped, "the lens drops");

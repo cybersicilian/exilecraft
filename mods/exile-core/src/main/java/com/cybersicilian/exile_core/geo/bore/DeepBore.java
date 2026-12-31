@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.geo.bore;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.units.LaserPower;
@@ -170,15 +172,17 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource, Queu
 
     static Cut cut(FormedMachine m, ServerLevel level, int jobs, ItemStack selectedLens) {
         if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, CUT_FE)) return new Cut(0, 0, Step.NO_BEAM);
+        var work = new ProcessWork.Operation();
         BoreSpec spec = BoreSpec.of(m.definition());
         Optional<BoreSpec.Lens> lens = spec.lens(selectedLens);
         if (lens.isPresent() && lens.get().fluidLens()) {
             IFluidHandler well = well(m, level);
             FluidStack up = new FluidStack(lens.get().fluid(), lens.get().mb() * Math.max(1, jobs));
             if (well == null || well.fill(up.copy(), IFluidHandler.FluidAction.SIMULATE) < up.getAmount()) return new Cut(0, 0, Step.WELL_FULL);
-            BeamCharge.drain(be, CUT_FE);
-            well.fill(up, IFluidHandler.FluidAction.EXECUTE);
-            return done(m, level, new Cut(0, up.getAmount(), Step.CUT));
+            int filled = well.fill(up.copy(), IFluidHandler.FluidAction.EXECUTE);
+            if (filled <= 0) return new Cut(0, 0, Step.WELL_FULL);
+            work.output().fluid(up, filled);
+            return done(m, level, be, work, new Cut(0, filled, Step.CUT));
         }
         IItemHandler spoil = items(m, level);
         if (spoil == null) return new Cut(0, 0, Step.SPOIL_FULL);
@@ -186,15 +190,17 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource, Queu
         for (int i = 0; i < Math.max(1, jobs); i++) {
             ItemStack up = new ItemStack(spec.roll(lens, level.random));
             if (!ItemHandlerHelper.insertItemStacked(spoil, up, true).isEmpty()) break;
-            ItemHandlerHelper.insertItemStacked(spoil, up, false);
+            if (!ItemHandlerHelper.insertItemStacked(spoil, up.copy(), false).isEmpty()) break;
+            work.output().add(up);
             items++;
         }
         if (items == 0) return new Cut(0, 0, Step.SPOIL_FULL);
-        BeamCharge.drain(be, CUT_FE);
-        return done(m, level, new Cut(items, 0, Step.CUT));
+        return done(m, level, be, work, new Cut(items, 0, Step.CUT));
     }
 
-    private static Cut done(FormedMachine m, ServerLevel level, Cut c) {
+    private static Cut done(FormedMachine m, ServerLevel level, BlockEntity be, ProcessWork.Operation work, Cut c) {
+        BeamCharge.drain(be, CUT_FE);
+        ProcessWork.chute(m, m.data().getInt(PERIOD), work);
         MachineRecord.add(m, Math.max(1, c.items()));
         level.playSound(null, m.controllerPos(), SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 0.5f, 1.6f);
         m.changed();
@@ -228,12 +234,12 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource, Queu
 
     @Nullable
     static IItemHandler items(FormedMachine m, Level level) {
-        return cell(m, SPOIL).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, SPOIL).map(p -> KeptStores.access(m,Capabilities.ItemHandler.BLOCK,p)).orElse(null);
     }
 
     @Nullable
     static IFluidHandler well(FormedMachine m, Level level) {
-        return cell(m, WELL).map(p -> level.getCapability(Capabilities.FluidHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, WELL).map(p -> KeptStores.access(m,Capabilities.FluidHandler.BLOCK,p)).orElse(null);
     }
 
     @Override

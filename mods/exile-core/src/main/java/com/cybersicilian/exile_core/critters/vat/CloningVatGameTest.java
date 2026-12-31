@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.critters.vat;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
@@ -111,6 +112,10 @@ public final class CloningVatGameTest {
             h.assertTrue(barrel != null && ItemHandlerHelper.insertItemStacked(barrel, new ItemStack(feed.get(), CloningVat.FEED_PER_CLONE + 2), false).isEmpty(), "feed goes in");
             h.assertTrue(CloningVat.grow(master, level) == CloningVat.Step.GREW, "the first step grows");
             h.assertTrue(CloningVat.feedCount(barrel) == 2, "the first step took the clone's feed");
+            var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
+            h.assertTrue(scene.inputs().size() == 1 && scene.inputs().getFirst().sample().is(feed.get())
+                    && scene.inputs().getFirst().units() == CloningVat.FEED_PER_CLONE && scene.outputs().isEmpty(),
+                    "only the paid feed enters the vat");
             h.assertTrue(BeamCharge.get(master) == CloningVat.CHARGE_FE - CloningVat.STEP_FE, "the step spent its charge");
 
             MachinePlates.refresh(master);

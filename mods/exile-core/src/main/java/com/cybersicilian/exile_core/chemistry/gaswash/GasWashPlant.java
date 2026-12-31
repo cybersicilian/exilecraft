@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.SharedSupply;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
@@ -302,6 +303,7 @@ public final class GasWashPlant implements StockMachine {
         var gas = available(supply, graded);
         int per = yieldFor(gas, graded);
         if (metal.isEmpty() || per == 0) return 0;
+        var ore=s.kind();
         int gasMb = gasPerOre(), fe = fePerOre(), washed = 0;
         for (int i = 0; i < Math.max(1, jobs) * BATCH && s.count() > 0; i++) {
             ItemStack out = metal.copyWithCount(per);
@@ -311,6 +313,9 @@ public final class GasWashPlant implements StockMachine {
             washed++;
         }
         if (washed == 0) return 0;
+        ProcessWork.commit(m, PanelReadings.period(m,BASE_TICKS),
+                new ProcessWork.Batch().add(ore,washed).fluid(gas,washed*gasMb),
+                new ProcessWork.Batch().add(metal,washed*per));
         MachineRecord.add(m, washed * per);
         save(m, s);
         level.playSound(null, m.controllerPos(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.8f, 1f);

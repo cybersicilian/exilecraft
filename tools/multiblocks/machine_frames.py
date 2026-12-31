@@ -17,6 +17,11 @@ MARKS = {
     'receiver': ['   # ', '  #  ', '#####', '  #  ', ' #   '],
     'generator': ['  #  ', '# # #', ' ### ', '# # #', '  #  '],
     'fluid': ['  #  ', '  #  ', ' # # ', '#   #', ' ### '],
+    'drain': ['  #  ', ' # # ', '#   #', ' ### ', '  #  '],
+    'signal': [' #  #', ' #  #', '## ##', '  #  ', '  #  '],
+    'shaft': [' ### ', '# # #', '#####', '# # #', ' ### '],
+    'dynamo': ['  #  ', ' #   ', '#####', '   # ', '  #  '],
+    'crank': ['  ## ', ' #  #', ' #   ', '  #  ', '  #  '],
     'panel': ['#####', '#   #', '#####', '     ', '# # #'],
     'meter': ['  #  ', '# # #', '# # #', '# # #', '#####'],
     'relay': ['##   ', ' #  #', ' # # ', ' ##  ', ' #   '],
@@ -34,7 +39,7 @@ def model(role, trim):
         parts += [block(s, 0, 0, 2, 16, 1, trim), block(2, s, 0, 12, 2, 1, trim)]
         for t in (0, 14):
             parts.append(block(s+.5, t+.5, -.1, 1, 1, .1, 'plate'))
-    if role in ('input', 'output', 'fluid'):
+    if role in ('input', 'output', 'fluid', 'drain'):
         for y in (3, 11):
             parts.append(block(3, y, .2, 10, 2, .6, 'plate'))
         parts.append(block(4, 5, .3, 8, 6, .5, 'iron'))
@@ -44,7 +49,7 @@ def model(role, trim):
     for row, line in enumerate(MARKS[role]):
         for col, ch in enumerate(line):
             if ch == '#':
-                parts.append(block(5.5+col, 9.5-row, 0, 1, 1, .3, 'cobalt' if role == 'fluid' else 'ivory'))
+                parts.append(block(5.5+col, 9.5-row, 0, 1, 1, .3, 'cobalt' if role in ('fluid', 'drain') else 'ivory'))
     tex = {name: 'exile_core:formed/mill/stock_'+code for name, code in PALETTE.items()}
     tex['particle'] = tex[trim]
     return {'textures': tex, 'elements': parts}
@@ -58,6 +63,18 @@ TIERS = {
     'cobalt': (5, 8, ['SRPRS', 'RR RR', 'P   P', 'RR RR', 'SRPRS']),
     'duratium': (8, 12, ['SRPPRS', 'RSRRSR', 'PR  RP', 'PR  RP', 'RSRRSR', 'SRPPRS']),
 }
+WOOD = {'wooden_input_hatch':('input',['P P','RLR',' P ']),
+        'wooden_output_hatch':('output',[' P ','RLR','P P']),
+        'wooden_operator_panel':('panel',['PPP','RCR','PLP'])}
+
+
+def wooden_recipe(name, pattern):
+    materials = {'P':'minecraft:planks','R':'c:rods/wooden','C':'exile_tinkers:cordage','L':'c:leathers'}
+    return {'type':'exile_core:shaped', 'category':'misc', 'pattern':pattern,
+            'key':{k:{'item' if k=='C' else 'tag':t} for k,t in materials.items() if k in ''.join(pattern)},
+            'result':{'id':'exile_core:'+name,'count':1}}
+
+
 PALETTE.update(primitive='h_65432f', steel='f_758698', duratium='a_80beba')
 
 
@@ -79,7 +96,9 @@ def textures(trim):
     return tex
 
 
-def frame_model(grade):
+def frame_model(grade, assembled=False):
+    # JoinedFrames trims the outer four texels of any face against the same material.
+    # Keep end caps, bolt heads and longitudinal rail ends in this band.
     # Open struts at the corners, inset webs, bolted cover plates on all six sides.
     parts = [block(1, 1, 1, 14, 14, 14, 'iron' if grade!='primitive' else 'primitive')]
     for a in (0, 14):
@@ -91,6 +110,19 @@ def frame_model(grade):
                 metal = 'black' if grade=='primitive' else 'plate'
                 parts.extend([block(a,b,s,1,1,.4,metal),block(a,s,b,1,.4,1,metal),block(s,a,b,.4,1,1,metal)])
         parts.extend([block(4,4,s,8,8,.4,grade),block(4,s,4,8,.4,8,grade),block(s,4,4,.4,8,8,grade)])
+    if assembled:
+        # Slim uprights and rails on constructed supports. The adapted body
+        # occupies the middle, so keep a clear view through the truss.
+        parts = parts[1:13]
+        band = 'primitive' if grade == 'primitive' else 'plate'
+        for x in (0, 13.75):
+            for z in (0, 13.75):
+                for y in (1.8, 13.4):
+                    parts.append(block(x,y,z,2.25,.8,2.25,band))
+        # End plates are local to exposed sides. JoinedFrames omits their
+        # geometry at a connection, leaving the longitudinal rails unbroken.
+        for q in (.45,14.95):
+            parts.extend([block(1.5,.35,q,13,1.25,.6,band), block(q,.35,1.5,.6,1.25,13,band)])
     return {'textures': textures(grade), 'elements': parts}
 
 
@@ -110,15 +142,37 @@ def facade(role, trim):
 
 def surface_layers(role, trim):
     base = facade(role,trim)
+    if role == 'panel':
+        # A fitted cabinet has one continuous mounting rail. The paid tile remains
+        # visible beyond instrument detail range, on a loose frame, and with F1.
+        for suffix, parts in {
+            '_base': [block(0,0,-.38,16,16,1.38,'black' if trim!='primitive' else 'iron')],
+            '_rim': [block(15,0,-.92,1,16,.54,trim),block(14.75,1,-.64,.25,14,.26,'plate')],
+            '_bolt': [block(15.16,15.16,-1.1,.68,.68,.18,'plate')],
+            '_bridge': [block(15.46,2.5,-.47,.54,11,.09,'iron')],
+        }.items():
+            yield suffix, {'textures': base['textures'], 'elements': parts}
     # Separate sliding gates and contact shoes from the fixed trim. Local north is the working side.
     parts = base['elements']
     moving = []
-    if role in ('input','output','fluid'):
+    if role in ('input','output','fluid','drain'):
         moving.append(block(4.25,5,5.72,7.5,.75,.25,trim))
         moving.append(block(4.25,5.75,5.80,7.5,.25,.20,'black'))
     if role in ('generator','receiver'):
         for x in (3.25,11.25):
             moving.append(block(x,7,5.25,1.5,2,.40,'ivory'))
+    if role in ('shaft','dynamo'):
+        parts += [block(4,4,5.75,8,8,1,'iron'),block(5,5,5.3,6,6,1,'black')]
+        moving += [block(6,6,3.85,4,4,2,trim),block(7,7,3.75,2,2,.20,'plate'),block(7.5,9,3.6,1,2,.25,'ivory')]
+    if role=='crank':
+        parts += [block(6,6,5.8,4,4,1,'black'),block(7,7,5.1,2,2,1.3,trim)]
+        moving += [block(7,7,4.4,2,6,1,trim),block(7,11,2.2,2,2,2.2,'plate')]
+    if role in ('meter','relay','signal'):
+        # Vertical track at the left of the stamped symbol. A distinct lower notch means no reading.
+        parts += [block(2.5,3,6.15,2,10,.45,'iron'), block(2.5,2.4,6.02,2,.40,.55,'red')]
+        for y in (3.5,7.5,11.5):
+            parts.append(block(2.5,y,5.95,1,.25,.25,'plate'))
+        moving += [block(2.25,3.3,5.65,2.5,.65,.30,'ivory'),block(4.75,3.45,5.70,.4,.35,.25,trim)]
     for e in parts+moving:
         for key in ('from','to'):
             e[key][2] = round(e[key][2]-7.65,3)
@@ -146,7 +200,10 @@ def resources():
         full = 'exile_core:' + name
         yield ASSETS / f'models/block/{name}.json', frame_model(metal)
         yield ASSETS / f'models/item/{name}.json', {'parent': 'exile_core:block/'+name}
-        yield ASSETS / f'blockstates/{name}.json', {'variants': {'': {'model': 'exile_core:block/'+name}}}
+        yield ASSETS / f'models/block/{name}_joined.json', frame_model(metal, assembled=True)
+        yield ASSETS / f'blockstates/{name}.json', {'variants': {
+            'bound=false': {'model':'exile_core:block/'+name},
+            'bound=true': {'model':'exile_core:block/'+name+'_joined'}}}
         yield DATA / f'loot_table/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{
             'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': full}],
             'conditions': [{'condition': 'minecraft:survives_explosion'}]}]}
@@ -158,6 +215,21 @@ def resources():
             for suffix, layer in surface_layers(role,metal):
                 yield ASSETS / f'models/formed/facades/{name}{suffix}.json', layer
             yield DATA / f'recipe/{name}.json', module_recipe(panel,metal,TIERS)
+    for role in ('meter','relay'):
+        for metal in TIERS:
+            name = ('' if metal=='brass' else metal+'_')+'charge_'+role
+            yield ASSETS / f'models/item/{name}.json', facade(role,metal)
+            for suffix, layer in surface_layers(role,metal):
+                yield ASSETS / f'models/formed/facades/{name}{suffix}.json',layer
+    for name,(role,pattern) in WOOD.items():
+        yield ASSETS / f'models/item/{name}.json', facade(role,'primitive')
+        for suffix,layer in surface_layers(role,'primitive'):
+            yield ASSETS / f'models/formed/facades/{name}{suffix}.json',layer
+        yield DATA / f'recipe/{name}.json',wooden_recipe(name,pattern)
+    # One half of a double strap between adjacent fitted housings.
+    yield ASSETS / 'models/formed/facades/clasp.json', {'textures': textures('iron'), 'elements': [
+        part for y in (3,11.5) for part in (block(14.28,y,-1.84,1.72,1.5,.19,'iron'),
+                                            block(14.58,y+.38,-1.99,.68,.74,.15,'plate'))]}
     yield from stock_resources()
     # Legacy states are retained. The actual fitted item is rendered once, by the master.
     yield ASSETS / 'blockstates/fitted_machine_frame.json', {

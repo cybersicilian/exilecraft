@@ -8,7 +8,7 @@ import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.google.gson.Gson;
 import com.google.gson.JsonParser;
 import java.io.IOException;
-import java.util.Arrays;
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.EnumMap;
@@ -32,10 +32,10 @@ public final class FramePlans {
         return index.sites().getOrDefault(side,List.of());
     }
 
-    public static void reload(ResourceManager manager, Map<ResourceLocation,MultiblockDefinition> definitions) {
-        var file=manager.getResource(ResourceLocation.parse("exile_core:exile/interface_frames.json"));
+    static Map<ResourceLocation,InterfacePlan> read(ResourceManager manager,
+                                                     Map<ResourceLocation,MultiblockDefinition> definitions,String table) {
+        var file=manager.getResource(ResourceLocation.parse("exile_core:exile/"+table+".json"));
         Map<ResourceLocation,InterfacePlan> next=new HashMap<>();
-        Map<ResourceLocation,Integer> minimumGrades = new HashMap<>();
         if (file.isPresent()) try (var reader=file.get().openAsReader()) {
             Gson gson=new Gson();
             for (var e:JsonParser.parseReader(reader).getAsJsonObject().entrySet()) {
@@ -43,25 +43,25 @@ public final class FramePlans {
                 var def=definitions.get(id);
                 if (def==null) continue;
                 var p=gson.fromJson(e.getValue(),InterfacePlan.class);
-                // The four legacy profiles accept every grade. New profiles can specify
-                // a load-bearing minimum without changing the rack or the saved pattern.
-                var data=e.getValue().getAsJsonObject();
-                if (data.has("minimum_grade")) {
-                    int grade=Arrays.asList(MachineFrame.GRADES).indexOf(data.get("minimum_grade").getAsString());
-                    if (grade<0) throw new IllegalArgumentException("Unregistered frame grade for "+id);
-                    minimumGrades.put(id,grade);
-                }
-                var pattern=def.pattern();
-                if (pattern.layers().equals(p.layers()) && pattern.controller()==p.controller().charAt(0)
-                        && pattern.keys().containsKey(p.frame().charAt(0))) next.put(id,p);
+                var pattern=eligible(def);
+                if (p.matches(pattern)) next.put(id,p);
+                else com.cybersicilian.exile_core.ExileCore.LOGGER.warn(
+                        "Changed structural pattern or material alternatives for {}, keeping original construction",id);
             }
         } catch (IOException ex) {
             throw new IllegalArgumentException("Invalid Machine Frame table",ex);
         }
+        return next;
+    }
+
+    public static void reload(ResourceManager manager, Map<ResourceLocation,MultiblockDefinition> definitions) {
+        var next=read(manager,definitions,"interface_frames");
+        SiteFrames.reload(manager,definitions);
+        NativeFrames.reload(manager);
         var variants=new HashMap<ResourceLocation,MultiblockDefinition>();
         var sites=new EnumMap<Direction,List<FrameAssembly.Site>>(Direction.class);
         next.forEach((id,plan)->{
-            var variant=compile(definitions.get(id),plan,minimumGrades.getOrDefault(id,0));
+            var variant=compile(definitions.get(id),plan);
             variants.put(id,variant);
             var pattern=variant.pattern();
             var controller=pattern.keys().get(pattern.controller());
@@ -85,9 +85,21 @@ public final class FramePlans {
     static InterfacePlan get(ResourceLocation id, FormSpec spec) {
         var p=index.plans().get(id);
         if (p==null) return null;
-        char key=p.frame().charAt(0);
-        return !spec.keep().contains(key) && "frame".equals(spec.parts().get(key))
-                && spec.parts().values().containsAll(p.ports().values()) ? p : null;
+        if (!spec.parts().values().containsAll(p.ports().values())) return null;
+        if (!p.frame().equals("@") && !bearing(p,spec,p.frame())) return null;
+        for (var additional:p.members()) if (!bearing(p,spec,additional)) return null;
+        return p;
+    }
+
+    private static boolean bearing(InterfacePlan plan,FormSpec spec,String key) {
+        char mark=key.charAt(0);
+        String role=spec.partOf(mark,plan.controller().charAt(0));
+        if (spec.keep().contains(mark) || plan.ports().containsValue(role)) return false;
+        // Old plans only name simple frame, footing, stake or post keys.
+        if (plan.structural().isEmpty()) return Set.of("frame","footing","post","stakes").contains(role);
+        if (!role.equals(plan.structural().get(key))) return false;
+        return Set.of("frame","footing","post","stakes","floor","base","legs","tower").contains(role)
+                || ("glazing".equals(role) && "greenhouse".equals(spec.group()) && mark=='P');
     }
 
     static InterfacePlan.Offset offset(BlockPos o) { return new InterfacePlan.Offset(o.getX(),o.getY(),o.getZ()); }
@@ -96,12 +108,28 @@ public final class FramePlans {
         return get(def.id(),spec)==null ? null : index.variants().get(def.id());
     }
 
-    private static MultiblockDefinition compile(MultiblockDefinition def, InterfacePlan p, int minimum) {
+    /** Legacy containers and saves retain their original access. Dedicated
+     * bins for block products require a worker crate or a machine hopper.
+     * Intersect with the pack's declared options, never add a matcher. */
+    static MultiblockPattern eligible(MultiblockDefinition def) {
         var base=def.pattern();
+        if (!def.properties().has("bulk_bins")) return base;
         var keys=new HashMap<>(base.keys());
-        keys.put(p.frame().charAt(0),Arrays.stream(MachineFrame.GRADES).skip(minimum)
+        for (var symbol:def.properties().getAsJsonArray("bulk_bins")) {
+            char k=symbol.getAsString().charAt(0);
+            var containers=keys.getOrDefault(k,List.of()).stream().filter(m->m.kind()==BlockMatcher.Kind.EXACT
+                    && (m.value().equals("exile_core:work_crate") || m.value().equals("minecraft:hopper"))).toList();
+            keys.put(k,containers);
+        }
+        return new MultiblockPattern(base.layers(),base.controller(),Map.copyOf(keys),base.addonSlots(),base.addons());
+    }
+
+    static MultiblockDefinition compile(MultiblockDefinition def, InterfacePlan p) {
+        var base=eligible(def);
+        var keys=new HashMap<>(base.keys());
+        keys.put(p.frame().charAt(0),p.grades().stream()
                 .map(g -> BlockMatcher.parse("exile_core:"+g+"_machine_frame")).toList());
-        var variant=new MultiblockPattern(base.layers(),base.controller(),Map.copyOf(keys),base.addonSlots(),base.addons());
+        var variant=new MultiblockPattern(p.layers(),base.controller(),Map.copyOf(keys),base.addonSlots(),base.addons());
         return new MultiblockDefinition(def.id(),variant,def.recheckTicks(),def.properties(),def.upgrades(),def.act());
     }
 }

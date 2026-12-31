@@ -22,6 +22,8 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+import com.cybersicilian.exile_core.multiblock.form.ProcessFeed;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.work.Step;
 import java.util.ArrayList;
@@ -105,6 +107,7 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource, Q
 
     static void save(FormedMachine m, FormedStock s) {
         s.write(m.data(), STOCK, m.level().registryAccess());
+        ProcessFeed.stock(m, s.total());
         m.changed();
     }
 
@@ -238,7 +241,9 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource, Q
         List<ItemStack> made = Machining.parts(level, s.kind(), ShopPanel.plan(m), n, laser);
         if (made.isEmpty() || !s.fits(made) || !FormedEnergyFaces.Charge.spend(m, CHARGE, n * feFor(m))) return 0;
         for (ItemStack p : made) s.lay(p.copy());
+        var stock = s.kind();
         s.use(n);
+        ProcessWork.commit(m, m.data().getInt(PERIOD), new ProcessWork.Batch().add(stock,n), new ProcessWork.Batch().addAll(made));
         MachineRecord.add(m, n);
         save(m, s);
         level.playSound(null, m.controllerPos(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.6f, 1.3f);

@@ -157,10 +157,10 @@ public final class FormService {
                 int size = pattern.cells(0).size();
                 out.add(new Candidate(id, def, spec, anchored, size, false));
                 var modular = FramePlans.alternative(def, spec);
-                if (modular != null) out.add(new Candidate(id, modular, spec, anchored, size, true));
+                if (modular != null) out.add(new Candidate(id, modular, spec, anchored, modular.pattern().cells(0).size(), true));
             });
         });
-        out.sort(Comparator.comparingInt(Candidate::size).reversed().thenComparing(c -> c.id().toString()));
+        out.sort(Comparator.comparingInt(Candidate::size).reversed().thenComparing(c -> c.id().toString()).thenComparing(c -> !c.modular()));
         return out;
     }
 
@@ -175,6 +175,21 @@ public final class FormService {
         }
         var plan = c.modular() ? FramePlans.get(c.id(), c.spec()) : null;
         if (c.modular() && plan == null) return false;
+        if (!KeptStores.available(level,controller,layout,plan)) return false;
+        // If a modular footing is underway, a failed grade/shape check must
+        // never turn the upper machine into its unframed legacy counterpart.
+        if (!c.modular()) {
+            var alternative=FramePlans.alternative(c.def(),c.spec());
+            var profile=FramePlans.get(c.id(),c.spec());
+            if (alternative!=null && profile!=null && (!profile.posts().isEmpty()
+                    || alternative.pattern().layers().size()>c.def().pattern().layers().size())) {
+                char key=profile.frame().charAt(0);
+                for (var frame:alternative.pattern().cellsOf(key,p.rotation())) {
+                    var at=controller.offset(frame.dx(),frame.dy(),frame.dz());
+                    if (!level.isLoaded(at) || level.getBlockState(at).getBlock() instanceof MachineFrame) return false;
+                }
+            }
+        }
         Map<BlockPos, BlockState> originals = new LinkedHashMap<>();
         Map<BlockPos, CompoundTag> saved = new LinkedHashMap<>();
         for (FormLayout.PartCell cell : layout.cells()) {
@@ -184,6 +199,8 @@ public final class FormService {
             if (FormedParts.isFormed(state)) return false;   // already part of a machine
             if ((state.getBlock() instanceof MachineFrame) != (plan != null && cell.key() == plan.frame().charAt(0))) return false;
             if (state.isAir() && !offset.equals(BlockPos.ZERO)) continue;
+            if (state.getBlock() instanceof MachineFrame frame
+                    && !plan.grades().contains(MachineFrame.GRADES[frame.grade])) return false;
             if (MachineFrame.staged(state)) {
                 if (plan==null || !(level.getBlockEntity(at) instanceof FormedPartBlockEntity part)
                         || !FrameAssembly.fits(part,plan,offset,p.rotation())) return false;
@@ -201,6 +218,7 @@ public final class FormService {
             BlockPos at = controller.offset(offset);
             if (!MachineFrame.staged(level.getBlockState(at))) level.removeBlockEntity(at); // do not spill a chest
             var bound = state.getBlock() instanceof MachineFrame ? state.setValue(MachineFrame.BOUND,true)
+                    .setValue(MachineFrame.CLAD,MachineFrame.integrated(plan,c.spec().model(),offset,p.rotation()))
                     : FormedBlock.formedFrom(FormRegistry.PART.get().defaultBlockState(),state,level,at);
             level.setBlock(at,bound,QUIET);
             if (level.getBlockEntity(at) instanceof FormedPartBlockEntity part) {

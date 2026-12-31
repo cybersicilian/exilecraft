@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.crafting;
 import com.cybersicilian.exile.rules.units.ResonancePower;
 import com.cybersicilian.exile_core.compat.resonance.LiquidResonance;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.power.ResonanceCoilBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -68,6 +69,7 @@ final class CairnConfluence {
             m.data().putInt(LINKS,links);
             m.changed();
         }
+        if (!MachineSettings.running(m)) return;
         if (!RitualRules.canGenerate(m.data().getInt("cairn_tier"),StarAura.charged(m),
                 (links & Anchor.ALTAR.bit())!=0,free,HeartbloodCircle.cups(m))) return;
 

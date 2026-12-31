@@ -1,0 +1,49 @@
+{
+  "actions": [
+    "M3845-DRIVE-SAFETY OK",
+    "M3845-DYNAMO-CONFIG 2847,256,16,16000",
+    "M3845-DYNAMO-END OK",
+    "M3845-ROTOR-CONFIG 3511,64,2,1200",
+    "M3845-ROTOR-END OK"
+  ],
+  "harness": {
+    "DriveLineTest.java": "7228a23d899c5d36c6d8711e49e3e2fc27a8a6f2a4947b3d96ec45d9bcc3583a",
+    "LineTest.java": "130c104cca64bcc5346ff45af345fc8ba3d095bf0d82eed3860b5698f9c94f1b",
+    "ManualLineTest.java": "a53d2e89a9be3bb23c3599dd7a5f22b7bdcec44765c9162ca04b2f90b97b5660",
+    "ManualSafetyTest.java": "e7c4fcb8fee3da26bbfb81ea6142c991c6e6cc4fc9c94cb00a2db49711c4b351",
+    "MigrationTest.java": "915b555ab7eeb1c70d71520538cf5c26de2e206d76aeecfba669ae5687b51c9f",
+    "NativeTest.java": "7a5009bb60931d88c58c618c03e82fb968118551b3da099651f83ef6fba82d56",
+    "PortableTest.java": "ca5b0f8b47a59d53da81d323d0701c37ee28de5a9097cc4d5257d8e065ebf92b",
+    "RestartTest.java": "0d898d655869f93e8c8ee0c8ef08a22664ff6772452d8364f996449aed202154",
+    "SignalLineTest.java": "3dfad414b3222d8d5cb6ca52c28af6cced97c2e08d93a9862d320ebfc831b0ac",
+    "Suite.java": "ee66fb7eec7a681fddf32b73d284878d7c6dac36ce79a340a71ab1b4bfebde13",
+    "TestEnd.java": "58a6297a3759068e7b0b984bcae84799e331083d45f26fe5bd7ae17660742e13",
+    "TestPlayers.java": "04057c8e43d73a971312b6b22f8deb06b7cda043df0774f4ff59b5815ccccbee"
+  },
+  "jars": {
+    "celestech-0.1.10-alpha-1.21.1-neoforge.jar": "b62633ee0ed5bb03969355b7edfc7c4e0e5a883c6ff26d2d70892c8ad8914659",
+    "create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "createaddition-1.7.2.jar": "71e9c3ac39089e72c1e47a129a44e41eb55efc9534eecfdead8da8fb64313414",
+    "oritech-neoforge-1.21.1-1.2.14.jar": "7bc5ebfaea9217d445e5a65f9a784795dab0fdf4441d08f3381cbc26e6cd9c8b"
+  },
+  "java": "21",
+  "machinery": {
+    "FaceRack": "9ffc6c2cebdb505a99053a41dabb8b8bee9063baded89f0159ff59b61310e572",
+    "FormedStress": "8c3d4082b19d906def4e38f9edc321e9ea85f6001ce9f076c8c8f80f2d17b214",
+    "FrameDrives": "16db49ccc531201c0152a091849c7bf6b7bd5d1e7c4ebdf07aba33539e500c82",
+    "FrameSocket": "4d728b1bdf67a5cefdc0d98f901ffd97426ded8a516ae0309ad88e2a5eec6f73",
+    "HandProcess": "e19168a5013873758ecc97fbc3230eb3a1a90343caba9683100ddb31a0d85577",
+    "KineticSpeed": "c6af2e3b4080be9ad52ddf9f5355fc4a3305aa7c2d160283075ce5c2be17f108",
+    "RotaryDrive": "ca8169af3c57d211105f8a7c2d0e3dec91c94459b159c4212aeb31eaaea2a152"
+  },
+  "minecraft": "1.21.1",
+  "neo": "21.1.267",
+  "simulation": {
+    "hand.rs": "7198f6359db824ea3abf7529c6c5b9fed38688b446848e199825dde186c727cb",
+    "native.rs": "361d796ff19844548cc1ea98d307fd3e6f067f643beb79501ee6157a8c486df5",
+    "restart.rs": "a941dfc76c368850f3fff9966c1e29f8f361b401b53c66b2819e39c4b3e9eb28",
+    "rotor.rs": "156489d24cfeb6bd84e943fba16f2c1ccad97621d6dc4a9ea1a19f1e2084036c",
+    "signal.rs": "aa7515fb52b3aa527a211441165ddaa70199da249cc0500c447ae61626a58a14"
+  },
+  "tests": 28
+}

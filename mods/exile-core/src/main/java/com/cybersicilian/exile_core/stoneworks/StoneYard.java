@@ -15,6 +15,8 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+import com.cybersicilian.exile_core.multiblock.form.ProcessFeed;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
 import java.util.Optional;
@@ -186,8 +188,10 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
         if (product.isEmpty()) return 0;
         int n = Math.min(Math.min(y.count(), Math.max(1, jobs) * BATCH), y.room(product));
         if (n <= 0) return 0;
+        var stone = y.kind();
         y.use(n);
         y.lay(product, n);
+        ProcessWork.commit(m, m.data().getInt(PERIOD), new ProcessWork.Batch().add(stone,n), new ProcessWork.Batch().add(product,n));
         MachineRecord.add(m, n);
         save(m, level, y);
         level.playSound(null, m.controllerPos(), SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, 0.7f, 0.9f);
@@ -207,6 +211,7 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
 
     static void save(FormedMachine m, Level level, YardStore y) {
         y.write(m.data(), level.registryAccess());
+        ProcessFeed.stock(m, y.count());
         m.changed();
     }
 

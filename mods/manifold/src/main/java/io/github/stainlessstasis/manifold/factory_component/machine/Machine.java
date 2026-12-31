@@ -8,6 +8,7 @@ import io.github.stainlessstasis.manifold.factory_component.Steppable;
 import io.github.stainlessstasis.manifold.rules.ClockSettings;
 import io.github.stainlessstasis.manifold.factory_component.RunMeter;
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
+import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
 import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -17,6 +18,7 @@ import java.util.*;
 
 public class Machine implements PowerConsumingFactoryComponent, Steppable {
     private MachineRecipe recipe;
+    private boolean handed, waiting, unidentified;
     private final Scheduler scheduler;
     private final int bufferMultiplier; // how many recipe batches worth of input/output each slot can hold at once
     private int[] inputCounts;
@@ -77,7 +79,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
         for (var entry : inputFaces.entrySet()) machine.assignInputFace(entry.getKey(), entry.getValue());
         for (var entry : outputFaces.entrySet()) machine.assignOutputFace(entry.getKey(), entry.getValue());
 
-        if (crafting && !stalled && powered) {
+        if (crafting && !stalled && powered && pausedRemainingTicks < 0) {
             machine.craftTask = scheduler.schedule(craftCompletionTick, machine::finishCrafting);
         }
         return machine;
@@ -159,6 +161,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
     /** Flushes outputs as {@code dt} ticks would; crafting itself runs on the scheduler at its exact ticks. */
     @Override
     public void step(long currentTick, int dt) {
+        if (handed || !available()) return;
         tryFlushOutputs(dt);
         if (stalled && tryDepositOutputs()) {
             stalled = false;
@@ -168,8 +171,11 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
         }
     }
 
+    public int measuredWindow() { return measuredWindow; }
+
     @Override
     public void setMeasuredWindow(int ticks) {
+        if (handed) return;
         this.measuredWindow = Math.max(ticks, 0);
     }
 
@@ -191,6 +197,34 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
         tryStartCrafting(); // in case the machine was idle when power came back
     }
 
+    /** Hold all access while another clock owns this job, even if a cable or power grid wakes up. */
+    public void handOver() {
+        pauseForPowerLoss();
+        handed = true;
+    }
+
+    public void takeBack() {
+        handed = false;
+        resumeFromPowerLoss();
+        tryStartCrafting();
+    }
+
+    public void waitForRecipe(long remaining, boolean unidentified) {
+        cancelScheduledTask();
+        this.unidentified = unidentified;
+        waiting = true;
+        if (crafting && !stalled) pausedRemainingTicks = Math.max(1, remaining);
+    }
+
+    public boolean available() {
+        if (waiting && !unidentified && recipe.equals(ManifoldMachineRecipes.get(recipe.id()))) {
+            waiting = false;
+            resumeFromPowerLoss();
+            tryStartCrafting();
+        }
+        return !waiting;
+    }
+
     public boolean isPowered() {
         return powered;
     }
@@ -203,7 +237,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
     }
 
     public void resumeFromPowerLoss() {
-        if (pausedRemainingTicks < 0) return;
+        if (pausedRemainingTicks < 0 || !powered || handed || waiting) return;
         craftCompletionTick = scheduler.getCurrentTick() + pausedRemainingTicks;
         craftTask = scheduler.schedule(craftCompletionTick, this::finishCrafting);
         pausedRemainingTicks = -1;
@@ -211,11 +245,11 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
 
     @Override
     public boolean isActivelyWorking() {
-        return crafting && !stalled;
+        return crafting && !stalled && !handed && !waiting;
     }
 
     private void tryStartCrafting() {
-        if (crafting || stalled || !powered) return;
+        if (crafting || stalled || !powered || handed || waiting) return;
 
         // check inputs are satisfied
         for (int i = 0; i < recipe.inputCount(); i++) {
@@ -247,7 +281,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
     private boolean tryDepositOutputs() {
         for (int i = 0; i < recipe.outputCount(); i++) {
             RecipeIngredient out = recipe.outputs().get(i);
-            if (outputCounts[i] + out.amount() > out.amount() * (bufferMultiplier + stretchBatches())) return false;
+            if (out.amount() > getOutputCapacity(i) - outputCounts[i]) return false;
         }
         for (int i = 0; i < recipe.outputCount(); i++) {
             outputCounts[i] += recipe.outputs().get(i).amount();
@@ -270,6 +304,30 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
             }
         }
         if (freedSpace) tryStartCrafting();
+    }
+
+    /** One pending payment, relative to this machine's scheduler even across power loss. */
+    public long remainingWork() {
+        if (stalled) return 0;
+        if (!crafting) return -1;
+        if (pausedRemainingTicks >= 0) return Math.max(1, pausedRemainingTicks);
+        return Math.max(1, craftCompletionTick - scheduler.getCurrentTick());
+    }
+
+    /** The returned batch was paid before it left or in the simulator. Do not start it again. */
+    public void restoreWork(int[] inputs, int[] outputs, long remaining) {
+        if (remaining < -1 || remaining > Integer.MAX_VALUE
+                || inputs.length != inputCounts.length || outputs.length != outputCounts.length)
+            throw new IllegalArgumentException("Invalid craft handover");
+        cancelScheduledTask();
+        crafting = remaining >= 0;
+        stalled = remaining == 0;
+        craftCompletionTick = -1;
+        pausedRemainingTicks = remaining > 0 ? remaining : -1;
+        System.arraycopy(inputs, 0, inputCounts, 0, inputs.length);
+        System.arraycopy(outputs, 0, outputCounts, 0, outputs.length);
+        if (crafting) resumeFromPowerLoss();
+        else tryStartCrafting();
     }
 
     /**
@@ -297,6 +355,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
      * Debug-only: abandon any in-progress craft and drain all buffers so setRecipe() can work.
      */
     public void forceClear() {
+        if (handed || waiting) return;
         if (craftTask != null) {
             craftTask.cancel();
             craftTask = null;
@@ -314,7 +373,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
     }
 
     public int getInputCapacity(int index) {
-        return recipe.inputs().get(index).amount() * bufferMultiplier;
+        return Math.multiplyExact(recipe.inputs().get(index).amount(), bufferMultiplier + stretchBatches());
     }
 
     public void setInputAmountClientSide(int index, int amount) {
@@ -322,6 +381,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
     }
 
     public int tryExtractInput(int index, int amount) {
+        if (handed || waiting || amount <= 0) return 0;
         int taken = Math.min(amount, inputCounts[index]);
         inputCounts[index] -= taken;
         return taken;
@@ -332,18 +392,20 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
     }
 
     public int getOutputCapacity(int index) {
-        return recipe.outputs().get(index).amount() * bufferMultiplier;
+        return Math.multiplyExact(recipe.outputs().get(index).amount(), bufferMultiplier + stretchBatches());
     }
 
     public int tryInsertOutput(int index, int amount) {
+        if (handed || waiting || amount <= 0) return 0;
         int cap = getOutputCapacity(index);
-        int room = cap - outputCounts[index];
+        int room = Math.max(0, cap - outputCounts[index]);
         int inserted = Math.min(amount, room);
         outputCounts[index] += inserted;
         return inserted;
     }
 
     public int tryExtractOutput(int index, int amount) {
+        if (handed || waiting || amount <= 0) return 0;
         int taken = Math.min(amount, outputCounts[index]);
         outputCounts[index] -= taken;
         return taken;
@@ -358,6 +420,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
             throw new IllegalArgumentException("Expected " + newRecipe.outputCount() + " output ports, got " + newOutputPorts.size());
         }
 
+        if (handed || waiting) return Map.of();
         Map<ResourceLocation, Integer> refund = new HashMap<>();
 
         for (int i = 0; i < inputCounts.length; i++) {
@@ -390,7 +453,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
     }
 
     public boolean setRecipe(MachineRecipe newRecipe, List<Port> newOutputPorts) {
-        if (crafting || stalled) return false;
+        if (crafting || stalled || handed || waiting) return false;
         for (int count : inputCounts) if (count > 0) return false;
         for (int count : outputCounts) if (count > 0) return false;
         if (newOutputPorts.size() != newRecipe.outputCount()) {
@@ -420,8 +483,8 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
         @Override
         public boolean canAccept(Payload payload) {
             RecipeIngredient ingredient = recipe.inputs().get(index);
-            return payload.itemId().equals(ingredient.itemId())
-                    && inputCounts[index] < ingredient.amount() * (bufferMultiplier + stretchBatches());
+            return !handed && !waiting && payload.itemId().equals(ingredient.itemId())
+                    && payload.count() > 0 && payload.count() <= getInputCapacity(index) - inputCounts[index];
         }
 
         @Override

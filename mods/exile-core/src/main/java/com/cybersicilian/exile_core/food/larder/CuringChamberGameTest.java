@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.larder;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -88,6 +89,10 @@ public final class CuringChamberGameTest {
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, salted, hit);
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, salted, hit);
             h.assertTrue(salted.isEmpty(), "two salted cuts hang on one chain");
+            var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
+            h.assertTrue(scene.legs().size() == 1 && !scene.legs().getFirst().outward()
+                    && scene.legs().getFirst().offset().equals(chain.subtract(controller))
+                    && scene.inputs().getFirst().sample().has(Pelts.SALTED.get()), "salted cut reaches this chain");
 
             // Two lofts emptied in sequence and saved between removals. No world drops or extra live hooks.
             var storage = new net.minecraft.nbt.CompoundTag();

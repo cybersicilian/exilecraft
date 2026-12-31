@@ -1,0 +1,49 @@
+{
+  "seed": {
+    "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "console.log": "9df905e7e9236060bd10049364b96188313fd34fae26625e9f2d9aa3c1b30f46",
+    "launch.json": "40e803902125d511c560288c5034c1710e7f6eb36867ab0284aef6908b8e0431"
+  },
+  "resumed": {
+    "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "console.log": "b888f527dd8fb11fbfb6f3d926110b56392bf5f8fa00383d39e8363a87f33ee2",
+    "launch.json": "fe2cfda8ac768eb592912973f7a39c5ade794df29a41053e558a5164dbc8ee34"
+  },
+  "world_hashes": {
+    "world/level.dat": "520934be1fbf9a1a5d5dd9fa055f734ad9835b03048d0c7ddc6650e76199e9f2",
+    "world/session.lock": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc",
+    "world/serverconfig/readme.txt": "b1022ab932f8f0ea0cf78d9f312e95b85a4f96f59ca430e63f9a435e512d1186",
+    "world/poi/r.0.0.mca": "8c83d7eb5813cc8d4907e2d3907927c61220bcd3685a391da2970c0834d3d6a2",
+    "world/region/r.19429.21915.mca": "2f20b1cfbd4186f3411a71b7e2715f05e2f95f22ee9f470d2596ecd0173aa921",
+    "world/region/r.19429.21914.mca": "968dfa1dee3be5c8aefa8e16ccb467b620d3864b7846fc87bbb6a6ab0e9c735b",
+    "world/region/r.19430.21915.mca": "3b00c52a300e513079aa27e0397b6d11a0c62cbdaa2f9968c68f0455fd42dd5d",
+    "world/region/r.19430.21914.mca": "c83c14b687b9535430ac74dd5436c8b3aae02274a1b7321eee3ceb20ac127815",
+    "world/region/r.-1.0.mca": "284242b620c64126fe741c227e4a742f96b435bf5e010e4bce82984d89600266",
+    "world/region/r.0.-1.mca": "ebcd396adbcaf5e225705569fb36d72b71f7d3aada3801b42767c61b947c94bb",
+    "world/region/r.0.0.mca": "1524265a69466dbfe9fbfd641fdb307ee5c2de034e94a57eef2d201620f04534",
+    "world/region/r.1.0.mca": "979e27a7cfb1c9fa62c47c3f37d47c4db98368664293bc72aead96306e9dd475",
+    "world/region/r.-1.-1.mca": "c55f5d8577f9690400dfd98c35e211ab4dd552fe6064e5da27b10fc12ddb2d15",
+    "world/region/r.1.-1.mca": "ac7598c6a6b536255931c0d437858e8414efe1137f17228339125b17c282c93f",
+    "world/data/celestech_firmamento.dat": "d073439bbf1212dc39ac8105e5f43db3fa0135c083d73b57418ed6e793de818a",
+    "world/data/exile_unformed_parts.dat": "9f4df3f1487a5cb4943f621ffad1e1c4e40d1020d50d8051f53efcf2826f4437",
+    "world/data/raids.dat": "53cca44d87c8330f519797fc78b15b1754cd72b79276c10a83be79c009669e0f",
+    "world/data/chunks.dat": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf",
+    "world/data/neoforge_data_attachments.dat": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+    "world/data/exile_core_calendar.dat": "dd7a99844ebb28075d149c473d0ba97fcf9674e531970552524c4c03e0d1abb1",
+    "world/entities/r.19429.21914.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/entities/r.19430.21914.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/entities/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/entities/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/entities/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/entities/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "world/dimensions/exile_core/factory/data/raids.dat": "53cca44d87c8330f519797fc78b15b1754cd72b79276c10a83be79c009669e0f",
+    "world/dimensions/exile_core/factory/data/neoforge_data_attachments.dat": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+    "world/dimensions/ae2/spatial_storage/data/raids.dat": "53cca44d87c8330f519797fc78b15b1754cd72b79276c10a83be79c009669e0f",
+    "world/dimensions/ae2/spatial_storage/data/neoforge_data_attachments.dat": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+    "world/DIM1/data/neoforge_data_attachments.dat": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+    "world/DIM1/data/raids_end.dat": "53cca44d87c8330f519797fc78b15b1754cd72b79276c10a83be79c009669e0f",
+    "world/DIM-1/data/raids.dat": "53cca44d87c8330f519797fc78b15b1754cd72b79276c10a83be79c009669e0f",
+    "world/DIM-1/data/neoforge_data_attachments.dat": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+  },
+  "harness": "0d898d655869f93e8c8ee0c8ef08a22664ff6772452d8364f996449aed202154"
+}

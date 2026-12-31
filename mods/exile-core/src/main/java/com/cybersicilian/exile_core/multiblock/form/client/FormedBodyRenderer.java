@@ -112,6 +112,16 @@ public final class FormedBodyRenderer {
         if (model == null) return;
         var coupled = WorkingParts.draw(be,s,partial,pose,buffers,light,!Float.isNaN(phaseOverride));
         float angle = 0f;
+        if (Float.isNaN(phaseOverride)) {
+            var route=ProcessRoutes.get(be.model());
+            if (route!=null && route.timed()) phaseOverride=ProcessDisplay.advance(be,level.getGameTime(),partial);
+            if (route!=null && route.action()==ProcessRoutes.Action.ASSEMBLE)
+                phaseOverride=ProcessDisplay.view(be,route).job().phase(level.getGameTime(),partial);
+            if (route!=null && route.action()==ProcessRoutes.Action.CURE) {
+                var job=ProcessDisplay.view(be,route).job();
+                phaseOverride=job.inputs().isEmpty()?job.phase(level.getGameTime(),partial):1;
+            }
+        }
         if (coupled != null) {
             angle = coupled.pixels();
         } else if (be.data().getBoolean("hand_process")) {
@@ -189,7 +199,9 @@ public final class FormedBodyRenderer {
         Level level = be.getLevel();
         if (level == null || be.body().look().dress().isEmpty()) return;
         long now = level.getGameTime();
+        var route=ProcessRoutes.get(be.model());
         for (FormLook.Dress d : be.body().look().dress()) {
+            if (route!=null && d.model().equals(route.standIn())) continue;
             if (!moving && (d.when().contains("until:stroke_ready")
                     || !Float.isNaN(phaseOverride) && d.when().contains("working"))) continue;
             if (!d.shows(be.body().state(), be.data(), now)) continue;
@@ -217,7 +229,13 @@ public final class FormedBodyRenderer {
                 int cycle = signature == null || signature.cycle().isEmpty() ? 0 : be.data().getInt(signature.cycle());
                 int period = cycle > 0 ? cycle : FormLook.DEFAULT_CYCLE;
                 float phase = Float.isNaN(phaseOverride) ? ((now % period) + partial) / period : phaseOverride;
-                by = !Float.isNaN(phaseOverride) || be.body().moving(be, now) ? d.step() * (.5f - .5f * Mth.cos(phase * Mth.TWO_PI)) / 16f : 0;
+                if (route!=null && route.timed() && Float.isNaN(phaseOverride)) phase=ProcessDisplay.advance(be,now,partial)*.5f;
+                if (route!=null && route.action()==ProcessRoutes.Action.ASSEMBLE && Float.isNaN(phaseOverride)) {
+                    // The claw seats the components before the ram descends.
+                    float paid=ProcessDisplay.view(be,route).job().phase(now,partial);
+                    by=d.step()*Mth.sin(Math.min(1,paid/.32f)*Mth.PI)/16f;
+                } else by = !Float.isNaN(phaseOverride) || be.body().moving(be, now) || route!=null && route.timed()
+                        ? d.step() * (.5f - .5f * Mth.cos(phase * Mth.TWO_PI)) / 16f : 0;
             } else if (d.slide().equals("$stroke") || d.slide().equals("$pulse")) {
                 float t = Float.isNaN(phaseOverride) ? strokePhase(be, level, partial) : phaseOverride;
                 float amount = 0;

@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SA ","BCS","RPR"],"key":{"C":{"item":"exile_core:brass_machine_core"},"P":{"tag":"c:plates/brass"},"S":{"tag":"c:screws/brass"},"R":{"tag":"c:rods/brass"},"A":{"item":"create:hand_crank"},"B":{"item":"exile_core:copper_gear"}},"result":{"id":"exile_core:brass_hand_crank","count":1}}

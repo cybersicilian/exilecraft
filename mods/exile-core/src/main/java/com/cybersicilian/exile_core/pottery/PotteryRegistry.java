@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.pottery.client.PotteryClient;
@@ -190,7 +191,7 @@ public final class PotteryRegistry {
         modBus.addListener(EventPriority.HIGHEST, false, RegisterCapabilitiesEvent.class, ClayPot::capabilities);
         modBus.addListener((RegisterCapabilitiesEvent e) -> {
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STORAGE_BE.get(), (be, side) -> be.items());
-            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, KILN_HATCH_BE.get(), (be, side) -> be.handler());
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, KILN_HATCH_BE.get(), (be, side) -> KeptStores.exposed(be,be.handler()));
         });
         NeoForge.EVENT_BUS.register(new PotteryEvents());
         KilnHearths.register();

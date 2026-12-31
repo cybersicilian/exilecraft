@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.food.silo;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -50,7 +51,7 @@ public final class SiloItems {
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if (!hatch || slot != 0 || stack.isEmpty()) return stack;
+            if (!hatch || slot != 0 || stack.isEmpty() || !MachineSettings.running(m)) return stack;
             SiloStore store = store();
             ItemStack left = stack.copy();
             if (simulate) {
@@ -63,7 +64,7 @@ public final class SiloItems {
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (hatch || slot != 0 || amount <= 0) return ItemStack.EMPTY;
+            if (hatch || slot != 0 || amount <= 0 || !MachineSettings.running(m)) return ItemStack.EMPTY;
             SiloStore store = store();
             return simulate ? store.take(amount, FoodStacks.today(level)) : GrainSilo.draw(m, level, store, amount, false);
         }

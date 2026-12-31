@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.soil.reclaimer;
 
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
@@ -11,6 +12,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -62,6 +64,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * the inlet, tank and outlet stand as they were with what they hold; the drum's solids and sludge are lost.
  */
 public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
+    @Override public boolean acceptsFeed(FormedMachine machine,ItemStack stack) {
+        return ReclaimerSpec.of(machine.definition()).kind(stack)!=ReclaimerSpec.Kind.NONE;
+    }
+
+
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "reclaimer");
     static final String INLET = "inlet", WATER = "water", OUTLET = "outlet", PRESS = "press", TANK = "tank", VALVE = "valve";
     /** Base ticks between pressings: ten seconds, before upgrades. */
@@ -128,9 +135,14 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
     /** One cycle: draw the inlet into the drum and the tank, then press up to {@code jobs} products into the outlet. */
     static Cycle cycle(FormedMachine m, ServerLevel level, int jobs) {
         ReclaimerSpec spec = ReclaimerSpec.of(m.definition());
-        int sewage = intake(m, level, spec);
+        var input=new ProcessWork.Batch();
+        var output=new ProcessWork.Batch();
+        int sewage = intake(m, level, spec,input,output);
         ReclaimerSpec.Product p = spec.product(MachineSettings.get(m, ReclaimerPanel.PRESS_SETTING));
-        if (!p.present()) return done(m, level, new Cycle(sewage, 0, Step.NO_PRODUCT));
+        if (!p.present()) {
+            if (!input.view().isEmpty()) ProcessWork.commit(m,m.data().getInt(PERIOD),input,output);
+            return done(m, level, new Cycle(sewage, 0, Step.NO_PRODUCT));
+        }
         IItemHandler outlet = items(m, level, OUTLET);
         int pressed = 0;
         Step step = Step.SHORT;
@@ -143,13 +155,18 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
                 step = Step.OUTLET_FULL;
                 break;
             }
-            ItemHandlerHelper.insertItemStacked(outlet, new ItemStack(p.item()), false);
+            if (!ItemHandlerHelper.insertItemStacked(outlet, new ItemStack(p.item()), false).isEmpty()) {
+                step=Step.OUTLET_FULL;
+                break;
+            }
+            output.add(new ItemStack(p.item()));
             BeamCharge.drain(be, PRESS_FE);
             m.data().putFloat(SOLIDS, solids(m) - p.solids());
             m.data().putInt(SLUDGE, sludge(m) - p.sludge());
             pressed++;
         }
         if (pressed > 0) step = Step.PRESSED;
+        if (pressed>0 || !input.view().isEmpty()) ProcessWork.commit(m,m.data().getInt(PERIOD),input,output,ProcessWork.Destination.CHUTE);
         return done(m, level, new Cycle(sewage, pressed, step));
     }
 
@@ -164,6 +181,11 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
 
     /** Draws the inlet into the drum up to its load; sewage only while the tank takes its water. How much sewage went. */
     static int intake(FormedMachine m, ServerLevel level, ReclaimerSpec spec) {
+        return intake(m,level,spec,new ProcessWork.Batch(),new ProcessWork.Batch());
+    }
+
+    private static int intake(FormedMachine m,ServerLevel level,ReclaimerSpec spec,
+                              ProcessWork.Batch input,ProcessWork.Batch output) {
         IItemHandler inlet = items(m, level, INLET);
         if (inlet == null) return 0;
         IFluidHandler tank = water(m, level);
@@ -176,8 +198,10 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
                     FluidStack w = new FluidStack(spec.water(), spec.waterPerSewage());
                     while (solids(m) + 1 <= cap && !inlet.getStackInSlot(slot).isEmpty()) {
                         if (w.getAmount() > 0 && (tank == null || tank.fill(w.copy(), IFluidHandler.FluidAction.SIMULATE) < w.getAmount())) break;
-                        if (inlet.extractItem(slot, 1, false).isEmpty()) break;
-                        if (w.getAmount() > 0) tank.fill(w.copy(), IFluidHandler.FluidAction.EXECUTE);
+                        var removed=inlet.extractItem(slot,1,false);
+                        if (removed.isEmpty()) break;
+                        input.add(removed);
+                        if (w.getAmount()>0) output.fluid(w,tank.fill(w.copy(),IFluidHandler.FluidAction.EXECUTE));
                         m.data().putFloat(SOLIDS, solids(m) + 1);
                         sewage++;
                     }
@@ -186,13 +210,17 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
                     float v = ReclaimerSpec.solids(in);
                     int n = Math.min(in.getCount(), (int) Math.floor((cap - solids(m)) / v));
                     if (n <= 0) continue;
-                    int took = inlet.extractItem(slot, n, false).getCount();
+                    var removed=inlet.extractItem(slot,n,false);
+                    input.add(removed);
+                    int took=removed.getCount();
                     m.data().putFloat(SOLIDS, solids(m) + took * v);
                 }
                 case SLUDGE -> {
                     int n = Math.min(in.getCount(), Math.max(0, spec.load() - sludge(m)));
                     if (n <= 0) continue;
-                    m.data().putInt(SLUDGE, sludge(m) + inlet.extractItem(slot, n, false).getCount());
+                    var removed=inlet.extractItem(slot,n,false);
+                    input.add(removed);
+                    m.data().putInt(SLUDGE, sludge(m) + removed.getCount());
                 }
                 case NONE -> {}
             }
@@ -216,12 +244,12 @@ public final class Reclaimer implements FormedBehaviour, MachinePanelSource {
 
     @Nullable
     static IFluidHandler water(FormedMachine m, Level level) {
-        return cell(m, WATER).map(p -> level.getCapability(Capabilities.FluidHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, WATER).map(p -> KeptStores.access(m,Capabilities.FluidHandler.BLOCK,p)).orElse(null);
     }
 
     @Nullable
     static IItemHandler items(FormedMachine m, Level level, String part) {
-        return cell(m, part).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, part).map(p -> KeptStores.access(m,Capabilities.ItemHandler.BLOCK,p)).orElse(null);
     }
 
     @Override

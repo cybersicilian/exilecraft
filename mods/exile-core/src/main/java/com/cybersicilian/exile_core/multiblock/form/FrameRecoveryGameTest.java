@@ -105,10 +105,19 @@ public final class FrameRecoveryGameTest {
         var water=new FluidStack(Fluids.WATER,900);
         tank.fill(water,FluidAction.EXECUTE);
         fluid.getFluidInTank(0).shrink(600);
+        h.assertTrue(fluid.drain(600,FluidAction.SIMULATE).isEmpty()
+                && fluid.drain(water,FluidAction.EXECUTE).isEmpty() && tank.getFluidAmount()==900,"inlet allowed extraction");
+        part.rack().replace(side,FacadeItem.stack(Role.DRAIN,PanelGrade.BRASS));
+        h.assertTrue(fluid.fill(water,FluidAction.EXECUTE)==0,"drain accepted fill");
+        part.rack().configure(side,HatchPolicy.decode(Role.DRAIN,PanelGrade.BRASS,HatchPolicy.Mode.DENY,"minecraft:water",0,0,0));
+        h.assertTrue(fluid.drain(water,FluidAction.SIMULATE).isEmpty()
+                && fluid.drain(500,FluidAction.EXECUTE).isEmpty() && tank.getFluidAmount()==900,"fluid filter bypass");
+        part.rack().configure(side,HatchPolicy.decode(Role.DRAIN,PanelGrade.BRASS,HatchPolicy.Mode.ALLOW,"#minecraft:water",0,0,650));
         h.assertTrue(fluid.drain(600,FluidAction.SIMULATE).getAmount()==250 && tank.getFluidAmount()==900,"drain quote");
         h.assertTrue(fluid.drain(new FluidStack(Fluids.LAVA,500),FluidAction.EXECUTE).isEmpty(),"mixed fluids");
         h.assertTrue(fluid.drain(water.copyWithAmount(122),FluidAction.EXECUTE).getAmount()==122,"typed drain");
         h.assertTrue(fluid.drain(800,FluidAction.EXECUTE).getAmount()==128,"untyped drain bypass");
+        part.rack().replace(side,FacadeItem.stack(Role.FLUID,PanelGrade.BRASS));
         h.assertTrue(fluid.fill(water,FluidAction.EXECUTE)==0 && tank.getFluidAmount()==650,"cross-direction overrun");
         part.rack().replace(side,ItemStack.EMPTY);
         h.setBlock(cell,Blocks.AIR);

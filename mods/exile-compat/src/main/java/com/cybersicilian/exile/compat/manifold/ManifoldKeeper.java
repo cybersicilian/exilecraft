@@ -71,19 +71,28 @@ public final class ManifoldKeeper implements LineHandOff.Keeper {
         return server.getWorldData().getLevelName();
     }
 
-    @Override
-    public void hand(String lineId, long seq, GlobalPos pos, FactoryLine line, Consumer<Handed> done) {
+    static String request(String lineId, GlobalPos pos, FactoryLine line) {
         JsonObject hand = new JsonObject();
         hand.add("line", GSON.toJsonTree(line));
         hand.addProperty("name", lineId);
         hand.addProperty("dimension", pos.dimension().location().toString());
         hand.addProperty("x", pos.pos().getX());
         hand.addProperty("z", pos.pos().getZ());
-        String name = name(), json = hand.toString();
+        return hand.toString();
+    }
+
+    // A legacy reducer ignores unknown JSON fields. Refuse an unsupported hand instead.
+    static String method(FactoryLine line) {
+        return line.stages.stream().anyMatch(s -> s.craft != null) ? "factory_hand_discrete" : "factory_hand";
+    }
+
+    @Override
+    public void hand(String lineId, long seq, GlobalPos pos, FactoryLine line, Consumer<Handed> done) {
+        String name = name(), json = request(lineId, pos, line), method = method(line);
         out.execute(() -> {
             Handed handed;
             try {
-                String refused = link().call("factory_hand", List.of(name, seq, json)).refusal();
+                String refused = link().call(method, List.of(name, seq, json)).refusal();
                 handed = refused.isEmpty() ? Handed.HELD : Handed.REFUSED;
             } catch (ConnectException | UnknownHostException | NoLink e) {
                 handed = Handed.REFUSED; // never sent
@@ -102,8 +111,7 @@ public final class ManifoldKeeper implements LineHandOff.Keeper {
             Taken taken;
             try {
                 SpacetimeLink l = link();
-                l.call("factory_take", List.of(name, lineId, seq)); // refused when already taken: its rows still stand
-                taken = read(l, name, lineId, seq);
+                taken = takeBack(l, name, lineId, seq);
             } catch (IOException | RuntimeException e) {
                 taken = Taken.UNREACHABLE;
             }
@@ -113,12 +121,25 @@ public final class ManifoldKeeper implements LineHandOff.Keeper {
     }
 
     /** The line's stores as the database left them, if it holds the line under {@code seq}. */
-    private static Taken read(SpacetimeLink l, String name, String lineId, long seq) throws IOException {
+    static Taken takeBack(SpacetimeLink l, String name, String lineId, long seq) throws IOException {
+        var args = List.<Object>of(name, lineId, seq);
+        boolean legacy = l.call("factory_take_discrete", args).missing();
+        if (legacy) l.call("factory_take", args);
+        // A repeated take is refused. Its frozen rows are still readable after a lost reply.
+        return read(l, name, lineId, seq, !legacy);
+    }
+
+    static Taken read(SpacetimeLink l, String name, String lineId, long seq, boolean schedules) throws IOException {
         List<Map<String, Object>> worlds = l.rows("econ_world WHERE key = '" + quote(key(l.token(), name)) + "'");
         if (worlds.isEmpty()) return Taken.ABSENT;
         List<Map<String, Object>> lines = l.rows("factory_line WHERE world = " + num(worlds.get(0).get("id")).longValue()
                 + " AND line = '" + quote(lineId) + "'");
-        if (lines.isEmpty() || num(lines.get(0).get("seq")).longValue() != seq) return Taken.ABSENT;
+        if (lines.isEmpty()) return Taken.ABSENT;
+        var header = lines.getFirst();
+        long found = num(header.get("seq")).longValue();
+        // A held line, or a later owner, must never resume a stale local copy.
+        if (!Boolean.FALSE.equals(header.get("held")) || found > seq) return Taken.UNREACHABLE;
+        if (found < seq) return Taken.ABSENT;
         FactoryLine line = new FactoryLine(lineId, num(lines.get(0).get("time")).longValue());
         List<Map<String, Object>> stores = l.rows("factory_store WHERE line = " + num(lines.get(0).get("id")).longValue());
         stores.sort((a, b) -> Long.compare(num(a.get("index")).longValue(), num(b.get("index")).longValue()));
@@ -126,12 +147,37 @@ public final class ManifoldKeeper implements LineHandOff.Keeper {
             line.stores.add(new FactoryLine.Store(String.valueOf(s.get("store")), String.valueOf(s.get("good")),
                     num(s.get("amount")).doubleValue(), num(s.get("capacity")).doubleValue(), Boolean.TRUE.equals(s.get("whole"))));
         }
+        long id = num(lines.get(0).get("id")).longValue();
+        List<Map<String, Object>> work = schedules ? l.rows("factory_schedule WHERE line = " + id) : List.of();
+        if (!work.isEmpty()) {
+            if (work.size() != 1) return Taken.UNREACHABLE;
+            var crafts = GSON.fromJson(String.valueOf(work.getFirst().get("crafts")), FactoryLine.Craft[].class);
+            var stages = l.rows("factory_stage WHERE line = " + id);
+            if (crafts == null || stages.size() != crafts.length) return Taken.UNREACHABLE;
+            stages.sort(java.util.Comparator.comparingInt(row -> num(row.get("index")).intValue()));
+            for (var row : stages) {
+                int index = num(row.get("index")).intValue();
+                if (index != line.stages.size()) return Taken.UNREACHABLE;
+                var stage = new FactoryLine.Stage(String.valueOf(row.get("stage")), String.valueOf(row.get("kind")));
+                stage.takes = GSON.fromJson(String.valueOf(row.get("takes")), FLOWS);
+                stage.gives = GSON.fromJson(String.valueOf(row.get("gives")), FLOWS);
+                stage.stock = GSON.fromJson(String.valueOf(row.get("stock")), NUMBERS);
+                stage.credit = GSON.fromJson(String.valueOf(row.get("credit")), NUMBERS);
+                stage.running = num(row.get("running")).doubleValue();
+                stage.craft = crafts[index];
+                if (stage.craft != null) stage.craft.check(stage, line.stores);
+                line.stages.add(stage);
+            }
+            if (line.stages.stream().noneMatch(s -> s.craft != null)) return Taken.UNREACHABLE;
+        }
         List<Map<String, Object>> belts = l.rows("factory_belt WHERE line = " + num(lines.get(0).get("id")).longValue());
         belts.sort((a, b) -> Long.compare(num(a.get("index")).longValue(), num(b.get("index")).longValue()));
         for (Map<String, Object> b : belts) line.belts.add(belt(b)); // their cargo as the engine left it (#2400)
         return new Taken(line, false);
     }
 
+    private static final java.lang.reflect.Type FLOWS = new TypeToken<List<FactoryLine.Flow>>() {}.getType();
+    private static final java.lang.reflect.Type NUMBERS = new TypeToken<List<Double>>() {}.getType();
     private static final java.lang.reflect.Type LANES = new TypeToken<List<FactoryBelt.Lane>>() {}.getType();
 
     /** A {@code factory_belt} row: its body, drive and lanes are JSON text. */

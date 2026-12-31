@@ -176,6 +176,15 @@ public final class Stamina {
      * Disabled/exempt meters always succeed. Invalid amounts are rejected without changing the meter.
      */
     public static boolean spend(ServerPlayer player, float amount) {
+        return spend(player,amount,true);
+    }
+
+    /** For transactional work. A declined operation consumes neither effort nor material. */
+    public static boolean trySpend(ServerPlayer player,float amount) {
+        return spend(player,amount,false);
+    }
+
+    private static boolean spend(ServerPlayer player,float amount,boolean exhaustOnFailure) {
         if (!Float.isFinite(amount) || amount < 0.0F) return false;
         if (amount == 0.0F || !enabled(player)) return true;
         for (var source : FREE_COSTS) if (source.test(player)) return true;
@@ -184,6 +193,7 @@ public final class Stamina {
         Meter meter = meter(player);
         float value = get(player);
         boolean enough = value >= cost;
+        if (!enough && !exhaustOnFailure) return false;
         meter.value = Math.max(0.0F, value - cost);
         meter.lastSpend = now(player);
         if (value > 0.0F && meter.value == 0.0F && !(player instanceof FakePlayer)) {

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.smelting;
 
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -59,7 +60,7 @@ public final class SmeltingRegistry {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         modBus.addListener((RegisterCapabilitiesEvent e) ->
-                e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLAST_FURNACE_BE.get(), (be, side) -> be.handler()));
+                e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLAST_FURNACE_BE.get(), (be, side) -> KeptStores.exposed(be,be.handler())));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(BLAST_FURNACE_ITEM);
         });

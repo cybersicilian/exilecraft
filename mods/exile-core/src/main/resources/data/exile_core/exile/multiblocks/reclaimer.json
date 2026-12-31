@@ -1,5 +1,5 @@
 {
-  "_comment": "The reclaimer (#2349; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 9, the Moon loop. Its verb: reclaim waste, sewage and scraps, into fertiliser, soil and water for the Hydroponic Bay. On a footing (S): a glass settling tank (T, 2x2x2) where sewage settles, its clear water drawn off into a kept Create fluid tank at its foot (W); a composter drum (D, 2x2x2 composters) where the solids rot down; and a press (M, a Create mechanical press) over the outlet (O, a kept barrel) where they are pressed into fertiliser or soil. The waste goes in at the inlet (I, a kept barrel): night soil (sewage, #exile_core:sewage), scraps (#exile_core:digester_feed, or anything that composts, at its compost chance) and the biogas digester's sludge (bone meal). The iron valve (V, the controller) is the control part: its plate shows the solids, the water and the next pass, and opens the panel (Press: fertiliser or soil). The figures and items are properties.reclaimer. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "_comment": "The reclaimer (#2349; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 9, the Moon loop. Its verb: reclaim waste, sewage and scraps, into fertiliser, soil and water for the Hydroponic Bay. On a footing (S): a glass settling tank (T, 2x2x2) where sewage settles, its clear water drawn off into a kept Create fluid tank at its foot (W); a composter drum (D, 2x2x2 composters) where the solids rot down; and a press (M, a Create mechanical press) over the outlet (O, a kept Work Crate) where they are pressed into fertiliser or soil. The waste goes in at the inlet (I, a kept barrel): night soil (sewage, #exile_core:sewage), scraps (#exile_core:digester_feed, or anything that composts, at its compost chance) and the biogas digester's sludge (bone meal). The iron valve (V, the controller) is the control part: its plate shows the solids, the water and the next pass, and opens the panel (Press: fertiliser or soil). The figures and items are properties.reclaimer. Formed with any hammer; no model yet. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
   "controller": "V",
   "layers": [
     [
@@ -39,9 +39,10 @@
       "minecraft:barrel"
     ],
     "O": [
+      "exile_core:work_crate",
+      "minecraft:hopper",
       "exile_core:oak_chest",
       "#c:chests/wooden",
-      "minecraft:hopper",
       "minecraft:barrel"
     ]
   },
@@ -76,6 +77,7 @@
     "act": 9
   },
   "properties": {
+    "bulk_bins": ["O"],
     "reclaimer": {
       "water": "minecraft:water",
       "water_per_sewage": 250,

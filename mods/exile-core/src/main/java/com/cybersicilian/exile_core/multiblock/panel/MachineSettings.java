@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.form.FrameTelemetry;
+import com.cybersicilian.exile_core.multiblock.panel.PanelHost.Input;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -32,7 +34,7 @@ public final class MachineSettings {
 
     /** Run (0) or Hold (1): a held machine stops where it is and keeps what it holds. */
     public static final Def RUN = new Def("run", Items.LEVER, "exile_core.machine.setting.run", 2);
-    /** Always (0), only with a redstone signal (1), only without one (2), read at any cell of the machine. */
+    /** Always (0), only with a redstone signal (1), only without one (2), read at a Signal Interface on machines built with frames. */
     public static final Def REDSTONE = new Def("redstone", Items.REDSTONE_TORCH, "exile_core.machine.setting.redstone", 3);
 
     /** For machines whose signal controls transport alone, without stopping a manual process. */
@@ -70,6 +72,12 @@ public final class MachineSettings {
     /** Whether the machine should work now by its Run/Hold and redstone settings. */
     public static boolean running(PanelHost machine) {
         if (get(machine, RUN) == 1) return false;
+        PanelHost target = machine instanceof FormedHost h ? h.machine() : machine;
+        if (target instanceof FormedMasterBlockEntity m && !com.cybersicilian.exile_core.multiblock.form.FrameSignals
+                .permits(m,com.cybersicilian.exile.rules.wiring.SignalProgram.Target.RUN)) return false;
+        var site=machine.signalInput();
+        if (site!=Input.LEGACY) return site!=Input.UNAVAILABLE
+                && Signal.accepts(get(machine,REDSTONE),site==Input.HIGH);
         int redstone = get(machine, REDSTONE);
         if (redstone == 0) return true;
         return Signal.accepts(redstone, powered(machine));
@@ -83,16 +91,27 @@ public final class MachineSettings {
 
     /** The local meter is physical redstone. A relay requests work without injecting a
      * fictitious level into that meter. The interlock uses the same policy as the drive. */
-    record Signal(int strength, boolean demand) {
+    record Signal(int strength, boolean demand, boolean available) {
+        Signal(int strength, boolean demand) { this(strength,demand,true); }
         static boolean accepts(int mode, boolean requested) {
             return mode == 0 || (mode == 1) == requested;
         }
 
-        boolean admits(int mode) { return accepts(mode, strength > 0 || demand); }
+        boolean admits(int mode) { return available && accepts(mode, strength > 0 || demand); }
         boolean relayOnly() { return demand && strength == 0; }
     }
 
+    /** Existing unframed installations keep their original input rules and save keys. */
+    private static FormedMasterBlockEntity framed(PanelHost machine) {
+        PanelHost target = machine instanceof FormedHost host ? host.machine() : machine;
+        return target instanceof FormedMasterBlockEntity m && !m.frameOffsets().isEmpty() ? m : null;
+    }
+
     static Signal signal(PanelHost machine) {
+        var site=machine.signalInput();
+        if (site!=Input.LEGACY) return new Signal(site==Input.HIGH ? 15 : 0,false,site!=Input.UNAVAILABLE);
+        var master=framed(machine);
+        if (master!=null) return new Signal(FrameTelemetry.wired(master) ? 15 : 0, frameDemand(machine));
         Level level = machine.level();
         int strength = 0;
         for (BlockPos cell : machine.signalCells()) {
@@ -116,7 +135,11 @@ public final class MachineSettings {
 
     /** Hot path for work and transport. Stop at the first source without sampling a meter. */
     public static boolean powered(PanelHost machine) {
+        var site=machine.signalInput();
+        if (site!=Input.LEGACY) return site==Input.HIGH;
         if (frameDemand(machine)) return true;
+        var master=framed(machine);
+        if (master!=null) return FrameTelemetry.wired(master);
         Level level = machine.level();
         for (BlockPos cell : machine.signalCells()) {
             if (level.isLoaded(cell) && level.hasNeighborSignal(cell)) return true;

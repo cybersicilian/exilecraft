@@ -291,6 +291,20 @@ public final class OrderBook {
         return Pass.stop(queues.stream().anyMatch(q -> !q.isEmpty()) ? Status.CHAMBER : Status.WAITING);
     }
 
+    /** Only for the network drawing. Read the same non-mutating quote as the desk.
+     * No material can be ordered or paid from this index. */
+    static int nextStockSlot(FormedMasterBlockEntity machine) {
+        if (!enabled(machine) || !MachineSettings.running(machine)) return 0;
+        var book = open(machine);
+        if (book == null || !(book.line instanceof StockLine line) || line.stock().kinds() < 2) return 0;
+        var batch = book.preview().bill().batch();
+        if (batch == null || batch.costs().isEmpty()) return 0;
+        var input = batch.costs().getFirst().icon();
+        for (int i = 1; i < line.stock().kinds(); i++)
+            if (ItemStack.isSameItemSameComponents(input, line.stock().kind(i))) return i;
+        return 0;
+    }
+
     public static MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         var book = open(m);

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.husbandry.parlour;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.husbandry.Livestock;
@@ -69,7 +70,7 @@ public final class MilkingParlourGameTest {
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the post");
 
             IItemHandler rack = MilkingParlour.rack(master, level);
-            h.assertTrue(rack != null, "the pail rack is a real barrel");
+            h.assertTrue(rack != null, "the pail rack is a real container");
             h.assertTrue(ItemHandlerHelper.insertItemStacked(rack, new ItemStack(Items.BUCKET, 2), false).isEmpty(), "pails go in the rack");
             var panel = MilkingParlour.INSTANCE;
             h.assertTrue(panel.instruments(master).stream().noneMatch(reading -> reading.key().equals("wear")), "no wear on an icon");
@@ -96,6 +97,12 @@ public final class MilkingParlourGameTest {
                     "clipping one sheep costs one use");
             h.assertTrue(r.young() == 1, "the calf is put out");
             h.assertTrue(count(rack, Items.MILK_BUCKET) == 1 && count(rack, Items.BUCKET) == 1, "one pail came back full, one stays empty");
+            var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
+            h.assertTrue(scene.inputs().size() == 1 && scene.inputs().getFirst().sample().is(Items.BUCKET)
+                    && scene.inputs().getFirst().units() == 1 && scene.outputs().stream().filter(g -> g.sample().is(Items.MILK_BUCKET))
+                    .mapToInt(ProcessWork.Goods::units).sum() == 1
+                    && scene.legs().stream().anyMatch(l -> l.outward() && l.cargo().sample().is(Items.MILK_BUCKET)
+                    && l.offset().equals(cow.blockPosition().subtract(controller))), "one vessel arrives and returns from this stall");
             h.assertTrue(countWool(rack) > 0, "the fleece is in the rack");
             h.assertFalse(MilkingParlour.stalls(master).contains(calf.position()), "the calf stands outside the stalls");
             h.assertTrue(MilkingParlour.beyondGate(master).map(v -> v.distanceTo(calf.position()) < 1.0).orElse(false), "past the creep gate");
@@ -108,6 +115,7 @@ public final class MilkingParlourGameTest {
             Animal mooshroom = spawn(level, EntityType.MOOSHROOM, stall, false);
             Livestock.ate(mooshroom);
             MilkingParlour.Round stewed = MilkingParlour.round(master, level, 1);
+            h.assertTrue(stewed.milk() == 1 && count(rack, Items.MILK_BUCKET) == 2 && count(rack, Items.BUCKET) == 0, "a fed mooshroom fills the second pail");
             h.assertTrue(stewed.stew() == 1 && count(rack, Items.MUSHROOM_STEW) == 1 && count(rack, Items.BOWL) == 1, "the fed mooshroom gives one bowl of stew");
             h.assertTrue(MilkingParlour.round(master, level, 1).stew() == 0, "a mooshroom gives the parlour one bowl a day");
             mooshroom.discard();
@@ -122,7 +130,7 @@ public final class MilkingParlourGameTest {
             level.destroyBlock(rail, true);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking a rail unforms the parlour");
             IItemHandler standing = level.getCapability(Capabilities.ItemHandler.BLOCK, rackAt, null);
-            h.assertTrue(standing != null && count(standing, Items.MILK_BUCKET) == 1, "the rack stands with its milk");
+            h.assertTrue(standing != null && count(standing, Items.MILK_BUCKET) == 2 && count(standing, Items.MUSHROOM_STEW) == 1, "the rack stands with both pails and the stew " + standing);
             for (Animal a : List.of(cow, hungry, sheep, calf)) a.discard();
             h.succeed();
         } finally {

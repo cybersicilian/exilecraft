@@ -18,6 +18,12 @@ import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
  * Every island starts with a full operator plate. Other cells share the mechanism, gauges and stock indicators. */
 public final class PanelWall {
     private PanelWall() {}
+
+    /** Extra stand-off from the stock plate to clear the structural face and its trim. */
+    public static final float RISE=.032f;
+    public static net.minecraft.world.phys.Vec3 localEye(net.minecraft.world.phys.Vec3 eye,Direction side) {
+        return eye.relative(side,-RISE);
+    }
     /** A connected wall has one operator. Every tile opens its enlarged readout.
      * The shape is also the server grip boundary. Right and bottom own their shared seams. */
     public record Tile(BlockPos offset,Direction face,int index,int size,boolean right,boolean below,PanelShape shape) {
@@ -39,7 +45,7 @@ public final class PanelWall {
             return new Plate(offset,face,base.era(),dials,MachinePlates.Mount.FULL,lever,base.glance());
         }
     }
-    private record Layout(long tick,long revision,List<Tile> tiles) {}
+    private record Layout(long tick,long revision,long housing,List<Tile> tiles) {}
     private static final Map<FormedMasterBlockEntity,Layout> CLIENT=new WeakHashMap<>();
 
     public static List<Plate> extensions(FormedMasterBlockEntity m,Plate base) {
@@ -52,8 +58,9 @@ public final class PanelWall {
         long tick=level.getGameTime();
         boolean client=level.isClientSide;
         var saved=client ? CLIENT.get(m) : null;
-        if (saved==null || tick<saved.tick || tick-saved.tick>=4 || saved.revision!=m.materialRevision()) {
-            saved=new Layout(tick,m.materialRevision(),layout(m));
+        if (saved==null || tick<saved.tick || tick-saved.tick>=4 || saved.revision!=m.materialRevision()
+                || saved.housing!=m.housingRevision()) {
+            saved=new Layout(tick,m.materialRevision(),m.housingRevision(),layout(m));
             if (client) CLIENT.put(m,saved);
         }
         return saved.tiles();

@@ -97,6 +97,8 @@ public final class FactoryControllerBlockEntity extends MultiblockControllerBloc
     @Override
     public IItemHandler remoteStore() { return isFormed() ? liveStore : null; }
 
+    @Override public IItemHandler siteInventory() { return remoteStore(); }
+
     // --- connecting --------------------------------------------------------------------------------------------
 
     private void connect() {

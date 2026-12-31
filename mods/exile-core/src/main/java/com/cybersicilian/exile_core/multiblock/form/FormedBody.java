@@ -140,7 +140,9 @@ public final class FormedBody {
         var reading = source.state(master);
         if (reading == null) return false;
         boolean changed = set(reading.kind(), mark(reading));
-        return BatchClock.sync(master, source, reading.kind()) || changed;
+        changed |= BatchClock.sync(master, source, reading.kind());
+        changed |= ProcessFeed.observe(master.data(),master.level().getGameTime(),state==MachinePanel.Kind.WORKING);
+        return changed;
     }
 
     /**

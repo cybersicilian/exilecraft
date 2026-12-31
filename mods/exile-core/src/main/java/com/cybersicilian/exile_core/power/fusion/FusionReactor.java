@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.power.fusion;
 
 import com.cybersicilian.exile.rules.units.PhysicalUnits;
+import com.cybersicilian.exile_core.multiblock.form.FrameDelivery;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -198,6 +199,7 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
     /** Gives the buffer to what touches the power port, face by face; returns what went out. */
     static long push(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level) || energy(m) <= 0) return 0;
+        if (FrameDelivery.routed(m)) return FrameDelivery.energy(m, ENERGY);
         Optional<BlockPos> port = cell(m, POWER_PORT);
         if (port.isEmpty()) return 0;
         long given = 0;

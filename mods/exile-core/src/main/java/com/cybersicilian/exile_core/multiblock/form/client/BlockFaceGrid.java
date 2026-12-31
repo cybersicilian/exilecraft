@@ -47,10 +47,7 @@ final class BlockFaceGrid {
     private static void cut(List<Vertex> face, int axis, int nx, int ny, int nz, Sink sink) {
         if (axis == 3) {
             int x = cell(face, 0, nx), y = cell(face, 1, ny), z = cell(face, 2, nz);
-            // Preserve winding. Minecraft stores triangles as a quad with a repeated end.
-            for (int i = 1; i + 1 < face.size(); i += 2)
-                sink.emit(x, y, z, face.getFirst(), face.get(i), face.get(i+1),
-                        face.get(Math.min(i+2, face.size()-1)));
+            emit(face, x, y, z, sink);
             return;
         }
         double lo = Double.POSITIVE_INFINITY, hi = Double.NEGATIVE_INFINITY;
@@ -77,6 +74,27 @@ final class BlockFaceGrid {
             face = upper;
         }
         cut(face, axis+1, nx, ny, nz, sink);
+    }
+
+    /** Keep one closed half-space. Interpolate texture coordinates on the original edge. */
+    static List<Vertex> clip(List<Vertex> face, int axis, double plane, boolean greater) {
+        if (face.size() < 3) return List.of();
+        var result = new ArrayList<Vertex>(face.size() + 1);
+        Vertex prev = face.getLast();
+        for (Vertex p : face) {
+            double a = prev.axis(axis) - plane, b = p.axis(axis) - plane;
+            if (a * b < 0) result.add(prev.atPlane(p, axis, plane));
+            if (greater ? b >= 0 : b <= 0) result.add(p);
+            prev = p;
+        }
+        return result.size() < 3 ? List.of() : result;
+    }
+
+    static void emit(List<Vertex> face, int x, int y, int z, Sink sink) {
+        // Preserve winding. Minecraft stores triangles as a quad with a repeated end.
+        for (int i = 1; i + 1 < face.size(); i += 2)
+            sink.emit(x, y, z, face.getFirst(), face.get(i), face.get(i+1),
+                    face.get(Math.min(i+2, face.size()-1)));
     }
 
     private static int cell(List<Vertex> face, int axis, int normal) {

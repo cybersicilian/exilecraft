@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.multiblock.form.FrameTelemetry;
+import com.cybersicilian.exile_core.multiblock.form.MachineFrame;
 import com.cybersicilian.exile_core.multiblock.panel.DisplaySources;
 import com.cybersicilian.exile_core.part.Stir;
 import com.cybersicilian.exile_core.hints.ScenePose;
@@ -221,7 +223,8 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
                     var state = level.getBlockState(n);
                     Direction face = d.getOpposite();
                     if (WireSignals.watch(state, face, mode(c, d))) watched |= 1 << c.ordinal();
-                    if (state.isSignalSource() || WireSignals.dial(state, face) || DisplaySources.contact(level, n, face))
+                    if (state.getBlock() instanceof MachineFrame ? FrameTelemetry.contact(level, n, face)
+                            : state.isSignalSource() || WireSignals.dial(state, face) || DisplaySources.contact(level, n, face))
                         blocks |= 1 << d.get3DDataValue();
                 } else if (level.getCapability(Capabilities.EnergyStorage.BLOCK, n, d.getOpposite()) != null) {
                     blocks |= 1 << d.get3DDataValue();

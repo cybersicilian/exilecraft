@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.crafting;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.resonance.LiquidResonance;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -49,7 +50,7 @@ record ChaliceInlet(com.cybersicilian.exile_core.multiblock.form.FormedMasterBlo
     }
 
     @Override public int fill(FluidStack resource, FluidAction action) {
-        if (!isFluidValid(0,resource) || !live()) return 0;
+        if (!isFluidValid(0,resource) || !live() || !MachineSettings.running(master)) return 0;
         int mask = HeartbloodCircle.cups(master);
         var fill = RitualRules.pump(mask,partial(master),resource.getAmount());
         if (fill.accepted()>0 && action.execute()) {

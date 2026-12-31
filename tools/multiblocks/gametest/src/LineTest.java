@@ -64,6 +64,9 @@ public final class LineTest {
         long first=level.getGameTime();
         System.out.println("M3845-CONFIG "+name+","+first+","+base.asLong()+","+m.data().getLong("next")+","+sinkA.getMaxEnergyStored()+","+stackMax);
         int[] moved={0,0};
+        float[] latched={-1};
+        int[] sent=new int[326];
+        int[] covered={0,0,0};
         int end=feed?325:15;
         for (int t=1;t<=end;t++) {
             int tick=t;
@@ -94,12 +97,43 @@ public final class LineTest {
                 if (feed && tick>=140) {
                     var out=outgoing.extractItem(0,64,false);
                     h.assertTrue(out.isEmpty()||out.is(Items.OAK_PLANKS),"wrong item out "+out);
+                    sent[tick]=out.getCount();
                     moved[1]+=out.getCount();
                 }
                 var stock=FormedStock.read(m.data(),feed?"mill":"shop",12,level.registryAccess());
                 var host=new FormedHost(m);
                 int fe=sinkA.getEnergyStored();
                 int processed=moved[0]-stock.count();
+                if (feed) {
+                    var registry=level.registryAccess();
+                    var data=m.getUpdateTag(registry).getCompound("data");
+                    long now=level.getGameTime();
+                    var job=ProcessWork.Job.read(data,registry);
+                    var working=m.body().state().name().equals("WORKING");
+                    float pose=ProcessFeed.at(data,now,0,working);
+                    if (!full && tick==85) {
+                        h.assertTrue(pose>.1f && pose<1,"halt must latch real movement "+pose);
+                        latched[0]=pose;
+                    }
+                    if (!full && tick>=85 && tick<=132) {
+                        h.assertTrue(pose==latched[0],"drifted on stop/resume "+tick+" "+pose+" "+latched[0]);
+                        covered[0]++;
+                    }
+                    if (!full && tick>132 && processed==0)
+                        h.assertTrue(pose>=latched[0],"reversed before first paid cut "+tick);
+                    int expected=0;
+                    for (int j=Math.max(1,tick-9);j<=tick;j++) expected+=sent[j];
+                    int passing=ProcessWork.Passage.all(data,registry,ProcessWork.DISPATCH).stream()
+                            .filter(p->p.phase(now,0)<1).mapToInt(p->p.cargo().units()).sum();
+                    h.assertTrue(expected==passing,"missing or repeated outgoing boards "+tick+" "+passing+" vs "+expected);
+                    if (passing>1) covered[1]++;
+                    if (job.period()>0) {
+                        int made=job.outputs().stream().mapToInt(ProcessWork.Goods::units).sum();
+                        int fresh=job.unshipped().stream().mapToInt(ProcessWork.Goods::units).sum();
+                        h.assertTrue(fresh==Math.min(made,stock.made()),"wrong release at "+tick+" "+fresh+" vs "+stock.made());
+                        if (full && stock.made()>made && sent[tick]>0 && fresh>0) covered[2]++;
+                    }
+                }
                 if (full && tick<140) h.assertTrue(processed==0 && host.state().kind().name().equals("BLOCKED"),"blocked table processed or misreported");
                 h.assertTrue((full?limit:0)+6*processed==stock.made()+moved[1],"material balance at "+tick);
                 h.assertTrue((feed?3200:40000)==sourceA.getEnergyStored()+sourceB.getEnergyStored()+fe+400*processed,
@@ -109,6 +143,10 @@ public final class LineTest {
                     +host.state().kind().name()+","+(MachineSettings.running(m)?1:0)+","+m.data().getLong("next"));
                 if (tick==end) {
                     h.assertTrue(feed?processed==8:fe==24000,"final balance "+name);
+                    if (feed) {
+                        h.assertTrue(covered[1]>10 && (full?covered[2]>10:covered[0]==48),"insufficient motion samples");
+                        System.out.println("M3845-MOTION "+name+" "+java.util.Arrays.toString(covered));
+                    }
                     FormGameTest.clear(h,f);
                     h.assertTrue(sinkA.receiveEnergy(1,false)==0,"unformed machine charged");
                     System.out.println("EXILE_MACHINE_END "+name);

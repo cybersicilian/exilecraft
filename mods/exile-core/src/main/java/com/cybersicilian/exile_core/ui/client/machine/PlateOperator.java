@@ -108,6 +108,7 @@ final class PlateOperator {
             zoom=1;
             opening=null;
             PanelKnowledge.clear();
+            WallDesks.clear();
             InstrumentFocus.clear();
         });
         bus.addListener((ClientTickEvent.Post e)->tick());
@@ -136,7 +137,8 @@ final class PlateOperator {
     private boolean aligned(Minecraft mc) {
         if (mc.level!=level || !eligible(mc) || !hits(mc,cell,plate)) return false;
         var camera=mc.gameRenderer.getMainCamera();
-        var eye=camera.getPosition().subtract(Vec3.atCenterOf(cell));
+        var relative=camera.getPosition().subtract(Vec3.atCenterOf(cell));
+        var eye=placement==null?relative:PanelWall.localEye(relative,plate.face());
         var ray=new Vec3(camera.getLookVector());
         // Hover the projected controls, falling back to their face around the bezel.
         var shell=desk==null?InstrumentAssets.current().housing().select(plate.era(),
@@ -234,6 +236,8 @@ final class PlateOperator {
                     Util.getMillis(),s->play(t.level,t.cell,s));
             t.desk=new PlateDesk(panel,motion,new MachineModel(),Util::getMillis,t::send);
             t.desk.approach(t.placement);
+            if (t.placement!=null && !t.placement.joined())
+                WallDesks.approach(t.level,t.origin,t.plate,t.desk);
         } else t.desk.observe(panel);
     }
 

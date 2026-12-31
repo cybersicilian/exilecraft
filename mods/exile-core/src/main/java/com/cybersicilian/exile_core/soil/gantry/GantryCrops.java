@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.soil.gantry;
 
+import com.cybersicilian.exile_core.multiblock.form.WorkPass;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.event.HarvestEvents;
@@ -139,8 +140,9 @@ final class GantryCrops {
         BlockState f = level.getBlockState(at);
         if (f.isAir()) return false;
         List<ItemStack> drops = new ArrayList<>(Block.getDrops(f, level, at, null));
+        if (!level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState())) return false;
+        if (bin instanceof WorkPass.Tray tray) tray.from(at);
         level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, at, Block.getId(f));
-        level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
         store(level, at, bin, drops);
         return true;
     }

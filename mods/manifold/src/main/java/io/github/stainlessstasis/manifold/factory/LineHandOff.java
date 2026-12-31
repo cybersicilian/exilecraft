@@ -68,6 +68,7 @@ public final class LineHandOff {
     private final Map<String, List<GlobalPos>> handedAt = new LinkedHashMap<>(); // line -> its places at hand-over (#2638)
     private final Set<String> pending = new HashSet<>();
     private final Set<String> unsure = new HashSet<>();
+    private final Set<String> scheduled = new HashSet<>();
     private final Map<String, Long> waitUntil = new LinkedHashMap<>(); // after a refusal, no new hand-over before then
     private boolean resuspend = true;
     /** Ticks a refused line stays here before it is offered again. */
@@ -106,6 +107,7 @@ public final class LineHandOff {
         FactoryLine data = n.suspend(id, now);
         if (data == null) return;
         LineBelts.measure(n, id, places, data, loaded); // the belts touching it go with it (#2400)
+        if (data.stages.stream().anyMatch(s -> s.craft != null)) scheduled.add(id);
         held.put(id, seq);
         handedAt.put(id, List.copyOf(places));
         pending.add(id);
@@ -116,6 +118,7 @@ public final class LineHandOff {
                 case UNKNOWN -> unsure.add(id); // it may have landed: a take settles it
                 case REFUSED -> { // it surely didn't: the line goes on here, on the measured clock
                     held.remove(id);
+                    scheduled.remove(id);
                     n.resume(id, null, handedAt.remove(id));
                     LineBelts.release(id); // its belts too (#2626)
                     waitUntil.put(id, now + RETRY_TICKS);
@@ -130,9 +133,16 @@ public final class LineHandOff {
         k.take(id, seq, taken -> {
             pending.remove(id);
             if (taken.line() == null && !taken.absent()) return; // unreachable: the line waits, suspended
+            // A missing or incompatible schedule must leave the original owner suspended.
+            var line = taken.line();
+            if (line != null && (!id.equals(line.id)
+                    || scheduled.contains(id) && line.stages.stream().noneMatch(s -> s.craft != null))) return;
+            n.resume(id, line, handedAt.get(id));
+            if (n.isSuspended(id)) return;
+            handedAt.remove(id);
             held.remove(id);
+            scheduled.remove(id);
             unsure.remove(id);
-            n.resume(id, taken.line(), handedAt.remove(id));
             if (taken.line() != null) LineBelts.restore(id, taken.line()); // their cargo as the keeper left it (#2400)
             else LineBelts.release(id); // the keeper never had it: its belts run on as they stood (#2626)
             n.setDirty();
@@ -153,6 +163,7 @@ public final class LineHandOff {
             CompoundTag c = new CompoundTag();
             c.putString("dim", places.getFirst().dimension().location().toString());
             c.putLongArray("pos", places.stream().mapToLong(p -> p.pos().asLong()).toArray());
+            if (scheduled.contains(id)) c.putBoolean("scheduled", true);
             at.put(id, c);
         });
         tag.put(PLACES, at);
@@ -169,6 +180,7 @@ public final class LineHandOff {
             ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, dim);
             List<GlobalPos> places = new ArrayList<>();
             for (long p : c.getLongArray("pos")) places.add(GlobalPos.of(key, BlockPos.of(p)));
+            if (c.getBoolean("scheduled")) scheduled.add(id);
             handedAt.put(id, List.copyOf(places));
         }
         unsure.addAll(held.keySet()); // what happened while the server was off is the keeper's to say

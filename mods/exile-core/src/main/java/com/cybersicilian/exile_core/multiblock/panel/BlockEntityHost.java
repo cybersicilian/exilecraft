@@ -84,6 +84,8 @@ public abstract class BlockEntityHost<B extends BlockEntity> implements MachineH
     /** The panel state of any block entity, for counting its output or reading a setting where no host is made. */
     public static PanelHost store(BlockEntity be) {
         return new PanelHost() {
+            @Override public Input signalInput() { return input(be); }
+
             @Override public Level level() { return be.getLevel(); }
 
             @Override public BlockPos controllerPos() { return be.getBlockPos(); }
@@ -93,6 +95,12 @@ public abstract class BlockEntityHost<B extends BlockEntity> implements MachineH
             @Override public void changed() { be.setChanged(); }
         };
     }
+
+    private static Input input(BlockEntity be) {
+        return be instanceof SignalSource source ? source.signalInput() : Input.LEGACY;
+    }
+
+    @Override public Input signalInput() { return input(be); }
 
     @Override
     public Level level() { return be.getLevel(); }

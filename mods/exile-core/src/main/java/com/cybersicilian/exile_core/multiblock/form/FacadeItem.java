@@ -21,21 +21,25 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public sealed interface FacadeItem {
     Role role();
     PanelGrade grade();
+    default boolean wooden() { return false; }
     Component getDescription();
 
     default String model() {
-        return "exile_core:formed/facades/"+grade().item(role());
+        return "exile_core:formed/facades/"+(wooden()?"wooden_"+role().id:grade().item(role()));
     }
 
     final class Part extends Item implements FacadeItem {
         private final Role role;
         private final PanelGrade grade;
-        private Part(Role role, PanelGrade grade) {
+        private final boolean wooden;
+        private Part(Role role, PanelGrade grade, boolean wooden) {
             super(new Item.Properties().stacksTo(16));
             this.role=role;
+            this.wooden=wooden;
             this.grade=grade;
         }
         @Override public Role role() { return role; }
+        @Override public boolean wooden() { return wooden; }
         @Override public PanelGrade grade() { return grade; }
     }
 
@@ -81,7 +85,7 @@ public sealed interface FacadeItem {
         if (role==Role.FRAME) return ItemStack.EMPTY;
         for (var type:Parts.TYPES) {
             var item=type.get();
-            if (item instanceof FacadeItem p && p.role()==role && p.grade()==grade) return new ItemStack(item);
+            if (item instanceof FacadeItem p && !p.wooden() && p.role()==role && p.grade()==grade) return new ItemStack(item);
         }
         throw new IllegalArgumentException("No such interface "+role+" "+grade);
     }
@@ -90,8 +94,10 @@ public sealed interface FacadeItem {
         for (var role:Role.values()) if (role!=Role.FRAME) {
             for (var grade:PanelGrade.values())
                 Parts.TYPES.add(items.register(grade.item(role),
-                        () -> role==Role.PANEL ? new Operator(grade) : new Part(role,grade)));
+                        () -> role==Role.PANEL ? new Operator(grade) : new Part(role,grade,false)));
         }
+        for (var role:List.of(Role.INPUT,Role.OUTPUT,Role.PANEL))
+            Parts.TYPES.add(items.register("wooden_"+role.id,()->new Part(role,PanelGrade.PRIMITIVE,true)));
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS) Parts.TYPES.forEach(type->{
                 if (!((FacadeItem)type.get()).role().legacy()) e.accept(type.get());

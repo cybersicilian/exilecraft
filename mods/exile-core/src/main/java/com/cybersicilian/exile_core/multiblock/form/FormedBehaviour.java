@@ -17,6 +17,11 @@ public interface FormedBehaviour {
     /** A player uses {@code part} holding {@code stack} (possibly empty). */
     ItemInteractionResult use(FormedMachine machine, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit);
 
+    /** A kept chest may accept unrelated cargo by hand. A fitted inlet
+     * only accepts materials the machine processes. Explicit opt-in. */
+    default boolean acceptsFeed(FormedMachine machine,ItemStack stack) { return false; }
+    default boolean acceptsReagent(FormedMachine machine,net.neoforged.neoforge.fluids.FluidStack stack) { return false; }
+
     /** Maximum independently payable passes per cycle. Single operations opt out by default. */
     default int maxPanelLanes() { return 1; }
 

@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
 import com.cybersicilian.exile_core.multiblock.form.StockPort;
@@ -232,16 +233,19 @@ public final class DissolvingPlant implements StockMachine {
         FormedStock s = stock(m);
         ItemStack dust = product(s.kind());
         if (dust.isEmpty()) return 0;
+        var ore=s.kind();
+        var input=new ProcessWork.Batch();
         int acidMb = acidPerOre(), fe = fePerOre(), made = 0;
         for (int i = 0; i < Math.max(1, jobs) * BATCH && s.count() > 0; i++) {
             if (acid(m) < acidMb || FormedEnergyFaces.Charge.stored(m, CHARGE) < fe || !s.fits(List.of(dust.copy()))) break;
             if (fe > 0 && !FormedEnergyFaces.Charge.spend(m, CHARGE, fe)) break;
-            FormedFluidFaces.Tank.use(m, ACID_KEY, acidMb);
+            input.fluid(FormedFluidFaces.Tank.use(m, ACID_KEY, acidMb),acidMb);
             s.use(1);
             s.lay(dust.copy());
             made++;
         }
         if (made == 0) return 0;
+        ProcessWork.commit(m,PanelReadings.period(m,BASE_TICKS),input.add(ore,made),new ProcessWork.Batch().add(dust,made));
         MachineRecord.add(m, made);
         save(m, s);
         m.level().playSound(null, m.controllerPos(), SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6f, 0.7f);

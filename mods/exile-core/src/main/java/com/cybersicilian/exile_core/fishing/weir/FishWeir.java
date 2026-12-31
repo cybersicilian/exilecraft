@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.fishing.weir;
 
+import com.cybersicilian.exile_core.multiblock.form.WorkPass;
 import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
@@ -172,6 +173,7 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
             return 0;
         }
         WeirBasket basket = WeirBasket.read(m.data(), level.registryAccess());
+        var pass = new WorkPass(m);
         int caught = 0;
         int rolls = 1 + (level.random.nextDouble() < yield ? 1 : 0);
         int wings = Bays.count(m);
@@ -185,11 +187,15 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
         for (int i = 0; i < rolls && !basket.full(); i++) {
             if (TrapWater.stock(level, water.get()) <= 0) break;
             for (ItemStack fish : riverFish(rolled(roll, level, water.get()))) {
-                if (basket.full() || !TrapWater.take(level, water.get())) break;
-                caught += basket.add(fish);
+                int accepted = 0;
+                while (accepted < fish.getCount() && !basket.full() && TrapWater.take(level, water.get()))
+                    accepted += basket.add(fish.copyWithCount(1));
+                pass.leg(water.get(), true, fish, accepted);
+                caught += accepted;
             }
         }
         if (caught == 0) return 0;
+        pass.finish(m.data().getInt(PERIOD));
         MachineRecord.add(m, caught);
         save(m, level, basket);
         level.playSound(null, m.controllerPos(), SoundEvents.FISH_SWIM, SoundSource.BLOCKS, 0.6f, 1.0f);

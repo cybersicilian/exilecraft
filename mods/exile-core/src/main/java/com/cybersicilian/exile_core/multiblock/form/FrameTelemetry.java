@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.multiblock.form;
 
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Link;
+import com.cybersicilian.exile_core.wiring.WireSignals;
 import java.util.ArrayList;
 import java.util.List;
 import com.cybersicilian.exile.rules.units.EnergyUnits;
@@ -45,13 +46,47 @@ public final class FrameTelemetry {
         return new Reading(m.controllerPos(), new ChargeSignal(have*EnergyUnits.JOULES_PER_FE,max*EnergyUnits.JOULES_PER_FE,1));
     }
 
-    public static boolean demand(Level level, BlockPos pos) {
+    /** Binary Signal Wire input is distinct from relay requests and typed RUN commands. */
+    public static boolean wired(FormedMasterBlockEntity master) {
+        var level=master.level();
+        if (level==null || level.isClientSide || !level.shouldTickBlocksAt(master.controllerPos())) return false;
+        for (var offset:master.frameOffsets()) {
+            var at=master.controllerPos().offset(offset);
+            if (!level.isLoaded(at) || !level.shouldTickBlocksAt(at)
+                    || !(level.getBlockEntity(at) instanceof FormedPartBlockEntity part) || !part.fitted()
+                    || FormedParts.loadedMaster(level,at).orElse(null)!=master) continue;
+            for (var side:part.rack().faces()) {
+                if (part.rack().role(side)==FrameSocket.Role.SIGNAL
+                        && FrameSocket.allows(master,at,FrameSocket.Role.SIGNAL,side)
+                        && WireSignals.drives(level,at,side)) return true;
+            }
+        }
+        return false;
+    }
+
+    /** A cable may draw its socket only on a fitted circuit face. Ownership and
+     * admission are checked again by the consumer before work or transfer. */
+    public static boolean contact(Level level,BlockPos at,Direction face) {
+        if (!level.isLoaded(at) || !(level.getBlockEntity(at) instanceof FormedPartBlockEntity part)
+                || part.isRemoved() || !part.fitted()) return false;
+        var role=part.rack().role(face);
+        return role==FrameSocket.Role.SIGNAL || role==FrameSocket.Role.METER || role==FrameSocket.Role.RELAY
+                || role==FrameSocket.Role.PANEL;
+    }
+
+    public static boolean demand(Level level,BlockPos pos) { return demand(level,pos,false); }
+
+    static boolean demand(Level level,BlockPos pos,boolean alarm) {
         if (level.isClientSide || !level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof FormedPartBlockEntity part)
                 || !part.fitted()) return false;
         var m=FormedParts.loadedMaster(level,pos).orElse(null);
-        if (m!=null) for (var side:part.rack().faces()) {
+        if (m!=null && level.shouldTickBlocksAt(pos) && level.shouldTickBlocksAt(m.controllerPos()))
+        for (var side:part.rack().faces()) {
             var role=part.rack().role(side);
-            if ((role==FrameSocket.Role.RELAY || role==FrameSocket.Role.PANEL) && part.rack().demand(side)
+            var device=part.rack().signal(side);
+            if ((role==FrameSocket.Role.RELAY || role==FrameSocket.Role.PANEL
+                    || alarm && role==FrameSocket.Role.SIGNAL && device!=null
+                    && device.value(level.getGameTime()).active()) && part.rack().demand(side)
                     && FrameSocket.allows(m,pos,role,side)) return true;
         }
         return false;
@@ -73,6 +108,7 @@ public final class FrameTelemetry {
                     case INPUT -> Link.ITEM_IN;
                     case OUTPUT -> Link.ITEM_OUT;
                     case FLUID -> Link.FLUID_IN;
+                    case DRAIN -> Link.FLUID_OUT;
                     case RECEIVER -> Link.POWER_IN;
                     case GENERATOR -> Link.POWER_OUT;
                     default -> null;
@@ -81,9 +117,9 @@ public final class FrameTelemetry {
                 var route=FramePort.resolve(level,at,face,role,role);
                 if (route==null || route.link().master()!=master || !route.open()) continue;
                 boolean bound=switch (role) {
-                    case INPUT, OUTPUT -> FormedItemFaces.at(level,route.target())!=null;
+                    case INPUT, OUTPUT -> route.items()!=null;
                     case RECEIVER, GENERATOR -> FormedEnergyFaces.at(level,route.target())!=null;
-                    case FLUID -> FormedFluidFaces.at(level,route.target())!=null;
+                    case FLUID, DRAIN -> route.fluids()!=null;
                     default -> false;
                 };
                 if (bound) ports.add(new MachinePanel.Port(link,at,route.plan().ports().get(role.getSerializedName()),

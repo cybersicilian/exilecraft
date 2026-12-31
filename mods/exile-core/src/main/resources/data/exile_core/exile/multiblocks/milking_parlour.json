@@ -36,6 +36,8 @@
     ],
     "T": "animal_feeding_trough:feeding_trough",
     "B": [
+      "exile_core:work_crate",
+      "minecraft:hopper",
       "exile_core:oak_chest",
       "#c:chests/wooden",
       "minecraft:barrel"
@@ -53,6 +55,11 @@
       "exile_core:tuned_milk_manifold"
     ],
     "I": "any"
+  },
+  "properties": {
+    "bulk_bins": [
+      "B"
+    ]
   },
   "form": {
     "model": "exile_core:formed/milking_parlour",

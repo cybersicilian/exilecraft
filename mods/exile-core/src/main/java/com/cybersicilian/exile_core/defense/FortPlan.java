@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.defense;
 
+import com.cybersicilian.exile_core.multiblock.form.SiteFrames;
+
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern.Cell;
 import com.cybersicilian.exile_core.ExileCore;
@@ -141,39 +143,49 @@ public record FortPlan(MultiblockDefinition definition, Job job, int range, int 
     }
 
     Survey scan(ServerLevel level, BlockPos at, int turn, FrameRepairs repairs) {
-        return scan(level, at, turn, repairs, null, () -> {});
+        return scan(level,at,turn,repairs,false);
     }
 
-    Survey scan(ServerLevel level, BlockPos at, int turn, FrameRepairs repairs,
+    Survey scan(ServerLevel level,BlockPos at,int turn,FrameRepairs repairs,boolean framed) {
+        return scan(level,at,turn,repairs,framed,null,()->{});
+    }
+
+    MultiblockDefinition construction(boolean framed) {
+        return framed ? SiteFrames.variant(definition.id()) : definition;
+    }
+
+    Survey scan(ServerLevel level,BlockPos at,int turn,FrameRepairs repairs,boolean framed,
                 SavedMaterials installed, Runnable changed) {
+        var layout=construction(framed);
+        if (layout==null) return null;
         var bounds = bounds().get(turn);
         if (!level.hasChunksAt(at.offset(bounds.minX(),0,bounds.minZ()),at.offset(bounds.maxX(),0,bounds.maxZ()))) return null;
-        if (installed != null && installed.active() && installed.survey(level, at, definition, turn,
+        if (framed && !SiteFrames.fits(level,at,definition.id(),turn)) return null;
+        if (!framed && installed != null && installed.active() && installed.survey(level, at, definition, turn,
                 cell -> MultiblockService.info(repairs.effective(cell,
                         level.getBlockState(at.offset(cell.dx(),cell.dy(),cell.dz())))))) changed.run();
         var seen = new IdentityHashMap<BlockState,BlockInfo>();
-        var keys = definition.pattern().keys();
-        return inspect(turn, c -> {
+        var keys = layout.pattern().keys();
+        return inspect(turn, keys, c -> {
             var state = level.getBlockState(at.offset(c.dx(), c.dy(), c.dz()));
             var effective = repairs == null ? state : repairs.effective(c, state);
             var info = seen.computeIfAbsent(effective, MultiblockService::info);
             if (repairs != null && !state.isAir() && BlockMatcher.anyMatches(keys.get(c.key()), info))
                 repairs.observe(c, state.getBlock());
             return info;
-        }, installed);
+        }, framed ? null : installed);
     }
 
     Survey inspect(int turn, java.util.function.Function<Cell,BlockInfo> read) {
-        return inspect(turn, read, null);
+        return inspect(turn,definition.pattern().keys(),read,null);
     }
 
-    private Survey inspect(int turn, java.util.function.Function<Cell,BlockInfo> read, SavedMaterials installed) {
+    private Survey inspect(int turn,Map<Character,List<BlockMatcher>> keys,java.util.function.Function<Cell,BlockInfo> read,SavedMaterials installed) {
         int missing=0;
         BlockPos fault=null;
         var broken = new HashSet<Character>();
         var effects = EnumSet.noneOf(Effect.class);
         var cells = rotations.get(turn);
-        var keys = definition.pattern().keys();
         for (Cell c : cells) {
             var info = read.apply(c);
             if (!BlockMatcher.anyMatches(keys.get(c.key()),info)

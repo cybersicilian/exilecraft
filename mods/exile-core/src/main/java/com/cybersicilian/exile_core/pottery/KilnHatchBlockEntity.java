@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+
 import com.cybersicilian.exile.rules.SkillGains;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.anim.Beats;
@@ -452,6 +454,8 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
 
     /** Ends the firing now (the tick does it when the burn runs out; package-private for the GameTest). */
     void fire() {
+        var firing=new ProcessWork.Operation();
+        firing.input().addAll(pieces);
         List<ItemStack> out = new ArrayList<>();
         for (ItemStack s : pieces) {
             PotteryTables.Firing f = KilnRecipes.firing(level, s, true);
@@ -463,6 +467,8 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         clearFuel();
         burnLeft = 0;
         fired = true;
+        firing.output().addAll(pieces);
+        firing.retained(this,32,ProcessWork.Destination.CHUTE);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 0.8f);
         setLit(false);
     }

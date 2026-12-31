@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.soil.gantry;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.gametest.TestMultiblocks;
@@ -89,6 +90,11 @@ public final class FieldGantryGameTest {
             BlockState after = level.getBlockState(ripe);
             h.assertTrue(after.is(Blocks.WHEAT) && !((CropBlock) Blocks.WHEAT).isMaxAge(after), "the reaped cell is resown from its own seed");
             h.assertTrue(count(bin, Items.WHEAT) >= 1, "the wheat is in the bin");
+            var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
+            h.assertTrue(scene.legs().stream().anyMatch(l -> l.outward() && l.cargo().sample().is(Items.WHEAT)
+                    && l.offset().equals(ripe.subtract(controller)))
+                    && scene.legs().stream().filter(l -> !l.outward()).mapToInt(l -> l.cargo().units()).sum() >= pass.sown(),
+                    "the picked crop and seed deliveries follow their actual cells " + ripe.subtract(controller) + " sow " + pass.sown() + " rotation " + master.rotation() + " " + scene.legs());
 
             MachinePlates.refresh(master);
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());

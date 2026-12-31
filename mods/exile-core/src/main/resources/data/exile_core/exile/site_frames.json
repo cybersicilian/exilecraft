@@ -1,0 +1,5704 @@
+{
+  "exile_core:factory_hall": {
+    "controller": "C",
+    "layers": [
+      [
+        "FFFFFFF",
+        "FFFFFFF",
+        "FFFFFFF",
+        "FFFFFFF",
+        "FFFFFFF",
+        "FFFFFFF",
+        "FFFFFFF"
+      ],
+      [
+        "WWWWWWW",
+        "W     W",
+        "W     W",
+        "W     W",
+        "W     W",
+        "W     W",
+        "WWCDWWW"
+      ],
+      [
+        "WWWWWWW",
+        "W     W",
+        "W     W",
+        "W     W",
+        "W     W",
+        "W     W",
+        "WWWDWWW"
+      ],
+      [
+        "WWWWWWW",
+        "W     W",
+        "W     W",
+        "W     W",
+        "W     W",
+        "W     W",
+        "WWWWWWW"
+      ],
+      [
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR"
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "support"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        2,
+        0,
+        6,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        6,
+        0,
+        1
+      ]
+    ],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "cobalt",
+    "grades": [
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "room",
+      "output": "room"
+    },
+    "choices": {
+      "W": [
+        "minecraft:terracotta",
+        "minecraft:bricks"
+      ],
+      "R": [
+        "immersiveengineering:steel_scaffolding_standard",
+        "create:metal_girder",
+        "exile_core:steel_grate"
+      ],
+      "D": [
+        "air"
+      ],
+      "C": [
+        "exile_core:factory_controller"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -1,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -1,
+            -6
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            4,
+            -1,
+            -6
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -1,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -1,
+            -5
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -1,
+            -6
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -1,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            -2,
+            -1,
+            -6
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -1,
+            -6
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            0,
+            -1,
+            -6
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/anti_air_battery": {
+    "controller": "C",
+    "layers": [
+      [
+        "   FFFFFFF   ",
+        "  FFFFFFFFF  ",
+        " FFFFFFFFFFF ",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFfFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        " FFFFFFFFFFF ",
+        "  FFFFFFFFF  ",
+        "   FFFFFFF   "
+      ],
+      [
+        "             ",
+        "             ",
+        "    IITII    ",
+        "   II   II   ",
+        "  II     II  ",
+        "  I T   T I  ",
+        "  I       I  ",
+        "  I   M   I  ",
+        "  II     II  ",
+        "   II   II   ",
+        "    IIIII    ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        "      T      ",
+        "             ",
+        "             ",
+        "    s   c    ",
+        "             ",
+        "     bCm     ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        "      T      ",
+        "             ",
+        "             ",
+        "    I   I    ",
+        "    I   I    ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        "      T      ",
+        "             ",
+        "             ",
+        "             ",
+        "    N   N    ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        "      T      ",
+        "             ",
+        "             ",
+        "             ",
+        "    I   I    ",
+        "    I   I    ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        "    BB!BB    ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "    N   N    ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        "   BB O BB   ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "    I   I    ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        "      E      ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "support"
+    },
+    "posts": [],
+    "blocked": [],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "cobalt",
+    "grades": [
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "magazine"
+    },
+    "choices": {
+      "!": [
+        "create:content_observer"
+      ],
+      "B": [
+        "create:metal_girder"
+      ],
+      "C": [
+        "exile_core:musket_turret"
+      ],
+      "E": [
+        "minecraft:lightning_rod"
+      ],
+      "I": [
+        "immersiveengineering:sheetmetal_steel"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "N": [
+        "tfmg:fireproof_bricks"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "T": [
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper"
+      ],
+      "b": [
+        "minecraft:iron_bars",
+        "create:deployer",
+        "minecraft:dispenser"
+      ],
+      "c": [
+        "minecraft:iron_block",
+        "minecraft:packed_ice"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "m": [
+        "minecraft:spruce_planks",
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -3,
+            -2,
+            5
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -6,
+            -2,
+            -4
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -2,
+            5
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -6,
+            -2,
+            -3
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -6,
+            -2,
+            -4
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -2,
+            -7
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -6,
+            -2,
+            -3
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -2,
+            5
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/arcane_shield_generator": {
+    "controller": "C",
+    "layers": [
+      [
+        "      NNNNN      ",
+        "    NN     NN    ",
+        "  NN         NN  ",
+        "  N           N  ",
+        " N             N ",
+        " N     QQQ     N ",
+        "N     QQQQQ     N",
+        "N    QQQQQQQ    N",
+        "N    QQQfQQQ    N",
+        "N    QQQQsQQ    N",
+        "N     QQrQQ     N",
+        " N     QQQ     N ",
+        " N             N ",
+        "  N           N  ",
+        "  NN         NN  ",
+        "    NN     NN    ",
+        "      NNNNN      "
+      ],
+      [
+        "        Q        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "Q       A       Q",
+        "                 ",
+        "                 ",
+        "        M        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        Q        "
+      ],
+      [
+        "        Q        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "Q       A       Q",
+        "                 ",
+        "                 ",
+        "        C        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        Q        "
+      ],
+      [
+        "        Y        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "Y       A       Y",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        Y        "
+      ],
+      [
+        "        Q        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "Q       A       Q",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        Q        "
+      ],
+      [
+        "        Q        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "       QQQ       ",
+        "      QQAQQ      ",
+        "     QQ A QQ     ",
+        "    QQ  A  QQ    ",
+        "Q   QAAAAAAAQ   Q",
+        "    QQ  A  QQ    ",
+        "     QQ A QQ     ",
+        "      QQAQQ      ",
+        "       QQQ       ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        Q        "
+      ],
+      [
+        "        Q        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "Q       A       Q",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        Q        "
+      ],
+      [
+        "        Y        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "Y       A       Y",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        Y        "
+      ],
+      [
+        "        Q        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "Q       A       Q",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        Q        "
+      ],
+      [
+        "        Q        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "Q       K       Q",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        Q        "
+      ],
+      [
+        "        Y        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "Y       A       Y",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        Y        "
+      ],
+      [
+        "        A        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "A       A       A",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        A        "
+      ],
+      [
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        A        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 "
+      ],
+      [
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "       QQQ       ",
+        "      QQAQQ      ",
+        "     QQ A QQ     ",
+        "    QQ  A  QQ    ",
+        "    QAAAAAAAQ    ",
+        "    QQ  A  QQ    ",
+        "     QQ A QQ     ",
+        "      QQAQQ      ",
+        "       QQQ       ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 "
+      ],
+      [
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        A        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 "
+      ],
+      [
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        O        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 "
+      ],
+      [
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        A        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 "
+      ],
+      [
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        A        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 "
+      ],
+      [
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "        !        ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 ",
+        "                 "
+      ]
+    ],
+    "frame": "N",
+    "required": [],
+    "members": [],
+    "structural": {
+      "N": "support"
+    },
+    "posts": [],
+    "blocked": [],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "cobalt",
+    "grades": [
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "magazine"
+    },
+    "choices": {
+      "!": [
+        "ars_nouveau:arcane_core"
+      ],
+      "A": [
+        "minecraft:amethyst_block"
+      ],
+      "C": [
+        "exile_core:fire_control"
+      ],
+      "K": [
+        "minecraft:waxed_cut_copper",
+        "minecraft:waxed_exposed_cut_copper",
+        "minecraft:waxed_weathered_cut_copper",
+        "minecraft:waxed_oxidized_cut_copper",
+        "minecraft:cut_copper",
+        "minecraft:exposed_cut_copper",
+        "minecraft:weathered_cut_copper",
+        "minecraft:oxidized_cut_copper",
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper",
+        "create:brass_block",
+        "ae2:fluix_block"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "Q": [
+        "minecraft:quartz_block"
+      ],
+      "Y": [
+        "minecraft:sea_lantern"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "r": [
+        "minecraft:quartz_block",
+        "ars_nouveau:source_gem_block",
+        "minecraft:amethyst_block"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -2,
+            5
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -8,
+            -2,
+            -5
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -2,
+            5
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -8,
+            -2,
+            -4
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -8,
+            -2,
+            -5
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -2,
+            -11
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -8,
+            -2,
+            -4
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -2,
+            5
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/archers_nest": {
+    "controller": "C",
+    "layers": [
+      [
+        "FFF",
+        "FfF",
+        "FFF"
+      ],
+      [
+        "W!W",
+        "WMW",
+        "WWW"
+      ],
+      [
+        "PsP",
+        "OCm",
+        "P b"
+      ],
+      [
+        "P P",
+        "   ",
+        "   "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "support"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "primitive",
+    "grades": [
+      "primitive",
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "magazine"
+    },
+    "choices": {
+      "!": [
+        "exile_core:arrow_rack"
+      ],
+      "C": [
+        "exile_core:arrow_turret"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "W": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "b": [
+        "minecraft:iron_bars",
+        "create:deployer",
+        "minecraft:dispenser"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "m": [
+        "minecraft:spruce_planks",
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            0,
+            -2,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -2,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -2,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -2,
+            0
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -2,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            0,
+            -2,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            1,
+            -2,
+            -1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            1,
+            -2,
+            0
+          ],
+          "face": [
+            1,
+            0
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/artillery_battery": {
+    "controller": "C",
+    "layers": [
+      [
+        "   FFFFFFF   ",
+        "  FFFFFFFFF  ",
+        " FFFFFFFFFFF ",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFfFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        "FFFFFFFFFFFFF",
+        " FFFFFFFFFFF ",
+        "  FFFFFFFFF  ",
+        "   FFFFFFF   "
+      ],
+      [
+        "             ",
+        "             ",
+        " N         N ",
+        " N         N ",
+        " N         N ",
+        " N         N ",
+        " N  II!II  N ",
+        " N  IIMII  N ",
+        " N  IKIcI  N ",
+        " N  IIsII  N ",
+        " N  IIIII  N ",
+        " N         N ",
+        " N         N ",
+        " N         N ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        " N         N ",
+        " N         N ",
+        " N         N ",
+        " N         N ",
+        " N         N ",
+        " N   mCO   N ",
+        " N    U    N ",
+        " N         N ",
+        " N         N ",
+        " N         N ",
+        " N         N ",
+        " N         N ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        " I         I ",
+        "             ",
+        "             ",
+        " I         I ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        " I         I ",
+        "             ",
+        "             ",
+        " I         I ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        " T         T ",
+        " T         T ",
+        " T         T ",
+        " T         T ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ],
+      [
+        "             ",
+        "             ",
+        " Y         Y ",
+        "             ",
+        "             ",
+        " Y         Y ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             ",
+        "             "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "support"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        3,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        8,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        9,
+        0,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "brass",
+    "grades": [
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "magazine"
+    },
+    "choices": {
+      "!": [
+        "create:gearbox"
+      ],
+      "C": [
+        "exile_core:fire_control"
+      ],
+      "I": [
+        "create:industrial_iron_block"
+      ],
+      "K": [
+        "minecraft:waxed_cut_copper",
+        "minecraft:waxed_exposed_cut_copper",
+        "minecraft:waxed_weathered_cut_copper",
+        "minecraft:waxed_oxidized_cut_copper",
+        "minecraft:cut_copper",
+        "minecraft:exposed_cut_copper",
+        "minecraft:weathered_cut_copper",
+        "minecraft:oxidized_cut_copper",
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper",
+        "create:brass_block",
+        "ae2:fluix_block"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "N": [
+        "tfmg:fireproof_bricks"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "T": [
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper"
+      ],
+      "U": [
+        "createbigcannons:cannon_mount"
+      ],
+      "Y": [
+        "minecraft:sea_lantern"
+      ],
+      "c": [
+        "minecraft:iron_block",
+        "minecraft:packed_ice"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "m": [
+        "minecraft:spruce_planks",
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -3,
+            -2,
+            9
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -6,
+            -2,
+            -4
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -2,
+            9
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -6,
+            -2,
+            -3
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -6,
+            -2,
+            -4
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -2,
+            9
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -6,
+            -2,
+            -3
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -2,
+            9
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/ballista_tower": {
+    "controller": "C",
+    "layers": [
+      [
+        "  FFF  ",
+        " FFFFF ",
+        "FFFFFFF",
+        "FFFFFFF",
+        "FFFFfFF",
+        " FFFFF ",
+        "  FFF  "
+      ],
+      [
+        "       ",
+        " P   P ",
+        "       ",
+        "       ",
+        "       ",
+        " P   P ",
+        "       "
+      ],
+      [
+        "       ",
+        " PWWWP ",
+        " WWWWW ",
+        " WWWWW ",
+        " WWWWW ",
+        " PWWWP ",
+        "       "
+      ],
+      [
+        "       ",
+        " P   P ",
+        "       ",
+        "       ",
+        "       ",
+        " P   P ",
+        "       "
+      ],
+      [
+        "       ",
+        " P   P ",
+        "       ",
+        "       ",
+        "       ",
+        " P   P ",
+        "       "
+      ],
+      [
+        "       ",
+        " PWWWP ",
+        " WWWWW ",
+        " WWWWW ",
+        " WWWWW ",
+        " PWWWP ",
+        "       "
+      ],
+      [
+        "       ",
+        " PWWWP ",
+        " PWPWP ",
+        " WWWsW ",
+        " WWcWW ",
+        " PWWWP ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        " P P P ",
+        " T ! T ",
+        "   M   ",
+        "   O   ",
+        "       "
+      ],
+      [
+        "       ",
+        "W     W",
+        "TWWPWWT",
+        "   W   ",
+        "  bCm  ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "B     B",
+        "       ",
+        "       ",
+        "       ",
+        "       ",
+        "       "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "support"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        2,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "brass",
+    "grades": [
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "magazine"
+    },
+    "choices": {
+      "!": [
+        "tconstruct:tinkers_anvil"
+      ],
+      "B": [
+        "create:metal_girder"
+      ],
+      "C": [
+        "exile_core:arrow_turret"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "T": [
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper"
+      ],
+      "W": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "b": [
+        "minecraft:iron_bars",
+        "create:deployer",
+        "minecraft:dispenser"
+      ],
+      "c": [
+        "minecraft:iron_block",
+        "minecraft:packed_ice"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "m": [
+        "minecraft:spruce_planks",
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -8,
+            2
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -8,
+            -2
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            0,
+            -8,
+            2
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -8,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -3,
+            -8,
+            -2
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -8,
+            2
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -3,
+            -8,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            0,
+            -8,
+            2
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/frost_spire": {
+    "controller": "C",
+    "layers": [
+      [
+        "  QQQ  ",
+        " QQQQQ ",
+        "QQQQQQQ",
+        "QQQfQQQ",
+        "QQQQQQQ",
+        " QQrQQ ",
+        "  QQQ  "
+      ],
+      [
+        "   Q   ",
+        "       ",
+        "       ",
+        "Q  Z  Q",
+        "       ",
+        "   Mc  ",
+        "   Q   "
+      ],
+      [
+        "   Q   ",
+        "       ",
+        "       ",
+        "Q  Z  Q",
+        "       ",
+        "   C   ",
+        "   Q   "
+      ],
+      [
+        "   Q   ",
+        "   Q   ",
+        "   Q   ",
+        "QQQYQQQ",
+        "   Q   ",
+        "   Q   ",
+        "   Q   "
+      ],
+      [
+        "       ",
+        "   Z   ",
+        "       ",
+        " Z K Z ",
+        "       ",
+        "   Z   ",
+        "       "
+      ],
+      [
+        "       ",
+        "   Q   ",
+        "       ",
+        " Q Z Q ",
+        "       ",
+        "   Q   ",
+        "       "
+      ],
+      [
+        "       ",
+        "   Q   ",
+        "       ",
+        " Q Y Q ",
+        "       ",
+        "   Q   ",
+        "       "
+      ],
+      [
+        "       ",
+        "   Q   ",
+        "   Q   ",
+        " QQYQQ ",
+        "   Q   ",
+        "   Q   ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "   Z   ",
+        "  Z!Z  ",
+        "   Z   ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "   Q   ",
+        "  QYQ  ",
+        "   Q   ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "   Q   ",
+        "  QZQ  ",
+        "   Q   ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "   Q   ",
+        "  QOQ  ",
+        "   Q   ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "       ",
+        "   Y   ",
+        "       ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "       ",
+        "   Z   ",
+        "       ",
+        "       ",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "       ",
+        "   Z   ",
+        "       ",
+        "       ",
+        "       "
+      ]
+    ],
+    "frame": "Q",
+    "required": [],
+    "members": [],
+    "structural": {
+      "Q": "support"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        3,
+        3,
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        3,
+        3,
+        -1,
+        0
+      ],
+      [
+        6,
+        3,
+        3,
+        1,
+        0
+      ],
+      [
+        3,
+        3,
+        6,
+        0,
+        1
+      ]
+    ],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "steel",
+    "grades": [
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "magazine"
+    },
+    "choices": {
+      "!": [
+        "minecraft:blue_ice"
+      ],
+      "C": [
+        "exile_core:fire_control"
+      ],
+      "K": [
+        "minecraft:waxed_cut_copper",
+        "minecraft:waxed_exposed_cut_copper",
+        "minecraft:waxed_weathered_cut_copper",
+        "minecraft:waxed_oxidized_cut_copper",
+        "minecraft:cut_copper",
+        "minecraft:exposed_cut_copper",
+        "minecraft:weathered_cut_copper",
+        "minecraft:oxidized_cut_copper",
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper",
+        "create:brass_block",
+        "ae2:fluix_block"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "Y": [
+        "minecraft:sea_lantern"
+      ],
+      "Z": [
+        "minecraft:blue_ice"
+      ],
+      "c": [
+        "minecraft:iron_block",
+        "minecraft:packed_ice"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "r": [
+        "minecraft:quartz_block",
+        "ars_nouveau:source_gem_block",
+        "minecraft:amethyst_block"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -2,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -2,
+            -3
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            0,
+            -2,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -2,
+            -2
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -2,
+            -5
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -2,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -3,
+            -2,
+            -3
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            0,
+            -2,
+            -5
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/gatehouse": {
+    "controller": "C",
+    "layers": [
+      [
+        "FF   FF",
+        "FP   PF",
+        "FPGGGfF",
+        "FP   PF",
+        "FF   FF"
+      ],
+      [
+        "FF   FF",
+        "FP   PF",
+        "FP   PF",
+        "FP   PF",
+        "FF   FF"
+      ],
+      [
+        "FF   FF",
+        "FP   PF",
+        "FP   PF",
+        "FP   PF",
+        "FF   FF"
+      ],
+      [
+        "FF   FF",
+        "FP   PF",
+        "FPBBBPF",
+        "FP   PF",
+        "FF   FF"
+      ],
+      [
+        "FFWsWFF",
+        "FPWWWPF",
+        "FPW!WPF",
+        "FPWMWPF",
+        "FFWWWFF"
+      ],
+      [
+        "FF   FF",
+        "FP   PF",
+        "FP m PF",
+        "FPOCbPF",
+        "FF   FF"
+      ],
+      [
+        "       ",
+        "WW   WW",
+        "WW   WW",
+        "WW   WW",
+        "       "
+      ],
+      [
+        "       ",
+        "       ",
+        "LL   LL",
+        "       ",
+        "       "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "support"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        0,
+        3,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        3,
+        0,
+        0,
+        -1
+      ],
+      [
+        5,
+        3,
+        0,
+        0,
+        -1
+      ],
+      [
+        6,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        6,
+        3,
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        3,
+        1,
+        -1,
+        0
+      ],
+      [
+        6,
+        3,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        2,
+        -1,
+        0
+      ],
+      [
+        6,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        -1,
+        0
+      ],
+      [
+        6,
+        3,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        4,
+        -1,
+        0
+      ],
+      [
+        0,
+        3,
+        4,
+        0,
+        1
+      ],
+      [
+        1,
+        3,
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        3,
+        4,
+        0,
+        1
+      ],
+      [
+        6,
+        3,
+        4,
+        1,
+        0
+      ],
+      [
+        6,
+        3,
+        4,
+        0,
+        1
+      ],
+      [
+        0,
+        4,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        4,
+        0,
+        0,
+        -1
+      ],
+      [
+        5,
+        4,
+        0,
+        0,
+        -1
+      ],
+      [
+        6,
+        4,
+        0,
+        1,
+        0
+      ],
+      [
+        6,
+        4,
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        4,
+        1,
+        -1,
+        0
+      ],
+      [
+        6,
+        4,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        4,
+        2,
+        -1,
+        0
+      ],
+      [
+        6,
+        4,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        4,
+        3,
+        -1,
+        0
+      ],
+      [
+        6,
+        4,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        -1,
+        0
+      ],
+      [
+        0,
+        4,
+        4,
+        0,
+        1
+      ],
+      [
+        1,
+        4,
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        4,
+        4,
+        0,
+        1
+      ],
+      [
+        6,
+        4,
+        4,
+        1,
+        0
+      ],
+      [
+        6,
+        4,
+        4,
+        0,
+        1
+      ],
+      [
+        0,
+        5,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        5,
+        0,
+        0,
+        -1
+      ],
+      [
+        5,
+        5,
+        0,
+        0,
+        -1
+      ],
+      [
+        6,
+        5,
+        0,
+        1,
+        0
+      ],
+      [
+        6,
+        5,
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        5,
+        1,
+        -1,
+        0
+      ],
+      [
+        6,
+        5,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        5,
+        2,
+        -1,
+        0
+      ],
+      [
+        6,
+        5,
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        5,
+        3,
+        -1,
+        0
+      ],
+      [
+        6,
+        5,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        5,
+        4,
+        -1,
+        0
+      ],
+      [
+        0,
+        5,
+        4,
+        0,
+        1
+      ],
+      [
+        1,
+        5,
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        5,
+        4,
+        0,
+        1
+      ],
+      [
+        6,
+        5,
+        4,
+        1,
+        0
+      ],
+      [
+        6,
+        5,
+        4,
+        0,
+        1
+      ]
+    ],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "primitive",
+    "grades": [
+      "primitive",
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {},
+    "choices": {
+      "!": [
+        "create:gearbox"
+      ],
+      "B": [
+        "minecraft:iron_bars"
+      ],
+      "C": [
+        "exile_core:arrow_turret"
+      ],
+      "G": [
+        "minecraft:oak_fence_gate",
+        "#minecraft:fence_gates"
+      ],
+      "L": [
+        "minecraft:lantern"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "W": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "b": [
+        "minecraft:iron_bars",
+        "create:deployer",
+        "minecraft:dispenser"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "m": [
+        "minecraft:spruce_planks",
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -5,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -3,
+            -5,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            2,
+            -5,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -5,
+            -3
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -3,
+            -5,
+            -3
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -3,
+            -5,
+            -3
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/grave_bell": {
+    "controller": "C",
+    "layers": [
+      [
+        "  NNNNN  ",
+        " NNNNNNN ",
+        "NNNNrNNNN",
+        "NNNNNNNNN",
+        "NNNNfNNNN",
+        "NNNNNNNNN",
+        "NNNNNNNNN",
+        " NNNNNNN ",
+        "  NNNNN  "
+      ],
+      [
+        "         ",
+        "         ",
+        " N SSS N ",
+        "  S   S  ",
+        "  S   S  ",
+        "  S   S  ",
+        " N SSS N ",
+        "    M    ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        " N     N ",
+        "         ",
+        "         ",
+        "         ",
+        " N     N ",
+        "    C    ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        " N     N ",
+        "         ",
+        "         ",
+        "         ",
+        " N     N ",
+        "         ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        " N     N ",
+        "         ",
+        "         ",
+        "         ",
+        " N     s ",
+        "         ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        " N     O ",
+        "         ",
+        "         ",
+        "         ",
+        " K     N ",
+        "         ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        " N     N ",
+        "         ",
+        "         ",
+        "         ",
+        " N     N ",
+        "         ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        " N     N ",
+        "         ",
+        "    !    ",
+        "         ",
+        " N     N ",
+        "         ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        " P     P ",
+        " P     P ",
+        " PPPPPPP ",
+        " P     P ",
+        " P     P ",
+        "         ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        " V     V ",
+        "         ",
+        "   PXP   ",
+        "         ",
+        " V     V ",
+        "         ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        "         ",
+        "         ",
+        "    X    ",
+        "         ",
+        "         ",
+        "         ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        "         ",
+        "         ",
+        "    X    ",
+        "         ",
+        "         ",
+        "         ",
+        "         "
+      ],
+      [
+        "         ",
+        "         ",
+        "         ",
+        "         ",
+        "    X    ",
+        "         ",
+        "         ",
+        "         ",
+        "         "
+      ]
+    ],
+    "frame": "N",
+    "required": [],
+    "members": [],
+    "structural": {
+      "N": "support"
+    },
+    "posts": [],
+    "blocked": [],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "steel",
+    "grades": [
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "magazine"
+    },
+    "choices": {
+      "!": [
+        "minecraft:bell"
+      ],
+      "C": [
+        "exile_core:fire_control"
+      ],
+      "K": [
+        "minecraft:waxed_cut_copper",
+        "minecraft:waxed_exposed_cut_copper",
+        "minecraft:waxed_weathered_cut_copper",
+        "minecraft:waxed_oxidized_cut_copper",
+        "minecraft:cut_copper",
+        "minecraft:exposed_cut_copper",
+        "minecraft:weathered_cut_copper",
+        "minecraft:oxidized_cut_copper",
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper",
+        "create:brass_block",
+        "ae2:fluix_block"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "S": [
+        "minecraft:soul_sand"
+      ],
+      "V": [
+        "minecraft:soul_lantern"
+      ],
+      "X": [
+        "minecraft:chain"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "r": [
+        "minecraft:quartz_block",
+        "ars_nouveau:source_gem_block",
+        "minecraft:amethyst_block"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -2,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -4,
+            -2,
+            -5
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -2,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -4,
+            -2,
+            -4
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -2,
+            -7
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -2,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -4,
+            -2,
+            -5
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -2,
+            -7
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/musket_emplacement": {
+    "controller": "C",
+    "layers": [
+      [
+        "FFFFF",
+        "FFFFF",
+        "FFMFF",
+        "FcFfF"
+      ],
+      [
+        "HHHHH",
+        "H ! H",
+        "HOCmH",
+        "HF FH"
+      ],
+      [
+        "WWWWW",
+        "W  bW",
+        "W   W",
+        "     "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "support"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "brass",
+    "grades": [
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "magazine"
+    },
+    "choices": {
+      "!": [
+        "exile_core:ammo_crate"
+      ],
+      "C": [
+        "exile_core:musket_turret"
+      ],
+      "H": [
+        "minecraft:hay_block"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "W": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "b": [
+        "minecraft:iron_bars",
+        "create:deployer",
+        "minecraft:dispenser"
+      ],
+      "c": [
+        "minecraft:iron_block",
+        "minecraft:packed_ice"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "m": [
+        "minecraft:spruce_planks",
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -1,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -1,
+            -2
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            0,
+            -1,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -1,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -1,
+            -2
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -1,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -1,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            0,
+            -1,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/seismic_listening_station": {
+    "controller": "C",
+    "layers": [
+      [
+        " FFF ",
+        "FFfFF",
+        "FFMFF",
+        "FFFFF",
+        " FFF "
+      ],
+      [
+        "  D  ",
+        "  !K ",
+        "DTCTD",
+        " sTO ",
+        "  D  "
+      ],
+      [
+        "     ",
+        "  R  ",
+        "     ",
+        "     ",
+        "     "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "support"
+    },
+    "posts": [],
+    "blocked": [],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "brass",
+    "grades": [
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {},
+    "choices": {
+      "!": [
+        "minecraft:note_block"
+      ],
+      "C": [
+        "exile_core:fire_control"
+      ],
+      "D": [
+        "exile_core:listening_drum"
+      ],
+      "K": [
+        "minecraft:waxed_cut_copper",
+        "minecraft:waxed_exposed_cut_copper",
+        "minecraft:waxed_weathered_cut_copper",
+        "minecraft:waxed_oxidized_cut_copper",
+        "minecraft:cut_copper",
+        "minecraft:exposed_cut_copper",
+        "minecraft:weathered_cut_copper",
+        "minecraft:oxidized_cut_copper",
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper",
+        "create:brass_block",
+        "ae2:fluix_block"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "R": [
+        "minecraft:lightning_rod"
+      ],
+      "T": [
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -1,
+            2
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            0,
+            -1,
+            2
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            1,
+            -1,
+            2
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -1,
+            -2
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            0,
+            -1,
+            -2
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -1,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/storm_coil": {
+    "controller": "C",
+    "layers": [
+      [
+        "   NNNNN   ",
+        "  NNNNNNN  ",
+        " NNNNNNNNN ",
+        "NNNNNNNNNNN",
+        "NNNNNNsNNNN",
+        "NNNNNfNNNNN",
+        "NNNNNNrNNNN",
+        "NNNNNNNNNNN",
+        " NNNNNNNNN ",
+        "  NNNNNNN  ",
+        "   NNNNN   "
+      ],
+      [
+        "           ",
+        "     I     ",
+        "           ",
+        "           ",
+        "           ",
+        " I   T   I ",
+        "           ",
+        "           ",
+        "           ",
+        "     I     ",
+        "     M     "
+      ],
+      [
+        "           ",
+        "     I     ",
+        "           ",
+        "           ",
+        "           ",
+        " I   T   I ",
+        "           ",
+        "           ",
+        "           ",
+        "     I     ",
+        "     C     "
+      ],
+      [
+        "           ",
+        "     I     ",
+        "    TTT    ",
+        "   TTITT   ",
+        "  TT I TT  ",
+        " ITIIIIITI ",
+        "  TT I TT  ",
+        "   TTITT   ",
+        "    TTT    ",
+        "     I     ",
+        "           "
+      ],
+      [
+        "           ",
+        "     c     ",
+        "           ",
+        "           ",
+        "           ",
+        " I   T   I ",
+        "           ",
+        "           ",
+        "           ",
+        "     I     ",
+        "           "
+      ],
+      [
+        "           ",
+        "     I     ",
+        "           ",
+        "           ",
+        "           ",
+        " I   T   I ",
+        "           ",
+        "           ",
+        "           ",
+        "     I     ",
+        "           "
+      ],
+      [
+        "           ",
+        "     R     ",
+        "    TTT    ",
+        "   TTITT   ",
+        "  TT I TT  ",
+        " RTIIIIITR ",
+        "  TT I TT  ",
+        "   TTITT   ",
+        "    TTT    ",
+        "     R     ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     K     ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     T     ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "    TTT    ",
+        "   TTITT   ",
+        "  TT I TT  ",
+        "  TIIIIIT  ",
+        "  TT I TT  ",
+        "   TTITT   ",
+        "    TTT    ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     T     ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     T     ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "    TTT    ",
+        "   TTITT   ",
+        "   TIIIT   ",
+        "   TTITT   ",
+        "    TTT    ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     T     ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     T     ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "    TTT    ",
+        "   TTITT   ",
+        "   TIIIT   ",
+        "   TTITT   ",
+        "    TTT    ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     T     ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     O     ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "    TTT    ",
+        "   TTITT   ",
+        "   TIIIT   ",
+        "   TTITT   ",
+        "    TTT    ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     T     ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ],
+      [
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "     !     ",
+        "           ",
+        "           ",
+        "           ",
+        "           ",
+        "           "
+      ]
+    ],
+    "frame": "N",
+    "required": [],
+    "members": [],
+    "structural": {
+      "N": "support"
+    },
+    "posts": [],
+    "blocked": [],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "cobalt",
+    "grades": [
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "magazine"
+    },
+    "choices": {
+      "!": [
+        "minecraft:lightning_rod"
+      ],
+      "C": [
+        "exile_core:fire_control"
+      ],
+      "I": [
+        "immersiveengineering:sheetmetal_steel"
+      ],
+      "K": [
+        "minecraft:waxed_cut_copper",
+        "minecraft:waxed_exposed_cut_copper",
+        "minecraft:waxed_weathered_cut_copper",
+        "minecraft:waxed_oxidized_cut_copper",
+        "minecraft:cut_copper",
+        "minecraft:exposed_cut_copper",
+        "minecraft:weathered_cut_copper",
+        "minecraft:oxidized_cut_copper",
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper",
+        "create:brass_block",
+        "ae2:fluix_block"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "R": [
+        "minecraft:lightning_rod"
+      ],
+      "T": [
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper"
+      ],
+      "c": [
+        "minecraft:iron_block",
+        "minecraft:packed_ice"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "r": [
+        "minecraft:quartz_block",
+        "ars_nouveau:source_gem_block",
+        "minecraft:amethyst_block"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -2,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -5,
+            -2,
+            -7
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -2,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -5,
+            -2,
+            -6
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -5,
+            -2,
+            -7
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -2,
+            -10
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -5,
+            -2,
+            -6
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -2,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/strategic_defense_array": {
+    "controller": "C",
+    "layers": [
+      [
+        "            NNNNNNN            ",
+        "         NNN   I   NNN         ",
+        "       NN      I      NN       ",
+        "      N        I        N      ",
+        "     N         I         N     ",
+        "    N          I          N    ",
+        "   N           I           N   ",
+        "  N            I            N  ",
+        "  N            I            N  ",
+        " N             I             N ",
+        " N          NNNINNN          N ",
+        " N         NNNNINNNN         N ",
+        "N         NNNNNINNNNN         N",
+        "N         NNNNNINNNNN         N",
+        "N         NNNNNrNNNNN         N",
+        "NIIIIIIIIIIIIIIfIIIIIIIIIIIIIIN",
+        "N         NNNNNIsNNNN         N",
+        "N         NNNNNcNNNNN         N",
+        "N         NNNNNINNNNN         N",
+        " N         NNNNINNNN         N ",
+        " N          NNNINNN          N ",
+        " N             I             N ",
+        "  N            I            N  ",
+        "  N            I            N  ",
+        "   N           I           N   ",
+        "    N          I          N    ",
+        "     N         I         N     ",
+        "      N        I        N      ",
+        "       NN      I      NN       ",
+        "         NNN   I   NNN         ",
+        "            NNNNNNN            "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "T              T              T",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "               M               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "T              T              T",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "               C               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             Y   Y             ",
+        "                               ",
+        "T              T              T",
+        "                               ",
+        "             Y   Y             ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               I               ",
+        "             N I N             ",
+        "               I               ",
+        "T           IIITIII           T",
+        "               I               ",
+        "             N I N             ",
+        "               I               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "T              T              T",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "T              T              T",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             Y   Y             ",
+        "                               ",
+        "T              T              T",
+        "                               ",
+        "             Y   Y             ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               I               ",
+        "             N I N             ",
+        "               I               ",
+        "T           IIITIII           T",
+        "               I               ",
+        "             N I N             ",
+        "               I               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "T              K              T",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "T              T              T",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             Y   Y             ",
+        "                               ",
+        "T              T              T",
+        "                               ",
+        "             Y   Y             ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               "
+      ],
+      [
+        "               R               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               I               ",
+        "             N I N             ",
+        "               I               ",
+        "R           IIITIII           R",
+        "               I               ",
+        "             N I N             ",
+        "               I               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               R               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "               T               ",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "               T               ",
+        "                               ",
+        "             N   N             ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "             Y   Y             ",
+        "                               ",
+        "               T               ",
+        "                               ",
+        "             Y   Y             ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "              ITI              ",
+        "            IIITIII            ",
+        "           ITIITIITI           ",
+        "           IITITITII           ",
+        "          IIIITTTIIII          ",
+        "          TTTTTTOTTTT          ",
+        "          IIIITTTIIII          ",
+        "           IITITITII           ",
+        "           ITIITIITI           ",
+        "            IIITIII            ",
+        "              ITI              ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "              ITI              ",
+        "            IIITIII            ",
+        "           IIIITIIII           ",
+        "          ITII   IITI          ",
+        "         III       III         ",
+        "         III       III         ",
+        "        III         III        ",
+        "        TTT    T    TTT        ",
+        "        III         III        ",
+        "         III       III         ",
+        "         III       III         ",
+        "          ITII   IITI          ",
+        "           IIIITIIII           ",
+        "            IIITIII            ",
+        "              ITI              ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "            IIITIII            ",
+        "           IIIITIIII           ",
+        "          IIII   IIII          ",
+        "         ITI       ITI         ",
+        "        III         III        ",
+        "       III           III       ",
+        "       III           III       ",
+        "       II             II       ",
+        "       TT      T      TT       ",
+        "       II             II       ",
+        "       III           III       ",
+        "       III           III       ",
+        "        III         III        ",
+        "         ITI       ITI         ",
+        "          IIII   IIII          ",
+        "           IIIITIIII           ",
+        "            IIITIII            ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "            IIITIII            ",
+        "          IIIIITIIIII          ",
+        "         III       III         ",
+        "        ITI         ITI        ",
+        "       III           III       ",
+        "       II             II       ",
+        "      II               II      ",
+        "      II               II      ",
+        "      II               II      ",
+        "      TT       T       TT      ",
+        "      II               II      ",
+        "      II               II      ",
+        "      II               II      ",
+        "       II             II       ",
+        "       III           III       ",
+        "        ITI         ITI        ",
+        "         III       III         ",
+        "          IIIIITIIIII          ",
+        "            IIITIII            ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               ",
+        "           IIIITIIII           ",
+        "         III       III         ",
+        "        TI           IT        ",
+        "       II             II       ",
+        "       I               I       ",
+        "      II               II      ",
+        "      I                 I      ",
+        "      I                 I      ",
+        "      I                 I      ",
+        "     TT        T        TT     ",
+        "      I                 I      ",
+        "      I                 I      ",
+        "      I                 I      ",
+        "      II               II      ",
+        "       I               I       ",
+        "       II             II       ",
+        "        TI           IT        ",
+        "         III       III         ",
+        "           IIIITIIII           ",
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               ",
+        "                               ",
+        "         I           I         ",
+        "                               ",
+        "       I               I       ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "     T         T         T     ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "       I               I       ",
+        "                               ",
+        "         I           I         ",
+        "                               ",
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               T               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               !               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ],
+      [
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "               R               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               ",
+        "                               "
+      ]
+    ],
+    "frame": "N",
+    "required": [],
+    "members": [],
+    "structural": {
+      "N": "support"
+    },
+    "posts": [],
+    "blocked": [],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "duratium",
+    "grades": [
+      "duratium"
+    ],
+    "ports": {
+      "input": "magazine"
+    },
+    "choices": {
+      "!": [
+        "minecraft:lodestone"
+      ],
+      "C": [
+        "exile_core:fire_control"
+      ],
+      "I": [
+        "immersiveengineering:sheetmetal_steel"
+      ],
+      "K": [
+        "minecraft:waxed_cut_copper",
+        "minecraft:waxed_exposed_cut_copper",
+        "minecraft:waxed_weathered_cut_copper",
+        "minecraft:waxed_oxidized_cut_copper",
+        "minecraft:cut_copper",
+        "minecraft:exposed_cut_copper",
+        "minecraft:weathered_cut_copper",
+        "minecraft:oxidized_cut_copper",
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper",
+        "create:brass_block",
+        "ae2:fluix_block"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "R": [
+        "minecraft:lightning_rod"
+      ],
+      "T": [
+        "minecraft:waxed_copper_block",
+        "minecraft:waxed_exposed_copper",
+        "minecraft:waxed_weathered_copper",
+        "minecraft:waxed_oxidized_copper",
+        "minecraft:copper_block",
+        "minecraft:exposed_copper",
+        "minecraft:weathered_copper",
+        "minecraft:oxidized_copper"
+      ],
+      "Y": [
+        "minecraft:sea_lantern"
+      ],
+      "c": [
+        "minecraft:iron_block",
+        "minecraft:packed_ice"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "r": [
+        "minecraft:quartz_block",
+        "ars_nouveau:source_gem_block",
+        "minecraft:amethyst_block"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -3,
+            -2,
+            11
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -15,
+            -2,
+            -7
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -2,
+            11
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -15,
+            -2,
+            -6
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -15,
+            -2,
+            -7
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -2,
+            -19
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -15,
+            -2,
+            -6
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -2,
+            11
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:fortifications/watchtower": {
+    "controller": "C",
+    "layers": [
+      [
+        " FFF ",
+        "FFFFF",
+        "FFfFF",
+        "FFFFF",
+        " FFF "
+      ],
+      [
+        "     ",
+        " P P ",
+        "     ",
+        " P P ",
+        "     "
+      ],
+      [
+        "     ",
+        " P P ",
+        "     ",
+        " P P ",
+        "     "
+      ],
+      [
+        "     ",
+        " PWP ",
+        " WWW ",
+        " PWP ",
+        "     "
+      ],
+      [
+        "     ",
+        " P P ",
+        "     ",
+        " P P ",
+        "     "
+      ],
+      [
+        "     ",
+        " P P ",
+        "     ",
+        " P P ",
+        "     "
+      ],
+      [
+        "     ",
+        " PWP ",
+        " WWW ",
+        " PWP ",
+        "     "
+      ],
+      [
+        "     ",
+        " P P ",
+        "     ",
+        " P P ",
+        "     "
+      ],
+      [
+        " WWW ",
+        "WWWWW",
+        "WWWsW",
+        "WWMWW",
+        " WWW "
+      ],
+      [
+        "     ",
+        "BP PB",
+        "b m  ",
+        "BPCPB",
+        "  O  "
+      ],
+      [
+        "     ",
+        " P!P ",
+        "     ",
+        " P P ",
+        "     "
+      ],
+      [
+        "     ",
+        " WWW ",
+        " WWW ",
+        " WWW ",
+        "     "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "support"
+    },
+    "posts": [],
+    "blocked": [],
+    "controls": [
+      "panel"
+    ],
+    "minimum_grade": "primitive",
+    "grades": [
+      "primitive",
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {},
+    "choices": {
+      "!": [
+        "exile_command:alarm_bell"
+      ],
+      "B": [
+        "minecraft:iron_bars"
+      ],
+      "C": [
+        "exile_core:arrow_turret"
+      ],
+      "M": [
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "O": [
+        "minecraft:glass",
+        "botania:managlass",
+        "exile_wilderness:crystal_glass",
+        "ae2:quartz_glass",
+        "minecraft:tinted_glass"
+      ],
+      "P": [
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_oak_log",
+        "#minecraft:logs"
+      ],
+      "W": [
+        "minecraft:oak_planks",
+        "#minecraft:planks"
+      ],
+      "b": [
+        "minecraft:iron_bars",
+        "create:deployer",
+        "minecraft:dispenser"
+      ],
+      "f": [
+        "minecraft:stone_bricks",
+        "alloyed:steel_block",
+        "minecraft:obsidian"
+      ],
+      "m": [
+        "minecraft:spruce_planks",
+        "exile_core:oak_barrel",
+        "#exile_core:pack_barrels",
+        "minecraft:barrel"
+      ],
+      "s": [
+        "minecraft:spruce_planks",
+        "create:redstone_link",
+        "minecraft:target"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -9,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            0,
+            -9,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            1,
+            -9,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -9,
+            -3
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            0,
+            -9,
+            -3
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -9,
+            -2
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:storehouse": {
+    "controller": "C",
+    "layers": [
+      [
+        "FFFFFFF",
+        "FFFFFFF",
+        "FFFFFFF",
+        "FFFFFFF",
+        "FFFFFFF"
+      ],
+      [
+        "WWWWWWW",
+        "WIIIIIW",
+        "WIIIIIW",
+        "WIIIIIW",
+        "WWCDWWW"
+      ],
+      [
+        "WWWWWWW",
+        "WIIIIIW",
+        "WIIIIIW",
+        "WIIIIIW",
+        "WWWDWWW"
+      ],
+      [
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR"
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "support"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        2,
+        0,
+        4,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        4,
+        0,
+        1
+      ]
+    ],
+    "controls": [
+      "panel",
+      "signal"
+    ],
+    "minimum_grade": "primitive",
+    "grades": [
+      "primitive",
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "counter",
+      "output": "counter"
+    },
+    "choices": {
+      "W": [
+        "minecraft:oak_log",
+        "#minecraft:logs"
+      ],
+      "R": [
+        "minecraft:oak_stairs",
+        "#minecraft:wooden_stairs"
+      ],
+      "D": [
+        "air",
+        "#minecraft:doors"
+      ],
+      "I": [
+        "any"
+      ],
+      "C": [
+        "exile_core:storehouse_controller"
+      ]
+    },
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -1,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -1,
+            -4
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            4,
+            -1,
+            -4
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -1,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -1,
+            -3
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -1,
+            -4
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -1,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            -2,
+            -1,
+            -4
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -1,
+            -4
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            0,
+            -1,
+            -4
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        }
+      ]
+    ]
+  }
+}

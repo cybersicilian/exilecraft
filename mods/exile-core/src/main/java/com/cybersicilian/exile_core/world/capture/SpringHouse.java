@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.world.capture;
 
+import com.cybersicilian.exile_core.multiblock.form.FrameDelivery;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.RoomClimate;
@@ -156,7 +158,12 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
         int rate = (int) Math.round(s.mbMinute() * ServiceWork.rate(m));
         m.data().putInt(RATE, rate);
         m.data().putBoolean(FROZEN, s.frozen());
-        fill(m, rate * (double) PASS / WaterCapture.MINUTE_TICKS);
+        int gained = fill(m, rate * (double) PASS / WaterCapture.MINUTE_TICKS);
+        if (gained > 0) {
+            var work = new ProcessWork.Operation();
+            work.output().fluid(new FluidStack(Fluids.WATER, gained), gained);
+            ProcessWork.commit(m, PASS, work.input(), work.output(), ProcessWork.Destination.EFFECT);
+        }
         if (MachineSettings.running(m)) pour(m, level);
         m.changed();
     }
@@ -176,6 +183,11 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
         Optional<BlockPos> spout = spout(m);
         int have = held(m);
         if (spout.isEmpty() || have <= 0) return 0;
+        if (FrameDelivery.routed(m)) {
+            int sent = FrameDelivery.liquid(tank(m), POUR_MB);
+            if (sent > 0) MachineRecord.add(m, sent);
+            return sent;
+        }
         Direction out = front(m, spout.get());
         BlockPos into = spout.get().relative(out);
         IFluidHandler target = level.getCapability(Capabilities.FluidHandler.BLOCK, into, out.getOpposite());

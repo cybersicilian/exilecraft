@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.progress.ProgressTabs;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
@@ -438,6 +439,10 @@ public final class HeartbloodAltarGameTest {
         if (blood.isEmpty()) return;
         var a=level.getCapability(fluid,HeartbloodCircle.cupPos(m,0),net.minecraft.core.Direction.NORTH);
         var b=level.getCapability(fluid,HeartbloodCircle.cupPos(m,3),net.minecraft.core.Direction.SOUTH);
+        MachineSettings.set(m, MachineSettings.TRANSFER, MachineSettings.powered(m) ? 2 : 1);
+        h.assertTrue(a.fill(blood,simulate)==0 && b.fill(blood,execute)==0 && ChaliceInlet.amount(m)==0,
+                "a stopped inlet refuses simulated and committed transfers at both faces");
+        MachineSettings.set(m, MachineSettings.TRANSFER, 0);
         h.assertTrue(a.fill(blood,simulate)==1000 && ChaliceInlet.amount(m)==0,"simulation is inert");
         h.assertTrue(a.fill(blood.copyWithAmount(249),execute)==249 && HeartbloodCircle.cups(m)==0,"keep partial blood");
         h.assertTrue(b.fill(blood.copyWithAmount(1),execute)==1 && HeartbloodCircle.cups(m)==1,"both faces feed the same cups");
@@ -468,6 +473,11 @@ public final class HeartbloodAltarGameTest {
             h.setBlock(socket.above(),Blocks.END_ROD);
             CairnConfluence.tick(m,rules,false);
             h.assertTrue(coil.resonance()==0,"channels reserve all four cups");
+            MachineSettings.set(m, MachineSettings.TRANSFER, MachineSettings.powered(m) ? 2 : 1);
+            CairnConfluence.tick(m,rules,true);
+            h.assertTrue(coil.resonance()==0 && HeartbloodCircle.cups(m)==15,
+                    "a stopped automatic transfer keeps the spare cup and leaves the coil empty");
+            MachineSettings.set(m, MachineSettings.TRANSFER, 0);
             CairnConfluence.tick(m,rules,true);
             h.assertTrue(coil.resonance()==250 && HeartbloodCircle.cups(m)==7,"one spare cup fuels the coil");
             coil.tick(level,h.absolutePos(socket));

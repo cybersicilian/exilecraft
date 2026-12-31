@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -31,7 +32,7 @@ public final class WorkCrates {
         List<WorkCrateBlockEntity> out = new ArrayList<>();
         for (Direction d : Direction.values()) {
             if (level.isLoaded(station.relative(d)) && level.getBlockEntity(station.relative(d)) instanceof WorkCrateBlockEntity crate) {
-                out.add(crate);
+                if (!KeptStores.claimed(level,crate.getBlockPos())) out.add(crate);
             }
         }
         return out;
@@ -72,7 +73,7 @@ public final class WorkCrates {
                     BlockPos p = be.getBlockPos();
                     if (be instanceof WorkCrateBlockEntity crate && Math.abs(p.getX() - center.getX()) <= range
                             && Math.abs(p.getY() - center.getY()) <= range && Math.abs(p.getZ() - center.getZ()) <= range) {
-                        out.add(crate);
+                        if (!KeptStores.claimed(level,crate.getBlockPos())) out.add(crate);
                     }
                 }
             }

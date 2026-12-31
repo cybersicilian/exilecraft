@@ -18,14 +18,16 @@ CACHE=${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1
 A=$(find "$CACHE/org.jetbrains/annotations/26.0.2" -name 'annotations-26.0.2.jar' | head -1)
 CP="$N:$A:$(paste -sd: "$D/gameTestServerLegacyClasspath.txt")"
 javac --release 21 -proc:none -processorpath "" -cp "$CP" -d "$W" \
-    "$C/wiring/PowerTransfer.java" "$C/multiblock/panel/PanelTopology.java" \
-    "$R/units/EnergyUnits.java" "$R/units/LaserPower.java" "$R/wiring/ChargeSignal.java" \
+    "$C/wiring/PowerTransfer.java" "$C/multiblock/panel/PanelTopology.java" "$C/multiblock/panel/PanelPages.java" \
+    "$R/units/EnergyUnits.java" "$R/units/LaserPower.java" "$R"/wiring/{ChargeSignal,SignalValue,SignalProgram}.java \
+    "$R"/multiblock/{BlockInfo,BlockLookup,BlockMatcher,MultiblockPattern,MultiblockMatch,Facing,AddonKind}.java \
     "$R/multiblock/form/InterfacePlan.java" "$O/util/EnergyUnits.java" "$O/api/laser/BeamEnergy.java" \
-    "$M"/{FactoryBelt,FactoryLine,PowerUnits}.java "$T"/{InterfaceParity,FrameChecks}.java
+    "$M"/{FactoryBelt,FactoryLine,PowerUnits}.java "$T"/{InterfaceParity,FrameChecks,SignalChecks}.java
 (
     cd "$W"
     java -cp "$W:$CP" com.cybersicilian.exile_core.multiblock.panel.FrameChecks \
         "$ROOT/mods/exile-core/src/main/resources/data/exile_core/exile/interface_frames.json"
+    java -cp "$W:$CP" SignalChecks
     java -cp "$W:$CP" InterfaceParity "$TRACE"
 )
 wc -l "$TRACE"

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.station.StationLadder;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
@@ -82,7 +83,20 @@ public final class GreatCauldronGameTest {
             WaterSupply.refill(master, h.absolutePos(vatAt));
             h.assertTrue(pipe.getFluidInTank(0).getAmount() == 1000, "refill overwrote a brew");
             h.assertTrue(vat.brewKind() != null, "steered and pumped, the vat is brewed (the hearth under it is kept and lit)");
-            int vials = 0;
+            var bottle = new ItemStack(vat.brewKind() == com.cybersicilian.exile.rules.alchemy.BrewKind.FLASK
+                    ? AlchemyRegistry.FLASK_BODY.get() : net.minecraft.world.item.Items.GLASS_BOTTLE);
+            var vessel = bottle.copy();
+            var pos = h.absolutePos(vatAt);
+            p.getAbilities().instabuild = false;
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, bottle);
+            level.getBlockState(pos).useItemOn(bottle, level, p, net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos), net.minecraft.core.Direction.UP, pos, false));
+            int vials = bottle.isEmpty() ? 1 : 0;
+            var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
+            h.assertTrue(vials == 1 && scene.inputs().size() == 1 && scene.inputs().getFirst().matches(vessel)
+                    && scene.outputs().size() == 1 && scene.outputs().getFirst().units() == 1
+                    && p.getInventory().items.stream().anyMatch(scene.outputs().getFirst()::matches),
+                    "the paid bottle leaves the formed cauldron with the actual brew");
             for (int i = 0; i < 100 && vat.hasLiquid(); i++) if (!vat.bottle(p).isEmpty()) vials++;
             int want = AlchemyPlayers.vialsPerBrew(p) * 3;
             h.assertTrue(vials == want, "the great cauldron bottles " + want + " vials, not " + vials);

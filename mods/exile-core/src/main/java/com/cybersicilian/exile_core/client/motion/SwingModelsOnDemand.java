@@ -20,6 +20,7 @@ public final class SwingModelsOnDemand implements ModernFixClientIntegration {
         baked = com.cybersicilian.exile_core.storage.client.BookcaseModel.wrap(location, baked);
         baked = com.cybersicilian.exile_core.client.terrain.TerrainBlending.wrap(location, baked);
         baked = com.cybersicilian.exile_core.multiblock.service.client.ServiceHousing.wrap(location, baked);
+        baked = com.cybersicilian.exile_core.multiblock.form.client.JoinedFrames.wrap(location, baked);
         return com.cybersicilian.exile_core.client.bloom.SeasonalFlowers.wrapIfFlower(location,
                 HiddenWhileSwinging.wrapIfSwinging(location, baked));   // and a staged wildflower's (#1781)
     }

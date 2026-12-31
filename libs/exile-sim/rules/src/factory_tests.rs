@@ -6,7 +6,7 @@ fn store(id: &str, good: &str, amount: f64, capacity: f64, whole: bool) -> Store
 
 fn stage(id: &str, takes: &[(usize, f64)], gives: &[(usize, f64)]) -> Stage {
     let flows = |v: &[(usize, f64)]| v.iter().map(|&(store, per_tick)| Flow { store, per_tick }).collect();
-    Stage { id: id.into(), kind: "machine".into(), takes: flows(takes), gives: flows(gives), stock: vec![], credit: vec![], running: 0.0 }
+    Stage { id: id.into(), kind: "machine".into(), takes: flows(takes), gives: flows(gives), stock: vec![], credit: vec![], craft: None, running: 0.0 }
 }
 
 /// A miner on ore (taking power) onto a belt, a smelter from the belt into a chest, a burner powering both.

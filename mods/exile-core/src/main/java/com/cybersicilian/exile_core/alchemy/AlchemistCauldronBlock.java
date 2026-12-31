@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.part.Part;
@@ -264,7 +265,8 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
             } else {
                 ItemStack out = be.bottle(sp);
                 if (!out.isEmpty()) {
-                    if (!player.getAbilities().instabuild) stack.shrink(1);
+                    var vial = player.getAbilities().instabuild ? ItemStack.EMPTY : stack.split(1);
+                    mixture(be, vial, out);
                     msg = Component.translatable("exile_core.alchemy.bottled", out.getHoverName());
                     com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "craft", out.copy());   // the first brew: how to keep it
                     give(player, out);
@@ -280,7 +282,8 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
             msg = salt != null ? be.salt(sp, salt) : be.addIngredient(sp, ing, MortarItem.grind(stack));
             if (msg == null) {
                 // in it goes: the splash, and the chart moves; Measure Twice (Precision) may spare it
-                if (!player.getAbilities().instabuild && !com.cybersicilian.exile_core.skills.Precision.spares(sp)) stack.shrink(1);
+                if (!player.getAbilities().instabuild && !com.cybersicilian.exile_core.skills.Precision.spares(sp))
+                    mixture(be, stack.split(1), ItemStack.EMPTY);
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
             }
         }
@@ -334,10 +337,18 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
             item.setItem(stack);
             // Measure Twice (Precision): a spared ingredient comes back to the hand that dropped it, not into the pot
             if (com.cybersicilian.exile_core.skills.Precision.spares(player)) give(player, one);
+            else mixture(be, one, ItemStack.EMPTY);
             level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
         } else {
             react(player, pos, msg);
         }
+    }
+
+    private static void mixture(AlchemistCauldronBlockEntity vat, ItemStack input, ItemStack output) {
+        var work = new ProcessWork.Operation();
+        work.input().add(input);
+        work.output().add(output);
+        work.retained(vat, 26, output.isEmpty() ? ProcessWork.Destination.EFFECT : ProcessWork.Destination.PLAYER);
     }
 
     /** A dropped item a wash takes (a scroll) goes in one at a time and what it washes to floats back up. */
@@ -346,7 +357,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
         ItemStack out = washed(stack.copyWithCount(1), level.getRandom());
         if (out == null) return false;
         if (!be.takeDrop(level.getGameTime())) return true;
-        stack.shrink(1);
+        mixture(be, stack.split(1), out);
         item.setItem(stack);
         be.drawWater();
         level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.5f, 1.2f);

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.silo;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -14,6 +15,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -71,6 +73,11 @@ public final class GrainSiloGameTest {
         try {
             build(level, p, controller);
             BlockPos footing = controller.offset(0, b.minY(), b.minZ() + 2);
+            var before = new java.util.HashMap<BlockPos,BlockState>();
+            for (var c : p.cells(0)) {
+                var pos = controller.offset(c.dx(), c.dy(), c.dz());
+                before.put(pos, level.getBlockState(pos));
+            }
             Player player = h.makeMockPlayer(GameType.SURVIVAL);
             h.assertTrue(FormService.strike(level, footing, player, hammer.get()) == FormService.Outcome.FORMED, "the tower didn't form");
             if (!(level.getBlockEntity(controller) instanceof FormedMasterBlockEntity master)) throw new AssertionError("no master at the chute");
@@ -81,19 +88,21 @@ public final class GrainSiloGameTest {
             ItemStack iron = new ItemStack(Items.IRON_INGOT, 4);
             behaviour.use(master, GrainSilo.HATCH, player, InteractionHand.MAIN_HAND, iron, top);
             h.assertTrue(iron.getCount() == 4, "the hatch takes no iron");
-            ItemStack wheat = new ItemStack(Items.WHEAT, 64);
+            int stackSize = new ItemStack(Items.WHEAT).getMaxStackSize();
+            ItemStack wheat = new ItemStack(Items.WHEAT, stackSize);
             behaviour.use(master, GrainSilo.HATCH, player, InteractionHand.MAIN_HAND, wheat, top);
             behaviour.use(master, GrainSilo.HATCH, player, InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT, 40), top);
             h.assertTrue(wheat.isEmpty(), "a stack of wheat pours in at the hatch");
-            h.assertTrue(SiloStore.read(master.data(), level.registryAccess()).count() == 104, "the silo holds what was poured");
+            h.assertTrue(SiloStore.read(master.data(), level.registryAccess()).count() == stackSize + 40, "the silo holds what was poured");
 
             MachinePlates.refresh(master);
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
             h.assertTrue(plate.isPresent() && plate.get().gauges().get(0).share() > 0f, "the plate over the chute shows the fill");
 
+            MachineSettings.set(master, MachineSettings.TRANSFER, MachineSettings.powered(master) ? 2 : 1);
             BlockHitResult front = new BlockHitResult(Vec3.atCenterOf(controller), Direction.SOUTH, controller, false);
             behaviour.use(master, GrainSilo.CHUTE, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, front);
-            h.assertTrue(player.getInventory().items.stream().anyMatch(s -> s.is(Items.WHEAT) && s.getCount() == 64),
+            h.assertTrue(player.getInventory().items.stream().anyMatch(s -> s.is(Items.WHEAT) && s.getCount() == stackSize),
                     "an empty hand at the chute draws a stack");
             h.assertTrue(SiloStore.read(master.data(), level.registryAccess()).count() == 40, "the stack drawn leaves the silo");
 
@@ -104,6 +113,15 @@ public final class GrainSiloGameTest {
             h.assertTrue(level.getCapability(Capabilities.ItemHandler.BLOCK, wallOf(controller), Direction.WEST) == null,
                     "a plain wall has none");
             h.assertTrue(intake.insertItem(0, new ItemStack(Items.IRON_INGOT), false).getCount() == 1, "a hopper can't pour iron in");
+            for (boolean simulate : new boolean[]{true, false}) {
+                var offered = new ItemStack(Items.WHEAT, 16);
+                h.assertTrue(intake.insertItem(0, offered, simulate).getCount() == 16 && offered.getCount() == 16,
+                        "a stopped hatch refuses the entire stack");
+                h.assertTrue(spout.extractItem(0, 16, simulate).isEmpty(), "a stopped chute offers no grain");
+            }
+            h.assertTrue(SiloStore.read(master.data(), level.registryAccess()).count() == 40,
+                    "neither a hand nor a cached hopper can lose grain to stopped automation");
+            MachineSettings.set(master, MachineSettings.TRANSFER, 0);
             h.assertTrue(intake.insertItem(0, new ItemStack(Items.WHEAT, 16), true).isEmpty()
                     && SiloStore.read(master.data(), level.registryAccess()).count() == 40, "a simulated pour changes nothing");
             h.assertTrue(intake.insertItem(0, new ItemStack(Items.WHEAT, 16), false).isEmpty(), "a hopper fills the hatch");
@@ -111,13 +129,17 @@ public final class GrainSiloGameTest {
             h.assertTrue(intake.extractItem(0, 1, false).isEmpty(), "nothing comes out of the hatch");
             h.assertTrue(spout.insertItem(0, new ItemStack(Items.WHEAT), false).getCount() == 1, "nothing goes in at the chute");
             ItemStack funnelled = spout.extractItem(0, 16, false);
+            var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
+            h.assertTrue(scene.outputs().size() == 1 && scene.outputs().getFirst().units() == 16
+                    && scene.outputs().getFirst().sample().is(Items.WHEAT), "only the actual drawn grain leaves the chute");
             h.assertTrue(funnelled.is(Items.WHEAT) && funnelled.getCount() == 16, "a funnel draws from the chute");
             h.assertTrue(SiloStore.read(master.data(), level.registryAccess()).count() == 40, "and the silo counts it out");
 
             BlockPos wall = controller.offset(-1, 0, 0);
             level.destroyBlock(wall, true);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking a wall unforms the silo");
-            h.assertTrue(level.getBlockState(hatch).is(Blocks.SPRUCE_TRAPDOOR), "the hatch comes back");
+            h.assertTrue(!before.get(hatch).isAir() && level.getBlockState(hatch).equals(before.get(hatch)),
+                    "the installed hatch comes back exactly as built");
             List<ItemEntity> dropped = level.getEntitiesOfClass(ItemEntity.class, new AABB(controller).inflate(3));
             int spilled = dropped.stream().filter(e -> e.getItem().is(Items.WHEAT)).mapToInt(e -> e.getItem().getCount()).sum();
             h.assertTrue(spilled == 40, "the grain still held drops at the chute");

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.critters.vat;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
@@ -69,6 +71,11 @@ import net.neoforged.neoforge.items.IItemHandler;
  * Unformed, the barrel and door stand as they were; the sample drops.
  */
 public final class CloningVat implements FormedBehaviour, MachinePanelSource {
+    @Override public boolean acceptsFeed(FormedMachine machine,ItemStack stack) {
+        return stack.is(FEED);
+    }
+
+
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "cloning_vat");
     public static final TagKey<Item> FEED = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "clone_feed"));
     static final String PORT = "port", READER = "reader", FEED_PART = "feed", DOOR = "door", PLATE = "plate";
@@ -141,14 +148,16 @@ public final class CloningVat implements FormedBehaviour, MachinePanelSource {
         if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, STEP_FE)) return Step.NO_BEAM;
         int grown = m.data().getInt(GROWN);
         if (grown == 0 && !feed(m, level)) return Step.NO_FEED;
-        BeamCharge.drain(be, STEP_FE);
         if (++grown < STEPS) {
+            BeamCharge.drain(be, STEP_FE);
             m.data().putInt(GROWN, grown);
             m.changed();
             return Step.GREW;
         }
+        // A missing species or refused spawn can be retried without paying twice.
+        if (!bear(level, genome.get(), vat.get())) return Step.NO_SAMPLE;
+        BeamCharge.drain(be, STEP_FE);
         m.data().putInt(GROWN, 0);
-        if (!bear(level, genome.get(), vat.get())) return Step.NO_SAMPLE;   // its mod is gone
         MachineRecord.add(m, 1);
         level.playSound(null, vat.get(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 1.0f, 0.8f);
         m.changed();
@@ -171,8 +180,30 @@ public final class CloningVat implements FormedBehaviour, MachinePanelSource {
         if (h == null || feedCount(h) < FEED_PER_CLONE) return false;
         int left = FEED_PER_CLONE;
         for (int i = 0; i < h.getSlots() && left > 0; i++) {
-            if (h.getStackInSlot(i).is(FEED)) left -= h.extractItem(i, left, false).getCount();
+            var probe = h.extractItem(i, left, true);
+            if (probe.is(FEED)) left -= probe.getCount();
         }
+        if (left != 0) return false;
+
+        var paid = new java.util.ArrayList<ItemStack>();
+        left = FEED_PER_CLONE;
+        for (int i = 0; i < h.getSlots() && left > 0; i++) {
+            if (!h.getStackInSlot(i).is(FEED)) continue;
+            var taken = h.extractItem(i, left, false);
+            if (taken.isEmpty()) continue;
+            paid.add(taken);
+            if (!taken.is(FEED)) break;
+            left -= taken.getCount();
+        }
+        if (left != 0) {
+            for (var stack : paid) {
+                var refund = net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(h, stack, false);
+                if (!refund.isEmpty()) net.minecraft.world.level.block.Block.popResource(level, m.controllerPos(), refund);
+            }
+            return false;
+        }
+        ProcessWork.commit(m, m.data().getInt(PERIOD), new ProcessWork.Batch().addAll(paid),
+                new ProcessWork.Batch(), ProcessWork.Destination.EFFECT);
         return true;
     }
 
@@ -213,7 +244,7 @@ public final class CloningVat implements FormedBehaviour, MachinePanelSource {
 
     @Nullable
     static IItemHandler feeder(FormedMachine m, Level level) {
-        return cell(m, FEED_PART).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, FEED_PART).map(p -> KeptStores.access(m,Capabilities.ItemHandler.BLOCK,p)).orElse(null);
     }
 
     @Override

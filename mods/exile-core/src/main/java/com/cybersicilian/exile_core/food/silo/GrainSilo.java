@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.silo;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -13,6 +14,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -119,8 +121,11 @@ public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
 
     /** As {@link #pour(FormedMachine, ServerLevel, SiloStore, ItemStack)}; a hopper's or chute's trickle ({@link SiloItems}) pours quietly. */
     static int pour(FormedMachine m, ServerLevel level, SiloStore store, ItemStack stack, boolean sound) {
+        var grain = stack.copyWithCount(1);
         int moved = store.pour(stack, capacity(m), FoodStacks.today(level));
         if (moved == 0) return 0;
+        ProcessWork.commit(m, 20, new ProcessWork.Batch().add(grain, moved),
+                new ProcessWork.Batch(), ProcessWork.Destination.CHUTE);
         save(m, level, store);
         if (!sound) return moved;
         BlockPos hatch = m.layout().cellsOf(HATCH).stream().findFirst().map(m::worldPos).orElse(m.controllerPos());
@@ -137,6 +142,8 @@ public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
     static ItemStack draw(FormedMachine m, ServerLevel level, SiloStore store, int n, boolean sound) {
         ItemStack out = store.take(n, FoodStacks.today(level));
         if (out.isEmpty()) return out;
+        ProcessWork.commit(m, 16, new ProcessWork.Batch(), new ProcessWork.Batch().add(out),
+                ProcessWork.Destination.CHUTE);
         MachineRecord.add(m, out.getCount());
         save(m, level, store);
         if (sound) level.playSound(null, m.controllerPos(), SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.8f, 0.9f);
@@ -170,6 +177,9 @@ public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
     }
 
     // ---- Panel and plate (SiloPanel) ----------------------------------------------------------------------------
+
+    @Override
+    public List<MachineSettings.Def> settings() { return List.of(MachineSettings.TRANSFER); }
 
     @Override
     public List<MachinePanel.Gauge> gauges(FormedMachine m) { return SiloPanel.gauges(m); }

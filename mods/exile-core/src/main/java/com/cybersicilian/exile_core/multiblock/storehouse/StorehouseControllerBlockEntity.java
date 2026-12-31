@@ -8,6 +8,8 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlockEntity;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
+import com.cybersicilian.exile_core.multiblock.panel.PanelHost;
+import com.cybersicilian.exile_core.multiblock.MultiblockService;
 import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -41,7 +43,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * the structure breaks the stockpile is forgotten and the blocks piled in it stay where they are.
  */
 @KeepsState.Exempt("The storehouse keeps its stockpile in the world (StockpileData) and its shape is re-read from the structure; nothing travels on its item.")
-public final class StorehouseControllerBlockEntity extends MultiblockControllerBlockEntity implements Moves {
+public final class StorehouseControllerBlockEntity extends MultiblockControllerBlockEntity implements Moves, PanelHost.SignalSource {
     public static final int BELL = 0, FILL = 1;
     public static final ResourceLocation DEFINITION = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "storehouse");
 
@@ -66,6 +68,7 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        frameSite().close();
         super.loadAdditional(tag, registries);
         if (tag.contains("parts")) parts.read(tag);
     }
@@ -176,12 +179,21 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
 
     @Nullable IItemHandler counter() { return counter; }
 
+    @Override public IItemHandler siteInventory() { return counter(); }
+
     private int orderLimit() {
         if (!isFormed() || isRemoved() || !(level instanceof ServerLevel sl) || !sl.isLoaded(worldPosition)) return 0;
         var data = StockpileData.get(sl);
         var area = data.byStake(worldPosition);
         if (area == null || !data.isFixed(area) || data.owner(area) != null) return 0;
         return definition().map(d -> StorehouseConfig.orderLimit(d, sl.getBlockState(worldPosition.above()))).orElse(0);
+    }
+
+    @Override public PanelHost.Input signalInput() {
+        if (!isFormed() || isRemoved() || !(level instanceof ServerLevel sl)
+                || definition().filter(def->MultiblockService.loaded(sl,worldPosition,def)).isEmpty())
+            return PanelHost.Input.UNAVAILABLE;
+        return frameSite().signalInput();
     }
 
     private int automationLimit() {

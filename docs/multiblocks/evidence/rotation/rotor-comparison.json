@@ -1,0 +1,129 @@
+{
+  "setup": {
+    "clock": 3511,
+    "fixture": "64,2,1200"
+  },
+  "errors": [],
+  "cases": {
+    "direct": {
+      "ticks": 242,
+      "different": 0,
+      "changes": [
+        [
+          1,
+          "0",
+          "0",
+          "1",
+          "IDLE"
+        ],
+        [
+          17,
+          "64",
+          "2",
+          "1",
+          "IDLE"
+        ],
+        [
+          27,
+          "0",
+          "1000002",
+          "1",
+          "IDLE"
+        ],
+        [
+          39,
+          "64",
+          "2",
+          "1",
+          "IDLE"
+        ],
+        [
+          47,
+          "64",
+          "2",
+          "1",
+          "WORKING"
+        ],
+        [
+          48,
+          "0",
+          "0",
+          "0",
+          "IDLE"
+        ],
+        [
+          96,
+          "0",
+          "0",
+          "1",
+          "IDLE"
+        ],
+        [
+          97,
+          "64",
+          "2",
+          "1",
+          "IDLE"
+        ],
+        [
+          114,
+          "0",
+          "0",
+          "1",
+          "IDLE"
+        ],
+        [
+          124,
+          "64",
+          "2",
+          "1",
+          "IDLE"
+        ],
+        [
+          125,
+          "64",
+          "2",
+          "1",
+          "WORKING"
+        ],
+        [
+          126,
+          "0",
+          "0",
+          "1",
+          "WORKING"
+        ],
+        [
+          165,
+          "0",
+          "0",
+          "1",
+          "IDLE"
+        ]
+      ],
+      "counts": {},
+      "first": {},
+      "final": {
+        "tick": "242",
+        "feed": "6",
+        "input": "0",
+        "flint": "2",
+        "rpm": "0",
+        "watts": "0",
+        "accepted": "0",
+        "stress_per_rpm": "0",
+        "rotation": "0",
+        "remaining": "0",
+        "running": "1",
+        "state": "IDLE"
+      }
+    }
+  },
+  "sha256": {
+    "console.log": "dd3d2f6723d76f2b82b36721c65bf9c74ace52a38b001ad1361e7059794250a3",
+    "launch.json": "b6e8fd81855c80904a84b03fab4b6a6d1f8138538481b746c7090e45980b23cc",
+    "machine_trace": "49a04a410dd4090962c2ff7bf6f8584ae5b201fb699af2b648bc84cfe91a9dda",
+    "rotor-server.csv": "4e862951ebd01b59ce5d6f5cf9560382b6334000a7de7897a4989a264365e799",
+    "rotor-simulation.csv": "4e862951ebd01b59ce5d6f5cf9560382b6334000a7de7897a4989a264365e799"
+  }
+}

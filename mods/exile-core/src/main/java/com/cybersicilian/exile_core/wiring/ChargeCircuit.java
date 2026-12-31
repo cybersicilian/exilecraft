@@ -35,17 +35,10 @@ public final class ChargeCircuit {
 
     /** A receiving panel may share the bus with its own meter. Exclude that controller once. */
     public static ChargeSignal read(Level level, BlockPos at, Direction outward, WireColour wanted, BlockPos exclude) {
-        var wire=at.relative(outward);
-        if (level.isClientSide || !level.isLoaded(wire)
-                || !(level.getBlockEntity(wire) instanceof WireBundleBlockEntity be) || !be.isSignal()) return ChargeSignal.NONE;
-        WireColour colour=null;
-        for (var c:WireColour.values()) if ((wanted==null || c==wanted) && be.has(c) && be.mode(c,outward.getOpposite()).inserts()) {
-            if (colour!=null) return ChargeSignal.NONE;
-            colour=c;
-        }
-        if (colour==null) return ChargeSignal.NONE;
-        var net=WireGrid.signal(level,be,colour);
-        if (net.tiles().length>WireGrid.MAX_TILES) return ChargeSignal.NONE;
+        var input=WireGrid.receive(level,at,outward,wanted);
+        if (input==null || input.net()==null || input.net().tiles().length>WireGrid.MAX_TILES) return ChargeSignal.NONE;
+        var net=input.net();
+        var colour=input.colour();
         Channel ch=CHANNELS.computeIfAbsent(net,n->new Channel(n.sources));
         if (ch.tick==level.getGameTime()) return ch.without(exclude);
         var stores=new HashMap<BlockPos,ChargeSignal>();

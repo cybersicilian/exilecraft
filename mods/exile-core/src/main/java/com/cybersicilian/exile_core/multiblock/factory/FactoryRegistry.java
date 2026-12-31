@@ -80,7 +80,7 @@ public final class FactoryRegistry {
     }
 
     private static void capabilities(RegisterCapabilitiesEvent e) {
-        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CONTROLLER_BE.get(), (be, side) -> be.remoteStore());
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CONTROLLER_BE.get(), (be, side) -> be.frameSite().direct(be.remoteStore()));
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PORT_BE.get(), (be, side) -> be.items());
         e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PORT_BE.get(), (be, side) -> be.fluids());
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, PORT_BE.get(), (be, side) -> be.energy());

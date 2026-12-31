@@ -5,6 +5,10 @@ final class TransferWindow {
     private long tick=Long.MIN_VALUE;
     private int spent;
 
+    boolean cooling(long now,int period) {
+        return spent>0 && now>=tick && now-tick<period;
+    }
+
     int remaining(long now,int limit,int unlimited) {
         if (limit==unlimited) return Integer.MAX_VALUE;
         return Math.max(0,limit-(now==tick?spent:0));

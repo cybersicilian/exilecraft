@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Action;
 import com.cybersicilian.exile_core.crafting.HeartbloodMessages.Cast;
@@ -14,6 +16,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile_core.net.ToClient;
@@ -457,7 +460,14 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
             }
             if (count == 0) return State.QUIET;
         } else if (!p.addEffect(new MobEffectInstance(effect(c.action),ticks,amplifier),p)) return State.BROKEN;
-        if (c.spell.count()>0) p.getOffhandItem().consume(c.spell.count(),p);
+        if (c.spell.count()>0) {
+            var held=p.getOffhandItem();
+            var offered=held.copy();
+            held.consume(c.spell.count(),p);
+            int paid=offered.getCount()-held.getCount();
+            if (paid>0) ProcessWork.commit(c.master,30,new ProcessWork.Batch().add(offered,paid),
+                    new ProcessWork.Batch(),ProcessWork.Destination.EFFECT);
+        }
         for (int i=0; i<4; i++) if (((before ^ after) & 1<<i)!=0) c.master.data().putBoolean("cup_"+i,false);
         c.master.data().putBoolean("awakened",after!=0);
         if (c.action==Action.TEMPEST)
@@ -469,6 +479,9 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
         Cue.glance(p,pos,Cue.Gauge.PROGRESS,1,new ItemStack(c.spell.pattern().get(0)));
         return State.DONE;
     }
+
+    @Override
+    public List<MachineSettings.Def> settings() { return List.of(MachineSettings.TRANSFER); }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
         return List.of(PanelReadings.gauge(Cue.Gauge.FILL, Items.GLASS_BOTTLE, ChaliceInlet.amount(m),

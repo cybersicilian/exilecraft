@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
@@ -195,7 +196,13 @@ public final class DaylightBreeder implements StockMachine {
     public static boolean breed(FormedMachine m) {
         FormedStock s = stock(m);
         if (s.count() == 0 || tritium(m) >= tritiumCap()) return false;
+        var lithium=new ProcessWork.Batch().add(s.kind(),1);
         s.use(1);
+        // Collector rows work on the same tick. Combine only their paid lithium.
+        var previous=ProcessWork.Job.read(m.data(),m.level().registryAccess());
+        if (previous.start()==m.level().getGameTime())
+            for (var g:previous.inputs()) lithium.add(g.sample(),g.units());
+        ProcessWork.commit(m,PanelReadings.period(m,breedTicks()),lithium,new ProcessWork.Batch());
         m.data().putInt(TRITIUM, tritium(m) + 1);
         MachineRecord.add(m, 1);
         save(m, s);

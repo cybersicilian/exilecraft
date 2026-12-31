@@ -1,5 +1,6 @@
 //! Reconstruct the independent tick schedule from the placement timestamp and packed controller location.
 //! Consumes configuration and inputs only. No measured state is fed into a simulation step.
+use exile_sim_rules::factory::batch::due;
 use exile_sim_rules::factory::{Flow, Line, Stage, Store};
 fn store(id: &str, good: &str, n: i64, max: i64) -> Store {
     Store {
@@ -24,7 +25,7 @@ fn stage(id: &str, takes: Vec<Flow>, gives: Vec<Flow>) -> Stage {
         gives,
         stock: vec![],
         credit: vec![],
-        running: 0.,
+        craft: None, running: 0.,
     }
 }
 fn n(l: &Line, i: usize) -> i64 {
@@ -69,7 +70,7 @@ fn run(name: &str, start: i64, pos: i64) {
         let right = n(&line, 1);
         line.stages.clear();
         // NeoForge ticks the loaded block entity before the test's input events.
-        if now >= next && now.wrapping_add(pos).rem_euclid(10) == 0 {
+        if due(now, next, pos, 10) {
             next = now + 100;
             let count = 4
                 .min(n(&line, 4))
@@ -87,7 +88,7 @@ fn run(name: &str, start: i64, pos: i64) {
             enabled = t == 132;
         }
         let per_call = if mill { 800 } else { 1200 };
-        for (i, rate) in [(0, 2500), (1, 7500)] {
+        for (i, rate) in [(0, 2500), (1, 16_384)] {
             if i == 1 && (3..7).contains(&t) {
                 continue;
             }
@@ -132,10 +133,79 @@ fn run(name: &str, start: i64, pos: i64) {
         );
     }
 }
+mod atlas;
+mod client;
+mod hand;
+mod hearth;
 mod native;
+mod pem;
+mod restart;
+mod rotor;
+mod signal;
+mod strokes;
+mod controls;
+mod tour;
+mod vessels;
+mod wet;
 fn main() {
     let args = std::env::args().collect::<Vec<_>>();
-    if matches!(args[1].as_str(), "furnace" | "pulverizer") {
+    if args[1] == "controls" {
+        return controls::run();
+    }
+    if args[1] == "tour" {
+        return tour::run();
+    }
+    if args[1] == "vessels" {
+        return vessels::run(
+            &args[2],
+            args[3].parse().unwrap(),
+            args[4].parse().unwrap(),
+            args[5].parse().unwrap(),
+            &args[6],
+        );
+    }
+    if args[1] == "hearth" {
+        return hearth::run(
+            &args[2],
+            args[3].parse().unwrap(),
+            args[4].parse().unwrap(),
+            args[5].parse().unwrap(),
+        );
+    }
+    if args[1] == "wet" {
+        return wet::run(&args[2], args[3].parse().unwrap(), args[4].parse().unwrap());
+    }
+    if args[1] == "strokes" {
+        return strokes::run(&args[2]);
+    }
+    if args[1] == "atlas" {
+        return atlas::run(&args[2], &args[3]);
+    }
+    if args[1] == "client" || args[1] == "client-stock" {
+        let delivery = if args[1] == "client-stock" { 345 } else { 145 };
+        return client::trace(args[2].parse().unwrap(), args[3].parse().unwrap(), delivery);
+    }
+    if args[1] == "rotor" {
+        return rotor::direct();
+    }
+    if args[1] == "dynamo" {
+        return rotor::electric();
+    }
+    if args[1] == "hand" {
+        return hand::trace();
+    }
+    if args[1] == "signal" {
+        return signal::trace(args[2].parse().unwrap(), args[3].parse().unwrap());
+    }
+    if args[1] == "pem" { return pem::run(args.get(2).map_or(38_000,|s|s.parse().unwrap())); }
+    if args[1] == "restart" {
+        return restart::trace(
+            args[2].parse().unwrap(),
+            args[3].parse().unwrap(),
+            args[4].parse().unwrap(),
+        );
+    }
+    if matches!(args[1].as_str(), "furnace" | "pulverizer" | "furnace-ports" | "pulverizer-ports") {
         return native::run(&args[1]);
     }
     assert!(matches!(

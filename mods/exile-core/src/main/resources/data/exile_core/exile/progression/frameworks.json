@@ -12,7 +12,23 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:alternator_module",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:brass_capacity_upgrade",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:brass_drain_hatch",
       "act": 1,
       "change": "keep",
       "skill": "engineering",
@@ -113,6 +129,14 @@
     },
     {
       "id": "exile_core:bronze_capacity_upgrade",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_drain_hatch",
       "act": 3,
       "change": "keep",
       "skill": "engineering",
@@ -236,6 +260,14 @@
       "skill": "engineering",
       "level": 30,
       "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:cobalt_drain_hatch",
+      "act": 5,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:cobalt_efficiency_upgrade",
@@ -364,6 +396,20 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:hand_crank",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:mechanical_power_receiver",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:operator_panel",
       "act": 1,
       "change": "keep",
@@ -381,6 +427,14 @@
       "id": "exile_core:primitive_machine_frame",
       "act": 0,
       "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:signal_interface",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 10,
       "station": "exile:workbench"
     },
     {
@@ -407,6 +461,24 @@
     },
     {
       "id": "exile_core:wearable_dye",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:wooden_input_hatch",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:wooden_operator_panel",
+      "act": 0,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:wooden_output_hatch",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"

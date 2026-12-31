@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.ui.client.machine;
 
 import com.cybersicilian.exile_core.multiblock.panel.BatchClock;
 import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
-import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
 import net.minecraft.core.Direction;
 import static com.cybersicilian.exile_core.multiblock.panel.MachinePlates.*;
 import static com.cybersicilian.exile_core.ui.client.machine.CabinetInk.*;
@@ -55,7 +54,7 @@ final class WorldCabinet {
         int tileIndex=tile==null?-1:tile.index();
         var mc=Minecraft.getInstance();
         var book=InstrumentAssets.current();
-        project(level,origin,plate,pose,buffers,book,operator!=null,(ink,distant) -> {
+        project(level,origin,plate,pose,buffers,book,operator!=null,tile==null?0:PanelWall.RISE,(ink,distant) -> {
             var face=plate.face();
             var cell=origin.offset(plate.control());
             if (tile!=null) ink.fitted(level,origin,tile);
@@ -76,13 +75,18 @@ final class WorldCabinet {
     /** One projection and depth budget for local controls and remote receivers. */
     static void project(Level level,BlockPos origin,Plate plate,PoseStack pose,MultiBufferSource buffers,
                         InstrumentBook book,boolean focused,DrawFace draw) {
+        project(level,origin,plate,pose,buffers,book,focused,0,draw);
+    }
+
+    private static void project(Level level,BlockPos origin,Plate plate,PoseStack pose,MultiBufferSource buffers,
+                                InstrumentBook book,boolean focused,float standoff,DrawFace draw) {
         var mc=Minecraft.getInstance();
         if (mc.level!=level || rendering) return;
         var cell=origin.offset(plate.control());
         var eye=mc.gameRenderer.getMainCamera().getPosition().subtract(Vec3.atCenterOf(cell));
         var face=plate.face();
         var mount=plate.mount();
-        if (eye.x*face.getStepX()+eye.z*face.getStepZ()<.49-mount.inset()) return;
+        if (eye.x*face.getStepX()+eye.z*face.getStepZ()<.49+standoff-mount.inset()) return;
         var world=book.world();
         double range=eye.length();
         boolean close=focused || range<=world.detail();
@@ -96,7 +100,7 @@ final class WorldCabinet {
             pose.translate(plate.control().getX()+.5,plate.control().getY()+.5,plate.control().getZ()+.5);
             pose.mulPose(Axis.YP.rotationDegrees(-face.toYRot()));
             float scale=mount.scale();
-            pose.translate(-HALF_W*scale,mount.rise()+HALF_H*scale,MachinePlate.OUT-mount.inset());
+            pose.translate(-HALF_W*scale,mount.rise()+HALF_H*scale,MachinePlate.OUT+standoff-mount.inset());
             pose.scale(2*HALF_W*scale/W,-2*HALF_H*scale/H,(float)HousingBook.UNIT*scale);
             var ink=new WorldInk(mc.font,pose,buffers,mesh,world.finish(plate.era()),MachinePlate.material(plate.era()),
                     light,close,lateral,-eye.y/max(.06,range));

@@ -1,0 +1,66 @@
+{
+  "actions": [
+    "EXILE_FRAME_PART wooden_input_hatch [1 minecraft:oak_planks, 0 minecraft:air, 1 minecraft:oak_planks, 1 minecraft:stick, 1 exile_core:dry_leather, 1 minecraft:stick, 0 minecraft:air, 1 minecraft:oak_planks, 0 minecraft:air] -> 1 exile_core:wooden_input_hatch",
+    "EXILE_FRAME_PART wooden_output_hatch [0 minecraft:air, 1 minecraft:oak_planks, 0 minecraft:air, 1 minecraft:stick, 1 exile_core:dry_leather, 1 minecraft:stick, 1 minecraft:oak_planks, 0 minecraft:air, 1 minecraft:oak_planks] -> 1 exile_core:wooden_output_hatch",
+    "EXILE_FRAME_PART wooden_operator_panel [1 minecraft:oak_planks, 1 minecraft:oak_planks, 1 minecraft:oak_planks, 1 minecraft:stick, 1 minecraft:string, 1 minecraft:stick, 1 minecraft:oak_planks, 1 exile_core:dry_leather, 1 minecraft:oak_planks] -> 1 exile_core:wooden_operator_panel",
+    "EXILE_FRAME_PART hand_crank [1 minecraft:stick, 1 minecraft:stick, 1 minecraft:oak_planks, 1 minecraft:stick, 1 exile_core:dry_leather, 0 minecraft:air, 1 minecraft:oak_planks, 1 minecraft:string, 1 minecraft:stick] -> 1 exile_core:hand_crank",
+    "M3845-HAND-CONFIG 1750,3,40,true",
+    "M3845-GRIP 2 SUCCESS HandOperator alive=true reach=true build=true stamina=100.0 clear=true shift=false ok=true",
+    "M3845-GRIP 24 FAIL HandOperator alive=true reach=false build=true stamina=100.0 clear=true shift=false ok=true",
+    "M3845-GRIP 25 SUCCESS HandOperator alive=true reach=true build=true stamina=100.0 clear=true shift=false ok=true",
+    "M3845-GRIP 30 SUCCESS HandOperator alive=true reach=true build=true stamina=100.0 clear=true shift=false ok=true",
+    "M3845-GRIP 31 SUCCESS HandOperator alive=true reach=true build=true stamina=96.0 clear=true shift=false ok=true",
+    "M3845-GRIP 70 SUCCESS HandOperator alive=true reach=true build=true stamina=96.0 clear=true shift=false ok=true",
+    "M3845-GRIP 106 SUCCESS HandOperator alive=true reach=true build=true stamina=92.0 clear=true shift=false ok=true",
+    "M3845-GRIP 118 SUCCESS HandOperator alive=true reach=true build=true stamina=92.0 clear=true shift=false ok=true",
+    "M3845-GRIP 154 SUCCESS HandOperator alive=true reach=true build=true stamina=88.0 clear=true shift=false ok=true",
+    "M3845-GRIP 186 SUCCESS HandOperator alive=true reach=true build=true stamina=84.0 clear=true shift=false ok=true",
+    "M3845-HAND-END OK"
+  ],
+  "first_run": {
+    "different": 167,
+    "log": "ce885362b4ff20327c0eab4c2110740db0d7b05ccb9af6383603f564fa319351",
+    "passed": false,
+    "reason": "The operator experiment specified an empty stack without selecting an empty hand. No turns were accepted. The repeated trial selects slot nine and invokes the block with the actual held stack."
+  },
+  "harness": {
+    "LineTest.java": "130c104cca64bcc5346ff45af345fc8ba3d095bf0d82eed3860b5698f9c94f1b",
+    "ManualLineTest.java": "a53d2e89a9be3bb23c3599dd7a5f22b7bdcec44765c9162ca04b2f90b97b5660",
+    "MigrationTest.java": "915b555ab7eeb1c70d71520538cf5c26de2e206d76aeecfba669ae5687b51c9f",
+    "NativeTest.java": "7a5009bb60931d88c58c618c03e82fb968118551b3da099651f83ef6fba82d56",
+    "PortableTest.java": "ca5b0f8b47a59d53da81d323d0701c37ee28de5a9097cc4d5257d8e065ebf92b",
+    "RestartTest.java": "0d898d655869f93e8c8ee0c8ef08a22664ff6772452d8364f996449aed202154",
+    "SignalLineTest.java": "11bbac91b89fba5cfc3a410d121f6843fa1558e6ba0ae45fb79153c6d97ffba5",
+    "Suite.java": "ee66fb7eec7a681fddf32b73d284878d7c6dac36ce79a340a71ab1b4bfebde13",
+    "TestEnd.java": "58a6297a3759068e7b0b984bcae84799e331083d45f26fe5bd7ae17660742e13",
+    "TestPlayers.java": "04057c8e43d73a971312b6b22f8deb06b7cda043df0774f4ff59b5815ccccbee"
+  },
+  "jars": {
+    "appliedenergistics2-19.2.20.jar": "219cbf2b3e677567d843ddeea568eda75db35dea545b04b7b904c8587c264077",
+    "cc-tweaked-1.21.1-forge-1.122.0.jar": "d3b1153054d136dac1319c6d3c085865b7d174e40686aa1dc1f077d5485b8df0",
+    "celestech-0.1.10-alpha-1.21.1-neoforge.jar": "b62633ee0ed5bb03969355b7edfc7c4e0e5a883c6ff26d2d70892c8ad8914659",
+    "create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "manifold-0.6.2-alpha+fg27.jar": "4fb715411eaabbb51d3cdb54a10d8134dd8894e439296748153aaba6b974b3b2",
+    "oritech-neoforge-1.21.1-1.2.14.jar": "7bc5ebfaea9217d445e5a65f9a784795dab0fdf4441d08f3381cbc26e6cd9c8b",
+    "satiscraftory-0.6.2-alpha+fg27.jar": "597b933c480736b52c6703be31579cf890c0aaf5f94f52381898e00cf1af8caf"
+  },
+  "java": "21",
+  "machinery": {
+    "FaceRack.java": "6c568ded9116119881d8b7b93509800a72957e64566981746448e1f4f839f426",
+    "FrameCraftGameTest.java": "e41ebbbcff44ce7cb39f81642299297dddac76f299764b50924d9f504e867e4b",
+    "FrameRates.java": "8d08a66166291e4e5a193b16ac2dd91ed8bd252caea2f19ed357a1d228a872b1",
+    "FrameSocket.java": "30b3ecd3908662ac4f0f34dcdfb4b41eb0c59045a59f8c74bcfe749b6dcf9cac",
+    "HandProcess.java": "c5783b900927c723924996781acdec2362f6937e16d2bd516984c821623eeb30",
+    "TransferWindow.java": "be933e99981093c52bfeb54973ec01d8805aa70af62334fe7d2d96baa56b1474"
+  },
+  "minecraft": "1.21.1",
+  "neo": "21.1.267",
+  "simulation": {
+    "hand.rs": "7198f6359db824ea3abf7529c6c5b9fed38688b446848e199825dde186c727cb",
+    "main.rs": "19d0d19feada5f45a19b5c8c40473b47c25028b62f3bee3513bc7e11ba49aa9f",
+    "native.rs": "361d796ff19844548cc1ea98d307fd3e6f067f643beb79501ee6157a8c486df5",
+    "restart.rs": "a941dfc76c368850f3fff9966c1e29f8f361b401b53c66b2819e39c4b3e9eb28",
+    "signal.rs": "6035fbda386f785738d6d58eaee2104321b0b9df0b48c40a03b82e5861fbf924"
+  },
+  "tests": 25
+}

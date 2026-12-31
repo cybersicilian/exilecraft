@@ -38,7 +38,8 @@ public final class MachinePlate {
             draw(be.getLevel(), be.getBlockPos(), found.get(), pose, buffers, be.body().state());
         for (var tile : PanelWall.tiles(be)) {
             var plate = tile.mount(found.get());
-            if (!seen(be.getBlockPos(),plate)) continue;
+            // Physical instruments remain in the world in F1. PlateOperator hides its input overlay.
+            if (!inRange(Minecraft.getInstance(),be.getBlockPos(),plate)) continue;
             var operator = tile.operator() ? PlateOperator.target(Minecraft.getInstance(),be.getBlockPos(),plate,tile.shape()) : null;
             WorldCabinet.drawMount(be.getLevel(),be.getBlockPos(),plate,pose,buffers,
                     be.body().state(),operator,tile,found.get());
@@ -69,7 +70,10 @@ public final class MachinePlate {
      */
     public static boolean seen(BlockPos origin, MachinePlates.Plate plate) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui) return false;
+        return !mc.options.hideGui && inRange(mc,origin,plate);
+    }
+
+    private static boolean inRange(Minecraft mc,BlockPos origin,MachinePlates.Plate plate) {
         Vec3 eye = mc.gameRenderer.getMainCamera().getPosition();
         return eye.distanceToSqr(Vec3.atCenterOf(origin.offset(plate.control()))) <= SEEN * SEEN;
     }

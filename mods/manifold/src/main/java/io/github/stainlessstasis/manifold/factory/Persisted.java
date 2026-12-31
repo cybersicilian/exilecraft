@@ -10,6 +10,7 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.*;
+import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 
 final class Persisted {
     private Persisted() {}
@@ -69,10 +70,20 @@ final class Persisted {
         ).apply(i, Consumer::new));
     }
 
+    /** A data pack can be absent or changed at load. Keep the exact paid bill
+     * and clock until its recipe returns, independently of the active registry. */
+    record Work(MachineRecipe.Data bill, long remaining, int window) {
+        static final Codec<Work> CODEC = RecordCodecBuilder.create(i -> i.group(
+                MachineRecipe.Data.CODEC.fieldOf("bill").forGetter(Work::bill),
+                Codec.LONG.fieldOf("remaining").forGetter(Work::remaining),
+                Codec.INT.fieldOf("window").forGetter(Work::window)
+        ).apply(i, Work::new));
+    }
+
     record Machine(GlobalPos pos, ResourceLocation recipeId, int bufferMultiplier, boolean crafting, boolean stalled,
                    long craftCompletionTick, int[] inputCounts, int[] outputCounts,
                    Map<Direction, Integer> inputFaces, Map<Direction, Integer> outputFaces,
-                   Map<Integer, GlobalPos> outputPos, boolean powered, long pausedRemainingTicks, double pace) {
+                   Map<Integer, GlobalPos> outputPos, boolean powered, long pausedRemainingTicks, double pace, Optional<Work> work) {
         static final Codec<Machine> CODEC = RecordCodecBuilder.create(i -> i.group(
                 GlobalPos.CODEC.fieldOf("pos").forGetter(Machine::pos),
                 ResourceLocation.CODEC.fieldOf("recipeId").forGetter(Machine::recipeId),
@@ -88,7 +99,8 @@ final class Persisted {
                         .optionalFieldOf("outputPos", Map.of()).forGetter(Machine::outputPos),
                 Codec.BOOL.optionalFieldOf("powered", true).forGetter(Machine::powered),
                 Codec.LONG.optionalFieldOf("pausedRemainingTicks", -1L).forGetter(Machine::pausedRemainingTicks),
-                Codec.DOUBLE.optionalFieldOf("pace", 0.0).forGetter(Machine::pace)
+                Codec.DOUBLE.optionalFieldOf("pace", 0.0).forGetter(Machine::pace),
+                Work.CODEC.optionalFieldOf("work").forGetter(Machine::work)
         ).apply(i, Machine::new));
     }
 

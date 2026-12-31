@@ -92,12 +92,12 @@ final class InstrumentDeck {
         }
         finder=null;
     }
-    private int index(MachinePage tab) {
+    int index(MachinePage tab) {
         if (tab==TUNE) return switches.page();
         if (tab.service!=null) return service.panel(tab).page();
         return panels.get(tab)==null?0:panels.get(tab).page();
     }
-    private int count(MachinePage tab) { return tab==TUNE?switches.pages():tab.service!=null?service.panel(tab).pages():panels.get(tab).pages(); }
+    int count(MachinePage tab) { return tab==TUNE?switches.pages():tab.service!=null?service.panel(tab).pages():panels.get(tab).pages(); }
     boolean has(MachinePage tab) { return tab==TUNE?switches.exists():tab.service!=null?service.has(tab):!entries.get(tab).isEmpty(); }
     boolean scroll(MachinePage tab,int by) {
         int i=index(tab);

@@ -1,0 +1,136 @@
+{
+  "setup": {
+    "clock": 1750,
+    "cost": 3,
+    "recovery": 40,
+    "stamina": true
+  },
+  "errors": [],
+  "cases": {
+    "hand_riddle": {
+      "ticks": 196,
+      "different": 0,
+      "changes": [
+        [
+          1,
+          "0",
+          "1",
+          "1",
+          "STARVED"
+        ],
+        [
+          17,
+          "0",
+          "1",
+          "1",
+          "IDLE"
+        ],
+        [
+          25,
+          "0",
+          "1",
+          "0",
+          "IDLE"
+        ],
+        [
+          30,
+          "4000",
+          "1",
+          "1",
+          "WORKING"
+        ],
+        [
+          31,
+          "0",
+          "1",
+          "1",
+          "WORKING"
+        ],
+        [
+          70,
+          "4000",
+          "1",
+          "1",
+          "WORKING"
+        ],
+        [
+          71,
+          "0",
+          "1",
+          "1",
+          "WORKING"
+        ],
+        [
+          99,
+          "0",
+          "0",
+          "1",
+          "WORKING"
+        ],
+        [
+          106,
+          "0",
+          "0",
+          "1",
+          "IDLE"
+        ],
+        [
+          118,
+          "4000",
+          "1",
+          "1",
+          "WORKING"
+        ],
+        [
+          119,
+          "0",
+          "1",
+          "1",
+          "WORKING"
+        ],
+        [
+          154,
+          "4000",
+          "1",
+          "1",
+          "WORKING"
+        ],
+        [
+          155,
+          "0",
+          "1",
+          "1",
+          "WORKING"
+        ],
+        [
+          186,
+          "0",
+          "1",
+          "1",
+          "IDLE"
+        ]
+      ],
+      "counts": {},
+      "first": {},
+      "final": {
+        "tick": "196",
+        "inserted": "12",
+        "inputs": "0",
+        "outputs": "0",
+        "exported": "4",
+        "effort_milli": "0",
+        "remaining": "0",
+        "crank": "1",
+        "enabled": "1",
+        "state": "IDLE"
+      }
+    }
+  },
+  "sha256": {
+    "console.log": "fad5210fa17fa2ca35494680b399fce72dac9f37f2883b630e7b931cb5ae073b",
+    "launch.json": "b71ae96cc62b4251e59e915d1980a88f3afe6fc93df46a4d4066599e2d80f1ac",
+    "machine_trace": "e6a7b33da52e0025a6c433ef788731786a778312cd13f7b44d86fd505ff7938b",
+    "hand-server.csv": "a559f5052f2a7cdc96dd6ad2dfba62bd1606a2783bdf3410c26e8a7067a7124f",
+    "hand-simulation.csv": "a559f5052f2a7cdc96dd6ad2dfba62bd1606a2783bdf3410c26e8a7067a7124f"
+  }
+}

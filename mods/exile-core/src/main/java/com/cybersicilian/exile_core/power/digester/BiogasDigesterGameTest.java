@@ -105,7 +105,8 @@ public final class BiogasDigesterGameTest {
             h.assertTrue(standing != null && standing.getFluidInTank(0).getAmount() == 4 * 250, "the dome stands with its gas");
             int rot = level.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(controller).inflate(3))
                     .stream().filter(e -> e.getItem().is(ExileFood.ROT.get())).mapToInt(e -> e.getItem().getCount()).sum();
-            h.assertTrue(rot == 3, "the tank's undigested load (3 units) comes out as rot, found " + rot);
+            h.assertTrue(rot == 4 && rot + standing.getFluidInTank(0).getAmount()/250 == 8,
+                    "eight inputs must equal four digested and four released, found " + rot);
             h.assertTrue(BiogasDigester.warmth(35) == 1 && BiogasDigester.warmth(-10) == 0.1
                     && Math.abs(BiogasDigester.warmth(17.5) - 0.5) < 1e-9, "a cold tank digests slower");
             h.succeed();

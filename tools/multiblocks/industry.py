@@ -12,7 +12,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from machine_frames import TIERS, PANELS, stock_resources
+from machine_frames import TIERS, PANELS, WOOD, stock_resources
 
 HERE = Path(__file__).resolve().parent
 LOCK = HERE / 'industry.lock'
@@ -44,34 +44,15 @@ def human(s):
 
 
 def check_fitting_clearance(frame, plan, mounts):
-    """Match Fittings.locate's first exposed part. Never discard other sides of a corner."""
-    layers = frame['layers']
-    parts = frame['form']['parts']
-    cells = [((x, y, z), key) for y, layer in enumerate(layers)
-             for z, line in enumerate(layer) for x, key in enumerate(line) if key != ' ']
-    cells.sort(key=lambda pair: pair[1] != frame['controller'])
-    sockets = {p for p, key in cells if key == plan['frame'] and list(p) not in plan['required']}
-    blocked = {(tuple(f['at']), f['side']) for f in plan.get('reservedFaces', [])}
-    for mount in mounts or ():
-        side = mount['face']
-        if side not in ('west', 'east', 'north', 'south') or mount['part'] != 'frame':
-            continue
-        axis = 0 if side in ('west', 'east') else 2
-        extreme = min if side in ('west', 'north') else max
-        edge = extreme(p[axis] for p, _ in cells)
-        for pos, key in cells:
-            if pos[axis] != edge or key in frame['form'].get('keep', []):
-                continue
-            options = frame['keys'].get(key, [])
-            if isinstance(options, str):
-                options = [options]
-            if not set(options) - {'air', 'minecraft:air', 'any', '*'}:
-                continue
-            if parts.get(key, 'core' if key == frame['controller'] else 'frame') != 'frame':
-                continue
-            if pos in sockets and (pos, side) not in blocked:
-                raise ValueError(f"{mount['role']} shares a socket face at {pos} {side}")
-            break
+    from frame_structure import reservations
+    from frame_designs import DIRECTIONS
+    expected = reservations(frame, plan['layers'], plan['frame'], plan['required'], mounts or [])
+    if plan.get('reservedFaces', []) != expected:
+        raise ValueError(f"Incorrect fitting clearances for {expected}")
+    for mount in expected:
+        face = [*mount['at'], *DIRECTIONS[mount['side'][0].upper()]]
+        if face not in plan['blocked']:
+            raise ValueError(f"Fitting shares a socket face at {face}")
 
 
 def collect():
@@ -108,6 +89,15 @@ def collect():
 
     components = read(CORE / 'data/exile_core/exile/frame_components.json')
     profiles = read(HERE.parents[1] / CORE / 'data/exile_core/exile/interface_frames.json')
+    site_profiles = read(CORE / 'data/exile_core/exile/site_frames.json')
+    from frame_designs import sites
+
+    def location(plan):
+        positions = list(sites(plan['layers'], plan['frame'], plan['required'], plan['blocked']))
+        return dict(profile=plan, required=plan['required'], grade=plan['grades'][0], usable_faces=positions,
+                    sockets=sorted({tuple(pos[:3]) for pos in positions}),
+                    roles=list(dict.fromkeys(part['role'] for layout in plan['arrangements'] for part in layout)))
+
     for metal, (act, count, pattern) in TIERS.items():
         name = metal + '_machine_frame'
         path = CORE / 'data/exile_core/recipe' / (name + '.json')
@@ -126,6 +116,11 @@ def collect():
             row = add('facade', 'exile_core:' + name, path, recipe, act=TIERS[grade][0])
             row.update(function=role, materials=recipe['key'], construction=recipe['pattern'],
                        grade=grade, rating=tuple(TIERS).index(grade)+1)
+    for name, (role, _) in WOOD.items():
+        path = CORE / 'data/exile_core/recipe' / (name + '.json')
+        recipe = read(path)
+        row = add('facade', 'exile_core:' + name, path, recipe, act=0)
+        row.update(function=role, materials=recipe['key'], construction=recipe['pattern'], grade='wooden')
     for path, source in stock_resources():
         if path.parent.name != 'frame_stock':
             continue
@@ -135,31 +130,40 @@ def collect():
         row = add('frame_stock', 'exile_core:frame_stock/' + path.stem, path.relative_to(HERE.parents[1]),
                   data, act=TIERS[grade][0])
         row.update(function=data['type'], materials=data['ingredients'])
-    for p, ns, data in tables('multiblocks/*'):
+    for p, ns, data in tables('multiblocks/**/*'):
+        name = '/'.join(p.with_suffix('').parts[9:])
         form = data.get('form', {})
-        host = ns + ':' + form.get('group', p.stem)
+        host = ns + ':' + form.get('group', name)
         layers = data['layers']
         dims = [max(len(x) for layer in layers for x in layer), len(layers), max(map(len, layers))]
-        r = add('layout', ns + ':' + p.stem, p, data, host,
+        r = add('layout', ns + ':' + name, p, data, host,
                 act=data.get('act', data.get('upgrades', {}).get('act')))
         r.update(dimensions=dims, construction=data['keys'], retained=form.get('keep', []),
                  controls=form.get('control'), appearance=form.get('model'),
                  function=form.get('process'), animation=form.get('signature'),
                  parts=form.get('parts'), geometry=layers)
-        r['alternatives'] = components.get(r['id'], components.get(host))
+        folder = r['id'].rsplit('/', 1)[0] + '/'
+        r['alternatives'] = components.get(r['id'], components.get(host, components.get(folder)))
         plan = profiles.pop(r['id'], None)
         if plan:
             check_fitting_clearance(data, plan, r.get('mounts'))
             key = plan['frame']
-            assert (plan['layers'], plan['controller']) == (layers, data['controller']), p
-            assert form['parts'][key] == 'frame' and key not in r['retained'], p
+            from frame_structure import verify_selection
+            verify_selection(data, plan)
+            layers = plan['layers']
             assert set(plan['ports'].values()) <= set(form['parts'].values()), p
             cells = [[x, y, z] for y, layer in enumerate(layers)
                      for z, line in enumerate(layer) for x, ch in enumerate(line) if ch == key]
             assert all(pos in cells for pos in plan['required']), p
-            r.update(profile=plan, required=plan['required'], roles=[*plan['ports'], 'panel'],
-                     sockets=[pos for pos in cells if pos not in plan['required']],
-                     simulation='Geometry contract only. Live comparison pending.')
+            r.update(**location(plan), simulation='Requires live comparison')
+        elif r['id'] in site_profiles:
+            plan = site_profiles.pop(r['id'])
+            if plan['controller'] != data['controller'] or plan['layers'] != data['layers']:
+                raise ValueError('Standing site changed its footprint ' + r['id'])
+            r.update(**location(plan), simulation='Requires live comparison')
+            continue
+        elif form:
+            raise ValueError('no frame design for ' + r['id'])
         if host not in hosts:
             raise ValueError('uncovered layout ' + host)
     for p, ns, data in tables('multiblocks/fortifications/*'):
@@ -175,8 +179,13 @@ def collect():
         for host, yard in data.items():
             r = add('yard', host, p, yard, host, yard['name'])
             r.update(geometry=yard['layers'], construction=yard['keys'], function=yard['assembly'])
-    if profiles:
-        raise ValueError('No source layout for ' + str(list(profiles)))
+    if profiles or site_profiles:
+        raise ValueError('No source layout for ' + str([*profiles, *site_profiles]))
+    native = CORE / 'data/exile_core/exile/native_frames.json'
+    for identity, spec in read(native).items():
+        entry = add('native_layout', identity, native, spec, spec['block'])
+        entry.update(**location(spec['plan']), function=spec['work'], geometry=spec['plan']['layers'],
+                     simulation='Requires live comparison')
     for host, references in hosts.items():
         add('service', host, references[0][1], references, host)
     for p, ns, data in tables('production_routes/*'):
@@ -265,7 +274,7 @@ def main():
     elif args.csv:
         out = csv.writer(sys.stdout)
         columns = ['kind', 'id', 'name', 'act', 'host', 'dimensions', 'retained',
-                   'alternatives', 'sockets', 'required', 'roles', 'status', 'verification', *DETAIL, 'source']
+                   'alternatives', 'sockets', 'required', 'roles', 'grade', 'usable_faces', 'status', 'verification', *DETAIL, 'source']
         out.writerow(columns)
         for r in rows.values():
             out.writerow([canonical(r[k]) if isinstance(r.get(k), (dict, list)) else r.get(k) for k in columns])

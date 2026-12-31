@@ -39,6 +39,12 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  */
 @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class BloomeryForm implements FormedBehaviour, MachinePanelSource {
+    // The kept handler performs the live recipe check during insertion.
+    @Override public boolean acceptsFeed(FormedMachine machine,ItemStack stack) {
+        return true;
+    }
+
+
     public static final String TAPHOLE = "taphole", BELLOWS = "bellows", THROAT = "throat", PLATE = "plate";
     /** How often the tuyere follows the settings and new metal is counted. */
     static final int CHECK_TICKS = 20;

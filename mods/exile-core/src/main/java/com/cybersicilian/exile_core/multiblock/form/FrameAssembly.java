@@ -49,7 +49,7 @@ final class FrameAssembly {
     }
 
     static boolean fits(FormedPartBlockEntity part,InterfacePlan plan,BlockPos offset,int turn) {
-        if (!part.fitted()) return false;
+        if (!part.fitted() || !part.masterPos().equals(part.getBlockPos())) return false;
         var rack=part.rack();
         for (var side:rack.faces()) {
             var role=rack.role(side);
@@ -67,21 +67,59 @@ final class FrameAssembly {
                                      Player player,InteractionHand hand,Direction side) {
         boolean install=stack.getItem() instanceof FacadeItem;
         boolean staged=MachineFrame.staged(state);
+        boolean sample=staged && !install && !stack.isEmpty() && !FormService.isTool(stack)
+                && com.cybersicilian.exile_core.api.ExileServices.itemSelectors().compile(level,stack).isPresent();
         if (!(state.getBlock() instanceof MachineFrame) || hand!=InteractionHand.MAIN_HAND
-                || !install && (!staged || !stack.isEmpty() && !FormService.isTool(stack)))
+                || !install && !sample && (!staged || !stack.isEmpty() && !FormService.isTool(stack)))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(player instanceof ServerPlayer actor)) return ItemInteractionResult.SUCCESS;
         if (!actor.isAlive() || actor.isSpectator() || !actor.canInteractWithBlock(at,1)
                 || !level.mayInteract(actor,at) || stack!=actor.getItemInHand(hand)) return ItemInteractionResult.FAIL;
         var old=level.getBlockEntity(at) instanceof FormedPartBlockEntity be && be.fitted()
                 ? be.rack().item(side) : ItemStack.EMPTY;
+        if ((sample || stack.isEmpty()) && level.getBlockEntity(at) instanceof FormedPartBlockEntity target && target.fitted()) {
+            var rack=target.rack();
+            var role=rack.role(side);
+            var site=SiteFrames.resolve(actor.serverLevel(),at,side,role);
+            boolean controlled=site!=null && target.masterPos().equals(site.origin())
+                    && (role==Role.INPUT || role==Role.OUTPUT);
+            boolean bound=role.rated() && NativeAccess.link(target,side)!=null;
+            if ((controlled || bound) && actor.mayBuild() && level.mayInteract(actor,target.masterPos())) {
+                if (sample) {
+                    if (!rack.teach(side,stack,actor.isShiftKeyDown())) return ItemInteractionResult.FAIL;
+                    actor.displayClientMessage(Component.translatable(actor.isShiftKeyDown()
+                            ?"exile_core.face.denied":"exile_core.face.allowed",stack.getHoverName()),true);
+                    return ItemInteractionResult.SUCCESS;
+                }
+                if (!actor.isShiftKeyDown()) {
+                    FaceConsole.open(actor,null,target,side);
+                    return ItemInteractionResult.SUCCESS;
+                }
+            }
+        }
+        if (sample) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (stack.isEmpty()) {
+            if (level.getBlockEntity(at) instanceof FormedPartBlockEntity part
+                    && (SiteFrames.open(actor,part,side) || NativeAccess.panel(actor,part,side)))
+                return ItemInteractionResult.SUCCESS;
             if (!old.isEmpty()) actor.displayClientMessage(old.getHoverName(),true);
             return ItemInteractionResult.SUCCESS;
         }
+        BlockPos owner=at;
+        String nativeKey="";
         if (install) {
             var item=(FacadeItem)FacadeItem.recovered(stack).getItem();
-            if (!FrameSocket.clear(level,at,side) || !available(at,actor,side,item.role())) {
+            var site=SiteFrames.prepare(actor.serverLevel(),at,side,item.role());
+            var nativeSite=site==null?NativeFrames.prepare(actor.serverLevel(),at,side,item.role()):null;
+            if (nativeSite!=null) {
+                nativeKey=nativeSite.layout().key();
+                site=nativeSite.at();
+            }
+            if (site!=null) owner=site;
+            if (!FrameSocket.clear(level,at,side) || !level.mayInteract(actor,owner)
+                    || staged && level.getBlockEntity(at) instanceof FormedPartBlockEntity prior
+                        && (!prior.masterPos().equals(owner) || !prior.nativeDesign().equals(nativeKey))
+                    || site==null && !available(at,actor,side,item.role())) {
                 actor.displayClientMessage(Component.translatable(FrameSocket.clear(level,at,side)
                         ? "exile_core.frame.assembly" : "exile_core.frame.clearance"),true);
                 return ItemInteractionResult.SUCCESS;
@@ -98,7 +136,11 @@ final class FrameAssembly {
             if (!staged) level.setBlock(at,state,FormService.QUIET);
             return ItemInteractionResult.FAIL;
         }
-        if (!staged) part.set(at,state,null);
+        if (!staged) {
+            part.nativeDesign(nativeKey);
+            part.set(owner,state,null);
+        }
+        if (staged && !level.mayInteract(actor,part.masterPos())) return ItemInteractionResult.FAIL;
         var rack=part.rack();
         rack.replace(side,install?FacadeItem.recovered(stack):ItemStack.EMPTY);
         pay(actor,at,stack,old,install);

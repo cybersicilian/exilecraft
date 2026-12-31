@@ -36,10 +36,107 @@ public final class FactoryLine {
     /** A stage's edge: the store it takes from or gives to, and how much a tick. */
     public record Flow(int store, double per_tick) {}
 
+    public record Quantity(int store, int units) {}
+    public record Recipe(List<Quantity> consumes, List<Quantity> makes, long duration) {
+        public Recipe {
+            consumes = List.copyOf(consumes);
+            makes = List.copyOf(makes);
+            if (duration <= 0 || duration > Integer.MAX_VALUE || makes.isEmpty())
+                throw new IllegalArgumentException("Invalid recipe");
+        }
+    }
+
+    /**
+     * One scheduled Manifold recipe. -1 is idle, positive means inputs were
+     * paid, and zero waits to deliver every product together. A stopped clock
+     * retains the work in progress. See the independent Rust factory::craft.
+     */
+    public static final class Craft {
+        public final String recipe;
+        public final Recipe bill;
+        public long remaining;
+        public final boolean powered;
+
+        public Craft(String recipe, Recipe bill, long remaining, boolean powered) {
+            this.recipe = recipe;
+            this.bill = bill;
+            this.remaining = remaining;
+            this.powered = powered;
+        }
+
+        public void check(Stage s, List<Store> stores) {
+            int n = bill.consumes.size();
+            if (recipe == null || recipe.isBlank() || remaining < -1 || remaining > Integer.MAX_VALUE
+                    || n > s.takes.size() || s.takes.size() > n + 1 || bill.makes.size() != s.gives.size()
+                    || s.takes.isEmpty() || s.stock.stream().anyMatch(v -> v != 0)
+                    || s.credit.stream().anyMatch(v -> v != 0))
+                throw new IllegalArgumentException("Invalid scheduled craft " + s.id);
+            if (s.takes.size() > n) {
+                Flow power = s.takes.get(n);
+                if (!(power.per_tick > 0) || !Double.isFinite(power.per_tick) || stores.get(power.store).whole)
+                    throw new IllegalArgumentException("Invalid power edge on " + s.id);
+            }
+            checkSlots(bill.consumes, s.takes, stores);
+            checkSlots(bill.makes, s.gives, stores);
+        }
+
+        private void checkSlots(List<Quantity> entries, List<Flow> flows, List<Store> stores) {
+            int i = 0;
+            for (Quantity q : entries) {
+                Flow f = flows.get(i++);
+                Store s = stores.get(q.store);
+                if (q.store != f.store || q.units <= 0 || !s.whole || s.amount != (int) s.amount
+                        || s.capacity != (int) s.capacity || s.amount < 0 || s.amount > s.capacity
+                        || !Double.isFinite(f.per_tick) || Math.abs(f.per_tick * bill.duration - q.units) > 1e-6)
+                    throw new IllegalArgumentException("Invalid slot for " + recipe);
+            }
+        }
+
+        private int tick(Stage s, List<Store> stores) {
+            Flow power = s.takes.size() > bill.consumes.size() ? s.takes.get(bill.consumes.size()) : null;
+            boolean supplied = power == null ? powered : stores.get(power.store).amount >= power.per_tick;
+            if (remaining == 0) {
+                deliver(stores);
+                if (supplied) start(stores);
+                return 0;
+            }
+            if (!supplied) return 0;
+            start(stores);
+            if (remaining < 0) return 0;
+            if (power != null) stores.get(power.store).amount -= power.per_tick;
+            if (--remaining == 0) {
+                deliver(stores);
+                start(stores);
+            }
+            return 1;
+        }
+
+        private void start(List<Store> stores) {
+            if (remaining < 0 && transfer(stores, bill.consumes, -1)) remaining = bill.duration;
+        }
+
+        private void deliver(List<Store> stores) {
+            if (transfer(stores, bill.makes, 1)) remaining = -1;
+        }
+
+        private static boolean transfer(List<Store> stores, List<Quantity> batch, int sign) {
+            var totals = new java.util.LinkedHashMap<Integer, Long>();
+            for (Quantity q : batch) totals.merge(q.store, (long) q.units, Long::sum);
+            for (var entry : totals.entrySet()) {
+                var store = stores.get(entry.getKey());
+                double amount = store.amount + sign * entry.getValue();
+                if (amount < 0 || amount > store.capacity) return false;
+            }
+            totals.forEach((index, units) -> stores.get(index).amount += sign * units);
+            return true;
+        }
+    }
+
     /** One component as measured, with the fractions it has taken but not used and made but not given. */
     public static final class Stage {
         public String id;
         public String kind;
+        public Craft craft;
         public List<Flow> takes = new ArrayList<>();
         public List<Flow> gives = new ArrayList<>();
         public List<Double> stock = new ArrayList<>();
@@ -85,7 +182,23 @@ public final class FactoryLine {
 
     /** One step of {@code dt} ticks for every stage, in order. */
     public void step(long dt) {
-        for (Stage st : stages) st.running = adaptable(st) ? replay(st.sized(), dt) / Math.max(1, dt) : 0;
+        if (dt <= 0) return;
+        long ticks = dt;
+        for (Stage st : stages) {
+            if (st.craft != null) {
+                ticks = 1;
+                st.craft.check(st, stores);
+            }
+            st.sized();
+            st.running = 0;
+        }
+        for (long i = 0; i < dt; i += ticks) {
+            for (Stage st : stages) {
+                if (st.craft != null) st.running += st.craft.tick(st, stores);
+                else if (adaptable(st)) st.running += replay(st, ticks);
+            }
+        }
+        for (Stage st : stages) st.running /= dt;
         time += dt;
     }
 

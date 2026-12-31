@@ -21,6 +21,8 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+import com.cybersicilian.exile_core.multiblock.form.ProcessFeed;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.work.Step;
 import java.util.ArrayList;
@@ -100,6 +102,7 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource, Qu
 
     static void save(FormedMachine m, FormedStock s) {
         s.write(m.data(), STOCK, m.level().registryAccess());
+        ProcessFeed.stock(m, s.total());
         m.changed();
     }
 
@@ -214,15 +217,20 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource, Qu
         FormedStock s = stock(m);
         CutPlan plan = MillPanel.plan(m);
         int fe = feFor(m);
+        var timber = new ProcessWork.Batch();
+        var products = new ProcessWork.Batch();
         int n = 0;
         while (n < Math.max(1, jobs) * BATCH && s.count() > 0) {
             List<ItemStack> made = Milling.cut(level, s.kind(), plan);
             if (made.isEmpty() || !s.fits(made) || !FormedEnergyFaces.Charge.spend(m, CHARGE, fe)) break;
             for (ItemStack p : made) s.lay(p.copy());
+            timber.add(s.kind());
+            products.addAll(made);
             s.use(1);
             n++;
         }
         if (n == 0) return 0;
+        ProcessWork.commit(m, m.data().getInt(PERIOD), timber, products);
         MachineRecord.add(m, n);
         save(m, s);
         level.playSound(null, m.controllerPos(), SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.8f, 0.7f);

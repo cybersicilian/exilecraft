@@ -3,7 +3,7 @@ package com.cybersicilian.exile_core.multiblock.form;
 import java.util.Locale;
 
 /** Frame order. Limits are per face and tick. Late power grades carry one to three fusion rings. */
-enum PanelGrade {
+public enum PanelGrade {
     PRIMITIVE(1, 125, 625, 1),
     BRASS(2, 250, 2_500, 1),
     BRONZE(4, 500, 5_000, 1),
@@ -22,7 +22,18 @@ enum PanelGrade {
 
     String id() { return name().toLowerCase(Locale.ROOT); }
 
+    /** Filter size is independent of the transport budget and capped by the editor. */
+    public int filterSlots() {
+        return switch (this) {
+            case PRIMITIVE, BRASS -> 1;
+            case BRONZE -> 4;
+            case STEEL -> 6;
+            case COBALT, DURATIUM -> 9;
+        };
+    }
+
     String item(FrameSocket.Role role) {
+        if (role==FrameSocket.Role.CRANK) return this==PRIMITIVE ? role.id : id()+"_"+role.id;
         return this==BRASS && !role.rated() ? role.id : id()+"_"+role.id;
     }
 

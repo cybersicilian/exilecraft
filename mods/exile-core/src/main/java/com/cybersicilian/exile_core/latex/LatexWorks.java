@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.latex;
 
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
@@ -73,6 +76,14 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * upgrades. Unformed, the barrels and the tank stand as they were; batches on the racks and the charge are lost.
  */
 public final class LatexWorks implements FormedBehaviour, MachinePanelSource, QueuedProcessor {
+    @Override public boolean acceptsFeed(FormedMachine machine,ItemStack stack) {
+        return stack.is(Spec.of(machine.definition()).latex());
+    }
+
+    @Override public boolean acceptsReagent(FormedMachine machine,FluidStack stack) {
+        return stack.getFluid()==Fluids.WATER;
+    }
+
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "latex_works");
     static final String TANK = "tank", WATER = "water", INTAKE = "intake", OUTPUT = "output", RACKS = "racks", PRESS = "press",
             POWER = "power";
@@ -189,7 +200,9 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
     private static Step work(FormedMachine m, ServerLevel level, int jobs, UpgradeStats ups) {
         Spec spec = Spec.of(m.definition());
         int hanging = m.data().getInt(HANGING);
+        var flow=new ProcessWork.Operation();
         if (hanging > 0) {
+            if (spec.sheet()==Items.AIR) return Step.OUTPUT_FULL;
             if (level.getGameTime() < m.data().getLong(DRY_AT)) return Step.DRYING;
             IItemHandler out = items(m, level, OUTPUT);
             int pressed = 0, fe = feFor(m, spec);
@@ -203,7 +216,12 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
                     shortCharge = true;
                     break;
                 }
-                ItemHandlerHelper.insertItemStacked(out, new ItemStack(spec.sheet()), false);
+                if (!ItemHandlerHelper.insertItemStacked(out,new ItemStack(spec.sheet()),false).isEmpty()) {
+                    m.data().putInt(CHARGE,charge(m)+fe);
+                    m.changed();
+                    break;
+                }
+                flow.output().add(new ItemStack(spec.sheet()));
                 pressed++;
             }
             if (pressed == 0) return shortCharge ? Step.NO_POWER : Step.OUTPUT_FULL;
@@ -215,6 +233,8 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
                 if (later.isEmpty()) m.data().remove(DRYING);
             }
             MachineRecord.add(m, pressed);
+            ProcessWork.commit(m,Math.clamp(m.data().getInt(PERIOD),12,48),flow.input(),flow.output(),
+                    ProcessWork.Destination.CHUTE);
             level.playSound(null, cell(m, PRESS).orElse(m.controllerPos()), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4f, 1.4f);
             m.changed();
             return Step.PRESSED;
@@ -223,6 +243,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
     }
 
     private static Step hang(FormedMachine m, ServerLevel level, Spec spec, int room) {
+        var flow = new ProcessWork.Operation();
         IItemHandler intake = items(m, level, INTAKE);
         IFluidHandler water = water(m, level, spec);
         int batches = 0;
@@ -246,8 +267,12 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
                     noWater = true;
                     break;
                 }
+                flow.input().fluid(drained, drained.getAmount());
             }
-            giveBack(m, level, intake, new ItemStack(spec.container(), spec.perSheet()));
+            flow.input().addAll(paid);
+            var bowls = new ItemStack(spec.container(), spec.perSheet());
+            flow.output().add(bowls);
+            giveBack(m, level, intake, bowls);
             batches++;
         }
         if (batches == 0) return noWater ? Step.NO_WATER : Step.NO_LATEX;
@@ -269,6 +294,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
             last.putInt("sheets", last.getInt("sheets") + batches);
             m.data().put(DRYING, later);
         }
+        ProcessWork.chute(m, Math.min(spec.dryTicks(), 60), flow);
         level.playSound(null, m.controllerPos(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.6f, 0.8f);
         m.changed();
         return Step.HUNG;
@@ -290,7 +316,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
     private static IFluidHandler water(FormedMachine m, ServerLevel level, Spec spec) {
         if (spec.waterMb() <= 0) return null;
         return cell(m, WATER).filter(level::isLoaded)
-                .map(p -> level.getCapability(Capabilities.FluidHandler.BLOCK, p, null)).orElse(null);
+                .map(p -> KeptStores.access(m,Capabilities.FluidHandler.BLOCK,p)).orElse(null);
     }
 
     static boolean waterReady(FormedMachine m, ServerLevel level, Spec spec) {
@@ -383,7 +409,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
 
     @Nullable
     static IItemHandler items(FormedMachine m, Level level, String part) {
-        return cell(m, part).filter(level::isLoaded).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, part).filter(level::isLoaded).map(p -> KeptStores.access(m,Capabilities.ItemHandler.BLOCK,p)).orElse(null);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.food.husbandry.abattoir;
 
+import com.cybersicilian.exile_core.multiblock.form.WorkPass;
+import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
@@ -142,10 +144,11 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
         if (bin == null) return new Kill(0, 0, Step.NO_BIN);
         List<Animal> stock = stock(m, level);
         if (stock.isEmpty()) return new Kill(0, 0, Step.NO_STOCK);
+        var pass = new WorkPass(m);
         int carcasses = 0, items = 0;
         for (Animal a : stock) {
             if (carcasses >= Math.max(1, jobs)) break;
-            if (!hasRoom(bin)) return done(m, level, new Kill(carcasses, items, carcasses > 0 ? Step.BUTCHERED : Step.BIN_FULL));
+            if (!hasRoom(bin)) return done(m, level, pass, new Kill(carcasses, items, carcasses > 0 ? Step.BUTCHERED : Step.BIN_FULL));
             EntityType<?> species = a.getType();
             List<ItemStack> carcass = slaughter(a, level);
             if (carcass == null) continue;
@@ -155,16 +158,18 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
             }
             for (ItemStack s : carcass) {
                 items += s.getCount();
-                ItemStack left = ItemHandlerHelper.insertItemStacked(bin, s, false);
+                ItemStack left = ItemHandlerHelper.insertItemStacked(bin, s.copy(), false);
+                pass.leg(a.blockPosition(), true, s, s.getCount() - left.getCount());
                 if (!left.isEmpty()) a.spawnAtLocation(left);
             }
             carcasses++;
         }
-        return done(m, level, new Kill(carcasses, items, carcasses > 0 ? Step.BUTCHERED : Step.NO_STOCK));
+        return done(m, level, pass, new Kill(carcasses, items, carcasses > 0 ? Step.BUTCHERED : Step.NO_STOCK));
     }
 
-    private static Kill done(FormedMachine m, ServerLevel level, Kill k) {
+    private static Kill done(FormedMachine m, ServerLevel level, WorkPass pass, Kill k) {
         if (k.carcasses() > 0) {
+            pass.finish(m.data().getInt(PERIOD));
             MachineRecord.add(m, k.carcasses());
             Tending.pay(m, level, Tending.ABATTOIR, k.carcasses());
             level.playSound(null, m.controllerPos(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.BLOCKS, 0.6f, 0.8f);
@@ -180,10 +185,14 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
      */
     @Nullable
     private static List<ItemStack> slaughter(Animal a, ServerLevel level) {
+        // A fresh drop can already be lying on the table during this tick.
+        var near=a.getBoundingBox().inflate(1.0);
+        var lying=new java.util.HashSet<Integer>();
+        for (var item:level.getEntitiesOfClass(ItemEntity.class,near)) lying.add(item.getId());
         a.hurt(level.damageSources().genericKill(), Float.MAX_VALUE);
         if (!a.isDeadOrDying()) return null;
         List<ItemStack> out = new ArrayList<>();
-        for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, a.getBoundingBox().inflate(1.0), it -> it.isAlive() && it.getAge() == 0)) {
+        for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, near, it -> it.isAlive() && it.getAge()==0 && !lying.contains(it.getId()))) {
             out.add(e.getItem().copy());
             e.discard();
         }
@@ -250,7 +259,7 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
 
     @Nullable
     static IItemHandler bin(FormedMachine m, Level level) {
-        return cell(m, BIN).map(p -> level.getCapability(Capabilities.ItemHandler.BLOCK, p, null)).orElse(null);
+        return cell(m, BIN).map(p -> KeptStores.access(m,Capabilities.ItemHandler.BLOCK,p)).orElse(null);
     }
 
     @Override

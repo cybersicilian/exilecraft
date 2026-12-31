@@ -13,6 +13,11 @@ import net.minecraft.world.level.Level;
  * What the panel shows comes from {@link MachineHost}, which extends this.
  */
 public interface PanelHost {
+    /** A closed or incomplete survey is not a measured low signal. */
+    enum Input { LEGACY, UNAVAILABLE, LOW, HIGH }
+    interface SignalSource { Input signalInput(); }
+    default Input signalInput() { return Input.LEGACY; }
+
     Level level();
 
     /** The cell the panel belongs to: every act from the panel names it, and the panel's reach is measured from it. */

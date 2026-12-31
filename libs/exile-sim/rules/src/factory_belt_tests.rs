@@ -213,7 +213,7 @@ fn a_belt_feeds_a_stage_in_the_same_line() {
     let flow = |store, per_tick| Flow { store, per_tick };
     l.stages.push(Stage {
         id: "furnace".into(), kind: "machine".into(), takes: vec![flow(1, 0.05)], gives: vec![flow(3, 0.05)],
-        stock: vec![], credit: vec![], running: 0.0,
+        stock: vec![], credit: vec![], craft: None, running: 0.0,
     });
     l.check().unwrap();
     l.advance(24_000);

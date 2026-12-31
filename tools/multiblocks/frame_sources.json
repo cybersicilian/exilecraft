@@ -2342,6 +2342,10 @@
     ],
     "hint": "Sneak and lay down a stick. Cycle to pegs and whittle 4 with a knife. A hand saw cuts 2 pegs from a stick and a Mechanical Saw cuts 4."
   },
+  "exile_core:work_crate": {
+    "recipe": "exile_core:work_crate",
+    "hint": "Place a rope hinge and charcoal over two planks. Set the crate against a station. Turn the arrow down for input or up for output."
+  },
   "exile_core:workbench": {
     "recipe": "exile_core:station/workbench",
     "hint": "At the stump, lash 3 planks to 4 logs with 1 cordage. The Workbench takes larger patterns."
@@ -3058,13 +3062,13 @@
     "recipe": "exile_core:pressing/minecraft/coal_block",
     "hint": "Compact 9 coal in a basin under a powered Mechanical Press. This first batch needs no burner."
   },
-  "minecraft:cobbled_deepslate": {
-    "action": "mine",
-    "hint": "Mine deepslate with a normal pick to break it into cobbled deepslate. Keep whole deepslate separate for the Ara Vitae."
-  },
   "minecraft:coarse_dirt": {
     "action": "dig",
     "hint": "Dig coarse dirt in a windswept savanna or old growth taiga. Sift 2 coarse dirt for 1 gravel."
+  },
+  "minecraft:cobbled_deepslate": {
+    "action": "mine",
+    "hint": "Mine deepslate with a normal pick to break it into cobbled deepslate. Keep whole deepslate separate for the Ara Vitae."
   },
   "minecraft:cobblestone": {
     "action": "mine",

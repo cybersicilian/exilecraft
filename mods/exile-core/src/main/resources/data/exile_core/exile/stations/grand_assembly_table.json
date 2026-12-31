@@ -49,7 +49,12 @@
     "exile_core:duratium_power_receiver",
     "exile_core:duratium_generator_module",
     "exile_core:duratium_operator_panel",
-    "exile_core:duratium_machine_frame"
+    "exile_core:duratium_machine_frame",
+    "exile_core:duratium_drain_hatch",
+    "exile_core:duratium_signal_interface",
+    "exile_core:duratium_mechanical_power_receiver",
+    "exile_core:duratium_alternator_module",
+    "exile_core:duratium_hand_crank"
   ],
   "also": [
     "exile_core:engineering_bench",

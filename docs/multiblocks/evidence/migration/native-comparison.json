@@ -1,0 +1,86 @@
+{
+  "cases": {
+    "furnace": {
+      "ticks": 400,
+      "different": 0,
+      "first": [],
+      "completed": 67,
+      "spent": 3886,
+      "states": [
+        [
+          1,
+          [
+            "processing"
+          ]
+        ],
+        [
+          67,
+          [
+            "produced"
+          ]
+        ]
+      ]
+    },
+    "pulverizer": {
+      "ticks": 750,
+      "different": 0,
+      "first": [],
+      "completed": 400,
+      "spent": 12000,
+      "states": [
+        [
+          1,
+          [
+            "ARRANQUE",
+            "0",
+            "true"
+          ]
+        ],
+        [
+          51,
+          [
+            "FUNCIONANDO",
+            "0",
+            "true"
+          ]
+        ],
+        [
+          401,
+          [
+            "FUNCIONANDO",
+            "1",
+            "true"
+          ]
+        ],
+        [
+          430,
+          [
+            "APAGADO",
+            "1",
+            "true"
+          ]
+        ],
+        [
+          480,
+          [
+            "REPOSO",
+            "1",
+            "true"
+          ]
+        ]
+      ]
+    }
+  },
+  "config": {
+    "furnace": "10000,66,57.600002,0.33333334",
+    "pulverizer": "40000,3,REPOSO,1"
+  },
+  "errors": [],
+  "sha256": {
+    "native-server.csv": "e1dcbb56f4ba34169ae6c40167ac0f21bcf7ba4e48d9c868db8c060148000cdf",
+    "native-simulation.csv": "e1dcbb56f4ba34169ae6c40167ac0f21bcf7ba4e48d9c868db8c060148000cdf",
+    "machine_trace": "e8c3685d3704e6b6ee19b7736208ec26b16ad887de858809e69a4fe165edb5b5",
+    "launch.json": "8f8d015cc8ed812c40d9978afcbbb0d0ebfb1709273040e062c2f9ca5f3a8741",
+    "console.log": "720ae90f9e19fce57510b870876160a1ad9be834b2c3aa064f5ddd0fe879c93e"
+  }
+}

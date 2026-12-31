@@ -44,11 +44,18 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     private String model = "";
     private Map<BlockPos, BlockState> originals = new LinkedHashMap<>();
     private long materialRevision;
+    private long housingRevision;
+
+    /** Local client invalidation. Ordinary progress and dial packets do not change the mesh. */
+    void faceLayoutChanged() { housingRevision++; }
+    public long housingRevision() { return housingRevision; }
+    @Nullable FrameSignals.Commands commands;
     private java.util.List<BlockPos> sockets = java.util.List.of();
 
     /** Only rescan the paid materials when forming or receiving a changed material palette. */
     private void materialsChanged() {
         materialRevision++;
+        commands=null;
         sockets = originals.entrySet().stream().filter(e -> e.getValue().getBlock() instanceof MachineFrame)
                 .map(Map.Entry::getKey).toList();
     }
@@ -60,6 +67,9 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     @Nullable private CompoundTag ownData;
     private CompoundTag data = new CompoundTag();
     private boolean unforming;
+    // Old worlds predate routed kept cells. Only an explicit new build owns them.
+    private boolean sealedStores;
+    boolean sealedStores() { return sealedStores; }
     @Nullable private FormLayout layout;
     @Nullable private AABB box;
     /** What the body shows: state, why-mark, forming time, fitted upgrades, grade (#2547). */
@@ -80,7 +90,9 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         this.originals.putAll(originals);
         materialsChanged();
         this.ownData = ownData;
+        sealedStores=!sockets.isEmpty();
         invalidate();
+        KeptStores.reconcile(this);
         body.formed(this, level == null ? 0 : level.getGameTime());   // the client plays the forming from here (#2547)
         if (level != null && !level.isClientSide()) {
             body.read(this, true);
@@ -108,7 +120,10 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     }
 
     public Optional<FormLayout> knownLayout() {
-        if (layout == null) layout = MultiblockTable.INSTANCE.get(definition).map(d -> new FormLayout(d.pattern(), rotation, spec())).orElse(null);
+        if (layout == null) layout = MultiblockTable.INSTANCE.get(definition).map(d -> {
+            var modular=sockets.isEmpty()?null:FramePlans.alternative(d,spec());
+            return new FormLayout(modular==null?d.pattern():modular.pattern(), rotation, spec());
+        }).orElse(null);
         return Optional.ofNullable(layout);
     }
 
@@ -159,7 +174,10 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
 
     public boolean unforming() { return unforming; }
 
-    void markUnforming() { unforming = true; }
+    void markUnforming() {
+        unforming=true;
+        KeptStores.reconcile(this);
+    }
 
     Fittings.Profile mountProfile;
     final Map<Fittings.Mount, Optional<Fittings.Site>> sites = new LinkedHashMap<>();
@@ -171,6 +189,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
     /** Parts can be queried before the master is installed, and datapacks can replace an existing process. */
     void reconnect(@Nullable FormedBehaviour behaviour) {
         connected = behaviour;
+        KeptStores.reconcile(this);
         invalidateFaces();
     }
 
@@ -223,6 +242,16 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
                         Block.UPDATE_CLIENTS);
             reconnect(FormBehaviours.of(definition).orElse(null));
             boolean relooked = body.relook(this);
+            // Older saves predate the mesh flag. Reconcile loaded frame states only.
+            if (!sockets.isEmpty()) {
+                var plan=FramePlans.get(definition,spec());
+                if (plan!=null)
+                    for (var offset:sockets) {
+                        var pos=worldPosition.offset(offset);
+                        if (server.hasChunkAt(pos) && server.getBlockEntity(pos) instanceof FormedPartBlockEntity part)
+                            part.refreshHousing(this,MachineFrame.integrated(plan,model,offset,rotation));
+                    }
+            }
             boolean poseChanged = body.read(this, true);
             MachinePlates.refresh(this);
             if (poseChanged || relooked) changed();
@@ -265,11 +294,13 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         super.saveAdditional(tag, registries);
         writeShared(tag, false);
         if (ownData != null) tag.put("own", ownData.copy());
+        if (sealedStores) tag.putByte("keptPorts",(byte)1);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        sealedStores=tag.getByte("keptPorts")==1;
         var previous = originals;
         int previousTurn = rotation;
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("definition"));
@@ -325,7 +356,12 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
             list.add(c);
         });
         tag.put("originals", list);
-        tag.put("data", data.copy());
+        var state = ProcessWork.snapshot(data, level==null?0:level.getGameTime(), network);
+        if (network && level != null && !level.isClientSide) {
+            int slot = OrderBook.nextStockSlot(this);
+            if (slot > 0) state.putInt("process_slot", slot);
+        }
+        tag.put("data", state);
         tag.put("body", body.save());
     }
 }

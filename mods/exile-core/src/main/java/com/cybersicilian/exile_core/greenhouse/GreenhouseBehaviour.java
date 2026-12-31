@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.Greenhouse;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -73,8 +74,11 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
             }
             return ItemInteractionResult.CONSUME;
         }
-        stoke(m, level, Greenhouse.stoke(now, until, Greenhouse.burnTicks(energy, beds(m))));
+        var offered = stack.copyWithCount(1);
+        int before = stack.getCount();
         FuelTable.consume(player, stack);
+        if (stack.getCount() < before) fire(m, offered);
+        stoke(m, level, Greenhouse.stoke(now, until, Greenhouse.burnTicks(energy, beds(m))));
         level.playSound(null, m.controllerPos(), SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 1.0f, 0.9f);
         return ItemInteractionResult.SUCCESS;
     }
@@ -136,6 +140,10 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
     }
 
     /** Sets the stove's burn on the machine and in the index. */
+    private static void fire(FormedMachine m, ItemStack paid) {
+        ProcessWork.commit(m, 24, new ProcessWork.Batch().add(paid), new ProcessWork.Batch(), ProcessWork.Destination.EFFECT);
+    }
+
     static void stoke(FormedMachine m, ServerLevel level, long until) {
         m.data().putLong(BURNS_UNTIL, until);
         m.changed();
@@ -184,8 +192,11 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
                     long left = Math.max(0, until - now);
                     long burn = Math.min(Greenhouse.MAX_BURN_TICKS, Greenhouse.burnTicks(FuelTable.energy(offered), beds(m)));
                     if (burn <= 0 || left + burn > Greenhouse.MAX_BURN_TICKS) return;
-                    offered.shrink(1);
-                    if (!simulate) stoke(m, level, Greenhouse.stoke(now, until, burn));
+                    var paid = offered.split(1);
+                    if (!simulate) {
+                        fire(m, paid);
+                        stoke(m, level, Greenhouse.stoke(now, until, burn));
+                    }
                 });
     }
 }

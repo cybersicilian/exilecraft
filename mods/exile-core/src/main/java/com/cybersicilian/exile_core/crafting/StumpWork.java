@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+
 import com.cybersicilian.exile_core.skills.Teaching;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
@@ -242,7 +244,12 @@ final class StumpWork {
                 if (Teaching.patient(student)) return false;
             }
             // a worker reaching above their skill botches like a player does (ReachRules): the set is spent
-            stump.spend(layout, h, who::receive, false);
+            var spent=stump.spend(layout, h, who::receive, false);
+            var operation=stump.assembly();
+            if (operation!=null) {
+                operation.input().addAll(spent.consumed());
+                operation.retained(stump,30,ProcessWork.Destination.EFFECT);
+            }
             who.cue(p -> Cue.no(p, pos(), Why.UNSKILLED));
             stump.changed();
             return true;
@@ -266,7 +273,13 @@ final class StumpWork {
             com.cybersicilian.exile_core.skills.Workshop.crafted(student,out);
             Teaching.finish(student);
         }
+        var operation=stump.assembly();
+        if (operation!=null) {
+            operation.input().addAll(consumed);
+            operation.output().add(out);
+        }
         Worktop.place(level, pos(), MADE, out, MADE_AT);
+        if (operation!=null) operation.retained(stump,30,ProcessWork.Destination.CHUTE);
         beat(who, stump.kind());   // the body's beat (#2884)
         stump.sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);
         stump.crafted(out);

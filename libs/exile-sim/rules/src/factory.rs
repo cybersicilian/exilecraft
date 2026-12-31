@@ -10,8 +10,23 @@
 
 use serde::{Deserialize, Serialize};
 
+#[path = "factory_batch.rs"]
+pub mod batch;
+
+#[path = "factory_craft.rs"]
+pub mod craft;
+
+#[path = "factory_cycle.rs"]
+pub mod cycle;
+
+#[path = "factory_heat.rs"]
+pub mod heat;
+
 #[path = "factory_frame.rs"]
 pub mod frame;
+
+#[path = "factory_control.rs"]
+pub mod control;
 
 #[path = "factory_belt.rs"]
 pub mod belt;
@@ -44,6 +59,9 @@ pub struct Flow {
 pub struct Stage {
     pub id: String,
     pub kind: String,
+    /// A scheduled recipe owns an integral in-flight batch. Older lines retain measured replay.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub craft: Option<craft::Craft>,
     pub takes: Vec<Flow>,
     pub gives: Vec<Flow>,
     #[serde(default)]
@@ -84,6 +102,9 @@ impl Line {
             if st.takes.iter().chain(&st.gives).any(|f| f.store >= n || !f.per_tick.is_finite() || f.per_tick < 0.0) {
                 return Err(format!("stage {} names a store the line doesn't have", st.id));
             }
+            if let Some(craft) = &st.craft {
+                craft.check(st, &self.stores)?;
+            }
             st.stock.resize(st.takes.len(), 0.0);
             st.credit.resize(st.gives.len(), 0.0);
         }
@@ -92,14 +113,24 @@ impl Line {
 
     /// One step of `dt` ticks: every belt moves and hands on its stacks, then every stage runs, in order.
     pub fn step(&mut self, dt: i64) {
-        for b in &mut self.belts {
-            b.step(&mut self.stores, dt);
+        if dt <= 0 { return; }
+        // Within a discrete line, a boundary may coincide with a belt arrival,
+        // power outage or the release of a blocked slot. Retain this order in
+        // a partial step. Pure rate lines keep their original measured clock.
+        let ticks = if self.stages.iter().any(|s| s.craft.is_some()) { 1 } else { dt };
+        for st in &mut self.stages { st.running = 0.0; }
+        for _ in 0..dt / ticks {
+            for belt in &mut self.belts { belt.step(&mut self.stores, ticks); }
+            for st in &mut self.stages {
+                st.running += if let Some(c) = &mut st.craft {
+                    let power = st.takes.get(c.bill.consumes.len());
+                    i32::from(c.tick(power, &mut self.stores)) as f64
+                } else if adaptable(st, &self.stores) {
+                    replay(st, &mut self.stores, ticks)
+                } else { 0.0 };
+            }
         }
-        for i in 0..self.stages.len() {
-            let mut st = std::mem::replace(&mut self.stages[i], placeholder());
-            st.running = if adaptable(&st, &self.stores) { replay(&mut st, &mut self.stores, dt) / dt.max(1) as f64 } else { 0.0 };
-            self.stages[i] = st;
-        }
+        for st in &mut self.stages { st.running /= dt as f64; }
         self.time += dt;
     }
 
@@ -109,10 +140,6 @@ impl Line {
             self.step((to - self.time).min(STEP_TICKS));
         }
     }
-}
-
-fn placeholder() -> Stage {
-    Stage { id: String::new(), kind: String::new(), takes: vec![], gives: vec![], stock: vec![], credit: vec![], running: 0.0 }
 }
 
 /// `LineReplay.step` against the line's stores; returns the ticks the stage ran.

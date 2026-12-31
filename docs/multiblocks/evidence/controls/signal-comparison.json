@@ -1,0 +1,125 @@
+{
+  "setup": {
+    "clock": 2635,
+    "position": 1376948899862196165,
+    "next": 2735
+  },
+  "errors": [],
+  "cases": {
+    "controlled_mill": {
+      "ticks": 550,
+      "different": 0,
+      "changes": [
+        [
+          1,
+          "STARTING",
+          "0",
+          "0",
+          "IDLE"
+        ],
+        [
+          10,
+          "NONE",
+          "1000",
+          "1",
+          "WORKING"
+        ],
+        [
+          105,
+          "NONE",
+          "0",
+          "0",
+          "IDLE"
+        ],
+        [
+          160,
+          "DISCONNECTED",
+          "0",
+          "0",
+          "IDLE"
+        ],
+        [
+          235,
+          "NONE",
+          "1000",
+          "1",
+          "WORKING"
+        ],
+        [
+          255,
+          "NONE",
+          "1000",
+          "0",
+          "IDLE"
+        ],
+        [
+          335,
+          "NONE",
+          "1000",
+          "1",
+          "WORKING"
+        ],
+        [
+          405,
+          "NONE",
+          "0",
+          "0",
+          "IDLE"
+        ],
+        [
+          420,
+          "NONE",
+          "1000",
+          "1",
+          "WORKING"
+        ],
+        [
+          500,
+          "NONE",
+          "1000",
+          "1",
+          "STARVED"
+        ],
+        [
+          505,
+          "NONE",
+          "0",
+          "0",
+          "IDLE"
+        ],
+        [
+          520,
+          "NONE",
+          "1000",
+          "1",
+          "STARVED"
+        ]
+      ],
+      "counts": {},
+      "first": {},
+      "final": {
+        "tick": "550",
+        "inserted": "12",
+        "inputs": "0",
+        "outputs": "1",
+        "exported": "71",
+        "charge": "0",
+        "sources": "1",
+        "wire_fault": "NONE",
+        "wire_milli": "1000",
+        "control_fault": "NONE",
+        "demand_milli": "1000",
+        "enabled": "1",
+        "state": "STARVED",
+        "next": "3235"
+      }
+    }
+  },
+  "sha256": {
+    "console.log": "25ff1c32cb5dd1a2d4c38eae3753f53cd19ffd04bb75ea2eeed42729316932e1",
+    "launch.json": "090d3b3f79c7aacf4a5a30c8df969db3f78dedc8dd9b74aec37a0b67a4f0e5d8",
+    "machine_trace": "5d0f1be76ae2cf557915bf59190e7a9bf7513df73a36b7704e38ad363a84d047",
+    "signal-server.csv": "410158f57ff13db02ea518a1a9dee83a5391cccf3676c7bb2a32302c45b0bd51",
+    "signal-simulation.csv": "410158f57ff13db02ea518a1a9dee83a5391cccf3676c7bb2a32302c45b0bd51"
+  }
+}

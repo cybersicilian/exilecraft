@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.smelting;
 
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.FACING;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.HEAT;
@@ -126,6 +128,10 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
 
     /** How far the ore now in the hearth is to its next ingot, 0 to 1. */
     float smeltProgress() { return Math.min(1f, work / (float) Math.max(1, upgrades().ticks(BlastRules.SMELT_TICKS))); }
+
+    /** Authoritative sample including the installed speed upgrades. */
+    private float visibleProgress;
+    public float visibleProgress() { return visibleProgress; }
 
     /** Shuts or opens the tuyere; false when it already stood so. */
     boolean shut(boolean closed) {
@@ -375,9 +381,17 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         if (BlastRules.smelting(be.celsius) && !be.charge.isEmpty()) {
             be.work += BlastRules.parallel(be.height);
             int smelt = be.upgrades().ticks(BlastRules.SMELT_TICKS);
-            while (be.work >= smelt && !be.charge.isEmpty()) {
-                be.work -= smelt;
-                be.smeltOne();
+            if (be.work >= smelt) {
+                var paid=new ProcessWork.Operation();
+                while (be.work >= smelt && !be.charge.isEmpty()) {
+                    be.work -= smelt;
+                    be.smeltOne(paid);
+                }
+                int interval=Math.ceilDiv(smelt, Math.max(1,BlastRules.parallel(be.height)));
+                paid.retained(be,Math.min(interval,32),ProcessWork.Destination.CHUTE);
+                be.changed();
+            } else if (t%10==0) {
+                level.sendBlockUpdated(pos,state,state,Block.UPDATE_CLIENTS);
             }
         } else if (be.charge.isEmpty()) {
             be.work = 0;
@@ -387,16 +401,17 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         if (t % 100 == 0) be.setChanged();
     }
 
-    private void smeltOne() {
+    private void smeltOne(ProcessWork.Operation paid) {
         ItemStack ore = charge.get(0);
         ItemStack out = KilnRecipes.metal(level, ore);
+        paid.input().add(ore,1);
         ore.shrink(1);
         if (ore.isEmpty()) charge.remove(0);
         if (!out.isEmpty()) {
             if (upgrades().yield() > 0 && level.random.nextDouble() < upgrades().yield()) out.grow(1);   // a yield upgrade's extra
+            paid.output().add(out);
             add(metal, out);
         }
-        changed();
     }
 
     void dropAll() {
@@ -482,6 +497,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         fuel = tag.getInt("fuel");
         blast = tag.getInt("blast");
         work = tag.getInt("work");
+        visibleProgress = Math.clamp(tag.getFloat("show_work"),0f,1f);
         height = tag.getInt("height");
         shut = tag.getBoolean("shut");
         celsius = tag.contains("celsius") ? tag.getDouble("celsius") : BlastRules.AMBIENT;
@@ -502,6 +518,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         saveAdditional(tag, registries);
+        tag.putFloat("show_work",charge.isEmpty()?0:smeltProgress());
         return tag;
     }
 

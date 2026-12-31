@@ -1,0 +1,1791 @@
+{
+  "exile_core:formed/abattoir": {
+    "stock": "",
+    "table": "table",
+    "action": "TEND",
+    "feed": {
+      "x": -40,
+      "y": 17,
+      "z": -40
+    },
+    "tool": {
+      "x": -40,
+      "y": 21,
+      "z": -56
+    },
+    "release": {
+      "x": -40,
+      "y": 17,
+      "z": -56
+    },
+    "bin": {
+      "x": -24,
+      "y": 14,
+      "z": -56
+    },
+    "size": 0.42
+  },
+  "exile_core:formed/ballast_breaker": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "CRUSH",
+    "feed": {
+      "x": -27,
+      "y": 26,
+      "z": 9
+    },
+    "tool": {
+      "x": -19,
+      "y": 23,
+      "z": 9
+    },
+    "release": {
+      "x": -17,
+      "y": 22,
+      "z": 9
+    },
+    "bin": {
+      "x": -11,
+      "y": 21,
+      "z": 9
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/biogas_digester": {
+    "stock": "",
+    "table": "table",
+    "action": "DIGEST",
+    "feed": {
+      "x": 8,
+      "y": 50,
+      "z": -24
+    },
+    "tool": {
+      "x": 24,
+      "y": 18,
+      "z": 9
+    },
+    "release": {
+      "x": 21,
+      "y": 7,
+      "z": 15
+    },
+    "bin": {
+      "x": 8,
+      "y": -3,
+      "z": 16
+    },
+    "size": 0.46,
+    "fluidBin": {
+      "x": 8,
+      "y": 39,
+      "z": -8
+    }
+  },
+  "exile_core:formed/bloomery_3": {
+    "stock": "",
+    "table": "table",
+    "action": "SMELT",
+    "feed": {
+      "x": 8,
+      "y": 7,
+      "z": 34
+    },
+    "tool": {
+      "x": 8,
+      "y": -2,
+      "z": 32
+    },
+    "release": {
+      "x": 8,
+      "y": -6,
+      "z": 32
+    },
+    "bin": {
+      "x": 8,
+      "y": -9,
+      "z": 37
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/bloomery_4": {
+    "stock": "",
+    "table": "table",
+    "action": "SMELT",
+    "feed": {
+      "x": 8,
+      "y": 7,
+      "z": 34
+    },
+    "tool": {
+      "x": 8,
+      "y": -2,
+      "z": 32
+    },
+    "release": {
+      "x": 8,
+      "y": -6,
+      "z": 32
+    },
+    "bin": {
+      "x": 8,
+      "y": -9,
+      "z": 37
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/bloomery_5": {
+    "stock": "",
+    "table": "table",
+    "action": "SMELT",
+    "feed": {
+      "x": 8,
+      "y": 7,
+      "z": 34
+    },
+    "tool": {
+      "x": 8,
+      "y": -2,
+      "z": 32
+    },
+    "release": {
+      "x": 8,
+      "y": -6,
+      "z": 32
+    },
+    "bin": {
+      "x": 8,
+      "y": -9,
+      "z": 37
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/bloomery_6": {
+    "stock": "",
+    "table": "table",
+    "action": "SMELT",
+    "feed": {
+      "x": 8,
+      "y": 7,
+      "z": 34
+    },
+    "tool": {
+      "x": 8,
+      "y": -2,
+      "z": 32
+    },
+    "release": {
+      "x": 8,
+      "y": -6,
+      "z": 32
+    },
+    "bin": {
+      "x": 8,
+      "y": -9,
+      "z": 37
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/bloomery_7": {
+    "stock": "",
+    "table": "table",
+    "action": "SMELT",
+    "feed": {
+      "x": 8,
+      "y": 7,
+      "z": 34
+    },
+    "tool": {
+      "x": 8,
+      "y": -2,
+      "z": 32
+    },
+    "release": {
+      "x": 8,
+      "y": -6,
+      "z": 32
+    },
+    "bin": {
+      "x": 8,
+      "y": -9,
+      "z": 37
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/bloomery_8": {
+    "stock": "",
+    "table": "table",
+    "action": "SMELT",
+    "feed": {
+      "x": 8,
+      "y": 7,
+      "z": 34
+    },
+    "tool": {
+      "x": 8,
+      "y": -2,
+      "z": 32
+    },
+    "release": {
+      "x": 8,
+      "y": -6,
+      "z": 32
+    },
+    "bin": {
+      "x": 8,
+      "y": -9,
+      "z": 37
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/catalytic_plant": {
+    "stock": "stock",
+    "table": "table",
+    "action": "MIX",
+    "feed": {
+      "x": 9,
+      "y": 33,
+      "z": 11
+    },
+    "tool": {
+      "x": 8,
+      "y": 26,
+      "z": 14
+    },
+    "release": {
+      "x": 17,
+      "y": 18,
+      "z": 12
+    },
+    "bin": {
+      "x": 24,
+      "y": 13,
+      "z": 10
+    },
+    "size": 0.38
+  },
+  "exile_core:formed/charge_retort": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "HEAT",
+    "feed": {
+      "x": -16,
+      "y": 40,
+      "z": -4
+    },
+    "tool": {
+      "x": -8,
+      "y": 37,
+      "z": -4
+    },
+    "release": {
+      "x": -6,
+      "y": 36,
+      "z": -4
+    },
+    "bin": {
+      "x": 0,
+      "y": 35,
+      "z": -4
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/cinder_bath": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "WASH",
+    "feed": {
+      "x": 0,
+      "y": 25,
+      "z": -3
+    },
+    "tool": {
+      "x": 8,
+      "y": 22,
+      "z": -3
+    },
+    "release": {
+      "x": 10,
+      "y": 21,
+      "z": -3
+    },
+    "bin": {
+      "x": 16,
+      "y": 20,
+      "z": -3
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/cloning_vat": {
+    "stock": "",
+    "table": "table",
+    "action": "MIX",
+    "feed": {
+      "x": 24,
+      "y": -16,
+      "z": 8
+    },
+    "tool": {
+      "x": 8,
+      "y": -20,
+      "z": 8
+    },
+    "release": {
+      "x": 8,
+      "y": -16,
+      "z": 8
+    },
+    "bin": {
+      "x": 8,
+      "y": -8,
+      "z": 20
+    },
+    "size": 0.44
+  },
+  "exile_core:formed/curing_chamber": {
+    "stock": "",
+    "table": "table",
+    "action": "TEND",
+    "feed": {
+      "x": 8,
+      "y": -19,
+      "z": 43
+    },
+    "tool": {
+      "x": 8,
+      "y": -16,
+      "z": 21
+    },
+    "release": {
+      "x": 8,
+      "y": -20,
+      "z": 34
+    },
+    "bin": {
+      "x": 8,
+      "y": -23,
+      "z": 44
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/daylight_breeder": {
+    "stock": "blanket",
+    "table": "table",
+    "action": "FOCUS",
+    "feed": {
+      "x": -6,
+      "y": 14,
+      "z": 13
+    },
+    "tool": {
+      "x": 8,
+      "y": 18,
+      "z": 12
+    },
+    "release": {
+      "x": 15,
+      "y": 16,
+      "z": 12
+    },
+    "bin": {
+      "x": 22,
+      "y": 13,
+      "z": 10
+    },
+    "size": 0.41
+  },
+  "exile_core:formed/deep_bore": {
+    "stock": "",
+    "table": "table",
+    "action": "MINE",
+    "feed": {
+      "x": 8,
+      "y": -51,
+      "z": 8
+    },
+    "tool": {
+      "x": 8,
+      "y": -40,
+      "z": 8
+    },
+    "release": {
+      "x": 8,
+      "y": -40,
+      "z": 8
+    },
+    "bin": {
+      "x": 8,
+      "y": -40,
+      "z": 24
+    },
+    "size": 0.49,
+    "fluidBin": {
+      "x": -8,
+      "y": -40,
+      "z": 24
+    }
+  },
+  "exile_core:formed/descent_rig": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "SIFT",
+    "feed": {
+      "x": 0,
+      "y": 29,
+      "z": 4
+    },
+    "tool": {
+      "x": 8,
+      "y": 26,
+      "z": 4
+    },
+    "release": {
+      "x": 10,
+      "y": 25,
+      "z": 4
+    },
+    "bin": {
+      "x": 16,
+      "y": 24,
+      "z": 4
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/dissolving_plant": {
+    "stock": "dissolve",
+    "table": "table",
+    "action": "MIX",
+    "feed": {
+      "x": -6,
+      "y": 19,
+      "z": 14
+    },
+    "tool": {
+      "x": 8,
+      "y": 24,
+      "z": 15
+    },
+    "release": {
+      "x": 14,
+      "y": 23,
+      "z": 14
+    },
+    "bin": {
+      "x": 23,
+      "y": 26,
+      "z": 13
+    },
+    "size": 0.38
+  },
+  "exile_core:formed/ember_chimney": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "HEAT",
+    "feed": {
+      "x": 0,
+      "y": 53,
+      "z": -12
+    },
+    "tool": {
+      "x": 8,
+      "y": 50,
+      "z": -12
+    },
+    "release": {
+      "x": 10,
+      "y": 49,
+      "z": -12
+    },
+    "bin": {
+      "x": 16,
+      "y": 48,
+      "z": -12
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/escapement_mill_works": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "CRUSH",
+    "feed": {
+      "x": -16,
+      "y": 249,
+      "z": -94
+    },
+    "tool": {
+      "x": 8,
+      "y": 240,
+      "z": -94
+    },
+    "release": {
+      "x": 14,
+      "y": 237,
+      "z": -94
+    },
+    "bin": {
+      "x": 32,
+      "y": 234,
+      "z": -94
+    },
+    "size": 1.2
+  },
+  "exile_core:formed/evaporation_tower_4": {
+    "stock": "outlet",
+    "table": "table",
+    "action": "SEPARATE",
+    "feed": {
+      "x": 8,
+      "y": 10,
+      "z": 8
+    },
+    "tool": {
+      "x": 8,
+      "y": 31.68,
+      "z": 6
+    },
+    "release": {
+      "x": 8,
+      "y": 53,
+      "z": 3
+    },
+    "bin": {
+      "x": 8,
+      "y": 53,
+      "z": 14
+    },
+    "size": 0.48
+  },
+  "exile_core:formed/evaporation_tower_6": {
+    "stock": "outlet",
+    "table": "table",
+    "action": "SEPARATE",
+    "feed": {
+      "x": 8,
+      "y": 10,
+      "z": 8
+    },
+    "tool": {
+      "x": 8,
+      "y": 52.800000000000004,
+      "z": 6
+    },
+    "release": {
+      "x": 8,
+      "y": 85,
+      "z": 3
+    },
+    "bin": {
+      "x": 8,
+      "y": 85,
+      "z": 14
+    },
+    "size": 0.48
+  },
+  "exile_core:formed/evaporation_tower_8": {
+    "stock": "outlet",
+    "table": "table",
+    "action": "SEPARATE",
+    "feed": {
+      "x": 8,
+      "y": 10,
+      "z": 8
+    },
+    "tool": {
+      "x": 8,
+      "y": 73.92,
+      "z": 6
+    },
+    "release": {
+      "x": 8,
+      "y": 117,
+      "z": 3
+    },
+    "bin": {
+      "x": 8,
+      "y": 117,
+      "z": 14
+    },
+    "size": 0.48
+  },
+  "exile_core:formed/field_gantry_13": {
+    "stock": "",
+    "table": "table",
+    "action": "TEND",
+    "feed": {
+      "x": 24,
+      "y": 13,
+      "z": 8
+    },
+    "tool": {
+      "x": 8,
+      "y": 21,
+      "z": 8
+    },
+    "release": {
+      "x": 24,
+      "y": 21,
+      "z": 8
+    },
+    "bin": {
+      "x": 24,
+      "y": 10,
+      "z": 8
+    },
+    "size": 0.48
+  },
+  "exile_core:formed/field_gantry_5": {
+    "stock": "",
+    "table": "table",
+    "action": "TEND",
+    "feed": {
+      "x": 24,
+      "y": 13,
+      "z": 8
+    },
+    "tool": {
+      "x": 8,
+      "y": 21,
+      "z": 8
+    },
+    "release": {
+      "x": 24,
+      "y": 21,
+      "z": 8
+    },
+    "bin": {
+      "x": 24,
+      "y": 10,
+      "z": 8
+    },
+    "size": 0.48
+  },
+  "exile_core:formed/field_gantry_9": {
+    "stock": "",
+    "table": "table",
+    "action": "TEND",
+    "feed": {
+      "x": 24,
+      "y": 13,
+      "z": 8
+    },
+    "tool": {
+      "x": 8,
+      "y": 21,
+      "z": 8
+    },
+    "release": {
+      "x": 24,
+      "y": 21,
+      "z": 8
+    },
+    "bin": {
+      "x": 24,
+      "y": 10,
+      "z": 8
+    },
+    "size": 0.48
+  },
+  "exile_core:formed/fish_weir": {
+    "stock": "",
+    "table": "table",
+    "action": "TEND",
+    "feed": {
+      "x": 8,
+      "y": 10,
+      "z": -8
+    },
+    "tool": {
+      "x": 8,
+      "y": 15,
+      "z": 8
+    },
+    "release": {
+      "x": 8,
+      "y": 13,
+      "z": 10
+    },
+    "bin": {
+      "x": 8,
+      "y": 10,
+      "z": 8
+    },
+    "size": 0.38
+  },
+  "exile_core:formed/gas_wash_plant": {
+    "stock": "wash",
+    "table": "table",
+    "action": "WASH",
+    "feed": {
+      "x": -5,
+      "y": 17,
+      "z": 14
+    },
+    "tool": {
+      "x": 8,
+      "y": 23,
+      "z": 16
+    },
+    "release": {
+      "x": 15,
+      "y": 19,
+      "z": 15
+    },
+    "bin": {
+      "x": 24,
+      "y": 13,
+      "z": 13
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/glazing_lehr": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "HEAT",
+    "feed": {
+      "x": 14,
+      "y": 23,
+      "z": 4
+    },
+    "tool": {
+      "x": 22,
+      "y": 20,
+      "z": 4
+    },
+    "release": {
+      "x": 24,
+      "y": 19,
+      "z": 4
+    },
+    "bin": {
+      "x": 30,
+      "y": 18,
+      "z": 4
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/grain_silo_5": {
+    "stock": "",
+    "table": "table",
+    "action": "ROLL",
+    "feed": {
+      "x": 8,
+      "y": 69,
+      "z": -24
+    },
+    "tool": {
+      "x": 8,
+      "y": 50,
+      "z": -24
+    },
+    "release": {
+      "x": 8,
+      "y": 9,
+      "z": 15
+    },
+    "bin": {
+      "x": 8,
+      "y": 6,
+      "z": 25
+    },
+    "size": 0.39
+  },
+  "exile_core:formed/grain_silo_7": {
+    "stock": "",
+    "table": "table",
+    "action": "ROLL",
+    "feed": {
+      "x": 8,
+      "y": 101,
+      "z": -24
+    },
+    "tool": {
+      "x": 8,
+      "y": 82,
+      "z": -24
+    },
+    "release": {
+      "x": 8,
+      "y": 9,
+      "z": 15
+    },
+    "bin": {
+      "x": 8,
+      "y": 6,
+      "z": 25
+    },
+    "size": 0.39
+  },
+  "exile_core:formed/grain_silo_9": {
+    "stock": "",
+    "table": "table",
+    "action": "ROLL",
+    "feed": {
+      "x": 8,
+      "y": 133,
+      "z": -24
+    },
+    "tool": {
+      "x": 8,
+      "y": 114,
+      "z": -24
+    },
+    "release": {
+      "x": 8,
+      "y": 9,
+      "z": 15
+    },
+    "bin": {
+      "x": 8,
+      "y": 6,
+      "z": 25
+    },
+    "size": 0.39
+  },
+  "exile_core:formed/grand_assembly": {
+    "stock": "",
+    "table": "table",
+    "action": "ASSEMBLE",
+    "feed": {
+      "x": 40,
+      "y": 18,
+      "z": 10
+    },
+    "tool": {
+      "x": 8,
+      "y": 16,
+      "z": 9
+    },
+    "release": {
+      "x": 9,
+      "y": 16.8,
+      "z": 10
+    },
+    "bin": {
+      "x": 24,
+      "y": 17.5,
+      "z": 15
+    },
+    "size": 0.41
+  },
+  "exile_core:formed/gravel_riddle": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "SIFT",
+    "feed": {
+      "x": -3,
+      "y": 15,
+      "z": 7
+    },
+    "tool": {
+      "x": 8,
+      "y": 12,
+      "z": 8
+    },
+    "release": {
+      "x": 8,
+      "y": 7,
+      "z": 12
+    },
+    "bin": {
+      "x": 16,
+      "y": 5,
+      "z": 12
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/great_cauldron": {
+    "stock": "",
+    "table": "table",
+    "action": "MIX",
+    "feed": {
+      "x": 24,
+      "y": 35,
+      "z": 14
+    },
+    "tool": {
+      "x": 24,
+      "y": 23,
+      "z": 8
+    },
+    "release": {
+      "x": 24,
+      "y": 24,
+      "z": 11
+    },
+    "bin": {
+      "x": 24,
+      "y": 27,
+      "z": 23
+    },
+    "size": 0.43
+  },
+  "exile_core:formed/greenhouse_5x5": {
+    "stock": "",
+    "table": "table",
+    "action": "FIRE",
+    "feed": {
+      "x": 8,
+      "y": 15,
+      "z": 21
+    },
+    "tool": {
+      "x": 8,
+      "y": 11,
+      "z": 13
+    },
+    "release": {
+      "x": 8,
+      "y": 12,
+      "z": 10
+    },
+    "bin": {
+      "x": 8,
+      "y": 14,
+      "z": 17
+    },
+    "size": 0.4,
+    "fluidFeed": {
+      "x": 40,
+      "y": 14,
+      "z": 8
+    }
+  },
+  "exile_core:formed/greenhouse_7x7": {
+    "stock": "",
+    "table": "table",
+    "action": "FIRE",
+    "feed": {
+      "x": 8,
+      "y": 15,
+      "z": 21
+    },
+    "tool": {
+      "x": 8,
+      "y": 11,
+      "z": 13
+    },
+    "release": {
+      "x": 8,
+      "y": 12,
+      "z": 10
+    },
+    "bin": {
+      "x": 8,
+      "y": 14,
+      "z": 17
+    },
+    "size": 0.4,
+    "fluidFeed": {
+      "x": 40,
+      "y": 14,
+      "z": 8
+    }
+  },
+  "exile_core:formed/greenhouse_9x9": {
+    "stock": "",
+    "table": "table",
+    "action": "FIRE",
+    "feed": {
+      "x": 8,
+      "y": 15,
+      "z": 21
+    },
+    "tool": {
+      "x": 8,
+      "y": 11,
+      "z": 13
+    },
+    "release": {
+      "x": 8,
+      "y": 12,
+      "z": 10
+    },
+    "bin": {
+      "x": 8,
+      "y": 14,
+      "z": 17
+    },
+    "size": 0.4,
+    "fluidFeed": {
+      "x": 40,
+      "y": 14,
+      "z": 8
+    }
+  },
+  "exile_core:formed/heartblood_circle": {
+    "stock": "",
+    "table": "table",
+    "action": "FOCUS",
+    "feed": {
+      "x": 8,
+      "y": 30,
+      "z": 16
+    },
+    "tool": {
+      "x": 8,
+      "y": 34,
+      "z": 8
+    },
+    "release": {
+      "x": 8,
+      "y": 35,
+      "z": 8
+    },
+    "bin": {
+      "x": 8,
+      "y": 37,
+      "z": 14
+    },
+    "size": 0.34
+  },
+  "exile_core:formed/horizon_scope": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "FOCUS",
+    "feed": {
+      "x": -1,
+      "y": 47,
+      "z": -4
+    },
+    "tool": {
+      "x": 7,
+      "y": 44,
+      "z": -4
+    },
+    "release": {
+      "x": 9,
+      "y": 43,
+      "z": -4
+    },
+    "bin": {
+      "x": 15,
+      "y": 42,
+      "z": -4
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/kiln_1": {
+    "stock": "",
+    "table": "table",
+    "action": "FIRE",
+    "feed": {
+      "x": 8,
+      "y": -10,
+      "z": 35
+    },
+    "tool": {
+      "x": 8,
+      "y": -6,
+      "z": 30
+    },
+    "release": {
+      "x": 8,
+      "y": -7,
+      "z": 31
+    },
+    "bin": {
+      "x": 8,
+      "y": -10,
+      "z": 36
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/kiln_2": {
+    "stock": "",
+    "table": "table",
+    "action": "FIRE",
+    "feed": {
+      "x": 8,
+      "y": -26,
+      "z": 51
+    },
+    "tool": {
+      "x": 8,
+      "y": -22,
+      "z": 46
+    },
+    "release": {
+      "x": 8,
+      "y": -23,
+      "z": 47
+    },
+    "bin": {
+      "x": 8,
+      "y": -26,
+      "z": 52
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/kiln_2_mirrored": {
+    "stock": "",
+    "table": "table",
+    "action": "FIRE",
+    "feed": {
+      "x": 24,
+      "y": -26,
+      "z": 51
+    },
+    "tool": {
+      "x": 24,
+      "y": -22,
+      "z": 46
+    },
+    "release": {
+      "x": 24,
+      "y": -23,
+      "z": 47
+    },
+    "bin": {
+      "x": 24,
+      "y": -26,
+      "z": 52
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/kiln_3": {
+    "stock": "",
+    "table": "table",
+    "action": "FIRE",
+    "feed": {
+      "x": 8,
+      "y": -42,
+      "z": 51
+    },
+    "tool": {
+      "x": 8,
+      "y": -38,
+      "z": 46
+    },
+    "release": {
+      "x": 8,
+      "y": -39,
+      "z": 47
+    },
+    "bin": {
+      "x": 8,
+      "y": -42,
+      "z": 52
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/kiln_4": {
+    "stock": "",
+    "table": "table",
+    "action": "FIRE",
+    "feed": {
+      "x": 8,
+      "y": -58,
+      "z": 67
+    },
+    "tool": {
+      "x": 8,
+      "y": -54,
+      "z": 62
+    },
+    "release": {
+      "x": 8,
+      "y": -55,
+      "z": 63
+    },
+    "bin": {
+      "x": 8,
+      "y": -58,
+      "z": 68
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/kiln_4_mirrored": {
+    "stock": "",
+    "table": "table",
+    "action": "FIRE",
+    "feed": {
+      "x": 24,
+      "y": -58,
+      "z": 67
+    },
+    "tool": {
+      "x": 24,
+      "y": -54,
+      "z": 62
+    },
+    "release": {
+      "x": 24,
+      "y": -55,
+      "z": 63
+    },
+    "bin": {
+      "x": 24,
+      "y": -58,
+      "z": 68
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/kiln_5": {
+    "stock": "",
+    "table": "table",
+    "action": "FIRE",
+    "feed": {
+      "x": 8,
+      "y": -74,
+      "z": 67
+    },
+    "tool": {
+      "x": 8,
+      "y": -70,
+      "z": 62
+    },
+    "release": {
+      "x": 8,
+      "y": -71,
+      "z": 63
+    },
+    "bin": {
+      "x": 8,
+      "y": -74,
+      "z": 68
+    },
+    "size": 0.36
+  },
+  "exile_core:formed/latex_works": {
+    "stock": "",
+    "table": "table",
+    "action": "CURE",
+    "feed": {
+      "x": -8,
+      "y": 17,
+      "z": 23
+    },
+    "tool": {
+      "x": 8,
+      "y": 21,
+      "z": 14
+    },
+    "release": {
+      "x": 56,
+      "y": 17,
+      "z": 10
+    },
+    "bin": {
+      "x": 56,
+      "y": 17,
+      "z": 24
+    },
+    "size": 0.42
+  },
+  "exile_core:formed/lumber_factory": {
+    "stock": "mill",
+    "table": "table",
+    "action": "SAW",
+    "feed": {
+      "x": -13,
+      "y": 15.25,
+      "z": 8.5
+    },
+    "tool": {
+      "x": 8,
+      "y": 15.25,
+      "z": 8.5
+    },
+    "release": {
+      "x": 10,
+      "y": 15.25,
+      "z": 8.5
+    },
+    "bin": {
+      "x": 31.6,
+      "y": 13.2,
+      "z": 8.8
+    },
+    "size": 0.41,
+    "standIn": "exile_core:formed/lumber_factory_stock",
+    "prop": {
+      "material": "W",
+      "lo": {
+        "x": 16.9,
+        "y": 11.9,
+        "z": 3.2
+      },
+      "hi": {
+        "x": 46.25,
+        "y": 23.9,
+        "z": 14.35
+      }
+    }
+  },
+  "exile_core:formed/machine_shop": {
+    "stock": "shop",
+    "table": "table",
+    "action": "TURN",
+    "feed": {
+      "x": -19,
+      "y": 23.2,
+      "z": 8
+    },
+    "tool": {
+      "x": -5,
+      "y": 23.2,
+      "z": 8
+    },
+    "release": {
+      "x": 11,
+      "y": 23.2,
+      "z": 8
+    },
+    "bin": {
+      "x": 40,
+      "y": 20,
+      "z": 12
+    },
+    "size": 0.47,
+    "standIn": "exile_core:formed/machine_shop_stock"
+  },
+  "exile_core:formed/milking_parlour": {
+    "stock": "",
+    "table": "table",
+    "action": "TEND",
+    "feed": {
+      "x": 24,
+      "y": 16,
+      "z": -40
+    },
+    "tool": {
+      "x": 24,
+      "y": 24,
+      "z": -31
+    },
+    "release": {
+      "x": 24,
+      "y": 20,
+      "z": -31
+    },
+    "bin": {
+      "x": 24,
+      "y": 16,
+      "z": -40
+    },
+    "size": 0.46
+  },
+  "exile_core:formed/pearl_recovery": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "WASH",
+    "feed": {
+      "x": 0,
+      "y": 37,
+      "z": -4
+    },
+    "tool": {
+      "x": 8,
+      "y": 34,
+      "z": -4
+    },
+    "release": {
+      "x": 10,
+      "y": 33,
+      "z": -4
+    },
+    "bin": {
+      "x": 16,
+      "y": 32,
+      "z": -4
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/power_loom": {
+    "stock": "loom",
+    "table": "table",
+    "action": "WEAVE",
+    "feed": {
+      "x": -8,
+      "y": 20,
+      "z": 12
+    },
+    "tool": {
+      "x": 8,
+      "y": 24,
+      "z": 14
+    },
+    "release": {
+      "x": 10,
+      "y": 19,
+      "z": 14
+    },
+    "bin": {
+      "x": 24,
+      "y": 16,
+      "z": 12
+    },
+    "size": 0.4,
+    "standIn": "exile_core:formed/power_loom_warp"
+  },
+  "exile_core:formed/prism_veil_works": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "FOCUS",
+    "feed": {
+      "x": -16,
+      "y": 249,
+      "z": -243
+    },
+    "tool": {
+      "x": 8,
+      "y": 240,
+      "z": -243
+    },
+    "release": {
+      "x": 14,
+      "y": 237,
+      "z": -243
+    },
+    "bin": {
+      "x": 32,
+      "y": 234,
+      "z": -243
+    },
+    "size": 1.2
+  },
+  "exile_core:formed/pulp_beater": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "PULP",
+    "feed": {
+      "x": -11,
+      "y": 17,
+      "z": 8
+    },
+    "tool": {
+      "x": -3,
+      "y": 14,
+      "z": 8
+    },
+    "release": {
+      "x": -1,
+      "y": 13,
+      "z": 8
+    },
+    "bin": {
+      "x": 5,
+      "y": 12,
+      "z": 8
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/quartz_splitter": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "PRESS",
+    "feed": {
+      "x": -8,
+      "y": 28,
+      "z": 2
+    },
+    "tool": {
+      "x": 0,
+      "y": 25,
+      "z": 2
+    },
+    "release": {
+      "x": 2,
+      "y": 24,
+      "z": 2
+    },
+    "bin": {
+      "x": 8,
+      "y": 23,
+      "z": 2
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/reclaimer": {
+    "stock": "",
+    "table": "table",
+    "action": "RECLAIM",
+    "feed": {
+      "x": 8,
+      "y": 21,
+      "z": 11
+    },
+    "tool": {
+      "x": 24,
+      "y": 21,
+      "z": -2
+    },
+    "release": {
+      "x": 31,
+      "y": 17,
+      "z": -2
+    },
+    "bin": {
+      "x": 40,
+      "y": 13,
+      "z": 11
+    },
+    "size": 0.48
+  },
+  "exile_core:formed/relay_stripper": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "SPIN",
+    "feed": {
+      "x": 0,
+      "y": 30,
+      "z": 5
+    },
+    "tool": {
+      "x": 8,
+      "y": 27,
+      "z": 5
+    },
+    "release": {
+      "x": 10,
+      "y": 26,
+      "z": 5
+    },
+    "bin": {
+      "x": 16,
+      "y": 25,
+      "z": 5
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/sintering_furnace": {
+    "stock": "sinter",
+    "table": "table",
+    "action": "PRESS",
+    "feed": {
+      "x": -16,
+      "y": 10,
+      "z": -24
+    },
+    "tool": {
+      "x": 8,
+      "y": 6,
+      "z": -23
+    },
+    "release": {
+      "x": 22,
+      "y": 7,
+      "z": -23
+    },
+    "bin": {
+      "x": 39,
+      "y": 13,
+      "z": -24
+    },
+    "size": 0.66
+  },
+  "exile_core:formed/soul_condenser": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "CONDENSE",
+    "feed": {
+      "x": 0,
+      "y": 32,
+      "z": -1
+    },
+    "tool": {
+      "x": 8,
+      "y": 29,
+      "z": -1
+    },
+    "release": {
+      "x": 10,
+      "y": 28,
+      "z": -1
+    },
+    "bin": {
+      "x": 16,
+      "y": 27,
+      "z": -1
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/soul_winnower": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "SIFT",
+    "feed": {
+      "x": 0,
+      "y": 20,
+      "z": -2
+    },
+    "tool": {
+      "x": 8,
+      "y": 17,
+      "z": -2
+    },
+    "release": {
+      "x": 10,
+      "y": 16,
+      "z": -2
+    },
+    "bin": {
+      "x": 16,
+      "y": 15,
+      "z": -2
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/spring_house": {
+    "stock": "",
+    "table": "table",
+    "action": "ROLL",
+    "feed": {
+      "x": 8,
+      "y": 12,
+      "z": 8
+    },
+    "tool": {
+      "x": 8,
+      "y": 13,
+      "z": 8
+    },
+    "release": {
+      "x": 8,
+      "y": 11,
+      "z": 16
+    },
+    "bin": {
+      "x": 8,
+      "y": 10,
+      "z": 23
+    },
+    "size": 0.41,
+    "fluidBin": {
+      "x": 8,
+      "y": 12,
+      "z": 24
+    }
+  },
+  "exile_core:formed/starfire_temper_works": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "HAMMER",
+    "feed": {
+      "x": -16,
+      "y": 125,
+      "z": -356
+    },
+    "tool": {
+      "x": 8,
+      "y": 116,
+      "z": -356
+    },
+    "release": {
+      "x": 14,
+      "y": 113,
+      "z": -356
+    },
+    "bin": {
+      "x": 32,
+      "y": 110,
+      "z": -356
+    },
+    "size": 1.2
+  },
+  "exile_core:formed/stoneworks_yard": {
+    "stock": "yard",
+    "table": "tables",
+    "action": "DRESS",
+    "feed": {
+      "x": -19,
+      "y": 17,
+      "z": 9
+    },
+    "tool": {
+      "x": 5,
+      "y": 17,
+      "z": 12.3
+    },
+    "release": {
+      "x": 10,
+      "y": 17,
+      "z": 13
+    },
+    "bin": {
+      "x": 22,
+      "y": 17,
+      "z": 13
+    },
+    "size": 0.54,
+    "standIn": "exile_core:formed/stoneworks_yard_stock"
+  },
+  "exile_core:formed/storm_ground_works": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "DISCHARGE",
+    "feed": {
+      "x": -16,
+      "y": 201,
+      "z": -171
+    },
+    "tool": {
+      "x": 8,
+      "y": 192,
+      "z": -171
+    },
+    "release": {
+      "x": 14,
+      "y": 189,
+      "z": -171
+    },
+    "bin": {
+      "x": 32,
+      "y": 186,
+      "z": -171
+    },
+    "size": 1.2
+  },
+  "exile_core:formed/vacuum_freezer": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "CHILL",
+    "feed": {
+      "x": -7,
+      "y": 37,
+      "z": 5
+    },
+    "tool": {
+      "x": 1,
+      "y": 34,
+      "z": 5
+    },
+    "release": {
+      "x": 3,
+      "y": 33,
+      "z": 5
+    },
+    "bin": {
+      "x": 9,
+      "y": 32,
+      "z": 5
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/void_anchor": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "PRESS",
+    "feed": {
+      "x": 0,
+      "y": 29,
+      "z": -4
+    },
+    "tool": {
+      "x": 8,
+      "y": 26,
+      "z": -4
+    },
+    "release": {
+      "x": 10,
+      "y": 25,
+      "z": -4
+    },
+    "bin": {
+      "x": 16,
+      "y": 24,
+      "z": -4
+    },
+    "size": 0.4
+  }
+}

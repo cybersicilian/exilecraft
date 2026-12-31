@@ -13,6 +13,8 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.works.client.WorksBeam;
 import com.cybersicilian.exile_core.ui.client.machine.CabinetInput.Hit;
 import com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
+import com.cybersicilian.exile_core.multiblock.panel.PanelPages.Bank;
+import com.cybersicilian.exile_core.multiblock.panel.PanelPages.View;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -67,6 +69,28 @@ final class PlateDesk {
         }
     }
 
+    private Consumer<View> remember = ignored -> {};
+
+    List<Bank> banks() {
+        var banks=new ArrayList<Bank>();
+        banks.add(new Bank(WORK.name(),1));
+        if (order.contains(TUNE) && deck.has(TUNE)) banks.add(new Bank(TUNE.name(),max(1,deck.count(TUNE))));
+        for (var tab:order) if (tab!=WORK && tab!=TUNE && deck.has(tab))
+            banks.add(new Bank(tab.name(),max(1,deck.count(tab))));
+        return List.copyOf(banks);
+    }
+
+    void open(View view,Consumer<View> onChoice) {
+        remember=onChoice;
+        for (var tab:order) if (tab.name().equals(view.id()) && (tab==WORK || deck.has(tab))) {
+            page=tab;
+            if (tab!=WORK && deck.index(tab)!=view.drawer()) deck.scroll(tab,view.drawer()-deck.index(tab));
+            return;
+        }
+    }
+
+    private void keep() { remember.accept(new View(page.name(),page==WORK ? 0 : deck.index(page))); }
+
     MachinePanel data() { return data; }
     MachinePage page() { return page; }
     InstrumentBook book() { return input.motion.book; }
@@ -94,11 +118,13 @@ final class PlateDesk {
         if (next==page || next!=WORK && !deck.has(next)) return;
         cancel();
         page=next;
+        keep();
         input.motion.sound(InstrumentBook.Event.CLICK,clock.getAsLong());
     }
 
     private void drawer(int by) {
         if (deck.scroll(page,by)) {
+            keep();
             hits.clear();
             selected=null;
             input.motion.sound(InstrumentBook.Event.CLICK,clock.getAsLong());

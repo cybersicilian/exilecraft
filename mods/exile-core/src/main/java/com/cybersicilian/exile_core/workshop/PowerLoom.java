@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
 import com.cybersicilian.exile_core.multiblock.form.StockPort;
@@ -216,6 +217,7 @@ public final class PowerLoom implements StockMachine {
         FormedStock s = stock(m);
         Optional<Weave> w = weave(s.kind());
         if (w.isEmpty()) return 0;
+        var yarn=s.kind();
         int bolts = 0;
         for (int i = 0; i < Math.max(1, jobs) * BOLTS && s.count() >= w.get().in(); i++) {
             if (!s.fits(List.of(w.get().out().copy()))) break;
@@ -224,6 +226,8 @@ public final class PowerLoom implements StockMachine {
             bolts++;
         }
         if (bolts == 0) return 0;
+        ProcessWork.commit(m,PanelReadings.period(m,BASE_TICKS),new ProcessWork.Batch().add(yarn,bolts*w.get().in()),
+                new ProcessWork.Batch().add(w.get().out(),bolts*w.get().out().getCount()));
         MachineRecord.add(m, bolts);
         save(m, s);
         m.level().playSound(null, m.controllerPos(), SoundEvents.UI_LOOM_SELECT_PATTERN, SoundSource.BLOCKS, 0.8f, 0.8f);

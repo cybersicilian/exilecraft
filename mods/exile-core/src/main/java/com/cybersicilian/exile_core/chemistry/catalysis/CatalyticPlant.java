@@ -17,6 +17,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces.Tank;
 import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
@@ -226,15 +227,27 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         if (r == null) return 0;
         var s = stock(m);
         int done = 0;
+        var input=new ProcessWork.Batch();
+        var output=new ProcessWork.Batch();
         var supply = supply(m);
         while (done < jobs && check(m, r, s, supply) == Catalysis.Stop.READY) {
-            if (!supply.spend(supply.fluid(f -> true), r.mb(), r.fe())) break;
+            var carrier=supply.fluid(f -> true);
+            if (!supply.spend(carrier, r.mb(), r.fe())) break;
+            input.fluid(carrier,r.mb()).add(s.kind(),r.units());
             s.use(r.units());
-            if (r.fluid() != null) Tank.put(m, PRODUCT, Catalysis.TANK, fluid(r));
-            else s.lay(item(r.sample()).copyWithCount(r.amount()));
+            if (r.fluid() != null) {
+                var product=fluid(r);
+                int stored=Tank.put(m, PRODUCT, Catalysis.TANK, product);
+                output.fluid(product,stored);
+            } else {
+                var product=item(r.sample()).copyWithCount(r.amount());
+                s.lay(product);
+                output.add(product);
+            }
             done++;
         }
         if (done > 0) {
+            ProcessWork.commit(m, MachinePanels.upgrades(m).stats().ticks(r.ticks()),input,output);
             MachineRecord.add(m, done);
             save(m, s);
         }

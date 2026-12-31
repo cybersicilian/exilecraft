@@ -13,6 +13,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
 import com.cybersicilian.exile_core.multiblock.form.CycleRemainder;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
@@ -192,19 +193,23 @@ public final class EvaporationTower implements FormedBehaviour, MachinePanelSour
         if (rate <= 0) return 0;
         FormedStock s = stock(m);
         int boiled = m.data().getInt(BOILED);
+        var input=new ProcessWork.Batch();
+        var output=new ProcessWork.Batch();
         for (int i = 0; i < cycles; i++) {
             int mb = Math.min(rate, brine(m));
             if (mb <= 0) break;
             Evaporation.Boil b = Evaporation.boil(boiled, mb);
             List<ItemStack> made = crystals(b);
             if (!s.fits(made)) break;
-            FormedFluidFaces.Tank.use(m, BRINE, mb);
+            input.fluid(FormedFluidFaces.Tank.use(m, BRINE, mb),mb);
+            output.addAll(made);
             for (ItemStack p : made) s.lay(p.copy());
             boiled = b.boiled();
             total += mb;
             if (!made.isEmpty()) MachineRecord.add(m, made.stream().mapToInt(ItemStack::getCount).sum());
         }
         if (total == 0) return 0;
+        ProcessWork.commit(m,m.data().getInt(PERIOD),input,output);
         m.data().putInt(BOILED, boiled);
         save(m, s);
         if (level.random.nextInt(4) == 0) level.playSound(null, m.controllerPos(), SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.5f, 0.7f);

@@ -42,14 +42,18 @@ public record BatchFuel(ResourceLocation single, ResourceLocation prepared, int 
         return item.equals(prepared) ? uses : item.equals(single) ? 1 : 0;
     }
 
+    public boolean accepts(ItemStack stack) {
+        return !stack.isEmpty() && stack.getComponentsPatch().isEmpty() && !stack.hasCraftingRemainingItem()
+                && operations(BuiltInRegistries.ITEM.getKey(stack.getItem()))>0;
+    }
+
     /** Look in slot order. Never turn a marked item or a container into fuel. */
     private ResourceLocation withdraw(IItemHandler stock) {
         if (stock == null) return null;
         for (int slot = 0; slot < stock.getSlots(); slot++) {
             var sample = stock.extractItem(slot, 1, true);
-            if (sample.isEmpty() || !sample.getComponentsPatch().isEmpty() || sample.hasCraftingRemainingItem()) continue;
+            if (!accepts(sample)) continue;
             var item = BuiltInRegistries.ITEM.getKey(sample.getItem());
-            if (operations(item) == 0) continue;
             var taken = stock.extractItem(slot, 1, false);
             if (taken.isEmpty()) continue;
             return taken.getCount() == 1 && ItemStack.isSameItemSameComponents(sample, taken) ? item : null;

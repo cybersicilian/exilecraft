@@ -24,18 +24,31 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class FormedStress {
     private static final boolean CREATE = ModList.get().isLoaded(ExileCompat.CREATE);
-    private static final Map<GlobalPos, Float> LOADS = new HashMap<>();
+    private static final Map<GlobalPos, Map<BlockPos, Float>> LOADS = new HashMap<>();
 
     private FormedStress() {}
 
     /** Sets the load at {@code pos} (0 clears it); the network hears only a change. */
     public static void set(Level level, BlockPos pos, float perRpm) {
+        set(level,pos,pos,perRpm);
+    }
+
+    /** A retained drive owns its own cell. Each attached face owns only its adjacent source cell.
+     * Stopping one consumer must never erase a second machine's load. */
+    public static void set(Level level, BlockPos pos, BlockPos source, float perRpm) {
         if (level.isClientSide || !CREATE) return;
+        if (!Float.isFinite(perRpm) || perRpm<0 || !pos.equals(source) && pos.distManhattan(source)!=1)
+            throw new IllegalArgumentException("Invalid shaft load");
         GlobalPos at = GlobalPos.of(level.dimension(), pos.immutable());
-        float was = LOADS.getOrDefault(at, 0f);
-        if (was == perRpm) return;
-        if (perRpm == 0) LOADS.remove(at);
-        else LOADS.put(at, perRpm);
+        Map<BlockPos,Float> cells=LOADS.get(at);
+        if (perRpm==0) {
+            if (cells==null || cells.remove(source)==null) return;
+            if (cells.isEmpty()) LOADS.remove(at);
+        } else {
+            if (cells==null) cells=LOADS.computeIfAbsent(at,ignored->new HashMap<>());
+            if (perRpm==cells.getOrDefault(source,0f)) return;
+            cells.put(source.immutable(),perRpm);
+        }
         if (level.isLoaded(pos)) Create.tell(level.getBlockEntity(pos));
     }
 
@@ -51,7 +64,11 @@ public final class FormedStress {
     /** The load set at {@code pos}, stress units per RPM; 0 when none. */
     public static float at(@Nullable Level level, BlockPos pos) {
         if (LOADS.isEmpty() || level == null || level.isClientSide) return 0f;
-        return LOADS.getOrDefault(GlobalPos.of(level.dimension(), pos), 0f);
+        var cells=LOADS.get(GlobalPos.of(level.dimension(),pos));
+        if (cells==null) return 0f;
+        float total=0;
+        for (float value:cells.values()) total+=value;
+        return total;
     }
 
     private static final class Create {

@@ -38,7 +38,7 @@ public final class NativeTest {
         System.out.println("M3845-SIDES "+name+faces);
     }
 
-    @GameTest(template="empty",batch="h_native",timeoutTicks=470)
+    @GameTest(template="empty",batch="h_native",timeoutTicks=650)
     public static void furnace(GameTestHelper h) {
         var pos=AT;
         var level=h.getLevel();
@@ -61,43 +61,53 @@ public final class NativeTest {
         sides(h,"oritech",abs);
         sides(h,"oritech_core",h.absolutePos(core));
         var inv=be.inventory;
-        inv.setItem(0,new ItemStack(Items.RAW_IRON));
         var charge=be.getEnergyStorage();
-        charge.insertIgnoringLimit(charge.getCapacity(),false);
-        long before=charge.getAmount();
-        int duration=be.getRecipeDuration();
-        System.out.println("M3845-NATIVE-CONFIG furnace,"+before+","+duration+","+be.getDisplayedEnergyUsage()+","+be.getSpeedMultiplier());
-        h.assertTrue(duration>0 && before>0,"no recipe or charge");
-        for (int at=1;at<=400;at++) {
-            int t=at;
-            h.runAfterDelay(t,()->{
-                var input=inv.getItem(0);
-                var output=inv.getItem(1);
-                long fe=charge.getAmount();
-                System.out.println("M3845-NATIVE furnace,"+t+","+fe+","+input.getCount()+","+output.getCount()+","+be.progress);
-                h.assertTrue(input.getCount()+output.getCount()==1 && fe<=before && fe>=0,"furnace balance");
-                if (t==12) {
-                    var saved=be.saveWithoutMetadata(regs);
-                    var copy=new PoweredFurnaceBlockEntity(abs,be.getBlockState());
-                    copy.setLevel(level);
-                    copy.loadWithComponents(saved,regs);
-                    h.assertTrue(copy.progress==be.progress && copy.progress>0 && copy.getCoreQuality()==2
-                            && copy.getConnectedCores().contains(h.absolutePos(core))
-                            && copy.getConnectedAddons().contains(h.absolutePos(addon))
-                            && copy.inventory.getItem(0).is(Items.RAW_IRON) && copy.getEnergyStorage().getAmount()==fe,"furnace reload");
-                }
-                if (t==400) {
-                    h.assertTrue(output.is(Items.IRON_INGOT) && input.isEmpty() && fe<before,"furnace output "+output);
-                    h.setBlock(pos,Blocks.AIR);
-                    h.setBlock(core,Blocks.AIR);
-                    h.setBlock(addon,Blocks.AIR);
-                    h.succeed();
-                }
-            });
+        var fixture=Boolean.getBoolean("exile.qa.original")?null:new NativeJobFixture(h,abs,0);
+        Runnable start=()->{
+            long before=charge.getAmount();
+            int duration=be.getRecipeDuration();
+            System.out.println("M3845-NATIVE-CONFIG furnace,"+before+","+duration+","+be.getDisplayedEnergyUsage()+","+be.getSpeedMultiplier());
+            h.assertTrue(duration>0 && before>0,"no recipe or charge");
+            for (int at=1;at<=400;at++) {
+                int t=at;
+                h.runAfterDelay(t,()->{
+                    var input=inv.getItem(0);
+                    var output=inv.getItem(1);
+                    long fe=charge.getAmount();
+                    System.out.println("M3845-NATIVE furnace,"+t+","+fe+","+input.getCount()+","+output.getCount()+","+be.progress);
+                    h.assertTrue(input.getCount()+output.getCount()==1 && fe<=before && fe>=0,"furnace balance");
+                    if (fixture!=null) NativeSightTest.stock(h,fixture.faces.get(FrameSocket.Role.PANEL),t,"furnace",
+                            Items.RAW_IRON,Items.IRON_INGOT,input.getCount(),output.getCount(),be.getProgress());
+                    if (t==12) {
+                        var saved=be.saveWithoutMetadata(regs);
+                        var copy=new PoweredFurnaceBlockEntity(abs,be.getBlockState());
+                        copy.setLevel(level);
+                        copy.loadWithComponents(saved,regs);
+                        h.assertTrue(copy.progress==be.progress && copy.progress>0 && copy.getCoreQuality()==2
+                                && copy.getConnectedCores().contains(h.absolutePos(core))
+                                && copy.getConnectedAddons().contains(h.absolutePos(addon))
+                                && copy.inventory.getItem(0).is(Items.RAW_IRON) && copy.getEnergyStorage().getAmount()==fe,"furnace reload");
+                    }
+                    if (t==400) {
+                        h.assertTrue(output.is(Items.IRON_INGOT) && input.isEmpty() && fe<before,"furnace output "+output);
+                        if (fixture!=null) fixture.collect(Items.IRON_INGOT);
+                        h.setBlock(pos,Blocks.AIR);
+                        h.setBlock(core,Blocks.AIR);
+                        h.setBlock(addon,Blocks.AIR);
+                        h.succeed();
+                    }
+                });
+            }
+        };
+        if (fixture!=null) fixture.supply(10000,Items.RAW_IRON,start);
+        else {
+            inv.setItem(0,new ItemStack(Items.RAW_IRON));
+            charge.insertIgnoringLimit(charge.getCapacity(),false);
+            start.run();
         }
     }
 
-    @GameTest(template="empty",batch="i_native",timeoutTicks=850)
+    @GameTest(template="empty",batch="i_native",timeoutTicks=970)
     public static void pulverizer(GameTestHelper h) {
         var level=h.getLevel();
         var abs=h.absolutePos(AT);
@@ -113,34 +123,44 @@ public final class NativeTest {
         sides(h,"celestech_part",abs.above());
         var inv=be.inventario();
         var energy=be.energia();
-        for (int n=0;n<100;n++) if (energy.receiveEnergy(20000,false)<=0) break;
-        long before=energy.getEnergyStored();
-        inv.setStackInSlot(0,new ItemStack(Items.COBBLESTONE));
-        System.out.println("M3845-NATIVE-CONFIG pulverizer,"+before+","+inv.getSlots()+","+be.estado()+","+be.nivel());
-        h.assertTrue(before>0 && inv.getStackInSlot(0).is(Items.COBBLESTONE),"no input or charge");
-        for (int at=1;at<=750;at++) {
-            int t=at;
-            h.runAfterDelay(t,()->{
-                int output=0;
-                for (int i=0;i<inv.getSlots();i++) if (inv.getStackInSlot(i).is(Items.SAND)) output+=inv.getStackInSlot(i).getCount();
-                long fe=energy.getEnergyStored();
-                System.out.println("M3845-NATIVE pulverizer,"+t+","+fe+","+inv.getStackInSlot(0).getCount()+","+output+","
-                        +be.progreso()+","+be.estado()+","+be.pausa()+","+be.isFormado());
-                if (t==170) {
-                    var saved=be.saveWithoutMetadata(regs);
-                    var copy=new ProcesadoBE(abs,be.getBlockState());
-                    copy.setLevel(level);
-                    copy.loadWithComponents(saved,regs);
-                    h.assertTrue(copy.nivel()==be.nivel() && copy.progreso()==be.progreso()
-                        && copy.energia().getEnergyStored()==fe && copy.estado()==be.estado(),"processing save failed");
-                }
-                if (t==750) {
-                    h.assertTrue(output==1 && inv.getStackInSlot(0).isEmpty() && fe<before && fe>=0,"pulverizer output "+output+" fe "+fe);
-                    h.setBlock(AT,Blocks.AIR);
-                    h.setBlock(AT.above(),Blocks.AIR);
-                    h.succeed();
-                }
-            });
+        var fixture=Boolean.getBoolean("exile.qa.original")?null:new NativeJobFixture(h,abs,1);
+        Runnable start=()->{
+            long before=energy.getEnergyStored();
+            System.out.println("M3845-NATIVE-CONFIG pulverizer,"+before+","+inv.getSlots()+","+be.estado()+","+be.nivel());
+            h.assertTrue(before>0 && inv.getStackInSlot(0).is(Items.COBBLESTONE),"no input or charge");
+            for (int at=1;at<=750;at++) {
+                int t=at;
+                h.runAfterDelay(t,()->{
+                    int output=0;
+                    for (int i=0;i<inv.getSlots();i++) if (inv.getStackInSlot(i).is(Items.SAND)) output+=inv.getStackInSlot(i).getCount();
+                    long fe=energy.getEnergyStored();
+                    System.out.println("M3845-NATIVE pulverizer,"+t+","+fe+","+inv.getStackInSlot(0).getCount()+","+output+","
+                            +be.progreso()+","+be.estado()+","+be.pausa()+","+be.isFormado());
+                    if (fixture!=null) NativeSightTest.stock(h,fixture.faces.get(FrameSocket.Role.PANEL),t,"pulverizer",
+                            Items.COBBLESTONE,Items.SAND,inv.getStackInSlot(0).getCount(),output,be.progreso());
+                    if (t==170) {
+                        var saved=be.saveWithoutMetadata(regs);
+                        var copy=new ProcesadoBE(abs,be.getBlockState());
+                        copy.setLevel(level);
+                        copy.loadWithComponents(saved,regs);
+                        h.assertTrue(copy.nivel()==be.nivel() && copy.progreso()==be.progreso()
+                            && copy.energia().getEnergyStored()==fe && copy.estado()==be.estado(),"processing save failed");
+                    }
+                    if (t==750) {
+                        h.assertTrue(output==1 && inv.getStackInSlot(0).isEmpty() && fe<before && fe>=0,"pulverizer output "+output+" fe "+fe);
+                        if (fixture!=null) fixture.collect(Items.SAND);
+                        h.setBlock(AT,Blocks.AIR);
+                        h.setBlock(AT.above(),Blocks.AIR);
+                        h.succeed();
+                    }
+                });
+            }
+        };
+        if (fixture!=null) fixture.supply(40000,Items.COBBLESTONE,start);
+        else {
+            for (int n=0;n<100;n++) if (energy.receiveEnergy(20000,false)<=0) break;
+            inv.setStackInSlot(0,new ItemStack(Items.COBBLESTONE));
+            start.run();
         }
     }
 }

@@ -38,9 +38,9 @@ import java.util.function.Function;
  * containers, mergers and machine outputs hand one item a tick; a consumer takes one per {@code processTime + 1}; a
  * burner burns one fuel item per its burn time for {@code powerRate} watts. Each line's grid is one energy store:
  * consumers draw their demand from it, the surplus spills (a burner burns whether or not anyone draws), and burners
- * refill it. Work in progress is kept as a stage's carried fraction: a craft's consumed inputs, a stalled craft's
- * outputs, a burning item, an item being consumed. Lane positions, a splitter's round robin and a grid's partial
- * satisfaction are not kept: a line replays within a step of the measured clock, not tick for tick.
+ * refill it. A scheduled recipe carries its paid bill and remaining ticks. Burners and
+ * measured transport keep fractional rates. Manifold lane positions, splitter round robin
+ * and partial grid satisfaction remain approximations.
  */
 final class LineExport {
     private static final String ENERGY = "energy (J)";
@@ -139,12 +139,59 @@ final class LineExport {
         return nodes.stream().map(n -> n instanceof GlobalPos p ? where(p) : "lane:" + n).min(Comparator.naturalOrder()).orElse("empty");
     }
 
+    /** Validate the entire hand-back before a single stock slot or scheduler is touched. */
+    static boolean compatible(View v, List<Object> nodes, FactoryLine line) {
+        var machines = new LinkedHashMap<String, Machine>();
+        for (Object node : nodes) if (node instanceof GlobalPos pos && v.machines().containsKey(pos))
+            machines.put(where(pos), v.machines().get(pos));
+        Set<String> names = new LinkedHashSet<>();
+        for (Store s : line.stores) if (!names.add(s.id) || !Double.isFinite(s.amount) || !Double.isFinite(s.capacity)
+                || s.amount < 0 || s.amount > s.capacity || s.whole && s.amount != Math.rint(s.amount)) return false;
+        try {
+            for (Stage stage : line.stages) {
+                if (stage.craft == null) continue;
+                if (!stage.id.startsWith("craft:")) return false;
+                String at = stage.id.substring(6);
+                Machine m = machines.remove(at);
+                if (m == null || !m.available()) return false;
+                var c = stage.craft;
+                c.check(stage, line.stores);
+                var recipe = m.getRecipe();
+                if (!recipe.id().toString().equals(c.recipe) || !recipe.machineType().toString().equals(stage.kind)
+                        || !sameSlots("in", at, recipe.inputs(), c.bill.consumes(), line, m)
+                        || !sameSlots("out", at, recipe.outputs(), c.bill.makes(), line, m)) return false;
+            }
+        } catch (IndexOutOfBoundsException | IllegalArgumentException | NullPointerException ex) {
+            return false;
+        }
+        return machines.isEmpty();
+    }
+
+    private static boolean sameSlots(String side, String at, List<RecipeIngredient> slots,
+                                     List<FactoryLine.Quantity> bill, FactoryLine line, Machine machine) {
+        if (slots.size() != bill.size()) return false;
+        for (int i = 0; i < slots.size(); i++) {
+            var q = bill.get(i);
+            var store = line.stores.get(q.store());
+            boolean input = side.equals("in");
+            int cap = input ? machine.getInputCapacity(i) : machine.getOutputCapacity(i);
+            int held = input ? machine.getInputAmount(i) : machine.getOutputAmount(i);
+            if (store.capacity > Math.max(cap, held)) return false;
+            if (!store.id.equals("machine " + side + " " + i + ":" + at)
+                    || !store.good.equals(slots.get(i).itemId().toString())
+                    || slots.get(i).amount() != q.units()) return false;
+        }
+        return true;
+    }
+
     /**
      * Writes a replayed line's stores back into its components (#2215), by the ids {@link #export} gave them: buffers,
-     * slots, lanes (spread from the front at the lane's gap; positions were not kept), burners and consumers. Work the
-     * replay carried as a fraction of an item is dropped; whole items are all kept.
+     * slots, lanes (spread from the front at the lane's gap; positions were not kept), burners and consumers. The
+     * scheduled batch is separate from buffers. Older measured lines keep their original restoration.
      */
     static void write(View v, List<Object> nodes, FactoryLine line) {
+        Map<String, FactoryLine.Craft> scheduled = new LinkedHashMap<>();
+        for (Stage s : line.stages) if (s.craft != null) scheduled.put(s.id, s.craft);
         Map<String, Store> byId = new LinkedHashMap<>();
         for (Store st : line.stores) byId.put(st.id, st);
         for (Object node : nodes) {
@@ -170,7 +217,10 @@ final class LineExport {
                     Store st = byId.get("machine out " + i + ":" + at);
                     if (st != null) out[i] = whole(st);
                 }
-                m.restoreBuffers(in, out);
+                var work = scheduled.get("craft:" + at);
+                if (work != null) m.restoreWork(in, out, work.remaining);
+                else m.restoreBuffers(in, out); // older measured lines
+
             }
             Container c = v.containers().get(p);
             if (c != null) {
@@ -543,20 +593,27 @@ final class LineExport {
                 RecipeIngredient r = recipe.outputs().get(i);
                 outs.add(store("machine out " + i + ":" + at, good(r.itemId()), m.getOutputAmount(i), m.getOutputCapacity(i), true));
             }
-            double per = 1.0 / Math.max(1, m.durationTicks());
+            long duration = Math.max(1, m.durationTicks());
             Stage s = new Stage("craft:" + at, recipe.machineType().toString());
-            for (RecipeIngredient r : recipe.inputs()) {
-                Integer in = input(p, r.itemId());
-                if (in != null) s.takes.add(new Flow(in, r.amount() * per));
+            var takes = new ArrayList<FactoryLine.Quantity>();
+            var gives = new ArrayList<FactoryLine.Quantity>();
+            // Equal ingredients in separate recipe slots must retain their own buffers.
+            for (int i = 0; i < recipe.inputCount(); i++) {
+                var r = recipe.inputs().get(i);
+                int index = store("machine in " + i + ":" + at, good(r.itemId()),
+                        m.getInputAmount(i), m.getInputCapacity(i), true);
+                takes.add(new FactoryLine.Quantity(index, r.amount()));
+                s.takes.add(new Flow(index, r.amount() / (double) duration));
             }
             draw(s, p);
-            for (int i = 0; i < outs.size(); i++) s.gives.add(new Flow(outs.get(i), recipe.outputs().get(i).amount() * per));
-            s.sized();
-            if (m.isCrafting() && !m.isStalled()) { // the craft under way has taken its inputs
-                for (int k = 0; k < recipe.inputCount(); k++) s.stock.set(k, (double) recipe.inputs().get(k).amount());
-            } else if (m.isStalled()) { // a finished craft waits for room
-                for (int k = 0; k < outs.size(); k++) s.credit.set(k, (double) recipe.outputs().get(k).amount());
+            for (int i = 0; i < outs.size(); i++) {
+                int count = recipe.outputs().get(i).amount();
+                gives.add(new FactoryLine.Quantity(outs.get(i), count));
+                s.gives.add(new Flow(outs.get(i), count / (double) duration));
             }
+            s.sized();
+            s.craft = new FactoryLine.Craft(recipe.id().toString(), new FactoryLine.Recipe(takes, gives, duration),
+                    m.remainingWork(), m.isPowered());
             line.stages.add(s); // the craft finishes before its outputs are handed on, as on the scheduler
             List<GlobalPos> to = v.machineOut().getOrDefault(p, List.of());
             for (int i = 0; i < outs.size(); i++) {

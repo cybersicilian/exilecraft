@@ -1,0 +1,71 @@
+{
+  "setup": {
+    "clock": 2847,
+    "fixture": "256,16,16000"
+  },
+  "errors": [],
+  "cases": {
+    "alternators": {
+      "ticks": 242,
+      "different": 0,
+      "changes": [
+        [
+          1,
+          "256",
+          "72",
+          "16",
+          "4"
+        ],
+        [
+          41,
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          61,
+          "256",
+          "72",
+          "16",
+          "4"
+        ],
+        [
+          231,
+          "256",
+          "36",
+          "16",
+          "4"
+        ],
+        [
+          232,
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "counts": {},
+      "first": {},
+      "final": {
+        "tick": "242",
+        "fast_rpm": "0",
+        "fast_watts": "0",
+        "fast_fe": "0",
+        "slow_rpm": "0",
+        "slow_watts": "0",
+        "slow_fe": "0",
+        "energy": "16000",
+        "fast_stress": "0",
+        "slow_stress": "0"
+      }
+    }
+  },
+  "sha256": {
+    "console.log": "dd3d2f6723d76f2b82b36721c65bf9c74ace52a38b001ad1361e7059794250a3",
+    "launch.json": "b6e8fd81855c80904a84b03fab4b6a6d1f8138538481b746c7090e45980b23cc",
+    "machine_trace": "49a04a410dd4090962c2ff7bf6f8584ae5b201fb699af2b648bc84cfe91a9dda",
+    "dynamo-server.csv": "c8744ca406cea354d4777347b96e60763439ba4108dc994941894f2a3599eb16",
+    "dynamo-simulation.csv": "c8744ca406cea354d4777347b96e60763439ba4108dc994941894f2a3599eb16"
+  }
+}

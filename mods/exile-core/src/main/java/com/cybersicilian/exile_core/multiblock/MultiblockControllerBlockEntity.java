@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock;
 
+import com.cybersicilian.exile_core.multiblock.form.SiteFrames;
 import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile.rules.multiblock.Facing;
@@ -39,7 +40,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * ({@link MultiblockDefinition}); a controller block extends {@link MultiblockControllerBlock}.
  */
 @KeepsState.Exempt("A controller is a fixture: what it holds is read back from the structure around it, so nothing travels on its item.")
-public abstract class MultiblockControllerBlockEntity extends BlockEntity implements FormedMultiblock, MachineHost.Hosted {
+public abstract class MultiblockControllerBlockEntity extends BlockEntity implements FormedMultiblock, MachineHost.Hosted, SiteFrames.Owner {
+    private final SiteFrames.Binding frameSite=new SiteFrames.Binding(this);
+    @Override public SiteFrames.Binding frameSite() { return frameSite; }
+    @Override public void checkSiteSoon() { nextCheck=0; }
     /** An empty restriction keeps the unrestricted search for third-party building controllers. */
     protected java.util.Set<String> buildingUpgradeKinds() { return java.util.Set.of(); }
 
@@ -136,7 +140,10 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
     public final void recheck() {
         if (!(level instanceof ServerLevel sl)) return;
         Optional<MultiblockDefinition> def = definition();
-        if (def.isEmpty() || !MultiblockService.loaded(sl, worldPosition, def.get())) return;
+        if (def.isEmpty() || !MultiblockService.loaded(sl, worldPosition, def.get())) {
+            frameSite.close();
+            return;
+        }
         nextCheck = sl.getGameTime() + def.get().recheckTicks();
 
         int first = (formed || installed.active()) ? rotation : Facing.valueOf(facingOfState().name()).rotation();
@@ -146,8 +153,15 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
         var pattern = def.get().pattern();
         Optional<MultiblockMatch> m = installed.active()
                 ? pattern.match(lookup, first, installed::allows) : pattern.match(lookup, first);
-        if (m.isPresent() && m.get().rotation() != first) installed.clear();
+        var variant=m.isEmpty() ? SiteFrames.variant(definitionId) : null;
+        if (variant!=null) m=variant.pattern().match(lookup,first)
+                .filter(hit->SiteFrames.fits(sl,worldPosition,definitionId,hit.rotation()));
+        if (m.isPresent() && installed.active() && (variant!=null || m.get().rotation()!=first)) {
+            installed.clear();
+            setChanged();
+        }
         if (m.isEmpty()) {
+            frameSite.close();
             if (formed) {
                 formed = false;
                 addons = Map.of();
@@ -182,6 +196,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
         }
         if (!was || !synced) onFormed(now);
         else if (changed || extensionsChanged()) onUpdated(now);
+        frameSite.select(variant==null ? null : definitionId,rotation);
         if ((changed || !synced) && MachinePlates.watched(sl,worldPosition)) panel().refreshPlate();
         synced = true;
     }
@@ -201,6 +216,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
 
     /** Block removed: the structure is no longer this controller's. */
     void dispose() {
+        frameSite.close();
         if (level instanceof ServerLevel sl) MultiblockWatcher.untrack(sl, worldPosition);
         installed.clear();
         if (formed) {
@@ -233,8 +249,14 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
                 () -> MultiblockWatcher.track(sl, worldPosition, 8));
     }
 
+    @Override public void onChunkUnloaded() {
+        frameSite.close();
+        super.onChunkUnloaded();
+    }
+
     @Override
     public void setRemoved() {
+        frameSite.close();
         if (level instanceof ServerLevel sl) MultiblockWatcher.untrack(sl, worldPosition);
         super.setRemoved();
     }
