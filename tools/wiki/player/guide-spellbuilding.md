@@ -247,7 +247,7 @@ Bring two 1 Second Timers for the counters and a Signal Torch for the Switch. Ma
 
 Gather follows drops created by the network's crop spell. Use **Seek → Ripe Crop** and **Touch → Harvest**. Keep the drops within six blocks of Gather and the whole path loaded. Gather leaves existing items alone. It ends the path, so put Count before it. Count measures casts, not the number of items stored.
 
-If the chest fills or goes missing, the remaining drops stay in the world. Make room or replace the chest within 30 seconds. Gather retries once per second without casting again. Check Gather with an empty hand to see the number of pending stacks. After the retry window, collect leftovers yourself before they despawn. Breaking Gather cancels its pending transfers.
+If the chest fills or goes missing, the remaining drops stay in the world. Make room or replace the chest within 30 seconds. Gather retries once per second without casting again. Check Gather with an empty hand to see how many stacks still need delivery. After the retry window, collect leftovers yourself before they despawn. Breaking Gather cancels any transfers still waiting.
 
 ### Nest a Circle
 
