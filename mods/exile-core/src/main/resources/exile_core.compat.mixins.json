@@ -84,6 +84,8 @@
     "ars.ScribeActMixin",
     "ars.RitualActMixin",
     "ars.WixieNoBrewMixin",
+    "ars.WixieCharmMixin",
+    "ars.WixieOrdersMixin",
     "ars.SentryDeckMixin",
     "weathering.GrowthShapeMixin",
     "weathering.SkyTickRainMixin",
