@@ -495,7 +495,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 15:27 MST** · codex-mcp-client · `h-1ecb17` — #3857 assessed the two focus texture options; no asset or pin changed pending owner choice and asset permission. **Next:** Confirm permitted asset-only backport and owner approval; add both PNGs to always-on mod_look if cleared, verify isolated client, both Mystic Core rituals and normal-pack logs, then relay verified re…
 - **2026-12-31 15:27 MST** · codex-mcp-client · `h-72cfff` — Storage cleanup verified 915339e027ad60243107495f1ae397097a70cf3d on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 - **2026-12-31 15:25 MST** · codex-mcp-client · `h-ec9f6c` — Storage cleanup verified 837c71fb3cdc02a1b3f45591ae509baad3946b08 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
