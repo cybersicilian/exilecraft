@@ -146,7 +146,11 @@ public record MachinePanel(BlockPos at, Component name, Era era, State state, Li
     public record Batch(List<Quantity> costs, List<Quantity> products, int ticks, int limit) {}
 
     /** The queue stays product-first for the Ledger. Batch figures do not enable recipe selection. */
-    public record Recipe(List<ItemStack> queue, boolean locked, boolean selectable, @Nullable Batch batch) {
+    public record Recipe(List<ItemStack> queue, boolean locked, boolean selectable, @Nullable Batch batch,
+                         @Nullable QueueView orders) {
+        public Recipe(List<ItemStack> queue, boolean locked, boolean selectable, @Nullable Batch batch) {
+            this(queue, locked, selectable, batch, null);
+        }
         public static final Recipe NONE = new Recipe(List.of(), false);
         public Recipe(List<ItemStack> queue, boolean locked) { this(queue, locked, false); }
         public Recipe(List<ItemStack> queue, boolean locked, boolean selectable) { this(queue, locked, selectable, null); }

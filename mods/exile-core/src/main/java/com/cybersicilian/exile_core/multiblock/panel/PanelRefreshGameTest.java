@@ -49,6 +49,11 @@ public final class PanelRefreshGameTest {
         var shown = MachinePanelCodec.decode(access, changed.applyTo(first), false);
         h.assertTrue(shown.flow().progress() == .5f && shown.flow().in().getFirst().stack().getCount() == 3,
                 "progress or snapshot changed");
+        var orders = shown.recipe().orders();
+        h.assertTrue(orders != null && orders.revision() == 17 && orders.active() == 2 && orders.rows().size() == 1
+                && orders.rows().getFirst().gate() == QueueView.Gate.NO_SIGNAL
+                && orders.rows().getFirst().filter().getCount() == 1
+                && orders.rows().getFirst().mode() == QueueView.Mode.MAINTAIN, "lost order during refresh");
         var buffer = shown.flow().in().getFirst();
         h.assertTrue(buffer.allows(MachinePanel.Buffer.PUT) && !buffer.allows(MachinePanel.Buffer.TAKE)
                 && shown.recipe().selectable(), "lost slot permissions or recipe action");
@@ -108,9 +113,12 @@ public final class PanelRefreshGameTest {
     private static MachinePanel panel(ItemStack stack, float progress) {
         var name = Component.literal("Mill");
         var in = new MachinePanel.Buffer(stack, .5f, 0, false, name, MachinePanel.Buffer.PUT);
+        var row = new QueueView.Row(1, 0, name, stack.copyWithCount(1), 8, 8, QueueView.Mode.MAINTAIN, 1,
+                QueueView.Gate.NO_SIGNAL, QueueView.Status.STOCKED);
+        var orders = new QueueView(17, true, 8, 2, 4, true, true, false, true, 4, name, List.of(row));
         return new MachinePanel(BlockPos.ZERO, name, MachinePanel.Era.MILL,
                 MachinePanel.State.of(MachinePanel.Kind.WORKING, name), List.of(),
-                new MachinePanel.Flow(List.of(in), progress, List.of()), new MachinePanel.Recipe(List.of(stack), false, true), List.of(),
+                new MachinePanel.Flow(List.of(in), progress, List.of()), new MachinePanel.Recipe(List.of(stack), false, true, null, orders), List.of(),
                 MachinePanel.Upgrades.NONE, List.of(), true, List.of(1, 2), List.of(),
                 List.of(new MachinePanel.Port(MachinePanel.Link.ITEM_IN, BlockPos.ZERO.east())), false);
     }

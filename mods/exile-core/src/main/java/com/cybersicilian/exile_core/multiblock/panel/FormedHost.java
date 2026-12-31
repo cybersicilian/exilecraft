@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.PanelControl;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -64,7 +65,11 @@ public record FormedHost(FormedMachine machine) implements MachineHost {
     }
 
     @Override
-    public MachinePanel.Recipe recipe() { return source().map(s -> s.recipe(machine)).orElse(MachinePanel.Recipe.NONE); }
+    public MachinePanel.Recipe recipe() {
+        var manual = OrderBook.enabled(machine) ? MachinePanel.Recipe.NONE
+                : source().map(s -> s.recipe(machine)).orElse(MachinePanel.Recipe.NONE);
+        return OrderBook.show(machine, manual);
+    }
 
     @Override
     public List<PanelSignals.Point> instruments() {

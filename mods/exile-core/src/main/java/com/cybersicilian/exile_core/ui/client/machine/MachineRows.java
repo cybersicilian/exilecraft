@@ -82,6 +82,7 @@ final class MachineRows {
     List<Row> work(Consumer<MachinePanel.Port> locate, Runnable allPorts, boolean docked) {
         gauges();
         flow();
+        production();
         recipes();
         settings();
         record();
@@ -95,6 +96,7 @@ final class MachineRows {
     }
 
     List<Row> setup(BiConsumer<BlockPos, Component> locate) {
+        production();
         var configured = new ArrayList<Cell>();
         for (var s : panel.settings()) if (!s.options().isEmpty()) configured.add(setting(s, room));
         band("settings", configured);
@@ -145,6 +147,12 @@ final class MachineRows {
     }
 
     private record Reading(MachinePanel.Gauge gauge, Component figure, int width) {}
+
+    private void production() {
+        var view = panel.recipe().orders();
+        if (view != null) new OrderRows(font, width, view, (command, revision) ->
+                send(com.cybersicilian.exile_core.multiblock.panel.QueueView.ACTION, command, revision)).append(rows);
+    }
 
     /** Pack by measured figures first, then share the spare bar length among gauges on the same line. */
     private void gauges() {

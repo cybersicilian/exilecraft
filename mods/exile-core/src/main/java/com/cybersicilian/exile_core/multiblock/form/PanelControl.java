@@ -69,6 +69,16 @@ public final class PanelControl {
                 .map(FormedBehaviour::maxPanelLanes).orElse(1));
     }
 
+    record Capacity(PanelGrade grade, int channels, int active) {}
+
+    static Capacity capacity(FormedMasterBlockEntity m) {
+        var face = best(faces(m));
+        if (face == null || face.grade == PanelGrade.PRIMITIVE) return null;
+        int channels = limit(m, face);
+        int active = channels == 1 ? 1 : lanes(m, channels, MachinePanels.upgrades(m).stats().jobs());
+        return new Capacity(face.grade, channels, active);
+    }
+
     private static Def cap(int limit) {
         return new Def("panel_lanes_" + limit, Items.PISTON, KEY + "lanes", 1 + Integer.numberOfTrailingZeros(limit));
     }

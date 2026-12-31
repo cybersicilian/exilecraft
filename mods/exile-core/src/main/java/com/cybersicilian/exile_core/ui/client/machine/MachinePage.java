@@ -65,7 +65,7 @@ final class MachinePage {
         var pages = new ArrayList<MachinePage>();
         pages.add(WORK);
         if (p.flow().in().size() > 1 || p.flow().out().size() > 1 || p.gauges().size() > 2
-                || p.recipe().selectable() || p.recipe().queue().size() > 1) pages.add(PROCESS);
+                || p.recipe().orders() != null || p.recipe().selectable() || p.recipe().queue().size() > 1) pages.add(PROCESS);
         if (deck!=null) for (var tab:List.of(METERS,CHECKS,TUNE)) if (deck.has(tab)) pages.add(tab);
         if (!p.ports().isEmpty()) pages.add(PORTS);
         if (!p.jobs().isEmpty()) pages.add(JOBS);

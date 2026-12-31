@@ -61,12 +61,12 @@ public record StockPort(String inlet, String outlet, int slots, Supplier<FormedS
 
     public boolean act(ServerPlayer player, String action, String side, int index) {
         if (player.isSpectator() || !player.isAlive() || index < 0) return false;
-        if (MachinePanels.IN.equals(side) && index == 0) {
+        if (MachinePanels.IN.equals(side)) {
             var stock = read.get();
-            if (MachinePanels.PUT.equals(action)) return load(stock, player.getMainHandItem(), false) > 0;
+            if (MachinePanels.PUT.equals(action)) return index == 0 && load(stock, player.getMainHandItem(), false) > 0;
             if (!MachinePanels.TAKE.equals(action) || stock.count() == 0) return false;
-            var taken = stock.kind().copyWithCount(Math.min(stock.count(), stock.kind().getMaxStackSize()));
-            stock.use(taken.getCount());
+            var taken = stock.take(index);
+            if (taken.isEmpty()) return false;
             save.accept(stock);
             MachinePanels.give(player, taken);
             return true;
@@ -93,6 +93,6 @@ public record StockPort(String inlet, String outlet, int slots, Supplier<FormedS
                     Cue.Gauge.PROGRESS.tint, false, Component.translatable(KEY + "output"), MachinePanel.Buffer.TAKE));
         if (!outlet.isEmpty() && out.isEmpty())
             out.add(new MachinePanel.Buffer(ItemStack.EMPTY, 0, Cue.Gauge.PROGRESS.tint, false, Component.translatable(KEY + "output")));
-        return new MachinePanel.Flow(List.of(bed), progress, List.copyOf(out));
+        return stock.withReserves(new MachinePanel.Flow(List.of(bed), progress, List.copyOf(out)));
     }
 }

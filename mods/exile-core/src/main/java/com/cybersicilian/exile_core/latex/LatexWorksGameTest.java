@@ -144,11 +144,22 @@ public final class LatexWorksGameTest {
             h.assertTrue(LatexWorks.charge(master) == fed - need, "each sheet spent its FE");
             h.assertTrue(master.data().getInt(LatexWorks.HANGING) == 0, "the racks are bare again");
 
+            // An order with a later drying deadline cannot borrow the first batch's dry time.
+            var line = LatexWorks.INSTANCE.production(master);
+            ItemHandlerHelper.insertItemStacked(intake, new ItemStack(spec.latex(), 2 * spec.perSheet()), false);
+            water.fill(new FluidStack(Fluids.WATER, 8000), IFluidHandler.FluidAction.EXECUTE);
+            h.assertTrue(line.pass(0, ItemStack.EMPTY, 1, 0, true).units() == 1, "first sheet");
+            master.data().putLong(LatexWorks.DRY_AT, level.getGameTime());
+            h.assertTrue(line.pass(0, ItemStack.EMPTY, 1, 0, true).units() == 1, "second sheet");
+            power.receiveEnergy(LatexWorks.MAX_IN, false);
+            h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.PRESSED
+                    && master.data().getInt(LatexWorks.HANGING) == 1
+                    && LatexWorks.work(master, level, 1) == LatexWorks.Step.DRYING, "wet sheet pressed early");
             BlockPos outAt = LatexWorks.cell(master, LatexWorks.OUTPUT).orElseThrow();
             level.destroyBlock(frame, true);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the frame unforms the line");
             IItemHandler standing = level.getCapability(Capabilities.ItemHandler.BLOCK, outAt, null);
-            h.assertTrue(standing != null && LatexWorks.count(standing, spec.sheet()) == racks, "the output barrel stands with its sheets");
+            h.assertTrue(standing != null && LatexWorks.count(standing, spec.sheet()) == racks + 1, "the output barrel stands with its sheets");
             h.succeed();
         } finally {
             for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),

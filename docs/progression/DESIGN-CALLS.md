@@ -8,7 +8,9 @@ mechanisms. Keep saved Brass instrument IDs and mixed-grade retrofits. Scale hat
 to move a stack or tank and power by the output of one to three fusion rings.
 Control Panels include charge sensing and switching. Each additional batch needs an installed
 processing chamber. Steel, Cobalt and Duratium panels can control up to two, four and eight
-batches on the current plan. Use the highest fitted grade once per machine (#3848).
+independent lanes. Brass starts counted work and Bronze sequences it. Cobalt adds stock
+targets and priorities. Duratium adds signal conditions and idle chamber assignment.
+Use the highest fitted grade once per machine ([Production Orders](../multiblocks/machine-interfaces.md#production-orders), #3848).
 
 ## Signal Wire Levels (#3838)
 

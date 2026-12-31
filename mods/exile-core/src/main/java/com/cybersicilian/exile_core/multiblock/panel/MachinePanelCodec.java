@@ -111,6 +111,33 @@ final class MachinePanelCodec {
             b.writeVarInt(batch.ticks());
             b.writeVarInt(batch.limit());
         }
+        var orders = p.recipe().orders();
+        b.writeBoolean(orders != null);
+        if (orders != null) {
+            b.writeInt(orders.revision());
+            b.writeBoolean(orders.enabled());
+            b.writeVarInt(orders.lanes());
+            b.writeVarInt(orders.active());
+            b.writeVarInt(orders.depth());
+            b.writeBoolean(orders.targets());
+            b.writeBoolean(orders.conditions());
+            b.writeBoolean(orders.flexible());
+            b.writeBoolean(orders.filters());
+            b.writeVarInt(orders.plans());
+            text(b, orders.unit());
+            list(b, orders.rows(), (o, row) -> {
+                o.writeVarInt(row.lane());
+                o.writeVarInt(row.position());
+                text(o, row.plan());
+                stack(o, row.filter());
+                o.writeVarInt(row.amount());
+                o.writeVarInt(row.remaining());
+                o.writeEnum(row.mode());
+                o.writeVarInt(row.priority());
+                o.writeEnum(row.gate());
+                o.writeEnum(row.status());
+            });
+        }
         fields[6] = take(b);
         list(b, p.settings(), (o, s) -> {
             o.writeUtf(s.id());
@@ -189,7 +216,12 @@ final class MachinePanelCodec {
         boolean locked = b.readBoolean(), selectable = b.readBoolean();
         var batch = b.readBoolean() ? new MachinePanel.Batch(readList(b, MachinePanelCodec::readQuantity),
                 readList(b, MachinePanelCodec::readQuantity), b.readVarInt(), b.readVarInt()) : null;
-        MachinePanel.Recipe recipe = new MachinePanel.Recipe(queue, locked, selectable, batch);
+        QueueView orders = b.readBoolean() ? new QueueView(b.readInt(), b.readBoolean(), b.readVarInt(),
+                b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readBoolean(), b.readBoolean(), b.readBoolean(),
+                b.readVarInt(), readText(b), readList(b, o -> new QueueView.Row(o.readVarInt(), o.readVarInt(),
+                readText(o), readStack(o), o.readVarInt(), o.readVarInt(), o.readEnum(QueueView.Mode.class),
+                o.readVarInt(), o.readEnum(QueueView.Gate.class), o.readEnum(QueueView.Status.class)))) : null;
+        MachinePanel.Recipe recipe = new MachinePanel.Recipe(queue, locked, selectable, batch, orders);
         List<MachinePanel.Setting> settings = readList(b, o -> new MachinePanel.Setting(o.readUtf(), readStack(o), readText(o),
                 readList(o, MachinePanelCodec::readText), o.readVarInt()));
         var fitted = readList(b, MachinePanelCodec::readUpgrade);

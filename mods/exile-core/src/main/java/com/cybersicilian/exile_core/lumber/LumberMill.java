@@ -12,8 +12,11 @@ import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.PanelControl;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
+import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
+import com.cybersicilian.exile_core.multiblock.form.StockLine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -51,7 +54,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * tables, and a copper power block behind the saw that takes FE from any wire ({@link FormedEnergyFaces}).
  *
  * <ul>
- *   <li><b>Deck</b>: logs load on it, one species at a time, up to {@link #DECK_LOGS} (times capacity upgrades).</li>
+ *   <li><b>Deck</b>: logs load on it, one species in manual mode or mixed for orders, up to {@link #DECK_LOGS} (times capacity upgrades).</li>
  *   <li><b>Saw</b> (the controller): an empty hand reads the charge.</li>
  *   <li><b>Tables</b>: an empty hand takes what is cut.</li>
  *   <li><b>Plate</b>: deck, tables and charge; opens the panel ({@link MillPanel}), whose Plan setting picks the cut.</li>
@@ -60,7 +63,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * spending {@link #FE_PER_LOG} each (times the upgrades' fuel factor), and only when the tables take all a log gives.
  * Funnels reach the deck and the tables ({@link MillItems}). Unformed, the deck and the tables drop.
  */
-public final class LumberMill implements FormedBehaviour, MachinePanelSource {
+public final class LumberMill implements FormedBehaviour, MachinePanelSource, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "lumber_factory");
     static final String DECK = "deck", SAW = "saw", TABLES = "tables", POWER = "power";
     static final String STOCK = "mill", CHARGE = "charge", NEXT = "next", PERIOD = "period";
@@ -92,7 +95,7 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource {
     }
 
     static FormedStock stock(FormedMachine m) {
-        return FormedStock.read(m.data(), STOCK, TABLE_SLOTS, m.level().registryAccess());
+        return FormedStock.read(m.data(), STOCK, TABLE_SLOTS, m.level().registryAccess()).mixed(OrderBook.enabled(m));
     }
 
     static void save(FormedMachine m, FormedStock s) {
@@ -163,6 +166,30 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource {
     @Override
     public boolean ticks() { return true; }
 
+    @Override public QueuedProcessor.Line production(FormedMachine m) {
+        var level = (ServerLevel) m.level();
+        var s = stock(m);
+        int fe = feFor(m);
+        return new StockLine(m, s, "logs", MillPanel.PLAN, BATCH, m.data().getInt(PERIOD), CHARGE, null,
+                input -> Sawing.saws(level, input),
+                (input, plan, n) -> {
+                    var products = new ArrayList<ItemStack>();
+                    for (var part : Milling.cut(level, input, CutPlan.of(plan))) {
+                        int remaining = part.getCount() * n;
+                        while (remaining > 0) {
+                            int count = Math.min(remaining, part.getMaxStackSize());
+                            products.add(part.copyWithCount(count));
+                            remaining -= count;
+                        }
+                    }
+                    return new StockLine.Cost(n, products, n * fe, 0);
+                }, n -> {
+                    MachineRecord.add(m, n);
+                    save(m, s);
+                    level.playSound(null, m.controllerPos(), SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.8f, 0.7f);
+                });
+    }
+
     @Override public int maxPanelLanes() { return 8; }
 
     @Override
@@ -174,7 +201,8 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource {
         int period = ups.ticks(BASE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) cut(m, level, PanelControl.jobs(m, ups.jobs()));
+        if (OrderBook.enabled(m)) OrderBook.run(m);
+        else if (MachineSettings.running(m)) cut(m, level, PanelControl.jobs(m, ups.jobs()));
         m.changed();
     }
 
@@ -227,7 +255,7 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource {
     public List<MachinePanel.Gauge> gauges(FormedMachine m) { return MillPanel.gauges(m); }
 
     @Override
-    public MachinePanel.State state(FormedMachine m) { return MillPanel.state(m); }
+    public MachinePanel.State state(FormedMachine m) { return OrderBook.enabled(m) ? OrderBook.state(m) : MillPanel.state(m); }
 
     @Override
     public MachinePanel.Flow flow(FormedMachine m) { return MillPanel.flow(m); }

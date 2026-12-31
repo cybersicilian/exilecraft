@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 11:03 MST, by codex-mcp-client: Nightly .10 Compact 4 GiB and Seattle 8 GiB checks (#3838, #3709). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 11:10 MST, by codex-mcp-client: Production Orders (#3848). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -92,7 +92,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [Pack Materials](docs/progression/pack-materials.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The .10 source uses pack supplies across origins, field actions, production, defenses, fittings, travel gear, trinkets and tackle through `76e74ba978`. On 1,405 matched grids, vanilla-only costs fell from 78 to 35. Pinned and generated replays agree on all 1,411 current rows. Six paired large layouts, 213 production routes, 92 plans and 197 kits passed offline checks. Use the release owner’s shared build for the [fresh and migrated player checks](docs/progression/pack-materials.md#in-game-checks). No new pack pin or game run here.
 
-**2026-12-31 · [Control Panels](docs/multiblocks/machine-interfaces.md).** Processing Upgrades supply extra batches up to 2/4/8. Unbuilt.
+**2026-12-31 · [Orders #3848](docs/multiblocks/machine-interfaces.md#production-orders).** Five processors. Unbuilt, test in #3849.
 
 **2026-12-31 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All ten .9 client and nine server omissions ran. Across 135 copied-world checks, ten failures matched the control. Ian explicitly accepted loss of Freeze materials, placed fluid and Extended Wrenches in existing saves. Use fresh worlds and leave original saves untouched. Check 46 on the client HUD. Both sides remove 71, 75, 86, 87, 102, 133, 184, 185 and 186. Verify 416 Packwiz pins and fresh terrain, map and automation routes. The first 186 crashed in game-rule setup. A single background worker let it finish. Preserve both receipts. All 63 groups have findings. Thirteen had related failures.
 
@@ -519,7 +519,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-31 11:03 MST** · codex-mcp-client · `h-099562` — Nightly .10 Compact 4 GiB and Seattle 8 GiB checks (#3838, #3709). **Next:** After clearance, h-359b96 coordinate tools/perf/check_release.py and verify five-pack supervisor, performance and restart.
+- **2026-12-31 11:10 MST** · codex-mcp-client · `h-c04b32` — Production Orders (#3848). **Next:** Serial #3849.
 <!-- /composite:deltas -->
 
 ## Updating this document

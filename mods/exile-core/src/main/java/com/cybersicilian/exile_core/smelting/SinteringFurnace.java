@@ -11,8 +11,11 @@ import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.PanelControl;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
+import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
+import com.cybersicilian.exile_core.multiblock.form.StockLine;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
 import com.cybersicilian.exile_core.multiblock.form.StockPort;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -67,7 +70,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * </ul>
  * Unformed, the press's powder and the chute's ingots drop; the argon and the charge are lost with the frame.
  */
-public final class SinteringFurnace implements StockMachine {
+public final class SinteringFurnace implements StockMachine, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "sintering_furnace");
     public static final String GAS = "gas", PRESS = "press", OUTPUT = "output", POWER = "power";
     public static final TagKey<Fluid> ARGON = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "argon"));
@@ -144,7 +147,7 @@ public final class SinteringFurnace implements StockMachine {
     }
 
     public static FormedStock stock(FormedMachine m) {
-        return FormedStock.read(m.data(), STOCK, OUTPUT_SLOTS, m.level().registryAccess());
+        return FormedStock.read(m.data(), STOCK, OUTPUT_SLOTS, m.level().registryAccess()).mixed(OrderBook.enabled(m));
     }
 
     static void save(FormedMachine m, FormedStock s) {
@@ -226,6 +229,21 @@ public final class SinteringFurnace implements StockMachine {
     @Override
     public boolean ticks() { return true; }
 
+    @Override public QueuedProcessor.Line production(FormedMachine m) {
+        var s = stock(m);
+        int before = s.made();
+        return new StockLine(m, s, "batches", null, 1, PanelReadings.period(m, baseTicks()), CHARGE, GAS_KEY,
+                input -> match(input).isPresent(),
+                (input, plan, n) -> match(input).map(r -> new StockLine.Cost(r.inCount(),
+                        List.of(r.output().copy()), r.fe(), r.argonMb())).orElse(null),
+                n -> {
+                    MachineRecord.add(m, s.made() - before);
+                    save(m, s);
+                    m.level().playSound(null, m.controllerPos(), SoundEvents.BLASTFURNACE_FIRE_CRACKLE,
+                            SoundSource.BLOCKS, 0.8f, 0.85f);
+                });
+    }
+
     @Override public int maxPanelLanes() { return 8; }
 
     @Override
@@ -235,7 +253,8 @@ public final class SinteringFurnace implements StockMachine {
         if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         var ups = MachinePanels.upgrades(m).stats();
         PanelReadings.schedule(m, NEXT, now, ups.ticks(baseTicks()));
-        if (MachineSettings.running(m)) sinter(m, PanelControl.jobs(m, ups.jobs()));
+        if (OrderBook.enabled(m)) OrderBook.run(m);
+        else if (MachineSettings.running(m)) sinter(m, PanelControl.jobs(m, ups.jobs()));
     }
 
     /**
@@ -244,11 +263,10 @@ public final class SinteringFurnace implements StockMachine {
      */
     public static int sinter(FormedMachine m, int jobs) {
         FormedStock s = stock(m);
-        Optional<Recipe> found = match(s.kind());
-        if (found.isEmpty()) return 0;
-        Recipe r = found.get();
         int made = 0;
-        for (int i = 0; i < Math.max(1, jobs) && s.count() >= r.inCount(); i++) {
+        for (int i = 0; i < Math.max(1, jobs) && s.count() > 0; i++) {
+            Recipe r = match(s.kind()).orElse(null);
+            if (r == null || s.count() < r.inCount()) break;
             ItemStack out = r.output().copy();
             if (argon(m) < r.argonMb() || FormedEnergyFaces.Charge.stored(m, CHARGE) < r.fe() || !s.fits(List.of(out))) break;
             if (r.fe() > 0 && !FormedEnergyFaces.Charge.spend(m, CHARGE, r.fe())) break;
@@ -291,6 +309,7 @@ public final class SinteringFurnace implements StockMachine {
     }
 
     @Override public MachinePanel.State state(FormedMachine m) {
+        if (OrderBook.enabled(m)) return OrderBook.state(m);
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         var stock = stock(m);
         var job = match(stock.kind()).orElse(null);

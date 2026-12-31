@@ -51,7 +51,7 @@ final class MillPanel {
         int fe = LumberMill.charge(m);
         return List.of(
                 new MachinePanel.Gauge(Cue.Gauge.FILL, s.kind().isEmpty() ? Items.OAK_LOG : s.kind().getItem(),
-                        s.count() / (float) Math.max(1, cap), s.count() + "/" + cap, "", KEY + "gauge.deck"),
+                        s.total() / (float) Math.max(1, cap), s.total() + "/" + cap, "", KEY + "gauge.deck"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.OAK_PLANKS, s.table().size() / (float) s.slots(),
                         Integer.toString(s.made()), "", KEY + "gauge.tables"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, fe / (float) LumberMill.CAPACITY, fe + "/" + LumberMill.CAPACITY,
@@ -80,8 +80,8 @@ final class MillPanel {
         for (ItemStack i : s.table())
             out.add(new MachinePanel.Buffer(i.copy(), i.getCount() / (float) i.getMaxStackSize(), Cue.Gauge.PROGRESS.tint, false,
                     Component.translatable(KEY + "flow.table", i.getCount(), i.getHoverName())));
-        return new MachinePanel.Flow(in, progress(m), out)
-                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
+        return s.withReserves(new MachinePanel.Flow(in, progress(m), out)
+                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE));
     }
 
     static MachinePanel.Recipe recipe(FormedMachine m) {
@@ -107,10 +107,8 @@ final class MillPanel {
                     if (lifted.isEmpty()) return false;
                     lifted.forEach(i -> MachinePanels.give(player, i));
                 } else {
-                    if (s.count() == 0) return false;
-                    int n = Math.min(s.count(), s.kind().getMaxStackSize());
-                    ItemStack back = s.kind().copyWithCount(n);
-                    s.use(n);
+                    ItemStack back = s.take(value);
+                    if (back.isEmpty()) return false;
                     MachinePanels.give(player, back);
                 }
                 LumberMill.save(m, s);

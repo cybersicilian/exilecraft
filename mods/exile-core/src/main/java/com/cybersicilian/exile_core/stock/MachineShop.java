@@ -13,8 +13,11 @@ import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.PanelControl;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
+import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
+import com.cybersicilian.exile_core.multiblock.form.StockLine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -52,7 +55,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * ({@link FormedEnergyFaces}).
  *
  * <ul>
- *   <li><b>Rack</b>: ingots load on it, one metal at a time, up to {@link #RACK_PIECES} (times capacity upgrades).</li>
+ *   <li><b>Rack</b>: ingots load on it, one metal in manual mode or mixed for orders, up to {@link #RACK_PIECES} (times capacity upgrades).</li>
  *   <li><b>Lathe</b> (the controller): an empty hand reads the charge.</li>
  *   <li><b>Bins</b>: an empty hand takes what is cut.</li>
  *   <li><b>Plate</b>: rack, bins and charge; opens the panel ({@link ShopPanel}), whose Plan setting picks the bill.</li>
@@ -64,7 +67,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * <b>Laser grade</b> (Act 7): with a laser on the lathe, it cuts with a beam, which needs no bar to grip: the rack takes
  * plates and metal rods as well as ingots, a plate cut to wire and a rod to screws.
  */
-public final class MachineShop implements FormedBehaviour, MachinePanelSource {
+public final class MachineShop implements FormedBehaviour, MachinePanelSource, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "machine_shop");
     static final String RACK = "rack", LATHE = "lathe", BINS = "bins", POWER = "power";
     static final String STOCK = "shop", CHARGE = "charge", NEXT = "next", PERIOD = "period";
@@ -97,7 +100,7 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
     }
 
     static FormedStock stock(FormedMachine m) {
-        return FormedStock.read(m.data(), STOCK, BIN_SLOTS, m.level().registryAccess());
+        return FormedStock.read(m.data(), STOCK, BIN_SLOTS, m.level().registryAccess()).mixed(OrderBook.enabled(m));
     }
 
     static void save(FormedMachine m, FormedStock s) {
@@ -178,6 +181,22 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
     @Override
     public boolean ticks() { return true; }
 
+    @Override public QueuedProcessor.Line production(FormedMachine m) {
+        var level = (ServerLevel) m.level();
+        var s = stock(m);
+        boolean laser = laserGrade(m);
+        int fe = feFor(m);
+        return new StockLine(m, s, "pieces", ShopPanel.PLAN, BATCH, m.data().getInt(PERIOD), CHARGE, null,
+                input -> Machining.machines(level, input, laser),
+                (input, plan, n) -> new StockLine.Cost(n, Machining.parts(level, input,
+                        com.cybersicilian.exile.rules.work.PartsPlan.of(plan), n, laser), n * fe, 0),
+                n -> {
+                    MachineRecord.add(m, n);
+                    save(m, s);
+                    level.playSound(null, m.controllerPos(), SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.6f, 1.3f);
+                });
+    }
+
     @Override public int maxPanelLanes() { return 8; }
 
     @Override
@@ -189,7 +208,8 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
         int period = ups.ticks(BASE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) cut(m, level, PanelControl.jobs(m, ups.jobs()), laserGrade(m));
+        if (OrderBook.enabled(m)) OrderBook.run(m);
+        else if (MachineSettings.running(m)) cut(m, level, PanelControl.jobs(m, ups.jobs()), laserGrade(m));
         m.changed();
     }
 
@@ -251,7 +271,7 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource {
     public List<MachinePanel.Gauge> gauges(FormedMachine m) { return ShopPanel.gauges(m); }
 
     @Override
-    public MachinePanel.State state(FormedMachine m) { return ShopPanel.state(m); }
+    public MachinePanel.State state(FormedMachine m) { return OrderBook.enabled(m) ? OrderBook.state(m) : ShopPanel.state(m); }
 
     @Override
     public MachinePanel.Flow flow(FormedMachine m) { return ShopPanel.flow(m); }

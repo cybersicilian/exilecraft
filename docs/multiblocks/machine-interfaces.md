@@ -96,12 +96,13 @@ A compatible **Auxiliary Chamber** assembly can supply several chambers through 
 
 **Parallel Batches** shows the usable batch count over the control limit. Automatic uses
 the lowest of installed capacity, panel grade and machine limit. Select a lower count to
-conserve stock. All batches share one plan and one cycle. Each still needs its own inputs,
-power and output space. Conventional builds keep their original upgrade rules.
+conserve stock. In Manual mode all batches share a plan. In Queue mode each active lane
+can run its own order on the same cycle. Every pass needs inputs, power and output space.
+Conventional builds keep their original upgrade rules.
 
 | Multiblock | What Runs Together |
 |---|---|
-| Machine Shop | Passes of up to eight pieces each, with whole passes dropped if bins fill |
+| Machine Shop | Up to eight pieces per pass, with a separate metal and parts plan per lane |
 | Lumber Factory | Log batches, paid one log at a time |
 | Sintering Furnace | Separate charges of feedstock, argon and power |
 | Latex Works | More sheets drying together on the racks, each paid for before pressing |
@@ -111,6 +112,44 @@ A Cobalt Control Panel on a Machine Shop reads 1/4 with no upgrades, 2/4 with on
 chamber and 4/4 with three extra chambers. With power for 11 pieces and two passes available,
 the shop cuts 11. With room for just one full pass it cuts eight. Removing an upgrade leaves
 sheets already drying in place. Manual operations, cloning and fusion keep their existing limits.
+
+## Production Orders
+
+Open **Process** or **Setup** on a modular machine. Select **Hold** while arranging work
+if the machine already has supplies. Hold a sample and choose **+ Lane 1** to append
+an order using the current plan. The sample stays in your hand. Select the input to
+cycle loaded materials with an empty hand, or right-click it for **Any**. Change
+the plan, mode and quantity directly on that row. Right-click to cycle backwards.
+Changing the recipe, input, mode or quantity restarts that order's count. Use ↑ to
+move an order up one place and × to remove it. Select **Run** to resume.
+
+| Control Panel | Orders |
+|---|---|
+| Primitive | Manual operation |
+| Brass | One counted order |
+| Bronze | Four orders in sequence. Repeat sends a completed order to the back |
+| Steel | Two independent lanes of four orders each |
+| Cobalt | Four lanes. Choose Normal, High or Urgent priority and Maintain a stock target |
+| Duratium | Eight lanes. Set Always, On Signal or No Signal per order. Auto Assign lets ready orders use idle chambers |
+
+The strongest fitted panel sets the limit. A lane marked **Needs Chamber** keeps its
+orders until capacity returns. The Deep Bore supports two lanes at most. Removing a
+panel parks unsupported orders. Choose **Manual** to use the ordinary plan while
+keeping the lists. An empty queue stops starting work. Sheets already hung still dry
+and press.
+
+For example, load oak and spruce on the same Lumber Factory deck. Set lane 1 to make
+boards from eight oak logs and lane 2 to make slabs from four spruce logs. With a Steel
+panel and one Processing Upgrade, the saw can work both orders each cycle. If the oak
+runs out, the spruce continues. Stock, power and output space are shared. A blocked
+order waits at the front of its own lane. Equal priorities take turns going first.
+
+**Make** and **Repeat** count metal pieces, logs, powder batches, sheets hung or bore
+cuts. **Maintain** checks the first product in local output storage. A satisfied target
+lets later orders run until the stock falls. A single recipe can yield several items.
+Latex Works counts sheets drying towards its target. Each batch keeps its own drying
+deadline. A Deep Bore requires a matching installed lens on its linked line for a
+pinned order. A fluid target counts full cuts of the selected fluid.
 
 ## Reproduction and Evidence
 

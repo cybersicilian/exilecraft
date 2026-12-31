@@ -8,6 +8,12 @@ import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.PanelControl;
+import com.cybersicilian.exile_core.multiblock.panel.QueueView.Status;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.nbt.Tag;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
+import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
@@ -66,7 +72,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * Latex comes from rubber taps (exile-wilderness, Act 3). Checked every {@link #CYCLE_TICKS}, shortened by speed
  * upgrades. Unformed, the barrels and the tank stand as they were; batches on the racks and the charge are lost.
  */
-public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
+public final class LatexWorks implements FormedBehaviour, MachinePanelSource, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "latex_works");
     static final String TANK = "tank", WATER = "water", INTAKE = "intake", OUTPUT = "output", RACKS = "racks", PRESS = "press",
             POWER = "power";
@@ -121,6 +127,38 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
     @Override
     public boolean ticks() { return true; }
 
+    private static final String DRYING = "drying_batches";
+
+    @Override public QueuedProcessor.Line production(FormedMachine m) {
+        var level = (ServerLevel) m.level();
+        var spec = Spec.of(m.definition());
+        var ups = MachinePanels.upgrades(m).stats();
+        int capacity = rackLimit(m, PanelControl.jobs(m, ups.jobs()), ups);
+        return new QueuedProcessor.Line() {
+            @Override public String unit() { return "sheets"; }
+            @Override public boolean filters() { return false; }
+            @Override public Component name(int plan) { return new ItemStack(spec.sheet()).getHoverName(); }
+            @Override public QueuedProcessor.Pass pass(int plan, ItemStack filter, int budget, int target, boolean execute) {
+                int hanging = m.data().getInt(HANGING);
+                int room = Math.min(Math.min(capacity - hanging, rackLimit(m, 1, ups)), budget);
+                if (target > 0) {
+                    var out = items(m, level, OUTPUT);
+                    if (out == null) return QueuedProcessor.Pass.stop(Status.FULL);
+                    int need = target - hanging - count(out, spec.sheet());
+                    if (need <= 0) return QueuedProcessor.Pass.stop(Status.STOCKED);
+                    room = Math.min(room, need);
+                }
+                if (room <= 0) return QueuedProcessor.Pass.stop(Status.RACK);
+                if (availableLatex(m, level, spec) < spec.perSheet()) return QueuedProcessor.Pass.stop(Status.INPUT);
+                if (!waterReady(m, level, spec)) return QueuedProcessor.Pass.stop(Status.FLUID);
+                if (!execute) return QueuedProcessor.Pass.ready(1);
+                var step = hang(m, level, spec, room);
+                if (step != Step.HUNG) return QueuedProcessor.Pass.stop(step == Step.NO_WATER ? Status.FLUID : Status.INPUT);
+                return QueuedProcessor.Pass.ready(m.data().getInt(HANGING) - hanging);
+            }
+        };
+    }
+
     @Override public int maxPanelLanes() { return 8; }
 
     @Override
@@ -134,7 +172,12 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
         int period = ups.ticks(CYCLE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) work(m, level, PanelControl.jobs(m, ups.jobs()), ups);
+        if (MachineSettings.running(m)) {
+            int jobs = PanelControl.jobs(m, ups.jobs());
+            boolean queued = OrderBook.enabled(m);
+            if (!queued || m.data().getInt(HANGING) > 0) work(m, level, jobs, ups);
+            if (queued) OrderBook.run(m);
+        }
         m.changed();
     }
 
@@ -151,7 +194,11 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
             IItemHandler out = items(m, level, OUTPUT);
             int pressed = 0, fe = feFor(m, spec);
             boolean shortCharge = false;
-            while (pressed < hanging && outletReady(out, spec)) {
+            // The public clock belongs to the oldest batch. Later paid sheets keep their own deadlines.
+            var later = m.data().getList(DRYING, Tag.TAG_COMPOUND);
+            int ready = hanging;
+            for (var row : later) ready -= ((CompoundTag) row).getInt("sheets");
+            while (pressed < ready && outletReady(out, spec)) {
                 if (!FormedEnergyFaces.Charge.spend(m, CHARGE, fe)) {
                     shortCharge = true;
                     break;
@@ -161,14 +208,23 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
             }
             if (pressed == 0) return shortCharge ? Step.NO_POWER : Step.OUTPUT_FULL;
             m.data().putInt(HANGING, hanging - pressed);
+            if (pressed == ready && !later.isEmpty()) {
+                var next = (CompoundTag) later.remove(0);
+                m.data().putLong(STARTED, next.getLong(STARTED));
+                m.data().putLong(DRY_AT, next.getLong(DRY_AT));
+                if (later.isEmpty()) m.data().remove(DRYING);
+            }
             MachineRecord.add(m, pressed);
             level.playSound(null, cell(m, PRESS).orElse(m.controllerPos()), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4f, 1.4f);
             m.changed();
             return Step.PRESSED;
         }
+        return hang(m, level, spec, rackLimit(m, jobs, ups));
+    }
+
+    private static Step hang(FormedMachine m, ServerLevel level, Spec spec, int room) {
         IItemHandler intake = items(m, level, INTAKE);
         IFluidHandler water = water(m, level, spec);
-        int room = rackLimit(m, jobs, ups);
         int batches = 0;
         boolean noWater = false;
         while (batches < room && intake != null && availableLatex(intake, spec.latex()) >= spec.perSheet()) {
@@ -195,9 +251,24 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
             batches++;
         }
         if (batches == 0) return noWater ? Step.NO_WATER : Step.NO_LATEX;
-        m.data().putInt(HANGING, batches);
-        m.data().putLong(STARTED, level.getGameTime());
-        m.data().putLong(DRY_AT, level.getGameTime() + spec.dryTicks());
+        int hanging = m.data().getInt(HANGING);
+        m.data().putInt(HANGING, hanging + batches);
+        long now = level.getGameTime(), due = now + spec.dryTicks();
+        if (hanging == 0) {
+            m.data().putLong(STARTED, now);
+            m.data().putLong(DRY_AT, due);
+        } else if (due != m.data().getLong(DRY_AT)) {
+            var later = m.data().getList(DRYING, Tag.TAG_COMPOUND);
+            var last = later.isEmpty() ? null : later.getCompound(later.size() - 1);
+            if (last == null || last.getLong(DRY_AT) != due) {
+                last = new CompoundTag();
+                last.putLong(STARTED, now);
+                last.putLong(DRY_AT, due);
+                later.add(last);
+            }
+            last.putInt("sheets", last.getInt("sheets") + batches);
+            m.data().put(DRYING, later);
+        }
         level.playSound(null, m.controllerPos(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.6f, 0.8f);
         m.changed();
         return Step.HUNG;
@@ -327,7 +398,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource {
     public List<MachinePanel.Gauge> gauges(FormedMachine m) { return LatexPanel.gauges(m); }
 
     @Override
-    public MachinePanel.State state(FormedMachine m) { return LatexPanel.state(m); }
+    public MachinePanel.State state(FormedMachine m) { return OrderBook.enabled(m) && m.data().getInt(HANGING) == 0 ? OrderBook.state(m) : LatexPanel.state(m); }
 
     @Override
     public MachinePanel.Flow flow(FormedMachine m) { return LatexPanel.flow(m); }

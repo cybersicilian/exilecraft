@@ -353,6 +353,11 @@ public final class MachinePanels {
         if (!WHY.equals(msg.action()) && !GHOST.equals(msg.action()) && !JOB.equals(msg.action())
                 && !player.serverLevel().mayInteract(player, host.controllerPos())) return false;
         switch (msg.action()) {
+            case QueueView.ACTION -> {
+                if (!(host instanceof FormedHost formed) || !player.mayBuild()
+                        || !com.cybersicilian.exile_core.multiblock.form.OrderBook.edit(
+                                formed.machine(), player, msg.arg(), msg.value())) return false;
+            }
             case ADJUST -> {
                 if (host instanceof FormedHost formed && formed.machine() instanceof FormedMasterBlockEntity master)
                     master.governor().set(host.ports(),msg.arg(),msg.value());

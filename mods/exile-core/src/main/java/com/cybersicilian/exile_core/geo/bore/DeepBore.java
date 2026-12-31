@@ -13,6 +13,8 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.PanelControl;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
+import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
@@ -66,7 +68,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * its fluid instead. Mixed and lower than Oritech's deep drill (Act 8), which stays the best. A full barrel or tank
  * stops it. Unformed, the barrel and tank stand as they were; the lens drops.
  */
-public final class DeepBore implements FormedBehaviour, MachinePanelSource {
+public final class DeepBore implements FormedBehaviour, MachinePanelSource, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "deep_bore");
     static final String PORT = "port", LENS = "lens", SPOIL = "spoil", WELL = "well", PLATE = "plate";
     /** Base ticks between cuts: two seconds, before upgrades. */
@@ -132,6 +134,10 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource {
     @Override
     public boolean ticks() { return true; }
 
+    @Override public QueuedProcessor.Line production(FormedMachine m) {
+        return new BoreOrders(m);
+    }
+
     @Override public int maxPanelLanes() { return (int) (CHARGE_FE / CUT_FE); }
 
     @Override
@@ -143,7 +149,8 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource {
         int period = ups.ticks(CYCLE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) {
+        if (OrderBook.enabled(m)) OrderBook.run(m);
+        else if (MachineSettings.running(m)) {
             // A conventional bore spends one beam charge for its upgraded roll count.
             // A modular head spends one charge per cut and never reuses a chamber for extra rolls.
             if (PanelControl.modular(m)) {
@@ -158,9 +165,13 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource {
 
     /** One cut: spends {@link #CUT_FE} of the beam charge and brings up {@code jobs} rolls, or a fluid lens's fluid. */
     static Cut cut(FormedMachine m, ServerLevel level, int jobs) {
+        return cut(m, level, jobs, calibration(m));
+    }
+
+    static Cut cut(FormedMachine m, ServerLevel level, int jobs, ItemStack selectedLens) {
         if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, CUT_FE)) return new Cut(0, 0, Step.NO_BEAM);
         BoreSpec spec = BoreSpec.of(m.definition());
-        Optional<BoreSpec.Lens> lens = spec.lens(calibration(m));
+        Optional<BoreSpec.Lens> lens = spec.lens(selectedLens);
         if (lens.isPresent() && lens.get().fluidLens()) {
             IFluidHandler well = well(m, level);
             FluidStack up = new FluidStack(lens.get().fluid(), lens.get().mb() * Math.max(1, jobs));
@@ -246,7 +257,7 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource {
     public List<MachinePanel.Gauge> gauges(FormedMachine m) { return BorePanel.gauges(m); }
 
     @Override
-    public MachinePanel.State state(FormedMachine m) { return BorePanel.state(m); }
+    public MachinePanel.State state(FormedMachine m) { return OrderBook.enabled(m) ? OrderBook.state(m) : BorePanel.state(m); }
 
     @Override
     public MachinePanel.Flow flow(FormedMachine m) { return BorePanel.flow(m); }

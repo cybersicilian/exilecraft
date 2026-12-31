@@ -57,7 +57,7 @@ final class ShopPanel {
         int fe = MachineShop.charge(m);
         return List.of(
                 new MachinePanel.Gauge(Cue.Gauge.FILL, s.kind().isEmpty() ? Items.IRON_INGOT : s.kind().getItem(),
-                        s.count() / (float) Math.max(1, cap), s.count() + "/" + cap, "", KEY + "gauge.rack"),
+                        s.total() / (float) Math.max(1, cap), s.total() + "/" + cap, "", KEY + "gauge.rack"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BARREL, s.table().size() / (float) s.slots(),
                         Integer.toString(s.made()), "", KEY + "gauge.bins"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, fe / (float) MachineShop.CAPACITY, fe + "/" + MachineShop.CAPACITY,
@@ -89,8 +89,8 @@ final class ShopPanel {
         for (ItemStack i : s.table())
             out.add(new MachinePanel.Buffer(i.copy(), i.getCount() / (float) i.getMaxStackSize(), Cue.Gauge.PROGRESS.tint, false,
                     Component.translatable(KEY + "flow.bin", i.getCount(), i.getHoverName())));
-        return new MachinePanel.Flow(in, progress(m), out)
-                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
+        return s.withReserves(new MachinePanel.Flow(in, progress(m), out)
+                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE));
     }
 
     static MachinePanel.Recipe recipe(FormedMachine m) {
@@ -117,10 +117,8 @@ final class ShopPanel {
                     if (lifted.isEmpty()) return false;
                     lifted.forEach(i -> MachinePanels.give(player, i));
                 } else {
-                    if (s.count() == 0) return false;
-                    int n = Math.min(s.count(), s.kind().getMaxStackSize());
-                    ItemStack back = s.kind().copyWithCount(n);
-                    s.use(n);
+                    ItemStack back = s.take(value);
+                    if (back.isEmpty()) return false;
                     MachinePanels.give(player, back);
                 }
                 MachineShop.save(m, s);
