@@ -501,7 +501,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 17:57 MST, December 30](docs/handoff/deltas-2026-12-30-through-1757.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-30 18:10 MST** · codex-mcp-client · `h-b3b073` — Glyph recipes c45b342700 (#3838). **Next:** Verify gathering and book selection in paired .10.
 - **2026-12-30 16:57 MST** · codex-mcp-client · `h-e19e6a` — Create Mechanical Crafters cover all expanded grids through 6×6 in 0148cf8f81 (#700, #2570, #3838). **Next:** Run expandedGridsRunInMechanicalCrafters with Create on the next combined #3838 build.
 <!-- /composite:deltas -->
