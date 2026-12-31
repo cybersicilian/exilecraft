@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin.compat.ars.client;
 
+import com.cybersicilian.exile_core.compat.client.FlightEditor;
 import com.cybersicilian.exile_core.compat.client.SpellPage;
 import com.cybersicilian.exile_core.compat.client.SpellReading;
 import com.hollingsworth.arsnouveau.api.spell.AbstractSpellPart;
@@ -7,6 +8,7 @@ import com.hollingsworth.arsnouveau.api.spell.ISpellValidator;
 import com.hollingsworth.arsnouveau.api.spell.Spell;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.gui.screens.Screen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,7 +22,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * tooltips. Only the client with Ars Nouveau loads this mixin. No key bindings, slot changes or packets of our own.
  */
 @Mixin(targets = "com.hollingsworth.arsnouveau.client.gui.book.GuiSpellBook", remap = false)
-abstract class SpellBookMixin {
+abstract class SpellBookMixin implements FlightEditor.Book {
+    @Shadow public abstract void onBookstackUpdated(ItemStack stack);
+    @Override public Spell exile$flightDraft() { return getSpell(); }
     @Shadow protected abstract Spell getSpell();
     @Shadow int currentCostCache;
     @Shadow public int spellWindowOffset;

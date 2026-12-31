@@ -71,6 +71,47 @@ Save **Projectile → Harm** and **Touch → Conjure Magelight** in separate slo
 - **Resonance** pays for the bolt, then each seal that fires plus its weaving fee. More paths, echoes and powerful spells multiply that fee. The maximum assumes a full vessel before gear and skill modifiers.
 - **Unbind** removes the weave and keeps your spells. If you edit a saved spell, bind the weave again.
 
+## Try Spell Flights
+
+With an Ars spell book in your main hand, press **F6** in the world. To work on an unfinished spell, open the book with **C**, arrange a valid set of glyphs and choose **Flight**. Use the page arrows to change the page you will write. Selecting the page number restores that page and drops your draft edits.
+
+The right page is a practice range. Use **−** and **+** to move the target from 4 to 32 blocks away. Click the target name to switch between **Dummy**, **Moving**, **Group** and **Cover**. Try **Intercept** against a moving target, then **Serpent** against cover. Press **R** to replay or change between half speed and full speed. A hit at **10t** takes half a second at normal speed. The range shows the path and an indication of the effect. Your actual damage depends on the target, gear and surroundings.
+
+| Page | What You Can Change |
+| --- | --- |
+| Form | Choose how a shot travels. **Needle** flies straight and fast. **Disc** comes back. **Mine** waits for a hostile creature. |
+| Mods | Use the arrows to switch between Trajectory, Targeting, Behavior, Timing and Formation. A check marks a selected modifier. Select it again to remove it. Up to eight can be active. A new formation replaces the previous one. |
+| Look | Choose a core, trail, motion, impact, two dyes, blend and sound. Click the value to advance or the left arrow to step back. The plain finish needs no supplies. |
+| Spells | Pick a complete example or press **1** through **6**. This replaces the draft. The saved book stays as it was until you write. |
+
+Hover over the spell summary to read the glyphs and modifiers in order. **C** next to the price is the circle. The number in parentheses is the flight surcharge already included in the displayed Resonance. Extra paths and stronger mechanics raise the cost. Gear, dual casting and Forge echoes can change the final amount.
+
+Hover over the ingredient row for exact counts. Each new non-default finish setting costs one item. Two slots using the same dye need two dyes. Keep plain items in your inventory or hotbar. **Write** shows a confirmation for materials or an occupied page. Choose **Seal** to accept. An unchanged finish costs nothing to keep. Removing a setting returns no materials. Appearance alone adds no Resonance.
+
+### Six Spells to Try
+
+| Key | Spell | Try This |
+| --- | --- | --- |
+| 1 | Dragonfly | Three Swarm motes home in. A spider-eye coating adds Poison after Harm deals damage. Green feather cores and petals give the motes emerald wings. |
+| 2 | Black Sun | An Orb slows and drops under Gravity. Its rings close inward on impact. Try a longer distance. |
+| 3 | Winter’s Return | A Disc carries Freeze through targets with Pierce, then curves back with Boomerang. |
+| 4 | Fireworks | A Comet carries Firework. Fuse and Fragment split it into a ring of rainbow sparks on contact or after 16 ticks. |
+| 5 | Thunderloom | Two paths form a Helix. Chain sends Lightning toward another target. Try Group to see the arcs. |
+| 6 | Will-o’-the-Wisp | A Wisp seeks a hostile creature and delivers Ignite in a ghostly flame. |
+
+### Share an Inscription
+
+1. Choose **Inscription** or press **I**. Read the runes on the left page. Switch to **Latin** for plain text. Both versions carry the same spell.
+2. Choose **Copy** to take the whole inscription, including any parts on later pages. Copying, recalling and practicing cost nothing.
+3. Hold the receiving spell book, choose a spare page and press **Recall** with the inscription on your clipboard. A damaged inscription or missing glyph leaves your draft alone.
+4. Check the spell and ingredients before writing. You need the glyphs, an appropriate book tier, access to the schools and enough Arcana to write. Channeling governs casting.
+
+Try recalling Dragonfly from this text.
+
+E1-BJAES-ANAES-ANSQ6-9HJBJ-SB2BG-JACAE-ZJ9DH-A
+
+A bound Forge pattern remembers its source page, conditions, vessels and Touch pages. Keep those page numbers available. Recall can fill empty Touch pages and reuse identical pages. It leaves different Touch spells untouched. Finish the binding in **Forge** with your own appraisal and supplies. Stored rain, charge and paid materials stay behind. A loose parchment carries the Ars glyphs. The custom flight stays on the book.
+
 ## Try a Spell in a Spare Slot
 
 Start with one **form** to aim the spell. Add an **effect** to say what happens. Place an **augment** directly after the word it changes. A row can include several effects. Try each change in a spare slot so you always have a spell that works.
@@ -135,7 +176,8 @@ A **Resonance Rune** holds one written spell. It can fire while you are away if 
 1. Place a **Glyph of Rune** above a **Source Gem**, with an **amethyst shard** on either side of the gem and **chiseled stone bricks** below. This makes the block. Keep the trigger separate from the spell you write.
 2. Place the block and use a written **Circle 1** parchment on it. Start with Projectile or Touch. Use a clock to cycle triggers and a compass to set the direction you are facing.
 3. Place a **Source Jar** against a face. The Rune draws enough for one cast. To charge it yourself, use an amethyst shard. Each use transfers up to 50 Resonance and leaves the shard in your hand.
-4. Use an empty hand to read the trigger, cost and charge. The Rune lights up when charged. Sneak and use an empty hand to take the parchment back. Breaking the block releases the parchment and loses the charge.
+4. Aim at your Rune. Jade shows **◆ Armed** with the number of casts or **◇ Dormant** with the missing Resonance. The next line gives the trigger and direction. Crouch while looking to see the charge out of 450 and the cost per cast. Look away to dismiss it.
+5. With Jade hidden, use an empty hand while standing for the same reading above the hotbar. **Sneak and use** an empty hand to take the parchment out. The Rune keeps its charge until you break the block.
 
 | Trigger | What Happens |
 | --- | --- |

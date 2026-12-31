@@ -6,7 +6,6 @@ import com.cybersicilian.exile_core.compat.ars.ArsCards;
 import com.cybersicilian.exile_core.compat.ars.Spellforge;
 import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
 import com.hollingsworth.arsnouveau.api.spell.AbstractCaster;
-import com.hollingsworth.arsnouveau.client.gui.book.GuiSpellBook;
 import com.hollingsworth.arsnouveau.common.items.SpellBook;
 import java.util.ArrayList;
 import java.util.List;
@@ -156,7 +155,8 @@ public final class ForgeBook extends Screen {
 
     public static void install() {
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Init.Post e) -> {
-            if (!(e.getScreen() instanceof GuiSpellBook s)) return;
+            var s=e.getScreen();
+            if (!(s instanceof FlightEditor.Book)) return;
             var mc = Minecraft.getInstance();
             if (mc.player == null || !(mc.player.getMainHandItem().getItem() instanceof SpellBook)) return;
             e.addListener(Button.builder(Component.literal("Forge"), b -> {
@@ -165,6 +165,19 @@ public final class ForgeBook extends Screen {
             }).bounds(Math.max(1,s.width/2-175),s.height/2+49,36,16)
                 .tooltip(Tooltip.create(Component.literal("Bind saved spells together. Save new glyphs with Create first."))).build());
         });
+    }
+
+    /** Recalled strands are always drafts. Appraisal, confirmation and supplies remain in the Forge. */
+    static void recall(ItemStack stack, Weave pattern) {
+        var screen = new ForgeBook(stack);
+        if (!screen.bolts.contains(pattern.source())
+                || pattern.strands().stream().anyMatch(row -> !screen.seals.contains(row.seal()))) return;
+        screen.source = pattern.source();
+        screen.rows.clear();
+        screen.rows.addAll(pattern.strands());
+        screen.price = 0;
+        screen.note = "Recalled. Appraise to bind.";
+        Minecraft.getInstance().pushGuiLayer(screen);
     }
 
     private ForgeBook(ItemStack stack) {

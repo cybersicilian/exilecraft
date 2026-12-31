@@ -1,6 +1,6 @@
 {
   "_doc": "Which key rules can never apply at once (L10, docs/quest-script.md). Written by `bun src/cli.ts keys` in tools/skald from Exile Core's exile_keys/*.json; keybinds.py reads it and proves nothing itself. Do not edit: after changing a rule file, run that command again (keybinds.py fails on a table whose `rules` hash is not the files').",
-  "rules": "2e44bb632eacf29590cc2d7d488e7f9825dac8efa74b79a29b8a158527dc72b7",
+  "rules": "be0f6a9f1b94ca525193c7ee46a4ae4b7bbf813514e76f278838b70559e35a42",
   "count": 52,
   "disjoint": [
     [0, 1],

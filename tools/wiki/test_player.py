@@ -135,6 +135,10 @@ class PlayerWikiTests(unittest.TestCase):
             self.assertIn("Starglass</th>", bodies["guide-wand-decks"])
             self.assertNotIn("{{", bodies["guide-wand-decks"])
             self.assertIn("Make a Spell Decide", bodies["guide-spellbuilding"])
+            for phrase in ("Try Spell Flights", "Share an Inscription", "F6", "Dragonfly", "Black Sun",
+                           "Winter’s Return", "Fireworks", "Thunderloom", "Will-o’-the-Wisp", "Dormant",
+                           "E1-BJAES-ANAES-ANSQ6-9HJBJ-SB2BG-JACAE-ZJ9DH-A"):
+                self.assertIn(phrase, bodies["guide-spellbuilding"])
             decks = bodies["guide-wand-decks"]
             for phrase in ("Choose What to Test", "Build a Working Deck", "When Ripe Crop", "Is Not Powered",
                            "Growing Crop", "Seek Foe", "When Wet", "Repeat Ripe Crop", "Nature-tuned"):
@@ -143,7 +147,7 @@ class PlayerWikiTests(unittest.TestCase):
             topics = {g["s"]: g["topics"] for g in guides}
             for phrase in ("logic card", "when ripe crop", "growing crop", "is not powered", "seek foe", "when wet"):
                 self.assertIn(phrase, topics["guide-wand-decks"])
-            for phrase in ("spellforging", "resonance rune"):
+            for phrase in ("spellforging", "resonance rune", "spell flights", "inscription", "recall"):
                 self.assertIn(phrase, topics["guide-spellbuilding"])
 
     def test_map_omits_pending_steps_and_links(self):

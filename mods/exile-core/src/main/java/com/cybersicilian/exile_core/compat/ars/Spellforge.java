@@ -65,6 +65,7 @@ public final class Spellforge {
         if (FMLEnvironment.dist.isClient()) ForgeBook.install();
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> { offers.clear(); cooldown.clear(); lastRequest.clear(); });
         ForgeImpact.init();
+        FlightBook.init(bus);
     }
 
     public static CompoundTag data(ItemStack stack) {
@@ -86,6 +87,11 @@ public final class Spellforge {
         if (spell.size() < 2 || spell.size() > 32 ||
                 !(source ? spell.getCastMethod() instanceof MethodProjectile : spell.getCastMethod() instanceof MethodTouch))
             return false;
+        return valid(spell);
+    }
+
+    static boolean valid(Spell spell) {
+        if (spell.size()<2 || spell.size()>32 || spell.getCastMethod()==null) return false;
         var api = ArsNouveauAPI.getInstance();
         return spell.unsafeList().stream().anyMatch(p -> p instanceof AbstractEffect && !(p instanceof IFilter))
             && api.getSpellCraftingSpellValidator().validate(new ArrayList<>(spell.unsafeList())).isEmpty()
@@ -93,7 +99,11 @@ public final class Spellforge {
     }
 
     static boolean allowed(ServerPlayer p, ItemStack book, Spell spell, boolean source) {
-        if (!(book.getItem() instanceof SpellBook item) || !fits(spell, source)) return false;
+        return fits(spell, source) && learned(p, book, spell);
+    }
+
+    static boolean learned(ServerPlayer p, ItemStack book, Spell spell) {
+        if (!(book.getItem() instanceof SpellBook item)) return false;
         if (!p.isCreative()) {
             var cap = CapabilityRegistry.getPlayerDataCap(p);
             // Ars grants the starter set independently from individually learned glyphs.
