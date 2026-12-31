@@ -1649,6 +1649,18 @@
   "exile_core:gravel_riddle": {
     "controller": "C",
     "slots": {
+      "B": {
+        "base": [
+          "minecraft:cobblestone",
+          "#c:cobblestones",
+          "#exile_core:quarried_stone"
+        ],
+        "choices": [
+          "minecraft:cobblestone",
+          "#c:cobblestones",
+          "#exile_core:quarried_stone"
+        ]
+      },
       "a": {
         "base": "minecraft:stripped_oak_log",
         "choices": [
@@ -2536,12 +2548,14 @@
         "base": [
           "minecraft:cobblestone",
           "#c:cobblestones",
-          "minecraft:stone_bricks"
+          "minecraft:stone_bricks",
+          "#exile_core:quarried_stone"
         ],
         "choices": [
           "minecraft:cobblestone",
           "#c:cobblestones",
-          "minecraft:stone_bricks"
+          "minecraft:stone_bricks",
+          "#exile_core:quarried_stone"
         ]
       },
       "W": {
@@ -2769,13 +2783,15 @@
           "minecraft:cobblestone",
           "#c:cobblestones",
           "minecraft:bricks",
-          "minecraft:mud_bricks"
+          "minecraft:mud_bricks",
+          "#exile_core:quarried_stone"
         ],
         "choices": [
           "minecraft:cobblestone",
           "#c:cobblestones",
           "minecraft:bricks",
-          "minecraft:mud_bricks"
+          "minecraft:mud_bricks",
+          "#exile_core:quarried_stone"
         ]
       },
       "P": {

@@ -178,6 +178,18 @@ public final class HandProcessGameTest {
                     "wrong sand catch or missing paid components");
             m.data().remove("stroke_ready");
         } else h.assertFalse(in.isItemValid(0, new ItemStack(Items.SAND)), "missing companion still charged sand");
+        for (var row : java.util.Map.of("immersive_weathering:silt", Items.GRAVEL,
+                "exile_wilderness:black_sand", Items.SAND).entrySet()) {
+            var id = ResourceLocation.parse(row.getKey());
+            if (!net.neoforged.fml.ModList.get().isLoaded(id.getNamespace())) continue;
+            var feed = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(id).orElseThrow();
+            h.assertTrue(in.insertItem(0, new ItemStack(feed), false).isEmpty(), "Sifter rejected " + id);
+            job.work(m, level);
+            var catchStack = out.extractItem(0, 64, false);
+            h.assertTrue(in.getStackInSlot(0).isEmpty() && catchStack.is(row.getValue()) && catchStack.getCount() == 1,
+                    "wrong catch for " + id);
+            m.data().remove("stroke_ready");
+        }
     }
 
     private static void automate(GameTestHelper h, HandProcess job, FormedMasterBlockEntity m) {

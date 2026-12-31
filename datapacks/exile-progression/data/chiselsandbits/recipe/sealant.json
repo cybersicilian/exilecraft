@@ -1,0 +1,29 @@
+{
+  "_comment": "Honey and wheat dough make a sweet bun. Keep the other glues available for sealing.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chiselsandbits"
+    }
+  ],
+  "category": "equipment",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "exile_core:binders"
+      },
+      "subtracted": {
+        "tag": "c:foods/dough/wheat"
+      }
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chiselsandbits:sealant"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

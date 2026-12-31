@@ -5,7 +5,7 @@
     "#c:dusts/glowstone"
   ],
   "recipes": [
-    "mcwlights:*",
+    "*mcwlights*",
     "mcwholidays:*_string_lights",
     "quark:building/crafting/lamps/*",
     "alpinewhispers:*",

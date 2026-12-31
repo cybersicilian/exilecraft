@@ -36,7 +36,8 @@
     "F": [
       "minecraft:cobblestone",
       "#c:cobblestones",
-      "minecraft:stone_bricks"
+      "minecraft:stone_bricks",
+      "#exile_core:quarried_stone"
     ],
     "W": [
       "minecraft:oak_log",

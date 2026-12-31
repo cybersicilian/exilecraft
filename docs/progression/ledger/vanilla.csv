@@ -35,7 +35,7 @@ minecraft,minecraft:stripped_warped_*,Stripped warped,block,4,Strip a stem with 
 minecraft,minecraft:potted_warped_*,Potted warped,block,4,Pot a Nether fungus or roots,,,,keep,none,,technical block
 minecraft,minecraft:warped_fungus_on_a_stick,Warped Fungus on a Stick,item,4,A rod from #c:tools/fishing_rod (Tinkers' rod) and warped fungus; steers a strider,exile:workbench,construction,22,recipe,datapack,,
 minecraft,minecraft:warped_wart_block,Warped Wart Block,block,4,Nether wart blocks of warped forests,,farming,22,keep,none,,
-minecraft,minecraft:bamboo,Bamboo,item,1,Grows in jungles and bamboo forests,,farming,5,keep,none,,
+minecraft,minecraft:bamboo,Bamboo,item,1,Grows in jungles and bamboo forests,,farming,5,keep,none,,"Scaffolding also takes rattan, withies and reeds."
 minecraft,minecraft:bamboo_sapling,Bamboo Shoot,block,1,technical block,,,,keep,none,,
 minecraft,minecraft:bamboo_block,Block of Bamboo,block,1,Carpentry bench,exile:carpentry_bench,construction,5,keep,none,,
 minecraft,minecraft:stripped_bamboo_block,Block of Stripped Bamboo,block,1,Strip with an axe,,logging,5,keep,none,,
@@ -182,7 +182,7 @@ minecraft,minecraft:dirt_path,Dirt Path,block,0,Overworld surface (Act 0); crops
 minecraft,minecraft:farmland,Farmland,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:gravel,Gravel,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:sand,Sand,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
-minecraft,minecraft:clay,Clay,block,0,"Overworld surface (Act 0); or mud dried over pointed dripstone (Act 1, #1488); crops grow by climate and soil (#21)",,farming,1,keep,none,,
+minecraft,minecraft:clay,Clay,block,0,"Overworld surface (Act 0); or mud dried over pointed dripstone (Act 1, #1488); crops grow by climate and soil (#21)",,farming,1,keep,none,,"Pack 4 matching balls. Fire any colour for terracotta, press a brick tray or mix bulk grout."
 minecraft,minecraft:snow,Snow,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:snow_block,Snow Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:ice,Ice,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
@@ -201,7 +201,7 @@ minecraft,minecraft:kelp,Kelp,block,0,Overworld surface (Act 0); crops grow by c
 minecraft,minecraft:kelp_plant,Kelp Plant,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:dried_kelp,Dried Kelp,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:dried_kelp_block,Dried Kelp Block,block,1,"Overworld surface (Act 0); crops grow by climate and soil (#21); Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,farming,1,keep,none,,
-minecraft,minecraft:sugar_cane,Sugar Cane,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,"verb: a reed (#c:reeds): paper and thatch; the marsh reeds stand in for it (#1135)"
+minecraft,minecraft:sugar_cane,Sugar Cane,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,"verb: a reed (#c:reeds): paper and thatch; the marsh reeds stand in for it (#1135). Rushes, reeds and cattails also count for planting and the Rune of Water."
 minecraft,minecraft:pumpkin,Pumpkin,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:carved_pumpkin,Carved Pumpkin,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:jack_o_lantern,Jack O Lantern,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
@@ -382,7 +382,7 @@ minecraft,minecraft:iron_bars,Iron Bars,block,1,Four iron rods and four ingots m
 minecraft,minecraft:iron_door,Iron Door,block,1,Iron; an actuator,exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:iron_trapdoor,Iron Trapdoor,block,1,Iron; an actuator,exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:ladder,Ladder,block,0,Lash seven sticks with two lengths of cordage. Wooden variants can use a matching plank for the central rung.,exile:carpentry_bench,construction,1,keep,none,,
-minecraft,minecraft:scaffolding,Scaffolding,block,1,Tie six bamboo with cordage and a peg.,exile:carpentry_bench,construction,5,keep,none,,
+minecraft,minecraft:scaffolding,Scaffolding,block,1,"Lash 6 bamboo, rattan, withies or reeds with cordage or canvas. Brace with a peg.",exile:carpentry_bench,construction,5,keep,none,,
 minecraft,minecraft:chest,Chest,block,-,"Retired: the pack's own chest, one per wood, graded (#3437)",,,,cut,datapack,exile_core:oak_chest,"Ian 2026-12-12: ""Chests should have a model""; docs/plans/graded-storage-and-hearths.md. Recipe off, hidden; recipes that took it take #c:chests/wooden or #c:barrels/wooden; placed ones keep the items-only rule; structures place finds and fixtures (#3322)"
 minecraft,minecraft:trapped_chest,Trapped Chest,block,-,Retired: a tripwire hook sneak-used on a pack chest rigs it (#3437),,,,cut,datapack,exile_core:oak_chest,"Ian 2026-12-12: ""Chests should have a model""; docs/plans/graded-storage-and-hearths.md. Recipe off, hidden; recipes that took it take #c:chests/wooden or #c:barrels/wooden; placed ones keep the items-only rule; structures place finds and fixtures (#3322)"
 minecraft,minecraft:barrel,Barrel,block,-,"Retired: the pack's own barrel, one per wood, holds one kind (#3437)",,,,cut,datapack,exile_core:oak_barrel,"Ian 2026-12-12: ""Chests should have a model""; docs/plans/graded-storage-and-hearths.md. Recipe off, hidden; recipes that took it take #c:chests/wooden or #c:barrels/wooden; placed ones keep the items-only rule; structures place finds and fixtures (#3322)"
@@ -442,7 +442,7 @@ minecraft,minecraft:pufferfish_bucket,Pufferfish Bucket,item,1,"A filled bucket;
 minecraft,minecraft:tropical_fish_bucket,Tropical Fish Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
 minecraft,minecraft:axolotl_bucket,Axolotl Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
 minecraft,minecraft:tadpole_bucket,Tadpole Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
-minecraft,minecraft:brush,Brush,item,0,"Copper, a feather and a stick; archaeology",exile:workbench,exploration,1,keep,none,,
+minecraft,minecraft:brush,Brush,item,0,Fit a feather and copper to a stick. Brush finds or comb fed adults.,exile:workbench,exploration,1,keep,none,,
 minecraft,minecraft:spyglass,Spyglass,item,2,Copper and amethyst (Act 2),exile:workbench,exploration,10,keep,none,,
 minecraft,minecraft:clock,Clock,item,2,Gold (Act 2),exile:forge,engineering,10,keep,none,,
 minecraft,minecraft:compass,Compass,item,1,Iron and Cinnabar Dust; also a Create and Tinkers ingredient,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),Tracked: #1789. Tracked: #1790. (the Ledger map layers; the item is cut once its layer draws) The drawn map and its layers are built; seeing them draw is on the play-check lists #2489 (#1789's line) and #3450 (#1790's line).
@@ -521,7 +521,7 @@ minecraft,minecraft:rabbit_foot,Rabbit Foot,item,0,A mob drop or gathered (Act 0
 minecraft,minecraft:ink_sac,Ink Sac,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:phantom_membrane,Phantom Membrane,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
 minecraft,minecraft:flint,Flint,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
-minecraft,minecraft:clay_ball,Clay Ball,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:clay_ball,Clay Ball,item,0,"Dig clay, sift mud, wash silt or mill a block of clay.",,,,keep,none,,"All colours work for shaping pots, lining banks and making the Rain Cistern."
 minecraft,minecraft:slime_ball,Slime Ball,item,1,Slimes in swamps and slime chunks,,,,keep,none,,
 minecraft,minecraft:glow_ink_sac,Glow Ink Sac,item,1,Glow squids,,,,keep,none,,
 minecraft,minecraft:apple,Apple,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.body.BodyTemperature;
 import com.cybersicilian.exile_core.work.CrankedBlockEntity;
 import com.cybersicilian.exile_core.work.Workable;
@@ -81,7 +82,7 @@ public final class Workshop {
         ClayGuard.init();
     }
     private static boolean station(PerkAction c) {
-        if(!c.edit() || !c.h.is(Items.CLAY_BALL))return false;
+        if(!c.edit() || !c.h.is(PotteryRegistry.CLAY))return false;
         var sites=FieldMarks.get(c.l).sites;
         return sites.size()<4096 && !sites.containsKey(c.b.asLong());
     }

@@ -24,17 +24,17 @@ TYPES = {"create:mechanical_crafting", "minecraft:crafting_shaped", "minecraft:c
          "immersiveengineering:sawmill", "create:haunting", "twilightforest:drying", "exile_core:kiln_firing"}
 
 
-def stacks(row, weighted=False):
-    """Skip fluids and functional components. For the risk scan include exact expected by-product yields."""
+def item_stacks(row):
+    """Yield (item, count, chance) for plain and nested results. Skip fluids and functional components."""
     for key in ("result", "results", "output", "outputs"):
         value = row.get(key)
         for stack in (value if isinstance(value, list) else [value]):
             if isinstance(stack, str):
-                yield stack, 1
+                yield stack, 1, 1
             if not isinstance(stack, dict) or "amount" in stack:
                 continue
             chance = stack.get("chance", 1)
-            if not isinstance(chance, (float, int)) or chance <= 0 or (not weighted and chance != 1):
+            if not isinstance(chance, (float, int)) or chance <= 0:
                 continue
             name = stack.get("item", stack)
             if isinstance(name, dict):
@@ -52,7 +52,16 @@ def stacks(row, weighted=False):
             else:
                 item, n = name, stack.get("count", 1)
             if isinstance(item, str) and isinstance(n, int) and n > 0:
-                yield item, n if chance == 1 else n * Fraction(str(chance))
+                yield item, n, chance
+
+
+def stacks(row, weighted=False):
+    """The risk scan includes exact expected byproduct yields. Other callers need guaranteed quantities."""
+    for item, n, chance in item_stacks(row):
+        if chance == 1:
+            yield item, n
+        elif weighted:
+            yield item, n * Fraction(str(chance))
 
 
 def recovery(inv):
@@ -162,6 +171,8 @@ def amounts_paid(inv, reclaim):
     values["clay"].update(CLAY)
     for ball in inv.tags.items("exile_core:pottery/clay"):
         values["clay"][ball] = CLAY["minecraft:clay_ball"]
+    for block in inv.tags.items("exile_core:pottery/clay_blocks"):
+        values["clay"][block] = CLAY["minecraft:clay"]
     for tag in inv.pack.tags:
         m = re.fullmatch(r"c:item/(ingots|nuggets|storage_blocks|plates|rods|wires|gears)/([a-z_]+)", tag)
         # Nine ingots make a metal block. Gems and clay use different casting units.

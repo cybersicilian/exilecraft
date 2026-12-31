@@ -1,0 +1,11 @@
+{
+  "role": "#exile_core:pottery/clay_blocks",
+  "stands_for": [
+    "minecraft:clay"
+  ],
+  "recipes": [
+    "create:milling/clay",
+    "supplementaries:statue",
+    "tconstruct:smeltery/seared/grout_multiple"
+  ]
+}

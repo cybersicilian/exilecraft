@@ -485,7 +485,7 @@ def hand_feeds(plans, early):
             require(row is base or "alternatives" not in row, f"{name}: nested feeds")
             require(all(type(row[k]) is int and 0 < row[k] <= limit
                         for k, limit in (("cost", 64), ("count", 64), ("recovery", 72000))), f"{name}: bad charge")
-            require("requires_mod" not in row or row["requires_mod"] == product.split(":")[0],
+            require("requires_mod" not in row or row["requires_mod"] in {key.split(":")[0], product.split(":")[0]},
                     f"{name}: wrong supplier")
             available = max(early["frame:" + name], early[key])
             require(early[product] <= available, f"{name}: {key} skips the gate for {product}")

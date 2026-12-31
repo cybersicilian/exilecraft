@@ -91,7 +91,7 @@
       "energy": 2000
     },
     {
-      "input": "minecraft:clay",
+      "input": "#exile_core:pottery/clay_blocks",
       "result": "minecraft:terracotta",
       "count": 1,
       "ticks": 16000,

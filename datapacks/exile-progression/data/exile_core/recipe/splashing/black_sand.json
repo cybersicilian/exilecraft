@@ -1,9 +1,13 @@
 {
-  "_comment": "Washing black sand separates magnetite/iron oxide grains (#3351).",
+  "_comment": "Wash away the magnetite. Keep the sand and the existing iron oxide roll (#3351).",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_wilderness"
     }
   ],
   "type": "create:splashing",
@@ -13,6 +17,9 @@
     }
   ],
   "results": [
+    {
+      "id": "minecraft:sand"
+    },
     {
       "chance": 0.5,
       "id": "chemlib:iron_oxide_dust"

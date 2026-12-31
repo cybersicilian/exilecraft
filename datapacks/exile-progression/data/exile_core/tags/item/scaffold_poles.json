@@ -1,0 +1,19 @@
+{
+  "_comment": "Straight poles for tied staging. Keep bamboo planks and livestock feed species-specific.",
+  "replace": false,
+  "values": [
+    "minecraft:bamboo",
+    {
+      "id": "wok_and_bowl:rattan_cane",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:withy",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:reed",
+      "required": false
+    }
+  ]
+}

@@ -53,7 +53,7 @@ Ordinary candle recipes still use their own wax rules.
 
 | Role | Recipes (live) | Members |
 | --- | --- | --- |
-| `#exile_core:binders` | 63: leads (3), Create's sticker, super glue and sticky piston, the frogport (2), sealant, chalk box, packing tape, Tinkers' book, Tide's 33 bobbers, Garnished's 17 mastic resins, the plunger launcher | slime balls (`#c:slime_balls`, `#c:slimeballs`), dough (`#c:foods/dough`), both rice balls, steamed sticky rice, honey bottle, pewen sap, hide glue, congealed blood |
+| `#exile_core:binders` | Leads (3), Create's sticker, super glue and sticky piston, the frogport (2), sealant except wheat dough, chalk box, packing tape, Tinkers' book, Tide's 33 bobbers, Garnished's 17 mastic resins, the plunger launcher | slime balls (`#c:slime_balls`, `#c:slimeballs`), dough (`#c:foods/dough`), both rice balls, steamed sticky rice, honey bottle, pewen sap, hide glue, congealed blood |
 | `#exile_core:gelling_agents` | 35: Fruits Delight's 22 jellos, Twilight Delight's 8 jellies, Goety Delight's two jellies and pudding, hemolymph jelly, marshmallow | slime balls, hide glue |
 
 Left slime-only: the slime block, bouncy cube, bounce glyph, grapple and tidal foci, Tinkers' earth slime (congealed
@@ -86,6 +86,10 @@ parts that take glue are gated by their andesite and brass, leads by husbandry.
 
 **Call 7a. Honey is a binder too.** A honey bottle joins `#exile_core:binders` (Botania's lens glue and Chisels &
 Bits' sealant already take honey and slime alike). The crafting grid hands the bottle back.
+
+Sealant uses the same binder group with wheat dough removed. Honey and wheat dough already make a
+sweet bun. Both lead patterns and the bound book keep their binder alternatives in the Mechanical Crafter.
+See [Regional Supplies](variant-supplies.md) for the powered recipe and overlap checks.
 
 ## Cordage, wax and feathers (built, #1631)
 

@@ -10,7 +10,11 @@
     ]
   ],
   "keys": {
-    "B": "minecraft:cobblestone",
+    "B": [
+      "minecraft:cobblestone",
+      "#c:cobblestones",
+      "#exile_core:quarried_stone"
+    ],
     "S": [
       "minecraft:oak_log",
       "#minecraft:logs"
@@ -58,6 +62,22 @@
           "recovery": 40,
           "output": "minecraft:clay_ball",
           "count": 1
+        },
+        {
+          "input": "immersive_weathering:silt",
+          "cost": 1,
+          "recovery": 40,
+          "output": "minecraft:gravel",
+          "count": 1,
+          "requires_mod": "immersive_weathering"
+        },
+        {
+          "input": "exile_wilderness:black_sand",
+          "cost": 1,
+          "recovery": 40,
+          "output": "minecraft:sand",
+          "count": 1,
+          "requires_mod": "exile_wilderness"
         }
       ]
     },

@@ -120,7 +120,7 @@ def main(argv=None):
                   f"{len(captured & inv.changed):,} fitted in place.")
         if args.pack_materials:
             write_grids(inv, args.pack_materials)
-        regional = check_variant_supplies.audit(pack, root / "providers", args.supply_survey)
+        regional = check_variant_supplies.audit(pack, root / "providers", args.supply_survey, fitted=True)
         count += report("Regional supplies after fitting", regional)
         count += review(inv, economy, prior, args.routes)
         if args.mixed:

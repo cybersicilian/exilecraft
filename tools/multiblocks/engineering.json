@@ -303,7 +303,8 @@
       "F": [
         "minecraft:cobblestone",
         "#c:cobblestones",
-        "minecraft:stone_bricks"
+        "minecraft:stone_bricks",
+        "#exile_core:quarried_stone"
       ],
       "W": [
         "minecraft:oak_log",
@@ -319,7 +320,8 @@
         "minecraft:cobblestone",
         "#c:cobblestones",
         "minecraft:bricks",
-        "minecraft:mud_bricks"
+        "minecraft:mud_bricks",
+        "#exile_core:quarried_stone"
       ],
       "P": [
         "minecraft:oak_log",
@@ -766,6 +768,13 @@
       ],
       "c": "ae2:quartz_glass",
       "g": "chemlib:silver_metal_block"
+    },
+    "gravel_riddle": {
+      "B": [
+        "minecraft:cobblestone",
+        "#c:cobblestones",
+        "#exile_core:quarried_stone"
+      ]
     }
   },
   "panels": {

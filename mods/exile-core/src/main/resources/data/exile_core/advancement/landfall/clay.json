@@ -19,7 +19,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "minecraft:clay_ball",
+        "match": "#exile_core:pottery/clay",
         "count": 4
       }
     },

@@ -14,54 +14,16 @@ from pathlib import Path
 
 import check_foods
 import petals
+import quarry as stone
+import regional_routes
 import world
 from manufacturing.conflicts import added_conflicts
 from manufacturing.inventory import Tags, outputs, slots
 
-ROOT = Path(world.ROOT)
-DATA = Path(world.DP)
-CORE = ROOT / "mods/exile-core/src/main/resources/data/exile_core"
+from regional_sources import (CORE, DATA, ROOT, WILD, block_table, entries, live,
+                              members, missing, read)
+
 TINKERS = ROOT / "mods/exile-tinkers/src/main/resources/data/exile_tinkers"
-WILD = ROOT / "mods/exile-wilderness/src/main/resources/data/exile_wilderness"
-RETIRED = {"cut", "merge", "hide"}
-
-
-def read(path):
-    return json.loads(path.read_bytes())
-
-
-def entries(values):
-    return {v if isinstance(v, str) else v["id"] for v in values}
-
-
-def members(pack, kind, name):
-    """Resolve the pack's block and entity additions, which aren't item tags."""
-    def visit(key, seen):
-        if key in seen:
-            raise ValueError(f"Recursive {kind} tag {key}")
-        ns, path = key.split(":")
-        values = set(pack.tags.get(f"{ns}:{kind}/{path}", ()))
-        file = DATA / ns / "tags" / kind / (path + ".json")
-        if file.exists():
-            row = read(file)
-            if row.get("replace"):
-                values.clear()
-            values.update(entries(row["values"]))
-            values.difference_update(entries(row.get("remove", ())))
-        result = {k for k in values if not k.startswith("#")}
-        for nested in values - result:
-            result.update(visit(nested[1:], seen | {key}))
-        return result
-    return visit(name, set())
-
-
-def live(pack, item):
-    return item in pack.items and pack.last.get(item, {}).get("change") not in RETIRED
-
-
-def missing(label, expected, actual):
-    if absent := set(expected) - set(actual):
-        yield f"{label} missing {', '.join(sorted(absent))}"
 
 
 def receives(tags, recipe, expected, minimum=1):
@@ -238,10 +200,6 @@ def hand_drops(tree):
             yield from hand_drops(child)
 
 
-def block_table(tables, item):
-    return tables.get(item.replace(":", ":blocks/")) or {}
-
-
 def gathered(pack, tags, tables, stats):
     grass = members(pack, "block", "exile_core:field_grasses")
     fibre = members(pack, "block", "exile_tinkers:yields_plant_fibre")
@@ -324,15 +282,7 @@ def workshops(pack, tags, tables, stats):
             yield f"{rock} has no mining drops to review"
         quarry.update(drops)
     families = read(CORE / "exile/families/pack.json")["families"]
-    for variant in families["stone"]["variants"].values():
-        forms = variant["members"]
-        raw = forms.get("raw", {}).get("item", "")
-        if raw.startswith("exile_frontier:") or raw == "exile_wilderness:petrified_log":
-            continue
-        for shape in ("raw", "cobbled"):
-            item = forms.get(shape, {}).get("item")
-            if item and live(pack, item):
-                quarry.add(item)
+    quarry.update(item for item in stone.stone_forms() if live(pack, item))
     yield from check_job(pack, tags, "Fieldstone", quarry, (
         "exile_core:quern", "exile_core:spalling_stone", "exile_core:primitive_machine_frame",
         "exile_core:bench_vise", "minecraft:lever", "botania:petal_apothecary"))
@@ -447,13 +397,15 @@ def supply_grids(pack, tags):
     A pair of cattails is sticks. Four reeds make thatch. An overlapping
     shapeless recipe can intercept either even when the tags differ.
     """
-    batches = {"exile_core:fibre_from_cuttings"}
+    batches = {"exile_core:fibre_from_cuttings", "chiselsandbits:sealant"}
     for path, _ in petals.recipes():
         ns, _, *parts = path.relative_to(DATA).with_suffix("").parts
         batches.add(ns + ":" + "/".join(parts))
     roles = {"paper_stalks", "workshop_planks", "rough_stone", "dairy_pails", "bottling_pails",
              "flour_grains", "foraged_mushrooms", "frying_eggs", "cooking_eggs",
-             "aggregate_gravel", "aggregate_sand", "glass_sand"}
+             "aggregate_gravel", "aggregate_sand", "glass_sand",
+             "moulding_clay", "packed_clay", "scaffold_poles", "felting_furs",
+             "binders", "luminants", "clear_glass", "weaving_stalks"}
     jobs = {e.recipe for e in pack.rewrites if e.landed and Path(e.source).stem in roles}
     prior = {rid: pack.original.get(rid, row) if rid in jobs else row
              for rid, row in pack.recipes.items() if rid not in batches}
@@ -472,6 +424,9 @@ def supply_sources(pack, tags, tables):
     resources = ("_ore", "sand", "gravel", "grass", "_log", "stone", "shale", "marble", "tuff", "dirt",
                  "snow", "mud", "clay", "netherrack", "moss", ":ice", "_ice", "cactus", "vine", "vines", "planks")
     hidden = tags.items("c:hidden_from_recipe_viewers")
+    local = (tags.items("exile_core:quarried_stone") | tags.items("exile_core:pottery/clay_blocks")
+             | regional_routes.STALKS | regional_routes.POLES
+             | {regional_routes.SILT, regional_routes.BLACK, "wok_and_bowl:rattan_branch"})
     for key, table in tables.items():
         if ":entities/" in key:
             source = key.replace(":entities/", ":")
@@ -480,7 +435,7 @@ def supply_sources(pack, tags, tables):
             kind = "species"
         elif ":blocks/" in key:
             source = key.replace(":blocks/", ":")
-            if source not in names["flora"] and not source.endswith(resources):
+            if source not in local and source not in names["flora"] and not source.endswith(resources):
                 continue
             kind = "flora"
         else:
@@ -530,7 +485,7 @@ def write_survey(path, pack, tags, tables):
         writer.writerows(survey_rows(pack, tags, supply_sources(pack, tags, tables)))
 
 
-def audit(pack, index, survey=None):
+def audit(pack, index, survey=None, *, fitted=False):
     tags = Tags(pack)
     stats = Counter()
     tables = check_foods.loot_tables(index)
@@ -539,7 +494,8 @@ def audit(pack, index, survey=None):
     problems = [*garden(pack, tags, stats), *gathered(pack, tags, tables, stats),
                 *herds(pack, stats), *monster_drops(pack, tags, stats),
                 *workshops(pack, tags, tables, stats), *fieldwork(pack, tags, tables),
-                *kitchen(pack, tags, stats), *supply_grids(pack, tags)]
+                *kitchen(pack, tags, stats), *supply_grids(pack, tags),
+                *regional_routes.audit(pack, tags, tables, index, stats, fitted=fitted)]
     print("Regional supplies", ", ".join(f"{n} {name}" for name, n in sorted(stats.items())))
     return problems
 

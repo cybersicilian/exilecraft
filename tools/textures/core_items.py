@@ -5,6 +5,7 @@ Lit from the top-left, rimmed in the darkest shade of each sprite's own material
   layer0 (tinted by BrewItem.tint) under the vessel in layer1, as vanilla's potion does, so the vessel's interior
   stays clear and each liquid fills exactly that interior.
 - The cloak clasp overlay (layer1 over the dyed cloak).
+- Loose fur, bundled bristles and tail hair for felting.
 The other items are ChatGPT drafts fitted to the grid (item_drafts.py, docs/sprite-style.md).
 
     python3 tools/textures/core_items.py                      # write the textures
@@ -133,6 +134,88 @@ def cloak_clasp() -> Canvas:
     return c
 
 
+# Brushed fibres. The two soft coats are loose tufts. The longer fibres are tied at the root.
+COAT_COLOURS: Legend = {
+    **pal("hedgehog_dark_fur", "0123"), **pal("hedgehog_fur", "__45"),
+    **pal("lizard_tan_throat", "_67"), **pal("rat_fur_white", "abcdef"),
+    **pal("ape_fur", "ABCDEF"), **pal("linen", "uvwxyz"),
+}
+COATS = {
+    "capybara_fur": [
+        "................",
+        "..........00....",
+        "......00.050....",
+        ".....0600540.00.",
+        "....05505530540.",
+        "...054555445330.",
+        ".0056544435420..",
+        ".065543543330...",
+        ".05454543423000.",
+        ".0543443233430..",
+        "..03323233320...",
+        "..0233231220....",
+        "...01212200.....",
+        "....00000.......",
+        "................",
+        "................",
+    ],
+    "gazelle_fur": [
+        "................",
+        ".....0......0...",
+        ".....060..060...",
+        "....056500750...",
+        "....056565650...",
+        "..00565756440...",
+        "..05767545340...",
+        "...056554324500.",
+        "...0fed5432140..",
+        "..0efedc42120...",
+        "..0fdecba320....",
+        "...0edcba20.....",
+        "...0bbaa00......",
+        "....0000........",
+        "................",
+        "................",
+    ],
+    "boar_bristles": [
+        "................",
+        "....A..A........",
+        "..A.AE.AE..A....",
+        "..AaACAAF.AE.A..",
+        "..AFACADaAEDAF..",
+        "..AEAaADFAECDA..",
+        "...DEADCDEADA...",
+        "...ACDEADCDA....",
+        "....ACDCDCAA....",
+        "....AABBAAxA....",
+        "....AAzyxwA.....",
+        "....AyxwAAA.....",
+        ".....AADCEA.....",
+        "......ADCAA.....",
+        ".......AA.......",
+        "................",
+    ],
+    "zebra_tail_hair": [
+        "................",
+        "..........AAA...",
+        ".........AefCA..",
+        "........AyyxA...",
+        "........AxwCA...",
+        ".......AeDBAA...",
+        "......AefECaA...",
+        ".....AfeDAdeCA..",
+        "....AfeDAAcdDA..",
+        "...AeeDA.AcCDA..",
+        "..AedDA.AcDEA...",
+        ".AedDA.AcdDA....",
+        ".AcAA.AabAA.....",
+        ".AA..AAA........",
+        "................",
+        "................",
+    ],
+}
+
+
 # ---------------------------------------------------------------- the set
 
 def sprites() -> dict[str, Canvas]:
@@ -147,6 +230,7 @@ def sprites() -> dict[str, Canvas]:
     out["draught_liquid"] = liquid(DRAUGHT, 7)
     out["coating_liquid"] = liquid(COATING, 9)
     out["cloak_clasp"] = cloak_clasp()
+    out.update({name: ascii_canvas(art, COAT_COLOURS) for name, art in COATS.items()})
     return out
 
 

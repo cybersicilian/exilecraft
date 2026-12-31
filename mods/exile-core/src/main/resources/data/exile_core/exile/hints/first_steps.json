@@ -68,7 +68,7 @@
   },
   "first_clay": {
     "trigger": "pickup",
-    "match": "minecraft:clay_ball",
+    "match": "#exile_core:pottery/clay",
     "text": "exile_core.hint.first_clay",
     "delay": 10,
     "tooltip": true

@@ -8,7 +8,7 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "item": "minecraft:clay"
+      "tag": "exile_core:pottery/clay_blocks"
     }
   ],
   "results": [

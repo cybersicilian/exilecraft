@@ -118,7 +118,7 @@ immersive_weathering,immersive_weathering:thin_ice,Thin Ice,block,0,Still water 
 immersive_weathering,immersive_weathering:ice_sickle,Ice Sickle,item,-,Cut (rule 6),,,,cut,datapack,tconstruct:kama,
 immersive_weathering,mechanic:soils,"Loam, silt, sandy dirt, earthen clay, permafrost",mechanic,0,Generate in the world; loam is mixed by hand,,,,keep,core-hook,Exile Core soil model (#21),"verb: soils: loamy, silty, sandy and earthen clay farmland each carry their own N-P-K base, fallow recovery and drainage: sand washes an amendment's surplus out fast, clay holds it (SoilTable, data/exile_core/exile/soil/default.json; #2501, #2604)"
 immersive_weathering,immersive_weathering:loam,,block,0,World blocks and their weathered forms,,,,keep,none,,
-immersive_weathering,immersive_weathering:silt,,block,0,World blocks and their weathered forms,,,,keep,none,,
+immersive_weathering,immersive_weathering:silt,Silt,block,0,Dig sediment along the water.,,,,keep,none,,"Sift or mill into gravel. Crush the gravel for sand, mill it for flint or wash the original silt for a clay ball."
 immersive_weathering,immersive_weathering:sandy_dirt,,block,0,World blocks and their weathered forms,,,,keep,none,,
 immersive_weathering,immersive_weathering:earthen_clay,,block,0,World blocks and their weathered forms,,,,keep,none,,
 immersive_weathering,immersive_weathering:permafrost,,block,0,World blocks and their weathered forms,,,,keep,none,,

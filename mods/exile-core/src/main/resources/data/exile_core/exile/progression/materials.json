@@ -5143,6 +5143,11 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:boar_bristles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:brass_chain",
       "act": 1,
       "change": "keep",
@@ -5311,6 +5316,11 @@
       "skill": "engineering",
       "level": 15,
       "station": "createaddition:rolling_mill"
+    },
+    {
+      "id": "exile_core:capybara_fur",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "exile_core:cast_iron_bricks",
@@ -5547,6 +5557,11 @@
     {
       "id": "exile_core:fulgurium_dust",
       "act": 10,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:gazelle_fur",
+      "act": 1,
       "change": "keep"
     },
     {
@@ -6177,6 +6192,11 @@
       "act": 1,
       "change": "keep",
       "station": "exile:clay_bench"
+    },
+    {
+      "id": "exile_core:zebra_tail_hair",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "exile_core:zinc_chain",

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 11:10 MST, by codex-mcp-client: Production Orders (#3848). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 11:27 MST, by codex-mcp-client: Regional Supplies (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-31 · [Signal Wire](http://exo/office/o-bf13c91d81cc) · #3838.** Levels 0–15, Extract dials, powered controls and wired relay recipes. Run SignalWireGameTest and check mixed colours after the hold.
 
-**2026-12-31 · [Regional Supplies](docs/progression/variant-supplies.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Local plants, livestock, game, monsters and rock now supply 414 existing recipes and 16 new ones. Pinned and cached generated recipes replayed offline. No pack build. At the next authorized survival check, try Hydroangeas, grass, a stone quern, crop credit, milk returns and regional loot.
+**2026-12-31 · [Regional Supplies](docs/progression/variant-supplies.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Local rock, clay, silt, black sand, coats and stalks reach frames, crafting and the Ledger. Offline replay and 12 failure cases passed. Build held. See guide for survival checks.
 
 **2026-12-31 · [Guide #3774](http://exo/office/o-aed73d0a1fc9)** · Private .9 passed 38/38.
 
@@ -519,6 +519,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 11:27 MST** · codex-mcp-client · `h-433b69` — Regional Supplies (#3838). **Next:** Keep the build hold.
 - **2026-12-31 11:10 MST** · codex-mcp-client · `h-c04b32` — Production Orders (#3848). **Next:** Serial #3849.
 <!-- /composite:deltas -->
 

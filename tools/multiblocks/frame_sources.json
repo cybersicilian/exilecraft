@@ -1248,7 +1248,7 @@
   },
   "chipped:mason_table": {
     "recipe": "minecraft:workbench/mason_table",
-    "hint": "Assemble 3 bricks, 2 cobblestone, 3 logs and a spare crafting stump. Use the side of the finished table for stonecutting."
+    "hint": "Fit 3 bricks, 2 rough stones, 3 logs and a spare crafting stump together. Use the side of the table to dress local rock into cobblestone."
   },
   "chipped:tinkering_table": {
     "recipe": "minecraft:workbench/tinkering_table",
@@ -2217,7 +2217,7 @@
   },
   "exile_core:rain_cistern": {
     "recipe": "exile_core:rain_cistern",
-    "hint": "Set a woven panel above a clay ball and surround them with seven stone bricks. Catch rain outside or under a Spring House roof."
+    "hint": "Set a woven panel above a clay ball of any colour and surround them with 7 stone bricks. Catch rain outside or under a Spring House roof."
   },
   "exile_core:raw_hide": {
     "action": "hunt",
@@ -2437,6 +2437,10 @@
     "requires": [
       "alloyed:steel_ingot"
     ]
+  },
+  "exile_wilderness:black_sand": {
+    "action": "dig",
+    "hint": "Dig Black Sand Coast beaches. Sift one for clean sand or wash one to recover sand and sometimes iron oxide."
   },
   "exile_wilderness:crystal_glass": {
     "recipe": "exile_core:mixing/crystal_glass",
@@ -2787,6 +2791,10 @@
     "action": "hunt",
     "hint": "Recover the heart of an elder lightning dragon. Check its element against the forge you are building."
   },
+  "immersive_weathering:silt": {
+    "action": "dig",
+    "hint": "Dig silt from riverbanks or swamps. Sift or mill one for gravel, or wash one for a clay ball."
+  },
   "immersiveengineering:blastbrick": {
     "recipe": "immersiveengineering:crafting/blastbrick",
     "hint": "Set 4 bricks and 4 Nether Bricks around a Tuyere Liner for 3 Blast Bricks. Prepare 9 batches for the 27-block furnace."
@@ -3029,11 +3037,11 @@
   },
   "minecraft:clay": {
     "recipe": "minecraft:clay",
-    "hint": "Set 4 balls of clay in a square. Put the block through the kiln hatch for terracotta."
+    "hint": "Pack 4 matching clay balls. Fire any colour for terracotta or mill the block into 4 plain clay balls."
   },
   "minecraft:clay_ball": {
     "action": "dig",
-    "hint": "Dig clay from a riverbed. Keep a ball for a cistern and form the rest into brick blanks."
+    "hint": "Dig riverbed clay of any colour, sift 2 mud or wash silt. Use clay balls for the cistern and brick blanks."
   },
   "minecraft:clock": {
     "recipe": "minecraft:clock",
@@ -3060,7 +3068,7 @@
   },
   "minecraft:cobblestone": {
     "action": "mine",
-    "hint": "Mine stone with the bound flint pickaxe. Set one cobblestone on either side of a stripped oak log to start the Sifter.",
+    "hint": "Mine stone with a pickaxe or dress local rock on the side of a Mason Table. Local rock also fits the Sifter, Storehouse and Windmill.",
     "requires": [
       "tconstruct:pickaxe"
     ]
@@ -3176,7 +3184,7 @@
   },
   "minecraft:flint": {
     "action": "gather",
-    "hint": "Search the Wake Hall supply barrels near the south door for 2 to 4 flint. Save one for a Knife Blade and one for a Pick Head. Gravel can also drop flint."
+    "hint": "Find 2 to 4 flint in the Wake Hall supply barrels by the south door. Save one for a Knife Blade and one for a Pick Head. Sift 3 gravel for another flint."
   },
   "minecraft:flower_pot": {
     "recipe": "minecraft:flower_pot",
@@ -3220,7 +3228,7 @@
   },
   "minecraft:gravel": {
     "action": "dig",
-    "hint": "Dig a gravel bank or riverbed. Sift 3 gravel for 1 flint."
+    "hint": "Dig gravel, sift silt or mill cobblestone from the Mason Table. Sift 3 gravel for 1 flint."
   },
   "minecraft:green_dye": {
     "recipe": "minecraft:green_dye",
@@ -3591,7 +3599,7 @@
   },
   "minecraft:sand": {
     "action": "dig",
-    "hint": "Dig pale sand along a river or beach. Reserve 4 for each batch of Lead Glass."
+    "hint": "Dig pale sand or sift black sand. Reserve 4 for each batch of Lead Glass."
   },
   "minecraft:sandstone": {
     "recipe": "minecraft:sandstone",
@@ -3732,7 +3740,7 @@
   },
   "minecraft:sugar_cane": {
     "action": "cut",
-    "hint": "Cut reeds at the water’s edge. Leave the bottom stem to regrow."
+    "hint": "Cut cane at the water’s edge. Leave the bottom stem. Reed, rush and cattail also work for paper and the Rune of Water."
   },
   "minecraft:terracotta": {
     "action": "fire",
@@ -3800,7 +3808,7 @@
   },
   "minecraft:white_wool": {
     "action": "gather",
-    "hint": "Shear a white sheep with a kama. Let it graze between cuts.",
+    "hint": "Shear a white sheep with a kama or join 4 string. Felt 4 tufts from brushed animals into brown wool and wash it in a fan’s water stream.",
     "requires": [
       "tconstruct:kama"
     ]
@@ -4256,7 +4264,7 @@
   },
   "tconstruct:grout": {
     "recipe": "tconstruct:smeltery/seared/grout",
-    "hint": "Mix a ball of clay, sand and gravel to make 2 grout."
+    "hint": "Mix a ball of any clay with sand and gravel for 2 grout. For 8 grout, combine a clay block with 4 sand and 4 gravel."
   },
   "tconstruct:kama": {
     "action": "fit",

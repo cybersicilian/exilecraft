@@ -22,7 +22,7 @@
       "item": "minecraft:bone_meal"
     },
     {
-      "item": "minecraft:sugar_cane"
+      "tag": "exile_core:paper_stalks"
     },
     {
       "tag": "c:tools/fishing_rod"

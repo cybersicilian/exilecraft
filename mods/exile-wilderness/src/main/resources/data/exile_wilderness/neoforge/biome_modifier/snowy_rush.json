@@ -1,0 +1,13 @@
+{
+  "_comment": "Rush grows on soil before the first snow. Alpine Whispers removes the ordinary cane patch here.",
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:snowy_plains",
+  "features": "exile_wilderness:rush_scattered",
+  "step": "vegetal_decoration",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alpinewhispers"
+    }
+  ]
+}

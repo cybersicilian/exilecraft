@@ -1,0 +1,26 @@
+{
+  "_comment": "Place the river patch at jungle water edges. Use a distinct placement to avoid cross-biome feature ordering cycles.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bloomingnature"
+    }
+  ],
+  "feature": "bloomingnature:vegetation/river_reed_patch",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

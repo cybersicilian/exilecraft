@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.pottery.ClaySeams;
 import com.cybersicilian.exile_core.pottery.PotteryStorageBlock;
@@ -143,7 +144,7 @@ public final class FieldCraft {
         add("gemcutting.test_fit", "a cut gem and off-hand gear", "Preview the socket effect without spending the stone. Right-click a cut gem with a gold nugget to make a setting instead. Hold the setting off hand for luck.",
                 c -> GemcuttingPerks.cut(c.h) && !c.o.isEmpty(), GemcuttingPerks::testFit);
         add("gemcutting.streak_test", "a vein or gem-bearing rock and off-hand clay or unfired pottery", "Look at exposed ore with clay or unfired pottery off hand. Compare touching faces with the Heartstone threshold. Other gem-bearing rock shows a possible find.",
-                c -> c.block && c.off("unfired_.*|clay_ball") && StreamStones.sample(c)!=null, StreamStones::streak);
+                c -> c.block && (c.off("unfired_.*") || c.o.is(PotteryRegistry.CLAY)) && StreamStones.sample(c)!=null, StreamStones::streak);
         add("gemcutting.pan_for_chips", "twelve gravel, an off-hand bowl and flowing water", "Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine.",
                 StreamStones::canPan, StreamStones::pan);
         add("improvised_weapons.chair_leg", "a wooden chair", "Break a held chair into a club with extra knockback.",
@@ -153,7 +154,7 @@ public final class FieldCraft {
         add("licking.salt_lick", "stone", "Taste the rock for salt.",
                 c -> c.block && c.s.isSolid(), c -> c.say(name(c.s).contains("salt")?"Salty":"Plain"));
         add("pottery.wedge_the_clay", "three clay balls on a board", "Knead a flowerpot blank. Join two wedged blanks to fire immediately.",
-                c -> c.h.is(Items.CLAY_BALL) && c.h.getCount()>=3 && c.edit() && (c.s.is(BlockTags.PLANKS) || c.at(".*board")), c -> {
+                c -> c.h.is(PotteryRegistry.CLAY) && c.h.getCount()>=3 && c.edit() && (c.s.is(BlockTags.PLANKS) || c.at(".*board")), c -> {
             var blank=item("exile_core:unfired_flower_pot");
             if(blank.isEmpty()) return false;
             ClaySeams.wedge(blank);

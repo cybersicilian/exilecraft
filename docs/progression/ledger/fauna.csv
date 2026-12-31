@@ -148,7 +148,7 @@ alexsmobs,mob:alexsmobs:fly,Fly,mob,0,Found in overworld; level band 1,,,,keep,n
 alexsmobs,mob:alexsmobs:flying_fish,Flying Fish,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Exocoetus volitans
 alexsmobs,mob:alexsmobs:frilled_shark,Frilled Shark,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Chlamydoselachus anguineus
 alexsmobs,mob:alexsmobs:froststalker,Froststalker,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Crystallosaurus insidians
-alexsmobs,mob:alexsmobs:gazelle,Gazelle,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Eudorcas thomsonii
+alexsmobs,mob:alexsmobs:gazelle,Gazelle,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Eudorcas thomsonii. Brush a fed adult for Gazelle Fur.
 alexsmobs,mob:alexsmobs:gelada_monkey,Gelada Monkey,mob,2,Found in mountain; level band 200,,,,keep,none,,Scientific name Theropithecus gelada
 alexsmobs,mob:alexsmobs:giant_squid,Giant Squid,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Architeuthis dux
 alexsmobs,mob:alexsmobs:gorilla,Gorilla,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Gorilla gorilla
@@ -268,9 +268,9 @@ naturalist,mob:naturalist:bear,Bear,mob,1,Found in forest; level band 100,,,,kee
 naturalist,mob:naturalist:bird,Bird,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Cardinalis cardinalis
 naturalist,mob:naturalist:black_bear,Black Bear,mob,1,Found in forest; level band 100,,,,keep,none,,Scientific name Ursus americanus
 naturalist,mob:naturalist:blobfish,Blobfish,mob,3,Found in deep ocean; level band 300 (spawn removed),,,,worldgen,datapack,alexsmobs:blobfish (bursts when hauled up from the deep),Duplicate animal; Psychrolutes marcidus. Page kept for eggs and kin
-naturalist,mob:naturalist:boar,Boar,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Sus scrofa
+naturalist,mob:naturalist:boar,Boar,mob,0,Found in forest; level band 1,,,,keep,none,,Scientific name Sus scrofa. Brush a fed adult for Boar Bristles.
 naturalist,mob:naturalist:butterfly,Butterfly,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,"Bok's butterflies (40 species, the Bug Collector's Bible)",Duplicate animal; Pieris rapae. Page kept for eggs and kin
-naturalist,mob:naturalist:capybara,Capybara,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Hydrochoerus hydrochaeris
+naturalist,mob:naturalist:capybara,Capybara,mob,3,Found in jungle; level band 300,,,,keep,none,,"Scientific name Hydrochoerus hydrochaeris. Also found in swamps. Feed cane, reed, cattail, rush or melon and brush a fed adult for Capybara Fur."
 naturalist,mob:naturalist:caterpillar,Caterpillar,mob,0,Found in plains; level band 1 (spawn removed),,,,worldgen,datapack,Bok's butterflies' caterpillars,Duplicate animal; Pieris rapae. Page kept for eggs and kin
 naturalist,mob:naturalist:catfish,Catfish,mob,0,Found in river; level band 1 (spawn removed),,,,worldgen,datapack,"alexsmobs:catfish (three sizes, swallows items)",Duplicate animal; Silurus glanis. Page kept for eggs and kin
 naturalist,mob:naturalist:clam,Clam,mob,0,Found in beach; level band 1 (spawn removed),,,,worldgen,datapack,"spawn:clam (shell fragments, clam cases, chowder, pigment variants)","Its loot gives spawn:clam, not the hidden naturalist:clam_meat (loot: naturalist/loot_table/entities/clam.json, #1403); Duplicate animal; Mercenaria mercenaria. Page kept for eggs and kin"
@@ -306,7 +306,7 @@ naturalist,mob:naturalist:tortoise,Tortoise,mob,3,Found in jungle; level band 30
 naturalist,mob:naturalist:turkey,Turkey,mob,0,Found in forest; level band 1 (spawn removed),,,,worldgen,datapack,"hybrid_birds:turkey (the live bird; Autumnity's roast is the dish, #657)",Duplicate animal; Meleagris gallopavo. Page kept for eggs and kin
 naturalist,mob:naturalist:vulture,Vulture,mob,3,Found in badlands; level band 300,,,,keep,none,,Scientific name Cathartes aura
 naturalist,mob:naturalist:whale,Whale,mob,3,Found in deep ocean; level band 300,,,,keep,none,,Scientific name Megaptera novaeangliae
-naturalist,mob:naturalist:zebra,Zebra,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Equus quagga
+naturalist,mob:naturalist:zebra,Zebra,mob,1,Found in savanna; level band 100,,,,keep,none,,Scientific name Equus quagga. Brush a fed adult for Zebra Tail Hair.
 variantsandventures,mob:variantsandventures:gelid,Gelid,mob,2,Found in snowy; level band 200,,,,keep,none,,Scientific name Necrosus vulgaris glacialis
 variantsandventures,mob:variantsandventures:murk,Murk,mob,3,Found in ocean; level band 300,,,,keep,none,,Scientific name Ossarius sagittarius submersus
 variantsandventures,mob:variantsandventures:thicket,Thicket,mob,3,Found in jungle; level band 300,,,,keep,none,,Scientific name Necrosus vulgaris silvestris
@@ -333,7 +333,7 @@ naturalist,naturalist:knapsack,Knapsack,item,-,Recipe removed,,,,cut,datapack,so
 naturalist,recipe:naturalist:spectral_arrow_from_glow_goop,Spectral arrow from glow goop,recipe,-,Recipe removed,,,,cut,datapack,minecraft:spectral_arrow,Second recipe for the same output (one-mod rule)
 naturalist,recipe:naturalist:leather_from_smelting_hide,Leather from smelting hide,recipe,-,Recipe removed,,,,cut,datapack,minecraft:leather,"Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"
 naturalist,naturalist:hide,Hide,item,0,"Boar, elephant, rhino, komodo dragon",,,,keep,datapack,,"verb: tans: in #exile_core:raw_hides, barked with two bark strips (exile_core:barked_hide) and dried to leather on a drying rack (food/campfire/DryingRackTakes) (#21, #2506)"
-naturalist,naturalist:fur,Fur,item,0,"Bears, big cats, mammoth, rats, moles",,,,keep,none,,The design's fur lining (cold modifier); gear family to pick it up
+naturalist,naturalist:fur,Fur,item,0,"Bears, big cats, mammoth, rats, moles",,,,keep,none,,"Fur lining or felting. Four tufts of fur, hair or bristles make brown wool."
 naturalist,naturalist:fat,Fat,item,0,"Boar, mammoth, whale",,,,keep,none,,"Lard and blubber: cooking fat, soap, lamp oil (industry); renders to tallow, a wax (#1631)"
 naturalist,naturalist:antler,Antler,item,0,Deer,,,,keep,none,,"In #tconstruct:bones: Tinkers' bone material (handles), venombone once cast in venom"
 naturalist,naturalist:tooth,Tooth,item,0,"Alligator, shark, big cats, snakes",,,,keep,none,,"Fangs: Tinkers Sharpness, 4 points a tooth beside quartz (the design's serrated fangs)"

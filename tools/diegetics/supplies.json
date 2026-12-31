@@ -1049,7 +1049,7 @@
   },
   "minecraft:scaffolding": {
     "recipe": "minecraft:scaffolding",
-    "hint": "Tie 6 bamboo with cordage and a wooden peg for 6 scaffolds. Mechanical Crafters fasten the bamboo without the peg."
+    "hint": "Tie 6 bamboo, rattan, withies or reeds with cordage or canvas for 6 scaffolds. Add a wooden peg by hand. The Mechanical Crafter fastens the poles without a peg."
   },
   "minecraft:short_grass": {
     "action": "gather",

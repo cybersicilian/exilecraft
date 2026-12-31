@@ -1,0 +1,10 @@
+{
+  "role": "#exile_core:scaffold_poles",
+  "stands_for": [
+    "minecraft:bamboo"
+  ],
+  "recipes": [
+    "*minecraft*scaffolding",
+    "*farmersdelight*scaffolding_from_canvas"
+  ]
+}

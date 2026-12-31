@@ -66,6 +66,7 @@ public final class Livestock {
     public static void init(IEventBus modBus) {
         ATTACHMENTS.register(modBus);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Livestock::onInteract);
+        CoatBrushing.init(modBus);
     }
 
     /** Whether the animal last ate in a stable (house/RoomUses, 2026-12-09): it stays fed a day longer. */
@@ -130,7 +131,7 @@ public final class Livestock {
     }
 
     /** An unfed animal turns the bucket away: its own call and a snort at its muzzle. */
-    private static void refuse(Animal animal) {
+    static void refuse(Animal animal) {
         animal.playAmbientSound();
         if (!(animal.level() instanceof ServerLevel level)) return;
         Vec3 muzzle = animal.getEyePosition().add(animal.getLookAngle().scale(animal.getBbWidth() * 0.6));

@@ -1,0 +1,41 @@
+{
+  "_comment": "Brush a fed adult once a day for two of its coat material. Each species is optional.",
+  "values": {
+    "alexsmobs:gazelle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "alexsmobs"
+        }
+      ],
+      "value": "exile_core:gazelle_fur"
+    },
+    "naturalist:boar": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": "exile_core:boar_bristles"
+    },
+    "naturalist:capybara": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": "exile_core:capybara_fur"
+    },
+    "naturalist:zebra": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": "exile_core:zebra_tail_hair"
+    }
+  }
+}

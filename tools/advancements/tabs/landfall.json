@@ -1018,13 +1018,13 @@
       "frame": "goal",
       "icon": "minecraft:clay_ball",
       "title": "Clay",
-      "description": "Gather clay at a riverbank. Sneak and use a ball on flat ground to shape a pot, crock, jar or crucible. Sneak and place it in a pit 1 m deep. Add kindling and fuel, then light the kiln.",
+      "description": "Gather river clay of any colour. Sneak and use a ball on flat ground to shape a pot, crock, jar or crucible. Set the piece in a pit 1 m deep. Add kindling and fuel, then light the kiln.",
       "criteria": [
         {
           "kind": "have",
-          "match": "minecraft:clay_ball",
+          "match": "#exile_core:pottery/clay",
           "count": 4,
-          "say": "4 clay balls"
+          "say": "4 clay balls of any colour"
         },
         {
           "kind": "have",
@@ -1239,7 +1239,7 @@
       "required": false,
       "icon": "create:flywheel",
       "title": "Windmill",
-      "description": "Build a 3×3 tower 5 m high with a door. Cap it with timber and a windmill bearing facing out. Strike it with a hammer to form the tower mill. Its sails appear when the tower forms.",
+      "description": "Build a 3×3 tower of local stone or bricks, 5 m high with a door. Cap it with timber and a windmill bearing facing out. Strike it with a hammer to form the tower mill and its sails.",
       "criteria": [
         {
           "kind": "hint",
@@ -1546,15 +1546,16 @@
       "required": false,
       "icon": "exile_core:sketching_kit",
       "title": "The Surveyor’s Pack",
-      "description": "Plant cane along the bank. Lay three cut canes over a wooden frame for paper. Combine paper or parchment with a feather and a wooden rod for a Sketching Kit.",
+      "description": "Plant cane, reeds, rushes or cattails. Lay 3 stalks over a wooden frame for paper. Combine paper or parchment with a feather and a wooden rod for a Sketching Kit.",
       "frame": "task",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "place",
-          "say": "Plant cane along water",
-          "match": "minecraft:sugar_cane",
-          "count": 3
+          "say": "Plant 3 paper stalks",
+          "match": "minecraft:sugar_cane|#exile_core:ledger/paper_stalks",
+          "count": 3,
+          "tally": "minecraft:sugar_cane"
         },
         {
           "kind": "hint",
@@ -1901,7 +1902,7 @@
       "required": false,
       "icon": "exile_core:storehouse_controller",
       "title": "A Wall of Bins",
-      "description": "Make a storehouse controller with logs, planks and a paper tally. Pin wooden frames into four racks and set them in the walls.",
+      "description": "Lay a 7×5 floor of local stone. Make a storehouse controller with logs, planks and a paper tally. Pin wooden frames into four racks and set them in the walls.",
       "frame": "task",
       "criteria": [
         {
@@ -2067,7 +2068,7 @@
       "required": false,
       "icon": "minecraft:egg",
       "title": "The Barnyard",
-      "description": "Fence a pen and feed a breeding pair. Collect a chicken, duck, goose or emu egg and clip three wool for the house.",
+      "description": "Breed a pair and collect a poultry egg. Shear sheep or brush fed adult boars, gazelles, zebras or capybaras once a day. Felt 4 tufts of fur, hair or bristles into brown wool. Bring 3 wool home.",
       "frame": "goal",
       "criteria": [
         {
@@ -2781,7 +2782,7 @@
       ],
       "icon": "exile_core:riddle_mesh",
       "title": "Sifter",
-      "description": "Set a stripped oak log between two cobblestones. Stand a log on each stone and fit the Sifter Mesh between them. Strike it with a loose stone. Sift gravel, coarse dirt, sand or mud. Try 3 gravel for 1 flint.",
+      "description": "Set a stripped log between two local stones. Stand logs on the stones and fit the mesh between them. Strike with a loose stone. Sift silt for gravel, black sand for sand or 3 gravel for 1 flint.",
       "criteria": [
         {
           "kind": "hint",
@@ -3302,7 +3303,7 @@
       "pillar": "settle",
       "icon": "minecraft:scaffolding",
       "title": "Over the Eaves",
-      "description": "Lash seven sticks with two lengths of cordage for three ladders, or brace bamboo scaffolding with a peg. Place a section to reach the roof.",
+      "description": "Lash 7 sticks with 2 cord lengths for 3 ladders. For scaffolding, tie 6 bamboo, rattan, withies or reeds and brace with a peg. Place a section to reach the roof.",
       "criteria": [
         {
           "kind": "hint",

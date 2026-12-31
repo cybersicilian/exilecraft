@@ -20,8 +20,9 @@
       "trigger": "exile_core:hint",
       "conditions": {
         "trigger": "place",
-        "match": "minecraft:sugar_cane",
-        "count": 3
+        "match": "minecraft:sugar_cane|#exile_core:ledger/paper_stalks",
+        "count": 3,
+        "tally": "minecraft:sugar_cane"
       }
     },
     "c1": {

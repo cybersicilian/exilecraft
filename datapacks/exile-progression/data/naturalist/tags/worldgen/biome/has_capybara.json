@@ -1,0 +1,7 @@
+{
+  "_comment": "Follow the same wetland tag as Naturalist’s sheep removal. Keep its other habitats and spawn weights.",
+  "replace": false,
+  "values": [
+    "#c:is_swamp"
+  ]
+}

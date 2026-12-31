@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.lockpick.Locks;
@@ -30,7 +31,7 @@ final class Hydrology {
 
     /** Use the bank face touching the channel, or the only adjacent channel when aiming from above. */
     static boolean line(PerkAction c, boolean apply) {
-        if (!c.h.is(net.minecraft.world.item.Items.CLAY_BALL) || !c.edit() || !ClayLining.bank(c.s)) return false;
+        if (!c.h.is(PotteryRegistry.CLAY) || !c.edit() || !ClayLining.bank(c.s)) return false;
         Direction side = null;
         for (Direction d : Direction.Plane.HORIZONTAL) {
             var at = c.b.relative(d);

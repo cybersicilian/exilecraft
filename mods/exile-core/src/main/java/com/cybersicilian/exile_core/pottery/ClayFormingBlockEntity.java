@@ -116,7 +116,7 @@ public class ClayFormingBlockEntity extends BlockEntity implements ScenePose {
      */
     @Override
     public boolean pose(ItemStack used) {
-        if (!used.is(Items.CLAY_BALL)) return false;
+        if (!used.is(PotteryRegistry.CLAY)) return false;
         if (pattern == null) {
             start();
             return pattern != null;
@@ -234,7 +234,7 @@ public class ClayFormingBlockEntity extends BlockEntity implements ScenePose {
 
     /** Fill the selected pattern in one operation, accounting for all clay already laid or banked. */
     public boolean pull(ServerPlayer p, ItemStack clay, boolean leave) {
-        if (finished || result == null || pattern == null || level == null || !clay.is(net.minecraft.world.item.Items.CLAY_BALL))
+        if (finished || result == null || pattern == null || level == null || !clay.is(PotteryRegistry.CLAY))
             return false;
         if (leave && (form.voxels()==0 || form.voxels()>=pattern.voxels())) return false;
         for(int y=0;y<ClayPattern.MAX_LAYERS;y++) if(form.extra(pattern,y)!=0)return false;

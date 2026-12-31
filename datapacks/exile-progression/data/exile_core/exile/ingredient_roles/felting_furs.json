@@ -1,0 +1,9 @@
+{
+  "role": "#exile_core:felting_furs",
+  "stands_for": [
+    "alexsmobs:bison_fur"
+  ],
+  "recipes": [
+    "alexsmobs:bison_fur_to_wool"
+  ]
+}

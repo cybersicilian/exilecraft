@@ -89,6 +89,11 @@ for exact ingredients such as Mystical Petals. Keep named dishes, local loot and
 crafts distinct. Check the [source and recipe survey](variant-supplies.md) alongside the
 hand tools, machines and Ledger goals that consume each supply.
 
+A local material can reach a staple through processing. Sift black sand before making glass,
+mill a block of coloured clay for plain clay balls, or brush a fed adult and felt the coat.
+Several local products may share one job. Preserve distinct uses where they make sense, such
+as binding a book with rice paste or congealed blood while reserving elastic blocks for slime.
+
 ## Pack Materials and Progression (#3838)
 
 Use the job of each part and trace its first usable source in the pack. A tool that

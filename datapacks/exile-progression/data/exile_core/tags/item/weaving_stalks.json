@@ -1,8 +1,12 @@
 {
-  "_comment": "Weave the basket with bamboo or local paper stalks. Scaffolds still take bamboo.",
+  "_comment": "Baskets and wicker fences take flexible stalks and rattan. Withies have their own basket and wattle gate.",
   "replace": false,
   "values": [
     "minecraft:bamboo",
-    "#exile_core:paper_stalks"
+    "#exile_core:paper_stalks",
+    {
+      "id": "wok_and_bowl:rattan_cane",
+      "required": false
+    }
   ]
 }

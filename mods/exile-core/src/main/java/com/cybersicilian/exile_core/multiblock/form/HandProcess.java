@@ -107,10 +107,12 @@ record HandProcess(Item input, int cost, Result result, int recovery, List<HandP
             var row = element.getAsJsonObject();
             if (row.has("alternatives") || !(base.result instanceof Product) || !row.has("output"))
                 throw new IllegalArgumentException("Alternate feeds require single products");
-            // An optional companion can supply a yield without becoming a dependency of the frame.
-            var ns = ResourceLocation.parse(GsonHelper.getAsString(row, "output")).getNamespace();
+            // A companion may provide the feed (silt) or the catch (loose stone).
+            // Skip before looking up either item, but reject unrelated mod guards.
             if (row.has("requires_mod")) {
-                if (!ns.equals(GsonHelper.getAsString(row, "requires_mod")))
+                String ns = GsonHelper.getAsString(row, "requires_mod");
+                if (!ns.equals(ResourceLocation.parse(GsonHelper.getAsString(row, "input")).getNamespace())
+                        && !ns.equals(ResourceLocation.parse(GsonHelper.getAsString(row, "output")).getNamespace()))
                     throw new IllegalArgumentException("Wrong optional supplier");
                 if (!net.neoforged.fml.ModList.get().isLoaded(ns)) continue;
             }

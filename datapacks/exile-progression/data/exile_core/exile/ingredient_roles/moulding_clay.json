@@ -4,9 +4,26 @@
     "minecraft:clay_ball"
   ],
   "recipes": [
-    "tconstruct:smeltery/seared/grout",
+    "celestech:mesa/crisol_ceramico_crudo",
     "createbigcannons:casting_sand",
+    "createbiomass:mixing/mechanical_fertilizer",
+    "electrodynamics:wet_ceramic",
+    "exile_core:dedupe/handcrafted/terracotta_thick_pot",
+    "exile_core:explosive/bore_charge",
+    "exile_core:explosive/dynamite",
+    "exile_core:lined_landfill",
+    "exile_core:rain_cistern",
+    "exile_core:wiring/conduit_binder_composite",
+    "exile_core:working_part/workbench/installation_coke_flue",
+    "exile_core:working_part/workbench/installation_tuyere_liner",
+    "immersive_weathering:mortar",
+    "modulargolems:empty_upgrade",
+    "modulargolems:metal_golem_template",
+    "modulargolems:target_filter_type",
+    "oritech:assembler/claybeads",
     "oritech:crafting/claybeads",
-    "celestech:mesa/crisol_ceramico_crudo"
+    "supplementaries:daub",
+    "tconstruct:smeltery/seared/grout",
+    "tfmg:mixing/cement"
   ]
 }

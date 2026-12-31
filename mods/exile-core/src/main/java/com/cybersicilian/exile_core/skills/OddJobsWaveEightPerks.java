@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -182,7 +183,7 @@ public final class OddJobsWaveEightPerks {
                 Cue.done(level, pos);
                 ExileXp.awardFirst(p, Skill.named("masonry"), 4.0, "seam_read:" + pos.asLong());
             }
-            if (ExileSkills.has(p, MORTAR) && (held.is(Items.CLAY_BALL) || held.is(Items.SAND))) {
+            if (ExileSkills.has(p, MORTAR) && (held.is(PotteryRegistry.CLAY) || held.is(Items.SAND))) {
                 if (!FieldSites.mark(p, pos, "mortar")) return;
                 if (!p.getAbilities().instabuild) held.shrink(1);
                 event.setCanceled(true);

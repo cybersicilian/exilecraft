@@ -16,7 +16,8 @@
       "minecraft:cobblestone",
       "#c:cobblestones",
       "minecraft:bricks",
-      "minecraft:mud_bricks"
+      "minecraft:mud_bricks",
+      "#exile_core:quarried_stone"
     ],
     "P": [
       "minecraft:oak_log",

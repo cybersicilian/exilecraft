@@ -83,7 +83,7 @@ def supplement(inv, economy, root=Path(REPO)):
         n = sum(line.count("#") for layer in row["layers"] for line in layer)
         formed[item] = n / count
         register(file.stem, item, count, "clay_forming", "bench",
-                 [{"item": "minecraft:clay_ball"}] * ((n + 15) // 16), row)
+                 [{"tag": "exile_core:pottery/clay"}] * ((n + 15) // 16), row)
     for file, source in files(root, "kiln_firing"):
         for i, entry in enumerate(source["entries"]):
             part = entry["input"]

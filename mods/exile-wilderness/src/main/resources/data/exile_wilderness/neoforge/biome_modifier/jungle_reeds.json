@@ -1,0 +1,13 @@
+{
+  "_comment": "Where Blooming Nature removes light bamboo, shore reeds supply poles even on treeless banks.",
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:jungle",
+  "features": "exile_wilderness:jungle_reeds",
+  "step": "vegetal_decoration",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bloomingnature"
+    }
+  ]
+}

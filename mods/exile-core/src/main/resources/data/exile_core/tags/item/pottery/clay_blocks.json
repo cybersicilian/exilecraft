@@ -1,0 +1,27 @@
+{
+  "_comment": "Packed clay for bulk grout and terracotta. Keep each four-ball packing recipe distinct.",
+  "replace": false,
+  "values": [
+    "minecraft:clay",
+    {
+      "id": "lilis_pottery:black_clay",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:blue_clay",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:red_clay",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:white_clay",
+      "required": false
+    },
+    {
+      "id": "lilis_pottery:yellow_clay",
+      "required": false
+    }
+  ]
+}

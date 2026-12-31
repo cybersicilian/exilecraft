@@ -34,6 +34,12 @@ public final class RoleMaterials {
     /** Kelp boiled and set: the coast's gelling agent. */
     public static final DeferredItem<Item> AGAR = ITEMS.registerSimpleItem("agar");
 
+    // The brushable_coats entity data map chooses which fibre an animal sheds.
+    public static final DeferredItem<Item> BOAR_BRISTLES = ITEMS.registerSimpleItem("boar_bristles");
+    public static final DeferredItem<Item> CAPYBARA_FUR = ITEMS.registerSimpleItem("capybara_fur");
+    public static final DeferredItem<Item> GAZELLE_FUR = ITEMS.registerSimpleItem("gazelle_fur");
+    public static final DeferredItem<Item> ZEBRA_TAIL_HAIR = ITEMS.registerSimpleItem("zebra_tail_hair");
+
     private static final TagKey<Item> WRITING = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "writing_surfaces"));
 
@@ -53,7 +59,8 @@ public final class RoleMaterials {
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
-            for (DeferredItem<Item> item : List.of(HOOF, HIDE_GLUE, CONGEALED_BLOOD, ERGOT, PARCHMENT, AGAR)) e.accept(item.get());
+            for (DeferredItem<Item> item : List.of(HOOF, HIDE_GLUE, CONGEALED_BLOOD, ERGOT, PARCHMENT, AGAR,
+                    BOAR_BRISTLES, CAPYBARA_FUR, GAZELLE_FUR, ZEBRA_TAIL_HAIR)) e.accept(item.get());
         });
     }
 }

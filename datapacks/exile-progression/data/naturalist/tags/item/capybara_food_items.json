@@ -1,0 +1,14 @@
+{
+  "_comment": "Capybaras can graze along the bank. Keep their melon slices too.",
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:reeds",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:rush",
+      "required": false
+    }
+  ]
+}
