@@ -98,6 +98,8 @@ public final class AuthorityCheck {
         assert !ResidentAccounts.invest(null,null,null,true);
         ResidentAccounts.dividend(null,null,100);
         PublicWorks.close(null,2);
+        assert BuildAsks.postings(null,null).isEmpty();
+        assert !BuildAsks.deliver(null,null,"build|timber",true);
         HarvestReceipts.gathered(null,null,null);
         var data=new SettlementData();
         assert !data.witnessedDelve(A,1,false,true,false,false);

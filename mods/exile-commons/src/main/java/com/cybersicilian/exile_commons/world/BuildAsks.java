@@ -63,6 +63,7 @@ public final class BuildAsks {
      * stack of them, and asks again when that is in.
      */
     public static List<Posting> postings(ServerPlayer player, SettlementData.Town town) {
+        if (!CountingHouse.local()) return List.of();
         List<Map.Entry<Item, Integer>> short_ = new ArrayList<>(wanted.apply(player.serverLevel(), town).entrySet());
         short_.removeIf(e -> e.getValue() <= 0);
         short_.sort(Map.Entry.<Item, Integer>comparingByValue(Comparator.reverseOrder())
@@ -103,7 +104,7 @@ public final class BuildAsks {
      * one ordinary stack at most, preserve named or otherwise modified goods, and settle only the accepted pieces.
      */
     public static boolean deliver(ServerPlayer player, SettlementData.Town town, String cardId, boolean sell) {
-        if (!sell || cardId == null) return false;
+        if (!sell || cardId == null || !CountingHouse.local()) return false;
         if (!cardId.startsWith(PREFIX) || Purse.free(player) || player.isSpectator() || !player.isAlive()
                 || !player.server.isSameThread() || !town.contains(player.serverLevel(), player.blockPosition())) return false;
         for (Posting posting : postings(player, town)) {
@@ -112,7 +113,7 @@ public final class BuildAsks {
             if (!smaller && !posting.id().equals(cardId)) continue;
             ServerLevel level = player.serverLevel();
             int offered = smaller ? posting.smallerHandIn() : posting.handIn();
-            if (offered == 0) return false;
+            if (offered == 0 || !CountingHouse.local()) return false;
             int accepted = receive.accept(level, town, posting.icon().getItem(), offered, false);
             if (accepted <= 0 || accepted > offered) return false;
             int remaining = accepted;
