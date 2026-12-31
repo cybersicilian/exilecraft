@@ -57,13 +57,13 @@ final class FieldOrders {
         ConstructOrders.init();
         Artillery.init();
         ServerPerkTicks.add(e -> tick((ServerPlayer)e.getEntity()));
-        add("commanding.at_ease", "empty main hand, out of combat", "Call units within 48 blocks to rest or resume orders. Hold food off hand to heal two hearts per ration. Fighting units stay on duty.",
+        add("commanding.at_ease", "empty main hand, out of combat", "Call units within 48 m to rest or resume orders. Hold food off hand to heal two hearts per ration. Fighting units stay on duty.",
                 c -> c.h.isEmpty() && c.target==null && !fighting(c.p), c -> {
             if (!c.data.getBoolean("rest") && near(c.p,Mob.class,48).stream().noneMatch(m -> directed(m,c.p))) return false;
             c.data.putBoolean("rest",!c.data.getBoolean("rest"));
             sound(c.p,SoundEvents.BELL_BLOCK,1); return true;
         });
-        add("commanding.colour_party", "your unit and a banner or an empty hand", "Give a banner to a unit with a free off hand. Units on hold and idle constructs within 48 blocks form rings around it. Take the banner back empty-handed.",
+        add("commanding.colour_party", "your unit and a banner or an empty hand", "Give a banner to a unit with a free off hand. Units on hold and idle constructs within 48 m form rings around it. Take the banner back empty-handed.",
                 c -> directed(c.mob,c.p) && (c.h.is(ItemTags.BANNERS) && c.mob.getOffhandItem().isEmpty()
                         || c.h.isEmpty() && bearer(c.mob,c.p)), c -> {
             if (c.h.isEmpty()) {

@@ -98,7 +98,7 @@
           "text": "glide behind an ally and spend nothing",
           "level": 65,
           "needs": "wings",
-          "how": "Glide within six blocks behind a party member to save stamina and wing durability."
+          "how": "Glide within 6 m behind a party member to save stamina and wing durability."
         },
         {
           "id": "flying_v",
@@ -106,7 +106,7 @@
           "text": "allies gliding behind you match your speed",
           "level": 90,
           "needs": "wings",
-          "how": "Lead a party in flight. Gliders within eight blocks behind you match your speed."
+          "how": "Lead a party in flight. Gliders within 8 m behind you match your speed."
         }
       ]
     }

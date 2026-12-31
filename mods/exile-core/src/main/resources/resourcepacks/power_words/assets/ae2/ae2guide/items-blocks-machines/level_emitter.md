@@ -21,7 +21,7 @@ The Level Emitter emits a signal depending on the quantity of an item in
 [network storage](../ae2-mechanics/import-export-storage.md).
 
 There is also a version that emits a signal depending on the [energy](../ae2-mechanics/energy.md) stored
-in your network.
+in your network. Set the threshold in kJ, in steps of 0.2 kJ.
 
 Items and fluids can be dragged into the slot from JEI/REI even if you don't actually have any of that item.
 

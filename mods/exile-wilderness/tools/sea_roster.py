@@ -98,7 +98,7 @@ ROSTER = [
      "Harmless. Take hold of its fin with an empty hand and it carries you. Eats krill swarms.",
      "The largest fish there is, spotted like a night sky and no more dangerous. Each animal's spots are its own and "
      "can be told apart by the method used for stars. It feeds on the smallest things in the sea and will tow a "
-     "swimmer for miles without appearing to notice."),
+     "swimmer for kilometres without appearing to notice."),
     ("horseshoe_crab", "Horseshoe Crab", "Limulus polyphemus", ("Limulus", "Merostomata", "Xiphosura", "Limulidae"), "critter", 0, 15,
      [("tidal_flats", 6, 2, 4), ("salt_marsh", 4, 2, 3)],
      "Walks the shallows. On the nights of the full and the new moon it comes ashore in numbers to spawn.",
@@ -144,7 +144,7 @@ ROSTER = [
     ("pack_crab", "Pack Crab", "Macrocheira kaempferi", ("Macrocheira", "Malacostraca", "Decapoda", "Inachidae"), "creature", 5, 55,
      [("abyssal_plain", 4, 1, 2)],
      "A long-legged crab of the plain that takes a lead and carries a load on its back. Loaded, it walks slower.",
-     "The largest crab alive, twelve feet from claw to claw and most of that leg. It walks the plain without hurry and "
+     "The largest crab alive, 3.7 m from claw to claw and most of that leg. It walks the plain without hurry and "
      "eats what has fallen there. The people of the floor found long ago that it will carry whatever is strapped on, "
      "and that it bears no grudge."),
     ("gulper_eel", "Gulper Eel", "Eurypharynx pelecanoides", ("Eurypharynx", "Actinopterygii", "Saccopharyngiformes", "Eurypharyngidae"), "monster", 5, 65,

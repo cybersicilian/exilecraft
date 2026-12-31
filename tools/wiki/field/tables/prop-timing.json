@@ -5,6 +5,6 @@
  "slug": "field-log-prop-timing",
  "intro": "",
  "guide": 0,
- "head": ["Walkthrough","Before the fall","Last clear tick","Due tick","Centre only","Whole patch","Test input"],
- "rows": [["G263","No post",59,60,1,25,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","Touches roof",59,60,0,0,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","One block short",59,60,1,25,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","Four blocks away",59,60,1,25,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","Roof unloaded",59,60,0,0,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."]]
+ "head": ["Walkthrough","Before the fall","Last Clear (s)","Due (s)","Centre only","Whole patch","Test input"],
+ "rows": [["G263","No post","2.95","3",1,25,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","Touches roof","2.95","3",0,0,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","One block short","2.95","3",1,25,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","4 m away","2.95","3",1,25,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."],["G263","Roof unloaded","2.95","3",0,0,"Each number counts calls to drop gravel. Both outer-block choices were forced to their extremes."]]
 }

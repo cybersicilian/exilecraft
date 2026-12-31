@@ -19,15 +19,15 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Waymarks: the compass bar shows the half-points, and the places you've found show on it as pips. Pins and pings land within 16 blocks."
+      "text": "Waymarks: the compass bar shows the half-points, and the places you've found show on it as pips. Pins and pings land within 16 m."
     },
     {
       "level": 45,
-      "text": "Steady Card: the card stops drifting off the true heading and marks every 15 degrees. Pins and pings land within 8 blocks."
+      "text": "Steady Card: the card stops drifting off the true heading and marks every 15 degrees. Pins and pings land within 8 m."
     },
     {
       "level": 70,
-      "text": "Near and Far: a found place's pip is brighter the nearer it is. Pins and pings land within 4 blocks."
+      "text": "Near and Far: a found place's pip is brighter the nearer it is. Pins and pings land within 4 m."
     },
     {
       "level": 99,
@@ -93,7 +93,7 @@
           "text": "party members near you read the card as well as you do",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: party members within 32 blocks read the compass card as well as you do."
+          "how": "Works by itself: party members within 32 m read the compass card as well as you do."
         }
       ]
     }

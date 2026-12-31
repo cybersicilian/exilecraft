@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.service;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -44,7 +45,7 @@ public final class RouteCharge {
 
     static String location(ServerPlayer p) {
         var t = RouteWork.saved(p).getCompound(KEY);
-        return t.getInt("fe") + " FE · " + t.getString("world") + " · " + BlockPos.of(t.getLong("core")).toShortString();
+        return PhysicalUnits.stored(t.getInt("fe")) + " · " + t.getString("world") + " · " + BlockPos.of(t.getLong("core")).toShortString();
     }
 
     @SubscribeEvent public static void charge(PlayerTickEvent.Post e) {
@@ -67,6 +68,6 @@ public final class RouteCharge {
         t.putInt("fe", left);
         if (left == 0) RouteWork.saved(p).remove(KEY);
         if (left == 0 || p.tickCount % 20 == 0)
-            p.displayClientMessage(Component.literal("⚡ " + left + " FE"), true);
+            p.displayClientMessage(Component.literal("⚡ " + PhysicalUnits.stored(left)), true);
     }
 }

@@ -31,8 +31,7 @@ final class PanelMeters {
             double requirement=0;
             if (cap>0 && p.recipe().batch()!=null) for(var q:p.recipe().batch().costs()) {
                 if (q.icon().isEmpty() || !q.icon().is(gauge.icon())) continue;
-                var raw=q.figure().getString().split(" ",2)[0];
-                if (numeric(raw)) requirement=InstrumentResponse.bounded(Long.parseLong(raw)/(double)cap);
+                if (q.amount()>0) requirement=InstrumentResponse.bounded(q.amount()/(double)cap);
             }
             scales.add(faceplate(gauge,requirement));
         }
@@ -44,17 +43,29 @@ final class PanelMeters {
             case "exile_core.machine.reading.argon" -> tr("hardware.argon");
             default -> Component.translatable(gauge.label());
         };
-        var unit=gauge.unit().isEmpty()?Component.empty():Component.translatable(gauge.unit());
-        String figure=quantity(gauge.figure());
-        if (!unit.getString().isBlank() && !figure.endsWith(unit.getString())) figure+=" "+unit.getString();
         long cap=capacity(gauge.figure());
+        String first=gauge.figure().split("/",2)[0].trim();
+        long amount=numeric(first)?Long.parseLong(first):0;
+        var scale=MachineUnits.scale(gauge.unit(),max(amount,cap));
+        var unit=scale!=null?Component.literal(scale.symbol()):
+                gauge.unit().isEmpty()?Component.empty():Component.translatable(gauge.unit());
+        String figure=quantity(gauge.figure());
+        if (scale!=null && numeric(first)) {
+            figure=scale.number(amount);
+            if (gauge.figure().contains("/")) figure+=" / "+scale.number(cap);
+        }
+        if (!unit.getString().isBlank() && !figure.endsWith(unit.getString())) figure+=" "+unit.getString();
         String[] labels=new String[5];
-        for(int i=0;i<=4;i++) labels[i]=cap>=4 && cap%4==0 ? number((cap/4)*i) : (25*i)+"%";
-        return new Faceplate(name,unit,figure,labels,gauge.unit().endsWith(".fe"),requirement);
+        for(int i=0;i<=4;i++) {
+            long value=(cap/4)*i;
+            labels[i]=cap>=4 && cap%4==0 ? scale==null?number(value):scale.number(value) : (25*i)+"%";
+        }
+        return new Faceplate(name,unit,figure,labels,gauge.unit().endsWith(".fe") || gauge.unit().endsWith(".op"),requirement);
     }
 
     private static boolean numeric(String s) {
-        return !s.isEmpty() && s.length()<19 && s.chars().allMatch(c -> c>='0' && c<='9');
+        return !s.isEmpty() && (s.length()<19 || s.length()==19 && s.compareTo(Long.toString(Long.MAX_VALUE))<=0)
+                && s.chars().allMatch(c -> c>='0' && c<='9');
     }
     private static long capacity(String s) {
         int split=s.indexOf('/');

@@ -20,7 +20,7 @@
   "warrior": {
     "sharp": [
       {"id": "whet", "name": "Whet", "text": "sneak and draw a blade along any stone block to give back a little of its edge"},
-      {"id": "flourish", "name": "Flourish", "text": "a blade kill staggers hostile foes within 6 blocks for 1.5 seconds"},
+      {"id": "flourish", "name": "Flourish", "text": "a blade kill staggers hostile foes within 6 m for 1.5 seconds"},
       "riposte", "bleed", "cleave", "execution", "swordsaint"
     ],
     "blunt": [
@@ -58,7 +58,7 @@
   },
   "magic": {
     "mastery": [
-      {"id": "prickle", "name": "Prickle", "text": "your skin prickles when a spell is cast within 16 blocks, and you know which way"},
+      {"id": "prickle", "name": "Prickle", "text": "your skin prickles when a spell is cast within 16 m, and you know which way"},
       {"id": "fine_print", "name": "Fine Print", "text": "check a draught against your tolerance, preview a scroll or test enchantments against gear before you commit"},
       "backlash",
       {"id": "shed", "name": "Shed", "text": "sneak a moment on bare ground and one bad effect on you drains into it, once a minute"},
@@ -69,7 +69,7 @@
   },
   "industrialist": {
     "mastery": [
-      {"id": "grinding_gears", "name": "Grinding Gears", "text": "you hear a machine within 32 blocks grind to a stop, and which way it is"},
+      {"id": "grinding_gears", "name": "Grinding Gears", "text": "you hear a machine within 32 m grind to a stop, and which way it is"},
       {"id": "lockout", "name": "Lockout", "text": "tag a machine and it stops for everyone but you until you take the tag off"},
       "hard_hat",
       {"id": "spoil_heap", "name": "Spoil Heap", "text": "stone and dirt you dig never fill your pack; they pile in a heap where you stand"},
@@ -104,7 +104,7 @@
       "overtone", "echo", "bank_shot", "spell_fusion", "beam"
     ],
     "battlemage": [
-      {"id": "close_quarters", "name": "Close Quarters", "text": "a spell cast at a foe within 3 blocks can't miss"},
+      {"id": "close_quarters", "name": "Close Quarters", "text": "a spell cast at a foe within 3 m can't miss"},
       {"id": "mana_skin", "name": "Mana Skin", "text": "while your mana is full, the first blow on you in a fight takes mana, not health"},
       "spellblade", "staff_parry", "plated_casting", "rune_strike", "storm_within"
     ],
@@ -179,7 +179,7 @@
       "heavy_frame", "anchor", "field_maintenance", "iron_grip", "iron_will"
     ],
     "vanguard": [
-      {"id": "eyes_behind", "name": "Eyes Behind", "text": "a foe creeping up behind an ally within 8 blocks shows to you through walls"},
+      {"id": "eyes_behind", "name": "Eyes Behind", "text": "a foe creeping up behind an ally within 8 m shows to you through walls"},
       {"id": "drag_to_safety", "name": "Drag to Safety", "text": "grab an ally under a quarter health and drag them along as you walk"},
       "cover", "interpose", "war_cry", "hold_fast", "thin_line"
     ]
@@ -435,7 +435,7 @@
       "soft_hooves",
       {"id": "foster", "name": "Foster", "text": "give an orphaned young to a grown animal of its kind and she raises it as her own"},
       "mend_beast",
-      {"id": "messenger_bird", "name": "Messenger Bird", "text": "send one item by tame bird to a party member within 96 blocks"},
+      {"id": "messenger_bird", "name": "Messenger Bird", "text": "send one item by tame bird to a party member within 96 m"},
       "rise_up"
     ]
   },
@@ -680,7 +680,7 @@
   },
   "performance": {
     "herald": [
-      {"id": "muster", "name": "Muster", "text": "give allies within 32 blocks a short bearing to you without moving the meeting point"},
+      {"id": "muster", "name": "Muster", "text": "give allies within 32 m a short bearing to you without moving the meeting point"},
       {"id": "sound_the_hour", "name": "Sound the Hour", "text": "a call at dawn or dusk wakes every sleeper in earshot and tells them the hour"},
       "charge_call", "warning_note", "stand_fast", "shatter_note", "dawn_horn"
     ],
@@ -883,7 +883,7 @@
   "bushcraft": {
     "wild_camp": [
       {"id": "lean_to", "name": "Lean-To", "text": "make a roof panel from three sticks against a tree"},
-      {"id": "fire_reflector", "name": "Fire Reflector", "text": "spend two logs to warm yourself within six blocks of a lit campfire"},
+      {"id": "fire_reflector", "name": "Fire Reflector", "text": "spend two logs to warm yourself within 6 m of a lit campfire"},
       "bear_bag", "trench_the_tent", "camp_kitchen", "leave_no_trace", "old_haunt"
     ]
   },
@@ -1326,7 +1326,7 @@
   "getting_ambushed": {
     "paranoid": [
       {"id": "over_the_shoulder", "name": "Over the Shoulder", "text": "glance behind you without turning"},
-      {"id": "one_eye_open", "name": "One Eye Open", "text": "wake at a hostile’s or stranger’s footstep within eight blocks"},
+      {"id": "one_eye_open", "name": "One Eye Open", "text": "wake at a hostile’s or stranger’s footstep within 8 m"},
       "check_corners", "back_to_the_wall", "counter_ambush", "jumpy", "i_knew_it"
     ]
   },

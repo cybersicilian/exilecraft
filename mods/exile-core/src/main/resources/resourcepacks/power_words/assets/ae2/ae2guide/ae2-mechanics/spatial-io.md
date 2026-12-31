@@ -107,7 +107,7 @@ A more reasonable setup is this:
 ## Efficiency
 
 The efficiency of the pylon array depends on the amount of the shell that you fill. Minimal setups around large volumes
-will be very inefficient and possibly require *billions* of AE.
+will be very inefficient and possibly require *hundreds of gigajoules*.
 
 ## Cell Dimensions
 

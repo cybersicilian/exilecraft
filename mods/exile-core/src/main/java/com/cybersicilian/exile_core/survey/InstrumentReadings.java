@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.survey;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.weather.Forecast;
 import com.cybersicilian.exile_core.ExileCore;
@@ -290,7 +291,7 @@ public final class InstrumentReadings {
         float celsius = (float) (11.0 * Math.pow(mcTemp - 0.23, 3) + 30.0 * mcTemp + 15.0);
         float frac = Mth.clamp((mcTemp + 0.5f) / 2.5f, 0f, 1f);
         boolean extreme = celsius <= 0f || celsius >= 40f;
-        return new Reading(frac, extreme, String.format(Locale.ROOT, "%.1f°C", celsius));
+        return new Reading(frac, extreme, PhysicalUnits.CELSIUS.show(celsius, 1));
     }
 
     private static Reading weatherRadio(ServerPlayer player) {
@@ -334,7 +335,7 @@ public final class InstrumentReadings {
         t.lastPos = pos;
         t.lastTick = now;
         float frac = Mth.clamp((float) (speed / 12.0), 0f, 1f);
-        return new Reading(frac, speed >= 10.0, String.format(Locale.ROOT, "%.1f m/s", speed));
+        return new Reading(frac, speed >= 10.0, PhysicalUnits.SPEED.show(speed, 1));
     }
 
     private static Reading metalDetector(ServerPlayer player) {
@@ -361,7 +362,7 @@ public final class InstrumentReadings {
         double dist = Math.sqrt(bestDistSq);
         float frac = Mth.clamp(1f - (float) (dist / ORE_RADIUS), 0.12f, 1f);
         return new Reading(frac, dist <= 6.0 || bestTier >= 5,
-                bestBlock.getName().getString() + " " + Math.round(dist) + "m");
+                bestBlock.getName().getString() + " " + PhysicalUnits.METRES.show(Math.round(dist)));
     }
 
     private static int oreTier(Block block) {
@@ -415,7 +416,7 @@ public final class InstrumentReadings {
         double dist = Math.sqrt(bestDistSq);
         float frac = Mth.clamp(1f - (float) (dist / LIFE_RADIUS), 0.12f, 1f);
         boolean notable = best.getMaxHealth() >= 60f || best.hasCustomName();
-        return new Reading(frac, notable, best.getDisplayName().getString() + " " + Math.round(dist) + "m");
+        return new Reading(frac, notable, best.getDisplayName().getString() + " " + PhysicalUnits.METRES.show(Math.round(dist)));
     }
 
     private static Reading tallyCounter(ServerPlayer player) {

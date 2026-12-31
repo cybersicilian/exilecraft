@@ -9,7 +9,7 @@
   "signature": {
     "node": "overhead",
     "type": "transmission",
-    "challenge": "Get power to a receiver eight blocks away. Choose a clear span for an overhead line or route insulated wire through the build.",
+    "challenge": "Get power to a receiver 8 m away. Choose a clear span for an overhead line or route insulated wire through the build.",
     "keystones": [
       "createaddition:alternator",
       "immersiveengineering:connector_lv",
@@ -194,7 +194,7 @@
       "parent": "magnet",
       "icon": "immersiveengineering:wirecoil_copper",
       "title": "Across the Yard",
-      "description": "Send power to a receiver at least eight blocks away. Use LV connectors and wire coils or set coloured wire to extract and insert. Stand within 12 blocks of either end while power flows.",
+      "description": "Send power to a receiver at least 8 m away. Use LV connectors and wire coils or set coloured wire to extract and insert. Stand within 12 m of either end while power flows.",
       "criteria": [
         {
           "kind": "hint",
@@ -472,7 +472,7 @@
       "frame": "challenge",
       "icon": "minecraft:prismarine_shard",
       "title": "The Resonator",
-      "description": "Dive to a Drowned Resonator on the Hardlands sea floor and defeat an Elder Guardian. Kills by friends within 48 blocks count.",
+      "description": "Dive to a Drowned Resonator on the Hardlands sea floor and defeat an Elder Guardian. Kills by friends within 48 m count.",
       "criteria": [
         {
           "kind": "kill",
@@ -492,7 +492,7 @@
       ],
       "icon": "exile_core:drive_pulley",
       "title": "Drive Pulley",
-      "description": "Brass sheets, copper spools and an andesite casing make it. Hold it offhand and wrench a belt end. Supply FE with Energy Wire. Set speed with a powered Analog Lever beside it. Signal Wire turns it on or off.",
+      "description": "Brass sheets, copper spools and an andesite casing make it. Hold it offhand and wrench a belt end. Supply power with Energy Wire. Set speed with a powered Analog Lever beside it. Signal Wire turns it on or off.",
       "criteria": [
         {
           "kind": "hint",
@@ -524,7 +524,7 @@
       ],
       "icon": "exile_frontier:gearwork_heart",
       "title": "The Mossback Engine",
-      "description": "In the sunken shrine of the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, fit 2 cogwheels, a shaft and a bronze ingot on the plinth, then turn the crank. The boulder uncurls.",
+      "description": "In the sunken shrine of the Verdigris Wilds, jungle 3,000-5,400 m out from the Foundry, fit 2 cogwheels, a shaft and a bronze ingot on the plinth, then turn the crank. The boulder uncurls.",
       "criteria": [
         {
           "kind": "kill",
@@ -678,7 +678,7 @@
       "frame": "task",
       "icon": "create_enchantment_industry:experience_lantern",
       "title": "Resonance Caught",
-      "description": "What a kill, an ore or a smelt gives off need not drift away. An experience lantern (resonium dust, glass, copper casing) gathers it within 8 blocks as Liquid Resonance.",
+      "description": "What a kill, an ore or a smelt gives off need not drift away. An experience lantern (resonium dust, glass, copper casing) gathers it within 8 m as Liquid Resonance.",
       "criteria": [
         {
           "kind": "hint",
@@ -710,7 +710,7 @@
       "required": false,
       "icon": "minecraft:mossy_cobblestone",
       "title": "The Sunken Shrine",
-      "description": "In the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, a mossy shrine sinks into the ground. A great boulder lies curled on it.",
+      "description": "In the Verdigris Wilds, jungle 3,000-5,400 m out from the Foundry, a mossy shrine sinks into the ground. A great boulder lies curled on it.",
       "criteria": [
         {
           "kind": "raw",
@@ -2220,7 +2220,7 @@
       "icon": "immersiveengineering:connector_mv",
       "title": "Power across the yard",
       "frame": "challenge",
-      "description": "Send power to a receiver at least eight blocks away. Use LV connectors and wire coils or set coloured wire to extract and insert. Stand within 12 blocks of either end while power flows.",
+      "description": "Send power to a receiver at least 8 m away. Use LV connectors and wire coils or set coloured wire to extract and insert. Stand within 12 m of either end while power flows.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2415,7 +2415,7 @@
       "icon": "exile_frontier:mossback_plinth",
       "title": "Find the Mossback shrine",
       "frame": "task",
-      "description": "In the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, a mossy shrine sinks into the ground. A great boulder lies curled on it.",
+      "description": "In the Verdigris Wilds, jungle 3,000-5,400 m out from the Foundry, a mossy shrine sinks into the ground. A great boulder lies curled on it.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2431,7 +2431,7 @@
       "icon": "exile_frontier:mossback_plating",
       "title": "The Mossback Engine falls",
       "frame": "challenge",
-      "description": "In the sunken shrine of the Verdigris Wilds, jungle 3,000-5,400 blocks out from the Foundry, fit 2 cogwheels, a shaft and a bronze ingot on the plinth, then turn the crank. The boulder uncurls.",
+      "description": "In the sunken shrine of the Verdigris Wilds, jungle 3,000-5,400 m out from the Foundry, fit 2 cogwheels, a shaft and a bronze ingot on the plinth, then turn the crank. The boulder uncurls.",
       "criteria": [
         {
           "kind": "advancement",

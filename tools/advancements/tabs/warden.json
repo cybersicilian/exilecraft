@@ -340,7 +340,7 @@
       "frame": "challenge",
       "icon": "immersiveengineering:bucket_wheel",
       "title": "Strike a Seam",
-      "description": "Mine an ore block touching at least two more of the same ore by their faces. Follow surface signs, use a scanner or dig a test shaft. Or stand within 12 blocks of an excavator as it unloads a bucket.",
+      "description": "Mine an ore block touching at least two more of the same ore by their faces. Follow surface signs, use a scanner or dig a test shaft. Or stand within 12 m of an excavator as it unloads a bucket.",
       "criteria": [
         {
           "kind": "hint",
@@ -387,7 +387,7 @@
       "required": false,
       "icon": "exile_core:listening_shelf",
       "title": "A shelf that listens",
-      "description": "Make a Listening Shelf with echo shards. Ask it for an item and every chest within 32 blocks that holds it clicks back.",
+      "description": "Make a Listening Shelf with echo shards. Ask it for an item and every chest within 32 m that holds it clicks back.",
       "criteria": [
         {
           "kind": "have",
@@ -723,7 +723,7 @@
       "required": false,
       "icon": "minecraft:white_wool",
       "title": "Without a Sound",
-      "description": "Crouch and use parchment or paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
+      "description": "Crouch and use parchment or paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within 8 m of it. Stay nearby until the vibrations pass.",
       "criteria": [
         {
           "kind": "hint",
@@ -776,7 +776,7 @@
       "icon": "immersiveengineering:excavator",
       "title": "Strike a Seam",
       "frame": "challenge",
-      "description": "Mine an ore block touching at least two more of the same ore by their faces. Follow surface signs, use a scanner or dig a test shaft. Or stand within 12 blocks of an excavator as it unloads a bucket.",
+      "description": "Mine an ore block touching at least two more of the same ore by their faces. Follow surface signs, use a scanner or dig a test shaft. Or stand within 12 m of an excavator as it unloads a bucket.",
       "criteria": [
         {
           "kind": "advancement",
@@ -995,7 +995,7 @@
       "icon": "minecraft:glass",
       "title": "Without a Sound",
       "frame": "task",
-      "description": "Crouch and use parchment or paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within eight blocks of it. Stay nearby until the vibrations pass.",
+      "description": "Crouch and use parchment or paper on a quiet, naturally grown shrieker that can summon a Warden. Mine a block that drops goods within 8 m of it. Stay nearby until the vibrations pass.",
       "criteria": [
         {
           "kind": "advancement",

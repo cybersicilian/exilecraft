@@ -61,7 +61,7 @@ final class ThunderCount {
                 finally { replay=null; }
             }
             if (FightSync.clientHas(WeatherAndSensePerks.COUNT_THE_SECONDS) && (heard || elapsed%5==0)) {
-                String text=heard ? String.format(java.util.Locale.ROOT,"⚡ %.2f s  ·  %d blocks",roll.ticks()/20.0,roll.blocks())
+                String text=heard ? String.format(java.util.Locale.ROOT,"⚡ %.2f s  ·  %d m",roll.ticks()/20.0,roll.blocks())
                         : "⚡ "+(elapsed/20)+" s";
                 mc.player.displayClientMessage(Component.literal(text),true);
             }

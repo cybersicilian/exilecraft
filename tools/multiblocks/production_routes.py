@@ -4,12 +4,16 @@ import csv
 import io
 import json
 import re
+import sys
 import zipfile
 from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / 'tools/lang'))
+import physical_units  # noqa: E402
+
 DATA = ROOT / 'mods/exile-core/src/main/resources/data/exile_core'
 ROUTES = DATA / 'exile/production_routes'
 ID = re.compile(r'[a-z0-9_.-]+:[a-z0-9_./-]+')
@@ -176,7 +180,7 @@ def book(rows):
                 case 'PRODUCT': out = cost(r['product'])
                 case 'SERVICE': out = f"Fitting strength +1 · {r['seconds']}s"
                 case 'REPAIR': out = f"+{r['durability']} per armour piece"
-                case 'CHARGE': out = f"Up to {r['fe']:,} FE"
+                case 'CHARGE': out = f"Up to {physical_units.stored(r['fe'])}"
                 case 'AURA': out = f"{label(r['effect'])} · {r['seconds']}s · {r['radius']}m"
             lines.append(f"| {r['name']} | {stops} | {cost(r['feed'])} | {cost(r['extra'])} | {out} | {r['ticks']/20:g}s |")
         lines.append('')

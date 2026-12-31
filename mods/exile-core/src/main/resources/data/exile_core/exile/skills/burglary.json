@@ -62,7 +62,7 @@
           "text": "drops of up to four blocks cause no fall damage or landing vibration",
           "level": 15,
           "needs": "",
-          "how": "Drop up to four blocks beside a vibration sensor to land without triggering it.",
+          "how": "Drop up to 4 m beside a vibration sensor to land without triggering it.",
           "effects": [
             {
               "kind": "attribute",

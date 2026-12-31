@@ -24,7 +24,7 @@ final class SmithingFieldWork {
     private SmithingFieldWork() {}
 
     static void init() {
-        add("smithing.maker_s_mark", "an anvil and gear to sign", "Crouch and use gear on an anvil to sign it. With empty hands, call back your visible dropped gear within 24 blocks.",
+        add("smithing.maker_s_mark", "an anvil and gear to sign", "Crouch and use gear on an anvil to sign it. With empty hands, call back your visible dropped gear within 24 m.",
                 c -> c.h.isEmpty() && c.o.isEmpty() && nearby(c) != null, SmithingFieldWork::recall);
         add("smithing.hand_crucible", "a fired crucible and an off-hand nugget", "Hold the crucible over a lit campfire or furnace to melt one compatible nugget. Placed crucibles also melt your charges twice as fast.",
                 c -> c.edit() && c.h.getItem() instanceof CrucibleItem && c.o.is(NUGGETS)

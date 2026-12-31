@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ledger.client;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.mojang.serialization.Codec;
 import java.util.ArrayList;
@@ -86,7 +87,11 @@ final class ConfigInk {
         if (now instanceof Integer i && vs.getRange() != null) {
             ModConfigSpec.Range<Integer> r = vs.getRange();
             ModConfigSpec.ConfigValue<Integer> iv = (ModConfigSpec.ConfigValue<Integer>) v;
-            return new OptionInstance<>(caption, tip(comment), (cap, x) -> Options.genericValueLabel(cap, x.intValue()),
+            boolean time = caption.equals("exile_core.ledger.settings.config.exile_core-motion.swing.ticks")
+                    || caption.equals("exile_core.ledger.settings.config.exile_core-killcam.ticks");
+            return new OptionInstance<>(caption, tip(comment), (cap, x) -> time
+                    ? Options.genericValueLabel(cap, Component.literal(PhysicalUnits.duration(x)))
+                    : Options.genericValueLabel(cap, x.intValue()),
                     new OptionInstance.IntRange(r.getMin(), r.getMax(), false), i, x -> save(spec, iv, x));
         }
         if (now instanceof Enum<?> e) return choice(spec, caption, comment, (ModConfigSpec.ConfigValue<Enum<?>>) v, e);

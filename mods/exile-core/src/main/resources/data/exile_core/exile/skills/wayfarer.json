@@ -103,10 +103,10 @@
         {
           "id": "hit_the_ground_running",
           "name": "Hit the Ground Running",
-          "text": "land from more than 4 blocks up and you are off at a run for 4 seconds",
+          "text": "land from more than 4 m up and you are off at a run for 4 seconds",
           "level": 15,
           "needs": "",
-          "how": "Works by itself: land from more than 4 blocks up and you run for 4 seconds."
+          "how": "Works by itself: land from more than 4 m up and you run for 4 seconds."
         },
         {
           "id": "road_song",
@@ -119,10 +119,10 @@
         {
           "id": "safe_passage",
           "name": "Safe Passage",
-          "text": "while you ride, sail or glide, hostiles more than 16 blocks off take no notice of you",
+          "text": "while you ride, sail or glide, hostiles more than 16 m off take no notice of you",
           "level": 40,
           "needs": "",
-          "how": "Ride, sail or glide and hostiles more than 16 blocks off take no notice of you."
+          "how": "Ride, sail or glide and hostiles more than 16 m off take no notice of you."
         },
         {
           "id": "drop_the_pack",
@@ -135,7 +135,7 @@
         {
           "id": "fellow_travellers",
           "name": "Fellow Travellers",
-          "text": "share Safe Passage with players within 16 blocks while you ride, sail or glide",
+          "text": "share Safe Passage with players within 16 m while you ride, sail or glide",
           "level": 90,
           "needs": "",
           "how": "Keep travellers close to you. Distant foes overlook even those on foot."

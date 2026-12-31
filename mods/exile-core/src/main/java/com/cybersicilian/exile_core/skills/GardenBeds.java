@@ -47,7 +47,7 @@ final class GardenBeds {
                 c -> plant(c) && c.h.is(Items.STICK), c -> FieldMarks.place(c,"stake",1,4L*DAY));
         add("gardening.deadhead", "shears and a seasonal seed head", "Clip the spent head. Pick the new bloom by hand after a minute for two flowers.",
                 c -> c.edit() && c.h.is(Tags.Items.TOOLS_SHEAR) && FlowerCare.spent(c.l,c.b,c.s), FlowerCare::clip);
-        add("gardening.trellis", "a flowering azalea and off-hand bone meal", "Train flowering leaves up the side of a wall or fence, up to four blocks high.",
+        add("gardening.trellis", "a flowering azalea and off-hand bone meal", "Train flowering leaves up the side of a wall or fence, up to 4 m high.",
                 c -> c.edit() && c.h.is(Items.FLOWERING_AZALEA) && c.o.is(Items.BONE_MEAL)
                         && c.face.getAxis().isHorizontal() && support(c.s), GardenBeds::trellis);
         add("gardening.cutting", "shears and a garden flower or shrub", "Take one cutting a day. Clip the lower half of a tall flower or a ripe berry bush.",

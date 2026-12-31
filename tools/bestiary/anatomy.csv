@@ -731,7 +731,7 @@ Displodia fissilis,eye,Sparking eye,reads by its own light
 Displodia fissilis,belly,Core,the organ others are built to carry
 Displodia fissilis,foot,Foot,treads with understandable care
 Displodia gummosa,head,Red gill cover,"lid, screwed down against children"
-Displodia gummosa,mouth,Crack,"coin slot, out of order"
+Displodia gummosa,mouth,Crack,"bead slot, out of order"
 Displodia gummosa,belly,Pectoral glass,"stock on view, as in the better shops"
 Displodia sibilans,mouth,Mouth,"droops, though nothing has happened yet"
 Displodia sibilans,belly,Powder chamber,"the powder room, in one sense"
@@ -762,7 +762,7 @@ Displodia sibilans marina,back,Coral,"a small reef, with its own residents"
 Displodia sibilans marina,foot,Swimming foot,four oars and no rudder
 Displodia sibilans nivalis,mouth,Mouth,icicles where a smile would go
 Displodia sibilans nivalis,back,Frost,"frost, laid on fresh each morning"
-Displodia sibilans nivalis,belly,Tinder,the one warm thing for miles
+Displodia sibilans nivalis,belly,Tinder,the one warm thing for kilometres
 Displodia sibilans paludosa,back,Moss,"drips, but only after dark"
 Displodia sibilans paludosa,belly,Damp chamber,"damp in here, and it goes off all the same"
 Displodia sibilans paludosa,foot,Foot,leaves mud without the usual remark
@@ -778,7 +778,7 @@ Displodia sibilans savannae,foot,Foot,goes on tiptoe in short grass
 Displodia sibilans silvestris,head,Flower,"a buttonhole, for formal explosions"
 Displodia sibilans silvestris,belly,Powder sac,the part the bees do not ask about
 Displodia sibilans silvestris,foot,Runner,sends one foot ahead to look
-Displodia sibilans stalactitica,back,Stalagmites,one inch per century of patience
+Displodia sibilans stalactitica,back,Stalagmites,2.5 cm per century of patience
 Displodia sibilans stalactitica,belly,Crystal hollow,"a fine geode, seen once and widely"
 Displodia sibilans stalactitica,foot,Foot,"cemented, until it is not"
 Displodia sibilans umbrosa,mouth,Mouth,"frowning, to judge by the sound"
@@ -1202,7 +1202,7 @@ Golemus amethystinus,leg,Leg,sets off the shelf ornaments
 Golemus arenarius,head,Head,"leaves, hits, thinks it over"
 Golemus arenarius,back,Joint,"hums the hour, an hour late"
 Golemus arenarius,belly,Eardrum,"a second head, for committee"
-Golemus arenarius,leg,Ball,sheds a small dune per mile
+Golemus arenarius,leg,Ball,sheds a small dune every 1.6 km
 Golemus argillaceus,head,Head,"bears the maker's thumbprint, proudly"
 Golemus argillaceus,arm,Arm,any stick is a spear in this army
 Golemus argillaceus,belly,Clay,"clay throughout, courage to match"
@@ -1259,7 +1259,7 @@ Golemus glacialis,arm,Arm,"numb, which it uses as an argument"
 Golemus glacialis,back,Packed snow,each shoulder a shelf of old years
 Golemus glacialis,foot,Foot,chilblains the size of loaves
 Golemus hippoformis,mouth,Mouth,grazes on its own flank
-Golemus hippoformis,back,Back,"seats one, the width of a coin"
+Golemus hippoformis,back,Back,"seats one, the width of a gem bead"
 Golemus hippoformis,leg,Leg,one squeeze of the thumb apiece
 Golemus hippoformis,tail,Tail,"an afterthought, pinched"
 Golemus muscosus,head,Mossy brow,"soft to the touch, hard to convince"
@@ -1679,7 +1679,7 @@ Mortimagus evocator,head,Brow,still correcting the living
 Mortimagus evocator,arm,Toes,"learned nothing new, forgot nothing"
 Mortimagus evocator,leg,Legs,"left with the body, not asked after"
 Mortimagus fulminator,head,Crown,"the tallest point about, by choice"
-Mortimagus fulminator,arm,Hand,"snaps its fingers, from a mile off"
+Mortimagus fulminator,arm,Hand,"snaps its fingers, from 1.6 km off"
 Mortimagus fulminator,belly,Inner cloud,rumbles before meals it never takes
 Mortimagus geomanticus,neck,Glowing necklace,the part of it that never died
 Mortimagus geomanticus,arm,Palm,lifts rock by being firm with it
@@ -2293,7 +2293,7 @@ Pomoxis nigromaculatus,back,Spots,"ink, shaken on in the dark"
 Pomoxis nigromaculatus,belly,Belly,keeps the hours of a baker
 Porcinus aurifer,eye,Eye,checks every stranger for gold trim
 Porcinus aurifer,mouth,Snout,"has smelled an ingot, and is now listening"
-Porcinus aurifer,arm,Hand,"bites the coin, then tosses something back"
+Porcinus aurifer,arm,Hand,"bites the bead, then tosses something back"
 Procellichthys fulgurans,eye,Eye,knows about it the day before
 Procellichthys fulgurans,back,Spine,"a rod, earthed in nothing but nerve"
 Procellichthys fulgurans,tail,Tail,heard some seconds after it has gone
@@ -2446,7 +2446,7 @@ Sepia saturnia,arm,Ten arms,all ten kept politely inside the ring
 Sepia saturnia,back,Mantle,"turned pale once, and has stayed so"
 Silurus fallax,eye,Eye,"sees the traveller, also misplaced"
 Silurus fallax,mouth,Barbels,"whiskers, the only part confirmed"
-Silurus fallax,back,Skin,lies one yard to the left
+Silurus fallax,back,Skin,lies 90 cm to the left
 Silurus glanis,mouth,Beard,six whiskers with firm views on mud
 Silurus glanis,back,Skin,"one long tongue, the wrong way out"
 Silurus glanis,belly,Stomach,"contains two boots, not a pair"
@@ -2695,7 +2695,7 @@ Transitor longipes paludosus,back,Moss,"worn as a shawl, never wrung out"
 Transitor longipes rubescens,head,Antlers,"a dead bush, by no means dead"
 Transitor longipes rubescens,eye,Rusty eye,"rust, with an iron temper beneath"
 Transitor longipes rubescens,arm,Arm,baked on one side by the sunset
-Transitor longipes savannae,eye,Eye,"clears the grass by a foot, and is met"
+Transitor longipes savannae,eye,Eye,"clears the grass by 30 cm, and is met"
 Transitor longipes savannae,arm,Arm,casts a shade much valued by goats
 Transitor longipes savannae,foot,Foot,used when vanishing is too much effort
 Transitor longipes umbrosus,eye,Eye,"sent ahead, to be met"
@@ -3242,7 +3242,7 @@ Apus procellarum,wing,Sickle wings,"longer than the bird, and seldom folded"
 Apus procellarum,foot,Feet,"four toes all facing forward, good for cliffs and nothing else"
 Apus procellarum,mouth,Gape,"wider than the head suggests, a net for whatever the wind carries"
 Procellavis praeceps,wing,Wings,"thrown straight up before every dive, which is considerate"
-Procellavis praeceps,eye,Eyes,"find a bare head at a mile; a roof defeats them entirely"
+Procellavis praeceps,eye,Eyes,"find a bare head 1.6 km away; a roof defeats them entirely"
 Procellavis praeceps,foot,Talons,arrive a little after the rest of it
 Lithosorex gemmifer,back,Crystal,"grown from what it eats, so the rock it lives in"
 Lithosorex gemmifer,head,Snout,"always moving, and always at a seam"
@@ -3298,7 +3298,7 @@ Dimetrodon,leg,Legs,sprawled; it gets about and no more
 Nautilus,head,Hood,shuts the door of the shell
 Nautilus,arm,Tentacles,ninety or so and no suckers on any
 Nautilus,back,Shell,chambered; it lives in the newest room
-Smilodon,mouth,Sabre,seven inches; the jaw opens very wide to clear it
+Smilodon,mouth,Sabre,18 cm; the jaw opens very wide to clear it
 Smilodon,arm,Foreleg,heavier than a lion's; it holds before it bites
 Smilodon,tail,Tail,a bob; it was never a runner
 Auditoria,head,Head,eyeless; turns toward a footfall
@@ -3477,15 +3477,15 @@ Phycodurus eques,mouth,Snout,"a straw, used as one"
 Phycodurus eques,tail,Tail,"does not grip, having nothing to prove"
 Anarrhichthys ocellatus,head,Face,"only a mate could love it, and one does"
 Anarrhichthys ocellatus,mouth,Jaw,"cracks urchins, and has no off switch"
-Anarrhichthys ocellatus,tail,Body,"six feet, most of it indoors"
-Cetorhinus maximus,mouth,Gape,"a yard across, and harmless"
+Anarrhichthys ocellatus,tail,Body,"1.8 m, most of it indoors"
+Cetorhinus maximus,mouth,Gape,"90 cm across, and harmless"
 Cetorhinus maximus,neck,Gill slits,nearly meet round the throat
 Cetorhinus maximus,back,Fin,"seen first, and misread"
 Euphausia superba,eye,Eyes,"black, and most of the head"
 Euphausia superba,belly,Lights,"a row of lamps, for company"
 Euphausia superba,leg,Feeding basket,combs the sea for what is smaller still
 Physalia physalis,back,Sail,a bag of gas with a crest
-Physalia physalis,arm,Threads,thirty feet of afterthought
+Physalia physalis,arm,Threads,nine metres of afterthought
 Physalia physalis,belly,Polyps,"each one a separate animal, all of one mind"
 Histrio histrio,arm,Fins,"jointed, and used as hands"
 Histrio histrio,head,Lure,a small rod it fishes with
@@ -3503,7 +3503,7 @@ Lysmata amboinensis,head,Feelers,"white, and waved as a shop sign"
 Lysmata amboinensis,arm,Claws,"tweezers, for parasites"
 Lysmata amboinensis,back,Stripe,"red and white, the barber's colours"
 Rhincodon typus,back,Spots,"its own, and chartable"
-Rhincodon typus,mouth,Mouth,"five feet wide, for very small things"
+Rhincodon typus,mouth,Mouth,"1.5 m wide, for very small things"
 Rhincodon typus,tail,Tail,"taller than a man, in no hurry"
 Limulus polyphemus,back,Shell,"a helmet, unchanged since before the fishes"
 Limulus polyphemus,eye,Eyes,"ten, one of them on the tail"
@@ -3526,7 +3526,7 @@ Regalecus glesne,belly,Oars,two long fins with a paddle at the tip
 Scotoplanes globosa,leg,Tube feet,"a dozen, inflated to walk"
 Scotoplanes globosa,mouth,Tentacles,"shovel mud in, steadily"
 Scotoplanes globosa,back,Papillae,two pairs of horns that are also feet
-Macrocheira kaempferi,leg,Legs,"twelve feet across, mostly knee"
+Macrocheira kaempferi,leg,Legs,"3.7 m across, mostly knee"
 Macrocheira kaempferi,arm,Claws,"small for the frame, and gentle"
 Macrocheira kaempferi,back,Shell,"knobbed, and kept decorated with sponge"
 Eurypharynx pelecanoides,mouth,Jaw,"a quarter of the animal, hinged like a bag"

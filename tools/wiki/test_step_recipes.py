@@ -79,7 +79,7 @@ class RecipeHelpTests(unittest.TestCase):
         self.assertEqual(guide.preview("step", "step").count("<figure"), 1)
         html = guide.section("step")
         self.assertEqual(html.count("<figure"), 2)
-        self.assertIn('<a class="station-link" href="process-furnace.html">Furnace</a> · 100 ticks', html)
+        self.assertIn('<a class="station-link" href="process-furnace.html">Furnace</a> · 5 s', html)
         self.assertIn("Shapeless", html)
         self.assertNotIn("cgrid", html)
 

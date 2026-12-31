@@ -89,7 +89,7 @@
           "text": "break a ripe crop bare-handed to copy the highest-yield plant in its row onto one seed",
           "level": 40,
           "needs": "a row of ripe crops",
-          "how": "Stand upright and break the crop with an empty hand. Use a tool for an ordinary cross. The search follows the longer row up to eight blocks each way."
+          "how": "Stand upright and break the crop with an empty hand. Use a tool for an ordinary cross. The search follows the longer row up to 8 m each way."
         },
         {
           "id": "hot_compost",
@@ -97,7 +97,7 @@
           "text": "a half-full composter can heat a greenhouse without stove fuel",
           "level": 65,
           "needs": "a composter and a greenhouse",
-          "how": "Keep a composter at least half full within three blocks of the greenhouse beds. Check the temperature while you are in this world."
+          "how": "Keep a composter at least half full within 3 m of the greenhouse beds. Check the temperature while you are in this world."
         },
         {
           "id": "terracing",
@@ -105,7 +105,7 @@
           "text": "stepped hillside beds stay watered while you work nearby",
           "level": 90,
           "needs": "a hoe",
-          "how": "Till a lower row beside raised earth, stone or another field. Work within ten blocks to keep the lower bed moist."
+          "how": "Till a lower row beside raised earth, stone or another field. Work within 10 m to keep the lower bed moist."
         }
       ]
     },

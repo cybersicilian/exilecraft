@@ -10,6 +10,7 @@
   "ars_nouveau.fire_essence.tooltip": "Can be used as a fuel Resonance.",
   "ars_nouveau.glyph_desc.glyph_duration_down": "Reduces the duration of spells like potion effects, delay, signal, and others.",
   "ars_nouveau.glyph_desc.glyph_light": "If cast on a block, a permanent light Resonance is created. May be amplified up to Glowstone brightness, or Dampened for a lower light level. When cast on yourself, you will receive night vision. When cast on other entities or with Sensitive, they will receive Night Vision and Glowing. If Sensitive, Glowing will use the spell color. Particles can be configured from the Spell Style menu in the spellbook.",
+  "ars_nouveau.glyph_desc.glyph_lightning": "Summons a lightning bolt at the location. Entities struck will be given the Shocked effect. Shocked causes all additional lightning damage to deal bonus damage, and increases the level of Shocked up to III. Lightning also deals bonus damage to entities that are wet or wearing electrically powered items. Can be augmented with Amplify, Dampen, and Extend Time.",
   "ars_nouveau.glyph_desc.glyph_redstone_signal": "Creates a temporary signal source. Its starting level is 10. Amplify raises the level and Dampen lowers it. Extend Time and Duration Down change how long it lasts. Sensitive applies the signal to the target block and its neighbors.",
   "ars_nouveau.glyph_name.glyph_redstone_signal": "Power Source",
   "ars_nouveau.imbuement.crafting_started": "Crafting %s. Add Resonance nearby to increase craft speed.",

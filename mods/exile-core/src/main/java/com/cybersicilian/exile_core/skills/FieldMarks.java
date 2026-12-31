@@ -119,7 +119,7 @@ public final class FieldMarks extends SavedData {
         NeoForge.EVENT_BUS.addListener(FieldMarks::trample);
         NeoForge.EVENT_BUS.addListener(FieldMarks::readSite);
         Grounding.source(p->active(p,"earth"));
-        add("afterglow.trefoil", "yellow dye and a radioactive spot", "Mark a surface while exposed to radiation. Anyone within five blocks hears the warning, even without a counter. The mark lasts ten days.",
+        add("afterglow.trefoil", "yellow dye and a radioactive spot", "Mark a surface while exposed to radiation. Anyone within 5 m hears the warning, even without a counter. The mark lasts ten days.",
                 c -> c.edit() && c.h.is(Items.YELLOW_DYE) && GeigerCounterItem.dose(c.p)>0, c -> place(c,"trefoil",1,240000));
         add("architect.swap_out", "a building block in your home", "Swap ordinary solid blocks.",
                 c -> c.edit() && c.h.getItem() instanceof BlockItem && Houses.inHome(c.p,c.b), c -> swap(c));
@@ -127,7 +127,7 @@ public final class FieldMarks extends SavedData {
                 c -> c.edit() && c.hand(".*candle") && c.at(".*(straw|hay_block)") && c.l.isEmptyBlock(c.b.above()), c -> place(c,"timer",1,1200));
         add("bushcraft.lean_to", "three sticks and a log face", "Aim at the side of a log above head height to build a slab over the space beside it.",
                 c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(Items.STICK), c -> roof(c));
-        add("bushcraft.fire_reflector", "two logs and a lit campfire", "Fit a reflector at a lit campfire. Stay within six blocks for extra warmth while it burns for up to two days.",
+        add("bushcraft.fire_reflector", "two logs and a lit campfire", "Fit a reflector at a lit campfire. Stay within 6 m for extra warmth while it burns for up to two days.",
                 c -> c.edit() && CampfireBlock.isLitCampfire(c.s) && c.h.is(ItemTags.LOGS), c -> place(c,"reflect",2,48000));
         AcidWork.init();
         SaltThreshold.init();
@@ -171,11 +171,11 @@ public final class FieldMarks extends SavedData {
         add("foraging.pitch_glue", "knife or axe, then damaged gear", "Tap spruce, pine or fir. Return a day later with worn gear.",
                 c -> c.edit() && WildSurvey.conifer(c.s), FieldMarks::pitch);
         GardenBeds.init();
-        add("grounding.wet_finger", "a wet, empty hand and a signal source, dial or energy store", "Read the signal or dial from 0 to 15, or check stored FE without drawing power.",
+        add("grounding.wet_finger", "a wet, empty hand and a signal source, dial or energy store", "Read the signal or dial from 0 to 15, or check stored energy without drawing power.",
                 c -> c.h.isEmpty() && c.block && (c.p.isInWaterRainOrBubble() || FieldCraft.byWater(c))
                         && JumpStart.sense(c) != null, c -> c.say(JumpStart.sense(c)));
         add("grounding.jump_start", "an empty hand and a drained energy input",
-                "Within ten seconds of taking shock damage, feed the machine up to 100 FE every half second for a minute. Stay in this world.",
+                "Within ten seconds of taking shock damage, feed the machine up to 10 kJ every half second for a minute. Stay in this world.",
                 JumpStart::ready,JumpStart::connect);
         add("grounding.earth_stake", "a lightning rod", "Ground the area.",
                 c -> c.edit() && c.h.is(Items.LIGHTNING_ROD), c -> place(c,"ground",1,168000));
@@ -196,7 +196,7 @@ public final class FieldMarks extends SavedData {
                 c -> c.edit() && c.hand("flint|.*chisel") && c.s.is(BlockTags.MINEABLE_WITH_PICKAXE), c -> score(c));
         add("napping.forty_winks", "a wall", "Sit against the wall for ten seconds to rest. Dismount to wake early.",
                 c -> Naps.wall(c.p), Naps::sit);
-        add("napping.hammock", "two strings and two trees", "Sling a hammock between trunks three to five blocks apart. Use it at night to sleep or crouch and use it to take it down.",
+        add("napping.hammock", "two strings and two trees", "Sling a hammock between trunks 3 to 5 m apart. Use it at night to sleep or crouch and use it to take it down.",
                 c -> c.edit() && c.s.is(BlockTags.LOGS) && c.h.is(Items.STRING) && c.h.getCount()>=2, Hammocks::sling);
         add("siegecraft.sponge_the_bore", "wet sponge", "Swab a cannon for its next charge.",
                 c -> c.edit() && com.cybersicilian.exile_core.compat.cbc.CbcMounts.isMount(c.s) && c.h.is(Items.WET_SPONGE), Artillery::sponge);

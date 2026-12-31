@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.reach;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
@@ -105,7 +106,7 @@ public final class NoonWatch {
         } else {
             var pos = pulse.at();
             if (LoadedBlockGrid.ready(level, pos)) Cue.mark(player, pos);
-            var result = Component.translatable(KEY + pulse.stop().name().toLowerCase(Locale.ROOT), pulse.sent());
+            var result = Component.translatable(KEY + pulse.stop().name().toLowerCase(Locale.ROOT), PhysicalUnits.stored(pulse.sent()));
             var origin = Component.translatable(KEY + "trace", watch.at.toShortString(), pos.toShortString());
             Cue.read(player, List.of(result, origin));
         }

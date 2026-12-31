@@ -141,7 +141,7 @@
  },
  "allergies.clear_the_air": {
   "needs": "",
-  "how": "Face a cloud within five blocks and release a sneeze to clear it. A wall shields the cloud."
+  "how": "Face a cloud within 5 m and release a sneeze to clear it. A wall shields the cloud."
  },
  "allergies.honey_cure": {
   "needs": "a honey bottle",
@@ -153,11 +153,11 @@
  },
  "allergies.sneeze_of_doom": {
   "needs": "",
-  "how": "Sneeze within four blocks of a visible target. An empty room keeps your daily use. Allies, pets and bosses are spared."
+  "how": "Sneeze within 4 m of a visible target. An empty room keeps your daily use. Allies, pets and bosses are spared."
  },
  "allergies.snot_rocket": {
   "needs": "",
-  "how": "Face nearby foes as you sneeze. Ordinary creatures within three blocks lose their target and stagger for two seconds."
+  "how": "Face nearby foes as you sneeze. Ordinary creatures within 3 m lose their target and stagger for two seconds."
  },
  "antivenom.milking": {
   "needs": "a venomous creature",
@@ -201,15 +201,15 @@
  },
  "arcana.grounding": {
   "needs": "a lightning rod",
-  "how": "Stand within two blocks of a lightning rod. Each second it draws off some Resonance exposure and shortens Resonance sickness by 5 seconds; it sparks while it works."
+  "how": "Stand within 2 m of a lightning rod. Each second it draws off some Resonance exposure and shortens Resonance sickness by 5 seconds; it sparks while it works."
  },
  "arcana.hand_tuning": {
   "needs": "an empty hand and a powered Resonance Coil",
-  "how": "Alt + Use · Draw up to 250 FE from a coil. Use again on a machine input to deliver it. Any remainder stays in hand."
+  "how": "Alt + Use · Draw up to 25 kJ from a coil. Use again on a machine input to deliver it. Any remainder stays in hand."
  },
  "arcana.hum": {
   "needs": "",
-  "how": "Works by itself: within five blocks of a Resonance Coil, a gauge over it shows how full its power store is."
+  "how": "Works by itself: within 5 m of a Resonance Coil, a gauge over it shows how full its power store is."
  },
  "arcana.illumination": {
   "needs": "a gold nugget or ingot and a book on a lectern",
@@ -233,11 +233,11 @@
  },
  "arcana.resonant_coupling": {
   "needs": "two Resonance Coils and an empty hand",
-  "how": "Right-click one Resonance Coil, then another within 16 blocks, with an empty hand to link them: each second they share out their Resonance and power. Crouch and right-click one to undo the link."
+  "how": "Right-click one Resonance Coil, then another within 16 m, with an empty hand to link them: each second they share out their Resonance and power. Crouch and right-click one to undo the link."
  },
  "arcana.resonant_soul": {
   "needs": "",
-  "how": "Works by itself: within five blocks of a Resonance machine (an Arcana bench, an inscription table, a Resonance Coil and the like) you regain 2% of your mana each second."
+  "how": "Works by itself: within 5 m of a Resonance machine (an Arcana bench, an inscription table, a Resonance Coil and the like) you regain 2% of your mana each second."
  },
  "arcana.scrolls": {
   "needs": "blank paper and an off-hand spell card",
@@ -273,7 +273,7 @@
  },
  "archery.deadeye": {
   "needs": "a bow",
-  "how": "Keep your bow drawn to slow visible foes within 24 blocks. Bosses resist."
+  "how": "Keep your bow drawn to slow visible foes within 24 m. Bosses resist."
  },
  "archery.hold_breath": {
   "needs": "a bow or crossbow",
@@ -309,7 +309,7 @@
  },
  "archery.split_shot": {
   "needs": "a bow",
-  "how": "Face two targets marked by your group within 32 blocks and release at full draw."
+  "how": "Face two targets marked by your group within 32 m and release at full draw."
  },
  "archery.stormfront": {
   "needs": "a bow and a coated arrow",
@@ -317,7 +317,7 @@
  },
  "archery.tripwire": {
   "needs": "string and a tripwire hook",
-  "how": "Crouch and use string on a tripwire hook. Stay within 32 blocks for the ambush."
+  "how": "Crouch and use string on a tripwire hook. Stay within 32 m for the ambush."
  },
  "archery.weak_spot": {
   "needs": "a bow or crossbow",
@@ -325,11 +325,11 @@
  },
  "architect.builders_reach": {
   "needs": "a block in hand",
-  "how": "Works by itself: while you hold a block, you reach 2 blocks farther."
+  "how": "Works by itself: while you hold a block, you reach 2 m farther."
  },
  "architect.built_to_last": {
   "needs": "a home you've claimed",
-  "how": "Works by itself: a blast within 64 blocks of you leaves your home standing."
+  "how": "Works by itself: a blast within 64 m of you leaves your home standing."
  },
  "architect.taken_down_whole": {
   "needs": "a home you've claimed",
@@ -345,7 +345,7 @@
  },
  "arson.fuse_trail": {
   "needs": "a bucket of ethanol",
-  "how": "Sneak and use a bucket of ethanol on the ground: it pours a line of up to 16 blocks ahead of you. Light one end."
+  "how": "Sneak and use a bucket of ethanol on the ground: it pours a line of up to 16 m ahead of you. Light one end."
  },
  "arson.not_me": {
   "needs": "",
@@ -357,15 +357,15 @@
  },
  "artisan.absorbed": {
   "needs": "a station open",
-  "how": "Open a crafting station and foes more than 4 blocks away stop picking you as a target."
+  "how": "Open a crafting station and foes more than 4 m away stop picking you as a target."
  },
  "artisan.full_workshop": {
   "needs": "a station",
-  "how": "Works by itself: In the Swing gives Haste to everyone within 8 blocks."
+  "how": "Works by itself: In the Swing gives Haste to everyone within 8 m."
  },
  "artisan.in_the_swing": {
   "needs": "a station",
-  "how": "Train Artisan skills five times within four blocks of where you began. Use the next minute of Haste to dig or dismantle."
+  "how": "Train Artisan skills five times within 4 m of where you began. Use the next minute of Haste to dig or dismantle."
  },
  "artisan.left_to_set": {
   "needs": "clay for a partly formed piece or an empty hand at a partly turned crank",
@@ -405,7 +405,7 @@
  },
  "bird_feeding.birdsong": {
   "needs": "an empty hand or wheat seeds",
-  "how": "Alt + Use · Whistle to bring free birds within 24 blocks to you."
+  "how": "Alt + Use · Whistle to bring free birds within 24 m to you."
  },
  "bird_feeding.molt": {
   "needs": "bird seed",
@@ -413,7 +413,7 @@
  },
  "bird_feeding.murmuration": {
   "needs": "a feather and three birds in sight",
-  "how": "Crouch-use a feather near three free birds, including one you fed. A visible monster within six blocks of a bird and fourteen of you loses sight of players. Wait fifteen seconds to call again."
+  "how": "Crouch-use a feather near three free birds, including one you fed. A visible monster within 6 m of a bird and fourteen of you loses sight of players. Wait fifteen seconds to call again."
  },
  "bird_feeding.scout_bird": {
   "needs": "a fed bird",
@@ -449,7 +449,7 @@
  },
  "bounty_hunting.manacles": {
   "needs": "smithed cuffs",
-  "how": "Sneak and use a chain on an anvil with an iron ingot in your off hand. Put the cuffs on a leader you have bound. Return within six blocks to take up a broken lead."
+  "how": "Sneak and use a chain on an anvil with an iron ingot in your off hand. Put the cuffs on a leader you have bound. Return within 6 m to take up a broken lead."
  },
  "bounty_hunting.no_escape": {
   "needs": "",
@@ -461,7 +461,7 @@
  },
  "bounty_hunting.stakeout": {
   "needs": "a raid leader's camp",
-  "how": "Crouch 16 to 48 blocks from a raid leader's camp at dusk for ten seconds; its captain leaves its guards and comes to you."
+  "how": "Crouch 16 to 48 m from a raid leader's camp at dusk for ten seconds; its captain leaves its guards and comes to you."
  },
  "bravery.don_t_look_away": {
   "needs": "a weapon",
@@ -473,15 +473,15 @@
  },
  "bravery.lead_by_example": {
   "needs": "a weapon",
-  "how": "Hit a foe with twice your health and allies within 8 blocks see as steadily as you do for 10 seconds."
+  "how": "Hit a foe with twice your health and allies within 8 m see as steadily as you do for 10 seconds."
  },
  "bravery.outnumbered": {
   "needs": "",
-  "how": "Works by itself: with three or more hostiles on you within 12 blocks, Weakness and Slowness cannot take hold."
+  "how": "Works by itself: with three or more hostiles on you within 12 m, Weakness and Slowness cannot take hold."
  },
  "bravery.step_in": {
   "needs": "",
-  "how": "Works by itself: a hostile that turns on an ally under half health within 6 blocks turns on you instead."
+  "how": "Works by itself: a hostile that turns on an ally under half health within 6 m turns on you instead."
  },
  "bribery.bought": {
   "needs": "a guard captain you own",
@@ -501,7 +501,7 @@
  },
  "bribery.wave_through": {
   "needs": "beads",
-  "how": "Stand within sixteen blocks of your group at a gate whose guard you've bribed this week: none of them is searched."
+  "how": "Stand within 16 m of your group at a gate whose guard you've bribed this week: none of them is searched."
  },
  "burglary.ghost": {
   "needs": "an unwatched room",
@@ -513,7 +513,7 @@
  },
  "burglary.soft_landing": {
   "needs": "",
-  "how": "Drop up to four blocks beside a vibration sensor to land without triggering it.",
+  "how": "Drop up to 4 m beside a vibration sensor to land without triggering it.",
   "effects": [
    {
     "kind": "attribute",
@@ -541,19 +541,19 @@
  },
  "bushcraft.leave_no_trace": {
   "needs": "a wild camp you slept at",
-  "how": "After sleeping on a wild bedroll, break a bedroll or campfire within twelve blocks. Once per stay, ordinary foes lose your trail. Attacking ends the cover."
+  "how": "After sleeping on a wild bedroll, break a bedroll or campfire within 12 m. Once per stay, ordinary foes lose your trail. Attacking ends the cover."
  },
  "bushcraft.old_haunt": {
   "needs": "three nights at one wild camp",
-  "how": "Sleep on a wild bedroll at the same camp on three different days. Stay within twelve blocks to draw nearby animals to the camp."
+  "how": "Sleep on a wild bedroll at the same camp on three different days. Stay within 12 m to draw nearby animals to the camp."
  },
  "bushcraft.trench_the_tent": {
   "needs": "a shovel and a bed or bedroll",
-  "how": "Crouch-use a shovel on a bed or bedroll. Stay within three blocks for up to a day. Water still soaks you."
+  "how": "Crouch-use a shovel on a bed or bedroll. Stay within 3 m for up to a day. Water still soaks you."
  },
  "caravaneering.ambush_sense": {
   "needs": "a moving caravan",
-  "how": "Travel beside a merchant to hear about raider camps within 24 blocks of the route up to 128 blocks ahead."
+  "how": "Travel beside a merchant to hear about raider camps within 24 m of the route up to 128 m ahead."
  },
  "caravaneering.fair_share": {
   "needs": "a completed escort with goods sold to a town",
@@ -589,7 +589,7 @@
  },
  "carousing.toast": {
   "needs": "a strong drink or tavern mug and another drinker",
-  "how": "Finish a strong drink or a tavern mug while another player within eight blocks is drinking one too."
+  "how": "Finish a strong drink or a tavern mug while another player within 8 m is drinking one too."
  },
  "channeling.bank_shot": {
   "needs": "a staff, wand or tome",
@@ -601,7 +601,7 @@
  },
  "channeling.close_quarters": {
   "needs": "a staff, wand or tome",
-  "how": "Cast a spell at a foe within 3 blocks and it can't miss."
+  "how": "Cast a spell at a foe within 3 m and it can't miss."
  },
  "channeling.cut_the_deck": {
   "needs": "a wand or staff",
@@ -613,7 +613,7 @@
  },
  "channeling.field_shuffle": {
   "needs": "a wand or staff, and a campfire or bed",
-  "how": "Within four blocks of a campfire or bed, lay and take a wand's cards as you would at an Arcana bench."
+  "how": "Within 4 m of a campfire or bed, lay and take a wand's cards as you would at an Arcana bench."
  },
  "channeling.grand_deck": {
   "needs": "a staff",
@@ -713,7 +713,7 @@
  },
  "clumsiness.chain_of_events": {
   "needs": "",
-  "how": "Face a line of enemies as you take mishap damage. The shove travels ten blocks, stopping at gaps over four blocks. It can repeat after three seconds."
+  "how": "Face a line of enemies as you take mishap damage. The shove travels 10 m, stopping at gaps over 4 m. It can repeat after three seconds."
  },
  "clumsiness.disaster_magnet": {
   "needs": "",
@@ -721,7 +721,7 @@
  },
  "clumsiness.fumble": {
   "needs": "damageable gear",
-  "how": "Drop damageable gear while aiming at a visible foe within ten blocks. It hits and knocks them back. Retrieve the gear afterward."
+  "how": "Drop damageable gear while aiming at a visible foe within 10 m. It hits and knocks them back. Retrieve the gear afterward."
  },
  "clumsiness.stop_drop_and_roll": {
   "needs": "burning on solid ground",
@@ -733,19 +733,19 @@
  },
  "coaching.championship_season": {
   "needs": "a visible enemy and nearby party members",
-  "how": "Keep a visible enemy in your sights for a second. While watching, party members within sixteen blocks resist stagger and keep drawing, eating or charging."
+  "how": "Keep a visible enemy in your sights for a second. While watching, party members within 16 m resist stagger and keep drawing, eating or charging."
  },
  "coaching.hype": {
   "needs": "an empty hand and nearby allies",
-  "how": "Alt + Use · Cheer to speed up party members within eight blocks and build adrenaline when enabled. Wait thirty seconds between cheers."
+  "how": "Alt + Use · Cheer to speed up party members within 8 m and build adrenaline when enabled. Wait thirty seconds between cheers."
  },
  "coaching.read_the_play": {
   "needs": "a foe in sight",
-  "how": "Watch an enemy wind up a strike at you or a party member within sixteen blocks. The warning marks the threatened player."
+  "how": "Watch an enemy wind up a strike at you or a party member within 16 m. The warning marks the threatened player."
  },
  "coaching.scouting_report": {
   "needs": "a visible foe",
-  "how": "Stay focused on a visible foe within 24 blocks for three seconds. Party members within sixteen see the report."
+  "how": "Stay focused on a visible foe within 24 m for three seconds. Party members within sixteen see the report."
  },
  "coaching.told_you_so": {
   "needs": "a visible enemy and your party",
@@ -781,7 +781,7 @@
  },
  "combat.rout": {
   "needs": "two kinds of weapon",
-  "how": "Kill a foe you hit with two kinds of weapon and hostiles within 8 blocks lose track of you."
+  "how": "Kill a foe you hit with two kinds of weapon and hostiles within 8 m lose track of you."
  },
  "combat.scrapper": {
   "needs": "",
@@ -812,7 +812,7 @@
   "how": "Works by itself: units under your orders cannot be knocked back."
  },
  "construction.arches": {
-  "needs": "stone supports with a gap of 3 to 13 blocks",
+  "needs": "stone supports with a gap of 3 to 13 m",
   "how": "Crouch and use masonry on the inside face of a support. Matching rows to the right form a vault when you have enough stone."
  },
  "construction.bastion": {
@@ -896,7 +896,7 @@
   "how": "Right-click clear or stained glass with a different dye. The new colour keeps the same number of panes or blocks."
  },
  "cooking.banquet": {
-  "needs": "other diners within six blocks",
+  "needs": "other diners within 6 m",
   "how": "Eat within 30 seconds of each other. Everyone eating shares the variety from your dishes."
  },
  "cooking.big_pot": {
@@ -920,7 +920,7 @@
   "how": "Hang cured cuts or cheese wheels on a larder in a cool room; each further 7 cool days adds a grade, up to 2 (a wheel counts from its first cool day)."
  },
  "cooking.feastmaker": {
-  "needs": "other diners within six blocks",
+  "needs": "other diners within 6 m",
   "how": "Eat together. Each diner can press Alt + Use to choose one table effect from the dishes served."
  },
  "cooking.larder_lord": {
@@ -969,7 +969,7 @@
  },
  "corrosion.splash_back": {
   "needs": "an acid hazard",
-  "how": "Take an acid hit beside enemies you can see within two blocks."
+  "how": "Take an acid hit beside enemies you can see within 2 m."
  },
  "corrosion.wash_off": {
   "needs": "water or rain",
@@ -981,7 +981,7 @@
  },
  "criminal.nobody_saw": {
   "needs": "",
-  "how": "Crouch while you train a criminal skill; hostiles within 16 blocks lose you for 5 seconds, once a minute."
+  "how": "Crouch while you train a criminal skill; hostiles within 16 m lose you for 5 seconds, once a minute."
  },
  "criminal.soft_latch": {
   "needs": "",
@@ -1013,7 +1013,7 @@
  },
  "cursed.hexed_ground": {
   "needs": "firm footing",
-  "how": "Stand still for two seconds, then lure enemies over the spot. Within 32 blocks they stumble and weaken. A new hex replaces the old one."
+  "how": "Stand still for two seconds, then lure enemies over the spot. Within 32 m they stumble and weaken. A new hex replaces the old one."
  },
  "cursed.mirror_curse": {
   "needs": "a hostile caster",
@@ -1045,15 +1045,15 @@
  },
  "cybernetics.uplink": {
   "needs": "powered Intuition and party members with charged cores",
-  "how": "Face enemies within sixteen blocks. Party members within sixteen of you see their outlines. Signal Boost also shares close threats behind cover."
+  "how": "Face enemies within 16 m. Party members within sixteen of you see their outlines. Signal Boost also shares close threats behind cover."
  },
  "deep_breaths.blow_it_back": {
   "needs": "an empty hand",
-  "how": "Crouch inside a cloud, face a foe within five blocks and use your empty hand. The cloud moves onto that foe, even through its own smoke."
+  "how": "Crouch inside a cloud, face a foe within 5 m and use your empty hand. The cloud moves onto that foe, even through its own smoke."
  },
  "deep_breaths.fan_it_out": {
   "needs": "",
-  "how": "Face a visible cloud within five blocks and swing. The cloud shrinks and moves up to four blocks, stopping at walls."
+  "how": "Face a visible cloud within 5 m and swing. The cloud shrinks and moves up to 4 m, stopping at walls."
  },
  "deep_breaths.share_a_breath": {
   "needs": "an empty hand",
@@ -1061,7 +1061,7 @@
  },
  "deep_breaths.smoke_sight": {
   "needs": "",
-  "how": "Look through smoke cover. Enemies within 24 blocks stand out unless a solid wall blocks the view. Smoke arrows cannot blind you."
+  "how": "Look through smoke cover. Enemies within 24 m stand out unless a solid wall blocks the view. Smoke arrows cannot blind you."
  },
  "deep_breaths.wet_rag": {
   "needs": "a cloth",
@@ -1069,11 +1069,11 @@
  },
  "digging.backfill": {
   "needs": "a shovel and matching dirt, sand or gravel",
-  "how": "Crouch and hit the floor of one of your holes. Refill open digs within four blocks, bottom up. Grass takes dirt."
+  "how": "Crouch and hit the floor of one of your holes. Refill open digs within 4 m, bottom up. Grass takes dirt."
  },
  "digging.clay_nose": {
   "needs": "",
-  "how": "Works by itself: clay beds and dig sites glint within 16 blocks."
+  "how": "Works by itself: clay beds and dig sites glint within 16 m."
  },
  "digging.mole": {
   "needs": "a shovel",
@@ -1081,7 +1081,7 @@
  },
  "digging.sinkhole": {
   "needs": "a shovel",
-  "how": "With your shovel out, aim at a small grounded foe within 12 blocks and crouch three times in 1½ seconds. It needs two layers of dirt, sand or gravel over a solid floor."
+  "how": "With your shovel out, aim at a small grounded foe within 12 m and crouch three times in 1½ seconds. It needs two layers of dirt, sand or gravel over a solid floor."
  },
  "digging.steady_brush": {
   "needs": "a brush",
@@ -1089,7 +1089,7 @@
  },
  "disguise.costume_change": {
   "needs": "a mob head worn and a different one in hand",
-  "how": "Use a different head in your hand. Matching pursuers within 16 blocks lose you for three seconds. Wait ten seconds between escapes."
+  "how": "Use a different head in your hand. Matching pursuers within 16 m lose you for three seconds. Wait ten seconds between escapes."
  },
  "disguise.identity_crisis": {
   "needs": "a mob head worn",
@@ -1097,19 +1097,19 @@
  },
  "disguise.in_character": {
   "needs": "a zombie, skeleton, wither skeleton, creeper, piglin or dragon head worn",
-  "how": "Crouch to call. Matching mobs within 16 blocks light up for you. Wait six seconds before calling again."
+  "how": "Crouch to call. Matching mobs within 16 m light up for you. Wait six seconds before calling again."
  },
  "disguise.siren_call": {
   "needs": "a mob head worn",
-  "how": "Alt + Use · Call matching idle mobs within 20 blocks to open ground in view."
+  "how": "Alt + Use · Call matching idle mobs within 20 m to open ground in view."
  },
  "disguise.turncoat": {
   "needs": "a mob head worn",
-  "how": "In a matching head, land the first melee hit near a second hostile within ten blocks. The two turn on each other."
+  "how": "In a matching head, land the first melee hit near a second hostile within 10 m. The two turn on each other."
  },
  "dodging.bullet_time": {
   "needs": "",
-  "how": "Roll through a foe’s attack. Visible foes and their incoming shots within 16 blocks slow down. Break contact to regain the opening."
+  "how": "Roll through a foe’s attack. Visible foes and their incoming shots within 16 m slow down. Break contact to regain the opening."
  },
  "dodging.dance_partner": {
   "needs": "",
@@ -1117,7 +1117,7 @@
  },
  "dodging.friendly_fire": {
   "needs": "",
-  "how": "Line up another foe within eight blocks behind you and roll as the arrow hits. Walls and bystanders block the shot."
+  "how": "Line up another foe within 8 m behind you and roll as the arrow hits. Walls and bystanders block the shot."
  },
  "dodging.matador": {
   "needs": "",
@@ -1153,7 +1153,7 @@
  },
  "dyeing.camouflage": {
   "needs": "armour dyed to suit the terrain",
-  "how": "Wear two pieces that match the terrain, or crouch in one. Ordinary foes beyond ten blocks cannot pick you as a new target. Try pale blues in the cold, earth tones in heat and greens in between."
+  "how": "Wear two pieces that match the terrain, or crouch in one. Ordinary foes beyond 10 m cannot pick you as a new target. Try pale blues in the cold, earth tones in heat and greens in between."
  },
  "dyeing.colourfast": {
   "needs": "gear dyed twice with Tie Dye and an empty off hand",
@@ -1240,7 +1240,7 @@
   "how": "Crouch and use the Arcana bench with the item in your main hand and one lapis in your off hand. The ward spends one lapis. With Grand Library, three or more lapis on an unenchanted tool attempt an inscription."
  },
  "enchanting.index": {
-  "needs": "a lectern and stocked chiseled shelves within five blocks",
+  "needs": "a lectern and stocked chiseled shelves within 5 m",
   "how": "Crouch and use a lectern empty-handed with gear off hand to find a compatible page. Leave both hands empty for the first book."
  },
  "enchanting.lift": {
@@ -1413,11 +1413,11 @@
  },
  "falling.cannonball": {
   "needs": "water",
-  "how": "Land in water: it throws out, puts fires out and soaks foes within 3 blocks."
+  "how": "Land in water: it throws out, puts fires out and soaks foes within 3 m."
  },
  "falling.comet": {
   "needs": "both hands empty",
-  "how": "Fall at least 30 blocks with both hands empty. Your landing breaks exposed ground where you can dig and throws foes clear."
+  "how": "Fall at least 30 m with both hands empty. Your landing breaks exposed ground where you can dig and throws foes clear."
  },
  "falling.soft_target": {
   "needs": "",
@@ -1453,7 +1453,7 @@
  },
  "farming.hot_compost": {
   "needs": "a composter and a greenhouse",
-  "how": "Keep a composter at least half full within three blocks of the greenhouse beds. Check the temperature while you are in this world."
+  "how": "Keep a composter at least half full within 3 m of the greenhouse beds. Check the temperature while you are in this world."
  },
  "farming.mutation_sense": {
   "needs": "",
@@ -1461,7 +1461,7 @@
  },
  "farming.seed_saving": {
   "needs": "a row of ripe crops",
-  "how": "Stand upright and break the crop with an empty hand. Use a tool for an ordinary cross. The search follows the longer row up to eight blocks each way."
+  "how": "Stand upright and break the crop with an empty hand. Use a tool for an ordinary cross. The search follows the longer row up to 8 m each way."
  },
  "farming.seed_vault": {
   "needs": "a seed packet and a fence post",
@@ -1477,7 +1477,7 @@
  },
  "farming.terracing": {
   "needs": "a hoe",
-  "how": "Till a lower row beside raised earth, stone or another field. Work within ten blocks to keep the lower bed moist."
+  "how": "Till a lower row beside raised earth, stone or another field. Work within 10 m to keep the lower bed moist."
  },
  "farming.topworking": {
   "needs": "shears and an off-hand fruit tree graft",
@@ -1497,7 +1497,7 @@
  },
  "fasting.grumbling": {
   "needs": "",
-  "how": "Below a quarter of your calories, an awake townsperson who can see you within eight blocks offers bread once a day."
+  "how": "Below a quarter of your calories, an awake townsperson who can see you within 8 m offers bread once a day."
  },
  "fasting.hollow": {
   "needs": "",
@@ -1532,11 +1532,11 @@
  },
  "fencing.back_room": {
   "needs": "a fence",
-  "how": "Ask the fence for cover. Stay within ten blocks. Moving away, changing bodies or leaving the world ends cover."
+  "how": "Ask the fence for cover. Stay within 10 m. Moving away, changing bodies or leaving the world ends cover."
  },
  "fencing.far_from_home": {
   "needs": "marked goods",
-  "how": "Works by itself: marked goods sell for more the farther from the town they were taken in, up to half again at 2000 blocks or in another world."
+  "how": "Works by itself: marked goods sell for more the farther from the town they were taken in, up to half again at 2 km or in another world."
  },
  "fencing.know_a_guy": {
   "needs": "a tavern keeper",
@@ -1600,7 +1600,7 @@
  },
  "firemaking.tame_the_blaze": {
   "needs": "an empty main hand",
-  "how": "Crouch and use an empty hand on open fire or its supporting face. The ground within four blocks resists new fires for a minute."
+  "how": "Crouch and use an empty hand on open fire or its supporting face. The ground within 4 m resists new fires for a minute."
  },
  "fishing.abyssal": {
   "needs": "a voidproof fishing rod",
@@ -1640,7 +1640,7 @@
  },
  "fishing.salvage_hook": {
   "needs": "a fishing rod",
-  "how": "Land a catch to collect items you can pick up in water within 3 blocks of the hook."
+  "how": "Land a catch to collect items you can pick up in water within 3 m of the hook."
  },
  "fishing.sea_legs": {
   "needs": "a fishing rod",
@@ -1680,7 +1680,7 @@
  },
  "foraging.net_sweep": {
   "needs": "a bug net",
-  "how": "Net a critter with spare empty nets in your pack: every critter within 3 blocks in front is caught too."
+  "how": "Net a critter with spare empty nets in your pack: every critter within 3 m in front is caught too."
  },
  "foraging.off_the_land": {
   "needs": "",
@@ -1748,7 +1748,7 @@
  },
  "freeloading.guilt_trip": {
   "needs": "an empty bowl and a party cook",
-  "how": "Hold an empty bowl in sight of a party cook within six blocks. When a dish is ready the nearest waiting guest gets a portion."
+  "how": "Hold an empty bowl in sight of a party cook within 6 m. When a dish is ready the nearest waiting guest gets a portion."
  },
  "freeloading.seconds": {
   "needs": "a party member’s spread",
@@ -1776,7 +1776,7 @@
  },
  "gardening.trellis": {
   "needs": "a flowering azalea and off-hand bone meal",
-  "how": "Alt + Use · Train flowering leaves up the side of a wall or fence, up to four blocks high."
+  "how": "Alt + Use · Train flowering leaves up the side of a wall or fence, up to 4 m high."
  },
  "gemcutting.bezel": {
   "needs": "a socketed gem",
@@ -1844,7 +1844,7 @@
  },
  "getting_ambushed.check_corners": {
   "needs": "",
-  "how": "Face along the wall toward an open corner. Only you see the outline, out to ten blocks."
+  "how": "Face along the wall toward an open corner. Only you see the outline, out to 10 m."
  },
  "getting_ambushed.counter_ambush": {
   "needs": "a weapon",
@@ -1856,7 +1856,7 @@
  },
  "getting_ambushed.jumpy": {
   "needs": "",
-  "how": "Works by itself: any unseen hostile within 6 blocks makes a sound you can hear."
+  "how": "Works by itself: any unseen hostile within 6 m makes a sound you can hear."
  },
  "getting_lost.asking_for_directions": {
   "needs": "a villager or townsperson",
@@ -1908,11 +1908,11 @@
  },
  "gliding.flying_v": {
   "needs": "wings",
-  "how": "Lead a party in flight. Gliders within eight blocks behind you match your speed."
+  "how": "Lead a party in flight. Gliders within 8 m behind you match your speed."
  },
  "gliding.slipstream": {
   "needs": "wings",
-  "how": "Glide within six blocks behind a party member to save stamina and wing durability."
+  "how": "Glide within 6 m behind a party member to save stamina and wing durability."
  },
  "gliding.strafe": {
   "needs": "wings and a bow or thrown weapon",
@@ -1928,7 +1928,7 @@
  },
  "gossip.snitch": {
   "needs": "an idle guard of a town whose raider camp you scouted",
-  "how": "Alt + Use · Approach a built camp within 24 blocks. Report it to send up to three guards. Travel with them to keep the route loaded. Without a report, point out a visible raider."
+  "how": "Alt + Use · Approach a built camp within 24 m. Report it to send up to three guards. Travel with them to keep the route loaded. Without a report, point out a visible raider."
  },
  "gossip.spin_doctor": {
   "needs": "",
@@ -1944,7 +1944,7 @@
  },
  "grave_robbing.let_them_lie": {
   "needs": "",
-  "how": "Works by itself: a crypt's spawners raise nothing while you're within 16 blocks."
+  "how": "Works by itself: a crypt's spawners raise nothing while you're within 16 m."
  },
  "grave_robbing.quiet_spade": {
   "needs": "a shovel or brush, inside a crypt",
@@ -1960,15 +1960,15 @@
  },
  "grounding.arc": {
   "needs": "",
-  "how": "Stand within six blocks of a visible enemy to split the shock."
+  "how": "Stand within 6 m of a visible enemy to split the shock."
  },
  "grounding.jump_start": {
   "needs": "an empty hand and a drained energy input",
-  "how": "Alt + Use · Within ten seconds of taking shock damage, feed the machine up to 100 FE every half second for a minute. Stay in this world."
+  "how": "Alt + Use · Within ten seconds of taking shock damage, feed the machine up to 10 kJ every half second for a minute. Stay in this world."
  },
  "grounding.lightning_rod": {
   "needs": "a conductive blade",
-  "how": "Hold a conductive melee blade under open sky in a thunderstorm. Once a minute, redirect a natural bolt within 96 blocks."
+  "how": "Hold a conductive melee blade under open sky in a thunderstorm. Once a minute, redirect a natural bolt within 96 m."
  },
  "grounding.overload": {
   "needs": "",
@@ -2056,7 +2056,7 @@
  },
  "gunsmithing.hand_cannon": {
   "needs": "a fire charge, an iron block and an anvil or gun bench",
-  "how": "Crouch-use a fire charge on an anvil or gun bench with an iron block in your pack. Fire once to knock back enemies within three blocks of impact. Solid cover stops the blast."
+  "how": "Crouch-use a fire charge on an anvil or gun bench with an iron block in your pack. Fire once to knock back enemies within 3 m of impact. Solid cover stops the blast."
  },
  "gunsmithing.loads": {
   "needs": "gunpowder and a gun that fires ordinary rounds",
@@ -2092,7 +2092,7 @@
  },
  "gunsmithing.swivel_mount": {
   "needs": "a long gun and a wall, fence, boat or cart",
-  "how": "Alt + Use · Brace the gun on the support. Stay within three blocks or ride the same vehicle for steadier shots. Repeat to release."
+  "how": "Alt + Use · Brace the gun on the support. Stay within 3 m or ride the same vehicle for steadier shots. Repeat to release."
  },
  "gunsmithing.twin_barrel": {
   "needs": "a repeating gun and an iron ingot or spare barrel",
@@ -2104,7 +2104,7 @@
  },
  "hats.doff": {
   "needs": "a worn hat",
-  "how": "Remove your hat in view of a boss within sixteen blocks to distract it for three seconds. Once a minute."
+  "how": "Remove your hat in view of a boss within 16 m to distract it for three seconds. Once a minute."
  },
  "hats.hats_off": {
   "needs": "a hat and a bareheaded adult resident",
@@ -2120,7 +2120,7 @@
  },
  "helm.dark_running": {
   "needs": "an unlit boat",
-  "how": "Pilot at night beyond 32 blocks. Keep the hull and every passenger out of light. Fire, glow or a held light reveals everyone to mobs and other players."
+  "how": "Pilot at night beyond 32 m. Keep the hull and every passenger out of light. Fire, glow or a held light reveals everyone to mobs and other players."
  },
  "helm.hard_about": {
   "needs": "at the helm of a boat",
@@ -2140,19 +2140,19 @@
  },
  "highway_robbery.legend_of_the_road": {
   "needs": "a mask",
-  "how": "Cover your face to force a handover. For seven days, new caravans within 1,024 blocks travel with twice the escort, at least one."
+  "how": "Cover your face to force a handover. For seven days, new caravans within 1,024 m travel with twice the escort, at least one."
  },
  "highway_robbery.lie_in_wait": {
   "needs": "",
-  "how": "Crouch within eight blocks of a town road. Listen for cart chains from the direction of approaching cargo."
+  "how": "Crouch within 8 m of a town road. Listen for cart chains from the direction of approaching cargo."
  },
  "highway_robbery.over_the_hedge": {
   "needs": "",
-  "how": "Within a minute, get more than 24 blocks off the road you robbed before the witnesses report you."
+  "how": "Within a minute, get more than 24 m off the road you robbed before the witnesses report you."
  },
  "highway_robbery.spook_the_horses": {
   "needs": "a bow, crossbow or gun",
-  "how": "Shoot just over a caravan mule or hit the ground within five blocks of the peddler. A quarter of each good spills once per trip, up to one stack."
+  "how": "Shoot just over a caravan mule or hit the ground within 5 m of the peddler. A quarter of each good spills once per trip, up to one stack."
  },
  "highway_robbery.toll_collector": {
   "needs": "a toll sign",
@@ -2172,7 +2172,7 @@
  },
  "history.lecture": {
   "needs": "other players nearby",
-  "how": "Works by itself: whatever you learn about the past, players within 16 blocks learn too."
+  "how": "Works by itself: whatever you learn about the past, players within 16 m learn too."
  },
  "history.oral_history": {
   "needs": "a townsperson",
@@ -2204,7 +2204,7 @@
  },
  "hoarding.guard_dog": {
   "needs": "an empty hand and a sitting guard pet beside a bed at home",
-  "how": "Alt + Use · Put your pet to bed near the hoard or wake it. While you’re online, it wakes to defend against thieves within eight blocks."
+  "how": "Alt + Use · Put your pet to bed near the hoard or wake it. While you’re online, it wakes to defend against thieves within 8 m."
  },
  "hoarding.hoard_glare": {
   "needs": "a chest with 16 loose gem beads",
@@ -2244,7 +2244,7 @@
  },
  "hugging.don_t_let_go": {
   "needs": "a party member and two empty main hands",
-  "how": "Crouch and use an empty hand on each other within 10 seconds. Stay within four blocks. A friend on firm ground can catch one fall. Repeat the gesture or hold an item to release."
+  "how": "Crouch and use an empty hand on each other within 10 seconds. Stay within 4 m. A friend on firm ground can catch one fall. Repeat the gesture or hold an item to release."
  },
  "hugging.long_embrace": {
   "needs": "a party member",
@@ -2268,7 +2268,7 @@
  },
  "hunting.blood_trail": {
   "needs": "",
-  "how": "Works by itself: hurt animals within 32 blocks leave a blood trail only you can see."
+  "how": "Works by itself: hurt animals within 32 m leave a blood trail only you can see."
  },
  "hunting.bounty": {
   "needs": "",
@@ -2304,7 +2304,7 @@
  },
  "hunting.spoor": {
   "needs": "",
-  "how": "Look for the last eight prints of wild game within 32 blocks. Owned, branded and tethered stock leave no trail."
+  "how": "Look for the last eight prints of wild game within 32 m. Owned, branded and tethered stock leave no trail."
  },
  "hunting.still_hunt": {
   "needs": "",
@@ -2328,11 +2328,11 @@
  },
  "husbandry.drover": {
   "needs": "wheat or a lead",
-  "how": "Crouch and use wheat or a lead to start or stop a drive. Keep up to twelve animals within 32 blocks."
+  "how": "Crouch and use wheat or a lead to start or stop a drive. Keep up to twelve animals within 32 m."
  },
  "husbandry.gentle_touch": {
   "needs": "empty hand",
-  "how": "Crouch and use an empty hand on loose stock. Repeat to let go. Stay within 24 blocks."
+  "how": "Crouch and use an empty hand on loose stock. Repeat to let go. Stay within 24 m."
  },
  "husbandry.hardy_line": {
   "needs": "a line bred in one climate",
@@ -2352,7 +2352,7 @@
  },
  "husbandry.pollination_routes": {
   "needs": "hives near you",
-  "how": "Plant crops within eight blocks of a hive. Give the bees flowers and an open route home."
+  "how": "Plant crops within 8 m of a hive. Give the bees flowers and an open route home."
  },
  "husbandry.rotational_grazing": {
   "needs": "livestock",
@@ -2440,11 +2440,11 @@
  },
  "industrialist.controlled_blast": {
   "needs": "",
-  "how": "Works by itself: blasts within 16 blocks of you spare machines, containers and goods lying about."
+  "how": "Works by itself: blasts within 16 m of you spare machines, containers and goods lying about."
  },
  "industrialist.grinding_gears": {
   "needs": "",
-  "how": "Works by itself: when a machine within 32 blocks stalls under too much load, you hear it grind to a stop from where it stands."
+  "how": "Works by itself: when a machine within 32 m stalls under too much load, you hear it grind to a stop from where it stands."
  },
  "industrialist.hard_hat": {
   "needs": "",
@@ -2516,7 +2516,7 @@
  },
  "jumping.ledge_vault": {
   "needs": "",
-  "how": "Jump into a ledge one block above you: you go over its lip in one motion."
+  "how": "Jump into a ledge 1 m above you: you go over its lip in one motion."
  },
  "jumping.pounce": {
   "needs": "",
@@ -2544,7 +2544,7 @@
  },
  "last_legs.not_today": {
   "needs": "",
-  "how": "Once a day, a lethal hit sends you to the closest safe footing within sixteen blocks if there is room."
+  "how": "Once a day, a lethal hit sends you to the closest safe footing within 16 m if there is room."
  },
  "lich.bone_armour": {
   "needs": "",
@@ -2640,7 +2640,7 @@
  },
  "linguistics.interpreter": {
   "needs": "",
-  "how": "Works by itself: players within 8 blocks understand what you understand."
+  "how": "Works by itself: players within 8 m understand what you understand."
  },
  "linguistics.marginalia": {
   "needs": "a book or page",
@@ -2784,7 +2784,7 @@
  },
  "looting.share_the_spoils": {
   "needs": "a group",
-  "how": "Search with party members or teammates within eight blocks. Each gets a separate roll."
+  "how": "Search with party members or teammates within 8 m. Each gets a separate roll."
  },
  "looting.vulture": {
   "needs": "",
@@ -2804,7 +2804,7 @@
  },
  "lying.wasn_t_me": {
   "needs": "a witness and a mob nearby",
-  "how": "When a witness holds a theft, break-in, picked lock or breakage against you and a creature stands within 8 blocks, blame it: a lie with a better chance."
+  "how": "When a witness holds a theft, break-in, picked lock or breakage against you and a creature stands within 8 m, blame it: a lie with a better chance."
  },
  "lying.word_of_honour": {
   "needs": "",
@@ -2824,7 +2824,7 @@
  },
  "magic.prickle": {
   "needs": "",
-  "how": "Works by itself: your skin prickles when a spell is cast within 16 blocks, and you feel which way."
+  "how": "Works by itself: your skin prickles when a spell is cast within 16 m, and you feel which way."
  },
  "magic.shed": {
   "needs": "",
@@ -2912,7 +2912,7 @@
  },
  "mining.gossan": {
   "needs": "",
-  "how": "Watch the grass as you walk. Each stain marks a column with ore within sixteen blocks of the surface."
+  "how": "Watch the grass as you walk. Each stain marks a column with ore within 16 m of the surface."
  },
  "mining.lamp_hook": {
   "needs": "a helmet and a light",
@@ -2928,7 +2928,7 @@
  },
  "mining.shoring": {
   "needs": "a log",
-  "how": "Set a log upright under a ceiling; loose stone and gravel up to three blocks above it, two to each side, stays up when you cut beneath it."
+  "how": "Set a log upright under a ceiling; loose stone and gravel up to 3 m above it, two to each side, stays up when you cut beneath it."
  },
  "mining.stone_stairs": {
   "needs": "a pickaxe",
@@ -2956,7 +2956,7 @@
  },
  "mining.vein_map": {
   "needs": "a map or compass",
-  "how": "Crouch and use it on exposed ore. The number shows the connected vein up to 32 blocks, including pieces one block apart through rock."
+  "how": "Crouch and use it on exposed ore. The number shows the connected vein up to 32 blocks, including pieces 1 m apart through rock."
  },
  "mining.way_back": {
   "needs": "",
@@ -2964,7 +2964,7 @@
  },
  "musicianship.campfire_song": {
   "needs": "an instrument and a lit campfire",
-  "how": "Play by a lit campfire with a player or resident within eight blocks. Warm the group, restore stamina and lift residents’ mood once every two minutes."
+  "how": "Play by a lit campfire with a player or resident within 8 m. Warm the group, restore stamina and lift residents’ mood once every two minutes."
  },
  "musicianship.encore": {
   "needs": "an instrument",
@@ -2980,7 +2980,7 @@
  },
  "musicianship.town_song": {
   "needs": "note blocks and the whole town",
-  "how": "Strike 4 to 24 notes by hand with all residents awake within 32 blocks. Pause a moment to finish. Listen for your tune on the job and along the walls."
+  "how": "Strike 4 to 24 notes by hand with all residents awake within 32 m. Pause a moment to finish. Listen for your tune on the job and along the walls."
  },
  "napping.catnap": {
   "needs": "a bed",
@@ -3008,7 +3008,7 @@
  },
  "naturalist.rise_up": {
   "needs": "",
-  "how": "Fight within 16 blocks of neutral beasts. They rally once a second. Seated pets and the attacker’s own animals stay out."
+  "how": "Fight within 16 m of neutral beasts. They rally once a second. Seated pets and the attacker’s own animals stay out."
  },
  "naturalist.soft_hooves": {
   "needs": "an animal to ride or lead",
@@ -3024,7 +3024,7 @@
  },
  "navigation.lead_the_way": {
   "needs": "",
-  "how": "Works by itself: party members within 32 blocks read the compass card as well as you do."
+  "how": "Works by itself: party members within 32 m read the compass card as well as you do."
  },
  "navigation.star_bearing": {
   "needs": "",
@@ -3112,11 +3112,11 @@
  },
  "performance.dirge": {
   "needs": "Yearn horn",
-  "how": "Slow enemies within 16 blocks even after they give chase. Bosses resist."
+  "how": "Slow enemies within 16 m even after they give chase. Bosses resist."
  },
  "performance.duet": {
   "needs": "an instrument",
-  "how": "Join another bard on the beat within 16 blocks and play a different song."
+  "how": "Join another bard on the beat within 16 m and play a different song."
  },
  "performance.grand_chorus": {
   "needs": "three participants",
@@ -3124,7 +3124,7 @@
  },
  "performance.harmony": {
   "needs": "another player making music",
-  "how": "Play together within 16 blocks to fill each other’s Inspiration."
+  "how": "Play together within 16 m to fill each other’s Inspiration."
  },
  "performance.lullaby": {
   "needs": "Dream horn",
@@ -3148,11 +3148,11 @@
  },
  "performance.warning_note": {
   "needs": "Seek horn",
-  "how": "Reveal hostiles within 32 blocks to your group for five seconds."
+  "how": "Reveal hostiles within 32 m to your group for five seconds."
  },
  "performance.work_song": {
   "needs": "Admire or Feel horn",
-  "how": "Sound the horn within 16 blocks of a mining or logging crew."
+  "how": "Sound the horn within 16 m of a mining or logging crew."
  },
  "pest_control.fumigate": {
   "needs": "a splash brew",
@@ -3200,7 +3200,7 @@
  },
  "photography.long_lens": {
   "needs": "a camera",
-  "how": "Look through the lens at a structure within 384 blocks to read its name."
+  "how": "Look through the lens at a structure within 384 m to read its name."
  },
  "photography.photo_finish": {
   "needs": "a print of a boss you beat",
@@ -3212,7 +3212,7 @@
  },
  "photography.spirit_photography": {
   "needs": "a camera",
-  "how": "Take the shot to reveal ghosts and invisible subjects within 24 blocks in the photograph."
+  "how": "Take the shot to reveal ghosts and invisible subjects within 24 m in the photograph."
  },
  "pickpocketing.bump": {
   "needs": "an empty hand",
@@ -3236,7 +3236,7 @@
  },
  "plundering.divide_the_spoils": {
   "needs": "a group",
-  "how": "Carry plunder off with groupmates within 16 blocks and it splits evenly."
+  "how": "Carry plunder off with groupmates within 16 m and it splits evenly."
  },
  "plundering.dread_name": {
   "needs": "",
@@ -3388,7 +3388,7 @@
  },
  "reading.read_aloud": {
   "needs": "a book or sign",
-  "how": "Read a sign or a lectern's book, or open a book you hold: players within 8 blocks read it as well as you do."
+  "how": "Read a sign or a lectern's book, or open a book you hold: players within 8 m read it as well as you do."
  },
  "reading.squint": {
   "needs": "",
@@ -3452,7 +3452,7 @@
  },
  "riding.string": {
   "needs": "three mounts and leads",
-  "how": "Crouch and use leads on your first tame horse. Each link takes one lead and the next horse must be within six blocks."
+  "how": "Crouch and use leads on your first tame horse. Each link takes one lead and the next horse must be within 6 m."
  },
  "rotproof.already_dead": {
   "needs": "",
@@ -3495,7 +3495,7 @@
  },
  "rummaging.nose_for_it": {
   "needs": "",
-  "how": "Works by itself: a nudge points toward the nearest unopened loot within 16 blocks."
+  "how": "Works by itself: a nudge points toward the nearest unopened loot within 16 m."
  },
  "rummaging.pawn": {
   "needs": "loot and a tavern keeper",
@@ -3571,7 +3571,7 @@
  },
  "scholar.word_of_warning": {
   "needs": "a spyglass",
-  "how": "Works by itself: what a spyglass-sighter learns serves everyone within 16 blocks."
+  "how": "Works by itself: what a spyglass-sighter learns serves everyone within 16 m."
  },
  "seed_spitting.peashooter": {
   "needs": "a reed or bamboo",
@@ -3643,7 +3643,7 @@
  },
  "sentinel.eyes_behind": {
   "needs": "",
-  "how": "Only you see the outline of a foe stalking an ally within eight blocks."
+  "how": "Only you see the outline of a foe stalking an ally within 8 m."
  },
  "sentinel.field_maintenance": {
   "needs": "broken armour on you",
@@ -3659,7 +3659,7 @@
  },
  "sentinel.hold_fast": {
   "needs": "a shield",
-  "how": "Hold your shield raised: party members within three blocks can't be knocked back."
+  "how": "Hold your shield raised: party members within 3 m can't be knocked back."
  },
  "sentinel.interpose": {
   "needs": "a shield",
@@ -3695,7 +3695,7 @@
  },
  "sentinel.war_cry": {
   "needs": "a shield",
-  "how": "Crouch and raise your shield: every foe within eight blocks turns on you, once a minute."
+  "how": "Crouch and raise your shield: every foe within 8 m turns on you, once a minute."
  },
  "shivering.brain_freeze": {
   "needs": "a cold drink",
@@ -3851,7 +3851,7 @@
  },
  "smithing.maker_s_mark": {
   "needs": "an anvil and gear to sign",
-  "how": "Alt + Use · Crouch and use gear on an anvil to sign it. With empty hands, call back your visible dropped gear within 24 blocks."
+  "how": "Alt + Use · Crouch and use gear on an anvil to sign it. With empty hands, call back your visible dropped gear within 24 m."
  },
  "smithing.padding": {
   "needs": "wool and a piece of armour",
@@ -3947,7 +3947,7 @@
  },
  "social.pass_it_over": {
   "needs": "",
-  "how": "Look at a party member within 16 blocks and drop an item: it goes into their pack."
+  "how": "Look at a party member within 16 m and drop an item: it goes into their pack."
  },
  "social.tag_team": {
   "needs": "",
@@ -3962,12 +3962,12 @@
   "how": "Works by itself: a foe that hits a party member near you glows for you for five seconds."
  },
  "socialite.catch": {
-  "needs": "a person within 16 blocks",
-  "how": "Look at another player within 16 blocks and drop an item to have them catch it."
+  "needs": "a person within 16 m",
+  "how": "Look at another player within 16 m and drop an item to have them catch it."
  },
  "socialite.ceasefire": {
   "needs": "an empty hand",
-  "how": "Right-click an angry wolf, bear, golem or bee and all its kind within 16 blocks calm down."
+  "how": "Right-click an angry wolf, bear, golem or bee and all its kind within 16 m calm down."
  },
  "socialite.make_peace": {
   "needs": "an empty hand",
@@ -4003,7 +4003,7 @@
  },
  "spelunking.deep_dweller": {
   "needs": "",
-  "how": "Works by itself: in total darkness, hostiles can't see you beyond 4 blocks."
+  "how": "Works by itself: in total darkness, hostiles can't see you beyond 4 m."
  },
  "spelunking.glow_smear": {
   "needs": "glow lichen",
@@ -4027,7 +4027,7 @@
  },
  "sprinting.relay": {
   "needs": "an ally",
-  "how": "Sprint past an ally within two blocks to share your running speed for ten seconds."
+  "how": "Sprint past an ally within 2 m to share your running speed for ten seconds."
  },
  "sprinting.slide": {
   "needs": "",
@@ -4071,7 +4071,7 @@
  },
  "stargazing.star_crossed": {
   "needs": "a spyglass and a friend",
-  "how": "Both look up through spyglasses for two seconds on a clear night within twelve blocks of each other. Once per night, each of you banks a wish if both have room. Only one of you needs this perk."
+  "how": "Both look up through spyglasses for two seconds on a clear night within 12 m of each other. Once per night, each of you banks a wish if both have room. Only one of you needs this perk."
  },
  "storm_chasing.charged_up": {
   "needs": "",
@@ -4079,7 +4079,7 @@
  },
  "storm_chasing.eye_of_the_storm": {
   "needs": "",
-  "how": "Works by itself: lightning never lands within 8 blocks of you unless you call it."
+  "how": "Works by itself: lightning never lands within 8 m of you unless you call it."
  },
  "storm_chasing.rain_dance": {
   "needs": "",
@@ -4091,7 +4091,7 @@
  },
  "storm_chasing.thunderclap": {
   "needs": "",
-  "how": "Under open sky, crouch-use an empty hand toward a block up to 64 blocks away. Once per storm."
+  "how": "Under open sky, crouch-use an empty hand toward a block up to 64 m away. Once per storm."
  },
  "summoning.baton_mark": {
   "needs": "a whip",
@@ -4135,7 +4135,7 @@
  },
  "summoning.spotter": {
   "needs": "your constructs",
-  "how": "Send a scout round a corner. Stay within 32 blocks to see the foes it spots within 16."
+  "how": "Send a scout round a corner. Stay within 32 m to see the foes it spots within 16."
  },
  "summoning.standing_guard": {
   "needs": "a spell sentry with a deck",
@@ -4155,11 +4155,11 @@
  },
  "survivor.camp_cure": {
   "needs": "a lit campfire",
-  "how": "Eat a meal within 4 blocks of a lit campfire to clear one harmful effect."
+  "how": "Eat a meal within 4 m of a lit campfire to clear one harmful effect."
  },
  "survivor.left_for_dead": {
   "needs": "",
-  "how": "Take a hit while crouching. Foes within 16 blocks lose you until you strike or five seconds pass."
+  "how": "Take a hit while crouching. Foes within 16 m lose you until you strike or five seconds pass."
  },
  "survivor.too_stubborn": {
   "needs": "",
@@ -4327,7 +4327,7 @@
  },
  "throwing.throwing_edge": {
   "needs": "a throwing knife or chakram",
-  "how": "Throw a knife, chakram or throwing axe within 32 blocks of where it lands, and it comes back to your hand."
+  "how": "Throw a knife, chakram or throwing axe within 32 m of where it lands, and it comes back to your hand."
  },
  "throwing.thunderspear": {
   "needs": "a throwing spear",
@@ -4610,7 +4610,7 @@
  },
  "warding.sanctuary": {
   "needs": "",
-  "how": "Stay within six blocks. A hit that would drop you or a nearby ally below one heart opens ten seconds of protection."
+  "how": "Stay within 6 m. A hit that would drop you or a nearby ally below one heart opens ten seconds of protection."
  },
  "warding.second_breath": {
   "needs": "",
@@ -4670,7 +4670,7 @@
  },
  "warrior.earthsplitter": {
   "needs": "a hammer, mace or club",
-  "how": "Hit the ground at your feet or just ahead. The shock travels eight blocks and recovers in three seconds."
+  "how": "Hit the ground at your feet or just ahead. The shock travels 8 m and recovers in three seconds."
  },
  "warrior.execution": {
   "needs": "",
@@ -4678,7 +4678,7 @@
  },
  "warrior.flourish": {
   "needs": "a sword or other blade",
-  "how": "Kill a foe with a blade: foes within six blocks falter for a moment."
+  "how": "Kill a foe with a blade: foes within 6 m falter for a moment."
  },
  "warrior.heavy_hand": {
   "needs": "",
@@ -4774,11 +4774,11 @@
  },
  "wayfarer.hit_the_ground_running": {
   "needs": "",
-  "how": "Works by itself: land from more than 4 blocks up and you run for 4 seconds."
+  "how": "Works by itself: land from more than 4 m up and you run for 4 seconds."
  },
  "wayfarer.safe_passage": {
   "needs": "",
-  "how": "Ride, sail or glide and hostiles more than 16 blocks off take no notice of you."
+  "how": "Ride, sail or glide and hostiles more than 16 m off take no notice of you."
  },
  "werewolf.alphas_call": {
   "needs": "tamed wolves",
@@ -4942,7 +4942,7 @@
  },
  "chemistry.coloured_flame": {
   "needs": "a metal salt or metal nugget and a lit fire",
-  "how": "Alt + Use · Colour a fire for a minute. It outlines monsters in the open within seven blocks."
+  "how": "Alt + Use · Colour a fire for a minute. It outlines monsters in the open within 7 m."
  },
  "chemistry.corned_powder": {
   "needs": "gunpowder and off-hand sieve or mesh",
@@ -5014,7 +5014,7 @@
  },
  "exploration.by_ear": {
   "needs": "",
-  "how": "Stop and listen. A note and species name reveal the nearest hidden creature you have studied within twelve blocks."
+  "how": "Stop and listen. A note and species name reveal the nearest hidden creature you have studied within 12 m."
  },
  "exploration.sound_the_ford": {
   "needs": "a stick",
@@ -5082,7 +5082,7 @@
  },
  "gunnery.sight_in": {
   "needs": "a long gun",
-  "how": "Land three rounds on a mark 3 to 96 blocks away. Crouch for drop correction, or stand to shoot normally."
+  "how": "Land three rounds on a mark 3 to 96 m away. Crouch for drop correction, or stand to shoot normally."
  },
  "gunnery.sling": {
   "needs": "an empty hand and a long gun outside the hotbar",
@@ -5094,7 +5094,7 @@
  },
  "gunnery.tracers": {
   "needs": "",
-  "how": "Fire five rounds. Allies within 48 blocks see the last shot’s direction as far as the first obstruction."
+  "how": "Fire five rounds. Allies within 48 m see the last shot’s direction as far as the first obstruction."
  },
  "gunsmithing.sight_the_bore": {
   "needs": "a gun",
@@ -5146,7 +5146,7 @@
  },
  "husbandry.feed_bucket": {
   "needs": "an empty bucket and the feed",
-  "how": "Use an empty bucket with feed in the other hand to call matching animals within 32 blocks."
+  "how": "Use an empty bucket with feed in the other hand to call matching animals within 32 m."
  },
  "husbandry.knee_halter": {
   "needs": "cord",
@@ -5282,11 +5282,11 @@
  },
  "warding.laying_on": {
   "needs": "empty hands",
-  "how": "Use an empty hand on a party member. Stay within three blocks, in sight and still for each pulse."
+  "how": "Use an empty hand on a party member. Stay within 3 m, in sight and still for each pulse."
  },
  "warding.bedside_watch": {
   "needs": "",
-  "how": "Stay within four blocks and in sight of the sleeper. You can tend the whole group while they sleep."
+  "how": "Stay within 4 m and in sight of the sleeper. You can tend the whole group while they sleep."
  },
  "warding.chalk_line": {
   "needs": "chalk or white dye",
@@ -5338,11 +5338,11 @@
  },
  "commanding.at_ease": {
   "needs": "empty main hand, out of combat",
-  "how": "Alt + Use · Call units within 48 blocks to rest or resume orders. Hold food off hand to heal two hearts per ration. Fighting units stay on duty."
+  "how": "Alt + Use · Call units within 48 m to rest or resume orders. Hold food off hand to heal two hearts per ration. Fighting units stay on duty."
  },
  "commanding.colour_party": {
   "needs": "your unit and a banner or an empty hand",
-  "how": "Alt + Use · Give a banner to a unit with a free off hand. Units on hold and idle constructs within 48 blocks form rings around it. Take the banner back empty-handed."
+  "how": "Alt + Use · Give a banner to a unit with a free off hand. Units on hold and idle constructs within 48 m form rings around it. Take the banner back empty-handed."
  },
  "cybernetics.self_surgery": {
   "needs": "a workbench, charged cell and energy core",
@@ -5434,7 +5434,7 @@
  },
  "history.date_it": {
   "needs": "masonry",
-  "how": "Alt + Use · Inspect the masonry for a date. Without a building date, look for a record within 24 blocks."
+  "how": "Alt + Use · Inspect the masonry for a date. Without a building date, look for a record within 24 m."
  },
  "hydrology.dowse": {
   "needs": "a stick",
@@ -5518,7 +5518,7 @@
  },
  "performance.count_in": {
   "needs": "an instrument",
-  "how": "Alt + Use · Keep holding the instrument for four beats. Musicians within ten blocks crouch to join."
+  "how": "Alt + Use · Keep holding the instrument for four beats. Musicians within 10 m crouch to join."
  },
  "performance.hum_along": {
   "needs": "an instrument near a crouching ally",
@@ -5698,7 +5698,7 @@
  },
  "afterglow.trefoil": {
   "needs": "yellow dye and a radioactive spot",
-  "how": "Alt + Use · Mark a surface while exposed to radiation. Anyone within five blocks hears the warning, even without a counter. The mark lasts ten days."
+  "how": "Alt + Use · Mark a surface while exposed to radiation. Anyone within 5 m hears the warning, even without a counter. The mark lasts ten days."
  },
  "antivenom.tie_it_off": {
   "needs": "one cord and active poison",
@@ -5706,7 +5706,7 @@
  },
  "antivenom.know_the_bite": {
   "needs": "a recent bite on you or a party member",
-  "how": "Alt + Use · Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 blocks."
+  "how": "Alt + Use · Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 m."
  },
  "arson.tinder_bundle": {
   "needs": "grass, straw or wheat and string, then optionally three logs",
@@ -5734,7 +5734,7 @@
  },
  "bravery.stand_your_ground": {
   "needs": "",
-  "how": "Keep your feet on the ground and face a creature targeting you within eight blocks. A blow from behind still pushes you."
+  "how": "Keep your feet on the ground and face a creature targeting you within 8 m. A blow from behind still pushes you."
  },
  "bravery.stare_down": {
   "needs": "",
@@ -5762,11 +5762,11 @@
  },
  "bushcraft.fire_reflector": {
   "needs": "two logs and a lit campfire",
-  "how": "Alt + Use · Fit a reflector at a lit campfire. Stay within six blocks for extra warmth while it burns for up to two days."
+  "how": "Alt + Use · Fit a reflector at a lit campfire. Stay within 6 m for extra warmth while it burns for up to two days."
  },
  "caravaneering.hitch_on": {
   "needs": "a lead, a free llama and a train you lead",
-  "how": "Alt + Use · Hold a lead and select a free llama within eight blocks of your caravan’s tail."
+  "how": "Alt + Use · Hold a lead and select a free llama within 8 m of your caravan’s tail."
  },
  "caravaneering.road_news": {
   "needs": "a merchant on the road",
@@ -5774,7 +5774,7 @@
  },
  "coaching.blow_the_whistle": {
   "needs": "a whistle or horn and a party member",
-  "how": "Alt + Use · Aim at a spot up to 48 blocks away. Party members within 32 blocks see it for fifteen seconds."
+  "how": "Alt + Use · Aim at a spot up to 48 m away. Party members within 32 m see it for fifteen seconds."
  },
  "coaching.spar": {
   "needs": "a party member and two wooden weapons",
@@ -5810,7 +5810,7 @@
  },
  "curating.dust": {
   "needs": "a cloth or brush",
-  "how": "Alt + Use · Wipe a framed piece to restore its colour and mark the nearest matching exhibit in sight within twelve blocks."
+  "how": "Alt + Use · Wipe a framed piece to restore its colour and mark the nearest matching exhibit in sight within 12 m."
  },
  "cursed.knock_on_wood": {
   "needs": "a bare hand and wood",
@@ -5822,7 +5822,7 @@
  },
  "deep_breaths.test_the_air": {
   "needs": "a candle",
-  "how": "Alt + Use · Aim up to four blocks ahead. The flame stays alight in clear air and smokes near hazards or clouds."
+  "how": "Alt + Use · Aim up to 4 m ahead. The flame stays alight in clear air and smokes near hazards or clouds."
  },
  "deep_breaths.cough_it_up": {
   "needs": "dust in your lungs",
@@ -5838,7 +5838,7 @@
  },
  "disguise.mirror_check": {
   "needs": "still water or a mirror",
-  "how": "Alt + Use · With a head worn, count calm matches, total matches and pursuers within 16 blocks. Otherwise check whether your face is covered."
+  "how": "Alt + Use · With a head worn, count calm matches, total matches and pursuers within 16 m. Otherwise check whether your face is covered."
  },
  "disguise.walk_the_walk": {
   "needs": "a mob head worn",
@@ -5926,7 +5926,7 @@
  },
  "grounding.wet_finger": {
   "needs": "a wet, empty hand and a signal source, dial or energy store",
-  "how": "Alt + Use · Read the signal or dial from 0 to 15, or check stored FE without drawing power."
+  "how": "Alt + Use · Read the signal or dial from 0 to 15, or check stored energy without drawing power."
  },
  "grounding.earth_stake": {
   "needs": "a lightning rod",
@@ -5954,7 +5954,7 @@
  },
  "intimidation.break_something": {
   "needs": "a pot",
-  "how": "Break a pot within three blocks of the mark."
+  "how": "Break a pot within 3 m of the mark."
  },
  "last_legs.lean_on": {
   "needs": "",
@@ -6218,11 +6218,11 @@
  },
  "carousing.bar_song": {
   "needs": "an instrument and a tavern audience",
-  "how": "Alt + Use · Play for at least one awake patron. Allies in the room within ten blocks join in and recover for five seconds. Wait a minute to play again."
+  "how": "Alt + Use · Play for at least one awake patron. Allies in the room within 10 m join in and recover for five seconds. Wait a minute to play again."
  },
  "clumsiness.oops": {
   "needs": "an item to drop",
-  "how": "Drop an item while an attacker is within five blocks. It slows for two seconds. With Fumble, damageable gear flies where you aim instead."
+  "how": "Drop an item while an attacker is within 5 m. It slows for two seconds. With Fumble, damageable gear flies where you aim instead."
  },
  "clumsiness.catch_yourself": {
   "needs": "",
@@ -6302,11 +6302,11 @@
  },
  "hats.feather_in_your_cap": {
   "needs": "a feather and one off-hand hat",
-  "how": "Alt + Use · Spend one feather on your hat. Wear it to show a plume to party members within 24 blocks."
+  "how": "Alt + Use · Spend one feather on your hat. Wear it to show a plume to party members within 24 m."
  },
  "hats.hat_trick": {
   "needs": "a hat in hand",
-  "how": "Alt + Use · Keep holding the hat. For four seconds catch the first item another player tosses within three blocks."
+  "how": "Alt + Use · Keep holding the hat. For four seconds catch the first item another player tosses within 3 m."
  },
  "hitchhiking.thumb": {
   "needs": "an empty hand",
@@ -6317,7 +6317,7 @@
   "how": "Alt + Use · Tell the driver a story within two minutes. Choose one adjoining town. Only border tolls apply."
  },
  "hoarding.sit_on_it": {
-  "needs": "a store within two blocks",
+  "needs": "a store within 2 m",
   "how": "Alt + Use · Sit on the store and count each kind of item. Crouch to get up."
  },
  "hoarding.squirrel_away": {
@@ -6378,7 +6378,7 @@
  },
  "napping.hammock": {
   "needs": "two strings and two trees",
-  "how": "Alt + Use · Sling a hammock between trunks three to five blocks apart. Use it at night to sleep or crouch and use it to take it down."
+  "how": "Alt + Use · Sling a hammock between trunks 3 to 5 m apart. Use it at night to sleep or crouch and use it to take it down."
  },
  "percussive_maintenance.kick_the_tyres": {
   "needs": "a machine",

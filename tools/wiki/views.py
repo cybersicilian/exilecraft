@@ -37,6 +37,18 @@ BROWSE = ["item", "block", "material", "mob", "boss", "biome", "npc", "potion", 
 RESERVED = {"recipe-references", "recipe-chain", "index", "all", "search", "random", "404"}
 
 
+def clock(ticks: int | float | str) -> str:
+    """Recipe sources provide game ticks or an already-labelled duration."""
+    value = str(ticks).strip()
+    if not re.fullmatch(r"\d+(?:\.\d+)?", value):
+        return value
+    seconds = float(value) / 20
+    if seconds < 60:
+        return f"{seconds:g} s"
+    minutes, remainder = divmod(seconds, 60)
+    return f"{int(minutes)} min" + (f" {remainder:g} s" if remainder else "")
+
+
 def esc(s: Any) -> str:
     return html.escape("" if s is None else str(s), quote=True)
 
@@ -275,7 +287,7 @@ class Site:
             chain = self.chain_link(r, owner)
             names = self.ingredients.parts(r["in"])
             t = r.get("time")
-            time = f'<div class="sub">{esc(t)}{"" if str(t).endswith("s") else " ticks"}</div>' if t else ""
+            time = f'<div class="sub">{esc(clock(t))}</div>' if t else ""
             rows.append(f'<tr{anchor}><td><div class="result-set"><div>{outs}</div>{chain}</div></td><td>{self.craft_ui(r)}<details class="rg"><summary>Ingredients</summary>{names}</details></td>'
                         f'<td class="st">{self.stations.link(r, illustrated=True)}{time}</td></tr>')
         heading = f"<h2>{esc(title)}</h2>" if title else ""
@@ -348,7 +360,7 @@ class Site:
         if p.get("food"):
             f = p["food"]
             grp("Nutrition")
-            row("Calories", f'<b>{esc(f.get("calories"))}</b> kcal')
+            row("Calories", f'<b>{esc(f.get("calories"))}</b> Cal')
             row("Carbs · protein · fat", f'{esc(f.get("carbs"))} · {esc(f.get("protein"))} · {esc(f.get("fat"))}')
             row("Vitamins", esc(f.get("vitamins")))
             row("Tier", esc(cap(f.get("tier")).replace("_", " ")))

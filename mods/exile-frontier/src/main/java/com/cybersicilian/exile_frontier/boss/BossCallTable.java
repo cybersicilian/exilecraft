@@ -213,10 +213,10 @@ public final class BossCallTable {
     private static Called ooze(ServerLevel level, ServerPlayer p) {
         BlockPos gel = SoundingWeightItem.nearestGel(level, p.blockPosition(), GEL_REACH);
         if (gel == null) return Called.no("The Ooze Regent rises from a slime island's gel pool: stand within "
-                + GEL_REACH + " blocks of one.");
+                + GEL_REACH + " m of one.");
         OozeRegentEntity regent = SoundingWeightItem.raise(level, gel);
         return regent != null ? Called.of(regent)
-                : Called.no("That pool won't hold the Ooze Regent: its island needs 12 blocks of standing room all round, and one Regent to an island.");
+                : Called.no("That pool won't hold the Ooze Regent: its island needs 12 m of standing room all round, and one Regent to an island.");
     }
 
     /** Kaplan wakes in his keep: the floor he fights on is the keep's, so he is never set down elsewhere. */
@@ -226,7 +226,7 @@ public final class BossCallTable {
             if (nearest == null || k.distanceToSqr(p) < nearest.distanceToSqr(p)) nearest = k;
         }
         if (nearest == null) return Called.no("Kaplan fights only in his keep at the Core's centre: go within "
-                + (int) KAPLAN_REACH + " blocks of him.");
+                + (int) KAPLAN_REACH + " m of him.");
         nearest.setTarget(p);
         nearest.wake();
         return Called.of(nearest);

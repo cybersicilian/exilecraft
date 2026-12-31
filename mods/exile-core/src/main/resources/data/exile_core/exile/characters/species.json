@@ -120,7 +120,7 @@
     {
       "id": "umvuthana", "name": "Umvuthana", "culture": "settler", "kin": "exile_legends:umvuthana",
       "text": "One of the masked sun-grove tribes.",
-      "verb": "Kin of the Grove", "verb_text": "Umvuthana leave you be unless struck, their healers like you, and your gifts count double. Crouch still in open daylight to heal players within 6 blocks after 5 seconds unhurt. Each can benefit once per 6 seconds.",
+      "verb": "Kin of the Grove", "verb_text": "Umvuthana leave you be unless struck, their healers like you, and your gifts count double. Crouch still in open daylight to heal players within 6 m after 5 seconds unhurt. Each can benefit once per 6 seconds.",
       "price": "Masked stranger", "price_text": "Townsfolk start wary of you.",
       "regard": {"townsfolk": -30},
       "recommended": ["pit_fighter", "woodsman", "chorister", "ember_acolyte"],
@@ -172,7 +172,7 @@
     {
       "id": "marshling", "name": "Ranari", "culture": "settler",
       "text": "Frog people of the reed flats.",
-      "verb": "Leap", "verb_text": "Jump two blocks high and a long way, and land soft.",
+      "verb": "Leap", "verb_text": "Jump 2 m high and a long way, and land soft.",
       "price": "Ungainly", "price_text": "You walk 10% slower.",
       "recommended": ["sellsword", "spellsword", "hexshot", "garrison_artificer", "fisher", "stuntman"],
       "effects": {"attributes": [
@@ -285,7 +285,7 @@
     {
       "id": "scentfolk", "name": "Canidi", "culture": "settler",
       "text": "Dog-faced people of the plains.",
-      "verb": "Keen nose", "verb_text": "Crouch still for a moment to see living things through walls, within 16 blocks.",
+      "verb": "Keen nose", "verb_text": "Crouch still for a moment to see living things through walls, within 16 m.",
       "price": "Thunder-shy", "price_text": "Thunder leaves you slow and weak unless you have a roof over you.",
       "recommended": ["ember_acolyte", "spellsword", "hexshot", "skin_changer", "unremembered", "vigilkeeper", "bounty_hunter"],
       "effects": {"verbs": ["keen_nose", "thunder_shy"]}

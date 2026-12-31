@@ -24,7 +24,7 @@
     },
     {
       "level": 45,
-      "text": "Clear a Space: allies within 4 blocks take a quarter less foul air harm"
+      "text": "Clear a Space: allies within 4 m take a quarter less foul air harm"
     },
     {
       "level": 70,
@@ -46,7 +46,7 @@
           "text": "test the air ahead for smoke, fumes and unsafe conditions",
           "level": 5,
           "needs": "a candle",
-          "how": "Alt + Use · Aim up to four blocks ahead. The flame stays alight in clear air and smokes near hazards or clouds."
+          "how": "Alt + Use · Aim up to 4 m ahead. The flame stays alight in clear air and smokes near hazards or clouds."
         },
         {
           "id": "cough_it_up",
@@ -70,7 +70,7 @@
           "text": "see enemy outlines through smoke from smoke arrows",
           "level": 25,
           "needs": "",
-          "how": "Look through smoke cover. Enemies within 24 blocks stand out unless a solid wall blocks the view. Smoke arrows cannot blind you."
+          "how": "Look through smoke cover. Enemies within 24 m stand out unless a solid wall blocks the view. Smoke arrows cannot blind you."
         },
         {
           "id": "fan_it_out",
@@ -78,7 +78,7 @@
           "text": "fan a lingering cloud ahead of you away with a swing",
           "level": 40,
           "needs": "",
-          "how": "Face a visible cloud within five blocks and swing. The cloud shrinks and moves up to four blocks, stopping at walls."
+          "how": "Face a visible cloud within 5 m and swing. The cloud shrinks and moves up to 4 m, stopping at walls."
         },
         {
           "id": "share_a_breath",
@@ -94,7 +94,7 @@
           "text": "breathe a cloud you stand in at a foe",
           "level": 90,
           "needs": "an empty hand",
-          "how": "Crouch inside a cloud, face a foe within five blocks and use your empty hand. The cloud moves onto that foe, even through its own smoke."
+          "how": "Crouch inside a cloud, face a foe within 5 m and use your empty hand. The cloud moves onto that foe, even through its own smoke."
         }
       ]
     }

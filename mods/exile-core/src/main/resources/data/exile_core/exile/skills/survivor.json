@@ -118,7 +118,7 @@
           "text": "a meal eaten beside a lit campfire clears one harmful effect",
           "level": 15,
           "needs": "a lit campfire",
-          "how": "Eat a meal within 4 blocks of a lit campfire to clear one harmful effect."
+          "how": "Eat a meal within 4 m of a lit campfire to clear one harmful effect."
         },
         {
           "id": "signal_fire",
@@ -150,7 +150,7 @@
           "text": "crouch when a blow leaves you below a quarter health and nearby hostiles lose you for five seconds, once a minute",
           "level": 90,
           "needs": "",
-          "how": "Take a hit while crouching. Foes within 16 blocks lose you until you strike or five seconds pass."
+          "how": "Take a hit while crouching. Foes within 16 m lose you until you strike or five seconds pass."
         }
       ]
     }

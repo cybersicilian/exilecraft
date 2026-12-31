@@ -69,7 +69,9 @@ public final class Rtg {
             Long made = stack.get(CycleRegistry.PELLET_MADE.get());
             Level level = ctx.level();
             int fe = made == null || level == null ? RtgDecay.FRESH_FE : RtgDecay.power(made, level.getGameTime());
-            lines.add(Component.translatable("item.hbm.rtg_pellet.power", fe, RtgDecay.FRESH_FE).withStyle(ChatFormatting.GRAY));
+            // Standalone mod. One FE per tick supplies 100 J × 20/s, or 2 kW.
+            lines.add(Component.translatable("item.hbm.rtg_pellet.power", fe * 2, RtgDecay.FRESH_FE * 2)
+                    .withStyle(ChatFormatting.GRAY));
         }
     }
 

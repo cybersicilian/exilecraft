@@ -5,5 +5,13 @@
   "aeronautics.ponder.hot_air_burner.text_4": "Adjusting the Signal Input will scale the selected output proportionally",
   "aeronautics.ponder.mounted_potato_cannon.text_5": "After the Cannon is fully charged, power it with power to fire",
   "aeronautics.ponder.steam_vent.text_2": "When Powered by a signal, the Steam Vent will gradually fill the Balloon above itself",
-  "aeronautics.ponder.steam_vent.text_5": "Adjusting the Signal Input will scale the selected output proportionally"
+  "aeronautics.ponder.steam_vent.text_5": "Adjusting the Signal Input will scale the selected output proportionally",
+  "aeronautics.potato_cannon.reload_ticks": "Reload time: %s ticks",
+  "aeronautics.unit.gpg": "%s kt",
+  "aeronautics.unit.gpn": "%s GN",
+  "aeronautics.unit.kpg": "%s kg",
+  "aeronautics.unit.kpn": "%s kN",
+  "aeronautics.unit.mpg": "%s t",
+  "aeronautics.unit.mpn": "%s MN",
+  "aeronautics.unit.pn": "%s N"
 }

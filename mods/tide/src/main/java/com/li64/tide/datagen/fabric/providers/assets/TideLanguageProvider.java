@@ -54,8 +54,6 @@ public class TideLanguageProvider extends FabricLanguageProvider {
         builder.add("text.autoconfig.tide.option.client.journal.showUnread.@Tooltip", "Highlight fish icons in yellow until you click on them for the first time");
         builder.add("text.autoconfig.tide.option.client.journal.useAmPm", "Use AM/PM");
         builder.add("text.autoconfig.tide.option.client.journal.useAmPm.@Tooltip", "Disable to use 24-hour time in the journal and pocket watches (ex. 21:00 vs 9:00 PM)");
-        builder.add("text.autoconfig.tide.option.client.journal.useFahrenheit", "Use Fahrenheit");
-        builder.add("text.autoconfig.tide.option.client.journal.useFahrenheit.@Tooltip", "Enable to use Fahrenheit instead of Celsius in the journal and climate gauge (ex. 0°C vs 32°F)");
         builder.add("text.autoconfig.tide.option.client.journal.useRealDate", "Use Real Date");
         builder.add("text.autoconfig.tide.option.client.journal.useRealDate.@Tooltip", "If enabled, the real date is used in the fishing journal as opposed to the local world day");
 

@@ -94,7 +94,7 @@
           "text": "two players stargazing together each get a wish",
           "level": 90,
           "needs": "a spyglass and a friend",
-          "how": "Both look up through spyglasses for two seconds on a clear night within twelve blocks of each other. Once per night, each of you banks a wish if both have room. Only one of you needs this perk."
+          "how": "Both look up through spyglasses for two seconds on a clear night within 12 m of each other. Once per night, each of you banks a wish if both have room. Only one of you needs this perk."
         }
       ]
     }

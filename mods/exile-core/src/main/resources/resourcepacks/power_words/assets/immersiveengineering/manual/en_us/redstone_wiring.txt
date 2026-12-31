@@ -1,3 +1,3 @@
 Signal Wire
 A Switched Door
-<&coil>Press nine Cinnabar Dust in a basin with 100 mB of water.<np><&connector>Mount a lever on the charged Cinnabar Block.<br>Place Red Signal Wire beside the lever, level with it. Lead the wire to an iron door. Flip the lever to open it.<np><&bundled>A wire touching the cell itself can stay on. Leave a gap between the line and the cell. Separate control lines by colour. Use Energy Wire to feed machines that need FE.
+<&coil>Press nine Cinnabar Dust in a basin with 100 mB of water.<np><&connector>Mount a lever on the charged Cinnabar Block.<br>Place Red Signal Wire beside the lever, level with it. Lead the wire to an iron door. Flip the lever to open it.<np><&bundled>A wire touching the cell itself can stay on. Leave a gap between the line and the cell. Separate control lines by colour. Use Energy Wire to feed machines that need power.

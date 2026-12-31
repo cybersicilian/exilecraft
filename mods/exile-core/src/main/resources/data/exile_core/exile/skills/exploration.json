@@ -141,7 +141,7 @@
           "text": "stand still to identify a studied creature out of sight by ear",
           "level": 10,
           "needs": "",
-          "how": "Stop and listen. A note and species name reveal the nearest hidden creature you have studied within twelve blocks."
+          "how": "Stop and listen. A note and species name reveal the nearest hidden creature you have studied within 12 m."
         },
         {
           "id": "field_sketch",

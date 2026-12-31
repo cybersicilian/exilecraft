@@ -20,7 +20,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Smell Dinner: you know when a friend finishes a dish within 64 blocks"
+      "text": "Smell Dinner: you know when a friend finishes a dish within 64 m"
     },
     {
       "level": 45,
@@ -94,7 +94,7 @@
           "text": "a nearby party cook sets aside an extra portion for you",
           "level": 90,
           "needs": "an empty bowl and a party cook",
-          "how": "Hold an empty bowl in sight of a party cook within six blocks. When a dish is ready the nearest waiting guest gets a portion."
+          "how": "Hold an empty bowl in sight of a party cook within 6 m. When a dish is ready the nearest waiting guest gets a portion."
         }
       ]
     }

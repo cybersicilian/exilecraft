@@ -74,10 +74,10 @@
         {
           "id": "pass_it_over",
           "name": "Pass It Over",
-          "text": "an item you throw toward a party member within 16 blocks lands in their hands",
+          "text": "an item you throw toward a party member within 16 m lands in their hands",
           "level": 40,
           "needs": "",
-          "how": "Look at a party member within 16 blocks and drop an item: it goes into their pack."
+          "how": "Look at a party member within 16 m and drop an item: it goes into their pack."
         },
         {
           "id": "tag_team",

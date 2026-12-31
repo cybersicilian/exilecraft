@@ -134,7 +134,7 @@
           "text": "one swing of the net catches every critter in a small arc",
           "level": 15,
           "needs": "a bug net",
-          "how": "Net a critter with spare empty nets in your pack: every critter within 3 blocks in front is caught too."
+          "how": "Net a critter with spare empty nets in your pack: every critter within 3 m in front is caught too."
         },
         {
           "id": "critter_lure",

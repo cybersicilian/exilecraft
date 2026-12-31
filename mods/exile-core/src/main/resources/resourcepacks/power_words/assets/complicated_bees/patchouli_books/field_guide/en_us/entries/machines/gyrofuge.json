@@ -37,7 +37,7 @@
       "type": "patchouli:crafting",
       "recipe": "complicated_bees:gyrofuge_energy_cell",
       "title": "Energy Cell",
-      "text": "To have a Gyrofuge accept energy, you'll need at least one of these.$(br2)Input and output hatches try to transfer as many items as the Gyrofuge can fit every 4 ticks."
+      "text": "To have a Gyrofuge accept energy, you'll need at least one of these.$(br2)Input and output hatches try to transfer as many items as the Gyrofuge can fit every 0.2 s."
     },
     {
       "type": "patchouli:crafting",

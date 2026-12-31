@@ -46,7 +46,7 @@
           "text": "hitch a free llama to the tail of a caravan you lead",
           "level": 5,
           "needs": "a lead, a free llama and a train you lead",
-          "how": "Alt + Use · Hold a lead and select a free llama within eight blocks of your caravan’s tail."
+          "how": "Alt + Use · Hold a lead and select a free llama within 8 m of your caravan’s tail."
         },
         {
           "id": "road_news",
@@ -86,7 +86,7 @@
           "text": "warn of a raider camp near the next stretch of your caravan’s route",
           "level": 65,
           "needs": "a moving caravan",
-          "how": "Travel beside a merchant to hear about raider camps within 24 blocks of the route up to 128 blocks ahead."
+          "how": "Travel beside a merchant to hear about raider camps within 24 m of the route up to 128 m ahead."
         },
         {
           "id": "partner",

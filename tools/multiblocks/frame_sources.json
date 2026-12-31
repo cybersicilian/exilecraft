@@ -411,7 +411,7 @@
   },
   "celestech:condensed_plasma": {
     "action": "fuse",
-    "hint": "Forge a Flare Star into a tier 1 cell. Move the star to the Stellar Foundry. Heat 1 Flare Plasma and 1 Containment Glass to 1,200 K with the Flares signature.",
+    "hint": "Forge a Flare Star into a tier 1 cell. Move the star to the Stellar Foundry. Heat 1 Flare Plasma and 1 Containment Glass to 926.85 °C with the Flares signature.",
     "requires": [
       "job:flare_star",
       "celestech:foundry_core",
@@ -474,7 +474,7 @@
   },
   "celestech:dark_matter_collector": {
     "action": "place",
-    "hint": "Start at tier 5. 12 × Shadow Aperture. Allow 9 steel sheets for 25 wall blocks. Load the full bill and supply 600,000 FE.",
+    "hint": "Start at tier 5. 12 × Shadow Aperture. Allow 9 steel sheets for 25 wall blocks. Load the full bill and supply 60 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -503,7 +503,7 @@
   },
   "celestech:degenerate_plate": {
     "action": "roll",
-    "hint": "Feed 2 Degenerate Matter into a powered Magnetic Rolling Mill. Allow 120 ticks for one plate.",
+    "hint": "Feed 2 Degenerate Matter into a powered Magnetic Rolling Mill. Allow 6 s for one plate.",
     "requires": [
       "celestech:degenerate_matter",
       "celestech:magnetic_rolling_mill",
@@ -512,7 +512,7 @@
   },
   "celestech:drone_hangar": {
     "action": "place",
-    "hint": "Start at tier 1. 6 × Sortie Rack. Allow 21 steel sheets for 63 wall blocks. Load the full bill and supply 14,080 FE.",
+    "hint": "Start at tier 1. 6 × Sortie Rack. Allow 21 steel sheets for 63 wall blocks. Load the full bill and supply 1.408 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -529,7 +529,7 @@
   },
   "celestech:dwarf_reactor": {
     "action": "place",
-    "hint": "Start at tier 1. 10 × Stellar Bottle. Allow 11 steel sheets for 33 wall blocks. Load the full bill and supply 9,280 FE.",
+    "hint": "Start at tier 1. 10 × Stellar Bottle. Allow 11 steel sheets for 33 wall blocks. Load the full bill and supply 928 kJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -556,7 +556,7 @@
   },
   "celestech:forge_core": {
     "action": "place",
-    "hint": "Start at tier 1. Insert the assembler. Allow 11 steel sheets for 33 wall blocks. Load the full bill and supply 9,280 FE.",
+    "hint": "Start at tier 1. Insert the assembler. Allow 11 steel sheets for 33 wall blocks. Load the full bill and supply 928 kJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -571,7 +571,7 @@
   },
   "celestech:foundry_core": {
     "action": "place",
-    "hint": "Start at tier 1. Insert the assembler. Allow 43 steel sheets for 128 wall blocks. Load the full bill and supply 24,480 FE.",
+    "hint": "Start at tier 1. Insert the assembler. Allow 43 steel sheets for 128 wall blocks. Load the full bill and supply 2.448 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -591,7 +591,7 @@
   },
   "celestech:giant_crucible": {
     "action": "place",
-    "hint": "Start at tier 1. 8 × Plasma Tuyere. Allow 33 steel sheets for 97 wall blocks. Load the full bill and supply 19,520 FE.",
+    "hint": "Start at tier 1. 8 × Plasma Tuyere. Allow 33 steel sheets for 97 wall blocks. Load the full bill and supply 1.952 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -608,7 +608,7 @@
   },
   "celestech:gravitational_collapser": {
     "action": "place",
-    "hint": "Start at tier 5. 12 × Tidal Lock. Allow 34 steel sheets for 102 wall blocks. Load the full bill and supply 1,524,000 FE.",
+    "hint": "Start at tier 5. 12 × Tidal Lock. Allow 34 steel sheets for 102 wall blocks. Load the full bill and supply 152.4 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -639,7 +639,7 @@
   },
   "celestech:iridium_alloy": {
     "action": "fuse",
-    "hint": "Heat one Netherite Scrap in a tier 2 Stellar Foundry with a White Dwarf. Reach 8,000 K and watch for the finished alloy.",
+    "hint": "Heat one Netherite Scrap in a tier 2 Stellar Foundry with a White Dwarf. Reach 7,726.85 °C and watch for the finished alloy.",
     "requires": [
       "job:white_dwarf",
       "job:foundry_core_t2",
@@ -649,7 +649,7 @@
   },
   "celestech:iridium_plate": {
     "action": "roll",
-    "hint": "Run an Iridium Alloy through the powered Magnetic Rolling Mill for 160 ticks. Keep the CelesTech plate separate from the elemental metal.",
+    "hint": "Run an Iridium Alloy through the powered Magnetic Rolling Mill for 8 s. Keep the CelesTech plate separate from the elemental metal.",
     "requires": [
       "celestech:iridium_alloy",
       "celestech:magnetic_rolling_mill",
@@ -658,7 +658,7 @@
   },
   "celestech:kilonova_gold": {
     "action": "fuse",
-    "hint": "Feed two neutron stars in cells to a Gravitational Collapser. Pulsars and magnetars work. Allow 2,400 ticks and collect 4 Kilonova Gold.",
+    "hint": "Feed two neutron stars in cells to a Gravitational Collapser. Pulsars and magnetars work. Allow 120 s and collect 4 Kilonova Gold.",
     "requires": [
       "job:pulsar",
       "celestech:gravitational_collapser",
@@ -667,7 +667,7 @@
   },
   "celestech:launch_platform": {
     "action": "place",
-    "hint": "Start at tier 1. Pack 4 Ignition Towers with all 28 Fluid Pipes already fitted. Allow 142 steel sheets for 426 wall blocks. Load the full bill and supply 72,160 FE.",
+    "hint": "Start at tier 1. Pack 4 Ignition Towers with all 28 Fluid Pipes already fitted. Allow 142 steel sheets for 426 wall blocks. Load the full bill and supply 7.216 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -687,7 +687,7 @@
   },
   "celestech:matter_compactor": {
     "action": "place",
-    "hint": "Start at tier 5. 8 × Density Ram. Allow 4 steel sheets as the minimum wall charge. Load the full bill and supply 312,000 FE.",
+    "hint": "Start at tier 5. 8 × Density Ram. Allow 4 steel sheets as the minimum wall charge. Load the full bill and supply 31.2 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -705,7 +705,7 @@
   },
   "celestech:matter_injector": {
     "action": "place",
-    "hint": "Start at tier 5. Insert the assembler. Allow 4 steel sheets as the minimum wall charge. Load the full bill and supply 300,000 FE.",
+    "hint": "Start at tier 5. Insert the assembler. Allow 4 steel sheets as the minimum wall charge. Load the full bill and supply 30 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -721,7 +721,7 @@
   },
   "celestech:moissanite_lens": {
     "action": "fuse",
-    "hint": "Heat 2 Amethyst Shards with an Orange Dwarf in a tier 2 Stellar Foundry. The lens is delicate. Bring the crucible just above 2,500 K.",
+    "hint": "Heat 2 Amethyst Shards with an Orange Dwarf in a tier 2 Stellar Foundry. The lens is delicate. Bring the crucible just above 2,226.85 °C.",
     "requires": [
       "job:orange_dwarf",
       "job:foundry_core_t2",
@@ -731,7 +731,7 @@
   },
   "celestech:nebula_condenser": {
     "action": "place",
-    "hint": "Start at tier 1. 6 × Dewpoint Tube. Add 12 Fluid Pipes. Allow 19 steel sheets for 55 wall blocks. Load the full bill and supply 12,800 FE.",
+    "hint": "Start at tier 1. 6 × Dewpoint Tube. Add 12 Fluid Pipes. Allow 19 steel sheets for 55 wall blocks. Load the full bill and supply 1.28 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -758,7 +758,7 @@
   },
   "celestech:neutron_stabilizer": {
     "action": "place",
-    "hint": "Start at tier 1. Insert the assembler. Allow 11 steel sheets for 32 wall blocks. Load the full bill and supply 9,120 FE.",
+    "hint": "Start at tier 1. Insert the assembler. Allow 11 steel sheets for 32 wall blocks. Load the full bill and supply 912 kJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -774,7 +774,7 @@
   },
   "celestech:neutronium": {
     "action": "fuse",
-    "hint": "Collapse a Blue Star without a coil to try for a pulsar. Use the pulsar in a tier 4 Stellar Foundry. Heat 2 Blue Star matter to 200,000 K with Neutron flux.",
+    "hint": "Collapse a Blue Star without a coil to try for a pulsar. Use the pulsar in a tier 4 Stellar Foundry. Heat 2 Blue Star matter to 199,726.85 °C with Neutron flux.",
     "requires": [
       "job:pulsar",
       "job:foundry_core_t4",
@@ -787,7 +787,7 @@
   },
   "celestech:penrose_engine": {
     "action": "place",
-    "hint": "Start at tier 5. 16 × Ergosphere Coupler. Allow 19 steel sheets for 56 wall blocks. Load the full bill and supply 972,000 FE.",
+    "hint": "Start at tier 5. 16 × Ergosphere Coupler. Allow 19 steel sheets for 56 wall blocks. Load the full bill and supply 97.2 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -823,7 +823,7 @@
   },
   "celestech:rocket_shipyard": {
     "action": "place",
-    "hint": "Start at tier 1. 4 × Launch Gantry. Add 8 Fluid Pipes. Allow 118 steel sheets for 352 wall blocks. Load the full bill and supply 60,320 FE.",
+    "hint": "Start at tier 1. 4 × Launch Gantry. Add 8 Fluid Pipes. Allow 118 steel sheets for 352 wall blocks. Load the full bill and supply 6.032 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -840,11 +840,11 @@
   },
   "celestech:solar_alloy": {
     "recipe": "celestech:horno_arco/aleacion_solar",
-    "hint": "Start with the Plasma Arc Furnace. Use 2 steel ingots and 1 Condensed Plasma for 2 Solar Alloy. Later, melt gold at 2,600 K using an Orange Dwarf."
+    "hint": "Start with the Plasma Arc Furnace. Use 2 steel ingots and 1 Condensed Plasma for 2 Solar Alloy. Later, melt gold at 2,326.85 °C using an Orange Dwarf."
   },
   "celestech:solar_alloy_plate": {
     "action": "roll",
-    "hint": "Roll 1 Solar Alloy in a powered Magnetic Rolling Mill for one plate. Allow 80 ticks at 20 FE per tick.",
+    "hint": "Roll 1 Solar Alloy in a powered Magnetic Rolling Mill for one plate. Allow 4 s at 40 kW.",
     "requires": [
       "celestech:solar_alloy",
       "celestech:magnetic_rolling_mill",
@@ -853,7 +853,7 @@
   },
   "celestech:star_radar": {
     "action": "place",
-    "hint": "Start at tier 1. 4 × Parallax Array. Allow 4 steel sheets for 10 wall blocks. Load the full bill and supply 5,600 FE.",
+    "hint": "Start at tier 1. 4 × Parallax Array. Allow 4 steel sheets for 10 wall blocks. Load the full bill and supply 560 kJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -882,7 +882,7 @@
   },
   "celestech:stellar_cannon": {
     "action": "place",
-    "hint": "Start at tier 1. Insert the assembler. Allow 25 steel sheets for 73 wall blocks. Load the full bill and supply 15,680 FE.",
+    "hint": "Start at tier 1. Insert the assembler. Allow 25 steel sheets for 73 wall blocks. Load the full bill and supply 1.568 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -898,7 +898,7 @@
   },
   "celestech:stellar_diamond": {
     "action": "fuse",
-    "hint": "Heat one coal block with a White Dwarf in a tier 2 Stellar Foundry. Hold just above 7,500 K. Move the orbit outward if the crucible overheats.",
+    "hint": "Heat one coal block with a White Dwarf in a tier 2 Stellar Foundry. Hold just above 7,226.85 °C. Move the orbit outward if the crucible overheats.",
     "requires": [
       "job:white_dwarf",
       "job:foundry_core_t2",
@@ -908,7 +908,7 @@
   },
   "celestech:stellar_fabricator": {
     "action": "place",
-    "hint": "Load the tier 1 plan with 8 Stellar Spindles and the listed stock. Supply 6,080 FE. Take the assembler, choose the package and place it in a clear 3×3×3 space.",
+    "hint": "Load the tier 1 plan with 8 Stellar Spindles and the listed stock. Supply 608 kJ. Take the assembler, choose the package and place it in a clear 3×3×3 space.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -943,7 +943,7 @@
   },
   "celestech:supernova_chamber": {
     "action": "place",
-    "hint": "Start at tier 3. 16 × Shock Baffle. Allow 14 steel sheets for 40 wall blocks. Load the full bill and supply 130,000 FE.",
+    "hint": "Start at tier 3. 16 × Shock Baffle. Allow 14 steel sheets for 40 wall blocks. Load the full bill and supply 13 MJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -961,7 +961,7 @@
   },
   "celestech:surgery_chair": {
     "action": "place",
-    "hint": "Start at tier 1. Insert the assembler. Allow 4 steel sheets for 9 wall blocks. Load the full bill and supply 5,440 FE.",
+    "hint": "Start at tier 1. Insert the assembler. Allow 4 steel sheets for 9 wall blocks. Load the full bill and supply 544 kJ.",
     "requires": [
       "celestech:structure_loader",
       "celestech:structure_assembler",
@@ -977,7 +977,7 @@
   },
   "celestech:technetium_rod": {
     "action": "fuse",
-    "hint": "Use a Cepheid Variable for the Pulses signature in a tier 3 Stellar Foundry. Heat 4 Cinnabar Dust just above 3,000 K. The rod is delicate.",
+    "hint": "Use a Cepheid Variable for the Pulses signature in a tier 3 Stellar Foundry. Heat 4 Cinnabar Dust just above 2,726.85 °C. The rod is delicate.",
     "requires": [
       "job:cepheid",
       "job:foundry_core_t3",
@@ -1118,7 +1118,7 @@
   },
   "chemlib:titanium_ingot": {
     "recipe": "celestech:horno_arco/lingote_titanio",
-    "hint": "Supply the Plasma Arc Furnace with 2 ilmenite dust, 1 coal and 100 mB of argon. Keep power steady for 600 ticks.",
+    "hint": "Supply the Plasma Arc Furnace with 2 ilmenite dust, 1 coal and 100 mB of argon. Keep power steady for 30 s.",
     "choose": [
       "minecraft:coal"
     ]
@@ -3763,7 +3763,7 @@
   },
   "oritech:plastic_sheet": {
     "action": "latex",
-    "hint": "At the Latex Works, supply 4 bowls of latex and 250 mB water. Dry for 60 seconds. Feed the copper block 1,000 FE to press each sheet.",
+    "hint": "At the Latex Works, supply 4 bowls of latex and 250 mB water. Dry for 60 seconds. Feed the copper block 100 kJ to press each sheet.",
     "requires": [
       "exile_wilderness:latex",
       "frame:latex_works",
@@ -3917,7 +3917,7 @@
   },
   "superbwarfare:cemented_carbide_ingot": {
     "action": "sinter",
-    "hint": "Feed 2 raw carbide powder to the Sintering Die. Supply 100 mB argon and 48,000 FE. Collect 2 ingots at the hopper after 600 ticks.",
+    "hint": "Feed 2 raw carbide powder to the Sintering Die. Supply 100 mB argon and 4.8 MJ. Collect 2 ingots at the hopper after 30 s.",
     "requires": [
       "superbwarfare:raw_cemented_carbide_powder",
       "frame:sintering_furnace",

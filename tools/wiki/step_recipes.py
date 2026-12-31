@@ -1,7 +1,7 @@
 """Show one way to make each requested item, using the wiki's final pack recipes."""
 from collections import defaultdict
 
-from views import esc, tag_name
+from views import clock, esc, tag_name
 from recipe_chain import link, results as result_keys
 
 
@@ -60,7 +60,7 @@ class StepRecipes:
             item = next((k for k in result_keys(r) if k.partition("|")[0] == item), None)
         station = self.site.stations.link(r)
         if time := r.get("time"):
-            station += f" · {esc(time)}" + ("" if str(time).endswith("s") else " ticks")
+            station += f" · {esc(clock(time))}"
         ingredients = self.site.ingredients.parts(r["in"])
         results = " + ".join(map(self.label, r["out"]))
         outputs = " + ".join(self.site.slot_for(slot) for slot in r["out"])

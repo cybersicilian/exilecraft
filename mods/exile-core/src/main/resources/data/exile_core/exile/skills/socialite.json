@@ -98,10 +98,10 @@
         {
           "id": "catch",
           "name": "Catch!",
-          "text": "throw a thing to someone you are looking at within 16 blocks and they catch it",
+          "text": "throw a thing to someone you are looking at within 16 m and they catch it",
           "level": 15,
-          "needs": "a person within 16 blocks",
-          "how": "Look at another player within 16 blocks and drop an item to have them catch it."
+          "needs": "a person within 16 m",
+          "how": "Look at another player within 16 m and drop an item to have them catch it."
         },
         {
           "id": "vouch",
@@ -130,10 +130,10 @@
         {
           "id": "ceasefire",
           "name": "Ceasefire",
-          "text": "Make Peace calms every one of its kind within 16 blocks",
+          "text": "Make Peace calms every one of its kind within 16 m",
           "level": 90,
           "needs": "an empty hand",
-          "how": "Right-click an angry wolf, bear, golem or bee and all its kind within 16 blocks calm down."
+          "how": "Right-click an angry wolf, bear, golem or bee and all its kind within 16 m calm down."
         }
       ]
     }

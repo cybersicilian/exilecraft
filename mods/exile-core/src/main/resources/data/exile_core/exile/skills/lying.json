@@ -68,7 +68,7 @@
           "text": "blame a nearby mob for a broken window or a missing item",
           "level": 15,
           "needs": "a witness and a mob nearby",
-          "how": "When a witness holds a theft, break-in, picked lock or breakage against you and a creature stands within 8 blocks, blame it: a lie with a better chance."
+          "how": "When a witness holds a theft, break-in, picked lock or breakage against you and a creature stands within 8 m, blame it: a lie with a better chance."
         },
         {
           "id": "tall_tale",

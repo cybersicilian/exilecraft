@@ -26,7 +26,7 @@ The **crystal** sets capacity, draw and schools. The **shaft** sets the wait bet
 
 | Goal | On an [[Arcana Bench]] | In Your Inventory Near the Bench |
 | --- | --- | --- |
-| Start | Stand upright and use the wand or staff on a free cell. | Stand within four blocks of the bench and open your inventory. |
+| Start | Stand upright and use the wand or staff on a free cell. | Stand within 4 m of the bench and open your inventory. |
 | Append one card | Use the card on the cell holding the vessel. | Pick up the card and right-click the vessel. |
 | Undo the last addition | With an empty hand, sneak-use that cell. | With an empty cursor, right-click the vessel. |
 | Take the loaded vessel | Stand upright and use an empty hand on the cell. | Pick it up normally. |
@@ -51,13 +51,13 @@ The town **Scribe** sells a changing selection of deck cards. Bosses can drop mo
 | --- | --- | --- | --- |
 | 3 | [[exile_core:deck_card|Twin Cast]] | Two units | Both go off together. |
 | 3 | Trigger | Carrier, then follow-up | The second fires at the first impact. A missed shot does not set it off. |
-| 3 | Timer | Carrier, then follow-up | The second fires along the first spell’s path after 10 ticks, or sooner if its projectile ends. |
+| 3 | Timer | Carrier, then follow-up | The second fires along the first spell’s path after 0.5 s, or sooner if its projectile ends. |
 | 5 | Triple Cast | Three units | All three go off together. |
 | 5 | Fan | One group | Spreads a group over a 30° arc. One bolt alone stays centered. |
 | 5 | Expiry | Carrier, then follow-up | The second fires where the carrier ends. |
 | 6 | Branch | Yes unit, then no unit | Plays the first if the test passes, otherwise the second. Only the chosen side pays. |
 | 6 | When | One unit | Select this mode on Branch. Play the next unit on a match or skip it for free. |
-| 6 | Seek | One unit | Casts from the nearest match within 16 blocks. No match means no spell. |
+| 6 | Seek | One unit | Casts from the nearest match within 16 m. No match means no spell. |
 | 7 | Repeat | One unit | Plays once, then checks every half second. Stops on a failed test, a failed cast or its limit of two to five plays. |
 | 8 | Echo / Last Echo | No extra unit | Copies the first or last spell in this cycle’s order. |
 | 9 | Divide | One unit | Plays it three times at one third damage each. Budget for three casts. |
@@ -76,7 +76,7 @@ For the [[guide-spellbuilding|circle check]], take the highest spell circle in t
 
 Start with a **Branch** card and a parchment holding **Touch → Harvest → Item Pickup**. Branch and Seek can go on a vessel in Act 6. Repeat opens in Act 7. Look for logic cards in boss loot.
 
-1. Stand within four blocks of an **Arcana Bench**. Hold Branch and **use it in the air**. Keep the crosshair off the bench.
+1. Stand within 4 m of an **Arcana Bench**. Hold Branch and **use it in the air**. Keep the crosshair off the bench.
 2. Choose **When**, leave **Is** selected and pick **Ripe Crop** in the Block column. Selecting the test writes every card in the held stack. Split off one first if you want different settings. **Escape** cancels. With a keyboard, move with Tab or the arrow keys and choose with Enter or Space.
 3. Lay **When Ripe Crop** first on a Starglass wand. Put the parchment after it. That fills two slots. All three glyphs on the parchment share the second slot.
 4. Stand close to full-grown wheat and use the wand. The crop replants, the wheat goes into your pack and the cast costs 25 base Resonance. Try the same wand on the new shoot. The deck advances without using Resonance or a scroll charge.
@@ -97,7 +97,7 @@ Start with a **Branch** card and a parchment holding **Touch → Harvest → Ite
 
 **Is Not** reverses the test within its target group. An empty space never passes. Creature and stain tests need a living target. Block tests need a block recognized by one of the block tests. **Is Not Ripe Crop** includes a log. Choose **Growing Crop** to target young plants. **Is Not Powered** specifically needs an off switch or a zero power level. A stone beside a lever does not qualify.
 
-**Aim and reach.** Branch, When and Repeat read your crosshair out to 32 blocks or use the target an earlier card reached. A direct Touch still needs a target in reach. Seek searches within 16 blocks of the cast point, skips the caster and aims the next unit at the closest match. A nearer target can be behind you. **Seek Foe → When Wet** checks the nearest foe once. If it is dry, the wand stops there even when another foe is wet.
+**Aim and reach.** Branch, When and Repeat read your crosshair out to 32 m or use the target an earlier card reached. A direct Touch still needs a target in reach. Seek searches within 16 m of the cast point, skips the caster and aims the next unit at the closest match. A nearer target can be behind you. **Seek Foe → When Wet** checks the nearest foe once. If it is dry, the wand stops there even when another foe is wet.
 
 ### Build a Working Deck
 
@@ -122,7 +122,7 @@ Each **→** separates physical cards. The words inside **[brackets]** go togeth
 
 **Read the two arms.** In the field deck, the first unit after Branch is the Harvest parchment. The second is **When Growing Crop** together with the Grow parchment. Both arms count toward the circle. Only the one that plays costs Resonance. Grow and Slowfall need a Mage’s Spell Book. A circle 5 cast is within the normal limit at Channeling 49.
 
-**Guard the first play.** Repeat always tries once before it checks. Choose a total of two to five plays. Every ten ticks it tests again. Put When before Repeat if even the first play must pass. A failed test stops the run. A successful play can change the very thing the next test reads.
+**Guard the first play.** Repeat always tries once before it checks. Choose a total of two to five plays. Every 0.5 s it tests again. Put When before Repeat if even the first play must pass. A failed test stops the run. A successful play can change the very thing the next test reads.
 
 ## Pay for Casts and Restore Charges
 

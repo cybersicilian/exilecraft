@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.chemistry.catalysis;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.form.SharedSupply;
 import static com.cybersicilian.exile_core.chemistry.catalysis.PlantStores.*;
@@ -144,7 +145,7 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         m.data().remove(NEXT);
         m.changed();
         if (first && r.catalyst() != null) hint(p, "needs", item(r.catalyst()).getHoverName());
-        else hint(p, "cost", r.units(), feedIcon(r).getHoverName(), r.mb(), r.fe());
+        else hint(p, "cost", r.units(), feedIcon(r).getHoverName(), r.mb(), PhysicalUnits.stored(r.fe()));
     }
 
     @Override public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand,
@@ -267,7 +268,7 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         var s = stock(m);
         var feed = feedIcon(r);
         inputs.add(new MachinePanel.Buffer(feed.copyWithCount(r.units()), Math.min(1f, s.count() / (float) r.units()),
-                Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "cost", r.units(), feed.getHoverName(), r.mb(), r.fe())));
+                Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "cost", r.units(), feed.getHoverName(), r.mb(), PhysicalUnits.stored(r.fe()))));
         var output = item(r.sample()).copyWithCount(r.fluid() == null ? r.amount() : 1);
         float fill = r.fluid() == null ? (float) s.table().stream().mapToDouble(i -> (double) i.getCount() / i.getMaxStackSize()).sum() / s.slots()
                 : Tank.held(m, PRODUCT).getAmount() / (float) Catalysis.TANK;
@@ -285,9 +286,9 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         return switch (check(m, r, stock(m), supply(m))) {
             case SEALED -> need(m, SAMPLE, "sealed", ItemStack.EMPTY);
             case CATALYST -> need(m, CATALYST, "needs", item(r.catalyst()), item(r.catalyst()).getHoverName());
-            case FEED -> need(m, FEED, "cost", feedIcon(r), r.units(), feedIcon(r).getHoverName(), r.mb(), r.fe());
+            case FEED -> need(m, FEED, "cost", feedIcon(r), r.units(), feedIcon(r).getHoverName(), r.mb(), PhysicalUnits.stored(r.fe()));
             case FULL -> need(m, OUT, "full", ItemStack.EMPTY);
-            case POWER -> need(m, POWER, "power", new ItemStack(Items.REDSTONE), r.fe());
+            case POWER -> need(m, POWER, "power", new ItemStack(Items.REDSTONE), PhysicalUnits.stored(r.fe()));
             case LIQUID -> need(m, TANK, "fill", new ItemStack(Items.BUCKET), r.mb());
             case READY -> MachinePanel.State.of(MachinePanel.Kind.WORKING,
                     Component.translatable(KEY + "working", held(m, SAMPLE).getHoverName()));

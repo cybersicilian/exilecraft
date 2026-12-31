@@ -321,7 +321,7 @@
       "parent": "scorchsteel",
       "icon": "create:schedule",
       "title": "A Working Line",
-      "description": "Send a scheduled train between different stations. Ride along or stand within 12 blocks of the destination. You can also drive a train between two towns and call at both stations.",
+      "description": "Send a scheduled train between different stations. Ride along or stand within 12 m of the destination. You can also drive a train between two towns and call at both stations.",
       "criteria": [
         {
           "kind": "hint",
@@ -1230,7 +1230,7 @@
       "icon": "create:railway_casing",
       "title": "A Working Line",
       "frame": "challenge",
-      "description": "Send a scheduled train between different stations. Ride along or stand within 12 blocks of the destination. You can also drive a train between two towns and call at both stations.",
+      "description": "Send a scheduled train between different stations. Ride along or stand within 12 m of the destination. You can also drive a train between two towns and call at both stations.",
       "criteria": [
         {
           "kind": "advancement",

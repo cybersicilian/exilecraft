@@ -5,6 +5,7 @@ import static com.cybersicilian.exile_core.ui.client.machine.MachineRows.tr;
 import static com.cybersicilian.exile_core.ui.client.machine.MeterSample.figure;
 import static java.lang.Math.*;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile.rules.sense.Figures;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Quantity;
@@ -59,7 +60,7 @@ final class InspectionNotes {
     private Point point(String id) { return panel.signals().get(id); }
     private static Component info(String label,Object... args) { return tr("study."+label,args); }
     private static Component value(Point p,double n) {
-        return p.unit().isBlank()?Component.literal(figure(n,3)):tr("dial.value",figure(n,3),MeterSample.unit(p));
+        return MachineUnits.value(p,n,3);
     }
     private String estimate(double v) {
         if (reader.unrestricted() || Figures.exact(reader.level("precision"))) return figure(v,2);
@@ -113,7 +114,7 @@ final class InspectionNotes {
                 var cap=point("adjust.throttle");
                 if (cap==null || PortLimit.THROTTLE.uncapped((int)cap.value()) || !hasCost(charge)) yield null;
                 double gap=charge.threshold()-charge.value();
-                yield cap.value()==0?info("closed"):gap<=0?null:info("best",number((long)ceil(gap/cap.value())));
+                yield cap.value()==0?info("closed"):gap<=0?null:info("best",PhysicalUnits.duration((long)ceil(gap/cap.value())));
             }
             case TREATMENT -> {
                 var heat=point("heat");
@@ -176,7 +177,7 @@ final class InspectionNotes {
         var time=point("cycle");
         if (time==null || time.capacity()<=0 || time.value()>time.capacity()) return null;
         double left=time.capacity()-time.value();
-        if (!InstrumentMotion.running(panel)) return info("remaining",number(round(left)));
+        if (!InstrumentMotion.running(panel)) return info("remaining",PhysicalUnits.duration(round(left)));
         return duration(reaction?"reaction":"cycle",left/20);
     }
 

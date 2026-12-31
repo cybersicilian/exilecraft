@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.vehicle.client;
 
+import com.cybersicilian.exile_core.vehicle.Loads;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.vehicle.HoldMenu;
 import net.minecraft.client.gui.GuiGraphics;
@@ -28,7 +29,7 @@ public final class HoldScreen extends AbstractContainerScreen<HoldMenu> {
         super.render(g, mouseX, mouseY, delta);
         renderTooltip(g, mouseX, mouseY);
         if (overGauge(mouseX, mouseY)) {
-            g.renderTooltip(font, Component.translatable("exile_core.hold.load", figure(menu.load()), figure(menu.capacity())),
+            g.renderTooltip(font, Component.translatable("exile_core.hold.load", Loads.mass(menu.load()), Loads.mass(menu.capacity())),
                     mouseX, mouseY);
         }
     }
@@ -67,9 +68,4 @@ public final class HoldScreen extends AbstractContainerScreen<HoldMenu> {
         return mx >= x - 1 && mx <= x + GAUGE_W + 1 && my >= y - 2 && my <= y + GAUGE_H + 2;
     }
 
-    /** A weight to one decimal, dropped when whole. */
-    private static String figure(float weight) {
-        float tenth = Math.round(weight * 10.0F) / 10.0F;
-        return tenth == Math.floor(tenth) ? Integer.toString((int) tenth) : Float.toString(tenth);
-    }
 }

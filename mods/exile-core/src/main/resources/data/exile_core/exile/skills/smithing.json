@@ -111,7 +111,7 @@
           "text": "sign gear on an anvil, then call back your loose signed gear from sight",
           "level": 90,
           "needs": "an anvil and gear to sign",
-          "how": "Alt + Use · Crouch and use gear on an anvil to sign it. With empty hands, call back your visible dropped gear within 24 blocks."
+          "how": "Alt + Use · Crouch and use gear on an anvil to sign it. With empty hands, call back your visible dropped gear within 24 m."
         }
       ]
     },

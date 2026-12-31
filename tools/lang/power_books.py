@@ -48,13 +48,13 @@ WORKSHOP = {
         "<&connector>Mount a lever on the charged Cinnabar Block.<br>"
         "Place Red Signal Wire beside the lever, level with it. Lead the wire to an iron door. Flip the lever to open it.<np>"
         "<&bundled>A wire touching the cell itself can stay on. Leave a gap between the line and the cell. "
-        "Separate control lines by colour. Use Energy Wire to feed machines that need FE."),
+        "Separate control lines by colour. Use Energy Wire to feed machines that need power."),
     "redstone_probe": (
         "Reading a Machine", "Local Dials and Automatic Control",
         "Look at the machine panel first. With the Wet Finger perk, hold Alt and use a wet, empty hand on a part "
         "with a dial. Readings run from 0 to 15. Measuring a part leaves its neighbours alone.<br>"
         "For a storage alarm, fit a Threshold Switch to a supported inventory or tank. Put a charged cell or a block "
-        "storing FE beside the switch. Set its high and low marks, then carry its output to the alarm with Signal Wire."),
+        "storing energy beside the switch. Set its high and low marks, then carry its output to the alarm with Signal Wire."),
     "redstone_state_cells": (
         "Powered Latch", "Keep a Switch On",
         "Run Signal Wire to the back of a Powered Latch. A pulse there switches it on. A pulse from the side switches "
@@ -78,12 +78,12 @@ WORKSHOP = {
     "machine_interface": (
         "Threshold Switch", "Keep a Buffer Full",
         "<&recipe>Put a Threshold Switch against a supported tank or inventory. Supply the switch with a charged cell or "
-        "adjacent FE store. Set a high mark and a low mark. The output changes at the high mark and stays there "
+        "adjacent energy store. Set a high mark and a low mark. The output changes at the high mark and stays there "
         "until the level drops to the low mark.<br>Run Signal Wire to the Clutch on the feed shaft. "
         "Test the cutoff with a small batch before leaving it running."),
     "item_batcher": (
         "Batch Control", "Count Stock in a Buffer",
-        "<&recipe>Set a Threshold Switch against the buffer, then give it an adjacent charged cell or FE store. "
+        "<&recipe>Set a Threshold Switch against the buffer, then give it an adjacent charged cell or energy store. "
         "Filter it to count the item you want. Set the upper and lower marks. "
         "Run Signal Wire from the switch to a Clutch so the infeed pauses while you clear the batch."),
     "charging_station": (
@@ -94,17 +94,17 @@ WORKSHOP = {
     "silo": (
         "Bulk Item Storage", "Monitoring a Vault",
         "Lead items into an Item Vault with a funnel. Fit a Threshold Switch against the vault and supply the switch "
-        "with a charged cell or FE store. Filter the switch to count one material. "
+        "with a charged cell or energy store. Filter the switch to count one material. "
         "Use its upper and lower marks to control the feed through Signal Wire."),
     "tank": (
         "Fluid Storage", "Monitoring a Tank",
         "Connect a Fluid Tank with Fluid Pipes. Fit a Threshold Switch against the wall and place a charged cell "
-        "or a block storing FE beside the switch. Lead the output to the Clutch on the pump. "
+        "or a block storing energy beside the switch. Lead the output to the Clutch on the pump. "
         "Check that the pump stops when the tank fills and restarts below the lower mark."),
     "storage_crates": (
         "Stored Items", "Checking a Chest",
         "<&crate>Open a chest to count its contents.<np><&reinforced_crate>To switch a feed automatically, place a Threshold Switch against the chest. "
-        "Supply the switch with an adjacent charged cell or FE store. Set its two marks and connect Signal Wire to "
+        "Supply the switch with an adjacent charged cell or energy store. Set its two marks and connect Signal Wire to "
         "the machine that feeds the chest."),
 }
 
@@ -209,7 +209,7 @@ PRESSING = (
     "A Cinnabar Comb can yield Beeswax and Honey Droplets. Mine Cinnabar Ore for the dust used in wiring. "
     "Press a Royal Comb for a chance at Royal Jelly.",
     "For a steady supply, run a belt under the press and collect the products at the far end. "
-    "In Act 7 an Oritech Centrifuge can also process combs using FE.",
+    "In Act 7 an Oritech Centrifuge can also process combs using electricity.",
 )
 
 

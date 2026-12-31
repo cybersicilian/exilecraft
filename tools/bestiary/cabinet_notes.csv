@@ -111,7 +111,7 @@ Diospyros ebenum,bark,Bark,"grey, to discourage inquiry"
 Diospyros ebenum,leaf,Leathery leaf,"leather, worn for several years"
 Jacaranda mimosifolia,flower,Blue corolla,"violet above, violet below, tree between"
 Jacaranda mimosifolia,leaf,Feathered leaf,"a fern, to judge by the leaf alone"
-Jacaranda mimosifolia,fruit,Seed capsule,"a purse, and the coins have wings"
+Jacaranda mimosifolia,fruit,Seed capsule,"a purse, and the beads have wings"
 Arecaceae,crown,Bud,"one bud, and no spare"
 Florarbor,bud,Bud,has not yet been told what colour it is
 Anacardiaceae,stem,Sap,raises a rash on the merely curious
@@ -598,7 +598,7 @@ Cryacantha matutina,thorn,Frosted spine,"half frost, half intention"
 Cryacantha matutina,flower,Flower,open before anyone has asked
 Cryacantha matutina,leaf,Brittle leaf,brittle until breakfast
 Campanula sepulcralis,flower,Bell,"strikes once a month, silently"
-Campanula sepulcralis,root,Buried root,"goes down six feet, as is customary"
+Campanula sepulcralis,root,Buried root,"goes down 1.8 m, as is customary"
 Campanula sepulcralis,stem,Neck,"bent, out of respect"
 Cinerianthus lavicola,flower,Flower,open when it is day elsewhere
 Cinerianthus lavicola,root,Root,"toasted, on the lava side only"
@@ -1550,7 +1550,7 @@ saltpeter,base,Crust,thanks are due to the cattle
 saltpeter,grain,Cold needle,"cool on the tongue, later regretted"
 calcite,face,Double image,"two of everything, one of them shy"
 calcite,edge,Diamond,"many shapes, one way to break"
-calcite,base,Bead,"an inch in a century, downward"
+calcite,base,Bead,"2.5 cm in a century, downward"
 flint,edge,Edge,discovered by thumb
 flint,top,Chalky bark,"white rind, as on a cheese"
 flint,heart,Glassy sponge,"sponges, after a long wait"
@@ -2059,7 +2059,7 @@ Macrocystis nautiloides,heart,Air chamber,"full, and not its own air"
 Macrocystis nautiloides,root,Holdfast,content with a flowerpot
 Bolocera abyssalis,crown,Arm,"detachable, and bears a grudge"
 Bolocera abyssalis,stem,Column,draws in when looked at by lamp
-Bolocera abyssalis,base,Foot,"moves house once in a year, by inches"
+Bolocera abyssalis,base,Foot,"moves house once in a year, by centimetres"
 Pisaster ochraceus,edge,Arm,"five, as a rule, and any may lead"
 Pisaster ochraceus,heart,Mouth,"underneath, where the mussels are"
 Pisaster ochraceus,face,Rough skin,"chalk, set in leather"

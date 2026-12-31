@@ -20,7 +20,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Grave Sight: undead and spirits within 24 blocks show through walls"
+      "text": "Grave Sight: undead and spirits within 24 m show through walls"
     },
     {
       "level": 45,
@@ -28,7 +28,7 @@
     },
     {
       "level": 70,
-      "text": "Command Undead: when you fight, wild undead within 16 blocks fight for you for that battle, once a minute"
+      "text": "Command Undead: when you fight, wild undead within 16 m fight for you for that battle, once a minute"
     },
     {
       "level": 99,

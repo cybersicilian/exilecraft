@@ -74,7 +74,7 @@ public final class FieldJade implements IWailaPlugin {
                     tooltip.add(Component.translatableWithFallback("exile_core.jade.field.parched",
                             "Parched: grows at %s%%", r.figure()).withStyle(ChatFormatting.GOLD));
                     tooltip.add(Component.translatableWithFallback("exile_core.jade.field.parched.how",
-                            "Water within 4 blocks brings it to full pace").withStyle(ChatFormatting.GRAY));
+                            "Water within 4 m brings it to full pace").withStyle(ChatFormatting.GRAY));
                 } else {
                     tooltip.add(Component.translatableWithFallback("exile_core.jade.field.watered",
                             "Watered: each stage drinks %s mB", r.figure()).withStyle(ChatFormatting.AQUA));

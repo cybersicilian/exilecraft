@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.compat.DriveReadings;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -123,7 +124,7 @@ public final class EngineeringWavePerks {
         Component message = switch (drive.exile$reading(clutch, uncoupled)) {
             case IDLE -> Component.translatable("exile_core.drive.idle");
             case OVERLOADED -> Component.translatable("exile_core.drive.overloaded");
-            case RESERVE -> Component.translatable("exile_core.drive.reserve", drive.exile$spare());
+            case RESERVE -> Component.translatable("exile_core.drive.reserve", PhysicalUnits.shaftPower(drive.exile$spare()));
             case BLOCKED -> Component.translatable("exile_core.drive.blocked");
             case PASSING -> Component.translatable("exile_core.drive.passing", Math.abs(drive.exile$speed()));
         };

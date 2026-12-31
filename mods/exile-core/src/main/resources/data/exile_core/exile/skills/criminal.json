@@ -135,10 +135,10 @@
         {
           "id": "nobody_saw",
           "name": "Nobody Saw a Thing",
-          "text": "train a Criminal skill while you sneak and every hostile within 16 blocks loses you for 5 seconds, or until you strike, once a minute",
+          "text": "train a Criminal skill while you sneak and every hostile within 16 m loses you for 5 seconds, or until you strike, once a minute",
           "level": 90,
           "needs": "",
-          "how": "Crouch while you train a criminal skill; hostiles within 16 blocks lose you for 5 seconds, once a minute."
+          "how": "Crouch while you train a criminal skill; hostiles within 16 m lose you for 5 seconds, once a minute."
         }
       ]
     }

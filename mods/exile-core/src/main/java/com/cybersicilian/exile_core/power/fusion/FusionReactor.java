@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.fusion;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -316,9 +317,9 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
     @Override public MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         if (energy(m) >= capacity(m)) return PanelReadings.full(m, POWER_PORT);
-        if (lit(m)) return PanelReadings.state(MachinePanel.Kind.WORKING, "generating", fePerTick() * (long) rings(m));
+        if (lit(m)) return PanelReadings.state(MachinePanel.Kind.WORKING, "generating", PhysicalUnits.output(fePerTick() * (long) rings(m)));
         if (fuel(m).held() < rings(m)) return PanelReadings.need(m, FUEL_PORT, Items.AIR, "tritium_low", rings(m));
-        if (beam(m) < ignition(m)) return PanelReadings.need(m, LASER_PORT, Items.AIR, "charge", ignition(m));
+        if (beam(m) < ignition(m)) return PanelReadings.need(m, LASER_PORT, Items.AIR, "charge", PhysicalUnits.stored(ignition(m)));
         return PanelReadings.state(MachinePanel.Kind.IDLE, "ignite")
                 .pointing(PanelReadings.at(m, LASER_PORT), ItemStack.EMPTY);
     }

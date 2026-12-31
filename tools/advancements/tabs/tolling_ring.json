@@ -264,7 +264,7 @@
       "required": true,
       "icon": "create:brass_ingot",
       "title": "Hot Brass",
-      "description": "Mix two copper ingots and one zinc ingot in a heated basin. Keep the mixer turning and stay within 12 blocks of the basin until the brass comes out.",
+      "description": "Mix two copper ingots and one zinc ingot in a heated basin. Keep the mixer turning and stay within 12 m of the basin until the brass comes out.",
       "criteria": [
         {
           "kind": "hint",
@@ -436,7 +436,7 @@
       "required": false,
       "icon": "createhorsepower:horse_crank",
       "title": "Horse Power",
-      "description": "Feed an adult cow or horse and leash it to a horse crank on a clear 7 by 7 dirt pad. Run a shaft to a millstone and stay within 12 blocks of the stone while it grinds a batch.",
+      "description": "Feed an adult cow or horse and leash it to a horse crank on a clear 7 by 7 dirt pad. Run a shaft to a millstone and stay within 12 m of the stone while it grinds a batch.",
       "criteria": [
         {
           "kind": "hint",
@@ -718,7 +718,7 @@
       "frame": "challenge",
       "icon": "exile_frontier:bell_shard",
       "title": "The Ring Falls",
-      "description": "At night under open sky, use the fork. The Ring appears overhead: jump each toll, and when 4 bells break off, kill them first. Friends within 48 blocks share the kill.",
+      "description": "At night under open sky, use the fork. The Ring appears overhead: jump each toll, and when 4 bells break off, kill them first. Friends within 48 m share the kill.",
       "criteria": [
         {
           "kind": "kill",
@@ -2597,7 +2597,7 @@
       "icon": "create:brass_casing",
       "title": "Mix brass",
       "frame": "challenge",
-      "description": "Mix two copper ingots and one zinc ingot in a heated basin. Keep the mixer turning and stay within 12 blocks of the basin until the brass comes out.",
+      "description": "Mix two copper ingots and one zinc ingot in a heated basin. Keep the mixer turning and stay within 12 m of the basin until the brass comes out.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2820,7 +2820,7 @@
       "icon": "minecraft:bell",
       "title": "The Tolling Ring falls",
       "frame": "challenge",
-      "description": "At night under open sky, use the fork. The Ring appears overhead: jump each toll, and when 4 bells break off, kill them first. Friends within 48 blocks share the kill.",
+      "description": "At night under open sky, use the fork. The Ring appears overhead: jump each toll, and when 4 bells break off, kill them first. Friends within 48 m share the kill.",
       "criteria": [
         {
           "kind": "advancement",

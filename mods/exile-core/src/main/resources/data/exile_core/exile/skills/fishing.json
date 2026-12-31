@@ -165,7 +165,7 @@
           "text": "reel in loose items from the water around your hook",
           "level": 40,
           "needs": "a fishing rod",
-          "how": "Land a catch to collect items you can pick up in water within 3 blocks of the hook."
+          "how": "Land a catch to collect items you can pick up in water within 3 m of the hook."
         },
         {
           "id": "fish_traps",

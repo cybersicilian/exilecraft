@@ -118,7 +118,7 @@ sealed interface MeatTreatment {
                 case RANARI -> "Bounce unharmed off a 3+ block fall every 5s. Crouch to skip. +20% jump strength, +1 safe fall block.";
                 case MERROW -> "Crouch underwater when low on air to refill and kick upward every 20s. +0.4 water movement efficiency, −8% movement speed.";
                 case POWER -> arm() ? "+2 attack damage." : "+15% movement speed.";
-                case PRECISION -> arm() ? "+12% attack speed, +30% mining speed." : "+4 blocks of safe fall distance.";
+                case PRECISION -> arm() ? "+12% attack speed, +30% mining speed." : "+4 m of safe fall distance.";
             };
             if (change.next()!=LimbState.Trait.PLAIN) base += " " + change.next().effect + ".";
             return base + (change.after().powered() || change.after().graft() || change.next()!=LimbState.Trait.PLAIN ? " Injury reduces bonuses." : "");

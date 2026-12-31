@@ -127,7 +127,7 @@
           "text": "a Resonance Coil shows how full its power store is",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: within five blocks of a Resonance Coil, a gauge over it shows how full its power store is."
+          "how": "Works by itself: within 5 m of a Resonance Coil, a gauge over it shows how full its power store is."
         },
         {
           "id": "tingle",
@@ -143,7 +143,7 @@
           "text": "carry a small charge by hand from a Resonance Coil to a machine without cables",
           "level": 15,
           "needs": "an empty hand and a powered Resonance Coil",
-          "how": "Alt + Use · Draw up to 250 FE from a coil. Use again on a machine input to deliver it. Any remainder stays in hand."
+          "how": "Alt + Use · Draw up to 25 kJ from a coil. Use again on a machine input to deliver it. Any remainder stays in hand."
         },
         {
           "id": "grounding",
@@ -151,7 +151,7 @@
           "text": "stand by a lightning rod and it draws Resonance sickness out of you",
           "level": 25,
           "needs": "a lightning rod",
-          "how": "Stand within two blocks of a lightning rod. Each second it draws off some Resonance exposure and shortens Resonance sickness by 5 seconds; it sparks while it works."
+          "how": "Stand within 2 m of a lightning rod. Each second it draws off some Resonance exposure and shortens Resonance sickness by 5 seconds; it sparks while it works."
         },
         {
           "id": "resonant_coupling",
@@ -159,7 +159,7 @@
           "text": "link two Resonance machines to share a charge",
           "level": 40,
           "needs": "two Resonance Coils and an empty hand",
-          "how": "Right-click one Resonance Coil, then another within 16 blocks, with an empty hand to link them: each second they share out their Resonance and power. Crouch and right-click one to undo the link."
+          "how": "Right-click one Resonance Coil, then another within 16 m, with an empty hand to link them: each second they share out their Resonance and power. Crouch and right-click one to undo the link."
         },
         {
           "id": "charged_strike",
@@ -175,7 +175,7 @@
           "text": "standing near a Resonance machine restores mana",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: within five blocks of a Resonance machine (an Arcana bench, an inscription table, a Resonance Coil and the like) you regain 2% of your mana each second."
+          "how": "Works by itself: within 5 m of a Resonance machine (an Arcana bench, an inscription table, a Resonance Coil and the like) you regain 2% of your mana each second."
         }
       ]
     },

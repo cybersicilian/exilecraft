@@ -112,10 +112,10 @@
         {
           "id": "word_of_warning",
           "name": "Word of Warning",
-          "text": "what you learn through the spyglass serves everyone within 16 blocks of you",
+          "text": "what you learn through the spyglass serves everyone within 16 m of you",
           "level": 90,
           "needs": "a spyglass",
-          "how": "Works by itself: what a spyglass-sighter learns serves everyone within 16 blocks."
+          "how": "Works by itself: what a spyglass-sighter learns serves everyone within 16 m."
         }
       ]
     }

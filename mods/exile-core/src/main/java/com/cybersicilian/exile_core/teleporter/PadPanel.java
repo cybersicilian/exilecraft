@@ -52,7 +52,7 @@ final class PadPanel {
         long cost = Math.max(1, TeleporterPad.sendFe(m, trip.orElse(0d)));
         long sends = charge / cost;
         return List.of(
-                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, chargeShare(m), Long.toString(charge / 1000), KEY + "unit.kfe", KEY + "gauge.charge"),
+                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, chargeShare(m), Long.toString(charge), "exile_core.machine.unit.fe", KEY + "gauge.charge"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.ENDER_PEARL, Math.min(1f, charge / (float) cost), Long.toString(sends), "", KEY + "gauge.sends"),
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.COMPASS, trip.isPresent() ? 1f : 0f,
                         trip.map(d -> Long.toString(Math.round(d))).orElse("-"), KEY + "unit.blocks", KEY + "gauge.trip"));

@@ -60,7 +60,6 @@ final class IeFurnacePanel extends BlockEntityHost<MultiblockBlockEntityMaster<?
     /** The coke oven's, with its yard's courier on or off ({@link IeCokeYard}, #2729). */
     static final List<MachineSettings.Def> COKE_SETTINGS = List.of(MachineSettings.RUN, MachineSettings.REDSTONE, IeCokeYard.SETTING);
     static final MultiblockDefinition.UpgradeSpec UPGRADES = new MultiblockDefinition.UpgradeSpec(MachineUpgrades.DEFAULT_SLOTS, ACT);
-    static final int TANK_BUCKETS = CokeOvenLogic.TANK_CAPACITY / 1000;
 
     /** Which furnace, with its height in blocks and its slots: in (input, fuel) and out (product, slag). */
     enum Kind {
@@ -203,7 +202,7 @@ final class IeFurnacePanel extends BlockEntityHost<MultiblockBlockEntityMaster<?
         if (state instanceof CokeOvenLogic.State coke) {
             int amount = coke.getTank().getFluidAmount();
             out.add(new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BUCKET, amount / (float) CokeOvenLogic.TANK_CAPACITY,
-                    amount / 1000 + "/" + TANK_BUCKETS, KEY + "unit.buckets", KEY + "gauge.creosote"));
+                    amount + "/" + CokeOvenLogic.TANK_CAPACITY, "exile_core.machine.unit.mb", KEY + "gauge.creosote"));
         } else {
             Optional<ContainerData> view = furnaceView();
             int burn = view.map(FurnaceHandler.StateView::getBurnTime).orElse(0), last = view.map(FurnaceHandler.StateView::getLastBurnTime).orElse(0);

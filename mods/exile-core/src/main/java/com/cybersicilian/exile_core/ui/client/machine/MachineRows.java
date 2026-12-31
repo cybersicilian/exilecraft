@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile.rules.ProcessJob;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.client.DialFace;
@@ -154,8 +155,7 @@ final class MachineRows {
             if (gauge.kind() == Cue.Gauge.PROGRESS && !panel.flow().out().isEmpty()
                     && gauge.share() == panel.flow().progress() && gauge.unit().isEmpty()
                     && gauge.figure().equals(Math.round(gauge.share() * 100) + "%")) continue;
-            var figure = Component.literal(gauge.figure());
-            if (!gauge.unit().isEmpty()) figure.append(" ").append(Component.translatable(gauge.unit()));
+            var figure = Component.literal(PanelMeters.faceplate(gauge, 0).figure());
             int w = Math.min(width, Math.max(78, 27 + font.width(figure)));
             if (!line.isEmpty() && used + GAP + w > width) {
                 meterRow(line, width - used);
@@ -198,9 +198,7 @@ final class MachineRows {
     }
 
     static Component duration(int ticks) {
-        int tenths = Math.ceilDiv(Math.max(0, ticks), 2);
-        String value = tenths % 10 == 0 ? Integer.toString(tenths / 10) : tenths / 10 + "." + tenths % 10;
-        return tr("batch.seconds", value);
+        return tr("batch.seconds", PhysicalUnits.SECONDS.number(Math.max(0, ticks)));
     }
 
     private void flow() {

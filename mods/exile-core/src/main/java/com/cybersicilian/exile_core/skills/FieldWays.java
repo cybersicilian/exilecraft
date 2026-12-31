@@ -62,7 +62,7 @@ final class FieldWays {
         add("bomb_squad.flag_it", "red banner", "Flag the charge for your party.",
                 c -> c.h.is(Items.RED_BANNER) && c.edit() && ChargeMarks.near(c.l,c.b.relative(c.face)), ChargeMarks::flag);
         Coaching.init();
-        add("coaching.blow_the_whistle", "a whistle or horn and a party member", "Aim at a spot up to 48 blocks away. Party members within 32 blocks see it for fifteen seconds.",
+        add("coaching.blow_the_whistle", "a whistle or horn and a party member", "Aim at a spot up to 48 m away. Party members within 32 m see it for fifteen seconds.",
                 c -> c.hand(".*(whistle|horn)"), c -> {
             var party=Fellows.partyNear(c.p,c.p.position(),32).stream().filter(q -> q != c.p && q.isAlive()).toList();
             if(party.isEmpty() || !ready(c.p,"whistle",60)) return false;
@@ -114,7 +114,7 @@ final class FieldWays {
                 c -> c.town() && FieldSociety.host != null, OffMap::ask);
         add("getting_lost.climb_for_a_look", "a treetop", "Follow the nearest light or smoke pot on your compass for thirty seconds.",
                 c -> c.l.getBlockState(c.p.getOnPos()).is(BlockTags.LEAVES), c -> light(c));
-        add("history.date_it", "masonry", "Inspect the masonry for a date. Without a building date, look for a record within 24 blocks.",
+        add("history.date_it", "masonry", "Inspect the masonry for a date. Without a building date, look for a record within 24 m.",
                 c -> c.at(".*(stone|brick|ruin|pillar|deepslate|tuff|basalt|andesite|granite|diorite).*"),
                 c -> c.say(com.cybersicilian.exile_core.history.SiteHistory.inspect(c.p,c.b)
                         .orElse("No date survives here.")));

@@ -67,10 +67,10 @@
         {
           "id": "read_aloud",
           "name": "Read Aloud",
-          "text": "players within 8 blocks read the sign or book you're reading as well as you do",
+          "text": "players within 8 m read the sign or book you're reading as well as you do",
           "level": 25,
           "needs": "a book or sign",
-          "how": "Read a sign or a lectern's book, or open a book you hold: players within 8 blocks read it as well as you do."
+          "how": "Read a sign or a lectern's book, or open a book you hold: players within 8 m read it as well as you do."
         },
         {
           "id": "photographic_memory",

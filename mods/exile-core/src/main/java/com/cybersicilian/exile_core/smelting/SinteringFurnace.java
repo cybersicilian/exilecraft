@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.smelting;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -294,7 +295,7 @@ public final class SinteringFurnace implements StockMachine {
                 "short", job.inCount() - stock.count(), stock.kind().getHoverName());
         if (!stock.fits(List.of(job.output()))) return PanelReadings.full(m, OUTPUT);
         if (argon(m) < job.argonMb()) return PanelReadings.need(m, GAS, Items.BUCKET, "argon_short", job.argonMb() - argon(m));
-        if (charge(m).getEnergyStored() < job.fe()) return PanelReadings.need(m, POWER, Items.REDSTONE, "fe_short", job.fe() - charge(m).getEnergyStored());
+        if (charge(m).getEnergyStored() < job.fe()) return PanelReadings.need(m, POWER, Items.REDSTONE, "fe_short", PhysicalUnits.stored(job.fe() - charge(m).getEnergyStored()));
         return PanelReadings.making(job.output());
     }
 

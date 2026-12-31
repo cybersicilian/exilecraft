@@ -1,0 +1,10 @@
+{
+  "tooltip.ballastmod.ballast_stones_layer1": " §81 layers: §r§eHeavy§r§8 (2 kg)§r",
+  "tooltip.ballastmod.ballast_stones_layer2": " §82 layers: §r§eHeavy§r§8 (3 kg)§r",
+  "tooltip.ballastmod.ballast_stones_layer3": " §83 layers: §r§cSuper Heavy§r§8 (4 kg)§r",
+  "tooltip.ballastmod.ballast_stones_layer4": " §84 layers: §r§cSuper Heavy§r§8 (5 kg)§r",
+  "tooltip.ballastmod.ballast_stones_layer5": " §85 layers: §r§4Extremely Heavy§r§8 (6 kg)§r",
+  "tooltip.ballastmod.ballast_stones_layer6": " §86 layers: §r§4Extremely Heavy§r§8 (7 kg)§r",
+  "tooltip.ballastmod.ballast_stones_layer7": " §87 layers: §r§7Absurdly Heavy§r§8 (8 kg)§r",
+  "tooltip.ballastmod.ballast_stones_layer8": " §88 layers: §r§7Absurdly Heavy§r§8 (9 kg)§r"
+}

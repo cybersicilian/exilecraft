@@ -20,7 +20,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Keen Nose: in beast shape, wounded creatures within 16 blocks show through walls"
+      "text": "Keen Nose: in beast shape, wounded creatures within 16 m show through walls"
     },
     {
       "level": 45,
@@ -28,7 +28,7 @@
     },
     {
       "level": 70,
-      "text": "Pack Howl: howl in beast shape and your tamed wolves within 64 blocks get up and come to your side"
+      "text": "Pack Howl: howl in beast shape and your tamed wolves within 64 m get up and come to your side"
     },
     {
       "level": 99,

@@ -188,7 +188,7 @@ public final class BowDrillItem extends Item {
             public List<Figure> figures(ServerPlayer looker) {
                 long odds = Math.round(chance(looker, level, pos) * 100);
                 return List.of(Figure.of(ODDS_LINE, CampfireRegistry.BOW_DRILL.get(), odds + "%"),
-                        Figure.of(CALORIES_LINE, net.minecraft.world.item.Items.BREAD, "-" + Math.round(DRAW_CALORIES) + " kcal"));
+                        Figure.of(CALORIES_LINE, net.minecraft.world.item.Items.BREAD, "-" + Math.round(DRAW_CALORIES) + " Cal"));
             }
         };
     }

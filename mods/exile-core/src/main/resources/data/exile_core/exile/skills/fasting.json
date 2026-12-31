@@ -65,7 +65,7 @@
           "text": "your stomach growls, and nearby townsfolk feed you",
           "level": 15,
           "needs": "",
-          "how": "Below a quarter of your calories, an awake townsperson who can see you within eight blocks offers bread once a day."
+          "how": "Below a quarter of your calories, an awake townsperson who can see you within 8 m offers bread once a day."
         },
         {
           "id": "break_fast",

@@ -59,7 +59,7 @@
           "text": "check how many nearby foes match your disguise and how many are hunting you",
           "level": 5,
           "needs": "still water or a mirror",
-          "how": "Alt + Use · With a head worn, count calm matches, total matches and pursuers within 16 blocks. Otherwise check whether your face is covered."
+          "how": "Alt + Use · With a head worn, count calm matches, total matches and pursuers within 16 m. Otherwise check whether your face is covered."
         },
         {
           "id": "walk_the_walk",
@@ -75,7 +75,7 @@
           "text": "imitate a mob and see its kind through walls for three seconds",
           "level": 15,
           "needs": "a zombie, skeleton, wither skeleton, creeper, piglin or dragon head worn",
-          "how": "Crouch to call. Matching mobs within 16 blocks light up for you. Wait six seconds before calling again."
+          "how": "Crouch to call. Matching mobs within 16 m light up for you. Wait six seconds before calling again."
         },
         {
           "id": "siren_call",
@@ -83,7 +83,7 @@
           "text": "lure idle mobs matching your disguise to a spot you choose",
           "level": 25,
           "needs": "a mob head worn",
-          "how": "Alt + Use · Call matching idle mobs within 20 blocks to open ground in view."
+          "how": "Alt + Use · Call matching idle mobs within 20 m to open ground in view."
         },
         {
           "id": "turncoat",
@@ -91,7 +91,7 @@
           "text": "strike a foe dressed as its kind to start a fight with another nearby enemy",
           "level": 40,
           "needs": "a mob head worn",
-          "how": "In a matching head, land the first melee hit near a second hostile within ten blocks. The two turn on each other."
+          "how": "In a matching head, land the first melee hit near a second hostile within 10 m. The two turn on each other."
         },
         {
           "id": "costume_change",
@@ -99,7 +99,7 @@
           "text": "switch heads mid-fight to shake off pursuers matching the new head",
           "level": 65,
           "needs": "a mob head worn and a different one in hand",
-          "how": "Use a different head in your hand. Matching pursuers within 16 blocks lose you for three seconds. Wait ten seconds between escapes."
+          "how": "Use a different head in your hand. Matching pursuers within 16 m lose you for three seconds. Wait ten seconds between escapes."
         },
         {
           "id": "identity_crisis",

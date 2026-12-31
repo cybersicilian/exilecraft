@@ -91,10 +91,10 @@
         {
           "id": "dark_running",
           "name": "Dark Running",
-          "text": "at night with no lights lit, your ship can't be seen beyond 32 blocks",
+          "text": "at night with no lights lit, your ship can't be seen beyond 32 m",
           "level": 90,
           "needs": "an unlit boat",
-          "how": "Pilot at night beyond 32 blocks. Keep the hull and every passenger out of light. Fire, glow or a held light reveals everyone to mobs and other players."
+          "how": "Pilot at night beyond 32 m. Keep the hull and every passenger out of light. Fire, glow or a held light reveals everyone to mobs and other players."
         }
       ]
     }

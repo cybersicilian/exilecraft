@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 542" width="876" height="542" role="img" aria-labelledby="map desc">
 <title id="map">Generate Power from a Spare Cup • Layout</title>
-<desc id="desc">SIDE VIEW / STACK ABOVE THE EDGE OF TIER V · End Rod · Resonance Coil · Cable → · Purpur Pillar · Stone · Outer ledge · FUEL · 250 mB · BASE RATE · 100 FE/t · AT 99 · 130 FE/t</desc>
+<desc id="desc">SIDE VIEW / STACK ABOVE THE EDGE OF TIER V · End Rod · Resonance Coil · Cable → · Purpur Pillar · Stone · Outer ledge · FUEL · 250 mB · BASE RATE · 200 kW · AT 99 · 260 kW</desc>
 <rect x="42" y="154" width="876" height="542" fill="#101721"/>
 <g font-family="Arial,Helvetica,sans-serif">
 <text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">SIDE VIEW    /    STACK ABOVE THE EDGE OF TIER V</text>
@@ -21,7 +21,7 @@
 <text x="58" y="620.6" font-size="24" font-weight="bold" fill="#F0C486">FUEL</text>
 <text x="58" y="671.2" font-size="31" font-weight="bold" fill="#EDF1F7">250 mB</text>
 <text x="338" y="620.6" font-size="24" font-weight="bold" fill="#F0C486">BASE RATE</text>
-<text x="338" y="671.2" font-size="31" font-weight="bold" fill="#EDF1F7">100 FE/t</text>
+<text x="338" y="671.2" font-size="31" font-weight="bold" fill="#EDF1F7">200 kW</text>
 <text x="619" y="620.6" font-size="24" font-weight="bold" fill="#F0C486">AT 99</text>
-<text x="619" y="671.2" font-size="31" font-weight="bold" fill="#EDF1F7">130 FE/t</text>
+<text x="619" y="671.2" font-size="31" font-weight="bold" fill="#EDF1F7">260 kW</text>
 </g></svg>

@@ -63,7 +63,7 @@
     {
       "id": "rally",
       "name": "Rally",
-      "text": "Once a minute, your kill refills the stamina of every player within 12 blocks."
+      "text": "Once a minute, your kill refills the stamina of every player within 12 m."
     },
     {
       "id": "resonant_body",
@@ -113,7 +113,7 @@
     {
       "id": "grudge",
       "name": "Grudge",
-      "text": "See the kind of foe that last killed you within 32 blocks. Before that, track the mob that just hurt you."
+      "text": "See the kind of foe that last killed you within 32 m. Before that, track the mob that just hurt you."
     },
     {
       "id": "sapper",
@@ -128,7 +128,7 @@
     {
       "id": "magpie",
       "name": "Magpie",
-      "text": "Dropped items within 5 blocks fly to you."
+      "text": "Dropped items within 5 m fly to you."
     },
     {
       "id": "fire_blooded",
@@ -158,7 +158,7 @@
     {
       "id": "silver_tongue",
       "name": "Silver Tongue",
-      "text": "Gain 20 town standing, capped at half a kin penalty. With Notorious, both standing effects cancel. Crouch with paper or a book and quill to spot townsfolk within 24 blocks."
+      "text": "Gain 20 town standing, capped at half a kin penalty. With Notorious, both standing effects cancel. Crouch with paper or a book and quill to spot townsfolk within 24 m."
     },
     {
       "id": "quick_draw",
@@ -183,12 +183,12 @@
     {
       "id": "terrier",
       "name": "Terrier",
-      "text": "Crouch to spot vermin within 12 blocks through walls. One swing kills wild silverfish, endermites, rats and cave spiders, except bosses."
+      "text": "Crouch to spot vermin within 12 m through walls. One swing kills wild silverfish, endermites, rats and cave spiders, except bosses."
     },
     {
       "id": "marked",
       "name": "Marked",
-      "text": "Track the last creature you hit through walls for a minute within 48 blocks. Ranged hits count."
+      "text": "Track the last creature you hit through walls for a minute within 48 m. Ranged hits count."
     },
     {
       "id": "ward_of_faith",
@@ -208,7 +208,7 @@
     {
       "id": "shallow_grave",
       "name": "Shallow Grave",
-      "text": "Rise near your death instead of a bed or anchor. Crouch on dirt or grass to see undead within 12 blocks."
+      "text": "Rise near your death instead of a bed or anchor. Crouch on dirt or grass to see undead within 12 m."
     }
   ]
 }

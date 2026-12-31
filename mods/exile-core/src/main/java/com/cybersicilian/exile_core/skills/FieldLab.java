@@ -95,7 +95,7 @@ public final class FieldLab {
                 });
         add("magic.fine_print", "a brew, potion, scroll or enchanted item", "Read the effects and risks. Hold gear off hand to test enchantments.",
                 c -> FinePrint.readable(c.h), FinePrint::inspect);
-        add("arcana.hand_tuning", "an empty hand and a powered Resonance Coil", "Draw up to 250 FE from a coil. Use again on a machine input to deliver it. Any remainder stays in hand.",
+        add("arcana.hand_tuning", "an empty hand and a powered Resonance Coil", "Draw up to 25 kJ from a coil. Use again on a machine input to deliver it. Any remainder stays in hand.",
                 ArcanePages::canTune, ArcanePages::tune);
         add("chemistry.flash_test", "a mortar with a batch in it", "Preview grade and yield without spending the batch. Crouch with loose dust at a flame to test a pinch.",
                 c -> BlackPowder.mix(c.h).total() > 0, c -> {

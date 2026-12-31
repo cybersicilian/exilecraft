@@ -14,10 +14,10 @@ import java.math.RoundingMode;
  */
 public final class EnergyUnits {
     public static final long JOULES_PER_FE = 100;
-    public static final long WATTS_PER_FE_PER_TICK = 2000;
+    public static final long WATTS_PER_FE_PER_TICK = JOULES_PER_FE * PhysicalUnits.TICKS_PER_SECOND;
     public static final long JOULES_PER_BURN_TICK = 2500;
     /** What a burner (a furnace, a fire) draws while it burns: one burn tick per game tick. */
-    public static final long BURNER_WATTS = JOULES_PER_BURN_TICK * 20;
+    public static final long BURNER_WATTS = JOULES_PER_BURN_TICK * PhysicalUnits.TICKS_PER_SECOND;
     public static final long WATTS_PER_SU = 10;
     public static final long JOULES_PER_CALORIE = 4184;
 
@@ -53,6 +53,15 @@ public final class EnergyUnits {
     /** A burner's draw, as watts ("50 kW"). */
     public static String burner() {
         return format(BURNER_WATTS, "W");
+    }
+
+    /** One shared SI prefix for a scale, including the exact figures at its limits. */
+    static PhysicalUnits.Scale scale(BigDecimal extent, long multiplier, String unit) {
+        // A long just below a prefix boundary can round up when widened to a double.
+        BigDecimal value = extent.multiply(BigDecimal.valueOf(multiplier));
+        int exponent = value.signum() == 0 ? 0 : value.precision() - value.scale() - 1;
+        int index = Math.clamp(exponent / 3, 0, PREFIXES.length - 1);
+        return new PhysicalUnits.Scale(PREFIXES[index] + unit, BigDecimal.valueOf(multiplier, index * 3));
     }
 
     /** Three significant figures and an SI prefix ("512 J", "1.23 kJ"). */

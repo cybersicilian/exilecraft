@@ -75,7 +75,7 @@ Save **Projectile → Harm** and **Touch → Conjure Magelight** in separate slo
 
 With an Ars spell book in your main hand, press **F6** in the world. To work on an unfinished spell, open the book with **C**, arrange a valid set of glyphs and choose **Flight**. Use the page arrows to change the page you will write. Selecting the page number restores that page and drops your draft edits.
 
-The right page is a practice range. Use **−** and **+** to move the target from 4 to 32 blocks away. Click the target name to switch between **Dummy**, **Moving**, **Group** and **Cover**. Try **Intercept** against a moving target, then **Serpent** against cover. Press **R** to replay or change between half speed and full speed. A hit at **10t** takes half a second at normal speed. The range shows the path and an indication of the effect. Your actual damage depends on the target, gear and surroundings.
+The right page is a practice range. Use **−** and **+** to move the target from 4 to 32 m away. Click the target name to switch between **Dummy**, **Moving**, **Group** and **Cover**. Try **Intercept** against a moving target, then **Serpent** against cover. Press **R** to replay or change between half speed and full speed. A hit at **10t** takes half a second at normal speed. The range shows the path and an indication of the effect. Your actual damage depends on the target, gear and surroundings.
 
 | Page | What You Can Change |
 | --- | --- |
@@ -95,7 +95,7 @@ Hover over the ingredient row for exact counts. Each new non-default finish sett
 | 1 | Dragonfly | Three Swarm motes home in. A spider-eye coating adds Poison after Harm deals damage. Green feather cores and petals give the motes emerald wings. |
 | 2 | Black Sun | An Orb slows and drops under Gravity. Its rings close inward on impact. Try a longer distance. |
 | 3 | Winter’s Return | A Disc carries Freeze through targets with Pierce, then curves back with Boomerang. |
-| 4 | Fireworks | A Comet carries Firework. Fuse and Fragment split it into a ring of rainbow sparks on contact or after 16 ticks. |
+| 4 | Fireworks | A Comet carries Firework. Fuse and Fragment split it into a ring of rainbow sparks on contact or after 0.8 s. |
 | 5 | Thunderloom | Two paths form a Helix. Chain sends Lightning toward another target. Try Group to see the arcs. |
 | 6 | Will-o’-the-Wisp | A Wisp seeks a hostile creature and delivers Ignite in a ghostly flame. |
 
@@ -181,9 +181,9 @@ A **Resonance Rune** holds a written spell or one circuit instruction. It can fi
 
 | Trigger | What Happens |
 | --- | --- |
-| Hostile Enters | Targets the nearest enemy that comes into view within five blocks. |
+| Hostile Enters | Targets the nearest enemy that comes into view within 5 m. |
 | On Contact | Targets a living creature on top of the Rune. The owner is safe from this trigger. |
-| Signal Pulse | Fires when the signal turns on. Keep it on for at least four ticks. |
+| Signal Pulse | Fires when the signal turns on. Keep it on for at least 0.2 s. |
 | Every 10 Seconds | Fires once per interval. |
 | Dawn or Dusk | Fires at the chosen change of day. |
 | Turning | Watch a rotating machine behind the Rune. Use a cogwheel to select it. |
@@ -205,10 +205,10 @@ Follow the turquoise arrows. A flash shows which step ran. The gold ring follows
 | --- | --- | --- |
 | Relay | Gold nugget | Pass the signal forward one block. |
 | Fork | Prismarine shard | Send the same scan left and right. |
-| Join | Nether quartz | Wait up to 48 ticks for the same scan from both sides, then continue forward. |
+| Join | Nether quartz | Wait up to 2.4 s for the same scan from both sides, then continue forward. |
 | Seek | Permanent Seek card | Pass the closest matching subject forward. Stop if nothing matches. |
 | Branch | Permanent Branch card | Test the subject. Turn right for a match or left for a miss. Without a subject, a block check reads the block ahead. |
-| Repeat | Permanent Repeat card | Test before each of two to five attempts, 76 ticks apart. A failed test ends the sequence. |
+| Repeat | Permanent Repeat card | Test before each of two to five attempts, 3.8 s apart. A failed test ends the sequence. |
 | Count | [[exile_core:timer_1s|1 Second Timer]] | Count each arrival and pass it on immediately. Use a Signal Torch to reset. |
 | Switch | Lever | Use a Signal Torch to toggle passage. Starts open. |
 | Store | Paper | Remember whether this Rune has an external signal when the scan arrives. |
@@ -220,7 +220,7 @@ Follow the turquoise arrows. A flash shows which step ran. The gold ring follows
 
 Run [[guide-signal-wiring|Signal Wire from a powered switch]] to the Rune. Turning the switch on starts one scan. For regular scans, use a clock on the Rune to toggle its **12-second clock**. Join, Return and Gather wait for their inputs. On a parchment a clock still cycles the spell's own triggers. Choose **Signal Pulse** and keep external signals away from that Rune if only the network should fire it. Only spells spend Resonance. Give each spell its own supply.
 
-Write a check on the logic card before inserting it. Charged cards and When cards do not fit. Seek checks visible creatures within ten blocks while the owner is in the dimension. Ground searches reach four blocks, from one below to two above the Rune. A selected block must be within five blocks of the casting point with a clear path. Keep both ends close to the crop.
+Write a check on the logic card before inserting it. Charged cards and When cards do not fit. Seek checks visible creatures within 10 m while the owner is in the dimension. Ground searches reach four blocks, from one below to two above the Rune. A selected block must be within 5 m of the casting point with a clear path. Keep both ends close to the crop.
 
 ### Build a Wheat Harvester
 
@@ -239,13 +239,13 @@ Bring two 1 Second Timers for the counters and a Signal Torch for the Switch. Ma
 1. Plant wheat on farmland one step east of the top-right Relay. Put another young plant beside it. Give the plants light and water.
 2. Put a **Seek** card set to **Ripe Crop** in the east side. Leave the west Switch open. Point both top Relays inward.
 3. Write **Touch → Harvest** on parchment. Insert it above Join, select Signal Pulse and place a filled Source Jar directly underneath it. Keep the jar supplied. Keep the block above each Rune clear.
-4. Face north and use wheat seeds on the Rune beyond the upper Count. Put a chest on the floor one block farther north. Its base should sit level with the top of Gather. Leave the lid clear.
+4. Face north and use wheat seeds on the Rune beyond the upper Count. Put a chest on the floor 1 m farther north. Its base should sit level with the top of Gather. Leave the lid clear.
 5. Use a clock once on Fork. Each scan increments the lower Count. Touch → Harvest spends 15 Resonance on a successful cast with the standard glyph costs. The upper Count advances only when a spell fires. Seek skips young crops. Follow the drops into the chest.
 6. Close the Switch with a Signal Torch to pause harvests. If the lower count advances alone, check for a mature crop, an open Switch, arrows into both sides of Join and enough stored Resonance.
 
 ### Collect the Harvest
 
-Gather follows drops created by the network's crop spell. Use **Seek → Ripe Crop** and **Touch → Harvest**. Keep the drops within six blocks of Gather and the whole path loaded. Gather leaves existing items alone. It ends the path, so put Count before it. Count measures casts, not the number of items stored.
+Gather follows drops created by the network's crop spell. Use **Seek → Ripe Crop** and **Touch → Harvest**. Keep the drops within 6 m of Gather and the whole path loaded. Gather leaves existing items alone. It ends the path, so put Count before it. Count measures casts, not the number of items stored.
 
 If the chest fills or goes missing, the remaining drops stay in the world. Make room or replace the chest within 30 seconds. Gather retries once per second without casting again. Check Gather with an empty hand to see how many stacks still need delivery. After the retry window, collect leftovers yourself before they despawn. Breaking Gather cancels any transfers still waiting.
 
@@ -253,7 +253,7 @@ If the chest fills or goes missing, the remaining drops stay in the world. Make 
 
 Place Repeat before Call. Put a Relay to the right of Call, turn the path through a spell and finish with Return. Put Count directly ahead of Call. The counter now records completed calls. For a ward, put Seek with **Foe** before Repeat and use the same check on Repeat to stop if the selected creature dies. Leave a clear path from the spell to its target.
 
-Only adjacent loaded Runes from the same owner connect. Signals travel one step in eight ticks. A route cannot revisit a Rune in the same pass. Each scan allows 96 steps and four nested calls. Busy Runes hold up to eight incoming events. A Join remembers one unmatched arrival, so keep scans apart. Stored conditions, switches, counts and timer settings survive a reload. In-flight signals do not.
+Only adjacent loaded Runes from the same owner connect. Signals travel one step in 0.4 s. A route cannot revisit a Rune in the same pass. Each scan allows 96 steps and four nested calls. Busy Runes hold up to eight incoming events. A Join remembers one unmatched arrival, so keep scans apart. Stored conditions, switches, counts and timer settings survive a reload. In-flight signals do not.
 
 ## Put a Spell in a Tome
 

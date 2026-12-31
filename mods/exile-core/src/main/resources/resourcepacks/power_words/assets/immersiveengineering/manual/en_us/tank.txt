@@ -1,3 +1,3 @@
 Fluid Storage
 Monitoring a Tank
-Connect a Fluid Tank with Fluid Pipes. Fit a Threshold Switch against the wall and place a charged cell or a block storing FE beside the switch. Lead the output to the Clutch on the pump. Check that the pump stops when the tank fills and restarts below the lower mark.
+Connect a Fluid Tank with Fluid Pipes. Fit a Threshold Switch against the wall and place a charged cell or a block storing energy beside the switch. Lead the output to the Clutch on the pump. Check that the pump stops when the tank fills and restarts below the lower mark.

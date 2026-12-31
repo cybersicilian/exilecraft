@@ -114,9 +114,9 @@ public final class FieldSociety {
                 c -> c.ally(), c -> { state(c.target).putUUID("watchFor",c.p.getUUID()); start(c.target,"corner",1200); return true; });
         add("criminal.alibi", "tavern witness", "Establish your alibi here.",
                 c -> speaker(c), FieldNews::alibi);
-        add("disguise.mirror_check", "still water or a mirror", "With a head worn, count calm matches, total matches and pursuers within 16 blocks. Otherwise check whether your face is covered.",
+        add("disguise.mirror_check", "still water or a mirror", "With a head worn, count calm matches, total matches and pursuers within 16 m. Otherwise check whether your face is covered.",
                 Disguises::mirror, Disguises::reflect);
-        add("disguise.siren_call", "a mob head worn", "Call matching idle mobs within 20 blocks to open ground in view.",
+        add("disguise.siren_call", "a mob head worn", "Call matching idle mobs within 20 m to open ground in view.",
                 c -> c.block && Disguises.head(c.p.getItemBySlot(EquipmentSlot.HEAD)), Disguises::call);
         add("doing_time.tally_marks", "a cell wall", "Count the time remaining.",
                 c -> c.block && host!=null && host.cellWall(c.p,c.b), c -> talk(c,"sentence"));

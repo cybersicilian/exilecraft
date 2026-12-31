@@ -107,10 +107,10 @@
         {
           "id": "close_quarters",
           "name": "Close Quarters",
-          "text": "a spell cast at a foe within 3 blocks can't miss",
+          "text": "a spell cast at a foe within 3 m can't miss",
           "level": 5,
           "needs": "a staff, wand or tome",
-          "how": "Cast a spell at a foe within 3 blocks and it can't miss."
+          "how": "Cast a spell at a foe within 3 m and it can't miss."
         },
         {
           "id": "mana_skin",
@@ -204,7 +204,7 @@
           "text": "reorder a wand's deck at any campfire or bed, without the Arcana bench",
           "level": 40,
           "needs": "a wand or staff, and a campfire or bed",
-          "how": "Within four blocks of a campfire or bed, lay and take a wand's cards as you would at an Arcana bench."
+          "how": "Within 4 m of a campfire or bed, lay and take a wand's cards as you would at an Arcana bench."
         },
         {
           "id": "reprise",

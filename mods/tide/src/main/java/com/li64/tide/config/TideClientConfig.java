@@ -60,7 +60,8 @@ public final class TideClientConfig implements ConfigData {
         @ConfigEntry.Gui.Tooltip
         public boolean useAmPm = true;
 
-        @ConfigEntry.Gui.Tooltip
+        // Read older profiles without letting a client relabel the server's Celsius measurement.
+        @ConfigEntry.Gui.Excluded
         public boolean useFahrenheit = false;
 
         @ConfigEntry.Gui.Tooltip

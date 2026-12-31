@@ -92,7 +92,7 @@
           "text": "stand still a moment and the block under you is cursed: foes that step on it stumble",
           "level": 40,
           "needs": "firm footing",
-          "how": "Stand still for two seconds, then lure enemies over the spot. Within 32 blocks they stumble and weaken. A new hex replaces the old one."
+          "how": "Stand still for two seconds, then lure enemies over the spot. Within 32 m they stumble and weaken. A new hex replaces the old one."
         },
         {
           "id": "mirror_curse",

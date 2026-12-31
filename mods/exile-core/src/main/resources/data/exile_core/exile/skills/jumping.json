@@ -70,7 +70,7 @@
           "text": "a jump that meets a ledge carries you straight over its lip, with no hang",
           "level": 25,
           "needs": "",
-          "how": "Jump into a ledge one block above you: you go over its lip in one motion."
+          "how": "Jump into a ledge 1 m above you: you go over its lip in one motion."
         },
         {
           "id": "bounce",

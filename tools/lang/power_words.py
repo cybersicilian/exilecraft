@@ -32,15 +32,21 @@ BANNED = re.compile(r"(?i)redstone (signal|pulse|control|power)|signal strength"
 BOOKS = re.compile(r"assets/[^/]+/(?:manual|ae2guide|patchouli_books|book|books|wiki|guide|[a-z_]+_guide)/.*\.(?:json|mdx?|txt)$")
 
 
-def rewrite(text):
+def measured_key(key):
+    # Technical configs and commands edit native values. Their labels must match those inputs.
+    return not any(word in key.lower() for word in ("config", "setting", "command.", "debug."))
+
+
+def rewrite(text, key=""):
     # Apply even the multi-word rules only to display spans. A path such
     # as mod:redstone_control must survive in a book link unchanged.
-    return power_terms.prose(text)
+    return power_terms.prose(text, units=measured_key(key))
 
 
 def book_text(path, text):
     import power_books
-    return power_terms.book(path, power_books.adapt(path, text), rewrite)
+    import unit_books
+    return power_terms.book(path, unit_books.adapt(path, power_books.adapt(path, text)), rewrite)
 
 
 def _jars(paths):
@@ -102,12 +108,12 @@ def check_owned():
     bad = []
     for ns, lang in owned_langs().items():
         for key, text in lang.items():
-            if isinstance(text, str) and (BANNED.search(text) or power_terms.prose(text) != text):
+            if isinstance(text, str) and (BANNED.search(text) or power_terms.prose(text, units=measured_key(key)) != text):
                 bad.append(f"{key}: {text}")
     for file in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/resourcepacks/*/assets/*/lang/en_us.json")):
         with open(file, encoding="utf-8") as handle:
             for key, text in json.load(handle).items():
-                if isinstance(text, str) and power_terms.prose(text) != text:
+                if isinstance(text, str) and power_terms.prose(text, units=measured_key(key)) != text:
                     bad.append(f"{key}: {text}")
     import power_audit
     bad.extend(power_audit.issues(ROOT))
@@ -134,10 +140,10 @@ def main(argv):
         out = dict(HAND.get(ns, {}))
         for key, text in sorted(lang.items()):
             if isinstance(text, str):
-                new = HAND.get(ns, {}).get(key) or rewrite(text)
+                new = HAND.get(ns, {}).get(key) or rewrite(text, key)
                 if new != text:
                     out[key] = new
-                if BANNED.search(new) or power_terms.prose(new) != new:
+                if BANNED.search(new) or power_terms.prose(new, units=measured_key(key)) != new:
                     left.append(f"{ns} {key}: {new[:120]}")
         if out:
             total += len(out)

@@ -84,7 +84,7 @@
           "text": "roll under an enemy arrow to pass the hit on to the first foe behind you",
           "level": 40,
           "needs": "",
-          "how": "Line up another foe within eight blocks behind you and roll as the arrow hits. Walls and bystanders block the shot."
+          "how": "Line up another foe within 8 m behind you and roll as the arrow hits. Walls and bystanders block the shot."
         },
         {
           "id": "dance_partner",
@@ -100,7 +100,7 @@
           "text": "the first attack you roll past each fight slows nearby foes for two seconds and blunts incoming shots",
           "level": 90,
           "needs": "",
-          "how": "Roll through a foe’s attack. Visible foes and their incoming shots within 16 blocks slow down. Break contact to regain the opening."
+          "how": "Roll through a foe’s attack. Visible foes and their incoming shots within 16 m slow down. Break contact to regain the opening."
         }
       ]
     }

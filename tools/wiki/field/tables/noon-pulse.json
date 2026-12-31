@@ -5,6 +5,6 @@
  "slug": "field-log-noon-pulse",
  "intro": "",
  "guide": 0,
- "head": ["Walkthrough","Direction","Receiver distance","Conditions","FE delivered","Reading"],
- "rows": [["G191","Down",1,"Air",40000,"Sent"],["G191","Down",2,"Air",0,"Idle"],["G191","East",16,"Air",40000,"Sent"],["G191","East",16,"Sapphire glass",40000,"Sent"],["G191","East",16,"Water",40000,"Sent"],["G191","East",16,"Stone",0,"Idle"],["G191","East",16,"Unloaded",0,"Idle"],["G191","East",16,"Shade",0,"Shade"],["G191","East",16,"Wrong face",0,"Idle"],["G191","East",16,"No capacity",0,"Idle"],["G191","East",17,"Air",0,"Idle"]]
+ "head": ["Walkthrough","Direction","Receiver Distance (m)","Conditions","Delivered (MJ)","Reading"],
+ "rows": [["G191","Down",1,"Air","4","Sent"],["G191","Down",2,"Air","0","Idle"],["G191","East",16,"Air","4","Sent"],["G191","East",16,"Sapphire glass","4","Sent"],["G191","East",16,"Water","4","Sent"],["G191","East",16,"Stone","0","Idle"],["G191","East",16,"Unloaded","0","Idle"],["G191","East",16,"Shade","0","Shade"],["G191","East",16,"Wrong face","0","Idle"],["G191","East",16,"No capacity","0","Idle"],["G191","East",17,"Air","0","Idle"]]
 }

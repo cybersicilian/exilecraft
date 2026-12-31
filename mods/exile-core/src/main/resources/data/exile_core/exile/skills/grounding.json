@@ -24,7 +24,7 @@
     },
     {
       "level": 45,
-      "text": "Earth Wire: allies within 4 blocks take a quarter less lightning harm"
+      "text": "Earth Wire: allies within 4 m take a quarter less lightning harm"
     },
     {
       "level": 70,
@@ -46,7 +46,7 @@
           "text": "read a signal, machine dial or energy store with a wet, empty hand",
           "level": 5,
           "needs": "a wet, empty hand and a signal source, dial or energy store",
-          "how": "Alt + Use · Read the signal or dial from 0 to 15, or check stored FE without drawing power."
+          "how": "Alt + Use · Read the signal or dial from 0 to 15, or check stored energy without drawing power."
         },
         {
           "id": "earth_stake",
@@ -70,15 +70,15 @@
           "text": "use a shock to feed a drained machine for a minute",
           "level": 25,
           "needs": "an empty hand and a drained energy input",
-          "how": "Alt + Use · Within ten seconds of taking shock damage, feed the machine up to 100 FE every half second for a minute. Stay in this world."
+          "how": "Alt + Use · Within ten seconds of taking shock damage, feed the machine up to 10 kJ every half second for a minute. Stay in this world."
         },
         {
           "id": "arc",
           "name": "Arc",
-          "text": "half of a shock jumps to the nearest visible enemy within six blocks",
+          "text": "half of a shock jumps to the nearest visible enemy within 6 m",
           "level": 40,
           "needs": "",
-          "how": "Stand within six blocks of a visible enemy to split the shock."
+          "how": "Stand within 6 m of a visible enemy to split the shock."
         },
         {
           "id": "lightning_rod",
@@ -86,7 +86,7 @@
           "text": "draw the next nearby storm bolt to a metal blade under open sky",
           "level": 65,
           "needs": "a conductive blade",
-          "how": "Hold a conductive melee blade under open sky in a thunderstorm. Once a minute, redirect a natural bolt within 96 blocks."
+          "how": "Hold a conductive melee blade under open sky in a thunderstorm. Once a minute, redirect a natural bolt within 96 m."
         },
         {
           "id": "overload",

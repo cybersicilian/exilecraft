@@ -110,7 +110,7 @@
           "text": "hit one block three times from the same spot to set a long gun’s range. Crouch for the corrected shot",
           "level": 5,
           "needs": "a long gun",
-          "how": "Land three rounds on a mark 3 to 96 blocks away. Crouch for drop correction, or stand to shoot normally."
+          "how": "Land three rounds on a mark 3 to 96 m away. Crouch for drop correction, or stand to shoot normally."
         },
         {
           "id": "sling",
@@ -180,7 +180,7 @@
           "text": "every fifth shot draws a bright line for nearby party members",
           "level": 10,
           "needs": "",
-          "how": "Fire five rounds. Allies within 48 blocks see the last shot’s direction as far as the first obstruction."
+          "how": "Fire five rounds. Allies within 48 m see the last shot’s direction as far as the first obstruction."
         },
         {
           "id": "hip_brace",

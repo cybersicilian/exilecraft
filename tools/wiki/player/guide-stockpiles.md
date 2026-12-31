@@ -20,6 +20,6 @@ Use a corner post with an empty hand for a tally. Choose a picture to take one o
 
 Sneak and use the [[wheelbarrow]] you’re pushing at a stockpile or chest to unload it. Stone and metal can reach the weight limit while slots are still empty.
 
-If a supply goes missing, hold a sample and use a [[listening shelf]]. Matching stores within 32 blocks click and give off particles. A low click means there was no match.
+If a supply goes missing, hold a sample and use a [[listening shelf]]. Matching stores within 32 m click and give off particles. A low click means there was no match.
 
 For a staffed workshop, [[guide-automation|set up input and output crates]].

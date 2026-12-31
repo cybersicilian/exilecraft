@@ -76,7 +76,7 @@
       "frame": "challenge",
       "icon": "create:steam_engine",
       "title": "Under Load",
-      "description": "Keep a steam engine driving a machine that draws stress. Stay within 12 blocks of the engine for two seconds. If it stalls, check water and heat or lighten the load.",
+      "description": "Keep a steam engine driving a machine that draws stress. Stay within 12 m of the engine for two seconds. If it stalls, check water and heat or lighten the load.",
       "criteria": [
         {
           "kind": "hint",
@@ -2167,7 +2167,7 @@
       "required": false,
       "icon": "minecraft:chest_minecart",
       "title": "Mind the Gap",
-      "description": "Crouch and use parchment or paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
+      "description": "Crouch and use parchment or paper on two single-item stores of the same goods at least 8 m apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 m of both.",
       "criteria": [
         {
           "kind": "hint",
@@ -2299,7 +2299,7 @@
       "icon": "create:flywheel",
       "title": "Drive a machine with steam",
       "frame": "challenge",
-      "description": "Keep a steam engine driving a machine that draws stress. Stay within 12 blocks of the engine for two seconds. If it stalls, check water and heat or lighten the load.",
+      "description": "Keep a steam engine driving a machine that draws stress. Stay within 12 m of the engine for two seconds. If it stalls, check water and heat or lighten the load.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2318,7 +2318,7 @@
       "icon": "create:brass_hand",
       "title": "Mind the Gap",
       "frame": "task",
-      "description": "Crouch and use parchment or paper on two single-item stores of the same goods at least eight blocks apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 blocks of both.",
+      "description": "Crouch and use parchment or paper on two single-item stores of the same goods at least 8 m apart. Keep both closed. Draw from the first and deliver to the second. Stay within 48 m of both.",
       "criteria": [
         {
           "kind": "advancement",

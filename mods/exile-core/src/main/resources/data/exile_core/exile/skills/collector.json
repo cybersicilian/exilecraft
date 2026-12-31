@@ -80,7 +80,7 @@
         {
           "id": "eye_for_it",
           "name": "Eye for It",
-          "text": "dropped items missing from your collection glow within 16 blocks",
+          "text": "dropped items missing from your collection glow within 16 m",
           "level": 15,
           "needs": "",
           "how": "Look for the glow around a new find. A pickup or a trade ticks it off for this character."

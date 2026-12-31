@@ -1,11 +1,16 @@
 {
+  "advancement.simulated.far_from_home.desc": "Set a Navigation Table's target to a location over 5 km away\n§7(Hidden Advancement)",
   "advancement.simulated.opposite_attract.desc": "Place and power a Signal Magnet",
   "block.simulated.linked_typewriter.tooltip.condition4": "R-Click Item on Signal Link Receiver",
   "block.simulated.linked_typewriter.tooltip.summary": "Grants convenient control over many _Signal Link_ frequencies assigned to its _keys_.",
   "block.simulated.redstone_accumulator": "Signal Accumulator",
   "block.simulated.redstone_inductor": "Signal Inductor",
   "block.simulated.redstone_magnet": "Signal Magnet",
+  "create.item_attributes.block_mass": "mass is %s kg",
+  "create.item_attributes.block_mass.inverted": "mass is not %s kg",
   "simulated.analog_transmission.too_fast_error": "It appears that this _Analog Transmission_ is attempting to exceed the _maximum rotation speed_. Reduce or remove its _Signal_ to slow it down.",
+  "simulated.contraption_diagram.force_arrow_magnitude": "%s N",
+  "simulated.contraption_diagram.mass": "%s kg",
   "simulated.ponder.altitude_sensor_into.text_1": "The Altitude Sensor outputs a signal based on its elevation",
   "simulated.ponder.altitude_sensor_into.text_2": "By default, travelling upwards increases the signal level",
   "simulated.ponder.analog_transmission.text_2": "Analog signal inputs slows down the cogwheel relative to the shaft",
@@ -42,5 +47,8 @@
   "simulated.ponder.torsion_spring.text_5": "When powered by a signal, Torsion Springs will not spring back",
   "simulated.ponder.torsion_spring.text_6": "The torsion spring’s dial shows its current angle",
   "simulated.ponder.velocity_sensor.text_1": "The Velocity Sensor outputs a signal based on its speed",
-  "simulated.scroll_option.swivel_default_locked": "Signal Locking Behavior"
+  "simulated.scroll_option.swivel_default_locked": "Signal Locking Behavior",
+  "simulated.unit.floating": "%s kg",
+  "simulated.unit.length_blocks": "m",
+  "simulated.unit.mass": "%s kg"
 }

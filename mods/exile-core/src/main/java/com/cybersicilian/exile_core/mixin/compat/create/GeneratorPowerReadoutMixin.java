@@ -10,17 +10,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * Every Create generator's goggle readout adds its power in watts, and its cost per kilometre while the reader travels
- * (#2607, {@link EnginePower}), under Create's "capacity provided" su figure. The su is Create's own: the capacity it
- * adds times its generated speed (Create's readout scales the theoretical speed to the generated one the same way).
- * Covers subclasses that keep the super call (Diesel Generators' engines, Simulated's portable engine, steam engines,
- * water wheels). Applied only with Create loaded; runs where the readout is built (the client).
- */
+/** Show the engine's energy per kilometre at the current speed below its shaft power. */
 @Mixin(value = GeneratingKineticBlockEntity.class, remap = false)
 abstract class GeneratorPowerReadoutMixin {
     @Inject(method = "addToGoggleTooltip", at = @At("RETURN"), cancellable = true, require = 0)
-    private void exile$powerInWatts(List<Component> tooltip, boolean sneaking, CallbackInfoReturnable<Boolean> cir) {
+    private void exile$travelCost(List<Component> tooltip, boolean sneaking, CallbackInfoReturnable<Boolean> cir) {
         if (!IRotate.StressImpact.isEnabled()) return;
         GeneratingKineticBlockEntity self = (GeneratingKineticBlockEntity) (Object) this;
         double su = Math.abs((double) self.calculateAddedStressCapacity() * self.getGeneratedSpeed());

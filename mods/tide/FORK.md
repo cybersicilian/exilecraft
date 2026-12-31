@@ -180,6 +180,10 @@ Every pack change is marked `Exilecraft fork (FORK.md, change N)` in the source.
     `BiPredicate<Level, BlockPos>` sent over InterModComms. It requires water at the hook; Core supplies
     the surface running-water plan. Without a provider it is false. Frontier combines it with biome and volume rules.
 
+24. **Celsius Readings.** The Climate Gauge sends Celsius and the journal reads the same scale.
+    Retain the old Fahrenheit preference in existing profiles, hidden and ignored. A dedicated
+    server never reads a client preference to calculate a temperature.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). `pack/config/tide/tide_client.json`
 turns off the minigame's scoring words ("Perfect Catch!", "Good", "Miss"; `doFeedback=false`), against the no

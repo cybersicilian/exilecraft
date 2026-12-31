@@ -80,10 +80,10 @@
         {
           "id": "prickle",
           "name": "Prickle",
-          "text": "your skin prickles when a spell is cast within 16 blocks, and you know which way",
+          "text": "your skin prickles when a spell is cast within 16 m, and you know which way",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: your skin prickles when a spell is cast within 16 blocks, and you feel which way."
+          "how": "Works by itself: your skin prickles when a spell is cast within 16 m, and you feel which way."
         },
         {
           "id": "fine_print",

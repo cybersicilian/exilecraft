@@ -45,7 +45,7 @@ STATS = {
     "agility": [("agility.move_speed", "movement speed"), ("agility.stamina_cost", "less stamina per move")],
     "smithing": [("smithing.quality", "quality grades on forged parts"), ("smithing.heat_retention", "forge heat retention")],
     "engineering": [("engineering.machine_speed", "speed on factory machines you build or open (Manifold's machines)"), ("engineering.spare_parts", "spare parts at engineering stations")],
-    "arcana": [("arcana.resonance_output", "Resonance Coil output: more FE from each mB of a coil you build"), ("arcana.enchant_cost", "less Resonance per enchantment")],
+    "arcana": [("arcana.resonance_output", "Resonance Coil output: more energy from each mB of a coil you build"), ("arcana.enchant_cost", "less Resonance per enchantment")],
     "alchemy": [("alchemy.brew_strength", "brew strength and duration"), ("alchemy.catch_radius", "node catch distance")],
     "cooking": [("cooking.quality", "quality grades on dishes"), ("cooking.waste", "less waste")],
     "construction": [("construction.furniture_value", "furniture value"), ("construction.material", "less material per piece")],

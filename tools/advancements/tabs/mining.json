@@ -43,7 +43,7 @@
       "parent": "copper",
       "icon": "minecraft:iron_ore",
       "title": "Vein sense",
-      "description": "Reach Mining level 20. Mine stone and ore with a pickaxe to unlock Vein Sense. Ore within four blocks will glint even through stone.",
+      "description": "Reach Mining level 20. Mine stone and ore with a pickaxe to unlock Vein Sense. Ore within 4 m will glint even through stone.",
       "criteria": [
         {
           "kind": "skill",

@@ -48,7 +48,7 @@
         {
           "id": "muster",
           "name": "Muster",
-          "text": "give allies within 32 blocks a short bearing to you without moving the meeting point",
+          "text": "give allies within 32 m a short bearing to you without moving the meeting point",
           "level": 5,
           "needs": "",
           "how": "Alt + Use · Call nearby allies to your position for fifteen seconds."
@@ -72,10 +72,10 @@
         {
           "id": "warning_note",
           "name": "Warning Note",
-          "text": "every hostile within 32 blocks shows to your group for a moment",
+          "text": "every hostile within 32 m shows to your group for a moment",
           "level": 25,
           "needs": "Seek horn",
-          "how": "Reveal hostiles within 32 blocks to your group for five seconds."
+          "how": "Reveal hostiles within 32 m to your group for five seconds."
         },
         {
           "id": "stand_fast",
@@ -137,7 +137,7 @@
           "text": "an Admire or Feel horn gives nearby allies half a minute of Haste",
           "level": 25,
           "needs": "Admire or Feel horn",
-          "how": "Sound the horn within 16 blocks of a mining or logging crew."
+          "how": "Sound the horn within 16 m of a mining or logging crew."
         },
         {
           "id": "dirge",
@@ -145,7 +145,7 @@
           "text": "play a Yearn horn to slow nearby foes for six seconds",
           "level": 40,
           "needs": "Yearn horn",
-          "how": "Slow enemies within 16 blocks even after they give chase. Bosses resist."
+          "how": "Slow enemies within 16 m even after they give chase. Bosses resist."
         },
         {
           "id": "medley",
@@ -175,7 +175,7 @@
           "text": "count in the band with one cue and start everyone together on the fourth beat",
           "level": 5,
           "needs": "an instrument",
-          "how": "Alt + Use · Keep holding the instrument for four beats. Musicians within ten blocks crouch to join."
+          "how": "Alt + Use · Keep holding the instrument for four beats. Musicians within 10 m crouch to join."
         },
         {
           "id": "hum_along",
@@ -191,7 +191,7 @@
           "text": "players in earshot fill each other's Inspiration",
           "level": 15,
           "needs": "another player making music",
-          "how": "Play together within 16 blocks to fill each other’s Inspiration."
+          "how": "Play together within 16 m to fill each other’s Inspiration."
         },
         {
           "id": "duet",
@@ -199,7 +199,7 @@
           "text": "perform different songs together to give the chorus Resistance",
           "level": 25,
           "needs": "an instrument",
-          "how": "Join another bard on the beat within 16 blocks and play a different song."
+          "how": "Join another bard on the beat within 16 m and play a different song."
         },
         {
           "id": "call_and_response",

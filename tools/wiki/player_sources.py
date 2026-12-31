@@ -147,7 +147,7 @@ def resident_pages(site: Site, lang: dict[str, str], copy: Copy) -> None:
             label = lang.get("exile_commons.room." + room, room.replace("_", " ").title())
             needs.append(f"Provide a separate room for work ({esc(label)}).")
         if block := data.get("work_block"):
-            needs.append(f"Place {site.item_link(block)} within eight blocks of the town centre along each horizontal axis and four vertically.")
+            needs.append(f"Place {site.item_link(block)} within 8 m of the town centre along each horizontal axis and four vertically.")
         if kind in ("holding", "player_has_item"):
             options = [site.item_link(rid) for rid in arrival["items"]]
             needs.append("Have someone in town carry " + " or ".join(options) + ".")

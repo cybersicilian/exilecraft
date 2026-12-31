@@ -20,7 +20,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Birdseed: scattered seeds draw every bird within 16 blocks"
+      "text": "Birdseed: scattered seeds draw every bird within 16 m"
     },
     {
       "level": 45,
@@ -62,7 +62,7 @@
           "text": "whistle to call nearby birds to you",
           "level": 15,
           "needs": "an empty hand or wheat seeds",
-          "how": "Alt + Use · Whistle to bring free birds within 24 blocks to you."
+          "how": "Alt + Use · Whistle to bring free birds within 24 m to you."
         },
         {
           "id": "molt",
@@ -94,7 +94,7 @@
           "text": "a fed flock blinds nearby monsters and breaks pursuit for five seconds",
           "level": 90,
           "needs": "a feather and three birds in sight",
-          "how": "Crouch-use a feather near three free birds, including one you fed. A visible monster within six blocks of a bird and fourteen of you loses sight of players. Wait fifteen seconds to call again."
+          "how": "Crouch-use a feather near three free birds, including one you fed. A visible monster within 6 m of a bird and fourteen of you loses sight of players. Wait fifteen seconds to call again."
         }
       ]
     }

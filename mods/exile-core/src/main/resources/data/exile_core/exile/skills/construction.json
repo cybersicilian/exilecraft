@@ -168,7 +168,7 @@
           "name": "Arches",
           "text": "arches and vaults that span gaps without supports",
           "level": 25,
-          "needs": "stone supports with a gap of 3 to 13 blocks",
+          "needs": "stone supports with a gap of 3 to 13 m",
           "how": "Crouch and use masonry on the inside face of a support. Matching rows to the right form a vault when you have enough stone."
         },
         {

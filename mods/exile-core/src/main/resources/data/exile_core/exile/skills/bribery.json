@@ -92,7 +92,7 @@
           "text": "a gate guard you've paid waves your whole group through, cargo unsearched",
           "level": 65,
           "needs": "beads",
-          "how": "Stand within sixteen blocks of your group at a gate whose guard you've bribed this week: none of them is searched."
+          "how": "Stand within 16 m of your group at a gate whose guard you've bribed this week: none of them is searched."
         },
         {
           "id": "bought",

@@ -3,7 +3,7 @@
   "area": "odd",
   "importance": 4,
   "discovered": "New skill: Coaching. You didn't fight. But you had opinions.",
-  "trained_by": "allies killing foes within 8 blocks while you hold back",
+  "trained_by": "allies killing foes within 8 m while you hold back",
   "stations": "None",
   "root": {
     "name": "Coaching",
@@ -13,14 +13,14 @@
     {
       "stat": "coaching.rally",
       "at99": 0.3,
-      "text": "damage dealt by allies within 8 blocks of you",
+      "text": "damage dealt by allies within 8 m of you",
       "kind": "damage",
       "by": "allies"
     },
     {
       "stat": "coaching.second_wind",
       "at99": 0.3,
-      "text": "less stamina spent by allies within 8 blocks of you",
+      "text": "less stamina spent by allies within 8 m of you",
       "kind": "stamina",
       "by": "allies"
     }
@@ -54,7 +54,7 @@
           "text": "mark a spot on the compass of nearby party members",
           "level": 5,
           "needs": "a whistle or horn and a party member",
-          "how": "Alt + Use · Aim at a spot up to 48 blocks away. Party members within 32 blocks see it for fifteen seconds."
+          "how": "Alt + Use · Aim at a spot up to 48 m away. Party members within 32 m see it for fifteen seconds."
         },
         {
           "id": "spar",
@@ -78,7 +78,7 @@
           "text": "cheer your party into a six-second sprint and build adrenaline",
           "level": 25,
           "needs": "an empty hand and nearby allies",
-          "how": "Alt + Use · Cheer to speed up party members within eight blocks and build adrenaline when enabled. Wait thirty seconds between cheers."
+          "how": "Alt + Use · Cheer to speed up party members within 8 m and build adrenaline when enabled. Wait thirty seconds between cheers."
         },
         {
           "id": "scouting_report",
@@ -86,7 +86,7 @@
           "text": "share a foe’s health, armour and weakest breakable part with your party",
           "level": 40,
           "needs": "a visible foe",
-          "how": "Stay focused on a visible foe within 24 blocks for three seconds. Party members within sixteen see the report."
+          "how": "Stay focused on a visible foe within 24 m for three seconds. Party members within sixteen see the report."
         },
         {
           "id": "read_the_play",
@@ -94,7 +94,7 @@
           "text": "warn your party who a foe is about to strike",
           "level": 65,
           "needs": "a foe in sight",
-          "how": "Watch an enemy wind up a strike at you or a party member within sixteen blocks. The warning marks the threatened player."
+          "how": "Watch an enemy wind up a strike at you or a party member within 16 m. The warning marks the threatened player."
         },
         {
           "id": "championship_season",
@@ -102,7 +102,7 @@
           "text": "protect nearby allies from stagger and interrupted actions",
           "level": 90,
           "needs": "a visible enemy and nearby party members",
-          "how": "Keep a visible enemy in your sights for a second. While watching, party members within sixteen blocks resist stagger and keep drawing, eating or charging."
+          "how": "Keep a visible enemy in your sights for a second. While watching, party members within 16 m resist stagger and keep drawing, eating or charging."
         }
       ]
     }

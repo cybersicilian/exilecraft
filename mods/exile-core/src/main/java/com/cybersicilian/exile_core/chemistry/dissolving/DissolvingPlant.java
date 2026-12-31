@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.chemistry.dissolving;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -279,7 +280,7 @@ public final class DissolvingPlant implements StockMachine {
         if (dust.isEmpty()) return PanelReadings.need(m, WASHER, Items.AIR, "ore");
         if (!stock.fits(List.of(dust))) return PanelReadings.full(m, COLUMN);
         if (acid(m) < acidPerOre()) return PanelReadings.need(m, TANK, Items.BUCKET, "acid_low", acidPerOre());
-        if (charge(m).getEnergyStored() < fePerOre()) return PanelReadings.need(m, POWER, Items.REDSTONE, "fe_low", fePerOre());
+        if (charge(m).getEnergyStored() < fePerOre()) return PanelReadings.need(m, POWER, Items.REDSTONE, "fe_low", PhysicalUnits.stored(fePerOre()));
         return PanelReadings.making(dust);
     }
 

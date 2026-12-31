@@ -88,10 +88,10 @@
         {
           "id": "absorbed",
           "name": "Absorbed in the Work",
-          "text": "foes more than 4 blocks off take no notice of you while you have a station open",
+          "text": "foes more than 4 m off take no notice of you while you have a station open",
           "level": 15,
           "needs": "a station open",
-          "how": "Open a crafting station and foes more than 4 blocks away stop picking you as a target."
+          "how": "Open a crafting station and foes more than 4 m away stop picking you as a target."
         },
         {
           "id": "offcuts",
@@ -107,7 +107,7 @@
           "text": "train Artisan skills five times without walking off and you have Haste for a minute",
           "level": 40,
           "needs": "a station",
-          "how": "Train Artisan skills five times within four blocks of where you began. Use the next minute of Haste to dig or dismantle."
+          "how": "Train Artisan skills five times within 4 m of where you began. Use the next minute of Haste to dig or dismantle."
         },
         {
           "id": "left_to_set",
@@ -120,10 +120,10 @@
         {
           "id": "full_workshop",
           "name": "Full Workshop",
-          "text": "In the Swing gives Haste to everyone within 8 blocks",
+          "text": "In the Swing gives Haste to everyone within 8 m",
           "level": 90,
           "needs": "a station",
-          "how": "Works by itself: In the Swing gives Haste to everyone within 8 blocks."
+          "how": "Works by itself: In the Swing gives Haste to everyone within 8 m."
         }
       ]
     }

@@ -40,11 +40,11 @@ public final class IePanels {
     /** True when the sample drill's panel settings hold it this tick (skip IE's tick); also refreshes its plate. */
     public static boolean drillTick(BlockEntity drill) { return IeSampleDrillPanel.held(drill); }
 
-    /** The power a machine holds, as its plate and State band show it: a fuel dial with the figure in kFE. */
+    /** Keep the full charge for the plate, the dial and its change over time. */
     static MachinePanel.Gauge power(IEnergyStorage energy) {
         int max = energy.getMaxEnergyStored(), held = energy.getEnergyStored();
         return new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, max <= 0 ? 0f : held / (float) max,
-                held >= 10_000 ? held / 1000 + "k" : String.valueOf(held), IeFurnacePanel.KEY + "unit.fe", IeFurnacePanel.KEY + "gauge.power");
+                String.valueOf(held), IeFurnacePanel.KEY + "unit.fe", IeFurnacePanel.KEY + "gauge.power");
     }
 
     /** A share as a whole percent. */

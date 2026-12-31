@@ -54,7 +54,7 @@
           "text": "clean an exhibit and spot duplicate subjects among nearby frames",
           "level": 10,
           "needs": "a cloth or brush",
-          "how": "Alt + Use · Wipe a framed piece to restore its colour and mark the nearest matching exhibit in sight within twelve blocks."
+          "how": "Alt + Use · Wipe a framed piece to restore its colour and mark the nearest matching exhibit in sight within 12 m."
         },
         {
           "id": "pinned",

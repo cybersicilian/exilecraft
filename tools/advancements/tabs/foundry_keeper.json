@@ -118,7 +118,7 @@
       "pillar": "store",
       "icon": "create:package_frogport",
       "title": "The Right Destination",
-      "description": "Catch a parcel at a Frogport. Or put different samples in two boxes. Crouch and use parchment or paper on each, then feed both by any route. Each must gain its own item. Stay within 48 blocks and keep them closed.",
+      "description": "Catch a parcel at a Frogport. Or put different samples in two boxes. Crouch and use parchment or paper on each, then feed both by any route. Each must gain its own item. Stay within 48 m and keep them closed.",
       "criteria": [
         {
           "kind": "raw",
@@ -1030,7 +1030,7 @@
       "icon": "create:chain_conveyor",
       "title": "The Right Destination",
       "frame": "challenge",
-      "description": "Catch a parcel at a Frogport. Or put different samples in two boxes. Crouch and use parchment or paper on each, then feed both by any route. Each must gain its own item. Stay within 48 blocks and keep them closed.",
+      "description": "Catch a parcel at a Frogport. Or put different samples in two boxes. Crouch and use parchment or paper on each, then feed both by any route. Each must gain its own item. Stay within 48 m and keep them closed.",
       "criteria": [
         {
           "kind": "advancement",

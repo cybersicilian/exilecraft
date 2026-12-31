@@ -1,3 +1,4 @@
 {
-  "comb.complicated_bees.complicated_bees:redstone": "Cinnabar"
+  "comb.complicated_bees.complicated_bees:redstone": "Cinnabar",
+  "upgrade.complicated_bees.rf_label": "Idle power: +%s RF/t"
 }

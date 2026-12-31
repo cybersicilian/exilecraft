@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.lockpick.Locks;
 import net.minecraft.core.BlockPos;
@@ -32,7 +33,7 @@ final class JumpStart {
     static String sense(PerkAction c) {
         if (Locks.keepsOut(c.l,c.b,c.p)) return null;
         var store = energy(c.l,c.b,c.face);
-        String reading = store == null ? null : store.getEnergyStored() + " / " + store.getMaxEnergyStored() + " FE";
+        String reading = store == null ? null : PhysicalUnits.stored(store.getEnergyStored(), store.getMaxEnergyStored());
         if (reading == null && c.s.isSignalSource()) {
             // Ask the powered face, not a raw POWER property that ignores the switch's supply.
             int signal = 0;

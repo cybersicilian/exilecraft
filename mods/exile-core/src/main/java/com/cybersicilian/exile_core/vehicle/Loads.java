@@ -39,6 +39,13 @@ public final class Loads {
 
     private Loads() {}
 
+    /** A normal stone load is 1 kg, matching the physics material scale. Use the same
+     * subdivisions as the fit calculation, so a small item never displays as zero. */
+    public static String mass(float weight) {
+        return java.math.BigDecimal.valueOf(LoadArithmetic.units(weight))
+                .divide(java.math.BigDecimal.valueOf(LoadArithmetic.UNITS)).stripTrailingZeros().toPlainString() + " kg";
+    }
+
     /** The weight of one of this item. */
     public static float each(ItemStack stack) {
         if (stack.isEmpty()) return 0.0F;

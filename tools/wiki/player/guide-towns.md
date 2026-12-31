@@ -15,7 +15,7 @@ Keep a **free bedroom** for the next arrival. A specialist who needs a workshop 
 | [[Barber]] | Provide a bathroom and carry shears. |
 | [[Sapper]] | Settle a Peddler first. Carry gunpowder or TNT. |
 
-A visiting player’s inventory counts while they’re inside the boundary. A chest full of supplies won’t meet a requirement to carry something. When a work block is required, keep it within eight blocks of the centre along each horizontal axis and within four blocks vertically.
+A visiting player’s inventory counts while they’re inside the boundary. A chest full of supplies won’t meet a requirement to carry something. When a work block is required, keep it within 8 m of the centre along each horizontal axis and within 4 m vertically.
 
 ## Shop and Earn Beads
 
@@ -46,6 +46,6 @@ A local shortage can pay better than a full shelf. Check the next village before
 
 ## Assign Workers
 
-Place a [[Command Post]] at least 12 blocks above the surrounding ground. Survey the town empty-handed, select residents and right-click a station to assign them. Leave beads in the station’s input crates. Budget at least **one garnet per worker per day**. Workers quit after three unpaid days.
+Place a [[Command Post]] at least 12 m above the surrounding ground. Survey the town empty-handed, select residents and right-click a station to assign them. Leave beads in the station’s input crates. Budget at least **one garnet per worker per day**. Workers quit after three unpaid days.
 
 See [[guide-shelter|how to furnish a bedroom]] or [[guide-automation|how to mark input and output crates]].

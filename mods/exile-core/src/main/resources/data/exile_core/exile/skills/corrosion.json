@@ -24,7 +24,7 @@
     },
     {
       "level": 45,
-      "text": "Splash Guard: allies within 4 blocks take a quarter less acid harm"
+      "text": "Splash Guard: allies within 4 m take a quarter less acid harm"
     },
     {
       "level": 70,
@@ -70,7 +70,7 @@
           "text": "splash nearby foes with half the acid damage you actually take",
           "level": 25,
           "needs": "an acid hazard",
-          "how": "Take an acid hit beside enemies you can see within two blocks."
+          "how": "Take an acid hit beside enemies you can see within 2 m."
         },
         {
           "id": "etch",

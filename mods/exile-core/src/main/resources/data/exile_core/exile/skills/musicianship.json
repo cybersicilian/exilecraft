@@ -62,7 +62,7 @@
           "text": "play by a lit campfire with others around, and everyone warms and cheers up",
           "level": 15,
           "needs": "an instrument and a lit campfire",
-          "how": "Play by a lit campfire with a player or resident within eight blocks. Warm the group, restore stamina and lift residents’ mood once every two minutes."
+          "how": "Play by a lit campfire with a player or resident within 8 m. Warm the group, restore stamina and lift residents’ mood once every two minutes."
         },
         {
           "id": "serenade",
@@ -94,7 +94,7 @@
           "text": "a song you compose and play before a whole town becomes its anthem, sung at work and on the walls",
           "level": 90,
           "needs": "note blocks and the whole town",
-          "how": "Strike 4 to 24 notes by hand with all residents awake within 32 blocks. Pause a moment to finish. Listen for your tune on the job and along the walls."
+          "how": "Strike 4 to 24 notes by hand with all residents awake within 32 m. Pause a moment to finish. Listen for your tune on the job and along the walls."
         }
       ]
     }

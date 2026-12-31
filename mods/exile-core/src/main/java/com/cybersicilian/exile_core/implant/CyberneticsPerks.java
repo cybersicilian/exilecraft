@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.implant;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.character.CharacterVerbs;
 import com.cybersicilian.exile_core.gear.ChargeCells;
@@ -107,7 +108,7 @@ public final class CyberneticsPerks {
         int accepted=(int)Math.ceil(CelestechImplants.supply(p,offer));
         if (accepted<=0) return false;
         ChargeCells.setCharge(held,ChargeCells.charge(held)-accepted);
-        p.displayClientMessage(Component.literal("Charge cell → Core  +" + accepted + " FE"),true);
+        p.displayClientMessage(Component.literal("Charge cell → Core  +" + PhysicalUnits.stored(accepted)),true);
         p.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.PLAYERS,.5f,1.45f);
         return true;
     }

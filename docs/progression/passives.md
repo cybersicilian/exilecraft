@@ -53,7 +53,7 @@ take the standard figure; what sets a pillar apart is how far it reaches, not a 
 | `edge`: damage under a condition | 30% | 45% | 60% | hostiles at night, a bigger foe, cursed, improvised |
 | `guard`: harm off everything | 15% | 20% | 30% | Resilience |
 | `ward`: harm off one source or under a condition | 30% | 45% | 60% | the affinities, explosions, traps; falls, vermin, pets |
-| `aura`: for allies within 8 blocks | 20% | 30% | 40% | Warding's ward; Coaching's rally and second wind |
+| `aura`: for allies within 8 m | 20% | 30% | 40% | Warding's ward; Coaching's rally and second wind |
 | `stamina` | 40% | 60% | 80% | Agility; sprinting, crawling; fasting, fleeing |
 | `move`: movement speed (strong, so it steps least) | 20% | 25% | 30% | Agility, riding; dark caves; night, ice, storms |
 | `unseen`: noticed later | 40% | 50% | 60% | Hunting, Sneaking; piglins, disguise; standing still |
@@ -184,7 +184,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Throwing | 3 | 50% | thrown damage | damage | its system |
 | Throwing | 3 | 30% | throw speed and range | launch | shot speed |
 | Warding | 2 | 50% | power of healing and holy spells | own | attribute |
-| Warding | 2 | 20% | less harm to allies within 8 blocks of you | aura | less harm |
+| Warding | 2 | 20% | less harm to allies within 8 m of you | aura | less harm |
 | Warrior | 1 | 50% | melee damage | damage | its system |
 | Warrior | 1 | 20% | attack speed | own | its system |
 
@@ -204,10 +204,10 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Bomb squad | 4 | 45% | less harm from explosions | ward | less harm |
 | Bomb squad | 4 | 30% | gunpowder from creepers and charges you snuff | own | its system |
 | Bounty hunting | 3 | 50% | less damage from named foes | damage | its system |
-| Bounty hunting | 3 | 30% | bounty coin | own | its system |
+| Bounty hunting | 3 | 30% | bounty beads | own | its system |
 | Bravery | 4 | 70% | less shake, blur and muffle in a fight | own | its system |
 | Bravery | 4 | 45% | damage to foes with twice your health or more | edge | more damage |
-| Bribery | 4 | 30% | less coin a bribe needs | own | its system |
+| Bribery | 4 | 30% | lower bribe cost | own | its system |
 | Bribery | 4 | 30% | chance a bribe is taken | own | its system |
 | Burglary | 4 | 50% | less detection range inside owned rooms | unseen | its system |
 | Bushcraft | 4 | 60% | stamina back faster off the roads | stamina | stamina |
@@ -216,8 +216,8 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Carousing | 5 | 60% | less time drunk and hung over | effect | effect time |
 | Clumsiness | 5 | 60% | less harm from your own blasts, fires and traps | ward | less harm |
 | Clumsiness | 5 | 100% | harm your explosions do to foes caught in them | damage | more damage |
-| Coaching | 4 | 30% | damage dealt by allies within 8 blocks of you | aura | more damage |
-| Coaching | 4 | 30% | less stamina spent by allies within 8 blocks of you | aura | stamina |
+| Coaching | 4 | 30% | damage dealt by allies within 8 m of you | aura | more damage |
+| Coaching | 4 | 30% | less stamina spent by allies within 8 m of you | aura | stamina |
 | Commanding | 3 | 30% | harm dealt by units under your orders | own | its system |
 | Commanding | 3 | 20% | less harm taken by units under your orders | own | its system |
 | Corrosion | 4 | 45% | less acid harm | ward | its system |
@@ -262,7 +262,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | History | 3 | 100% | distance you learn a place's past from | own | its system |
 | Hitchhiking | 5 | 60% | less harm while you ride as a passenger | ward | less harm |
 | Hitchhiking | 5 | 80% | stamina back faster while you ride as a passenger | stamina | stamina |
-| Hoarding | 5 | 20% | coin when you sell from a hoard | own | its system |
+| Hoarding | 5 | 20% | beads when you sell from a hoard | own | its system |
 | Hosting | 4 | 30% | calories for guests eating at your home | own | its system |
 | Hugging | 5 | 50% | of their missing health back to the one you hug | own | its system |
 | Hydrology | 3 | 50% | well yield | own | its system |
@@ -287,7 +287,7 @@ these effects needs no Java: write the row, and its tooltip's `needs` and `how` 
 | Lying | 4 | 30% | less mark when a lie fails | own | its system |
 | Masonry | 3 | 30% | extra stairs, slabs or walls from stonecutting | own | its system |
 | Middle management | 4 | 20% | lower wages | own | its system |
-| Musicianship | 4 | 30% | coin from busking | own | its system |
+| Musicianship | 4 | 30% | beads from busking | own | its system |
 | Napping | 5 | 50% | of your missing health back after a night's sleep | own | its system |
 | Overachiever | 3 | 10% | more XP in Legendary skills | own | its system |
 | Percussive maintenance | 5 | 30% | chance a thump works | own | its system |

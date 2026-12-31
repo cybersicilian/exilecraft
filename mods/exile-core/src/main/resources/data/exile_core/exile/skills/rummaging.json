@@ -59,10 +59,10 @@
         {
           "id": "nose_for_it",
           "name": "Nose for It",
-          "text": "a nudge toward the nearest unopened loot within 16 blocks",
+          "text": "a nudge toward the nearest unopened loot within 16 m",
           "level": 15,
           "needs": "",
-          "how": "Works by itself: a nudge points toward the nearest unopened loot within 16 blocks."
+          "how": "Works by itself: a nudge points toward the nearest unopened loot within 16 m."
         },
         {
           "id": "grab_bag",

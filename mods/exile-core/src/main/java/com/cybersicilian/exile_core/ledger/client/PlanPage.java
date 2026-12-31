@@ -4,6 +4,7 @@ import static com.cybersicilian.exile_core.ledger.client.CataloguePage.tr;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.recipes.Jotter;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
@@ -119,7 +120,7 @@ final class PlanPage extends ThingPage {
     }
 
     private static String amount(Thing t, long n) {
-        return t.fluid().isEmpty() ? Thing.short_(n) : n >= 1000 ? String.format("%.1f B", n / 1000.0) : n + " mB";
+        return t.fluid().isEmpty() ? Thing.short_(n) : PhysicalUnits.fluid(n);
     }
 
     /** A headed grid of things and how many of each. */

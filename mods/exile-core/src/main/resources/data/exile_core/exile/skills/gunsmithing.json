@@ -74,7 +74,7 @@
           "text": "brace a long gun against a wall or ride a moving firing platform",
           "level": 25,
           "needs": "a long gun and a wall, fence, boat or cart",
-          "how": "Alt + Use · Brace the gun on the support. Stay within three blocks or ride the same vehicle for steadier shots. Repeat to release."
+          "how": "Alt + Use · Brace the gun on the support. Stay within 3 m or ride the same vehicle for steadier shots. Repeat to release."
         },
         {
           "id": "twin_barrel",
@@ -98,7 +98,7 @@
           "text": "fire a single-use hand cannon that bursts against the first obstacle",
           "level": 90,
           "needs": "a fire charge, an iron block and an anvil or gun bench",
-          "how": "Crouch-use a fire charge on an anvil or gun bench with an iron block in your pack. Fire once to knock back enemies within three blocks of impact. Solid cover stops the blast."
+          "how": "Crouch-use a fire charge on an anvil or gun bench with an iron block in your pack. Fire once to knock back enemies within 3 m of impact. Solid cover stops the blast."
         }
       ]
     },

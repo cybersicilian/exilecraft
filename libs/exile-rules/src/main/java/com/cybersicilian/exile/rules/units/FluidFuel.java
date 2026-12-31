@@ -7,8 +7,8 @@ package com.cybersicilian.exile.rules.units;
  * {@link EnergyUnits#WATTS_PER_SU} watts.
  */
 public final class FluidFuel {
-    public static final int MB_PER_BUCKET = 1000;
-    public static final int TICKS_PER_SECOND = 20;
+    public static final int MB_PER_BUCKET = PhysicalUnits.MB_PER_BUCKET;
+    public static final int TICKS_PER_SECOND = PhysicalUnits.TICKS_PER_SECOND;
 
     private FluidFuel() {}
 

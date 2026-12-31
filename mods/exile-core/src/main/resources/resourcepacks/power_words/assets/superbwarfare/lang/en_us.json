@@ -1,4 +1,22 @@
 {
   "des.superbwarfare.blueprint_research_table_2": "The left part is used for automated input and output, and the right part can be connected to signals for automated control",
-  "superbwarfare.page.misc.aircraft_catapult.1": "$(item)Aircraft Catapult$() transports entities standing on it. Direction depends on the arrow orientation on the block.$(p)Requires signal to activate. Higher signal level increases transport speed.$(p)$(l)Signal must be applied at the front end of the entire device!$()"
+  "jei.superbwarfare.charging_station": "Generates power by consuming fuel or food, and can also accept energy input. This block supplies energy to adjacent blocks, and can also charge rechargeable vehicles within range.",
+  "superbwarfare.page.misc.aircraft_catapult.1": "$(item)Aircraft Catapult$() transports entities standing on it. Direction depends on the arrow orientation on the block.$(p)Requires signal to activate. Higher signal level increases transport speed.$(p)$(l)Signal must be applied at the front end of the entire device!$()",
+  "superbwarfare.page.misc.target_deployer.3": "$(item)DPS Generator$() is a special target converting damage to energy.$(p)When downed, its $(item)Level$() increases, doubling effective HP and boosting power output.",
+  "superbwarfare.page.vehicle.a_10a.2": "$(l)Basic Attributes: $()$(p)Durability - 350$(br)Max Passengers - 1$(br)Climbing Height - 0.5m$(br)Max Energy - 100 MJ$(br)Energy Cost - 512 kW$(br)Max Speed - 180km/h (No boost) / 300km/h (Boost)",
+  "superbwarfare.page.vehicle.ah_6.2": "$(l)Basic Attributes: $()$(p)Durability - 250$(br)Max Passengers - 4$(br)Max Energy - 50 MJ$(br)Energy Cost - 64 ~ 256 kW",
+  "superbwarfare.page.vehicle.bmp_2.2": "$(l)Basic Attributes: $()$(p)Durability - 300$(br)Max Passengers - 7$(br)Climbing Height - 2.25m$(br)Max Energy - 500 MJ$(br)Energy Cost - 128 kW$(br)Enclosed Vehicle",
+  "superbwarfare.page.vehicle.intro.6": "The Charging Station can also receive $(thing)power$() from other mods.",
+  "superbwarfare.page.vehicle.lav_150.2": "$(l)Basic Attributes: $()$(p)Durability - 250$(br)Max Passengers - 5$(br)Climbing Height - 1.5m$(br)Max Energy - 500 MJ$(br)Energy Cost - 128 kW$(br)Enclosed Vehicle",
+  "superbwarfare.page.vehicle.prism_tank.2": "$(l)Basic Attributes: $()$(p)Durability - 400$(br)Max Passengers - 2$(br)Climbing Height - 2.25m$(br)Max Energy - 2 GJ$(br)Energy Cost - 192 kW$(br)Enclosed Vehicle (Position 1)",
+  "superbwarfare.page.vehicle.prism_tank.3": "$(l)Weapon Attributes: $()$(p)Position 1: $(p)(1) Laser Cannon$(br)Fire Rate - 30RPM$(br)Damage - 350$(br)Splash Damage - 72$(br)Splash Radius - 4m$(br)Energy Cost - 10 MJ$(br)(2) Laser$(br)Damage - 15$(br)Energy Cost - 10 MW",
+  "superbwarfare.page.vehicle.speedboat.2": "$(l)Basic Attributes: $()$(p)Durability - 200$(br)Max Passengers - 5$(br)Max Energy - 50 MJ$(br)Energy Cost - 32 kW",
+  "superbwarfare.page.vehicle.tom_6.2": "$(l)Basic Attributes: $()$(p)Durability - 40$(br)Max Passengers - 1$(br)Max Energy - 10 MJ$(br)Energy Cost - 32 kW",
+  "superbwarfare.page.vehicle.wheel_chair.2": "$(l)Basic Attributes: $()$(p)Durability - 10$(br)Max Passengers - 1$(br)Climbing Height - 1.1m$(br)Max Energy - 2.4 MJ$(br)Energy Cost - 2 kW$(br)",
+  "superbwarfare.page.vehicle.yx_100.2": "$(l)Basic Attributes: $()$(p)Durability - 500$(br)Max Passengers - 3$(br)Climbing Height - 2.25m$(br)Max Energy - 2 GJ$(br)Energy Cost - 256 kW$(br)Enclosed Vehicle (Position 1/2)",
+  "superbwarfare.ponder.creative_charging_station_interact.text_1": "Right-click the Creative Charging Station while holding an item with energy to fill its energy",
+  "superbwarfare.ponder.dps_generator_deployer_export_energy.header": "Exporting Energy",
+  "superbwarfare.ponder.dps_generator_deployer_export_energy.text_1": "Place any block with energy storage directly below the DPS Generator to export energy",
+  "superbwarfare.ponder.dps_generator_deployer_intro.text_1": "The DPS Generator is a target that generates and stores energy when damaged",
+  "superbwarfare.ponder.dps_generator_deployer_intro.text_2": "Attacking the target lets it store energy"
 }

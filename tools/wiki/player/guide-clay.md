@@ -11,7 +11,7 @@ For a copper pick head, shape a **crucible and a pick head mould**. Bring 12 cla
 
 ## Fire a Pit Kiln
 
-Dig a hole one block deep. Use dirt, stone or clay for the floor and all four walls. Shelter the pit from rain and keep wood away from the embers.
+Dig a hole 1 m deep. Use dirt, stone or clay for the floor and all four walls. Shelter the pit from rain and keep wood away from the embers.
 
 1. Sneak and place up to four unfired pieces on the floor. Load every piece **before** adding fuel.
 2. Add plant fibre for kindling. Add fuel until the dial fills. Allow eight logs for a batch with a crucible. The piece that needs the most heat sets the fuel bill for the whole pit.

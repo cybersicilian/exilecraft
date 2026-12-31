@@ -73,10 +73,10 @@
         {
           "id": "interpreter",
           "name": "Interpreter",
-          "text": "players within 8 blocks understand what you understand",
+          "text": "players within 8 m understand what you understand",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: players within 8 blocks understand what you understand."
+          "how": "Works by itself: players within 8 m understand what you understand."
         },
         {
           "id": "marginalia",

@@ -28,7 +28,7 @@
     },
     {
       "level": 70,
-      "text": "Snore: nothing spawns within 16 blocks of you while you sleep"
+      "text": "Snore: nothing spawns within 16 m of you while you sleep"
     },
     {
       "level": 99,
@@ -54,7 +54,7 @@
           "text": "sling a hammock between two trees to sleep in",
           "level": 10,
           "needs": "two strings and two trees",
-          "how": "Alt + Use · Sling a hammock between trunks three to five blocks apart. Use it at night to sleep or crouch and use it to take it down."
+          "how": "Alt + Use · Sling a hammock between trunks 3 to 5 m apart. Use it at night to sleep or crouch and use it to take it down."
         },
         {
           "id": "catnap",

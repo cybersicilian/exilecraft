@@ -85,9 +85,8 @@ final class ProcessStrip {
         for(var q:all) {
             String value=q.figure().getString();
             var text=q.figure().copy();
-            if (value.endsWith(" FE")) text=Component.literal(quantity(value.substring(0,value.length()-3))+" FE");
             if (value.startsWith("×")) text=Component.literal(value.substring(1)).append(" ").append(q.name());
-            else if (value.endsWith("mB"))
+            else if (q.channel().equals("tank") || value.endsWith("mB"))
                 text.append(" ").append(q.name().getString().equals(tr("reading.argon").getString())?tr("hardware.argon"):q.name());
             String join=first?cost?"":"→":"+";
             add(font,q.icon(),text,tr(cost?"batch.cost":"batch.yield",q.name(),q.figure()),join);

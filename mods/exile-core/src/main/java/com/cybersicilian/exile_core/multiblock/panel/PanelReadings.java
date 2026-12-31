@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
@@ -92,8 +93,9 @@ public final class PanelReadings {
     }
 
     public static Quantity measure(Item icon, int count, String unit, String key) {
-        var figure = Component.literal(Integer.toString(count));
-        if (!unit.isEmpty()) figure.append(" ").append(Component.translatable("exile_core.machine.unit." + unit));
+        var figure = Component.literal(unit.equals("fe") ? PhysicalUnits.stored(count) : Integer.toString(count));
+        if (!unit.isEmpty() && !unit.equals("fe"))
+            figure.append(" ").append(Component.translatable("exile_core.machine.unit." + unit));
         return new Quantity(new ItemStack(icon), figure, Component.translatable(KEY + key),
                 switch (unit) { case "mb" -> "tank"; case "fe" -> "charge"; default -> ""; },count);
     }

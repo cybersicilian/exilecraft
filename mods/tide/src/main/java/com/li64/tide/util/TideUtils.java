@@ -150,9 +150,7 @@ public class TideUtils {
     }
 
     public static float mcTempToRealTemp(float mcTemp) {
-        float celsius = (float)(11 * Math.pow(mcTemp - 0.23, 3) + 30 * mcTemp + 15);
-        if (Tide.CLIENT_CONFIG.journal.useFahrenheit) return celsius * 1.8f + 32f;
-        return celsius;
+        return (float)(11 * Math.pow(mcTemp - 0.23, 3) + 30 * mcTemp + 15);
     }
 
     public static String ticksToRealTime(long time, boolean useAmPm) {

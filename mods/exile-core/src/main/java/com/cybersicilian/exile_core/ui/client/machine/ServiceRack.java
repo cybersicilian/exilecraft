@@ -228,9 +228,7 @@ final class ServiceRack {
         }
         var text=surface.name();
         if (resource!=null) {
-            String suffix=resource.kind()==PanelResource.Kind.FLUID?" "+tr("unit.mb").getString():"";
-            String quantity=number(resource.amount())+(resource.capacity()>0?" / "+number(resource.capacity()):"")+suffix;
-            text=text.copy().append(" · ").append(quantity);
+            text=text.copy().append(" · ").append(MachineUnits.contents(resource));
         } else if (port!=null) text=PortTable.name(port);
         RackPlate.print(ink,box,title,text,CREAM);
         Plane.fit(box,1).enter(ink);

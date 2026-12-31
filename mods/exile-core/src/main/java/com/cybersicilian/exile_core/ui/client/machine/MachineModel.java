@@ -214,12 +214,9 @@ final class MachineModel {
             else switch(c.kind()) {
                 case FLUID -> result.append(PanelResource.fluidName(c.fluid()));
                 case ITEM -> result.append(c.item().getHoverName());
-                case ENERGY -> result.append(c.energy().toString());
+                case ENERGY -> result.append(MachineUnits.energyName(c));
             }
-            result.append(" · ").append(CabinetInk.number(c.amount()));
-            if (c.capacity()>0) result.append("/").append(CabinetInk.number(c.capacity()));
-            if (c.kind()!=PanelResource.Kind.ITEM)
-                result.append(" ").append(tr(c.kind()==PanelResource.Kind.FLUID?"unit.mb":"unit.fe"));
+            result.append(" · ").append(MachineUnits.contents(c));
         }
         return n==0?help:result.append("\n").append(help);
     }

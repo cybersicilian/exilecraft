@@ -38,7 +38,7 @@
     },
     {
       "level": 70,
-      "text": "Superhero Landing: a fall of 12 blocks or more knocks back everything within 3 blocks of where you land"
+      "text": "Superhero Landing: a fall of 12 blocks or more knocks back everything within 3 m of where you land"
     },
     {
       "level": 99,
@@ -85,10 +85,10 @@
         {
           "id": "cannonball",
           "name": "Cannonball",
-          "text": "landing in water throws it out, putting out fires and soaking foes within 3 blocks",
+          "text": "landing in water throws it out, putting out fires and soaking foes within 3 m",
           "level": 40,
           "needs": "water",
-          "how": "Land in water: it throws out, puts fires out and soaks foes within 3 blocks."
+          "how": "Land in water: it throws out, puts fires out and soaks foes within 3 m."
         },
         {
           "id": "walk_it_off",
@@ -104,7 +104,7 @@
           "text": "from 30 blocks up with nothing in hand, you land in a crater and throw foes clear",
           "level": 90,
           "needs": "both hands empty",
-          "how": "Fall at least 30 blocks with both hands empty. Your landing breaks exposed ground where you can dig and throws foes clear."
+          "how": "Fall at least 30 m with both hands empty. Your landing breaks exposed ground where you can dig and throws foes clear."
         }
       ]
     }

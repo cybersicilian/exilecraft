@@ -95,7 +95,7 @@
           "text": "hold a full draw to slow the enemies you can see in front of you",
           "level": 90,
           "needs": "a bow",
-          "how": "Keep your bow drawn to slow visible foes within 24 blocks. Bosses resist."
+          "how": "Keep your bow drawn to slow visible foes within 24 m. Bosses resist."
         }
       ]
     },
@@ -133,7 +133,7 @@
           "text": "loose at two marked targets at once",
           "level": 25,
           "needs": "a bow",
-          "how": "Face two targets marked by your group within 32 blocks and release at full draw."
+          "how": "Face two targets marked by your group within 32 m and release at full draw."
         },
         {
           "id": "rain",
@@ -195,7 +195,7 @@
           "text": "arm a tripwire hook with string to hurt and snare nearby hostiles once",
           "level": 25,
           "needs": "string and a tripwire hook",
-          "how": "Crouch and use string on a tripwire hook. Stay within 32 blocks for the ambush."
+          "how": "Crouch and use string on a tripwire hook. Stay within 32 m for the ambush."
         },
         {
           "id": "smoke_arrows",

@@ -85,7 +85,7 @@ final class CheckArt {
     }
 
     private static String amount(PanelSignals.Point point) {
-        return MeterSample.figure(point.value(),2)+"/"+MeterSample.figure(point.threshold(),2);
+        return MachineUnits.number(point,point.value(),2)+"/"+MachineUnits.number(point,point.threshold(),2);
     }
     private static MachinePanel.Quantity cost(MachinePanel panel,PanelSignals.Point point) {
         int id=Integer.parseInt(point.key().substring(7));
@@ -119,8 +119,8 @@ final class CheckArt {
                 ink.text(amount(flag),x,48.5,26.7,6.3,low?0xffc38a:CREAM);
             } else {
                 ink.die(NUMBER,x-16,41,32,17.3);
-                ink.text(MeterSample.figure(flag.value(),2),x,46.23,26.6,5.62,low?0xffc38a:CREAM);
-                ink.text("/"+MeterSample.figure(flag.threshold(),2),x,52.9,26.6,5.44,CREAM);
+                ink.text(MachineUnits.number(flag,flag.value(),2),x,46.23,26.6,5.62,low?0xffc38a:CREAM);
+                ink.text("/"+MachineUnits.number(flag,flag.threshold(),2),x,52.9,26.6,5.44,CREAM);
             }
         }
     }

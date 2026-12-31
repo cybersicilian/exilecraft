@@ -47,7 +47,7 @@
           "text": "stick a feather in your hat and your group picks you out in a crowd",
           "level": 5,
           "needs": "a feather and one off-hand hat",
-          "how": "Alt + Use · Spend one feather on your hat. Wear it to show a plume to party members within 24 blocks."
+          "how": "Alt + Use · Spend one feather on your hat. Wear it to show a plume to party members within 24 m."
         },
         {
           "id": "hat_trick",
@@ -55,7 +55,7 @@
           "text": "hold out a hat to catch a passing throw",
           "level": 10,
           "needs": "a hat in hand",
-          "how": "Alt + Use · Keep holding the hat. For four seconds catch the first item another player tosses within three blocks."
+          "how": "Alt + Use · Keep holding the hat. For four seconds catch the first item another player tosses within 3 m."
         },
         {
           "id": "doff",
@@ -63,7 +63,7 @@
           "text": "take your hat off in front of a boss and it stops to look",
           "level": 15,
           "needs": "a worn hat",
-          "how": "Remove your hat in view of a boss within sixteen blocks to distract it for three seconds. Once a minute."
+          "how": "Remove your hat in view of a boss within 16 m to distract it for three seconds. Once a minute."
         },
         {
           "id": "thinking_cap",

@@ -1,9 +1,27 @@
 {
+  "emi.title.oritech.cookingtime": "%2$s ticks",
+  "message.oritech.drone.invalid_distance": "Target must be at least 50 m away.",
+  "message.oritech.target_designator.position_invalid": "Invalid position for drone port, target port must be at least 50 m away",
+  "oritech.text.energy_cost": "Research cost: %s RF",
+  "rei.title.oritech.cookingtime": "%2$s ticks",
+  "text.oritech.reactor.rf_production": "Output: %s RF/t",
+  "title.oritech.energy.inAvgSecond.tooltip": "Average input power over the last second.",
+  "title.oritech.energy.inLastTick.tooltip": "Most recent input power.",
+  "title.oritech.energy.inPeak.tooltip": "Highest input power in the last second.",
+  "title.oritech.energy.inSources.tooltip": "Number of incoming energy transfers in the latest sample.",
+  "title.oritech.energy.outAvgSecond.tooltip": "Average output power over the last second.",
+  "title.oritech.energy.outLastTick.tooltip": "Most recent output power.",
+  "title.oritech.energy.outPeak.tooltip": "Highest output power in the last second.",
+  "tooltip.oritech.addon_boiler_desc": "Makes a generator produce steam. Supply water and collect steam at this add-on.",
   "tooltip.oritech.addon_redstone_desc": "Configure the control signal and choose what the dial measures.",
   "tooltip.oritech.reactor_redstone_port": "Send a signal to control the reactor. Read the port’s dial with Wet Finger.",
   "tooltip.oritech.reactor_redstone_port.3": "Select the reading you want to see on the reactor port’s dial.",
   "tooltip.oritech.redstone_output_active": "The dial shows whether the machine is working.",
   "tooltip.oritech.redstone_output_power": "The dial shows stored energy.",
   "tooltip.oritech.redstone_output_progress": "The dial shows progress on the current recipe.",
-  "tooltip.oritech.redstone_output_slot": "The dial shows how full the selected slot is."
+  "tooltip.oritech.redstone_output_slot": "The dial shows how full the selected slot is.",
+  "tooltip.oritech.steam_consumption": "Steam used per second by this engine and all engines chained to it.",
+  "tooltip.oritech.steam_engine": "Turns steam into electricity and water. Chain engines by",
+  "tooltip.oritech.steam_production": "Steam produced per second. Excess steam escapes when the tank is full.",
+  "tooltip.oritech.unstable_container.5": "Draw power from the top or bottom. Supply it from the sides."
 }

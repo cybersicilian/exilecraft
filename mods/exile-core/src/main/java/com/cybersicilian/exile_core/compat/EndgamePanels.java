@@ -195,7 +195,7 @@ public final class EndgamePanels {
         public List<MachinePanel.Gauge> gauges() {
             double fill = EndgameMachines.managedFloat(be, "fillPercent");
             return List.of(new MachinePanel.Gauge(Cue.Gauge.FILL, item("draconicevolution:energy_core"), (float) fill,
-                    big(stored()), KEY + "unit.op", KEY + "gauge.stored"));
+                    Long.toString(stored()), KEY + "unit.op", KEY + "gauge.stored"));
         }
 
         @Override

@@ -805,7 +805,7 @@
       "title": "Signals and Energy",
       "blurb": "Open a door, time a pulse, connect a gate and check a machine’s supply.",
       "section": "Camp and Workshop",
-      "topics": "cinnabar dust charged block circuit lever button wire signal contact powered latch actuator logic gates timer threshold switch energy FE lamp dial"
+      "topics": "cinnabar dust charged block circuit lever button wire signal contact powered latch actuator logic gates timer threshold switch energy joules watts lamp dial"
     },
     {
       "slug": "guide-stockpiles",

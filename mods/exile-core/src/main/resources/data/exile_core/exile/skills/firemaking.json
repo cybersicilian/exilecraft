@@ -33,7 +33,7 @@
     },
     {
       "level": 99,
-      "text": "Bonfire: a 3x3 of campfires burns as one bonfire that stops hostiles spawning within 24 blocks"
+      "text": "Bonfire: a 3x3 of campfires burns as one bonfire that stops hostiles spawning within 24 m"
     }
   ],
   "branches": [
@@ -96,7 +96,7 @@
         {
           "id": "ember_eyes",
           "name": "Ember Eyes",
-          "text": "fires, furnaces and lava glow through walls within 16 blocks",
+          "text": "fires, furnaces and lava glow through walls within 16 m",
           "level": 65,
           "needs": "",
           "how": "Look for the glow of nearby fires, lit furnaces and lava through walls."
@@ -107,7 +107,7 @@
           "text": "stop a fire from spreading for a minute without dousing it",
           "level": 90,
           "needs": "an empty main hand",
-          "how": "Crouch and use an empty hand on open fire or its supporting face. The ground within four blocks resists new fires for a minute."
+          "how": "Crouch and use an empty hand on open fire or its supporting face. The ground within 4 m resists new fires for a minute."
         }
       ]
     }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.service;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
@@ -48,7 +49,7 @@ final class RouteWork {
             case PRODUCT -> stack(r.product());
             case AURA -> label(r.effect()) + " · " + r.amount() + "s · " + r.radius() + "m";
             case REPAIR -> "Worn armour · +" + r.amount() + " durability each";
-            case CHARGE -> "Hotbar · up to " + r.amount() + " FE";
+            case CHARGE -> "Hotbar · up to " + PhysicalUnits.stored(r.amount());
         };
         return r.name() + " · " + stack(r.feed()) + " + " + stack(r.extra()) + " → " + result
                 + " · " + (r.ticks() / 20.0) + "s";

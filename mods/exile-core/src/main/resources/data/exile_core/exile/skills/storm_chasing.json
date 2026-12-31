@@ -32,7 +32,7 @@
     },
     {
       "level": 70,
-      "text": "Lightning Rod: hold one and the next strike within 32 blocks comes to you, harmlessly"
+      "text": "Lightning Rod: hold one and the next strike within 32 m comes to you, harmlessly"
     },
     {
       "level": 99,
@@ -87,10 +87,10 @@
         {
           "id": "eye_of_the_storm",
           "name": "Eye of the Storm",
-          "text": "lightning never lands within 8 blocks of you unless you call it",
+          "text": "lightning never lands within 8 m of you unless you call it",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: lightning never lands within 8 blocks of you unless you call it."
+          "how": "Works by itself: lightning never lands within 8 m of you unless you call it."
         },
         {
           "id": "thunderclap",
@@ -98,7 +98,7 @@
           "text": "once a storm, call a strike down on the block you look at",
           "level": 90,
           "needs": "",
-          "how": "Under open sky, crouch-use an empty hand toward a block up to 64 blocks away. Once per storm."
+          "how": "Under open sky, crouch-use an empty hand toward a block up to 64 m away. Once per storm."
         }
       ]
     }

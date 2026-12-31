@@ -178,13 +178,13 @@ final class ItemTopics {
 
     private static void haul(GatherComponents e, ItemStack stack) {
         float each = Loads.each(stack), total = each * stack.getCount();
-        fact(e, LOGISTICS, "Stack Weight", weight(total) + " stone blocks");
+        fact(e, LOGISTICS, "Stack Weight", Loads.mass(total));
         for (var kind : VehicleKind.values()) {
             if (!kind.carriesGoods() || !BuiltInRegistries.ENTITY_TYPE.containsKey(kind.entity)) continue;
             int fits = kind.fits(each, stack.getMaxStackSize());
             String detail = fits == 0 ? "Too heavy" : "Fits " + fits;
             if (fits >= stack.getCount() && kind.byHand) {
-                detail += " · " + weight(kind.haulCost(total / kind.capacity, 100)) + " Cal per 100 blocks with this stack";
+                detail += " · " + weight(kind.haulCost(total / kind.capacity, 100)) + " Cal per 100 m with this stack";
             }
             fact(e, LOGISTICS, Component.translatable(kind.entity.toLanguageKey("entity")).getString(), detail);
         }

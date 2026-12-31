@@ -28,7 +28,7 @@
   "unlocks": [
     {
       "level": 20,
-      "text": "Buried Sense: suspicious sand and gravel within 8 blocks glint"
+      "text": "Buried Sense: suspicious sand and gravel within 8 m glint"
     },
     {
       "level": 45,
@@ -36,7 +36,7 @@
     },
     {
       "level": 70,
-      "text": "X Marks the Spot: a treasure map's mark glints in the ground within 16 blocks"
+      "text": "X Marks the Spot: a treasure map's mark glints in the ground within 16 m"
     },
     {
       "level": 99,
@@ -75,10 +75,10 @@
         {
           "id": "clay_nose",
           "name": "Clay Nose",
-          "text": "clay beds and dig sites glint within 16 blocks",
+          "text": "clay beds and dig sites glint within 16 m",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: clay beds and dig sites glint within 16 blocks."
+          "how": "Works by itself: clay beds and dig sites glint within 16 m."
         },
         {
           "id": "backfill",
@@ -86,12 +86,12 @@
           "text": "fill nearby holes you dug using matching soil from your pack",
           "level": 40,
           "needs": "a shovel and matching dirt, sand or gravel",
-          "how": "Crouch and hit the floor of one of your holes. Refill open digs within four blocks, bottom up. Grass takes dirt."
+          "how": "Crouch and hit the floor of one of your holes. Refill open digs within 4 m, bottom up. Grass takes dirt."
         },
         {
           "id": "mole",
           "name": "Mole",
-          "text": "sprint into a dig and clear a passage two blocks high",
+          "text": "sprint into a dig and clear a passage 2 m high",
           "level": 65,
           "needs": "a shovel",
           "how": "Sprint and dig the dirt, sand or gravel at your feet just ahead. The shovel also cuts the loose block above it."
@@ -102,7 +102,7 @@
           "text": "stamp three times to drop a foe into a two-block pit",
           "level": 90,
           "needs": "a shovel",
-          "how": "With your shovel out, aim at a small grounded foe within 12 blocks and crouch three times in 1½ seconds. It needs two layers of dirt, sand or gravel over a solid floor."
+          "how": "With your shovel out, aim at a small grounded foe within 12 m and crouch three times in 1½ seconds. It needs two layers of dirt, sand or gravel over a solid floor."
         }
       ]
     }

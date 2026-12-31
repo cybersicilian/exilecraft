@@ -119,7 +119,7 @@
         {
           "id": "messenger_bird",
           "name": "Messenger Bird",
-          "text": "send one item by tame bird to a party member within 96 blocks",
+          "text": "send one item by tame bird to a party member within 96 m",
           "level": 65,
           "needs": "a tamed bird and one item",
           "how": "Alt + Use · Send to the nearest ally, or hold paper bearing a party member’s name off hand."
@@ -130,7 +130,7 @@
           "text": "when you take damage, nearby adult wolves, bears, bees and other neutral beasts turn on your attacker",
           "level": 90,
           "needs": "",
-          "how": "Fight within 16 blocks of neutral beasts. They rally once a second. Seated pets and the attacker’s own animals stay out."
+          "how": "Fight within 16 m of neutral beasts. They rally once a second. Seated pets and the attacker’s own animals stay out."
         }
       ]
     }

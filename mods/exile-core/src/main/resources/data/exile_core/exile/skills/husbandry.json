@@ -60,7 +60,7 @@
           "text": "call loose animals that eat your chosen feed from across a field",
           "level": 5,
           "needs": "an empty bucket and the feed",
-          "how": "Use an empty bucket with feed in the other hand to call matching animals within 32 blocks."
+          "how": "Use an empty bucket with feed in the other hand to call matching animals within 32 m."
         },
         {
           "id": "knee_halter",
@@ -76,7 +76,7 @@
           "text": "lead one animal by hand without a rope",
           "level": 15,
           "needs": "empty hand",
-          "how": "Crouch and use an empty hand on loose stock. Repeat to let go. Stay within 24 blocks."
+          "how": "Crouch and use an empty hand on loose stock. Repeat to let go. Stay within 24 m."
         },
         {
           "id": "milking_parlour",
@@ -108,7 +108,7 @@
           "text": "rally a herd to follow you across the countryside",
           "level": 90,
           "needs": "wheat or a lead",
-          "how": "Crouch and use wheat or a lead to start or stop a drive. Keep up to twelve animals within 32 blocks."
+          "how": "Crouch and use wheat or a lead to start or stop a drive. Keep up to twelve animals within 32 m."
         }
       ]
     },
@@ -162,7 +162,7 @@
           "text": "nectar-bearing bees help nearby crops grow on their flight home",
           "level": 65,
           "needs": "hives near you",
-          "how": "Plant crops within eight blocks of a hive. Give the bees flowers and an open route home."
+          "how": "Plant crops within 8 m of a hive. Give the bees flowers and an open route home."
         },
         {
           "id": "true_queen",

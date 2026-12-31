@@ -201,7 +201,7 @@
       ],
       "icon": "exile_frontier:starlit_lens",
       "title": "Bring the Crown to Focus",
-      "description": "Press Prismium between Tensium and Fulgurium dust in a clean Inscriber. Set the Starlit Lens in the frame on the Stellar Cannon’s crown. Stand within 12 blocks as it is fitted or the gun is fired.",
+      "description": "Press Prismium between Tensium and Fulgurium dust in a clean Inscriber. Set the Starlit Lens in the frame on the Stellar Cannon’s crown. Stand within 12 m as it is fitted or the gun is fired.",
       "criteria": [
         {
           "kind": "hint",
@@ -332,7 +332,7 @@
       ],
       "icon": "minecraft:lever",
       "title": "Four Keys, Four Chargers",
-      "description": "Set all four Reach keys on the crown. Wake each cradle with star matter, or crouch and use its key to draw 1,024 FE in one pulse from an output touching its north or south face.",
+      "description": "Set all four Reach keys on the crown. Wake each cradle with star matter, or crouch and use its key to draw 102.4 kJ in one pulse from an output touching its north or south face.",
       "criteria": [
         {
           "kind": "hint",
@@ -1248,7 +1248,7 @@
       "icon": "exile_frontier:tinted_lens",
       "title": "Bring the Crown to Focus",
       "frame": "challenge",
-      "description": "Press Prismium between Tensium and Fulgurium dust in a clean Inscriber. Set the Starlit Lens in the frame on the Stellar Cannon’s crown. Stand within 12 blocks as it is fitted or the gun is fired.",
+      "description": "Press Prismium between Tensium and Fulgurium dust in a clean Inscriber. Set the Starlit Lens in the frame on the Stellar Cannon’s crown. Stand within 12 m as it is fitted or the gun is fired.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1269,7 +1269,7 @@
       "icon": "exile_frontier:lit_resonance_crystal",
       "title": "Set the four keys in the chargers",
       "frame": "task",
-      "description": "Set all four Reach keys on the crown. Wake each cradle with star matter, or crouch and use its key to draw 1,024 FE in one pulse from an output touching its north or south face.",
+      "description": "Set all four Reach keys on the crown. Wake each cradle with star matter, or crouch and use its key to draw 102.4 kJ in one pulse from an output touching its north or south face.",
       "criteria": [
         {
           "kind": "advancement",

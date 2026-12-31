@@ -1,5 +1,7 @@
 {
+  "block.tfmg.cable_connector.tooltip.behaviour2": "Switch between energy input and output.",
   "block.tfmg.electrical_switch.tooltip.summary": "Lets power through when powered by a signal",
   "block.tfmg.voltage_observer.tooltip.summary": "Powers power when any voltage is detected",
+  "tfmg.fe": "Energy: %1$s FE",
   "tfmg.ponder.electric_subnetworks.text_6": "The switch works similarly but with power"
 }

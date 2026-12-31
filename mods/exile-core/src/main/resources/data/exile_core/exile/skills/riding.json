@@ -26,7 +26,7 @@
     },
     {
       "level": 45,
-      "text": "Come Here: call your mount from within 64 blocks"
+      "text": "Come Here: call your mount from within 64 m"
     },
     {
       "level": 70,
@@ -72,7 +72,7 @@
           "text": "lead three mounts in a line",
           "level": 25,
           "needs": "three mounts and leads",
-          "how": "Crouch and use leads on your first tame horse. Each link takes one lead and the next horse must be within six blocks."
+          "how": "Crouch and use leads on your first tame horse. Each link takes one lead and the next horse must be within 6 m."
         },
         {
           "id": "gallop",

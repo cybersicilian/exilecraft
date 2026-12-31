@@ -1018,7 +1018,7 @@
       "frame": "goal",
       "icon": "minecraft:clay_ball",
       "title": "Clay",
-      "description": "Gather clay at a riverbank. Sneak and use a ball on flat ground to shape a pot, crock, jar or crucible. Sneak and place it in a pit one block deep. Add kindling and fuel, then light the kiln.",
+      "description": "Gather clay at a riverbank. Sneak and use a ball on flat ground to shape a pot, crock, jar or crucible. Sneak and place it in a pit 1 m deep. Add kindling and fuel, then light the kiln.",
       "criteria": [
         {
           "kind": "have",
@@ -1105,7 +1105,7 @@
       "required": true,
       "icon": "create:water_wheel",
       "title": "Let the Land Work",
-      "description": "Make a millstone do a full batch. A water wheel needs flowing water. A tower mill needs clear sky. Carry rotation to the stone with shafts or gears and stay within 12 blocks of it.",
+      "description": "Make a millstone do a full batch. A water wheel needs flowing water. A tower mill needs clear sky. Carry rotation to the stone with shafts or gears and stay within 12 m of it.",
       "criteria": [
         {
           "kind": "hint",
@@ -1219,7 +1219,7 @@
       "required": false,
       "icon": "create:wheat_flour",
       "title": "Flour",
-      "description": "Feed wheat into a powered millstone. Stay within 12 blocks while it grinds the grain into flour.",
+      "description": "Feed wheat into a powered millstone. Stay within 12 m while it grinds the grain into flour.",
       "criteria": [
         {
           "kind": "hint",
@@ -1239,7 +1239,7 @@
       "required": false,
       "icon": "create:flywheel",
       "title": "Windmill",
-      "description": "Build a 3×3 tower five blocks high with a door. Cap it with timber and a windmill bearing facing out. Strike it with a hammer to form the tower mill. Its sails appear when the tower forms.",
+      "description": "Build a 3×3 tower 5 m high with a door. Cap it with timber and a windmill bearing facing out. Strike it with a hammer to form the tower mill. Its sails appear when the tower forms.",
       "criteria": [
         {
           "kind": "hint",
@@ -3105,7 +3105,7 @@
       "icon": "exile_core:kiln_hatch",
       "title": "Fire clay in a pit kiln",
       "frame": "task",
-      "description": "Gather clay at a riverbank. Sneak and use a ball on flat ground to shape a pot, crock, jar or crucible. Sneak and place it in a pit one block deep. Add kindling and fuel, then light the kiln.",
+      "description": "Gather clay at a riverbank. Sneak and use a ball on flat ground to shape a pot, crock, jar or crucible. Sneak and place it in a pit 1 m deep. Add kindling and fuel, then light the kiln.",
       "criteria": [
         {
           "kind": "advancement",
@@ -3224,7 +3224,7 @@
       "icon": "create:shaft",
       "title": "Power a mill",
       "frame": "challenge",
-      "description": "Make a millstone do a full batch. A water wheel needs flowing water. A tower mill needs clear sky. Carry rotation to the stone with shafts or gears and stay within 12 blocks of it.",
+      "description": "Make a millstone do a full batch. A water wheel needs flowing water. A tower mill needs clear sky. Carry rotation to the stone with shafts or gears and stay within 12 m of it.",
       "criteria": [
         {
           "kind": "advancement",

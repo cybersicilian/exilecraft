@@ -76,7 +76,7 @@
           "text": "marked goods sell for more the farther from where they were taken",
           "level": 25,
           "needs": "marked goods",
-          "how": "Works by itself: marked goods sell for more the farther from the town they were taken in, up to half again at 2000 blocks or in another world."
+          "how": "Works by itself: marked goods sell for more the farther from the town they were taken in, up to half again at 2 km or in another world."
         },
         {
           "id": "no_questions",
@@ -92,7 +92,7 @@
           "text": "hide by a fence to shake off the town watch for up to two minutes",
           "level": 65,
           "needs": "a fence",
-          "how": "Ask the fence for cover. Stay within ten blocks. Moving away, changing bodies or leaving the world ends cover."
+          "how": "Ask the fence for cover. Stay within 10 m. Moving away, changing bodies or leaving the world ends cover."
         },
         {
           "id": "made",

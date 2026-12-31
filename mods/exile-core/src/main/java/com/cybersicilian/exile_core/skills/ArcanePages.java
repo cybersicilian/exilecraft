@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.shop.ShopPrice;
@@ -120,7 +121,7 @@ final class ArcanePages {
         int left = held <= 0 ? moved : held - moved;
         c.data.putInt(CHARGE, left);
         ExileXp.awardFirst(c.p, Skill.ARCANA, 3.0, "hand_tune:" + c.b.asLong());
-        return c.say((held <= 0 ? "Drew " : "Delivered ") + moved + " FE · " + left + " FE in hand");
+        return c.say((held <= 0 ? "Drew " : "Delivered ") + PhysicalUnits.stored(moved) + " · " + PhysicalUnits.stored(left) + " in hand");
     }
 
     static boolean erase(ServerPlayer p, ItemStack scroll) {

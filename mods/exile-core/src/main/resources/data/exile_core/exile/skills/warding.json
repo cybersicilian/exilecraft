@@ -19,7 +19,7 @@
     {
       "stat": "warding.ward_strength",
       "at99": 0.2,
-      "text": "less harm to allies within 8 blocks of you",
+      "text": "less harm to allies within 8 m of you",
       "kind": "harm",
       "to": "allies"
     }
@@ -53,7 +53,7 @@
           "text": "touch a hurt ally with empty hands and hold still together for three seconds to help them mend",
           "level": 5,
           "needs": "empty hands",
-          "how": "Use an empty hand on a party member. Stay within three blocks, in sight and still for each pulse."
+          "how": "Use an empty hand on a party member. Stay within 3 m, in sight and still for each pulse."
         },
         {
           "id": "bedside_watch",
@@ -61,7 +61,7 @@
           "text": "crouch by a sleeping ally to mend their worst injuries while they rest",
           "level": 10,
           "needs": "",
-          "how": "Stay within four blocks and in sight of the sleeper. You can tend the whole group while they sleep."
+          "how": "Stay within 4 m and in sight of the sleeper. You can tend the whole group while they sleep."
         },
         {
           "id": "radiance",
@@ -90,7 +90,7 @@
         {
           "id": "lifeline",
           "name": "Lifeline",
-          "text": "share half the damage below one linked ally’s half-health mark while within 32 blocks",
+          "text": "share half the damage below one linked ally’s half-health mark while within 32 m",
           "level": 65,
           "needs": "an empty hand and a party member",
           "how": "Alt + Use · Link one ally within reach. Repeat to break the link."
@@ -98,7 +98,7 @@
         {
           "id": "rekindle",
           "name": "Rekindle",
-          "text": "once a fight, save a dying ally within 16 blocks and restore a quarter of their health",
+          "text": "once a fight, save a dying ally within 16 m and restore a quarter of their health",
           "level": 90,
           "needs": "",
           "how": "Stay near an ally in danger. Their first fatal hit calls you to raise them."
@@ -160,10 +160,10 @@
         {
           "id": "sanctuary",
           "name": "Sanctuary",
-          "text": "once a fight, for ten seconds no ally within six blocks drops below one heart",
+          "text": "once a fight, for ten seconds no ally within 6 m drops below one heart",
           "level": 90,
           "needs": "",
-          "how": "Stay within six blocks. A hit that would drop you or a nearby ally below one heart opens ten seconds of protection."
+          "how": "Stay within 6 m. A hit that would drop you or a nearby ally below one heart opens ten seconds of protection."
         }
       ]
     },

@@ -38,7 +38,7 @@ final class VatPanel {
     static List<MachinePanel.Gauge> gauges(FormedMachine m) {
         int feed = feed(m);
         return List.of(
-                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, chargeShare(m), Long.toString(CloningVat.charge(m) / 1000), KEY + "unit.kfe", KEY + "gauge.charge"),
+                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, chargeShare(m), Long.toString(CloningVat.charge(m)), "exile_core.machine.unit.fe", KEY + "gauge.charge"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BARREL, Math.min(1f, feed / (float) CloningVat.FEED_PER_CLONE),
                         feed + "/" + CloningVat.FEED_PER_CLONE, "", KEY + "gauge.feed"),
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.EGG, growth(m), Math.round(growth(m) * 100) + "%", "", KEY + "gauge.growth"));

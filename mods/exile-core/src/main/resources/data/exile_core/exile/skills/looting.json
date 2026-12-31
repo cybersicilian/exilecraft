@@ -34,7 +34,7 @@
     },
     {
       "level": 70,
-      "text": "Battlefield: after a raid or invasion, every raider that fell within 32 blocks of you can be searched for five minutes, whoever felled it"
+      "text": "Battlefield: after a raid or invasion, every raider that fell within 32 m of you can be searched for five minutes, whoever felled it"
     },
     {
       "level": 99,
@@ -89,10 +89,10 @@
         {
           "id": "share_the_spoils",
           "name": "Share the Spoils",
-          "text": "a search rolls once more for each teammate within 8 blocks, each roll to its own player",
+          "text": "a search rolls once more for each teammate within 8 m, each roll to its own player",
           "level": 65,
           "needs": "a group",
-          "how": "Search with party members or teammates within eight blocks. Each gets a separate roll."
+          "how": "Search with party members or teammates within 8 m. Each gets a separate roll."
         },
         {
           "id": "vulture",

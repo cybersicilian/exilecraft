@@ -55,7 +55,7 @@ final class BorePanel {
     static List<MachinePanel.Gauge> gauges(FormedMachine m) {
         Spoil s = spoil(m);
         return List.of(
-                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, chargeShare(m), Long.toString(DeepBore.charge(m) / 1000), KEY + "unit.kfe", KEY + "gauge.charge"),
+                new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, chargeShare(m), Long.toString(DeepBore.charge(m)), "exile_core.machine.unit.fe", KEY + "gauge.charge"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BARREL, s.share(), s.used() + "/" + s.slots(), "", KEY + "gauge.spoil"),
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, progress(m), Math.round(progress(m) * 100) + "%", "", KEY + "gauge.next"));
     }

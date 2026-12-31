@@ -112,10 +112,10 @@
         {
           "id": "rout",
           "name": "Rout",
-          "text": "kill a foe you hit with two kinds of weapon and every hostile within 8 blocks loses you for 5 seconds, or until you strike",
+          "text": "kill a foe you hit with two kinds of weapon and every hostile within 8 m loses you for 5 seconds, or until you strike",
           "level": 40,
           "needs": "two kinds of weapon",
-          "how": "Kill a foe you hit with two kinds of weapon and hostiles within 8 blocks lose track of you."
+          "how": "Kill a foe you hit with two kinds of weapon and hostiles within 8 m lose track of you."
         },
         {
           "id": "reprisal",

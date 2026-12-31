@@ -1,4 +1,4 @@
-A turning shaft proves the drive works. For Landfall, **finish a millstone batch on water or wind power**. Bring wheat and stay within 12 blocks while it grinds.
+A turning shaft proves the drive works. For Landfall, **finish a millstone batch on water or wind power**. Bring wheat and stay within 12 m while it grinds.
 
 ## Make the Moving Parts
 
@@ -17,7 +17,7 @@ Start with a [[guide-crafting|3×3 stump and a workbench]]. Keep a stripped log,
 
 **Near a stream**, run flowing water against one side of the wheel. Line up the axle with the shaft. Use cogwheels to carry rotation to the millstone. For a change of direction, fit four cogwheels around a casing and peg the two top corners to make a gearbox.
 
-**On open high ground**, build a 3×3 tower five blocks tall with a door. Fit a slab over stone and a Sail Boss below it. Peg both sides of the stone. Cap the tower with timber and this Windmill Bearing facing out. Strike the tower with a hammer to form a [[adv:exile_core:landfall/windmill|tower mill]]. The sails need clear sky. Run the shaft from the bearing to the millstone.
+**On open high ground**, build a 3×3 tower 5 m tall with a door. Fit a slab over stone and a Sail Boss below it. Peg both sides of the stone. Cap the tower with timber and this Windmill Bearing facing out. Strike the tower with a hammer to form a [[adv:exile_core:landfall/windmill|tower mill]]. The sails need clear sky. Run the shaft from the bearing to the millstone.
 
 Feed wheat into the turning stone. Mix the flour with water for dough and bake it on a campfire for [[adv:exile_core:landfall/mill_loaf|ash flatbread]].
 

@@ -41,7 +41,7 @@ public final class TownGossip {
                         && !PerkAction.active(c.p,"gossip.tall_tales"),
                 c -> award(c,"tall_tales",24000,reports.request(c.p,c.mob)));
         PerkAction.add("gossip.snitch", "an idle guard of a town whose raider camp you scouted",
-                "Approach a built camp within 24 blocks. Report it to send up to three guards. Travel with them to keep the route loaded. Without a report, point out a visible raider.",
+                "Approach a built camp within 24 m. Report it to send up to three guards. Travel with them to keep the route loaded. Without a report, point out a visible raider.",
                 c -> c.mob != null && reports != null && reports.onWatch(c.p,c.mob)
                         && !PerkAction.active(c.p,"gossip.snitch"),
                 c -> award(c,"snitch",200,reports.alert(c.p,c.mob)));

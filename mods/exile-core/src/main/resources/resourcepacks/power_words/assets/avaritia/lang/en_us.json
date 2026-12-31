@@ -1,3 +1,5 @@
 {
+  "effect.avaritia.burning.description": "Deals fire damage equal to 5% of maximum health every 1 second. \n\nThis debuff forces the creature to lose health and can only be alleviated in water or powder snow.\n\nThe health loss effect is similar to wither or poison.",
+  "gui.avaritia.rule.fe": "Energy",
   "singularity.avaritia.redstone": "Cinnabar"
 }

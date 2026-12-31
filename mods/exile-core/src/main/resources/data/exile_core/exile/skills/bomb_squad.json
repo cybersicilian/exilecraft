@@ -90,7 +90,7 @@
         {
           "id": "chain_break",
           "name": "Chain Break",
-          "text": "snuff one thrown charge to snuff the others within three blocks",
+          "text": "snuff one thrown charge to snuff the others within 3 m",
           "level": 65,
           "needs": "an empty hand and a lit thrown charge",
           "how": "Use an empty hand on a lit thrown charge. At Bomb Squad 99, crouch as you do it or you throw the charge back."

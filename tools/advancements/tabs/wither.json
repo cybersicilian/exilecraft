@@ -288,7 +288,7 @@
       "frame": "challenge",
       "icon": "ae2:logic_processor",
       "title": "Clean Production",
-      "description": "Finish a logic, engineering or calculation processor in an Inscriber. Keep the room sealed and filtered. Stay within 12 blocks for the final press.",
+      "description": "Finish a logic, engineering or calculation processor in an Inscriber. Keep the room sealed and filtered. Stay within 12 m for the final press.",
       "criteria": [
         {
           "kind": "hint",
@@ -883,7 +883,7 @@
       "required": false,
       "icon": "exile_core:oak_chest",
       "title": "Clean Delivery",
-      "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with parchment or paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
+      "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with parchment or paper, source first, 8 m apart or farther. Or place a diesel engine to power your works.",
       "criteria": [
         {
           "kind": "hint",
@@ -1032,7 +1032,7 @@
       "icon": "createdieselgenerators:engine_piston",
       "title": "Supply the Works",
       "frame": "task",
-      "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with parchment or paper, source first, eight blocks apart or farther. Or place a diesel engine to power your works.",
+      "description": "Move goods from outside into a clean room. Crouch and mark two closed stores of the same goods with parchment or paper, source first, 8 m apart or farther. Or place a diesel engine to power your works.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1096,7 +1096,7 @@
       "icon": "ae2:logic_processor_press",
       "title": "Clean Production",
       "frame": "challenge",
-      "description": "Finish a logic, engineering or calculation processor in an Inscriber. Keep the room sealed and filtered. Stay within 12 blocks for the final press.",
+      "description": "Finish a logic, engineering or calculation processor in an Inscriber. Keep the room sealed and filtered. Stay within 12 m for the final press.",
       "criteria": [
         {
           "kind": "advancement",

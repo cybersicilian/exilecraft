@@ -150,7 +150,7 @@
           "text": "nearby constructs show you the hostiles they can see, even through walls",
           "level": 40,
           "needs": "your constructs",
-          "how": "Send a scout round a corner. Stay within 32 blocks to see the foes it spots within 16."
+          "how": "Send a scout round a corner. Stay within 32 m to see the foes it spots within 16."
         },
         {
           "id": "salvage",

@@ -27,7 +27,7 @@
         {"id": "exile_tinkers:gun_lock", "count": 1},
         {"id": "minecraft:gunpowder", "count": 8}],
       "boon": "unshaken",
-      "flaw": "powder_deaf", "flaw_text": "Powder-deaf. You can't hear foes more than 8 blocks away."
+      "flaw": "powder_deaf", "flaw_text": "Powder-deaf. You can't hear foes more than 8 m away."
     },
     {
       "id": "pit_fighter", "name": "Pit fighter", "group": "warrior", "head_start": ["warrior", "throwing"],
@@ -121,7 +121,7 @@
         {"id": "minecraft:gunpowder", "count": 4},
         {"id": "clay:soldier/clay", "count": 4}],
       "boon": "sapper",
-      "flaw": "powder_deaf", "flaw_text": "Powder-deaf. You can't hear foes more than 8 blocks away."
+      "flaw": "powder_deaf", "flaw_text": "Powder-deaf. You can't hear foes more than 8 m away."
     },
     {
       "id": "spellsword", "name": "Spellsword", "group": "spellblade", "head_start": ["warrior", "channeling"],

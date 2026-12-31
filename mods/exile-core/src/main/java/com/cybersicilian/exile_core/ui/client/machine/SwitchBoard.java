@@ -173,7 +173,7 @@ final class SwitchBoard {
         if (a.moment()) return tr("switch.stroke_help");
         if (g.shape()==Shape.THUMBWHEELS) return tr("switch.digit_help",g.multiplier());
         if (a.numeric()) return tr(g.shape()==Shape.FINE_TUNE?"switch.fine_help":"switch.range_help",
-                g.step(false),g.step(true));
+                a.format().apply(g.step(false)),a.format().apply(g.step(true)));
         return tr("action.next",a.format().apply(g.activate(false,false)));
     }
 

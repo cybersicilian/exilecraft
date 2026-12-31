@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile.rules.units.EnergyUnits;
 import com.cybersicilian.exile_core.multiblock.LivePorts;
 import com.cybersicilian.exile_core.wiring.Wiring;
@@ -24,8 +25,8 @@ final class FrameRates implements LivePorts.Limits {
     private static int rate(int units) { return Wiring.RATE * units / 4; }
     static String rating(FrameSocket.Role role, int units) {
         return switch (role) {
-            case INPUT, OUTPUT -> "  "+units+" /t";
-            case FLUID -> "  "+(units*250)+" mB/t";
+            case INPUT, OUTPUT -> "  "+PhysicalUnits.ITEM_RATE.show(units);
+            case FLUID -> "  "+PhysicalUnits.FLUID_RATE.show(units*250L);
             case GENERATOR, RECEIVER -> "  "+EnergyUnits.watts(rate(units));
             default -> "";
         };

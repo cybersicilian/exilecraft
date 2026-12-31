@@ -1,4 +1,4 @@
-A lever clicks and the door stays shut. Check the block **under the lever** first. The switch needs a charged cell or a block storing FE against one of its six faces. A wire carries the command from there.
+A lever clicks and the door stays shut. Check the block **under the lever** first. The switch needs a charged cell or a block storing energy against one of its six faces. A wire carries the command from there.
 
 ## Open an Iron Door
 
@@ -14,18 +14,30 @@ At **Act 1, Engineering 5**, combine a copper wire, two [[minecraft:redstone|Cin
 
 **Spent cell?** Use the side of a Mason Table to cut it into decorative bricks. Change their finish at the Tinkering Table. Cutting a cell spends any charge it has left. At the same Tinkering Table, put in Glowstone to make a Signal Lamp.
 
-A Framed Signal Source, a framed lever and a decorated Signal Torch all need a charged cell or FE store beside them.
+A Framed Signal Source, a framed lever and a decorated Signal Torch all need a charged cell or an energy store beside them.
 
 ## Choose the Connection
 
 | Job | Connection | Check |
 | --- | --- | --- |
 | Start or stop a device | Signal Wire | A live input gives the whole connected colour a full signal. A wire is either on or off. |
-| Run an electric motor | [[exile_core:red_wire|Energy Wire]] | Set the supply end to **Extract** and the motor end to **Insert** with a wrench. Check the FE supply. |
-| Set a belt’s speed | [[create:analog_lever|Analog Lever]] | Put a charged cell or FE store beside the lever. Place the lever directly against the drive to keep the intermediate settings. |
+| Run an electric motor | [[exile_core:red_wire|Energy Wire]] | Set the supply end to **Extract** and the motor end to **Insert** with a wrench. Check the power supply. |
+| Set a belt’s speed | [[create:analog_lever|Analog Lever]] | Put a charged cell or an energy store beside the lever. Place the lever directly against the drive to keep the intermediate settings. |
 | Stop a shaft | [[create:clutch|Clutch]] | A signal disconnects the shaft. When the signal stops, the drive engages again. |
 
 At **Act 3, Engineering 15**, you can run all four colours. Different colours in one bundle stay separate. A switch touching that bundle can still trigger several colours at once. Give each input its own approach or close an unwanted connection with a wrench. Keep Energy Wire and Signal Wire in separate spaces.
+
+## Read the Gauges
+
+| Quantity | Unit | What to Look For |
+| --- | --- | --- |
+| Energy | J, kJ, MJ | A 1 MJ cell holds 1,000 kJ. A load of 2 kW drains it in 500 s. |
+| Power | W, kW, MW | 1 W delivers 1 J each second. Compare the combined demand of your machines with the supply. |
+| Shaft speed | RPM | Multiply W/RPM by the speed to find the power a machine needs. |
+| Fluid | B, mB | One bucket holds 1,000 mB. At 250 mB/s it fills in 4 s. |
+| Distance and speed | m, km, m/s | Each block is 1 m across. A vehicle at 10 m/s covers 1 km in 100 s. |
+| Mass | kg | One ordinary stone block weighs 1 kg. Check the load before adding cargo. |
+| Temperature | °C | Compare the temperature on the gauge with the recipe threshold. |
 
 ## Hold a Signal or Repeat a Pulse
 
@@ -51,9 +63,9 @@ The small ring at a gate’s output marks an inverted result. A [[exile_core:fau
 
 ## Read a Level
 
-**For a local reading**, take Wet Finger at Grounding 5. Stand by water or in the rain. With an empty hand, hold **Alt** and use the block. A signal or dial reads from 0 to 15. An energy store shows its charge and capacity in FE. Reading a dial leaves the line alone.
+**For a local reading**, take Wet Finger at Grounding 5. Stand by water or in the rain. With an empty hand, hold **Alt** and use the block. A signal or dial reads from 0 to 15. An energy store shows its charge and capacity in joules. Reading a dial leaves the line alone.
 
-**For automatic control**, place a [[create:stockpile_switch|Threshold Switch]] against a supported tank or inventory. Put a charged cell or FE store beside the switch. Set the high and low marks. Run Signal Wire to a Clutch on the feed shaft. The switch changes state at the high mark and holds it until the level falls to the low mark.
+**For automatic control**, place a [[create:stockpile_switch|Threshold Switch]] against a supported tank or inventory. Put a charged cell or an energy store beside the switch. Set the high and low marks. Run Signal Wire to a Clutch on the feed shaft. The switch changes state at the high mark and holds it until the level falls to the low mark.
 
 **For a wireless run**, put the same two items in the same order on a pair of [[create:redstone_link|Signal Links]]. Sneak and use one link to make it the receiver. Feed the other from your circuit.
 

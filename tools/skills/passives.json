@@ -316,14 +316,14 @@
    {
     "stat": "coaching.rally",
     "at99": 0.3,
-    "text": "damage dealt by allies within 8 blocks of you",
+    "text": "damage dealt by allies within 8 m of you",
     "kind": "damage",
     "by": "allies"
    },
    {
     "stat": "coaching.second_wind",
     "at99": 0.3,
-    "text": "less stamina spent by allies within 8 blocks of you",
+    "text": "less stamina spent by allies within 8 m of you",
     "kind": "stamina",
     "by": "allies"
    }
@@ -1824,7 +1824,7 @@
    {
     "stat": "warding.ward_strength",
     "at99": 0.2,
-    "text": "less harm to allies within 8 blocks of you",
+    "text": "less harm to allies within 8 m of you",
     "kind": "harm",
     "to": "allies"
    }

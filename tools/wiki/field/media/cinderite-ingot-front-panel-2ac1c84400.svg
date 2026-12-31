@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 883 428" width="883" height="428" role="img" aria-labelledby="map desc">
 <title id="map">Cinderite Ingot • Front Panel</title>
-<desc id="desc">FRONT PANEL / GOLD MARKS THE REUSABLE SAMPLE · 48,000 FE · 4 × Cobalt Ingot · Regent&#x27;s Ember · 500 mB · Cinderite Ingot · 4 × Cinderite Ingot · Top row / Power • Feed • Companion · Base / Liquid Resonance • Sample • Output</desc>
+<desc id="desc">FRONT PANEL / GOLD MARKS THE REUSABLE SAMPLE · 4.8 MJ · 4 × Cobalt Ingot · Regent&#x27;s Ember · 500 mB · Cinderite Ingot · 4 × Cinderite Ingot · Top row / Power • Feed • Companion · Base / Liquid Resonance • Sample • Output</desc>
 <rect x="42" y="154" width="883" height="428" fill="#101721"/>
 <g font-family="Arial,Helvetica,sans-serif">
 <text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">FRONT PANEL    /    GOLD MARKS THE REUSABLE SAMPLE</text>
 <rect x="58" y="228" width="274" height="114" rx="2" fill="#344659"/>
-<text x="114" y="297" font-size="35" font-weight="bold" fill="#EDF1F7">48,000 FE</text>
+<text x="114" y="297" font-size="35" font-weight="bold" fill="#EDF1F7">4.8 MJ</text>
 <rect x="342" y="228" width="274" height="114" rx="2" fill="#344659"/>
 <text x="359" y="296.2" font-size="32" font-weight="bold" fill="#EDF1F7">4 × Cobalt Ingot</text>
 <rect x="627" y="228" width="274" height="114" rx="2" fill="#344659"/>

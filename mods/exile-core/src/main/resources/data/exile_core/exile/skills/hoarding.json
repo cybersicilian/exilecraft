@@ -45,7 +45,7 @@
           "name": "Sit on It",
           "text": "sit on your hoard and you know how many of each thing it holds",
           "level": 5,
-          "needs": "a store within two blocks",
+          "needs": "a store within 2 m",
           "how": "Alt + Use · Sit on the store and count each kind of item. Crouch to get up."
         },
         {
@@ -78,7 +78,7 @@
           "text": "a tamed animal that sleeps by your hoard bites whoever takes from it",
           "level": 40,
           "needs": "an empty hand and a sitting guard pet beside a bed at home",
-          "how": "Alt + Use · Put your pet to bed near the hoard or wake it. While you’re online, it wakes to defend against thieves within eight blocks."
+          "how": "Alt + Use · Put your pet to bed near the hoard or wake it. While you’re online, it wakes to defend against thieves within 8 m."
         },
         {
           "id": "jealous",

@@ -1,3 +1,3 @@
 Bulk Item Storage
 Monitoring a Vault
-Lead items into an Item Vault with a funnel. Fit a Threshold Switch against the vault and supply the switch with a charged cell or FE store. Filter the switch to count one material. Use its upper and lower marks to control the feed through Signal Wire.
+Lead items into an Item Vault with a funnel. Fit a Threshold Switch against the vault and supply the switch with a charged cell or energy store. Filter the switch to count one material. Use its upper and lower marks to control the feed through Signal Wire.

@@ -56,7 +56,7 @@ public final class FieldMedicine {
                 c -> c.p.getPersistentData().contains(HandVerbPerks.TIED) ? c.h.isEmpty()
                         : c.h.is(HandVerbPerks.CORDAGE) && c.p.hasEffect(MobEffects.POISON) && !c.p.hasEffect(MobEffects.WEAKNESS),
                 c -> HandVerbPerks.tieOff(c.p,c.h));
-        add("antivenom.know_the_bite", "a recent bite on you or a party member", "Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 blocks.",
+        add("antivenom.know_the_bite", "a recent bite on you or a party member", "Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 m.",
                 c -> (c.target==null || c.ally()) && active(patient(c),"biteUntil"), FieldMedicine::readBite);
         add("cybernetics.self_surgery", "a workbench, charged cell and energy core", "Hold a charge cell at a workbench. Transfer only what fits in your energy core. The rest stays in the cell.",
                 c -> c.edit() && c.at(".*(workbench|crafting_table)") && CyberneticsPerks.available(c.p,c.h)>0,
@@ -71,7 +71,7 @@ public final class FieldMedicine {
             sound(c.p,SoundEvents.LEVER_CLICK,sleep?.5f:1.5f);
             return c.say(sleep ? "Implants asleep" : "Implants awake");
         });
-        add("deep_breaths.test_the_air", "a candle", "Aim up to four blocks ahead. The flame stays alight in clear air and smokes near hazards or clouds.",
+        add("deep_breaths.test_the_air", "a candle", "Aim up to 4 m ahead. The flame stays alight in clear air and smokes near hazards or clouds.",
                 c -> c.h.is(ItemTags.CANDLES), c -> {
             var eye=c.p.getEyePosition();
             var aim=c.p.pick(4,1,false).getLocation();

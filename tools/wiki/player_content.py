@@ -166,7 +166,7 @@ def lead(site: Site, p: Page) -> str:
         if p["rc"] and site.w["recipes"][p["rc"][0]]["ty"] == "exile_core:kitchen":
             return recipes(site, p)
         if food.get("calories"):
-            return f'<p>One serving provides <b>{esc(food["calories"])} kcal</b>.</p>'
+            return f'<p>One serving provides <b>{esc(food["calories"])} Cal</b>.</p>'
     if ore := p.get("ore"):
         return f'<p>Look between <b>Y {esc(ore["min_y"])} and {esc(ore["max_y"])}</b>.</p>'
     if p["k"] == "biome":

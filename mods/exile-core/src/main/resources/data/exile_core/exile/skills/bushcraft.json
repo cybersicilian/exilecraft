@@ -3,7 +3,7 @@
   "area": "odd",
   "importance": 4,
   "discovered": "New skill: Bushcraft. You slept outside on purpose. Again.",
-  "trained_by": "sleeping in a camp you pitched more than 64 blocks from any home or town",
+  "trained_by": "sleeping in a camp you pitched more than 64 m from any home or town",
   "stations": "None",
   "root": {
     "name": "Bushcraft",
@@ -55,10 +55,10 @@
         {
           "id": "fire_reflector",
           "name": "Fire Reflector",
-          "text": "spend two logs to warm yourself within six blocks of a lit campfire",
+          "text": "spend two logs to warm yourself within 6 m of a lit campfire",
           "level": 10,
           "needs": "two logs and a lit campfire",
-          "how": "Alt + Use · Fit a reflector at a lit campfire. Stay within six blocks for extra warmth while it burns for up to two days."
+          "how": "Alt + Use · Fit a reflector at a lit campfire. Stay within 6 m for extra warmth while it burns for up to two days."
         },
         {
           "id": "bear_bag",
@@ -74,7 +74,7 @@
           "text": "dig drainage to keep rain off you around your bed or bedroll",
           "level": 25,
           "needs": "a shovel and a bed or bedroll",
-          "how": "Crouch-use a shovel on a bed or bedroll. Stay within three blocks for up to a day. Water still soaks you."
+          "how": "Crouch-use a shovel on a bed or bedroll. Stay within 3 m for up to a day. Water still soaks you."
         },
         {
           "id": "camp_kitchen",
@@ -90,7 +90,7 @@
           "text": "leave a wild camp without a pursuit for two minutes or until you deal damage",
           "level": 65,
           "needs": "a wild camp you slept at",
-          "how": "After sleeping on a wild bedroll, break a bedroll or campfire within twelve blocks. Once per stay, ordinary foes lose your trail. Attacking ends the cover."
+          "how": "After sleeping on a wild bedroll, break a bedroll or campfire within 12 m. Once per stay, ordinary foes lose your trail. Attacking ends the cover."
         },
         {
           "id": "old_haunt",
@@ -98,7 +98,7 @@
           "text": "draw nearby wild animals to a camp after three nights there",
           "level": 90,
           "needs": "three nights at one wild camp",
-          "how": "Sleep on a wild bedroll at the same camp on three different days. Stay within twelve blocks to draw nearby animals to the camp."
+          "how": "Sleep on a wild bedroll at the same camp on three different days. Stay within 12 m to draw nearby animals to the camp."
         }
       ]
     }

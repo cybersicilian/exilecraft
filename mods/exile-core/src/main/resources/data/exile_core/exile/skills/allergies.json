@@ -68,7 +68,7 @@
           "text": "a sneeze disperses lingering effect clouds ahead of you",
           "level": 15,
           "needs": "",
-          "how": "Face a cloud within five blocks and release a sneeze to clear it. A wall shields the cloud."
+          "how": "Face a cloud within 5 m and release a sneeze to clear it. A wall shields the cloud."
         },
         {
           "id": "pollen_cloud",
@@ -84,7 +84,7 @@
           "text": "blind foes ahead of you and interrupt pursuing creatures",
           "level": 40,
           "needs": "",
-          "how": "Face nearby foes as you sneeze. Ordinary creatures within three blocks lose their target and stagger for two seconds."
+          "how": "Face nearby foes as you sneeze. Ordinary creatures within 3 m lose their target and stagger for two seconds."
         },
         {
           "id": "honey_cure",
@@ -100,7 +100,7 @@
           "text": "once a day a sneeze knocks back and slows nearby creatures",
           "level": 90,
           "needs": "",
-          "how": "Sneeze within four blocks of a visible target. An empty room keeps your daily use. Allies, pets and bosses are spared."
+          "how": "Sneeze within 4 m of a visible target. An empty room keeps your daily use. Allies, pets and bosses are spared."
         }
       ]
     }

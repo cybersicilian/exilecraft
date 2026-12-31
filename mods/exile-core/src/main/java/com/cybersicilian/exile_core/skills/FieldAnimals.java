@@ -85,7 +85,7 @@ final class FieldAnimals {
         NeoForge.EVENT_BUS.addListener(FieldAnimals::track);
         NeoForge.EVENT_BUS.addListener(FieldAnimals::lure);
         NeoForge.EVENT_BUS.addListener(FieldAnimals::mobTick);
-        add("bird_feeding.birdsong", "an empty hand or wheat seeds", "Whistle to bring free birds within 24 blocks to you.",
+        add("bird_feeding.birdsong", "an empty hand or wheat seeds", "Whistle to bring free birds within 24 m to you.",
                 c -> (c.h.isEmpty() || c.h.is(Items.WHEAT_SEEDS)) && BirdCalls.canCall(c.p), c -> BirdCalls.whistle(c.p));
         add("bird_feeding.perch", "empty hand and a free bird you fed", "Pick up a bird you fed. Crouch on the ground to set it down.",
                 c -> stock(c) && bird(c.mob) && c.h.isEmpty() && !c.p.isVehicle() && !c.mob.isPassenger()
@@ -94,7 +94,7 @@ final class FieldAnimals {
             c.p.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true); start(c.mob,"perch",1200);
             state(c.mob).putBoolean("carriedBird",true); return true;
         });
-        add("caravaneering.hitch_on", "a lead, a free llama and a train you lead", "Hold a lead and select a free llama within eight blocks of your caravan’s tail.",
+        add("caravaneering.hitch_on", "a lead, a free llama and a train you lead", "Hold a lead and select a free llama within 8 m of your caravan’s tail.",
                 c -> stock(c) && c.mob instanceof Llama && c.h.is(Items.LEAD), c -> {
             for(Llama tail:near(c.mob,Llama.class,8)) if(!tail.hasCaravanTail() && availableTrain(tail, c.p)) {
                 var llama=(Llama)c.mob;

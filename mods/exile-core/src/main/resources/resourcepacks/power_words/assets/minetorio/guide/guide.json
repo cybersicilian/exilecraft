@@ -1899,7 +1899,7 @@
           "marker": "-",
           "text": [
             {
-              "s": "Other mods' power works: poles accept and give Forge Energy (1 kW is 1 FE a tick by default)."
+              "s": "Other mods' power works: poles accept and give energy through standard cables."
             }
           ]
         }
@@ -4859,7 +4859,7 @@
               "link": "small_electric_pole"
             },
             {
-              "s": " take and give Forge Energy (FE), and "
+              "s": " take and give energy, and "
             },
             {
               "s": "pipes",

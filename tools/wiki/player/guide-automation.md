@@ -46,7 +46,7 @@ For example, choose Traits, add the logs tag and put the filter on an input Work
 
 ## Check a Delivery
 
-For [[adv:exile_frontier:shards_and_steam/route_arm|Mind the Gap]], put two stores **at least eight blocks apart**. Stock each with just one kind of item, the same in both. Crouch and use paper on the source, then the destination. Keep both closed while the line moves goods from one to the other. Stay within 48 blocks of both.
+For [[adv:exile_frontier:shards_and_steam/route_arm|Mind the Gap]], put two stores **at least 8 m apart**. Stock each with just one kind of item, the same in both. Crouch and use paper on the source, then the destination. Keep both closed while the line moves goods from one to the other. Stay within 48 m of both.
 
 For [[adv:exile_frontier:first_spark/route_logic|Enough Is Enough]], use paper **twice on one store** while crouching. Keep it closed. Draw stock for half a second, refill to the exact mark and hold it there for two seconds.
 
@@ -90,7 +90,7 @@ If nothing arrives, check the jar, the two wand links and the sample. A powered 
 
 | Symptom | Check |
 | --- | --- |
-| Steam engine stalls | Check water and heat. Disconnect a load. For [[adv:exile_frontier:shards_and_steam/route_steam|steam credit]], power a machine that draws stress and stay within 12 blocks for two seconds. |
+| Steam engine stalls | Check water and heat. Disconnect a load. For [[adv:exile_frontier:shards_and_steam/route_steam|steam credit]], power a machine that draws stress and stay within 12 m for two seconds. |
 | Press won’t make a tool part | [[guide-gear|Forge that part]] by hand once in the same metal. |
 | Crafter has power but refuses a recipe | [[guide-crafting|Learn the pattern]] by making the recipe by hand. |
-| A wire carries no current | Set one end to extract and the other to insert. For [[adv:exile_frontier:first_spark/route_overhead|the first power line]], send current eight blocks or more and stand within 12 blocks of either end. |
+| A wire carries no current | Set one end to extract and the other to insert. For [[adv:exile_frontier:first_spark/route_overhead|the first power line]], send current 8 m or more and stand within 12 m of either end. |

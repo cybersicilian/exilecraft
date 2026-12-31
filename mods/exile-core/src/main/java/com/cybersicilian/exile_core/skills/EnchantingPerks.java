@@ -234,7 +234,7 @@ public final class EnchantingPerks {
             var mode = cycleBridgeTrait(held);
             p.displayClientMessage(Component.literal(switch (mode) {
                 case "ward" -> "Ward · +2 armour";
-                case "reach" -> "Reach · +0.75 blocks";
+                case "reach" -> "Reach · +0.75 m";
                 case "haste" -> "Haste · +25% digging speed";
                 default -> "Edge · +1 melee damage";
             }), true);

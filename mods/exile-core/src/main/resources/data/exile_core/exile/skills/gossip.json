@@ -86,7 +86,7 @@
           "text": "report a raider camp to a town guard and the guards march on it",
           "level": 65,
           "needs": "an idle guard of a town whose raider camp you scouted",
-          "how": "Alt + Use · Approach a built camp within 24 blocks. Report it to send up to three guards. Travel with them to keep the route loaded. Without a report, point out a visible raider."
+          "how": "Alt + Use · Approach a built camp within 24 m. Report it to send up to three guards. Travel with them to keep the route loaded. Without a report, point out a visible raider."
         },
         {
           "id": "spin_doctor",

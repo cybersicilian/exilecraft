@@ -241,7 +241,7 @@
   },
   "exile_core:clay_cauldron": {
     "action": "shape",
-    "hint": "Shape 9 clay balls by hand. Fire the blank for 16,000 ticks in a pit kiln. Stand the pot above a campfire and fill it with water."
+    "hint": "Shape 9 clay balls by hand. Fire the blank for 800 s in a pit kiln. Stand the pot above a campfire and fill it with water."
   },
   "exile_core:clay_cooking_pot": {
     "action": "shape",
@@ -273,7 +273,7 @@
   },
   "exile_core:crock": {
     "action": "shape",
-    "hint": "Crouch and use clay on a solid top. Select the crock. Shape 7 balls and fire the blank in a pit kiln for 16,000 ticks."
+    "hint": "Crouch and use clay on a solid top. Select the crock. Shape 7 balls and fire the blank in a pit kiln for 800 s."
   },
   "exile_core:cut_bait": {
     "recipe": "exile_core:cut_bait",
@@ -449,7 +449,7 @@
   },
   "exile_core:storage_jar": {
     "action": "shape",
-    "hint": "Shape a jar from 9 clay balls and fire it for 16,000 ticks. Use wax on a full jar to seal the food inside."
+    "hint": "Shape a jar from 9 clay balls and fire it for 800 s. Use wax on a full jar to seal the food inside."
   },
   "exile_core:sunwort": {
     "action": "gather",
@@ -461,7 +461,7 @@
   },
   "exile_core:toilet": {
     "action": "shape",
-    "hint": "Select the toilet while forming clay. Shape 7 balls and fire the blank for 16,000 ticks."
+    "hint": "Select the toilet while forming clay. Shape 7 balls and fire the blank for 800 s."
   },
   "exile_core:unfired_bowl": {
     "action": "shape",

@@ -91,11 +91,11 @@
   "item.hbm.plutonium_238": "Plutonium-238",
   "item.hbm.rtg_pellet": "Pu-238 RTG Pellet",
   "item.hbm.pile_control_rod": "Pile Control Rod",
-  "item.hbm.rtg_pellet.power": "%s FE/t now (%s fresh); halves every 2 years",
-  "hbm.hint.process.purex": "This machine recovers materials from spent rods. Choose a rod at least 75% burnt. Wait until its hull cools below 200 °C. Load it and add two units of nitric acid. Connect a power wire. Supply 100 FE/t for 20 seconds. Collect the products empty-handed. Store the waste separately from the uranium, plutonium and neptunium.",
+  "item.hbm.rtg_pellet.power": "%s kW now (%s kW fresh). Halves every 2 years.",
+  "hbm.hint.process.purex": "This machine recovers materials from spent rods. Choose a rod at least 75% burnt. Wait until its hull cools below 200 °C. Load it and add two units of nitric acid. Connect a power wire. Supply 200 kW for 20 seconds. Collect the products empty-handed. Store the waste separately from the uranium, plutonium and neptunium.",
   "hbm.hint.process.waste_drum": "Store up to 16 nuclear waste in a drum. For hot waste, keep one face against water per four units. Breaking the drum or leaving it dry for five minutes spills waste into the ground.",
   "hbm.hint.process.pile_channel": "Load natural uranium, a Ra-226Be source rod or a control rod into a channel. Neutrons travel up to five blocks and must cross at least one graphite block to count. Power a control rod to withdraw it. Remove bred uranium below 200 °C.",
-  "hbm.hint.process.rtg": "Load up to six Pu-238 pellets. Each fresh pellet supplies 10 FE/t to an adjacent wire, halving every two years. Use an empty hand to remove the oldest pellet.",
+  "hbm.hint.process.rtg": "Load up to six Pu-238 pellets. Each fresh pellet supplies 20 kW to an adjacent wire, halving every two years. Use an empty hand to remove the oldest pellet.",
   "item.hbm.rbmk_fuel_u238": "U-238 Breeder Rod",
   "item.hbm.rbmk_fuel_th232": "Th-232 Breeder Rod",
   "item.hbm.rbmk_fuel_heu233": "HEU-233 Fuel Rod",
@@ -136,6 +136,6 @@
   "block.hbm.nuke_thermonuclear": "Thermonuclear Excavation Device",
   "item.hbm.dt_pellet": "D-T Fusion Pellet",
   "item.hbm.thermonuclear_core": "Thermonuclear Core",
-  "hbm.hint.process.silex": "Supply natural or reactor-grade UF6 through a pipe or sealed bucket. Aim an Enderic Laser at the machine for 16,000 FE per pass. Pipe out the next grade of UF6 and collect depleted uranium by hand or hopper.",
-  "hbm.hint.process.icf": "Load D-T pellets or supply tritium cells and piped deuterium gas. Aim Enderic Lasers at the chamber for 100,000 FE per shot. Each shot sends 320,000 FE to wires on any face."
+  "hbm.hint.process.silex": "Supply natural or reactor-grade UF6 through a pipe or sealed bucket. Aim an Enderic Laser at the machine for 1.6 MJ per pass. Pipe out the next grade of UF6 and collect depleted uranium by hand or hopper.",
+  "hbm.hint.process.icf": "Load D-T pellets or supply tritium cells and piped deuterium gas. Aim Enderic Lasers at the chamber for 10 MJ per shot. Each shot sends 32 MJ to wires on any face."
 }

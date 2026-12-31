@@ -1,6 +1,8 @@
 """Shared wording for client translations, manuals and the player wiki."""
 import re
 
+import physical_units
+
 TERM = re.compile("redstone", re.I)
 # Exile's mineral cabinet identifies the ore as cinnabar. Controls use a
 # signal, while the compacted block is a cell. Match Create's _emphasis_ too.
@@ -62,13 +64,16 @@ def _cased(src, new):
 
 def needs_translation(text):
     lowered = text.lower()
-    return "redstone" in lowered or "signal strength" in lowered or "comparator signal" in lowered
+    return ("redstone" in lowered or "signal strength" in lowered or "comparator signal" in lowered
+            or physical_units.needs_translation(text))
 
 
-def display(text):
+def display(text, *, units=True):
     """Plain player-facing text, including strings derived from registry paths."""
     if not needs_translation(text):
         return text
+    if units:
+        text = physical_units.display(text)
     for pat, rep in RULES:
         text = pat.sub(lambda m: _cased(m.group(0), m.expand(rep)), text)
     text = re.sub("redstone_power", "signal_level", text, flags=re.I)
@@ -97,18 +102,23 @@ def display(text):
     return TERM.sub(replace, text)
 
 
-def prose(text):
+def prose(text, *, units=True):
     """Rewrite the readable spans of book markup and lang values."""
     if not needs_translation(text):
         return text
     # The Engineering manual puts the link caption inside the tag.
-    text = re.sub(r"(<link;[^;>]+;)([^;>]+)", lambda m: m[1] + display(m[2]), text)
+    text = re.sub(r"(<link;[^;>]+;)([^;>]+)", lambda m: m[1] + display(m[2], units=units), text)
+    return readable(text, lambda span: display(span, units=units))
+
+
+def readable(text, transform):
+    """Keep book navigation, code and markup intact when applying a prose rule."""
     out = []
     start = 0
     for match in REFERENCE.finditer(text):
-        out.extend((display(text[start:match.start()]), match[0]))
+        out.extend((transform(text[start:match.start()]), match[0]))
         start = match.end()
-    return "".join(out) + display(text[start:])
+    return "".join(out) + transform(text[start:])
 
 
 # Only display fields in JSON books. Icons, recipe IDs, anchors and page

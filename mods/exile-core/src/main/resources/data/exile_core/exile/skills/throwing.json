@@ -64,7 +64,7 @@
           "text": "knives and chakrams come back to your hand",
           "level": 15,
           "needs": "a throwing knife or chakram",
-          "how": "Throw a knife, chakram or throwing axe within 32 blocks of where it lands, and it comes back to your hand."
+          "how": "Throw a knife, chakram or throwing axe within 32 m of where it lands, and it comes back to your hand."
         },
         {
           "id": "stealth",

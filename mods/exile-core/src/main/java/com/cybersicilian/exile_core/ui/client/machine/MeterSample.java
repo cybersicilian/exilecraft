@@ -63,11 +63,10 @@ record MeterSample(Dial dial,MachinePanel panel,Point point,double low,double hi
                 || d.face()==Face.HEAT && !r.label().isEmpty() && r.unit().isEmpty())) title=Component.translatable(r.label());
         var caption=switch(d.face()) {
             case FLOW,BALANCE -> r==null?tr("dial.wait"):format(r,d.decimals(),false,true);
-            case POWER_RESERVE -> amount<threshold?tr("dial.short",figure(threshold-amount,d.decimals()),unit(r))
-                    :tr("dial.enough",figure(amount,d.decimals()),unit(r));
+            case POWER_RESERVE -> amount<threshold?tr("dial.short",MachineUnits.number(r,threshold-amount,d.decimals()),unit(r))
+                    :tr("dial.enough",MachineUnits.number(r,amount,d.decimals()),unit(r));
             case SIGNAL,TANK,LOAD,CHARGE,WEAR -> format(r,d.decimals(),!r.unit().endsWith(".percent"),false);
-            case CYCLE -> r.unit().endsWith(".ticks") && capacity>0
-                    ?tr("dial.seconds",figure(amount/20,2),figure(capacity/20,2)):format(r,d.decimals(),true,false);
+            case CYCLE -> format(r,d.decimals(),true,false);
             case HISTORY -> tr("dial.window_minutes",p.record().size());
             case OUTPUT -> d.source().equals("output")?tr("dial.window_minutes",p.record().size()):unit(r);
             case BATCH_SUPPLY -> tr("dial.stock_count",ready(flags),flags.size());
@@ -86,7 +85,7 @@ record MeterSample(Dial dial,MachinePanel panel,Point point,double low,double hi
         if (r!=null) {
             if (!r.label().isEmpty()) info.append(Component.translatable(r.label())).append(" · ");
             info.append(format(r,8,true,false));
-            if (threshold>0) info.append(" · ").append(tr("dial.mark",figure(threshold,8),unit(r)));
+            if (threshold>0) info.append(" · ").append(tr("dial.mark",MachineUnits.number(r,threshold,8),unit(r)));
         } else if (d.face()==Face.CYCLE_STAGE) info.append(p.state().why());
         else if (d.face()==Face.HISTORY) info.append(new PanelMeters(p).summary());
         else info.append(tr("dial.help."+d.face().id()));
@@ -112,10 +111,10 @@ record MeterSample(Dial dial,MachinePanel panel,Point point,double low,double hi
     private static List<Point> group(PanelSignals source,String prefix) {
         return source.points().stream().filter(p->p.key().startsWith(prefix)).toList();
     }
-    static Component unit(Point p) { return p.unit().isEmpty()?Component.empty():Component.translatable(p.unit()); }
+    static Component unit(Point p) { return MachineUnits.unit(p); }
     private static Component format(Point p,int places,boolean both,boolean sign) {
-        String text=(p.value()>0 && sign?"+":"")+figure(p.value(),places);
-        if (both && p.capacity()>0) text+=" / "+figure(p.capacity(),places);
+        String text=(p.value()>0 && sign?"+":"")+MachineUnits.number(p,p.value(),places);
+        if (both && p.capacity()>0) text+=" / "+MachineUnits.number(p,p.capacity(),places);
         return p.unit().isEmpty()?Component.literal(text):tr("dial.value",text,unit(p));
     }
     static String figure(double value,int places) {
@@ -126,7 +125,7 @@ record MeterSample(Dial dial,MachinePanel panel,Point point,double low,double hi
         if (point!=null && point.capacity()==0 && panel.signals().get(point.key()+".fraction")!=null
                 && !Double.isFinite(dial.max())) return round(t*100)+"%";
         double value=low+t*(high-low);
-        if (dial.face()==Face.CYCLE && point!=null && point.unit().endsWith(".ticks")) value/=20;
-        return figure(value,max(1,dial.decimals()));
+        int places=max(1,dial.decimals());
+        return point==null?figure(value,places):MachineUnits.number(point,value,places);
     }
 }

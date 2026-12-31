@@ -70,7 +70,7 @@
           "text": "read a far structure's name through the lens",
           "level": 25,
           "needs": "a camera",
-          "how": "Look through the lens at a structure within 384 blocks to read its name."
+          "how": "Look through the lens at a structure within 384 m to read its name."
         },
         {
           "id": "spirit_photography",
@@ -78,7 +78,7 @@
           "text": "a photo shows ghosts and invisible things nearby",
           "level": 40,
           "needs": "a camera",
-          "how": "Take the shot to reveal ghosts and invisible subjects within 24 blocks in the photograph."
+          "how": "Take the shot to reveal ghosts and invisible subjects within 24 m in the photograph."
         },
         {
           "id": "postcard",

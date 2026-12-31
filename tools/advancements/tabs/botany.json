@@ -133,7 +133,7 @@
       "frame": "challenge",
       "icon": "botania:gaia_pylon",
       "title": "The Gaia Guardian",
-      "description": "Set four Gaia Pylons four blocks out along each diagonal and one block above a supercharged Ritual Cairn. Use a Terrasteel Ingot on the altar and defeat the Guardian.",
+      "description": "Set four Gaia Pylons 1 m above the level of a supercharged Ritual Cairn. From the centre, go 4 m north or south and 4 m east or west to each corner. Use a Terrasteel Ingot on the altar and defeat the Guardian.",
       "criteria": [
         {
           "kind": "hint",

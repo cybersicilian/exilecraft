@@ -9,7 +9,8 @@
     "ars_nouveau.sound.comparator_click": "Level Reader Click",
     "ars_nouveau.page.potion_jar": "A jar that stores up to 100 potions. Potion can be removed by using an Empty Bottle, Potion Flask, or Arrows on the jar. Wixies will use these jars during Potion Autocrafting. The jar may be locked by using a Dominion Wand while sneaking. Locked Jars will only receive the potion it is locked to from Wixies. Read the fill level with Wet Finger.",
     "ars_nouveau.page.source_jar": "Resonance Jars store Resonance gathered from nearby Resonance Links. Resonance is used in rituals and automation by powering devices like the Imbuement Chamber and Enchanting Apparatus. Resonance may be moved using a Resonance Relay or by breaking and moving it. Devices will use Resonance from nearby jars. With Wet Finger, hold Alt and use a wet, empty hand on a jar to check its level.",
-    "ars_nouveau.page.spell_prism": "Aim a projectile spell at the prism. The spell leaves through the front face. Turn the prism to change its path."
+    "ars_nouveau.page.spell_prism": "Aim a projectile spell at the prism. The spell leaves through the front face. Turn the prism to change its path.",
+    "ars_nouveau.glyph_desc.glyph_lightning": "Summons a lightning bolt at the location. Entities struck will be given the Shocked effect. Shocked causes all additional lightning damage to deal bonus damage, and increases the level of Shocked up to III. Lightning also deals bonus damage to entities that are wet or wearing electrically powered items. Can be augmented with Amplify, Dampen, and Extend Time."
   },
   "botania": {
     "botania.page.hourglass6": "$(l:mana/pool)$(item)Resonance Powder$(0)$(/l) can be used in lieu of sand; doing this turns an hourglass from a $(thing)timer$(0) into a $(thing)counter$(0).$(p)Instead of sand flowing over time, the hourglass will drop one unit of powder every time a $(thing)Resonance Burst$(0) collides with it. For example, ten pieces of powder in an hourglass will require 10 $(thing)Resonance Bursts$(0) for a signal pulse.",
@@ -24,7 +25,7 @@
     "botania.tagline.manaDetector": "Detects Resonance Bursts and gives off power",
     "block.botania.red_stringed_comparator": "Red String Reader",
     "botania.page.apothecary7": "With $(item)Wet Finger$(0), use a wet, empty hand and hold Alt to read the $(item)Petal Apothecary$(0).$(p)Drop a $(item)Water Bucket$(0) into it to refill the basin.",
-    "botania.page.spreader12": "Use $(item)Scaffolding$(0) on the spreader to fit a frame. You can mount a lever or button on the frame. Give the switch a charged cell or a block storing FE on an adjacent face.$(p)The frame can also contain water. Sneak and use the spreader to remove the frame.",
+    "botania.page.spreader12": "Use $(item)Scaffolding$(0) on the spreader to fit a frame. You can mount a lever or button on the frame. Give the switch a charged cell or a block storing energy on an adjacent face.$(p)The frame can also contain water. Sneak and use the spreader to remove the frame.",
     "botania.page.pool2": "Drop ingredients into a $(item)Resonance Pool$(0) to infuse them. Iron becomes Manasteel and an Ender Pearl becomes a Resonance Pearl.$(p)Use the $(item)Wand of the Forest$(0) to check the level in a pool or spreader.",
     "botania.page.thermalily1": "The cooldown of a $(item)Thermalily$(0) varies from 20 seconds to five minutes. With $(item)Wet Finger$(0), check the flower’s dial after it drinks. Each step stands for 20 seconds of cooldown.",
     "botania.page.forestEye0": "The $(item)Eye of the Ancients$(0) watches for nearby animals. The more it finds, the higher the reading on its dial. Check it with $(item)Wet Finger$(0).",
@@ -109,7 +110,16 @@
     "book.neovitae.guide.rituals.ritual_basics.redstone.text": "Mount a lever on a charged [#](8B0000)Cinnabar Block[#](). Lead [#](8B0000)Signal Wire[#]() from the lever to the [#](8B0000)Master Ritual Stone[#](). Switch on to pause the ritual and conserve [#](4A0080)Anima[#](). Switch off to resume.",
     "book.neovitae.guide.utility.demon_lantern.upkeep.text": "The lantern [#](2E8B57)binds to whoever sets it down[#]() (or right-click it in hand beforehand to bind it for another), drawing thereafter on that soul's [#](4A0080)Soul Network[#](): a steady toll of [#](4A0080)Resonance[#]() each second it runs, falling dormant the moment the well runs dry.\\\n\\\nFeed it a [#](8B0000)signal[#]() to stop it. While the signal lasts the lantern stays dark and draws no Resonance.",
     "book.neovitae.guide.alchemy_arrays.utility_arrays.miner.text": "Scribe the [#](8B0000)Miner Array[#]() with an [#](8B0000)Iron Pickaxe[#]() and awaken it with [#](8B0000)Cinnabar Dust[#](). It digs out the block [#](8B0000)directly beneath it[#](), at the pace a pickaxe would, and places what falls into a [#](8B0000)container[#]() beside it or above it.\\\n\\\nLeft to itself it mines as an iron pickaxe would. Use [#](8B0000)any pickaxe[#]() on the array to set it in the working's grip; from then on the array mines with that pickaxe, its tier, speed and enchantments alike, wearing it as you would. It stops short of breaking the tool. Use the array empty-handed to take the pickaxe back.",
-    "book.neovitae.guide.alchemy_arrays.sigil_blood_lamp.redstone.text": "Use [#](8B0000)Cinnabar Dust[#]() on a blood light to put it under signal control. It glows and sheds particles while the signal is on. Use [#](8B0000)Cinnabar Dust[#]() again for steady light."
+    "book.neovitae.guide.alchemy_arrays.sigil_blood_lamp.redstone.text": "Use [#](8B0000)Cinnabar Dust[#]() on a blood light to put it under signal control. It glows and sheds particles while the signal is on. Use [#](8B0000)Cinnabar Dust[#]() again for steady light.",
+    "gui.neovitae.routing.rate_label": "kJ/pulse",
+    "gui.neovitae.routing.rate_max": "Max: %s FE",
+    "book.neovitae.guide.spiritus.routing_nodes.master_energy.text": "Set [#](8B0000)kJ/pulse[#]() to the energy you want the network to move on each pulse. The default is [#](8B0000)50 kJ[#](). You can adjust it in steps of 0.1 kJ. The limit beside the field increases with each [#](8B0000)Stack Upgrade[#](). The network transfers the smaller of your setting and that limit.",
+    "book.neovitae.guide.altar.rune_charging.formula.text": "The altar pulses once every second, reduced by 0.05 s per [#](8B0000)Acceleration Rune[#]().\\\n\\\nEach pulse stores: [[#](8B0000)10 R[#]() x [#](8B0000)Charging Runes[#]() x (1 + [#](8B0000)Speed Runes[#]()/10)]\\\n\\\nMaximum stored charge: [#](8B0000)1,000 R[#]() per [#](8B0000)Charging Rune[#](), multiplied by [altar capacity / 20,000] if that ratio exceeds 1.",
+    "book.neovitae.guide.alchemy_arrays.sentient_upgrades.aquatic.text": "Wear the full Sentient Armor set to train and use these upgrades. Gills learns after 30 seconds underwater and costs 15 points, letting you breathe continuously underwater. Aquatic Agility trains while swimming: 10 / 50 / 100 / 200 / 350 seconds unlock its five levels, costing 3 / 7 / 13 / 26 / 42 points. Each level adds 20% swim speed, up to +100%.",
+    "book.neovitae.guide.altar.rune_acceleration.intro.text": "The [#](8B0000)Acceleration Rune[#]() collapses time around certain altar operations. The [#](8B0000)Charging Rune[#]() and [#](8B0000)Displacement Rune[#]() normally pulse once every second. Each Acceleration Rune shortens the interval by 0.05 s, down to a minimum of 0.05 s. The altar's secondary rhythms become a frantic heartbeat.",
+    "ritual.neovitae.deus_green_grove.spiritus.raw": "Raw Spiritus: Hastens the refresh rate (0.5 s down to 0.25 s as raw rises).",
+    "ritual.neovitae.green_grove.spiritus.raw": "Raw Spiritus: Hastens the refresh rate (1 s down to 0.5 s as raw rises).",
+    "book.neovitae.guide.spiritus.upgrades.speed_intro.text": "The [#](B8860B)Routing Speed Upgrade[#]() shortens the interval between transfers. Routing Nodes start with one transfer per second. Each upgrade cuts the interval by 0.05 s. With 19 upgrades a node can transfer every 0.05 s."
   },
   "numismatics": {
     "block.numismatics.andesite_depositor.tooltip.summary": "_Shift-click_ the _top_ to set the price. _Right-click_ with a card or gem beads in hand to pay and send a signal pulse.",
@@ -167,7 +177,15 @@
     "mision.celestech.estrella_deshecha.desc": "Put the loaded tablet in the portable stellar cannon and hold the beam until the star breaks apart.",
     "gui.celestech.tanque.comparador": "Fill Level",
     "gui.celestech.tanque.senal": "Tank level: %s",
-    "mision.celestech.ensamblador.desc": "Make the Structure Assembler at a Workbench. Use the Structure Loader to load it with machines."
+    "mision.celestech.ensamblador.desc": "Make the Structure Assembler at a Workbench. Use the Structure Loader to load it with machines.",
+    "condensador.celestech.energia": "Energy",
+    "implante.celestech.pe.capacidad_k": "BATTERY",
+    "gui.celestech.transductor.nota_estres": "How much of the shaft power supplied by the transducer the network is using.",
+    "fundicion.celestech.crisol.ceramico": "Ceramic crucible: 3,726.85 °C",
+    "fundicion.celestech.crisol.moissanita": "Moissanite crucible: 17,726.85 °C",
+    "jei.celestech.temperatura": "%1$s °C",
+    "jei.celestech.tt.duracion": "Duration: %1$s",
+    "gui.celestech.mejoras.nota": "Energy is the cost of one operation. Faster operation needs more power."
   },
   "ars_additions": {
     "ars_additions.page.source_spawner": "The Resonance Spawner reads nearby Mob Jars to choose a creature. Each spawn draws Resonance from nearby jars. The cost depends on the creature. A signal pauses spawning. The dial follows the remaining delay."
@@ -199,17 +217,20 @@
     "create.ponder.pulse_timer.text_3": "Use the timer empty-handed to start or stop it",
     "create.ponder.pulse_timer.text_4": "Each pulse lasts half a second",
     "create.ponder.pulse_timer.text_5": "Run Signal Wire from the timer to the device",
-    "create.ponder.analog_lever.text_1": "Put a charged cell or a block storing FE beside an Analog Lever",
+    "create.ponder.analog_lever.text_1": "Put a charged cell or a block storing energy beside an Analog Lever",
     "create.ponder.analog_lever.text_2": "Use the lever to raise its level. Place the receiver directly beside it for fine control",
     "create.ponder.analog_lever.text_3": "Sneak and use the lever to lower the level. Signal Wire carries on or off",
     "create.ponder.powered_latch.text_1": "A Powered Latch remembers its state between pulses",
-    "create.ponder.redstone_contact.text_1": "Facing Signal Contacts need a charged cell or a block storing FE beside the contact sending the signal",
+    "create.ponder.redstone_contact.text_1": "Facing Signal Contacts need a charged cell or a block storing energy beside the contact sending the signal",
     "create.ponder.redstone_link.text_1": "Signal Links send control signals wirelessly",
     "create.ponder.redstone_link.text_4": "Receivers reproduce the signal of transmitters within 256 blocks",
-    "create.ponder.threshold_switch.text_1": "Set the Threshold Switch against a container and give it an adjacent charged cell or FE store",
+    "create.ponder.threshold_switch.text_1": "Set the Threshold Switch against a container and give it an adjacent charged cell or energy store",
     "create.ponder.threshold_switch.text_3": "...the switch changes its output",
     "create.ponder.threshold_switch.text_5": "Connect Signal Wire to control the supply and keep the buffer stocked",
-    "create.ponder.display_link_redstone.text_1": "A signal stops a Display Link from sending updates"
+    "create.ponder.display_link_redstone.text_1": "A signal stops a Display Link from sending updates",
+    "advancement.create.long_travel.desc": "Leave a Train Seat over 5 km away from where you started travelling",
+    "create.display_source.kinetic_stress.current": "Shaft Power Used",
+    "create.display_source.kinetic_stress.remaining": "Shaft Power Available"
   },
   "create_connected": {
     "advancement.create_connected.pulse_generator_infinite_loop.desc": "A looping sequence has overloaded the controller",
@@ -218,16 +239,22 @@
     "create_connected.gui.sequenced_pulse_generator.title": "Sequence Controller",
     "create_connected.ponder.kinetic_battery.text_7": "The battery’s dial shows how much energy it holds",
     "create_connected.ponder.sequenced_pulse_generator.header": "Reading a Timed Sequence",
-    "create_connected.ponder.sequenced_pulse_generator.text_6": "Check the dial to see how far the sequence has run"
+    "create_connected.ponder.sequenced_pulse_generator.text_6": "Check the dial to see how far the sequence has run",
+    "create_connected.ponder.kinetic_bridge.text_10": "720 W + 720 W + 1,440 W > 2,560 W",
+    "create_connected.ponder.kinetic_bridge.text_18": "720 W + 720 W + 0 W < 2,560 W"
   },
   "createbigcannons": {
     "createbigcannons.ponder.cannon_crafting/cannon_casting.text_5": "Use Wet Finger to read the dial on the cast."
   },
   "draconicevolution": {
-    "gui.draconicevolution.reactor.rs_mode.info": "Choose which measurement appears on this reactor part’s dial."
+    "gui.draconicevolution.reactor.rs_mode.info": "Choose which measurement appears on this reactor part’s dial.",
+    "gui.draconicevolution.reactor.field_rate.info": "Power needed to maintain the current field strength. Stronger fields need exponentially more power.",
+    "gui.draconicevolution.reactor.gen_rate.info": "Power currently generated by the reactor.",
+    "item_prop.draconicevolution.night_vision.light_level.info": "Sets the light level at which night vision activates. It draws a little power while active."
   },
   "immersiveengineering": {
-    "gui.immersiveengineering.config.machine_interface.option.comparator": "Scaled Level"
+    "gui.immersiveengineering.config.machine_interface.option.comparator": "Scaled Level",
+    "advancement.immersiveengineering.secret_bttf.desc": "When this baby hits 39.34 m/s, you're gonna see some serious s-"
   },
   "jade": {
     "tooltip.jade.mode_comparator": "Level Reader"
@@ -235,7 +262,8 @@
   "light_bulb_addon_create_crafts_and__addions": {
     "tooltip.light_bulb_addon_create_crafts_and__addions.flare_stack.redstone": "A signal closes the valve and puts out the flame. The dial shows tank fill.",
     "light_bulb_addon_create_crafts_and__addions.ponder.flare_stack.text_5": "A signal closes the valve and puts out the flame. Check the fill level on the dial",
-    "jei.light_bulb_addon_create_crafts_and__addions.info.flare_stack": "Flare stack: burns diesel, biodiesel, gasoline, kerosene, naphtha, LPG, ethanol, crude oil, heavy oil and plant oil (up to 100 mB/t). Pipe or bucket the fuel into the base and stack flare stack pipes on top - the flame burns at the tip. Oil and diesel make thick soot, ethanol and gas hardly any. A signal at the base puts out the flame. The dial shows the fill level."
+    "jei.light_bulb_addon_create_crafts_and__addions.info.flare_stack": "Flare stack: burns diesel, biodiesel, gasoline, kerosene, naphtha, LPG, ethanol, crude oil, heavy oil and plant oil (up to 2000 mB/s). Pipe or bucket the fuel into the base and stack flare stack pipes on top - the flame burns at the tip. Oil and diesel make thick soot, ethanol and gas hardly any. A signal at the base puts out the flame. The dial shows the fill level.",
+    "tooltip.light_bulb_addon_create_crafts_and__addions.battery.fe": "Energy input and output on every side: put a Create Electro Energetics converter, a Create: Power Grid device connector, or a Power Grid inverter with its front facing the battery right next to it"
   },
   "lootr": {
     "lootr.configuration.power_comparators": "Allow Fill Readings",
@@ -251,7 +279,25 @@
     "tooltip.oritech.redstone_output_power": "The dial shows stored energy.",
     "tooltip.oritech.redstone_output_slot": "The dial shows how full the selected slot is.",
     "tooltip.oritech.redstone_output_progress": "The dial shows progress on the current recipe.",
-    "tooltip.oritech.redstone_output_active": "The dial shows whether the machine is working."
+    "tooltip.oritech.redstone_output_active": "The dial shows whether the machine is working.",
+    "tooltip.oritech.unstable_container.5": "Draw power from the top or bottom. Supply it from the sides.",
+    "tooltip.oritech.steam_engine": "Turns steam into electricity and water. Chain engines by",
+    "tooltip.oritech.addon_boiler_desc": "Makes a generator produce steam. Supply water and collect steam at this add-on.",
+    "tooltip.oritech.steam_production": "Steam produced per second. Excess steam escapes when the tank is full.",
+    "tooltip.oritech.steam_consumption": "Steam used per second by this engine and all engines chained to it.",
+    "title.oritech.energy.inAvgSecond.tooltip": "Average input power over the last second.",
+    "title.oritech.energy.inLastTick.tooltip": "Most recent input power.",
+    "title.oritech.energy.inSources.tooltip": "Number of incoming energy transfers in the latest sample.",
+    "title.oritech.energy.inPeak.tooltip": "Highest input power in the last second.",
+    "title.oritech.energy.outAvgSecond.tooltip": "Average output power over the last second.",
+    "title.oritech.energy.outLastTick.tooltip": "Most recent output power.",
+    "title.oritech.energy.outPeak.tooltip": "Highest output power in the last second.",
+    "message.oritech.drone.invalid_distance": "Target must be at least 50 m away.",
+    "rei.title.oritech.cookingtime": "%2$s ticks",
+    "emi.title.oritech.cookingtime": "%2$s ticks",
+    "message.oritech.target_designator.position_invalid": "Invalid position for drone port, target port must be at least 50 m away",
+    "oritech.text.energy_cost": "Research cost: %s RF",
+    "text.oritech.reactor.rf_production": "Output: %s RF/t"
   },
   "quark": {
     "quark.jei.hint.gravisand": "A signal makes adjacent Gravisand fall together. If it cannot fall, it floats upwards. Its dial reads 15.",
@@ -265,15 +311,99 @@
     "simulated.ponder.steering_wheel_comparator.header": "Reading a Steering Wheel",
     "simulated.ponder.steering_wheel_comparator.text_1": "The wheel’s dial shows the steering angle",
     "simulated.ponder.steering_wheel_comparator.text_3": "The rear indicator shows whether someone is at the wheel",
-    "simulated.ponder.torsion_spring.text_6": "The torsion spring’s dial shows its current angle"
+    "simulated.ponder.torsion_spring.text_6": "The torsion spring’s dial shows its current angle",
+    "simulated.unit.floating": "%s kg",
+    "simulated.unit.mass": "%s kg",
+    "simulated.unit.length_blocks": "m",
+    "simulated.contraption_diagram.mass": "%s kg",
+    "simulated.contraption_diagram.force_arrow_magnitude": "%s N",
+    "create.item_attributes.block_mass": "mass is %s kg",
+    "create.item_attributes.block_mass.inverted": "mass is not %s kg",
+    "advancement.simulated.far_from_home.desc": "Set a Navigation Table's target to a location over 5 km away\n§7(Hidden Advancement)"
   },
   "sodium-extra": {
     "options.particles.minecraft.dust.tooltip": "Particles from live signal components, torches, levers and Cinnabar Ore."
   },
   "createpropulsion": {
-    "createpropulsion.solid_fuel_thruster.tooltip.summary": "Send a signal pulse to ignite one fuel item. Cutting the signal leaves it burning. Wrench the hatch open to feed more fuel automatically from storage behind it."
+    "createpropulsion.solid_fuel_thruster.tooltip.summary": "Send a signal pulse to ignite one fuel item. Cutting the signal leaves it burning. Wrench the hatch open to feed more fuel automatically from storage behind it.",
+    "createpropulsion.gui.goggles.thruster.unit_pn": "N",
+    "createpropulsion.ion_thruster.tooltip.summary": "Provides directional thrust when powered by a signal and supplied with energy.",
+    "createpropulsion.ponder.shared.lidar.intro": "The Lidar casts a ray straight out of its sensor, up to 64 m away.",
+    "createpropulsion.ponder.shared.rcs_hydrazine.normal": "Without Hydrazine, a full signal pushes with %s N.",
+    "createpropulsion.ponder.shared.rcs_hydrazine.normal_nozzle": "Without Hydrazine, each nozzle pushes with %s N at full signal.",
+    "createpropulsion.ponder.shared.rcs_hydrazine.boosted": "With Hydrazine inside, the same signal pushes with %s N.",
+    "createpropulsion.ponder.shared.rcs_hydrazine.boosted_nozzle": "With Hydrazine inside, each nozzle pushes with %s N.",
+    "createpropulsion.ponder.shared.cable_relay.intro": "Cable Relays link up with their neighbors and carry power and signal through the same blocks at the same time.",
+    "createpropulsion.ponder.shared.cable_relay.power": "Power from any generator travels through the relays to everything connected, here a Vector Thruster.",
+    "createpropulsion.ponder.shared.rcs.thrust": "Each nozzle gives up to %s N at full signal level with default configuration.",
+    "createpropulsion.ponder.shared.single_rcs.burst": "As long as it is powered, it pushes constantly: up to %s N at full signal level with default configuration.",
+    "createpropulsion.ponder.shared.coral_generator.intro": "The Coral Generator turns Coral fluid into power.",
+    "createpropulsion.ponder.shared.coral_generator.output": "It outputs power through the two faces it points along, here the top and bottom, to any cable or machine that accepts power.",
+    "createpropulsion.ponder.shared.hydropump.needs_power": "Without a power connection it does nothing. Connect a cable from any power source.",
+    "createpropulsion.ponder.shared.hydropump.generator": "A Coral Generator turns Coral into electricity and outputs power from its top and bottom faces.",
+    "createpropulsion.cable_relay.tooltip.summary": "Carries _power_ and _signal_ together through connected relays, with no loss.",
+    "createpropulsion.hydropump.tooltip.summary": "Pumps fluids using _power_ instead of rotation, at an adjustable _pumping speed_.",
+    "createpropulsion.coral_generator.tooltip.summary": "Converts Coral fluid into electricity and outputs power from the top and bottom faces."
   },
   "framedblocks": {
     "block.framedblocks.framed_redstone_block": "Framed Signal Source"
+  },
+  "aeronautics": {
+    "aeronautics.unit.kpg": "%s kg",
+    "aeronautics.unit.mpg": "%s t",
+    "aeronautics.unit.gpg": "%s kt",
+    "aeronautics.unit.pn": "%s N",
+    "aeronautics.unit.kpn": "%s kN",
+    "aeronautics.unit.mpn": "%s MN",
+    "aeronautics.unit.gpn": "%s GN",
+    "aeronautics.potato_cannon.reload_ticks": "Reload time: %s ticks"
+  },
+  "superbwarfare": {
+    "jei.superbwarfare.charging_station": "Generates power by consuming fuel or food, and can also accept energy input. This block supplies energy to adjacent blocks, and can also charge rechargeable vehicles within range.",
+    "superbwarfare.page.vehicle.intro.6": "The Charging Station can also receive $(thing)power$() from other mods.",
+    "superbwarfare.page.misc.target_deployer.3": "$(item)DPS Generator$() is a special target converting damage to energy.$(p)When downed, its $(item)Level$() increases, doubling effective HP and boosting power output.",
+    "superbwarfare.ponder.creative_charging_station_interact.text_1": "Right-click the Creative Charging Station while holding an item with energy to fill its energy",
+    "superbwarfare.ponder.dps_generator_deployer_intro.text_1": "The DPS Generator is a target that generates and stores energy when damaged",
+    "superbwarfare.ponder.dps_generator_deployer_intro.text_2": "Attacking the target lets it store energy",
+    "superbwarfare.ponder.dps_generator_deployer_export_energy.header": "Exporting Energy",
+    "superbwarfare.ponder.dps_generator_deployer_export_energy.text_1": "Place any block with energy storage directly below the DPS Generator to export energy"
+  },
+  "electrodynamics": {
+    "guidebook.electrodynamics.chapter.electricity.topic.onfe": "Connecting Machines",
+    "guidebook.electrodynamics.chapter.electricity.l20": "Read stored energy in joules (J) and transfer rates in watts (W). One watt transfers one joule per second. A wire can supply machines on the same network. Check the voltage rating before connecting a machine.",
+    "guidebook.electrodynamics.chapter.gases.l6": "The %1$s shows gas temperature in °C. The coldest gas is −272.15 °C. Temperatures rise in steps of 1 °C. At constant pressure, heating the gas increases its volume.",
+    "guidebook.electrodynamics.chapter.armor.combatchestplate": "The Jetpack uses Hydrogen Gas at 101 kPa as fuel. It can be filled in either a Gas Cylinder or directly in the Electrolyzer. The Jetpack has 4 modes: Regular, Hover, Elytra, and Off. Elytra mode allows you to glide as if you had an Elytra on, and gives you the ability to slowly ascend. It is worth mentioning that the Combat Chestplate has a maximum pressure tolerance of 4 ATM. I wonder what happens with higher pressure gas?",
+    "guidebook.electrodynamics.chapter.armor.jetpack": "The Jetpack uses Hydrogen Gas at 101 kPa as fuel. It can be filled in either a Gas Cylinder or directly in the Electrolyzer. The Jetpack has 4 modes: Regular, Hover, Elytra, and Off. Elytra mode allows you to glide as if you had an Elytra on, and gives you the ability to slowly ascend. It is worth mentioning that the Jetpack has a maximum pressure tolerance of 4 ATM. I wonder what happens with higher pressure gas?",
+    "guidebook.electrodynamics.chapter.gases.l3": "The %1$s shows gas pressure in kilopascals (kPa). The lowest setting is 101.325 kPa. Each step adds the same amount. At a fixed temperature, doubling pressure halves the volume of the gas."
+  },
+  "avaritia": {
+    "gui.avaritia.rule.fe": "Energy"
+  },
+  "tfmg": {
+    "tfmg.fe": "Energy: %1$s FE",
+    "block.tfmg.cable_connector.tooltip.behaviour2": "Switch between energy input and output."
+  },
+  "complicated_bees": {
+    "upgrade.complicated_bees.rf_label": "Idle power: +%s RF/t"
+  },
+  "create_submarine": {
+    "create_submarine.ponder.electrolyzer.text_2": "Connect a power supply.",
+    "create_submarine.ponder.steel_cable_electrified.text_1": "Supply power directly to the Rope Winch holding the cable to electrify it."
+  },
+  "ballastmod": {
+    "tooltip.ballastmod.ballast_stones_layer1": " §81 layers: §r§eHeavy§r§8 (2 kg)§r",
+    "tooltip.ballastmod.ballast_stones_layer2": " §82 layers: §r§eHeavy§r§8 (3 kg)§r",
+    "tooltip.ballastmod.ballast_stones_layer3": " §83 layers: §r§cSuper Heavy§r§8 (4 kg)§r",
+    "tooltip.ballastmod.ballast_stones_layer4": " §84 layers: §r§cSuper Heavy§r§8 (5 kg)§r",
+    "tooltip.ballastmod.ballast_stones_layer5": " §85 layers: §r§4Extremely Heavy§r§8 (6 kg)§r",
+    "tooltip.ballastmod.ballast_stones_layer6": " §86 layers: §r§4Extremely Heavy§r§8 (7 kg)§r",
+    "tooltip.ballastmod.ballast_stones_layer7": " §87 layers: §r§7Absurdly Heavy§r§8 (8 kg)§r",
+    "tooltip.ballastmod.ballast_stones_layer8": " §88 layers: §r§7Absurdly Heavy§r§8 (9 kg)§r"
+  },
+  "brandonscore": {
+    "mod_gui.brandonscore.energy_bar.operational_potential": "Energy",
+    "op.brandonscore.op_capacity": "Energy Capacity",
+    "op.brandonscore.op_stored": "Stored Energy",
+    "op.brandonscore.op_transfer": "Transfer Power"
   }
 }

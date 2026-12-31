@@ -72,10 +72,10 @@
         {
           "id": "grinding_gears",
           "name": "Grinding Gears",
-          "text": "you hear a machine within 32 blocks grind to a stop, and which way it is",
+          "text": "you hear a machine within 32 m grind to a stop, and which way it is",
           "level": 5,
           "needs": "",
-          "how": "Works by itself: when a machine within 32 blocks stalls under too much load, you hear it grind to a stop from where it stands."
+          "how": "Works by itself: when a machine within 32 m stalls under too much load, you hear it grind to a stop from where it stands."
         },
         {
           "id": "lockout",
@@ -120,10 +120,10 @@
         {
           "id": "controlled_blast",
           "name": "Controlled Blast",
-          "text": "blasts within 16 blocks of you never break machines or containers, or the goods lying about",
+          "text": "blasts within 16 m of you never break machines or containers, or the goods lying about",
           "level": 90,
           "needs": "",
-          "how": "Works by itself: blasts within 16 blocks of you spare machines, containers and goods lying about."
+          "how": "Works by itself: blasts within 16 m of you spare machines, containers and goods lying about."
         }
       ]
     }

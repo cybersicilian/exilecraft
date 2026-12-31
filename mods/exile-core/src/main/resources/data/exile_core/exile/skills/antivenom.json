@@ -24,7 +24,7 @@
     },
     {
       "level": 45,
-      "text": "Taster: allies within 4 blocks take a quarter less poison harm"
+      "text": "Taster: allies within 4 m take a quarter less poison harm"
     },
     {
       "level": 70,
@@ -54,7 +54,7 @@
           "text": "identify a recent venomous attacker and reveal it nearby",
           "level": 10,
           "needs": "a recent bite on you or a party member",
-          "how": "Alt + Use · Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 blocks."
+          "how": "Alt + Use · Inspect yourself or a party member within a minute of a bite. Read the poison time and reveal the attacker for five seconds within 24 m."
         },
         {
           "id": "strong_stomach",

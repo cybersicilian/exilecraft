@@ -153,7 +153,7 @@
       "frame": "challenge",
       "icon": "ae2:molecular_assembler",
       "title": "Replace What You Use",
-      "description": "Crouch and use parchment or paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 blocks. Or trigger an automatic Factory Gauge order.",
+      "description": "Crouch and use parchment or paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 m. Or trigger an automatic Factory Gauge order.",
       "criteria": [
         {
           "kind": "hint",
@@ -958,7 +958,7 @@
       "icon": "ae2:pattern_provider",
       "title": "Replace What You Use",
       "frame": "challenge",
-      "description": "Crouch and use parchment or paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 blocks. Or trigger an automatic Factory Gauge order.",
+      "description": "Crouch and use parchment or paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 m. Or trigger an automatic Factory Gauge order.",
       "criteria": [
         {
           "kind": "advancement",

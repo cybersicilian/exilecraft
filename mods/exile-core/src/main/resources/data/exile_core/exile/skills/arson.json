@@ -76,7 +76,7 @@
           "text": "pour ethanol in a line; light one end and the flame runs along it",
           "level": 25,
           "needs": "a bucket of ethanol",
-          "how": "Sneak and use a bucket of ethanol on the ground: it pours a line of up to 16 blocks ahead of you. Light one end."
+          "how": "Sneak and use a bucket of ethanol on the ground: it pours a line of up to 16 m ahead of you. Light one end."
         },
         {
           "id": "backdraft",

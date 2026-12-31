@@ -68,7 +68,7 @@
         {
           "id": "interface",
           "name": "Interface",
-          "text": "operate a terminal from up to eight blocks away through your implant",
+          "text": "operate a terminal from up to 8 m away through your implant",
           "level": 25,
           "needs": "a charged energy core and an empty hand",
           "how": "Crouch and use an empty hand while aiming at a terminal beyond arm’s reach. You still need access."
@@ -84,7 +84,7 @@
         {
           "id": "signal_boost",
           "name": "Signal Boost",
-          "text": "pick out enemies through walls within eight blocks with Intuition",
+          "text": "pick out enemies through walls within 8 m with Intuition",
           "level": 65,
           "needs": "a powered Intuition implant",
           "how": "Keep Intuition powered. Nearby threats gain a private outline even behind cover."
@@ -95,7 +95,7 @@
           "text": "share the enemies you spot with nearby party members through their implants",
           "level": 90,
           "needs": "powered Intuition and party members with charged cores",
-          "how": "Face enemies within sixteen blocks. Party members within sixteen of you see their outlines. Signal Boost also shares close threats behind cover."
+          "how": "Face enemies within 16 m. Party members within sixteen of you see their outlines. Signal Boost also shares close threats behind cover."
         }
       ]
     }

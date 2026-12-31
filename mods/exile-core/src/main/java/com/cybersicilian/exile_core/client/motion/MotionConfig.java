@@ -17,9 +17,9 @@ public final class MotionConfig {
         b.push("swing");
         SWING = b.comment("Doors, trapdoors and fence gates swing open and shut instead of snapping.")
                 .define("enabled", true);
-        SWING_TICKS = b.comment("How long one swing takes, in ticks (20 ticks = 1 second).")
+        SWING_TICKS = b.comment("How long one swing takes.")
                 .defineInRange("ticks", 6, 1, 40);
-        SWING_DISTANCE = b.comment("Panels further than this many blocks from the camera snap as in vanilla.")
+        SWING_DISTANCE = b.comment("Beyond this distance from the camera, panels open and close instantly.")
                 .defineInRange("distance", 32, 4, 128);
         b.pop();
         SPEC = b.build();

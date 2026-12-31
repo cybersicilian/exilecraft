@@ -54,7 +54,7 @@
           "text": "read the building season of a landmark or learn the oldest nearby record",
           "level": 10,
           "needs": "masonry",
-          "how": "Alt + Use · Inspect the masonry for a date. Without a building date, look for a record within 24 blocks."
+          "how": "Alt + Use · Inspect the masonry for a date. Without a building date, look for a record within 24 m."
         },
         {
           "id": "ground_sense",
@@ -91,10 +91,10 @@
         {
           "id": "lecture",
           "name": "Lecture",
-          "text": "players within 16 blocks learn what you learn. They did not ask",
+          "text": "players within 16 m learn what you learn. They did not ask",
           "level": 90,
           "needs": "other players nearby",
-          "how": "Works by itself: whatever you learn about the past, players within 16 blocks learn too."
+          "how": "Works by itself: whatever you learn about the past, players within 16 m learn too."
         }
       ]
     }

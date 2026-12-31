@@ -55,7 +55,7 @@
           "text": "stand firm against knockback from a creature you face",
           "level": 5,
           "needs": "",
-          "how": "Keep your feet on the ground and face a creature targeting you within eight blocks. A blow from behind still pushes you."
+          "how": "Keep your feet on the ground and face a creature targeting you within 8 m. A blow from behind still pushes you."
         },
         {
           "id": "stare_down",
@@ -76,10 +76,10 @@
         {
           "id": "step_in",
           "name": "Step In",
-          "text": "a hostile that turns on an ally under half health within 6 blocks turns on you instead",
+          "text": "a hostile that turns on an ally under half health within 6 m turns on you instead",
           "level": 25,
           "needs": "",
-          "how": "Works by itself: a hostile that turns on an ally under half health within 6 blocks turns on you instead."
+          "how": "Works by itself: a hostile that turns on an ally under half health within 6 m turns on you instead."
         },
         {
           "id": "outnumbered",
@@ -87,15 +87,15 @@
           "text": "with three or more hostiles on you, Weakness and Slowness can't take hold",
           "level": 40,
           "needs": "",
-          "how": "Works by itself: with three or more hostiles on you within 12 blocks, Weakness and Slowness cannot take hold."
+          "how": "Works by itself: with three or more hostiles on you within 12 m, Weakness and Slowness cannot take hold."
         },
         {
           "id": "lead_by_example",
           "name": "Lead by Example",
-          "text": "hit a foe with twice your health and allies within 8 blocks shrug off screen shake and fear for 10 seconds",
+          "text": "hit a foe with twice your health and allies within 8 m shrug off screen shake and fear for 10 seconds",
           "level": 65,
           "needs": "a weapon",
-          "how": "Hit a foe with twice your health and allies within 8 blocks see as steadily as you do for 10 seconds."
+          "how": "Hit a foe with twice your health and allies within 8 m see as steadily as you do for 10 seconds."
         },
         {
           "id": "don_t_look_away",

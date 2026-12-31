@@ -11,7 +11,7 @@ from typing import Iterable
 
 from item_links import ItemLinks, Target
 from paging import row_filter
-from views import Site, esc
+from views import Site, clock, esc
 from wiki_symbols import mark
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -50,11 +50,6 @@ def item(site: Site, rid: str, label: str) -> str:
         sprite = site.icon(info["sp"]) if info["sp"] else ""
         return ItemLinks.inline(Target(info["s"], sprite, site.kind(info), info["t"], href), esc(label))
     return esc(label)
-
-
-def clock(ticks: int) -> str:
-    seconds = ticks / 20
-    return f"{int(seconds // 60)} min {seconds % 60:g} s" if seconds >= 60 else f"{seconds:g} s"
 
 
 def part_patterns(parts: Iterable[tuple[str, str]], hint: str) -> str:

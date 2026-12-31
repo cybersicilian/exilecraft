@@ -81,10 +81,10 @@
         {
           "id": "divide_the_spoils",
           "name": "Divide the Spoils",
-          "text": "plunder you carry off splits evenly with groupmates within 16 blocks",
+          "text": "plunder you carry off splits evenly with groupmates within 16 m",
           "level": 40,
           "needs": "a group",
-          "how": "Carry plunder off with groupmates within 16 blocks and it splits evenly."
+          "how": "Carry plunder off with groupmates within 16 m and it splits evenly."
         },
         {
           "id": "trophy",

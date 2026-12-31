@@ -52,10 +52,10 @@
         {
           "id": "flourish",
           "name": "Flourish",
-          "text": "a blade kill staggers hostile foes within 6 blocks for 1.5 seconds",
+          "text": "a blade kill staggers hostile foes within 6 m for 1.5 seconds",
           "level": 10,
           "needs": "a sword or other blade",
-          "how": "Kill a foe with a blade: foes within six blocks falter for a moment."
+          "how": "Kill a foe with a blade: foes within 6 m falter for a moment."
         },
         {
           "id": "riposte",
@@ -76,7 +76,7 @@
         {
           "id": "cleave",
           "name": "Cleave",
-          "text": "a blade or blunt hit also strikes the nearest other foe within 2.5 blocks for half",
+          "text": "a blade or blunt hit also strikes the nearest other foe within 2.5 m for half",
           "level": 40,
           "needs": "a blade or a blunt weapon",
           "how": "Hit a foe: the nearest other foe beside it takes half the blow."
@@ -157,7 +157,7 @@
           "text": "strike the ground with a blunt weapon to throw a line of foes into the air",
           "level": 90,
           "needs": "a hammer, mace or club",
-          "how": "Hit the ground at your feet or just ahead. The shock travels eight blocks and recovers in three seconds."
+          "how": "Hit the ground at your feet or just ahead. The shock travels 8 m and recovers in three seconds."
         }
       ]
     },

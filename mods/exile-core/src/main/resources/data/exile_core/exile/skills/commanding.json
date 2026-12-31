@@ -34,7 +34,7 @@
     },
     {
       "level": 70,
-      "text": "Rally Cry: ring an alarm bell yourself, and every guard and unit under your orders within 32 blocks hits harder and moves faster for 30 seconds, once every five minutes"
+      "text": "Rally Cry: ring an alarm bell yourself, and every guard and unit under your orders within 32 m hits harder and moves faster for 30 seconds, once every five minutes"
     },
     {
       "level": 99,
@@ -52,7 +52,7 @@
           "text": "halt nearby units and feed the wounded from your off hand",
           "level": 5,
           "needs": "empty main hand, out of combat",
-          "how": "Alt + Use · Call units within 48 blocks to rest or resume orders. Hold food off hand to heal two hearts per ration. Fighting units stay on duty."
+          "how": "Alt + Use · Call units within 48 m to rest or resume orders. Hold food off hand to heal two hearts per ration. Fighting units stay on duty."
         },
         {
           "id": "colour_party",
@@ -60,7 +60,7 @@
           "text": "give a unit your banner and rally nearby guards around it",
           "level": 10,
           "needs": "your unit and a banner or an empty hand",
-          "how": "Alt + Use · Give a banner to a unit with a free off hand. Units on hold and idle constructs within 48 blocks form rings around it. Take the banner back empty-handed."
+          "how": "Alt + Use · Give a banner to a unit with a free off hand. Units on hold and idle constructs within 48 m form rings around it. Take the banner back empty-handed."
         },
         {
           "id": "double_time",

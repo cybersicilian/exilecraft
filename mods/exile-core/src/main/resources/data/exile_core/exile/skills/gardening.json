@@ -29,7 +29,7 @@
     },
     {
       "level": 70,
-      "text": "Pollinator Patch: bees from wild hives within 32 blocks come to your garden"
+      "text": "Pollinator Patch: bees from wild hives within 32 m come to your garden"
     },
     {
       "level": 99,
@@ -71,7 +71,7 @@
           "text": "grow a flowering hedge up a fence or wall with one azalea",
           "level": 25,
           "needs": "a flowering azalea and off-hand bone meal",
-          "how": "Alt + Use · Train flowering leaves up the side of a wall or fence, up to four blocks high."
+          "how": "Alt + Use · Train flowering leaves up the side of a wall or fence, up to 4 m high."
         },
         {
           "id": "cutting",

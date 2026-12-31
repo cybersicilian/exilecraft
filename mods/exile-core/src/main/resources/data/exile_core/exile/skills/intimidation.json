@@ -60,7 +60,7 @@
           "text": "smash a pot in front of a mark and they listen",
           "level": 10,
           "needs": "a pot",
-          "how": "Break a pot within three blocks of the mark."
+          "how": "Break a pot within 3 m of the mark."
         },
         {
           "id": "knuckle_crack",

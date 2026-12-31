@@ -44,7 +44,7 @@
     },
     {
       "level": 20,
-      "text": "vein sense: ore glints within 4 blocks"
+      "text": "vein sense: ore glints within 4 m"
     },
     {
       "level": 30,
@@ -90,7 +90,7 @@
           "text": "rust-coloured flecks on grass mark shallow ore below",
           "level": 10,
           "needs": "",
-          "how": "Watch the grass as you walk. Each stain marks a column with ore within sixteen blocks of the surface."
+          "how": "Watch the grass as you walk. Each stain marks a column with ore within 16 m of the surface."
         },
         {
           "id": "tap_test",
@@ -122,7 +122,7 @@
           "text": "count nearby pieces of the same ore across host rocks",
           "level": 65,
           "needs": "a map or compass",
-          "how": "Crouch and use it on exposed ore. The number shows the connected vein up to 32 blocks, including pieces one block apart through rock."
+          "how": "Crouch and use it on exposed ore. The number shows the connected vein up to 32 blocks, including pieces 1 m apart through rock."
         },
         {
           "id": "lodestar",
@@ -165,7 +165,7 @@
         {
           "id": "cave_sense",
           "name": "Cave Sense",
-          "text": "chimes behind solid walls reveal hidden air pockets within sixteen blocks",
+          "text": "chimes behind solid walls reveal hidden air pockets within 16 m",
           "level": 25,
           "needs": "",
           "how": "Follow the sparks on the wall. A higher chime means a nearer hidden space."
@@ -214,7 +214,7 @@
           "text": "a log you set under a cut ceiling stops the loose stone above it from falling",
           "level": 10,
           "needs": "a log",
-          "how": "Set a log upright under a ceiling; loose stone and gravel up to three blocks above it, two to each side, stays up when you cut beneath it."
+          "how": "Set a log upright under a ceiling; loose stone and gravel up to 3 m above it, two to each side, stays up when you cut beneath it."
         },
         {
           "id": "tunneler",

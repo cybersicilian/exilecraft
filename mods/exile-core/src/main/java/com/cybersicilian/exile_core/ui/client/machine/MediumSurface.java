@@ -34,8 +34,7 @@ record MediumSurface(PanelResource sample,MediumBook.Surface style,MediumBook.Ph
         return switch (sample.kind()) {
             case FLUID -> PanelResource.fluidName(sample.fluid());
             case ITEM -> sample.item().getHoverName();
-            case ENERGY -> sample.energy().toString().equals("neoforge:energy")
-                    ?MachineRows.tr("unit.fe"):Component.literal(sample.energy().toString());
+            case ENERGY -> MachineUnits.energyName(sample);
         };
     }
 

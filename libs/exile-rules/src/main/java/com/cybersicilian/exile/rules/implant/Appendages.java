@@ -19,13 +19,13 @@ public record Appendages(int bits) {
     // Codes are local to their site and persist in worlds and on the wire.
     public enum Organ {
         CLAIM(Site.BROW,1,"Skritchi Salvage Eye",14200,
-                "Crouch to see dropped objects and loose experience through walls within 16 blocks.",
+                "Crouch to see dropped objects and loose experience through walls within 16 m.",
                 "It spotted a missing button during the operation. Inside you."),
         GRAVE(Site.BROW,2,"Revenari Wake Eye",16500,
-                "Crouch to see undead creatures through walls within 24 blocks. Only you see the outlines.",
+                "Crouch to see undead creatures through walls within 24 m. Only you see the outlines.",
                 "It insists the cemetery is rather full for a Tuesday."),
         HUNGER(Site.BROW,3,"Canidi Rearview Eye",18200,
-                "Crouch to see which creatures are hunting you through walls within 24 blocks.",
+                "Crouch to see which creatures are hunting you through walls within 24 m.",
                 "I had to turn it round. It kept looking at me."),
         GALE(Site.BACK,1,"Aviari Bellows",23800,
                 "Crouch while falling to blow yourself forward and drift down for three seconds. Rests eight seconds.",

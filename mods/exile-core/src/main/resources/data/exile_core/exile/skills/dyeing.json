@@ -87,7 +87,7 @@
           "text": "local colours hide you from distant enemies",
           "level": 65,
           "needs": "armour dyed to suit the terrain",
-          "how": "Wear two pieces that match the terrain, or crouch in one. Ordinary foes beyond ten blocks cannot pick you as a new target. Try pale blues in the cold, earth tones in heat and greens in between."
+          "how": "Wear two pieces that match the terrain, or crouch in one. Ordinary foes beyond 10 m cannot pick you as a new target. Try pale blues in the cold, earth tones in heat and greens in between."
         },
         {
           "id": "colourfast",

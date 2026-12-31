@@ -59,7 +59,7 @@ record SwitchBinding(Switch spec,List<Axis> axes,boolean enabled) {
             if (point==null || cap==null || point.capacity()!=cap.max || point.value()<0 || point.value()>cap.max
                     || point.value()!=(int)point.value()) return null;
             return new Axis(key,(int)point.value(),cap.max,Component.translatable(point.label()),
-                    n->cap.uncapped(n)?tr("switch.unlimited"):tr("dial.value",CabinetInk.number(n),Component.translatable(point.unit())),
+                    n->cap.uncapped(n)?tr("switch.unlimited"):MachineUnits.setting(point,n),
                     n->new MachinePanels.Act(p.at(),MachinePanels.ADJUST,cap.id,n));
         }
         if (key.startsWith("lock.")) {

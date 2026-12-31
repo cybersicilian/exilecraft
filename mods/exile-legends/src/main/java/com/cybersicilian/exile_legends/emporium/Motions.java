@@ -68,7 +68,7 @@ final class Motions {
         new Case("An Unexpected Item in the Bagging Area","Rhev",
             "“I checked the receipt twice. Full price. Paid in cash. I’ve sold him the moon.”",
             at(0,4,Prop.BOOK,"Read the bill of sale.",
-                "One moon, as seen. Buyer: Ned Pike, poultry farmer.\nDelivery over his pond. Height: twelve feet.\n“Thought it’d look nice there.”"),
+                "One moon, as seen. Buyer: Ned Pike, poultry farmer.\nDelivery over his pond. Height: 3.7 m.\n“Thought it’d look nice there.”"),
             at(-5,-4,Prop.DOOR,"Take the farm door and follow the receipt to Ned’s pond.",""),
             at(0,0,Prop.DESK,"Find Ned beside the low moon.","Farmer: “I'll be honest with you. It's been upsetting the chickens.”"),
             at(0,0,Prop.SCALE,"At the bank use a clock to trade, crouch empty-handed to suggest a smaller moon, or use an empty hand to pay 100 garnets.","")),

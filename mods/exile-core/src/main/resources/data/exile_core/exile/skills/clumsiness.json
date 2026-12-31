@@ -56,7 +56,7 @@
           "text": "drop an item at the feet of the nearest visible attacker to slow it",
           "level": 5,
           "needs": "an item to drop",
-          "how": "Drop an item while an attacker is within five blocks. It slows for two seconds. With Fumble, damageable gear flies where you aim instead."
+          "how": "Drop an item while an attacker is within 5 m. It slows for two seconds. With Fumble, damageable gear flies where you aim instead."
         },
         {
           "id": "catch_yourself",
@@ -80,7 +80,7 @@
           "text": "throw dropped gear at a foe in your sights",
           "level": 25,
           "needs": "damageable gear",
-          "how": "Drop damageable gear while aiming at a visible foe within ten blocks. It hits and knocks them back. Retrieve the gear afterward."
+          "how": "Drop damageable gear while aiming at a visible foe within 10 m. It hits and knocks them back. Retrieve the gear afterward."
         },
         {
           "id": "stop_drop_and_roll",
@@ -96,12 +96,12 @@
           "text": "a bad fall, fire or blast sends a line of foes reeling",
           "level": 65,
           "needs": "",
-          "how": "Face a line of enemies as you take mishap damage. The shove travels ten blocks, stopping at gaps over four blocks. It can repeat after three seconds."
+          "how": "Face a line of enemies as you take mishap damage. The shove travels 10 m, stopping at gaps over 4 m. It can repeat after three seconds."
         },
         {
           "id": "disaster_magnet",
           "name": "Disaster Magnet",
-          "text": "foes within four blocks share the damage you take from accidents",
+          "text": "foes within 4 m share the damage you take from accidents",
           "level": 90,
           "needs": "",
           "how": "Take damage from a fall, fire, lightning, blast or your own hit near visible foes. They suffer the same hit, subject to their defences."

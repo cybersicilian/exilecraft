@@ -24,7 +24,7 @@
     },
     {
       "level": 45,
-      "text": "Lead Friend: allies within 4 blocks take a quarter less radiation"
+      "text": "Lead Friend: allies within 4 m take a quarter less radiation"
     },
     {
       "level": 70,
@@ -54,7 +54,7 @@
           "text": "paint a trefoil on a wall and anyone who comes near it hears the ticking, counter or not",
           "level": 10,
           "needs": "yellow dye and a radioactive spot",
-          "how": "Alt + Use · Mark a surface while exposed to radiation. Anyone within five blocks hears the warning, even without a counter. The mark lasts ten days."
+          "how": "Alt + Use · Mark a surface while exposed to radiation. Anyone within 5 m hears the warning, even without a counter. The mark lasts ten days."
         },
         {
           "id": "hear_it_tick",

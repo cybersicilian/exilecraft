@@ -200,6 +200,15 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(PACK)) return loaded("sophisticatedbackpacks");
         if (mixinClassName.startsWith(FIRST_AID)) return loaded("firstaid");
         if (mixinClassName.startsWith(ME_REQUESTER)) return loaded("merequester") && loaded("ae2");
+        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.jade.")) return loaded("jade");
+        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.advanced."))
+            return loaded("light_bulb_addon_create_crafts_and__addions");
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.voltaic.VoltaicUnitsMixin"))
+            return loaded("voltaic");
+        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.propulsion."))
+            return loaded("createpropulsion") && loaded("create");
+        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.brandonscore."))
+            return loaded("brandonscore");
         if (mixinClassName.startsWith(AE2)) return loaded("ae2");
         if (mixinClassName.startsWith(EXTENDEDAE)) return loaded("extendedae") && loaded("ae2");
         if (mixinClassName.startsWith(COMPUTERCRAFT)) return loaded("computercraft");
@@ -908,6 +917,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(FERRITECORE + "ViewFactoryMixin"))
             com.cybersicilian.exile_core.compat.StateViews.factory(targetClass);
         if (mixinClassName.equals(QUARK + "CompactTooltipMixin")) deferTooltipMaps(targetClass);
+        if (mixinClassName.equals("com.cybersicilian.exile_core.mixin.compat.MeasuredLabelsMixin"))
+            com.cybersicilian.exile_core.compat.MeasuredLabels.apply(targetClass);
         if (FACE_BYTES.equals(mixinClassName)) compactFace(targetClass);
         if (LIGHT_SECTIONS.equals(mixinClassName)) directSectionCheck(targetClass);
         if (SLOT_ORDER.equals(mixinClassName)) sortSlots(targetClass);

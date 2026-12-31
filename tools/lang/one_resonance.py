@@ -104,7 +104,7 @@ def renamed(ns, lang):
         if not isinstance(text, str):
             continue
         new = magic_name(ns, text)
-        new = power_words.HAND.get(ns, {}).get(key) or power_words.rewrite(new)  # shared wording
+        new = power_words.HAND.get(ns, {}).get(key) or power_words.rewrite(new, key)  # shared wording
         new = NAMES.get(ns, {}).get(key, new)
         if new != text:
             out[key] = new

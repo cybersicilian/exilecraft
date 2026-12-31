@@ -54,7 +54,7 @@
         {
           "id": "one_eye_open",
           "name": "One Eye Open",
-          "text": "wake at a hostile’s or stranger’s footstep within eight blocks",
+          "text": "wake at a hostile’s or stranger’s footstep within 8 m",
           "level": 10,
           "needs": "",
           "how": "Sleep normally. Quiet steps and party members do not wake you. Heavy Sleeper still wins."
@@ -65,7 +65,7 @@
           "text": "crouch beside a corner to glimpse hostiles around its open edge",
           "level": 15,
           "needs": "",
-          "how": "Face along the wall toward an open corner. Only you see the outline, out to ten blocks."
+          "how": "Face along the wall toward an open corner. Only you see the outline, out to 10 m."
         },
         {
           "id": "back_to_the_wall",
@@ -86,10 +86,10 @@
         {
           "id": "jumpy",
           "name": "Jumpy",
-          "text": "any hostile within 6 blocks that you can't see makes a sound you can hear",
+          "text": "any hostile within 6 m that you can't see makes a sound you can hear",
           "level": 65,
           "needs": "",
-          "how": "Works by itself: any unseen hostile within 6 blocks makes a sound you can hear."
+          "how": "Works by itself: any unseen hostile within 6 m makes a sound you can hear."
         },
         {
           "id": "i_knew_it",

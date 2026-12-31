@@ -12,7 +12,7 @@ public final class KillCamConfig {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         ENABLED = b.comment("Show a short cinematic shot of a particularly spectacular kill.").define("enabled", true);
-        TICKS = b.comment("How long one kill cam lasts, in ticks (20 ticks = 1 second). A boss's lasts half again as long.")
+        TICKS = b.comment("How long the kill cam lasts. A boss adds half as much time again.")
                 .defineInRange("ticks", 50, 20, 120);
         COOLDOWN = b.comment("At least this many seconds between two kill cams. A boss's last blow ignores it.")
                 .defineInRange("cooldownSeconds", 240, 0, 3600);
