@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the pack's measurement mixins offline with Java 21 and the pinned client jars.
+"""Compare guide and machine units and exercise measurement mixins offline with Java 21 and the pinned client jars.
 
 Run python3 -B tools/lang/check_readouts.py [path/to/mods] after the normal moddev setup.
 Reuses the frame checks' isolated Mixin service. No client, world, Gradle job or jar changes.
@@ -11,6 +11,8 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+
+import physical_units
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/progression"))
@@ -40,6 +42,7 @@ HOOKS = {
 
 def sources(out):
     yield ROOT / "tools/perf/frames/OfflineMixin.java"
+    yield ROOT / "mods/oritech/common/src/main/java/rearth/oritech/util/EnergyUnits.java"
     yield Path(__file__).with_name("CheckReadouts.java").resolve()
     for name in ("EnergyUnits", "PhysicalUnits", "FluidFuel"):
         yield UNITS / f"{name}.java"
@@ -59,7 +62,21 @@ def sources(out):
         (out / f"readout-{side}.json").write_text(json.dumps(dict(small, mixins=HOOKS[side])))
 
 
+def guide_scales():
+    """Include the neighbouring integers where floating-point conversion can change a prefix."""
+    units = ("FE", "FE/t", "SU", "mB/t", "items/t", "ticks")
+    points = set(range(101)) | {2**63 - 1}
+    boundaries = {2**i for i in range(1, 63)} | {10**i for i in range(1, 19)}
+    watts = physical_units.JOULES_PER_FE * physical_units.TICKS_PER_SECOND
+    boundaries.update(1000**i // watts for i in range(2, len(physical_units.PREFIXES)))
+    for boundary in boundaries:
+        points.update(boundary + step for step in (-1, 0, 1))
+    for n in sorted(points):
+        yield "\t".join([str(n), *(physical_units.display(f"{n} {unit}") for unit in units)])
+
+
 def check(mods, out):
+    (out / "scales.tsv").write_text("\n".join(guide_scales()) + "\n", encoding="utf-8")
     services = out / "META-INF/services"
     services.mkdir(parents=True)
     for name, impl in (("IMixinService", "OfflineMixin"), ("IGlobalPropertyService", "OfflineMixin$Properties")):

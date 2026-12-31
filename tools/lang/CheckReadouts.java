@@ -1,3 +1,5 @@
+import com.cybersicilian.exile.rules.units.EnergyUnits;
+import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.compat.MeasuredLabels;
 import com.google.gson.JsonParser;
 import java.nio.file.Files;
@@ -99,7 +101,27 @@ public final class CheckReadouts {
             throw new AssertionError(key + " gave " + result + ", expected " + expected);
     }
 
-    private static void display() {
+    /** Compare the generated guide, exact dials and the two implementations of compact energy labels. */
+    private static void compareScales() throws Exception {
+        int count = 0;
+        for (var row : Files.readAllLines(Path.of("scales.tsv"))) {
+            int split = row.indexOf('\t');
+            long n = Long.parseLong(row.substring(0, split));
+            var expected = row.substring(split + 1);
+            var actual = String.join("\t", PhysicalUnits.stored(n), PhysicalUnits.output(n), PhysicalUnits.shaftPower(n),
+                    PhysicalUnits.FLUID_RATE.show(n), PhysicalUnits.ITEM_RATE.show(n), PhysicalUnits.duration(n));
+            if (!actual.equals(expected)) throw new AssertionError("Guide " + row + " vs dials " + actual);
+            if (!EnergyUnits.joules(n).equals(rearth.oritech.util.EnergyUnits.joules(n))
+                    || !EnergyUnits.watts(n).equals(rearth.oritech.util.EnergyUnits.watts(n)))
+                throw new AssertionError("Oritech and pack energy formats differ at " + n);
+            count++;
+        }
+        if (count == 0) throw new AssertionError("No scale checks");
+        System.out.println("Verified guide, dial and Oritech scales for " + count + " inputs");
+    }
+
+    private static void display() throws Exception {
+        compareScales();
         check("gui.celestech.energy", "%s / %s FE (%s%%)", "1 / 2 MJ (50%)",
                 Component.literal("10,000").withStyle(ChatFormatting.YELLOW), 20000, 50);
         check("title.oritech.machine_energy_production", "%s RF/t", "8 kW", 4);

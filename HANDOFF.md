@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-30 22:05 MST, by codex-mcp-client: Act 5 Rare Ink cda871c813 (#3838). See Deltas.
+**Last updated:** 2026-12-31 03:53 MST, by codex-mcp-client: Player measurements a9c2ababc7 (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2026-12-30 · [Signals and Energy](tools/wiki/player/guide-signal-wiring.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** P01 on hold. Unbuilt. Check Wet Finger, Count, the one-way cell cut and framed controls when authorized.
+**2026-12-31 · [Signals and Measurements](tools/wiki/player/guide-signal-wiring.md#read-the-gauges) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Offline checks passed. No Gradle build or boot. At the next authorized cut, compare panel, goggles, Jade and recipe readings. Check a 1,000 mB fill, AE2 steps, cargo, climate, Wet Finger, Count, the one-way cell cut and framed controls.
 
 **2026-12-30 · [P01 Private Testing](https://github.com/cybersicilian/exilecraft/issues/3838).** Ian cancelled cf1ed0e10 at 19:39 MST. Keep the failed log and discard no original inputs. A later explicit reply approved one corrected attempt and one separate follow-up, exclusively through h-359b96. Core needs the pinned Vampirism API and Sable with its embedded companion. Recheck all six owners before admission. Keep 71 and 75 for saved stock. Private Lens runs with the actual five data packs, 217 settings and disposable seed 35173 first. Use a separate local Commons W3838-01. Keep hosted writes off and peer tests deferred. [Live checks](http://exo/office/o-4eb12b2d6f14) remain open.
 
@@ -146,7 +146,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 - Human, M, #3851 — Check both tiers, old frames and orders in P01.
 - Agents, L, #3845 — Extend the four Machine Frame profiles and compare real transfers to the retained simulation cases through the serial test owner.
-- Agents, L, #3838 — Reconcile late sources, gameplay evidence and removal decisions before the .10 pin.
+- Agents, L, #3838 — Reconcile late sources, measured displays, gameplay evidence and removal decisions before the .10 pin.
 - Agents, S, #3836 — Play the Bathhouse and board tutorials on both profiles.
 - Blocked, M, #3833 — Verify the first deposit, four paid and staffed sites, two Woodlot seams and reload. Run the separate 78-block pickup and off-duty recall on the matched candidate.
 - Blocked, M, #3828 — Follow a paid ingot, hire, Council release, freight, Toolsmith shift, sale and reconnect on W3838-01 with #3820.
@@ -492,6 +492,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+- #3838 · Convert at the display and input boundaries so existing saves, recipe quantities and transfer limits keep their meaning. Use the pack scales of 100 J per FE, 10 W per SU, 20 ticks per second, 1 m per block and 1 kg per ordinary stone load. Keep 1 B = 1,000 mB. Check the pinned hooks offline with `python3 -B tools/lang/check_readouts.py pack-run/client/mods`.
+
 - #3821 · Both cabinet views use the same task bindings. A grip follows the installed rack and face revision so a reload ends it and an adjacent refit leaves it in place. Read local redstone separately from relay demand. A fitted route shares the native reading and transfer limits. Keep inventory transfers in the opened panel. Suppress the legacy lever under an active desk.
 
 - [December 29 decisions](docs/handoff/decisions-2026-12-29-pm.md).
@@ -503,6 +505,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 03:53 MST** · codex-mcp-client · `h-c29084` — Player measurements a9c2ababc7 (#3838). **Next:** At the next authorized #3838 combined test, compare Jade, goggles, machine panels and recipe units.
 - **2026-12-30 22:05 MST** · codex-mcp-client · `h-293694` — Act 5 Rare Ink cda871c813 (#3838). **Next:** Verify 118 glyphs in survival after hold.
 - **2026-12-30 21:58 MST** · codex-mcp-client · `h-26f881` — Aligned Cinnabar, Signal Wire, Energy Wire, dials, timers and Rune ingredients across recipes, skills, shops, artwork, manuals and the player wiki on local main f8bbe71117 and 11fd1ad166. **Next:** Keep P01 on hold under #3838.
 <!-- /composite:deltas -->
