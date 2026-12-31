@@ -74,7 +74,7 @@ public final class WixieChecks {
         if (!tile.getRecipesForStack(PotionContents.createItemStack(Items.POTION, Potions.SWIFTNESS)).isEmpty())
             throw new GameTestAssertException("The wixie cauldron offered to brew a potion");
         ItemStack crafted = helper.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream()
-                .map(h -> h.value()).filter(r -> r instanceof ShapedRecipe)
+                .map(h -> h.value()).filter(r -> r instanceof ShapedRecipe && r.canCraftInDimensions(3, 3) && !r.isIncomplete())
                 .map(r -> r.getResultItem(helper.getLevel().registryAccess())).filter(s -> !s.isEmpty())
                 .findFirst().orElseThrow(() -> new GameTestAssertException("No shaped recipe loaded"));
         if (tile.getRecipesForStack(crafted).isEmpty())

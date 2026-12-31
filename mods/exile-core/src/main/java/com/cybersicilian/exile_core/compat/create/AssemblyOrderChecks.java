@@ -54,6 +54,16 @@ public final class AssemblyOrderChecks extends PackageRepackageHelper {
             var shortBox = PackageItem.containing(List.of(first));
             PackageItem.addOrderContext(shortBox, order);
             h.assertTrue(AssemblyOrders.unpack(level, shortBox) == null, "Trusted label over contents");
+            var excess = PackageItem.getContents(saved);
+            for (int i = 0; i < excess.getSlots(); i++) {
+                var stack = excess.getStackInSlot(i);
+                if (stack.isEmpty() || stack.getCount() >= stack.getMaxStackSize()) continue;
+                stack.grow(1);
+                var overpaid = PackageItem.containing(excess);
+                PackageItem.addOrderContext(overpaid, order);
+                h.assertTrue(AssemblyOrders.unpack(level, overpaid) == null, "Accepted surplus ingredients");
+                break;
+            }
             if (!square && cells.size() == 36 && ModList.get().isLoaded("oritech")) {
                 var at = new BlockPos(1, 2, 1);
                 h.setBlock(at, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("oritech:assembler_block")));

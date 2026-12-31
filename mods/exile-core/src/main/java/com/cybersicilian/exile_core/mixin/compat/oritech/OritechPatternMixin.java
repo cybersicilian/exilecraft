@@ -34,6 +34,20 @@ abstract class OritechPatternMixin {
     @Shadow protected abstract List<ItemStack> getOutputView();
     @Unique private PackageAssembly exile$assembly;
 
+    @Unique
+    private boolean exile$packageInput() {
+        return getClass().getName().equals("rearth.oritech.block.entity.processing.AssemblerBlockEntity")
+                && ModList.get().isLoaded("create");
+    }
+
+    // The fork filters item-in ports before insertion. Upstream 1.2.14 has no such filter.
+    @Inject(method = "acceptsInput", at = @At("HEAD"), cancellable = true, require = 0)
+    private void exile$allowParcel(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if (exile$packageInput() && PackageAssembly.isBox(stack)
+                && ((BlockEntity) (Object) this).getLevel() instanceof ServerLevel level)
+            cir.setReturnValue(PackageAssembly.resolve(level, stack, exile$assembly) != null);
+    }
+
     @Inject(method = "craftItem", at = @At("RETURN"))
     private void exile$containers(CallbackInfo ci) {
         if (exile$assembly != null) exile$assembly.completed((BlockEntity) (Object) this);
@@ -42,8 +56,7 @@ abstract class OritechPatternMixin {
     @Inject(method = "getRecipe()Ljava/util/Optional;", at = @At("RETURN"), cancellable = true, require = 0)
     private void exile$pattern(CallbackInfoReturnable<Optional<RecipeHolder<?>>> cir) {
         BlockEntity machine = (BlockEntity) (Object) this;
-        if (machine.getClass().getName().equals("rearth.oritech.block.entity.processing.AssemblerBlockEntity")
-                && machine.getLevel() instanceof ServerLevel level && ModList.get().isLoaded("create")) {
+        if (exile$packageInput() && machine.getLevel() instanceof ServerLevel level) {
             for (var stack : getInputView()) {
                 if (stack.isEmpty() || !PackageAssembly.isBox(stack)) continue;
                 // Always recheck the package, including Oritech's cached matches and extra chamber passes.
