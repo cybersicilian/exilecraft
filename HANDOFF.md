@@ -516,11 +516,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 08:09 MST** · codex-mcp-client · `h-247222` — Dial Clearance (#3821) after connected panels 90c61d1ca. **Next:** Check panel joins and both Use routes in P01.
-- **2026-12-31 07:59 MST** · codex-mcp-client · `h-994714` — Connected Panels (#3821, #3838). **Next:** P01 owner checks both fitted faces, Alt + Use, split and refit.
 - **2026-12-31 08:00 MST** · codex-mcp-client · `h-f40799` — Six Machine Panel grades (#3846). **Next:** Run panel GameTests and saved-face checks in the next authorized #3849 build.
+- **2026-12-31 07:59 MST** · codex-mcp-client · `h-994714` — Connected Panels (#3821, #3838). **Next:** P01 owner checks both fitted faces, Alt + Use, split and refit.
 - **2026-12-31 07:59 MST** · codex-mcp-client · `h-07af89` — Signal Wire for Create links and controllers (#3838). **Next:** At the next authorized #3838 play check, verify mixed-colour crafts, switch supply transitions and Oritech dials.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 07:59 MST** · codex-mcp-client · `h-90498c` — Signals 859d6c2019 (#3838). **Next:** Hold builds.
 - **2026-12-31 07:19 MST** · codex-mcp-client · `h-823b0e` — Regional Supplies (#3838). **Next:** Keep .10 held.
 - **2026-12-31 05:47 MST** · codex-mcp-client · `h-9e7803` — Starfall Wiki #3842 live at e09876271b. **Next:** Track #3852 and #3853. **Issues:** opened #3842, #3852, #3853; closed #3842.
