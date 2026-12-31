@@ -114,11 +114,17 @@ def renamed(ns, lang):
 def main(argv):
     check = "--check" in argv
     stale, total = [], 0
+    unresolved = []
     files = {os.path.join(PACK, "pack.mcmeta"): MCMETA}
     for ns, jar in sorted(find_jars([a for a in argv if a != "--check"]).items()):
         with zipfile.ZipFile(jar) as z:
             lang = json.loads(z.read(f"assets/{ns}/lang/en_us.json").decode("utf-8"))
         out = renamed(ns, lang)
+        if check:
+            for key, text in lang.items():
+                label = out.get(key, text)
+                if isinstance(label, str) and power_words.stale_label(label, key):
+                    unresolved.append(f"{ns} {key}: {label}")
         total += len(out)
         files[os.path.join(PACK, f"assets/{ns}/lang/en_us.json")] = out
         print(f"{ns}: {len(out)} strings from {os.path.basename(jar)}")
@@ -135,7 +141,9 @@ def main(argv):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             open(path, "w", encoding="utf-8").write(text)
     print(f"{total} strings renamed; {len(stale)} file(s) {'stale' if check else 'written'}")
-    if check and stale:
+    for line in unresolved:
+        print("left:", line)
+    if check and (stale or unresolved):
         sys.exit(1)
 
 

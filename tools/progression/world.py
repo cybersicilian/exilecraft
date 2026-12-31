@@ -13,12 +13,13 @@ and ingredient roles applied, ingredient_rewrite.py) and the ledger, and returns
   resolve(tag) -> item ids, last (id -> its winning ledger row), cut (id -> family), nsfam (namespace -> family),
   enabled(recipe) -> True when every load condition is known to hold; possible(recipe) -> True unless one is known to fail.
 """
-import glob, json, os, re, tomllib
+import glob, json, os, re
 from collections import defaultdict
 from types import SimpleNamespace
 import build
 import ingredient_rewrite
 import recipe_rules
+import repo_paths
 
 ROOT = build.ROOT
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -33,13 +34,7 @@ def rid_from(path, base, kind):
 
 
 def our_resources():
-    """Source builds, including multi-loader subprojects and versioned roots such as Tide's (index_pack.sh)."""
-    with open(os.path.join(ROOT, "pack", "pack.toml"), "rb") as pack:
-        version = tomllib.load(pack)["versions"]["minecraft"]
-    roots = ("main/resources", "generated/resources", f"main/resources-{version}",
-             f"generated-{version}/resources", f"generated-{version}/neoforge-resources")
-    return sorted(p for depth in ("*", "*/*") for root in roots
-                  for p in glob.glob(os.path.join(ROOT, "mods", depth, "src", root)))
+    return repo_paths.our_resources(ROOT)
 
 
 def _entry(x):

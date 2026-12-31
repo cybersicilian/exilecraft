@@ -1,5 +1,5 @@
 # Source audits that need no Minecraft: fast, run on every push and pull request (tools/pack-audit/README.md).
-# check.py runs the redundancy audit (#31) and the family audit (#90): every family member filled, cut or open on an issue.
+# The default pack check covers redundancy (#31), family inventory (#90) and redstone references (#3427).
 name: Checks
 
 on:
@@ -11,6 +11,19 @@ permissions:
   contents: read
 
 jobs:
+  redstone:
+    name: Redstone References
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check Player Terminology and Wiring Icons
+        run: python3 tools/lang/power_words.py --check-owned
+      - name: Test Player Text, Manuals and Technical Identifiers
+        run: python3 -m unittest discover -s tools/lang -p 'test_power*.py'
+
   # Its own job: the conlang translator compiles every tongue, which takes many minutes, so it runs beside the audits.
   tongue-lines:
     runs-on: ubuntu-latest
@@ -50,7 +63,7 @@ jobs:
         run: python3 tools/pack-audit/mixin_statics.py
       - name: Our Java names only classes and members that exist (the unbuilt lanes' compile check; docs/systems/health.md)
         run: python3 tools/pack-audit/java_refs.py
-      - name: One mod per job and logical completion (the redundancy and family audits, #31, #90)
+      - name: Check Mod Redundancy, Family Inventory and Redstone References
         run: python3 tools/pack-audit/check.py
       - name: Packwiz hashes match the pack files (#1403)
         run: python3 tools/progression/packwiz_hash.py --check
@@ -82,10 +95,6 @@ jobs:
           python3 tools/diegetics/gen_skill_ponder.py --check && python3 tools/diegetics/gen_ponder.py --check
       - name: Advancement tabs are current, and every act tab moves every pillar its ladder builds (#1410)
         run: python3 tools/advancements/gen.py --check
-      - name: Exile control labels and hints use power and signal terminology (#1352)
-        run: |
-          python3 tools/lang/power_words.py --check-owned
-          python3 -m unittest discover -s tools/lang -p 'test_power_terms.py'
       - name: Skald's Curve module matches its sources and receipt (#1723)
         run: python3 tools/skald/receipt.py --check && python3 tools/skald/receipt.py --self-test
       - name: Every later-tier problem has several orthogonal roads (problem register)

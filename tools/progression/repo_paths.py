@@ -37,6 +37,18 @@ PACK_RUN = _pack_run()
 CONTENT_INDEX = os.environ.get("CONTENT_INDEX") or os.path.join(PACK_RUN, "content-index")
 
 
+def our_resources(repo=REPO):
+    """Source builds, including multi-loader subprojects and versioned roots such as Tide's (index_pack.sh)."""
+    import glob
+    import tomllib
+    with open(os.path.join(repo, "pack", "pack.toml"), "rb") as pack:
+        version = tomllib.load(pack)["versions"]["minecraft"]
+    roots = ("main/resources", "generated/resources", f"main/resources-{version}",
+             f"generated-{version}/resources", f"generated-{version}/neoforge-resources")
+    return sorted(p for depth in ("*", "*/*") for root in roots
+                  for p in glob.glob(os.path.join(repo, "mods", depth, "src", root)))
+
+
 def index_json(name: str, index: str = None) -> dict:
     """The content index entry for one jar (`<name>.json`), or an empty entry when the jar has left the pack, so a
     family generator that still names a dropped mod's rows keeps running (#1105)."""

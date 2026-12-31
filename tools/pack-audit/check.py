@@ -157,7 +157,10 @@ def main():
             raise ValueError('no packwiz metadata found')
         gaps = mod_gaps(mods) + source_gaps()
         if not args.redundancy:
-            gaps = family_gaps(data, opened) + local_tag_gaps(data) + gaps
+            sys.path.insert(0, str(ROOT / 'tools/lang'))
+            from power_words import owned_issues
+            wording = [f'Use pack terminology: {issue}' for issue in owned_issues(ROOT)]
+            gaps = wording + family_gaps(data, opened) + local_tag_gaps(data) + gaps
             if args.index:
                 from family_fill import Index
                 gaps = index_gaps(data, Index(args.index)) + gaps

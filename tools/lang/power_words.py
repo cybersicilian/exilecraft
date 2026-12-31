@@ -4,6 +4,7 @@ Signal Wire carries levels from 0 to 15. Energy Wire carries FE. Extract reads a
 
     python3 tools/lang/power_words.py [--check] [JAR_OR_DIR ...]
     python3 tools/lang/power_words.py --check-owned   # check Exile text directly, no installed jars needed
+    python3 tools/lang/power_words.py --check-pack [--mods DIR]   # verify both overlays against packwiz pins
 
 Reads every mod's en_us.json (and nested jar-in-jar ones) from the installed pack's jars (default: $PACK_RUN/client/mods,
 the folder pack/tools/boot-test.sh installs; or the jars or mods folders given), lays this repository's own lang files
@@ -17,20 +18,23 @@ Item names and visible book prose follow the mineral cabinet and wiring terminol
 are pinned in HAND so generation also works with just the mods directory. --check reports stale output.
 """
 import glob, io, json, os, re, sys, zipfile
+from pathlib import Path
 
 import power_audit
 import power_terms
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "progression"))
-from repo_paths import PACK_RUN  # noqa: E402
+from repo_paths import PACK_RUN, our_resources  # noqa: E402
 
 PACK = os.path.join(ROOT, "mods/exile-core/src/main/resources/resourcepacks/power_words")
 MCMETA = {"pack": {"description": "Exile: Signals and Power", "pack_format": 34}}
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "power_words_hand.json"), encoding="utf-8") as _f:
     HAND = json.load(_f)  # Explicit translations take priority over rules.
-BANNED = re.compile(r"(?i)redstone (signal|pulse|control|power)|signal strength")
-BOOKS = re.compile(r"assets/[^/]+/(?:manual|ae2guide|patchouli_books|book|books|wiki|guide|[a-z_]+_guide)/.*\.(?:json|mdx?|txt)$")
+FOREIGN = re.compile(r"/_?(?!en_us/)[a-z]{2}_[a-z]{2}/", re.I)
+FALLBACK = re.compile(r"redstone (signal|pulse|control|power)|signal strength", re.I)
+BOOK_DIR = re.compile(r"manual|ae2guide|patchouli_books|book|books|wiki|guide|[a-z_]+_guide")
+BOOKS = re.compile(rf"assets/[^/]+/(?:{BOOK_DIR.pattern})/.*\.(?:json|mdx?|txt)$")
 
 
 def measured_key(key):
@@ -85,16 +89,21 @@ def _entries(z):
             yield from _entries(zipfile.ZipFile(io.BytesIO(z.read(e))))
 
 
+def source_assets(root):
+    """Include new source files and built-in packs even before they reach Git."""
+    for folder in map(Path, our_resources(root)):
+        yield folder / "assets"
+        yield from sorted(folder.glob("resourcepacks/*/assets"))
+    for pattern in ("datapacks/*/assets", "resourcepacks/*/assets", "pack/resourcepacks/*/assets"):
+        yield from sorted(root.glob(pattern))
+
+
 def owned_langs():
-    """{namespace: lang} of this repository's own lang files outside the built-in packs (an Oritech port, a Core
-    override); git knows them without walking build folders."""
-    import subprocess
+    """Local overrides for generation. Never use a generated overlay as its own input."""
     out = {}
-    paths = subprocess.run(["git", "-C", ROOT, "ls-files", "mods/**/src/main/resources/assets/*/lang/en_us.json"],
-                           capture_output=True, text=True, check=True).stdout.split()
-    for p in sorted(paths):
-        with open(os.path.join(ROOT, p), encoding="utf-8") as fh:
-            out.setdefault(p.split("/")[-3], {}).update(json.load(fh))
+    for folder in map(Path, our_resources(ROOT)):
+        for path in sorted(folder.glob("assets/*/lang/en_us.json")):
+            out.setdefault(path.parent.parent.name, {}).update(json.loads(path.read_bytes()))
     return out
 
 
@@ -125,27 +134,74 @@ def collect(paths):
     return langs, books
 
 
-# Check the actual player text, including materials and named parts.
-def check_owned():
-    bad = []
-    for ns, lang in owned_langs().items():
-        for key, text in lang.items():
-            if isinstance(text, str) and stale_label(text, key):
-                bad.append(f"{key}: {text}")
-    for file in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/resourcepacks/*/assets/*/lang/en_us.json")):
-        with open(file, encoding="utf-8") as handle:
-            for key, text in json.load(handle).items():
+def book_labels(text):
+    """Decode JSON escapes before matching, including newlines before a stale word."""
+    for match in power_terms.FIELD.finditer(text):
+        try:
+            yield json.loads('"' + match[2] + '"')
+        except json.JSONDecodeError:  # Some imported books use lenient JSON.
+            yield match[2]
+    # Keep catching English instructions in mod-specific fields outside the rewrite rules.
+    if FALLBACK.search(text):
+        for line in power_terms.FIELD.sub("", text).splitlines():
+            if FALLBACK.search(line):
+                yield line
+
+
+def book_issues(path, text):
+    """Check English text and the English fallback paragraphs bundled with translations."""
+    if FOREIGN.search(path):
+        lines = (line for line in text.splitlines() if FALLBACK.search(line))
+    elif path.endswith(".json"):
+        lines = book_labels(text)
+    else:
+        lines = text.splitlines()
+    for line in lines:
+        if power_audit.stale(line):
+            yield f"{path}: {line.strip()[:180]}"
+
+
+def owned_issues(root):
+    """Check each file before namespace merging can hide an old or new label."""
+    for assets in source_assets(root):
+        for path in sorted(assets.glob("*/lang/en_us.json")):
+            for key, text in json.loads(path.read_bytes()).items():
                 if isinstance(text, str) and stale_label(text, key):
-                    bad.append(f"{key}: {text}")
-    bad.extend(power_audit.issues(ROOT))
+                    yield f"{path.relative_to(root)}: {key}: {text}"
+        for folder in sorted(assets.glob("*/*")):
+            if not BOOK_DIR.fullmatch(folder.name):
+                continue
+            for path in sorted(folder.rglob("*")):
+                if BOOKS.fullmatch(path.relative_to(assets.parent).as_posix()) and path.is_file():
+                    yield from book_issues(path.relative_to(root).as_posix(), path.read_text(encoding="utf-8-sig"))
+    for ns, entries in HAND.items():
+        for key, text in entries.items():
+            if stale_label(text, key):
+                yield f"tools/lang/power_words_hand.json: {ns} {key}: {text}"
+    yield from power_audit.issues(root)
+
+
+def check_owned():
+    bad = list(owned_issues(Path(ROOT)))
     for line in bad:
         print("Use pack terminology:", line)
+    print(f"{len(bad)} player terminology issues.")
     return int(bool(bad))
 
 
 def main(argv):
     if argv == ["--check-owned"]:
         sys.exit(check_owned())
+    if argv[:1] == ["--check-pack"]:
+        import argparse
+        from manufacturing.providers import pinned
+        import one_resonance
+        # Old jars left in pack-run must not reintroduce removed mods.
+        parser = argparse.ArgumentParser(description="Verify both translation packs against packwiz pins.")
+        parser.add_argument("--mods", action="append", default=[], help="additional directory of pinned jars")
+        args = parser.parse_args(argv[1:])
+        argv = ["--check", *sorted(str(jar) for jar in pinned(args.mods))]
+        one_resonance.main(argv)
     check = "--check" in argv
     paths = [a for a in argv if a != "--check"] or [os.path.join(PACK_RUN, "client", "mods")]
     if not any(True for _ in _jars(paths)):
@@ -171,9 +227,7 @@ def main(argv):
         if new != text:
             files[os.path.join(PACK, path)] = new
             books_out += 1
-        for line in new.splitlines():
-            if BANNED.search(line):
-                left.append(f"{path}: {line.strip()[:120]}")
+        left.extend(book_issues(path, new))
     stale = []
     known = set(files) | {os.path.join(PACK, manual)}
     for old in glob.glob(os.path.join(PACK, "**", "*"), recursive=True):
@@ -189,6 +243,9 @@ def main(argv):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8", newline="") as fh:
                 fh.write(text)
+    if check:
+        for path in stale:
+            print("stale:", path)
     for line in left:
         print("left:", line)
     print(f"{total} strings and {books_out} book files reworded; "

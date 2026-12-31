@@ -53,6 +53,8 @@ jobs:
         run: python3 tools/wiki/build.py --vanilla tools/wiki/.jars/minecraft-1.21.1-client.jar --jars tools/wiki/.jars
       - name: Check every link resolves
         run: python3 tools/wiki/check_links.py tools/wiki/dist
+      - name: Check Player Pages and Search for Redstone References
+        run: python3 tools/lang/power_audit.py --site tools/wiki/dist
       - name: Add the custom domain, if set
         env:
           WIKI_DOMAIN: ${{ vars.WIKI_DOMAIN }}

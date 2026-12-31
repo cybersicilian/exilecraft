@@ -1,6 +1,23 @@
-# Pack audits (#90, #31)
+# Pack Audits
 
 Run `python3 tools/pack-audit/check.py` from the repository, and `python3 -m unittest discover -s tools/pack-audit -v` for its regression tests.
+
+## Redstone References
+
+The default pack audit and the independent **Redstone References** job in **Checks** flag retired player wording and readout icons (#3427). Run the same source check before committing new content. It needs Python 3.11 or newer and the checkout alone.
+
+```sh
+python3 tools/lang/power_words.py --check-owned
+python3 -m unittest discover -s tools/lang -p 'test_power*.py'
+```
+
+Check each reported file and key. Use **Signal Wire** for controls, **Energy Wire** for FE and **Cinnabar Dust** for the material. Keep registry IDs, translation keys and link targets intact. For example, `create:redstone_link` has the displayed name **Signal Link**. Fix authored text or the generator that supplies it so the next refresh keeps the correction.
+
+- The source check reads English translations and manuals, built-in packs, direct Java labels, active progression names and gates, guides and machine controls. It checks each file before another translation can mask the same key.
+- `tools/progression/regen.sh --check` also runs `python3 tools/lang/power_words.py --check-pack` for both generated translation packs and `python3 tools/progression/test_wiring_routes.py --index DIR` for the effective recipes and stock. The translation check matches every packwiz pin by hash in the installed client and server folders. Pass `--mods DIR` to that check for an additional local copy. Old unlisted jars are ignored.
+- Before wiki upload, `python3 tools/lang/power_audit.py --site tools/wiki/dist` checks rendered pages, accessibility labels and search results. Run it against existing output to inspect a site without regenerating it.
+
+## Family Inventory
 
 **The family audit (#90).** `exile/families/pack.json` (Exile Core) lists each family's required members and every variant (design: "Logical completion: the families"; rules 5 and 6). Each required member of a variant is one of:
 
@@ -14,14 +31,14 @@ A member with none of these is a gap. `check.py` exits 1 on any gap and lists th
 
 FamilyGameTest (`./gradlew :exile-core:runGameTestServer`, full pack for full proof) checks the listed items and tags of loaded mods in the real registries after reload (a member with `"requires": "<modid>"`, such as a Dynamic Trees seed whose family is `only_if_loaded` that mod, is skipped when the mod is absent); cut, open and non-item members have nothing to check there. The source audit also checks a small set of known forbidden whole-mod alternatives and the Frontier/Commons duplication; it does not prove recipes, reachable items or every redundancy row.
 
-## Source audits
+## Source Audits
 
 - `python3 tools/pack-audit/check.py --redundancy` (#31): the design doc's redundancy audit as data (`FORBIDDEN`, per
   job, the packwiz mods the pack does not keep beside its one choice) over `pack/mods`, plus competing source
   implementations of one job in our mods. Runs in CI. A removed system's items and recipes are held out elsewhere:
   the ledger's cuts drop their recipes by output (`recipe_rules/ledger_cuts.json`, #607), `check_datapacks.py`
   refuses our own recipe for a cut item (#922), `check_holes.py` lists `cut-made`, and `no_vanilla_gear.py` covers
-  gear. Without `--redundancy` it also runs the family audit (#90).
+  gear. Without `--redundancy` it also checks the family inventory (#90) and redstone references (#3427).
 
 - `python3 tools/pack-audit/action_bar.py` (#518): fails on any action-bar or title-card call (`displayClientMessage`, `setOverlayMessage`, `ClientboundSetActionBarTextPacket`, title packets) and any chat to a player (`.sendSystemMessage(`, #665) in `mods/exile-*` Java outside the allow-list in the script, each entry with its reason, and on allow-list entries that no longer match anything. Feedback goes through Exile Core's Cue kit (`docs/feedback.md`). Runs in CI (`.github/workflows/checks.yml`) with the unit tests above.
 - `python3 tools/pack-audit/howto_coverage.py [--report]`: every block of ours worked by hand (its class overrides
