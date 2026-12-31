@@ -194,6 +194,16 @@ public final class PackInventoryMenu extends BackpackContainer implements HandGr
         }
     }
 
+    /**
+     * Sophisticated scans extra slots backwards. Scan our body in display order, as the ordinary inventory does,
+     * so an empty hod gets building blocks before an empty ammo slot takes them as sling ammunition.
+     */
+    @Override
+    protected boolean mergeItemStack(Slot source, ItemStack stack, int from, int to, boolean reverse, boolean oneStack) {
+        boolean intoBody = bulk && from == result.index && to == from + body.size();
+        return super.mergeItemStack(source, stack, from, to, reverse && !intoBody, oneStack);
+    }
+
     private ItemStack craftOut(Player player) {
         if (!result.hasItem() || !result.mayPickup(player)) return ItemStack.EMPTY;
         ItemStack stack = result.getItem();

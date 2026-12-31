@@ -11,7 +11,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 
 /**
@@ -32,7 +31,10 @@ final class PackKindSlotChecks {
      * grid, offhand and vanity shut), shift-click on the hod sends it back to your rows, and raw iron never goes in.
      */
     static void shiftClickInTheWornPackMovesBetweenTheBagAndAKindSlot(GameTestHelper helper) {
-        ServerPlayer p = KindSlotChecks.carrier(helper, KindSlotChecks.RUBBLE_FILL);
+        KindSlotChecks.withHod(helper, p -> inPack(helper, p));
+    }
+
+    private static void inPack(GameTestHelper helper, ServerPlayer p) {
         ICurioStacksHandler back = KindSlotChecks.handler(p, PackHosting.BACK);
         back.getStacks().setStackInSlot(0, ItemStack.EMPTY);
         Optional<Item> pack = BuiltInRegistries.ITEM.getOptional(BACKPACK);
@@ -43,39 +45,10 @@ final class PackKindSlotChecks {
         PackInventoryMenu menu = new PackInventoryMenu(0, p, PackInventoryMenu.worn(), AccessorySlots.column(p));
         try {
             int hotbar = menu.getNumberOfStorageInventorySlots() + HOTBAR_AFTER_STORAGE;
-            ICurioStacksHandler hod = KindSlotChecks.handler(p, KindSlotChecks.HOD);
-            p.getInventory().setItem(0, new ItemStack(Items.COBBLESTONE, 16));
-            menu.quickMoveStack(p, hotbar);
-            ItemStack inHod = hod.getStacks().getStackInSlot(0);
-            if (!inHod.is(Items.COBBLESTONE) || inHod.getCount() != 16 || !p.getInventory().getItem(0).isEmpty()) {
-                helper.fail("In the worn pack, shift-clicking 16 cobblestone from the hotbar left the hod at " + inHod);
-                return;
-            }
-            int hodAt = -1;
-            for (int i = 0; i < menu.slots.size() && hodAt < 0; i++) {
-                if (menu.slots.get(i).getItem() == inHod) hodAt = i;
-            }
-            if (hodAt < 0) {
-                helper.fail("The hod slot is not among the worn pack's body slots");
-                return;
-            }
-            menu.quickMoveStack(p, hodAt);
-            if (!hod.getStacks().getStackInSlot(0).isEmpty() || p.getInventory().countItem(Items.COBBLESTONE) != 16) {
-                helper.fail("In the worn pack, shift-clicking the hod left " + hod.getStacks().getStackInSlot(0) + " in it");
-                return;
-            }
-            p.getInventory().clearContent();
-            p.getInventory().setItem(0, new ItemStack(Items.RAW_IRON, 4));   // no ore bag open, and the hod refuses it
-            menu.quickMoveStack(p, hotbar);
-            if (!hod.getStacks().getStackInSlot(0).isEmpty()) {
-                helper.fail("In the worn pack, shift-clicking raw iron put it in the hod");
-                return;
-            }
-            helper.succeed();
+            KindSlotChecks.checkMoves(helper, p, menu, hotbar, 0);
         } finally {
             menu.removed(p);
-            back.getStacks().setStackInSlot(0, ItemStack.EMPTY);   // the FakePlayer is shared between tests
-            p.getInventory().clearContent();
+            back.getStacks().setStackInSlot(0, ItemStack.EMPTY);
         }
     }
 }

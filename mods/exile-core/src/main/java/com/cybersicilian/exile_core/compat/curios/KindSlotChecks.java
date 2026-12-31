@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.compat.curios;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.SingleKind;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.XpCurve;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
@@ -10,10 +12,12 @@ import com.cybersicilian.exile_core.inventory.KindSlots;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -36,7 +40,7 @@ final class KindSlotChecks {
 
     private KindSlotChecks() {}
 
-    // a FakePlayer, not makeMockServerPlayerInLevel: the mock's connection rejects NeoForge's attachment sync
+    // Direct handler tests reset a shared fake. The two menus below use fresh player inventories.
     static ServerPlayer carrier(GameTestHelper helper, String... perks) {
         ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), CARRIER);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
@@ -157,35 +161,58 @@ final class KindSlotChecks {
      * takes it, and shift-clicking it there sends it back to the bag; an item the slot refuses stays out of it.
      */
     static void shiftClickMovesBetweenTheBagAndAKindSlot(GameTestHelper helper) {
-        ServerPlayer p = carrier(helper, RUBBLE_FILL);
-        p.getInventory().setItem(0, new ItemStack(Items.COBBLESTONE, 16));
-        ExileInventoryMenu menu = new ExileInventoryMenu(0, p.getInventory(), AccessorySlots.column(p));
-        menu.quickMoveStack(p, ExileInventoryMenu.HOTBAR);
-        ItemStack inHod = handler(p, HOD).getStacks().getStackInSlot(0);
-        if (!inHod.is(Items.COBBLESTONE) || inHod.getCount() != 16 || !p.getInventory().getItem(0).isEmpty()) {
-            helper.fail("Shift-clicking 16 cobblestone from the hotbar left the hod at " + inHod);
-            return;
+        withHod(helper, p -> {
+            var menu = new ExileInventoryMenu(0, p.getInventory(), AccessorySlots.column(p));
+            checkMoves(helper, p, menu, ExileInventoryMenu.HOTBAR, ExileInventoryMenu.ACCESSORIES);
+        });
+    }
+
+    /** A joined character has the real accessory column. No worn or ammo stacks carry over between clicks in other tests. */
+    static void withHod(GameTestHelper helper, Consumer<ServerPlayer> check) {
+        ServerPlayer p = MockPlayers.join(helper, "HodCarrier");
+        try {
+            p.getInventory().clearContent();
+            Progress progress = ExileXp.of(p).progress();
+            progress.restoreXp(Skill.CONSTRUCTION, XpCurve.xpForLevel(5));
+            progress.restorePerk(RUBBLE_FILL);
+            resize(p);
+            helper.assertTrue(KindSlots.slotsFor(p, HOD) == 1 && handler(p, HOD).getSlots() == 1
+                    && handler(p, ORE_BAG).getSlots() == 0, "Rubble Fill should open just one hod");
+            check.accept(p);
+        } finally {
+            MockPlayers.leave(p);
         }
+    }
+
+    /** Both the ordinary inventory and the worn pack must take the stack, reload it intact and give it back. */
+    static void checkMoves(GameTestHelper helper, ServerPlayer p, AbstractContainerMenu menu, int hotbar, int first) {
+        var contents = handler(p, HOD).getStacks();
+        ItemStack stone = new ItemStack(Items.COBBLESTONE, 16);
+        helper.assertTrue(contents.getStackInSlot(0).isEmpty(), "Expected an empty hod");
+        p.getInventory().setItem(0, stone.copy());
+        menu.quickMoveStack(p, hotbar);
+        ItemStack inHod = contents.getStackInSlot(0);
+        helper.assertTrue(ItemStack.matches(stone, inHod) && p.getInventory().getItem(0).isEmpty(),
+                "Shift-clicking 16 cobblestone from the hotbar left the hod at " + inHod);
         int hodAt = -1;
-        for (int i = ExileInventoryMenu.ACCESSORIES; i < menu.slots.size() && hodAt < 0; i++) {
+        for (int i = first; i < menu.slots.size() && hodAt < 0; i++) {
             if (menu.slots.get(i).getItem() == inHod) hodAt = i;
         }
-        if (hodAt < 0) {
-            helper.fail("The hod slot is not in the inventory's accessory column");
-            return;
-        }
+        helper.assertTrue(hodAt >= 0, "The hod is missing from the menu");
+
+        var saved = contents.serializeNBT(p.registryAccess());
+        contents.setStackInSlot(0, ItemStack.EMPTY);
+        helper.assertTrue(contents.getStackInSlot(0).isEmpty(), "Failed to clear the hod");
+        contents.deserializeNBT(p.registryAccess(), saved);
+        helper.assertTrue(ItemStack.matches(stone, menu.slots.get(hodAt).getItem()), "Expected 16 blocks after reload");
         menu.quickMoveStack(p, hodAt);
-        if (!handler(p, HOD).getStacks().getStackInSlot(0).isEmpty() || p.getInventory().countItem(Items.COBBLESTONE) != 16) {
-            helper.fail("Shift-clicking the hod left " + handler(p, HOD).getStacks().getStackInSlot(0) + " in it");
-            return;
-        }
+        helper.assertTrue(contents.getStackInSlot(0).isEmpty() && p.getInventory().countItem(Items.COBBLESTONE) == 16,
+                "Shift-clicking the hod should return 16 blocks to the bag");
+
         p.getInventory().clearContent();
-        p.getInventory().setItem(0, new ItemStack(Items.RAW_IRON, 4));   // no ore bag open, and the hod refuses it
-        menu.quickMoveStack(p, ExileInventoryMenu.HOTBAR);
-        if (!handler(p, HOD).getStacks().getStackInSlot(0).isEmpty()) {
-            helper.fail("Shift-clicking raw iron put it in the hod");
-            return;
-        }
+        p.getInventory().setItem(0, new ItemStack(Items.RAW_IRON, 4));
+        menu.quickMoveStack(p, hotbar);
+        helper.assertTrue(contents.getStackInSlot(0).isEmpty(), "Shift-clicking raw iron put it in the hod");
         helper.succeed();
     }
 }
