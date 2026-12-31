@@ -88,6 +88,7 @@
   "create.ponder.threshold_switch.text_1": "Set the Threshold Switch against a container and give it an adjacent charged cell or energy store",
   "create.ponder.threshold_switch.text_3": "...the switch changes its output",
   "create.ponder.threshold_switch.text_5": "Connect Signal Wire to control the supply and keep the buffer stocked",
+  "create.ponder.track_observer.text_1": "Select a Train Track, then place the Train Observer beside it",
   "create.ponder.train_signal_redstone.header": "Signals & Power",
   "create.ponder.train_signal_redstone.text_1": "Signals can be forced red by a signal",
   "create.ponder.train_signal_redstone.text_2": "A train signal has a dial reading while it is red",

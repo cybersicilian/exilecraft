@@ -9363,7 +9363,9 @@
         "lantern",
         "train_pilot",
         "bogie_steps",
-        "grab_rails"
+        "grab_rails",
+        "foil",
+        "spring"
       ],
       "variants": {
         "copper": {
@@ -9624,7 +9626,39 @@
                 "c:foils/tin"
               ]
             }
-          }
+          },
+          "required": [
+            "ore",
+            "deepslate_ore",
+            "raw",
+            "raw_block",
+            "crushed_ore",
+            "dust",
+            "nugget",
+            "ingot",
+            "block",
+            "sheet",
+            "rod",
+            "wire",
+            "gear",
+            "molten",
+            "tinkers_material",
+            "casts",
+            "cut",
+            "bricks",
+            "tiles",
+            "pillar",
+            "grate",
+            "bars",
+            "chain",
+            "door",
+            "trapdoor",
+            "lantern",
+            "train_pilot",
+            "bogie_steps",
+            "grab_rails",
+            "foil"
+          ]
         },
         "zinc": {
           "members": {
@@ -9754,7 +9788,39 @@
                 "c:foils/zinc"
               ]
             }
-          }
+          },
+          "required": [
+            "ore",
+            "deepslate_ore",
+            "raw",
+            "raw_block",
+            "crushed_ore",
+            "dust",
+            "nugget",
+            "ingot",
+            "block",
+            "sheet",
+            "rod",
+            "wire",
+            "gear",
+            "molten",
+            "tinkers_material",
+            "casts",
+            "cut",
+            "bricks",
+            "tiles",
+            "pillar",
+            "grate",
+            "bars",
+            "chain",
+            "door",
+            "trapdoor",
+            "lantern",
+            "train_pilot",
+            "bogie_steps",
+            "grab_rails",
+            "foil"
+          ]
         },
         "lead": {
           "members": {
@@ -9884,7 +9950,39 @@
                 "c:foils/lead"
               ]
             }
-          }
+          },
+          "required": [
+            "ore",
+            "deepslate_ore",
+            "raw",
+            "raw_block",
+            "crushed_ore",
+            "dust",
+            "nugget",
+            "ingot",
+            "block",
+            "sheet",
+            "rod",
+            "wire",
+            "gear",
+            "molten",
+            "tinkers_material",
+            "casts",
+            "cut",
+            "bricks",
+            "tiles",
+            "pillar",
+            "grate",
+            "bars",
+            "chain",
+            "door",
+            "trapdoor",
+            "lantern",
+            "train_pilot",
+            "bogie_steps",
+            "grab_rails",
+            "foil"
+          ]
         },
         "silver": {
           "members": {
@@ -10014,7 +10112,39 @@
                 "c:foils/silver"
               ]
             }
-          }
+          },
+          "required": [
+            "ore",
+            "deepslate_ore",
+            "raw",
+            "raw_block",
+            "crushed_ore",
+            "dust",
+            "nugget",
+            "ingot",
+            "block",
+            "sheet",
+            "rod",
+            "wire",
+            "gear",
+            "molten",
+            "tinkers_material",
+            "casts",
+            "cut",
+            "bricks",
+            "tiles",
+            "pillar",
+            "grate",
+            "bars",
+            "chain",
+            "door",
+            "trapdoor",
+            "lantern",
+            "train_pilot",
+            "bogie_steps",
+            "grab_rails",
+            "foil"
+          ]
         },
         "gold": {
           "members": {
@@ -10141,7 +10271,39 @@
                 "c:foils/gold"
               ]
             }
-          }
+          },
+          "required": [
+            "ore",
+            "deepslate_ore",
+            "raw",
+            "raw_block",
+            "crushed_ore",
+            "dust",
+            "nugget",
+            "ingot",
+            "block",
+            "sheet",
+            "rod",
+            "wire",
+            "gear",
+            "molten",
+            "tinkers_material",
+            "casts",
+            "cut",
+            "bricks",
+            "tiles",
+            "pillar",
+            "grate",
+            "bars",
+            "chain",
+            "door",
+            "trapdoor",
+            "lantern",
+            "train_pilot",
+            "bogie_steps",
+            "grab_rails",
+            "foil"
+          ]
         },
         "iron": {
           "members": {
@@ -10770,7 +10932,38 @@
             "grab_rails": {
               "item": "exile_compat:cast_iron_grab_rails"
             }
-          }
+          },
+          "required": [
+            "ore",
+            "deepslate_ore",
+            "raw",
+            "raw_block",
+            "crushed_ore",
+            "dust",
+            "nugget",
+            "ingot",
+            "block",
+            "sheet",
+            "rod",
+            "wire",
+            "gear",
+            "molten",
+            "tinkers_material",
+            "casts",
+            "cut",
+            "bricks",
+            "tiles",
+            "pillar",
+            "grate",
+            "bars",
+            "chain",
+            "door",
+            "trapdoor",
+            "lantern",
+            "train_pilot",
+            "bogie_steps",
+            "grab_rails"
+          ]
         }
       }
     },
@@ -11572,7 +11765,7 @@
               "item": "pamhc2foodextended:bananajuiceitem"
             },
             "pie_filling": {
-              "item": "createcafe:banana_syrup"
+              "item": "createcafe:banana_syrup_bucket"
             },
             "tart": {
               "item": "pamhc2foodextended:bananapieitem"
@@ -12163,10 +12356,10 @@
         "crab": {
           "members": {
             "raw": {
-              "item": "naturalist:crab_meat"
+              "item": "quark:crab_leg"
             },
             "cooked": {
-              "item": "naturalist:cooked_crab_meat"
+              "item": "quark:cooked_crab_leg"
             },
             "cured": {
               "cut": "cut: the pack keeps fish and shellfish fresh and eats them cooked (Farmer's Delight's fish slices and dishes, Wok and Bowl's fish stir fry); there is no salt-fish verb, and a cured or smoked cut would add an item with no use of its own (rules 2, 11). Revisit with a brine or smokehouse verb"
@@ -12181,7 +12374,7 @@
               "cut": "merged: Farmer's Delight bone broth (farmersdelight:bone_broth) is the one stock for every meat; stock is made from bones, not the cut, so a stock per meat would differ only in name (rules 2, 11)"
             },
             "bestiary_drop": {
-              "source": "mods/exile-core/src/main/resources/data/naturalist/exile/bestiary/crab.json"
+              "source": "mods/exile-core/src/main/resources/data/quark/exile/bestiary/crab.json"
             }
           }
         },
@@ -13175,7 +13368,8 @@
     "metal_fittings": {
       "required": [
         "foil",
-        "wire"
+        "wire",
+        "spring"
       ],
       "variants": {
         "nickel": {
@@ -13214,7 +13408,11 @@
                 "c:foils/platinum"
               ]
             }
-          }
+          },
+          "required": [
+            "foil",
+            "wire"
+          ]
         },
         "electrum": {
           "members": {

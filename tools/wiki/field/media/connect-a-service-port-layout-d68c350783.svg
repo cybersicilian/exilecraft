@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="42 154 876 528" width="876" height="528" role="img" aria-labelledby="map desc">
 <title id="map">Connect a Service Port • Layout</title>
-<desc id="desc">SIDE VIEW / SENSOR FACES LEFT · Cap · Machine · ← Sensor · Core · Pipe · Build a Smart Observer · Stack an Electron Tube over a Brass Casing with Cinnabar Dust underneath. An ordinary horizontal Observer also works.</desc>
+<desc id="desc">SIDE VIEW / SENSOR FACES LEFT · Cap · Machine · ← Sensor · Core · Pipe · Build a Smart Observer · Stack an Electron Tube above a Brass Casing with Cinnabar Dust underneath. Aim the sensor horizontally into the machine’s working face.</desc>
 <rect x="42" y="154" width="876" height="528" fill="#101721"/>
 <g font-family="Arial,Helvetica,sans-serif">
 <text x="58" y="193.6" font-size="25" font-weight="bold" fill="#F0C486">SIDE VIEW    /    SENSOR FACES LEFT</text>
@@ -15,7 +15,7 @@
 <rect x="697" y="346" width="203" height="96" rx="2" fill="#344659"/>
 <text x="762" y="406" font-size="35" font-weight="bold" fill="#EDF1F7">Pipe</text>
 <text x="58" y="530.2" font-size="32" font-weight="bold" fill="#80D7DE">Build a Smart Observer</text>
-<text x="58" y="583.2" font-size="31" fill="#EDF1F7">Stack an Electron Tube over a Brass Casing with Cinnabar</text>
-<text x="58" y="620.4" font-size="31" fill="#EDF1F7">Dust underneath. An ordinary horizontal Observer also</text>
-<text x="58" y="657.6" font-size="31" fill="#EDF1F7">works.</text>
+<text x="58" y="583.2" font-size="31" fill="#EDF1F7">Stack an Electron Tube above a Brass Casing</text>
+<text x="58" y="620.4" font-size="31" fill="#EDF1F7">with Cinnabar Dust underneath. Aim the sensor</text>
+<text x="58" y="657.6" font-size="31" fill="#EDF1F7">horizontally into the machine’s working face.</text>
 </g></svg>

@@ -200,6 +200,7 @@
     "create.ponder.sequenced_gearshift.text_5": "Check the current step on the gearshift’s dial with Wet Finger",
     "create.ponder.speedometer.text_3": "Read the Speedometer’s dial with Wet Finger to check relative speed",
     "create.ponder.stressometer.text_3": "Read the Stressometer’s dial with Wet Finger to check relative stress",
+    "create.ponder.track_observer.text_1": "Select a Train Track, then place the Train Observer beside it",
     "create.ponder.train_signal_redstone.text_2": "A train signal has a dial reading while it is red",
     "create.ponder.pulse_extender.header": "Holding a Signal",
     "create.ponder.pulse_extender.text_1": "A held signal keeps a mechanism active",

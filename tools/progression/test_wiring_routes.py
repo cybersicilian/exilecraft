@@ -122,6 +122,10 @@ def decorations(pack):
         if not choices or choices.intersection(CONTROL):
             yield f"Check the {group} recycling choices"
     supply = {world._entry(v) for v in read(DATA / "tags/block/needs_power.json")["values"]}
+    if "minecraft:observer" in supply:
+        yield "A vanilla Observer must not be a powerable switch"
+    if not {"create:content_observer", "create:track_observer"}.issubset(supply):
+        yield "Smart and Train Observers should require a supply"
     for control in ("dndecor:stepped_lever", "burnt:smoke_detector", "weather2:tornado_sensor"):
         if control not in supply:
             yield f"{control} should require a supply"
@@ -144,6 +148,13 @@ def decorations(pack):
 def issues(pack):
     yield from wireless(pack)
     yield from decorations(pack)
+    observer = "minecraft:observer"
+    if observer not in pack.resolve(world.tag_key("c:hidden_from_recipe_viewers")):
+        yield "Vanilla Observer is visible in the recipe viewer"
+    if read(DATA / "exile/ingredient_swaps/vanilla.json")["swaps"].get(observer) != CONTROL[observer]:
+        yield "Vanilla Observer ingredients must use the Smart Observer"
+    if read(Path(world.DP) / "minecraft/loot_table/blocks/observer.json").get("pools") != []:
+        yield "A legacy vanilla Observer must drop nothing"
     retired = set(read(RULES / "wiring_s4.json")["remove_outputs"]) | CONTROL.keys()
     retired.update(k for k in pack.cut if "redstone" in k or "comparator" in k or "pulse_" in k)
     for line in read(LOOK_AT)["lines"]:

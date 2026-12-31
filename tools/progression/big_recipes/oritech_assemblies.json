@@ -55,7 +55,7 @@
     "W": "#c:wires/copper",
     "R": "#c:rods/steel"
    },
-   "why": "Set the observer on an accelerator ring. Fit two crystal windows with copper pickups on the mounting rail."
+   "why": "Set the Smart Observer on an accelerator ring. Fit two crystal windows with copper pickups on the mounting rail."
   },
   {
    "item": "oritech:reactor_condenser",

@@ -33,18 +33,19 @@ SOURCES = (
     "mods/*/src/main/resources/assets/exile_*/exile_instruments/**/*.json",
     "mods/*/src/main/resources/data/exile_*/exile/skills/**/*.json",
 )
-# The ranged weapon and its modifier still exist. Match the retired workshop
-# part in context, without banning the unrelated, single-word weapon name.
+# Match removed devices in workshop context. Keep the ranged weapon, people
+# observing events, and Create's Smart Observer and Train Observer.
 STALE = re.compile(
     r"(?i)(?<!\w)(?:redstone|comparators?|pulse (?:extender|repeater|timer)s?|"
     r"sequenced pulse generators?|signal (?:comparators?|repeaters?|strengths?|signals?)|"
     r"cinnabar (?:wires?|wiring|signals?|power|pulses?|sensitivity|flux)|"
-    r"point (?:the |a )?repeaters? (?:from|into)|"
-    r"(?:place|lay|connect|insert|wire) (?:the |an? |some )?(?:(?:cinnabar )?dust (?:as|like) wire|repeaters?))\b")
+    r"point (?:the |a )?repeaters? (?:from|into)|(?:vanilla|ordinary) (?:horizontal )?observers?|^observers?$|"
+    r"(?:craft|point|fit|install|add) (?:the |an? |some )?observers?|"
+    r"(?:place|lay|connect|insert|wire) (?:the |an? |some )?(?:(?:cinnabar )?dust (?:as|like) wire|repeaters?|observers?))\b")
 DATA = re.compile(
     r"\$\([^)]*\)|\]\([^)\n]*\)|\[\[[^]|\n]+(?=\|)|"
     r"(?:[\w.-]+:|[\w.-]+/)[\w./-]+|[\w./-]+\.(?:png|svg|jpg|webp|json|md)\b", re.I)
-MAYBE = re.compile("redstone|comparator|repeater|pulse|signal|cinnabar|dust", re.I)
+MAYBE = re.compile("redstone|comparator|repeater|observer|pulse|signal|cinnabar|dust", re.I)
 FORMAT = re.compile(r"§[0-9a-fk-or]|[_*]", re.I)
 JAVA = re.compile(
     r'//[^\n]*|/\*[\s\S]*?\*/|"(?:[^"\\]|\\.)*"|'
@@ -184,7 +185,8 @@ def issues(root):
     retired = set()
     for path, row in ledger_rows(root):
         item = row.get("item") or ""
-        if row.get("change") == "cut" and any(term in item for term in ("redstone", "comparator", "pulse_", ":repeater")):
+        if row.get("change") == "cut" and (item == "minecraft:observer" or
+                any(term in item for term in ("redstone", "comparator", "pulse_", ":repeater"))):
             retired.add(item)
         if row.get("change") in {"cut", "hide", "merge"} or row.get("act") == "-":
             continue

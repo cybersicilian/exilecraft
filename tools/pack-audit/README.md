@@ -4,6 +4,8 @@ Run `python3 tools/pack-audit/check.py` from the repository, and `python3 -m uni
 
 ## Redstone References
 
+Service arms use a **Smart Observer** aimed horizontally into the machine. Rail sensing uses a **Train Observer**. The vanilla Observer is retired. Keep the ingredient swap and the structure-only Warding Eye conversion. After a build is authorized, check placement, creative search, legacy signal output and service links with the power and service GameTests and a client.
+
 The default pack audit and the independent **Redstone References** job in **Checks** flag retired player wording and readout icons (#3427). Run the same source check before committing new content. It needs Python 3.11 or newer and the checkout alone.
 
 ```sh
@@ -18,6 +20,8 @@ Check each reported file and key. Use **Signal Wire** for controls, **Energy Wir
 - Before wiki upload, `python3 tools/lang/power_audit.py --site tools/wiki/dist` checks rendered pages, accessibility labels and search results. Run it against existing output to inspect a site without regenerating it.
 
 ## Family Inventory
+
+For metals, run `python3 tools/textures/metal_family.py --check`. The registered forms in `METALS` determine which variants require foil and springs. The audit checks their item and tag proofs alongside the other members, including the metals that supply fittings alone.
 
 **The family audit (#90).** `exile/families/pack.json` (Exile Core) lists each family's required members and every variant (design: "Logical completion: the families"; rules 5 and 6). Each required member of a variant is one of:
 

@@ -169,6 +169,22 @@ class PowerCheckTest(unittest.TestCase):
         self.assertIn("create:redstone_link gate: Place a repeater", issues[0])
         self.assertIn("toggle displays retired item:minecraft:comparator", issues[1])
 
+    def test_vanilla_observers_and_specialized_sensors(self):
+        self.write("docs/progression/ledger/vanilla.csv",
+                   "item,name,act,change,gate\nminecraft:observer,Observer,-,cut,\n"
+                   "create:content_observer,Smart Observer,2,keep,Fit a Smart Observer\n")
+        self.write(f"{CORE}/look_at.json", {"lines": [
+            {"line": "old", "icon": "item:minecraft:observer"},
+            {"line": "sensor", "icon": "item:create:content_observer"}]})
+        issues = self.issues()
+        self.assertEqual(len(issues), 1)
+        self.assertIn("old displays retired item:minecraft:observer", issues[0])
+        for text in ("Observer", "Place an **Observer**", "Point the observer at a block", "Vanilla observers",
+                     "An ordinary horizontal Observer also works.", "Add an observer and core in line."):
+            self.assertTrue(power_audit.stale(text), text)
+        for text in ("minecraft:observer", "Install a Smart Observer", "Train Observer", "An observer in the crowd"):
+            self.assertFalse(power_audit.stale(text), text)
+
     def test_nested_guides_and_controls(self):
         self.write(f"{CORE}/exile_instruments/assemblies/panel.json",
                    {"controls": ["redstone", {"ref": "redstone", "label": "Redstone Mode"}],

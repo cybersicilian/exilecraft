@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.power;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,9 +13,13 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -30,6 +35,37 @@ public final class PowerGameTest {
 
     private static BlockState cell(int charge) {
         return Blocks.REDSTONE_BLOCK.defaultBlockState().setValue(PowerCells.CHARGE, charge);
+    }
+
+    @GameTest(template = "empty")
+    public static void aLegacyObserverStackCannotBePlaced(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var at = helper.absolutePos(LEVER);
+        var player = MockPlayers.join(helper, "legacy_eye");
+        try {
+            var before = BlockSnapshot.create(level.dimension(), level, at);
+            helper.setBlock(LEVER, Blocks.OBSERVER);
+            var event = new BlockEvent.EntityPlaceEvent(before, level.getBlockState(at.below()), player);
+            helper.assertTrue(NeoForge.EVENT_BUS.post(event).isCanceled(), "observer placement allowed");
+            helper.succeed();
+        } finally {
+            MockPlayers.leave(player);
+        }
+    }
+
+    @GameTest(template = "empty")
+    public static void aLegacyObserverCannotPulseEvenBesideACell(GameTestHelper helper) {
+        helper.setBlock(CELL, cell(PowerCells.FULL));
+        var level = helper.getLevel();
+        var at = helper.absolutePos(LEVER);
+        helper.assertTrue(PowerCells.touchesPower(level, at), "missing neighbouring supply");
+        var pulse = Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.POWERED, true);
+        for (Direction face : Direction.values()) {
+            var state = pulse.setValue(ObserverBlock.FACING, face);
+            helper.assertTrue(state.getSignal(level, at, face) == 0 && state.getDirectSignal(level, at, face) == 0,
+                    "legacy observer powered " + face);
+        }
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.wiring;
 
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.multiblock.service.ServiceEye;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -10,25 +12,32 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -177,10 +186,25 @@ public final class Wiring {
         });
         if (!FMLEnvironment.production) modBus.addListener(TestBatteries::register);
         modBus.addListener(Wiring::creativeTabs);
+        modBus.addListener(EventPriority.LOWEST, Wiring::hideObserver);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Wiring::preventObserverPlacement);
         NeoForge.EVENT_BUS.addListener(WireWrench::onUse);
         NeoForge.EVENT_BUS.addListener(WireCutters::onUse);   // strands come out with the wire cutters (#2690)
         NeoForge.EVENT_BUS.addListener(Actuators::onBreak);   // an actuated block drops its actuator (#3388)
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.wiring.client.WiringClient.init(modBus);
+    }
+
+    private static void hideObserver(BuildCreativeModeTabContentsEvent e) {
+        e.remove(Items.OBSERVER.getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+    }
+
+    // Old stacks and creative pick-block still resolve to the registered item.
+    private static void preventObserverPlacement(BlockEvent.EntityPlaceEvent e) {
+        if (!(e.getEntity() instanceof Player player) || !e.getPlacedBlock().is(Blocks.OBSERVER)) return;
+        e.setCanceled(true);
+        if (player instanceof ServerPlayer server) {
+            ServiceEye.ingredient().ifPresent(eye -> Cue.want(server, e.getPos(), eye));
+        }
     }
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent e) {

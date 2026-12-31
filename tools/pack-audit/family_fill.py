@@ -67,13 +67,18 @@ STONE = {
     'wall': ['{ns}:{v}_wall', '{ns}:polished_{v}_wall', '{ns}:cut_{v}_wall'], 'chisel_variants': ['#chipped:{v}', 'chipped:*_{v}'],
     'create_cut': ['create:cut_{v}', '*:cut_{v}'],
 }
+FITTINGS = {
+    'foil': ['#c:foils/{v}', '*:{v}_foil'], 'spring': ['#c:springs/{v}', '*:{v}_spring'],
+    'wire': ['#c:wires/{v}', '*:{v}_wire'],
+}
 METAL = {
+    **FITTINGS,
     'ore': ['#c:ores/{v}', '*:{v}_ore'], 'deepslate_ore': ['*:deepslate_{v}_ore', '*:deepslate_ore_{v}'],
     'raw': ['#c:raw_materials/{v}', '*:raw_{v}'], 'raw_block': ['#c:storage_blocks/raw_{v}', '*:raw_{v}_block'],
     'crushed_ore': ['create:crushed_raw_{v}', '*:crushed_raw_{v}'], 'dust': ['#c:dusts/{v}', '*:{v}_dust'],
     'nugget': ['#c:nuggets/{v}', '*:{v}_nugget'], 'ingot': ['#c:ingots/{v}', '*:{v}_ingot'],
     'block': ['#c:storage_blocks/{v}', '*:{v}_block'], 'sheet': ['#c:plates/{v}', '*:{v}_sheet', '*:{v}_plate'],
-    'rod': ['#c:rods/{v}', '*:{v}_rod'], 'wire': ['#c:wires/{v}', '*:{v}_wire'], 'gear': ['#c:gears/{v}', '*:{v}_gear'],
+    'rod': ['#c:rods/{v}', '*:{v}_rod'], 'gear': ['#c:gears/{v}', '*:{v}_gear'],
     'molten': ['tconstruct:molten_{v}_bucket', '*:molten_{v}_bucket'], 'tinkers_material': ['@tinkering/*:materials/definition/{v}'],
     'casts': ['%tconstruct:smeltery/casting/metal/{v}/ingot_*_cast'], 'cut': ['*:cut_{v}', '*:{v}_cut'], 'bricks': ['*:{v}_bricks'],
     'tiles': ['*:{v}_tiles', '*:{v}_tile'], 'pillar': ['*:{v}_pillar'], 'grate': ['*:{v}_grate'],
@@ -118,7 +123,8 @@ MEAT = {'raw': ['{ns}:{v}', '*:raw_{v}', '*:raw_{v}_meat', '*:{v}_meat', '*:{v}'
         'cooked': ['{ns}:cooked_{v}', '*:cooked_{v}', '*:cooked_{v}_meat'], 'cured': ['*:cured_{v}'],
         'smoked': ['*:smoked_{v}'], 'jerky_or_salted': ['twilightforest:{v}_jerky', '*:{v}_jerky', '*:salted_{v}'],
         'stock': ['*:{v}_stock', '*:{v}_broth']}
-RULES = {'wood': WOOD, 'stone': STONE, 'metal': METAL, 'gem_crystal': GEM, 'glass_dye': GLASS, 'fruit': FRUIT,
+RULES = {'wood': WOOD, 'stone': STONE, 'metal': METAL, 'metal_fittings': FITTINGS,
+         'gem_crystal': GEM, 'glass_dye': GLASS, 'fruit': FRUIT,
          'grain': GRAIN, 'milk': MILK, 'magic_school': MAGIC, 'fluid': FLUID, 'meat_fish': MEAT}
 # Each variant's id stem and home namespace, where they aren't the variant's key and `minecraft`.
 STEM = {'wood': {'redwood': 'exile_wilderness', 'rubber': 'exile_wilderness', 'mango': 'exile_wilderness',

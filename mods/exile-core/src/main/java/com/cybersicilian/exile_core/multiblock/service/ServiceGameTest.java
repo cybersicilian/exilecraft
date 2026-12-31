@@ -16,6 +16,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ObserverBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -30,14 +31,17 @@ public final class ServiceGameTest {
         return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id)).orElseThrow();
     }
 
+    static BlockState smartFacing(Direction direction) {
+        return block("create:content_observer").defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, direction);
+    }
+
     private static BlockPos fit(GameTestHelper h, BlockPos at, Direction side) {
         var l = h.getLevel();
         var eye = at.relative(side);
         var core = eye.relative(side);
-        var smart = block("create:content_observer");
-        h.assertTrue(ServiceEye.ingredient() == smart, "service cue must name the craftable observer");
-        l.setBlockAndUpdate(eye, smart.defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING, side.getOpposite()));
+        var smart = smartFacing(side.getOpposite());
+        h.assertTrue(ServiceEye.ingredient().orElseThrow() == smart.getBlock(), "service cue must name the Smart Observer");
+        l.setBlockAndUpdate(eye, smart);
         l.setBlockAndUpdate(core, block("exile_core:brass_machine_core").defaultBlockState());
         return core;
     }
@@ -83,7 +87,15 @@ public final class ServiceGameTest {
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
     public static void serviceFollowsTheEye(GameTestHelper h) {
-        if (!ModList.get().isLoaded("create")) { h.succeed(); return; }
+        for (Direction face : Direction.values()) {
+            var vanilla = Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, face);
+            h.assertTrue(!ServiceEye.isEye(vanilla) && ServiceEye.target(vanilla) == null, "vanilla service eye " + face);
+        }
+        if (!ModList.get().isLoaded("create")) {
+            h.assertTrue(ServiceEye.ingredient().isEmpty(), "service cue has a fallback without Create");
+            h.succeed();
+            return;
+        }
         var frame = FormGameTest.build(h, ResourceLocation.parse("exile_core:gravel_riddle"), FormGameTest.hammer());
         h.assertTrue(FormGameTest.strikeAt(h, frame.struck(), frame.hammer()) == FormService.Outcome.FORMED, "riddle");
         var l = h.getLevel();
@@ -111,9 +123,7 @@ public final class ServiceGameTest {
         l.setBlockAndUpdate(at.south(), smart.setValue(BlockStateProperties.HORIZONTAL_FACING, side));
         h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "outward smart eye counted");
         l.setBlockAndUpdate(at.south(), Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, side.getOpposite()));
-        h.assertTrue(MachinePanels.upgrades(m).stats().ticks(140) == 100, "legacy observer disconnected");
-        l.setBlockAndUpdate(at.south(), Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, side));
-        h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "backwards eye counted");
+        h.assertTrue(MachinePanels.upgrades(m).stats().count() == 0, "vanilla observer granted a machine upgrade");
         h.succeed();
     }
 
@@ -134,7 +144,7 @@ public final class ServiceGameTest {
             h.assertTrue(port.insertItem(0, input, false).isEmpty() && original.getStackInSlot(0).getCount() == 1, "insertion");
             var other = core.east(2);
             l.setBlockAndUpdate(other, block("create:item_vault").defaultBlockState());
-            l.setBlockAndUpdate(core.east(), Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, Direction.EAST));
+            l.setBlockAndUpdate(core.east(), smartFacing(Direction.EAST));
             l.setBlockAndUpdate(core.above(), block("create:chute").defaultBlockState());
             var destination = l.getCapability(Capabilities.ItemHandler.BLOCK, other, Direction.WEST);
             h.assertTrue(destination != null, "second vault not accessible");
@@ -212,7 +222,7 @@ public final class ServiceGameTest {
             l.setBlockAndUpdate(other, block("oritech:pulverizer_block").defaultBlockState());
             var second = l.getBlockEntity(other);
             var baseline = ((Number)speed.invoke(second)).doubleValue();
-            l.setBlockAndUpdate(core.east(), Blocks.OBSERVER.defaultBlockState().setValue(ObserverBlock.FACING, Direction.EAST));
+            l.setBlockAndUpdate(core.east(), smartFacing(Direction.EAST));
             l.setBlockAndUpdate(core, block("exile_core:cobalt_machine_core").defaultBlockState());
             h.assertTrue(Math.abs(((Number)speed.invoke(be)).doubleValue() * 1.4 - before) < .0001
                     && Math.abs(((Number)speed.invoke(second)).doubleValue() * 1.4 - baseline) < .0001,

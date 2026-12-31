@@ -800,6 +800,28 @@ def java_blocks() -> set[str]:
     return ids
 
 
+def fitting_requirements(families: dict) -> None:
+    """Require each registered foil and spring, even if its proof drops out of the manifest."""
+    forms = {metal: row for metal, _, _, _, row in METALS}
+    fittings = ("foil", "spring")
+    for name in ("metal", "metal_fittings"):
+        family = families[name]
+        required = family["required"]
+        for form in fittings:
+            if form not in required:
+                required.append(form)
+        for metal, variant in family["variants"].items():
+            if metal not in forms:
+                continue
+            # Retain the other requirements, including rail parts supplied by a separate generator.
+            other = set(variant.get("required", required)).difference(fittings)
+            needed = [form for form in required if form in other or form in fittings and form in forms[metal]]
+            if needed == required:
+                variant.pop("required", None)
+            else:
+                variant["required"] = needed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
@@ -888,7 +910,7 @@ def main() -> int:
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     variants = manifest["families"]["metal"]["variants"]
-    changed = False
+
     def unset(now, key) -> bool:
         """A member still to fill: missing, open, or one of the six cuts Ian undid."""
         return now is None or "open" in now or ("cut" in now and key in UNCUT)
@@ -902,25 +924,21 @@ def main() -> int:
                 provider = "tfmg:aluminum_wire" if metal == "aluminum" else "createaddition:electrum_wire"
                 if "wire" not in target:
                     target["wire"] = {"item": provider, "tags": [f"c:wires/{metal}"]}
-                    changed = True
         else:
             target = variants[metal]["members"]
         now = target.get(member)
         if now != filled and unset(now, (metal, member)):
             target[member] = filled
-            changed = True
     for (metal, member), why in CUTS.items():
         now = variants[metal]["members"].get(member)
         if now is None or "open" in now:
             variants[metal]["members"][member] = {"cut": why}
-            changed = True
     for (metal, member), filled in FILLS.items():
         now = variants[metal]["members"].get(member)
         if now != filled and unset(now, (metal, member)):
             variants[metal]["members"][member] = filled
-            changed = True
-    if changed:
-        out.text(MANIFEST, json.dumps(manifest, indent=json_indent(MANIFEST), ensure_ascii=False) + "\n")
+    fitting_requirements(manifest["families"])
+    out.text(MANIFEST, json.dumps(manifest, indent=json_indent(MANIFEST), ensure_ascii=False) + "\n")
 
     item_ids = {r[1] for r in rows[:items]}
     missing = sorted(item_ids - java_ids())

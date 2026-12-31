@@ -13,6 +13,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -87,10 +88,12 @@ public final class PowerCells {
     }
 
     /**
-     * The gate {@code SignalNeedsPowerMixin} applies: true when this state's signal is cut for want of power. A switch
+     * The gate {@code SignalNeedsPowerMixin} applies to weak and direct output. A switch
      * a powered copper golem just pressed has power from the golem's cell ({@code automata.GolemPresses}).
      */
     public static boolean unpowered(BlockState s, BlockGetter getter, BlockPos pos) {
+        // Silence old vanilla observers even beside a cell. Structure-only warding eyes have their own block ID.
+        if (s.is(Blocks.OBSERVER)) return true;
         return getter instanceof ServerLevel level && s.is(NEEDS_POWER) && !touchesPower(level, pos)
                 && !com.cybersicilian.exile_core.automata.GolemPresses.live(level, pos);
     }

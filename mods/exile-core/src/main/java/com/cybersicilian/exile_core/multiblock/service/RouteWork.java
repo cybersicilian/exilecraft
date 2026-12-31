@@ -120,7 +120,7 @@ final class RouteWork {
         }
         if (preview) {
             if (RouteCharge.remaining(p) > 0) p.sendSystemMessage(Component.literal("Reserve · " + RouteCharge.location(p)));
-            if (candidates.isEmpty()) { hint(p, "No available routes · check the observer, shutoff and act"); return; }
+            if (candidates.isEmpty()) { hint(p, "No available routes · check the Smart Observer, shutoff and act"); return; }
             for (var r : candidates.keySet()) {
                 var line = new ArrayList<String>();
                 for (int i = 0; i < r.steps().size(); i++) line.add(step(r,i));
@@ -130,7 +130,7 @@ final class RouteWork {
             return;
         }
         if (candidates.size() != 1) {
-            hint(p, candidates.isEmpty() ? "Use a book in your main hand to see routes" : "Separate the observer arms for this ingredient");
+            hint(p, candidates.isEmpty() ? "Use a book in your main hand to see routes" : "Separate the Smart Observer arms for this ingredient");
             return;
         }
         var route = candidates.keySet().iterator().next();

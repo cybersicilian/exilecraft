@@ -1,9 +1,34 @@
+import json
 import unittest
 import tempfile
 from pathlib import Path
-from check import family_gaps, index_gaps, local_tag_gaps, mod_gaps
+from check import MANIFEST, family_gaps, index_gaps, local_tag_gaps, mod_gaps
 
 class AuditTests(unittest.TestCase):
+    def test_metal_foils_and_springs_are_required_and_proved(self):
+        families = json.loads(MANIFEST.read_text())['families']
+        expected = {
+            'foil': 'copper tin zinc lead silver gold iron bronze brass steel nickel platinum electrum aluminum',
+            'spring': 'copper iron bronze brass steel nickel electrum aluminum',
+        }
+        for form, metals in expected.items():
+            found = set()
+            for name in ('metal', 'metal_fittings'):
+                family = families[name]
+                for metal, row in family['variants'].items():
+                    if form in row.get('required', family['required']):
+                        found.add(metal)
+                        self.assertEqual(row['members'][form], {
+                            'item': f'exile_core:{metal}_{form}', 'tags': [f'c:{form}s/{metal}']})
+            self.assertEqual(found, set(metals.split()))
+
+        data = {'version': 1, 'families': {name: families[name] for name in ('metal', 'metal_fittings')}}
+        del families['metal']['variants']['tin']['members']['foil']
+        del families['metal_fittings']['variants']['nickel']['members']['spring']
+        families['metal']['variants']['cast_iron']['members']['spring'] = {'item': 'x:cast_iron_spring'}
+        self.assertCountEqual(family_gaps(data), [
+            'metal/tin: unlisted foil', 'metal_fittings/nickel: unlisted spring', 'metal/cast_iron: unexpected spring'])
+
     def test_missing_member_and_invalid_entry(self):
         data = {'version': 1, 'families': {'wood': {'required': ['log', 'plank'],
                 'variants': {'x': {'members': {'log': {'item': 'x:log'}}}}}}}

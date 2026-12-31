@@ -15,6 +15,18 @@ def index(items, tags=None, hidden=(), other=(), recipes=()):
 
 
 class FillTests(unittest.TestCase):
+    def test_metal_fittings_keep_tag_proofs_and_respect_variant_requirements(self):
+        idx = index(['exile_core:tin_foil', 'x:tin_spring', 'exile_core:nickel_spring'], tags={
+            'c:item/foils/tin': ['exile_core:tin_foil'], 'c:item/springs/nickel': ['exile_core:nickel_spring']})
+        tin = {'required': ['foil'], 'members': {}}
+        nickel = {'members': {}}
+        data = {'families': {'metal': {'required': ['foil', 'spring'], 'variants': {'tin': tin}},
+                             'metal_fittings': {'required': ['spring'], 'variants': {'nickel': nickel}}}}
+        self.assertEqual(len(fill(data, idx)), 2)
+        self.assertEqual(tin['members'], {'foil': {'item': 'exile_core:tin_foil', 'tags': ['c:foils/tin']}})
+        self.assertEqual(nickel['members'], {'spring': {'item': 'exile_core:nickel_spring', 'tags': ['c:springs/nickel']}})
+        self.assertEqual(fill(data, idx), [])
+
     def test_plainest_shown_item_wins_and_listed_members_stay(self):
         idx = index(['minecraft:oak_log', 'minecraft:dark_oak_log', 'a:zinc_ore', 'a:deepslate_zinc_ore', 'b:zinc_ore'],
                     tags={'c:item/ores/zinc': ['a:deepslate_zinc_ore', 'a:zinc_ore']}, hidden=['b:zinc_ore'])

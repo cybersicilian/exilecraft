@@ -1,11 +1,10 @@
 package com.cybersicilian.exile_core.multiblock.service;
 
+import java.util.Optional;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -19,23 +18,19 @@ import net.minecraft.world.level.block.state.properties.Property;
 public final class ServiceEye {
     private ServiceEye() {}
 
-    private static final Block SMART = BuiltInRegistries.BLOCK
-            .getOptional(ResourceLocation.parse("create:content_observer")).orElse(Blocks.OBSERVER);
-    private static final Property<?> TARGET = SMART.getStateDefinition().getProperty("target");
+    private static final Optional<Block> SMART = BuiltInRegistries.BLOCK
+            .getOptional(ResourceLocation.parse("create:content_observer"));
+    private static final Property<?> TARGET = SMART.map(block -> block.getStateDefinition().getProperty("target")).orElse(null);
 
-    static Block ingredient() { return SMART; }
+    public static Optional<Block> ingredient() { return SMART; }
 
     public static boolean isEye(BlockState state) {
-        return state.is(Blocks.OBSERVER) || state.is(SMART);
+        return SMART.isPresent() && state.is(SMART.get());
     }
 
     /** Direction toward the watched machine. A non-horizontal eye has no service arm. */
     public static Direction target(BlockState state) {
-        if (state.is(Blocks.OBSERVER)) {
-            var face = state.getValue(ObserverBlock.FACING);
-            return face.getAxis().isHorizontal() ? face : null;
-        }
-        if (!state.is(SMART) || TARGET == null || !AttachFace.WALL.equals(state.getValue(TARGET))
+        if (!isEye(state) || TARGET == null || !AttachFace.WALL.equals(state.getValue(TARGET))
                 || !state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) return null;
         return state.getValue(BlockStateProperties.HORIZONTAL_FACING);
     }

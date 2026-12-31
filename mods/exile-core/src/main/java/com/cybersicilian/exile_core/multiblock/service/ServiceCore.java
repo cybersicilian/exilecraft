@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
-/** Existing cores still work in frames. A core behind an observer repeats the watched face. */
+/** Existing cores still work in frames. A core behind a Smart Observer repeats the watched face. */
 public final class ServiceCore extends Block {
     private static final net.minecraft.world.level.block.state.properties.IntegerProperty POWER =
             net.minecraft.world.level.block.state.properties.BlockStateProperties.POWER;
@@ -137,7 +137,7 @@ public final class ServiceCore extends Block {
             }
         }
         if (!found) {
-            Cue.want(who, pos.relative(hit.getDirection().getOpposite()), ServiceEye.ingredient());
+            ServiceEye.ingredient().ifPresent(eye -> Cue.want(who, pos.relative(hit.getDirection().getOpposite()), eye));
             return InteractionResult.PASS;
         }
         who.displayClientMessage(text, true);
