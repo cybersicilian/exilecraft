@@ -56,7 +56,7 @@ final class FaceInstruments {
     }
 
     private static void legend(WorldInk ink,Component name,Area b,int band) {
-        double y=b.bottom()-band*.5,limit=min(13,band*.67),width=b.w()-16;
+        double y=b.bottom()-band*.5,limit=min(18,band-2.),width=b.w()-16;
         var bounds=CabinetType.fit(ink.font.width(name),b.cx(),y,width,limit,false);
         double gap=(width-bounds.width())*.5-5;
         if(ink.close && gap>=8) {

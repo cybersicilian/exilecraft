@@ -87,7 +87,7 @@ final class ConsoleFace {
         ink.mould.shoe(81,383,366,51,1.4,5,0x211916,iron(ink));
         ink.mould.band(84,386,360,45,5,5.1,2.2,6,alloy(ink));
         ink.plane(12);
-        ink.text(label,W*.5,407,328,27,CREAM);
+        ink.text(label,W*.5,408,328,ink.em(35,42),CREAM);
         lamp(ink,45,406,kind,1.05);
     }
 

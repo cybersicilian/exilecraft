@@ -64,6 +64,16 @@ class WorldInk extends InstrumentCanvas {
     /** Edges sharing a signal bus can carry a continuous run of tube instead of a partition. */
     int sharedEdges;
     boolean receiver,energized;
+    private double lineHeight;
+
+    /** The enlarged view knows its projection. Size inscriptions inside their
+     * castings in that view only. A physical plate keeps its real dimensions. */
+    void viewport(WallLayout layout) {
+        lineHeight=8/Math.min(layout.sx(),layout.sy());
+    }
+    double em(double regular,double room) {
+        return clamp(lineHeight/max(.01,hypot(m.m10,m.m11)),regular,room);
+    }
     boolean carries(int edge) { return (sharedEdges & edge) != 0; }
     boolean console() { return shape!=null && shape.console(); }
     boolean joins(int edge) { return shape!=null && shape.has(edge); }

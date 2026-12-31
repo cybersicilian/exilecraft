@@ -37,7 +37,7 @@ final class RotaryFace {
                 var mark=binding.spec().legend(j,n+1);
                 String label=mark!=null?mark.mark():n<=2?"I".repeat(j+1):Integer.toString(j+1);
                 int tint=mark!=null && mark.tint()>=0?0xff000000|mark.tint():CREAM;
-                ink.text(label,lx,ly,15.2,8.2,tint);
+                ink.text(label,lx,ly,15.2,ink instanceof CabinetInk gui && gui.compact()?10:8.2,tint);
                 previous=lx;
             }
         } else {

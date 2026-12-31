@@ -50,10 +50,28 @@ final class ConsoleStation {
                 EtchedBus.lever(ink,plane,i==0,i==controls.size()-1);
             painter.accept(h,plane);
             if (ink.close && (i<2 || controls.size()<3)) {
-                if (ink.joins(PanelShape.TOP))
-                    ink.mould.shoe(box.x()+2,-8,box.w()-4,44,1.4,6,0x211916,iron);
+                var name=h.binding.title();
+                boolean bank=controls.size()==3;
+                boolean stacked=ink.joins(PanelShape.TOP);
+                // A separate service island also has page keys at y=10..52.
+                // Its two legends flank the contact rail instead of sitting under the keys.
+                boolean keys=ink.console() && !ink.shape.joined();
+                boolean side=keys && bank;
+                double x=side?(i==0?62:PlateFrame.W-62):box.cx();
+                double y=keys?-25:bank?23:14;
+                double height=keys?28:bank?ink.em(36,51):ink.em(28,42);
+                double width=side?94:box.w()-18;
+                if (bank || stacked || keys) {
+                    // The writing sits on opaque enamel. The conductor can still
+                    // run behind it, clear of the contacts and their aiming planes.
+                    double span=stacked?box.w()-4:
+                            min(width+14,CabinetType.fit(ink.font.width(name),0,0,width,height,false).width()+22);
+                    double left=x-span*.5, half=min(28,height*.5+5);
+                    ink.mould.shoe(left,y-half,span,2*half,1.94,6,shade(iron,.31),shade(gold,.88));
+                    ink.mould.band(left,y-half,span,2*half,5.5,5.03,2.3,6.2,shade(gold,.72));
+                }
                 ink.plane(8);
-                ink.text(h.binding.title(),box.cx(),14,box.w()-18,28,CabinetInk.CREAM);
+                ink.text(name,x,y,width,height,CabinetInk.CREAM);
             }
         }
     }

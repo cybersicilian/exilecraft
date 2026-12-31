@@ -78,13 +78,19 @@ final class CabinetHeader {
 
     void draw(CabinetInk ink,List<Hit> hits) {
         ink.die(TITLE,21,2);
-        ink.lettering(panel.name(),97,12.45,136,ink.em(12.1,14),LETTER,!ink.compact());
+        ink.lettering(panel.name(),97,12.45,ink.compact()?142:136,ink.em(12.1,14),LETTER,!ink.compact());
         if (warning) ink.die(HALO,lamp.cx()-19,lamp.cy()-15,38,30);
         ink.die(warning?FAULT:InstrumentMotion.running(panel)?READY:OFF,lamp);
         ink.die(ANNUNCIATOR,sign);
-        if (ink.font.width(reading)*.8<=sign.w()-18)
-            ink.lettering(reading,sign.cx(),sign.cy()-.33,sign.w()-16,ink.em(10.6,13.5),warning?LIT:CREAM,!ink.compact());
-        else ink.pair(reading,sign.cx(),sign.cy()-.24,sign.w()-17,15.6,warning?LIT:CREAM);
+        // A duplicated process description can force two lines into a single
+        // row of pixels. Retain the fault cause, and the full text on focus.
+        double room=sign.w()-16, em=ink.em(10.6,13.5);
+        var state=reading;
+        if (!warning && InstrumentMotion.running(panel) && (ink.font.width(state)+1)*em>room*8)
+            state=InstrumentMotion.status(panel);
+        if (ink.compact() || ink.font.width(state)*.8<=sign.w()-18)
+            ink.lettering(state,sign.cx(),sign.cy()-.33,room,em,warning?LIT:CREAM,!ink.compact());
+        else ink.pair(state,sign.cx(),sign.cy()-.24,sign.w()-17,15.6,warning?LIT:CREAM);
         if (rail.horizontal()) shelf(ink);
         else if (services>0) column(ink);
         for (int i=0;i<tabs.size();i++) {

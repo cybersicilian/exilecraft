@@ -32,7 +32,7 @@ final class SupplyFace {
         ink.solid(x+2.1,y+1.5,w-4.2,foot-4.1,7.12,0xff191211,ink.light);
         ink.solid(x+3,y+1.67,w-6,1.2,7.3,0xff060708,ink.light);
         ink.plane(8.1);
-        ink.lettering(Component.literal(label.engraving(true)),b.cx(),y+9.7,w-10,12.5,0xffffe1a2,false);
+        ink.lettering(Component.literal(label.engraving(true)),b.cx(),y+9.7,w-10,15,0xffffe1a2,false);
     }
 
     private static void jacket(WorldInk ink,Area b) {
@@ -83,7 +83,8 @@ final class SupplyFace {
             // Level is independent from identity. Never fill an unknown glass with a guessed liquid.
             ink.plane(5.7);
             double markY=y+h*(q>.5?.76:.24);
-            ink.text("?",b.cx(),markY,18,min(17,h*.34),0xffe7e6dc);
+            // Stay in the half opposite the level mark, between the two collars.
+            ink.text("?",b.cx(),markY,26,min(ink.em(17,34),h*.34),0xffe7e6dc);
         }
         ink.solid(x-2,y+h*(1-q)-1,32,2.1,5.5,0xffeee6c5,ink.print);
         for(int j=0;j<7;j++)ink.solid(x-5,y+h*j/6.,j%3==0?10:6,1.3,5.85,0xffd6bb87,ink.print);

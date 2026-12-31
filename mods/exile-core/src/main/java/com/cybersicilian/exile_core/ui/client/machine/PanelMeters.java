@@ -142,6 +142,10 @@ final class PanelMeters {
         ink.push(area.x(),area.y(),scaleX,scaleY);
         ink.die(DIAL,0,0,106,106);
         double dial=ink instanceof WorldInk world?world.depth():0;
+        // For small wall projections share the lower, unswept sector between
+        // the name and the number. The spindle and seat keep their coordinates.
+        double em=pocket?(ink instanceof WorldInk world?world.em(15.6,21):15.6):8;
+        double extra=max(0,em-15.6);
         int glowing=scale.energy()?0xffdb8126:0xff27bcb0;
         if (scale.available() && (!(ink instanceof WorldInk world) || world.close)) ink.managed(() -> {
             for(int i=0;i<40;i++) {
@@ -175,7 +179,7 @@ final class PanelMeters {
             ink.pivot(53,52.3,travel.initial()+travel.reach()*.5);
             ink.tile(89.5,51.4,6.5,1.8,0xffffebbe);
             ink.pop();
-            if(!titled) ink.text(scale.name(),53,74,60,12.2,CREAM);
+            if(!titled) ink.text(scale.name(),53,74-1.2*extra,60+extra,12.2+extra,CREAM);
         }
         if(scale.available())hand(ink,travel,amount,amount<scale.cost());
         else {
@@ -187,15 +191,17 @@ final class PanelMeters {
             ink.tile(43,50.3,4,4,0xffdaac6f);
             ink.tile(59,50.3,4,4,0xffdaac6f);
         }
+        double h=pocket?23+extra:16,w=93.2+2*extra;
+        double x=53-w*.5,y=pocket?110-h:92.4;
         if (ink instanceof WorldInk world) {
             // The counter crosses the bezel at the foot of the dial. Keep the
             // glass inside the rim and the number window above its crest.
             double crest=dial+world.bezelRise(53);
-            world.scaleGlass(dial,53,53,53,6.4,92.4,93.2,pocket?18:16);
+            world.scaleGlass(dial,53,53,53,x,y,w,h);
             if (world.depth()<crest) world.plane(crest);
         }
-        ink.die(SCALE,6.4,92.4,93.2,pocket?18:16);
-        ink.text(scale.engraving(pocket && scale.figure().length()>13),53,pocket?101.2:100,78.7,pocket?11:8,CREAM);
+        ink.die(SCALE,x,y,w,h);
+        ink.text(scale.engraving(pocket && scale.figure().length()>13),53,pocket?99.8-extra*.5:100,w-14.5,em,CREAM);
         ink.pop();
     }
 

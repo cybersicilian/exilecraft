@@ -87,6 +87,7 @@ final class WallView {
 
     void paint(WorldInk ink,InstrumentMotion motion,MachinePanel panel,InstrumentDeck deck,
                ProcessStrip process,List<Hit> hits,long now,FormedMasterBlockEntity master,double tick) {
+        ink.viewport(layout);
         ink.mount(motion.book.housing().select(panel.era(),motion.rig.id()));
         ink.style(motion.style);
         ink.energized=InstrumentMotion.running(panel);

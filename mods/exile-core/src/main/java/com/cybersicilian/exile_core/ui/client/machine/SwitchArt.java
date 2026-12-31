@@ -122,7 +122,8 @@ final class SwitchArt {
                 var mark=b.spec().legend(i,count);
                 Component text=mark!=null?Component.literal(mark.mark()):
                         ordinal?Component.literal(Integer.toString(i+1)):b.main().format().apply(i);
-                ink.lettering(text,x,y+14,dx-5,9.4,color,false);
+                boolean compact=ink instanceof CabinetInk gui && gui.compact();
+                ink.lettering(text,x,y+14,dx-(compact?4:5),compact?14:9.4,color,false);
             }
         }
         if (!jog) {
