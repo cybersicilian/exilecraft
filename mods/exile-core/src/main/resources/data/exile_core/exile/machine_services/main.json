@@ -112,15 +112,17 @@
       "oritech:machine_core_7"
     ],
     "stations": [
-      "chipped:loom_table",
-      "exile_core:alchemy_bench",
       "exile_core:arcana_bench",
       "exile_core:chemists_bench",
-      "exile_core:engineering_bench",
-      "exile_core:grand_assembly_table",
       "exile_core:heartblood_altar",
       "exile_core:prep_table",
-      "exile_core:sewing_table",
+      "exile_core:sewing_table"
+    ],
+    "station_ports": [
+      "chipped:loom_table",
+      "exile_core:alchemy_bench",
+      "exile_core:engineering_bench",
+      "exile_core:grand_assembly_table",
       "exile_core:workbench",
       "tconstruct:tinkers_anvil"
     ],
