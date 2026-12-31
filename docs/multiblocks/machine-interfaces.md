@@ -34,13 +34,31 @@ In the first row W means planks, S stone and L leather. Metal grades use matchin
 
 The part retains the original block. The master owns the paid palette, supplies and process state. Each module reopens the existing native provider at its dedicated part. Missing owners, stale references, invalid positions, incompatible roles and closed faces deny access. The governor and the machine's own charge and process limits remain authoritative. The item, fluid and FE lanes count actual movement, including across repeat lookups within a tick. Successful transfers trigger directional particles. Model occlusion, actual animation and reach require client inspection.
 
-| Interface Material | Act | Engineering | Items per Tick | Inlet mB per Tick | FE per Tick |
-|---|---:|---:|---:|---:|---:|
-| Brass | 1 | 5 | 1 | 250 | 2500 |
-| Bronze | 3 | 15 | 2 | 500 | 5000 |
-| Cobalt | 5 | 30 | 3 | 750 | 7500 |
+## Panel Assembly and Transfer Limits
 
-Each of the three interface ratings has its own limits. A Cobalt receiver on a Brass frame can request 7,500 FE per tick. The controller and network can still accept less. The interface recipe pays for a matching Machine Core, specific working part, plates and fasteners. Structural frames use no cores. Electrical units remain 100 J per FE and 2,000 W per FE per tick at 20 TPS.
+All eight fittings follow the structural grades and grids above. Craft one fitting per assembly.
+An Input Hatch draws stock down through its throat. An Output Hatch has its drive above the
+discharge belt. The Fluid Hatch seats a valve or pump between seals. The Power Receiver and
+Generator Module put their contacts on opposite ends. Operator Panels, Charge Meters and Charge
+Relays use controls, a gauge and a switching mechanism respectively. Each tier has its own trim
+and one to six marks. All grades of an instrument perform the same control or measurement.
+
+| Grade | Base | Items/t | mB/t | FE/t |
+|---|---|---:|---:|---:|
+| Primitive | Wooden Frame | 1 | 125 | 625 |
+| Brass | Brass Machine Core | 2 | 250 | 2,500 |
+| Bronze | Bronze Machine Core | 4 | 500 | 5,000 |
+| Steel | Bronze Machine Core | 8 | 1,000 | 8,192 |
+| Cobalt | Cobalt Machine Core | 16 | 2,000 | 16,384 |
+| Duratium | Cobalt Machine Core | 32 | 4,000 | 24,576 |
+
+The mounted part sets the face limit. You can retrofit a higher grade on an existing structure.
+Each step halves the time to move a 64-item stack or fill the Sintering Furnace's 8,000 mB tank
+under ideal conditions. The last three power ratings cover one, two and three Fusion Reactor
+rings at full output. One standard wire connection carries at most 10,000 FE/t. To draw full
+power over those wires, use independent connections and enough compatible faces. A machine
+can still limit individual transfers and shared storage. Energy units are 100 J per FE and
+2,000 W per FE/t at 20 TPS.
 
 ## Controls and Signals
 
@@ -56,6 +74,7 @@ Run from the repository root with Java 21, NeoForge 21.1.267 development artifac
 python3 -B tools/multiblocks/industry.py
 python3 -B tools/multiblocks/industry.py --csv > /tmp/exile-industry.csv
 python3 -B tools/multiblocks/machine_frames.py --check
+python3 -B tools/multiblocks/check_panel_recipes.py
 ~/.local/bin/agent-check -- bash tools/multiblocks/check_interface_parity.sh /tmp/frame-trace.csv
 ```
 

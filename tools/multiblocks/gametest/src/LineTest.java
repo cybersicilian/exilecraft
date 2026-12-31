@@ -42,8 +42,8 @@ public final class LineTest {
         var m=(FormedMasterBlockEntity)h.getBlockEntity(c);
         BlockPos base=h.absolutePos(c),a=base.offset(-2,0,1),b=base.offset(-1,0,1),
                 input=base.offset(1,0,1),output=base.offset(2,0,1);
-        h.assertTrue(FrameSocket.mount(m,a,OUT,FacadeItem.stack(Role.RECEIVER,1))&&FrameSocket.mount(m,b,OUT,FacadeItem.stack(Role.RECEIVER,3))
-                &&FrameSocket.mount(m,input,OUT,FacadeItem.stack(Role.INPUT,1))&&FrameSocket.mount(m,output,OUT,FacadeItem.stack(Role.OUTPUT,1)),"socket fitting");
+        h.assertTrue(FrameSocket.mount(m,a,OUT,FacadeItem.stack(Role.RECEIVER,PanelGrade.BRASS))&&FrameSocket.mount(m,b,OUT,FacadeItem.stack(Role.RECEIVER,PanelGrade.COBALT))
+                &&FrameSocket.mount(m,input,OUT,FacadeItem.stack(Role.INPUT,PanelGrade.PRIMITIVE))&&FrameSocket.mount(m,output,OUT,FacadeItem.stack(Role.OUTPUT,PanelGrade.PRIMITIVE)),"socket fitting");
         var cap=Capabilities.EnergyStorage.BLOCK;
         var sinkA=level.getCapability(cap,a,OUT);
         var sinkB=level.getCapability(cap,b,OUT);
@@ -70,8 +70,8 @@ public final class LineTest {
             h.runAfterDelay(tick,()->{
                 long delta=level.getGameTime()-first;
                 h.assertTrue(delta==tick,"nonconsecutive tick "+delta+" expected "+tick);
-                if (tick==3) h.assertTrue(FrameSocket.mount(m,b,OUT,FacadeItem.stack(Role.FRAME,1)),"isolate second");
-                if (tick==7) h.assertTrue(FrameSocket.mount(m,b,OUT,FacadeItem.stack(Role.RECEIVER,3)),"resume second");
+                if (tick==3) h.assertTrue(FrameSocket.mount(m,b,OUT,FacadeItem.stack(Role.FRAME,PanelGrade.BRASS)),"isolate second");
+                if (tick==7) h.assertTrue(FrameSocket.mount(m,b,OUT,FacadeItem.stack(Role.RECEIVER,PanelGrade.COBALT)),"resume second");
                 if (tick>=3) h.assertTrue(sinkB.receiveEnergy(1,false)==0,"stale reference");
                 if (feed && tick==85 && !full) MachineSettings.set(m,MachineSettings.RUN,1);
                 if (feed && tick==132 && !full) MachineSettings.set(m,MachineSettings.RUN,0);

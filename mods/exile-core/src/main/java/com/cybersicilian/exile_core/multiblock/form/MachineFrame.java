@@ -22,7 +22,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** A load-bearing member. Formation binds it to a controller without replacing the block.
  * Its grade constrains construction only. Each mounted interface carries its own rating. */
 public final class MachineFrame extends FrameSocket {
-    static final String[] GRADES = {"primitive","brass","bronze","steel","cobalt","duratium"};
+    static final String[] GRADES = java.util.Arrays.stream(PanelGrade.values())
+            .map(PanelGrade::id).toArray(String[]::new);
     static final BooleanProperty BOUND = BooleanProperty.create("bound");
     private static final List<Supplier<? extends Block>> FRAMES = new ArrayList<>();
     static final BooleanProperty STAGED = BooleanProperty.create("staged");

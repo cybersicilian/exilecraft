@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SCS","ABA"],"key":{"C":{"item":"exile_core:wooden_frame"},"S":{"item":"exile_core:wooden_peg"},"A":{"item":"create:shaft"},"B":{"item":"create:hand_crank"}},"result":{"id":"exile_core:primitive_generator_module","count":1}}

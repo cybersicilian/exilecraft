@@ -1,5 +1,12 @@
 # Design calls from the progression ledger
 
+## Machine Panel Grades (#3846)
+
+[Machine panels](../multiblocks/machine-interfaces.md#panel-assembly-and-transfer-limits) follow the
+six frame grids. Use a wooden support first, then the latest available core and grade-specific
+mechanisms. Keep saved Brass instrument IDs and mixed-grade retrofits. Scale hatches by the time
+to move a stack or tank and power by the output of one to three fusion rings.
+
 ## Portable Item Filters (#3851)
 
 Right-click a **Filter** (Act 1, Engineering 5) to choose **Items** or **Traits**.

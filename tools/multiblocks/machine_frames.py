@@ -1,4 +1,5 @@
 """Press physical socket faces with the existing mill palette. Run with --check for drift."""
+from panel_recipes import PANELS, module_recipe
 import json
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ MARKS = {
     'receiver': ['   # ', '  #  ', '#####', '  #  ', ' #   '],
     'generator': ['  #  ', '# # #', ' ### ', '# # #', '  #  '],
     'fluid': ['  #  ', '  #  ', ' # # ', '#   #', ' ### '],
-    'panel': [],
+    'panel': ['#####', '#   #', '#####', '     ', '# # #'],
     'meter': ['  #  ', '# # #', '# # #', '# # #', '#####'],
     'relay': ['##   ', ' #  #', ' # # ', ' ##  ', ' #   '],
 }
@@ -57,18 +58,6 @@ TIERS = {
     'cobalt': (5, 8, ['SRPRS', 'RR RR', 'P   P', 'RR RR', 'SRPRS']),
     'duratium': (8, 12, ['SRPPRS', 'RSRRSR', 'PR  RP', 'PR  RP', 'RSRRSR', 'SRPPRS']),
 }
-RATINGS = ('brass', 'bronze', 'cobalt')
-# Id, working part, independently rated interface.
-PANELS = {
-    'input': ('input_hatch', 'minecraft:hopper', True),
-    'output': ('output_hatch', 'create:andesite_funnel', True),
-    'fluid': ('fluid_hatch', 'minecraft:bucket', True),
-    'receiver': ('power_receiver', 'minecraft:lightning_rod', True),
-    'generator': ('generator_module', 'create:clutch', True),
-    'panel': ('operator_panel', 'minecraft:lever', False),
-    'meter': ('charge_meter', 'minecraft:compass', False),
-    'relay': ('charge_relay', 'create:redstone_contact', False),
-}
 PALETTE.update(primitive='h_65432f', steel='f_758698', duratium='a_80beba')
 
 
@@ -82,14 +71,6 @@ def frame_recipe(grade):
                [('R', 'rods'), ('P', 'plates'), ('S', 'screws')]}
     return {'type': 'exile_core:shaped', 'category': 'misc', 'pattern': pattern,
             'key': key, 'result': {'id': 'exile_core:'+grade+'_machine_frame', 'count': count}}
-
-
-def module_recipe(name, role, metal):
-    # Only modules consume functional cores. A bare frame cannot route, operate or measure.
-    key = {'P': {'tag': 'c:plates/'+metal}, 'C': {'item': 'exile_core:'+metal+'_machine_core'},
-           'S': {'tag': 'c:screws/'+metal}, 'W': {'item': PANELS[role][1]}}
-    return {'type': 'exile_core:shaped', 'category': 'misc', 'pattern': ['SPS', 'PCP', 'SWS'],
-            'key': key, 'result': {'id': 'exile_core:'+name, 'count': 1}}
 
 
 def textures(trim):
@@ -120,8 +101,8 @@ def facade(role, trim):
     for e in base['elements']:
         e['from'][2] += 6
         e['to'][2] += 6
-    for i in range(RATINGS.index(trim)+1):
-        base['elements'].append(block(3+i*2,13,5.85,1,.6,.4,'ivory'))
+    for i in range(tuple(TIERS).index(trim)+1):
+        base['elements'].append(block(3+i*1.75,13,5.85,1,.6,.4,'ivory'))
     base['display'] = {'gui': {'rotation': [20, 155, 0], 'scale': [.88,.88,.88]},
                        'fixed': {'rotation': [0,180,0], 'translation': [0,0,0], 'scale':[1,1,1]}}
     return base
@@ -170,13 +151,13 @@ def resources():
             'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': full}],
             'conditions': [{'condition': 'minecraft:survives_explosion'}]}]}
         yield DATA / f'recipe/{name}.json', frame_recipe(metal)
-    for role, (part, _, rated) in PANELS.items():
-        for metal in RATINGS if rated else ['brass']:
-            name = (metal+'_' if rated else '')+part
+    for role, panel in PANELS.items():
+        for metal in TIERS:
+            name = panel.name(metal)
             yield ASSETS / f'models/item/{name}.json', facade(role,metal)
             for suffix, layer in surface_layers(role,metal):
                 yield ASSETS / f'models/formed/facades/{name}{suffix}.json', layer
-            yield DATA / f'recipe/{name}.json', module_recipe(name,role,metal)
+            yield DATA / f'recipe/{name}.json', module_recipe(panel,metal,TIERS)
     yield from stock_resources()
     # Legacy states are retained. The actual fitted item is rendered once, by the master.
     yield ASSETS / 'blockstates/fitted_machine_frame.json', {

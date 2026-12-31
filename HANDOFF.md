@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 07:59 MST, by codex-mcp-client: Signals 859d6c2019 (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-12-31 08:00 MST, by codex-mcp-client: Six Machine Panel grades (#3846). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -88,7 +88,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · [Pack Materials](docs/progression/pack-materials.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The .10 source uses pack supplies across origins, field actions, production, defenses, fittings, travel gear, trinkets and tackle through `76e74ba978`. On 1,405 matched grids, vanilla-only costs fell from 78 to 35. Pinned and generated replays agree on all 1,411 current rows. Six paired large layouts, 213 production routes, 92 plans and 197 kits passed offline checks. Use the release owner’s shared build for the [fresh and migrated player checks](docs/progression/pack-materials.md#in-game-checks). No new pack pin or game run here.
 
-**2026-12-30 · Machine Frames [#3845](https://github.com/cybersicilian/exilecraft/issues/3845).** [Four opt-in patterns, signals, checks and replay](docs/multiblocks/machine-interfaces.md). Focused Java compile, 21 factory tests and two simulation tests passed. The 1,944-tick trace uses component stores. Full candidate, GameTests, gameplay, Oritech and CelesTech saves, and simulation versus live traces remain open. Respect #3838 and #3751 priorities.
+**2026-12-31 · [Machine Panels #3846](docs/multiblocks/machine-interfaces.md).** Eight roles across six frame grids. All 48 passed offline recipe, station and collision checks against 22,773 station recipes. Existing mixed-grade faces and IDs retained. No build or boot. Verify crafting, old saves, controls and transfer limits with the serial #3849 owner. Keep #3838 and #3751 holds.
 
 **2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All ten .9 client and nine server omissions ran. Across 135 copied-world checks, ten failures matched the control. Only Extended Wrenches and Diamond & Factory lost stock. Keep both until migration. Trial 86, 87 and 133 together privately via #3838. Check 46 on the HUD. Keep 102, 184, 185 and 186 out of existing-world cuts pending terrain and saved sites. The first 186 crashed in game-rule setup. A single background worker let it finish. Preserve both receipts. All 63 groups have findings. Thirteen had related failures.
 
@@ -151,7 +151,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 ## Triage
 
 - Human, M, #3851 — Check both tiers, old frames and orders in P01.
-- Agents, L, #3845 — Extend the four Machine Frame profiles and compare real transfers to the retained simulation cases through the serial test owner.
+- Agents, L, #3845 — Verify all six panel grades and mixed retrofits against machine transfers and retained simulation cases through the serial test owner.
 - Agents, L, #3838 — Reconcile late sources, measured displays, gameplay evidence and removal decisions before the .10 pin.
 - Agents, S, #3836 — Play the Bathhouse and board tutorials on both profiles.
 - Blocked, M, #3833 — Verify the first deposit, four paid and staffed sites, two Woodlot seams and reload. Run the separate 78-block pickup and off-duty recall on the matched candidate.
@@ -515,6 +515,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-12-31 08:00 MST** · codex-mcp-client · `h-f40799` — Six Machine Panel grades (#3846). **Next:** Run panel GameTests and saved-face checks in the next authorized #3849 build.
 - **2026-12-31 07:59 MST** · codex-mcp-client · `h-07af89` — Signal Wire for Create links and controllers (#3838). **Next:** At the next authorized #3838 play check, verify mixed-colour crafts, switch supply transitions and Oritech dials.
 - **2026-12-31 07:59 MST** · codex-mcp-client · `h-90498c` — Signals 859d6c2019 (#3838). **Next:** Hold builds.
 - **2026-12-31 07:19 MST** · codex-mcp-client · `h-823b0e` — Regional Supplies (#3838). **Next:** Keep .10 held.

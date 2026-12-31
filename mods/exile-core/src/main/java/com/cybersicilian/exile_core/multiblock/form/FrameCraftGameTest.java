@@ -36,7 +36,7 @@ public final class FrameCraftGameTest {
                 inputs.add(items[0].copyWithCount(1));
             }
         }
-        int width=Math.min(3,inputs.size());
+        int width=recipe instanceof GridShapedRecipe shaped ? shaped.getWidth() : Math.min(3,inputs.size());
         var grid=CraftingInput.of(width,inputs.size()/width,inputs);
         h.assertTrue(recipe.matches(grid,level),"cannot craft "+key+" from "+inputs);
         var output=recipe.assemble(grid,level.registryAccess());
@@ -67,9 +67,18 @@ public final class FrameCraftGameTest {
             }
             make(h,"frame_stock/duratium_plate","exile_core:duratium_plate",1,true);
             for (var role:FrameSocket.Role.values()) if (role!=FrameSocket.Role.FRAME) {
-                for (int grade=1;grade<=(role.rated()?3:1);grade++) {
+                for (var grade:PanelGrade.values()) {
                     var part=FacadeItem.stack(role,grade);
                     var key=BuiltInRegistries.ITEM.getKey(part.getItem());
+                    var recipes=h.getLevel().getRecipeManager();
+                    var panel=recipes.byKey(key).orElseThrow();
+                    var frame=recipes.byKey(ResourceLocation.parse("exile_core:"+grade.id()+"_machine_frame")).orElseThrow();
+                    var shape=(GridShapedRecipe)frame.value();
+                    var access=h.getLevel().registryAccess();
+                    h.assertTrue(panel.value() instanceof GridShapedRecipe grid && grid.getWidth()==shape.getWidth()
+                            && grid.getHeight()==shape.getHeight()
+                            && StationAssignments.INSTANCE.assign(panel,access).station().equals(
+                                    StationAssignments.INSTANCE.assign(frame,access).station()),"wrong bench "+key);
                     make(h,key.getPath(),key.toString(),1,false);
                 }
             }

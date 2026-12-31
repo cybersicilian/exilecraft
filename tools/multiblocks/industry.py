@@ -12,7 +12,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from machine_frames import TIERS, PANELS, RATINGS, stock_resources
+from machine_frames import TIERS, PANELS, stock_resources
 
 HERE = Path(__file__).resolve().parent
 LOCK = HERE / 'industry.lock'
@@ -117,15 +117,15 @@ def collect():
         assert set(recipe['key']) == set('WSL' if metal == 'primitive' else 'RPS'), path
         row.update(construction=recipe['pattern'], materials=recipe['key'], function='Machine Frame',
                    yield_count=count, grade=metal)
-    for role, (part, _, rated) in PANELS.items():
-        for grade in RATINGS if rated else ('brass',):
-            name = (grade + '_' if rated else '') + part
+    for role, panel in PANELS.items():
+        for grade in TIERS:
+            name = panel.name(grade)
             path = CORE / 'data/exile_core/recipe' / (name + '.json')
             recipe = read(HERE.parents[1] / path)
             assert recipe['result']['id'] == 'exile_core:' + name
             row = add('facade', 'exile_core:' + name, path, recipe, act=TIERS[grade][0])
             row.update(function=role, materials=recipe['key'], construction=recipe['pattern'],
-                       rating=RATINGS.index(grade)+1 if rated else None)
+                       grade=grade, rating=tuple(TIERS).index(grade)+1)
     for path, source in stock_resources():
         if path.parent.name != 'frame_stock':
             continue

@@ -3,7 +3,6 @@ package com.cybersicilian.exile_core.multiblock.form;
 import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile.rules.units.EnergyUnits;
 import com.cybersicilian.exile_core.multiblock.LivePorts;
-import com.cybersicilian.exile_core.wiring.Wiring;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
@@ -11,7 +10,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 
-/** Each paid grade opens one additional lane. Native ports retain their own shared governor.
+/** Each face has its own grade and transfer budget. Native ports retain their own shared governor.
  * Per-resource windows survive same-tick reconfiguration and repeated capability lookup. */
 final class FrameRates implements LivePorts.Limits {
     private final TransferWindow items=new TransferWindow(), energy=new TransferWindow(), fluid=new TransferWindow();
@@ -20,14 +19,13 @@ final class FrameRates implements LivePorts.Limits {
     private long pulse=Long.MIN_VALUE;
 
     FrameRates(FormedPartBlockEntity part,Direction face) { this.part=part; this.face=face; }
-    private int units() { return part.rack().units(face); }
     private long tick() { return part.getLevel().getGameTime(); }
-    private static int rate(int units) { return Wiring.RATE * units / 4; }
-    static String rating(FrameSocket.Role role, int units) {
-        return switch (role) {
-            case INPUT, OUTPUT -> "  "+PhysicalUnits.ITEM_RATE.show(units);
-            case FLUID -> "  "+PhysicalUnits.FLUID_RATE.show(units*250L);
-            case GENERATOR, RECEIVER -> "  "+EnergyUnits.watts(rate(units));
+    static String rating(FacadeItem module) {
+        var grade=module.grade;
+        return switch (module.role) {
+            case INPUT, OUTPUT -> "  "+PhysicalUnits.ITEM_RATE.show(grade.items);
+            case FLUID -> "  "+PhysicalUnits.FLUID_RATE.show(grade.millibuckets);
+            case GENERATOR, RECEIVER -> "  "+EnergyUnits.watts(grade.fe);
             default -> "";
         };
     }
@@ -65,13 +63,22 @@ final class FrameRates implements LivePorts.Limits {
     public int outflow(IFluidHandler h) { return fluid(h); }
     public void drained(int n) { commit(fluid,n); }
     public int insertion(IItemHandler h,int slot) { return extraction(); }
-    public int extraction() { return items.remaining(tick(),units(),Integer.MAX_VALUE); }
+    public int extraction() {
+        var module=part.rack().module(face);
+        return module==null ? 0 : items.remaining(tick(),module.grade.items,Integer.MAX_VALUE);
+    }
     public void inserted(IItemHandler h,int slot,int n) { commit(items,n); }
     public void extracted(int n) { commit(items,n); }
     public int power(IEnergyStorage h) { return discharge(); }
-    public int discharge() { return energy.remaining(tick(),rate(units()),Integer.MAX_VALUE); }
+    public int discharge() {
+        var module=part.rack().module(face);
+        return module==null ? 0 : energy.remaining(tick(),module.grade.fe,Integer.MAX_VALUE);
+    }
     public void charged(int n) { commit(energy,n); }
     public void discharged(int n) { commit(energy,n); }
-    public int fluid(IFluidHandler h) { return fluid.remaining(tick(),250*units(),Integer.MAX_VALUE); }
+    public int fluid(IFluidHandler h) {
+        var module=part.rack().module(face);
+        return module==null ? 0 : fluid.remaining(tick(),module.grade.millibuckets,Integer.MAX_VALUE);
+    }
     public void filled(int n) { commit(fluid,n); }
 }

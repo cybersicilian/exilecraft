@@ -43,6 +43,14 @@
     "exile_core:working_part/engineering_bench/tempering_tuyere",
     "exile_core:working_part/engineering_bench/vacuum_trap",
     "exile_core:working_part/engineering_bench/veil_prism",
+    "exile_core:duratium_input_hatch",
+    "exile_core:duratium_output_hatch",
+    "exile_core:duratium_fluid_hatch",
+    "exile_core:duratium_power_receiver",
+    "exile_core:duratium_generator_module",
+    "exile_core:duratium_operator_panel",
+    "exile_core:duratium_charge_meter",
+    "exile_core:duratium_charge_relay",
     "exile_core:duratium_machine_frame"
   ],
   "also": [

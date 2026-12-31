@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SAS","BCB"],"key":{"C":{"item":"exile_core:wooden_frame"},"S":{"item":"exile_core:wooden_peg"},"A":{"item":"exile_core:rope_hinge"},"B":{"item":"exile_core:woven_panel"}},"result":{"id":"exile_core:primitive_charge_meter","count":1}}

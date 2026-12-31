@@ -44,10 +44,6 @@ public final class FaceRack {
         var mount=mounts.get(face);
         return mount!=null && mount.stack.getItem() instanceof FacadeItem item ? item.role : Role.FRAME;
     }
-    public int units(Direction face) {
-        var mount=mounts.get(face);
-        return mount!=null && mount.stack.getItem() instanceof FacadeItem item ? item.units : 0;
-    }
     public long revision(Direction face) { return mounts.containsKey(face)?mounts.get(face).revision:0; }
     FrameRates rates(Direction face) { return mounts.get(face).rates; }
     boolean demand(Direction face) { return mounts.containsKey(face) && mounts.get(face).demand; }
@@ -120,7 +116,7 @@ public final class FaceRack {
             if (role!=Role.FRAME && part.original().getBlock() instanceof MachineFrame frame) {
                 int grade=frame.grade;
                 var side=state.getValue(BlockStateProperties.HORIZONTAL_FACING);
-                rack.mounts.computeIfAbsent(side,rack::newMount).stack=FacadeItem.stack(role,role.rated()?Math.clamp(grade,1,3):1);
+                rack.mounts.computeIfAbsent(side,rack::newMount).stack=FacadeItem.stack(role,PanelGrade.legacy(role,grade));
             }
         } else {
             var faces=tag.getCompound(KEY);

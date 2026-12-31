@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SAAS","BCDB","SPPS"],"key":{"C":{"item":"exile_core:bronze_machine_core"},"P":{"tag":"c:plates/bronze"},"S":{"tag":"c:screws/bronze"},"A":{"item":"exile_core:red_signal_wire"},"B":{"item":"exile_core:bronze_spring"},"D":{"item":"create:precision_mechanism"}},"result":{"id":"exile_core:bronze_operator_panel","count":1}}

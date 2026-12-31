@@ -154,8 +154,9 @@ public class FrameSocket extends FormedBlock {
 
     private static void describe(ServerPlayer who,FormedMasterBlockEntity master,BlockPos pos,Direction face,FaceRack rack) {
         var role=rack.role(face);
-        var label=Component.translatable("exile_core.frame."+role.getSerializedName());
-        if (role.rated()) label.append("  "+"ⅠⅡⅢ".charAt(rack.units(face)-1)+FrameRates.rating(role,rack.units(face)));
+        var module=rack.module(face);
+        var label=module==null ? Component.translatable("exile_core.frame.frame")
+                : module.getDescription().copy().append(FrameRates.rating(module));
         var level=master.level();
         if (role==Role.METER || role==Role.RELAY) {
             var local=role==Role.METER ? FrameTelemetry.sample(level,pos,face) : null;

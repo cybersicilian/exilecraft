@@ -39,7 +39,7 @@ public final class FrameRecoveryGameTest {
         var cell=c.offset(-2,0,1);
         var pos=h.absolutePos(cell);
         var side=Direction.SOUTH;
-        var port=FacadeItem.stack(Role.RECEIVER,1);
+        var port=FacadeItem.stack(Role.RECEIVER,PanelGrade.BRASS);
         h.assertTrue(FrameSocket.mount(m,pos,side,port),"power mount");
         var at=m.worldPos(m.layout().cellsOf("power").getFirst());
         var cap=Capabilities.EnergyStorage.BLOCK;
@@ -75,12 +75,12 @@ public final class FrameRecoveryGameTest {
         h.assertTrue(count==1,"deferred duplicate "+count);
         var orphan=c.offset(2,0,1);
         var atOrphan=h.absolutePos(orphan);
-        h.assertTrue(FrameSocket.mount(m,atOrphan,side,FacadeItem.stack(Role.INPUT,1)),"orphan mount");
+        h.assertTrue(FrameSocket.mount(m,atOrphan,side,FacadeItem.stack(Role.INPUT,PanelGrade.BRASS)),"orphan mount");
         var end=(FormedPartBlockEntity)h.getBlockEntity(orphan);
         end.set(atOrphan.above(3),end.original(),null);
         h.setBlock(orphan,Blocks.AIR);
         int loose=level.getEntitiesOfClass(ItemEntity.class,new AABB(atOrphan).inflate(1)).stream()
-                .map(ItemEntity::getItem).filter(item->item.is(FacadeItem.stack(Role.INPUT,1).getItem()))
+                .map(ItemEntity::getItem).filter(item->item.is(FacadeItem.stack(Role.INPUT,PanelGrade.BRASS).getItem()))
                 .mapToInt(ItemStack::getCount).sum();
         h.assertTrue(loose==1,"orphan release count "+loose);
         FormGameTest.clear(h,f);
@@ -99,7 +99,7 @@ public final class FrameRecoveryGameTest {
         h.setBlock(cell,frame.defaultBlockState().setValue(MachineFrame.STAGED,true));
         var part=(FormedPartBlockEntity)h.getBlockEntity(cell);
         var side=Direction.EAST;
-        part.rack().replace(side,FacadeItem.stack(Role.FLUID,1));
+        part.rack().replace(side,FacadeItem.stack(Role.FLUID,PanelGrade.BRASS));
         var tank=new FluidTank(2000);
         var fluid=new LivePorts.Fluids(new LivePorts.Bound<>(tank,()->true),part.rack().rates(side));
         var water=new FluidStack(Fluids.WATER,900);

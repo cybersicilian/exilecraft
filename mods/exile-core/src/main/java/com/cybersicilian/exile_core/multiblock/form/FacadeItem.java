@@ -14,36 +14,32 @@ import static com.cybersicilian.exile_core.multiblock.form.FrameSocket.Role;
 /** The paid, recoverable part. A module's rating never comes from the frame supporting it. */
 public final class FacadeItem extends Item {
     private static final List<Supplier<FacadeItem>> TYPES=new ArrayList<>();
-    private static final String[] RATINGS={"brass","bronze","cobalt"};
     public final Role role;
-    public final int units;
+    final PanelGrade grade;
 
-    private FacadeItem(Role role, int units) {
+    private FacadeItem(Role role, PanelGrade grade) {
         super(new Item.Properties().stacksTo(16));
         this.role=role;
-        this.units=units;
+        this.grade=grade;
     }
 
     public String model() {
-        return "exile_core:formed/facades/"+(role.rated()?RATINGS[units-1]+"_":"")+role.id;
+        return "exile_core:formed/facades/"+grade.item(role);
     }
 
-    static ItemStack stack(Role role, int units) {
+    static ItemStack stack(Role role, PanelGrade grade) {
         if (role==Role.FRAME) return ItemStack.EMPTY;
         for (var type:TYPES) {
             var item=type.get();
-            if (item.role==role && item.units==units) return new ItemStack(item);
+            if (item.role==role && item.grade==grade) return new ItemStack(item);
         }
-        throw new IllegalArgumentException("No such interface "+role+" "+units);
+        throw new IllegalArgumentException("No such interface "+role+" "+grade);
     }
 
     static void register(DeferredRegister.Items items,IEventBus bus) {
         for (var role:Role.values()) if (role!=Role.FRAME) {
-            for (int i=1;i<=(role.rated()?3:1);i++) {
-                int units=i;
-                String prefix=role.rated()?RATINGS[i-1]+"_":"";
-                TYPES.add(items.register(prefix+role.id,()->new FacadeItem(role,units)));
-            }
+            for (var grade:PanelGrade.values())
+                TYPES.add(items.register(grade.item(role),()->new FacadeItem(role,grade)));
         }
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS) TYPES.forEach(type->e.accept(type.get()));

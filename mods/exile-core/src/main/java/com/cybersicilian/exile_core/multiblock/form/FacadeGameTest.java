@@ -50,13 +50,13 @@ public final class FacadeGameTest {
         actor.setPos(Vec3.atCenterOf(at.south(2)));
         h.setBlock(cell,frame);
         var original=h.getBlockState(cell);
-        var item=FacadeItem.stack(Role.RECEIVER,2);
+        var item=FacadeItem.stack(Role.RECEIVER,PanelGrade.BRONZE);
         var type=item.getItem();
         var face=Direction.SOUTH;
         use(actor,at,face,item);
         h.assertTrue(!item.isEmpty() && h.getBlockState(cell)==original,"incomplete frame took payment");
         for (int x:new int[]{-1,1,2}) h.setBlock(c.offset(x,0,1),frame);
-        var wrong=FacadeItem.stack(Role.GENERATOR,1);
+        var wrong=FacadeItem.stack(Role.GENERATOR,PanelGrade.BRASS);
         use(actor,at,face,wrong);
         h.assertTrue(!wrong.isEmpty(),"unauthorized port");
         use(actor,at,Direction.NORTH,item);
@@ -70,11 +70,11 @@ public final class FacadeGameTest {
         var part=(FormedPartBlockEntity)h.getBlockEntity(cell);
         var saved=part.saveWithId(level.registryAccess());
         part.loadWithComponents(saved,level.registryAccess());
-        h.assertTrue(part.rack().units(face)==2 && !FormedParts.isFormed(part.getBlockState())
+        h.assertTrue(part.rack().module(face).grade==PanelGrade.BRONZE && !FormedParts.isFormed(part.getBlockState())
                 && level.getCapability(Capabilities.EnergyStorage.BLOCK,at,face)==null,"loose frame advertised power");
         h.assertTrue(FormGameTest.strikeAt(h,c,f.hammer())==FormService.Outcome.FORMED,"assembled frame refused to bind");
         var bound=(FormedPartBlockEntity)h.getBlockEntity(cell);
-        h.assertTrue(bound.rack().units(face)==2 && bound.originalData()==null && bound.original()==original,
+        h.assertTrue(bound.rack().module(face).grade==PanelGrade.BRONZE && bound.originalData()==null && bound.original()==original,
                 "bound a second copy or lost the original");
         var power=level.getCapability(Capabilities.EnergyStorage.BLOCK,at,face);
         h.assertTrue(power!=null && power.receiveEnergy(700,false)==700,"preinstalled receiver unavailable");
@@ -110,7 +110,7 @@ public final class FacadeGameTest {
         player.getAbilities().instabuild=false;
         var front=Direction.SOUTH;
         var edge=Direction.WEST;
-        var panel=FacadeItem.stack(Role.RECEIVER,3);
+        var panel=FacadeItem.stack(Role.RECEIVER,PanelGrade.COBALT);
         var type=panel.getItem();
         player.setPos(Vec3.atCenterOf(at.south(15)));
         use(player,at,front,panel);
@@ -123,31 +123,31 @@ public final class FacadeGameTest {
         use(player,at,Direction.NORTH,panel);
         h.assertTrue(panel.getCount()==1 && part.rack().role(Direction.NORTH)==Role.FRAME,"interior interface");
         use(player,at,front,panel);
-        h.assertTrue(panel.isEmpty() && part.rack().units(front)==3 && level.getBlockState(at)==bound,"unpaid or wrong tier");
+        h.assertTrue(panel.isEmpty() && part.rack().module(front).grade==PanelGrade.COBALT && level.getBlockState(at)==bound,"unpaid or wrong tier");
         var power=Capabilities.EnergyStorage.BLOCK;
         var receiver=level.getCapability(power,at,front);
         h.assertTrue(receiver!=null && level.getCapability(power,at,edge)==null,"cross-face leak");
         int moved=0;
-        for (int i=0;i<8;i++) moved+=receiver.receiveEnergy(1200,false);
-        h.assertTrue(moved==7500,"steel frame throttled cobalt receiver "+moved);
-        var hatch=FacadeItem.stack(Role.OUTPUT,1);
+        for (int i=0;i<16;i++) moved+=receiver.receiveEnergy(1200,false);
+        h.assertTrue(moved==16384,"steel frame throttled cobalt receiver "+moved);
+        var hatch=FacadeItem.stack(Role.OUTPUT,PanelGrade.BRASS);
         var hatchType=hatch.getItem();
         player.setPos(Vec3.atCenterOf(at.west(2)));
         use(player,at,edge,hatch);
         var outgoing=level.getCapability(Capabilities.ItemHandler.BLOCK,at,edge);
-        h.assertTrue(outgoing!=null && hatch.isEmpty() && receiver.getEnergyStored()==7500,"second face displaced first");
+        h.assertTrue(outgoing!=null && hatch.isEmpty() && receiver.getEnergyStored()==16384,"second face displaced first");
         var saved=part.saveWithId(level.registryAccess());
         saved.putBoolean("charge_request",true);
         part.loadWithComponents(saved,level.registryAccess());
         h.assertTrue(!FrameTelemetry.demand(level,at) && part.rack().role(edge)==Role.OUTPUT
-                && part.rack().units(front)==3,"bad restore");
+                && part.rack().module(front).grade==PanelGrade.COBALT,"bad restore");
         player.setPos(Vec3.atCenterOf(at.south(2)));
-        var meter=FacadeItem.stack(Role.METER,1);
+        var meter=FacadeItem.stack(Role.METER,PanelGrade.BRASS);
         var meterType=meter.getItem();
         use(player,at,front,meter);
         h.assertTrue(meter.isEmpty() && player.getInventory().countItem(type)==1 && part.rack().role(edge)==Role.OUTPUT
                 && level.getBlockState(at)==bound && receiver.receiveEnergy(10,false)==0,"swap did not return item exactly once");
-        h.assertTrue(FrameTelemetry.sample(level,at,front).charge().joules()==750000,"charge lost during swap");
+        h.assertTrue(FrameTelemetry.sample(level,at,front).charge().joules()==1638400,"charge lost during swap");
         if (!f.hammer().isEmpty()) {
             use(player,at,front,f.hammer().copy());
             h.assertTrue(part.rack().role(front)==Role.FRAME && player.getInventory().countItem(meterType)==1

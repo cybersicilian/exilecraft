@@ -7301,7 +7301,7 @@
    "name": "Stations",
    "pillar": "make",
    "act": 0,
-   "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels.",
+   "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels. Machine Frames and their eight panel types share six grids from 3×2 at the Workbench to 6×6 at the Grand Assembly Table.",
    "gap": "",
    "takes": [
     {
@@ -34379,9 +34379,9 @@
    "mods": 273
   },
   "ledger": {
-   "rows": 27425,
+   "rows": 27455,
    "byChange": {
-    "keep": 14020,
+    "keep": 14050,
     "loot": 531,
     "cut": 5643,
     "hide": 2645,
@@ -34423,7 +34423,7 @@
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1173,
+     "keep": 1181,
      "recipe": 231,
      "hide": 112,
      "worldgen": 17,
@@ -34435,7 +34435,7 @@
     },
     "5": {
      "loot": 87,
-     "keep": 923,
+     "keep": 926,
      "hide": 185,
      "retag": 3,
      "recipe": 113,
@@ -34448,7 +34448,7 @@
     },
     "8": {
      "loot": 25,
-     "keep": 721,
+     "keep": 729,
      "recipe": 97,
      "gate": 160,
      "hide": 159,
@@ -34464,7 +34464,7 @@
     },
     "0": {
      "hide": 1158,
-     "keep": 4116,
+     "keep": 4124,
      "merge": 477,
      "loot": 53,
      "cut": 26,
@@ -34476,7 +34476,7 @@
      "worldgen": 29
     },
     "3": {
-     "keep": 1383,
+     "keep": 1386,
      "merge": 72,
      "recipe": 195,
      "gate": 115,
@@ -34737,14 +34737,14 @@
      "9": 1
     },
     "frameworks": {
-     "0": 23,
-     "3": 20,
+     "0": 31,
+     "3": 23,
      "1": 27,
      "7": 6,
      "9": 1,
-     "8": 7,
-     "5": 14,
-     "4": 2
+     "8": 15,
+     "5": 17,
+     "4": 10
     },
     "gear": {
      "1": 332,
