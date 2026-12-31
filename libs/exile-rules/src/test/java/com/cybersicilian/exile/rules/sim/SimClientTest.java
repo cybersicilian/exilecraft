@@ -81,6 +81,7 @@ class SimClientTest {
     @Test
     void aQueuedSeasonIsNotYetAnAcknowledgedSeason() {
         SimClient c = made();
+        until(c, () -> c.status().state() == SimService.State.LIVE);
         c.turn(Optional.empty());
         assertEquals(5, c.turn());
         assertEquals(4, c.status().turn());
