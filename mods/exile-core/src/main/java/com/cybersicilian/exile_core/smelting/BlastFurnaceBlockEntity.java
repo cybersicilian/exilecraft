@@ -5,7 +5,9 @@ import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.FACING;
 import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.HEAT;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.pottery.BlastRules;
 import com.cybersicilian.exile_core.api.MachineUpgradeHost;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
@@ -164,6 +166,13 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     /** A bloomery is an Act 1 machine. */
     @Override
     public int upgradeAct() { return 1; }
+
+    @Override
+    public UpgradeSearch.Result readUpgrades(ServerLevel level) {
+        var profile = Fittings.family("bloomery");
+        return MachineUpgrades.read(level, upgradeFootprint(), upgradeSlots(), upgradeAct(),
+                profile::accepts, profile::acceptsLoose);
+    }
 
     /** What the upgrades on the shaft and hearth do to this furnace (none until it is scanned). */
     public UpgradeStats upgrades() { return ups.stats(); }

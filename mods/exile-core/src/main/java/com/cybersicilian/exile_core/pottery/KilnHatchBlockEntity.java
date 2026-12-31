@@ -9,7 +9,9 @@ import static com.cybersicilian.exile_core.pottery.KilnHatchBlock.LIT;
 
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile.rules.pottery.Chamber;
+import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.api.MachineUpgradeHost;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
@@ -165,6 +167,13 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     /** A built kiln is an Act 1 machine. */
     @Override
     public int upgradeAct() { return 1; }
+
+    @Override
+    public UpgradeSearch.Result readUpgrades(net.minecraft.server.level.ServerLevel level) {
+        var profile = Fittings.family("kiln");
+        return MachineUpgrades.read(level, upgradeFootprint(), upgradeSlots(), upgradeAct(),
+                profile::accepts, profile::acceptsLoose);
+    }
 
     /** What the upgrades on the walls do to this kiln (none until the chamber is scanned). */
     public UpgradeStats upgrades() { return ups.stats(); }

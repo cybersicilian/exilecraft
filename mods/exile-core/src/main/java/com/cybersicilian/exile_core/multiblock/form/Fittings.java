@@ -67,6 +67,11 @@ public final class Fittings extends SimpleJsonResourceReloadListener {
 
     public record Site(Mount mount, BlockPos base, BlockPos at, Direction face) {}
 
+    /** Kept controllers read the family rules even when their flexible shell has no named layout. */
+    public static Profile family(String name) {
+        return INSTANCE.profiles.getOrDefault(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, name), Profile.EMPTY);
+    }
+
     public static Profile of(FormedMachine m) {
         var id = m.definition();
         var group = m.spec().group();
