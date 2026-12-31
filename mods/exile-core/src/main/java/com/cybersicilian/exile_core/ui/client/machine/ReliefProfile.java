@@ -21,12 +21,17 @@ record ReliefProfile(double height, List<Edge> edges) {
 
     static ReliefProfile of(Enum<?> key) { return library.getOrDefault(key, FLAT); }
 
+    // Separate cuts keep a structural pipe in the drive from raising the same
+    // artwork when it is printed on a scale or an inventory diagram.
+    private static volatile Map<InstrumentSprite,ReliefProfile> drives=Map.of();
+    static ReliefProfile drive(InstrumentSprite s) { return drives.getOrDefault(s,FLAT); }
+
     static double height(RackSprite s) {
         return switch(s) {
             case LEVER, EBONY, BALL, HANDLE, KNOB, WHEEL, THUMB, CRANK, PULL, PLUNGER, KEY_BIT -> 13;
             case LOW, HIGH, BLUE, BRONZE, IVORY_KNOB, KEY, KEY_DOWN, DANGER, ROCKER, WIND,
                     START, STOP, RESET, PADDLE, ARM, FINE, GATE, THROW, FOB -> 8;
-            case PORCELAIN, MICA, SLIDE, PUMP, BUS, CONTACT, KEYBED, TRACK, KEYWAY, ENAMEL, COLLAR, GEAR, FLYWHEEL, BRACE, MARKER, IMPELLER, PAWL, SAW, WEIGHT, GUARD, HOOK,
+            case WHITE_BASE, RAIL, FADER, PORCELAIN, MICA, SLIDE, PUMP, BUS, CONTACT, KEYBED, TRACK, KEYWAY, ENAMEL, COLLAR, GEAR, FLYWHEEL, BRACE, MARKER, IMPELLER, PAWL, SAW, WEIGHT, GUARD, HOOK,
                     HOT, COLD, HOPPER, LINK, BARREL, TOOTHED, TRIM, CROWN, PIN, FOIL, SPRING, STOPPER -> 3;
             default -> 0;
         };
@@ -52,16 +57,22 @@ record ReliefProfile(double height, List<Edge> edges) {
         } catch (IOException | RuntimeException e) {
             ExileCore.LOGGER.warn("Cannot read fitting outlines. Keeping their printed faces",e);
         }
+        Map<InstrumentSprite,ReliefProfile> machinery=new java.util.EnumMap<>(InstrumentSprite.class);
         try (var in = resources.open(CabinetInk.SHEET); var sheet = NativeImage.read(in)) {
             DriveMask.reload(resources,rigs,sheet);
             for (var s : InstrumentSprite.values()) {
                 double height=height(s);
-                if (height>0) cuts.put(s,cut(sheet,s.u,s.v,s.width,s.height,height,InstrumentSprite.SIZE));
+                double depth=DriveCasting.stock(s);
+                if (depth<=0) continue;
+                var profile=cut(sheet,s.u,s.v,s.width,s.height,depth,InstrumentSprite.SIZE);
+                machinery.put(s,profile);
+                if (height>0) cuts.put(s,profile);
             }
         } catch (IOException | RuntimeException e) {
             DriveMask.install(Map.of(),Map.of());
             ExileCore.LOGGER.warn("Cannot read workshop outlines. Keeping their printed faces",e);
         }
+        drives=Map.copyOf(machinery);
         library = Map.copyOf(cuts);
     }
 

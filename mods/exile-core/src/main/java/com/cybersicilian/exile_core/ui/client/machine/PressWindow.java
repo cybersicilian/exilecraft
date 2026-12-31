@@ -96,13 +96,15 @@ final class PressWindow {
                 }
             }
             if(ink.close) {
-                ink.pane(x,y,w,h,6.4);
+                double cover=lip-.48;
+                elements(ink,drive,x,y,w,h,cover,iron);
+                ink.pane(x,y,w,h,cover);
                 if(light!=null) {
                     // Edge reflection fades into the cooler outer wall.
                     for(int j=0;j<3;j++) {
                         int colour=WorldInk.alpha((.32-.095*j)*light.intensity(),glass.colour());
-                        ink.solid(x+j*.8,y+j*.74,w-j*1.6,.8,6.52+j*.05,colour,LightTexture.FULL_BRIGHT);
-                        ink.solid(x+j*.8,y+h-(j+1)*.76,w-j*1.6,.8,6.52+j*.05,colour,LightTexture.FULL_BRIGHT);
+                        ink.solid(x+j*.8,y+j*.74,w-j*1.6,.8,cover+.12+j*.05,colour,LightTexture.FULL_BRIGHT);
+                        ink.solid(x+j*.8,y+h-(j+1)*.76,w-j*1.6,.8,cover+.12+j*.05,colour,LightTexture.FULL_BRIGHT);
                     }
                 }
             }
@@ -131,6 +133,30 @@ final class PressWindow {
             ink.pop();
         }
         return true;
+    }
+
+    /** Three permanent refractory ribs, not a depiction of inventory.
+     * Only an energised firebox lights the cores. Leave the upper chamber
+     * open to see the moving flame and the brick lining on a cold start. */
+    static void elements(WorldInk ink,Stroke drive,double x,double y,double w,double h,double cover,int iron) {
+        var source=drive.light();
+        double front=cover-1.1;
+        double foot=y+h*.88;
+        int lining=shade(iron,.49);
+        ink.mould.shoe(x+w*.066,foot,w*.868,h*.105,5.42,front,lining,iron);
+        for (int i=-1;i<=1;i++) {
+            double mid=x+w*(.5+i*.25),width=w*.173;
+            double top=y+h*.54,height=foot-top;
+            ink.mould.shoe(mid-width*.5,top,width,height,5.49,front-.21,lining,iron);
+            double a=mid-width*.37,b=top+height*.17;
+            ink.stockFace(a,b,width*.74,height*.72,front-.14,shade(iron,.72));
+            if (source==null || !drive.hot()) continue;
+            double heat=clamp(source.intensity(),0,1);
+            ink.solid(a,b,width*.74,height*.72,front-.07,
+                    WorldInk.alpha(heat,source.glass().colour()),LightTexture.FULL_BRIGHT);
+            ink.solid(a+width*.08,b+height*.12,width*.58,height*.16,front,
+                    WorldInk.alpha(heat*.95,0xffef94),LightTexture.FULL_BRIGHT);
+        }
     }
 
     private static void casing(WorldInk ink,int iron,int brass,double lip) {

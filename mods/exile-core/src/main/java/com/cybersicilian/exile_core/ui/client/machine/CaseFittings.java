@@ -23,9 +23,13 @@ final class CaseFittings {
 
     static void well(WorldInk ink,double x,double y,double w,double h,double edge,double cut,
                      double rise,int metal,int trim) {
+        wellAt(ink,x,y,w,h,edge,cut,shoulder(ink,rise),metal,trim);
+    }
+
+    static void wellAt(WorldInk ink,double x,double y,double w,double h,double edge,double cut,
+                       double front,int metal,int trim) {
         var die=ink.mould;
         int gasket=shade(metal,.26);
-        double front=shoulder(ink,rise);
         edge=min(edge,min(w,h)*.21);
         cut=max(edge+2,cut);
         double a=edge*.24,b=edge*.43,c=edge*.67;

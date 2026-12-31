@@ -45,8 +45,7 @@ final class PlateFrame {
         }
         if (ink.close) {
             if (ink.shell.fasteners()) for(int y:new int[]{5,H-5}) for(int x:new int[]{6,W-6}) {
-                ink.plane(z+.6);
-                ink.die(InstrumentSprite.SCREW,x-7,y-7,14,14);
+                corner(ink,x,y,z);
             }
             grain(ink,era,z,face,bright);
         }
@@ -69,6 +68,21 @@ final class PlateFrame {
         lamp(ink,39,336,state,.93);
         progress(ink,76,356,421,9,share,state);
         if (era==Era.STAR) projection(ink,state,share);
+    }
+
+    /** A pair of overlapping straps wraps the end of each rail. Stop at
+     * the edge of the keybed so even the first key has its full travel. */
+    private static void corner(WorldInk ink,int x,int y,double rail) {
+        int cast=CabinetSeam.iron(ink),trim=CabinetSeam.alloy(ink);
+        double crown=min(21,max(rail,7.5+ink.shell.lip()*.49)+3.4);
+        double left=x<W/2?-5:W-42,top=y<H/2?-5:H-43;
+        ink.mould.shoe(left,y<H/2?-3:H-10,47,13,1,crown-1,cast,trim);
+        ink.mould.shoe(x<W/2?-2:W-11,top,13,48,1,crown,cast,trim);
+        ink.mould.hex(x,y,8,rail,8,crown+.32,cast);
+        ink.mould.hex(x,y,8,crown+.32,6.8,crown+1,trim);
+        ink.mould.hex(x,y,6.8,crown+1,0,crown+1,cast);
+        ink.plane(crown+1.06);
+        ink.die(InstrumentSprite.SCREW,x-6.8,y-6.8,13.6,13.6);
     }
 
     private static void grain(WorldInk ink,Era era,double z,int face,int edge) {

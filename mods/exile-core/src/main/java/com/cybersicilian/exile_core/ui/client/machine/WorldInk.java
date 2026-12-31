@@ -71,7 +71,13 @@ class WorldInk extends InstrumentCanvas {
         shell=shape;
         if (pose!=null) pose.translate(0,0,shell.drawingDepth());
     }
-    void plane(double depth) { z=depth; }
+    private double spacing=.062;
+    void plane(double depth) { z=depth; spacing=.062; }
+
+    void station(int index,double pitch,int passes) {
+        z=DriveCasting.front(index,pitch);
+        spacing=min(.062,pitch*.91/passes);
+    }
     double depth() { return z; }
     void heat(boolean enabled,double phase) { hot=enabled;this.phase=phase; }
     boolean balanced() { return transforms.isEmpty() && !clipped; }
@@ -111,7 +117,7 @@ class WorldInk extends InstrumentCanvas {
     }
     private double next() {
         // Less than a tenth of a millimetre between printed strokes.
-        return z+=close?.062:.33;
+        return z+=close?spacing:.33;
     }
 
     void slab(double x,double y,double w,double h,double back,double front,int side,int colour) {
@@ -148,7 +154,7 @@ class WorldInk extends InstrumentCanvas {
     }
 
     double capDepth(double height,double scale) {
-        double reach=scale*finish.relief()*shell.projection();
+        double reach=1.23*scale*finish.relief()*shell.projection();
         // The full switch travel must fit the same sight envelope on both single
         // and joined plates, even on the deepest legal housing. Scale the whole
         // linkage, not just the peak. The moving cap and the pick stay coincident.
@@ -161,16 +167,17 @@ class WorldInk extends InstrumentCanvas {
     @Override void mounted(RackSprite die,double x,double y,double w,double h,double start,double end) {
         cut(die,fittings(),x,y,w,h,(double)die.u/SIZE,(double)die.v/RackSprite.HEIGHT,
                 die.width*DETAIL/(double)SIZE,die.height*DETAIL/(double)RackSprite.HEIGHT,
-                -1,false,false,altitude(start),altitude(end));
+                -1,false,false,altitude(start),altitude(end),null);
     }
 
     private void cut(Enum<?> die,ResourceLocation atlas,double x,double y,double w,double h,
                      double u,double v,double du,double dv,int colour,boolean luminous,boolean transparent) {
-        cut(die,atlas,x,y,w,h,u,v,du,dv,colour,luminous,transparent,0,0);
+        cut(die,atlas,x,y,w,h,u,v,du,dv,colour,luminous,transparent,0,0,null);
     }
+
     private void cut(Enum<?> die,ResourceLocation atlas,double x,double y,double w,double h,
                      double u,double v,double du,double dv,int colour,boolean luminous,boolean transparent,
-                     double topDepth,double bottomDepth) {
+                     double topDepth,double bottomDepth,ReliefProfile casting) {
         if (w<=0 || h<=0 || colour>>>24==0) return;
         boolean trimmed=false;
         if (clipped && m.m01==0 && m.m10==0 && m.m00>0 && m.m11>0) {
@@ -183,23 +190,26 @@ class WorldInk extends InstrumentCanvas {
                 x+=a;y+=b;w=c-a;h=d-b;
             }
         }
-        var profile=die==null || !close || trimmed ? null : ReliefProfile.of(die);
+        var profile=die==null || !close || trimmed ? null : (casting!=null?casting:ReliefProfile.of(die));
         double rise=profile==null?0:profile.height()*clamp(hypot(m.m00,m.m01),.55,1.25)*finish.relief()*shell.projection();
         double base=next();
         boolean attached=topDepth>0;
-        double cap=attached?topDepth:rise>0?max(base+1,4+rise):base;
+        // A drive station fixes the front. Its stock extends back toward the
+        // mounting wall, never forward into the next station or the cover.
+        if (casting!=null) rise=min(rise,base-2.32);
+        double cap=casting!=null?base:attached?topDepth:rise>0?max(base+1,4+rise):base;
         double end=attached?bottomDepth:cap;
         if (rise>0) {
             // An offset silhouette makes the moving part readable even with shader packs disabled.
             double lift=attached?.5*(cap+end)-3:rise;
-            double on=attached?max(2.6,min(cap,end)-rise-.05):max(.28,base-.012);
+            double on=casting!=null?cap-rise-.06:attached?max(2.6,min(cap,end)-rise-.05):max(.28,base-.012);
             double dx=(.116-eyeX*.048)*lift,dy=(.19-eyeY*.055)*lift;
             mesh.front(m,atlas,x+dx*1.4,y+dy*1.4,w,h,on,u,v,du,dv,0x420e0805,light,true);
             mesh.front(m,atlas,x+dx*.68,y+dy*.68,w,h,on+.04,u,v,du,dv,0x8c120c09,light,true);
             double glint=finish.polish();
             // A wheel is a rim and spokes on a spindle. Its whole stand-off is not solid stock.
             boolean wheel=die==RackSprite.WHEEL || die==RackSprite.FLYWHEEL || die==InstrumentSprite.WHEEL;
-            if (wheel) {
+            if (wheel && casting==null) {
                 double hub=min(w,h)*.095;
                 mould.ring(x+w*.5,y+h*.5,hub,hub,1.5,1,cap-.1,stock.rim());
             }
@@ -262,6 +272,23 @@ class WorldInk extends InstrumentCanvas {
                 die.width*DETAIL/(double)SIZE,die.height*DETAIL/(double)RackSprite.HEIGHT,
                 alpha(amount,colour),lit,die==RackSprite.VITRINE);
     }
+    void drive(InstrumentBook.Layer part,InstrumentPose pose,int index,double pitch) {
+        // Fluid strips use the space between two stations, even during a slosh.
+        station(index,pitch,part.vessel()==null?5:32);
+        var die=part.sprite();
+        double x=pose.x(),y=pose.y(),w=pose.w(),h=pose.h();
+        if (die==null || DriveCasting.stock(die)==0) {
+            layer(part,x,y,w,h);
+            return;
+        }
+        cut(die,CabinetInk.SHEET,x,y,w,h,(double)die.u/SIZE,(double)die.v/SIZE,
+                die.width*DETAIL/(double)SIZE,die.height*DETAIL/(double)SIZE,
+                -1,false,false,0,0,ReliefProfile.drive(die));
+        if (DriveCasting.spindle(die)) {
+            DriveCasting.bearing(this,x,y,w,h,depth(),pitch);
+        }
+    }
+
     @Override void layer(InstrumentBook.Layer part,double x,double y,double w,double h) {
         if (part.sprite()!=null) die(part.sprite(),x,y,w,h);
         else cut(null,ResourceLocation.parse(part.art()),x,y,w,h,0,0,1,1,-1,
@@ -388,7 +415,17 @@ class WorldInk extends InstrumentCanvas {
             mould.ring(cx,cy,rx*neck,ry*neck,mid,shoulder/neck,mid+bevel*.22,shade(base,.78));
             back=mid+bevel*.22;
         }
-        if(tool==RackSprite.KNOB && z-bevel-back>.22) {
+        if (tool==RackSprite.START || tool==RackSprite.FINE || tool==RackSprite.KNOB) {
+            // The ferrule rides the actual stem. The contact plane stays at z.
+            double rim=back+(z-bevel-back)*.24;
+            if (rim-back>.12) {
+                double flange=shoulder*1.065;
+                mould.ring(cx,cy,rx*flange,ry*flange,back,shoulder/flange,rim,CabinetSeam.alloy(this));
+                back=rim;
+            }
+        }
+        if ((tool==RackSprite.KNOB || tool==RackSprite.FINE || tool==RackSprite.STOP)
+                && z-bevel-back>.22) {
             // Narrow vertical flutes follow the spindle around, not the camera.
             mould.flutes(cx,cy,rx*shoulder,ry*shoulder,back,z-bevel,base);
         } else mould.ring(cx,cy,rx*shoulder,ry*shoulder,back,1,z-bevel,base);

@@ -30,7 +30,7 @@ final class DriveHousing {
             view.push(ink);
             MachineDrive.mechanism(ink,rig,turn,moving,loaded,output,fault,lit,glass);
             ink.pop();
-            if(ink.close)ink.pane(box.x()+6,box.y()+6,box.w()-12,box.h()-12,max(13,ink.depth()+1));
+            if(ink.close) ink.pane(box.x()+4.8,box.y()+4.8,box.w()-9.6,box.h()-9.6,ink.depth());
         } finally {
             ink.incident=old;
             ink.heat(false,turn);
@@ -50,7 +50,8 @@ final class DriveHousing {
 
     private static void mount(WorldInk ink,Rig rig,Area b,double x,double y,double scale) {
         int cast=iron(ink),trim=alloy(ink);
-        CaseFittings.well(ink,b.x()+1,b.y()+1,b.w()-2,b.h()-2,5.7,13,6.6,shade(cast,.84),trim);
+        CaseFittings.wellAt(ink,b.x()+1,b.y()+1,b.w()-2,b.h()-2,5.7,13,
+                DriveCasting.cover(ink)+.85,shade(cast,.84),trim);
         double left=b.x()+6,right=b.end()-6,clearance=x-left;
         if(clearance>9) {
             for(int side=-1;side<=1;side+=2) {

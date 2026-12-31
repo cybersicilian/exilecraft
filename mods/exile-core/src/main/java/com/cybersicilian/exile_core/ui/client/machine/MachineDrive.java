@@ -71,10 +71,15 @@ final class MachineDrive {
     static InstrumentPose.Point mechanism(InstrumentCanvas ink,Rig rig,double turn,boolean moving,
                                            boolean loaded,boolean output,boolean fault,boolean heating,FaceGlass glass) {
         InstrumentPose.Point pin=null;
-        for (var layer : rig.layers()) {
+        var layers=rig.layers();
+        WorldInk world=ink instanceof WorldInk w && w.close?w:null;
+        double pitch=world==null?0:DriveCasting.pitch(layers.size(),world.finish.relief()*world.shell.projection());
+        for (int index=0;index<layers.size();index++) {
+            var layer=layers.get(index);
             if(!active(layer,rig,turn,moving,loaded,output,fault,heating))continue;
             double phase=turn*layer.speed()+layer.offset();
             if (layer.motion()==Motion.FALL) {
+                if (world!=null) world.station(index,pitch,56);
                 if (moving) falling(ink,layer,phase);
                 continue;
             }
@@ -89,10 +94,14 @@ final class MachineDrive {
                 }
             }
             if (pose.angle()!=0) ink.pivot(pose.cx(),pose.cy(),pose.angle());
-            ink.layer(layer,pose.x(),pose.y(),pose.w(),pose.h());
+            if (world!=null) world.drive(layer,pose,index,pitch);
+            else ink.layer(layer,pose.x(),pose.y(),pose.w(),pose.h());
             if(layer.vessel()!=null && glass!=null)glass.vial(ink,pose,layer.vessel());
             if (pose.angle()!=0) ink.pop();
         }
+        // The cover clears even the last keyed nut. A missing output or a
+        // burst of particles must never move the glass towards the observer.
+        if (world!=null) world.plane(DriveCasting.cover(world));
         return pin;
     }
 

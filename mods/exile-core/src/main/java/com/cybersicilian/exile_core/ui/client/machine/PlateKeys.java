@@ -7,6 +7,7 @@ import com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.network.chat.Component;
 
 /** Cut the key rail from measured names. A key never jumps under a finger on selection.
@@ -48,7 +49,13 @@ record PlateKeys(MachinePage tab,Area hit,Component caption,boolean symbol) {
     void draw(WorldInk ink,boolean active) {
         int x=hit.x(),w=hit.w();
         double z=active?10.25:12;
-        ink.slab(x+1,13,w-2,37,4,z,ink.stock.rim(),active?0x281d13:ink.stock.face());
+        if (ink.close) {
+            int trim=CabinetSeam.alloy(ink);
+            ink.mould.shoe(x+.6,11.5,w-1.2,40,4,7.1,ink.stock.rim(),trim);
+            ink.mould.shoe(x+1.7,12.5,w-3.4,38,7.1,z,active?0x281d13:ink.stock.face(),trim);
+            if (active) ink.solid(x+w*.24,47,w*.52,1.8,z+.83,
+                    ink.finish.light()|0xff000000,LightTexture.FULL_BRIGHT);
+        } else ink.slab(x+1,13,w-2,37,4,z,ink.stock.rim(),active?0x281d13:ink.stock.face());
         ink.plane(z+.45);
         ink.die(active?InstrumentSprite.DOWN:InstrumentSprite.TAB,x+1,12,w-2,39);
         int colour=active?CabinetInk.CREAM:0x321d10;
