@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-01 · [Nightly .11 Material Interactions](docs/materials/README.md) · [#3859](https://github.com/cybersicilian/exilecraft/issues/3859).** Experimental opt-in. Offline world-weight replay passed. Live Jev, workshop, lifecycle and full pack acceptance remain open. Preserve .10 defaults.
+
 **2026-12-31 · [Focus Textures #3857](https://github.com/cybersicilian/exilecraft/issues/3857).** Pinned 1.5.0 and upstream 1.5.4 archives match published SHA-512 hashes; 1.5.4 contains both missing PNGs. Modrinth lists LGPL-2.1-only; asset-specific permission and owner choice remain open. Core’s always-on `mod_look` is a candidate delivery path. The pinned original rituals and pack Love and Fertility override specify Mystic Core; effective in-game behavior is unverified. Keep 1.5.0 pinned; do not ship copied assets until permission and owner approval. No client, normal-pack log or wiki stock render check has run.
 
 **2026-12-31 · [Shared Lua Orders](docs/programmable-units.md) · #3858.** Native fleet work selection, powered golem duties and Clay Soldier goals added. 35 simulated role/verb pairs and 60 pinned methods passed. No build or game run.
@@ -118,25 +120,11 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 **2026-12-29 · [Nightly .9](docs/handoff/nightly-9-release-2026-12-29.md) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Client and server are live; multiplayer and visual checks remain under #3798.
 
-**2026-12-30 · [Three Scales of Play](docs/plans/three-scales.md) · #3833 / #3828** · Local main through `1b4c6c6f0c` includes district joins and sight previews, supply trips `ee3d498662`, yard, tools, staffing, skills and Council. Command 15. P01 source checks pass. The single private game remains with #3838. Retry seed 35173 first. Keep the direct setup distinct from actual Charter controls and distant pickup. W3838-01 uses local Commons with #3820. Preserve original saves and captures. The route and checks are in the linked guide.
-
-**2026-12-30 · [Manufacturing #3827](docs/progression/manufacturing.md)** · 15 families, 424 trials passed. The current economy audit and 37 manufacturing tests pass; all 426 provider pins verified, but the full replay needs Core's generated NeoForge development classpath. Run it in the populated combined-build checkout; settlement and Ledger checks remain with #3798. [Gem prices](http://exo/office/o-07aceb2e3208) f5b97d05b9. Map 674b2119d2 covers 27,392 entries. #3840 fixed at 2dc6112040. .9 lacks hook and sign fix 528fc57056.
-
-**2026-12-30 · [Workshop Autocrafting #700 #2575](docs/progression/design-calls-big-grids.md#workshop-autocrafting)** · 268 hand layouts through 6×6. Create fills 12 gaps. AE2, Wixies, Create orders and Oritech parcels use learned patterns. [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) requires [P01 checks 148–158](http://exo/office/o-4eb12b2d6f14). Four expanded tests and six controls selected. Verify the sealed build on the wall, Create logistics, AE2 encoding and delivery, formed ExtendedAE Matrix, Wixie and powered Oritech. Planks alone cannot verify Matrix assembly. Keep specific Ledger rows after defaults.
-
-**2026-12-29 · Hand Tools and Shared Stock [#3830](https://github.com/cybersicilian/exilecraft/issues/3830)** · Hand tools cover pegs, rods, screws and wire. The vise is optional. Powered work credits the same 47 side steps. All 92 plans pass by act. Run `handToolsAndPoweredStockAgree` in #3798 for tool wear and both cast iron finishes on both grids.
-
-**2026-12-31 · [Machine Controls #3821](https://github.com/cybersicilian/exilecraft/issues/3821)** [Operator controls](tools/gui/machine/README.md) at 66f2e99df include 6 grades, fitted Wall controls and linked-only service filters. Offline checks covered 137 tests, 2,554 frames and 468 views. Right-click any joined panel for the same full wall. Operate it directly or open More Controls. Checked 26 tests and six offline interactions across straight, stepped and square walls. Verify both Lumber Factory faces, Alt + Use, gauges, ports, relay demand at zero local input, interlocks and PanelRefreshGameTest.reloadingAFrameEndsTheOldGrip. Preserve the separate 45-device sound and access checks for P01. Earlier furnace footage has no sound.
-
-[December 29 materials, item tooltips, Emporium, Rhev, map menus and cargo checks](docs/handoff/items-and-maps-2026-12-29.md)
-
-**2026-12-30 · [Nightly .9 Guides](https://cybersicilian.github.io/exilecraft/guide-crafting.html) · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751)** · Pages b49e33ff3 verified four guides and nine item links. [Gameplay ledger](http://exo/office/o-ccf1884fa338) L–M tracks private .9 trials. Ten Standard omissions recorded 190 scenes. Bare Diamond Factory removal broke two recipes. Same-client reload and local return passed. #42 still needs another speaker and visible dialogue. Server control 136/150, 13 of 63 groups had failing methods. See ~/Documents/Codex/2026-12-29/alr/work/trials/client-evidence.json and trial111. Keep .10 corrections separate.
-
-**2026-12-31 · [Starfall Wiki #3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · [Item References #3842](https://github.com/cybersicilian/exilecraft/issues/3842) live at `e09876271b`.
-
-[December 28–30 Checks and Archives](docs/handoff/earlier-checks-2026-12-31-lua.md#earlier-checks)
+[December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Agents, XL, [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Verify the enabled workshop and real role checks before wider material adoption.
 
 - Blocked, M, #3858 — Check worker programs, native fallback and all seven targets in the next authorized build.
 
@@ -283,6 +271,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Follow [the evidence table](docs/materials/README.md). Check the combined game, real Jev, privacy, effect ownership, transfer, reload and unresolved pack coverage.
 
 - [#3858](https://github.com/cybersicilian/exilecraft/issues/3858) — Run both worker GameTests and [program examples](docs/programmable-units.md). Check real launches, cargo, permissions, recovery and optional mod loading.
 
@@ -479,6 +469,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Current gotchas and operational cautions](docs/handoff/gotchas-2026-12-29.md).
 
 ## Decisions
+
+- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Exact weight output needs matching world evidence. Separate suggestions, private notes, permanent part state and native roles so predictions cannot authorize a discovery.
 
 - #3858 · Lua selects native jobs before dispatch. Keep stock, power, combat and travel in native code. Release expired orders to autonomous work. A fleet order reserves no stock.
 

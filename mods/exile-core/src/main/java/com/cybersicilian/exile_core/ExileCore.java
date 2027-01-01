@@ -69,6 +69,7 @@ public final class ExileCore {
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.client.motion.MotionClient.init(modBus, container);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.adrenaline.client.AdrenalineClient.init(modBus);
         JevSetup.init(modBus, container);
+        com.cybersicilian.exile_core.matter.MaterialBlocks.init();
         com.cybersicilian.exile_core.sim.SimSetup.init(container);
         com.cybersicilian.exile_core.ledger.Ledger.init(modBus);
         com.cybersicilian.exile_core.geo.GeoFrames.init(modBus);   // places as latitude, longitude, altitude

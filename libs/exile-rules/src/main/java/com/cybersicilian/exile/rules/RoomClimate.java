@@ -44,7 +44,11 @@ public final class RoomClimate {
      */
     public record Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
                           int skyGlass, int cover, double insulation, int lamps, Control control,
-                          Ventilation.Mix ventilation) {
+                          Ventilation.Mix ventilation, double thermalMass, double sorption) {
+        public Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
+                       int skyGlass, int cover, double insulation, int lamps, Control control, Ventilation.Mix ventilation) {
+            this(enclosed,volume,floorArea,heat,cold,water,crops,skyGlass,cover,insulation,lamps,control,ventilation,0,0);
+        }
         public Effects {
             if (ventilation == null) ventilation = Ventilation.Mix.STILL;
         }
@@ -57,7 +61,7 @@ public final class RoomClimate {
 
         public Effects ventilated(Ventilation.Mix mix) {
             return new Effects(enclosed, volume, floorArea, heat, cold, water, crops, skyGlass, cover, insulation,
-                    lamps, control, mix);
+                    lamps, control, mix, thermalMass, sorption);
         }
 
         public Effects(boolean enclosed, int volume, int floorArea, int heat, int cold, int water, int crops,
@@ -158,10 +162,13 @@ public final class RoomClimate {
         double t = out.tempC() + (GROUND_C - out.tempC()) * shelter;
         t += PER_SOURCE_C * spread * kept * (e.heat() - e.cold() + e.control().heat());
         double roof = e.floorArea() <= 0 ? 0 : Math.min(1.0, (double) e.skyGlass() / e.floorArea());
-        t += SUN_C * roof * clamp(sun, 0, 1);
+        // Dense walls buffer a daytime solar pulse independently of steady insulation.
+        t += SUN_C * roof * clamp(sun, 0, 1) * (1 - .45 * clamp(e.thermalMass(), 0, 1));
         double depth = depthShelter(e);
         double h = out.humidity() + (0.5 - out.humidity()) * shelter + 0.2 * depth;
         h += spread * (0.1 * e.water() + 0.02 * e.crops() - 0.05 * e.heat() + e.control().moisture() / 100.0);
+        // Equilibrium exchange, before ventilation. No per-block history or free liquid.
+        h += (.5 - h) * .3 * clamp(e.sorption(), 0, 1) * spread;
         return new Reading(clamp(t, -30, 60), clamp(h, 0, 1));
     }
 

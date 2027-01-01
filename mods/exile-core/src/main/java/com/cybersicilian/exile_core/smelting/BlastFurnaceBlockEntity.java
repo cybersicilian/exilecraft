@@ -86,6 +86,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     private final UpgradeWatch ups = new UpgradeWatch();
     /** The shaft when last scanned, its upgrades' footprint; null while it isn't formed. */
     @Nullable private Chamber.Box shaft;
+    private double liningFuel = 1;
     /** Fuel burned under blast, carried as a fraction so an efficiency upgrade can burn part of a unit a tick. */
     private double burnDebt;
     /**
@@ -161,6 +162,8 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         Chamber.Scan s = BlastFurnaceBlock.scan(level, worldPosition);
         height = s.formed() ? s.box().sizeY() : 0;
         shaft = s.formed() ? s.box() : null;
+        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED)
+            liningFuel = com.cybersicilian.exile_core.matter.MaterialBlocks.furnace(level, upgradeFootprint());
         if (level instanceof net.minecraft.server.level.ServerLevel sl) ups.read(sl, this);
         return s;
     }
@@ -370,7 +373,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         boolean blowing = be.blast > 0 && be.fuel > 0 && be.formed();
         if (be.blast > 0) be.blast--;
         if (blowing) {
-            be.burnDebt += BlastRules.BURN_PER_TICK * be.upgrades().fuel();
+            be.burnDebt += BlastRules.BURN_PER_TICK * be.upgrades().fuel() * be.liningFuel;
             int burn = (int) be.burnDebt;
             be.burnDebt -= burn;
             be.fuel = Math.max(0, be.fuel - burn);

@@ -45,6 +45,58 @@ public final class StationGameTest {
     private StationGameTest() {
     }
 
+    /** #3859. The enabled run must exercise all assertions. Also checks the unmodified salvage control on .10. */
+    @GameTest(template="empty",batch="material_interactions")
+    public static void bondedPickHeadSurvivesSalvage(GameTestHelper h) {
+        ItemStack stack=pickaxe(h);
+        var plain=Salvage.parts(stack);
+        h.assertTrue(plain.size()==3,"plain copper control");
+        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+            var facing=new com.cybersicilian.exile_tinkers.forge.HeadFacings();
+            var nativePick=(IModifiable)stack.getItem();
+            var grip=ToolBuildHandler.buildItemFromMaterials(nativePick,new MaterialNBT(List.of(
+                    variant("tconstruct:stone"),variant("tconstruct:copper"),variant("tconstruct:string"))));
+            h.assertTrue(facing.backing(grip).isEmpty(),"a conductive handle is not a metal head");
+            var conductor=com.cybersicilian.exile_tinkers.modifier.Conduction.MATERIALS;
+            h.assertTrue(!com.cybersicilian.exile_tinkers.compat.HeadMaterials.anyHeadIn(grip,conductor),
+                    "material tag stays scoped to the head");
+            var both=ToolBuildHandler.buildItemFromMaterials(nativePick,new MaterialNBT(List.of(
+                    variant("tconstruct:iron"),variant("tconstruct:copper"),variant("tconstruct:string"))));
+            h.assertTrue(com.cybersicilian.exile_tinkers.modifier.Conduction.conducts(both),
+                    "two conductive parts still expose a single item");
+            var worker=worker(h);
+            hold(worker,both);
+            h.assertTrue(com.cybersicilian.exile_tinkers.modifier.Conduction.metalPieces(worker)==1,
+                    "one worn or held piece");
+            hold(worker,ItemStack.EMPTY);
+            var rust=com.cybersicilian.exile_tinkers.chem.ToolCorrosion.kind(ToolStack.from(both));
+            h.assertTrue(rust!=com.cybersicilian.exile.rules.chemistry.Corrosion.Kind.RUSTS,
+                    "one of two rusting metal parts is not a majority");
+            var glass=com.cybersicilian.exile_core.matter.MaterialBlocks.of(
+                    net.minecraft.world.level.block.Blocks.GLASS.defaultBlockState()).orElseThrow();
+            h.assertTrue(facing.backing(stack).isPresent(),"copper head eligible");
+            h.assertTrue(facing.apply(stack,glass) && !facing.apply(stack,glass),"apply exactly once");
+            var lookup=h.getLevel().registryAccess();
+            var loaded=ItemStack.parseOptional(lookup,(net.minecraft.nbt.CompoundTag)stack.save(lookup));
+            h.assertTrue(facing.backing(loaded).isEmpty(),"facing after stack reload");
+            var pieces=Salvage.parts(loaded);
+            h.assertTrue(!ItemStack.isSameItemSameComponents(plain.getFirst(),pieces.getFirst()),"head carries facing");
+            for (int i=1;i<3;i++) h.assertTrue(ItemStack.isSameItemSameComponents(plain.get(i),pieces.get(i)),
+                    "handle and binding unchanged");
+            var rebuilt=ToolStack.copyFrom(pickaxe(h));
+            com.cybersicilian.exile_tinkers.forge.ForgedTools.apply(rebuilt,pieces,java.util.Optional.empty());
+            h.assertTrue(facing.backing(rebuilt.createStack()).isEmpty(),"rebuilt head retains facing");
+            com.cybersicilian.exile_tinkers.forge.PartGrades.swap(rebuilt,1,plain.get(1));
+            h.assertTrue(facing.backing(rebuilt.createStack()).isEmpty(),"handle swap leaves head alone");
+            com.cybersicilian.exile_tinkers.forge.PartGrades.swap(rebuilt,0,plain.getFirst());
+            h.assertTrue(facing.backing(rebuilt.createStack()).isPresent(),"same-metal replacement loses facing");
+            var broken=ToolStack.copyFrom(loaded);
+            broken.setDamage(broken.getDamage()+broken.getCurrentDurability());
+            h.assertTrue(Salvage.parts(broken.createStack()).size()==2,"no salvaged broken head");
+        }
+        h.succeed();
+    }
+
     /** Salvage on the bench (#2415): a pickaxe laid alone plans to come apart, and the plan gives all three parts. */
     @GameTest(template = "empty")
     public static void aPickaxeLaidAloneSalvagesIntoItsParts(GameTestHelper helper) {

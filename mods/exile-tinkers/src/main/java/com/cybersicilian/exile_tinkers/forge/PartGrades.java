@@ -93,6 +93,7 @@ public final class PartGrades {
         int[] grades = new int[parts.size()];
         for (int i = 0; i < grades.length; i++) {
             ItemStack part = parts.get(i);
+            HeadFacings.replace(tool,i,part);
             grades[i] = part.isEmpty() ? EMPTY : ForgedTools.gradeOf(part).ordinal();
         }
         tool.getPersistentData().put(PARTS, new IntArrayTag(grades));
@@ -193,6 +194,7 @@ public final class PartGrades {
         }
         boolean leaned = reprofile(tool, index, part, size);
         boolean edgeChanged=replaceEdge(tool,index,part,size);
+        boolean facingChanged=HeadFacings.replace(tool,index,part);
         grades[index] = ForgedTools.gradeOf(part).ordinal();
         tool.getPersistentData().put(PARTS, new IntArrayTag(grades));
         List<ForgeQuality> laid = new ArrayList<>();
@@ -203,7 +205,7 @@ public final class PartGrades {
         }
         ForgeQuality grade = fit.map(f -> ToolGrade.of(laid, f)).orElseGet(() -> ToolGrade.ofParts(laid));
         if (grade == current) {
-            return leaned || edgeChanged;
+            return leaned || edgeChanged || facingChanged;
         }
         if (current != ForgeQuality.PLAIN) {
             ModifierId old = ForgedTools.qualityModifier(current);
