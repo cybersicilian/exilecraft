@@ -87,7 +87,7 @@ public class CrankStampMillBlock extends BaseEntityBlock implements Part.Parted 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (!OreDressing.isRaw(held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!OreDressing.isRaw(held) && !com.cybersicilian.exile_core.matter.SpecimenMachines.sample(held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level instanceof ServerLevel) || !(level.getBlockEntity(pos) instanceof CrankStampMillBlockEntity mill)) {
             return ItemInteractionResult.SUCCESS;
         }

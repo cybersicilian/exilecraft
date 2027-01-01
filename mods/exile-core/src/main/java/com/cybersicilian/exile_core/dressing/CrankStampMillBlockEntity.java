@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.work.Step;
 import com.cybersicilian.exile_core.work.Swing;
 import com.cybersicilian.exile_core.work.Workable;
 import com.cybersicilian.exile_core.work.Worker;
+import com.cybersicilian.exile_core.matter.SpecimenMachines;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -50,7 +51,8 @@ public final class CrankStampMillBlockEntity extends CrankedBlockEntity implemen
     static final double XP = 1;
     private int turns;
     private final CrankInventory inventory = new CrankInventory(Dressing.CRANK_STAMP_MILL.batch(),
-            stack -> level instanceof ServerLevel sl && OreDressing.breaks(sl, stack), slot -> {
+            stack -> level instanceof ServerLevel sl && (SpecimenMachines.sample(stack)
+                    ? !SpecimenMachines.grind(sl, stack).isEmpty() : OreDressing.breaks(sl, stack)), slot -> {
                 setChanged();
                 contents();
                 if (slot == 0) showLoad();
@@ -95,7 +97,7 @@ public final class CrankStampMillBlockEntity extends CrankedBlockEntity implemen
         turns += Swing.stroke(who, worldPosition, strokeTicks(), Skill.MINING, WorkBeat.CRANK, "dressing");
         turned();
         setChanged();
-        ItemStack crushed = OreDressing.broken(sl, ore, Dressing.CRANK_STAMP_MILL);
+        ItemStack crushed = product(sl, ore);
         sl.playSound(null, worldPosition, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.9f, 0.6f + 0.3f * Math.min(1f, turns / (float) Dressing.CRANK_STAMP_MILL.strokes()));
         sl.playSound(null, worldPosition, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.3f, 0.7f);
         motes(sl, new ItemParticleOption(ParticleTypes.ITEM, ore.copyWithCount(1)), 6, 8, 5.5, 8, 0.2, 0.06);
@@ -116,7 +118,7 @@ public final class CrankStampMillBlockEntity extends CrankedBlockEntity implemen
             inventory.consumeInput();
             for (ItemStack made : made(crushed.copy())) intoTray(made);
             Cue.done(sl, worldPosition);
-            player.ifPresent(p -> ExileXp.award(p, Skill.MINING, XP));
+            if (!SpecimenMachines.sample(crushed)) player.ifPresent(p -> ExileXp.award(p, Skill.MINING, XP));
         }
         turns = hasOre() ? Math.min(turns, Dressing.CRANK_STAMP_MILL.strokes() - 1) : 0;
         worked();
@@ -133,7 +135,13 @@ public final class CrankStampMillBlockEntity extends CrankedBlockEntity implemen
 
     @Override public int strokeTicks() { return 12; }
 
+    private static ItemStack product(ServerLevel level, ItemStack stock) {
+        return SpecimenMachines.sample(stock) ? SpecimenMachines.grind(level, stock)
+                : OreDressing.broken(level, stock, Dressing.CRANK_STAMP_MILL);
+    }
+
     private static List<ItemStack> made(ItemStack crushed) {
+        if (SpecimenMachines.sample(crushed)) return List.of(crushed);
         List<ItemStack> out = new ArrayList<>(List.of(crushed));
         ItemStack gravel = OreDressing.gangue(Dressing.CRANK_STAMP_MILL.byproducts());
         if (!gravel.isEmpty()) out.add(gravel);
@@ -142,6 +150,10 @@ public final class CrankStampMillBlockEntity extends CrankedBlockEntity implemen
 
     /** Whether the tray takes all one more ore gives. */
     private boolean roomFor(ItemStack ore) {
+        if (SpecimenMachines.sample(ore) && level instanceof ServerLevel server) {
+            ItemStack powder = SpecimenMachines.grind(server, ore);
+            return !powder.isEmpty() && inventory.canFit(List.of(powder));
+        }
         if (!(level instanceof ServerLevel sl)) return false;
         return inventory.canFit(made(OreDressing.broken(sl, ore, Dressing.CRANK_STAMP_MILL)));
     }

@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.smelting;
 
 import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.matter.SpecimenMachines;
+import com.cybersicilian.exile.rules.matter.SpecimenProcesses;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
@@ -138,6 +140,16 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         return Optional.empty();
     }
 
+    /** The bed and its queue both use the same sealed powder quote. Its normal argon,
+     * electricity, time and output gates remain with the manual and scheduled passes. */
+    static Optional<Recipe> match(FormedMachine m,ItemStack powder) {
+        if (!SpecimenMachines.sample(powder)) return match(powder);
+        if (!(m.level() instanceof ServerLevel level)) return Optional.empty();
+        return SpecimenMachines.quote(level,powder,SpecimenProcesses.Station.SINTER,
+                new SpecimenProcesses.Conditions(1700,false,true))
+                .map(q->new Recipe(q.result(),1,defaultArgonMb(),defaultFe()));
+    }
+
     public static FormedFluidFaces.Tank gasTank(FormedMachine m) {
         return new FormedFluidFaces.Tank(m, GAS_KEY, TANK_MB, f -> f.defaultFluidState().is(ARGON), FormedFluidFaces.Way.IN);
     }
@@ -205,7 +217,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         if (!PRESS.equals(part) || stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         FormedStock s = stock(m);
         if (load(m, s, stack) == 0 && sp != null) {
-            if (match(stack).isEmpty()) Cue.no(sp, at, Why.WRONG_TOOL);
+            if (match(m,stack).isEmpty()) Cue.no(sp, at, Why.WRONG_TOOL);
             else if (!s.bedTakes(stack)) Cue.no(sp, at, Why.WRONG_TOOL, s.kind().copyWithCount(1));
             else Cue.no(sp, at, Why.FULL);
         }
@@ -220,7 +232,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
 
     @Override public StockPort ports(FormedMachine m) {
         return new StockPort(PRESS, OUTPUT, OUTPUT_SLOTS, () -> stock(m), s -> save(m, s),
-                item -> match(item).isPresent(), () -> MachinePanels.upgrades(m).stats().scaled(PRESS_CAP));
+                item -> match(m,item).isPresent(), () -> MachinePanels.upgrades(m).stats().scaled(PRESS_CAP));
     }
 
     @Override public float progress(FormedMachine m) {
@@ -234,8 +246,8 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         var s = stock(m);
         int before = s.made();
         return new StockLine(m, s, "batches", null, 1, PanelReadings.period(m, baseTicks()), CHARGE, GAS_KEY,
-                input -> match(input).isPresent(),
-                (input, plan, n) -> match(input).map(r -> new StockLine.Cost(r.inCount(),
+                input -> match(m,input).isPresent(),
+                (input, plan, n) -> match(m,input).map(r -> new StockLine.Cost(r.inCount(),
                         List.of(r.output().copy()), r.fe(), r.argonMb())).orElse(null),
                 n -> {
                     MachineRecord.add(m, s.made() - before);
@@ -268,7 +280,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         var output = new ProcessWork.Batch();
         int made = 0;
         for (int i = 0; i < Math.max(1, jobs) && s.count() > 0; i++) {
-            Recipe r = match(s.kind()).orElse(null);
+            Recipe r = match(m,s.kind()).orElse(null);
             if (r == null || s.count() < r.inCount()) break;
             ItemStack out = r.output().copy();
             if (argon(m) < r.argonMb() || FormedEnergyFaces.Charge.stored(m, CHARGE) < r.fe() || !s.fits(List.of(out))) break;
@@ -317,7 +329,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         if (OrderBook.enabled(m)) return OrderBook.state(m);
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         var stock = stock(m);
-        var job = match(stock.kind()).orElse(null);
+        var job = match(m,stock.kind()).orElse(null);
         if (job == null) return PanelReadings.need(m, PRESS, Items.AIR, "powder");
         if (stock.count() < job.inCount()) return PanelReadings.need(m, PRESS, stock.kind().getItem(),
                 "short", job.inCount() - stock.count(), stock.kind().getHoverName());
@@ -329,7 +341,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
 
     @Override public MachinePanel.Recipe recipe(FormedMachine m) {
         var input = stock(m).kind();
-        return match(input).map(job -> PanelReadings.inlet(
+        return match(m,input).map(job -> PanelReadings.inlet(
                 PanelReadings.batch(input.copyWithCount(job.inCount()), job.output(), PanelReadings.period(m, baseTicks()),
                         PanelControl.jobs(m, PanelReadings.stats(m).jobs()), job.fe(), job.argonMb(), "argon"), gasTank(m), List.of(ARGON)))
                 .orElse(MachinePanel.Recipe.NONE);

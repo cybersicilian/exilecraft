@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.chemistry.ElementChart.Square;
 import com.cybersicilian.exile_core.bestiary.client.BestiaryPage.Hot;
 import com.cybersicilian.exile_core.chemistry.client.MakeupTooltips;
 import com.cybersicilian.exile_core.ledger.ChartPage;
+import com.cybersicilian.exile.rules.matter.SpectralSeries;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +29,8 @@ final class ChartSpread {
     static final int COLS = 6, CELL_W = 22, CELL_H = 19, GAP = 1;
     /** The ways a square fills, one line each on the right page with the full how-to in its tooltip (#1412). */
     private static final List<String> WAYS = List.of("flame", "firsts", "starfall");
+
+    private int seriesPage;
 
     void draw(GuiGraphics g, Font font, int lx, int rx, int top, int bottom, Hot hot) {
         ChartPage page = ChartPage.latest;
@@ -58,6 +61,32 @@ final class ChartSpread {
             g.drawString(font, line, rx, y, way.equals("starfall") ? FADED : INK, false);
             hot.add(rx, y - 1, pageW() - 6, 10, null, List.of(tr(way)));
             y += 11;
+        }
+        if (!com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) return;
+        var lines=page.squares().keySet().stream().filter(s->s.startsWith("Q") && page.square(s)==Square.FILLED)
+                .map(SpectralSeries::decode).flatMap(java.util.Optional::stream)
+                .sorted(java.util.Comparator.comparing(SpectralSeries.Line::seed).thenComparingInt(SpectralSeries.Line::band)).toList();
+        if (lines.isEmpty()) return;
+        int size=Math.max(1,(bottom-y-18)/12), pages=(lines.size()+size-1)/size;
+        seriesPage=Math.min(seriesPage,pages-1);
+        g.drawString(font,"Veil Series  "+(seriesPage+1)+"/"+pages,rx,y+3,INK,false);
+        if (pages>1) {
+            for (int dir:new int[]{-1,1}) {
+                int x=rx+pageW()-(dir<0?32:16);
+                g.drawString(font,dir<0?"◀":"▶",x,y+3,INK,false);
+                hot.add(x-2,y,14,13,()->seriesPage=Math.floorMod(seriesPage+dir,pages),
+                        List.of(Component.literal(dir<0?"Previous Lines":"Next Lines")));
+            }
+        }
+        y+=17;
+        for (int i=seriesPage*size;i<Math.min(lines.size(),(seriesPage+1)*size);i++,y+=12) {
+            var line=lines.get(i);
+            String row=line.symbol()+" · "+line.seed()+" · Band "+line.band();
+            g.drawString(font,font.plainSubstrByWidth(row,pageW()-6),rx,y,INK,false);
+            var f=line.family();
+            hot.add(rx,y-1,pageW()-6,11,null,List.of(Component.literal(f.name()+" · bonds "+f.bonds()),
+                    Component.literal("Reactivity "+f.reaction()+" · stability "+f.stability()),
+                    Component.literal("Conduction "+f.conduction()+" · affinity "+f.affinity())));
         }
     }
 

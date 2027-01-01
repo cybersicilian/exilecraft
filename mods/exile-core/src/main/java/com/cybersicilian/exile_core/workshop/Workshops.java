@@ -146,6 +146,8 @@ public final class Workshops {
         });
         modBus.addListener((RegisterCapabilitiesEvent e) -> {
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, APPLIANCE_BE.get(), (be, side) -> be.output());
+            if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED)
+                e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, APPLIANCE_BE.get(), (be, side) -> be.solvent());
             e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, APPLIANCE_BE.get(), ApplianceBlockEntity::energyFace);
             com.cybersicilian.exile_core.storage.TableShelf.lend(e, TABLE_BE.get());   // a table's shelf (#1863)
         });

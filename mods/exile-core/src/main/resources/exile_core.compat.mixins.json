@@ -140,6 +140,7 @@
     "create.DrillContraptionCarbideMixin",
     "create.FormedStressMixin",
     "create.SmartTickerMixin",
+    "create.SpecimenRecipeMixin",
     "create.BasinBrewMixin",
     "create.BasinCookMixin",
     "create.BasinRecipeCookMixin",

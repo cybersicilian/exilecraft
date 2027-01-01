@@ -14,11 +14,15 @@ import net.minecraft.world.level.saveddata.SavedData;
 final class MaterialArchive extends SavedData {
     private final CompoundTag notebooks;
     final Specimens specimens;
+    final ResearchRegister register;
+    private final CompoundTag reports;
     private final CompoundTag editions;
     private final Discovery research;
     private final CompoundTag quarantine;
 
     MaterialArchive(CompoundTag saved) {
+        register=new ResearchRegister(saved.getCompound("agreements"),this::setDirty);
+        reports=saved.getCompound("reports");
         notebooks=saved.getCompound("notebooks");
         editions=saved.getCompound("editions");
         specimens=new Specimens(saved.getCompound("specimens"),this::setDirty);
@@ -42,12 +46,21 @@ final class MaterialArchive extends SavedData {
     Discovery research() { return research; }
 
     void record(ServerPlayer player,String observation) {
-        String id=Characters.id(player).toString();
-        CompoundTag pages=notebooks.getCompound(id);
+        append(notebooks,Characters.id(player),observation);
+    }
+
+    void receive(java.util.UUID recipient,String text) { append(reports,recipient,text); }
+    String report(ServerPlayer player,int index) {
+        return reports.getCompound(Characters.id(player).toString()).getString(""+index);
+    }
+    private void append(CompoundTag book,java.util.UUID who,String observation) {
+        if (research==null || observation.isBlank() || observation.length()>2048) return;
+        String id=who.toString();
+        CompoundTag pages=book.getCompound(id);
         if (observation.equals(pages.getString("0"))) return;
         for (int i=15;i>0;i--) pages.putString(""+i,pages.getString(""+(i-1)));
         pages.putString("0",observation);
-        notebooks.put(id,pages);
+        book.put(id,pages);
         setDirty();
     }
 
@@ -76,6 +89,8 @@ final class MaterialArchive extends SavedData {
         if (quarantine!=null) return quarantine.copy();
         tag.putByteArray("weights",research.weights());
         tag.putByteArray("journal",research.journal());
+        tag.put("agreements",register.save());
+        tag.put("reports",reports.copy());
         tag.put("notebooks",notebooks.copy());
         tag.put("specimens",specimens.save());
         tag.put("editions",editions.copy());

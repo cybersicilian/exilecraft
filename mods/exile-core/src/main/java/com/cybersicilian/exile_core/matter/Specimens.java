@@ -37,12 +37,22 @@ final class Specimens {
     CompoundTag save() { return rows.copy(); }
     Optional<Product> find(UUID id) { return Optional.ofNullable(products.get(id)); }
 
+    private static String key(Discovery.Trial trial) {
+        var input=trial.input();
+        return input.context()+"|"+input.degree()+"|"+input.features();
+    }
+
+    Optional<UUID> existing(Discovery research,Run run) {
+        if (damaged || research==null || research.read(run.trial()).result()!=WorldWeights.Response.STABLE)
+            return Optional.empty();
+        return Optional.ofNullable(byTrial.get(key(run.trial()))).filter(id->run.proposal().equals(products.get(id)));
+    }
+
     Optional<UUID> confirm(Discovery research,Run run,UUID character,long tick) {
         var trial=run.trial();
         if (damaged || research==null || research.read(trial).result()!=WorldWeights.Response.STABLE)
             return Optional.empty();
-        var input=trial.input();
-        String key=input.context()+"|"+input.degree()+"|"+input.features();
+        String key=key(trial);
         var product=run.proposal();
         UUID known=byTrial.get(key);
         if (known!=null) return Optional.of(known).filter(id->product.equals(products.get(id)));

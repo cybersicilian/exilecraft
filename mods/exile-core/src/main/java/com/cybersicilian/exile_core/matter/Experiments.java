@@ -193,7 +193,9 @@ public final class Experiments {
 
     static boolean pulse(ServerLevel level,BlockPos pos,ServerPlayer player,ItemStack payment) {
         if (!level.isLoaded(pos)) return false;
-        var source=MaterialBlocks.of(level.getBlockState(pos));
+        var stateAtSource=level.getBlockState(pos);
+        var source=stateAtSource.getBlock() instanceof SpecimenBlock?SpecimenBlock.surface(level,pos)
+                :MaterialBlocks.of(stateAtSource);
         if (source.isEmpty() || source.get().conductivity()<.5) return false;
         for (Direction direction:Direction.values()) {
             BlockPos at=pos.relative(direction);

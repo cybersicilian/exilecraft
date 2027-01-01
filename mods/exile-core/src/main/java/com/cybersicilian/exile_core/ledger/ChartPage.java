@@ -48,6 +48,17 @@ public record ChartPage(Map<String, ElementChart.Square> squares, List<String> f
             s.putBoolean("fantasy",true);
             squares.add(s);
         }
+        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+            for (String key:p.firsts()) {
+                if (!key.startsWith("lab:isolate:Q")) continue;
+                String symbol=key.substring("lab:isolate:".length());
+                if (com.cybersicilian.exile.rules.matter.SpectralSeries.decode(symbol).isEmpty()) continue;
+                var s=new CompoundTag();
+                s.putString("y",symbol);
+                s.putString("state",ElementChart.Square.FILLED.name());
+                squares.add(s);
+            }
+        }
         t.put("squares", squares);
         return t;
     }
