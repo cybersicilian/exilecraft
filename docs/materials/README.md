@@ -2,6 +2,8 @@
 
 Implementation and acceptance live in [#3859](https://github.com/cybersicilian/exilecraft/issues/3859). The pack integration builds on `db86c79160` and remains opt-in. Keep it disabled on .10 and on ordinary saves. The feature property is `-Dexile.materials11=true` on both sides of a disposable .11 environment. Missing profiles preserve native behavior and remain open findings. The world archive is server-only. Do not exercise the live judge without an authorized service budget.
 
+For open experiments, equipment, sealed reports and recovery, see [Lab Bench](lab-bench.md).
+
 ## Reproduce the First Interactions
 
 | Action | Observable Result | Control |

@@ -23,6 +23,7 @@ public final class HeadFacings implements Experiments.Facing {
         if (!MaterialBlocks.ENABLED) return;
         ComponentMaterials.init();
         Experiments.facing(new HeadFacings());
+        com.cybersicilian.exile_core.matter.LabBench.parts(LabParts::read,new HeadFacings());
         MaterialBlocks.cutting(HeadFacings::cutting);
     }
     private static ResourceLocation slot(int i) { return ExileTinkers.id("bonded_face_v1/"+i); }
@@ -94,6 +95,8 @@ public final class HeadFacings implements Experiments.Facing {
         if (!raw.startsWith(prefix)) return Optional.empty();
         ResourceLocation id=ResourceLocation.tryParse(raw.substring(prefix.length()));
         if (id==null) return Optional.empty();
+        if (id.getNamespace().equals("exile_core") && id.getPath().startsWith("facing/"))
+            return LabParts.face(id);
         return MakeupData.material(id)
                 .filter(m->m.form()==Material.Form.BRICK || m.form()==Material.Form.FIRED || m.form()==Material.Form.GLASS);
     }

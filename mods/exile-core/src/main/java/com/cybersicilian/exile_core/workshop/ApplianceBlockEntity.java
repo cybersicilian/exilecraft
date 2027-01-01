@@ -108,6 +108,15 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
     /** An electric appliance whose buffer covers a tick of work: the lab counts it as powered. */
     public boolean powered() { return electric() && Electrolysis.powered(stored); }
 
+    /** One bench pulse draws the same unit as one tick of electrolysis. Never borrow from a running batch. */
+    public boolean labPulse() {
+        if (!com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED || busy() || !powered()
+                || !(level instanceof ServerLevel)) return false;
+        stored -= Electrolysis.FE_PER_TICK;
+        setChanged();
+        return true;
+    }
+
     /** The FE face a wire fills, on every side but the null one (lasers and wires only); none for a plain appliance. */
     @Nullable IEnergyStorage energyFace(@Nullable Direction side) {
         return side == null || !electric() ? null : new Face();

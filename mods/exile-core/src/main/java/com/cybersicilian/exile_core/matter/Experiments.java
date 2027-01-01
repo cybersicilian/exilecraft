@@ -191,7 +191,7 @@ public final class Experiments {
         if (MaterialBlocks.ENABLED) pulse(level,pos,null,ItemStack.EMPTY);
     }
 
-    private static boolean pulse(ServerLevel level,BlockPos pos,ServerPlayer player,ItemStack payment) {
+    static boolean pulse(ServerLevel level,BlockPos pos,ServerPlayer player,ItemStack payment) {
         if (!level.isLoaded(pos)) return false;
         var source=MaterialBlocks.of(level.getBlockState(pos));
         if (source.isEmpty() || source.get().conductivity()<.5) return false;

@@ -29,6 +29,7 @@ public final class MaterialBlocks {
 
     public static Optional<Material> of(BlockState state) {
         if (!ENABLED || state.isAir()) return Optional.empty();
+        if (state.getBlock() instanceof SpecimenBlock) return SpecimenBlock.bulk(state);
         var id=BuiltInRegistries.BLOCK.getKey(state.getBlock());
         return MakeupData.material(id);
     }
@@ -72,6 +73,9 @@ public final class MaterialBlocks {
      * The binder is fired clay with variable aggregate. Only the fixed clay contributes symbols.
      * A hardened jacket exposes obsidian. Neither reading grants the wire a new network role. */
     public static Optional<Material> surface(Level level,BlockPos pos,BlockState exposed) {
+        if (ENABLED && exposed.getBlock() instanceof SpecimenBlock && level.isLoaded(pos)
+                && level instanceof net.minecraft.server.level.ServerLevel server)
+            return SpecimenBlock.surface(server,pos);
         if (ENABLED && exposed.hasBlockEntity() && level.isLoaded(pos)
                 && level.getBlockEntity(pos) instanceof com.cybersicilian.exile_core.wiring.WireBundleBlockEntity wire) {
             var look=wire.look();

@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Chemistry #3852](https://github.com/cybersicilian/exilecraft/issues/3852).** The animal tether has an ID-specific C H O N S makeup; lead metal rows retain Pb. Solver and 69 wiki tests passed. Full table regeneration and rendered wiki verification remain open: the worktree lacks fetched pack jars and the generator reported missing chart elements. Regenerate with the verified pack inputs, compare all rows, and check the tether and metal pages before closing #3852.
 
-**2027-01-01 · [Nightly .11 Material Interactions](docs/materials/README.md) · [#3859](https://github.com/cybersicilian/exilecraft/issues/3859).** Opt-in. Component recovery, weather, cutting and tuned frames share profiles. Keep .10 off. Gameplay and live Jev open.
+**2027-01-01 · [Nightly .11 Material Interactions](docs/materials/README.md) · [#3859](https://github.com/cybersicilian/exilecraft/issues/3859).** Opt-in. [Lab Bench](docs/materials/lab-bench.md) adds controlled trials, world-specific specimen records and private reports alongside component recovery, weather and tuned frames. 38 pure tests passed and 33 Java sources analyzed. Keep .10 off. Combined gameplay, live Jev and wider integration remain open.
 
 **2026-12-31 · [Focus Textures #3857](https://github.com/cybersicilian/exilecraft/issues/3857).** Pinned 1.5.0 and upstream 1.5.4 archives match published SHA-512 hashes; 1.5.4 contains both missing PNGs. Modrinth lists LGPL-2.1-only; asset-specific permission and owner choice remain open. Core’s always-on `mod_look` is a candidate delivery path. The pinned original rituals and pack Love and Fertility override specify Mystic Core; effective in-game behavior is unverified. Keep 1.5.0 pinned; do not ship copied assets until permission and owner approval. No client, normal-pack log or wiki stock render check has run.
 
@@ -130,7 +130,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 ## Triage
 
-- Agents, XL, [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Run enabled material_interactions and check vise payout, roles and reload.
+- Agents, XL, [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Run enabled material_interactions and the two-character Lab Bench walkthrough. Check vise payout, roles, off-state and reload.
 
 - Blocked, M, #3858 — Check worker programs, native fallback and all seven targets in the next authorized build.
 
@@ -278,7 +278,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — See [coverage and controls](docs/materials/README.md). Verify pack gaps, live Jev, privacy, cost and rollback.
+- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — See [coverage and controls](docs/materials/README.md). Verify pack gaps, live Jev, privacy, cost and rollback. Track further machine, research and family coverage in [Lab Bench](docs/materials/lab-bench.md#scope-of-the-model).
 
 - [#3858](https://github.com/cybersicilian/exilecraft/issues/3858) — Run both worker GameTests and [program examples](docs/programmable-units.md). Check real launches, cargo, permissions, recovery and optional mod loading.
 
@@ -476,7 +476,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
-- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Keep grants native. Count fixed stock only. Preserve stamp and facing per slot. Require controlled repeats to widen Jev rulings.
+- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Keep grants native. Count fixed stock only. Preserve stamp and facing per slot. Require controlled repeats to widen Jev rulings. Reuse the retort and room ladder. Only the world archive owns research evidence, so sharing a sample cannot share the method.
 
 - #3858 · Lua selects native jobs before dispatch. Keep stock, power, combat and travel in native code. Release expired orders to autonomous work. A fleet order reserves no stock.
 

@@ -40,6 +40,14 @@ public record ChartPage(Map<String, ElementChart.Square> squares, List<String> f
             squares.add(s);
         }
         CompoundTag t = new CompoundTag();
+        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED && p.seen("lab:isolate:Ve")
+                && chart.elements().stream().noneMatch(e->e.symbol().equals("Ve"))) {
+            CompoundTag s=new CompoundTag();
+            s.putString("y","Ve");
+            s.putString("state",ElementChart.Square.FILLED.name());
+            s.putBoolean("fantasy",true);
+            squares.add(s);
+        }
         t.put("squares", squares);
         return t;
     }

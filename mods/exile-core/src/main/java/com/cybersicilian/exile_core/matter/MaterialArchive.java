@@ -13,11 +13,15 @@ import net.minecraft.world.level.saveddata.SavedData;
 /** No client sync. A corrupt archive is preserved for recovery, never silently replaced. */
 final class MaterialArchive extends SavedData {
     private final CompoundTag notebooks;
+    final Specimens specimens;
+    private final CompoundTag editions;
     private final Discovery research;
     private final CompoundTag quarantine;
 
     MaterialArchive(CompoundTag saved) {
         notebooks=saved.getCompound("notebooks");
+        editions=saved.getCompound("editions");
+        specimens=new Specimens(saved.getCompound("specimens"),this::setDirty);
         Discovery loaded=null;
         try {
             loaded=saved.isEmpty()?new Discovery(this::setDirty):
@@ -51,11 +55,30 @@ final class MaterialArchive extends SavedData {
         return notebooks.getCompound(Characters.id(player).toString()).getString(""+index);
     }
 
+    /** A transferable sealed report carries no procedure in client data until its holder reads it. */
+    java.util.Optional<java.util.UUID> publish(ServerPlayer player,int index) {
+        String page=note(player,index);
+        if (research==null || page.isBlank() || page.length()>1200) return java.util.Optional.empty();
+        String text=Characters.name(player)+" · "+page;
+        for (String id:editions.getAllKeys()) if (text.equals(editions.getString(id))) {
+            try { return java.util.Optional.of(java.util.UUID.fromString(id)); }
+            catch (IllegalArgumentException bad) { return java.util.Optional.empty(); }
+        }
+        if (editions.size()>=2048) return java.util.Optional.empty();
+        var id=java.util.UUID.randomUUID();
+        editions.putString(id.toString(),text);
+        setDirty();
+        return java.util.Optional.of(id);
+    }
+    String readEdition(java.util.UUID id) { return editions.getString(id.toString()); }
+
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider lookup) {
         if (quarantine!=null) return quarantine.copy();
         tag.putByteArray("weights",research.weights());
         tag.putByteArray("journal",research.journal());
         tag.put("notebooks",notebooks.copy());
+        tag.put("specimens",specimens.save());
+        tag.put("editions",editions.copy());
         return tag;
     }
 }

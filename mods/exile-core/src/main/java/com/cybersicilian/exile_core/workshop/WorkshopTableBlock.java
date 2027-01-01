@@ -61,6 +61,8 @@ public final class WorkshopTableBlock extends BaseEntityBlock implements Part.Pa
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
         TableShelf.tip(lines, TableShelf.ROUND);
+        if (domain.equals("lab") && com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED)
+            lines.add(Component.literal("Lab Bench · Use the retort with a sample to examine it. Hold a second sample to experiment."));
     }
 
     /** Broken: what stood on its shelf drops (#1863). */
@@ -95,7 +97,10 @@ public final class WorkshopTableBlock extends BaseEntityBlock implements Part.Pa
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof WorkshopTableBlockEntity table) {
             if (TableShelf.use(sp, state, pos, hit.getLocation(), table.shelf())) return InteractionResult.CONSUME;
-            if (sp.getMainHandItem().isEmpty() && Part.is(RETORT, state, pos, hit.getLocation())) table.make(sp);
+            if (domain.equals("lab") && com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED
+                    && !sp.getMainHandItem().isEmpty() && Part.is(RETORT, state, pos, hit.getLocation()))
+                com.cybersicilian.exile_core.matter.LabBench.open(sp,table);
+            else if (sp.getMainHandItem().isEmpty() && Part.is(RETORT, state, pos, hit.getLocation())) table.make(sp);
             else table.openRack(sp);
         }
         return InteractionResult.CONSUME;

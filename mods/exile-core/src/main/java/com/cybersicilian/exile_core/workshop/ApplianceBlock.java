@@ -114,6 +114,13 @@ public final class ApplianceBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
+        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED && hand==InteractionHand.MAIN_HAND
+                && state.is(Workshops.RETORT.get()) && level.getBlockEntity(pos) instanceof ApplianceBlockEntity retort
+                && !retort.busy() && stack.getItem() instanceof net.minecraft.world.item.BlockItem item
+                && item.getBlock() instanceof com.cybersicilian.exile_core.matter.SpecimenBlock) {
+            if (player instanceof ServerPlayer sp) com.cybersicilian.exile_core.matter.LabBench.distill(sp,pos);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!(level.getBlockEntity(pos) instanceof ApplianceBlockEntity be) || !be.busy()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }

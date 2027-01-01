@@ -10,7 +10,14 @@ import static com.cybersicilian.exile.rules.matter.WorldWeights.Response.*;
 
 /** One instance per world, owned by the server thread. No deferred world or inventory callbacks. */
 public final class Discovery {
+    public enum Finding { PROPERTY, INTERACTION, SUBSTANCE, INVENTION, TECHNIQUE, EXTENSION }
+    private final Map<Trial,Finding> findings=new HashMap<>();
+    public Optional<Finding> finding(Trial t) { return Optional.ofNullable(findings.get(t)); }
+
     public enum Process {
+        LAB(Set.of(STABLE, UNSTABLE, INERT),
+                "Repeated bench trial. STABLE accepts just the candidate specimen, UNSTABLE loses cohesion, INERT leaves the inputs separate. "
+                +"Ve is a proposed trace constituent of End stock with a spent matrix. No new energy, powers, native goods or exclusive jobs."),
         CONTACT(Set.of(INERT, SCATTER, COUPLE),
                 "100 pulse units. 60 thermal loss. Remaining 40 dissipate (INERT), scatter as light (SCATTER) or excite aligned crystal (COUPLE). No stored power."),
         BOND(Set.of(STABLE, UNSTABLE),
@@ -25,7 +32,7 @@ public final class Discovery {
             if (!input.context().startsWith("v1/"+process+"/")) throw new IllegalArgumentException("Wrong scope");
         }
     }
-    public enum Status { UNKNOWN, PENDING, UNAVAILABLE, REVIEW, APPROVED, FULL }
+    public enum Status { UNKNOWN, PENDING, UNAVAILABLE, REVIEW, APPROVED, FULL, REPEAT }
     public record Reading(Response result, Response hypothesis, Status status) {}
     private static final int VERSION=1, QUEUE=128, MAX_FLIGHT=4;
     private final Map<Trial,Response> evidence = new LinkedHashMap<>();
@@ -63,6 +70,12 @@ public final class Discovery {
                 || active.keySet().stream().anyMatch(t->family(t).equals(family(trial))))) return before;
         if (model.size()>=LIMIT || (!pending.containsKey(trial) && pending.size()>=QUEUE))
             return new Reading(UNRESOLVED,before.hypothesis,Status.FULL);
+        // Require a second controlled exposure at this exact point before requesting a lab ruling.
+        if (trial.process==Process.LAB && before.status==Status.UNKNOWN) {
+            pending.put(trial,Status.REPEAT);
+            dirty.run();
+            return read(trial);
+        }
         pending.put(trial,Status.UNAVAILABLE);
         dirty.run();
         if (active.size()>=MAX_FLIGHT || judge==null) return read(trial);
@@ -80,7 +93,14 @@ public final class Discovery {
                 +",\"constraints\":"+Json.quote(trial.process.terms)+",\"hypothesis\":"
                 +Json.quote(before.hypothesis.name())+"}";
         try {
-            judge.ask("material_interaction_v1",summary,Map.of("response",Set.copyOf(choices)))
+            Map<String,Set<String>> schema=new TreeMap<>();
+            schema.put("response",Set.copyOf(choices));
+            if (trial.process==Process.LAB) {
+                Set<String> kinds=new TreeSet<>(Set.of("INSUFFICIENT","CONTRADICTION"));
+                for (var kind:Finding.values()) kinds.add(kind.name());
+                schema.put("finding",Set.copyOf(kinds));
+            }
+            judge.ask("material_interaction_v1",summary,Map.copyOf(schema))
                     .copy().completeOnTimeout(Optional.empty(),60,TimeUnit.SECONDS)
                     .whenCompleteAsync((answer,error) -> finish(trial,token,
                             error==null && answer!=null ? answer.orElse(Map.of()) : Map.of()),server);
@@ -95,17 +115,28 @@ public final class Discovery {
         if (!active.remove(t,token)) return;
         dirty.run();
         pending.put(t,Status.UNAVAILABLE);
-        if (answer.size()!=1 || answer.get("response")==null) return;
+        if (answer.size()!=(t.process==Process.LAB?2:1) || answer.get("response")==null) return;
+        Finding kind=null;
+        if (t.process==Process.LAB) {
+            String label=answer.getOrDefault("finding","");
+            if ("CONTRADICTION".equals(label)) { pending.put(t,Status.REVIEW); return; }
+            if (!"INSUFFICIENT".equals(label)) {
+                for (var f:Finding.values()) if (f.name().equals(label)) kind=f;
+                if (kind==null) return;
+            }
+        }
         String value=answer.get("response");
         if (value.equals("UNSUPPORTED") || value.equals("CONTRADICTION")) {
             pending.put(t,Status.REVIEW);
             return;
         }
+        if (t.process==Process.LAB && kind==null) return;
         for (Response r:t.process.choices) if (r.name().equals(value)) {
             if (model.size()>=LIMIT) return;
             WorldWeights next=model.with(List.of(t.input),r);
             if (next.forward(t.input)!=r) { pending.put(t,Status.REVIEW); return; }
             evidence.put(t,r);
+            if (kind!=null) findings.put(t,kind);
             established.add(family(t));
             model=next;
             pending.remove(t);
@@ -122,6 +153,7 @@ public final class Discovery {
         pending.replaceAll((t,s)->s==Status.PENDING ? Status.UNAVAILABLE : s);
         Trial last=new ArrayList<>(evidence.keySet()).getLast();
         evidence.remove(last);
+        findings.remove(last);
         established.clear();
         evidence.keySet().forEach(t->established.add(family(t)));
         model=model.without(model.size()-1);
@@ -145,7 +177,10 @@ public final class Discovery {
             var out=new DataOutputStream(buffer);
             out.writeInt(VERSION);
             out.writeInt(evidence.size());
-            for (var e:evidence.entrySet()) write(out,e.getKey(),e.getValue().name());
+            for (var e:evidence.entrySet()) {
+                write(out,e.getKey(),e.getValue().name());
+                if (e.getKey().process==Process.LAB) out.writeUTF(findings.get(e.getKey()).name());
+            }
             out.writeInt(pending.size());
             for (var e:pending.entrySet()) write(out,e.getKey(),e.getValue().name());
             return buffer.toByteArray();
@@ -166,6 +201,7 @@ public final class Discovery {
             for (int i=0;i<d.model.size();i++) {
                 Trial t=trial(in);
                 Response r=Response.valueOf(in.readUTF());
+                if (t.process==Process.LAB) d.findings.put(t,Finding.valueOf(in.readUTF()));
                 if (!t.process.choices.contains(r) || d.evidence.put(t,r)!=null || d.model.forward(t.input)!=r)
                     throw new IOException("Incompatible material evidence");
                 d.established.add(family(t));
@@ -177,7 +213,7 @@ public final class Discovery {
             for (int i=0;i<count;i++) {
                 Trial t=trial(in);
                 Status s=Status.valueOf(in.readUTF());
-                if (d.evidence.containsKey(t) || d.pending.put(t,s==Status.REVIEW?s:Status.UNAVAILABLE)!=null)
+                if (d.evidence.containsKey(t) || d.pending.put(t,s==Status.REVIEW || s==Status.REPEAT?s:Status.UNAVAILABLE)!=null)
                     throw new IOException("Duplicate trial");
             }
             if (in.available()!=0) throw new IOException("Trailing evidence");

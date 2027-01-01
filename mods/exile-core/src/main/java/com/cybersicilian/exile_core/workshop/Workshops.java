@@ -124,6 +124,8 @@ public final class Workshops {
     }
 
     public static void init(IEventBus modBus) {
+        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED)
+            com.cybersicilian.exile_core.matter.LabBench.init(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
