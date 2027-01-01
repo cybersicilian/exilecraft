@@ -63,7 +63,8 @@ final class PlateOperator {
         if (master==null || master.frameOffsets().isEmpty()) return false;
         var origin=master.controllerPos();
         var tile=PanelWall.find(PanelWall.tiles(master),hit.getBlockPos().subtract(origin),hit.getDirection());
-        if (tile==null || tile.operator() && Screen.hasAltDown()) return false;
+        // Single plates handle their own tabs first. An unclaimed hit still opens the cabinet.
+        if (tile==null || !tile.shape().joined() || tile.operator() && Screen.hasAltDown()) return false;
         opening=new Opening(mc.level,origin,tile,Util.getMillis());
         return true;
     }

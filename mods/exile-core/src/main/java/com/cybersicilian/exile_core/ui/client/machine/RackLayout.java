@@ -26,7 +26,7 @@ final class RackLayout {
 
     /** Space below the tabs and above the foot rail. Drawers reserve their own navigation strip. */
     record Bay(int height) {
-        static final Bay SCREEN=new Bay(292),PLATE=new Bay(244);
+        static final Bay SCREEN=new Bay(292),PLATE=new Bay(244-PlateKeys.SUB_HEIGHT);
         int footer() { return 27+height-18; }
     }
 
@@ -42,7 +42,9 @@ final class RackLayout {
         int cols=units<=1?1:units<=4?2:units<=9?3:4;
         if (grid.columns()>0) cols=grid.columns();
         cols=max(cols,available.stream().mapToInt(span).max().orElse(1));
-        int size=cols*grid.rows();
+        // Reserve both lettering rails and a usable switch face before adding another row.
+        int capacity=min(grid.rows(),max(1,(bay.height()-18)/75));
+        int size=cols*capacity;
         record Slot(int index,int page,int column,int row,int width) {}
         var slots=new ArrayList<Slot>();
         int at=0;
@@ -53,7 +55,7 @@ final class RackLayout {
             at+=width;
         }
         int pages=max(1,ceilDiv(at,size)),page=clamp(requested,0,pages-1);
-        int rows=pages>1?grid.rows():max(1,ceilDiv(at,cols));
+        int rows=pages>1?capacity:max(1,ceilDiv(at,cols));
         int height=bay.height()-(pages>1?18:0);
         var mounts=new ArrayList<Mount<T>>();
         for (var slot:slots) {

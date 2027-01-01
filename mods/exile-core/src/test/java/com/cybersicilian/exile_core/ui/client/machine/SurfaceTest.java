@@ -132,7 +132,7 @@ class SurfaceTest {
                         assertTrue(a.x()>=11 && a.end()<=517 && a.y()>=27);
                         assertTrue(a.bottom()<=(sheet.pages()>1?bay.footer():bay.height()+27));
                         assertTrue(RackLayout.Plane.fit(a,1).scale()>.6);
-                        if (bay==RackLayout.Bay.PLATE) assertTrue(a.bottom()+30<=301);
+                        if (bay==RackLayout.Bay.PLATE) assertTrue(a.bottom()+30+PlateKeys.SUB_HEIGHT<=301);
                         used++;
                     }
                     if (page+1>=sheet.pages()) break;

@@ -17,6 +17,7 @@ import com.cybersicilian.exile_core.multiblock.panel.PanelPages.Bank;
 import com.cybersicilian.exile_core.multiblock.panel.PanelPages.View;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.EnumMap;
 import java.util.function.Consumer;
 import java.util.function.LongSupplier;
 import net.minecraft.network.chat.Component;
@@ -24,7 +25,7 @@ import net.minecraft.network.chat.Component;
 /** A non-modal view of the actual cabinet. Coordinates of all controls come from the same rack
  * layout and SwitchGesture objects as the screen. The two views share no retained UI state. */
 final class PlateDesk {
-    private static final int BANK_TOP=30;
+    private static final int BANK_TOP=30+PlateKeys.SUB_HEIGHT;
     private static final List<MachinePage> TABS=List.of(WORK,METERS,CHECKS,TUNE);
     private final LongSupplier clock;
     private final MachineModel model;
@@ -35,6 +36,8 @@ final class PlateDesk {
     private FaceLayout workFace;
     private List<MachinePage> order=List.of();
     private List<PlateKeys> keys=List.of();
+    private final EnumMap<PlateGroup,MachinePage> last=new EnumMap<>(PlateGroup.class);
+    private MachinePage renderedPage;
     private MachinePage page=WORK;
     private MachinePanel data;
     private PanelMeters meters;
@@ -140,12 +143,16 @@ final class PlateDesk {
     }
 
     private void head(WorldInk ink) {
-        if (keys.isEmpty()) keys=PlateKeys.cut(ink.font,order);
+        if (keys.isEmpty() || renderedPage!=page) {
+            renderedPage=page;
+            last.put(PlateGroup.of(page),page);
+            keys=PlateKeys.cut(ink.font::width,order,page,last);
+        }
         for(var key:keys) {
-            key.draw(ink,page==key.tab());
+            key.draw(ink);
             var tab=key.tab();
             var hit=key.hit();
-            tabs.add(new Hit(hit,cell(hit,tab.label(),tab.description(data),()->change(tab)),null,-1));
+            tabs.add(new Hit(hit,cell(hit,key.label(),tab.description(data),()->change(tab)),null,-1));
         }
         // The unclaimed copper badge is the original empty-hand use route into the full panel.
         ink.plane(7);

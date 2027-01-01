@@ -17,7 +17,7 @@ import net.minecraft.network.chat.Component;
 
 /** A pack can name and arrange a task without adding a Java page or a new network action.
  * Headers are translated using the optional key, with the supplied label as fallback. */
-record ServiceTab(String id,String title,String shortTitle,String help,String translation,HudGlyph icon,
+record ServiceTab(String id,String title,String shortTitle,String help,String translation,HudGlyph icon,PlateGroup group,
                   List<Source> parts,Set<Source> require,boolean inventory,boolean shared,
                   WindowBook.Grid screen,WindowBook.Grid plate,ServiceLayout layout) {
     enum SourceKind { INPUT, OUTPUT, CONTROL, METER, PORT, GAUGE, CHANNEL }
@@ -32,7 +32,7 @@ record ServiceTab(String id,String title,String shortTitle,String help,String tr
     }
 
     private ServiceTab arrangement(JsonObject patch) {
-        return new ServiceTab(id,title,shortTitle,help,translation,icon,parts,require,inventory,shared,screen,plate,
+        return new ServiceTab(id,title,shortTitle,help,translation,icon,group,parts,require,inventory,shared,screen,plate,
                 layout.apply(patch,parts));
     }
 
@@ -53,7 +53,7 @@ record ServiceTab(String id,String title,String shortTitle,String help,String tr
                 tabs.put(id,new MachinePage(tabs.get(id).service.arrangement(object(spec,"layout"))));
                 continue;
             }
-            fields(spec,"title","short","help","translation","icon","parts","require","inventory","shared","screen","plate","layout");
+            fields(spec,"title","short","help","translation","icon","group","parts","require","inventory","shared","screen","plate","layout");
             String title=string(spec,"title");
             String shortTitle=text(spec,"short",title);
             String help=text(spec,"help",title);
@@ -77,6 +77,8 @@ record ServiceTab(String id,String title,String shortTitle,String help,String tr
                 check(String.join("",pixels).contains("#"),"Empty glyph "+id);
                 icon=HudGlyph.of(pixels);
             }
+            var group=value(PlateGroup.class,text(spec,"group","resources"));
+            check(group!=PlateGroup.WORKING,"Work is reserved for the operating face");
             var parts=sources(spec,"parts",dials,controls);
             var require=spec.has("require")?Set.copyOf(sources(spec,"require",dials,controls)):Set.<Source>of();
             check(parts.containsAll(require),"A visibility condition must refer to a mounted binding "+id);
@@ -87,7 +89,7 @@ record ServiceTab(String id,String title,String shortTitle,String help,String tr
             var screen=spec.has("screen")?grid.patch(object(spec,"screen")):null;
             var plate=spec.has("plate")?grid.patch(object(spec,"plate")):null;
             var layout=spec.has("layout")?ServiceLayout.PLAIN.apply(object(spec,"layout"),parts):ServiceLayout.PLAIN;
-            tabs.put(id,new MachinePage(new ServiceTab(id,title,shortTitle,help,translation,icon,parts,require,inventory,shared,screen,plate,layout)));
+            tabs.put(id,new MachinePage(new ServiceTab(id,title,shortTitle,help,translation,icon,group,parts,require,inventory,shared,screen,plate,layout)));
         }
     }
 

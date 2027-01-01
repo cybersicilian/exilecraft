@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 11:59 MST, by codex-mcp-client: Improved #3859 offline audit with property-to-case receipts and separate unverified rule, server and gameplay fields; four catalog tests pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 12:11 MST, by codex-mcp-client: Grouped single machine panel controls and fixed empty-hand tab selection (#3821). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-01 · [Single Panel Controls](docs/multiblock-look-and-panels.md#using-a-cabinet-in-the-world) · [#3821](https://github.com/cybersicilian/exilecraft/issues/3821).** A single panel groups available pages under Work, Resources, Automation and Diagnostics. A connected wall keeps one operator. The verified private client used a local UI overlay on the .10 M02 test pack. Checked 74 JUnit cases, three catalog audits, direct in-world page selection, return to Work, and one, two and three adjacent panels on the same furnace. See 2027-01-01/thes/work/session/verified-frames.json for the click run. Keep the broader paired acceptance and release gates with #3821 and #3838.
 
 **2027-01-01 · [Terramity Assets #3855](https://github.com/cybersicilian/exilecraft/issues/3855).** Restored 40 private textures and two animation sidecars; importer and static checks distinguish model parents from textures, and the blood bucket uses NeoForge loader IDs. Offline checks pass. At the next authorized client check, coordinate with the release owner and verify representative blocks, lamps, key, fluid and actual inventory bucket; no build or launch was authorized. The owned, redrawn fairy dust intentionally retains no upstream animation sidecar.
 
@@ -493,12 +495,10 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2027-01-01 12:11 MST** · codex-mcp-client · `h-d1e21e` — Grouped single machine panel controls and fixed empty-hand tab selection (#3821). **Next:** Keep paired acceptance with #3821 and #3838.
 - **2027-01-01 11:59 MST** · codex-mcp-client · `h-1044e4` — Improved #3859 offline audit with property-to-case receipts and separate unverified rule, server and gameplay fields; four catalog tests pass. **Next:** Continue #3859: trace actual recipients and implement remaining integrations; live Jev and combined gameplay remain separately gated.
 - **2027-01-01 11:53 MST** · codex-mcp-client · `h-c45fac` — Fixed #3855 importer traversal and bucket IDs; restored 40 private textures and two animation sidecars, verified offline. **Next:** Coordinate representative blocks, lamps, key, fluid and normal inventory bucket with release owner at next authorized client check; #3855 remains open.
-- **2027-01-01 11:46 MST** · me · `h-30536d` — Updated Wiki Pages actions for Node 24; upstream artifact dependency still targets Node 20. **Next:** On an authorized deployed run inspect both job warnings and verify search, recipe index and a tagged recipe; monitor upload-pages-artifact upstream under #3853.
-- **2027-01-01 11:43 MST** · codex-mcp-client · `h-1d4bc2` — Extended .11 material handling across Tinkers, climate and machine internals (#3859). **Next:** Run enabled controls in docs/materials/README.md.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2027-01-01 11:37 MST** · codex-mcp-client · `h-08bd2c` — Fixed #3852 tether chemistry by registry ID and preserved lead metal rows; focused tests pass. **Next:** Regenerate the full table with verified pack jars and verify rendered wiki pages; #3852 remains open.
 <!-- /composite:deltas -->
 
 ## Updating this document

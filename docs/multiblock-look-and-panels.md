@@ -185,7 +185,11 @@ glasshouse, its lantern louvres rocking. Curing chamber: a half-timbered smokeho
 ### Using a Cabinet in the World
 
 Walk up to the working face. You can see the state lamp, moving linkage and dials while passing.
-Aim at the face to see **Work**, **Dials**, **Checks** and **Tune** where the machine supports them.
+Aim at a single panel to see the groups available on that machine. **Work** keeps the operating
+face in view. **Resources** opens the input, power, fluid and output controls. **Automation**
+contains automatic operation and tuning. **Diagnostics** holds **Dials** and **Checks**.
+Choose a group to see its controls on the second row. Returning to a group restores the last
+page you used there while you stay at the panel.
 The lower strip names the part under your crosshair. A lit switch shows the last confirmed setting.
 A machine can have permission to run and still be waiting for fuel, a signal or a clear outlet.
 

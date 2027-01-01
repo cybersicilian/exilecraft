@@ -285,7 +285,8 @@ window, in priority order. Use the first supported binding that has not already 
 drawer. The run, halt and drive controls have protected coordinates. An empty list leaves
 the state indicator in the recess.
 
-The screen and world drawers support 1–4 columns or 0 for automatic packing, and 1–3 rows.
+Drawers support 1–4 columns or 0 for automatic packing. Configure up to three rows.
+A single plate fits two rows below the page selector. The full screen fits all three.
 Spanning instruments retain their width. Overflow continues in another drawer. Work stays
 first. The other named tabs take priority, then remaining applicable tabs follow. The full
 screen retains its native player, Tinkers and upgrade interactions. The two projections
@@ -298,6 +299,11 @@ The block mount and the case depth determine where the operating hand meets the 
 Check the registration from above and below as well as head on.
 
 ## Configure Working Tabs
+
+On a single plate, `group` in a section chooses `resources` (default), `automation` or
+`diagnostics`. Work has its own key. Tune belongs to Automation. Dials and Checks belong
+to Diagnostics. The plate skips empty groups and keeps the assembly's order inside each
+one. The full screen uses the original flat list. Joined panels use the wall layout.
 
 Set `windows.tabs` in each assembly. The Sintering Furnace uses Input, Power, Gas, Output
 and Automation. The Blast Furnace uses separate input and fuel wells. The Sifter
