@@ -46,6 +46,7 @@ public final class RecipeKeys {
             e.register(MARK);
         });
         TopPacks.register(modBus, "ledger_paper", "Exile: recipes drawn on the Ledger's paper");
+        InventoryCatalogue.init();
         NeoForge.EVENT_BUS.addListener(RecipeKeys::onKey);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> {
             if (e.getPlayer().connection.hasChannel(Met.Sync.TYPE)) Known.await();
@@ -93,6 +94,7 @@ public final class RecipeKeys {
         }
         double mx = mc.mouseHandler.xpos() * screen.width / mc.getWindow().getScreenWidth();
         double my = mc.mouseHandler.ypos() * screen.height / mc.getWindow().getScreenHeight();
-        return RecipeBook.under(screen, mx, my);
+        Thing entry = InventoryCatalogue.under(screen, mx, my);
+        return entry != null ? entry : RecipeBook.under(screen, mx, my);
     }
 }

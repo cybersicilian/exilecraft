@@ -17,6 +17,7 @@ import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 
@@ -162,8 +163,8 @@ public final class Catalogue {
     private static void step(long until) {
         if (everything == null) {
             from = RecipeBook.library();
-            Iterator<? extends Candidate> source = DEFER && from instanceof Provider provider
-                    ? provider.candidates() : direct(from == null ? items() : from.everythingIterator());
+            Iterator<? extends Candidate> source = from == null ? items()
+                    : DEFER && from instanceof Provider provider ? provider.candidates() : direct(from.everythingIterator());
             raw = Iterators.concat(source, direct(EffectThing.all().iterator()));
             everything = new ArrayList<>();
             knownCursor = 0;
@@ -211,9 +212,19 @@ public final class Catalogue {
         return Iterators.transform(source, thing -> () -> thing);
     }
 
-    /** With no library to say: each item as it is made. */
-    private static java.util.Iterator<Thing> items() {
-        return BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(s -> !s.isEmpty()).map(s -> (Thing) ItemThing.of(s)).iterator();
+    /** The inventory can browse before JEI starts. Defer unknown stacks just like the JEI provider. */
+    private static Iterator<Candidate> items() {
+        return Iterators.transform(BuiltInRegistries.ITEM.iterator(), RegistryItem::new);
+    }
+
+    private record RegistryItem(Item item) implements Candidate {
+        @Override public ResourceLocation discoveryItem() { return BuiltInRegistries.ITEM.getKey(item); }
+        @Override public boolean discovered() { return !DEFER || !Known.on() || Known.knowsItem(discoveryItem()); }
+
+        @Override public Thing visible() {
+            ItemStack stack = new ItemStack(item);
+            return stack.isEmpty() ? null : ItemThing.of(stack);
+        }
     }
 
     /**

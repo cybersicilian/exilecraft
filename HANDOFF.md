@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 14:25 MST, by codex-mcp-client: Landed forge-first Tinkers and shared Create pours in 1368ece9e (#3860). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 14:40 MST, by codex-mcp-client: Inventory Recipes beside player and worn-pack inventories (#3862). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-01 · Inventory Recipes · [#3862](https://github.com/cybersicilian/exilecraft/issues/3862).** The Ledger shows a searchable grid beside player inventories and worn packs. Click for recipes, right-click for uses, middle-click to mark. The star filters marks. Ctrl or Command + F focuses search. Narrow views use a book tab when space permits and retain J. Opening inventory keeps JEI deferred. Focused Java 21 compilation against cached classes and 37 offline tests passed. Combined build and in-game input and timing remain pending under #3838.
 
 **2027-01-01 · Tinkers [#3860](https://github.com/cybersicilian/exilecraft/issues/3860).** `1368ece9e` adds 30 outlines, shared pours and machine cuts. Offline checks passed for 221 recipes and 53 metals. Unbuilt. #3838 hold.
 
@@ -127,6 +129,8 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, S, [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Check inventory recipes, first-open cost, high GUI scale and carried stacks in the next authorized client.
 
 - Blocked, M, #3860 — Test gear pours, press ownership, legacy molds and supported basins on .10.
 
@@ -277,6 +281,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Verify the Ledger sidebar on normal and backpack inventories, including discovery and the return from hand autofill.
 
 - [#3860](https://github.com/cybersicilian/exilecraft/issues/3860) — Run `gearPoursUseOneRecipeAndNeedFinishing` and check live Create transfers.
 
@@ -499,6 +505,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 14:40 MST** · codex-mcp-client · `h-b7c4f2` — Inventory Recipes beside player and worn-pack inventories (#3862). **Next:** Check first-open timing, layout and input on the next authorized client after #3838 clearance. **Issues:** opened #3862.
 - **2027-01-01 14:25 MST** · codex-mcp-client · `h-a7afe5` — Landed forge-first Tinkers and shared Create pours in 1368ece9e (#3860). **Next:** Keep #3838 on hold. **Issues:** opened #3860.
 - **2027-01-01 12:20 MST** · codex-mcp-client · `h-2e61ac` — Added .11 Lab Bench trials and specimens in faff0eb7ad (#3859). **Next:** Check gameplay, privacy and live Jev per docs/materials/lab-bench.md.
 - **2027-01-01 12:11 MST** · codex-mcp-client · `h-d1e21e` — Grouped single machine panel controls and fixed empty-hand tab selection (#3821). **Next:** Keep paired acceptance with #3821 and #3838.

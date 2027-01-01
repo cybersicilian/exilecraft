@@ -1,5 +1,13 @@
 # Design calls from the progression ledger
 
+## Inventory Recipes (#3862)
+
+Keep the player's slots usable during search. Reserve the purse, accessories,
+effects, vanity and Nearby before fitting a grid. Use a book tab in a narrow
+margin. The Ledger owns discovery, search words, marks, recipe details and
+autofill. Browsing known items can start before JEI, so defer building unknown
+stacks and leave the full library behind an explicit lookup.
+
 ## Working Materials and Recovered Parts (#3859)
 
 Read the part doing the work. A head cuts, a rod bends at the limb and a gun wears
