@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 15:46 MST, by codex-mcp-client: First Run on 205 Ledger steps covers 70 plan families, 90 installations and Working the Line. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 16:11 MST, by codex-mcp-client: Starfall Wiki redesign cd904aa53 published via combined Pages run 53211807959 (1051c1969, user/Ian). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,15 +66,15 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Multiblock First Run](docs/progression/advancements.md#first-run)** · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793). 205 Ledger steps cover 70 plan families and 90 other installations, plus Act 2 production routes. All 76 new goals are optional. The 74 advancement tests and nine wiki tests passed. Java syntax checked only. Check Sifter, fort reinspection and route payment in the next authorised game run.
 
-**2027-01-01 · [Live Wiki Plans](https://cybersicilian.github.io/exilecraft/multiblocks.html).** [Pages run 53209635449](https://github.com/cybersicilian/exilecraft/actions/runs/53209635449) published `31f86669c1` on `user/Ian` with the relevant Ledger data and wiki changes on `d3c6b9bfa`. All 32,426 generated pages passed the link check. Verified 672 live links across 340 pages, all 57 search entries, 92 layout anchors and 180 linked walkthroughs. The build precedes the separate fortification expansion. Imported wiring tips now use the pack's current signals and readers before the wiki adds item links.
+**2027-01-01 · [Live Wiki Plans](https://cybersicilian.github.io/exilecraft/multiblocks.html).** Earlier release [53209635449](https://github.com/cybersicilian/exilecraft/actions/runs/53209635449) verified 672 links, 57 search entries, 92 layout anchors and 180 walkthroughs. Current release below includes fortifications.
 
-**2027-01-01 · [Starfall Wiki Design](tools/wiki/layout.py).** The Player Wiki opens with Getting Started, the Field Guide, the Advancement Map, and permanent reference links. Item articles put sources and crafting beside their fact box, show named ingredients and stations, and link compact Used In rows to the exact recipe. Desktop and mobile browser checks and wiki unit tests passed. [Pages run 53211807959](https://github.com/cybersicilian/exilecraft/actions/runs/53211807959) published source 1051c1969 with the related terminology and multiblock updates. 32,596 HTML pages passed all link and terminology checks. The live home and Flint article were verified.
+**2027-01-01 · [Starfall Wiki Design](tools/wiki/layout.py).** Direct guide and reference links, visible recipe ingredients and stations, fact boxes, compact Used In tables. [Pages 53211807959](https://github.com/cybersicilian/exilecraft/actions/runs/53211807959) deployed 1051c1969. All 32,596 pages passed links and terminology; live home and Flint, mobile and keyboard preview, and unit tests passed.
 
 **2027-01-01 · Act 0 Soft Mallet** · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Two whittled sticks supply the Hammer Head and Tool Handle. The Ledger points to the Crafting Stump. The Sledge Hammer retains Act 1 and Smithing 5. Run `python3 -B -m unittest discover -s tools/progression -p test_soft_mallet.py`. The Java carving and joint rules passed offline. Run `WhittleGameTest.softMalletFromTwoSticks` and cycle to the mallet on a fresh stump in the authorized combined check. The full stock audit separately hits a removed lead recipe ([#3861](https://github.com/cybersicilian/exilecraft/issues/3861)).
 
-**2027-01-01 · [Field Guide Advancements](tools/wiki/multiblock_links.py).** The Field Guide uses current plan IDs for advancement links, including earlier editions. Fortification plans match their controller block. The local render with 13 fortifications linked 183 walkthroughs to advancements and 77 advancement pages back to guides. Run `cd tools/wiki && python3 -B -m unittest test_multiblock_links test_construction_pages test_fieldguide test_map_roles`. The Sifter round trip passed at 390 and 1366 px on local pages.
+**2027-01-01 · [Field Guide Advancements](tools/wiki/multiblock_links.py).** Current plan IDs link 183 walkthroughs and 77 advancement pages; 13 fortifications match their controllers. Sifter round trip passed at 390 and 1366 px. Tests: `cd tools/wiki && python3 -B -m unittest test_multiblock_links test_construction_pages test_fieldguide test_map_roles`.
 
-**2027-01-01 · [Wiki Build Plans](tools/wiki/construction_pages.py).** Multiblock Plans lists 57 families by act, with 92 layouts from the construction book and 85 links to Ledger steps and back. Item, skill, guide and act pages link to relevant advancements. Run `cd tools/wiki && python3 -B -m unittest test_construction_pages` to check the rendered plans, counts and routes. Full publication follows the wiki workflow.
+**2027-01-01 · [Wiki Build Plans](tools/wiki/construction_pages.py).** 57 original plan families, 92 layouts and 85 Ledger links; now 70 families including fortifications. Item, skill, guide and act pages link to advancements. See the live Wiki Plans and Field Guide above.
 
 **2027-01-01 · Ore Processing · [#3861](https://github.com/cybersicilian/exilecraft/issues/3861).** Shared stock covers 11 metals and five concentrate lines. Pinned replay passed for 42,004 possible recipes. The combined .10 game check is pending under #3838.
 
@@ -513,23 +513,10 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2027-01-01 15:46 MST** · codex-mcp-client · `h-496408` — First Run on 205 Ledger steps covers 70 plan families, 90 installations and Working the Line. **Next:** Check inspection and route credit in #3793 during the next authorised build.
-- **2027-01-01 15:40 MST** · codex-mcp-client · `h-ba9bfb` — Published Starfall Wiki plans on user/Ian at 31f86669c1 via Pages run 53209635449. **Next:** This snapshot predates the separate fortification changes.
-- **2027-01-01 15:34 MST** · codex-mcp-client · `h-96b58d` — Matched all 13 fortifications to their controller guides. **Next:** Include the matching Ledger and construction changes in the normal wiki publication.
-- **2027-01-01 15:33 MST** · codex-mcp-client · `h-2c7e97` — Crafting Methods lists discovered routes for inventory lookups, including eligible By Hand grids and paged stations (#3862). **Next:** After #3838, check native ore pages, JEI loading, hand autofill, discovery, high GUI scale and station overflow under #3862.
-- **2027-01-01 15:31 MST** · codex-mcp-client · `h-2934d8` — Soft Mallet uses two whittled parts at the Act 0 stump. **Next:** Run WhittleGameTest.softMalletFromTwoSticks in the combined #3838 check.
-- **2027-01-01 15:20 MST** · codex-mcp-client · `h-225a30` — Connected 180 Field Guide walkthroughs to current multiblock advancements with 64 return paths. **Next:** Publish with the normal wiki workflow.
-- **2027-01-01 15:13 MST** · codex-mcp-client · `h-69d3d8` — Wiki build plans cover all 92 layouts in 57 families and link 85 Ledger entries both ways. **Next:** The separate Field Guide and full wiki checks remain with h-225a30.
-- **2027-01-01 15:03 MST** · codex-mcp-client · `h-4761b6` — Ore Processing #3861 landed in 9f198f522 for Nightly .10. **Next:** Use only the authorized private combined #3838 run for live checks in #3861, including reload, tag normalization, remote discovery and saved drums. **Issues:** opened #3861.
-- **2027-01-01 15:01 MST** · codex-mcp-client · `h-33ba30` — Added .11 machines, Veil Series, agreements and espionage in 7a61359858 (#3859). **Next:** Verify powered chains, two-player privacy and .10 off under #3859.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2027-01-01 15:01 MST** · codex-mcp-client · `h-037dae` — Added GTNH stock and hand filing in e15b0e32eb (#3860). **Next:** Keep #3838 on hold.
-- **2027-01-01 14:50 MST** · codex-mcp-client · `h-463980` — Linked 85 Ledger entries to 57 multiblock families, with a Sifter tutorial and a recommendation for each act (#3793). **Next:** Check Shift + Enter, return, holograms and shared Sifter credit in the next combined build under #3793.
-- **2027-01-01 14:40 MST** · codex-mcp-client · `h-b7c4f2` — Inventory Recipes beside player and worn-pack inventories (#3862). **Next:** Check first-open timing, layout and input on the next authorized client after #3838 clearance. **Issues:** opened #3862.
-- **2027-01-01 14:25 MST** · codex-mcp-client · `h-a7afe5` — Landed forge-first Tinkers and shared Create pours in 1368ece9e (#3860). **Next:** Keep #3838 on hold. **Issues:** opened #3860.
-- **2027-01-01 12:20 MST** · codex-mcp-client · `h-2e61ac` — Added .11 Lab Bench trials and specimens in faff0eb7ad (#3859). **Next:** Check gameplay, privacy and live Jev per docs/materials/lab-bench.md.
-- **2027-01-01 12:11 MST** · codex-mcp-client · `h-d1e21e` — Grouped single machine panel controls and fixed empty-hand tab selection (#3821). **Next:** Keep paired acceptance with #3821 and #3838.
-- **2027-01-01 11:59 MST** · codex-mcp-client · `h-1044e4` — Improved #3859 offline audit with property-to-case receipts and separate unverified rule, server and gameplay fields; four catalog tests pass. **Next:** Continue #3859: trace actual recipients and implement remaining integrations; live Jev and combined gameplay remain separately gated.
+- **2027-01-01 16:11 MST** · codex-mcp-client · `h-7cbc67` — Starfall Wiki redesign cd904aa53 published via combined Pages run 53211807959 (1051c1969, user/Ian). **Next:** Published and verified.
+- **2027-01-01 15:48 MST** · codex-mcp-client · `h-4373e8` — Pinned the active product, count, progress and timed countdown to fitted operators (#3821). **Next:** Broader combined client and server acceptance remains with #3821 and #3838.
+- **2027-01-01 15:46 MST** · codex-mcp-client · `h-496408` — First Run on 205 Ledger steps covers 70 plan families, 90 installations and Working the Line. **Next:** Check inspection and route credit in #3793 during the next authorised build.
 <!-- /composite:deltas -->
 
 ## Updating this document
