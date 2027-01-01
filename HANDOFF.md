@@ -514,10 +514,10 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2027-01-01 16:38 MST** · codex-mcp-client · `h-7b4594` — Added 140 optional operator goals, giving all 161 First Run guides a success condition (#3793). **Next:** Run the operator and broken-route GameTests in the next authorised #3838 pass and playtest shared stations under #3793.
-- **2027-01-01 16:14 MST** · codex-mcp-client · `h-ed8f83` — Undiscovered recipes, ingredients and stations now appear in inventory lookups. **Next:** With the #3838 release owner, check #3862 on a fresh character, including filter persistence, late JEI results, inventory timing and hand autofill.
 - **2027-01-01 16:21 MST** · codex-mcp-client · `h-645698` — Moved tailings screening to the formed Sifter. **Next:** Use the private #3838 release queue for #3861.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2027-01-01 16:18 MST** · codex-mcp-client · `h-3e29b4` — Published d364aa677 and verified 1,356 links across 528 live wiki pages. **Next:** Keep the Ledger inputs together in future wiki builds.
+- **2027-01-01 16:14 MST** · codex-mcp-client · `h-ed8f83` — Undiscovered recipes, ingredients and stations now appear in inventory lookups. **Next:** With the #3838 release owner, check #3862 on a fresh character, including filter persistence, late JEI results, inventory timing and hand autofill.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2027-01-01 16:11 MST** · codex-mcp-client · `h-7cbc67` — Starfall Wiki redesign cd904aa53 published via combined Pages run 53211807959 (1051c1969, user/Ian). **Next:** Published and verified.
 - **2027-01-01 15:48 MST** · codex-mcp-client · `h-4373e8` — Pinned the active product, count, progress and timed countdown to fitted operators (#3821). **Next:** Broader combined client and server acceptance remains with #3821 and #3838.
 - **2027-01-01 15:46 MST** · codex-mcp-client · `h-496408` — First Run on 205 Ledger steps covers 70 plan families, 90 installations and Working the Line. **Next:** Check inspection and route credit in #3793 during the next authorised build.
