@@ -74,7 +74,13 @@
     "exile_frontier:slag_regent/nether_depot",
     "exile_frontier:slag_regent/fieldwork_straddler",
     "exile_frontier:slag_regent/fieldwork_board",
-    "exile_frontier:slag_regent/post_grave_bell"
+    "exile_frontier:slag_regent/post_grave_bell",
+    "exile_frontier:slag_regent/install_blastbrick_reinforced",
+    "exile_frontier:slag_regent/install_blastfurnace_preheater",
+    "exile_frontier:slag_regent/install_ara_vitae",
+    "exile_frontier:slag_regent/install_altar_infusion",
+    "exile_frontier:slag_regent/install_dark_altar",
+    "exile_frontier:slag_regent/install_thruster"
   ],
   "required": [
     "exile_frontier:slag_regent/timetable",

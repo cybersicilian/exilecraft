@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "celestech:structure_loader"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/root",
+  "display": {
+    "icon": {
+      "id": "celestech:structure_loader"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.install_structure_loader"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.install_structure_loader.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "celestech:structure_loader",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

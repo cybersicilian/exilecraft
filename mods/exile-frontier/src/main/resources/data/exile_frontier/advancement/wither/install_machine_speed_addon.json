@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "oritech:machine_speed_addon"
+    }
+  ],
+  "parent": "exile_frontier:wither/root",
+  "display": {
+    "icon": {
+      "id": "oritech:machine_speed_addon"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.install_machine_speed_addon"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.install_machine_speed_addon.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "oritech:machine_speed_addon",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

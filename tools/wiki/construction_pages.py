@@ -114,10 +114,13 @@ class ConstructionPages:
         routes = json.loads((self.atlas.assets / "progress/routes.json").read_text())
         for rid, node in self.atlas.nodes.items():
             if operation := routes.get(rid, {}).get("operation"):
-                paragraphs = [self.lang[operation + "." + key] for key in ("supply", "run", "result")]
+                paragraphs = [esc(self.lang[operation + "." + key]) for key in ("supply", "run", "result")]
                 if route := self.lang.get(operation + ".next"):
-                    paragraphs.append(route)
-                self.instructions[slug(rid)] = "<h2>First Run</h2>" + "".join(f"<p>{esc(p)}</p>" for p in paragraphs)
+                    # The Ledger's .next field points to the production route goal.
+                    goal = "exile_frontier:shards_and_steam/working_the_line"
+                    title = esc(self.atlas.text(goal))
+                    paragraphs.append(esc(route).replace(title, self.atlas.link(goal), 1))
+                self.instructions[slug(rid)] = "<h2>First Run</h2>" + "".join(f"<p>{p}</p>" for p in paragraphs)
             plan = routes.get(rid, {}).get("plan")
             if plan:
                 host = plan["family"]

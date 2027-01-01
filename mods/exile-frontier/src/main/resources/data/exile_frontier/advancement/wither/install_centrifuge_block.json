@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "oritech:centrifuge_block"
+    }
+  ],
+  "parent": "exile_frontier:wither/root",
+  "display": {
+    "icon": {
+      "id": "oritech:centrifuge_block"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.install_centrifuge_block"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.install_centrifuge_block.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "oritech:centrifuge_block",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}
