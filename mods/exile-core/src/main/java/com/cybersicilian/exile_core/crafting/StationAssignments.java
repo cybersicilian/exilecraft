@@ -204,8 +204,13 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         if (com.cybersicilian.exile_core.progress.CutItems.cut(out) && !out.is(CRAFTS_WHILE_HIDDEN)) return false;
         Assignment a = assign(holder, registries);
         if (a.station().equals(station) || a.station().equals(HAND)) return true;
-        if (also.getOrDefault(station, Set.of()).contains(a.station())) return true;
+        if (alsoMakes(station, a.station())) return true;
         return station.equals(HAND) && !a.named() && ingredients(holder) == 1;
+    }
+
+    /** Other stations whose recipes this station accepts, as declared by the active pack. */
+    public boolean alsoMakes(ResourceLocation station, ResourceLocation assigned) {
+        return also.getOrDefault(station, Set.of()).contains(assigned);
     }
 
     /** Whether the recipe is this station's own (not just one it can also do), so it wins a tie on the same items. */

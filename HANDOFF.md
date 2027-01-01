@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 15:31 MST, by codex-mcp-client: Soft Mallet uses two whittled parts at the Act 0 stump. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 15:33 MST, by codex-mcp-client: Crafting Methods lists discovered routes for inventory lookups, including eligible By Hand grids and paged stations (#3862). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Multiblock Plans](docs/progression/advancements.md#multiblock-plans) · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793).** Landfall teaches the Sifter in three steps. All 11 acts suggest a build. The Ledger links 85 entries to 57 families, with separate builder and operator credit. All 71 advancement tests passed. Java syntax checked only. Check the linked plans and return path in the next combined build.
 
-**2027-01-01 · Inventory Recipes · [#3862](https://github.com/cybersicilian/exilecraft/issues/3862).** The Ledger shows a searchable grid beside player inventories and worn packs. Click for recipes, right-click for uses, middle-click to mark. The star filters marks. Ctrl or Command + F focuses search. Narrow views use a book tab when space permits and retain J. Opening inventory keeps JEI deferred. Focused Java 21 compilation against cached classes and 37 offline tests passed. Combined build and in-game input and timing remain pending under #3838.
+**2027-01-01 · Inventory Recipes · [#3862](https://github.com/cybersicilian/exilecraft/issues/3862).** The Ledger shows a searchable grid beside player inventories and worn packs. Click for recipes, right-click for uses, middle-click to mark. The star filters marks. Ctrl or Command + F focuses search. Narrow views use a book tab when space permits and retain J. Opening inventory keeps JEI deferred. Crafting Methods lists discovered routes with diagrams on the right. Use the mouse wheel or Up and Down to switch. Compatible stations page separately. By Hand reuses eligible stump recipes and their plan IDs. Focused Java 21 compilation used cached dependencies and an isolated OrePages.write declaration. 45 offline tests passed. Combined build, ore registration, in-game input and timing remain pending under #3838.
 
 **2027-01-01 · Tinkers [#3860](https://github.com/cybersicilian/exilecraft/issues/3860).** `1368ece9e` and `e15b0e32eb` bring the anvil to 86 outlines. [Hand Filing](tools/wiki/guides/06-forging.md#hand-filing) covers GTNH stock and fittings. Eight offline tests passed. No pack build or gameplay check. #3838 hold.
 
@@ -130,7 +130,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 - Blocked, M, [#3861](https://github.com/cybersicilian/exilecraft/issues/3861) — Verify whole and crushed feed, grade changes, reload and multiplayer Ledger pages on the combined .10 build.
 
-- Blocked, S, [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Check inventory recipes, first-open cost, high GUI scale and carried stacks in the next authorized client.
+- Blocked, S, #3862 — Test recipe methods in-client.
 
 - Blocked, M, #3860 — Check hand filing, gear pours, press ownership, legacy molds and supported basins on .10.
 
@@ -284,7 +284,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3861](https://github.com/cybersicilian/exilecraft/issues/3861) — Run Dressing, Bloomery, Lab, Gas Wash and Dissolving Plant GameTests in the private #3838 queue. Confirm old stock recovery and physical handoffs using the issue checklist.
 
-- [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Verify the Ledger sidebar on normal and backpack inventories, including discovery and the return from hand autofill.
+- [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Verify the Ledger sidebar on normal and backpack inventories, including discovery, late JEI methods, hand and station diagrams, station overflow and the return from hand autofill.
 
 - [#3860](https://github.com/cybersicilian/exilecraft/issues/3860) — Run `gearPoursUseOneRecipeAndNeedFinishing` and check live Create transfers. Compare vise and shop yields, reject soft steel, check iron Plate Shield assembly and bore a steel barrel.
 
@@ -507,6 +507,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 15:33 MST** · codex-mcp-client · `h-2c7e97` — Crafting Methods lists discovered routes for inventory lookups, including eligible By Hand grids and paged stations (#3862). **Next:** After #3838, check native ore pages, JEI loading, hand autofill, discovery, high GUI scale and station overflow under #3862.
 - **2027-01-01 15:31 MST** · codex-mcp-client · `h-2934d8` — Soft Mallet uses two whittled parts at the Act 0 stump. **Next:** Run WhittleGameTest.softMalletFromTwoSticks in the combined #3838 check.
 - **2027-01-01 15:20 MST** · codex-mcp-client · `h-225a30` — Connected 180 Field Guide walkthroughs to current multiblock advancements with 64 return paths. **Next:** Publish with the normal wiki workflow.
 - **2027-01-01 15:13 MST** · codex-mcp-client · `h-69d3d8` — Wiki build plans cover all 92 layouts in 57 families and link 85 Ledger entries both ways. **Next:** The separate Field Guide and full wiki checks remain with h-225a30.

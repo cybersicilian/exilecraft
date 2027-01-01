@@ -6,18 +6,21 @@ import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
 import com.cybersicilian.exile_core.recipes.Thing;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 
 /**
  * What a recipe spread is open on: a thing looked up one way or the other, some kinds, or some recipes of a kind. Finding
  * which recipes can be shown means reading each, so they are read a little each frame: pack writers warm first, then
- * categories are enumerated one source at a time, then the open kind's leaves and one leaf of every other kind, all
+ * categories are enumerated one source at a time, then one visible leaf per kind before filling the selected kind, all
  * inside the frame slice (#3074).
  */
 final class RecipeView {
@@ -29,9 +32,10 @@ final class RecipeView {
     final Look look;
     private final boolean lazyKinds;
     private boolean guide, localOnly;
-    private final Map<PageKind, Supplier<List<Leaf>>> kinds = new LinkedHashMap<>();
+    private final Map<PageKind, Supplier<Stream<Leaf>>> kinds = new LinkedHashMap<>();
     private Map<PageKind, Reading> readings = new LinkedHashMap<>();
     private List<RecipeBook.Source> pendingSources;
+    private final ArrayDeque<Reading> seeking = new ArrayDeque<>();
     private int sourceCursor;
     private boolean kindsReady;
     private int edition = -1, told, snapshot = Known.snapshot();
@@ -40,23 +44,25 @@ final class RecipeView {
 
     private final class Reading {
         private final PageKind kind;
-        private List<Leaf> all;
+        private Iterator<Leaf> all;
+        private boolean finished;
         private final List<Leaf> found = new ArrayList<>();
-        private int read;
 
         Reading(PageKind kind) { this.kind = kind; }
 
-        boolean done() { return all != null && read >= all.size(); }
+        boolean done() { return finished; }
 
         /** Reads on until enough have been found or the time is up; checks deadline before materializing leaves (#3074). */
-        void read(int enough, long until) {
+        void read(int enough, long until, int batch) {
             if (done() || found.size() >= enough) return;
             if (all == null) {
                 if (Util.getNanos() >= until) return;
-                all = kinds.get(kind).get();
+                all = kinds.get(kind).get().iterator();
             }
-            while (read < all.size() && found.size() < enough && Util.getNanos() < until) {
-                Leaf leaf = all.get(read++);
+            while (batch-- > 0 && found.size() < enough && Util.getNanos() < until) {
+                if (!all.hasNext()) { finished = true; break; }
+                Leaf leaf = all.next();
+                if (leaf == null) continue;
                 if (guide ? RecipeBook.illustrates(leaf, thing) : RecipeBook.shows(leaf)) found.add(leaf);
             }
         }
@@ -83,13 +89,13 @@ final class RecipeView {
 
     static RecipeView of(List<PageKind> kinds) {
         RecipeView v = new RecipeView(null, null, false);
-        kinds.forEach(k -> v.kinds.put(k, () -> RecipeBook.leaves(k, null, Look.MAKING)));
+        kinds.forEach(k -> v.kinds.put(k, () -> RecipeBook.browse(k, null, Look.MAKING)));
         return v;
     }
 
     static RecipeView of(PageKind kind, List<Leaf> leaves) {
         RecipeView v = new RecipeView(null, null, false);
-        v.kinds.put(kind, () -> leaves);
+        v.kinds.put(kind, () -> leaves.stream());
         return v;
     }
 
@@ -119,6 +125,7 @@ final class RecipeView {
             edition = RecipeBook.edition();
             told = RecipeBook.told();
             readings = new LinkedHashMap<>();
+            seeking.clear();
             if (lazyKinds) {
                 kinds.clear();
                 pendingSources = guide || localOnly ? RecipeBook.guideSources() : RecipeBook.sourceList();
@@ -126,7 +133,7 @@ final class RecipeView {
                 sourceCursor = 0;
                 kindsReady = false;
             } else {
-                kinds.keySet().forEach(k -> readings.put(k, new Reading(k)));
+                kinds.keySet().forEach(this::queue);
             }
         }
         if (lazyKinds && !kindsReady) {
@@ -134,24 +141,50 @@ final class RecipeView {
                 if (Util.getNanos() >= until) return;
                 RecipeBook.Source src = pendingSources.get(sourceCursor++);
                 for (PageKind k : src.kinds(thing, look)) {
-                    if (!kinds.containsKey(k)) {
-                        kinds.put(k, () -> guide || localOnly ? RecipeBook.guideSources().stream()
-                                .flatMap(s -> s.leaves(k, thing, look).stream()).toList() : RecipeBook.leaves(k, thing, look));
-                        readings.put(k, new Reading(k));
-                    }
+                    consider(k);
+                    if (!guide && !localOnly) RecipeBook.alternatives(k).forEach(this::consider);
                 }
             }
             kindsReady = true;
             pendingSources = null;
         }
-        if (open != null && readings.containsKey(open)) readings.get(open).read(count, until);
-        for (Reading r : readings.values()) {
-            if (Util.getNanos() >= until) return;
-            r.read(count == Integer.MAX_VALUE ? 1 : count, until);
-            if (open == null && !r.found.isEmpty()) open = r.kind;
+        if (guide && open != null) return;
+        // Rotate even if materializing one provider exhausted this frame. A large or
+        // mostly undiscovered first kind must not hide the rest of the methods.
+        if (open != null && !readings.containsKey(open)) {
+            open = null;
+            page = 0;
+        }
+        while (!seeking.isEmpty() && Util.getNanos() < until) {
+            Reading r = seeking.removeFirst();
+            int target = localOnly ? count : 1;
+            r.read(target, until, 32);
+            if (!r.done() && r.found.size() < target) seeking.addLast(r);
+            if (open == null && !r.found.isEmpty()) open(r.kind);
             if (guide && open != null) return;
         }
+        if (open != null && readings.get(open).done() && leaves().isEmpty()) {
+            open = null;
+            page = 0;
+            open = readings.values().stream().filter(r -> !r.found.isEmpty()).map(r -> r.kind).findFirst().orElse(null);
+        }
+        if (open != null && !guide && !localOnly) readings.get(open).read(count, until, Integer.MAX_VALUE);
     }
+
+    private void consider(PageKind k) {
+        if (kinds.containsKey(k)) return;
+        kinds.put(k, () -> guide || localOnly ? RecipeBook.guideSources().stream()
+                .flatMap(s -> s.leaves(k, thing, look).stream()) : RecipeBook.browse(k, thing, look));
+        queue(k);
+    }
+
+    private void queue(PageKind k) {
+        Reading reading = new Reading(k);
+        readings.put(k, reading);
+        seeking.addLast(reading);
+    }
+
+    boolean searching() { return !RecipeBook.isWarmed() || !kindsReady || !seeking.isEmpty(); }
 
     /** The kinds with a recipe to show, as far as they have been read. */
     List<PageKind> shown() { return readings.values().stream().filter(r -> !r.found.isEmpty()).map(r -> r.kind).toList(); }

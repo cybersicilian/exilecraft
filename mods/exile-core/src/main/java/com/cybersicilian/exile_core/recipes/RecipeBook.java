@@ -90,11 +90,17 @@ public final class RecipeBook {
 
     /** What a mod's pages are written with. */
     public static final class Writer {
+        private final List<Alternative> alternatives = new ArrayList<>();
         private final Map<PageKind, List<Page>> pages = new LinkedHashMap<>();
         private final Map<ResourceLocation, List<Things>> makers = new LinkedHashMap<>();
         private final List<Predicate<Leaf>> drops = new ArrayList<>();
         private final Set<ResourceLocation> without = new HashSet<>();
         private final List<Supplier<Page>> later = new ArrayList<>();
+
+        /** Another diagram for the same recipe. Only the full browser needs it, never the plan or reverse index. */
+        public void alternative(PageKind from, PageKind to, Function<Leaf, Leaf> diagram) {
+            alternatives.add(new Alternative(from, to, diagram));
+        }
 
         public void page(Page p) { pages.computeIfAbsent(p.kind(), k -> new ArrayList<>()).add(p); }
 
@@ -263,10 +269,33 @@ public final class RecipeBook {
         return sources().flatMap(s -> s.leaves(kind, t, look).stream()).toList();
     }
 
+    private record Alternative(PageKind from, PageKind to, Function<Leaf, Leaf> diagram) {}
+
+    public static Stream<PageKind> alternatives(PageKind from) {
+        return written().alternatives.stream().filter(a -> a.from.equals(from)).map(Alternative::to);
+    }
+
+    /**
+     * Extra diagrams use indexed pack pages after removals. Each step yields at most one diagram
+     * (null if inapplicable) so even a long run of rejected candidates respects the reader's deadline.
+     */
+    public static Stream<Leaf> browse(PageKind kind, @Nullable Thing t, Look look) {
+        Stream<Leaf> result = leaves(kind, t, look).stream();
+        for (Alternative a : written().alternatives) {
+            if (!a.to.equals(kind)) continue;
+            Stream<Leaf> originals = written().leaves(a.from, t, look).stream();
+            // Looking up a bench as a station must never imply it is a hand ingredient.
+            result = Stream.concat(result, originals.map(leaf -> look == Look.USING && t != null
+                    && leaf.inputs().stream().noneMatch(slot -> slot.takes(t)) ? null : a.diagram.apply(leaf)));
+        }
+        return result;
+    }
+
     /** What a kind's recipes are made at, as far as the character has met them. */
     public static List<Things> makers(PageKind kind) {
         Set<String> seen = new LinkedHashSet<>();
-        return allMakers(kind).map(Things::discovered).filter(m -> !m.isEmpty() && seen.add(m.first().key())).toList();
+        return allMakers(kind).flatMap(m -> m.discovered().options().stream())
+                .filter(option -> seen.add(option.key())).map(Things::of).toList();
     }
 
     private static Stream<Things> allMakers(PageKind kind) {
@@ -366,12 +395,14 @@ public final class RecipeBook {
 
     /** The pack's own pages, indexed by what they make and take. */
     private static final class Written implements Source {
+        private final List<Alternative> alternatives;
         private final Map<PageKind, List<Page>> pages;
         private final Map<ResourceLocation, List<Things>> makers;
         private final List<Predicate<Leaf>> drops;
         private final Map<String, Map<PageKind, Collection<Leaf>>> making, using;
 
         Written(Writer w) {
+            alternatives = List.copyOf(w.alternatives);
             pages = w.index.pages;
             makers = w.makers;
             drops = w.drops;

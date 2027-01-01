@@ -35,8 +35,8 @@ import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * The recipes that make a thing or use it, each pasted to the page on its own slip: the kinds as icons across the top of
- * the left page, what they are made at across the right. A slip's margin lays its things out on the screen the Ledger was
+ * The recipes that make a thing or use it, each pasted to the page on its own slip: alternate methods on the
+ * left page, compatible stations across the right. A slip's margin lays its things out on the screen the Ledger was
  * opened over, keeps it as the way its thing is made, adds that thing to the Plan, and pins what the Plan then lacks to the
  * screen as a shopping list ({@link PinnedList}, #2555). Right click or Backspace goes back.
  */
@@ -61,7 +61,10 @@ final class RecipesPage extends ThingPage {
     /** Where each page's slips start in {@link #slips}: pages fill in order, so a page's slips are one run. */
     private final IntArrayList pageStarts = new IntArrayList();
     private List<Leaf> laid;
-    private int laidN, pages, kindsFrom;
+    private int laidN, pages, firstColumn, laidFirstColumn;
+    private final RecipeWindow methods = new RecipeWindow(), stations = new RecipeWindow();
+    private RecipeView displayed;
+    private PageKind lastOpen;
     /** The packing cursor, kept so newly read leaves are pasted after the last without laying the rest again. */
     private int curPage, curCol, curX, curY, curRow;
     /** The page geometry the slips were laid for; a change (a resize) lays them all again. */
@@ -109,21 +112,29 @@ final class RecipesPage extends ThingPage {
         if (edition != RecipeBook.edition()) {
             edition = RecipeBook.edition();
             fills.clear();
-            kindsFrom = 0;
+            displayed = null;
         }
         if (view.thing != null && !Known.visible(view.thing)) {
             laid = null;
             pages = 0;
             backButton(c);
+            displayed = null;
             c.wrap(tr(view.look == Look.USING ? "none.using" : "none.making"), c.lx(), c.top() + HEAD, FADED);
             return;
         }
         view.read();
+        if (displayed != view) methods.reset();
+        if (displayed != view || lastOpen != view.open) stations.reset();
+        displayed = view;
+        lastOpen = view.open;
         head(c);
-        kinds(c);
-        makers(c);
+        List<PageKind> kinds = view.shown();
+        firstColumn = kinds.size() > 1 ? 1 : 0;
+        if (!kinds.isEmpty() || view.searching()) kinds(c, kinds);
+        if (view.open != null && kinds.contains(view.open)) makers(c);
         if (view.empty()) {
             laid = null;
+            pages = 0;
             Component note = view.look == Look.MAKING && view.thing != null ? ItemThing.source(view.thing.stack()) : null;
             if (note == null) note = tr(view.look == Look.USING ? "none.using" : "none.making");
             c.wrap(note, c.lx(), c.top() + HEAD + KINDS + 4, FADED);
@@ -153,7 +164,7 @@ final class RecipesPage extends ThingPage {
         int x = backButton(c);
         Component title = view.open == null ? tr("recipes") : view.open.title();
         if (view.thing == null) {
-            c.text(title, x, c.top() + 4, INK);
+            label(c, title, x, c.top() + 4, c.lx() + LedgerCtx.w() - x);
             return;
         }
         thing(c, view.thing, x + 1, c.top() + 1, List.of());
@@ -176,40 +187,67 @@ final class RecipesPage extends ThingPage {
 
     static ResourceLocation sprite(String name) { return LedgerScreen.sprite("recipe/" + name); }
 
-    private void kinds(LedgerCtx c) {
-        List<PageKind> kinds = view.shown();
-        int y = c.top() + HEAD, fit = (LedgerCtx.w() - 20) / CELL, x = c.lx();
-        int open = kinds.indexOf(view.open);
-        if (kinds.size() <= fit) kindsFrom = 0;
-        else if (open >= 0 && lastOpen != view.open) kindsFrom = open / fit * fit;
-        lastOpen = view.open;
-        for (int i = kindsFrom; i < Math.min(kinds.size(), kindsFrom + fit); i++, x += CELL) {
+    private static void label(LedgerCtx c, Component title, int x, int y, int width) {
+        Component shown = c.font().width(title) <= width ? title : Component.literal(
+                c.font().plainSubstrByWidth(title.getString(), Math.max(0, width - c.font().width("…"))) + "…");
+        c.text(shown, x, y, INK);
+    }
+
+    private void kinds(LedgerCtx c, List<PageKind> kinds) {
+        int y = c.top() + HEAD, x = c.lx(), width = LedgerCtx.w();
+        String count = kinds.size() + (view.searching() ? "…" : "");
+        label(c, tr(view.look == Look.USING ? "uses" : "methods"), x, y + 3, width - c.font().width(count) - 5);
+        c.right(count, x + width, y + 3, FADED);
+        if (firstColumn == 0) return;
+        y += KINDS;
+        methods.fit(kinds.size(), (c.bottom() - y - 14) / KINDS, kinds.indexOf(view.open));
+        for (int i = methods.first(); i < methods.end(); i++, y += KINDS) {
             PageKind k = kinds.get(i);
-            LedgerInk.slip(c.g(), x, y, 17, 17, k.equals(view.open));
-            k.icon().draw(c.g(), x, y);
-            c.hot().add(x, y, 17, 17, () -> view.open(k), List.of(k.title()));
+            boolean selected = k.equals(view.open);
+            boolean hover = c.mouseX() >= x && c.mouseX() < x + width && c.mouseY() >= y && c.mouseY() < y + CELL;
+            if (selected || hover) LedgerInk.slip(c.g(), x, y, width, CELL, selected);
+            k.icon().draw(c.g(), x + 2, y + 1);
+            label(c, k.title(), x + 22, y + 5, width - 35);
+            if (selected) c.right("▶", x + width - 3, y + 5, INK);
+            c.hot().add(x, y, width, CELL, () -> view.open(k), List.of(k.title(), tr("methods_tip")));
         }
-        if (kinds.size() > fit) {
-            c.text(Component.literal("▶"), c.lx() + LedgerCtx.w() - 10, y + 5, FADED);
-            c.hot().add(c.lx() + LedgerCtx.w() - 14, y, 14, 17, () -> kindsFrom = kindsFrom + fit >= kinds.size() ? 0 : kindsFrom + fit, List.of(tr("more_kinds")));
+        if (methods.pages() > 1) {
+            int mid = x + width / 2, bottom = c.bottom() - 9;
+            String pos = methods.position();
+            c.text(Component.literal(pos), mid - c.font().width(pos) / 2, bottom, FADED);
+            arrows(c, methods, x, bottom - 4, width, "methods");
         }
     }
 
-    private PageKind lastOpen;
-
-    /** What the open kind is made at; every recipe of the kind is a click on its title. */
-    private void makers(LedgerCtx c) {
-        if (view.open == null) return;
-        PageKind k = view.open;
-        c.text(k.title(), c.rx(), c.top() + 4, INK);
-        if (view.thing != null) {
-            c.hot().add(c.rx(), c.top() + 2, c.font().width(k.title()), 11, () -> book.recipes(List.of(k)), List.of(tr("all_of_kind")));
+    private void arrows(LedgerCtx c, RecipeWindow window, int x, int y, int width, String what) {
+        for (int direction : new int[]{-1, 1}) {
+            int start = direction < 0 ? x : x + width - CELL;
+            c.text(Component.literal(direction < 0 ? "◀" : "▶"), start + 5, y + 4, INK);
+            c.hot().add(start, y, CELL, CELL, () -> window.turn(direction),
+                    List.of(tr(direction < 0 ? "previous_choices" : "next_choices", tr(what))));
         }
-        int x = c.rx() + 1;
-        for (Things m : RecipeBook.makers(k)) {
-            if (x + 16 > c.rx() + LedgerCtx.w()) break;
-            thing(c, m.shown(), x, c.top() + HEAD, List.of());
-            net.minecraft.world.item.ItemStack at = m.shown().stack();
+    }
+
+    /** What the open kind is made at. Click its title for every recipe of the kind. */
+    private void makers(LedgerCtx c) {
+        PageKind k = view.open;
+        List<Things> makers = RecipeBook.makers(k);
+        int width = LedgerCtx.w(), fit = width / CELL, x = c.rx() + 1;
+        stations.fit(makers.size(), makers.size() > fit ? fit - 2 : fit, -1);
+        if (stations.pages() > 1) {
+            arrows(c, stations, c.rx(), c.top() + HEAD, width, "stations");
+            x += CELL;
+            String pos = stations.position();
+            c.right(pos, c.rx() + width, c.top() + 4, FADED);
+            width -= c.font().width(pos) + 6;
+        }
+        label(c, k.title(), c.rx(), c.top() + 4, width);
+        c.hot().add(c.rx(), c.top() + 2, width, 12, view.thing == null ? null : () -> book.recipes(List.of(k)),
+                view.thing == null ? List.of(k.title()) : List.of(k.title(), tr("all_of_kind")));
+        for (int i = stations.first(); i < stations.end(); i++) {
+            Thing maker = makers.get(i).first();
+            thing(c, maker, x, c.top() + HEAD, List.of());
+            net.minecraft.world.item.ItemStack at = maker.stack();
             if (HowToKey.hasItemScene(at)) {   // the station has Ponder scenes: a ▶ on its corner plays them
                 c.g().drawString(c.font(), "▶", x + 11, c.top() + HEAD + 9, LedgerScreen.RED_INK, false);
                 c.hot().add(x + 10, c.top() + HEAD + 8, 7, 9,
@@ -232,7 +270,7 @@ final class RecipesPage extends ThingPage {
         var bench = LedgerRecipes.targetGrid();
         int side = bench == null ? 0 : bench.size();
         long cells = bench == null ? 0 : bench.usableCells();
-        if (side != laidSide || cells != laidCells || laid != leaves || leaves.size() < laidN
+        if (firstColumn != laidFirstColumn || side != laidSide || cells != laidCells || laid != leaves || leaves.size() < laidN
                 || top != laidTop || high != laidHigh || wide != laidWide || lx != laidLx || rx != laidRx) {
             laid = leaves;
             laidN = 0;
@@ -240,7 +278,8 @@ final class RecipesPage extends ThingPage {
             pageStarts.clear();
             pageStarts.add(0);
             pages = 1;
-            curPage = curCol = curX = curY = curRow = 0;
+            curPage = curX = curY = curRow = 0;
+            curCol = laidFirstColumn = firstColumn;
             laidSide = side;
             laidCells = cells;
             laidTop = top;
@@ -261,7 +300,7 @@ final class RecipesPage extends ThingPage {
             if (curY > 0 && curY + h > high) {
                 curX = curY = curRow = 0;
                 if (++curCol > 1) {
-                    curCol = 0;
+                    curCol = firstColumn;
                     curPage++;
                     pageStarts.add(slips.size());
                 }
@@ -393,11 +432,13 @@ final class RecipesPage extends ThingPage {
     boolean scrolled(double mx, double my, double dy) {
         Slip s = slipAt(mx, my);
         if (s != null && s.leaf.scrolled(s.lx(mx), s.ly(my), dy)) return true;
-        if (at != null && my < at.top() + HEAD + KINDS && my >= at.top() + HEAD && view != null) {
-            List<PageKind> kinds = view.shown();
-            int i = kinds.indexOf(view.open);
-            if (!kinds.isEmpty()) view.open(kinds.get(Math.floorMod(i - (int) Math.signum(dy), kinds.size())));
-            return true;
+        if (at != null && displayed == view && view != null && my >= at.top() + HEAD && my < at.bottom()) {
+            int by = dy < 0 ? 1 : -1;
+            if (firstColumn == 1 && mx >= at.lx() && mx < at.lx() + LedgerCtx.w()) return select(by);
+            if (mx >= at.rx() && mx < at.rx() + LedgerCtx.w() && my < at.top() + HEAD + KINDS && stations.pages() > 1) {
+                stations.turn(by);
+                return true;
+            }
         }
         if (pages > 1) {
             turn(dy < 0 ? 1 : -1);
@@ -406,8 +447,17 @@ final class RecipesPage extends ThingPage {
         return false;
     }
 
+    private boolean select(int by) {
+        List<PageKind> kinds = view.shown();
+        if (kinds.size() < 2) return false;
+        view.open(kinds.get(Math.floorMod(kinds.indexOf(view.open) + by, kinds.size())));
+        return true;
+    }
+
     @Override
     boolean key(int keyCode, int scanCode, double mx, double my) {
+        if (view != null && (keyCode == GLFW.GLFW_KEY_UP || keyCode == GLFW.GLFW_KEY_DOWN)
+                && select(keyCode == GLFW.GLFW_KEY_DOWN ? 1 : -1)) return true;
         return keyCode == GLFW.GLFW_KEY_BACKSPACE ? back() : super.key(keyCode, scanCode, mx, my);
     }
 
