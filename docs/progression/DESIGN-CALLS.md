@@ -1,5 +1,20 @@
 # Design calls from the progression ledger
 
+## Working Materials and Recovered Parts (#3859)
+
+Read the part doing the work. A head cuts, a rod bends at the limb and a gun wears
+at the barrel. Keep native skill, signature, socket and recovery decisions with
+their existing owners. A returned pattern gives a facade its appearance. The
+installed jacket determines its exposed material. In a machine, count fixed
+ingredients once and leave interchangeable stock unresolved until the actual
+input is known. The resulting losses can reduce an existing tuning benefit.
+They cannot open a socket or grant a protected role.
+
+[Material Interactions](../materials/README.md) records the .11 switch, controls
+and coverage. Passive observations can start research. Widening an established
+range takes a controlled trial and Jev approval. A public result reveals no
+private method.
+
 ## Shared Lua Orders (#3858)
 
 Use one player language for programmable vehicles and entities, CC: Tweaked's Lua.

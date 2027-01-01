@@ -152,6 +152,13 @@ public final class Wildfires {
         boolean fuel = over.isAir() ? level.getBlockState(top).isFlammable(level, top, Direction.UP)
                 : over.canBeReplaced() && over.isFlammable(level, above, Direction.UP);
         if (!fuel) return false;
+        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+            BlockState exposed=over.isAir()?level.getBlockState(top):over;
+            var sample=com.cybersicilian.exile_core.matter.MaterialBlocks.of(exposed);
+            if (sample.isPresent() && sample.get().dampFuel(
+                    com.cybersicilian.exile_core.world.RoomClimates.outdoor(level,above).humidity(),
+                    !exposed.getFluidState().isEmpty())) return false;
+        }
         BlockState fire = BaseFireBlock.getState(level, above);
         if (!fire.canSurvive(level, above)) return false;
         return level.setBlock(above, fire, 11);

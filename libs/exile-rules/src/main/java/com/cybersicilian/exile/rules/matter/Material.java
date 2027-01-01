@@ -65,16 +65,26 @@ public record Material(String id, Makeup makeup, Form form, int oxide, boolean s
             case ICE -> m.hasElement("H") && m.hasElement("O") && m.elements().size()==2;
             case ROCK, GLASS, CRYSTAL, GRAIN -> silica;
             case REFRACTORY, FIRED, BRICK, EARTH -> silica && m.hasElement("Al");
-            case METAL -> Set.of("Fe","Cu","Au","Ag","Pb").contains(m.elements().getFirst());
+            case METAL -> Set.of("Fe","Cu","Au","Ag","Pb","Co","Ni","Ti","Ir","Sn","Zn","W","Al","Pt","Mg","Cr").contains(m.elements().getFirst());
         };
         if (!supported) return Optional.empty();
+        if (hint==Form.METAL && id.startsWith("minecraft:") && m.elements().getFirst().equals("Cu")) {
+            String surface=id.substring("minecraft:".length());
+            boolean wax=surface.startsWith("waxed_");
+            if (wax) surface=surface.substring("waxed_".length());
+            int oxide=surface.startsWith("exposed_")?1:surface.startsWith("weathered_")?2:
+                    surface.startsWith("oxidized_")?3:0;
+            return Optional.of(new Material(id,m,hint,oxide,wax));
+        }
         return Optional.of(new Material(id,m,hint,0,false));
     }
 
     public double conductivity() {
         if (sealed || form!=Form.METAL) return 0;
         double bulk=switch(makeup.elements().getFirst()) {
-            case "Cu" -> makeup.hasElement("Zn")?.3:1;
+            case "Cu" -> makeup.hasElement("Zn")?.3:makeup.hasElement("Sn")?.22:1;
+            case "Al" -> .65;
+            case "Ni","Co","W","Ir","Pt","Cr","Mg","Ti","Sn","Zn" -> .2;
             case "Ag" -> 1;
             case "Pb" -> .1;
             case "Au" -> .8;
@@ -83,17 +93,62 @@ public record Material(String id, Makeup makeup, Form form, int oxide, boolean s
         };
         return bulk*(1-oxide*.25);
     }
+    /** A normalized mechanical response, separate from tier, modifier eligibility or stored energy. */
+    public double resilience() {
+        if (form==Form.TIMBER) return .7;
+        if (form!=Form.METAL) return form.impact*.1;
+        return switch (makeup.elements().getFirst()) {
+            case "Fe" -> makeup.hasElement("C")?.85:.55;
+            case "Ni","Co","Ti","Ir","W" -> .8;
+            case "Cu" -> makeup.hasElement("Sn") || makeup.hasElement("Zn")?.62:.4;
+            case "Au","Ag","Pb","Sn" -> .25;
+            default -> .5;
+        };
+    }
+
+    /** Cold bending pays for rigidity. Preserve the existing tier's entire base contribution. */
+    public double flex() {
+        return Math.clamp(resilience()*(1-.45*mass()) + .2*sorption(),0,1);
+    }
+
+    public double thermalLoss() { return (1-insulation())*(.5+.5*conductivity()); }
+
+    public boolean dampFuel(double humidity,boolean liquid) {
+        return liquid || (form==Form.TIMBER && Math.clamp(humidity,0,1)*sorption()>=.45);
+    }
+
     public double affinity() {
         return Math.min(1,form.affinity*.1+makeup.share(Makeup.Property.RESONANT)*.2);
     }
     public double insulation() { return form.insulation*.1; }
     public double mass() { return form.mass*.1; }
     public double sorption() { return sealed?0:form.pores*.1; }
+    /** Effective shell per occupied cell. A thin surface loses heat more readily than a solid
+     * wall. Liquid fills the pores only while present, and adds no permanent history. */
+    public record Shell(double insulation,double mass,double availablePores) {}
+    public Shell shell(double fraction,boolean flooded) {
+        if (!(fraction>0 && fraction<=1)) throw new IllegalArgumentException("Invalid occupied fraction");
+        double pores=sorption()*fraction;
+        double liquid=flooded?1-fraction+pores:0;
+        return new Shell(insulation()*fraction*(flooded?1-sorption():1),
+                Math.min(1,mass()*fraction+liquid),flooded?0:pores);
+    }
+
+    /** Local work under ice pressure. Pressure requires an actual source of water and
+     * restraint across the block. No chunk scan, persistent crack or extra drop. */
+    public double fractureWork(boolean wet,boolean saturated,boolean freezing,boolean restrained) {
+        double work=work(wet || saturated);
+        if (!saturated || !freezing || !restrained || form==Form.TIMBER || form==Form.ICE) return work;
+        return work*(1-.3*sorption()*(1-resilience()));
+    }
+
     public double work(boolean wet) {
-        return (.8+.04*form.work)*(1-(wet?.2*sorption():0));
+        double bulk=form==Form.METAL ? .85+.3*resilience() : .8+.04*form.work;
+        return bulk*(1-(wet?.2*sorption():0))*(1-.025*oxide);
     }
     public double blast(boolean wet) {
-        return (.8+.04*form.impact)*(1-(wet?.1*sorption():0));
+        double impact=form==Form.METAL ? .9+.28*resilience() : .8+.04*form.impact;
+        return impact*(1-(wet?.1*sorption():0));
     }
     public boolean canLine(double shock,double porosity) {
         return form.impact*.1>=shock && sorption()<=porosity;

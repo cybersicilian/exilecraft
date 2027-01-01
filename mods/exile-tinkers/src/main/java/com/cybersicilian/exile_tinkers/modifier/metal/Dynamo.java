@@ -39,7 +39,10 @@ public final class Dynamo {
 
     static void onBreak(BlockEvent.BreakEvent event) {
         if (event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer player) || !turning(player)) return;
-        charge(player, MetalVerbs.chargeForBlock(event.getState().getDestroySpeed(event.getLevel(), event.getPos())));
+        float nativeHardness=event.getState().getDestroySpeed(event.getLevel(),event.getPos());
+        float work=com.cybersicilian.exile_core.matter.MaterialBlocks.workHardness(player.level(),event.getPos(),
+                event.getState(),nativeHardness);
+        charge(player,MetalVerbs.chargeForBlock(work));
     }
 
     static void onBlow(LivingDamageEvent.Post event) {

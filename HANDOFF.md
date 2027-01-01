@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 11:37 MST, by codex-mcp-client: Fixed #3852 tether chemistry by registry ID and preserved lead metal rows; focused tests pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 11:43 MST, by codex-mcp-client: Extended .11 material handling across Tinkers, climate and machine internals (#3859). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Chemistry #3852](https://github.com/cybersicilian/exilecraft/issues/3852).** The animal tether has an ID-specific C H O N S makeup; lead metal rows retain Pb. Solver and 69 wiki tests passed. Full table regeneration and rendered wiki verification remain open: the worktree lacks fetched pack jars and the generator reported missing chart elements. Regenerate with the verified pack inputs, compare all rows, and check the tether and metal pages before closing #3852.
 
-**2027-01-01 · [Nightly .11 Material Interactions](docs/materials/README.md) · [#3859](https://github.com/cybersicilian/exilecraft/issues/3859).** Experimental opt-in. Offline world-weight replay passed. Live Jev, workshop, lifecycle and full pack acceptance remain open. Preserve .10 defaults.
+**2027-01-01 · [Nightly .11 Material Interactions](docs/materials/README.md) · [#3859](https://github.com/cybersicilian/exilecraft/issues/3859).** Opt-in. Component recovery, weather, cutting and tuned frames share profiles. Keep .10 off. Gameplay and live Jev open.
 
 **2026-12-31 · [Focus Textures #3857](https://github.com/cybersicilian/exilecraft/issues/3857).** Pinned 1.5.0 and upstream 1.5.4 archives match published SHA-512 hashes; 1.5.4 contains both missing PNGs. Modrinth lists LGPL-2.1-only; asset-specific permission and owner choice remain open. Core’s always-on `mod_look` is a candidate delivery path. The pinned original rituals and pack Love and Fertility override specify Mystic Core; effective in-game behavior is unverified. Keep 1.5.0 pinned; do not ship copied assets until permission and owner approval. No client, normal-pack log or wiki stock render check has run.
 
@@ -126,7 +126,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 ## Triage
 
-- Agents, XL, [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Verify the enabled workshop and real role checks before wider material adoption.
+- Agents, XL, [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Run enabled material_interactions and check vise payout, roles and reload.
 
 - Blocked, M, #3858 — Check worker programs, native fallback and all seven targets in the next authorized build.
 
@@ -274,7 +274,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Follow [the evidence table](docs/materials/README.md). Check the combined game, real Jev, privacy, effect ownership, transfer, reload and unresolved pack coverage.
+- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — See [coverage and controls](docs/materials/README.md). Verify pack gaps, live Jev, privacy, cost and rollback.
 
 - [#3858](https://github.com/cybersicilian/exilecraft/issues/3858) — Run both worker GameTests and [program examples](docs/programmable-units.md). Check real launches, cargo, permissions, recovery and optional mod loading.
 
@@ -472,7 +472,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
-- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Exact weight output needs matching world evidence. Separate suggestions, private notes, permanent part state and native roles so predictions cannot authorize a discovery.
+- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Keep grants native. Count fixed stock only. Preserve stamp and facing per slot. Require controlled repeats to widen Jev rulings.
 
 - #3858 · Lua selects native jobs before dispatch. Keep stock, power, combat and travel in native code. Release expired orders to autonomous work. A fleet order reserves no stock.
 
@@ -489,17 +489,17 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2027-01-01 11:43 MST** · codex-mcp-client · `h-1d4bc2` — Extended .11 material handling across Tinkers, climate and machine internals (#3859). **Next:** Run enabled controls in docs/materials/README.md.
 - **2027-01-01 11:37 MST** · codex-mcp-client · `h-08bd2c` — Fixed #3852 tether chemistry by registry ID and preserved lead metal rows; focused tests pass. **Next:** Regenerate the full table with verified pack jars and verify rendered wiki pages; #3852 remains open.
 - **2027-01-01 09:43 MST** · codex-mcp-client · `h-902f54` — Added opt-in .11 material interactions (#3859). **Next:** See docs/materials/README.md and #3859 for live Jev, game acceptance and unresolved coverage. **Issues:** opened #3859.
 - **2027-01-01 08:09 MST** · codex · `h-3c3b2b` — Verified 101 independent APFS file copies saving 18132992 bytes in idle unclaimed worktrees. **Next:** No replay.
 - **2026-12-31 20:54 MST** · codex-mcp-client · `h-883184` — exilecraft storage pass verified 152985 independent APFS copies among 113 idle claimed worktrees. **Next:** No repeat of this one-time cohort.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 18:53 MST** · codex-mcp-client · `h-cc544d` — Restored named Spellforge controls and conditions and used the Ledger drop for Resonance in d0cfe617ea (#3850). **Next:** Verify both prices, hover and narration in the next authorized client.
 - **2026-12-31 17:48 MST** · codex-mcp-client · `h-07c502` — Dec 31 Mac maintenance. **Next:** Job local.mac-storage-care.worktrees is active.
 - **2026-12-31 16:43 MST** · codex-mcp-client · `h-267680` — Mac storage maintenance, 31 Dec 2026. **Next:** Local job local.mac-storage-care.worktrees retries every four hours.
 - **2026-12-31 16:39 MST** · me · `h-45d371` — Storage cleanup verified 2887c9f9b9d274ec5d5b32548248dff58e96d79c on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 - **2026-12-31 16:31 MST** · codex-mcp-client · `h-3e0aa9` — Storage cleanup verified ae260b1eed6d468dc81bf1b18ab125c906845d9b on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
-- **2026-12-31 16:29 MST** · codex-mcp-client · `h-76e845` — Storage cleanup verified ecf9dcd48497ecd69973ddc7348f895afefc4a62 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 <!-- /composite:deltas -->
 
 ## Updating this document

@@ -31,7 +31,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  * first shaped part ({@link Profile#lean}), so swapping that part out takes the lean with it and swapping a shaped
  * part in brings its own. A tool with no profile record keeps the lean it has until a shaped part is swapped in.
  *
- * <p>The temper and the fit's look stay as they were; a socket a Masterwork grade brought is never taken back, so a
+ * <p>Recorded .11 parts bring their own temper and fold. Legacy temper and the fit's look stay as they were. A socket a Masterwork grade brought is never taken back, so a
  * gem in it is never lost.
  */
 public final class PartGrades {
@@ -93,7 +93,7 @@ public final class PartGrades {
         int[] grades = new int[parts.size()];
         for (int i = 0; i < grades.length; i++) {
             ItemStack part = parts.get(i);
-            HeadFacings.replace(tool,i,part);
+            PartState.record(tool,i,part);
             grades[i] = part.isEmpty() ? EMPTY : ForgedTools.gradeOf(part).ordinal();
         }
         tool.getPersistentData().put(PARTS, new IntArrayTag(grades));
@@ -164,6 +164,7 @@ public final class PartGrades {
             ItemStack input = station.getItem(i + 1);
             if (input.getItem() instanceof IToolPart part && wanted.contains(part)) {
                 int index = i < wanted.size() && wanted.get(i) == part ? i : wanted.indexOf(part);
+                if (PartState.matches(tool,index,input)) PartState.surface(result,index,input);
                 if (swap(tool, index, input)) {
                     tool.rebuildStats();
                     tool.updateStack(result);
@@ -193,8 +194,23 @@ public final class PartGrades {
             return false;
         }
         boolean leaned = reprofile(tool, index, part, size);
+        // Remove only the extra differential traits before promoting a new primary temper.
+        // Keep the edge array intact so replaceEdge can reapply other slots afterwards.
+        boolean detached=false;
+        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+            int owned=tool.getPersistentData().getInt(EXTRA);
+            if (owned!=0) {
+                for (Temper t:List.of(Temper.STRAW,Temper.BLUE)) {
+                    var id=ForgedTools.temperModifier(t);
+                    if ((owned & (t==Temper.STRAW?1:2))!=0 && tool.getUpgrades().getLevel(id)>0)
+                        tool.removeModifier(id,1);
+                }
+                tool.getPersistentData().putInt(EXTRA,0);
+                detached=true;
+            }
+        }
+        boolean facingChanged=PartState.swap(tool,index,part);
         boolean edgeChanged=replaceEdge(tool,index,part,size);
-        boolean facingChanged=HeadFacings.replace(tool,index,part);
         grades[index] = ForgedTools.gradeOf(part).ordinal();
         tool.getPersistentData().put(PARTS, new IntArrayTag(grades));
         List<ForgeQuality> laid = new ArrayList<>();
@@ -205,7 +221,7 @@ public final class PartGrades {
         }
         ForgeQuality grade = fit.map(f -> ToolGrade.of(laid, f)).orElseGet(() -> ToolGrade.ofParts(laid));
         if (grade == current) {
-            return leaned || edgeChanged || facingChanged;
+            return leaned || detached || edgeChanged || facingChanged;
         }
         if (current != ForgeQuality.PLAIN) {
             ModifierId old = ForgedTools.qualityModifier(current);

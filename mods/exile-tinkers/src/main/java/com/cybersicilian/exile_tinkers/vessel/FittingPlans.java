@@ -102,8 +102,12 @@ final class FittingPlans implements PlanSource {
         for (int i=0;i<Math.min(types.size(),materials.size());i++) {
             var part=types.get(i);
             var stack=part.withMaterial(materials.get(i).getVariant());
-            if (part==Vessels.FOCUS_CRYSTAL.get()) ShardBath.carry(vessel,stack);
-            if (marks!=null && marks.byIndex().containsKey(i)) stack.set(Forge.CARVED.get(),marks.byIndex().get(i));
+            if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+                com.cybersicilian.exile_tinkers.forge.PartState.recover(vessel,tool,i,stack);
+            } else {
+                if (part==Vessels.FOCUS_CRYSTAL.get()) ShardBath.carry(vessel,stack);
+                if (marks!=null && marks.byIndex().containsKey(i)) stack.set(Forge.CARVED.get(),marks.byIndex().get(i));
+            }
             out.add(stack);
         }
         return List.copyOf(out);
@@ -122,6 +126,10 @@ final class FittingPlans implements PlanSource {
         var old=cuts(vessel).get(index);
         if (ItemStack.isSameItemSameComponents(part,old)) return List.of();
         tool.replaceMaterial(index,material);
+        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+            com.cybersicilian.exile_tinkers.forge.PartGrades.swap(tool,index,part);
+            tool.rebuildStats();
+        }
         tool.updateStack(copy);
         if (part.is(Vessels.FOCUS_CRYSTAL.get())) {
             copy.remove(ShardBath.DOPED.get());
