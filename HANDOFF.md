@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-01 · [Starfall Wiki Design](tools/wiki/layout.py).** The Player Wiki opens with Getting Started, the Field Guide, the Advancement Map, and permanent reference links. Item articles put sources and crafting beside their fact box, show named ingredients and stations, and link compact Used In rows to the exact recipe. Desktop and mobile browser checks and wiki unit tests passed. Verify the complete Pages build and live release before calling it published.
+
 **2027-01-01 · [Field Guide Advancements](tools/wiki/multiblock_links.py).** Current Ledger objectives link from 180 walkthroughs, including earlier editions, and 64 advancement pages link back. The guide uses the build plan index for current names and destinations. Run `cd tools/wiki && python3 -B -m unittest test_multiblock_links test_construction_pages test_fieldguide test_map_roles`. The Sifter round trip passed at 390 and 1366 px on local pages.
 
 **2027-01-01 · [Wiki Build Plans](tools/wiki/construction_pages.py).** Multiblock Plans lists 57 families by act, with 92 layouts from the construction book and 85 links to Ledger steps and back. Item, skill, guide and act pages link to relevant advancements. Run `cd tools/wiki && python3 -B -m unittest test_construction_pages` to check the rendered plans, counts and routes. Full publication follows the wiki workflow.
