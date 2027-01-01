@@ -64,6 +64,13 @@
           "count": 1
         },
         {
+          "input": "exile_core:tailings",
+          "cost": 1,
+          "recovery": 40,
+          "output": "minecraft:sand",
+          "count": 1
+        },
+        {
           "input": "immersive_weathering:silt",
           "cost": 1,
           "recovery": 40,

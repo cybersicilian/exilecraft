@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.dressing;
 
 import com.cybersicilian.exile_core.chemistry.gaswash.GasWashPlant;
+import com.cybersicilian.exile_core.multiblock.form.FormTable;
 import com.cybersicilian.exile_core.pottery.KilnRecipes;
 import com.cybersicilian.exile_core.viewer.ViewerTables;
 import com.google.gson.Gson;
@@ -33,13 +34,20 @@ public final class OreFlows extends SimpleJsonResourceReloadListener {
 
     private OreFlows() { super(new Gson(), FOLDER); }
 
+    private static final ResourceLocation SIFTER = ResourceLocation.parse("exile_core:gravel_riddle");
+    private static volatile List<FormTable.Exchange> remoteSifter = List.of();
+    public static List<FormTable.Exchange> sifting(boolean local) {
+        return local ? FormTable.INSTANCE.exchanges(SIFTER) : remoteSifter;
+    }
+
     private static volatile GasWashPlant.Charge remoteCharge;
     public static GasWashPlant.Charge remoteCharge() { return remoteCharge; }
 
     static void init() {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(INSTANCE));
         ViewerTables.share(FOLDER, OreFlows::load);
-        ViewerTables.shareOnly("exile/multiblocks", java.util.Set.of(GasWashPlant.ID), files -> {
+        ViewerTables.shareOnly("exile/multiblocks", java.util.Set.of(GasWashPlant.ID, SIFTER), files -> {
+            remoteSifter = FormTable.exchangesFrom(files.get(SIFTER));
             var plant = files.get(GasWashPlant.ID);
             remoteCharge = plant == null ? null : GasWashPlant.Charge.read(
                     plant.getAsJsonObject().getAsJsonObject("properties").getAsJsonObject("gas_wash"));

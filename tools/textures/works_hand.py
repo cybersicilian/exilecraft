@@ -181,12 +181,33 @@ def sawhorse() -> Works:
                  unshown=("kerf", "dust"), particle="timber")
 
 
+def arrastra_sweep():
+    # Split the timber at the edge of the centre block to keep the face grain at native scale.
+    sweep = [box(6, 10, 6, 10, 16, 10, "post", up="end"),
+             box(5.5, 10.5, 5.5, 10.5, 11.5, 10.5, "bar"),
+             box(6.5, 12, 0, 9.5, 15, 6, "timber", omit="north"),
+             box(6.5, 12, -13, 9.5, 15, 0, "timber", north="end", omit="south"),
+             box(2, 12.75, -13.5, 14, 14.25, -12, "board", west="end", east="end"),
+             box(6.5, 12, 10, 9.5, 15, 14, "timber", south="end"),
+             box(5.5, 11.75, -12, 10.5, 15.25, -11, "linen"),
+             box(3, .125, -12, 13, 1, -4, "bruised"),
+             box(2, 1, -13, 14, 4, -3, "split", up="bruised"),
+             box(3, 4, -12, 13, 5, -4, "split", up="bruised")]
+    for z in (-10, -7):
+        sweep.extend([box(5.75, 11.5, z, 10.25, 15.5, z+1, "linen"),
+                      box(5.75, 5, z, 6.75, 11.5, z+1, "linen"),
+                      box(9.25, 5, z, 10.25, 11.5, z+1, "linen"),
+                      box(4, 5, z-.25, 12, 6, z+1.25, "bar")])
+    return sweep
+
+
 def spalling_stone() -> Works:
     return Works(still=[box(2, 0, 3, 14, 3, 13, "mortar"), box(1, 3, 2, 15, 9, 14, "split"), box(2, 9, 3, 14, 10, 13, "split", up="bruised"),
                         box(0.5, 0, 9, 2, 1.25, 11, "split"), box(13, 0, 1.5, 14.5, 1, 3, "split")],
                  parts={"chips": [box(1.25, 9, 2.25, 2, 9.75, 3.5, "bruised"), box(12, 10, 4, 13.5, 10.5, 5, "bruised"),
-                                  box(3, 10, 11, 4, 10.75, 12.25, "split"), box(13, 10, 10, 13.75, 10.5, 11, "split")]},
-                 unshown=("chips",), particle="split")
+                                  box(3, 10, 11, 4, 10.75, 12.25, "split"), box(13, 10, 10, 13.75, 10.5, 11, "split")],
+                        "sweep": arrastra_sweep()},
+                 unshown=("chips", "sweep"), particle="split")
 
 
 def spinning_wheel() -> Works:

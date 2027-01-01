@@ -54,6 +54,9 @@ def conflicts(recipes: dict, resolve: Callable, table: dict) -> list[str]:
     for key, row in recipes.items():
         kind = row.get('type', '')
         slots = inputs(row)
+        if kind == 'create:deploying' and isinstance(slots, list) and any(
+                'exile_core:riddle_mesh' in options(slot, resolve) for slot in slots):
+            issues.append(f'{key} uses a Sifter Mesh on a Deployer')
         if not isinstance(slots, list) or len(slots) != 1:
             continue
         if kind not in SINGLE and not kind.startswith(('oritech:', 'create:', 'immersiveengineering:')):

@@ -455,10 +455,6 @@
     "action": "gather",
     "hint": "Look in plains and flower meadows between 10:30 and 13:30. Pick under open sky in dry weather."
   },
-  "exile_core:tailings": {
-    "action": "recover",
-    "hint": "Crush raw ore between powered Crushing Wheels. Each piece has a 1 in 4 chance of leaving tailings. Screen for sand or wash for clay. Take leftover tailings to a lined landfill."
-  },
   "exile_core:toilet": {
     "action": "shape",
     "hint": "Select the toilet while forming clay. Shape 7 balls and fire the blank for 800 s."

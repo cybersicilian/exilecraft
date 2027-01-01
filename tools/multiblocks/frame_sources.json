@@ -1114,7 +1114,7 @@
     "hint": "Work Black Sand Coast deposits with a shovel. Pan black sand for iron oxide. Keep the red dust for orange glass."
   },
   "chemlib:lead_ingot": {
-    "recipe": "electrodynamics:blasting/lead_ingot_from_raw_ore",
+    "recipe": "tfmg:blasting/lead_ingot_from_raw_blasting",
     "hint": "Blast raw lead with coke for metal. The lab uses raw pieces for oxide."
   },
   "chemlib:lead_metal_block": {
@@ -2318,6 +2318,11 @@
   "exile_core:storehouse_rack": {
     "recipe": "exile_core:storehouse_rack",
     "hint": "Put logs at the corners and a wooden frame in the middle. Add planks above and below the frame and a peg on each side. Fit the rack into a storehouse wall."
+  },
+  "exile_core:tailings": {
+    "action": "recover",
+    "requires": ["create:crushing_wheel", "minecraft:raw_iron"],
+    "hint": "Crush raw iron between powered Crushing Wheels for a 1 in 4 chance of tailings. Use the Sifter for sand or wash for clay. Take leftovers to a lined landfill."
   },
   "exile_core:timer_1s": {
     "recipe": "exile_core:wiring/timer_1s",

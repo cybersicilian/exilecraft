@@ -226,7 +226,7 @@ public final class HandProcessGameTest {
             m.data().remove("stroke_ready");
         } else h.assertFalse(in.isItemValid(0, new ItemStack(Items.SAND)), "missing companion still charged sand");
         for (var row : java.util.Map.of("immersive_weathering:silt", Items.GRAVEL,
-                "exile_wilderness:black_sand", Items.SAND).entrySet()) {
+                "exile_wilderness:black_sand", Items.SAND, "exile_core:tailings", Items.SAND).entrySet()) {
             var id = ResourceLocation.parse(row.getKey());
             if (!net.neoforged.fml.ModList.get().isLoaded(id.getNamespace())) continue;
             var feed = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(id).orElseThrow();

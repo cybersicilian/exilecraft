@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 16:18 MST, by codex-mcp-client: Published d364aa677 and verified 1,356 links across 528 live wiki pages. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 16:21 MST, by codex-mcp-client: Moved tailings screening to the formed Sifter. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -76,7 +76,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Wiki Build Plans](tools/wiki/construction_pages.py).** Verified 105 layout anchors and 98 two-way Ledger links. First Run links to Working the Line on 234 pages.
 
-**2027-01-01 · Ore Processing · [#3861](https://github.com/cybersicilian/exilecraft/issues/3861).** Shared stock covers 11 metals and five concentrate lines. Pinned replay passed for 42,004 possible recipes. The combined .10 game check is pending under #3838.
+**2027-01-01 · Ore Processing · [#3861](https://github.com/cybersicilian/exilecraft/issues/3861).** The formed Sifter accepts one tailings block for one sand. A Rocker Box between logs by flowing water and an Arrastra around a Spalling Stone each take four pieces. Both preserve the eleven-family ore table’s yield per piece. Source checks cover 92 layouts and 55 Ponder schematics. Java compilation and in-game verification await the combined #3838 run.
 
 **2027-01-01 · [Multiblock Plans](docs/progression/advancements.md#multiblock-plans) · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793).** Landfall teaches the Sifter in three steps. All 11 acts suggest a build. The Ledger links 85 entries to 57 families, with separate builder and operator credit. All 71 advancement tests passed. Java syntax checked only. Check the linked plans and return path in the next combined build.
 
@@ -513,6 +513,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 16:21 MST** · codex-mcp-client · `h-645698` — Moved tailings screening to the formed Sifter. **Next:** Use the private #3838 release queue for #3861.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2027-01-01 16:18 MST** · codex-mcp-client · `h-3e29b4` — Published d364aa677 and verified 1,356 links across 528 live wiki pages. **Next:** Keep the Ledger inputs together in future wiki builds.
 - **2027-01-01 16:11 MST** · codex-mcp-client · `h-7cbc67` — Starfall Wiki redesign cd904aa53 published via combined Pages run 53211807959 (1051c1969, user/Ian). **Next:** Published and verified.

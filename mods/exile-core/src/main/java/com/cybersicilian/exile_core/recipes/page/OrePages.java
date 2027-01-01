@@ -20,6 +20,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -64,12 +65,22 @@ public final class OrePages {
         PageKind gas = PageKind.of(id("ore_gas"), drum);
         for (var maker : new Things[]{stone, mill, box, mesh}) if (!maker.isEmpty()) book.maker(hand, maker);
         if (!drum.isEmpty()) book.maker(gas, drum);
+        if (!mesh.isEmpty()) for (var catchRow : OreFlows.sifting(mc.getSingleplayerServer() != null)) {
+            var feed = BuiltInRegistries.ITEM.getKey(catchRow.feed().getItem());
+            book.page(new Operation(hand, id("/ores/sift/" + feed.getNamespace() + "/" + feed.getPath()),
+                    mesh, Things.key("exile_tinkers:loose_stone", 1), Things.of(catchRow.feed()), Things.EMPTY,
+                    Things.of(catchRow.product()), Things.EMPTY, tr("ore.sift")));
+        }
         for (var f : OreFlows.all()) {
             ItemStack raw = item(f.raw()), crushed = item(f.crushed());
             ItemStack broken = f.breakOre(mc.level, raw);
             if (!broken.isEmpty()) {
                 var spall = Dressing.SPALLING;
                 var crank = Dressing.CRANK_STAMP_MILL;
+                int batch = Dressing.ARRASTRA.batch();
+                add(book, hand, f, "arrastra", stone, Things.of(ItemTags.WOODEN_FENCES), raw.copyWithCount(batch),
+                        Things.EMPTY, broken.copyWithCount(batch * broken.getCount()),
+                        OreDressing.gangue(batch * Dressing.ARRASTRA.byproducts()), tr("ore.arrastra", batch));
                 add(book, hand, f, "spall", stone, Things.of(FormRegistry.FORMING_HAMMERS), raw, Things.EMPTY,
                         broken, OreDressing.gangue(spall.byproducts()), tr("ore.spall", spall.strokes()));
                 add(book, hand, f, "crank", mill, Things.EMPTY, raw, Things.EMPTY, broken,
@@ -79,6 +90,9 @@ public final class OrePages {
             if (!heavy.isEmpty()) {
                 add(book, hand, f, "wash", box, Things.EMPTY, crushed, Things.EMPTY, heavy,
                         ItemStack.EMPTY, tr("ore.wash", Dressing.ROCKER_BOX.strokes()));
+                int batch = Dressing.BANKED_ROCKER.batch();
+                add(book, hand, f, "banked", box, Things.of(ItemTags.LOGS, 2), crushed.copyWithCount(batch),
+                        Things.EMPTY, heavy.copyWithCount(batch * heavy.getCount()), ItemStack.EMPTY, tr("ore.banked", batch));
                 add(book, hand, f, "pan", mesh, Things.EMPTY, crushed, Things.EMPTY,
                         OreDressing.sample(heavy), ItemStack.EMPTY, tr("ore.pan"));
             }

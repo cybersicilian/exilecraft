@@ -169,12 +169,14 @@ more of the old.
 | Rung | Act | Power | Setup | Verb | State |
 | --- | --- | --- | --- | --- | --- |
 | **Spalling** | 0 | Hand, hammer | Raw ore on a stone anvil, struck into crushed ore and gangue | Spall | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
+| **Arrastra** | 0 | Hand | A clear 3×3 stone bed, Spalling Stone centre and wooden fence pivot. Push from four sides clockwise for up to four crushed ore and matching gravel. | Grind | #3861 |
+| **Sifter** | 0 | Hand or frame drive | Strike the mesh with a loose stone on the six-block frame. One tailings block yields one sand every 40 ticks. | Screen | #3861 |
 | Sifter Mesh | 0 | Hand | Crouch in water, crushed ore off hand, 2 calories and 40 ticks between uses. Keep six nuggets. | Pan | #3861 |
-| **Rocker Box** | 0 | Hand | Six rocks beside water, three beside a current, nine nuggets | Wash | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
+| **Rocker Box** | 0 | Hand | Six rocks beside water, three beside a current, nine nuggets per piece. Opposite logs and flow on an open side hold up to four pieces. | Wash | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
 | **Crank stamp mill** | 1 | Crank | Stamps lifted by a cam; a stack of raw ore crushed, with gravel | Crank | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
 | Crushing wheels, fan washing | 1-3 | Rotation | Create's own | Feed | Create |
 | Gas-wash plant | 6 (acid grade 7) | Electricity | One formed plant after Mekanism's design (no jar): ore washed with oxygen gives ×3; an Oritech pump on the outer end of the manifold enables hydrochloric acid for ×4 (#2490 M10) | Wash with gas | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340): written (`chemistry/gaswash/GasWashPlant`), not compiled |
-| Deployer | 1–3 | Rotation | Reuse a mesh on tailings for sand or a magnet on black sand for iron oxide | Screen or separate | #3861 |
+| Deployer | 1–3 | Rotation | Reuse a magnet on black sand for iron oxide | Separate | #3861 |
 | Grinder and Centrifuge | 7 | Electricity | Whole or crushed feed, water or sulfuric acid, selective roast and foundry | Concentrate | #3861 |
 | Dissolving plant | 9 | Electricity | Calcined alumina to aluminium dust at 1:1. Optional wolframite and bauxite tags depend on deposit providers. Sintering tungsten into carbide is the materials ladder's (#1080). Written (`chemistry/dissolving/DissolvingPlant`), not compiled; the Moon's ore rows are #943's | Dissolve | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
 | Flotation and Roasting | Lab ring 2 | Heat | Fish oil, water, two crushed lead or zinc in the tub and hearth give three oxide dusts | Concentrate | #3861 |

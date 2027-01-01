@@ -146,7 +146,7 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
     strike = {"item": "tconstruct:sledge_hammer" if act >= 5 else "minecraft:flint", "smoke": True,
               "focus": ctl_at or beats[-1]["focus"], "say": "Use a hammer to finish the frame."}
     if name == "gravel_riddle":
-        strike.update(item="exile_tinkers:loose_stone", say="Strike the mesh with a loose stone. Sift 3 gravel for 1 flint.")
+        strike.update(item="exile_tinkers:loose_stone", say="Strike the mesh with a loose stone. Sift 3 gravel for 1 flint or 1 block of tailings for 1 sand.")
     if sizes > 1:
         strike["say"] = "Use a hammer to finish the frame. The same step works for larger sizes."
     # Highlight one example per distinct internal. Count its repetitions across this whole size.

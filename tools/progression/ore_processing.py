@@ -123,12 +123,10 @@ def projections() -> Iterator[tuple[Path, dict]]:
             ('crystal', 'oritech:uranium_crystal', 'oritech:raw_uranium', 5)]:
         yield recipe('oritech:grinder/uranium' + suffix), process(
             'oritech:grinder', feed, [product(result, count)], time=40)
-    # A deployer carries the tool away for the next pass. Both feeds are spent.
-    for key, feed, tool, result in [
-            ('magnetic_sand', 'exile_wilderness:black_sand', 'tfmg:magnet', 'chemlib:iron_oxide_dust'),
-            ('screen_tailings', 'exile_core:tailings', 'exile_core:riddle_mesh', 'minecraft:sand')]:
-        yield recipe('exile_core:deploying/' + key), dict(type='create:deploying',
-            ingredients=[dict(item=feed), dict(item=tool)], keep_held_item=True, results=[product(result)])
+    # Dry screening belongs to the formed Sifter. Keep the magnetic tool on the Deployer.
+    yield recipe('exile_core:deploying/magnetic_sand'), dict(type='create:deploying',
+        ingredients=[dict(item='exile_wilderness:black_sand'), dict(item='tfmg:magnet')],
+        keep_held_item=True, results=[product('chemlib:iron_oxide_dust')])
     yield recipe('exile_core:splashing/tailings'), process('create:splashing', 'exile_core:tailings',
         [product('minecraft:clay_ball'), dict(id='minecraft:flint', chance=.25)])
     # Float the sulfide with oil, skim and roast in the same staffed lab.

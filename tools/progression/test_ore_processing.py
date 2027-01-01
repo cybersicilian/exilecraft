@@ -27,6 +27,20 @@ class OreTest(unittest.TestCase):
     def test_projection_drift(self):
         self.assertEqual(ore.check(), [])
 
+    def test_tailings_require_the_sifter_for_dry_screening(self):
+        process = audit.read(ore.CORE / 'multiblocks/gravel_riddle.json')['form']['process']
+        rows = [row for row in process['alternatives'] if row['input'] == 'exile_core:tailings']
+        self.assertEqual(rows, [dict(input='exile_core:tailings', cost=1, recovery=40, output='minecraft:sand', count=1)])
+        path = ore.recipe('exile_core:deploying/screen_tailings')
+        self.assertFalse(path.exists())
+        self.assertNotIn(path, dict(ore.projections()))
+        magnet = audit.read(ore.recipe('exile_core:deploying/magnetic_sand'))
+        resolve = lambda tag: {'exile_core:riddle_mesh'}
+        self.assertFalse(audit.conflicts({'magnet': magnet}, resolve, self.table))
+        for mesh in ({'item': 'exile_core:riddle_mesh'}, {'tag': 'test:meshes'}):
+            old = dict(type='create:deploying', ingredients=[{'item': 'exile_core:tailings'}, mesh])
+            self.assertIn('Sifter Mesh', audit.conflicts({'old': old}, resolve, self.table)[0])
+
     def test_raw_and_crushed(self):
         for m in ore.GRIT:
             self.assertEqual(audit.balance(m, self.recipes), Fraction(5, 2))

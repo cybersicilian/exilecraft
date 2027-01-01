@@ -20,15 +20,33 @@ For a quick ingot, check the raw piece in the Ledger for a furnace recipe. To co
 
 Cassiterite gives tin oxide. Check its own heat recipes. Keep tin for bronze and zinc for brass.
 
+## Build an Arrastra
+
+Lay a **3×3 floor** of stone or cobblestone. Put a **Spalling Stone** on the centre block and a **wooden fence** on top of it. Keep the other eight spaces above the floor clear. A timber arm with a hanging drag stone appears when the mill is ready.
+
+Use up to **four raw pieces** of one metal on the centre. Stand beside the drag stone and use the Spalling Stone with an empty hand. Follow the arm clockwise, pushing once from each side. After one lap, pick up one crushed piece and one gravel per raw piece at the last push.
+
 ## Wash Crushed Ore
 
 | Equipment | What to Do | What You Keep |
 | --- | --- | --- |
 | Sifter Mesh | Stand in water. Hold the mesh in your main hand and one kind of crushed ore in your off hand. Crouch and use the mesh in the air. | Six nuggets per piece. Handy when travelling. |
 | [[rocker box]] | Pour in one piece. Rock with an empty hand six times beside still water or three times with flowing water along a side. | Nine nuggets. Collect them from the ground. |
+| Braced Rocker Box | Place a log against each of two opposite sides of the box. Run flowing water alongside either open side. Load up to four matching crushed pieces and rock three times. | Nine nuggets per piece. |
 | Encased Fan | Blow air through water onto crushed ore. | Nine nuggets and any traces shown in the Ledger. Crushed lead can give silver. |
 
-Use a Deployer with a **Sifter Mesh** to screen tailings into sand. Fan washing the same tailings gives clay and sometimes flint. For iron, give a Deployer a **Magnet** and feed it black sand. Collect the iron oxide for reduction.
+To unload a Rocker Box or Arrastra, crouch and use the box or centre stone with an empty hand. You can recover the ore even if the current stops or a support breaks.
+
+## Build a Sifter
+
+Build two rows, one above the other. Strike the middle mesh with a **Loose Stone** to form the Sifter.
+
+| Layer | Left | Centre | Right |
+| --- | --- | --- | --- |
+| Top | Log | Sifter Mesh | Log |
+| Base | Cobblestone | Stripped Oak Log | Cobblestone |
+
+Use **one tailings block** on the Sifter for **one sand**. Wait two seconds between strokes. Fan washing the same tailings gives clay and sometimes flint. For iron, give a Deployer a **Magnet** and feed it black sand. Collect the iron oxide for reduction.
 
 ## Separate the Metal
 
