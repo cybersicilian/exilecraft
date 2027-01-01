@@ -138,9 +138,12 @@ def collect(data, unavailable, blocks, pictured, registered, *, fluid_exclusions
 
 def article(site, page, art, recipes) -> str:
     """The namesake's source, ingredient families and all indexed recipes."""
+    from views import article_intro
+
     mod = site.mod_link(page["m"])
     out = [site.crumbs(site.link("guide-crafting", "Crafting and Research"), mod),
-           f'<h1>{escape(page["t"])}</h1><div class="body">', site.infobox(page, art), recipes.shortcuts(page)]
+           f'<h1>{escape(page["t"])}</h1><div class="body">', article_intro(site.infobox(page, art), recipes.shortcuts(page)),
+           '<div class="article-sections">']
     if sources := page.get("sources"):
         related = defaultdict(list)
         for slug, kind in sources:
@@ -159,7 +162,7 @@ def article(site, page, art, recipes) -> str:
         if buttons:
             out.append(f'<h2>Ingredient Tags</h2><div class="recipe-parts">{" ".join(buttons)}</div>')
     out.append(recipes.render(page))
-    return '<article class="page inventory">' + "".join(out) + "</div></article>"
+    return '<article class="page inventory">' + "".join(out) + "</div></div></article>"
 
 
 def uses(book, ids) -> str:

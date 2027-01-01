@@ -5,7 +5,7 @@ from pathlib import Path
 
 import recipe_chain
 from paging import Write, page_url, pager, row_index
-from views import Page, Site, esc, slugify
+from views import Page, Site, drop_heading, esc, slugify
 
 GRIDS = 6
 USES = 24
@@ -44,7 +44,7 @@ class RecipePages:
         # Fluid-only outputs and some byproducts don't have a result article.
         for p in site.pages:
             ids = p.get("ru") or []
-            missing = [i for i in ids if i not in self.targets] if len(ids) > GRIDS else []
+            missing = [i for i in ids if i not in self.targets] if not p.get("inventory") else []
             for start in range(0, len(missing), GRIDS):
                 group = missing[start:start + GRIDS]
                 name = page_url(p["s"] + "--other", start // GRIDS + 1)
@@ -88,7 +88,9 @@ class RecipePages:
         base = p["s"] if making else p["s"] + "--uses"
         size = GRIDS if making else USES
         rows = [self.compact(i, p["s"] if making else "") for i in ids]
-        search = row_index(self.out, p["s"] + "--" + key, COLUMNS, rows, "crafting recipes" if making else "uses")
+        search = ""
+        if len(ids) > size:
+            search = row_index(self.out, p["s"] + "--" + key, COLUMNS, rows, "crafting recipes" if making else "uses")
         first = ""
         for start in range(0, len(ids), size):
             n = start // size + 1
@@ -110,22 +112,22 @@ class RecipePages:
 
     def shortcuts(self, p: Page) -> str:
         links = []
+        for key, anchor, label in (
+            ("hab", "found-in", "Found In"), ("dr", "drops", drop_heading(p)),
+            ("fr", "obtained-from", "Obtained From"), ("rc", "crafting", "Crafting"), ("ru", "uses", "Used In"),
+        ):
+            if p.get(key):
+                links.append(f'<a href="#{anchor}">{label}</a>')
         if ids := p.get("rc"):
-            # A material article may cover several forms. Prefer a primary
-            # output and always leave a method-specific link at each grid.
             choices = [self.all_recipes[i] for i in ids]
-            keys = [x for r in choices for x in recipe_chain.results(r)
-                    if recipe_chain.for_article(self.site, x, p["s"])]
+            keys = [key for recipe in choices for key in recipe_chain.results(recipe)
+                    if recipe_chain.for_article(self.site, key, p["s"])]
             if keys:
                 key = p.get("id") if p.get("id") in keys else keys[0]
                 links.append(recipe_chain.link(item=key, title=self.site.ingredients.index.title(key)))
             else:
                 links.append(self.site.chain_link(choices[0]))
-        for key, anchor, label in (("rc", "crafting", "Crafting"), ("ru", "uses", "Used In")):
-            count = len(p.get(key) or [])
-            if count > GRIDS:
-                links.append(f'<a href="#{anchor}">{label} ({count:,}) ↓</a>')
-        return '<nav class="related" aria-label="Recipes">' + " ".join(links) + '</nav>' if links else ""
+        return f'<nav class="article-jumps" aria-label="On This Page">{"".join(links)}</nav>' if any(links) else ""
 
     def use_row(self, i: int) -> str:
         if i not in self.rows:
@@ -134,11 +136,9 @@ class RecipePages:
 
     def render(self, p: Page) -> str:
         made, used = p.get("rc") or [], p.get("ru") or []
-        crafting = (self.site.recipe_table(made, "Crafting", self.anchors, p["s"]) if len(made) <= GRIDS
+        crafting = (self.site.recipe_table(made, "Crafting", self.anchors, p["s"], "crafting") if len(made) <= GRIDS
                     else self.section(p, made, True))
         if p.get("inventory"):
             import inventory_pages
             return crafting + inventory_pages.uses(self, used)
-        uses = (self.site.recipe_table(used, "Used In") if len(used) <= GRIDS
-                else self.section(p, used, False))
-        return crafting + uses
+        return crafting + (self.section(p, used, False) if used else "")

@@ -75,6 +75,15 @@ def initial(p: Page) -> str:
     return letter.upper() if "a" <= letter <= "z" else "other"
 
 
+def drop_heading(page: Page) -> str:
+    return {"chest": "Contents", "block": "Drops When Mined"}.get(page["k"], "Drops")
+
+
+def article_intro(infobox: str, lead: str) -> str:
+    """Keep the lead, facts and article sections in reading order on small screens."""
+    return f'<div class="article-intro"><div class="article-lead">{lead}</div>{infobox}</div>'
+
+
 class Site:
     """Indexes over build.py's export, and every view. icon(spec) gives an icon file name or None."""
 
@@ -276,7 +285,7 @@ class Site:
         return recipe_chain.link(recipe, target if len(outputs) > 1 else None, name)
 
     def recipe_table(self, ids: list[int] | None, title: str, anchors: dict[int, str] | None = None,
-                     owner: str = "") -> str:
+                     owner: str = "", section_id: str = "") -> str:
         if not ids:
             return ""
         rows = []
@@ -288,10 +297,15 @@ class Site:
             names = self.ingredients.parts(r["in"])
             t = r.get("time")
             time = f'<div class="sub">{esc(clock(t))}</div>' if t else ""
-            rows.append(f'<tr{anchor}><td><div class="result-set"><div>{outs}</div>{chain}</div></td><td>{self.craft_ui(r)}<details class="rg"><summary>Ingredients</summary>{names}</details></td>'
-                        f'<td class="st">{self.stations.link(r, illustrated=True)}{time}</td></tr>')
-        heading = f"<h2>{esc(title)}</h2>" if title else ""
-        return (f'{heading}<div class="tw"><table class="wt recipes"><thead><tr><th>Result</th><th>Recipe</th><th>Station</th></tr></thead>'
+            diagram = self.craft_ui(r)
+            if not r.get("g"):
+                diagram = f'<details class="rg"><summary>Recipe Diagram</summary>{diagram}</details>'
+            rows.append(f'<tr{anchor}><td><div class="result-set"><div>{outs}</div>{chain}</div></td>'
+                        f'<td>{names}{diagram}</td><td class="st">{self.stations.link(r, illustrated=True)}{time}</td></tr>')
+        attr = f' id="{section_id}"' if section_id else ""
+        heading = f"<h2{attr}>{esc(title)}</h2>" if title else ""
+        return (f'{heading}<div class="tw"><table class="wt recipes"><thead><tr><th scope="col">Result</th>'
+                f'<th scope="col">Ingredients</th><th scope="col">Station</th></tr></thead>'
                 f'<tbody>{"".join(rows)}</tbody></table></div>')
 
     def drops_table(self, dr: list | None, title: str = "Drops") -> str:
@@ -300,7 +314,7 @@ class Site:
         rows = "".join(
             f'<tr><td>{self.item_link(d["id"])}</td><td class="num">{esc(d["n"])}</td><td><div class="chance"><div class="bar"><i style="width:{min(100, d["p"] * 100):.1f}%"></i></div>'
             f'<span class="num">{d["p"] * 100:.{1 if d["p"] < .1 else 0}f}%</span></div></td><td class="num">{esc(d["r"])}</td></tr>' for d in dr)
-        return (f'<h2>{esc(title)}</h2><div class="tw"><table class="wt"><thead><tr><th>Item</th><th>Quantity</th><th>Chance per Roll</th><th>Rolls</th></tr></thead>'
+        return (f'<h2 id="drops">{esc(title)}</h2><div class="tw"><table class="wt"><thead><tr><th>Item</th><th>Quantity</th><th>Chance per Roll</th><th>Rolls</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table></div>')
 
     def act_link(self, a: Any) -> str:
@@ -321,7 +335,7 @@ class Site:
             if v not in (None, ""):
                 if k in {"Type", "Tier", "Group"}:
                     v = f'<span class="category-name">{v}</span>'
-                rows.append(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>")
+                rows.append(f'<tr><th scope="row">{esc(k)}</th><td>{v}</td></tr>')
         img = ""
         if p.get("art") and art(p["art"]["src"]):
             img = f'<figure><img alt="{esc(p["t"])} concept art" src="{art(p["art"]["src"])}" loading="lazy"><figcaption>{esc(p["art"].get("cap"))}</figcaption></figure>'
@@ -329,8 +343,7 @@ class Site:
                 img += f'<div class="ib-icon">{self.slot(p["sp"], p["t"], p["k"])}</div>'
         else:
             img = self.slot(p.get("sp"), p["t"], p["k"])
-        grp("Details")
-        row("Type", esc(self.sub(p)))
+        row("Type", esc(self.kind(p) if p.get("inventory") else self.sub(p)))
         if p.get("pictured"):
             caption = esc(p["pictured"])
             if p.get("pictured_item"):
@@ -401,7 +414,7 @@ class Site:
                 row(label, v)
         identifier = self.ingredients.reference(p["fluid_tag"]) if p.get("fluid_tag") else self.ingredients.prose(esc(p.get("id", "")))
         rid = f'<div class="id">{identifier}</div>' if identifier else ""
-        return f'<aside class="ib"><div class="ib-h">{esc(p["t"])}</div><div class="ib-img">{img}</div><table>{"".join(rows)}</table>{rid}</aside>'
+        return f'<aside class="ib" aria-label="{esc(p["t"])} facts"><div class="ib-img">{img}</div><table>{"".join(rows)}</table>{rid}</aside>'
 
     def sub(self, p: Page) -> str:
         if p.get("inventory"):

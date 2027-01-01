@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-01 · [Starfall Wiki Design](tools/wiki/layout.py).** The Player Wiki opens with Getting Started, the Field Guide, the Advancement Map, and permanent reference links. Item articles put sources and crafting beside their fact box, show named ingredients and stations, and link compact Used In rows to the exact recipe. Desktop and mobile browser checks and wiki unit tests passed. Verify the complete Pages build and live release before calling it published.
+
 **2027-01-01 · Act 0 Soft Mallet** · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Two whittled sticks supply the Hammer Head and Tool Handle. The Ledger points to the Crafting Stump. The Sledge Hammer retains Act 1 and Smithing 5. Run `python3 -B -m unittest discover -s tools/progression -p test_soft_mallet.py`. The Java carving and joint rules passed offline. Run `WhittleGameTest.softMalletFromTwoSticks` and cycle to the mallet on a fresh stump in the authorized combined check. The full stock audit separately hits a removed lead recipe ([#3861](https://github.com/cybersicilian/exilecraft/issues/3861)).
 
 **2027-01-01 · [Field Guide Advancements](tools/wiki/multiblock_links.py).** The Field Guide uses current plan IDs for advancement links, including earlier editions. Fortification plans match their controller block. The local render with 13 fortifications linked 183 walkthroughs to advancements and 77 advancement pages back to guides. Run `cd tools/wiki && python3 -B -m unittest test_multiblock_links test_construction_pages test_fieldguide test_map_roles`. The Sifter round trip passed at 390 and 1366 px on local pages.

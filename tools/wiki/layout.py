@@ -1,16 +1,11 @@
 """Whole pages: the shared shell (header, rail, scripts) and one view per kind of page. Uses views.Site's pieces."""
 from __future__ import annotations
 
-import json
 import re
-import sys
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Callable
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lang"))
-from power_terms import display  # noqa: E402
-from views import BROWSE, ONE, TYPE, Page, Site, cat_slug, esc, slugify
+from views import BROWSE, ONE, TYPE, Page, Site, article_intro, cat_slug, drop_heading, esc, slugify
 
 from catalogues import PAGE_SIZE, Catalogues
 from recipe_chain import article_assets
@@ -31,21 +26,24 @@ class Navigation:
 
 def rail(site: Site) -> Navigation:
     """Prepare destinations once. The shell marks the current page."""
-    w, cnt = site.w, site.count
-    a = lambda href, t, n=None: f'<a href="{href}">{esc(t)}{f"<span>{n}</span>" if n is not None else ""}</a>'
-    top = w["guides"]
-    loose = [g for g in top if not g.get("grp")]
-    out = ['<h4>Wiki</h4>', a("index.html", "Main Page"), a("field-guide.html", "Field Guide"),
-           a("advancements.html", "Advancement Map"), a("multiblocks.html", "Multiblock Plans"),
-           *(a(site.href(g["s"]), g["t"]) for g in loose[:4]),
-           '<h4>Browse</h4>', *(a(site.href(cat_slug(TYPE[k])), site.category_label(TYPE[k]), cnt[k]) for k in BROWSE if cnt[k])]
-    if loose[4:]:
-        out += ['<h4>More Guides</h4>', *(a(site.href(g["s"]), g["t"]) for g in loose[4:])]
-    ledger = [g for g in top if g.get("grp") == "ledger"]
-    if ledger:
-        out += ['<h4>Progression Ledger</h4>', *(a(site.href(g["s"]), g["t"]) for g in ledger)]
-    out += ['<h4>Tools</h4>', a("recipe-chain.html", "Recipe Chains"), a("random.html", "Random Page"), a("all.html", "All Categories")]
-    return Navigation("".join(out), StationMentions(site), site.references)
+    def link(href: str, label: str) -> str:
+        return f'<a href="{href}">{esc(label)}</a>'
+
+    def group(label: str, links: list[str]) -> str:
+        return f'<div class="rail-group"><h2>{label}</h2>{"".join(links)}</div>'
+
+    play = group("Play", [
+        link("guide-getting-started.html", "Getting Started"), link("field-guide.html", "Field Guide"),
+        link("guide-progression.html", "Progression"), link("advancements.html", "Advancement Map"),
+        link("index.html#guides-index", "All Guides"),
+    ])
+    catalogue = group("Reference", [
+        link(site.href(cat_slug(TYPE[k])), site.category_label(TYPE[k]))
+        for k in ("item", "material", "station", "boss", "mob", "npc", "biome", "skill")
+        if site.count[k]
+    ] + [link("multiblocks.html", "Multiblock Plans"), link("all.html", "All Categories")])
+    tools = group("Tools", [link("recipe-chain.html", "Recipe Chains"), link("random.html", "Random Page")])
+    return Navigation(play + catalogue + tools, StationMentions(site), site.references)
 
 
 def shell(title: str, body: str, navigation: Navigation, here: str, rev: str, desc: str = "", main_cls: str = "") -> str:
@@ -73,15 +71,17 @@ def shell(title: str, body: str, navigation: Navigation, here: str, rev: str, de
 <link rel="stylesheet" href="wiki.css?v={rev}"><script src="wiki.js?v={rev}" defer></script>{extra}{catalogue}
 <script>try{{var t=localStorage.getItem("wiki-theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head><body>
+<a class="skip-link" href="#view">Skip to Content</a>
 <header class="top"><div class="top-in">
-<button class="menu-btn" id="menu-btn" aria-label="Menu" aria-controls="rail">☰</button>
-<a class="brand" href="index.html"><canvas id="logo" width="16" height="16"></canvas><b>Starfall Wiki<small>Exilecraft</small></b></a>
-<form class="search" action="search.html" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-<input id="q" name="q" type="search" placeholder="Search the wiki…  ( / )" autocomplete="off" aria-label="Search the wiki"><div class="sugg" id="sugg" hidden></div></form>
+<button class="menu-btn" id="menu-btn" aria-label="Wiki Navigation" aria-controls="rail" aria-expanded="false">☰</button>
+<a class="brand" href="index.html" aria-label="Starfall Wiki Home"><canvas id="logo" width="16" height="16" aria-hidden="true"></canvas><b>Starfall Wiki<small>Exilecraft</small></b></a>
+<form class="search" action="search.html" role="search">
+<input id="q" name="q" type="search" placeholder="Search Starfall Wiki" autocomplete="off" aria-label="Search Starfall Wiki">
+<button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button><div class="sugg" id="sugg" hidden></div></form>
 <button class="theme-btn" id="theme-btn" type="button">Auto</button>
 </div></header>
 <div class="shell"><nav class="rail" id="rail" aria-label="Wiki">{rail_html}</nav>
-<main id="view"{f' class="{main_cls}"' if main_cls else ""}>{body}</main></div>
+<main id="view" tabindex="-1"{f' class="{main_cls}"' if main_cls else ""}>{body}</main></div>
 </body></html>
 """
 
@@ -105,15 +105,17 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
     else:
         title = f'<h1>{esc(p["t"])}</h1>'
     h = [site.crumbs(*crumbs), title, '<div class="body">']
+    notice = ""
     if p.get("cut"):
         rb = (p.get("led") or {}).get("replaced_by")
         use = f"; use {site.item_link(rb) if re.match(r'^[a-z0-9_]+:', rb) else esc(rb)} instead" if rb else ""
-        h.append(f'<p class="cutnote">This is cut from the pack by the progression ledger{use}.</p>')
-    if not skill:
-        h.append(site.infobox(p, art))
-    h.append(site.fix_links(p.get("d") or ""))
-    if book:
-        h.append(book.recipes.shortcuts(p))
+        notice = f'<p class="cutnote">Removed from the pack{use}.</p>'
+    intro = notice + site.fix_links(p.get("d") or "")
+    shortcuts = book.recipes.shortcuts(p) if book else ""
+    if skill:
+        h.extend((intro, shortcuts))
+    else:
+        h.extend((article_intro(site.infobox(p, art), intro + shortcuts), '<div class="article-sections">'))
     guides = site.guide_links.get(p["s"], [])[:3]
     if guides:
         links = " · ".join(site.link(key, site.by_slug[key]["t"]) for key in guides)
@@ -139,18 +141,20 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
                      '(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). '
                      'Icons show in-game assets cropped, recoloured or rendered at inventory size.</p>')
 
-    def relations(key: str, heading: str) -> str:
+    def relations(key: str, heading: str, anchor: str = "") -> str:
         entries = [site.by_slug[s] for s in p.get(key) or [] if s in site.by_slug]
         if not entries:
             return ""
+        attr = f' id="{anchor}"' if anchor else ""
+        title = f"<h2{attr}>{heading}</h2>"
         if book and len(entries) > PAGE_SIZE:
-            return f"<h2>{heading}</h2><p>{book.related(p, key, heading, entries)}</p>"
-        return f"<h2>{heading}</h2>{site.listing(entries)}"
+            return f"{title}<p>{book.related(p, key, heading, entries)}</p>"
+        return title + site.listing(entries)
 
     if p["k"] in ("biome", "boss"):
         h.append(relations("mobs", "Inhabitants"))
-    h.append(relations("hab", "Found In"))
-    h.append(site.drops_table(p.get("dr"), "Contents" if p["k"] == "chest" else "Drops When Mined" if p["k"] == "block" else "Drops"))
+    h.append(relations("hab", "Found In", "found-in"))
+    h.append(site.drops_table(p.get("dr"), drop_heading(p)))
     if p.get("fr"):
         groups: dict[str, list[str]] = {}
         for how, s in p["fr"]:
@@ -168,7 +172,7 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
                     text = (", ".join(links[:4]) + f'<details><summary>{len(links) - 4} More Sources</summary>'
                             + ", ".join(links[4:]) + "</details>")
             sources.append(f'<li><b>{esc(how)}</b> · {text}</li>')
-        h.append(f'<h2>Obtained From</h2><ul>{"".join(sources)}</ul>')
+        h.append(f'<h2 id="obtained-from">Obtained From</h2><ul>{"".join(sources)}</ul>')
     if book:
         h.append(book.recipes.render(p))
     else:
@@ -204,6 +208,8 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
         h.append(f'<h2>Members</h2><p class="meta">{n:,} entr{"y" if n == 1 else "ies"} belong to this group{shown}.</p>')
         h.append(book.members(p, rows) if book else
                  f'<div class="tw"><table class="wt"><thead><tr><th>Member</th><th>ID</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    if not skill:
+        h.append("</div>")
     h.append("</div>")
     h.append(site.navs_for(p))
     h.append(f'<div class="cats"><b>Categories:</b>{"".join(site.link(cat_slug(c), site.category_label(c)) for c in p.get("c") or [])}</div>')
@@ -326,41 +332,38 @@ def view_guide(site: Site, g: dict) -> str:
     return f'<article class="page">{"".join(h)}</article>'
 
 
-def view_main(site: Site, n_recipes: int) -> str:
-    m, cnt, w = site.w["meta"], site.count, site.w
-    bosses = sorted((p for p in site.pages if p["k"] == "boss" and p.get("order")), key=lambda p: p["order"])
-    quotes = [[display(q), p["s"], display(p["t"])] for p in site.pages if p.get("q") for q in p["q"]][:200]
-    stats = "".join(f"<span><b>{v}</b>{k}</span>" for k, v in (("pages", len(site.pages)), ("recipes", n_recipes), ("bosses", cnt["boss"]),
-                                                                ("skills", cnt["skill"]), ("perks", cnt["perk"])) if v)
-    ladder = "".join(f'<a class="rung{" hm" if a["a"] >= 8 else ""}" href="{site.href(a["s"])}"><span class="no">{a["a"]}</span><span>{esc(w["acts"].get(str(a["a"])) or a["t"])}</span></a>'
-                     for a in site.acts)
-    tiles = "".join(f'<a class="tile" href="{site.href(cat_slug(TYPE[k]))}">{esc(site.category_label(TYPE[k]))}<span>{cnt[k]}</span></a>' for k in BROWSE if cnt[k])
-    sections = {}
+def view_main(site: Site, _n_recipes: int) -> str:
+    w = site.w
+    acts = "".join(
+        f'<li>{site.link(act["s"], "Act " + str(act["a"]) + " · " + (w["acts"].get(str(act["a"])) or act["t"]))}</li>'
+        for act in site.acts
+    )
+    categories = "".join(
+        f'<li>{site.link(cat_slug(TYPE[k]), site.category_label(TYPE[k]))}</li>'
+        for k in BROWSE if site.count[k]
+    )
+    sections: dict[str, list[str]] = {}
     for g in w["guides"]:
-        if not g.get("grp"):
-            sections.setdefault(g.get("section", "Guides"), []).append(
-                f'<a href="{site.href(g["s"])}">{esc(g["t"])}<small>{esc(g.get("blurb"))}</small></a>')
-    guides = "".join(f'<section class="box"><h2>{esc(name)}</h2><div class="in guides">{"".join(links)}</div></section>'
+        sections.setdefault(g.get("section") or ("Progression Ledger" if g.get("grp") else "Guides"), []).append(
+            f'<li>{site.link(g["s"], g["t"])}</li>')
+    guides = "".join(f'<section><h3>{esc(name)}</h3><ul>{"".join(links)}</ul></section>'
                      for name, links in sections.items())
-    boss_rows = "".join(f'<tr><td><a class="il" href="{site.href(b["s"])}">{site.slot(b.get("sp"), b["t"], "boss")}<span>{esc(b["t"])}</span></a></td>'
-                        f'<td class="num">{esc(b.get("a")) if b.get("a") is not None else ""}</td></tr>' for b in bosses)
-    quote_box = (f'<section class="box"><h2>Overheard</h2><div class="in" id="overheard" data-q=\'{esc(json.dumps(quotes, ensure_ascii=False))}\'>'
-                 f'<p class="quote">“{esc(quotes[0][0])}”</p><div>The {site.link(quotes[0][1], quotes[0][2])}</div></div></section>') if quotes else ""
-    return f"""<section class="hero"><canvas id="sky"></canvas><div><h1>Starfall Wiki</h1><p>{esc(m.get("tagline"))}.</p>
-<div class="stats">{stats}</div></div></section>
-<div class="mp"><div class="col" id="guides-index">{guides}</div><div class="col">
-<section class="box"><h2>Exilecraft Field Guide</h2><div class="in">
-<p>Find the right tool, follow the steps and see where to aim.</p>
-<p><a href="field-guide.html"><strong>Browse All Sections →</strong></a></p>
-<div class="fg-links"><a href="field-controls.html">Controls</a><a href="field-section-camp.html">First Tools</a>
-<a href="field-section-kitchen.html">Cooking</a><a href="field-section-machines.html">Hand Machines</a>
-<a href="field-section-rites.html">Rites</a></div></div></section>
-<section class="box"><h2>Story Acts</h2><div class="in"><p><a href="advancements.html">Advancement Map →</a></p><div class="ladder">{ladder}</div><p class="meta">Defeat the Ender Dragon in Act 8 to begin the Second Starfall.</p></div></section>
-<section class="box"><h2>Browse</h2><div class="in"><div class="tiles">{tiles}</div></div></section>
-<section class="box"><h2>Bosses</h2><div class="in"><table class="wt list"><thead><tr><th>Boss</th><th class="num">Act</th></tr></thead><tbody>{boss_rows}</tbody></table></div></section>
-{quote_box}
-<section class="box"><h2>Find an Entry</h2><div class="in"><p>Search by name, task or item ID, or browse <a href="all.html">all categories</a>.</p></div></section>
-</div></div>"""
+    return f"""<article class="page wiki-home">
+<div class="hero"><canvas id="sky" aria-hidden="true"></canvas><div><h1>Starfall Wiki</h1>
+<p>The Exilecraft player guide and reference.</p></div></div>
+<nav class="home-start" aria-label="Start Playing">
+<a href="guide-getting-started.html"><strong>Getting Started</strong><span>First tools, fire, and shelter</span></a>
+<a href="field-guide.html"><strong>Field Guide</strong><span>Illustrated controls and workstations</span></a>
+<a href="advancements.html"><strong>Advancement Map</strong><span>Ledger steps and their requirements</span></a>
+</nav>
+<div class="home-index">
+<section><h2>Reference</h2><ul class="home-links">{categories}</ul>
+<p><a href="multiblocks.html">Multiblock Plans</a> · <a href="recipe-chain.html">Recipe Chains</a> · <a href="all.html">All Categories</a></p></section>
+<section><h2>Progression</h2><ul class="home-links">{acts}</ul><p><a href="guide-progression.html">Act Requirements</a> ·
+<a href="guide-boss-ladder.html">Boss Progression</a></p></section>
+</div>
+<section id="guides-index"><h2>Guides</h2><div class="guide-index">{guides}</div></section>
+</article>"""
 
 
 def view_search() -> str:
