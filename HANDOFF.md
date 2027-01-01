@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 12:20 MST, by codex-mcp-client: Added .11 Lab Bench trials and specimens in faff0eb7ad (#3859). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 14:25 MST, by codex-mcp-client: Landed forge-first Tinkers and shared Create pours in 1368ece9e (#3860). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-01 · Tinkers [#3860](https://github.com/cybersicilian/exilecraft/issues/3860).** `1368ece9e` adds 30 outlines, shared pours and machine cuts. Offline checks passed for 221 recipes and 53 metals. Unbuilt. #3838 hold.
+
 **2027-01-01 · [Single Panel Controls](docs/multiblock-look-and-panels.md#using-a-cabinet-in-the-world) · [#3821](https://github.com/cybersicilian/exilecraft/issues/3821).** A single panel groups available pages under Work, Resources, Automation and Diagnostics. A connected wall keeps one operator. The verified private client used a local UI overlay on the .10 M02 test pack. Checked 74 JUnit cases, three catalog audits, direct in-world page selection, return to Work, and one, two and three adjacent panels on the same furnace. See 2027-01-01/thes/work/session/verified-frames.json for the click run. Keep the broader paired acceptance and release gates with #3821 and #3838.
 
 **2027-01-01 · [Terramity Assets #3855](https://github.com/cybersicilian/exilecraft/issues/3855).** Restored 40 private textures and two animation sidecars; importer and static checks distinguish model parents from textures, and the blood bucket uses NeoForge loader IDs. Offline checks pass. At the next authorized client check, coordinate with the release owner and verify representative blocks, lamps, key, fluid and actual inventory bucket; no build or launch was authorized. The owned, redrawn fairy dust intentionally retains no upstream animation sidecar.
@@ -94,15 +96,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-30 · Portable Item Filters [#3851](https://github.com/cybersicilian/exilecraft/issues/3851).** Filter and Routing Filter share native editors. Legacy stacks protected. Unbuilt.
 
-**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Campfires and Gliders.** Keep empty lit fires ticking for fuel use. Only Lithium’s lit campfire sleep option changes. The glider check waits for open sky, roof shadow and returning light. Verify fuel exhaustion, regeneration range, rain and both lift transitions on [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
-
-**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Pressure Checks.** The .9 test rider could never board and its diver read stale eye fluid. Verify empty-hand boarding, hull damage and repair, wet and dry eyes, two pressure bands and breath loss on [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Keep the monument trial separate.
-
-**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Machine Checks.** Both saved .9 assemblers held four oak planks beside empty items-only chests. Check chest refusal and dropper delivery separately. The depot test checks the filtered stack at 64, 16 and the pack default. Run both assembler checks and depotsAreTheRobotsEnds on the combined private candidate under [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). No gameplay change.
+**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751).** [Campfires, Gliders, Pressure, Machines and Research](docs/handoff/candidate-checks-2026-12-30.md) remain on the combined candidate checklist.
 
 **2026-12-30 · [Spellbuilding #3850](https://github.com/cybersicilian/exilecraft/issues/3850) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Include `cda871c813` (Rare Ink) after hold. Verify 118 [recipes](http://exo/office/o-7438f5c78eb2) from gathering through book UI and scribing. Supplied tests missed survival and 12 filters changed. [Play](http://exo/office/o-dc786914dc04) · [Checks](http://exo/office/o-44bc464f5398) · [Paired steps](docs/progression/spellbuilding-checks.md). Pair Core, rules, Tinkers, Progression and seven Ars configs. Check tabs, decks, Forge, Jev, Runes, two owners, claims, restart and GatherGameTest storage retries.
-
-**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · Research.** Grand Assembly Table items reserved for Act 8 and 9 capstones validate again. All 114 generated technologies match the previous generator output. Review 29 pre-existing technology file differences before refreshing the tree. Keep the private provider trials separate.
 
 **2026-12-30 · [Pack Materials](docs/progression/pack-materials.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The .10 source uses pack supplies across origins, field actions, production, defenses, fittings, travel gear, trinkets and tackle through `76e74ba978`. On 1,405 matched grids, vanilla-only costs fell from 78 to 35. Pinned and generated replays agree on all 1,411 current rows. Six paired large layouts, 213 production routes, 92 plans and 197 kits passed offline checks. Use the release owner’s shared build for the [fresh and migrated player checks](docs/progression/pack-materials.md#in-game-checks). No new pack pin or game run here.
 
@@ -131,6 +127,8 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, #3860 — Test gear pours, press ownership, legacy molds and supported basins on .10.
 
 - Agents, XL, [#3859][3859] — Verify two-player trials, vise, roles, reload and switch off.
 
@@ -279,6 +277,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3860](https://github.com/cybersicilian/exilecraft/issues/3860) — Run `gearPoursUseOneRecipeAndNeedFinishing` and check live Create transfers.
 
 - [#3859][3859] — [Coverage](docs/materials/README.md), gameplay, privacy, live Jev cost and rollback.
 
@@ -478,6 +478,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+- #3860 — Keep forging primary and Tinkers in charge of piped pours.
+
 - [#3859][3859] — Keep native grants, fixed stock and slot stamps. Require repeats. Samples omit methods.
 
 [3859]: https://github.com/cybersicilian/exilecraft/issues/3859
@@ -497,6 +499,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 14:25 MST** · codex-mcp-client · `h-a7afe5` — Landed forge-first Tinkers and shared Create pours in 1368ece9e (#3860). **Next:** Keep #3838 on hold. **Issues:** opened #3860.
 - **2027-01-01 12:20 MST** · codex-mcp-client · `h-2e61ac` — Added .11 Lab Bench trials and specimens in faff0eb7ad (#3859). **Next:** Check gameplay, privacy and live Jev per docs/materials/lab-bench.md.
 - **2027-01-01 12:11 MST** · codex-mcp-client · `h-d1e21e` — Grouped single machine panel controls and fixed empty-hand tab selection (#3821). **Next:** Keep paired acceptance with #3821 and #3838.
 - **2027-01-01 11:59 MST** · codex-mcp-client · `h-1044e4` — Improved #3859 offline audit with property-to-case receipts and separate unverified rule, server and gameplay fields; four catalog tests pass. **Next:** Continue #3859: trace actual recipients and implement remaining integrations; live Jev and combined gameplay remain separately gated.
