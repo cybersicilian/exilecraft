@@ -2435,6 +2435,16 @@
     "action": "cut",
     "hint": "Cut grass or ferns with a dagger or bare blade for a 75% chance of 1–2 fibres. A bare hand gives 34% for one. Lay 3 tufts of dry grass in an L on a stump for one fibre."
   },
+  "exile_tinkers:soft_mallet": {
+    "action": "fit",
+    "hint": "Whittle a Hammer Head and a Tool Handle from two sticks. Fit them on a Crafting Stump. Cycle to Soft Mallet with an empty hand and strike the joint with a Loose Stone.",
+    "requires": [
+      "tconstruct:hammer_head",
+      "tconstruct:tool_handle",
+      "exile_core:oak_crafting_stump",
+      "exile_tinkers:loose_stone"
+    ]
+  },
   "exile_tinkers:starsteel_ingot": {
     "recipe": "exile_tinkers:smeltery/casting/starsteel/star",
     "hint": "Pour 720 mB molten steel over a Nether Star in a Casting Basin. It consumes the star and yields 8 ingots. Keep a second star for the plant.",
@@ -4269,6 +4279,14 @@
   "tconstruct:grout": {
     "recipe": "tconstruct:smeltery/seared/grout",
     "hint": "Mix a ball of any clay with sand and gravel for 2 grout. For 8 grout, combine a clay block with 4 sand and 4 gravel."
+  },
+  "tconstruct:hammer_head": {
+    "action": "shape",
+    "hint": "Crouch and use a stick on a solid surface. Cycle to Hammer Head before cutting. Trim outside the outline with a bare Knife Blade.",
+    "requires": [
+      "minecraft:stick",
+      "tconstruct:small_blade"
+    ]
   },
   "tconstruct:kama": {
     "action": "fit",

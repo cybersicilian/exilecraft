@@ -1,5 +1,12 @@
 # Design calls from the progression ledger
 
+## Act 0 Soft Mallet
+
+The Hammer Head shares the Tool Handle's starting requirement because both
+can be whittled from sticks. The Crafting Stump offers the Soft Mallet with
+those two parts. The Sledge Hammer still takes two Large Plates and Smithing 5
+in Act 1. Metal casting keeps its own progression.
+
 ## Inventory Recipes (#3862)
 
 Keep the player's slots usable during search. Reserve the purse, accessories,

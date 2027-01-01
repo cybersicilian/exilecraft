@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 15:20 MST, by codex-mcp-client: Connected 180 Field Guide walkthroughs to current multiblock advancements with 64 return paths. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 15:31 MST, by codex-mcp-client: Soft Mallet uses two whittled parts at the Act 0 stump. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-01 · Act 0 Soft Mallet** · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Two whittled sticks supply the Hammer Head and Tool Handle. The Ledger points to the Crafting Stump. The Sledge Hammer retains Act 1 and Smithing 5. Run `python3 -B -m unittest discover -s tools/progression -p test_soft_mallet.py`. The Java carving and joint rules passed offline. Run `WhittleGameTest.softMalletFromTwoSticks` and cycle to the mallet on a fresh stump in the authorized combined check. The full stock audit separately hits a removed lead recipe ([#3861](https://github.com/cybersicilian/exilecraft/issues/3861)).
 
 **2027-01-01 · [Field Guide Advancements](tools/wiki/multiblock_links.py).** Current Ledger objectives link from 180 walkthroughs, including earlier editions, and 64 advancement pages link back. The guide uses the build plan index for current names and destinations. Run `cd tools/wiki && python3 -B -m unittest test_multiblock_links test_construction_pages test_fieldguide test_map_roles`. The Sifter round trip passed at 390 and 1366 px on local pages.
 
@@ -505,6 +507,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 15:31 MST** · codex-mcp-client · `h-2934d8` — Soft Mallet uses two whittled parts at the Act 0 stump. **Next:** Run WhittleGameTest.softMalletFromTwoSticks in the combined #3838 check.
 - **2027-01-01 15:20 MST** · codex-mcp-client · `h-225a30` — Connected 180 Field Guide walkthroughs to current multiblock advancements with 64 return paths. **Next:** Publish with the normal wiki workflow.
 - **2027-01-01 15:13 MST** · codex-mcp-client · `h-69d3d8` — Wiki build plans cover all 92 layouts in 57 families and link 85 Ledger entries both ways. **Next:** The separate Field Guide and full wiki checks remain with h-225a30.
 - **2027-01-01 15:03 MST** · codex-mcp-client · `h-4761b6` — Ore Processing #3861 landed in 9f198f522 for Nightly .10. **Next:** Use only the authorized private combined #3838 run for live checks in #3861, including reload, tag normalization, remote discovery and saved drums. **Issues:** opened #3861.
