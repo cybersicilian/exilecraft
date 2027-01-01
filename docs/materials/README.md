@@ -32,7 +32,7 @@ The pulse accounts for 100 normalized units. It dissipates 60 at contact. The re
 
 ## Pack Integration
 
-Run `python3 -B tools/materials/catalog.py` and `python3 -B tools/materials/test_catalog.py` from the root. Use `--write` to regenerate after changing the curated `tools/materials/forms.json`, stock tags, element rows or working-part recipes. Then run `python3 -B tools/materials/audit.py --json`. The report joins properties to controls and gives a source location or an open investigation for each case. An anchor identifies a consumer to inspect. It does not certify the whole scenario.
+Run `python3 -B tools/materials/catalog.py` and `python3 -B tools/materials/test_catalog.py` from the root. Use `--write` to regenerate after changing the curated `tools/materials/forms.json`, stock tags, element rows or working-part recipes. Then run `python3 -B tools/materials/audit.py --json`. The report joins each property to its cases and gives a source location or an open investigation for each case. Its separate pure-rule, server-wiring and gameplay fields remain unverified: they are not automatically promoted by a source match. The legacy `integration` label identifies a source lead to inspect; it does not prove that the actual recipient is reached or certify the scenario. Established tests described below are evidence for their specific scope, not automatic receipts for every linked property.
 
 | Scope | Source Evidence | Boundary |
 | --- | --- | --- |

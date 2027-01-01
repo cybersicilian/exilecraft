@@ -63,8 +63,16 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(len(evidence),96)
         for key,row in evidence.items():
             self.assertEqual(row["gameplay"],"unverified",key)
+            self.assertEqual(row["pureRules"],"unverified",key)
+            self.assertEqual(row["serverWiring"],"unverified",key)
             self.assertEqual(bool(row["anchor"]),row["evidence"]!="open",key)
             self.assertTrue(row["control"],key)
+        self.assertEqual(len(report["propertyReceipts"]), 63)
+        for prop, receipt in report["propertyReceipts"].items():
+            self.assertTrue(receipt["cases"], prop)
+            self.assertEqual(receipt["serverWiring"], "unverified", prop)
+            for ref in receipt["cases"]:
+                self.assertIn(prop, evidence[ref]["properties"])
         self.assertEqual(report["bills"]["exile_core:acid_impeller"]["status"],"partial")
         self.assertEqual(evidence["T06"]["evidence"],"integration")
         self.assertEqual(evidence["T15"]["evidence"],"existing owner")

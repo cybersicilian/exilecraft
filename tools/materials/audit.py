@@ -113,7 +113,8 @@ def receipts(cases, probes):
         tool = ref.startswith("T")
         rows[ref] = dict(surface=row[1], properties=row[6 if tool else 4].split(),
                          startingPoint=row[2 if tool else 3], check=row[4 if tool else 6],
-                         control=row[5 if tool else 7], gameplay="unverified", anchor=None, evidence="open")
+                         control=row[5 if tool else 7], gameplay="unverified", anchor=None, evidence="open",
+                         pureRules="unverified", serverWiring="unverified")
     sources = defaultdict(list)
     for root in (TINKERS/"java", CORE/"java", RULES):
         for path in root.rglob("*.java"):
@@ -198,11 +199,19 @@ def audit():
                           "bill "+coverage[member]["status"] if member in coverage else
                           "form unresolved" if member in makeup else "makeup unresolved")
                 patterns[reason].add(member)
+    case_receipts = receipts(cases, probes)
+    property_receipts = {
+        key: {"name": row[2], "cases": [ref for ref, receipt in case_receipts.items()
+                                            if key in receipt["properties"]],
+              "pureRules": "unverified", "serverWiring": "unverified", "gameplay": "unverified"}
+        for key, row in properties.items()
+    }
     return dict(properties=len(properties), interactions=len(cases), tinkers=len(probes),
                 unreferenced=sorted(properties.keys()-refs.keys()), makeupRows=len(makeup),
                 makeupByNamespace=dict(Counter(k.split(":")[0] for k in makeup)),
                 controls=FAMILIES, profileWithoutBase=sorted(profiles-makeup.keys()-stock.keys()),
-                stockFallbacks=len(stock), bills=coverage, receipts=receipts(cases, probes),
+                stockFallbacks=len(stock), bills=coverage, receipts=case_receipts,
+                propertyReceipts=property_receipts,
                 sourceLeads=leads, consumers={k: sorted(v) for k, v in consumers.items()},
                 tunedFrames=dict(Counter(coverage[part]["status"] for part in sorted(tuned))),
                 construction={k: sorted(v) for k, v in patterns.items()})
@@ -222,6 +231,8 @@ if __name__ == "__main__":
             elif k == "receipts":
                 print("Evidence",dict(Counter(row["evidence"] for row in v.values())))
                 print("Needs direct evidence", " ".join(key for key,row in v.items() if not row["anchor"]))
+            elif k == "propertyReceipts":
+                print("Property receipts", len(v), "(rule, wiring and gameplay evidence unverified)")
             elif k == "bills":
                 print("Bill candidates",dict(Counter(b["status"] for b in v.values())))
             elif k == "sourceLeads":

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 11:53 MST, by codex-mcp-client: Fixed #3855 importer traversal and bucket IDs; restored 40 private textures and two animation sidecars, verified offline. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 11:59 MST, by codex-mcp-client: Improved #3859 offline audit with property-to-case receipts and separate unverified rule, server and gameplay fields; four catalog tests pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -493,12 +493,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2027-01-01 11:59 MST** · codex-mcp-client · `h-1044e4` — Improved #3859 offline audit with property-to-case receipts and separate unverified rule, server and gameplay fields; four catalog tests pass. **Next:** Continue #3859: trace actual recipients and implement remaining integrations; live Jev and combined gameplay remain separately gated.
 - **2027-01-01 11:53 MST** · codex-mcp-client · `h-c45fac` — Fixed #3855 importer traversal and bucket IDs; restored 40 private textures and two animation sidecars, verified offline. **Next:** Coordinate representative blocks, lamps, key, fluid and normal inventory bucket with release owner at next authorized client check; #3855 remains open.
 - **2027-01-01 11:46 MST** · me · `h-30536d` — Updated Wiki Pages actions for Node 24; upstream artifact dependency still targets Node 20. **Next:** On an authorized deployed run inspect both job warnings and verify search, recipe index and a tagged recipe; monitor upload-pages-artifact upstream under #3853.
 - **2027-01-01 11:43 MST** · codex-mcp-client · `h-1d4bc2` — Extended .11 material handling across Tinkers, climate and machine internals (#3859). **Next:** Run enabled controls in docs/materials/README.md.
 - **2027-01-01 11:37 MST** · codex-mcp-client · `h-08bd2c` — Fixed #3852 tether chemistry by registry ID and preserved lead metal rows; focused tests pass. **Next:** Regenerate the full table with verified pack jars and verify rendered wiki pages; #3852 remains open.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2027-01-01 09:43 MST** · codex-mcp-client · `h-902f54` — Added opt-in .11 material interactions (#3859). **Next:** See docs/materials/README.md and #3859 for live Jev, game acceptance and unresolved coverage. **Issues:** opened #3859.
 <!-- /composite:deltas -->
 
 ## Updating this document
