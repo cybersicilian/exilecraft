@@ -497,7 +497,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2027-01-01 12:20 MST** · codex-mcp-client · `h-2e61ac` — Added .11 Lab Bench trials and specimens in faff0eb7ad (#3859). **Next:** Check gameplay, privacy and live Jev per docs/materials/lab-bench.md.
 - **2027-01-01 12:11 MST** · codex-mcp-client · `h-d1e21e` — Grouped single machine panel controls and fixed empty-hand tab selection (#3821). **Next:** Keep paired acceptance with #3821 and #3838.
 - **2027-01-01 11:59 MST** · codex-mcp-client · `h-1044e4` — Improved #3859 offline audit with property-to-case receipts and separate unverified rule, server and gameplay fields; four catalog tests pass. **Next:** Continue #3859: trace actual recipients and implement remaining integrations; live Jev and combined gameplay remain separately gated.
