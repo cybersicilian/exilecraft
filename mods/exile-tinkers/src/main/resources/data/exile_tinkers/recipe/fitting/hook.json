@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "C"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_hook"
+    }
+  },
+  "result": {
+    "id": "tide:fishing_hook",
+    "count": 1
+  }
+}

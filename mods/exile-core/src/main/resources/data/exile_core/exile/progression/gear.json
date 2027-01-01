@@ -7212,6 +7212,13 @@
       "station": "tconstruct:seared_table"
     },
     {
+      "id": "exile_tinkers:fitted_axle",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
+    },
+    {
       "id": "exile_tinkers:fitted_bearing_race",
       "act": 4,
       "change": "keep",
@@ -7220,24 +7227,24 @@
     },
     {
       "id": "exile_tinkers:fitted_billet",
-      "act": 4,
+      "act": 1,
       "change": "keep",
-      "skill": "engineering",
-      "station": "exile_core:machine_shop"
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
     },
     {
       "id": "exile_tinkers:fitted_blade_guard",
-      "act": 4,
+      "act": 1,
       "change": "keep",
-      "skill": "engineering",
-      "station": "exile_core:machine_shop"
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
     },
     {
       "id": "exile_tinkers:fitted_bracket",
-      "act": 4,
+      "act": 1,
       "change": "keep",
-      "skill": "engineering",
-      "station": "exile_core:machine_shop"
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
     },
     {
       "id": "exile_tinkers:fitted_breech",
@@ -7247,6 +7254,13 @@
       "station": "exile_core:machine_shop"
     },
     {
+      "id": "exile_tinkers:fitted_buckle",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
+    },
+    {
       "id": "exile_tinkers:fitted_burner_cage",
       "act": 4,
       "change": "keep",
@@ -7254,11 +7268,32 @@
       "station": "exile_core:machine_shop"
     },
     {
-      "id": "exile_tinkers:fitted_cylinder",
+      "id": "exile_tinkers:fitted_chain_link",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
+    },
+    {
+      "id": "exile_tinkers:fitted_connecting_rod",
       "act": 4,
       "change": "keep",
       "skill": "engineering",
       "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_crankshaft",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
+    },
+    {
+      "id": "exile_tinkers:fitted_cylinder",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
     },
     {
       "id": "exile_tinkers:fitted_engine_casing",
@@ -7276,24 +7311,31 @@
     },
     {
       "id": "exile_tinkers:fitted_frame",
-      "act": 4,
+      "act": 1,
       "change": "keep",
-      "skill": "engineering",
-      "station": "exile_core:machine_shop"
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
     },
     {
       "id": "exile_tinkers:fitted_hinge",
-      "act": 4,
+      "act": 1,
       "change": "keep",
-      "skill": "engineering",
-      "station": "exile_core:machine_shop"
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
+    },
+    {
+      "id": "exile_tinkers:fitted_hook",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
     },
     {
       "id": "exile_tinkers:fitted_housing",
-      "act": 4,
+      "act": 1,
       "change": "keep",
-      "skill": "engineering",
-      "station": "exile_core:machine_shop"
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
     },
     {
       "id": "exile_tinkers:fitted_piston_shoe",
@@ -7303,11 +7345,25 @@
       "station": "exile_core:machine_shop"
     },
     {
-      "id": "exile_tinkers:fitted_pulley",
-      "act": 4,
+      "id": "exile_tinkers:fitted_pommel",
+      "act": 2,
       "change": "keep",
-      "skill": "engineering",
-      "station": "exile_core:machine_shop"
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
+    },
+    {
+      "id": "exile_tinkers:fitted_pulley",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
+    },
+    {
+      "id": "exile_tinkers:fitted_shield_boss",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
     },
     {
       "id": "exile_tinkers:fitted_shot_body",
@@ -7325,10 +7381,10 @@
     },
     {
       "id": "exile_tinkers:fitted_valve_wheel",
-      "act": 4,
+      "act": 1,
       "change": "keep",
-      "skill": "engineering",
-      "station": "exile_core:machine_shop"
+      "skill": "smithing",
+      "station": "exile_core:bench_vise"
     },
     {
       "id": "exile_tinkers:fitted_whistle_body",
@@ -8868,6 +8924,20 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:rough_axle",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_barrel_section",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
       "id": "exile_tinkers:rough_bearing_race",
       "act": 4,
       "change": "keep",
@@ -8903,6 +8973,13 @@
       "station": "exile:forge"
     },
     {
+      "id": "exile_tinkers:rough_buckle",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
       "id": "exile_tinkers:rough_burner_cage",
       "act": 1,
       "change": "keep",
@@ -8915,6 +8992,34 @@
       "change": "keep",
       "skill": "smithing",
       "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:rough_chain_link",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_connecting_rod",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_crankshaft",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_crossguard",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
     },
     {
       "id": "exile_tinkers:rough_cylinder",
@@ -8973,6 +9078,13 @@
       "station": "exile:forge"
     },
     {
+      "id": "exile_tinkers:rough_hook",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
       "id": "exile_tinkers:rough_housing",
       "act": 1,
       "change": "keep",
@@ -9001,6 +9113,13 @@
       "station": "exile:forge"
     },
     {
+      "id": "exile_tinkers:rough_pommel",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
       "id": "exile_tinkers:rough_pulley",
       "act": 1,
       "change": "keep",
@@ -9022,8 +9141,36 @@
       "station": "exile:forge"
     },
     {
+      "id": "exile_tinkers:rough_sheet",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_shield_boss",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
       "id": "exile_tinkers:rough_shot_body",
       "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_spearhead",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_spring",
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
       "station": "exile:forge"

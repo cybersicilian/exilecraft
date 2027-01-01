@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "X"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:strings"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_pommel"
+    }
+  },
+  "result": {
+    "id": "exile_core:weighted_pommel",
+    "count": 1
+  }
+}

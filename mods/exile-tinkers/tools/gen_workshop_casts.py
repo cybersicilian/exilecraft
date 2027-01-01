@@ -13,6 +13,7 @@ from pathlib import Path
 
 from PIL import Image
 from casting_catalog import CAST_ONLY, EQUIPMENT, EXISTING, FITTINGS, GEARS, ICONS, SHAPES
+from stock_patterns import HAND, PATTERNS, STOCK, plate_shield
 from gen_molten import time
 from tinkers_sprites import jar, rows
 
@@ -60,8 +61,12 @@ def sprite(pattern: list[str], ramp: list[str], mold: bool) -> bytes:
 
 
 def silhouette(key: str) -> list[str]:
+    return expand(ICONS[key])
+
+
+def expand(pixels: str) -> list[str]:
     return ["."*16] + ["." + "".join(c*2 for c in row) + "."
-                       for row in ICONS[key].split("/") for _ in range(2)] + ["."*16]
+                       for row in pixels.split("/") for _ in range(2)] + ["."*16]
 
 
 def generate() -> dict[Path, bytes]:
@@ -89,7 +94,7 @@ def generate() -> dict[Path, bytes]:
         if mold:
             station = "exile:workbench" if name.endswith(("_precision_cast", "_refractory_cast", "_oversize_cast")) else T+"seared_table"
         elif name.startswith("fitted_"):
-            station = "exile_core:machine_shop"
+            station = "exile_core:bench_vise" if name[7:] in hand else "exile_core:machine_shop"
         else:
             station = T+"seared_table" if name in {f"rough_{m}_gear" for m in CAST_ONLY} else "exile:forge"
         skill = "engineering" if station in ("exile_core:machine_shop", "exile:workbench") else "smithing"
@@ -103,13 +108,20 @@ def generate() -> dict[Path, bytes]:
         emit(FORGE/f"parts/{name}.json", {"result": result, "ingots": units, "root": origin,
                                           "order": order, "pattern": pattern})
 
+    hand = HAND | {p.name for p in PATTERNS if p.hand}
+    emit(RES/"data/exile_core/tags/item/metal_stock/hand_filing.json", {"values": [E+"rough_"+n for n in sorted(hand)]})
+
     def stock(name: str, pattern: list[str], units: int, cuts: dict[str, tuple[str, int]], order: int) -> None:
+        if name.removeprefix("rough_") in hand:
+            finish = "File at the Bench Vise or finish in the Machine Shop."
+        else:
+            finish = "Finish in the Machine Shop."
         entries = ", ".join(f'"{metals[m]["material"]}", new Cut("{target}", {count})'
                             for m, (target, count) in cuts.items())
         registrations.append(f'items.register("{name}", () -> new WorkshopBlank(Map.of({entries})));')
         outline(name, E+name, units, pattern, order)
         item(name, name.replace("_"," ").title(), pattern, next(iter(cuts)) if len(cuts)==1 else "steel",
-             f"Forge {units} ingots of {' or '.join(cuts)}. Finish in the Machine Shop.", min(fluids[m]["act"] for m in cuts))
+             f"Forge {units} ingot{'s' if units != 1 else ''} of {' or '.join(cuts)}. {finish}", min(fluids[m]["act"] for m in cuts))
 
     # Native equipment already has casts. Give its metal variants the same path from ingots.
     with zipfile.ZipFile(jar()) as z:
@@ -188,11 +200,38 @@ def generate() -> dict[Path, bytes]:
             recipe("fitting/"+name, {"type":"exile_core:shaped" if wide else "minecraft:crafting_shaped",
                    "category":"misc","pattern":pattern_rows,"key":key,"result":{"id":target,"count":n}})
             registrations.append(f'items.registerSimpleItem("fitted_{name}");')
+            by_hand = name in hand
             item("fitted_"+name,"Fitted "+name.replace("_"," ").title(),pattern,"brass" if shape.metal=="copper" else "steel",
-                 "Machine the rough part for "+target,4)
+                 ("File or machine " if by_hand else "Machine ")+"the rough part for "+target,
+                 fluids[shape.metal]["act"] if by_hand else 4)
         blank = "rough_"+name
-        stock(blank,pattern,shape.units,{shape.metal:(output,shape.count)},300+index)
+        stock(blank,pattern,shape.units,STOCK.get(name, {shape.metal:(output,shape.count)}),300+index)
         casts(name,E+blank,pattern,shape.units,shape.tier)
+
+    # These parts are drawn from stock. No new pour or mold is required.
+    for index, part in enumerate(PATTERNS):
+        name = part.name
+        pattern = expand(part.pixels)
+        stock("rough_"+name, pattern, part.units, part.cuts, 400+index)
+        if not any(output.startswith(E+"fitted_") for output, count in part.cuts.values()):
+            continue
+        fitted = "fitted_"+name
+        metal = next(iter(part.cuts))
+        registrations.append(f'items.registerSimpleItem("{fitted}");')
+        act = max(fluids[metal]["act"], 1 if part.hand else 4)
+        gate = ("File at the Bench Vise or machine " if part.hand else "Machine ") + "the rough " + name.replace("_"," ")
+        item(fitted, fitted.replace("_"," ").title(), pattern, metal, gate, act)
+        if part.assembly is None:
+            assert name == "shield_boss"
+            recipe("fitting/"+name, plate_shield())
+            continue
+        bill, inputs, target, count = part.assembly
+        key = {k: ({"tag":v[1:]} if v.startswith("#") else {"item":v}) for k,v in inputs.items()}
+        key["X"] = {"item": E+fitted}
+        lines = bill.split("/")
+        wide = max(len(lines),len(lines[0])) > 3
+        recipe("fitting/"+name, {"type":"exile_core:shaped" if wide else "minecraft:crafting_shaped",
+               "category":"misc", "pattern":lines, "key":key, "result":{"id":target,"count":count}})
 
     # Retain the pack's existing gear casts. One material recipe owns all forgeable gears.
     stock("rough_gear",silhouette("gear"),4,{m:("exile_core:"+m+"_gear",1) for m in GEARS},290)

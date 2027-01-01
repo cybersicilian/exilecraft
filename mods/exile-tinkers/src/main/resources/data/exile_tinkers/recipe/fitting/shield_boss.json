@@ -1,0 +1,37 @@
+{
+  "type": "tconstruct:crafting_shaped_materials",
+  "category": "equipment",
+  "pattern": [
+    "B",
+    "C"
+  ],
+  "key": {
+    "B": {
+      "item": "exile_tinkers:fitted_shield_boss"
+    },
+    "C": {
+      "type": "tconstruct:material",
+      "match": {
+        "item": "tconstruct:shield_core"
+      }
+    }
+  },
+  "parts": [
+    {
+      "type": "tconstruct:material",
+      "match": {
+        "item": "tconstruct:shield_core"
+      }
+    }
+  ],
+  "extra_materials": [
+    "tconstruct:iron"
+  ],
+  "result": {
+    "id": "tconstruct:plate_shield",
+    "count": 1,
+    "components": {
+      "tconstruct:tool_data": {}
+    }
+  }
+}

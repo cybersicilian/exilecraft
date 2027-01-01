@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  L",
+    " L ",
+    "LX "
+  ],
+  "key": {
+    "L": {
+      "tag": "c:leathers"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_buckle"
+    }
+  },
+  "result": {
+    "id": "exile_core:knife_bandolier",
+    "count": 1
+  }
+}

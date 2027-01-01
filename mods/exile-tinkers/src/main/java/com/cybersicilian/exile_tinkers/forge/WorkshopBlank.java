@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.forging.Temper;
+import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.cybersicilian.exile_core.stock.Machining;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,7 +37,15 @@ final class WorkshopBlank extends ToolPartItem implements Machining.Blank {
         if (metal == null || !metal.material().equals(material.toString()) || !canUseMaterial(material)
                 || metal.treatment() == ForgeTable.Treatment.QUENCH
                 && stamp.temper().orElse(Temper.SOFT) == Temper.SOFT) return ItemStack.EMPTY;
-        return cuts.get(metal.material()).stack();
+        ItemStack output = cuts.get(metal.material()).stack();
+        if (!(output.getItem() instanceof IMaterialItem)) return output;
+        // An alternate profile fits the existing station slot and carries its smith and temper.
+        ItemStack part = TinkersParts.part(output.getItem(), metal.material());
+        if (part.isEmpty()) return ItemStack.EMPTY;
+        part.set(Forge.FORGED.get(), stamp);
+        if (input.has(Forge.CARVED.get())) part.set(Forge.CARVED.get(), input.get(Forge.CARVED.get()));
+        if (input.has(Forge.HEAT.get())) part.set(Forge.HEAT.get(), input.get(Forge.HEAT.get()));
+        return part;
     }
 
     record Cut(String output, int count) {

@@ -7,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"mods/exile-tinkers/tools"))
 import gen_workshop_casts as gen
+from stock_patterns import PATTERNS, STOCK
 from casting_catalog import CAST_ONLY, EQUIPMENT, EXISTING, GEARS, SHAPES
 
 REC = ROOT/gen.DATA/"recipe"
@@ -31,6 +32,34 @@ def connected(row: dict) -> bool:
 
 
 class CastingTests(unittest.TestCase):
+    def test_stock_outputs(self):
+        sources = {p.name: p.cuts for p in PATTERNS} | STOCK
+        cuts = (ROOT/gen.JAVA/"WorkshopShapes.java").read_text().splitlines()
+        filing = set(load(ROOT/gen.RES/"data/exile_core/tags/item/metal_stock/hand_filing.json")["values"])
+        for name, metals in sources.items():
+            with self.subTest(shape=name):
+                row = load(PARTS/f"rough_{name}.json")
+                self.assertTrue(connected(row))
+                registration, = [line for line in cuts if f'items.register("rough_{name}"' in line]
+                for metal, (item, count) in metals.items():
+                    material = load(ROOT/gen.FORGE/f"metals/{metal}.json")["material"]
+                    self.assertIn(f'"{material}", new Cut("{item}", {count})', registration)
+                    self.assertEqual(row["result"] in filing, name not in {"barrel_section", "connecting_rod"})
+        for part in PATTERNS:
+            row = load(PARTS/f"rough_{part.name}.json")
+            self.assertEqual(row["ingots"], part.units)
+            if part.assembly:
+                recipe = load(REC/f"fitting/{part.name}.json")
+                self.assertEqual(recipe["key"]["X"]["item"], "exile_tinkers:fitted_"+part.name)
+                self.assertEqual(recipe["result"]["id"], part.assembly[2])
+                self.assertEqual(set("".join(recipe["pattern"]))-{" "}, set(recipe["key"]))
+        self.assertEqual(STOCK["shaft"]["steel"], ("exile_core:steel_rod", 2))
+        self.assertEqual(STOCK["wire_blank"]["electrum"], ("createaddition:electrum_wire", 2))
+        self.assertEqual(load(REC/"fitting/shield_boss.json")["extra_materials"], ["tconstruct:iron"])
+        piston = load(REC/"fitting/connecting_rod.json")
+        self.assertEqual(piston["key"]["P"], {"tag":"c:plates/steel"})
+        self.assertEqual(piston["key"]["Z"], {"tag":"c:nuggets/zinc"})
+
     def test_outlines(self):
         for name in list(EQUIPMENT) + ["rough_"+s.name for s in SHAPES]+["rough_gear"]:
             row = load(PARTS/(name+".json"))

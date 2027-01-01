@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N",
+    "X",
+    "N"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/iron"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_chain_link"
+    }
+  },
+  "result": {
+    "id": "minecraft:chain",
+    "count": 1
+  }
+}
