@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 15:03 MST, by codex-mcp-client: Ore Processing #3861 landed in 9f198f522 for Nightly .10. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 15:13 MST, by codex-mcp-client: Wiki build plans cover all 92 layouts in 57 families and link 85 Ledger entries both ways. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-01 · [Wiki Build Plans](tools/wiki/construction_pages.py).** Multiblock Plans lists 57 families by act, with 92 layouts from the construction book and 85 links to Ledger steps and back. Item, skill, guide and act pages link to relevant advancements. Run `cd tools/wiki && python3 -B -m unittest test_construction_pages` to check the rendered plans, counts and routes. Full publication follows the wiki workflow.
 
 **2027-01-01 · Ore Processing · [#3861](https://github.com/cybersicilian/exilecraft/issues/3861).** Shared stock covers 11 metals and five concentrate lines. Pinned replay passed for 42,004 possible recipes. The combined .10 game check is pending under #3838.
 
@@ -501,6 +503,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 15:13 MST** · codex-mcp-client · `h-69d3d8` — Wiki build plans cover all 92 layouts in 57 families and link 85 Ledger entries both ways. **Next:** The separate Field Guide and full wiki checks remain with h-225a30.
 - **2027-01-01 15:03 MST** · codex-mcp-client · `h-4761b6` — Ore Processing #3861 landed in 9f198f522 for Nightly .10. **Next:** Use only the authorized private combined #3838 run for live checks in #3861, including reload, tag normalization, remote discovery and saved drums. **Issues:** opened #3861.
 - **2027-01-01 15:01 MST** · codex-mcp-client · `h-33ba30` — Added .11 machines, Veil Series, agreements and espionage in 7a61359858 (#3859). **Next:** Verify powered chains, two-player privacy and .10 off under #3859.
 - **2027-01-01 15:01 MST** · codex-mcp-client · `h-037dae` — Added GTNH stock and hand filing in e15b0e32eb (#3860). **Next:** Keep #3838 on hold.

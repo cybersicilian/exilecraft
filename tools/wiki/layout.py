@@ -36,7 +36,7 @@ def rail(site: Site) -> Navigation:
     top = w["guides"]
     loose = [g for g in top if not g.get("grp")]
     out = ['<h4>Wiki</h4>', a("index.html", "Main Page"), a("field-guide.html", "Field Guide"),
-           a("advancements.html", "Advancement Map"),
+           a("advancements.html", "Advancement Map"), a("multiblocks.html", "Multiblock Plans"),
            *(a(site.href(g["s"]), g["t"]) for g in loose[:4]),
            '<h4>Browse</h4>', *(a(site.href(cat_slug(TYPE[k])), site.category_label(TYPE[k]), cnt[k]) for k in BROWSE if cnt[k])]
     if loose[4:]:

@@ -240,6 +240,8 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     if not data["meta"].get("reference"):
         from player_content import prepare
         prepare(site, atlas)
+    from construction_pages import ConstructionPages
+    construction = ConstructionPages(atlas)
     get_art = _art(art, out)
 
     css, js = (HERE / "web" / "wiki.css").read_bytes(), (HERE / "web" / "wiki.js").read_bytes()
@@ -262,6 +264,7 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     written = set()
 
     def write(name: str, page_title: str, body: str, desc: str = "", cls: str = "") -> None:
+        body = construction.annotate(name, body)
         if name == SKILLS + ".html":
             from wiki_symbols import heading_icons
             body = heading_icons(site, body)
@@ -310,6 +313,7 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
             " ".join(dict.fromkeys([p.get("id") or ""] + [v[0] for v in p.get("var") or []] + held.get(p["s"], [])))] for p in data["pages"]]
     # Topic words are separate from registry IDs used by the in-game lookup.
     idx += [[g["t"], g["s"], "Guide", "", "", g.get("topics", "")] for g in data["guides"]]
+    idx += construction.write(write, title)
     idx += atlas.write(write, title, out)
     idx += field.write(write_table, title, out)
     from recipe_chain import publish
