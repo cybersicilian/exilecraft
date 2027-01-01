@@ -1,0 +1,44 @@
+{
+  "parent": "exile_core:landfall/root",
+  "display": {
+    "icon": {
+      "id": "exile_core:riddle_mesh"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.sifter_mesh"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.sifter_mesh.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:riddle_mesh",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/twist"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

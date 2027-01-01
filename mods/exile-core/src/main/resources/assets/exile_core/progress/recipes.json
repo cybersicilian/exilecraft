@@ -1329,6 +1329,15 @@
   "exile_core:landfall/shingles": [
     "exile_core:roof_shingles"
   ],
+  "exile_core:landfall/sifter_frame": [
+    "exile_core:riddle_mesh",
+    "minecraft:cobblestone",
+    "minecraft:oak_log",
+    "minecraft:stripped_oak_log"
+  ],
+  "exile_core:landfall/sifter_mesh": [
+    "exile_core:riddle_mesh"
+  ],
   "exile_core:landfall/sown": [
     "minecraft:wheat_seeds"
   ],

@@ -22,6 +22,21 @@ class PlayerWikiTests(unittest.TestCase):
         self.assertEqual(player_page('<img src="redstone.png" alt="Redstone Dust">'),
                          '<img src="redstone.png" alt="Cinnabar Dust">')
 
+    def test_imported_wiring_instructions_before_linking(self):
+        from player_text import lookup_label, player_line
+        for raw, expected in (
+            ("A redstone signal", "A signal"), ("a cinnabar pulse", "a signal pulse"),
+            ("Cinnabar Dust", "Cinnabar Dust"), ("comparator signal", "output signal"),
+            ("Select the Train Track then place the Observer nearby",
+             "Select the Train Track then place the Train Observer nearby"),
+            ("A comparator can be used to read the current battery level", ""),
+        ):
+            self.assertEqual(player_line(raw), expected)
+        for dial in ("Stressometer", "Speedometer"):
+            self.assertIn("Extract", player_line(f"Comparators can emit signals relative to the {dial}"))
+        self.assertEqual(lookup_label("minecraft:comparator", "Signal Comparator"), "Check a Storage Level")
+        self.assertEqual(lookup_label("create:content_observer", "Smart Observer"), "Smart Observer")
+
     def test_guide_references_keep_only_named_survivors(self):
         items = [{"id": "q:crate", "change": "keep", "act": 1, "station": "create:mechanical_press"},
                  {"id": "q:replaced", "change": "merge"}, {"id": "q:unused", "change": "keep"},
