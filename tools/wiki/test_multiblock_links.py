@@ -69,6 +69,19 @@ class MultiblockLinks(unittest.TestCase):
         self.assertIn("frame_escapement_mill.html", self.html["field-escapement-mill-works.html"])
         self.assertNotIn("frame_kiln.html", self.html["field-pit-kiln.html"])
 
+    def test_fortifications_return_to_their_controller(self):
+        for host, layouts in self.plans.families.items():
+            if not host.startswith("exile_core:fortifications/"):
+                continue
+            for layout in layouts:
+                controller = layout["choices"][layout["ctrl"]]
+                guide = next(row for row in self.book.current if controller in row.get("targets", []))
+                self.assertIn(self.plans.plan_link(host), self.book.build_plans[guide["id"]])
+                for step in self.plans.act_steps(host):
+                    self.assertEqual(self.atlas.walkthroughs[step], self.book.item(guide["id"]))
+        self.assertNotIn("musket_emplacement", self.book.ledger_links("G103"))
+        self.assertNotIn("archers_nest", self.book.ledger_links("G104"))
+
     def test_shared_recipe_references(self):
         self.assertEqual(self.book.ledger_links("E020", "E037", "N011").count("sifter_mesh.html"), 1)
         for key, step in (("catalytic-plant", "frame_catalytic_plant"), ("ritual-cairn", "frame_heartblood_circle"),

@@ -52,7 +52,7 @@ def connect(plans: ConstructionPages, book: FieldGuide) -> None:
     goals: dict[str, dict[str, None]] = defaultdict(dict)
     builds: dict[str, dict[str, None]] = defaultdict(dict)
 
-    def bind(key: str, family: str) -> None:
+    def bind(key: str, family: str, *, primary: bool = False) -> None:
         host = family if ":" in family else "exile_core:" + family
         if host not in plans.families:
             raise ValueError(f"Unknown Field Guide build {host} for {key}")
@@ -60,15 +60,26 @@ def connect(plans: ConstructionPages, book: FieldGuide) -> None:
         for step in plans.steps[host]:
             if step != atlas.roots[step]:
                 goals[key][step] = None
+                if primary:
+                    atlas.walkthroughs[step] = book.item(key)
 
     # The first entry is the primary walkthrough for the return trip.
     for family, keys in HOSTS.items():
         primary, *related = keys.split()
-        bind(primary, family)
-        for step in goals[primary]:
-            atlas.walkthroughs[step] = book.item(primary)
+        bind(primary, family, primary=True)
         for key in related:
             bind(key, family)
+    # Fortifications share controllers. Match the exact block used to inspect
+    # each post, not the ammunition supply or the advancement's display icon.
+    controls = {item: row["id"] for row in book.current if row["section"] == "town"
+                for item in row.get("targets", [])}
+    for host, layouts in plans.families.items():
+        if not host.startswith("exile_core:fortifications/"):
+            continue
+        for layout in layouts:
+            if key := controls.get(layout["choices"][layout["ctrl"]]):
+                bind(key, host, primary=True)
+
     # Specific steps can return to a more precise guide than the whole family.
     for step, keys in STEPS.items():
         if step in atlas.nodes:
