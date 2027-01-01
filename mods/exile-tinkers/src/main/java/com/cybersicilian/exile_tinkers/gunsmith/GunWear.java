@@ -39,7 +39,9 @@ public final class GunWear {
         int durability = MaterialRegistry.getInstance()
                 .<HeadMaterialStats>getMaterialStats(build.barrel().materialId(), HeadMaterialStats.ID)
                 .map(HeadMaterialStats::durability).orElse(0);
-        return com.cybersicilian.exile.rules.gunsmithing.GunWear.shots(durability);
+        double strength=com.cybersicilian.exile_tinkers.forge.ComponentMaterials.of(build.barrel().materialId().toString())
+                .map(barrel->.9+.2*barrel.resilience()).orElse(1d);
+        return com.cybersicilian.exile.rules.gunsmithing.GunWear.shots(durability*strength);
     }
 
     /** A dry test reads the installed grade, without advancing the random sequence. */

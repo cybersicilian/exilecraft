@@ -96,6 +96,35 @@ class DiscoveryTest {
         assertEquals(UNRESOLVED,world.read(copper.contact(crystal,true,20,41).orElseThrow()).result());
     }
 
+    @Test void passiveEventsCannotWidenAnEstablishedRange() throws IOException {
+        world.observe(event,false,judge("COUPLE"),Runnable::run);
+        assertEquals(COUPLE,world.read(event).result());
+        var loaded=Discovery.restore(world.weights(),world.journal(),()->{});
+        for (var changed:List.of(copper.contact(crystal,true,21,40).orElseThrow(),
+                                  copper.contact(crystal,true,20,41).orElseThrow())) {
+            var seen=loaded.observe(changed,false,(q,s,m)->{ throw new AssertionError("automatic widening"); },Runnable::run);
+            assertEquals(UNRESOLVED,seen.result());
+            assertEquals(UNRESOLVED,loaded.observe(changed,true,judge("SCATTER"),Runnable::run).result());
+            assertEquals(SCATTER,loaded.read(changed).result());
+        }
+        assertEquals(3,loaded.revision());
+        assertEquals(1,world.revision());
+    }
+
+    @Test void rollbackRejectsLateAnswersAndUnrelatedChoices() {
+        world.observe(event,true,judge("INERT"),Runnable::run);
+        var delayed=new CompletableFuture<Optional<Map<String,String>>>();
+        var other=copper.contact(crystal,true,24,40).orElseThrow();
+        world.observe(other,true,(q,s,m)->delayed,Runnable::run);
+        assertTrue(world.rollback());
+        delayed.complete(Optional.of(Map.of("response","COUPLE")));
+        assertEquals(UNRESOLVED,world.read(other).result());
+        world.observe(other,true,(q,s,m)->CompletableFuture.completedFuture(
+                Optional.of(Map.of("response","COUPLE","other","STABLE"))),Runnable::run);
+        assertEquals(0,world.revision());
+        assertEquals(UNAVAILABLE,world.observe(other,true,null,Runnable::run).status());
+    }
+
     @Test void protocolRoundTrip() {
         JudgeService wire=(question,state,schema)->{
             var body=com.cybersicilian.exile.rules.judge.JevProtocol.build("jev-latest",question,state,schema,List.of()).orElseThrow();

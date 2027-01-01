@@ -45,16 +45,18 @@ public final class MakeupData extends SimpleJsonResourceReloadListener {
 
     private static volatile MakeupTable table = MakeupTable.EMPTY;
     private static volatile Map<String, List<String>> base;
-    private static volatile Map<String, Material.Form> forms = Map.of();
+    private static volatile MaterialCatalog catalog=new MaterialCatalog();
 
     public static java.util.Optional<Material> material(ResourceLocation id) {
-        return Material.resolve(id.toString(), of(id), forms.get(id.toString()));
+        return catalog.material(id.toString());
     }
 
-    private static void structures(JsonElement json, Map<String,Material.Form> target) {
-        if (json == null || !json.getAsJsonObject().has("forms")) return;
-        json.getAsJsonObject().getAsJsonObject("forms").entrySet().forEach(e ->
-                target.put(ResourceLocation.parse(e.getKey()).toString(), Material.Form.valueOf(e.getValue().getAsString())));
+    public static com.cybersicilian.exile.rules.matter.Assembly.Response assembly(ResourceLocation id) {
+        return catalog.response(id.toString());
+    }
+
+    public static List<String> constituents(ResourceLocation id) {
+        return catalog.constituents(id.toString());
     }
 
     private MakeupData() { super(new Gson(), DIR); }
@@ -74,9 +76,10 @@ public final class MakeupData extends SimpleJsonResourceReloadListener {
         Map<String, Map<String, Integer>> rows = new HashMap<>();
         files.forEach((file, json) -> read(file.toString(), json, compounds, rows));
         if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
-            Map<String, Material.Form> next = new HashMap<>();
-            files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> structures(e.getValue(),next));
-            forms = Map.copyOf(next);
+            var next=new MaterialCatalog();
+            files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> next.read(e.getValue()));
+            next.checkRecipes(rm);
+            catalog=next;
         }
         table = build(compounds, rows);
         if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED)
@@ -88,9 +91,9 @@ public final class MakeupData extends SimpleJsonResourceReloadListener {
         Map<String, Makeup.Compound> compounds = new LinkedHashMap<>();
         Map<String, Map<String, Integer>> rows = new HashMap<>();
         if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
-            Map<String, Material.Form> next = new HashMap<>();
-            structures(jar(BUILT_IN.replace("compounds.json", "structures.json")),next);
-            forms = Map.copyOf(next);
+            var next=new MaterialCatalog();
+            next.read(jar(BUILT_IN.replace("compounds.json","structures.json")));
+            catalog=next;
         }
         JsonElement json = jar(BUILT_IN);
         if (json != null) read(BUILT_IN, json, compounds, rows);

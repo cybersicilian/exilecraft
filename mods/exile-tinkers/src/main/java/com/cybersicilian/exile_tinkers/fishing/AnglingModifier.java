@@ -41,7 +41,10 @@ public final class AnglingModifier extends NoLevelsModifier implements Attribute
 
     /** Fishing power this rod adds in a hand. */
     public static double power(IToolStackView tool) {
-        return tool.getMaterials().size() == 0 ? 0.0 : power(tool.getMaterial(0).get().getTier());
+        if (tool.getMaterials().size()==0) return 0;
+        double nativePower=power(tool.getMaterial(0).get().getTier());
+        return com.cybersicilian.exile_tinkers.forge.ComponentMaterials.at(tool,0)
+                .map(limb->nativePower*(.9+.2*limb.flex())).orElse(nativePower);
     }
 
     @Override

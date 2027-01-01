@@ -1,6 +1,13 @@
 package com.cybersicilian.exile_tinkers.station;
 
 import com.cybersicilian.exile_core.worktop.Worktop;
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.forging.Temper;
+import com.cybersicilian.exile_tinkers.forge.Forge;
+import com.cybersicilian.exile_tinkers.forge.Forged;
+import com.cybersicilian.exile_tinkers.forge.ForgedTools;
+import com.cybersicilian.exile_tinkers.forge.PartGrades;
+import java.util.Optional;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import com.mojang.authlib.GameProfile;
@@ -45,6 +52,79 @@ public final class StationGameTest {
     private StationGameTest() {
     }
 
+    @GameTest(template="empty",batch="material_interactions")
+    public static void replacingStampedHeadRemovesItsTemper(GameTestHelper h) {
+        if (!com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+            h.succeed();
+            return;
+        }
+        var pick=pickaxe(h);
+        var parts=Salvage.parts(pick);
+        var plain=parts.getFirst().copy();
+        var stamp=new Forged(ForgeQuality.FINE,Optional.of(Temper.STRAW),"Test",ResourceLocation.parse("tconstruct:copper"));
+        parts.getFirst().set(Forge.FORGED.get(),stamp);
+        var built=ToolStack.from(pick);
+        ForgedTools.apply(built,parts,Optional.empty());
+        built.updateStack(pick);
+        var lookup=h.getLevel().registryAccess();
+        var loaded=ItemStack.parseOptional(lookup,(net.minecraft.nbt.CompoundTag)pick.save(lookup));
+        var recovered=Salvage.parts(loaded);
+        h.assertTrue(recovered.size()==3 && stamp.equals(recovered.getFirst().get(Forge.FORGED.get())),
+                "the stamp survived native stack serialization");
+        h.assertTrue(!recovered.get(1).has(Forge.FORGED.get()),"stamp stays with the head");
+        var tool=ToolStack.from(loaded);
+        var temper=ForgedTools.temperModifier(Temper.STRAW);
+        h.assertTrue(tool.getUpgrades().getLevel(temper)==1,"one temper");
+        h.assertTrue(PartGrades.swap(tool,0,plain),"plain replacement of the same material");
+        tool.rebuildStats();
+        tool.updateStack(loaded);
+        h.assertTrue(tool.getUpgrades().getLevel(temper)==0,"no free temper on the tool");
+        h.assertTrue(!Salvage.parts(loaded).getFirst().has(Forge.FORGED.get()),"no second stamp on salvage");
+        h.succeed();
+    }
+
+    @GameTest(template="empty",batch="material_interactions")
+    public static void visePreservesThePaidSurfaceOnce(GameTestHelper h) {
+        if (!com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+            h.succeed();
+            return;
+        }
+        h.setBlock(STATION,com.cybersicilian.exile_tinkers.vise.Vise.VISE.get());
+        var vise=(com.cybersicilian.exile_tinkers.vise.ViseBlockEntity)h.getBlockEntity(STATION);
+        var smith=worker(h);
+        var pick=pickaxe(h);
+        var facing=new com.cybersicilian.exile_tinkers.forge.HeadFacings();
+        var glass=com.cybersicilian.exile_core.chemistry.MakeupData.material(
+                ResourceLocation.parse("minecraft:glass")).orElseThrow();
+        h.assertTrue(facing.apply(pick,glass),"fixture attaches a single glass facing");
+        var expected=Salvage.parts(pick).getFirst();
+        var worn=ToolStack.from(pick);
+        worn.setDamage(worn.getCurrentDurability()/2);
+        worn.updateStack(pick);
+        int damage=worn.getDamage();
+        h.assertTrue(vise.clamp(smith,pick),"clamp the worn pick");
+        h.assertTrue(vise.lay(smith,part("repair_kit","tconstruct:copper",h)) && vise.strike(smith),"repair");
+        h.assertTrue(ToolStack.from(vise.clamped()).getDamage()<damage
+                && ItemStack.isSameItemSameComponents(expected,Salvage.parts(vise.clamped()).getFirst()),
+                "a repair is not a replacement");
+        var iron=part("pick_head","tconstruct:iron",h);
+        var stamp=new Forged(ForgeQuality.FINE,Optional.empty(),"Smith",tconstruct("iron"));
+        iron.set(Forge.FORGED.get(),stamp);
+        h.assertTrue(vise.lay(smith,iron) && vise.strike(smith),"swap an actual stamped iron head");
+        var tool=ToolStack.from(vise.clamped());
+        h.assertTrue(facing.backing(vise.clamped()).isPresent(),"new head is bare");
+        h.assertTrue(com.cybersicilian.exile_tinkers.chem.ToolCorrosion.kind(tool)
+                ==com.cybersicilian.exile.rules.chemistry.Corrosion.Kind.RUSTS,"wet wear sees the new majority");
+        h.assertTrue(smith.getInventory().items.stream().filter(s->ItemStack.isSameItemSameComponents(s,expected))
+                .mapToInt(ItemStack::getCount).sum()==1,"one faced copper head returned");
+        var lookup=h.getLevel().registryAccess();
+        var loaded=ItemStack.parseOptional(lookup,(net.minecraft.nbt.CompoundTag)vise.clamped().save(lookup));
+        var returned=Salvage.parts(loaded);
+        h.assertTrue(returned.size()==3 && stamp.equals(returned.getFirst().get(Forge.FORGED.get())),
+                "only the new stamp survives reload and salvage");
+        h.succeed();
+    }
+
     /** #3859. The enabled run must exercise all assertions. Also checks the unmodified salvage control on .10. */
     @GameTest(template="empty",batch="material_interactions")
     public static void bondedPickHeadSurvivesSalvage(GameTestHelper h) {
@@ -55,7 +135,7 @@ public final class StationGameTest {
             var facing=new com.cybersicilian.exile_tinkers.forge.HeadFacings();
             var nativePick=(IModifiable)stack.getItem();
             var grip=ToolBuildHandler.buildItemFromMaterials(nativePick,new MaterialNBT(List.of(
-                    variant("tconstruct:stone"),variant("tconstruct:copper"),variant("tconstruct:string"))));
+                    variant("tconstruct:rock#andesite"),variant("tconstruct:copper"),variant("tconstruct:string"))));
             h.assertTrue(facing.backing(grip).isEmpty(),"a conductive handle is not a metal head");
             var conductor=com.cybersicilian.exile_tinkers.modifier.Conduction.MATERIALS;
             h.assertTrue(!com.cybersicilian.exile_tinkers.compat.HeadMaterials.anyHeadIn(grip,conductor),
@@ -75,6 +155,8 @@ public final class StationGameTest {
             var glass=com.cybersicilian.exile_core.matter.MaterialBlocks.of(
                     net.minecraft.world.level.block.Blocks.GLASS.defaultBlockState()).orElseThrow();
             h.assertTrue(facing.backing(stack).isPresent(),"copper head eligible");
+            h.assertTrue(!facing.apply(stack,com.cybersicilian.exile_core.chemistry.MakeupData.material(
+                    ResourceLocation.parse("minecraft:quartz_block")).orElseThrow()),"a magical crystal is not a facing");
             h.assertTrue(facing.apply(stack,glass) && !facing.apply(stack,glass),"apply exactly once");
             var lookup=h.getLevel().registryAccess();
             var loaded=ItemStack.parseOptional(lookup,(net.minecraft.nbt.CompoundTag)stack.save(lookup));

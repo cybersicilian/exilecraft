@@ -67,8 +67,9 @@ public final class BurrowingModifier extends NoLevelsModifier implements Project
 
     static boolean borable(Level level, BlockPos pos, BlockState state) {
         float hardness = state.getDestroySpeed(level, pos);
-        return !state.isAir() && hardness >= 0 && hardness <= MAX_HARDNESS && !state.hasBlockEntity()
-                && !state.is(UNBURROWABLE);
+        if (state.isAir() || hardness < 0 || hardness > MAX_HARDNESS || state.hasBlockEntity()
+                || state.is(UNBURROWABLE)) return false;
+        return com.cybersicilian.exile_core.matter.MaterialBlocks.workHardness(level,pos,state,hardness)<=MAX_HARDNESS;
     }
 
     private static boolean allowed(Level level, BlockPos pos, BlockState state, @Nullable Entity shooter) {

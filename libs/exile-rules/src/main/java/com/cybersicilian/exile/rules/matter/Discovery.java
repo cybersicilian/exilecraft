@@ -31,6 +31,15 @@ public final class Discovery {
     private final Map<Trial,Response> evidence = new LinkedHashMap<>();
     private final Map<Trial,Status> pending = new LinkedHashMap<>();
     private final Map<Trial,Object> active = new HashMap<>();
+
+    // The first incidental observation can open a line of research. After that, changing room
+    // conditions needs a deliberate trial. Derive this index from evidence, never from predictions.
+    private final Set<String> established=new HashSet<>();
+    private static String family(Trial t) {
+        String key=t.input.context();
+        int climate=key.lastIndexOf("/gameHumidityPct=");
+        return climate<0?key:key.substring(0,climate);
+    }
     private WorldWeights model = new WorldWeights();
     private final Runnable dirty;
 
@@ -50,11 +59,18 @@ public final class Discovery {
         Reading before=read(trial);
         if (before.status==Status.APPROVED || before.status==Status.REVIEW || active.containsKey(trial)
                 || (!controlled && pending.containsKey(trial))) return before;
+        if (!controlled && (established.contains(family(trial))
+                || active.keySet().stream().anyMatch(t->family(t).equals(family(trial))))) return before;
         if (model.size()>=LIMIT || (!pending.containsKey(trial) && pending.size()>=QUEUE))
             return new Reading(UNRESOLVED,before.hypothesis,Status.FULL);
         pending.put(trial,Status.UNAVAILABLE);
         dirty.run();
-        if (active.size()>=MAX_FLIGHT || judge.checksRemaining()<=0) return read(trial);
+        if (active.size()>=MAX_FLIGHT || judge==null) return read(trial);
+        try {
+            if (judge.checksRemaining()<=0) return read(trial);
+        } catch (RuntimeException unavailable) {
+            return read(trial);
+        }
         Object token=new Object();
         active.put(trial,token);
         pending.put(trial,Status.PENDING);
@@ -90,6 +106,7 @@ public final class Discovery {
             WorldWeights next=model.with(List.of(t.input),r);
             if (next.forward(t.input)!=r) { pending.put(t,Status.REVIEW); return; }
             evidence.put(t,r);
+            established.add(family(t));
             model=next;
             pending.remove(t);
             return;
@@ -105,6 +122,8 @@ public final class Discovery {
         pending.replaceAll((t,s)->s==Status.PENDING ? Status.UNAVAILABLE : s);
         Trial last=new ArrayList<>(evidence.keySet()).getLast();
         evidence.remove(last);
+        established.clear();
+        evidence.keySet().forEach(t->established.add(family(t)));
         model=model.without(model.size()-1);
         if (pending.size()<QUEUE) pending.put(last,Status.UNAVAILABLE);
         dirty.run();
@@ -149,6 +168,7 @@ public final class Discovery {
                 Response r=Response.valueOf(in.readUTF());
                 if (!t.process.choices.contains(r) || d.evidence.put(t,r)!=null || d.model.forward(t.input)!=r)
                     throw new IOException("Incompatible material evidence");
+                d.established.add(family(t));
                 verified=verified.with(List.of(t.input),r);
             }
             if (!Arrays.equals(weights,verified.save())) throw new IOException("Detector order or scope changed");

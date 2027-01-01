@@ -60,6 +60,19 @@ public final class ForgedTools {
         for (int i = 1; i <= count && i < inventory.getContainerSize(); i++) {
             parts.add(inventory.getItem(i));
         }
+        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+            ToolStack assembled=ToolStack.from(result);
+            // Repair and modifier recipes can also return the held tool. Do not treat those as a new assembly.
+            if (inventory.getItem(0).is(result.getItem())) return;
+            for (int i=0;i<parts.size();i++) if (PartState.matches(assembled,i,parts.get(i)))
+                PartState.surface(result,i,parts.get(i));
+            if (parts.stream().noneMatch(p->!p.isEmpty() && p.has(Forge.FORGED.get()))) {
+                boolean changed=false;
+                for (int i=0;i<parts.size();i++) changed|=PartState.record(assembled,i,parts.get(i));
+                if (changed) assembled.updateStack(result);
+                return;
+            }
+        }
         if (parts.stream().noneMatch(p -> !p.isEmpty() && p.has(Forge.FORGED.get()))) {
             return;   // nothing made by hand: the station's tool is as Tinkers made it
         }

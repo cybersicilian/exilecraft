@@ -31,6 +31,7 @@ public final class Experiments {
     public interface Facing {
         Optional<Material> backing(ItemStack tool);
         boolean apply(ItemStack tool,Material face);
+        List<String> examine(ItemStack tool);
     }
     private static Facing facing;
     public static void facing(Facing handler) { facing=handler; }
@@ -38,11 +39,15 @@ public final class Experiments {
     static void init() {
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event)-> {
             var node=Commands.literal("materials");
-            for (String action:List.of("pulse","bond","notes","inspect")) {
+            for (String action:List.of("pulse","bond","notes","inspect","parts")) {
                 node.then(Commands.literal(action).executes(ctx->perform(ctx.getSource().getPlayerOrException(),action)));
             }
             node.then(Commands.literal("copy").then(Commands.argument("page",IntegerArgumentType.integer(1,16))
                     .executes(ctx->copy(ctx.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(ctx,"page")-1))));
+            node.then(Commands.literal("audit").requires(s->s.hasPermission(2))
+                    .executes(ctx->audit(ctx.getSource(),""))
+                    .then(Commands.argument("filter",com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                            .executes(ctx->audit(ctx.getSource(),ctx.getArgument("filter",String.class)))));
             node.then(Commands.literal("rollback").requires(s->s.hasPermission(2)).executes(ctx->{
                 var d=MaterialArchive.get(ctx.getSource().getServer()).research();
                 boolean ok=d!=null && d.rollback();
@@ -51,6 +56,11 @@ public final class Experiments {
             }));
             event.getDispatcher().register(Commands.literal("exile").then(node));
         });
+    }
+
+    private static int audit(net.minecraft.commands.CommandSourceStack source,String filter) {
+        source.sendSuccess(()->Component.literal(MaterialBlocks.inventory(filter.trim())),false);
+        return 1;
     }
 
     private static int say(ServerPlayer player,String text) {
@@ -82,17 +92,45 @@ public final class Experiments {
             }
             return 1;
         }
+        if (action.equals("parts")) {
+            var held=p.getMainHandItem();
+            var rows=facing==null?List.<String>of():facing.examine(held);
+            if (rows.isEmpty()) return say(p,"Hold an assembled tool or a material part.");
+            for (String row:rows) {
+                archive.record(p,row);
+                say(p,row);
+            }
+            return 1;
+        }
         if (!(p.pick(4,0,false) instanceof BlockHitResult hit) || hit.getType()!=HitResult.Type.BLOCK)
             return say(p,"Look at the apparatus.");
         BlockPos pos=hit.getBlockPos();
         if (!level.isLoaded(pos) || !level.mayInteract(p,pos)) return 0;
         if (action.equals("inspect")) {
-            var m=MaterialBlocks.of(level.getBlockState(pos));
-            if (m.isEmpty()) return say(p,"Structure unresolved.");
-            var sample=m.get();
-            return say(p,sample.form()+" · "+(sample.sorption()>.4?"porous":"dense")+" · "
-                    +(sample.conductivity()>.4?"conductive":"low conduction"));
+            var state=MaterialBlocks.exposed(level,pos,level.getBlockState(pos));
+            var id=BuiltInRegistries.BLOCK.getKey(state.getBlock());
+            var m=MaterialBlocks.surface(level,pos,state);
+            String report;
+            if (m.isPresent()) {
+                var sample=m.get();
+                report=sample.id()+" · "+sample.form()+" · "+(sample.sorption()>.4?"porous":"dense")+" · "
+                        +(sample.conductivity()>.4?"conductive":"low conduction");
+            } else {
+                var shell=MakeupData.assembly(id);
+                if (shell.coverage()==0) return say(p,"Structure unresolved.");
+                report=id+" · "+Math.round(100*shell.coverage())+"% of component slots identified";
+            }
+            if (com.cybersicilian.exile_core.compat.GoggleSight.sees(p)
+                    || BuiltInRegistries.ITEM.getKey(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD)
+                            .getItem()).toString().equals("create:goggles")) {
+                var ambient=air(level,pos.relative(hit.getDirection()));
+                report+=" · air "+ambient.degree+" °C · "+ambient.humidity+"% game humidity";
+            }
+            archive.record(p,report);
+            say(p,report);
+            return 1;
         }
+        if (!p.mayBuild()) return say(p,"You cannot work here.");
         if (action.equals("bond")) return bond(p,archive,pos);
         ItemStack payment=p.getMainHandItem();
         if (!payment.is(Items.REDSTONE) || !payment.getComponentsPatch().isEmpty())
@@ -111,10 +149,10 @@ public final class Experiments {
         var tool=p.getMainHandItem();
         var sample=p.getOffhandItem();
         if (facing==null || !level.getBlockState(pos).is(Blocks.SMITHING_TABLE) || tool.getCount()!=1
-                || sample.isEmpty() || !sample.getComponentsPatch().isEmpty())
+                || sample.isEmpty() || sample.hasCraftingRemainingItem() || !sample.getComponentsPatch().isEmpty())
             return say(p,"At a smithing table, hold a metal-headed tool and plain facing material.");
         var back=facing.backing(tool);
-        var face=Material.resolve(BuiltInRegistries.ITEM.getKey(sample.getItem()).toString(),MakeupData.of(sample));
+        var face=MakeupData.material(BuiltInRegistries.ITEM.getKey(sample.getItem()));
         if (back.isEmpty() || face.isEmpty()) return say(p,"No eligible bare head or facing.");
         Air air=air(level,pos.above());
         var trial=back.get().bond(face.get(),air.degree,air.humidity);
@@ -159,7 +197,7 @@ public final class Experiments {
         if (source.isEmpty() || source.get().conductivity()<.5) return false;
         for (Direction direction:Direction.values()) {
             BlockPos at=pos.relative(direction);
-            if (!level.isLoaded(at)) continue;
+            if (!level.isLoaded(at) || (player!=null && !level.mayInteract(player,at))) continue;
             var state=level.getBlockState(at);
             if (!state.hasProperty(BlockStateProperties.AXIS)
                     || state.getValue(BlockStateProperties.AXIS)!=direction.getAxis()) continue;

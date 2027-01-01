@@ -180,14 +180,24 @@ public final class RoomClimates {
             if (s.isAir()) return;
             block(at, s);
             shellBlocks++;
+            s = com.cybersicilian.exile_core.matter.MaterialBlocks.exposed(level, at, s);
             boolean glass = s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES);
-            var material = com.cybersicilian.exile_core.matter.MaterialBlocks.of(s);
+            var material = com.cybersicilian.exile_core.matter.MaterialBlocks.surface(level,at,s);
             if (material.isPresent()) {
-                var wall = material.get();
+                var wall = com.cybersicilian.exile_core.matter.MaterialBlocks.shell(s,material.get());
                 insulation += wall.insulation();
                 mass += wall.mass();
-                sorption += wall.sorption();
-            } else insulation += glass ? 0.0 : s.is(INSULATING) ? 1.0 : 0.5;
+                sorption += wall.availablePores();
+            } else {
+                double nativeValue = glass ? 0.0 : s.is(INSULATING) ? 1.0 : 0.5;
+                if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+                    var shell = com.cybersicilian.exile_core.chemistry.MakeupData.assembly(
+                            net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()));
+                    insulation += shell.insulation() + (1-shell.coverage()) * nativeValue;
+                    mass += shell.mass();
+                    sorption += shell.pores();
+                } else insulation += nativeValue;
+            }
             if (glass && level.canSeeSky(at.above())) skyGlass++;
         }
 

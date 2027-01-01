@@ -7,7 +7,6 @@ import com.cybersicilian.exile_core.matter.MaterialBlocks;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.*;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -22,6 +21,7 @@ public final class HeadFacings implements Experiments.Facing {
 
     public static void init() {
         if (!MaterialBlocks.ENABLED) return;
+        ComponentMaterials.init();
         Experiments.facing(new HeadFacings());
         MaterialBlocks.cutting(HeadFacings::cutting);
     }
@@ -42,40 +42,59 @@ public final class HeadFacings implements Experiments.Facing {
         return !stack.isEmpty() && stack.getItem() instanceof IModifiable && ToolStack.isInitialized(stack);
     }
 
+    /** Describe visible physical responses only. Do not expose forge records, recipes or world predictions. */
+    @Override public List<String> examine(ItemStack stack) {
+        if (!MaterialBlocks.ENABLED || stack.isEmpty()) return List.of();
+        if (!built(stack)) {
+            if (!(stack.getItem() instanceof slimeknights.tconstruct.library.tools.part.IToolPart)) return List.of();
+            var id=slimeknights.tconstruct.library.tools.part.IMaterialItem.getMaterialFromStack(stack);
+            return List.of(describe("Loose part",ComponentMaterials.of(id.toString())));
+        }
+        var tool=ToolStack.from(stack);
+        var types=slimeknights.tconstruct.library.tools.definition.module.material.ToolPartsHook.parts(tool.getDefinition());
+        var rows=new ArrayList<String>();
+        for (int i=0;i<Math.min(16,tool.getMaterials().size());i++) {
+            String part=i<types.size() && types.get(i) instanceof net.minecraft.world.item.Item item
+                    ?net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath().replace('_',' '):"part";
+            String label=(i+1)+" · "+part;
+            var surface=resolve(tool,i,faceAt(tool,i));
+            rows.add(describe(label,ComponentMaterials.at(tool,i))
+                    +surface.map(m->" · "+m.form().name().toLowerCase(Locale.ROOT)+" facing").orElse(""));
+        }
+        return List.copyOf(rows);
+    }
+
+    private static String describe(String part,Optional<Material> resolved) {
+        return part+resolved.map(m->" · "+m.form().name().toLowerCase(Locale.ROOT)
+                +(m.conductivity()>=.2?" · conductive":" · low conduction")
+                +(m.flex()>.5?" · flexible":" · stiff")).orElse(" · unresolved");
+    }
+
     @Override public Optional<Material> backing(ItemStack stack) {
         if (!built(stack)) return Optional.empty();
         var tool=ToolStack.from(stack);
         int i=head(tool);
         if (i<0 || tool.isBroken() || !faceAt(tool,i).isEmpty()) return Optional.empty();
-        String material=tool.getMaterials().get(i).getId().toString();
-        for (var metal:ForgeTable.metals()) {
-            if (!metal.material().equals(material)) continue;
-            var ingots=BuiltInRegistries.ITEM.getTag(metal.tag());
-            if (ingots.isEmpty()) continue;
-            for (var item:ingots.get()) {
-                var m=Material.resolve(BuiltInRegistries.ITEM.getKey(item.value()).toString(),MakeupData.of(item.value()));
-                if (m.isPresent()) return m;
-            }
-        }
-        return Optional.empty();
+        return ComponentMaterials.at(tool,i).filter(m->m.form()==Material.Form.METAL);
     }
 
     @Override public boolean apply(ItemStack stack,Material face) {
-        if (backing(stack).isEmpty()) return false;
+        if (backing(stack).isEmpty() || !(face.form()==Material.Form.BRICK || face.form()==Material.Form.FIRED
+                || face.form()==Material.Form.GLASS)) return false;
         ToolStack tool=ToolStack.from(stack);
         int i=head(tool);
-        tool.getPersistentData().putString(slot(i),tool.getMaterials().get(i).getId()+"|"+face.id());
+        tool.getPersistentData().putString(slot(i),tool.getMaterials().get(i).getVariant()+"|"+face.id());
         tool.updateStack(stack);
         return true;
     }
 
     private static Optional<Material> resolve(ToolStack tool,int i,String raw) {
         if (i<0 || i>=tool.getMaterials().size()) return Optional.empty();
-        String prefix=tool.getMaterials().get(i).getId()+"|";
+        String prefix=tool.getMaterials().get(i).getVariant()+"|";
         if (!raw.startsWith(prefix)) return Optional.empty();
         ResourceLocation id=ResourceLocation.tryParse(raw.substring(prefix.length()));
         if (id==null) return Optional.empty();
-        return Material.resolve(id.toString(),MakeupData.of(id))
+        return MakeupData.material(id)
                 .filter(m->m.form()==Material.Form.BRICK || m.form()==Material.Form.FIRED || m.form()==Material.Form.GLASS);
     }
 
@@ -98,11 +117,13 @@ public final class HeadFacings implements Experiments.Facing {
     }
 
     static double cutting(ItemStack stack,Material target) {
-        if (!built(stack)) return 1;
+        if (!built(stack) || com.cybersicilian.exile_core.combat.Wielding.effectsOff(stack)) return 1;
         var tool=ToolStack.from(stack);
         int i=head(tool);
         if (i<0 || tool.isBroken()) return 1;
-        return resolve(tool,i,faceAt(tool,i))
-                .map(face->Math.clamp(1+.5*(face.work(false)-target.work(false)),.9,1.12)).orElse(1d);
+        var surface=resolve(tool,i,faceAt(tool,i));
+        if (surface.isPresent()) return Math.clamp(1+.5*(surface.get().work(false)-target.work(false)),.9,1.12);
+        return ComponentMaterials.at(tool,i).map(edge->Math.clamp(
+                1+.3*(edge.work(false)-target.work(false))+.08*(edge.resilience()-.5),.9,1.08)).orElse(1d);
     }
 }
