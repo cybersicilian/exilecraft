@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-12-31 15:34 MST, by codex-mcp-client: Fixed metals and retired vanilla observers (9866255c72, #3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 11:37 MST, by codex-mcp-client: Fixed #3852 tether chemistry by registry ID and preserved lead metal rows; focused tests pass. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -489,12 +489,17 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-12-31 15:34 MST** · codex-mcp-client · `h-adf5af` — Fixed metals and retired vanilla observers (9866255c72, #3838). **Next:** Test service arms after clearance.
-- **2026-12-31 15:33 MST** · codex-mcp-client · `h-4c5c56` — Storage cleanup verified 626e8a7a3ad582bddc69df63d699e6213406ff09 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
-- **2026-12-31 15:33 MST** · codex-mcp-client · `h-c51e29` — Storage cleanup verified eb13962182dffa232ae80e17aeeaa6e4be11a4dd on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
-- **2026-12-31 15:30 MST** · codex-mcp-client · `h-dbf7bb` — Storage cleanup verified 6e91ef8eaa74dd61bae75d0deb96bfffe1f1dd58 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-12-31 15:28 MST** · codex-mcp-client · `h-7b8a7b` — Storage cleanup verified 11699e2982ec0b858d2a05102d65cae99314d41f on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
+- **2027-01-01 11:37 MST** · codex-mcp-client · `h-08bd2c` — Fixed #3852 tether chemistry by registry ID and preserved lead metal rows; focused tests pass. **Next:** Regenerate the full table with verified pack jars and verify rendered wiki pages; #3852 remains open.
+- **2027-01-01 09:43 MST** · codex-mcp-client · `h-902f54` — Added opt-in .11 material interactions (#3859). **Next:** See docs/materials/README.md and #3859 for live Jev, game acceptance and unresolved coverage. **Issues:** opened #3859.
+- **2027-01-01 08:09 MST** · codex · `h-3c3b2b` — Verified 101 independent APFS file copies saving 18132992 bytes in idle unclaimed worktrees. **Next:** No replay.
+- **2026-12-31 20:54 MST** · codex-mcp-client · `h-883184` — exilecraft storage pass verified 152985 independent APFS copies among 113 idle claimed worktrees. **Next:** No repeat of this one-time cohort.
+- **2026-12-31 18:53 MST** · codex-mcp-client · `h-cc544d` — Restored named Spellforge controls and conditions and used the Ledger drop for Resonance in d0cfe617ea (#3850). **Next:** Verify both prices, hover and narration in the next authorized client.
+- **2026-12-31 17:48 MST** · codex-mcp-client · `h-07c502` — Dec 31 Mac maintenance. **Next:** Job local.mac-storage-care.worktrees is active.
+- **2026-12-31 16:43 MST** · codex-mcp-client · `h-267680` — Mac storage maintenance, 31 Dec 2026. **Next:** Local job local.mac-storage-care.worktrees retries every four hours.
+- **2026-12-31 16:39 MST** · me · `h-45d371` — Storage cleanup verified 2887c9f9b9d274ec5d5b32548248dff58e96d79c on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
+- **2026-12-31 16:31 MST** · codex-mcp-client · `h-3e0aa9` — Storage cleanup verified ae260b1eed6d468dc81bf1b18ab125c906845d9b on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
+- **2026-12-31 16:29 MST** · codex-mcp-client · `h-76e845` — Storage cleanup verified ecf9dcd48497ecd69973ddc7348f895afefc4a62 on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 <!-- /composite:deltas -->
 
 ## Updating this document
