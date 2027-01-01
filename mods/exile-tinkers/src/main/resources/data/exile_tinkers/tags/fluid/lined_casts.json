@@ -1,0 +1,48 @@
+{
+  "values": [
+    {
+      "id": "oritech:still_molten_adamant",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:molten_cinderite",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:molten_enderite",
+      "required": false
+    },
+    {
+      "id": "oritech:still_molten_energite",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:molten_forgotten_metal",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:molten_froststeel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:molten_nickel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:molten_prometheum",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:molten_scorchsteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:molten_starsteel",
+      "required": false
+    },
+    {
+      "id": "exile_tinkers:molten_titanium",
+      "required": false
+    }
+  ]
+}

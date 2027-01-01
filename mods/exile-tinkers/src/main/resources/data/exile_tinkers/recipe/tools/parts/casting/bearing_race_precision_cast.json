@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:bearing_race_precision_cast"
+  },
+  "item_cost": 2,
+  "result": "exile_tinkers:rough_bearing_race"
+}

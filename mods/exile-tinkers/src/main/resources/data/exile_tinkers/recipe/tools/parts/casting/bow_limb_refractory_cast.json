@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:bow_limb_refractory_cast"
+  },
+  "item_cost": 2,
+  "result": "tconstruct:bow_limb"
+}

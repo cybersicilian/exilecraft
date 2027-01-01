@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:molding_table",
+  "material": {
+    "tag": "tconstruct:casts/sand"
+  },
+  "pattern": {
+    "type": "tconstruct:material",
+    "match": {
+      "item": "exile_tinkers:rough_valve_wheel"
+    }
+  },
+  "result": "exile_tinkers:valve_wheel_sand_cast"
+}

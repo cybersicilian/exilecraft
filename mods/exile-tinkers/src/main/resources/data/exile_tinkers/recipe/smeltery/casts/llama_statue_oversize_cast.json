@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_tinkers:llama_statue_cast"
+    },
+    "P": {
+      "item": "tconstruct:scorched_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_tinkers:llama_statue_oversize_cast"
+  }
+}

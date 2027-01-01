@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:hammer_head_refractory_cast"
+  },
+  "item_cost": 8,
+  "result": "tconstruct:hammer_head"
+}

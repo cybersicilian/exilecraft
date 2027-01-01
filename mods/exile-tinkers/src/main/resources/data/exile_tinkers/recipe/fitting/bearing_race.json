@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "J J",
+    " X ",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "create:mechanical_bearing"
+    },
+    "J": {
+      "item": "exile_core:steel_gear"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_bearing_race"
+    }
+  },
+  "result": {
+    "id": "exile_core:jaw_bearing",
+    "count": 1
+  }
+}

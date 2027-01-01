@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    " AX"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "R": {
+      "tag": "c:screws"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_bracket"
+    }
+  },
+  "result": {
+    "id": "create:metal_bracket",
+    "count": 4
+  }
+}

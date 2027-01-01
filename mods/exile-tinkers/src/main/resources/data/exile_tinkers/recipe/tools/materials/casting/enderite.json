@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_fluid",
+  "output": "exile_tinkers:enderite",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/enderite"
+    }
+  ],
+  "fluid": {
+    "amount": 90,
+    "fluid": "exile_tinkers:molten_enderite"
+  },
+  "temperature": 1250
+}

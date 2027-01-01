@@ -6,14 +6,14 @@
       "name": "Create: Molten Metals (NeoForge port)",
       "subsystems": {
         "pour": {"name": "Create's melt and pour", "pillar": "make", "act": 1,
-          "role": "Every metal the pack melts (53) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. The mixer makes 12 alloys with up to two liquids and solid additions. Act 5 and later fluid alloys need a Keeper's Crucible against the basin.",
+          "role": "Every metal the pack melts (53) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, then flows by pump or faucet to the same Tinkers table or basin. The mixer makes 12 alloys with up to two liquids and solid additions. Act 5 and later fluid alloys need a Keeper's Crucible against the basin.",
           "leaf": "make: ingots; its molten fluids feed Tinkers' casting and Big Cannons' casts",
           "takes": [
             {"from": "tconstruct:smeltery", "via": "fluid", "what": "the one molten fluid per metal (#c:molten_*), and its units"},
-            {"from": "create:processing", "via": "gate", "what": "the heated mixer, the spout, the fan's splashing and the item drain"},
+            {"from": "create:processing", "via": "gate", "what": "heated mixing, pumping and legacy item draining"},
             {"from": "createbigcannons:artillery", "via": "fluid", "what": "molten cast iron and nethersteel, which Tinkers has no fluid for", "optional": true},
             {"from": "oritech:machines", "via": "fluid", "what": "molten adamant, energite and duratium (Act 7-8)", "optional": true},
-            {"from": "exile_tinkers:molten", "via": "fluid", "what": "the pack metals' own molten fluids (exile_tinkers:molten_*), and the one filled mold a pour makes"},
+            {"from": "exile_tinkers:molten", "via": "fluid", "what": "the pack metals' own molten fluids (exile_tinkers:molten_*), and recovery of old filled molds"},
             {"from": "exile_frontier:bosses", "via": "gate", "what": "a Keeper's Crucible touching the basin for Act 5 and later fluid alloys"}
           ]}
       }

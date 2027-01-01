@@ -88,6 +88,7 @@ public final class Forge {
     }
 
     public static void register(IEventBus modBus) {
+        WorkshopShapes.register(ITEMS);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);

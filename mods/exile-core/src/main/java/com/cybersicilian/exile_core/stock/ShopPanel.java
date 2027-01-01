@@ -77,7 +77,8 @@ final class ShopPanel {
         if (made.isEmpty()) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("stock"));
         if (!s.fits(made)) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("full")).pointing(cell(m, MachineShop.BINS), ItemStack.EMPTY);
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, Component.translatable(KEY + "why.cutting", s.kind().getHoverName(),
-                Component.translatable(KEY + "plan." + plan(m).name().toLowerCase(java.util.Locale.ROOT))));
+                s.kind().getItem() instanceof Machining.Blank ? made.getFirst().getHoverName()
+                        : Component.translatable(KEY + "plan." + plan(m).name().toLowerCase(java.util.Locale.ROOT))));
     }
 
     static MachinePanel.Flow flow(FormedMachine m) {

@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_fluid",
+  "output": "exile_tinkers:froststeel",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/froststeel"
+    }
+  ],
+  "fluid": {
+    "amount": 90,
+    "fluid": "exile_tinkers:molten_froststeel"
+  },
+  "temperature": 950
+}

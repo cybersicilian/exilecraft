@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "A"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_valve_wheel"
+    }
+  },
+  "result": {
+    "id": "create:copper_valve_handle",
+    "count": 1
+  }
+}

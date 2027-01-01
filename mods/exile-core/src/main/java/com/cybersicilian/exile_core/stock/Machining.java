@@ -24,9 +24,25 @@ import net.neoforged.neoforge.common.Tags;
 public final class Machining {
     private Machining() {}
 
+    /** A dedicated blank has one cut, independent of the stock splitter setting.
+     * Return one pass's output for one input, or EMPTY if it cannot be machined.
+     * The shop still owns power, batch size, space, simulation and extraction. */
+    public interface Blank {
+        ItemStack finish(ItemStack input);
+    }
+
+    private static final List<java.util.function.Predicate<ItemStack>> RESERVED =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Keep in-progress work out of the ordinary bar splitter, even if it uses an ingot as its carrier. */
+    public static void reserve(java.util.function.Predicate<ItemStack> inProgress) {
+        RESERVED.add(inProgress);
+    }
+
     /** What {@code piece} is as bar stock: an ingot, or at the laser grade a plate or a metal rod; null when it is none. */
     @Nullable
     public static PartsPlan.Bar bar(ItemStack piece, boolean laser) {
+        for (var reserved : RESERVED) if (reserved.test(piece)) return null;
         if (piece.is(Tags.Items.INGOTS)) return PartsPlan.Bar.INGOT;
         if (!laser) return null;
         if (piece.is(MetalStock.PLATES)) return PartsPlan.Bar.PLATE;
@@ -36,6 +52,7 @@ public final class Machining {
 
     /** Whether the rack takes {@code piece}: an ingot that presses or rolls, or at the laser grade a plate that draws or a rod that files. */
     public static boolean machines(ServerLevel level, ItemStack piece, boolean laser) {
+        if (piece.getItem() instanceof Blank blank) return !blank.finish(piece).isEmpty();
         PartsPlan.Bar bar = bar(piece, laser);
         if (bar == null) return false;
         return switch (bar) {
@@ -50,6 +67,14 @@ public final class Machining {
      * the plan asks a plate or a rod for nothing it reaches (no pass is spent handing the stock back).
      */
     public static List<ItemStack> parts(ServerLevel level, ItemStack piece, PartsPlan plan, int pieces, boolean laser) {
+        if (piece.getItem() instanceof Blank blank) {
+            if (pieces <= 0) return List.of();
+            ItemStack output = blank.finish(piece);
+            if (output.isEmpty()) return List.of();
+            List<ItemStack> batch = new ArrayList<>();
+            lay(batch, output, (long) pieces * output.getCount());
+            return List.copyOf(batch);
+        }
         PartsPlan.Bar bar = bar(piece, laser);
         if (bar == null || pieces <= 0 || !plan.works(bar) || !machines(level, piece, laser)) return List.of();
         int[] share = plan.split(pieces);

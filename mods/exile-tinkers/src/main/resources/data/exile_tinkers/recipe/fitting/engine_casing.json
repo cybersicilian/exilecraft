@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    " ZZ ",
+    "FAAS",
+    "XXXX"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_engine_casing"
+    },
+    "Z": {
+      "tag": "c:ingots/lead"
+    }
+  },
+  "result": {
+    "id": "create:steam_engine",
+    "count": 1
+  }
+}

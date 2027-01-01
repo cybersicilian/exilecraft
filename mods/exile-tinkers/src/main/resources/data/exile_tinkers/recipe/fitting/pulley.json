@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B",
+    "W",
+    "X"
+  ],
+  "key": {
+    "B": {
+      "item": "create:andesite_casing"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_pulley"
+    }
+  },
+  "result": {
+    "id": "create:rope_pulley",
+    "count": 1
+  }
+}

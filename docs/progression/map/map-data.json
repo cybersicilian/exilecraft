@@ -16331,7 +16331,7 @@
     {
      "to": "molten_metals:pour",
      "via": "gate",
-     "what": "the heated mixer, the spout, the fan's splashing and the item drain"
+     "what": "heated mixing, pumping and legacy item draining"
     },
     {
      "to": "chemlib:elements",
@@ -18183,7 +18183,7 @@
     {
      "to": "molten_metals:pour",
      "via": "fluid",
-     "what": "the pack metals' own molten fluids (exile_tinkers:molten_*), and the one filled mold a pour makes"
+     "what": "the pack metals' own molten fluids (exile_tinkers:molten_*), and recovery of old filled molds"
     }
    ]
   },
@@ -19016,7 +19016,7 @@
    "name": "Create's melt and pour",
    "pillar": "make",
    "act": 1,
-   "role": "Every metal the pack melts (53) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the smeltery's job, done on a belt. The mixer makes 12 alloys with up to two liquids and solid additions. Act 5 and later fluid alloys need a Keeper's Crucible against the basin.",
+   "role": "Every metal the pack melts (53) melts in a heated mixer (superheated from Act 4) into Tinkers' own fluid at Tinkers' 90 mB an ingot, then flows by pump or faucet to the same Tinkers table or basin. The mixer makes 12 alloys with up to two liquids and solid additions. Act 5 and later fluid alloys need a Keeper's Crucible against the basin.",
    "gap": "",
    "takes": [
     {
@@ -19029,7 +19029,7 @@
     {
      "from": "create:processing",
      "via": "gate",
-     "what": "the heated mixer, the spout, the fan's splashing and the item drain",
+     "what": "heated mixing, pumping and legacy item draining",
      "known": true,
      "optional": false
     },
@@ -19050,7 +19050,7 @@
     {
      "from": "exile_tinkers:molten",
      "via": "fluid",
-     "what": "the pack metals' own molten fluids (exile_tinkers:molten_*), and the one filled mold a pour makes",
+     "what": "the pack metals' own molten fluids (exile_tinkers:molten_*), and recovery of old filled molds",
      "known": true,
      "optional": false
     },
@@ -34265,9 +34265,9 @@
    "mods": 267
   },
   "ledger": {
-   "rows": 27398,
+   "rows": 27533,
    "byChange": {
-    "keep": 14034,
+    "keep": 14169,
     "loot": 530,
     "cut": 5605,
     "hide": 2644,
@@ -34281,7 +34281,7 @@
    },
    "byActChange": {
     "1": {
-     "keep": 2802,
+     "keep": 2845,
      "merge": 238,
      "recipe": 442,
      "hide": 466,
@@ -34296,7 +34296,7 @@
     "2": {
      "loot": 71,
      "merge": 106,
-     "keep": 1410,
+     "keep": 1450,
      "hook": 7,
      "worldgen": 25,
      "recipe": 133,
@@ -34309,7 +34309,7 @@
     "4": {
      "loot": 140,
      "merge": 101,
-     "keep": 1178,
+     "keep": 1230,
      "recipe": 232,
      "hide": 112,
      "worldgen": 17,
@@ -34632,13 +34632,13 @@
      "4": 8
     },
     "gear": {
-     "1": 332,
+     "1": 375,
      "0": 362,
-     "4": 171,
+     "4": 223,
      "8": 99,
      "6": 59,
      "5": 109,
-     "2": 111,
+     "2": 151,
      "3": 120,
      "10": 25,
      "7": 52,

@@ -1,0 +1,28 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "L",
+    "B",
+    "P",
+    "X"
+  ],
+  "key": {
+    "B": {
+      "item": "create:andesite_casing"
+    },
+    "L": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "P": {
+      "item": "create:piston_extension_pole"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_piston_shoe"
+    }
+  },
+  "result": {
+    "id": "create:mechanical_piston",
+    "count": 1
+  }
+}

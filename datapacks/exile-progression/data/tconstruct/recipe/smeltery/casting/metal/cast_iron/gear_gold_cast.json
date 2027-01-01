@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/gear"
+  },
+  "fluid": {
+    "tag": "c:molten_cast_iron",
+    "amount": 360
+  },
+  "cooling_time": 120,
+  "result": "exile_tinkers:rough_cast_iron_gear"
+}

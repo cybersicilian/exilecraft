@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:chestplate_plating_refractory_cast"
+  },
+  "item_cost": 6,
+  "result": "tconstruct:chestplate_plating"
+}

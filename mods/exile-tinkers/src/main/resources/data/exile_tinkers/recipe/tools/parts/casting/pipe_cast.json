@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:pipe_cast"
+  },
+  "item_cost": 3,
+  "result": "exile_tinkers:rough_pipe"
+}

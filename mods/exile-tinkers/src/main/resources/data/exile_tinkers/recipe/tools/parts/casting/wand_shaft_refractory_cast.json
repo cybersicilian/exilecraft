@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:wand_shaft_refractory_cast"
+  },
+  "item_cost": 2,
+  "result": "exile_tinkers:wand_shaft"
+}

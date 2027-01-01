@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:basin_casting_material",
+  "cast": {
+    "item": "exile_tinkers:engine_casing_oversize_cast"
+  },
+  "item_cost": 9,
+  "result": "exile_tinkers:rough_engine_casing"
+}

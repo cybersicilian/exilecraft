@@ -81,6 +81,8 @@ public final class Smith {
     /** The ingots this smith lays out for a part: one fewer for a long part under Draw Out. */
     public static int ingots(ServerPlayer player, ForgeTable.Part part) {
         int n = part.ingots();
+        // A fixed batch or machined blank has to pay for all its recoverable stock.
+        if (part.result() instanceof com.cybersicilian.exile_core.stock.Machining.Blank) return n;
         return n >= 2 && ExileSkills.has(player, DRAW_OUT) ? n - 1 : n;
     }
 

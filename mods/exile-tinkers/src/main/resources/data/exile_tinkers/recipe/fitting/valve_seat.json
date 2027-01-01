@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "F"
+  ],
+  "key": {
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_valve_seat"
+    }
+  },
+  "result": {
+    "id": "create:fluid_valve",
+    "count": 1
+  }
+}

@@ -64,6 +64,9 @@ def check(pack):
             if "tag" in x and "amount" not in x:
                 expect(pack.resolve(world.tag_key(x["tag"])).difference(pack.cut), key + " empty " + x["tag"])
 
+    native_casts = [v for k,v in pack.recipes.items() if k not in pack.disabled and pack.possible(v)
+                    and v.get("type") == "tconstruct:casting_table" and isinstance(v.get("cast"),dict)
+                    and isinstance(v.get("fluid"),dict)]
     paired = 0
     for metal in spec["covered"]:
         name, fluid = metal["metal"], metal["fluid"]
@@ -77,12 +80,22 @@ def check(pack):
             if tag in melts:
                 paired += 1
                 expect(all(same(x, fluid, amount) for x in melts[tag]), tag + " smeltery disagreement")
+        for use, consumed in (("single_use", True), ("multi_use", False)):
+            choices = [v for v in native_casts if v["cast"].get("tag") == f"tconstruct:casts/{use}/ingot"
+                       and same(v["fluid"], fluid, 90)]
+            expect(len(choices)==1, f"{name} {use}: {len(choices)} table recipes")
+            for recipe in choices:
+                result = recipe["result"]
+                expect(result in (metal["ingot"], {"tag":"c:ingots/"+name}), name+" ingot output "+str(result))
+                expect(recipe.get("cast_consumed",False)==consumed and recipe.get("cooling_time",0)>0, name+" cast or cooling")
         held = {"exile_tinkers:mold_fluid": fluid}
         filled = [{"type": "neoforge:components", "items": FILLED, "components": held}]
-        route("pouring/" + name, "filling", [{"item": MOLD}, {"type": "neoforge:tag", "tag": metal["tag"], "amount": 90}],
-              [{"id": FILLED, "components": {**held, "minecraft:dyed_color": {"rgb": metal["rgb"], "show_in_tooltip": False}}}])
+        for old in ("pouring/", "quenching/"):
+            expect("molten_metals:" + old + name not in pack.recipes, name + " retained competing casting recipe")
         route("draining/" + name, "emptying", filled, [{"id": MOLD}, {"id": fluid, "amount": 90}])
-        route("quenching/" + name, "splashing", filled, [{"id": metal["ingot"]}, {"id": MOLD}])
+    recovery = pack.recipes.get(MOLD, {})
+    expect(recovery.get("type") == "tconstruct:melting" and recovery.get("ingredient") == {"item": MOLD}
+           and recovery.get("result") == {"tag": "c:molten_iron", "amount": 450}, "legacy mold recovery")
     expect(paired >= 124, f"only {paired} shared smeltery melts")
 
     late = {a["alloy"]: a["result"]["id"] for a in spec["alloys"] if a["act"] >= 5}
@@ -99,7 +112,7 @@ def check(pack):
         route("alloying/" + name, "mixing", ins, [result], "superheated" if a["opens"] >= 4 else "heated")
 
     active = {k for k, v in pack.recipes.items() if k.startswith("molten_metals:") and k not in pack.disabled and pack.possible(v)}
-    expect(active == seen and len(seen) == 307, f"unexpected metal routes {sorted(active ^ seen)}")
+    expect(active == seen and len(seen) == 201, f"unexpected metal routes {sorted(active ^ seen)}")
     return errors
 
 
@@ -109,4 +122,4 @@ if __name__ == "__main__":
     issues = check(world.load(parser.parse_args().index))
     if issues:
         raise SystemExit("\n".join(issues))
-    print("53 metal cycles, 135 melts and 12 alloy recipes passed.")
+    print("53 legacy drains, 135 melts and 12 alloy recipes passed.")

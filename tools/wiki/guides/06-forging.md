@@ -21,3 +21,11 @@ When the crosses flatten into dashes, stop. The first cold blow warns you. The n
 Fit the finished head, binding and handle at the station. Later, steel comes off the anvil soft. Use it on the right bath while hot. The heat **as it enters** sets its temper. Reheat it if it cooled too far.
 
 {{grades}}
+
+## Workshop Parts
+
+Start with ingots or a cast blank. A metal tool handle, tough binding, bow grip, bow limb or pair of boot plates takes the outline of that part. A narrow strip joins the two boot plates while you shape them.
+
+Forge a part by hand once to teach your press that shape in that metal. The press still needs a hot blank for hot-worked metals. Quench soft steel before machining.
+
+Put a rough component on the Machine Shop rack. The shape sets the cut. The panel shows what will come off the machine. Fit the cut component with the remaining parts at the bench. For example, combine a fitted pulley with wool and an Andesite Casing to build a Rope Pulley.

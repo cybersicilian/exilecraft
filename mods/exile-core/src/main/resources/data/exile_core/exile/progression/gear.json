@@ -6000,6 +6000,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:adze_head_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:amphithere_macuahuitl",
       "act": 3,
       "change": "keep",
@@ -6024,6 +6031,27 @@
       "id": "exile_tinkers:arc_wand",
       "act": 10,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:arrow_head_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:arrow_head_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:arrow_head_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:ashen_sling",
@@ -6062,6 +6090,20 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:bearing_race_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:bearing_race_precision_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:bell_rope_lash",
       "act": 1,
       "change": "keep",
@@ -6080,10 +6122,38 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:billet_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:billet_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
       "id": "exile_tinkers:black_gem_powder",
       "act": 3,
       "change": "keep",
       "station": "create:millstone"
+    },
+    {
+      "id": "exile_tinkers:blade_guard_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:blade_guard_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:bloomwrap_boots",
@@ -6169,6 +6239,41 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:boots_plating_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:bow_grip_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:bow_limb_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:bracket_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:bracket_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
       "id": "exile_tinkers:brand_staff",
       "act": 7,
       "change": "keep",
@@ -6183,6 +6288,20 @@
       "skill": "smithing",
       "level": 5,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:breech_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:breech_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_tinkers:breezebreaker",
@@ -6201,6 +6320,20 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:broad_axe_head_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:broad_blade_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:brood_lash",
       "act": 2,
       "change": "keep",
@@ -6213,6 +6346,20 @@
       "act": 3,
       "change": "keep",
       "station": "create:millstone"
+    },
+    {
+      "id": "exile_tinkers:burner_cage_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:burner_cage_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_tinkers:burrowers_horn",
@@ -6272,6 +6419,13 @@
       "skill": "smithing",
       "level": 15,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:chestplate_plating_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_tinkers:chisel",
@@ -6379,6 +6533,20 @@
       "act": 3,
       "change": "keep",
       "station": "create:millstone"
+    },
+    {
+      "id": "exile_tinkers:cylinder_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:cylinder_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:damper_crossbow",
@@ -6995,6 +7163,20 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:engine_casing_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:engine_casing_oversize_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:eye_shard_knives",
       "act": 2,
       "change": "keep"
@@ -7016,6 +7198,146 @@
       "station": "tconstruct:tinker_station"
     },
     {
+      "id": "exile_tinkers:finial_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:finial_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:fitted_bearing_race",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_billet",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_blade_guard",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_bracket",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_breech",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_burner_cage",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_cylinder",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_engine_casing",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_flywheel_weight",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_frame",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_hinge",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_housing",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_piston_shoe",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_pulley",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_shot_body",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_valve_seat",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_valve_wheel",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
+      "id": "exile_tinkers:fitted_whistle_body",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile_core:machine_shop"
+    },
+    {
       "id": "exile_tinkers:flail",
       "act": 7,
       "change": "keep",
@@ -7027,6 +7349,20 @@
       "id": "exile_tinkers:flintspark_knife",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:flywheel_weight_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:flywheel_weight_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:focus_crystal",
@@ -7070,6 +7406,20 @@
       "id": "exile_tinkers:foundry_whistle",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:frame_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:frame_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:frost_troll_leather_boots",
@@ -7252,6 +7602,13 @@
       "station": "tconstruct:smeltery_controller"
     },
     {
+      "id": "exile_tinkers:gun_barrel_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:gun_barrel_sand_cast",
       "act": 1,
       "change": "keep",
@@ -7267,6 +7624,27 @@
       "station": "exile:forge"
     },
     {
+      "id": "exile_tinkers:gun_lock_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:gun_lock_precision_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:gun_lock_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:gun_stock",
       "act": 1,
       "change": "keep",
@@ -7277,6 +7655,13 @@
       "act": 1,
       "change": "keep",
       "skill": "smithing"
+    },
+    {
+      "id": "exile_tinkers:hammer_head_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_tinkers:hanging_bow",
@@ -7350,12 +7735,33 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:helmet_plating_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:herders_lash",
       "act": 0,
       "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:hinge_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:hinge_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:hippogryph_sword",
@@ -7385,6 +7791,20 @@
       "skill": "smithing",
       "level": 10,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:housing_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:housing_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:hunters_coat",
@@ -7453,6 +7873,69 @@
       "change": "cut"
     },
     {
+      "id": "exile_tinkers:jewel_band_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:jewel_band_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:jewel_band_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:jewel_chain_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:jewel_chain_precision_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:jewel_chain_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:jewel_setting_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:jewel_setting_precision_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:jewel_setting_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:keepers_moulded_knives",
       "act": 4,
       "change": "keep",
@@ -7490,12 +7973,26 @@
       "station": "exile:arcana_bench"
     },
     {
+      "id": "exile_tinkers:large_plate_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:leeward_bow",
       "act": 5,
       "change": "keep",
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:leggings_plating_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_tinkers:leivekilth_boots",
@@ -7562,6 +8059,20 @@
       "act": 3,
       "change": "keep",
       "station": "create:millstone"
+    },
+    {
+      "id": "exile_tinkers:llama_statue_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:llama_statue_oversize_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_tinkers:look_template",
@@ -7639,6 +8150,13 @@
       "act": 3,
       "change": "keep",
       "station": "create:millstone"
+    },
+    {
+      "id": "exile_tinkers:maille_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_tinkers:mask_song_staff",
@@ -7990,6 +8508,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:pick_head_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:pier_breaker",
       "act": 3,
       "change": "keep",
@@ -8004,9 +8529,37 @@
       "station": "create:millstone"
     },
     {
+      "id": "exile_tinkers:pipe_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:pipe_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
       "id": "exile_tinkers:piston_crossbow",
       "act": 3,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:piston_shoe_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:piston_shoe_precision_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_tinkers:plant_fibre",
@@ -8057,6 +8610,20 @@
       "skill": "smithing",
       "level": 15,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:pulley_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:pulley_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:purple_gem_powder",
@@ -8234,6 +8801,20 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:rivet_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:rivet_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
       "id": "exile_tinkers:robe_boots",
       "act": 4,
       "change": "keep",
@@ -8285,6 +8866,209 @@
       "skill": "smithing",
       "level": 1,
       "station": "exile_tinkers:assembly"
+    },
+    {
+      "id": "exile_tinkers:rough_bearing_race",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_billet",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_blade_guard",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_bracket",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_breech",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_burner_cage",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_cast_iron_gear",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:rough_cylinder",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_engine_casing",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_finial",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_flywheel_weight",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_frame",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_gear",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_gold_gear",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:rough_hinge",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_housing",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_llama_statue",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_pipe",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_piston_shoe",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_pulley",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_rivet",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_shaft",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_shot_body",
+      "act": 4,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_tin_gear",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:rough_valve_seat",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_valve_wheel",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_whistle_body",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_wire_blank",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "exile:forge"
+    },
+    {
+      "id": "exile_tinkers:rough_zinc_gear",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:saw",
@@ -8365,6 +9149,34 @@
       "id": "exile_tinkers:shadow_reap",
       "act": 9,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:shaft_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:shaft_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:shot_body_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:shot_body_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_tinkers:shotbell_sling",
@@ -8485,6 +9297,20 @@
       "id": "exile_tinkers:sluice_staff",
       "act": 4,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:small_axe_head_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:small_blade_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "exile_tinkers:soft_mallet",
@@ -8745,6 +9571,27 @@
       "change": "hide"
     },
     {
+      "id": "exile_tinkers:tool_binding_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:tool_handle_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:tough_binding_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:tower_horn",
       "act": 1,
       "change": "keep"
@@ -8790,6 +9637,34 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:valve_seat_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:valve_seat_precision_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:valve_wheel_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:valve_wheel_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
       "id": "exile_tinkers:verdigris_blade",
       "act": 3,
       "change": "keep"
@@ -8822,10 +9697,52 @@
       "station": "exile_tinkers:carving"
     },
     {
+      "id": "exile_tinkers:wand_binding_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:wand_binding_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:wand_binding_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
       "id": "exile_tinkers:wand_shaft",
       "act": 1,
       "change": "keep",
       "station": "exile_tinkers:carving"
+    },
+    {
+      "id": "exile_tinkers:wand_shaft_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:wand_shaft_refractory_cast",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_tinkers:wand_shaft_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:warhammer",
@@ -8876,6 +9793,20 @@
       "station": "exile_tinkers:assembly"
     },
     {
+      "id": "exile_tinkers:whistle_body_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:whistle_body_precision_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_tinkers:white_gem_powder",
       "act": 3,
       "change": "keep",
@@ -8885,6 +9816,20 @@
       "id": "exile_tinkers:wing_membrane",
       "act": 8,
       "change": "keep"
+    },
+    {
+      "id": "exile_tinkers:wire_blank_cast",
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
+    },
+    {
+      "id": "exile_tinkers:wire_blank_sand_cast",
+      "act": 1,
+      "change": "keep",
+      "skill": "smithing",
+      "station": "tconstruct:seared_table"
     },
     {
       "id": "exile_tinkers:wire_cutters",
