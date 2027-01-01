@@ -38,6 +38,21 @@ class ItemElements(unittest.TestCase):
         self.assertEqual(source.by_item, expected)
         self.assertNotIn("other:new_food", source.by_item)
 
+    def test_animal_lead_and_metal_keep_separate_chemistry(self):
+        rules = read(build.HERE / "makeup.json")
+        rules["rules"].append({"re": r"lead\b", "el": "Pb"})
+        ids = ["minecraft:lead", "tfmg:lead_ingot", "tfmg:lead_ore", "tfmg:lead_sheet", "minecraft:iron_ingot"]
+        solved = makeup.Solver(rules).solve(ids, [], lambda _: (), {"minecraft:lead": "Lead"})
+        self.assertEqual(solved["minecraft:lead"], ["C", "H", "O", "N", "S"])
+        for item in ids[1:4]:
+            self.assertIn("Pb", solved[item])
+        self.assertEqual(solved["minecraft:iron_ingot"], ["Fe"])
+        source = build.chemistry([], authoring=False)
+        self.assertEqual(source.by_item["minecraft:lead"], solved["minecraft:lead"])
+        for item in ids[1:4]:
+            self.assertIn("Pb", source.by_item[item])
+        self.assertEqual(source.by_item["minecraft:iron_ingot"], ["Fe"])
+
     def test_public_export_includes_displayed_items_without_publishing_hidden_rows(self):
         item = "other:book"
         source = build.Chemistry({item: ["C", "H"], "other:hidden": ["Fe"]}, {}, {item: "CH"})
