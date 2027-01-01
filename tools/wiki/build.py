@@ -41,7 +41,7 @@ from resident_art import Residents  # noqa: E402
 from item_links import OBJECTS  # noqa: E402
 from recipe_parts import map_text  # noqa: E402
 import wiki_symbols as symbols  # noqa: E402
-from player_text import gameplay_text, player_line, player_title  # noqa: E402
+from player_text import gameplay_text, lookup_label, player_line, player_title  # noqa: E402
 import models as M  # noqa: E402
 import elements as E  # noqa: E402
 import makeup as MK  # noqa: E402
@@ -3650,7 +3650,7 @@ def player_guides() -> list[dict]:
         pair = r["t"], target["key"]
         if pair not in seen:
             seen[pair] = len(rows), r["id"]
-            old = W.link(target["key"], player_title(r["t"]))
+            old = W.link(target["key"], lookup_label(r["id"], r["t"]))
             current = W.link(target["key"])
             rows.append(f'<tr id="equivalent-{esc(r["id"])}"><td>{old}</td><td>{current}</td></tr>')
         W.equivalents[r["id"]] = seen[pair]
