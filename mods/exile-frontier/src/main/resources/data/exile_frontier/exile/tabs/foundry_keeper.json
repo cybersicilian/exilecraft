@@ -67,7 +67,8 @@
     "exile_frontier:foundry_keeper/frame_stoneworks_yard",
     "exile_frontier:foundry_keeper/protected",
     "exile_frontier:foundry_keeper/fieldwork_berries",
-    "exile_frontier:foundry_keeper/fieldwork_blisterbomb"
+    "exile_frontier:foundry_keeper/fieldwork_blisterbomb",
+    "exile_frontier:foundry_keeper/post_frost_spire"
   ],
   "required": [
     "exile_frontier:foundry_keeper/frogport",

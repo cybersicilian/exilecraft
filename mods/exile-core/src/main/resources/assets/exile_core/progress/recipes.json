@@ -1982,6 +1982,9 @@
     "ae2:controller",
     "ae2:drive"
   ],
+  "exile_frontier:ender_dragon/post_arcane_shield_generator": [
+    "exile_core:fire_control"
+  ],
   "exile_frontier:ender_dragon/reactor": [
     "oritech:reactor_controller"
   ],
@@ -2266,6 +2269,15 @@
     "botania:boreal_seeds",
     "botania:infestation_spores"
   ],
+  "exile_frontier:first_spark/post_artillery_battery": [
+    "exile_core:fire_control"
+  ],
+  "exile_frontier:first_spark/post_ballista_tower": [
+    "exile_core:arrow_turret"
+  ],
+  "exile_frontier:first_spark/post_seismic_listening_station": [
+    "exile_core:fire_control"
+  ],
   "exile_frontier:first_spark/powder_room": [
     "exile_core:munitions_rack",
     "createbigcannons:shot_balls",
@@ -2509,6 +2521,9 @@
   "exile_frontier:foundry_keeper/obsidian": [
     "minecraft:obsidian"
   ],
+  "exile_frontier:foundry_keeper/post_frost_spire": [
+    "exile_core:fire_control"
+  ],
   "exile_frontier:foundry_keeper/pylons": [
     "light_bulb_addon_create_crafts_and__addions:pylon_foot",
     "immersiveengineering:transformer"
@@ -2749,6 +2764,9 @@
   ],
   "exile_frontier:hollow_star/nullium_bin": [
     "exile_core:nullium_bin"
+  ],
+  "exile_frontier:hollow_star/post_strategic_defense_array": [
+    "exile_core:fire_control"
   ],
   "exile_frontier:hollow_star/prismium": [
     "exile_frontier:prismium_ingot"
@@ -3305,6 +3323,9 @@
   "exile_frontier:slag_regent/netherite": [
     "minecraft:netherite_ingot"
   ],
+  "exile_frontier:slag_regent/post_grave_bell": [
+    "exile_core:fire_control"
+  ],
   "exile_frontier:slag_regent/rails": [
     "create:track_station",
     "create:controls"
@@ -3560,6 +3581,18 @@
   "exile_frontier:tolling_ring/pipes": [
     "create:mechanical_pump",
     "create:fluid_tank"
+  ],
+  "exile_frontier:tolling_ring/post_archers_nest": [
+    "exile_core:arrow_turret"
+  ],
+  "exile_frontier:tolling_ring/post_gatehouse": [
+    "exile_core:arrow_turret"
+  ],
+  "exile_frontier:tolling_ring/post_musket_emplacement": [
+    "exile_core:musket_turret"
+  ],
+  "exile_frontier:tolling_ring/post_watchtower": [
+    "exile_core:arrow_turret"
   ],
   "exile_frontier:tolling_ring/press": [
     "create:mechanical_press"
@@ -4203,6 +4236,12 @@
   ],
   "exile_frontier:wither/p2p": [
     "ae2:me_p2p_tunnel"
+  ],
+  "exile_frontier:wither/post_anti_air_battery": [
+    "exile_core:musket_turret"
+  ],
+  "exile_frontier:wither/post_storm_coil": [
+    "exile_core:fire_control"
   ],
   "exile_frontier:wither/processor": [
     "ae2:inscriber",

@@ -63,7 +63,8 @@
     "exile_frontier:ender_dragon/frame_rbmk",
     "exile_frontier:ender_dragon/shielded",
     "exile_frontier:ender_dragon/fieldwork_vents",
-    "exile_frontier:ender_dragon/fieldwork_lamps"
+    "exile_frontier:ender_dragon/fieldwork_lamps",
+    "exile_frontier:ender_dragon/post_arcane_shield_generator"
   ],
   "required": [
     "exile_frontier:ender_dragon/autocraft",

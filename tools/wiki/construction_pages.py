@@ -27,8 +27,13 @@ def source_plans() -> list[dict]:
     # The pack's standalone construction tools use sibling imports.
     sys.path.append(str(HERE.parent / "multiblocks"))
     try:
-        from build_book import book
-        return book()
+        from build_book import DATA, book, pattern
+        rows = book()
+        for path in sorted((DATA / "multiblocks/fortifications").glob("*.json")):
+            data = json.loads(path.read_text())
+            rows.append(dict(pattern(data), id=path.stem, host="exile_core:fortifications/" + path.stem,
+                             act=data["act"], roles={}, bays=[], job=None, formed=False))
+        return rows
     finally:
         sys.path.pop()
 
@@ -39,7 +44,7 @@ def batches(row: dict) -> list[dict]:
 
 
 def address(host: str) -> str:
-    return "build-" + host.replace(":", "-").replace("_", "-")
+    return "build-" + host.replace(":", "-").replace("/", "-").replace("_", "-")
 
 
 def size(row: dict) -> str:
@@ -69,6 +74,7 @@ class ConstructionPages:
         self.uses = {}
         self.builds = defaultdict(dict)
         self.earned = defaultdict(dict)
+        self.instructions = {}
         self.lang = {}
         for path in sorted((HERE.parents[1] / "mods").glob("*/src/main/resources/assets/*/lang/en_us.json")):
             self.lang.update(json.loads(path.read_text(encoding="utf-8")))
@@ -107,6 +113,9 @@ class ConstructionPages:
     def connect(self) -> None:
         routes = json.loads((self.atlas.assets / "progress/routes.json").read_text())
         for rid, node in self.atlas.nodes.items():
+            if operation := routes.get(rid, {}).get("operation"):
+                paragraphs = [self.lang[operation + "." + key] for key in ("supply", "run", "result")]
+                self.instructions[slug(rid)] = "<h2>First Run</h2>" + "".join(f"<p>{esc(p)}</p>" for p in paragraphs)
             plan = routes.get(rid, {}).get("plan")
             if plan:
                 host = plan["family"]
@@ -181,12 +190,14 @@ class ConstructionPages:
         key = name.removesuffix(".html")
         if key in ("guide-progression", "advancements"):
             extra = '<p class="related"><a href="multiblocks.html">Multiblock Plans by Act →</a></p>'
-        elif key in self.builds or key in self.earned:
+        elif key in self.builds or key in self.earned or key in self.instructions:
             plans = [self.plan_link(host) for host in self.builds.get(key, {})]
             goals = [self.step_link(rid) for rid in self.earned.get(key, {}) if f'{slug(rid)}.html' not in body]
             extra = links("Build Plans", plans) + links("Related Advancements", goals)
         else:
             return body
+        if key in self.instructions:
+            body = body.replace("</article>", self.instructions[key] + "</article>", 1)
         return body.replace("</h1>", "</h1>" + extra, 1)
 
     def directory(self) -> str:
@@ -264,7 +275,7 @@ class ConstructionPages:
         trail = self.site.crumbs(f'<a href="multiblocks.html#act-{base["act"]}">Multiblock Plans · Act {base["act"]}</a>')
         out = [f'<article class="page">{trail}<h1>{esc(self.titles[host])}</h1><p>{esc(self.uses[host])}</p>',
                links("Related Advancements", [self.step_link(r) for r in self.steps[host]]),
-               self.operations(base), '<h2>How to Build It</h2>',
+               self.instructions[slug(self.act_steps(host)[0])], self.operations(base), '<h2>How to Build It</h2>',
                *(f'<p>{esc(text)}</p>' for text in directions if text),
                '<p>In the Ledger, select the advancement and choose <b>Open Build Plan</b> '
                'or press <kbd>Shift</kbd> + <kbd>Enter</kbd>. Check <b>Materials</b>, then choose <b>Hologram</b>. '
@@ -272,7 +283,9 @@ class ConstructionPages:
         ns = host.split(":")[0]
         finish = self.lang.get(f'{ns}.multiblock.finish.{base["id"]}')
         if not finish:
-            if not base["formed"]:
+            if host.startswith("exile_core:fortifications/"):
+                finish = "Use the controller on top of the barrel with an empty hand to check the site."
+            elif not base["formed"]:
                 finish = self.lang["exile_core.ledger.frames.controller"]
             elif not any("hammer" in tip.lower() for tip in directions):
                 finish = self.lang["exile_core.ledger.frames.strike"]

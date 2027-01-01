@@ -70,7 +70,9 @@
     "exile_frontier:wither/frame_grand_assembly",
     "exile_frontier:wither/clean_delivery",
     "exile_frontier:wither/fieldwork_quartz",
-    "exile_frontier:wither/fieldwork_planes"
+    "exile_frontier:wither/fieldwork_planes",
+    "exile_frontier:wither/post_storm_coil",
+    "exile_frontier:wither/post_anti_air_battery"
   ],
   "required": [
     "exile_frontier:wither/processor",

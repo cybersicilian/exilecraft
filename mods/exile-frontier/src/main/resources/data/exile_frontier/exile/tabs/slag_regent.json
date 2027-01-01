@@ -73,7 +73,8 @@
     "exile_frontier:slag_regent/frame_evaporation_tower",
     "exile_frontier:slag_regent/nether_depot",
     "exile_frontier:slag_regent/fieldwork_straddler",
-    "exile_frontier:slag_regent/fieldwork_board"
+    "exile_frontier:slag_regent/fieldwork_board",
+    "exile_frontier:slag_regent/post_grave_bell"
   ],
   "required": [
     "exile_frontier:slag_regent/timetable",

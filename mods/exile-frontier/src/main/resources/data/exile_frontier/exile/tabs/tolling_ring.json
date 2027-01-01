@@ -122,7 +122,11 @@
     "exile_frontier:tolling_ring/frame_spring_house",
     "exile_frontier:tolling_ring/water",
     "exile_frontier:tolling_ring/fieldwork_silk",
-    "exile_frontier:tolling_ring/fieldwork_tether"
+    "exile_frontier:tolling_ring/fieldwork_tether",
+    "exile_frontier:tolling_ring/post_archers_nest",
+    "exile_frontier:tolling_ring/post_musket_emplacement",
+    "exile_frontier:tolling_ring/post_gatehouse",
+    "exile_frontier:tolling_ring/post_watchtower"
   ],
   "required": [
     "exile_frontier:tolling_ring/brass",
