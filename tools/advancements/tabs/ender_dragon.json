@@ -3,7 +3,8 @@
   "mod": "exile_frontier",
   "act": 8,
   "title": "The Ender Dragon",
-  "description": "Supercharge a Ritual Cairn, supply a workshop on demand, follow the eyes to the Sealed Gate and defeat the Ender Dragon.",
+  "description": "Supercharge a Ritual Cairn, supply a workshop on demand, follow the eyes to the Sealed Gate and defeat the Ender Dragon. Before climbing the towers, use a Phantom Membrane at a Descent Rig for Slow Falling.",
+  "plan_step": "frame_descent_rig",
   "icon": "minecraft:end_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/ender_dragon.png",
   "gaps": {

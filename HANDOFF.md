@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 14:40 MST, by codex-mcp-client: Inventory Recipes beside player and worn-pack inventories (#3862). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 14:50 MST, by codex-mcp-client: Linked 85 Ledger entries to 57 multiblock families, with a Sifter tutorial and a recommendation for each act (#3793). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-01 · [Multiblock Plans](docs/progression/advancements.md#multiblock-plans) · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793).** Landfall teaches the Sifter in three steps. All 11 acts suggest a build. The Ledger links 85 entries to 57 families, with separate builder and operator credit. All 71 advancement tests passed. Java syntax checked only. Check the linked plans and return path in the next combined build.
 
 **2027-01-01 · Inventory Recipes · [#3862](https://github.com/cybersicilian/exilecraft/issues/3862).** The Ledger shows a searchable grid beside player inventories and worn packs. Click for recipes, right-click for uses, middle-click to mark. The star filters marks. Ctrl or Command + F focuses search. Narrow views use a book tab when space permits and retain J. Opening inventory keeps JEI deferred. Focused Java 21 compilation against cached classes and 37 offline tests passed. Combined build and in-game input and timing remain pending under #3838.
 
@@ -505,6 +507,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 14:50 MST** · codex-mcp-client · `h-463980` — Linked 85 Ledger entries to 57 multiblock families, with a Sifter tutorial and a recommendation for each act (#3793). **Next:** Check Shift + Enter, return, holograms and shared Sifter credit in the next combined build under #3793.
 - **2027-01-01 14:40 MST** · codex-mcp-client · `h-b7c4f2` — Inventory Recipes beside player and worn-pack inventories (#3862). **Next:** Check first-open timing, layout and input on the next authorized client after #3838 clearance. **Issues:** opened #3862.
 - **2027-01-01 14:25 MST** · codex-mcp-client · `h-a7afe5` — Landed forge-first Tinkers and shared Create pours in 1368ece9e (#3860). **Next:** Keep #3838 on hold. **Issues:** opened #3860.
 - **2027-01-01 12:20 MST** · codex-mcp-client · `h-2e61ac` — Added .11 Lab Bench trials and specimens in faff0eb7ad (#3859). **Next:** Check gameplay, privacy and live Jev per docs/materials/lab-bench.md.

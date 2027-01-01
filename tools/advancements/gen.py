@@ -30,6 +30,7 @@ import sys
 
 import journey
 import advancement_recipes
+import advancement_plans
 import labels
 import signatures
 
@@ -395,7 +396,7 @@ def generate(tabs, problems):
             frame = n.get("frame", "task")
             parent = qual(t, n["parent"]) if n.get("parent") else root_id
             after = [qual(t, a) for a in n.get("after", [])]
-            if t.get("sequence") and n.get("parent") and parent not in after:
+            if journey.follows_parent(t, n) and parent not in after:
                 after.insert(0, parent)  # a sequence tab: nothing completes before its parent
             original = [qual(t, a) for a in n["_previous"]] if "_previous" in n else after
             crit, reqs, says = build_criteria(n.get("criteria", []), original, n.get("any", False), titles)
@@ -436,6 +437,7 @@ def generate(tabs, problems):
             # right action before the separately required signature can jump the queue.
             side["nodes"].sort(key=lambda ref: "/route_" not in ref)
         files[f"{base}/data/{mod}/exile/tabs/{tab}.json"] = dump(side)
+    advancement_plans.attach(ROOT, tabs, routes, problems)
     path = f"{res('exile_core')}/assets/exile_core/progress/routes.json"
     files[path] = "{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}"
                                       for k, v in routes.items()) + "\n}\n"

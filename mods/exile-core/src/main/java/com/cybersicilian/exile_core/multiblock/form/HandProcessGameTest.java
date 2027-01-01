@@ -37,6 +37,10 @@ public final class HandProcessGameTest {
             if (goal == null) throw new AssertionError("missing Sifter goal");
             var credit = player.getAdvancements().getOrStartProgress(goal).getCriterion("c0");
             if (credit == null) throw new AssertionError("missing work criterion");
+            var assembly = player.server.getAdvancements().get(ResourceLocation.parse("exile_core:landfall/sifter_frame"));
+            if (assembly == null) throw new AssertionError("missing Sifter assembly goal");
+            var formed = player.getAdvancements().getOrStartProgress(assembly).getCriterion("c0");
+            if (formed == null || formed.isDone()) throw new AssertionError("expected fresh assembly criterion");
             int checked = 0, unavailable = 0;
             for (var id : FormTable.INSTANCE.all().keySet()) {
                 if (!(FormBehaviours.of(id).orElse(null) instanceof HandProcess job)) continue;
@@ -90,7 +94,10 @@ public final class HandProcessGameTest {
                             && panel.settings().contains(MachineSettings.EJECT) == (job.result() instanceof HandProcess.Product),
                             id + " incorrect automation switches");
                     automate(h, job, master);
-                    if (riddle) sift(h, job, master);
+                    if (riddle) {
+                        h.assertTrue(formed.isDone(), "forming the Sifter did not record assembly");
+                        sift(h, job, master);
+                    }
                     if (riddle) h.assertFalse(credit.isDone(), "forming, refusing or automating awarded work credit");
                     int before = job.result() instanceof HandProcess.Product p ? player.getInventory().countItem(p.item()) : 0;
                     if (riddle) {

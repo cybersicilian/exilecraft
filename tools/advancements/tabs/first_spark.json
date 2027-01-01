@@ -3,7 +3,8 @@
   "mod": "exile_frontier",
   "act": 3,
   "title": "First Spark",
-  "description": "Carry electricity across the yard, stock a warehouse, cook by machine, write spells and hunt among the wrecks of the Ice Maze.",
+  "description": "Carry electricity across the yard, stock a warehouse, cook by machine, write spells and hunt among the wrecks of the Ice Maze. Before the first frost, enclose your crops in a Greenhouse.",
+  "plan_step": "frame_greenhouse",
   "icon": "minecraft:lightning_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/first_spark.png",
   "signature": {
@@ -2085,7 +2086,8 @@
       ],
       "recipe_items": [
         "exile_core:storehouse_rack"
-      ]
+      ],
+      "plan": "exile_core:storehouse"
     },
     "regulated": {
       "pillar": "power",

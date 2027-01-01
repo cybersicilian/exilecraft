@@ -3,7 +3,8 @@
   "mod": "exile_frontier",
   "act": 4,
   "title": "The Foundry Keeper",
-  "description": "Make steel, route freight, carry power across the works and kill the Foundry Keeper. Its fall opens the Descent to the Undergarden.",
+  "description": "Make steel, route freight, carry power across the works and kill the Foundry Keeper. Its fall opens the Descent to the Undergarden. Once you have power and metal bars, use a Machine Shop to make parts in batches.",
+  "plan_step": "frame_machine_shop",
   "icon": "exile_frontier:foundry_stone",
   "background": "exile_core:textures/gui/advancements/backgrounds/foundry_keeper.png",
   "signature": {

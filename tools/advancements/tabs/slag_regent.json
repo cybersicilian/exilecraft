@@ -6,7 +6,8 @@
   "mod": "exile_frontier",
   "act": 5,
   "title": "Heat and Storm",
-  "description": "Build a foundry, run a railway, explore the Nether and defeat the Slag Regent and the Gale Orrery.",
+  "description": "Build a foundry, run a railway, explore the Nether and defeat the Slag Regent and the Gale Orrery. Before you cross a lava sea, take two Magma Cream to a Cinder Bath for fire resistance.",
+  "plan_step": "frame_cinder_bath",
   "icon": "exile_frontier:forge_pillar",
   "background": "exile_core:textures/gui/advancements/backgrounds/slag_regent.png",
   "signature": {

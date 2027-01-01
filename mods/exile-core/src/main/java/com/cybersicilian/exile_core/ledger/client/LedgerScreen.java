@@ -139,7 +139,7 @@ public final class LedgerScreen extends Screen {
     private GuidesPage guides;
     private LedgerFilm.Library sceneIndex;
     private LedgerFilm film;
-    private boolean guideBookmark;
+    private Spread returnPage;
     private BrewsPage brewsPage;
     private ProcessesPage processesPage;
     private ResearchSpread researchSpread;
@@ -201,7 +201,11 @@ public final class LedgerScreen extends Screen {
     }
 
     private AdvancementsPage advancementsPage() {
-        if (advancementsPage == null) advancementsPage = new AdvancementsPage();
+        if (advancementsPage == null) advancementsPage = new AdvancementsPage(family -> {
+            turnTo(Spread.MULTIBLOCKS, null);
+            multiblocks.openFamily(family);
+            returnPage = Spread.TREE;
+        });
         return advancementsPage;
     }
 
@@ -483,12 +487,14 @@ public final class LedgerScreen extends Screen {
         }
         g.disableScissor();
         if (film == null && spread == Spread.TREE) advancementsPage().edge.draw(c);
-        if (film == null && guideBookmark) {
-            String back = "↶ " + tr("tab.guides").getString();
+        if (film == null && returnPage != null) {
+            Spread target = returnPage;
+            String back = "↶ " + label(target).getString();
             int x = rx + 2, y = bottom + 2;
             if (font.width(back) > LedgerCtx.w() / 2 - 22) back = "↶";
             g.drawString(font, back, x, y, RED_INK, false);
-            hotspot.add(x - 1, y - 1, font.width(back) + 3, 11, () -> turnTo(Spread.GUIDES, null), List.of(tr("guides.return")));
+            hotspot.add(x - 1, y - 1, font.width(back) + 3, 11, () -> turnTo(target, null),
+                    List.of(tr(target == Spread.TREE ? "advancements.back_to_step" : "guides.return")));
         }
         Hotspot under = under(overX, overY);
         if (under != null && under.click != null && under.y >= top && under.y + under.h <= bottom + 2) {   // the page's, not the book's
@@ -595,13 +601,13 @@ public final class LedgerScreen extends Screen {
     /** A direct cross-reference can be retraced without losing the reader's page or either search. */
     void followGuide(Runnable action) {
         action.run();
-        guideBookmark = spread != Spread.GUIDES;
+        returnPage = spread == Spread.GUIDES ? null : Spread.GUIDES;
     }
 
     void turnTo(Spread s, Skill skill) {
         stopFilm();
         if (s == spread && skill == open) return;
-        guideBookmark = false;
+        returnPage = null;
         multiblocks.cancelDrag();
         if (advancementsPage != null) advancementsPage.resetInput();
         settings.turned();
@@ -769,8 +775,8 @@ public final class LedgerScreen extends Screen {
         if (spread == Spread.GUIDES && guides().key(keyCode, scanCode, modifiers)) return true;
         ListSearch<?> search = search();
         if (spread != Spread.GUIDES && search != null && search.keyPressed(keyCode, scanCode, modifiers)) return true;
-        if (guideBookmark && keyCode == GLFW.GLFW_KEY_ESCAPE) {
-            turnTo(Spread.GUIDES, null);
+        if (returnPage != null && keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            turnTo(returnPage, null);
             return true;
         }
         if (things() != null && things().key(keyCode, scanCode, mouseX(), mouseY())) return true;
