@@ -1379,9 +1379,9 @@
         ]
       },
       "O": {
-        "base": "oritech:flux_gate",
+        "base": "oritech:reactor_energy_port",
         "choices": [
-          "oritech:flux_gate"
+          "oritech:reactor_energy_port"
         ]
       }
     }

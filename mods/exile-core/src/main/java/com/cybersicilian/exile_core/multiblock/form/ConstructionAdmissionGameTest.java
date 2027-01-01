@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockService;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -56,13 +57,45 @@ public final class ConstructionAdmissionGameTest {
 
     // Independent expectations from the approved construction map, kept out of gameplay data.
     private record Fixture(List<List<String>> layers, char controller, Map<String,List<String>> keys,
-                           String frame, String minimum, Map<String,List<String>> prior) {}
+                           String frame, String minimum, Map<String,List<String>> prior, boolean standing,
+                           List<List<String>> alternateLayers, Map<String,List<String>> restricted) {
+        List<List<String>> drawing(boolean modular) {
+            return modular && alternateLayers != null ? alternateLayers : layers;
+        }
+
+        Map<String,List<String>> materials(boolean modular) {
+            if (!modular) return keys;
+            var choices = new LinkedHashMap<>(keys);
+            if (restricted != null) choices.putAll(restricted);
+            var grades = java.util.Arrays.asList(MachineFrame.GRADES);
+            int start = grades.indexOf(minimum);
+            if (start < 0) throw new IllegalArgumentException("Unknown frame minimum " + minimum);
+            // New support courses introduce a symbol that the conventional plan never uses.
+            choices.put(frame, grades.subList(start, grades.size()).stream()
+                    .map(g -> "exile_core:" + g + "_machine_frame").toList());
+            return choices;
+        }
+
+        Set<String> substitutes(String key, boolean modular) {
+            var old = new LinkedHashSet<>(prior.getOrDefault(key, List.of()));
+            if (modular && restricted != null && restricted.containsKey(key))
+                old.addAll(keys.get(key));
+            if (modular && key.equals(frame)) {
+                old.addAll(keys.getOrDefault(key, List.of()));
+                for (var grade : MachineFrame.GRADES) {
+                    if (grade.equals(minimum)) break;
+                    old.add("exile_core:" + grade + "_machine_frame");
+                }
+            }
+            return old;
+        }
+    }
 
     private static void probe(GameTestHelper h, String name, MultiblockPattern pattern, Fixture expect, boolean modular) {
-        h.assertTrue(pattern.layers().equals(expect.layers()) && pattern.controller()==expect.controller(),
+        h.assertTrue(pattern.layers().equals(expect.drawing(modular)) && pattern.controller()==expect.controller(),
                 name + " geometry differs from the construction map");
         Map<Character,BlockInfo> examples = new HashMap<>();
-        for (var entry : expect.keys().entrySet()) {
+        for (var entry : expect.materials(modular).entrySet()) {
             char symbol = entry.getKey().charAt(0);
             String role = name + " / " + symbol;
             var wanted = entry.getValue().stream().map(BlockMatcher::parse).toList();
@@ -71,18 +104,12 @@ public final class ConstructionAdmissionGameTest {
                 h.assertTrue(actual == null, role + " expected a separate controller");
                 continue;
             }
-            if (modular && entry.getKey().equals(expect.frame())) {
-                var grades = java.util.Arrays.asList(MachineFrame.GRADES);
-                int start = grades.indexOf(expect.minimum());
-                h.assertTrue(start >= 0, role + " unknown minimum");
-                wanted = grades.subList(start, grades.size()).stream()
-                        .map(g -> BlockMatcher.parse("exile_core:" + g + "_machine_frame")).toList();
-            }
             h.assertTrue(actual != null && Set.copyOf(wanted).equals(Set.copyOf(actual)), role + " palette mismatch");
             for (var choice : wanted) {
                 var registered = options(List.of(choice));
                 if (registered.isEmpty()) {
-                    ExileCore.LOGGER.warn("Unavailable construction choice at {}: {}", role, choice);
+                    h.assertTrue(choice.kind() == BlockMatcher.Kind.TAG, role + " missing block " + choice);
+                    ExileCore.LOGGER.warn("Unavailable construction tag at {}: {}", role, choice);
                     continue;
                 }
                 for (var option : registered) {
@@ -114,8 +141,8 @@ public final class ConstructionAdmissionGameTest {
                 var pos = new BlockPos(c.dx(),c.dy(),c.dz());
                 // Old tags can legally intersect a narrower approved tag. Decide that
                 // intersection from registered members, independently of state tag lookup.
-                var prior = expect.prior().get(Character.toString(c.key()));
-                if (prior != null) {
+                var prior = expect.substitutes(Character.toString(c.key()), modular);
+                if (!prior.isEmpty()) {
                     var admitted = options(choices);
                     for (String old : prior) {
                         var oldOptions = options(List.of(BlockMatcher.parse(old)));
@@ -154,11 +181,11 @@ public final class ConstructionAdmissionGameTest {
                 var expect = gson.fromJson(entry.getValue(),Fixture.class);
                 var def = table.get(id).orElseThrow();
                 probe(h,name,def.pattern(),expect,false);
-                if (expect.frame() != null) {
-                    var variant = FramePlans.alternative(def,FormTable.INSTANCE.get(id).orElseThrow());
-                    h.assertTrue(variant != null,name + " missing modular pattern");
-                    probe(h,name,variant.pattern(),expect,true);
-                }
+                h.assertTrue(expect.frame() != null, name + " missing frame fixture");
+                var variant = expect.standing() ? SiteFrames.variant(id)
+                        : FramePlans.alternative(def, FormTable.INSTANCE.get(id).orElseThrow());
+                h.assertTrue(variant != null, name + " missing modular pattern");
+                probe(h, name, variant.pattern(), expect, true);
             }
         } catch (java.io.IOException e) {
             throw new IllegalStateException("Cannot read construction fixtures",e);

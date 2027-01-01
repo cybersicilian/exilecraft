@@ -7120,7 +7120,7 @@
         "create:fluid_valve"
       ],
       "O": [
-        "oritech:flux_gate"
+        "oritech:reactor_energy_port"
       ],
       "m": [
         "oritech:accelerator_motor"

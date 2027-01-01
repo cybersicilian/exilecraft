@@ -1,5 +1,5 @@
 {
-  "_comment": "The fusion reactor (#2342; docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 9, the second power road beside CelesTech's star power (rule 13); Oritech keeps fission at Act 8. A torus: a 5x5 ring of reactor wall (F) round an open core, with the Injection Lens as laser port (L, the controller) at the front, where an Enderic Laser aims its beam (the formed master is in #oritech:laser_powered, compat/FormedBeams), a copper fuel port (T) on the west side, against which a formed daylight breeder stands, and a redstone power port (O) on the east side, which gives FE to whatever touches it (cables, batteries). Ignition spends properties.fusion_reactor.ignite_fe of beam charge; lit, the plasma burns one tritium unit drawn from the breeder at the fuel port every burn_ticks and makes fe_per_tick; with no tritium the plasma goes out and must be lit again (power/fusion/FusionReactor). Formed with any hammer. Every key's first matcher is an exact block id, so a GameTest can build it from the file.",
+  "_comment": "A 5×5 ring surrounds the open plasma chamber. Aim the Enderic Laser at the Injection Lens (L) at the front. Place the Daylight Breeder against the Fluid Valve (T) on the left and connect a cable or battery to the Reactor Energy Port (O) on the right. Strike the ring with a forming hammer. Ignition uses the stored beam charge. Each burn draws tritium from the breeder. After the plasma goes out, recharge the lens before relighting.",
   "controller": "L",
   "layers": [
     [
@@ -14,7 +14,7 @@
     "F": "oritech:reactor_wall",
     "L": "exile_core:injection_lens",
     "T": "create:fluid_valve",
-    "O": "oritech:flux_gate",
+    "O": "oritech:reactor_energy_port",
     "m": "oritech:accelerator_motor",
     "g": "oritech:accelerator_ring",
     "w": "exile_core:resonance_coil",

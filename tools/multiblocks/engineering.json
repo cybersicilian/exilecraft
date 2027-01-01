@@ -666,7 +666,7 @@
     "fusion_reactor": {
       "F": "oritech:reactor_wall",
       "T": "create:fluid_valve",
-      "O": "oritech:flux_gate"
+      "O": "oritech:reactor_energy_port"
     },
     "teleporter_pad": {
       "F": "oritech:iron_plating_block",
