@@ -41,16 +41,16 @@ final class ConsoleFace {
                         List<Hit> hits,long now,GripPlane contacts) {
         CabinetCase.mount(ink,panel.era());
         var controls=ConsoleStation.pick(motion.windows.displays(),handles::control);
-        var state=InstrumentMotion.status(panel);
         if (controls.isEmpty()) {
-            diagnostics(ink,state,panel.state().kind());
+            diagnostics(ink,InstrumentMotion.status(panel),panel.state().kind());
+            BatchReadout.draw(ink,380,panel,motion.progress());
             return;
         }
         ConsoleStation.draw(ink,panel.era(),controls,(h,plane)->{
             if(contacts!=null) contacts.track(ink,h,plane);
             handles.station(ink,hits,h,plane,now);
         });
-        status(ink,state,panel.state().kind());
+        BatchReadout.draw(ink,380,panel,motion.progress());
     }
 
     static void glance(WorldInk ink,Component name,Plate plate,Kind kind,PlateMotion m,boolean moving) {
@@ -65,7 +65,9 @@ final class ConsoleFace {
                     SwitchArt.draw(ink,h,-1,-1);
                     ink.pop();
                 });
-                status(ink,state(plate,kind),kind);
+                var label=state(plate,kind);
+                if (m.progress()>0) label=label.copy().append("  "+BatchReadout.percent(m.progress())+"%");
+                status(ink,label,kind);
                 return;
             }
             // A fitted station without a public actuator must never impersonate a switch.

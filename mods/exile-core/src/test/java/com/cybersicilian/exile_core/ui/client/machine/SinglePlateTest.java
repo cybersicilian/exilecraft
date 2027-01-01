@@ -27,7 +27,7 @@ class SinglePlateTest {
         assertEquals(PlateFrame.H,PlateFrame.height(null));
         assertEquals(PlateFrame.H,PlateFrame.height(shape(PanelShape.BOTTOM,true)));
         assertEquals(PlateFrame.H,PlateFrame.height(shape(0,false)));
-        assertEquals(h-PlateFrame.H,RackLayout.Bay.TALL.height()-RackLayout.Bay.PLATE.height());
+        assertEquals(h-PlateFrame.H-BatchReadout.HEIGHT,RackLayout.Bay.TALL.height()-RackLayout.Bay.PLATE.height());
         assertTrue(RackLayout.Bay.TALL.plate());
         assertFalse(RackLayout.Bay.SCREEN.plate());
     }
@@ -63,7 +63,7 @@ class SinglePlateTest {
         assertSame(face,face.expand(0));
         int extra=PlateFrame.TALL-PlateFrame.H;
         var list=face.expand(extra).pockets();
-        assertEquals(58,list.getFirst().box().y());
+        assertEquals(58+BatchReadout.HEIGHT,list.getFirst().box().y());
         assertEquals(list.getFirst().box().bottom(),list.getLast().box().y());
         assertEquals(301+extra,list.getLast().box().bottom());
         assertEquals(b.inspect(),list.getLast().inspect());

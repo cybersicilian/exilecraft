@@ -224,8 +224,9 @@ final class WorldCabinet {
                 }
             }
             ink.shared=false;
+            if (ink.extra()>0) BatchReadout.glance(ink,kind,motion.progress());
             ink.plane(9.55);
-            ink.text(status,288,330+ink.extra(),416,24,CREAM);
+            ink.text(status,288,ink.extra()>0?337+ink.extra():330,416,24,CREAM);
             return;
         }
         int i=motion.tileIndex-1;

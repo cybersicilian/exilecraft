@@ -190,7 +190,10 @@ face in view. **Resources** opens the input, power, fluid and output controls. *
 contains automatic operation and tuning. **Diagnostics** holds **Dials** and **Checks**.
 Choose a group to see its controls on the second row. Returning to a group restores the last
 page you used there while you stay at the panel.
-The lower strip names the part under your crosshair. A lit switch shows the last confirmed setting.
+Aim at the controls to see the current product, quantity and progress. Timed batches also show
+seconds remaining. On a single panel this stays under the tabs while you browse. On a joined
+wall, look below the controls at the operating end.
+The lower strip on a single panel names the part under your crosshair. A lit switch shows the last confirmed setting.
 A machine can have permission to run and still be waiting for fuel, a signal or a clear outlet.
 
 - Right-click any connected panel with an empty hand to enlarge the whole wall. Panels join

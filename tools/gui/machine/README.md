@@ -276,8 +276,10 @@ hand drive on a machine that has one.
 ```
 
 Author pockets in the 528 by 384 drawing. A single fitted operator panel uses a 528 by 566
-face. The top and bottom rails keep their size. The game maps pocket edges between rows 58
-and 301 into the taller space and refits the instruments. Inset mounts keep the original drawing.
+face. The top and bottom rails keep their size. The batch display uses 70 units below
+the keys. The game maps pocket edges from rows 58–301 to 128–483 and refits the instruments.
+Service pages reserve the same space below their secondary keys. The display uses the current
+batch and measured progress. Keep recipe details in the authorized panel snapshot. Inset mounts keep the original drawing.
 Left and right widths are 98–162 and 106–158.
 The split is 90–151 units below the work area top. A hand drive uses 96–160 units of the
 lower row. Keep at least 96 for its adjacent service window. Choose up to 16 options per

@@ -37,7 +37,10 @@ record FaceLayout(List<Pocket> pockets,Set<String> handles,List<FaceHarness.Link
         }
         return new FaceLayout(fitted,handles);
     }
-    private static int row(int y,int extra) { return y+Math.round((y-58)*extra/(301f-58)); }
+    private static int row(int y,int extra) {
+        int header=Math.min(extra,BatchReadout.HEIGHT);
+        return y+header+Math.round((y-58)*(extra-header)/(301f-58));
+    }
 
     boolean present() { return !pockets.isEmpty(); }
 

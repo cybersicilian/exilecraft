@@ -48,7 +48,7 @@ final class PlateDesk {
     private long lastRender;
     final GripPlane contacts=new GripPlane();
 
-    private final int extra;
+    private final int extra,bankTop;
 
     PlateDesk(MachinePanel initial,InstrumentMotion motion,MachineModel model,
               LongSupplier clock,Consumer<MachinePanels.Act> send) {
@@ -58,6 +58,7 @@ final class PlateDesk {
     PlateDesk(MachinePanel initial,InstrumentMotion motion,MachineModel model,
               LongSupplier clock,Consumer<MachinePanels.Act> send,PanelShape placement) {
         extra=height(placement)-H;
+        bankTop=BANK_TOP+(extra>0?BatchReadout.HEIGHT:0);
         this.model=model;
         this.clock=clock;
         input=new CabinetInput(motion,send);
@@ -282,13 +283,14 @@ final class PlateDesk {
         }
         cabinet(ink,data.era(),data.state().kind(),motion.progress(),true);
         head(ink);
+        if (extra>0) BatchReadout.draw(ink,55+(page==WORK?0:PlateKeys.SUB_HEIGHT),data,motion.progress());
         if (page==WORK) {
             if(!ink.console() || !station(ink,now))work(ink,now,px,py);
         }
         else {
-            ink.push(0,BANK_TOP,1,1);
+            ink.push(0,bankTop,1,1);
             deck.draw(ink,page,hits,model,port->WorksBeam.showPart(port.at()),()->WorksBeam.showPart(data.at()),
-                    px,py-BANK_TOP,this::drawer);
+                    px,py-bankTop,this::drawer);
             ink.pop();
         }
         point(px,py);
@@ -299,6 +301,10 @@ final class PlateDesk {
             ink.pop();
         }
         var why=data.state().why();
+        // The product has its own permanent line. Leave the inspection strip for context.
+        if (extra>0 && InstrumentMotion.running(data) && (data.recipe().batch()==null ||
+                why.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t &&
+                        t.getKey().equals(MachineRows.KEY+"reading.making"))) why=InstrumentMotion.status(data);
         var label=selected!=null ? selected.cell().name() : data.name();
         Component line=selected!=null ? selected.cell().hint() : why.getString().isBlank()?null:why;
         if (page==WORK && selected==null && !InstrumentMotion.fault(data)) {
@@ -312,13 +318,13 @@ final class PlateDesk {
         }
         if (line==null || line.getString().isBlank()) line=tr("surface.help");
         ink.plane(9.55);
-        int footer=ink.console()?ConsoleFace.FOOT:extra;
+        int footer=ink.console()?ConsoleFace.FOOT:extra==0?0:extra+7;
         if (footer!=0) ink.push(0,footer,1,1);
         CabinetType.footer(ink,label,line);
         if (footer!=0) ink.pop();
     }
 
-    private int shift() { return page==WORK || tabs.contains(selected)?0:BANK_TOP; }
+    private int shift() { return page==WORK || tabs.contains(selected)?0:bankTop; }
 
     /** Project again at press and release so a stale hover target can never receive the next click. */
     private void point(double px,double py) {
@@ -326,7 +332,7 @@ final class PlateDesk {
         x=px;
         y=py;
         for (var tab:tabs) if (tab.over(px,py)) { selected=tab;return; }
-        y-=page==WORK?0:BANK_TOP;
+        y-=page==WORK?0:bankTop;
         for(var hit:hits) if (hit.over(x,y)) { selected=model.pointed(hit,x,y);return; }
     }
 
@@ -342,8 +348,8 @@ final class PlateDesk {
     }
     void drag(double u,double v,boolean end,boolean coarse) {
         if (!gripped()) return;
-        if (end) deck.switches.release(0,u,v-(page==WORK?0:BANK_TOP),coarse);
-        else deck.switches.drag(0,u,v-(page==WORK?0:BANK_TOP),coarse);
+        if (end) deck.switches.release(0,u,v-(page==WORK?0:bankTop),coarse);
+        else deck.switches.drag(0,u,v-(page==WORK?0:bankTop),coarse);
     }
     boolean wheel(double u,double v,int by,boolean coarse) {
         if (clock.getAsLong()-lastRender>350) return false;
