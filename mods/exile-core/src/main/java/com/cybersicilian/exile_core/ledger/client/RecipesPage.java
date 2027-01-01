@@ -8,7 +8,6 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 import com.cybersicilian.exile_core.hints.client.HowToKey;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.Jotter;
-import com.cybersicilian.exile_core.recipes.Known;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
@@ -114,7 +113,7 @@ final class RecipesPage extends ThingPage {
             fills.clear();
             displayed = null;
         }
-        if (view.thing != null && !Known.visible(view.thing)) {
+        if (view.thing != null && RecipeBook.hidden(view.thing)) {
             laid = null;
             pages = 0;
             backButton(c);
@@ -319,18 +318,20 @@ final class RecipesPage extends ThingPage {
     }
 
     private void slip(LedgerCtx c, Slip s) {
-        LedgerInk.slip(c.g(), s.x, s.y, s.w, s.h, Jotter.chosen(s.leaf));
+        boolean discovered = RecipeBook.shows(s.leaf);
+        LedgerInk.slip(c.g(), s.x, s.y, s.w, s.h, discovered && Jotter.chosen(s.leaf));
         c.g().pose().pushPose();
         c.g().pose().translate(s.x + PAD, s.y + PAD, 0);
         c.g().pose().scale(s.scale, s.scale, 1f);
         try {
             s.leaf.draw(c.g(), c.font(), (int) s.lx(c.mouseX()), (int) s.ly(c.mouseY()));
-            Leaf.Fill fill = fill(s.leaf);
+            Leaf.Fill fill = discovered ? fill(s.leaf) : null;
             if (fill != null && hovered(c, s, 0)) fill.mark(c.g(), (int) s.lx(c.mouseX()), (int) s.ly(c.mouseY()));
         } finally {
             c.g().pose().popPose();
         }
-        margin(c, s);
+        if (discovered) margin(c, s);
+        else button(c, "fill_off", s.x + s.w - MARGIN + 1, s.y + 3, null, List.of(tr("preview_only")));
     }
 
     private static boolean hovered(LedgerCtx c, Slip s, int i) {

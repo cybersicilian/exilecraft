@@ -50,9 +50,25 @@ class CatalogueLayoutTest {
         assertEquals(PANEL, b.hit(15.99, 45));
         assertEquals(-1, b.cell(16, 44.99));
         assertEquals(-1, b.cell(70, 45));
-        assertEquals(PREVIOUS, b.hit(20, 162));
-        assertEquals(NEXT, b.hit(65, 162));
-        assertEquals(-1, b.cell(65, 162));
+        assertEquals(PREVIOUS, b.hit(20, b.y() + b.height() - 10));
+        assertEquals(NEXT, b.hit(65, b.y() + b.height() - 10));
+        assertEquals(-1, b.cell(65, b.y() + b.height() - 10));
+    }
+
+    @Test void filtersWrapWithoutTakingInventoryOrSearchClicks() {
+        for (int cols = 3; cols <= 9; cols++) {
+            var b = new CatalogueLayout(8, 21, cols, 5);
+            for (int i = 0; i < CatalogueLayout.FILTERS; i++) {
+                int x = b.filterX(i), y = b.filterY(i);
+                assertEquals(FILTER, b.hit(x, y));
+                assertEquals(i, b.filter(x + 17.99, y + 17.99));
+                assertEquals(-1, b.cell(x + 8, y + 8));
+                assertTrue(x >= b.x() && x + 18 <= b.x() + b.width());
+                assertTrue(y >= b.y() + 33 && y + 18 < b.gridY());
+            }
+            assertEquals(CELL, b.hit(b.cellX(0), b.cellY(0)));
+            assertEquals(-1, b.filter(b.cellX(0), b.cellY(0)));
+        }
     }
 
     @Test void anIncompleteRescanDoesNotForgetTheReturnPosition() {

@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_core.compat.jei;
 
 import com.cybersicilian.exile_core.recipes.Catalogue;
-import com.cybersicilian.exile_core.recipes.Known;
+import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.Things;
@@ -149,7 +149,7 @@ final class JeiLeaf<R> implements Leaf {
         int now = Minecraft.getInstance().gui.getGuiTicks();
         if (now != ticked) {
             l.tick();
-            if (Known.on() && !Known.previewing()) project(l);
+            project(l);
         }
         ticked = now;
         l.setPosition(0, 0);
@@ -161,11 +161,11 @@ final class JeiLeaf<R> implements Leaf {
         for (IRecipeSlotView slot : view.getRecipeSlotsView().getSlotViews()) {
             if (!(slot instanceof IRecipeSlotDrawable drawable)) continue;
             var shown = slot.getDisplayedIngredients().toList();
-            var met = shown.stream().filter(t -> Known.visible(library.thing(t))).toList();
-            if (met.size() == shown.size()) continue;
+            var listed = shown.stream().filter(t -> !RecipeBook.hidden(library.thing(t))).toList();
+            if (listed.size() == shown.size()) continue;
             drawable.clearDisplayOverrides();
             var override = drawable.createDisplayOverrides();
-            if (!met.isEmpty()) override.addTypedIngredients(met);
+            if (!listed.isEmpty()) override.addTypedIngredients(listed);
         }
     }
 
@@ -181,7 +181,7 @@ final class JeiLeaf<R> implements Leaf {
         if (shown == null) return null;
         Rect2i at = slot.getAreaIncludingBackground();
         var thing = library.thing(shown);
-        if (!Known.previewing() && !Known.visible(thing)) return null;
+        if (RecipeBook.hidden(thing)) return null;
         return new Spot(things(slot).displayed(), thing, at.getX() + under.offset().x(), at.getY() + under.offset().y(), at.getWidth(), at.getHeight());
     }
 

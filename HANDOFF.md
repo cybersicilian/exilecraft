@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Multiblock Plans](docs/progression/advancements.md#multiblock-plans) · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793).** Landfall teaches the Sifter in three steps. All 11 acts suggest a build. The Ledger links 85 entries to 57 families, with separate builder and operator credit. All 71 advancement tests passed. Java syntax checked only. Check the linked plans and return path in the next combined build.
 
-**2027-01-01 · Inventory Recipes · [#3862](https://github.com/cybersicilian/exilecraft/issues/3862).** The Ledger shows a searchable grid beside player inventories and worn packs. Click for recipes, right-click for uses, middle-click to mark. The star filters marks. Ctrl or Command + F focuses search. Narrow views use a book tab when space permits and retain J. Opening inventory keeps JEI deferred. Crafting Methods lists discovered routes with diagrams on the right. Use the mouse wheel or Up and Down to switch. Compatible stations page separately. By Hand reuses eligible stump recipes and their plan IDs. Focused Java 21 compilation used cached dependencies and an isolated OrePages.write declaration. 45 offline tests passed. Combined build, ore registration, in-game input and timing remain pending under #3838.
+**2027-01-01 · Inventory Recipes · [#3862](https://github.com/cybersicilian/exilecraft/issues/3862).** Inventory and Catalogue searches include undiscovered items, fluids, crafting methods and stations. Ctrl or Command + F focuses search. Use @mod, #tag, $tooltip, &item_id, quoted phrases, minus or |. Four type filters combine with either discovery state. Browsing grants no progress. Recipe actions retain discovery checks. JEI stays deferred until a Ledger lookup. Focused Java 21 compilation and 52 offline tests passed. Live checks remain with the #3838 release owner.
 
 **2027-01-01 · Tinkers [#3860](https://github.com/cybersicilian/exilecraft/issues/3860).** `1368ece9e` and `e15b0e32eb` bring the anvil to 86 outlines. [Hand Filing](tools/wiki/guides/06-forging.md#hand-filing) covers GTNH stock and fittings. Eight offline tests passed. No pack build or gameplay check. #3838 hold.
 
@@ -290,7 +290,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3861](https://github.com/cybersicilian/exilecraft/issues/3861) — Run Dressing, Bloomery, Lab, Gas Wash and Dissolving Plant GameTests in the private #3838 queue. Confirm old stock recovery and physical handoffs using the issue checklist.
 
-- [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Verify the Ledger sidebar on normal and backpack inventories, including discovery, late JEI methods, hand and station diagrams, station overflow and the return from hand autofill.
+- [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Verify the Ledger sidebar on normal and backpack inventories, including fresh-character search, filter persistence, unknown recipes, late JEI methods, hand autofill, station overflow and first-open performance.
 
 - [#3860](https://github.com/cybersicilian/exilecraft/issues/3860) — Run `gearPoursUseOneRecipeAndNeedFinishing` and check live Create transfers. Compare vise and shop yields, reject soft steel, check iron Plate Shield assembly and bore a steel barrel.
 
@@ -513,6 +513,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 16:14 MST** · codex-mcp-client · `h-ed8f83` — Undiscovered recipes, ingredients and stations now appear in inventory lookups. **Next:** With the #3838 release owner, check #3862 on a fresh character, including filter persistence, late JEI results, inventory timing and hand autofill.
 - **2027-01-01 16:21 MST** · codex-mcp-client · `h-645698` — Moved tailings screening to the formed Sifter. **Next:** Use the private #3838 release queue for #3861.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2027-01-01 16:18 MST** · codex-mcp-client · `h-3e29b4` — Published d364aa677 and verified 1,356 links across 528 live wiki pages. **Next:** Keep the Ledger inputs together in future wiki builds.

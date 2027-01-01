@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.recipes.Query;
 import com.cybersicilian.exile_core.recipes.Catalogue;
 import com.cybersicilian.exile_core.recipes.Catalogue.Entry;
 import com.cybersicilian.exile_core.recipes.Jotter;
+import com.cybersicilian.exile_core.recipes.Known;
 import com.cybersicilian.exile_core.recipes.MakeNow;
 import com.cybersicilian.exile_core.recipes.Thing;
 import java.util.HashMap;
@@ -19,11 +20,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * Every thing the character has met, to look up: searched and filtered on the left page, and on the right the things
+ * Every pack-visible item, including undiscovered ones: searched and filtered on the left page, and on the right the things
  * marked, what can be made now where the Ledger was opened, and what was looked up last.
  */
 final class CataloguePage extends ThingPage {
     /** Keep search preferences across connections. Drop the rows from the previous world. */
+    static final int MAX_QUERY = 128;
     private static final Lines LINES = new Lines();
 
     /**
@@ -35,6 +37,7 @@ final class CataloguePage extends ThingPage {
         private final java.util.LinkedHashMap<Query, Catalogue.Sift> recent = new java.util.LinkedHashMap<>(4, 0.75f, true);
         private CatalogueFrame frame;
         private Predicate<Entry> keeping;
+        private Catalogue.Sift current;
         private List<Entry> counted;
         private int countedGen = -1, countCursor;
         private List<Filter<Entry>> countedFilters;
@@ -42,10 +45,24 @@ final class CataloguePage extends ThingPage {
 
         Lines() { super(Component.translatable("exile_core.recipes.search"), Entry::name, 1); }
 
+        @Override protected int maxLength() { return MAX_QUERY; }
+
+        @Override
+        void toggle(Filter<Entry> filter) {
+            // The two discovery states are complements. Selecting the other one switches directly.
+            if (filter.group().equals("discovery")) {
+                for (var other : FILTERS) {
+                    if (other.group().equals(filter.group()) && !other.equals(filter) && selected(other)) super.toggle(other);
+                }
+            }
+            super.toggle(filter);
+        }
+
         @Override
         protected void discardResults() {
             super.discardResults();
             recent.clear();
+            current = null;
             keeping = null;
             counted = null;
             countedFilters = null;
@@ -64,9 +81,12 @@ final class CataloguePage extends ThingPage {
                 keeping = keep;
             }
             var sift = recent.computeIfAbsent(asked, key -> new Catalogue.Sift(all, key, keep));
+            current = sift;
             if (recent.size() > 4) recent.pollFirstEntry();
             return frame == null ? sift.found() : frame.step(1_600_000L, sift::found);
         }
+
+        boolean finished() { return Catalogue.ready() && (current == null || current.done()); }
 
         void stepCounts(List<Entry> all, List<Filter<Entry>> filters) {
             if (frame == null) stepCounts(all, filters, Long.MAX_VALUE);
@@ -116,11 +136,15 @@ final class CataloguePage extends ThingPage {
 
     static void disconnected() { LINES.discardResults(); }
 
-    private static final List<ListSearch.Filter<Entry>> FILTERS = List.of(
+    static final List<ListSearch.Filter<Entry>> FILTERS = List.of(
             filter("gear", Items.IRON_PICKAXE, t -> !t.stack().isEmpty() && (t.stack().has(DataComponents.MAX_DAMAGE) || t.stack().has(DataComponents.TOOL))),
             filter("food", Items.BREAD, t -> t.stack().has(DataComponents.FOOD)),
             filter("blocks", Items.BRICKS, t -> t.stack().getItem() instanceof BlockItem),
-            filter("fluids", Items.WATER_BUCKET, t -> !t.fluid().isEmpty()));
+            filter("fluids", Items.WATER_BUCKET, t -> !t.fluid().isEmpty()),
+            new ListSearch.Filter<>("discovery", "known", Items.BOOK, tr("filter.known"), e -> Known.knows(e.thing)),
+            new ListSearch.Filter<>("discovery", "unseen", Items.SPYGLASS, tr("filter.unseen"), e -> !Known.knows(e.thing)));
+
+    static Predicate<Entry> filters() { return LINES.narrowing() ? LINES.predicate(FILTERS) : null; }
 
     private static ListSearch.Filter<Entry> filter(String id, net.minecraft.world.level.ItemLike icon, Predicate<Thing> keeps) {
         return new ListSearch.Filter<>("kind", id, icon, tr("filter." + id), e -> keeps.test(e.thing));
@@ -139,7 +163,7 @@ final class CataloguePage extends ThingPage {
         int y = LINES.draw(c.g(), c.font(), c.lx(), c.top() + 20, w, entries, FILTERS, c.hot());
         LINES.frame = null;
         List<Entry> kept = LINES.kept();
-        if (kept.isEmpty()) c.text(tr("none"), c.lx(), y + 4, FADED);
+        if (kept.isEmpty()) c.text(tr(LINES.finished() ? "none" : "sidebar.loading"), c.lx(), y + 4, FADED);
         if (LINES.typed().isBlank()) browse(c, kept, y, w, frame);
         else grid(c, new Shown(kept), c.lx(), y, w, c.bottom() - y, LINES.scroll());
 

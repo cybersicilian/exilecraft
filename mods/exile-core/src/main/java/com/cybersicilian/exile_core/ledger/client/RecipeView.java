@@ -63,7 +63,9 @@ final class RecipeView {
                 if (!all.hasNext()) { finished = true; break; }
                 Leaf leaf = all.next();
                 if (leaf == null) continue;
-                if (guide ? RecipeBook.illustrates(leaf, thing) : RecipeBook.shows(leaf)) found.add(leaf);
+                boolean include = guide ? RecipeBook.illustrates(leaf, thing)
+                        : localOnly ? RecipeBook.shows(leaf) : RecipeBook.available(leaf);
+                if (include) found.add(leaf);
             }
         }
     }

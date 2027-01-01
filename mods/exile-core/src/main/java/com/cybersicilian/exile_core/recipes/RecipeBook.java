@@ -167,13 +167,13 @@ public final class RecipeBook {
     /** Revisit visible recipes and plans without rebuilding the writers or re-indexing the plugins. */
     static void discovered(List<String> ids) {
         edition++;
-        Catalogue.discovered(ids);
+        Catalogue.discoveryChanged();
         MakeNow.discovered(ids);
     }
 
     static void discoveryChanged() {
         edition++;
-        Catalogue.reload();
+        Catalogue.discoveryChanged();
         MakeNow.discoveryChanged();
     }
 
@@ -291,10 +291,10 @@ public final class RecipeBook {
         return result;
     }
 
-    /** What a kind's recipes are made at, as far as the character has met them. */
+    /** All compatible stations for browsing, including undiscovered alternatives. */
     public static List<Things> makers(PageKind kind) {
         Set<String> seen = new LinkedHashSet<>();
-        return allMakers(kind).flatMap(m -> m.discovered().options().stream())
+        return allMakers(kind).flatMap(m -> m.displayed().options().stream())
                 .filter(option -> seen.add(option.key())).map(Things::of).toList();
     }
 
@@ -359,7 +359,7 @@ public final class RecipeBook {
 
     // ---- what shows --------------------------------------------------------------------------------------------
 
-    /** A visible step can teach an item before the player has made it. Never unlock it in the catalogue. */
+    /** A visible step can teach an item before the player has made it. This illustration grants no discovery. */
     public static boolean illustrates(Leaf leaf, Thing target) {
         return available(leaf) && !hidden(target) && leaf.outputs().stream().anyMatch(o -> o.takes(target))
                 && !leaf.inputs().isEmpty() && leaf.inputs().stream().noneMatch(i -> i.takes(target))
@@ -368,18 +368,15 @@ public final class RecipeBook {
                         .noneMatch(slot -> !slot.isEmpty() && slot.options().stream().allMatch(RecipeBook::hidden));
     }
 
-    /** Respect pack removals and hidden outputs in every view. */
-    private static boolean available(Leaf leaf) {
+    /** The recipe browser respects pack removals and hidden outputs, independently of discovery. */
+    public static boolean available(Leaf leaf) {
         if (!(leaf instanceof Page) && written().drops.stream().anyMatch(d -> d.test(leaf))) return false;
         List<Things> out = leaf.outputs();
         if (!out.isEmpty() && out.stream().allMatch(o -> !o.isEmpty() && o.options().stream().allMatch(RecipeBook::hidden))) return false;
         return true;
     }
 
-    /**
-     * Not dropped, not only making hidden things, and wholly of what the character has met, made where they have met,
-     * making at least one thing they have met (as {@link MakeNow} asks): a recipe for only unmet things stays hidden.
-     */
+    /** Discovery still governs plan choices, autofill and passive hints. */
     public static boolean shows(Leaf leaf) {
         if (!available(leaf)) return false;
         if (!Known.on()) return true;

@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Predicate;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
@@ -38,6 +39,8 @@ final class SlotDimmer {
     private static final float Z = 300;
 
     private static String typed = "";
+    private static Predicate<Catalogue.Entry> filters;
+    private static int generation;
     private static Query query = Query.of("");
     /** Whether the search finds a stack, by its item and components; read once per search, since a tooltip is slow. */
     private static final Map<Integer, Boolean> FOUND = new HashMap<>();
@@ -50,12 +53,15 @@ final class SlotDimmer {
         NeoForge.EVENT_BUS.addListener(SlotDimmer::onKey);
     }
 
-    static void disconnected() { FOUND.clear(); }
+    static void disconnected() { FOUND.clear(); filters = null; }
 
     /** The Catalogue's search as it stands. */
     private static Query query() {
         String now = CataloguePage.search().typed();
-        if (!now.equals(typed)) {
+        var selected = CataloguePage.filters();
+        if (!now.equals(typed) || selected != filters || generation != Catalogue.generation()) {
+            filters = selected;
+            generation = Catalogue.generation();
             typed = now;
             query = Query.of(now);
             FOUND.clear();
@@ -66,7 +72,8 @@ final class SlotDimmer {
     private static void draw(ContainerScreenEvent.Render.Foreground e) {
         Query q = query();
         boolean junk=FightSync.clientHas(OddJobsWaveNinePerks.JUNK_SENSE);
-        if (q.empty() && !junk) return;
+        boolean searching = !q.empty() || filters != null;
+        if (!searching && !junk) return;
         GuiGraphics g = e.getGuiGraphics();
         g.pose().pushPose();
         g.pose().translate(0, 0, Z);
@@ -78,18 +85,21 @@ final class SlotDimmer {
                 g.fill(slot.x,slot.y,slot.x+16,slot.y+16,0x9C707070);
                 g.fill(slot.x+1,slot.y+1,slot.x+6,slot.y+3,0xFFE0E0E0);
             }
-            if (!q.empty() && !finds(q,stack)) g.fill(slot.x,slot.y,slot.x+16,slot.y+16,DIM);
+            if (searching && !finds(q,stack)) g.fill(slot.x,slot.y,slot.x+16,slot.y+16,DIM);
         }
         g.pose().popPose();
     }
 
     private static boolean finds(Query q, ItemStack stack) {
         if (stack.isEmpty()) return false;
-        return FOUND.computeIfAbsent(ItemStack.hashItemAndComponents(stack), h -> q.finds(Catalogue.words(ItemThing.of(stack))));
+        return FOUND.computeIfAbsent(ItemStack.hashItemAndComponents(stack), h -> {
+            var entry = Catalogue.words(ItemThing.of(stack));
+            return (filters == null || filters.test(entry)) && q.finds(entry);
+        });
     }
 
     private static void onKey(ScreenEvent.KeyPressed.Pre e) {
-        if (!(e.getScreen() instanceof AbstractContainerScreen<?> screen) || query().empty()) return;
+        if (!(e.getScreen() instanceof AbstractContainerScreen<?> screen) || !CataloguePage.search().active()) return;
         if (screen.getFocused() instanceof EditBox box && box.isFocused()) return;   // typing
         if (!CLEAR.isActiveAndMatches(InputConstants.getKey(e.getKeyCode(), e.getScanCode()))) return;
         CataloguePage.search().find("");

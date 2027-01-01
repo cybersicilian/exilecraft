@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.ui.client.BuffTray;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import java.util.List;
+import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -32,6 +33,7 @@ final class InventoryCatalogue {
     private static boolean marked;
     private static String words = "";
     private static Catalogue.Sift scan;
+    private static Predicate<Entry> filters;
     private static List<Thing> bookmarks;
     private static List<Entry> markedRows;
 
@@ -61,6 +63,7 @@ final class InventoryCatalogue {
         bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             open = null;
             scan = null;
+            filters = null;
             bookmarks = null;
             markedRows = null;
             marked = false;
@@ -102,10 +105,10 @@ final class InventoryCatalogue {
         field.setBordered(false);
         field.setTextColor(0xFF000000 | Dusk.TEXT);
         field.setHint(CataloguePage.tr("sidebar.search").withColor(Dusk.MUTED));
-        field.setMaxLength(40);
+        field.setMaxLength(CataloguePage.MAX_QUERY);
         field.setValue(LedgerRecipes.search());
         field.setResponder(value -> {
-            if (!value.equals(LedgerRecipes.search())) LedgerRecipes.search(value);
+            CataloguePage.search().edit(value);
             if (!value.equals(words)) invalidate();
         });
         place();
@@ -147,10 +150,14 @@ final class InventoryCatalogue {
             return;
         }
         if (!field.getValue().equals(LedgerRecipes.search())) field.setValue(LedgerRecipes.search());
-        if (!words.equals(field.getValue())) invalidate();
+        Predicate<Entry> selected = CataloguePage.filters();
+        if (!words.equals(field.getValue()) || selected != filters) {
+            filters = selected;
+            invalidate();
+        }
         var frame = new CatalogueFrame(Util::getNanos);
         List<Entry> source = marked ? marks() : frame.step(900_000, Catalogue::all);
-        if (scan == null || !scan.over(source)) scan = new Catalogue.Sift(source, Query.of(words));
+        if (scan == null || !scan.over(source)) scan = new Catalogue.Sift(source, Query.of(words), filters);
         results = frame.step(900_000, scan::found);
         generation = Catalogue.generation();
         complete = results == source ? marked || Catalogue.ready() : scan.done();
@@ -182,7 +189,7 @@ final class InventoryCatalogue {
         pressed = -1;
         if (layout == null) return false;
         var part = layout.hit(x, y);
-        if (part != CatalogueLayout.Part.SEARCH && field.isFocused()) screen.setFocused(null);
+        if (part != CatalogueLayout.Part.SEARCH && part != CatalogueLayout.Part.FILTER && field.isFocused()) screen.setFocused(null);
         if (part != CatalogueLayout.Part.OUTSIDE && screen.getFocused() instanceof EditBox other && other != field) {
             screen.setFocused(null);
         }
@@ -196,10 +203,20 @@ final class InventoryCatalogue {
                 marked = !marked;
                 invalidate();
             }
+            case FILTER -> {
+                var filter = CataloguePage.FILTERS.get(layout.filter(x, y));
+                CataloguePage.search().toggle(filter);
+                Minecraft.getInstance().getNarrator().sayNow(CataloguePage.tr(
+                        CataloguePage.search().selected(filter) ? "sidebar.applied" : "sidebar.removed", filter.name()));
+                invalidate();
+            }
             case CLEAR, SEARCH -> {
                 screen.setFocused(field);
-                if (part == CatalogueLayout.Part.CLEAR || button == 1) field.setValue("");
-                else field.mouseClicked(x, y, button);
+                if (part == CatalogueLayout.Part.CLEAR || button == 1) {
+                    CataloguePage.search().find("");
+                    field.setValue("");
+                    invalidate();
+                } else field.mouseClicked(x, y, button);
             }
             case PREVIOUS, NEXT -> cursor.scroll(layout, results.size(),
                     part == CatalogueLayout.Part.PREVIOUS ? -layout.rows() : layout.rows());

@@ -29,16 +29,18 @@ public record Things(List<Thing> options, long amount) {
 
     public boolean isEmpty() { return options.isEmpty(); }
 
-    /** Project only the drawn choices. Writers, lookups and saved plans retain the original alternatives. */
-    public Things discovered() {
+    /** Keep discovery requirements for planning and transfer. Browsing only excludes pack-hidden options. */
+    public Things discovered() { return matching(Known::visible); }
+
+    public Things displayed() { return matching(t -> !RecipeBook.hidden(t)); }
+
+    private Things matching(java.util.function.Predicate<Thing> keep) {
         if (options.isEmpty()) return this;
-        if (options.size() == 1) return Known.visible(first()) ? this : EMPTY;
-        List<Thing> visible = options.stream().filter(Known::visible).toList();
+        if (options.size() == 1) return keep.test(first()) ? this : EMPTY;
+        List<Thing> visible = options.stream().filter(keep).toList();
         if (visible.size() == options.size()) return this;
         return visible.isEmpty() ? EMPTY : new Things(visible, amount);
     }
-
-    public Things displayed() { return Known.previewing() ? this : discovered(); }
 
     /** The option showing now; held still while Shift is down. */
     public Thing shown() {
