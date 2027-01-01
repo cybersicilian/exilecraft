@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 11:46 MST, by me: Updated Wiki Pages actions for Node 24; upstream artifact dependency still targets Node 20. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 11:53 MST, by codex-mcp-client: Fixed #3855 importer traversal and bucket IDs; restored 40 private textures and two animation sidecars, verified offline. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-01 · [Terramity Assets #3855](https://github.com/cybersicilian/exilecraft/issues/3855).** Restored 40 private textures and two animation sidecars; importer and static checks distinguish model parents from textures, and the blood bucket uses NeoForge loader IDs. Offline checks pass. At the next authorized client check, coordinate with the release owner and verify representative blocks, lamps, key, fluid and actual inventory bucket; no build or launch was authorized. The owned, redrawn fairy dust intentionally retains no upstream animation sidecar.
 
 **2027-01-01 · [Wiki Actions #3853](https://github.com/cybersicilian/exilecraft/issues/3853).** Direct Pages workflow actions target Node 24. `upload-pages-artifact@v4` still pins `upload-artifact@v4.6.2` (Node 20); monitor upstream and update when fixed. An authorized deployed run must verify both job annotations, search and recipe indexes, and a tagged recipe before closing #3853.
 
@@ -491,18 +493,12 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2027-01-01 11:53 MST** · codex-mcp-client · `h-c45fac` — Fixed #3855 importer traversal and bucket IDs; restored 40 private textures and two animation sidecars, verified offline. **Next:** Coordinate representative blocks, lamps, key, fluid and normal inventory bucket with release owner at next authorized client check; #3855 remains open.
 - **2027-01-01 11:46 MST** · me · `h-30536d` — Updated Wiki Pages actions for Node 24; upstream artifact dependency still targets Node 20. **Next:** On an authorized deployed run inspect both job warnings and verify search, recipe index and a tagged recipe; monitor upload-pages-artifact upstream under #3853.
 - **2027-01-01 11:43 MST** · codex-mcp-client · `h-1d4bc2` — Extended .11 material handling across Tinkers, climate and machine internals (#3859). **Next:** Run enabled controls in docs/materials/README.md.
 - **2027-01-01 11:37 MST** · codex-mcp-client · `h-08bd2c` — Fixed #3852 tether chemistry by registry ID and preserved lead metal rows; focused tests pass. **Next:** Regenerate the full table with verified pack jars and verify rendered wiki pages; #3852 remains open.
 - **2027-01-01 09:43 MST** · codex-mcp-client · `h-902f54` — Added opt-in .11 material interactions (#3859). **Next:** See docs/materials/README.md and #3859 for live Jev, game acceptance and unresolved coverage. **Issues:** opened #3859.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2027-01-01 08:09 MST** · codex · `h-3c3b2b` — Verified 101 independent APFS file copies saving 18132992 bytes in idle unclaimed worktrees. **Next:** No replay.
-- **2026-12-31 20:54 MST** · codex-mcp-client · `h-883184` — exilecraft storage pass verified 152985 independent APFS copies among 113 idle claimed worktrees. **Next:** No repeat of this one-time cohort.
-- **2026-12-31 18:53 MST** · codex-mcp-client · `h-cc544d` — Restored named Spellforge controls and conditions and used the Ledger drop for Resonance in d0cfe617ea (#3850). **Next:** Verify both prices, hover and narration in the next authorized client.
-- **2026-12-31 17:48 MST** · codex-mcp-client · `h-07c502` — Dec 31 Mac maintenance. **Next:** Job local.mac-storage-care.worktrees is active.
-- **2026-12-31 16:43 MST** · codex-mcp-client · `h-267680` — Mac storage maintenance, 31 Dec 2026. **Next:** Local job local.mac-storage-care.worktrees retries every four hours.
-- **2026-12-31 16:39 MST** · me · `h-45d371` — Storage cleanup verified 2887c9f9b9d274ec5d5b32548248dff58e96d79c on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
-- **2026-12-31 16:31 MST** · codex-mcp-client · `h-3e0aa9` — Storage cleanup verified ae260b1eed6d468dc81bf1b18ab125c906845d9b on local main and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 <!-- /composite:deltas -->
 
 ## Updating this document

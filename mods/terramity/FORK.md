@@ -105,6 +105,7 @@ has its own).
   makes that gold (Act 5, before diamonds) and adds 10-16 topaz beads; the Ultra drops nothing in the mod and 6-10
   sapphire beads by the datapack (both untuned, `datapacks/exile-progression/data/terramity/loot_table/entities/`).
   Both are in `#exile_commons:pays_own_beads`.
+- **Model imports (#3855).** Parent models and texture references are followed separately, including texture animation metadata. The Stygian Blood Bucket uses the NeoForge fluid-container loader and bucket parent while retaining its fluid. The redrawn, owned fairy dust sprite does not inherit upstream animation metadata.
 - **The asset tool leaves owned paths alone.** keep.json `owned` lists resources another tool or a person keeps
   (chest loot, rebuilt by `tools/progression/structure_loot.py`; redrawn sprites); `port_assets.py` neither writes
   nor deletes them.

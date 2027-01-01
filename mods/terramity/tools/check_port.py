@@ -41,12 +41,16 @@ def check_model(path, seen):
         return
     seen.add(path)
     model = A / 'models' / f'{path}.json'
-    tex = A / 'textures' / f'{path}.png'
-    if model.exists():
-        for r in refs(load(model)):
-            check_model(r, seen)
-    elif not tex.exists():
-        problems.append(f'missing model or texture terramity:{path}')
+    if not model.exists():
+        problems.append(f'missing model terramity:{path}')
+        return
+    data = load(model)
+    parent = data.get('parent', '')
+    if parent.startswith('terramity:'):
+        check_model(parent.split(':', 1)[1], seen)
+    for ref in refs(data.get('textures', {})):
+        if not (A / 'textures' / f'{ref}.png').exists():
+            problems.append(f'{model.relative_to(RES)}: missing texture terramity:{ref}')
 
 
 def main():
@@ -65,6 +69,8 @@ def main():
         check_model(f'item/{b}', seen)
         if not (D / 'loot_table/blocks' / f'{b}.json').exists():
             problems.append(f'{b}: no loot table')
+    for model in (A / 'models').rglob('*.json'):
+        check_model(model.relative_to(A / 'models').with_suffix('').as_posix(), seen)
     for p in list(D.glob('recipe/*.json')) + list(D.glob('loot_table/**/*.json')):
         for r in set(refs(load(p))):
             if '/' not in r and r not in registered:

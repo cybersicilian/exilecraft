@@ -106,22 +106,28 @@ def resource_refs(obj):
 
 
 def copy_model(jar, w, path, seen):
-    """path is like 'block/moonstone'; copies the model, its parents and textures."""
+    """Copy a model, following model parents separately from texture references."""
     if path in seen:
         return
     seen.add(path)
     name = f'assets/{NS}/models/{path}.json'
     if not jar.has(name):
-        tex = f'assets/{NS}/textures/{path}.png'
+        return
+    model = jar.json(name)
+    if model.get('loader') == 'forge:fluid_container':
+        model['loader'] = 'neoforge:fluid_container'
+    if model.get('parent') == 'forge:item/bucket_drip':
+        model['parent'] = 'neoforge:item/bucket_drip'
+    w.json(name, model)
+    parent = model.get('parent', '')
+    if parent.startswith(NS + ':'):
+        copy_model(jar, w, parent[len(NS) + 1:], seen)
+    for ref in resource_refs(model.get('textures', {})):
+        tex = f'assets/{NS}/textures/{ref}.png'
         if jar.has(tex):
             w.bytes(tex, jar.read(tex))
             if jar.has(tex + '.mcmeta'):
                 w.bytes(tex + '.mcmeta', jar.read(tex + '.mcmeta'))
-        return
-    model = jar.json(name)
-    w.json(name, model)
-    for ref in resource_refs(model):
-        copy_model(jar, w, ref, seen)
 
 
 def port_assets(jar, w, blocks, items, entities, skip=()):
