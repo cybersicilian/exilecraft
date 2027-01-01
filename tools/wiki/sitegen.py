@@ -246,6 +246,8 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
 
     css, js = (HERE / "web" / "wiki.css").read_bytes(), (HERE / "web" / "wiki.js").read_bytes()
     field = FieldGuide(site)
+    from multiblock_links import connect
+    connect(construction, field)
     extras = [HERE / "web" / f"{name}.{ext}" for name in ("field", "skills") for ext in ("css", "js")]
     for asset in extras:
         shutil.copyfile(asset, out / asset.name)

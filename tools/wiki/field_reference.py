@@ -125,7 +125,7 @@ class References:
         for slug, d in self.book.drills.items():
             links = self.book.connections(d["guides"])
             index.append(f'<tr data-match><td>{link(slug,d["heading"])}</td><td>{links}</td></tr>')
-            h = [links, gallery(d.get("figures", []))]
+            h = [links, self.book.ledger_links(*d["guides"]), gallery(d.get("figures", []))]
             for block in d["blocks"]:
                 if "heading" in block:
                     h.append(f'<h2>{esc(block["heading"])}</h2>')
@@ -151,10 +151,17 @@ class References:
             def cell(i, value):
                 if data.get("guide") != i or value == "—":
                     return esc(value)
-                return " · ".join(self.book.item(k) for k in value.split())
+                names = " · ".join(self.book.item(k) for k in value.split())
+                if key in {"hand-machines", "machine-stock", "frame-checks"}:
+                    return names + self.book.ledger_links(*value.split(), compact=True)
+                return names
 
             toolbar = filters("Filter this table") if len(data["rows"]) > 10 else ""
             content = toolbar + table([data["head"], *data["rows"]], title, cell, True) + paragraphs([data.get("note")])
+            if key in {"catalytic-plant", "ritual-cairn", "rite-conditions"}:
+                # Shared machine goal, once above the recipes rather than in every row.
+                entries = dict.fromkeys(row[data["guide"]] for row in data["rows"])
+                content = self.book.ledger_links(*entries) + content
             self.book.publish(slug, title, data.get("intro", ""), content, "Field Results", (ARCHIVE, "Test Results"), version)
             groups[data["section"]].append(f'<tr data-match><td>{link(slug, title)}</td><td>{esc(version)}</td>'
                                            f'<td class="num">{len(data["rows"]):,}</td></tr>')

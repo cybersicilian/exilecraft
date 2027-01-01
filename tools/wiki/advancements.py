@@ -48,6 +48,7 @@ class Atlas:
         self.tabs = {}
         self.roles = {}
         self.roots = {}
+        self.walkthroughs: dict[str, str] = {}
         self.lang = {}
         self.branches = defaultdict(list)
         self.next = defaultdict(list)
@@ -373,6 +374,8 @@ class Atlas:
             else:
                 parts.append(f"<li>{choices[0]}</li>")
         parts.append("</ul>")
+        if guide := self.walkthroughs.get(rid):
+            parts.append(f'<h2>Field Guide</h2><p>{guide}</p>')
         related = self.related(rid)
         if related:
             parts.append(f"<h2>Related Pages</h2><p>{related}</p>")

@@ -94,6 +94,8 @@ class FieldGuide:
                         self.reference[code].append(key)
         self.wiki = defaultdict(list)
         self._connect()
+        self.build_plans: dict[str, str] = {}
+        self.advancements: dict[str, tuple[str, ...]] = {}
         self.index = []
 
     def read(self, name):
@@ -187,6 +189,13 @@ class FieldGuide:
         keys = list(dict.fromkeys(v for key in ids for v in self.reference[key]))
         return "<h3>Related Tables</h3>" + self.results_links(keys) if keys else ""
 
+    def ledger_links(self, *keys: str, compact: bool = False) -> str:
+        links = dict.fromkeys(link for key in keys for link in self.advancements.get(key, ()))
+        if not links:
+            return ""
+        text = "Related Advancements · " + " · ".join(links)
+        return f'<small>{text}</small>' if compact else f'<p class="related">{text}</p>'
+
     def _directory(self, entries, trials=False):
         output = []
         for r in entries:
@@ -200,7 +209,7 @@ class FieldGuide:
             else:
                 more = f'<td>{esc(r["aim"])}</td>'
             output.append(f'<tr data-match data-code="{slug}" data-build="{version}" data-also="{topic} {esc(hint)}">'
-                          f'<td>{name}<small>{version}</small></td>{more}</tr>')
+                          f'<td>{name}<small>{version}</small>{self.ledger_links(key, compact=True) if not trials else ""}</td>{more}</tr>')
         header = "<th>Evidence</th><th>My Notes</th>" if trials else "<th>What to Do</th>"
         return (f'<div class="tw"><table class="wt fg-table fg-directory"><thead><tr><th>Walkthrough</th>{header}</tr></thead>'
                 f'<tbody>{"".join(output)}</tbody></table></div>')
@@ -310,6 +319,9 @@ class FieldGuide:
         key = row["id"]
         group = self.groups[row["section"]]
         h = [self.versions(row)]
+        if plans := self.build_plans.get(key):
+            h.append(f'<p class="related">Current Build Plans · {plans}</p>')
+        h.append(self.ledger_links(key))
         if row.get("note"):
             h.append(f'<p class="fg-warning">{esc(row["note"])}</p>')
         if row.get("difference"):
