@@ -70,6 +70,16 @@ class ConstructionTests(unittest.TestCase):
             self.assertIn(instructions, page, key)
         self.assertIn("16 RPM", self.pages["build-exile-core-power-loom.html"])
 
+    def test_production_routes_link_to_the_ledger(self):
+        goal = "exile_frontier:shards_and_steam/working_the_line"
+        title = self.atlas.text(goal)
+        link = self.atlas.link(goal)
+        self.assertIn(link, self.pages["build-exile-core-power-loom.html"])
+        for name, html in {**self.pages, **self.plans.instructions}.items():
+            if title in html:
+                self.assertEqual(html.count(title), html.count(link), name)
+        self.assertNotIn(link, self.plans.instructions[slug(goal)])
+
     def test_links_and_anchors(self):
         field = json.loads((HERE / "field/sections/blueprints.json").read_text())
         self.assertIn("field-pin-a-building-guide", {row["slug"] for row in field})

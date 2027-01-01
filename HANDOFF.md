@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 16:11 MST, by codex-mcp-client: Starfall Wiki redesign cd904aa53 published via combined Pages run 53211807959 (1051c1969, user/Ian). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 16:18 MST, by codex-mcp-client: Published d364aa677 and verified 1,356 links across 528 live wiki pages. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Multiblock First Run](docs/progression/advancements.md#first-run)** · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793). 205 Ledger steps cover 70 plan families and 90 other installations, plus Act 2 production routes. All 76 new goals are optional. The 74 advancement tests and nine wiki tests passed. Java syntax checked only. Check Sifter, fort reinspection and route payment in the next authorised game run.
 
-**2027-01-01 · [Live Wiki Plans](https://cybersicilian.github.io/exilecraft/multiblocks.html).** Earlier release [53209635449](https://github.com/cybersicilian/exilecraft/actions/runs/53209635449) verified 672 links, 57 search entries, 92 layout anchors and 180 walkthroughs. Current release below includes fortifications.
+**2027-01-01 · [Live Wiki Plans](https://cybersicilian.github.io/exilecraft/multiblocks.html).** [Pages 53213979515](https://github.com/cybersicilian/exilecraft/actions/runs/53213979515) deployed `d364aa677` on `user/Ian`. All 32,659 pages passed. Verified 1,356 links on 528 live pages, 99 filtered links and search for 70 plans and 205 goals.
 
 **2027-01-01 · [Starfall Wiki Design](tools/wiki/layout.py).** Direct guide and reference links, visible recipe ingredients and stations, fact boxes, compact Used In tables. [Pages 53211807959](https://github.com/cybersicilian/exilecraft/actions/runs/53211807959) deployed 1051c1969. All 32,596 pages passed links and terminology; live home and Flint, mobile and keyboard preview, and unit tests passed.
 
@@ -74,7 +74,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Field Guide Advancements](tools/wiki/multiblock_links.py).** Current plan IDs link 183 walkthroughs and 77 advancement pages; 13 fortifications match their controllers. Sifter round trip passed at 390 and 1366 px. Tests: `cd tools/wiki && python3 -B -m unittest test_multiblock_links test_construction_pages test_fieldguide test_map_roles`.
 
-**2027-01-01 · [Wiki Build Plans](tools/wiki/construction_pages.py).** 57 original plan families, 92 layouts and 85 Ledger links; now 70 families including fortifications. Item, skill, guide and act pages link to advancements. See the live Wiki Plans and Field Guide above.
+**2027-01-01 · [Wiki Build Plans](tools/wiki/construction_pages.py).** Verified 105 layout anchors and 98 two-way Ledger links. First Run links to Working the Line on 234 pages.
 
 **2027-01-01 · Ore Processing · [#3861](https://github.com/cybersicilian/exilecraft/issues/3861).** Shared stock covers 11 metals and five concentrate lines. Pinned replay passed for 42,004 possible recipes. The combined .10 game check is pending under #3838.
 
@@ -514,6 +514,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2027-01-01 16:18 MST** · codex-mcp-client · `h-3e29b4` — Published d364aa677 and verified 1,356 links across 528 live wiki pages. **Next:** Keep the Ledger inputs together in future wiki builds.
 - **2027-01-01 16:11 MST** · codex-mcp-client · `h-7cbc67` — Starfall Wiki redesign cd904aa53 published via combined Pages run 53211807959 (1051c1969, user/Ian). **Next:** Published and verified.
 - **2027-01-01 15:48 MST** · codex-mcp-client · `h-4373e8` — Pinned the active product, count, progress and timed countdown to fitted operators (#3821). **Next:** Broader combined client and server acceptance remains with #3821 and #3838.
 - **2027-01-01 15:46 MST** · codex-mcp-client · `h-496408` — First Run on 205 Ledger steps covers 70 plan families, 90 installations and Working the Line. **Next:** Check inspection and route credit in #3793 during the next authorised build.
