@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 12:11 MST, by codex-mcp-client: Grouped single machine panel controls and fixed empty-hand tab selection (#3821). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 12:20 MST, by codex-mcp-client: Added .11 Lab Bench trials and specimens in faff0eb7ad (#3859). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Chemistry #3852](https://github.com/cybersicilian/exilecraft/issues/3852).** The animal tether has an ID-specific C H O N S makeup; lead metal rows retain Pb. Solver and 69 wiki tests passed. Full table regeneration and rendered wiki verification remain open: the worktree lacks fetched pack jars and the generator reported missing chart elements. Regenerate with the verified pack inputs, compare all rows, and check the tether and metal pages before closing #3852.
 
-**2027-01-01 · [Nightly .11 Material Interactions](docs/materials/README.md) · [#3859](https://github.com/cybersicilian/exilecraft/issues/3859).** Opt-in. [Lab Bench](docs/materials/lab-bench.md) adds controlled trials, world-specific specimen records and private reports alongside component recovery, weather and tuned frames. 38 pure tests passed and 33 Java sources analyzed. Keep .10 off. Combined gameplay, live Jev and wider integration remain open.
+**2027-01-01 · [.11 Lab Bench](docs/materials/lab-bench.md) · [#3859][3859].** Opt-in trials, specimens and private notes. 38 Java and 15 Python tests passed. Keep .10 off.
 
 **2026-12-31 · [Focus Textures #3857](https://github.com/cybersicilian/exilecraft/issues/3857).** Pinned 1.5.0 and upstream 1.5.4 archives match published SHA-512 hashes; 1.5.4 contains both missing PNGs. Modrinth lists LGPL-2.1-only; asset-specific permission and owner choice remain open. Core’s always-on `mod_look` is a candidate delivery path. The pinned original rituals and pack Love and Fertility override specify Mystic Core; effective in-game behavior is unverified. Keep 1.5.0 pinned; do not ship copied assets until permission and owner approval. No client, normal-pack log or wiki stock render check has run.
 
@@ -132,7 +132,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 ## Triage
 
-- Agents, XL, [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Run enabled material_interactions and the two-character Lab Bench walkthrough. Check vise payout, roles, off-state and reload.
+- Agents, XL, [#3859][3859] — Verify two-player trials, vise, roles, reload and switch off.
 
 - Blocked, M, #3858 — Check worker programs, native fallback and all seven targets in the next authorized build.
 
@@ -280,7 +280,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
-- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — See [coverage and controls](docs/materials/README.md). Verify pack gaps, live Jev, privacy, cost and rollback. Track further machine, research and family coverage in [Lab Bench](docs/materials/lab-bench.md#scope-of-the-model).
+- [#3859][3859] — [Coverage](docs/materials/README.md), gameplay, privacy, live Jev cost and rollback.
 
 - [#3858](https://github.com/cybersicilian/exilecraft/issues/3858) — Run both worker GameTests and [program examples](docs/programmable-units.md). Check real launches, cargo, permissions, recovery and optional mod loading.
 
@@ -478,7 +478,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
-- [#3859](https://github.com/cybersicilian/exilecraft/issues/3859) — Keep grants native. Count fixed stock only. Preserve stamp and facing per slot. Require controlled repeats to widen Jev rulings. Reuse the retort and room ladder. Only the world archive owns research evidence, so sharing a sample cannot share the method.
+- [#3859][3859] — Keep native grants, fixed stock and slot stamps. Require repeats. Samples omit methods.
+
+[3859]: https://github.com/cybersicilian/exilecraft/issues/3859
 
 - #3858 · Lua selects native jobs before dispatch. Keep stock, power, combat and travel in native code. Release expired orders to autonomous work. A fleet order reserves no stock.
 
@@ -496,9 +498,9 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2027-01-01 12:20 MST** · codex-mcp-client · `h-2e61ac` — Added .11 Lab Bench trials and specimens in faff0eb7ad (#3859). **Next:** Check gameplay, privacy and live Jev per docs/materials/lab-bench.md.
 - **2027-01-01 12:11 MST** · codex-mcp-client · `h-d1e21e` — Grouped single machine panel controls and fixed empty-hand tab selection (#3821). **Next:** Keep paired acceptance with #3821 and #3838.
 - **2027-01-01 11:59 MST** · codex-mcp-client · `h-1044e4` — Improved #3859 offline audit with property-to-case receipts and separate unverified rule, server and gameplay fields; four catalog tests pass. **Next:** Continue #3859: trace actual recipients and implement remaining integrations; live Jev and combined gameplay remain separately gated.
-- **2027-01-01 11:53 MST** · codex-mcp-client · `h-c45fac` — Fixed #3855 importer traversal and bucket IDs; restored 40 private textures and two animation sidecars, verified offline. **Next:** Coordinate representative blocks, lamps, key, fluid and normal inventory bucket with release owner at next authorized client check; #3855 remains open.
 <!-- /composite:deltas -->
 
 ## Updating this document
