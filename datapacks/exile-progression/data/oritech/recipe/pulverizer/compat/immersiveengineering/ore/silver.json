@@ -1,0 +1,15 @@
+{
+  "type": "oritech:pulverizer",
+  "ingredients": [
+    {
+      "tag": "c:ores/silver"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_silver",
+      "count": 2
+    }
+  ],
+  "time": 100
+}

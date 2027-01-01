@@ -1,0 +1,19 @@
+{
+  "type": "oritech:grinder",
+  "ingredients": [
+    {
+      "tag": "c:ores/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_iron",
+      "count": 2
+    },
+    {
+      "id": "oritech:small_nickel_clump",
+      "count": 3
+    }
+  ],
+  "time": 40
+}

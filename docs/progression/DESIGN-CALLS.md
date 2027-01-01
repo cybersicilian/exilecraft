@@ -1318,9 +1318,10 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
    late cable; (b) make it a faster energy wire tier (a second conduit JSON per colour); (c) keep it only as a crafting
    part and give the late cable a new verb (rule 2 asks for a verb, not a number). **Ian, 2026-11-30: (c).** The late carrier is the
    laser beam ([design-calls-laser-power.md](design-calls-laser-power.md) call 7).
-10. **Create's crushed ore into Oritech** (#396, weave). Letting Oritech's fragment forge take Create's `crushed_raw_*`
-   would hand one tier to the next mid-chain, but it is a second recipe for one ore step (rule 1). **Applied: every tier
-   starts from raw ore.** Ian to confirm.
+10. **Crushed Ore Into Oritech** (#396, #3861). Nightly .10 accepts shared crushed stock mid-chain.
+    The grinder pays three small clumps on crushed feed and six on raw, alongside one whole clump.
+    The centrifuge can also take crushed stock directly. Only eligible unprocessed ores enter gas washing.
+    The lower recovery for dressed stock preserves the value of choosing a route at the mine.
 11. **The weave is a design rule** (#396). Each tier's signature parts go into the next tier's; the design document's
    Integration pass says so, and `check_weave.py` keeps the hand-off list in `weave.md`. **Applied.** Ian to confirm.
 12. **Ad Astra stays out** (#333). Compared with CelesTech, Creating Space and Cosmonautics in the design document's

@@ -1,0 +1,18 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "exile_core:tailings"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:clay_ball",
+      "count": 1
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.25
+    }
+  ]
+}

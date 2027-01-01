@@ -50,6 +50,8 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
   python3 tools/progression/workshop_stock.py --check || status=1
   python3 tools/progression/recipe_rules.py check || status=1
+  python3 tools/progression/check_ore_processing.py --index "$IDX" || status=1
+  python3 tools/progression/test_ore_processing.py || status=1
   python3 -I tools/progression/generators/vitae/vitae_guide.py --jars "$RUN/client/mods" --check || status=1   # Scriptura Vitae drops cut content (#1366)
   python3 tools/progression/check_drawer_gates.py || status=1   # #76: catch overwritten Resonium gates
   python3 tools/progression/site_loot.py --index "$IDX" --check || status=1   # our own places' loot (tools/progression/site_loot/)
@@ -86,6 +88,7 @@ python3 tools/progression/scrub_gear_loot.py --run "$RUN" --index "$IDX"
 python3 tools/progression/scrub_purposeless_loot.py --run "$RUN" --index "$IDX"   # loot with no purpose goes (purpose_flags.json)
 python3 tools/progression/fixup_datapack.py
 python3 tools/progression/workshop_stock.py
+python3 tools/progression/ore_processing.py
 python3 tools/progression/recipe_rules.py fold --index "$IDX"
 python3 -I tools/progression/generators/vitae/vitae_guide.py --jars "$RUN/client/mods"   # after the cuts and rules it reads (#1366)
 python3 tools/progression/check_drawer_gates.py   # #76: fail if a later pass overwrote a gate
@@ -94,4 +97,5 @@ python3 tools/progression/unload.py --index "$IDX" --mods "$RUN/server/mods" --m
 python3 tools/progression/packwiz_hash.py --write   # unload.py rewrote a pack file: keep packwiz's hashes in step
 python3 tools/progression/build.py --index "$IDX" --check --verify
 python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN"
+python3 tools/progression/check_ore_processing.py --index "$IDX"
 echo "regenerated; review with git diff, then run python3 datapacks/tools/check_datapacks.py"

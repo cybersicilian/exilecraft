@@ -155,7 +155,8 @@ public final class CrankStampMillBlockEntity extends CrankedBlockEntity implemen
             return !powder.isEmpty() && inventory.canFit(List.of(powder));
         }
         if (!(level instanceof ServerLevel sl)) return false;
-        return inventory.canFit(made(OreDressing.broken(sl, ore, Dressing.CRANK_STAMP_MILL)));
+        ItemStack output = OreDressing.broken(sl, ore, Dressing.CRANK_STAMP_MILL);
+        return !output.isEmpty() && inventory.canFit(made(output));
     }
 
     private void intoTray(ItemStack stack) {

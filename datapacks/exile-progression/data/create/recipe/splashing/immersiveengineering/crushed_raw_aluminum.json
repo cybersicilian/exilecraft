@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_aluminum"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:aluminum_nugget",
+      "count": 9
+    }
+  ]
+}

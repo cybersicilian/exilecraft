@@ -1,0 +1,78 @@
+{
+  "exile_core:lab/float_and_roast_lead": {
+    "ingredients": [
+      {
+        "item": "create:crushed_raw_lead",
+        "count": 2
+      },
+      {
+        "item": "wildernature:fish_oil"
+      },
+      {
+        "item": "minecraft:water_bucket"
+      }
+    ],
+    "needs": [
+      "tub",
+      "hearth",
+      "heat"
+    ],
+    "ring": 2,
+    "seconds": 50,
+    "calories": 25,
+    "first_xp": 38,
+    "xp": 5,
+    "smoke": 4,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "result": {
+      "item": "chemlib:lead_oxide_dust",
+      "count": 3
+    },
+    "byproducts": [
+      {
+        "item": "minecraft:bucket",
+        "count": 1
+      }
+    ]
+  },
+  "exile_core:lab/float_and_roast_zinc": {
+    "ingredients": [
+      {
+        "item": "create:crushed_raw_zinc",
+        "count": 2
+      },
+      {
+        "item": "wildernature:fish_oil"
+      },
+      {
+        "item": "minecraft:water_bucket"
+      }
+    ],
+    "needs": [
+      "tub",
+      "hearth",
+      "heat"
+    ],
+    "ring": 2,
+    "seconds": 50,
+    "calories": 25,
+    "first_xp": 38,
+    "xp": 5,
+    "smoke": 4,
+    "perks": {
+      "chemistry.draught_hood": "half_smoke"
+    },
+    "result": {
+      "item": "chemlib:zinc_oxide_dust",
+      "count": 3
+    },
+    "byproducts": [
+      {
+        "item": "minecraft:bucket",
+        "count": 1
+      }
+    ]
+  }
+}

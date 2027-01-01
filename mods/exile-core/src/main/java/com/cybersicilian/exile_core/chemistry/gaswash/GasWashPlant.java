@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.chemistry.gaswash;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.dressing.OreFlows;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
@@ -41,8 +42,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.BlockHitResult;
@@ -57,8 +56,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * reaction drum and an output chute, with a power port. Raw ore (or ore) loads in the drum; each wash takes
  * {@code gas_mb} of gas from the manifold and {@code fe} from the port and lays its smelted metal on the chute:
  * {@code oxygen_yield} (3) with oxygen, {@code acid_yield} (4) with hydrochloric acid with a pump on the manifold. The manifold takes
- * acid only with the pump fitted. Pipes can recover leftover gas even when the pump is gone. Every tier starts from raw ore: what the drum takes is {@code #c:raw_materials} and
- * {@code #c:ores} that smelt to something.
+ * acid only with the pump fitted. Pipes can recover leftover gas even when the pump is gone. Only listed primary ores with a matching furnace metal qualify.
  *
  * <ul>
  *   <li><b>Manifold</b>: a bucket pours in (pipes fill it too); an empty hand reads it.</li>
@@ -73,8 +71,6 @@ public final class GasWashPlant implements StockMachine {
     public static final String MANIFOLD = "manifold", DRUM = "drum", CHUTE = "chute", POWER = "power";
     public static final TagKey<Fluid> OXYGEN = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "oxygen"));
     public static final TagKey<Fluid> ACID = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "hydrochloric_acid"));
-    static final TagKey<Item> RAW = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials"));
-    static final TagKey<Item> ORES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ores"));
     static final String STOCK = "wash", GAS = "gas", CHARGE = "charge", NEXT = "next";
     static final int BASE_TICKS = 100, CHECK_TICKS = 10, DRUM_CAP = 128, CHUTE_SLOTS = 9;
     public static final int TANK_MB = 8000;
@@ -103,13 +99,20 @@ public final class GasWashPlant implements StockMachine {
                 .orElseGet(JsonObject::new);
     }
 
-    public static int gasPerOre() { return Math.max(1, GsonHelper.getAsInt(spec(), "gas_mb", 250)); }
+    public record Charge(int mb, int fe, int oxygen, int acid) {
+        public static Charge read(JsonObject data) {
+            return new Charge(Math.max(1, GsonHelper.getAsInt(data, "gas_mb", 250)),
+                    Math.max(1, GsonHelper.getAsInt(data, "fe", 2000)),
+                    Math.clamp(GsonHelper.getAsInt(data, "oxygen_yield", 3), 1, 64),
+                    Math.clamp(GsonHelper.getAsInt(data, "acid_yield", 4), 1, 64));
+        }
+    }
 
-    public static int fePerOre() { return Math.max(0, GsonHelper.getAsInt(spec(), "fe", 2000)); }
-
-    public static int oxygenYield() { return Math.max(1, GsonHelper.getAsInt(spec(), "oxygen_yield", 3)); }
-
-    public static int acidYield() { return Math.max(1, GsonHelper.getAsInt(spec(), "acid_yield", 4)); }
+    public static Charge cost() { return Charge.read(spec()); }
+    public static int gasPerOre() { return cost().mb(); }
+    public static int fePerOre() { return cost().fe(); }
+    public static int oxygenYield() { return cost().oxygen(); }
+    public static int acidYield() { return cost().acid(); }
 
     /** Only the mounted specialist fitting changes accepted stock. */
     public static boolean acidGrade(FormedMachine m) {
@@ -118,10 +121,7 @@ public final class GasWashPlant implements StockMachine {
 
     /** The metal one {@code ore} smelts to (one of it), or empty when the drum doesn't take it. */
     public static ItemStack metal(Level level, ItemStack ore) {
-        if (ore.isEmpty() || !(ore.is(RAW) || ore.is(ORES))) return ItemStack.EMPTY;
-        return level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(ore.copyWithCount(1)), level)
-                .map(h -> h.value().getResultItem(level.registryAccess()).copyWithCount(1))
-                .orElse(ItemStack.EMPTY);
+        return OreFlows.gasMetal(level, ore);
     }
 
     public static FormedFluidFaces.Tank manifold(FormedMachine m) {
@@ -247,8 +247,17 @@ public final class GasWashPlant implements StockMachine {
             if (!lifted.isEmpty()) save(m, s);
             return ItemInteractionResult.CONSUME;
         }
-        if (!DRUM.equals(part) || stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!DRUM.equals(part)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         FormedStock s = stock(m);
+        if (stack.isEmpty()) {
+            // A saved drum can contain an old charge that no longer qualifies.
+            if (s.count() == 0 || !metal(level, s.kind()).isEmpty())
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            var returned = s.clearBed();
+            save(m, s);
+            for (var item : returned) player.getInventory().placeItemBackInInventory(item);
+            return ItemInteractionResult.CONSUME;
+        }
         if (load(m, level, s, stack) == 0 && sp != null) {
             if (metal(level, stack).isEmpty()) Cue.no(sp, at, Why.WRONG_TOOL);
             else if (!s.bedTakes(stack)) Cue.no(sp, at, Why.WRONG_TOOL, s.kind().copyWithCount(1));   // another ore is in

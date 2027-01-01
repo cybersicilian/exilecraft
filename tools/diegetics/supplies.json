@@ -457,7 +457,7 @@
   },
   "exile_core:tailings": {
     "action": "recover",
-    "hint": "Crush raw ore between powered Crushing Wheels. Each piece has a 1 in 4 chance of leaving tailings. Put them in a lined landfill."
+    "hint": "Crush raw ore between powered Crushing Wheels. Each piece has a 1 in 4 chance of leaving tailings. Screen for sand or wash for clay. Take leftover tailings to a lined landfill."
   },
   "exile_core:toilet": {
     "action": "shape",

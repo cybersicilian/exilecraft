@@ -146,6 +146,15 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
         return false;
     }
 
+    /** A lateral current carries the light fraction off the screen with each stroke. */
+    static boolean sluicing(Level level, BlockPos pos) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            var water = level.getFluidState(pos.relative(d));
+            if (water.is(FluidTags.WATER) && !water.isSource()) return true;
+        }
+        return false;
+    }
+
     /** Tips one crushed ore from {@code held} into the hopper; false when one is there already or it doesn't wash. */
     static boolean tip(ServerLevel level, BlockPos pos, ItemStack held, Worker who) {
         HeldPieceBlockEntity box = box(level, pos).orElse(null);
@@ -162,10 +171,11 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
         HeldPieceBlockEntity box = box(level, pos).orElse(null);
         if (box == null || box.piece().isEmpty() || !watered(level, pos)) return false;
         ItemStack ore = box.piece();
-        int done = Math.min(Dressing.ROCKER_BOX.strokes(), box.work(
-                Swing.stroke(who, pos, WORK.strokeTicks(), Skill.MINING, WorkBeat.ROCK, "dressing")));
-        Optional<ServerPlayer> player = who.asPlayer();
         ItemStack heavy = OreDressing.washed(level, ore, Dressing.ROCKER_BOX);
+        if (heavy.isEmpty()) return false;
+        int done = Math.min(Dressing.ROCKER_BOX.strokes(), box.work(
+                Swing.stroke(who, pos, WORK.strokeTicks(), Skill.MINING, WorkBeat.ROCK, "dressing") * (sluicing(level, pos) ? 2 : 1)));
+        Optional<ServerPlayer> player = who.asPlayer();
         level.playSound(null, pos, SoundEvents.BOAT_PADDLE_WATER, SoundSource.BLOCKS, 0.7f, 0.8f + 0.3f * done / Dressing.ROCKER_BOX.strokes());
         FixtureBlockEntity.pulse(level, pos, CRADLE);
         FixtureBlockEntity.pulse(level, pos, WASH);

@@ -1,0 +1,15 @@
+{
+  "type": "oritech:pulverizer",
+  "ingredients": [
+    {
+      "tag": "c:ores/platinum"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_platinum",
+      "count": 2
+    }
+  ],
+  "time": 100
+}

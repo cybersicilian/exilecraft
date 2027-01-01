@@ -1,0 +1,15 @@
+{
+  "type": "oritech:pulverizer",
+  "ingredients": [
+    {
+      "tag": "c:ores/gold"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_gold",
+      "count": 2
+    }
+  ],
+  "time": 100
+}

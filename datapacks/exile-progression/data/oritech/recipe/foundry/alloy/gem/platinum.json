@@ -1,0 +1,18 @@
+{
+  "type": "oritech:foundry",
+  "ingredients": [
+    {
+      "item": "oritech:platinum_gem"
+    },
+    {
+      "item": "oritech:platinum_gem"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:platinum_ingot",
+      "count": 3
+    }
+  ],
+  "time": 80
+}

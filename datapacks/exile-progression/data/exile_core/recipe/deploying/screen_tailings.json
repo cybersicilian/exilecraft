@@ -1,0 +1,18 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "exile_core:tailings"
+    },
+    {
+      "item": "exile_core:riddle_mesh"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "id": "minecraft:sand",
+      "count": 1
+    }
+  ]
+}

@@ -57,9 +57,19 @@ public final class ViewerTables {
     /** The manager the kept payload was packed from; weak, so a stopped server's manager is not held. */
     private static WeakReference<ResourceManager> packedFrom = new WeakReference<>(null);
     private static Tables packed;
+    private static final Map<String, java.util.Set<ResourceLocation>> SELECTED = new HashMap<>();
+
+    /** Project selected rows when most of a server table is unrelated to the viewer. */
+    public static synchronized void shareOnly(String folder, java.util.Set<ResourceLocation> ids,
+                                             Consumer<Map<ResourceLocation, JsonElement>> loader) {
+        if (SHARED.containsKey(folder)) throw new IllegalArgumentException("Already shared " + folder);
+        share(folder, loader);
+        SELECTED.put(folder, java.util.Set.copyOf(ids));
+    }
 
     /** Shares a {@code data/<ns>/<folder>/*.json} table with clients, loaded there by {@code loader}. */
     public static synchronized void share(String folder, Consumer<Map<ResourceLocation, JsonElement>> loader) {
+        SELECTED.remove(folder);
         SHARED.put(folder, loader);
         packed = null;
     }
@@ -136,6 +146,8 @@ public final class ViewerTables {
                     Map<ResourceLocation, Resource> found = files.listMatchingResources(rm);
                     List<Map.Entry<ResourceLocation, String>> rows = new ArrayList<>();
                     for (Map.Entry<ResourceLocation, Resource> e : found.entrySet()) {
+                        var selected = SELECTED.get(folder);
+                        if (selected != null && !selected.contains(files.fileToId(e.getKey()))) continue;
                         try (Reader r = e.getValue().openAsReader()) {
                             StringBuilder sb = new StringBuilder();
                             char[] buf = new char[4096];

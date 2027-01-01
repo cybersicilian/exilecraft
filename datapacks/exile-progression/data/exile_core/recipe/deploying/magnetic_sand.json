@@ -1,0 +1,18 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "exile_wilderness:black_sand"
+    },
+    {
+      "item": "tfmg:magnet"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "id": "chemlib:iron_oxide_dust",
+      "count": 1
+    }
+  ]
+}

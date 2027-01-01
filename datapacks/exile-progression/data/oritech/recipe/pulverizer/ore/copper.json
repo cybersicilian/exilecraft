@@ -1,0 +1,15 @@
+{
+  "type": "oritech:pulverizer",
+  "ingredients": [
+    {
+      "tag": "c:ores/copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_copper",
+      "count": 2
+    }
+  ],
+  "time": 100
+}

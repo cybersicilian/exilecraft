@@ -118,12 +118,13 @@ public class SpallingStoneBlock extends HandStationBlock implements Tell.Source 
     static boolean strike(ServerLevel level, BlockPos pos, ItemStack hammer, Worker who) {
         ItemStack ore = Worktop.get(level, pos, ORE);
         if (ore.isEmpty()) return false;
+        ItemStack crushed = OreDressing.broken(level, ore, Dressing.SPALLING);
+        if (crushed.isEmpty()) return false;
         int done = Math.min(Dressing.SPALLING.strokes(), Worktop.work(level, pos, ORE,
                 Swing.stroke(who, pos, WORK.strokeTicks(), Skill.MINING, WorkBeat.STRIKE, "dressing")));
         Worktop.beaten(level, pos, ORE, (float) Dressing.SPALLING.progress(done), GIVE);
         HandStationBlockEntity.heap(level, pos, CHIPS, CHIP);
         Optional<ServerPlayer> player = who.asPlayer();
-        ItemStack crushed = OreDressing.broken(level, ore, Dressing.SPALLING);
         level.playSound(null, pos, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.9f, 0.7f + 0.4f * done / Dressing.SPALLING.strokes());
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ore), pos.getX() + 0.5, pos.getY() + 0.75, pos.getZ() + 0.5,
                 6, 0.15, 0.05, 0.15, 0.08);
