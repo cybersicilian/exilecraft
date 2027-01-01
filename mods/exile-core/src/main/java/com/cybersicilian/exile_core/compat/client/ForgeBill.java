@@ -50,12 +50,9 @@ record ForgeBill(List<ItemStack> stacks, String hint, boolean ready, List<Resour
     }
 
     void draw(GuiGraphics g, Font font, int left, int top, int width) {
-        String text = stacks.isEmpty() ? "No New Stock" : ready ? "Bind" : "Need";
-        int room = width - font.width(text) - 3;
-        int stride = Math.clamp(room / Math.max(1, stacks.size()), 18, 21);
+        (ready ? ForgeIcon.CHECK : ForgeIcon.NEED).draw(g,left+8,top+8,16);
+        int stride = Math.clamp((width-18)/Math.max(1,stacks.size()),18,21);
         int x = left + width - stacks.size() * stride;
-        if (x >= left + font.width(text))
-            g.drawString(font, text, left, top + 4, ready ? Gilt.TEAL : Gilt.RUST, false);
         for (ItemStack stack : stacks) {
             g.renderItem(stack, x, top);
             g.renderItemDecorations(font, stack, x, top);
