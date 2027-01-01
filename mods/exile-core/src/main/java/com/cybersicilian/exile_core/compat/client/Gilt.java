@@ -15,17 +15,6 @@ final class Gilt extends AbstractButton {
     private final Runnable press;
     private final ItemStack icon;
     private int tint;
-    private ForgeIcon mark;
-    private String caption;
-    private boolean cycle;
-
-    // The full message remains the native keyboard and narration label.
-    Gilt marked(ForgeIcon mark,String caption,boolean cycle) {
-        this.mark=mark;
-        this.caption=caption;
-        this.cycle=cycle;
-        return this;
-    }
     private final boolean filled, centered;
     Gilt(int x, int y, int w, int h, String name, String help, ItemStack icon, int tint, boolean filled,
          boolean centered, Runnable action) {
@@ -89,18 +78,6 @@ final class Gilt extends AbstractButton {
             cut(g,x,y,w,h,hot?INK:GOLD);
             cut(g,x+1,y+1,w-2,h-2,filled?tint:hot?0xffffdfa0:0xffffedbe);
             g.fill(x+3,y+1,x+w-3,y+2,hot?0xffffffff:0xffffcf69);
-        }
-        if (mark!=null) {
-            int size=Math.min(h>22 ? 22 : 16,h-1);
-            int reserve=cycle && !centered ? 13 : 0;
-            String visible=font.plainSubstrByWidth(caption,Math.max(0,w-size-reserve-8));
-            int extent=size+(visible.isEmpty()?0:3+font.width(visible));
-            int left=centered || w<=27 ? x+(w-reserve-extent)/2 : x+2;
-            mark.draw(g,left+size/2,mid,size);
-            if (!visible.isEmpty()) g.drawString(font,visible,left+size+3,mid-4,filled?IVORY:tint,false);
-            if (cycle) ForgeIcon.CYCLE.draw(g,x+w-9,mid,11);
-            if (filled && w<=27) ForgeIcon.CHECK.draw(g,x+w-4,y+h-4,8);
-            return;
         }
         int start = x+3;
         if (!icon.isEmpty()) {
