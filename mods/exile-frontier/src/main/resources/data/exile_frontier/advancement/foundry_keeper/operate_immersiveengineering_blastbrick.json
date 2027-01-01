@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/blast_bricks",
+  "display": {
+    "icon": {
+      "id": "exile_core:installation_tuyere_liner"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.operate_immersiveengineering_blastbrick"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.operate_immersiveengineering_blastbrick.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:route_station",
+        "match": "immersiveengineering:blast_furnace",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

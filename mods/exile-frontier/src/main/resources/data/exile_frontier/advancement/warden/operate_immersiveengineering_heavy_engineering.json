@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "immersiveengineering:heavy_engineering"
+    }
+  ],
+  "parent": "exile_frontier:warden/install_heavy_engineering",
+  "display": {
+    "icon": {
+      "id": "exile_core:installation_dredge_gearbox"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.warden.operate_immersiveengineering_heavy_engineering"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.warden.operate_immersiveengineering_heavy_engineering.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:route_station",
+        "match": "immersiveengineering:excavator|immersiveengineering:bucket_wheel",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

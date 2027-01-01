@@ -108,7 +108,11 @@ final class NativeWork {
             var reading=NativeProbe.sample(level,owner,design.drawing(),in!=null?in.side():pivot.side());
             if (reading==null) { retire(level);return; }
             if (prior==null || !reading.inputs().same(prior.inputs()) || !reading.outputs().same(prior.outputs())) {
-                if (prior!=null && reading.outputs().gained(prior.outputs())) released=level.getGameTime();
+                if (prior!=null && reading.outputs().gained(prior.outputs())) {
+                    released=level.getGameTime();
+                    if (prior.phase()>reading.phase() && spec.slots().equals("procesado"))
+                        com.cybersicilian.exile_core.progress.OperatorCredit.completed(owner);
+                }
                 description=NativeWindow.pack(level.registryAccess(),spec.action(),in,out,layout.bay(),
                         reading.inputs().batch(),reading.outputs().batch(),released);
             }

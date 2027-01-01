@@ -1776,6 +1776,843 @@
         "oritech:refinery_module_block"
       ],
       "operates": "oritech:refinery_module_block"
+    },
+    "operate_catalytic_plant": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:copper_block",
+      "title": "A Second Star",
+      "description": "Use the Catalytic Plant and stay within 16 blocks. Finish a catalytic cycle. Pipe 8,000 mB Liquid Resonance into the tank and supply 1,200,000 FE at the upper left.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:catalytic_plant",
+          "say": "Finish a catalytic cycle"
+        }
+      ],
+      "parent": "frame_catalytic_plant",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:catalytic_plant",
+      "recipe_items": [
+        "exile_core:sample_prism",
+        "minecraft:copper_block",
+        "minecraft:iron_block",
+        "minecraft:redstone_block",
+        "minecraft:hopper",
+        "minecraft:glass"
+      ]
+    },
+    "operate_deep_bore": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:raw_iron",
+      "title": "Strike a Deposit",
+      "description": "Use the Deep Bore and stay within 16 blocks. Bring a load up the bore. Aim an Enderic Laser at the controller to charge each cut. Use the lens empty-handed to change targets.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:deep_bore",
+          "say": "Bring a load up the bore"
+        }
+      ],
+      "parent": "frame_deep_bore",
+      "sequence": false,
+      "requires": [
+        "create",
+        "exile_core"
+      ],
+      "plan": "exile_core:deep_bore",
+      "recipe_items": [
+        "create:mechanical_drill"
+      ]
+    },
+    "operate_observatory": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:spyglass",
+      "title": "Clear Skies",
+      "description": "Use the telescope empty-handed at night for a successful reading. Set an Arcana bench beside the structure with a ritual brazier. Leave sky open over both bench and telescope.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:observatory",
+          "say": "Read the sky"
+        }
+      ],
+      "parent": "frame_observatory",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:observatory",
+      "recipe_items": [
+        "exile_core:orrery_mount",
+        "ars_nouveau:sourcestone",
+        "ars_nouveau:scryers_crystal",
+        "minecraft:daylight_detector",
+        "ars_nouveau:arcane_pedestal",
+        "minecraft:spyglass"
+      ]
+    },
+    "operate_latex_works": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:hopper",
+      "title": "Press a Sheet",
+      "description": "Use the Latex Works and stay within 16 blocks. Press latex into plastic. Let the racks dry. Wire the copper block behind the press for 1,000 FE per sheet.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:latex_works",
+          "say": "Press latex into plastic"
+        }
+      ],
+      "parent": "frame_latex_works",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:latex_works",
+      "recipe_items": [
+        "exile_core:cauldron"
+      ]
+    },
+    "operate_grand_assembly": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:iron_block",
+      "title": "Across the Whole Table",
+      "description": "Complete a recipe on the formed assembly table. Lay out a large joinery recipe on the central table. Check each ingredient against the 6 × 6 pattern.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:grand_assembly",
+          "say": "Finish an assembly"
+        }
+      ],
+      "parent": "frame_grand_assembly",
+      "sequence": false,
+      "requires": [
+        "create",
+        "exile_core"
+      ],
+      "plan": "exile_core:grand_assembly",
+      "recipe_items": [
+        "create:mechanical_press"
+      ]
+    },
+    "operate_storm_coil": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:fire_control",
+      "title": "Call the Storm",
+      "description": "Inspect the Storm Coil empty-handed. Stay within 16 blocks until the post acts. Strike a hostile target.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/storm_coil",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_storm_coil",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/storm_coil",
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "operate_anti_air_battery": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:phantom_membrane",
+      "title": "Clear the Air",
+      "description": "Inspect the Anti-Air Battery empty-handed. Stay within 16 blocks until the post acts. Fire at a flying enemy.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/anti_air_battery",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_anti_air_battery",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/anti_air_battery",
+      "recipe_items": [
+        "exile_core:musket_turret"
+      ]
+    },
+    "operate_oritech_assembler_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_indexing_carriage",
+      "title": "Run the Assembler",
+      "description": "Use the Assembler controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Governor recovery in Act 7.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:assembler_block",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:assembler_block",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "install_assembler_block",
+      "sequence": false,
+      "any": true,
+      "exists": [
+        "oritech:assembler_block"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:assembler_block",
+      "recipe_items": [
+        "oritech:assembler_block"
+      ]
+    },
+    "operate_oritech_fragment_forge_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_split_anvil",
+      "title": "Run the Fragment Forge",
+      "description": "Use the Fragment Forge controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Powered compaction in Act 7.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:fragment_forge_block",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:fragment_forge_block",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "install_fragment_forge_block",
+      "sequence": false,
+      "any": true,
+      "exists": [
+        "oritech:fragment_forge_block"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:fragment_forge_block",
+      "recipe_items": [
+        "oritech:fragment_forge_block"
+      ]
+    },
+    "operate_oritech_foundry_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_induction_cradle",
+      "title": "Run the Oritech Foundry",
+      "description": "Use the Oritech Foundry controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Clock drive cleanroom in Act 7.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:foundry_block",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:foundry_block",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "install_foundry_block",
+      "sequence": false,
+      "any": true,
+      "exists": [
+        "oritech:foundry_block"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:foundry_block",
+      "recipe_items": [
+        "oritech:foundry_block"
+      ]
+    },
+    "operate_oritech_refinery_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_reflux_head",
+      "title": "Run the Refinery",
+      "description": "Use the Refinery controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Tune press platen in Act 7.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:refinery_block",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:refinery_block",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "refinery",
+      "sequence": false,
+      "any": true,
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:refinery_block",
+      "recipe_items": [
+        "oritech:still_diesel_bucket"
+      ]
+    },
+    "operate_oritech_centrifuge_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_separator_spindle",
+      "title": "Run the Centrifuge",
+      "description": "Use the Centrifuge controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Crystal fines in Act 7.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:centrifuge_block",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:centrifuge_block",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "install_centrifuge_block",
+      "sequence": false,
+      "any": true,
+      "exists": [
+        "oritech:centrifuge_block"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:centrifuge_block",
+      "recipe_items": [
+        "oritech:centrifuge_block"
+      ]
+    },
+    "operate_oritech_cooler_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_brine_manifold",
+      "title": "Run the Industrial Chiller",
+      "description": "Use the Industrial Chiller controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Insulation retrofit in Act 7.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:cooler_block",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:cooler_block",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "install_cooler_block",
+      "sequence": false,
+      "any": true,
+      "exists": [
+        "oritech:cooler_block"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:cooler_block",
+      "recipe_items": [
+        "oritech:cooler_block"
+      ]
+    },
+    "operate_oritech_powered_furnace_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_resistance_bank",
+      "title": "Run the Powered Furnace",
+      "description": "Use the Powered Furnace controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Circuit glass in Act 7.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:powered_furnace_block",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:powered_furnace_block",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "current",
+      "sequence": false,
+      "any": true,
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:powered_furnace_block",
+      "recipe_items": [
+        "oritech:powered_furnace_block"
+      ]
+    },
+    "operate_oritech_laser_arm_block": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_beam_collimator",
+      "title": "Run the Enderic Laser",
+      "description": "Complete a production route through the Enderic Laser. Try Tune catalyst window. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:laser_arm_block",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "laser",
+      "sequence": false,
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:laser_arm_block",
+      "recipe_items": [
+        "oritech:overcharged_crystal"
+      ]
+    },
+    "operate_oritech_machine_speed_addon": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_governor_rotor",
+      "title": "Run the Speed Addon",
+      "description": "Connect the Speed Addon to a compatible processing machine. Use the host controller and stay within 16 blocks until a recipe finishes with the upgrade fitted.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:machine_speed_addon",
+          "say": "Finish a batch with the upgrade"
+        }
+      ],
+      "parent": "install_machine_speed_addon",
+      "sequence": false,
+      "exists": [
+        "oritech:machine_speed_addon"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:machine_speed_addon",
+      "recipe_items": [
+        "oritech:machine_speed_addon"
+      ]
+    },
+    "operate_oritech_machine_efficiency_addon": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_loss_recovery_coil",
+      "title": "Run the Efficiency Addon",
+      "description": "Connect the Efficiency Addon to a compatible processing machine. Use the host controller and stay within 16 blocks until a recipe finishes with the upgrade fitted.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:machine_efficiency_addon",
+          "say": "Finish a batch with the upgrade"
+        }
+      ],
+      "parent": "install_machine_efficiency_addon",
+      "sequence": false,
+      "exists": [
+        "oritech:machine_efficiency_addon"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:machine_efficiency_addon",
+      "recipe_items": [
+        "oritech:machine_efficiency_addon"
+      ]
+    },
+    "operate_oritech_machine_yield_addon": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_sorting_optic",
+      "title": "Run the Yield Addon",
+      "description": "Connect the Yield Addon to a compatible processing machine. Use the host controller and stay within 16 blocks until a recipe finishes with the upgrade fitted.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:machine_yield_addon",
+          "say": "Finish a batch with the upgrade"
+        }
+      ],
+      "parent": "install_machine_yield_addon",
+      "sequence": false,
+      "exists": [
+        "oritech:machine_yield_addon"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:machine_yield_addon",
+      "recipe_items": [
+        "oritech:machine_yield_addon"
+      ]
+    },
+    "operate_createdieselgenerators_large_diesel_engine": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_crank_web",
+      "title": "Run the Modular Diesel Engine",
+      "description": "Complete a production route through the Modular Diesel Engine. Try Factory reserve. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "createdieselgenerators:large_diesel_engine",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_large_diesel_engine",
+      "sequence": false,
+      "exists": [
+        "createdieselgenerators:large_diesel_engine"
+      ],
+      "requires": [
+        "createdieselgenerators"
+      ],
+      "operates": "createdieselgenerators:large_diesel_engine",
+      "recipe_items": [
+        "createdieselgenerators:large_diesel_engine"
+      ]
+    },
+    "operate_ae2_controller": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_channel_backplane",
+      "title": "Run the ME Controller",
+      "description": "Complete a production route through the ME Controller. Try Processor salvage. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "ae2:controller",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_controller",
+      "sequence": false,
+      "exists": [
+        "ae2:controller"
+      ],
+      "requires": [
+        "ae2"
+      ],
+      "operates": "ae2:controller",
+      "recipe_items": [
+        "ae2:controller"
+      ]
+    },
+    "operate_ae2_crafting_unit": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_scheduler_array",
+      "title": "Run the Crafting CPU",
+      "description": "Complete a production route through the Crafting CPU. Try Clock drive cleanroom. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "ae2:crafting_unit",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_crafting_unit",
+      "sequence": false,
+      "exists": [
+        "ae2:crafting_unit"
+      ],
+      "requires": [
+        "ae2"
+      ],
+      "operates": "ae2:crafting_unit",
+      "recipe_items": [
+        "ae2:crafting_unit"
+      ]
+    },
+    "operate_cyberspace_virtual_machine_core": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_virtual_bus",
+      "title": "Run the Virtual Machine",
+      "description": "Complete a production route through the Virtual Machine. Try Spectral survey. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "cyberspace:virtual_machine_core",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_virtual_machine_core",
+      "sequence": false,
+      "exists": [
+        "cyberspace:virtual_machine_core"
+      ],
+      "requires": [
+        "cyberspace"
+      ],
+      "operates": "cyberspace:virtual_machine_core",
+      "recipe_items": [
+        "cyberspace:virtual_machine_core"
+      ]
+    },
+    "operate_mysticalagriculture_infusion_altar": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_germination_focus",
+      "title": "Run the Infusion Altar",
+      "description": "Complete a production route through the Infusion Altar. Try Botanical cellulose. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "mysticalagriculture:infusion_altar",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_infusion_altar",
+      "sequence": false,
+      "exists": [
+        "mysticalagriculture:infusion_altar"
+      ],
+      "requires": [
+        "mysticalagriculture"
+      ],
+      "operates": "mysticalagriculture:infusion_altar",
+      "recipe_items": [
+        "mysticalagriculture:infusion_altar"
+      ]
+    },
+    "operate_mysticalagriculture_infusion_pedestal": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_essence_cup",
+      "title": "Run the Infusion Pedestal",
+      "description": "Complete a production route through the Infusion Pedestal. Try Botanical cellulose. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "mysticalagriculture:infusion_pedestal",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_infusion_pedestal",
+      "sequence": false,
+      "exists": [
+        "mysticalagriculture:infusion_pedestal"
+      ],
+      "requires": [
+        "mysticalagriculture"
+      ],
+      "operates": "mysticalagriculture:infusion_pedestal",
+      "recipe_items": [
+        "mysticalagriculture:infusion_pedestal"
+      ]
+    },
+    "operate_oritech_power_pole_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:redstone_block",
+      "title": "Run the Power Pole",
+      "description": "Use the Power Pole and stay within 16 blocks until it transfers power to a receiver. Connect the first pole to an FE supply. Place another within linking range by the load.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:power_pole_block",
+          "say": "Send power to a receiver"
+        }
+      ],
+      "parent": "install_power_pole_block",
+      "sequence": false,
+      "exists": [
+        "oritech:power_pole_block"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:power_pole_block",
+      "recipe_items": [
+        "oritech:power_pole_block"
+      ]
+    },
+    "operate_oritech_refinery_module_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:redstone",
+      "title": "Run the Refinery Module",
+      "description": "Connect the Refinery Module to a compatible Refinery. Use the host controller and stay within 16 blocks until a recipe finishes with the upgrade fitted.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:refinery_module_block",
+          "say": "Finish a batch with the upgrade"
+        }
+      ],
+      "parent": "install_refinery_module_block",
+      "sequence": false,
+      "exists": [
+        "oritech:refinery_module_block"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:refinery_module_block",
+      "recipe_items": [
+        "oritech:refinery_module_block"
+      ]
     }
   }
 }

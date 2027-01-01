@@ -2978,6 +2978,230 @@
       "recipe_items": [
         "exile_core:arrow_turret"
       ]
+    },
+    "operate_heartblood_circle": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:chiseled_stone_bricks",
+      "title": "Answer the Pulse",
+      "description": "Complete an offering or release a working at the formed altar. Use the altar’s side to see patterns and work the offering by hand. Give it two beats.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:heartblood_circle",
+          "say": "Complete a working"
+        }
+      ],
+      "parent": "frame_heartblood_circle",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:heartblood_circle",
+      "recipe_items": [
+        "exile_core:heartblood_altar"
+      ]
+    },
+    "operate_kiln": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:flower_pot",
+      "title": "Through the Fire",
+      "description": "Use the Kiln and stay within 16 blocks. Finish firing a batch of pottery. Light the firebox. Check the flue empty-handed for progress. If the fire stalls, check Run and the seals.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:kiln",
+          "say": "Finish firing a batch of pottery"
+        }
+      ],
+      "parent": "frame_kiln",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:kiln_1",
+      "recipe_items": [
+        "minecraft:bricks"
+      ]
+    },
+    "operate_bloomery": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:iron_nugget",
+      "title": "First Bloom",
+      "description": "Use the Bloomery and stay within 16 blocks. Smelt a charge into hot metal. Use bellows on the lowest ring to bring the hearth to white heat. If the heat stalls, check fuel and Run.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:bloomery",
+          "say": "Smelt a charge into hot metal"
+        }
+      ],
+      "parent": "frame_bloomery",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:bloomery_6",
+      "recipe_items": [
+        "exile_core:blast_furnace"
+      ]
+    },
+    "operate_spring_house": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:terracotta",
+      "title": "From the Spring",
+      "description": "Use the Spring House and stay within 16 blocks. Draw water or supply a cistern. Groundwater and rain refill it without fuel. Add a lined shaft if the local supply can keep up.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:spring_house",
+          "say": "Draw water or supply a cistern"
+        }
+      ],
+      "parent": "frame_spring_house",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:spring_house",
+      "recipe_items": [
+        "exile_core:rain_cistern"
+      ]
+    },
+    "operate_archers_nest": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:arrow_turret",
+      "title": "Loose an Arrow",
+      "description": "Inspect the Archer’s Nest empty-handed. Stay within 16 blocks until the post acts. Fire on an attacker.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/archers_nest",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_archers_nest",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/archers_nest",
+      "recipe_items": [
+        "exile_core:arrow_turret"
+      ]
+    },
+    "operate_musket_emplacement": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:musket_turret",
+      "title": "Powder and Shot",
+      "description": "Inspect the Musket Emplacement empty-handed. Stay within 16 blocks until the post acts. Fire the musket at a hostile target.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/musket_emplacement",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_musket_emplacement",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/musket_emplacement",
+      "recipe_items": [
+        "exile_core:musket_turret"
+      ]
+    },
+    "operate_gatehouse": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:iron_bars",
+      "title": "Bar the Way",
+      "description": "Inspect the Gatehouse empty-handed. Stay within 16 blocks until the post acts. Move the gates as the road clears or danger approaches.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/gatehouse",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_gatehouse",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/gatehouse",
+      "recipe_items": [
+        "exile_core:arrow_turret"
+      ]
+    },
+    "operate_watchtower": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:stone_bricks",
+      "title": "Eyes on the Road",
+      "description": "Inspect the Watchtower empty-handed. Stay within 16 blocks until the post acts. Mark a visible enemy.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/watchtower",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_watchtower",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/watchtower",
+      "recipe_items": [
+        "exile_core:arrow_turret"
+      ]
     }
   }
 }

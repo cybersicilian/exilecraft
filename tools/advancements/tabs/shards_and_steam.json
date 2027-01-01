@@ -2706,6 +2706,270 @@
         "minecraft:book"
       ],
       "operates": "exile_core:brass_machine_core"
+    },
+    "operate_grain_silo": {
+      "pillar": "store",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:wheat",
+      "title": "Open the Chute",
+      "description": "Use the Grain Silo and stay within 16 blocks. Draw grain through the chute. Gravity feeds the chute. Check the hatch empty-handed for the level. Feed more grain from a hopper.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:grain_silo",
+          "say": "Draw grain through the chute"
+        }
+      ],
+      "parent": "stores_silo",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:grain_silo_7",
+      "recipe_items": [
+        "minecraft:hay_block"
+      ]
+    },
+    "operate_curing_chamber": {
+      "pillar": "store",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:cooked_beef",
+      "title": "Ready for the Road",
+      "description": "Use the Curing Chamber and stay within 16 blocks. Take out a cured piece. Keep the room cool and let time cure them. Check the wall panel beside the door for progress and upper lofts.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:curing_chamber",
+          "say": "Take out a cured piece"
+        }
+      ],
+      "parent": "stores_cellar",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:curing_chamber",
+      "recipe_items": [
+        "minecraft:chain"
+      ]
+    },
+    "operate_fish_weir": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:salmon",
+      "title": "Check the Basket",
+      "description": "Use the Fish Weir and stay within 16 blocks. Catch fish in the weir. The current works the trap. If catches stop, empty the basket and let local fish stocks recover.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fish_weir",
+          "say": "Catch fish in the weir"
+        }
+      ],
+      "parent": "frame_fish_weir",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fish_weir",
+      "recipe_items": [
+        "minecraft:oak_fence"
+      ]
+    },
+    "operate_tconstruct_smeltery_controller": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:iron_gear",
+      "title": "Run the Smeltery",
+      "description": "Complete a production route through the Smeltery. Try Cast drive parts. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "tconstruct:smeltery_controller",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "requires": [
+        "tconstruct"
+      ],
+      "operates": "tconstruct:smeltery_controller",
+      "recipe_items": [
+        "tconstruct:smeltery_controller"
+      ]
+    },
+    "operate_create_steam_engine": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_steam_eccentric",
+      "title": "Run the Steam Boiler and Engines",
+      "description": "Use the engine and drive a shaft under load. Stay within 16 blocks. Or complete a route here, such as Boiler tubes in Act 2.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "create:steam_engine",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "create:steam_engine",
+          "say": "Operate this machine"
+        }
+      ],
+      "parent": "steam",
+      "sequence": false,
+      "any": true,
+      "requires": [
+        "create",
+        "exile_core"
+      ],
+      "operates": "create:steam_engine",
+      "recipe_items": [
+        "create:steam_engine",
+        "create:fluid_tank",
+        "create:mechanical_pump"
+      ]
+    },
+    "operate_create_mechanical_crafter": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_transfer_pawl",
+      "title": "Run the Mechanical Crafter Wall",
+      "description": "Use the last crafter in the grid and assemble an item. Stay within 16 blocks. Or complete a route here, such as Tune weir tripline in Act 2.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "create:mechanical_crafter",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "create:mechanical_crafter",
+          "say": "Operate this machine"
+        }
+      ],
+      "parent": "route_crafter",
+      "sequence": false,
+      "any": true,
+      "requires": [
+        "create",
+        "exile_core"
+      ],
+      "operates": "create:mechanical_crafter",
+      "recipe_items": [
+        "create:mechanical_crafter"
+      ]
+    },
+    "operate_create_fluid_tank": {
+      "pillar": "store",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_tank_hoop",
+      "title": "Run the Fluid Tank",
+      "description": "Complete a production route through the Fluid Tank. Try Boiler tubes. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "create:fluid_tank",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "requires": [
+        "create"
+      ],
+      "operates": "create:fluid_tank",
+      "recipe_items": [
+        "create:mechanical_pump"
+      ]
+    },
+    "operate_create_crushing_wheel": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_grinding_hub",
+      "title": "Run the Crushing Wheels",
+      "description": "Complete a production route through the Crushing Wheels. Try Haulage shafts. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "create:crushing_wheel",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "requires": [
+        "create"
+      ],
+      "operates": "create:crushing_wheel",
+      "recipe_items": [
+        "create:crushing_wheel"
+      ]
+    },
+    "operate_create_windmill_bearing": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_sail_boss",
+      "title": "Run the Windmill",
+      "description": "Complete a production route through the Windmill. Try Sail frames. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "create:windmill_bearing",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "requires": [
+        "create"
+      ],
+      "operates": "create:windmill_bearing",
+      "recipe_items": [
+        "create:windmill_bearing",
+        "exile_core:installation_sail_boss",
+        "exile_core:wooden_peg"
+      ]
     }
   }
 }

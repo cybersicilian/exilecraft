@@ -132,6 +132,20 @@ machine credits its operator. A component goal asks for the item, even if you bu
 For production lines, follow **Working the Line** in Act 2. The last core shows the bill.
 Use it again to finish. A preview, interrupted line or moved reserve earns no credit.
 
+### Operator Goals
+
+The build and the first successful use can belong to different players. A hand-fed frame
+credits the stroke that makes a product or applies the effect. For an automatic machine,
+use a formed part and stay within 16 blocks of its controller for the next result. Inspect
+a complete post before it fires or acts. Repeat the interaction if you leave, the controller
+unloads, or 20 minutes of game time pass. A visit alone gives no credit.
+
+For installations with a route goal, use a Smart Observer facing the named station and put
+a Machine Core behind it. Complete the order through that station. A core facing several
+valid alternatives at the same step gives no station credit. Point it at just one. Some
+controllers also credit a completed recipe or power delivery directly. Each checklist
+specifies which actions count. Addons count when their connected host finishes a recipe.
+
 The generator joins the plan family or the node’s explicit `operates` ID to
 `tools/advancements/operations.json` and `installation_operations.json`. Hand-fed entries
 supply only the purpose. Costs, doses and yields come from the machine definition.

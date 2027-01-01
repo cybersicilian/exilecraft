@@ -80,6 +80,7 @@ public final class HbmRbmk implements FormedBehaviour, MachinePanelSource {
         RbmkReactor r = found.get();
         if (!MachineSettings.running(m) && !r.scrammed()) r.scram();
         r.tick();
+        if (r.status() == RbmkReactor.Status.RUNNING) com.cybersicilian.exile_core.progress.OperatorCredit.produced(m);
         if (r.dirty() && !r.melted()) {
             net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
             r.save(tag);

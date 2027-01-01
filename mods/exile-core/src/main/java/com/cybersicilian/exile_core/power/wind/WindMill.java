@@ -162,7 +162,11 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
             level.playSound(null, shaft(m).orElse(m.controllerPos()), SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.2f, 0.6f);
         }
         Reading r = read(m);
-        shaft(m).ifPresent(p -> WindShafts.set(level, p, r.rpm()));
+        shaft(m).ifPresent(p -> {
+            WindShafts.set(level, p, r.rpm());
+            // An operator can take over an already running mill.
+            if (r.rpm() > 0) com.cybersicilian.exile_core.progress.OperatorCredit.produced(m);
+        });
         float was = m.data().getFloat(RPM);
         float scale = (float) ((SWEEP + Bays.count(m)) / SWEEP);
         if (was == r.rpm() && scale == m.data().getFloat("signature_scale")) return;

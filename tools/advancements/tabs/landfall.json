@@ -3443,6 +3443,59 @@
       "requires": [
         "crabbersdelight"
       ]
+    },
+    "operate_windmill": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:cobblestone",
+      "title": "Put the Sails to Work",
+      "description": "Use the Windmill and stay within 16 blocks. Turn the shaft under wind power. Set the panel to Run and choose Reefed or Full. Furled stops the mill.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:windmill",
+          "say": "Turn the shaft under wind power"
+        }
+      ],
+      "parent": "windmill",
+      "sequence": false,
+      "requires": [
+        "create"
+      ],
+      "plan": "exile_core:windmill",
+      "recipe_items": [
+        "create:flywheel"
+      ]
+    },
+    "operate_storehouse": {
+      "pillar": "store",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:stone_bricks",
+      "title": "Fill an Order",
+      "description": "Withdraw goods from the formed storehouse tally or fill a sample order at the counter. Use a post empty-handed to see the tally. Storage needs no power.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:storehouse",
+          "say": "Withdraw stock"
+        }
+      ],
+      "parent": "yard_inventory",
+      "sequence": false,
+      "plan": "exile_core:storehouse",
+      "recipe_items": [
+        "exile_core:storehouse_controller"
+      ]
     }
   }
 }

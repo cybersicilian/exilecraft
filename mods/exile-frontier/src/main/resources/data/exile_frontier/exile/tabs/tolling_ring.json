@@ -126,7 +126,15 @@
     "exile_frontier:tolling_ring/post_archers_nest",
     "exile_frontier:tolling_ring/post_musket_emplacement",
     "exile_frontier:tolling_ring/post_gatehouse",
-    "exile_frontier:tolling_ring/post_watchtower"
+    "exile_frontier:tolling_ring/post_watchtower",
+    "exile_frontier:tolling_ring/operate_heartblood_circle",
+    "exile_frontier:tolling_ring/operate_kiln",
+    "exile_frontier:tolling_ring/operate_bloomery",
+    "exile_frontier:tolling_ring/operate_spring_house",
+    "exile_frontier:tolling_ring/operate_archers_nest",
+    "exile_frontier:tolling_ring/operate_musket_emplacement",
+    "exile_frontier:tolling_ring/operate_gatehouse",
+    "exile_frontier:tolling_ring/operate_watchtower"
   ],
   "required": [
     "exile_frontier:tolling_ring/brass",

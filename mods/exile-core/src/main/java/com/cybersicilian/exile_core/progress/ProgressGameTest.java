@@ -91,6 +91,48 @@ public final class ProgressGameTest {
         });
     }
 
+    /** Exercise the server award path independently of machine timing and the builder's identity. */
+    @GameTest(template = "empty")
+    public static void onlyAnOperatorAtTheSuccessfulMachineEarnsCredit(GameTestHelper h) {
+        var level = h.getLevel();
+        var id = rl("exile_core:landfall/operate_storehouse");
+        var node = level.getServer().getAdvancements().get(id);
+        if (node == null) {
+            h.fail("Missing storehouse operator goal");
+            return;
+        }
+        var operator = player(h, "operator");
+        var visitor = player(h, "visitor");
+        earnAfter(operator, node);
+        earnAfter(visitor, node);
+        var pos = new net.minecraft.core.BlockPos(1, 1, 1);
+        h.setBlock(pos, net.minecraft.world.level.block.Blocks.BARREL);
+        h.setBlock(pos.east(), net.minecraft.world.level.block.Blocks.BARREL);
+        var machine = level.getBlockEntity(h.absolutePos(pos));
+        var other = level.getBlockEntity(h.absolutePos(pos.east()));
+        String store = "exile_core:storehouse";
+        OperatorCredit.attend(machine, operator);
+        OperatorCredit.finish(other, store);
+        OperatorCredit.route(operator, rl(store));
+        ProgressTriggers.hint(operator, "exile_core:formed", store::equals, 1);
+        h.assertTrue(!Progress.has(operator, id), "Setup or someone else's result counted");
+        OperatorCredit.finish(machine, "exile_core:windmill");
+        OperatorCredit.finish(machine, store);
+        h.assertTrue(!Progress.has(operator, id), "A different result or stale interaction counted");
+        OperatorCredit.attend(machine, visitor);
+        visitor.setPos(visitor.getX() + 32, visitor.getY(), visitor.getZ());
+        OperatorCredit.finish(machine, store);
+        visitor.setPos(operator.getX(), operator.getY(), operator.getZ());
+        OperatorCredit.attend(machine, operator);
+        OperatorCredit.finish(machine, store);
+        h.runAfterDelay(2, () -> {
+            h.assertTrue(Progress.has(operator, id), "A shared machine's operator missed credit");
+            h.assertTrue(!Progress.has(visitor, id), "A distant operator or bystander earned credit");
+            h.succeed();
+        });
+    }
+
+
     @GameTest(template = "empty")
     public static void aHintEventCountsTowardItsNode(GameTestHelper h) {
         ServerPlayer p = player(h);

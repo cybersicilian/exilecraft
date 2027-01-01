@@ -103,6 +103,7 @@ public final class StorehouseControllerBlockEntity extends MultiblockControllerB
                 stack -> net.minecraft.world.item.ItemStack.isSameItemSameComponents(sample, stack), n, false);
         if (!goods.isEmpty()) {
             sample.grow(goods.getCount());
+            com.cybersicilian.exile_core.progress.OperatorCredit.award(who, "exile_core:storehouse");
             ring();
             com.cybersicilian.exile_core.cue.Cue.done(sl, worldPosition.above());
         } else com.cybersicilian.exile_core.cue.Cue.no(who, worldPosition.above(),

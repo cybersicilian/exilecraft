@@ -1438,6 +1438,126 @@
       "recipe_items": [
         "exile_core:fire_control"
       ]
+    },
+    "operate_cloning_vat": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:egg",
+      "title": "A Living Copy",
+      "description": "Use the Cloning Vat and stay within 16 blocks. Finish growing a clone. Aim an Enderic Laser at the roof centre and clear the chamber. Keep the beam on through 12 growth steps.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:cloning_vat",
+          "say": "Finish growing a clone"
+        }
+      ],
+      "parent": "frame_cloning_vat",
+      "sequence": false,
+      "requires": [
+        "create",
+        "exile_core"
+      ],
+      "plan": "exile_core:cloning_vat",
+      "recipe_items": [
+        "create:content_observer"
+      ]
+    },
+    "operate_rift_stabilizer": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:ender_eye",
+      "title": "Through the Rift",
+      "description": "Use the plate to enter the Reach through a stabilized rift. Aim an Enderic Laser at the port. Allow a minute at full power per crossing. Sneak and use the plate with both hands empty to check.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_frontier:rift_stabilizer",
+          "say": "Enter the Reach"
+        }
+      ],
+      "parent": "frame_rift_stabilizer",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_frontier:rift_stabilizer",
+      "recipe_items": [
+        "minecraft:crying_obsidian"
+      ]
+    },
+    "operate_strategic_defense_array": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:target",
+      "title": "Coordinated Defense",
+      "description": "Inspect the Strategic Defense Array empty-handed. Stay within 16 blocks until the post acts. Intercept a shot or mark a target for linked guns.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/strategic_defense_array",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_strategic_defense_array",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/strategic_defense_array",
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "operate_draconicevolution_reactor_core": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_chaos_cage",
+      "title": "Run the Draconic Reactor",
+      "description": "Use the core while the reactor is running. Stay within 16 blocks. Or complete a route here, such as Chaos reserve in Act 10.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "draconicevolution:reactor_core",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "draconicevolution:reactor_core",
+          "say": "Operate this machine"
+        }
+      ],
+      "parent": "draconic_reactor",
+      "sequence": false,
+      "any": true,
+      "requires": [
+        "draconicevolution"
+      ],
+      "operates": "draconicevolution:reactor_core",
+      "recipe_items": [
+        "draconicevolution:reactor_core"
+      ]
     }
   }
 }

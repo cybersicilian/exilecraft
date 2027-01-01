@@ -1841,6 +1841,1192 @@
         "celestech:implant_table_5"
       ],
       "operates": "celestech:implant_table_5"
+    },
+    "operate_daylight_breeder": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:daylight_detector",
+      "title": "A Day’s Tritium",
+      "description": "Use the Daylight Breeder and stay within 16 blocks. Produce tritium in daylight. Keep every collector open to daylight. Each lithium takes a minute of sunlight at base speed.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:daylight_breeder",
+          "say": "Produce tritium in daylight"
+        }
+      ],
+      "parent": "frame_daylight_breeder",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:daylight_breeder",
+      "recipe_items": [
+        "exile_core:solar_collector",
+        "exile_core:silver_bricks",
+        "minecraft:daylight_detector",
+        "exile_core:lumen_lens",
+        "exile_core:lead_bricks"
+      ]
+    },
+    "operate_fusion_reactor": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:redstone_block",
+      "title": "Sustain Fusion",
+      "description": "Use the Fusion Reactor and stay within 16 blocks. Produce power from fusion. Aim an Enderic Laser at the laser port. With tritium and 614,400 FE of beam charge for the base ring, use the port empty-handed to ignite.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fusion_reactor",
+          "say": "Produce power from fusion"
+        }
+      ],
+      "parent": "frame_fusion_reactor",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fusion_reactor",
+      "recipe_items": [
+        "exile_core:injection_lens",
+        "oritech:reactor_wall",
+        "minecraft:copper_block",
+        "minecraft:redstone_block",
+        "oritech:accelerator_motor",
+        "oritech:accelerator_ring",
+        "exile_core:resonance_coil",
+        "exile_core:lead_glass"
+      ]
+    },
+    "operate_teleporter_pad": {
+      "pillar": "move",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:ender_pearl",
+      "title": "Safe Arrival",
+      "description": "Use a charged pad to send passengers to its partner. Aim an Enderic Laser at the back port of each ring. Charge both ends and clear the landing deck.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:teleporter_pad",
+          "say": "Send passengers"
+        }
+      ],
+      "parent": "frame_teleporter_pad",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:teleporter_pad",
+      "recipe_items": [
+        "minecraft:quartz_block"
+      ]
+    },
+    "operate_dissolving_plant": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:glowstone_dust",
+      "title": "Into Solution",
+      "description": "Use the Dissolving Plant and stay within 16 blocks. Process a batch into dust. Supply 4,000 FE to the power port per ore. Keep space on the crystallizer column.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:dissolving_plant",
+          "say": "Process a batch into dust"
+        }
+      ],
+      "parent": "frame_dissolving_plant",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:dissolving_plant",
+      "recipe_items": [
+        "exile_core:acid_impeller",
+        "create:fluid_tank",
+        "exile_core:sapphire_glass",
+        "minecraft:redstone_block"
+      ]
+    },
+    "operate_reclaimer": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:smooth_stone",
+      "title": "Back in Circulation",
+      "description": "Use the Reclaimer and stay within 16 blocks. Press reclaimed supplies. Water settles without power. Aim an Enderic Laser at the valve to run the press. Select Soil or Fertiliser there.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:reclaimer",
+          "say": "Press reclaimed supplies"
+        }
+      ],
+      "parent": "frame_reclaimer",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:reclaimer",
+      "recipe_items": [
+        "exile_core:oak_chest"
+      ]
+    },
+    "operate_sintering_furnace": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:nether_bricks",
+      "title": "Under Heat and Pressure",
+      "description": "Use the Sintering Furnace and stay within 16 blocks. Sinter a batch of ingots. Supply 48,000 FE to the power port. A base batch takes 30 seconds. Keep the cooling chute clear.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:sintering_furnace",
+          "say": "Sinter a batch of ingots"
+        }
+      ],
+      "parent": "frame_sintering_furnace",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:sintering_furnace",
+      "recipe_items": [
+        "exile_core:sintering_die",
+        "minecraft:nether_bricks",
+        "minecraft:iron_block",
+        "minecraft:magma_block",
+        "minecraft:copper_block",
+        "minecraft:redstone_block",
+        "minecraft:hopper",
+        "minecraft:glass",
+        "create:mechanical_press",
+        "create:gearbox"
+      ]
+    },
+    "operate_factory_hall": {
+      "pillar": "build",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:hopper",
+      "title": "Across the Wall",
+      "description": "Use the Factory Hall port and stay within 16 blocks. Transfer items, fluid or power through a linked port. Match item and fluid ports to the direction of travel. Connect a power port to the supply your machines require.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:factory_hall",
+          "say": "Complete a working cycle"
+        }
+      ],
+      "parent": "factory_building",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:factory_hall",
+      "recipe_items": [
+        "exile_core:factory_controller"
+      ]
+    },
+    "operate_oritech_deep_drill_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_bedrock_crown",
+      "title": "Run the Bedrock Extractor",
+      "description": "Use the drill and mine a deposit into its output inventory. Stay within 16 blocks. Or complete a route here, such as Deep cutting teeth in Act 9.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:deep_drill_block",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:deep_drill_block",
+          "say": "Operate this machine"
+        }
+      ],
+      "parent": "deep_drill",
+      "sequence": false,
+      "any": true,
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:deep_drill_block",
+      "recipe_items": [
+        "oritech:deep_drill_block"
+      ]
+    },
+    "operate_ae2_quantum_ring": {
+      "pillar": "store",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_entanglement_frame",
+      "title": "Run the Quantum Network Bridge",
+      "description": "Complete a production route through the Quantum Network Bridge. Try Tune phase winding. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "ae2:quantum_ring",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "quantum_ring",
+      "sequence": false,
+      "requires": [
+        "ae2"
+      ],
+      "operates": "ae2:quantum_ring",
+      "recipe_items": [
+        "ae2:quantum_ring"
+      ]
+    },
+    "operate_iceandfire_dragonforge_ice_core_disabled": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_frost_throat",
+      "title": "Run the Ice Dragonforge",
+      "description": "Complete a production route through the Ice Dragonforge. Try Frost scale mantle. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "iceandfire:dragonforge_ice_core",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "exists": [
+        "iceandfire:dragonforge_ice_core_disabled"
+      ],
+      "requires": [
+        "iceandfire"
+      ],
+      "operates": "iceandfire:dragonforge_ice_core_disabled",
+      "recipe_items": [
+        "iceandfire:dragonforge_ice_core_disabled"
+      ]
+    },
+    "operate_celestech_rocket_shipyard": {
+      "pillar": "explore",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_launch_gantry",
+      "title": "Run the Rocket Shipyard",
+      "description": "Complete a production route through the Rocket Shipyard. Try Tune descent pawl. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:rocket_shipyard",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:rocket_shipyard",
+      "recipe_items": [
+        "celestech:rocket_shipyard"
+      ]
+    },
+    "operate_celestech_launch_platform": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_ignition_tower",
+      "title": "Run the Launch Platform",
+      "description": "Complete a production route through the Launch Platform. Try Reentry burn. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:launch_platform",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "exists": [
+        "celestech:launch_platform"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:launch_platform",
+      "recipe_items": [
+        "celestech:launch_platform"
+      ]
+    },
+    "operate_celestech_drone_hangar": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_sortie_rack",
+      "title": "Run the Drone Hangar",
+      "description": "Complete a production route through the Drone Hangar. Try Shuttle hull repair. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:drone_hangar",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_drone_hangar",
+      "sequence": false,
+      "exists": [
+        "celestech:drone_hangar"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:drone_hangar",
+      "recipe_items": [
+        "celestech:drone_hangar"
+      ]
+    },
+    "operate_celestech_star_radar": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_parallax_array",
+      "title": "Run the Star Radar",
+      "description": "Complete a production route through the Star Radar. Try Dark stellar veil. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:star_radar",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "star_radar",
+      "sequence": false,
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:star_radar",
+      "recipe_items": [
+        "celestech:star_radar"
+      ]
+    },
+    "operate_celestech_giant_crucible": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_plasma_tuyere",
+      "title": "Run the Giant Crucible",
+      "description": "Complete a production route through the Giant Crucible. Try Stellar bloom. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:giant_crucible",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_giant_crucible",
+      "sequence": false,
+      "exists": [
+        "celestech:giant_crucible"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:giant_crucible",
+      "recipe_items": [
+        "celestech:giant_crucible"
+      ]
+    },
+    "operate_celestech_stellar_fabricator": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_stellar_spindle",
+      "title": "Run the Stellar Fabricator",
+      "description": "Complete a production route through the Stellar Fabricator. Try Stellar recovery. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:stellar_fabricator",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_stellar_fabricator",
+      "sequence": false,
+      "exists": [
+        "celestech:stellar_fabricator"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:stellar_fabricator",
+      "recipe_items": [
+        "celestech:stellar_fabricator"
+      ]
+    },
+    "operate_celestech_nebula_condenser": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_dewpoint_tube",
+      "title": "Run the Nebula Condenser",
+      "description": "Complete a production route through the Nebula Condenser. Try Orbital cold storage. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:nebula_condenser",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "nebula_condenser",
+      "sequence": false,
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:nebula_condenser",
+      "recipe_items": [
+        "celestech:nebula_condenser"
+      ]
+    },
+    "operate_celestech_matter_compactor": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_density_ram",
+      "title": "Run the Matter Compactor",
+      "description": "Complete a production route through the Matter Compactor. Try Event horizon buffer. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:matter_compactor",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_matter_compactor",
+      "sequence": false,
+      "exists": [
+        "celestech:matter_compactor"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:matter_compactor",
+      "recipe_items": [
+        "celestech:matter_compactor"
+      ]
+    },
+    "operate_celestech_dwarf_reactor": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_stellar_bottle",
+      "title": "Run the Dwarf Reactor",
+      "description": "Complete a production route through the Dwarf Reactor. Try Dwarf star buffer. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:dwarf_reactor",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_dwarf_reactor",
+      "sequence": false,
+      "exists": [
+        "celestech:dwarf_reactor"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:dwarf_reactor",
+      "recipe_items": [
+        "celestech:dwarf_reactor"
+      ]
+    },
+    "operate_celestech_penrose_engine": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_ergosphere_coupler",
+      "title": "Run the Penrose Engine",
+      "description": "Complete a production route through the Penrose Engine. Try Starfall charging. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:penrose_engine",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_penrose_engine",
+      "sequence": false,
+      "exists": [
+        "celestech:penrose_engine"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:penrose_engine",
+      "recipe_items": [
+        "celestech:penrose_engine"
+      ]
+    },
+    "operate_celestech_gravitational_collapser": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_tidal_lock",
+      "title": "Run the Gravitational Collapser",
+      "description": "Complete a production route through the Gravitational Collapser. Try Matter separation. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:gravitational_collapser",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_gravitational_collapser",
+      "sequence": false,
+      "exists": [
+        "celestech:gravitational_collapser"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:gravitational_collapser",
+      "recipe_items": [
+        "celestech:gravitational_collapser"
+      ]
+    },
+    "operate_celestech_supernova_chamber": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_shock_baffle",
+      "title": "Run the Supernova Chamber",
+      "description": "Complete a production route through the Supernova Chamber. Try Neutron shielding. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:supernova_chamber",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_supernova_chamber",
+      "sequence": false,
+      "exists": [
+        "celestech:supernova_chamber"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:supernova_chamber",
+      "recipe_items": [
+        "celestech:supernova_chamber"
+      ]
+    },
+    "operate_celestech_dark_matter_collector": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_shadow_aperture",
+      "title": "Run the Dark Matter Collector",
+      "description": "Complete a production route through the Dark Matter Collector. Try Dark stellar veil. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:dark_matter_collector",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_dark_matter_collector",
+      "sequence": false,
+      "exists": [
+        "celestech:dark_matter_collector"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:dark_matter_collector",
+      "recipe_items": [
+        "celestech:dark_matter_collector"
+      ]
+    },
+    "operate_celestech_cryogenizer": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:cryogenizer",
+      "title": "Run the Cryogenizer",
+      "description": "Complete a production route through the Cryogenizer. Try Orbital cold storage. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:cryogenizer",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "exists": [
+        "celestech:cryogenizer"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:cryogenizer",
+      "recipe_items": [
+        "celestech:cryogenizer"
+      ]
+    },
+    "operate_celestech_forge_core": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:iridium_alloy",
+      "title": "Run the Stellar Forge",
+      "description": "Complete a production route through the Stellar Forge. Try Stellar bloom. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:forge_core",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_forge_core",
+      "sequence": false,
+      "exists": [
+        "celestech:forge_core"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:forge_core",
+      "recipe_items": [
+        "celestech:forge_core"
+      ]
+    },
+    "operate_celestech_foundry_core": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:lava_bucket",
+      "title": "Run the Stellar Foundry",
+      "description": "Complete a production route through the Stellar Foundry. Try Titanium offcuts. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:foundry_core",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_foundry_core",
+      "sequence": false,
+      "exists": [
+        "celestech:foundry_core"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:foundry_core",
+      "recipe_items": [
+        "celestech:foundry_core"
+      ]
+    },
+    "operate_celestech_gas_centrifuge": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:tuned_acid_sight_glass",
+      "title": "Run the Gas Centrifuge",
+      "description": "Complete a production route through the Gas Centrifuge. Try Tune acid sight glass. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:gas_centrifuge",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:gas_centrifuge",
+      "recipe_items": [
+        "celestech:gas_centrifuge"
+      ]
+    },
+    "operate_celestech_implant_table": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:bandage",
+      "title": "Run the Implant Table",
+      "description": "Complete a production route through the Implant Table. Try Rehabilitation. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:implant_table",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "exists": [
+        "celestech:implant_table"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:implant_table",
+      "recipe_items": [
+        "celestech:implant_table"
+      ]
+    },
+    "operate_celestech_neutron_stabilizer": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:tuned_flux_shutter",
+      "title": "Run the Neutron Stabilizer",
+      "description": "Complete a production route through the Neutron Stabilizer. Try Tune flux shutter. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:neutron_stabilizer",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_neutron_stabilizer",
+      "sequence": false,
+      "exists": [
+        "celestech:neutron_stabilizer"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:neutron_stabilizer",
+      "recipe_items": [
+        "celestech:neutron_stabilizer"
+      ]
+    },
+    "operate_celestech_plasma_arc_furnace": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:solar_alloy",
+      "title": "Run the Plasma Arc Furnace",
+      "description": "Fit a panel or port, then use the Plasma Arc Furnace controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Stellar recovery in Act 9.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:plasma_arc_furnace",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "celestech:plasma_arc_furnace",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "plasma_arc",
+      "sequence": false,
+      "any": true,
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:plasma_arc_furnace",
+      "recipe_items": [
+        "celestech:plasma_arc_furnace"
+      ]
+    },
+    "operate_celestech_security_console": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:iron_door",
+      "title": "Run the Security Console",
+      "description": "Complete a production route through the Security Console. Try Signal alignment. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:security_console",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_security_console",
+      "sequence": false,
+      "exists": [
+        "celestech:security_console"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:security_console",
+      "recipe_items": [
+        "celestech:security_console"
+      ]
+    },
+    "operate_celestech_stellar_cannon": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:moissanite_lens",
+      "title": "Run the Portable Stellar Cannon",
+      "description": "Complete a production route through the Portable Stellar Cannon. Try Stellar optics. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:stellar_cannon",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_stellar_cannon",
+      "sequence": false,
+      "exists": [
+        "celestech:stellar_cannon"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:stellar_cannon",
+      "recipe_items": [
+        "celestech:stellar_cannon"
+      ]
+    },
+    "operate_celestech_structure_loader": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:structure_loader",
+      "title": "Run the Structure Loader",
+      "description": "Complete a production route through the Structure Loader. Try Flight armour refit. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:structure_loader",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "exists": [
+        "celestech:structure_loader"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:structure_loader",
+      "recipe_items": [
+        "celestech:structure_loader"
+      ]
+    },
+    "operate_celestech_surgery_chair": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:surgery_chair",
+      "title": "Run the Surgery Chair",
+      "description": "Complete a production route through the Surgery Chair. Try Pilot recovery. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:surgery_chair",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "exists": [
+        "celestech:surgery_chair"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:surgery_chair",
+      "recipe_items": [
+        "celestech:surgery_chair"
+      ]
+    },
+    "operate_celestech_tracking_antenna": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:tracking_antenna",
+      "title": "Run the Tracking Antenna",
+      "description": "Complete a production route through the Tracking Antenna. Try Black sky navigation. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:tracking_antenna",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "exists": [
+        "celestech:tracking_antenna"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:tracking_antenna",
+      "recipe_items": [
+        "celestech:tracking_antenna"
+      ]
+    },
+    "operate_celestech_implant_table_2": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:golden_apple",
+      "title": "Run the Implant Table II",
+      "description": "Complete a production route through the Implant Table II. Try Pilot recovery. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:implant_table_2",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_implant_table_2",
+      "sequence": false,
+      "exists": [
+        "celestech:implant_table_2"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:implant_table_2",
+      "recipe_items": [
+        "celestech:implant_table_2"
+      ]
+    },
+    "operate_celestech_implant_table_3": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:iron_nugget",
+      "title": "Run the Implant Table III",
+      "description": "Complete a production route through the Implant Table III. Try Pilot recovery. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:implant_table_3",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_implant_table_3",
+      "sequence": false,
+      "exists": [
+        "celestech:implant_table_3"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:implant_table_3",
+      "recipe_items": [
+        "celestech:implant_table_3"
+      ]
+    },
+    "operate_celestech_implant_table_4": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:gold_nugget",
+      "title": "Run the Implant Table IV",
+      "description": "Complete a production route through the Implant Table IV. Try Pilot recovery. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:implant_table_4",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_implant_table_4",
+      "sequence": false,
+      "exists": [
+        "celestech:implant_table_4"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:implant_table_4",
+      "recipe_items": [
+        "celestech:implant_table_4"
+      ]
+    },
+    "operate_celestech_implant_table_5": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:emerald",
+      "title": "Run the Implant Table V",
+      "description": "Complete a production route through the Implant Table V. Try Pilot recovery. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:implant_table_5",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_implant_table_5",
+      "sequence": false,
+      "exists": [
+        "celestech:implant_table_5"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:implant_table_5",
+      "recipe_items": [
+        "celestech:implant_table_5"
+      ]
     }
   }
 }

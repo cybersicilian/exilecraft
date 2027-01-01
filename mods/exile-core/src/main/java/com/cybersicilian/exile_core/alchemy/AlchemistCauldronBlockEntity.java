@@ -382,6 +382,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         // the apothecary's tier caps the potency bottled (#2134)
         AlchemyBrew held = level == null ? brew : ApothecaryTier.capped(brew, ApothecaryTier.cap(level, worldPosition, player));
         ItemStack out = vessel(held, c.map().id(), charges, seed + vialsLeft);
+        if (!out.isEmpty() && !brew.sludge() && level != null && GreatCauldron.machineOf(level, worldPosition).isPresent())
+            com.cybersicilian.exile_core.progress.OperatorCredit.award(player, "exile_core:great_cauldron");
         vialsLeft--;
         if (vialsLeft <= 0) reset();
         else changed();

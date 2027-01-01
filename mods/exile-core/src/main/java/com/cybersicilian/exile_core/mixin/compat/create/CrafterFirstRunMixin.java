@@ -25,9 +25,11 @@ abstract class CrafterFirstRunMixin {
     @Inject(method = "tryToApplyRecipe", at = @At("RETURN"), cancellable = true)
     private static void exile$machinePart(CallbackInfoReturnable<ItemStack> cir,
             @com.llamalad7.mixinextras.sugar.Local CraftingInput input) {
-        if (cir.getReturnValue() != null) return;
-        ItemStack part = MachineRuns.precisionPart(input);
-        if (part != null && !part.isEmpty()) cir.setReturnValue(part);
+        if (cir.getReturnValue() == null) {
+            ItemStack part = MachineRuns.precisionPart(input);
+            if (part != null && !part.isEmpty()) cir.setReturnValue(part);
+        }
+        MachineRuns.assembled(cir.getReturnValue());
     }
 
     @Inject(method = {"lambda$tryToApplyRecipe$1", "lambda$tryToApplyRecipe$2"}, at = @At("HEAD"), cancellable = true, require = 0)

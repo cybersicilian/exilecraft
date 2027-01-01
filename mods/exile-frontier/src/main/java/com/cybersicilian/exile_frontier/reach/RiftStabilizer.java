@@ -105,6 +105,7 @@ public final class RiftStabilizer implements FormedBehaviour, MachinePanelSource
             return ItemInteractionResult.CONSUME;
         }
         if (ReachTravel.enter(sp, reach.get())) {
+            com.cybersicilian.exile_core.progress.OperatorCredit.award(sp, ID.toString());
             BeamCharge.drain(be, cost);
             m.data().putLong("work_motion_until", level.getGameTime() + 40);
             m.data().putBoolean("gate_ready", BeamCharge.covers(be, cost));

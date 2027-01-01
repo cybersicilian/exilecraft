@@ -177,10 +177,14 @@ final class RouteWork {
         long now = p.serverLevel().getGameTime();
         long left = entry.getLong("ready") - now;
         if (left > 0) { hint(p, r.name() + " · " + ((left + 19) / 20) + "s"); return; }
+        // Only credit a unique live alternative at each stop, never all options in the recipe.
+        var used = new java.util.LinkedHashSet<ResourceLocation>();
         for (int i = 0; i < n; i++) {
             var at = BlockPos.of(points[i]);
             int stage = i;
-            if (stations(p, at).stream().noneMatch(host -> r.matches(stage, host))) {
+            var live = stations(p, at).stream().filter(host -> r.matches(stage, host)).distinct().toList();
+            if (live.size() == 1) used.add(live.getFirst());
+            if (live.isEmpty()) {
                 hint(p, "Check " + step(r,i) + " · " + at.toShortString());
                 return;
             }
@@ -211,6 +215,7 @@ final class RouteWork {
         }
         entry.putLong("ready", now + r.ticks());
         com.cybersicilian.exile_core.hints.ExileHints.fire(p, "exile_core:production_route", r.id());
+        for (var host : used) com.cybersicilian.exile_core.progress.OperatorCredit.route(p, host);
         Cue.mark(p, core);
         hint(p, "✓ " + r.name() + " · " + (r.ticks() / 20.0) + "s");
     }

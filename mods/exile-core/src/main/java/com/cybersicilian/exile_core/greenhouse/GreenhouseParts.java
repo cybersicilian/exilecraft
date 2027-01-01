@@ -106,6 +106,7 @@ final class GreenhouseParts {
             m.data().putBoolean(THIRSTY, thirsty);
             m.changed();
         }
+        if (wetted > 0) com.cybersicilian.exile_core.progress.OperatorCredit.produced(m);
         return wetted;
     }
 

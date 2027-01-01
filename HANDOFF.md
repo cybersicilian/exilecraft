@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 16:21 MST, by codex-mcp-client: Moved tailings screening to the formed Sifter. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 16:38 MST, by codex-mcp-client: Added 140 optional operator goals, giving all 161 First Run guides a success condition (#3793). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2027-01-01 · [Multiblock First Run](docs/progression/advancements.md#first-run)** · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793). 205 Ledger steps cover 70 plan families and 90 other installations, plus Act 2 production routes. All 76 new goals are optional. The 74 advancement tests and nine wiki tests passed. Java syntax checked only. Check Sifter, fort reinspection and route payment in the next authorised game run.
+**2027-01-01 · [Multiblock Operator Goals](docs/progression/advancements.md#operator-goals)** · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793). The Ledger has 345 First Run entries for 70 plan families, 90 installations and the Act 2 Machine Core. All 161 have a success goal. Of the 140 new optional goals, 56 use a direct result, 19 accept a result or a delivered production route, and 65 require a delivered route. Keep shared use independent of building. The 77 advancement tests and 10 wiki tests passed. Java syntax checked only. Run the new operator and broken-route GameTests with the next authorised [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) pass.
 
 **2027-01-01 · [Live Wiki Plans](https://cybersicilian.github.io/exilecraft/multiblocks.html).** [Pages 53213979515](https://github.com/cybersicilian/exilecraft/actions/runs/53213979515) deployed `d364aa677` on `user/Ian`. All 32,659 pages passed. Verified 1,356 links on 528 live pages, 99 filtered links and search for 70 plans and 205 goals.
 
@@ -513,6 +513,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 16:38 MST** · codex-mcp-client · `h-7b4594` — Added 140 optional operator goals, giving all 161 First Run guides a success condition (#3793). **Next:** Run the operator and broken-route GameTests in the next authorised #3838 pass and playtest shared stations under #3793.
 - **2027-01-01 16:14 MST** · codex-mcp-client · `h-ed8f83` — Undiscovered recipes, ingredients and stations now appear in inventory lookups. **Next:** With the #3838 release owner, check #3862 on a fresh character, including filter persistence, late JEI results, inventory timing and hand autofill.
 - **2027-01-01 16:21 MST** · codex-mcp-client · `h-645698` — Moved tailings screening to the formed Sifter. **Next:** Use the private #3838 release queue for #3861.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_

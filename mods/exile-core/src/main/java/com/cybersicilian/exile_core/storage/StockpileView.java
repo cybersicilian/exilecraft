@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.net.ToClient;
+import com.cybersicilian.exile_core.multiblock.storehouse.StorehouseControllerBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,6 +50,10 @@ public final class StockpileView {
             Cue.no(player, pos, Why.EMPTY);   // none of it on top: it is buried under other piles
         } else {
             if (!player.getInventory().add(got) && !got.isEmpty()) player.drop(got, false);
+            var desk = StockpileData.block(area.stakeA());
+            if (level.hasChunkAt(desk) && level.getBlockEntity(desk) instanceof StorehouseControllerBlockEntity store
+                    && store.isFormed())
+                com.cybersicilian.exile_core.progress.OperatorCredit.award(player, StorehouseControllerBlockEntity.DEFINITION.toString());
             InventoryLock.evict(player);
             level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.3f, 1f);
         }

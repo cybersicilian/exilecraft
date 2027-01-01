@@ -1253,6 +1253,183 @@
         "immersiveengineering:heavy_engineering"
       ],
       "operates": "immersiveengineering:heavy_engineering"
+    },
+    "operate_trip_hammer_forge": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:hammer_trunnion",
+      "title": "Under the Hammer",
+      "description": "Use the Trip Hammer Forge and stay within 16 blocks. Land a blow on a hot workpiece. Drive the cam shaft with rotation and stand within 5 blocks. Reheat the piece if the hammer stops.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:trip_hammer_forge",
+          "say": "Land a blow on a hot workpiece"
+        }
+      ],
+      "parent": "frame_trip_hammer_forge",
+      "sequence": false,
+      "requires": [
+        "create",
+        "exile_core"
+      ],
+      "plan": "exile_core:trip_hammer_forge",
+      "recipe_items": [
+        "create:shaft"
+      ]
+    },
+    "operate_field_gantry": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:wheat_seeds",
+      "title": "Work the Rows",
+      "description": "Use the Field Gantry and stay within 16 blocks. Reap or sow a crop. Drive the shaft at 16 RPM or more. The carriage cuts ripe rows and replants from drops or the bin.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:field_gantry",
+          "say": "Reap or sow a crop"
+        }
+      ],
+      "parent": "frame_field_gantry",
+      "sequence": false,
+      "requires": [
+        "create",
+        "exile_core"
+      ],
+      "plan": "exile_core:field_gantry_13",
+      "recipe_items": [
+        "create:andesite_casing"
+      ]
+    },
+    "operate_power_loom": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:stripped_spruce_log",
+      "title": "From Warp to Cloth",
+      "description": "Use the Power Loom and stay within 16 blocks. Weave a bolt of fabric. Drive the rear shaft at 16 RPM or more. Leave the cloth beam clear.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:power_loom",
+          "say": "Weave a bolt of fabric"
+        }
+      ],
+      "parent": "frame_power_loom",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:power_loom",
+      "recipe_items": [
+        "minecraft:string"
+      ]
+    },
+    "operate_great_cauldron": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:glass_bottle",
+      "title": "Draw a Good Brew",
+      "description": "Bottle a successful brew from the formed vat. Keep the campfire lit. Use the ladle to return toward the centre. At a draught, pump the bellows three times.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:great_cauldron",
+          "say": "Bottle a good brew"
+        }
+      ],
+      "parent": "frame_great_cauldron",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:great_cauldron",
+      "recipe_items": [
+        "exile_core:cauldron"
+      ]
+    },
+    "operate_gas_wash_plant": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:gold_ingot",
+      "title": "Clean Metal",
+      "description": "Use the Gas Wash Plant and stay within 16 blocks. Wash a batch of ore into metal. Supply 2,000 FE at the power port per wash. Use an empty hand there to check charge.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:gas_wash_plant",
+          "say": "Wash a batch of ore into metal"
+        }
+      ],
+      "parent": "frame_gas_wash_plant",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:gas_wash_plant",
+      "recipe_items": [
+        "exile_core:scrubber_drum",
+        "create:fluid_pipe",
+        "create:mechanical_pump",
+        "minecraft:hopper",
+        "minecraft:redstone_block"
+      ]
+    },
+    "operate_immersiveengineering_heavy_engineering": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_dredge_gearbox",
+      "title": "Run the Excavator and Bucket Wheel",
+      "description": "Complete a production route through the Excavator and Bucket Wheel. Try Deep survey. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "immersiveengineering:excavator|immersiveengineering:bucket_wheel",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_heavy_engineering",
+      "sequence": false,
+      "exists": [
+        "immersiveengineering:heavy_engineering"
+      ],
+      "requires": [
+        "immersiveengineering"
+      ],
+      "operates": "immersiveengineering:heavy_engineering",
+      "recipe_items": [
+        "immersiveengineering:heavy_engineering"
+      ]
     }
   }
 }

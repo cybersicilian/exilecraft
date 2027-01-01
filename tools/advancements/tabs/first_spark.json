@@ -2623,6 +2623,266 @@
         "complicated_bees:mellarium_base"
       ],
       "operates": "complicated_bees:mellarium_base"
+    },
+    "operate_milking_parlour": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:milk_bucket",
+      "title": "Morning Rounds",
+      "description": "Use the Milking Parlour and stay within 16 blocks. Collect produce from livestock. The parlour works in rounds without a motor. Keep the herd fed and leave room in the rack.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:milking_parlour",
+          "say": "Collect produce from livestock"
+        }
+      ],
+      "parent": "frame_milking_parlour",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:milking_parlour",
+      "recipe_items": [
+        "minecraft:bucket"
+      ]
+    },
+    "operate_greenhouse": {
+      "pillar": "settle",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:farmland",
+      "title": "Water the Beds",
+      "description": "Use the Greenhouse and stay within 16 blocks. Let the cistern moisten dry farmland. Fuel the stove against frost. Adjust the vent as the room warms and refill the cistern for irrigation.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:greenhouse",
+          "say": "Let the cistern moisten dry farmland"
+        }
+      ],
+      "parent": "frame_greenhouse",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:greenhouse_5x5",
+      "recipe_items": [
+        "minecraft:glass"
+      ]
+    },
+    "operate_seismic_listening_station": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:fire_control",
+      "title": "Beneath Our Feet",
+      "description": "Inspect the Seismic Listening Station empty-handed. Stay within 16 blocks until the post acts. Detect digging within range of the drums.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/seismic_listening_station",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_seismic_listening_station",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/seismic_listening_station",
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "operate_ballista_tower": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:arrow_turret",
+      "title": "Heavy Volley",
+      "description": "Inspect the Ballista Tower empty-handed. Stay within 16 blocks until the post acts. Launch a heavy arrow.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/ballista_tower",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_ballista_tower",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/ballista_tower",
+      "recipe_items": [
+        "exile_core:arrow_turret"
+      ]
+    },
+    "operate_artillery_battery": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:fire_charge",
+      "title": "Fire for Effect",
+      "description": "Inspect the Artillery Battery empty-handed. Stay within 16 blocks until the post acts. Fire a round at an enemy.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/artillery_battery",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_artillery_battery",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/artillery_battery",
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "operate_createbigcannons_casting_sand": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:clay_ball",
+      "title": "Run the Cannon Casting",
+      "description": "Complete a production route through the Cannon Casting. Try Bore fittings. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "createbigcannons:casting_sand|createbigcannons:cannon_cast",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_casting_sand",
+      "sequence": false,
+      "exists": [
+        "createbigcannons:casting_sand"
+      ],
+      "requires": [
+        "createbigcannons"
+      ],
+      "operates": "createbigcannons:casting_sand",
+      "recipe_items": [
+        "createbigcannons:casting_sand"
+      ]
+    },
+    "operate_createbigcannons_cannon_drill": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_rifling_chuck",
+      "title": "Run the Cannon Drill",
+      "description": "Complete a production route through the Cannon Drill. Try Bore fittings. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "createbigcannons:cannon_drill",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "bronze_gun",
+      "sequence": false,
+      "requires": [
+        "createbigcannons"
+      ],
+      "operates": "createbigcannons:cannon_drill",
+      "recipe_items": [
+        "createbigcannons:cannon_drill"
+      ]
+    },
+    "operate_complicated_bees_mellarium_base": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_brood_tray",
+      "title": "Run the Mellarium",
+      "description": "Complete a production route through the Mellarium. Try Apiculture wax. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "complicated_bees:mellarium_controller",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_mellarium_base",
+      "sequence": false,
+      "exists": [
+        "complicated_bees:mellarium_base"
+      ],
+      "requires": [
+        "complicated_bees"
+      ],
+      "operates": "complicated_bees:mellarium_base",
+      "recipe_items": [
+        "complicated_bees:mellarium_base"
+      ]
+    },
+    "operate_create_item_vault": {
+      "pillar": "store",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_vault_runner",
+      "title": "Run the Item Vault",
+      "description": "Complete a production route through the Item Vault. Try Packing paper. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "create:item_vault",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "vault",
+      "sequence": false,
+      "requires": [
+        "create",
+        "exile_core"
+      ],
+      "operates": "create:item_vault",
+      "recipe_items": [
+        "create:item_vault",
+        "create:andesite_funnel"
+      ]
     }
   }
 }

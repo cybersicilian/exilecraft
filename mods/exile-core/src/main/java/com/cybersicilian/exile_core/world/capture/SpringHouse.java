@@ -229,7 +229,9 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
             }
             return ItemInteractionResult.CONSUME;
         }
+        int before = held(m);
         if (FluidUtil.interactWithFluidHandler(player, hand, tank(m))) {
+            if (sp != null && held(m) < before) com.cybersicilian.exile_core.progress.OperatorCredit.award(sp, m.definition().toString());
             level.playSound(null, at, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.8f, 1.0f);
         } else if (sp != null) {
             Cue.no(sp, at, Why.EMPTY, new ItemStack(Items.WATER_BUCKET));

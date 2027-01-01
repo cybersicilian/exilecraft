@@ -1,0 +1,68 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "celestech:magnetic_rolling_mill"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/install_magnetic_rolling_mill",
+  "display": {
+    "icon": {
+      "id": "celestech:solar_alloy_plate"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.operate_celestech_magnetic_rolling_mill"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.operate_celestech_magnetic_rolling_mill.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:route_station",
+        "match": "celestech:magnetic_rolling_mill",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:operated",
+        "match": "celestech:magnetic_rolling_mill",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0",
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

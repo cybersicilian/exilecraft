@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "neovitae:ara_vitae"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/install_ara_vitae",
+  "display": {
+    "icon": {
+      "id": "exile_core:installation_vitae_siphon"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.operate_neovitae_ara_vitae"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.operate_neovitae_ara_vitae.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:route_station",
+        "match": "neovitae:ara_vitae",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1544,6 +1544,248 @@
         "createpropulsion:thruster"
       ],
       "operates": "createpropulsion:thruster"
+    },
+    "operate_evaporation_tower": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:steel_grate",
+      "title": "From Brine to Salt",
+      "description": "Use the Evaporation Tower and stay within 16 blocks. Collect solids from the brine. Heat the hearth with magma, a lit campfire, a burner or an electric heater. More heat and height speed up evaporation.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:evaporation_tower",
+          "say": "Collect solids from the brine"
+        }
+      ],
+      "parent": "frame_evaporation_tower",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:evaporation_tower_6",
+      "recipe_items": [
+        "exile_core:electric_heater"
+      ]
+    },
+    "operate_grave_bell": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:soul_lantern",
+      "title": "The Bell Tolls",
+      "description": "Inspect the Grave Bell empty-handed. Stay within 16 blocks until the post acts. Summon a pursuing soul.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/grave_bell",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_grave_bell",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/grave_bell",
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "operate_immersiveengineering_blastbrick_reinforced": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:tuned_jaw_bearing",
+      "title": "Run the Improved Blast Furnace",
+      "description": "Complete a production route through the Improved Blast Furnace. Try Tune jaw bearing. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "immersiveengineering:advanced_blast_furnace",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_blastbrick_reinforced",
+      "sequence": false,
+      "exists": [
+        "immersiveengineering:blastbrick_reinforced"
+      ],
+      "requires": [
+        "immersiveengineering"
+      ],
+      "operates": "immersiveengineering:blastbrick_reinforced",
+      "recipe_items": [
+        "immersiveengineering:blastbrick_reinforced"
+      ]
+    },
+    "operate_immersiveengineering_blastfurnace_preheater": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_hot_blast_winding",
+      "title": "Run the Blast Furnace Preheater",
+      "description": "Complete a production route through the Blast Furnace Preheater. Try Quenched tooling. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "immersiveengineering:blastfurnace_preheater",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_blastfurnace_preheater",
+      "sequence": false,
+      "exists": [
+        "immersiveengineering:blastfurnace_preheater"
+      ],
+      "requires": [
+        "immersiveengineering"
+      ],
+      "operates": "immersiveengineering:blastfurnace_preheater",
+      "recipe_items": [
+        "immersiveengineering:blastfurnace_preheater"
+      ]
+    },
+    "operate_neovitae_ara_vitae": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_vitae_siphon",
+      "title": "Run the Blood Altar",
+      "description": "Complete a production route through the Blood Altar. Try Soul draught. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "neovitae:ara_vitae",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_ara_vitae",
+      "sequence": false,
+      "exists": [
+        "neovitae:ara_vitae"
+      ],
+      "requires": [
+        "neovitae"
+      ],
+      "operates": "neovitae:ara_vitae",
+      "recipe_items": [
+        "neovitae:ara_vitae"
+      ]
+    },
+    "operate_vampirism_altar_infusion": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_nocturne_chalice",
+      "title": "Run the Altar of Infusion",
+      "description": "Complete a production route through the Altar of Infusion. Try Vesper rite. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "vampirism:altar_infusion",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_altar_infusion",
+      "sequence": false,
+      "exists": [
+        "vampirism:altar_infusion"
+      ],
+      "requires": [
+        "vampirism"
+      ],
+      "operates": "vampirism:altar_infusion",
+      "recipe_items": [
+        "vampirism:altar_infusion"
+      ]
+    },
+    "operate_goety_dark_altar": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_shade_reliquary",
+      "title": "Run the Dark Altar",
+      "description": "Complete a production route through the Dark Altar. Try Tune spirit baffle. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "goety:dark_altar",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_dark_altar",
+      "sequence": false,
+      "exists": [
+        "goety:dark_altar"
+      ],
+      "requires": [
+        "goety"
+      ],
+      "operates": "goety:dark_altar",
+      "recipe_items": [
+        "goety:dark_altar"
+      ]
+    },
+    "operate_createpropulsion_thruster": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_injector_bell",
+      "title": "Run the Large Thruster",
+      "description": "Complete a production route through the Large Thruster. Try Aerostat lift. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "createpropulsion:thruster",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_thruster",
+      "sequence": false,
+      "exists": [
+        "createpropulsion:thruster"
+      ],
+      "requires": [
+        "createpropulsion"
+      ],
+      "operates": "createpropulsion:thruster",
+      "recipe_items": [
+        "createpropulsion:thruster"
+      ]
     }
   }
 }

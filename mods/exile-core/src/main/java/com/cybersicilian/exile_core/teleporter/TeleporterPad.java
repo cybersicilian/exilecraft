@@ -118,6 +118,8 @@ public final class TeleporterPad implements FormedBehaviour, MachinePanelSource 
         if (!PAD.equals(part) || hand != InteractionHand.MAIN_HAND) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
         Send s = send(m, level);
+        if (s.step() == Step.SENT && player instanceof ServerPlayer operator)
+            com.cybersicilian.exile_core.progress.OperatorCredit.award(operator, ID.toString());
         if (s.step() != Step.SENT && player instanceof ServerPlayer sp) refuse(sp, m, hit.getBlockPos(), s.step());
         return ItemInteractionResult.CONSUME;
     }

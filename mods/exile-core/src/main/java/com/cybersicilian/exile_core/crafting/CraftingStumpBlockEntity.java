@@ -593,6 +593,9 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         }
         sound(kind == StationKind.HEARTBLOOD_ALTAR ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.WOOD_HIT, 0.9f, 0.8f);
         crafted(shown);
+        if (kind == StationKind.GRAND_ASSEMBLY_TABLE || kind == StationKind.HEARTBLOOD_ALTAR)
+            com.cybersicilian.exile_core.multiblock.form.KeptUse.owner(this)
+                    .ifPresent(machine -> com.cybersicilian.exile_core.progress.OperatorCredit.award(player, machine.definition().toString()));
         com.cybersicilian.exile_core.multiblock.panel.MachineRecord.add(
                 com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost.store(this), made);   // the panel's Record band (#2556)
         changed();

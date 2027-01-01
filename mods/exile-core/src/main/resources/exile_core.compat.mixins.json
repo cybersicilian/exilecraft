@@ -178,6 +178,7 @@
     "oritech.OritechOutputMixin",
     "oritech.OilSpringSeepMixin",
     "oritech.OritechFirstRunMixin",
+    "oritech.ProductionOutputMixin",
     "oritech.AcceleratorFirstRunMixin",
     "oritech.OritechFirstWorkMixin",
     "oritech.OritechPatternMixin",

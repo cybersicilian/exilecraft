@@ -1340,6 +1340,349 @@
         "createbigcannons:cannon_builder"
       ],
       "operates": "createbigcannons:cannon_builder"
+    },
+    "operate_abattoir": {
+      "pillar": "survive",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:beef",
+      "title": "On the Hook",
+      "description": "Use the Abattoir and stay within 16 blocks. Process livestock into cuts. Leave a free slot in the bin. Set Run at the iron post to process eligible animals automatically without fuel.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:abattoir",
+          "say": "Process livestock into cuts"
+        }
+      ],
+      "parent": "frame_abattoir",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:abattoir",
+      "recipe_items": [
+        "exile_core:oak_chest"
+      ]
+    },
+    "operate_lumber_factory": {
+      "pillar": "build",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:spruce_planks",
+      "title": "A Load of Lumber",
+      "description": "Use the Lumber Mill and stay within 16 blocks. Saw a batch of wood. Wire the copper block behind the saw. Allow 400 FE per log before upgrades. Check charge at the saw.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:lumber_factory",
+          "say": "Saw a batch of wood"
+        }
+      ],
+      "parent": "frame_lumber_factory",
+      "sequence": false,
+      "requires": [
+        "create",
+        "exile_core"
+      ],
+      "plan": "exile_core:lumber_factory",
+      "recipe_items": [
+        "create:mechanical_saw"
+      ]
+    },
+    "operate_biogas_digester": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bone_meal",
+      "title": "Capture the Gas",
+      "description": "Use the Biogas Digester and stay within 16 blocks. Digest feedstock into methane. Let the tank warm up. Digestion needs no motor and slows in the cold. Clear both outlets if it stops.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:biogas_digester",
+          "say": "Digest feedstock into methane"
+        }
+      ],
+      "parent": "frame_biogas_digester",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:biogas_digester",
+      "recipe_items": [
+        "exile_core:oak_barrel"
+      ]
+    },
+    "operate_machine_shop": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:lathe_spindle",
+      "title": "Off the Line",
+      "description": "Use the Machine Shop and stay within 16 blocks. Finish a batch of parts. Connect FE to the power port. Budget 600 FE per piece before upgrades. Leave room for each selected part.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:machine_shop",
+          "say": "Finish a batch of parts"
+        }
+      ],
+      "parent": "frame_machine_shop",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:machine_shop",
+      "recipe_items": [
+        "exile_core:drawing_bench"
+      ]
+    },
+    "operate_stoneworks_yard": {
+      "pillar": "build",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:stone_bricks",
+      "title": "Dressed Stone",
+      "description": "Use the Stoneworks Yard and stay within 16 blocks. Cut a batch of masonry. Drive the shaft behind the saw at 16 RPM or more. Check speed at the saw empty-handed.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:stoneworks_yard",
+          "say": "Cut a batch of masonry"
+        }
+      ],
+      "parent": "frame_stoneworks_yard",
+      "sequence": false,
+      "requires": [
+        "create",
+        "exile_core"
+      ],
+      "plan": "exile_core:stoneworks_yard",
+      "recipe_items": [
+        "create:mechanical_saw"
+      ]
+    },
+    "operate_frost_spire": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:packed_ice",
+      "title": "Cold Front",
+      "description": "Inspect the Frost Spire empty-handed. Stay within 16 blocks until the post acts. Slow an attacker.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/frost_spire",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_frost_spire",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/frost_spire",
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "operate_tconstruct_foundry_controller": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:tuned_saw_arbor",
+      "title": "Run the Scorched Foundry",
+      "description": "Complete a production route through the Scorched Foundry. Try Tune saw arbor. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "tconstruct:foundry_controller",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "route_forge",
+      "sequence": false,
+      "requires": [
+        "exile_core",
+        "tconstruct"
+      ],
+      "operates": "tconstruct:foundry_controller",
+      "recipe_items": [
+        "tconstruct:foundry_controller"
+      ]
+    },
+    "operate_immersiveengineering_cokebrick": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_coke_flue",
+      "title": "Run the Coke Oven",
+      "description": "Complete a production route through the Coke Oven. Try Charcoal retort. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "immersiveengineering:coke_oven",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "coke_bricks",
+      "sequence": false,
+      "requires": [
+        "immersiveengineering"
+      ],
+      "operates": "immersiveengineering:cokebrick",
+      "recipe_items": [
+        "immersiveengineering:cokebrick"
+      ]
+    },
+    "operate_immersiveengineering_blastbrick": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_tuyere_liner",
+      "title": "Run the Crude Blast Furnace",
+      "description": "Complete a production route through the Crude Blast Furnace. Try Steel fasteners. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "immersiveengineering:blast_furnace",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "blast_bricks",
+      "sequence": false,
+      "requires": [
+        "immersiveengineering"
+      ],
+      "operates": "immersiveengineering:blastbrick",
+      "recipe_items": [
+        "immersiveengineering:blastbrick"
+      ]
+    },
+    "operate_createbigcannons_cannon_builder": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_barrel_clamp",
+      "title": "Run the Cannon Builder",
+      "description": "Complete a production route through the Cannon Builder. Try Steel fasteners. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "createbigcannons:cannon_builder",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_cannon_builder",
+      "sequence": false,
+      "exists": [
+        "createbigcannons:cannon_builder"
+      ],
+      "requires": [
+        "createbigcannons"
+      ],
+      "operates": "createbigcannons:cannon_builder",
+      "recipe_items": [
+        "createbigcannons:cannon_builder"
+      ]
+    },
+    "operate_ars_nouveau_arcane_core": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_source_prism",
+      "title": "Run the Arcane Core",
+      "description": "Complete a production route through the Arcane Core. Try Twilight attunement. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "ars_nouveau:arcane_core",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "route_apparatus",
+      "sequence": false,
+      "requires": [
+        "ars_nouveau",
+        "exile_core"
+      ],
+      "operates": "ars_nouveau:arcane_core",
+      "recipe_items": [
+        "ars_nouveau:arcane_core"
+      ]
+    },
+    "operate_ars_nouveau_enchanting_apparatus": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_spell_matrix",
+      "title": "Run the Enchanting Apparatus",
+      "description": "Complete a production route through the Enchanting Apparatus. Try Twilight attunement. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "ars_nouveau:enchanting_apparatus",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "apparatus",
+      "sequence": false,
+      "requires": [
+        "ars_nouveau"
+      ],
+      "operates": "ars_nouveau:enchanting_apparatus",
+      "recipe_items": [
+        "ars_nouveau:enchanting_apparatus"
+      ]
     }
   }
 }

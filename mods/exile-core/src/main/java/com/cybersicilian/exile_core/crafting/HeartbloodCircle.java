@@ -479,6 +479,7 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
         if (c.action.star()) StarAura.pulse(p.serverLevel(),c.master,c.tier);
         Spellcraft.mark(p,List.of(c.spell.school()));
         HeartbloodEffects.release(p,pos,c.action);
+        com.cybersicilian.exile_core.progress.OperatorCredit.award(p, ID.toString());
         Cue.glance(p,pos,Cue.Gauge.PROGRESS,1,new ItemStack(c.spell.pattern().get(0)));
         return State.DONE;
     }

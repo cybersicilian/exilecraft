@@ -106,6 +106,7 @@ public final class FactoryPortBlockEntity extends BlockEntity {
 
     private void trail(ServerLevel sl) {
         nextPulse = sl.getGameTime() + 10;
+        com.cybersicilian.exile_core.progress.OperatorCredit.finish(this, "exile_core:factory_hall");
         var origin = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
         var direction = net.minecraft.world.phys.Vec3.atLowerCornerOf(face.getNormal());
         var tip = origin.add(direction.scale(.55));

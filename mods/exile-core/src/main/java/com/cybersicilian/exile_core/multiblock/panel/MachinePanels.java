@@ -283,6 +283,9 @@ public final class MachinePanels {
 
     /** Opens a host's panel for {@code player} and keeps it current. */
     public static void open(ServerPlayer player, MachineHost host) {
+        if (host instanceof FormedHost formed && formed.machine() instanceof FormedMasterBlockEntity master
+                && player.serverLevel().mayInteract(player, master.getBlockPos()))
+            com.cybersicilian.exile_core.progress.OperatorCredit.attend(master, player);
         Watch watch = new Watch(GlobalPos.of(player.level().dimension(), host.controllerPos().immutable()));
         PlateSight.forget(player.getUUID());
         WATCHING.put(player.getUUID(), watch);

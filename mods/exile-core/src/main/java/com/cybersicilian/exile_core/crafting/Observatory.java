@@ -97,7 +97,10 @@ public final class Observatory implements FormedBehaviour, MachinePanelSource {
         }
         Optional<Why> why = refusal(m);
         if (why.isPresent()) Cue.no(sp, at, why.get());
-        else Cue.glance(sp, at, Cue.Gauge.TIME, 1.0, new ItemStack(Items.SPYGLASS));
+        else {
+            Cue.glance(sp, at, Cue.Gauge.TIME, 1.0, new ItemStack(Items.SPYGLASS));
+            com.cybersicilian.exile_core.progress.OperatorCredit.award(sp, ID.toString());
+        }
         return ItemInteractionResult.CONSUME;
     }
 

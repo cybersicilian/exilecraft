@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "celestech:dark_matter_collector"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/install_dark_matter_collector",
+  "display": {
+    "icon": {
+      "id": "exile_core:installation_shadow_aperture"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.operate_celestech_dark_matter_collector"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.operate_celestech_dark_matter_collector.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:route_station",
+        "match": "celestech:dark_matter_collector",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

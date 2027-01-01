@@ -1666,7 +1666,7 @@
       ],
       "icon": "oritech:unstable_container",
       "title": "Schrödinger’s Safe",
-      "description": "Carry the Schrödinger’s Safe. Check the recipe for parts. Retrieve the stored stack at the safe.",
+      "description": "Carry Schrödinger’s Safe. Leave room above or below it to discharge stored power into a receiver.",
       "criteria": [
         {
           "kind": "have",
@@ -1681,6 +1681,565 @@
         "oritech:unstable_container"
       ],
       "operates": "oritech:unstable_container"
+    },
+    "operate_rbmk": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "hbm:rbmk_shield",
+      "title": "Steam Under Load",
+      "description": "Use the RBMK Reactor and stay within 16 blocks. Bring the reactor to Running. Use the console controls to run the plant. Watch the heat and rod gauges. Hold triggers the emergency stop.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "hbm:rbmk",
+          "say": "Bring the reactor to Running"
+        }
+      ],
+      "parent": "frame_rbmk",
+      "sequence": false,
+      "requires": [
+        "exile_core",
+        "hbm"
+      ],
+      "plan": "hbm:rbmk_3",
+      "recipe_items": [
+        "hbm:rbmk_console"
+      ]
+    },
+    "operate_arcane_shield_generator": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:fire_control",
+      "title": "Turn Aside a Shot",
+      "description": "Inspect the Arcane Shield Generator empty-handed. Stay within 16 blocks until the post acts. Intercept an incoming projectile.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:fortifications/arcane_shield_generator",
+          "say": "See the inspected post in action"
+        }
+      ],
+      "parent": "post_arcane_shield_generator",
+      "sequence": false,
+      "requires": [
+        "exile_core"
+      ],
+      "plan": "exile_core:fortifications/arcane_shield_generator",
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "operate_oritech_atomic_forge_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_flux_yoke",
+      "title": "Run the Atomic Forge",
+      "description": "Use the Atomic Forge controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Entanglement recovery in Act 8.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:atomic_forge_block",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:atomic_forge_block",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "atomic_forge",
+      "sequence": false,
+      "any": true,
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:atomic_forge_block",
+      "recipe_items": [
+        "oritech:atomic_forge_block"
+      ]
+    },
+    "operate_oritech_shrinker_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_splice_die",
+      "title": "Run the Addon Splicer",
+      "description": "Complete a production route through the Addon Splicer. Try Spindle reclamation. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:shrinker_block",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_shrinker_block",
+      "sequence": false,
+      "exists": [
+        "oritech:shrinker_block"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:shrinker_block",
+      "recipe_items": [
+        "oritech:shrinker_block"
+      ]
+    },
+    "operate_oritech_big_solar_panel_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_tracking_inverter",
+      "title": "Run the Big Solar Panel",
+      "description": "Use the panel and generate power with room in the buffer. Stay within 16 blocks. Or complete a route here, such as Solar maintenance in Act 8.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:big_solar_panel_block",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:big_solar_panel_block",
+          "say": "Operate this machine"
+        }
+      ],
+      "parent": "install_big_solar_panel_block",
+      "sequence": false,
+      "any": true,
+      "exists": [
+        "oritech:big_solar_panel_block"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:big_solar_panel_block",
+      "recipe_items": [
+        "oritech:big_solar_panel_block"
+      ]
+    },
+    "operate_oritech_reactor_controller": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_neutron_monitor",
+      "title": "Run the Nuclear Reactor",
+      "description": "Use the reactor controller and generate power with room in the buffer. Stay within 16 blocks. Or complete a route here, such as Thermal reclamation in Act 8.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:reactor_controller",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:reactor_controller",
+          "say": "Operate this machine"
+        }
+      ],
+      "parent": "reactor",
+      "sequence": false,
+      "any": true,
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:reactor_controller",
+      "recipe_items": [
+        "oritech:reactor_controller"
+      ]
+    },
+    "operate_oritech_accelerator_controller": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_phase_clock",
+      "title": "Run the Particle Accelerator",
+      "description": "Use the controller and finish a particle collision recipe. Stay within 16 blocks. Or complete a route here, such as Tune ion grid in Act 8.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "oritech:accelerator_controller",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:accelerator_controller",
+          "say": "Operate this machine"
+        }
+      ],
+      "parent": "install_accelerator_controller",
+      "sequence": false,
+      "any": true,
+      "exists": [
+        "oritech:accelerator_controller"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:accelerator_controller",
+      "recipe_items": [
+        "oritech:accelerator_controller"
+      ]
+    },
+    "operate_extendedae_assembler_matrix_frame": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_pattern_bus",
+      "title": "Run the Assembler Matrix",
+      "description": "Complete a production route through the Assembler Matrix. Try Spindle reclamation. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "extendedae:assembler_matrix_frame",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_assembler_matrix_frame",
+      "sequence": false,
+      "exists": [
+        "extendedae:assembler_matrix_frame"
+      ],
+      "requires": [
+        "extendedae"
+      ],
+      "operates": "extendedae:assembler_matrix_frame",
+      "recipe_items": [
+        "extendedae:assembler_matrix_frame"
+      ]
+    },
+    "operate_iceandfire_dragonforge_fire_core_disabled": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_ember_throat",
+      "title": "Run the Fire Dragonforge",
+      "description": "Complete a production route through the Fire Dragonforge. Try Fire scale mantle. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "iceandfire:dragonforge_fire_core",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_dragonforge_fire_core_disabled",
+      "sequence": false,
+      "exists": [
+        "iceandfire:dragonforge_fire_core_disabled"
+      ],
+      "requires": [
+        "iceandfire"
+      ],
+      "operates": "iceandfire:dragonforge_fire_core_disabled",
+      "recipe_items": [
+        "iceandfire:dragonforge_fire_core_disabled"
+      ]
+    },
+    "operate_iceandfire_dragonforge_lightning_core_disabled": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_storm_throat",
+      "title": "Run the Lightning Dragonforge",
+      "description": "Complete a production route through the Lightning Dragonforge. Try Storm scale mantle. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "iceandfire:dragonforge_lightning_core",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_dragonforge_lightning_core_disabled",
+      "sequence": false,
+      "exists": [
+        "iceandfire:dragonforge_lightning_core_disabled"
+      ],
+      "requires": [
+        "iceandfire"
+      ],
+      "operates": "iceandfire:dragonforge_lightning_core_disabled",
+      "recipe_items": [
+        "iceandfire:dragonforge_lightning_core_disabled"
+      ]
+    },
+    "operate_botania_gaia_pylon": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_guardian_crown",
+      "title": "Run the Gaia Guardian Arena",
+      "description": "Complete a production route through the Gaia Guardian Arena. Try Fire scale mantle. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "botania:gaia_pylon",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_gaia_pylon",
+      "sequence": false,
+      "exists": [
+        "botania:gaia_pylon"
+      ],
+      "requires": [
+        "botania"
+      ],
+      "operates": "botania:gaia_pylon",
+      "recipe_items": [
+        "botania:gaia_pylon"
+      ]
+    },
+    "operate_draconicevolution_energy_core": {
+      "pillar": "power",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_containment_gyre",
+      "title": "Run the Energy Core",
+      "description": "Complete a production route through the Energy Core. Try Tune ion grid. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "draconicevolution:energy_core",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "energy_core",
+      "sequence": false,
+      "requires": [
+        "draconicevolution"
+      ],
+      "operates": "draconicevolution:energy_core",
+      "recipe_items": [
+        "draconicevolution:energy_core"
+      ]
+    },
+    "operate_draconicevolution_energy_core_stabilizer": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_field_vane",
+      "title": "Run the Core Stabilizer",
+      "description": "Complete a production route through the Core Stabilizer. Try Fission reserve. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "draconicevolution:energy_core_stabilizer",
+          "say": "Complete a route through this station"
+        }
+      ],
+      "parent": "install_energy_core_stabilizer",
+      "sequence": false,
+      "exists": [
+        "draconicevolution:energy_core_stabilizer"
+      ],
+      "requires": [
+        "draconicevolution"
+      ],
+      "operates": "draconicevolution:energy_core_stabilizer",
+      "recipe_items": [
+        "draconicevolution:energy_core_stabilizer"
+      ]
+    },
+    "operate_draconicevolution_crafting_core": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:installation_fusion_pedestal",
+      "title": "Run the Fusion Crafting",
+      "description": "Use the Fusion Crafting controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Tune phase insulator in Act 8.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "draconicevolution:crafting_core",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "draconicevolution:crafting_core",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "fusion",
+      "sequence": false,
+      "any": true,
+      "requires": [
+        "draconicevolution"
+      ],
+      "operates": "draconicevolution:crafting_core",
+      "recipe_items": [
+        "draconicevolution:crafting_core"
+      ]
+    },
+    "operate_celestech_magnetic_rolling_mill": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:solar_alloy_plate",
+      "title": "Run the Magnetic Rolling Mill",
+      "description": "Fit a panel or port, then use the Magnetic Rolling Mill controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Solar winding in Act 9.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:magnetic_rolling_mill",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "celestech:magnetic_rolling_mill",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "install_magnetic_rolling_mill",
+      "sequence": false,
+      "any": true,
+      "exists": [
+        "celestech:magnetic_rolling_mill"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:magnetic_rolling_mill",
+      "recipe_items": [
+        "celestech:magnetic_rolling_mill"
+      ]
+    },
+    "operate_celestech_pem_electrolyzer": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:packed_ice",
+      "title": "Run the PEM Electrolyzer",
+      "description": "Fit a panel or port, then use the PEM Electrolyzer controller and stay within 16 blocks for a finished batch. Or complete a route here, such as Feedwater reclaim in Act 8.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:route_station",
+          "match": "celestech:pem_electrolyzer",
+          "say": "Complete a route through this station"
+        },
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "celestech:pem_electrolyzer",
+          "say": "Finish a recipe at the controller"
+        }
+      ],
+      "parent": "install_pem_electrolyzer",
+      "sequence": false,
+      "any": true,
+      "exists": [
+        "celestech:pem_electrolyzer"
+      ],
+      "requires": [
+        "celestech"
+      ],
+      "operates": "celestech:pem_electrolyzer",
+      "recipe_items": [
+        "celestech:pem_electrolyzer"
+      ]
+    },
+    "operate_oritech_unstable_container": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:lightning_rod",
+      "title": "Run the Schrödinger’s Safe",
+      "description": "Use the Schrödinger’s Safe and stay within 16 blocks until it transfers power to a receiver. Feed FE into the safe. Fit a receiver two blocks above or three below its controller.",
+      "frame": "goal",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "oritech:unstable_container",
+          "say": "Send power to a receiver"
+        }
+      ],
+      "parent": "install_unstable_container",
+      "sequence": false,
+      "exists": [
+        "oritech:unstable_container"
+      ],
+      "requires": [
+        "oritech"
+      ],
+      "operates": "oritech:unstable_container",
+      "recipe_items": [
+        "oritech:unstable_container"
+      ]
     }
   }
 }

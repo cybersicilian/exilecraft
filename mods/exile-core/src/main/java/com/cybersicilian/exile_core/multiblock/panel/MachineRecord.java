@@ -20,7 +20,11 @@ public final class MachineRecord {
     /** Counts {@code made} in the current minute. The caller saves the host ({@link PanelHost#changed()}). */
     public static void add(PanelHost machine, int made) {
         observe(machine, made);
-        if (made > 0) com.cybersicilian.exile_core.multiblock.form.Fittings.produced(machine);
+        if (made > 0) {
+            com.cybersicilian.exile_core.multiblock.form.Fittings.produced(machine);
+            if (machine instanceof com.cybersicilian.exile_core.multiblock.form.FormedMachine formed)
+                com.cybersicilian.exile_core.progress.OperatorCredit.produced(formed);
+        }
     }
 
     /** A completed event with independent game effects. Count it without activating production

@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
+import com.cybersicilian.exile_core.progress.Progress;
 import com.cybersicilian.exile_core.progress.ProgressTabs;
 import com.cybersicilian.exile_core.gear.ChargeCells;
 import com.google.gson.JsonParser;
@@ -45,6 +46,48 @@ public final class RouteGameTest {
         level.getBlockState(pos).useItemOn(player.getMainHandItem(), level, player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
     }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
+    public static void onlyDeliveredOrdersCreditTheLiveStations(GameTestHelper h) {
+        if (!ModList.get().isLoaded("create") || !ModList.get().isLoaded("exile_frontier")) {
+            h.succeed();
+            return;
+        }
+        var p = MockPlayers.join(h, "route_operator");
+        try {
+            var first = install(h, 1, "create:fluid_tank");
+            var last = install(h, 4, "create:steam_engine");
+            var manager = p.server.getAdvancements();
+            String tab = "exile_frontier:shards_and_steam/";
+            var root = manager.get(ResourceLocation.parse(tab + "root"));
+            for (var c : root.value().criteria().keySet()) p.getAdvancements().award(root, c);
+            var tank = manager.get(ResourceLocation.parse(tab + "operate_create_fluid_tank"));
+            var engine = manager.get(ResourceLocation.parse(tab + "operate_create_steam_engine"));
+            var crafter = manager.get(ResourceLocation.parse(tab + "operate_create_mechanical_crafter"));
+            for (var node : java.util.List.of(tank, engine, crafter)) p.getAdvancements().award(node, "after");
+            p.getInventory().clearContent();
+            var sheets = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("create:copper_sheet")).orElseThrow();
+            var shafts = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("create:shaft")).orElseThrow();
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(sheets, 6));
+            p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.BOOK));
+            p.getInventory().setItem(3, new ItemStack(shafts, 2));
+            use(p, first);
+            use(p, last);
+            var observer = first.north();
+            var state = p.level().getBlockState(observer);
+            p.level().removeBlock(observer, false);
+            use(p, last);
+            h.assertTrue(!Progress.has(p, tank.id()) && !Progress.has(p, engine.id()), "Broken route earned credit");
+            p.level().setBlockAndUpdate(observer, state);
+            use(p, last);
+            h.assertTrue(Progress.has(p, tank.id()) && Progress.has(p, engine.id()), "Missing station credit");
+            h.assertTrue(!Progress.has(p, crafter.id()), "Unrelated station earned credit");
+            h.succeed();
+        } finally {
+            MockPlayers.leave(p);
+        }
+    }
+
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "service_fittings")
     public static void routePaysOnceAndRechecksUpstream(GameTestHelper h) {

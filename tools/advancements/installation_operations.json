@@ -356,9 +356,9 @@
     "result": "Collect each fraction in its own tank for the next fuel recipe."
   },
   "oritech:unstable_container": {
-    "supply": "Keep a clear face on the safe. Start with a spare stack to test access.",
-    "run": "Use the container directly. Check its contents before routing valuable supplies.",
-    "result": "Retrieve the stored stack at the safe. Leave space for later deliveries."
+    "supply": "Feed FE into the safe. Fit a receiver two blocks above or three below its controller.",
+    "run": "Aim an Enderic Laser at the input to raise capacity. Keep the beam supplied as you charge the safe.",
+    "result": "Check the receiver for power. Capacity falls when the beam stops, so draw down excess charge first."
   },
   "celestech:implant_table_2": {
     "supply": "Check the tier II pattern in a clean room. Bring the previous implant and the upgrade components listed for your recipe.",
