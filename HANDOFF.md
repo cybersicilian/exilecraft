@@ -489,11 +489,11 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2027-01-01 11:37 MST** · codex-mcp-client · `h-08bd2c` — Fixed #3852 tether chemistry by registry ID and preserved lead metal rows; focused tests pass. **Next:** Regenerate the full table with verified pack jars and verify rendered wiki pages; #3852 remains open.
 - **2027-01-01 09:43 MST** · codex-mcp-client · `h-902f54` — Added opt-in .11 material interactions (#3859). **Next:** See docs/materials/README.md and #3859 for live Jev, game acceptance and unresolved coverage. **Issues:** opened #3859.
 - **2027-01-01 08:09 MST** · codex · `h-3c3b2b` — Verified 101 independent APFS file copies saving 18132992 bytes in idle unclaimed worktrees. **Next:** No replay.
 - **2026-12-31 20:54 MST** · codex-mcp-client · `h-883184` — exilecraft storage pass verified 152985 independent APFS copies among 113 idle claimed worktrees. **Next:** No repeat of this one-time cohort.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-12-31 18:53 MST** · codex-mcp-client · `h-cc544d` — Restored named Spellforge controls and conditions and used the Ledger drop for Resonance in d0cfe617ea (#3850). **Next:** Verify both prices, hover and narration in the next authorized client.
 - **2026-12-31 17:48 MST** · codex-mcp-client · `h-07c502` — Dec 31 Mac maintenance. **Next:** Job local.mac-storage-care.worktrees is active.
 - **2026-12-31 16:43 MST** · codex-mcp-client · `h-267680` — Mac storage maintenance, 31 Dec 2026. **Next:** Local job local.mac-storage-care.worktrees retries every four hours.
