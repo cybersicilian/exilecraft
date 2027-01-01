@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "tconstruct:large_plate_cast"
+    },
+    "P": {
+      "item": "tconstruct:scorched_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_tinkers:large_plate_refractory_cast"
+  }
+}

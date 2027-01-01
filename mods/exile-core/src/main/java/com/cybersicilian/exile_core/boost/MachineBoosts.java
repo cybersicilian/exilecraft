@@ -261,6 +261,7 @@ public final class MachineBoosts {
 
     /** Doubles each stack's count up to its stack size, for an echo core's output. */
     public static List<ItemStack> doubled(List<ItemStack> out) {
-        return out.stream().map(s -> s.copyWithCount(Math.min(s.getMaxStackSize(), s.getCount() * (int) MachineBoost.ECHO_OUTPUT))).toList();
+        return out.stream().map(s -> com.cybersicilian.exile_core.matter.SpecimenMachines.sample(s)
+                ? s.copy() : s.copyWithCount(Math.min(s.getMaxStackSize(), s.getCount() * (int) MachineBoost.ECHO_OUTPUT))).toList();
     }
 }

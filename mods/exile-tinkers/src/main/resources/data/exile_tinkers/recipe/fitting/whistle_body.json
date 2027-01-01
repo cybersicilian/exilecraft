@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "Q",
+    "X"
+  ],
+  "key": {
+    "Q": {
+      "tag": "c:plates/gold"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_whistle_body"
+    }
+  },
+  "result": {
+    "id": "create:steam_whistle",
+    "count": 1
+  }
+}

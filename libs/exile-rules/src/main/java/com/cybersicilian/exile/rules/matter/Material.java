@@ -80,7 +80,10 @@ public record Material(String id, Makeup makeup, Form form, int oxide, boolean s
     }
 
     public double conductivity() {
-        if (sealed || form!=Form.METAL) return 0;
+        if (sealed) return 0;
+        if (form==Form.CRYSTAL) return SpectralSeries.decode(makeup.elements().getFirst())
+                .map(line->line.family().conduction()*.25).orElse(0.0);
+        if (form!=Form.METAL) return 0;
         double bulk=switch(makeup.elements().getFirst()) {
             case "Cu" -> makeup.hasElement("Zn")?.3:makeup.hasElement("Sn")?.22:1;
             case "Al" -> .65;
@@ -118,7 +121,9 @@ public record Material(String id, Makeup makeup, Form form, int oxide, boolean s
     }
 
     public double affinity() {
-        return Math.min(1,form.affinity*.1+makeup.share(Makeup.Property.RESONANT)*.2);
+        double bonus=form==Form.CRYSTAL?SpectralSeries.decode(makeup.elements().getFirst())
+                .map(line->line.family().affinity()*.05).orElse(0.0):0;
+        return Math.min(1,form.affinity*.1+makeup.share(Makeup.Property.RESONANT)*.2+bonus);
     }
     public double insulation() { return form.insulation*.1; }
     public double mass() { return form.mass*.1; }

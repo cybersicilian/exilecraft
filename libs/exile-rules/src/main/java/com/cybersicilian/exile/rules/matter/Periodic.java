@@ -40,6 +40,10 @@ public final class Periodic {
         row("U235","fissile variant",4,2,1,0,0);
         row("U238","fertile variant",4,2,1,2,0);
     }
-    public static Optional<Family> of(String symbol) { return Optional.ofNullable(TABLE.get(symbol)); }
+    static Family base(String symbol) { return TABLE.get(symbol); }
+    public static Optional<Family> of(String symbol) {
+        var known=base(symbol);
+        return known==null?SpectralSeries.decode(symbol).map(SpectralSeries.Line::family):Optional.of(known);
+    }
     public static Set<String> symbols() { return Collections.unmodifiableSet(TABLE.keySet()); }
 }

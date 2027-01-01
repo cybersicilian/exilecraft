@@ -24,6 +24,21 @@ record FaceLayout(List<Pocket> pockets,Set<String> handles,List<FaceHarness.Link
         int channel() { return source.equals("load") ? -1 : source.charAt(6)-'0'; }
         String id() { return source.substring(8); }
     }
+    /** Recut the pockets and their connections together. Shared edges round to the
+     * same coordinate and each instrument still fits its own undistorted drawing. */
+    FaceLayout expand(int extra) {
+        if (extra==0 || pockets.isEmpty()) return this;
+        var fitted=new ArrayList<Pocket>(pockets.size());
+        for (var p:pockets) {
+            var b=p.box();
+            int y=row(b.y(),extra);
+            var box=new Area(b.x(),y,b.w(),row(b.bottom(),extra)-y);
+            fitted.add(new Pocket(box,p.style(),p.source(),p.content(),p.wired(),p.inspect()));
+        }
+        return new FaceLayout(fitted,handles);
+    }
+    private static int row(int y,int extra) { return y+Math.round((y-58)*extra/(301f-58)); }
+
     boolean present() { return !pockets.isEmpty(); }
 
     static FaceLayout parse(JsonObject file,List<ControlRack.Switch> fittings,List<InstrumentRack.Dial> dials) {

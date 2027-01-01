@@ -1,0 +1,15 @@
+{
+  "type": "oritech:pulverizer",
+  "ingredients": [
+    {
+      "tag": "c:ores/nickel"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_nickel",
+      "count": 2
+    }
+  ],
+  "time": 100
+}

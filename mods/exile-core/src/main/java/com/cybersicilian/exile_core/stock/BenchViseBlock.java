@@ -24,6 +24,10 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -60,6 +64,21 @@ import org.joml.Vector3f;
  */
 public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tell.Source {
     public static final MapCodec<BenchViseBlock> CODEC = simpleCodec(BenchViseBlock::new);
+    private static final TagKey<Item> HAND_FILING = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("exile_core", "metal_stock/hand_filing"));
+
+    /** Only simple cuts are available here. Use the same checked bill as powered machining. */
+    private static ItemStack filed(ItemStack piece) {
+        if (piece.getItem() instanceof Machining.Blank blank) {
+            return piece.is(HAND_FILING) ? blank.finish(piece) : ItemStack.EMPTY;
+        }
+        return MetalStock.filed(piece);
+    }
+
+    private static boolean files(ItemStack piece) {
+        return piece.getItem() instanceof Machining.Blank ? !filed(piece).isEmpty() : MetalStock.files(piece);
+    }
+
     static final String PIECE = "piece";
     /** The moving jaw and its screw, 1 closed on a piece; the tongs that pull at the draw plate. */
     public static final int JAW = 0, TONGS = 1;
@@ -87,7 +106,7 @@ public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tel
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (!held.is(MetalStock.FILES) && !MetalStock.isStock(held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!held.is(MetalStock.FILES) && !MetalStock.isStock(held) && !held.is(HAND_FILING)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
             return ItemInteractionResult.SUCCESS;
         }
@@ -96,7 +115,7 @@ public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tel
             if (!file(sl, pos, held, who)) Cue.want(sp, pos, rodSample());
             return ItemInteractionResult.SUCCESS;
         }
-        if (!MetalStock.files(held) && !MetalStock.draws(sl, held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!accepts(sl, held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!clamp(sl, pos, held, who)) Cue.no(sp, pos, Why.FULL);
         return ItemInteractionResult.SUCCESS;
     }
@@ -106,7 +125,7 @@ public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tel
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
         ItemStack piece = Worktop.get(sl, pos, PIECE);
         if (piece.isEmpty()) return InteractionResult.PASS;
-        if (Part.is(PLATE, state, pos, hit.getLocation()) && !MetalStock.files(piece)) {
+        if (Part.is(PLATE, state, pos, hit.getLocation()) && !files(piece)) {
             draw(sl, pos, Worker.of(sp));
             return InteractionResult.SUCCESS;
         }
@@ -117,14 +136,19 @@ public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tel
         return InteractionResult.SUCCESS;
     }
 
-    /** A rod lies across the jaws; an ingot or plate at the draw plate. */
+    /** A rod or fileable blank lies across the jaws; an ingot or plate at the draw plate. */
     private static Vector3f where(BlockState state, boolean rod) { return rod ? at(state, 8, 15, 8.75) : at(state, 12, 8.5, 8.5); }
+
+    private static boolean accepts(ServerLevel level, ItemStack piece) {
+        if (piece.getItem() instanceof Machining.Blank) return files(piece);
+        return Machining.bar(piece, true) != null && (MetalStock.files(piece) || MetalStock.draws(level, piece));
+    }
 
     /** Clamps one piece of stock from {@code held}; false when one is clamped already or it neither draws nor files. */
     static boolean clamp(ServerLevel level, BlockPos pos, ItemStack held, Worker who) {
         if (!Worktop.get(level, pos, PIECE).isEmpty()) return false;
-        boolean rod = MetalStock.files(held);
-        if (!rod && !MetalStock.draws(level, held)) return false;
+        boolean rod = files(held);
+        if (!accepts(level, held)) return false;
         ItemStack one = held.copyWithCount(1);
         if (who.spends()) held.shrink(1);
         Worktop.place(level, pos, PIECE, one, where(level.getBlockState(pos), rod), Worktop.flat(), 0.5f);
@@ -136,7 +160,7 @@ public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tel
     /** One pull through the draw plate; false when nothing that draws is clamped. */
     static boolean draw(ServerLevel level, BlockPos pos, Worker who) {
         ItemStack piece = Worktop.get(level, pos, PIECE);
-        if (piece.isEmpty() || MetalStock.files(piece)) return false;
+        if (piece.isEmpty() || piece.getItem() instanceof Machining.Blank || files(piece)) return false;
         ItemStack made = MetalStock.at(MetalStock.rolled(level, piece), Stock.DRAWING);
         level.playSound(null, pos, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.8f, 0.6f);
         FixtureBlockEntity.pulse(level, pos, TONGS);
@@ -144,13 +168,13 @@ public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tel
         return work(level, pos, piece, made, Stock.DRAWING, ItemStack.EMPTY, who, WorkBeat.PULL);
     }
 
-    /** One stroke of the file on a clamped rod; false when no rod is clamped. */
+    /** One stroke of the file on a clamped rod; false when no fileable piece is clamped. */
     static boolean file(ServerLevel level, BlockPos pos, ItemStack file, Worker who) {
         ItemStack piece = Worktop.get(level, pos, PIECE);
-        if (!MetalStock.files(piece)) return false;
+        if (!files(piece)) return false;
         level.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.4f, 1.6f);
         sparks(level, pos, 8, 15.5, 8.75);
-        return work(level, pos, piece, MetalStock.at(MetalStock.filed(piece), Stock.FILING), Stock.FILING, file, who, WorkBeat.FILE);
+        return work(level, pos, piece, MetalStock.at(filed(piece), Stock.FILING), Stock.FILING, file, who, WorkBeat.FILE);
     }
 
     /** Filings and scale off the work, at a point in texels facing north. */
@@ -196,8 +220,8 @@ public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tel
         public Step next(ServerLevel level, BlockPos pos) {
             ItemStack piece = Worktop.get(level, pos, PIECE);
             if (piece.isEmpty())
-                return Step.Load.batchOf("metal stock", s -> MetalStock.files(s) || MetalStock.draws(level, s), Step.Load.ARMLOAD, MetalStock.ingotSample());
-            if (MetalStock.files(piece)) return new Step.Stroke("file", s -> s.is(MetalStock.FILES), List.of());
+                return Step.Load.batchOf("metal stock", s -> accepts(level, s), Step.Load.ARMLOAD, MetalStock.ingotSample());
+            if (files(piece)) return new Step.Stroke("file", s -> s.is(MetalStock.FILES), List.of());
             return Step.Stroke.bareHanded();
         }
 
@@ -233,9 +257,9 @@ public class BenchViseBlock extends HandStationBlock implements Part.Parted, Tel
         ItemStack piece = Worktop.get(level, pos, PIECE);
         if (piece.isEmpty()) return null;
         int done = Worktop.worked(level, pos, PIECE);
-        boolean rod = MetalStock.files(piece);
+        boolean rod = files(piece);
         Rung rung = rod ? Stock.FILING : Stock.DRAWING;
-        ItemStack made = rod ? MetalStock.filed(piece) : MetalStock.rolled(level, piece);
+        ItemStack made = rod ? filed(piece) : MetalStock.rolled(level, piece);
         return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, rung.progress(done), MetalStock.at(made, rung)));
     }
 }

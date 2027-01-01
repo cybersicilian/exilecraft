@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "B",
+    "X"
+  ],
+  "key": {
+    "B": {
+      "item": "create:andesite_casing"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_billet"
+    }
+  },
+  "result": {
+    "id": "create:mechanical_press",
+    "count": 1
+  }
+}

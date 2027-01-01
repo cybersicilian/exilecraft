@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CXC"
+  ],
+  "key": {
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_breech"
+    }
+  },
+  "result": {
+    "id": "createbigcannons:steel_sliding_breechblock",
+    "count": 1
+  }
+}

@@ -27,9 +27,9 @@ import slimeknights.mantle.registration.object.FlowingFluidObject;
  * one fluid, registered the way Tinkers registers its own (Mantle's fluid register: still and flowing fluid, a burning
  * fluid block, a bucket, the {@code c:molten_<metal>} common tag, and a texture from {@code mantle/fluid_texture}: Tinkers'
  * molten texture tinted). The smeltery melting and casting recipes, tags, models and lang are data, written by
- * {@code mods/exile-tinkers/tools/gen_molten.py} from the same table; Create's melt and pour pick the fluids up from
- * their tags ({@code fit_wave_1201_molten.py}). The fluids cast ingots, nuggets and blocks only: tool parts of these
- * metals stay the anvil's (forging). Only titanium alloy alloys as a fluid (its table row names the smeltery alloy).
+ * {@code mods/exile-tinkers/tools/gen_molten.py} from the same table. Create pumps feed the native casting
+ * handlers. {@code gen_workshop_casts.py} pairs eligible melts with forging rows for rough part blanks.
+ * Titanium alloy is the only fluid alloy in this table. Other metals retain their existing sources.
  */
 public final class MoltenMetals {
     private static final FluidDeferredRegister FLUIDS = new FluidDeferredRegister(ExileTinkers.MODID);

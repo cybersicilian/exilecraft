@@ -1,13 +1,5 @@
 {
-  "fluidInput": {
-    "fluid": "#c:sulfuric_acid"
-  },
-  "fluidOutputs": [
-    {
-      "amount": 250,
-      "fluid": "oritech:still_mineral_slurry"
-    }
-  ],
+  "type": "oritech:centrifuge_fluid",
   "ingredients": [
     {
       "tag": "c:clumps/nickel"
@@ -15,18 +7,22 @@
   ],
   "results": [
     {
-      "count": 1,
-      "id": "oritech:nickel_gem"
+      "id": "oritech:nickel_gem",
+      "count": 1
     },
     {
-      "count": 2,
-      "id": "oritech:small_platinum_dust"
-    },
-    {
-      "count": 1,
-      "id": "chemlib:chromium_oxide_dust"
+      "id": "chemlib:chromium_oxide_dust",
+      "count": 1
     }
   ],
+  "fluidInput": {
+    "fluid": "#c:sulfuric_acid"
+  },
   "time": 150,
-  "type": "oritech:centrifuge_fluid"
+  "fluidOutputs": [
+    {
+      "amount": 250,
+      "fluid": "oritech:still_mineral_slurry"
+    }
+  ]
 }

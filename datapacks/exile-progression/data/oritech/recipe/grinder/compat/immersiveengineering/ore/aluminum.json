@@ -1,0 +1,15 @@
+{
+  "type": "oritech:grinder",
+  "ingredients": [
+    {
+      "tag": "c:ores/aluminum"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_aluminum",
+      "count": 2
+    }
+  ],
+  "time": 40
+}

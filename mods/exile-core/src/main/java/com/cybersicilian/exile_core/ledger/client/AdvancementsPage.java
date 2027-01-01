@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementNode;
@@ -57,6 +58,10 @@ final class AdvancementsPage {
     private boolean focus;
     private int left, top, split, bottom;
 
+    private final Consumer<String> showPlan;
+
+    AdvancementsPage(Consumer<String> showPlan) { this.showPlan = showPlan; }
+
     void reload() {
         chapter = null;
         search.reload();
@@ -70,6 +75,15 @@ final class AdvancementsPage {
 
     boolean key(int key) {
         if (chapter == null) return false;
+        if (reading != null && !search.focused() && !keys.onTabs()
+                && (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER)
+                && net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
+            var plan = AdvancementGuide.get().plan(reading.holder().id());
+            if (plan != null && plan.available()) {
+                showPlan.accept(plan.family());
+                return true;
+            }
+        }
         if (key == GLFW.GLFW_KEY_PAGE_DOWN || key == GLFW.GLFW_KEY_PAGE_UP) {
             notes.scrolled(left + 1, split + 1, key == GLFW.GLFW_KEY_PAGE_DOWN ? -1 : 1);
             return true;
@@ -209,7 +223,7 @@ final class AdvancementsPage {
                 : c.font().plainSubstrByWidth(words, space - c.font().width("…")) + "…");
     }
 
-    private enum LineKind { TEXT, HEADING, SUBSTEP }
+    private enum LineKind { TEXT, HEADING, SUBSTEP, PLAN }
 
     private record Line(FormattedCharSequence words, @Nullable Boolean tick, @Nullable Hit link, LineKind kind) {
         Line(FormattedCharSequence words, @Nullable Boolean tick, @Nullable Hit link) {
@@ -266,6 +280,13 @@ final class AdvancementsPage {
         List<ResourceLocation> gate = s.node().parent() == null ? guide.links(holder.id(), "c0") : List.of();
         AdvancementChart.badge(g, s.role(), left + 37, y + 17);
         c.text(s.state(), left + 45, y + 13, BRASS_DARK);
+        var plan = guide.plan(holder.id());
+        if (plan != null) {
+            var label = tr(plan.available() ? "advancements.plan" : "advancements.plan_later", plan.act());
+            if (plan.available() && plan.title() != null)
+                label = tr("advancements.suggest_plan", Component.translatable(plan.title()));
+            lines.add(new Line(fit(c, label, w() - indent - 14).getVisualOrderText(), null, null, LineKind.PLAN));
+        }
         for (var line : c.font().split(s.display().getDescription(), w() - indent)) lines.add(new Line(line, null, null));
 
         int checklistStart = lines.size();
@@ -339,6 +360,19 @@ final class AdvancementsPage {
         LedgerInk.ruled(g, left, y, w(), rows, LINE, indent);
         for (int i = 0; i < rows && first + i < lines.size(); i++) {
             Line line = lines.get(first + i);
+            if (line.kind() == LineKind.PLAN && plan != null) {
+                boolean ready = plan.available();
+                g.drawString(c.font(), line.words(), left + indent, y + 1, ready ? RED_INK : BRASS_DARK, false);
+                if (ready) {
+                    c.right("→", left + w() - 2, y + 1, RED_INK);
+                    var page = LedgerScreen.label(LedgerScreen.Spread.MULTIBLOCKS);
+                    c.hot().add(left, y, w(), LINE, () -> showPlan.accept(plan.family()),
+                            List.of(tr("advancements.plan_tip", page), tr("advancements.plan_controls",
+                                    LedgerClient.OPEN.getTranslatedKeyMessage())));
+                }
+                y += LINE;
+                continue;
+            }
             if (line.kind() == LineKind.HEADING) {
                 if (spare > 0) { y += LINE; spare--; }
                 LedgerInk.dated(g, c.font(), line.words(), left + indent, y, LINE);

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I",
+    "X",
+    "L"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/cast_iron"
+    },
+    "L": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_shot_body"
+    }
+  },
+  "result": {
+    "id": "createbigcannons:ap_shot",
+    "count": 1
+  }
+}

@@ -3,7 +3,8 @@
   "mod": "exile_frontier",
   "act": 6,
   "title": "The Warden",
-  "description": "Find a productive seam, climb into the Aether and descend to face the Warden in the Deep Dark.",
+  "description": "Find a productive seam, climb into the Aether and descend to face the Warden in the Deep Dark. When the fields outgrow hand harvesting, open Home → Blueprint for the Field Gantry.",
+  "plan_step": "frame_field_gantry",
   "icon": "minecraft:silence_armor_trim_smithing_template",
   "background": "exile_core:textures/gui/advancements/backgrounds/warden.png",
   "signature": {
@@ -637,7 +638,7 @@
       ],
       "icon": "create:andesite_casing",
       "title": "Field Gantry",
-      "description": "Span a field with rails and stock the bin with seed. The carriage harvests and replants each row. Assemble the plan and strike the frame with a hammer.",
+      "description": "When hand harvests fall behind, match the gantry width to your field. Pin the hologram along the first row. Build the rails, hammer the frame and stock the bin with seed so the carriage can replant.",
       "criteria": [
         {
           "kind": "hint",

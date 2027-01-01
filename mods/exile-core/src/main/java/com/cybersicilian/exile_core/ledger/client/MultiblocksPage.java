@@ -49,6 +49,18 @@ final class MultiblocksPage {
         savedLayer = 0;
     }
 
+    private String requestedFamily;
+    private boolean missingPlan;
+
+    void openFamily(String family) {
+        requestedFamily = family;
+        search.find("");
+        search.focus(false);
+        folders.showAll();
+        missingPlan = sharing = organizeWhenLoaded = stock = isometric = false;
+        yard.close();
+    }
+
     private static boolean custom(FrameGuide f) { return blueprints != null && blueprints.personal(f.id()); }
     private List<Family> families;
     private Family selected;
@@ -112,6 +124,7 @@ final class MultiblocksPage {
 
     private void select(Family family, FrameGuide size, int y) {
         yard.close();
+        missingPlan = false;
         selected = family;
         bookmark = size.id();
         savedLayer = y;
@@ -184,11 +197,28 @@ final class MultiblocksPage {
             c.text(tr("frames.empty"), x, y, FADED);
             return;
         }
-        if (selected == null || !rows.contains(selected)) {
+        int fit = Math.max(1, (c.bottom() - y - 13) / ROW);
+        if (requestedFamily != null) {
+            // Resolve only against the current server listing, after both machine and personal rows arrive.
+            var match = rows.stream().filter(f -> {
+                FrameGuide first = f.sizes.getFirst();
+                return !custom(first) && requestedFamily.equals(first.id().getNamespace() + ":" + first.family());
+            }).findFirst();
+            requestedFamily = null;
+            if (match.isPresent()) {
+                Family family = match.get();
+                select(family, family.sizes.getFirst(), 0);
+                search.scroll().reveal(rows.indexOf(family), fit);
+            } else {
+                selected = null;
+                diagram = null;
+                missingPlan = true;
+            }
+        }
+        if (!missingPlan && (selected == null || !rows.contains(selected))) {
             Family first = rows.getFirst();
             select(first, first.sizes.getFirst(), 0);
         }
-        int fit = Math.max(1, (c.bottom() - y - 13) / ROW);
         int from = search.scroll().from(rows.size(), fit, x, y, w(), c.bottom() - y);
         for (int i = from; i < Math.min(rows.size(), from + fit); i++, y += ROW) {
             Family f = rows.get(i);
@@ -216,6 +246,10 @@ final class MultiblocksPage {
                     }, List.of(f.name, f.use));
         }
         search.scroll().arrows(c.g(), c.font(), x + 5, c.bottom() - 10, fit, c.hot());
+        if (missingPlan) {
+            c.wrap(tr("frames.unavailable"), c.rx(), c.top() + 20, RED_INK);
+            return;
+        }
         if (diagram == null) select(selected, selected.sizes.getFirst(), savedLayer);
         if (diagram == null) c.text(tr("opening"), c.rx(), c.top() + 20, FADED);
         else detail(c);

@@ -1,4 +1,5 @@
 {
+  "type": "oritech:grinder",
   "ingredients": [
     {
       "tag": "c:raw_materials/platinum"
@@ -6,13 +7,13 @@
   ],
   "results": [
     {
-      "count": 1,
-      "id": "oritech:platinum_clump"
+      "id": "oritech:platinum_clump",
+      "count": 1
     },
     {
-      "count": 6,
-      "id": "oritech:small_platinum_clump"
+      "id": "oritech:small_platinum_clump",
+      "count": 6
     }
   ],
-  "type": "oritech:grinder"
+  "time": 40
 }

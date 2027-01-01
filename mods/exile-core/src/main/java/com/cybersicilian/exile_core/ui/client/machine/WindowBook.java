@@ -36,7 +36,7 @@ record WindowBook(Plan defaults,Map<String,Plan> machines) {
         Area stroke() { return new Area(edge()-drive-2,60+split,drive,241-split); }
         Area run(boolean paired) { return new Area(edge(),60,right,paired?split:241); }
         Area stop() { return new Area(edge(),60+split,right,241-split); }
-        Grid grid(RackLayout.Bay bay) { return bay.equals(RackLayout.Bay.PLATE)?plate:screen; }
+        Grid grid(RackLayout.Bay bay) { return bay.plate()?plate:screen; }
         List<MachinePage> order(List<MachinePage> available) {
             if (tabs.isEmpty()) return List.copyOf(available);
             var out=new LinkedHashSet<MachinePage>();

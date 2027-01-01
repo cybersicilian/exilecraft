@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_fluid",
+  "output": "exile_tinkers:forgotten",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/forgotten_metal"
+    }
+  ],
+  "fluid": {
+    "amount": 90,
+    "fluid": "exile_tinkers:molten_forgotten_metal"
+  },
+  "temperature": 950
+}

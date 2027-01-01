@@ -3,7 +3,8 @@
   "mod": "exile_frontier",
   "act": 1,
   "title": "The Tolling Ring",
-  "description": "Smelt iron, set up the first machines, take to the road and trade in town. It ends when you call down the Tolling Ring with a Cracked Tuning Fork and kill it.",
+  "description": "Smelt iron, set up the first machines, take to the road and trade in town. It ends when you call down the Tolling Ring with a Cracked Tuning Fork and kill it. For iron near home, build a Bloomery beside your fuel supply.",
+  "plan_step": "frame_bloomery",
   "icon": "exile_frontier:cracked_seal",
   "background": "exile_core:textures/gui/advancements/backgrounds/tolling_ring.png",
   "signature": {
@@ -2332,7 +2333,7 @@
       ],
       "icon": "minecraft:bricks",
       "title": "Built Kiln",
-      "description": "Fire pottery in a brick chamber. Leave the hatch accessible for loading and the firebox clear for fuel. Assemble the plan and strike the frame with a hammer.",
+      "description": "Build a kiln when you need pottery. Pick a size in the plan before gathering bricks. Keep the loading hatch and firebox clear. Hammer the frame to form it. If it stays loose, check the gaps the strike reveals.",
       "criteria": [
         {
           "kind": "hint",
@@ -2353,7 +2354,7 @@
       ],
       "icon": "exile_core:bellows",
       "title": "Bloomery",
-      "description": "Build a shaft above the hearth for iron. Feed the top and pump the bellows at the foot. Assemble the plan and strike the frame with a hammer.",
+      "description": "For your first iron, choose a shaft height in the Bloomery plan. Leave room to feed the top and work the bellows at the foot. Hammer the frame, then load the shaft and pump the bellows.",
       "criteria": [
         {
           "kind": "hint",

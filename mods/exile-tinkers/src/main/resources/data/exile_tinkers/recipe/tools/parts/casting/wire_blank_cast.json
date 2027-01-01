@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:wire_blank_cast"
+  },
+  "item_cost": 1,
+  "result": "exile_tinkers:rough_wire_blank"
+}

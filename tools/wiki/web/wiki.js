@@ -34,7 +34,9 @@ window.addEventListener("hashchange", movedRecipe);
 /* ------------------------------------------------ search */
 let IDX = null;
 function index() { // [title, slug, kind, icon, ids, optional guide topics] for every page; loaded once, on first use
-  if (!IDX) IDX = fetch("search.json").then(r => r.json()).then(rows => rows.map(r => ({ t: r[0], s: r[1], k: r[2], i: r[3], l: r[0].toLowerCase(), id: (r[4] || "").toLowerCase(), topics: r[5] || "" })));
+  if (!IDX) IDX = fetch("search.json").then(r => r.json()).then(rows => rows.map(r => ({
+    t: r[0], s: r[1], k: r[2], i: r[3], l: r[0].toLowerCase(), id: (r[4] || "").toLowerCase(), topics: r[5] || ""
+  }))).catch(error => { IDX = null; throw error; });
   return IDX;
 }
 
@@ -48,6 +50,7 @@ if (location.hash.startsWith("#id/")) {
 }
 function score(p, q, words) {
   const t = p.l;
+  if (q.includes(":") && p.id.split(" ").includes(q)) return 110;
   let s = 0;
   if (t === q || t === "the " + q) s = 100; else if (t.startsWith(q)) s = 80; else if (t.split(/[\s'-]+/).some(w => w.startsWith(q))) s = 60;
   else if (words.length > 1 && words.every(w => t.split(/[\s'-]+/).some(x => x.startsWith(w)))) s = 55;
@@ -86,25 +89,36 @@ function setupSearch() {
   const q = $("#q"), box = $("#sugg");
   if (!q) return;
   let sel = -1, list = [], seq = 0;
+  const close = () => {
+    seq++;
+    sel = -1;
+    list = [];
+    box.hidden = true;
+    box.replaceChildren();
+  };
   const draw = async () => {
-    const mine = ++seq, res = await search(q.value, 10);
+    close();
+    const mine = seq;
+    const res = await search(q.value, 10).catch(() => []);
     if (mine !== seq) return;
-    list = res; sel = -1;
+    list = res;
     if (!list.length) { box.hidden = true; return; }
     box.innerHTML = list.map(p => `<a href="${esc(p.s)}.html">${slot(p)}<span>${esc(p.t)}</span><span class="k">${esc(p.k)}</span></a>`).join("");
     box.hidden = false;
   };
-  q.addEventListener("focus", index, { once: true });
+  q.addEventListener("focus", () => { void index().catch(() => {}); }, { once: true });
   q.addEventListener("input", draw);
   q.addEventListener("keydown", e => {
+    if (e.key === "Escape") { close(); return; }
+    if (box.hidden) return;
     const items = [...box.querySelectorAll("a")];
     if (e.key === "ArrowDown") { sel = Math.min(items.length - 1, sel + 1); e.preventDefault(); }
     else if (e.key === "ArrowUp") { sel = Math.max(-1, sel - 1); e.preventDefault(); }
     else if (e.key === "Enter" && sel >= 0 && list[sel]) { e.preventDefault(); location.href = list[sel].s + ".html"; return; }
-    else if (e.key === "Escape") { box.hidden = true; return; }
     items.forEach((a, i) => a.classList.toggle("on", i === sel));
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") items[sel]?.scrollIntoView({block: "nearest"});
   });
-  document.addEventListener("click", e => { if (!e.target.closest(".search")) box.hidden = true; });
+  document.addEventListener("click", e => { if (!e.target.closest(".search")) close(); });
   document.addEventListener("keydown", e => {
     if (e.key === "/" && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
   });
@@ -115,7 +129,12 @@ async function resultsPage() { // search.html?q=... and the 404 page
   const meta = $("#sr-meta");
   const q = meta ? new URLSearchParams(location.search).get("q") || "" : decodeURIComponent(location.pathname.split("/").pop().replace(/\.html$/, "")).replace(/-/g, " ");
   if (meta && $("#q")) $("#q").value = q;
-  const res = await search(q, meta ? 300 : 30);
+  const res = await search(q, meta ? 300 : 30).catch(() => null);
+  if (!res) {
+    if (meta) meta.textContent = "Search is unavailable.";
+    out.innerHTML = '<p><a href="all.html">Browse All Categories</a></p>';
+    return;
+  }
   if (meta) meta.textContent = `${res.length} result${res.length === 1 ? "" : "s"} for “${q}”.`;
   out.innerHTML = res.length ? rows(res) : "<p>Nothing matches.</p>";
 }
@@ -242,14 +261,6 @@ function sky() {
   x.strokeStyle = "rgba(220,100,32,.55)"; x.lineWidth = 3 * d; x.beginPath(); x.arc(hx, hy, hr, 0, Math.PI * 2); x.stroke();
   x.fillStyle = "#151417"; x.beginPath(); x.arc(hx, hy, hr - 2 * d, 0, Math.PI * 2); x.fill();
 }
-function overheard() {
-  const box = $("#overheard");
-  if (!box) return;
-  const qs = JSON.parse(box.dataset.q || "[]");
-  if (!qs.length) return;
-  const [q, s, t] = qs[Math.floor(Math.random() * qs.length)];
-  box.innerHTML = `<p class="quote">“${esc(q)}”</p><div>The <a href="${esc(s)}.html">${esc(t)}</a></div>`;
-}
 function theme() {
   const b = $("#theme-btn");
   if (!b) return;
@@ -364,7 +375,26 @@ function advancementTree() {
 advancementTree();
 
 
-logo(); theme(); setupSearch(); cyclers(); actFilter(); chart(); sky(); overheard(); resultsPage(); random();
-const mb = $("#menu-btn");
-if (mb) mb.addEventListener("click", () => $("#rail").classList.toggle("open"));
+logo(); theme(); setupSearch(); cyclers(); actFilter(); chart(); sky(); resultsPage(); random();
+const menu = $("#menu-btn"), rail = $("#rail");
+if (menu && rail) {
+  const setMenu = open => {
+    rail.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+  };
+  menu.addEventListener("click", () => {
+    const open = !rail.classList.contains("open");
+    setMenu(open);
+    if (open) rail.querySelector("a")?.focus();
+  });
+  rail.addEventListener("keydown", event => {
+    if (event.key === "Escape" && rail.classList.contains("open")) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  rail.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+}
 })();

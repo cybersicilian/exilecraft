@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.mixin.compat.oritech;
 
 import com.cybersicilian.exile_core.compat.MachineRuns;
 import com.cybersicilian.exile_core.compat.oritech.PackageAssembly;
+import com.cybersicilian.exile_core.compat.oritech.SpecimenOrders;
+import com.cybersicilian.exile_core.matter.SpecimenMachines;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
@@ -43,6 +45,10 @@ abstract class OritechPatternMixin {
     // The fork filters item-in ports before insertion. Upstream 1.2.14 has no such filter.
     @Inject(method = "acceptsInput", at = @At("HEAD"), cancellable = true, require = 0)
     private void exile$allowParcel(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if (SpecimenMachines.sample(stack) && SpecimenOrders.match((BlockEntity)(Object)this,stack).isPresent()) {
+            cir.setReturnValue(true);
+            return;
+        }
         if (exile$packageInput() && PackageAssembly.isBox(stack)
                 && ((BlockEntity) (Object) this).getLevel() instanceof ServerLevel level)
             cir.setReturnValue(PackageAssembly.resolve(level, stack, exile$assembly) != null);
@@ -68,6 +74,15 @@ abstract class OritechPatternMixin {
             exile$assembly = null;
         }
         Optional<RecipeHolder<?>> found = cir.getReturnValue();
+        // Oritech reuses a matching recipe on each tick. Only create a fallback on a
+        // native miss. The strict ingredient lets the next tick keep the same instance.
+        if (found!=null && found.isEmpty() && com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
+            var inputs=getInputView();
+            if (!inputs.isEmpty() && SpecimenMachines.sample(inputs.getFirst())) {
+                found=SpecimenOrders.match(machine,inputs.getFirst());
+                if (found.isPresent()) cir.setReturnValue(found);
+            }
+        }
         if (found == null || found.isEmpty()) return;
         if (!MachineRuns.mayMake((BlockEntity) (Object) this, found.get().value())) cir.setReturnValue(Optional.empty());
     }

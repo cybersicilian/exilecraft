@@ -86,6 +86,7 @@ public final class CorePages {
         safely("alchemy", () -> alchemy(registry));
         safely("kitchen", () -> KitchenRecipes.INSTANCE.all().forEach(r -> registry.page(new KitchenPages.Dish(COOKS_TABLE, r))));
         safely("workshops", () -> workshops(registry));
+        safely("ore processing", () -> OrePages.write(registry));
         safely("beam", () -> BeamPages.write(registry));   // beam processing (#1345)
         safely("effects", () -> EffectPages.write(registry));
         safely("professions", () -> ProfessionPages.write(registry));

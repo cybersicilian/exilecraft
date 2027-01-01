@@ -1,26 +1,26 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "pattern": [
-    "X X",
-    "SSS"
-  ],
-  "key": {
-    "X": {
-      "tag": "c:ingots/iron"
-    },
-    "S": {
-      "tag": "c:plates/iron"
-    }
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "molten_metals:ingot_mold"
   },
+  "temperature": 800,
+  "time": 134,
   "result": {
-    "count": 1,
-    "id": "molten_metals:ingot_mold"
+    "amount": 450,
+    "tag": "c:molten_iron"
   },
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
       "modid": "molten_metals"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_tinkers"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
     }
   ]
 }

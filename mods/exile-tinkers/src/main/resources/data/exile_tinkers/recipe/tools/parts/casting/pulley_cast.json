@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:pulley_cast"
+  },
+  "item_cost": 1,
+  "result": "exile_tinkers:rough_pulley"
+}

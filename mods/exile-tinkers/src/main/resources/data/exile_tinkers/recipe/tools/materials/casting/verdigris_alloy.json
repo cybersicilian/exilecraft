@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_fluid",
+  "output": "exile_tinkers:verdigris_alloy",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/verdigris_alloy"
+    }
+  ],
+  "fluid": {
+    "amount": 90,
+    "fluid": "exile_tinkers:molten_verdigris_alloy"
+  },
+  "temperature": 700
+}

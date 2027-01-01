@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    " PP ",
+    "FAAX",
+    "CCCC"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:ingots/lead"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_crankshaft"
+    }
+  },
+  "result": {
+    "id": "create:steam_engine",
+    "count": 1
+  }
+}

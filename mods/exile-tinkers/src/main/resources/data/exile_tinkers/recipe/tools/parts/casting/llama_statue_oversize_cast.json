@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:basin_casting_material",
+  "cast": {
+    "item": "exile_tinkers:llama_statue_oversize_cast"
+  },
+  "item_cost": 6,
+  "result": "exile_tinkers:rough_llama_statue"
+}

@@ -1,4 +1,5 @@
 {
+  "type": "oritech:grinder",
   "ingredients": [
     {
       "tag": "c:ores/platinum"
@@ -6,9 +7,9 @@
   ],
   "results": [
     {
-      "count": 2,
-      "id": "oritech:raw_platinum"
+      "id": "create:crushed_raw_platinum",
+      "count": 2
     }
   ],
-  "type": "oritech:grinder"
+  "time": 40
 }

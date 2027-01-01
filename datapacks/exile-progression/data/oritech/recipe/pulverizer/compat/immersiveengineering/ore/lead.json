@@ -1,0 +1,15 @@
+{
+  "type": "oritech:pulverizer",
+  "ingredients": [
+    {
+      "tag": "c:ores/lead"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_lead",
+      "count": 2
+    }
+  ],
+  "time": 100
+}

@@ -6279,7 +6279,7 @@
       "id": "exile_tinkers:filled_ingot_mold",
       "act": 1,
       "change": "keep",
-      "station": "create:spout"
+      "station": "create:item_drain"
     },
     {
       "id": "molten_metals:bronze_ingot",
@@ -6300,9 +6300,7 @@
       "id": "molten_metals:ingot_mold",
       "act": 1,
       "change": "recipe",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:workbench"
+      "station": "tconstruct:smeltery_controller"
     },
     {
       "id": "molten_metals:lead_ingot",

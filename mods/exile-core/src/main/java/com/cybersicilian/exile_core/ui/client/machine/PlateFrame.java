@@ -8,6 +8,8 @@ import static java.lang.Math.*;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Era;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Kind;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
+import com.cybersicilian.exile_core.multiblock.panel.PanelShape;
+import com.cybersicilian.exile_core.multiblock.panel.PanelWall;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
 import net.minecraft.client.renderer.LightTexture;
@@ -15,6 +17,9 @@ import net.minecraft.client.renderer.LightTexture;
 /** The carcass, sight glass and engraved state strip. A passer-by reads these without a panel request. */
 final class PlateFrame {
     static final int W=528,H=384;
+    // Keep square drawing units on a full-height face, including the engraved labels.
+    static final int TALL=round(W*PanelWall.SINGLE_HALF_HEIGHT/MachinePlates.HALF_W);
+    static int height(PanelShape shape) { return PanelWall.single(shape)?TALL:H; }
     static final Area ENGINE=new Area(130,60,256,241);
     static final Area UPPER=new Area(12,60,118,120), LOWER=new Area(12,180,118,121);
     static final Area HANDLE=new Area(388,60,128,241);
@@ -27,29 +32,36 @@ final class PlateFrame {
             ConsoleFace.rail(ink,era,state,share);
             return;
         }
+        int height=ink.height();
         var die=ink.stock;
         int rim=die.rim(),face=die.face(),bright=die.accent();
         double z=12*ink.finish.relief();
-        ink.slab(-4,-4,W+8,H+8,0,1,rim,0x33271e);
+        ink.slab(-4,-4,W+8,height+8,0,1,rim,0x33271e);
         for(int i=0;i<=1;i++) {
-            int y=i*(H-9),x=i*(W-9);
+            int y=i*(height-9),x=i*(W-9);
             ink.slab(-3,y-1,W+6,11,1,z,rim,face);
-            ink.slab(x-1,10,11,H-20,1,z,rim,face);
+            ink.slab(x-1,10,11,height-20,1,z,rim,face);
             ink.solid(-3,y-1,W+6,2,z+.5,shade(bright,i==0?1:.66),ink.print);
-            ink.solid(x-1,10,2,H-20,z+.5,shade(bright,i==0?1:.66),ink.print);
+            ink.solid(x-1,10,2,height-20,z+.5,shade(bright,i==0?1:.66),ink.print);
         }
         if (!near) {
             lamp(ink,264,60,state,2.15);
-            progress(ink,32,325,464,24,share,state);
+            progress(ink,32,325+ink.extra(),464,24,share,state);
             return;
         }
         if (ink.close) {
-            if (ink.shell.fasteners()) for(int y:new int[]{5,H-5}) for(int x:new int[]{6,W-6}) {
+            if (ink.shell.fasteners()) for(int y:new int[]{5,height-5}) for(int x:new int[]{6,W-6}) {
                 corner(ink,x,y,z);
             }
             grain(ink,era,z,face,bright);
         }
         ink.slab(11,11,W-22,41,1,4,rim,0x33261c);
+        if (ink.extra()!=0) ink.push(0,ink.extra(),1,1);
+        footer(ink,era,state,share,rim,face,bright);
+        if (ink.extra()!=0) ink.pop();
+    }
+
+    private static void footer(WorldInk ink,Era era,Kind state,double share,int rim,int face,int bright) {
         ink.slab(11,304,W-22,H-315,1,3,rim,0x241b15);
         if (ink.close) {
             // A fixed, replaceable enamel strip with an inset legend, pilot lamp and scale.
@@ -75,8 +87,8 @@ final class PlateFrame {
     private static void corner(WorldInk ink,int x,int y,double rail) {
         int cast=CabinetSeam.iron(ink),trim=CabinetSeam.alloy(ink);
         double crown=min(21,max(rail,7.5+ink.shell.lip()*.49)+3.4);
-        double left=x<W/2?-5:W-42,top=y<H/2?-5:H-43;
-        ink.mould.shoe(left,y<H/2?-3:H-10,47,13,1,crown-1,cast,trim);
+        double left=x<W/2?-5:W-42,top=y<ink.height()/2?-5:ink.height()-43;
+        ink.mould.shoe(left,y<ink.height()/2?-3:ink.height()-10,47,13,1,crown-1,cast,trim);
         ink.mould.shoe(x<W/2?-2:W-11,top,13,48,1,crown,cast,trim);
         ink.mould.hex(x,y,8,rail,8,crown+.32,cast);
         ink.mould.hex(x,y,8,crown+.32,6.8,crown+1,trim);
@@ -92,7 +104,7 @@ final class PlateFrame {
         for(int i=0;i<32;i++) {
             double x=14+i*(W-28)/32.;
             double spot=exp(-pow((x-center)/(era==Era.HEARTH?118:53),2));
-            for(int y:new int[]{1,H-8}) {
+            for(int y:new int[]{1,ink.height()-8}) {
                 ink.solid(x,y,(W-28)/32.,7,z+.26,shade(face,.84+1.4*specular*spot),ink.print);
                 if (era==Era.HEARTH) {
                     ink.solid(x,y+2+sin(.82*i+y),15.7,1.1,z+.39,shade(face,.61),ink.light);

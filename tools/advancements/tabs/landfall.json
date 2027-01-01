@@ -3,7 +3,8 @@
   "mod": "exile_core",
   "act": 0,
   "title": "Landfall",
-  "description": "Find a home, cast copper and put the landscape to work. Let a stream or a windy hill drive your mill.",
+  "description": "Find a home, cast copper and put the landscape to work. Once you have cordage, look up the Sifter in the Ledger under Home → Multiblocks. A stream or a windy hill can drive your mill.",
+  "plan_step": "frame_gravel_riddle",
   "icon": "minecraft:grass_block",
   "background": "exile_core:textures/gui/advancements/backgrounds/landfall.png",
   "sequence": true,
@@ -1239,7 +1240,7 @@
       "required": false,
       "icon": "create:flywheel",
       "title": "Windmill",
-      "description": "Build a 3×3 tower of local stone or bricks, 5 m high with a door. Cap it with timber and a windmill bearing facing out. Strike it with a hammer to form the tower mill and its sails.",
+      "description": "Choose wind power where streams are scarce. Leave open sky and room for the sails. Build a 3×3 stone tower five blocks high with a door. Cap it with timber, face the bearing out and hammer the frame.",
       "criteria": [
         {
           "kind": "hint",
@@ -1918,7 +1919,8 @@
           "match": "exile_core:storehouse_rack",
           "count": 4
         }
-      ]
+      ],
+      "plan": "exile_core:storehouse"
     },
     "yard_barracks": {
       "pillar": "build",
@@ -2774,21 +2776,61 @@
         "mill_loft"
       ]
     },
+    "sifter_mesh": {
+      "pillar": "make",
+      "required": false,
+      "icon": "exile_core:riddle_mesh",
+      "title": "Read a Multiblock Plan",
+      "description": "Need flint? Open the Ledger (J by default) and find the Sifter under Home → Multiblocks. Materials compares the plan with what you carry. On the stump, lay two sticks above two lengths of cordage.",
+      "plan": "exile_core:gravel_riddle",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_core:riddle_mesh",
+          "say": "Carry a Sifter Mesh"
+        }
+      ],
+      "after": [
+        "twist"
+      ]
+    },
+    "sifter_frame": {
+      "pillar": "build",
+      "required": false,
+      "parent": "sifter_mesh",
+      "icon": "minecraft:stripped_oak_log",
+      "title": "Set the Sifter in Place",
+      "description": "Grid shows two layers. Set a stripped oak log between stones, then the mesh between logs. Aim Hologram at the front edge. Pin with the Ledger key. Clear double outlines. Strike the mesh with a loose stone.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:gravel_riddle",
+          "say": "Form the Sifter"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:riddle_mesh",
+        "minecraft:cobblestone",
+        "minecraft:oak_log",
+        "minecraft:stripped_oak_log"
+      ]
+    },
     "frame_gravel_riddle": {
       "pillar": "make",
       "required": false,
       "after": [
         "root"
       ],
-      "icon": "exile_core:riddle_mesh",
+      "icon": "minecraft:gravel",
       "title": "Sifter",
-      "description": "Set a stripped log between two local stones. Stand logs on the stones and fit the mesh between them. Strike with a loose stone. Sift silt for gravel, black sand for sand or 3 gravel for 1 flint.",
+      "description": "Use 3 gravel on the formed Sifter for 1 flint. Short of gravel? Sift 2 coarse dirt or 1 silt first. Wait for the gauge to refill between batches. With a Hand Crank fitted, load the input and turn it empty-handed.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:worked_frame",
           "match": "exile_core:gravel_riddle",
-          "say": "Work the Sifter"
+          "say": "Finish a batch on the Sifter"
         }
       ],
       "recipe_items": [
@@ -2797,7 +2839,9 @@
         "minecraft:oak_log",
         "minecraft:stripped_oak_log",
         "minecraft:gravel"
-      ]
+      ],
+      "parent": "sifter_frame",
+      "sequence": false
     },
     "harvest": {
       "pillar": "settle",

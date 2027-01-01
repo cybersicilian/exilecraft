@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "tconstruct:chestplate_plating_cast"
+    },
+    "P": {
+      "item": "tconstruct:scorched_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_tinkers:chestplate_plating_refractory_cast"
+  }
+}

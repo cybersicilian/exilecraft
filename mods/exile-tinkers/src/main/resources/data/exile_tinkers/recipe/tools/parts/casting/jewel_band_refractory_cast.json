@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:jewel_band_refractory_cast"
+  },
+  "item_cost": 1,
+  "result": "exile_tinkers:jewel_band"
+}

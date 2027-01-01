@@ -73,10 +73,18 @@ class MetalForms(unittest.TestCase):
                 with self.subTest(metal=metal, form=form, cast=cast):
                     path = DATA / f"tconstruct/recipe/smeltery/casting/metal/{metal}/{form}_{cast}_cast.json"
                     recipe = read(path)
-                    self.assertEqual(recipe["result"], target)
+                    if form == "gear" and metal != "tin":
+                        self.assertEqual(recipe, {"neoforge:conditions": [{"type": "neoforge:false"}]})
+                        shared = read(DATA.parents[2] / "mods/exile-tinkers/src/main/resources/data/exile_tinkers/recipe/tools/parts/casting" / f"gear_{cast}_cast.json")
+                        self.assertEqual(shared["result"], "exile_tinkers:rough_gear")
+                        self.assertEqual(shared["item_cost"] * 90, amount)
+                        self.assertEqual(shared.get("cast_consumed", False), cast == "sand")
+                        continue
+                    self.assertEqual(recipe["result"], "exile_tinkers:rough_tin_gear" if form=="gear" else target)
                     self.assertEqual(recipe["fluid"], {"tag": f"c:molten_{metal}", "amount": amount})
                     self.assertEqual(recipe.get("cast_consumed", False), cast == "sand")
-                    self.assertEqual(recipe["neoforge:conditions"], [{"type": "mantle:tag_filled", "tag": key}])
+                    if form != "gear":
+                        self.assertEqual(recipe["neoforge:conditions"], [{"type": "mantle:tag_filled", "tag": key}])
 
     def test_rebar(self):
         removed = read(DATA / "c/tags/item/rods/steel.json")["remove"]

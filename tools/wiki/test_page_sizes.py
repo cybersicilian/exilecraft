@@ -152,6 +152,24 @@ class Lists(unittest.TestCase):
             use_page = page_url("ore--uses", i // USES + 1) if i >= USES else "ore.html"
             self.assertIn(row, self.html[use_page])
 
+    def test_short_used_in_table_links_to_grid_and_jumps_to_available_sections(self):
+        source = {"s": "ore", "t": "Ore", "ru": [0], "k": "item", "id": "test:ore"}
+        output = {"s": "ingot", "t": "Ingot", "rc": [0], "k": "item", "id": "test:ingot"}
+        recipe = {"id": "test:press", "st": "Press", "in": [{"o": ["test:ore"], "n": 3}],
+                  "out": [{"o": ["test:ingot"]}]}
+        book = self.book([source, output], [recipe])
+        material = layout.view_page(book.site, source, lambda _: None, book)
+        product = layout.view_page(book.site, output, lambda _: None, book)
+        self.assertIn('href="#uses"', material)
+        self.assertIn('id="uses"', material)
+        self.assertIn('href="ingot.html#recipe-test-press"', material)
+        self.assertNotIn("ore--uses.json", material)
+        self.assertIn('href="#crafting"', product)
+        self.assertIn('id="crafting"', product)
+        self.assertIn('id="recipe-test-press"', product)
+        self.assertIn('Recipe Diagram</summary>', product)
+        self.assertLess(product.index('class="recipe-parts"'), product.index('<details class="rg">'))
+
     def test_unindexed_fluid_and_colliding_recipe_names(self):
         ids = list(range(GRIDS + 1))
         source = {"s": "ice", "t": "Ice", "ru": ids, "k": "item"}

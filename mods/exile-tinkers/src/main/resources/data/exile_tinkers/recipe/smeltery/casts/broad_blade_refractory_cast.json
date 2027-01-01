@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "tconstruct:broad_blade_cast"
+    },
+    "P": {
+      "item": "tconstruct:scorched_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_tinkers:broad_blade_refractory_cast"
+  }
+}

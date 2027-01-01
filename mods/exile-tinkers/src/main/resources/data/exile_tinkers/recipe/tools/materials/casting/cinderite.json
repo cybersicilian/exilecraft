@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_fluid",
+  "output": "exile_tinkers:cinderite",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/cinderite"
+    }
+  ],
+  "fluid": {
+    "amount": 90,
+    "fluid": "exile_tinkers:molten_cinderite"
+  },
+  "temperature": 1050
+}

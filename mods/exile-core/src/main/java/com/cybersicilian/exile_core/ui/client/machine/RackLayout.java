@@ -27,6 +27,8 @@ final class RackLayout {
     /** Space below the tabs and above the foot rail. Drawers reserve their own navigation strip. */
     record Bay(int height) {
         static final Bay SCREEN=new Bay(292),PLATE=new Bay(244-PlateKeys.SUB_HEIGHT);
+        static final Bay TALL=new Bay(PLATE.height()+PlateFrame.TALL-PlateFrame.H);
+        boolean plate() { return equals(PLATE) || equals(TALL); }
         int footer() { return 27+height-18; }
     }
 

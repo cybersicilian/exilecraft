@@ -1,0 +1,111 @@
+{
+  "copper": {
+    "raw": "minecraft:raw_copper",
+    "ingot": "minecraft:copper_ingot",
+    "crushed": "create:crushed_raw_copper",
+    "wash": "create:splashing/crushed_raw_copper",
+    "washed": "create:copper_nugget",
+    "count": 9,
+    "gas": true,
+    "crush": "create:crushing/raw_copper"
+  },
+  "tin": {
+    "raw": "chemlib:tin_oxide_dust",
+    "ingot": "chemlib:tin_ingot",
+    "crushed": "create:crushed_raw_tin",
+    "wash": "exile_wilderness:splashing/crushed_raw_tin",
+    "washed": "chemlib:tin_nugget",
+    "count": 9,
+    "gas": false
+  },
+  "zinc": {
+    "raw": "create:raw_zinc",
+    "ingot": "create:zinc_ingot",
+    "crushed": "create:crushed_raw_zinc",
+    "wash": "create:splashing/crushed_raw_zinc",
+    "washed": "create:zinc_nugget",
+    "count": 9,
+    "gas": true,
+    "crush": "create:crushing/raw_zinc"
+  },
+  "lead": {
+    "raw": "tfmg:raw_lead",
+    "ingot": "chemlib:lead_ingot",
+    "crushed": "create:crushed_raw_lead",
+    "wash": "create:splashing/immersiveengineering/crushed_raw_lead",
+    "washed": "chemlib:lead_nugget",
+    "count": 9,
+    "gas": true,
+    "crush": "create:crushing/raw_lead"
+  },
+  "silver": {
+    "raw": "immersiveengineering:raw_silver",
+    "ingot": "chemlib:silver_ingot",
+    "crushed": "create:crushed_raw_silver",
+    "wash": "create:splashing/immersiveengineering/crushed_raw_silver",
+    "washed": "chemlib:silver_nugget",
+    "count": 9,
+    "gas": true,
+    "crush": "create:crushing/raw_silver"
+  },
+  "gold": {
+    "raw": "minecraft:raw_gold",
+    "ingot": "minecraft:gold_ingot",
+    "crushed": "create:crushed_raw_gold",
+    "wash": "create:splashing/crushed_raw_gold",
+    "washed": "minecraft:gold_nugget",
+    "count": 9,
+    "gas": true,
+    "crush": "create:crushing/raw_gold"
+  },
+  "iron": {
+    "raw": "minecraft:raw_iron",
+    "ingot": "minecraft:iron_ingot",
+    "crushed": "create:crushed_raw_iron",
+    "wash": "create:splashing/crushed_raw_iron",
+    "washed": "minecraft:iron_nugget",
+    "count": 9,
+    "gas": true,
+    "crush": "create:crushing/raw_iron"
+  },
+  "nickel": {
+    "raw": "oritech:raw_nickel",
+    "ingot": "chemlib:nickel_ingot",
+    "crushed": "create:crushed_raw_nickel",
+    "wash": "create:splashing/immersiveengineering/crushed_raw_nickel",
+    "washed": "chemlib:nickel_nugget",
+    "count": 9,
+    "gas": true,
+    "crush": "create:crushing/raw_nickel"
+  },
+  "platinum": {
+    "raw": "oritech:raw_platinum",
+    "ingot": "chemlib:platinum_ingot",
+    "crushed": "create:crushed_raw_platinum",
+    "wash": "create:splashing/crushed_raw_platinum",
+    "washed": "chemlib:platinum_nugget",
+    "count": 9,
+    "gas": true,
+    "crush": "create:crushing/raw_platinum"
+  },
+  "uranium": {
+    "raw": "oritech:raw_uranium",
+    "ingot": "chemlib:uranium_ingot",
+    "crushed": "create:crushed_raw_uranium",
+    "wash": "create:splashing/immersiveengineering/crushed_raw_uranium",
+    "washed": "chemlib:uranium_nugget",
+    "count": 9,
+    "gas": false,
+    "crush": "create:crushing/raw_uranium"
+  },
+  "aluminum": {
+    "raw": "immersiveengineering:raw_aluminum",
+    "ingot": "chemlib:aluminum_ingot",
+    "crushed": "create:crushed_raw_aluminum",
+    "wash": "create:splashing/immersiveengineering/crushed_raw_aluminum",
+    "washed": "chemlib:aluminum_nugget",
+    "count": 9,
+    "gas": false,
+    "crush": "create:crushing/raw_aluminum"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "K",
+    "X"
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:campfire"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_burner_cage"
+    }
+  },
+  "result": {
+    "id": "create:empty_blaze_burner",
+    "count": 1
+  }
+}

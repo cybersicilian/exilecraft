@@ -32,6 +32,12 @@ final class BlueprintFolders {
     boolean open() { return open; }
     void close() { open = false; editing = null; icons = List.of(); }
 
+    void showAll() {
+        close();
+        folder = null;
+        starred = false;
+    }
+
     void show(FrameGuide frame) {
         close();
         search.find("");

@@ -87,6 +87,10 @@ public final class Laboratory {
         public Product proposal() {
             var symbols=new LinkedHashSet<String>();
             if (setup.method==Method.SEPARATE) {
+                if (setup.pressure>=2 && setup.drive==2 && first.id.startsWith("sample:")) {
+                    var line=SpectralSeries.separate(first,n,second,m);
+                    return new Product(List.of(line.symbol()),Material.Form.CRYSTAL,Phase.MAGIC,Math.min(first.grade,second.grade));
+                }
                 if (!first.id.equals("minecraft:ender_pearl") || !second.id.equals("exile_core:prismium_dust")
                         || !setup.atmosphere.startsWith("minecraft:the_end,") || setup.pressure<2 || setup.drive==0 || n!=1 || m!=1)
                     throw new IllegalArgumentException("No isolated spectral line");
@@ -136,8 +140,15 @@ public final class Laboratory {
             String key="v1/LAB/"+first.describe(n)+" then "+second.describe(m)+"/"+setup.method
                     +"/"+setup.seconds+"s/p="+setup.pressure+"/air="+setup.atmosphere+"/vessel="+setup.vessel
                     +"/catalyst="+setup.catalyst+"/school="+setup.school+"/drive="+setup.drive
-                    +"/candidate="+p.form+"."+p.phase+(setup.method==Method.SEPARATE?".Ve+residue":"")
+                    +"/candidate="+p.form+"."+p.phase+(setup.method==Method.SEPARATE?"."+p.elements.getFirst()+"+residue":"")
                     +"/gameHumidityPct="+setup.humidity;
+            if (setup.method==Method.SEPARATE) {
+                var line=SpectralSeries.decode(p.elements.getFirst());
+                if (line.isPresent()) {
+                    var f=line.get().family();
+                    key+="/bonds,react,conduct,stable,affinity="+f.bonds()+","+f.reaction()+","+f.conduction()+","+f.stability()+","+f.affinity();
+                }
+            }
             return new Discovery.Trial(Discovery.Process.LAB,new Input(key,setup.degree,mask));
         }
     }

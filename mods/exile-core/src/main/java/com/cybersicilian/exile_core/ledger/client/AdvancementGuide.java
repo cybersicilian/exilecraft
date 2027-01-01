@@ -38,8 +38,15 @@ final class AdvancementGuide implements GoalPath.Graph<ResourceLocation> {
     private final List<ProgressIndex.Root> roots = new ArrayList<>();
     private final java.util.Set<ResourceLocation> building = new java.util.HashSet<>();
 
+    record Plan(String family, int act, @Nullable String title) {
+        boolean available() { return com.cybersicilian.exile_core.progress.client.ActCardClient.current() >= act; }
+    }
+
+    private final Map<ResourceLocation, Plan> plans = new HashMap<>();
+    @Nullable Plan plan(ResourceLocation id) { return plans.get(id); }
+
     private record Spec(String icon, String title, String frame, String parent, List<List<String>> groups,
-                        List<String> mods, List<String> items, Map<String, List<String>> links, List<String> any) {
+                        List<String> mods, List<String> items, Map<String, List<String>> links, List<String> any, Plan plan) {
         boolean present() {
             return (mods == null || mods.stream().allMatch(ModList.get()::isLoaded))
                     && (items == null || items.stream().allMatch(i -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(i))));
@@ -87,6 +94,7 @@ final class AdvancementGuide implements GoalPath.Graph<ResourceLocation> {
         }
         for (var id : nodes.keySet()) {
             Spec spec = specs.get(id);
+            if (spec.plan() != null) plans.put(id, spec.plan());
             rules.put(id, spec.groups().stream().map(group -> group.stream().map(key -> {
                 var refs = spec.links() == null ? List.<String>of() : spec.links().getOrDefault(key, List.of());
                 List<ResourceLocation> targets = refs.stream().map(ResourceLocation::parse).filter(nodes::containsKey).toList();

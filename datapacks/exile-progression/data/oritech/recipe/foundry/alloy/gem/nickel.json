@@ -1,12 +1,12 @@
 {
   "_comment": "Reduce (#794): the foundry reduces roasted nickel oxide, not raw concentrate: two oxide to three ingots, the chain's 2.5 per raw ore (#266). Same id as Oritech's gem recipe, so it replaces it.",
+  "type": "oritech:foundry",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
       "modid": "chemlib"
     }
   ],
-  "type": "oritech:foundry",
   "ingredients": [
     {
       "item": "chemlib:nickel_oxide_dust"
@@ -17,8 +17,8 @@
   ],
   "results": [
     {
-      "count": 3,
-      "id": "oritech:nickel_ingot"
+      "id": "chemlib:nickel_ingot",
+      "count": 3
     }
   ],
   "time": 80

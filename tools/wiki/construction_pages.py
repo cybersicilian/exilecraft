@@ -115,6 +115,8 @@ class ConstructionPages:
         for rid, node in self.atlas.nodes.items():
             if operation := routes.get(rid, {}).get("operation"):
                 paragraphs = [self.lang[operation + "." + key] for key in ("supply", "run", "result")]
+                if route := self.lang.get(operation + ".next"):
+                    paragraphs.append(route)
                 self.instructions[slug(rid)] = "<h2>First Run</h2>" + "".join(f"<p>{esc(p)}</p>" for p in paragraphs)
             plan = routes.get(rid, {}).get("plan")
             if plan:

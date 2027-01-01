@@ -1,0 +1,15 @@
+{
+  "type": "oritech:pulverizer",
+  "ingredients": [
+    {
+      "tag": "c:ores/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:crushed_raw_iron",
+      "count": 2
+    }
+  ],
+  "time": 100
+}

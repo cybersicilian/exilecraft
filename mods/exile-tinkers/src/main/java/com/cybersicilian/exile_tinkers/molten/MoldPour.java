@@ -16,13 +16,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Create's pour for every molten metal (docs/progression/design-calls-mod-wave-1201-d.md): a spout fills Create:
- * Molten Metals' ingot mold with 90 mB of any {@code #c:molten_<metal>}, a fan's splashing quenches it into the ingot
- * and gives the mold back, and an item drain pours it out again. The port ships one filled mold per metal for its own
- * fourteen fluids only; this one item carries the fluid it holds ({@link #MOLD_FLUID}) instead, so the same three
- * recipes, generated per metal by {@code tools/progression/generators/_waves/fit_wave_1201_molten.py}, cover every
- * metal the pack melts, on Tinkers' fluids at Tinkers' 90 mB an ingot. The recipe also sets
- * {@code minecraft:dyed_color} to the metal's colour, which tints the molten face ({@code client.MoldPourClient}).
+ * Save compatibility for pre-.10 mold stacks. Keep both registry IDs and the component codec.
+ * An Item Drain returns the original charge and its empty mold. New pours use the Tinkers table
+ * directly, whether fed by faucet or pipe. Only legacy saves should supply these stacks.
  *
  * <p>Kept apart from the rest of Exile Tinkers: one call, {@link #register}, from the mod's constructor.
  */

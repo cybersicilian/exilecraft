@@ -3,7 +3,8 @@
   "mod": "exile_frontier",
   "act": 7,
   "title": "The Wither",
-  "description": "Open the Otherside, grow certus and fluix, run machines on current, refine oil, and kill the Wither.",
+  "description": "Open the Otherside, grow certus and fluix, run machines on current, refine oil, and kill the Wither. If you need Cinnabar Dust for Fluix, feed spare timers to a Relay Stripper.",
+  "plan_step": "frame_relay_stripper",
   "icon": "minecraft:wither_rose",
   "background": "exile_core:textures/gui/advancements/backgrounds/wither.png",
   "gaps": {

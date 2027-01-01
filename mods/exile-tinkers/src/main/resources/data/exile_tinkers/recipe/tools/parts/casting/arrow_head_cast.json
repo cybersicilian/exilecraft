@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:arrow_head_cast"
+  },
+  "item_cost": 1,
+  "result": "tconstruct:arrow_head"
+}

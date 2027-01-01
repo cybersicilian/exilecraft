@@ -10,7 +10,11 @@ import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import java.util.List;
 import java.util.Optional;
+import com.cybersicilian.exile_core.stock.Machining;
 import net.minecraft.core.BlockPos;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import slimeknights.tconstruct.smeltery.block.entity.CastingBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -40,6 +44,58 @@ import slimeknights.tconstruct.library.tools.part.IMaterialItem;
 @GameTestHolder(ExileTinkers.MODID)
 @PrefixGameTestTemplate(false)
 public final class CastAndFoldGameTest {
+    /** Exercise both the table tank and its automation capability with the same charge.
+     * A pump simulation must never debit fluid or move the cast. */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void gearPoursUseOneRecipeAndNeedFinishing(GameTestHelper h) {
+        var level = h.getLevel();
+        var iron = BuiltInRegistries.FLUID.get(ResourceLocation.parse("tconstruct:molten_iron"));
+        var tableBlock = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("tconstruct:seared_table"));
+        var a = new BlockPos(1, 1, 1);
+        var b = new BlockPos(2, 1, 1);
+        h.setBlock(a, tableBlock);
+        h.setBlock(b, tableBlock);
+        CastingBlockEntity manual = h.getBlockEntity(a);
+        CastingBlockEntity piped = h.getBlockEntity(b);
+        manual.setItem(0, new ItemStack(item("tconstruct:gear_sand_cast")));
+        piped.setItem(0, new ItemStack(item("tconstruct:gear_cast")));
+        var pipe = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                h.absolutePos(b), net.minecraft.core.Direction.UP);
+        if (pipe == null) {
+            h.fail("no automated access above casting table");
+            return;
+        }
+        var charge = new FluidStack(iron, 361);
+        h.assertTrue(pipe.fill(charge.copy(), IFluidHandler.FluidAction.SIMULATE) == 360
+                && pipe.getFluidInTank(0).isEmpty(), "pump simulation must be lossless");
+        h.assertTrue(manual.getTank().fill(charge.copy(), IFluidHandler.FluidAction.EXECUTE) == 360
+                && pipe.fill(charge.copy(), IFluidHandler.FluidAction.EXECUTE) == 360, "four ingots per gear");
+        h.assertTrue(manual.getCoolingTime() == piped.getCoolingTime(), "one cooling rule");
+        h.runAfterDelay(230, () -> {
+            ItemStack hand = manual.getItem(1);
+            ItemStack auto = piped.getItem(1);
+            Work work = hand.get(Forge.WORK.get());
+            h.assertTrue(work != null && work.cast() && work.result().equals(ExileTinkers.id("rough_gear"))
+                    && hand.getCount() == 4 && ItemStack.matches(hand, auto), "same rough iron gear");
+            h.assertTrue(manual.getItem(0).isEmpty() && piped.getItem(0).is(item("tconstruct:gear_cast")),
+                    "sand spent once and gold retained");
+            h.assertTrue(!Machining.machines(level, hand, true), "a raw pour is not machine stock");
+            var smith = FakePlayerFactory.getMinecraft(level);
+            smith.getInventory().clearContent();
+            long now = level.getGameTime();
+            var piece = manual.removeItem(1, 4);
+            ForgeEvents.heat(piece, HeatLevel.HOT.celsius(), 200, now, 0);
+            var anvil = ForgeGameTest.lay(h, new BlockPos(1, 1, 2),
+                    Forge.STEEL_ANVIL.get().defaultBlockState(), piece, now);
+            ItemStack rough = ForgeGameTest.forge(h, smith, anvil, now + 10);
+            if (rough == null) return;
+            var made = Machining.parts(level, rough, com.cybersicilian.exile.rules.work.PartsPlan.PLATES, 1, false);
+            h.assertTrue(made.size() == 1 && made.getFirst().is(item("exile_core:iron_gear"))
+                    && made.getFirst().getCount() == 1, "cut one gear after forging");
+            h.succeed();
+        });
+    }
+
     private CastAndFoldGameTest() {
     }
 
@@ -57,8 +113,10 @@ public final class CastAndFoldGameTest {
             return;
         }
         ItemStack handle = TinkersParts.part(item("tconstruct:tool_handle"), "tconstruct:steel");
-        if (CastBlank.of(handle, CastBlank.INGOT_MB) != handle) {
-            helper.fail("a part off the anvil's wheel should still cast finished");
+        if (!CastBlank.of(handle, CastBlank.INGOT_MB).has(Forge.WORK.get())
+                || !CastBlank.of(cast, CastBlank.INGOT_MB).isEmpty()
+                || !CastBlank.of(cast, 2 * CastBlank.INGOT_MB + 1).isEmpty()) {
+            helper.fail("steel handles need shaping, short and fractional charges must fail");
             return;
         }
         long now = level.getGameTime();

@@ -1,4 +1,25 @@
 {
   "replace": false,
-  "values": ["exile_tinkers:gun_barrel_sand_cast"]
+  "values": [
+    "exile_tinkers:arrow_head_sand_cast",
+    "exile_tinkers:billet_sand_cast",
+    "exile_tinkers:blade_guard_sand_cast",
+    "exile_tinkers:bracket_sand_cast",
+    "exile_tinkers:cylinder_sand_cast",
+    "exile_tinkers:finial_sand_cast",
+    "exile_tinkers:flywheel_weight_sand_cast",
+    "exile_tinkers:frame_sand_cast",
+    "exile_tinkers:gun_barrel_sand_cast",
+    "exile_tinkers:hinge_sand_cast",
+    "exile_tinkers:housing_sand_cast",
+    "exile_tinkers:jewel_band_sand_cast",
+    "exile_tinkers:pipe_sand_cast",
+    "exile_tinkers:pulley_sand_cast",
+    "exile_tinkers:rivet_sand_cast",
+    "exile_tinkers:shaft_sand_cast",
+    "exile_tinkers:valve_wheel_sand_cast",
+    "exile_tinkers:wand_binding_sand_cast",
+    "exile_tinkers:wand_shaft_sand_cast",
+    "exile_tinkers:wire_blank_sand_cast"
+  ]
 }

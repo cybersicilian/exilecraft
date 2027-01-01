@@ -22,9 +22,9 @@ The calls are in docs/progression/design-calls-mod-wave-1201-d.md. In short:
     an alloy whose inputs and superheat still come before its act gets no Create recipe (the smeltery's Keeper's
     Crucible, #930, gates the smeltery's own alloying at Act 4). In Create, Act 5 and later fluid alloys also
     need the crucible touching the basin. Remelting solid stock still takes only heat.
-  - Pour: a spout fills the port's iron ingot mold with 90 mB; the mold becomes Exile Tinkers' one filled ingot mold
-    (exile_tinkers:filled_ingot_mold, the fluid in a component, tinted by dyed_color); fan splashing quenches it into
-    the ingot and the mold comes back; an item drain empties it again.
+  - Pour through the native Tinkers casting table or basin. Create pumps supply its fluid handler,
+    so manual and automated pours resolve the same recipe, cast consumption, blank and cooling timer.
+    Item drains are read-only compatibility for existing filled molds. Recycle old empty molds into iron.
   - Coverage: every metal with a #c:molten_<metal> tag (or a Tinkers ingot cast), a #c:ingots tag and a molten fluid
     the ledgers keep, Exile Tinkers' own molten metals among them (#1494, #1519). A metal with no kept molten fluid is
     listed in the report with the reason. In-world checks: #1493.
@@ -317,25 +317,15 @@ def write_recipes(cov):
                 "results": [{"id": fluid, "amount": mb}],
                 "neoforge:conditions": COND(mod) + available + [not_empty(f"c:{tag}/{m}")]})
         held = {f"{ET}:mold_fluid": fluid}
-        w.write(rp(f"pouring/{m}"), {
-            "type": "create:filling",
-            "ingredients": [{"item": MOLD}, {"type": "neoforge:tag", "tag": c["tag"], "amount": INGOT}],
-            "results": [{"id": FILLED, "components": {
-                **held, "minecraft:dyed_color": {"rgb": c["rgb"], "show_in_tooltip": False}}}],
-            "neoforge:conditions": COND(mod) + available})
         filled = {"type": "neoforge:components", "items": FILLED, "components": held}
-        w.write(rp(f"quenching/{m}"), {
-            "type": "create:splashing", "ingredients": [filled],
-            "results": [{"id": c["ingot"]}, {"id": MOLD}],
-            "neoforge:conditions": COND(mod, c["ingot"].split(":")[0]) + available})
         w.write(rp(f"draining/{m}"), {
             "type": "create:emptying", "ingredients": [filled],
             "results": [{"id": MOLD}, {"id": fluid, "amount": INGOT}], "neoforge:conditions": COND(mod) + available})
-    # rule 7: tags, not another mod's items
+    # Override the upstream recipe at its own ID. Return just the five iron units paid in this pack.
     w.write(rp("ingot_mold"), {
-        "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["X X", "SSS"],
-        "key": {"X": {"tag": "c:ingots/iron"}, "S": {"tag": "c:plates/iron"}},
-        "result": {"count": 1, "id": MOLD}, "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": NS}]})
+        "type": "tconstruct:melting", "ingredient": {"item": MOLD}, "temperature": 800,
+        "time": 134, "result": {"amount": 5 * INGOT, "tag": "c:molten_iron"},
+        "neoforge:conditions": COND()})
     # the port's own recipes all go: its fluids, molds, slag, and its alloying on its own 144 mB fluids (ours, on
     # Tinkers' fluids, are alloying/*; our ids above don't match these)
     w.write_rules(NS, remove=[f"{NS}:{p}" for p in ("mixing/*", "filling/*", "splashing/*", "emptying/*",
@@ -391,16 +381,12 @@ def port_items(jar):
 
 def rows_for(cov, made, jar):
     items, rows = port_items(jar), []
-    gate = dict(station="exile:workbench", skill="engineering", level=5)
-    rows.append(w.row(NS, MOLD, "Ingot Mold", "block", 1, "Engineering 5; two iron ingots over three iron sheets",
-                      **gate, change="recipe", mech="datapack", notes="Keep. Verb: Create's ingot pour, for every "
-                      "metal the pack melts: a spout fills it with 90 mB of #c:molten_<metal>, a fan's splashing "
-                      "quenches it into the ingot and the mold comes back (an item drain pours it out again). It casts "
-                      "ingots only, so the gold casts (Act 2) keep every part shape. Recipe reads #c: tags (rule 7)"))
-    rows.append(w.row(ET, FILLED, "Filled Ingot Mold", "item", 1, "A spout fills an ingot mold with 90 mB of a molten "
-                      "metal", station="create:spout", change="keep", mech="none", notes="Keep: the one filled mold "
-                      "for every metal (the fluid it holds is a component, tinted by dyed_color); replaces the port's "
-                      "28 per-metal filled molds, which covered its fourteen fluids only"))
+    rows.append(w.row(NS, MOLD, "Ingot Mold", "block", 1, "Legacy stock only",
+                      station="tconstruct:smeltery_controller", change="recipe", mech="datapack",
+                      notes="Recover five iron units from the old empty mold. Cast on a Tinkers table."))
+    rows.append(w.row(ET, FILLED, "Filled Ingot Mold", "item", 1, "Legacy stock only",
+                      station="create:item_drain", change="keep", mech="none",
+                      notes="Drain once to recover the same 90 mB and the empty iron mold."))
     for c in cov:
         m, heat = c["metal"], "Superheated" if c["act"] >= SUPERHEAT_ACT else "Heated"
         forms = "ingot (90 mB)" + ", nugget (10)" * c["nugget"] + ", block (810)" * c["block"]
@@ -408,10 +394,10 @@ def rows_for(cov, made, jar):
                           f"{heat} mixer: {forms} to {c['fluid']}", station="create:mechanical_mixer",
                           change="recipe", mech="datapack", notes="Create's melt: Tinkers' fluid at Tinkers' units, "
                           "so a smeltery and a basin agree to the mB"))
-        rows.append(w.row(NS, f"recipe:{NS}:pouring/{m}", f"Pouring {m.replace('_', ' ')}", "recipe", c["act"],
-                          f"Spout: ingot mold + 90 mB #{c['tag']}; splashing quenches it into {c['ingot']}",
-                          station="create:spout", change="recipe", mech="datapack",
-                          notes="Create's pour; draining/" + m + " empties a filled mold back into the fluid"))
+        rows.append(w.row(NS, f"recipe:{NS}:draining/{m}", f"Recover {m.replace('_', ' ')}", "recipe", c["act"],
+                          f"Drain a legacy filled mold for 90 mB {c['fluid']} and its empty mold",
+                          station="create:item_drain", change="recipe", mech="datapack",
+                          notes="Recovery only. Pump the melt to the Tinkers casting table."))
     for a in made:
         rows.append(w.row(NS, f"recipe:{NS}:alloying/{a['alloy']}", f"Alloying {a['alloy'].replace('_', ' ')}",
                           "recipe", a["opens"], alloy_gate(a), station="create:mechanical_mixer", change="recipe", mech="datapack",
@@ -468,14 +454,14 @@ def write_matrix(cov, made):
     w.write_matrix("materials", NS, {"name": "Create: Molten Metals (NeoForge port)", "subsystems": {"pour": w.sub(
         "Create's melt and pour", "make", 1,
         f"Every metal the pack melts ({len(cov)}) melts in a heated mixer (superheated from Act 4) into Tinkers' own "
-        "fluid at Tinkers' 90 mB an ingot, and pours from a spout into an iron ingot mold that a fan quenches: the "
-        f"smeltery's job, done on a belt. The mixer makes {len(made)} alloys with up to two liquids and solid additions. Act 5 and later fluid alloys need a Keeper's Crucible against the basin.",
+        "fluid at Tinkers' 90 mB an ingot, then flows by pump or faucet to the same Tinkers table or basin. "
+        f"The mixer makes {len(made)} alloys with up to two liquids and solid additions. Act 5 and later fluid alloys need a Keeper's Crucible against the basin.",
         [w.take("tconstruct:smeltery", "fluid", "the one molten fluid per metal (#c:molten_*), and its units"),
-         w.take("create:processing", "gate", "the heated mixer, the spout, the fan's splashing and the item drain"),
+         w.take("create:processing", "gate", "heated mixing, pumping and legacy item draining"),
          w.take("createbigcannons:artillery", "fluid", "molten cast iron and nethersteel, which Tinkers has no fluid for",
                 optional=True),
          w.take("oritech:machines", "fluid", "molten adamant, energite and duratium (Act 7-8)", optional=True),
-         w.take("exile_tinkers:molten", "fluid", "the pack metals' own molten fluids (exile_tinkers:molten_*), and the one filled mold a pour makes"),
+         w.take("exile_tinkers:molten", "fluid", "the pack metals' own molten fluids (exile_tinkers:molten_*), and recovery of old filled molds"),
          w.take("exile_frontier:bosses", "gate", "a Keeper's Crucible touching the basin for Act 5 and later fluid alloys")],
         leaf="make: ingots; its molten fluids feed Tinkers' casting and Big Cannons' casts")}})
 

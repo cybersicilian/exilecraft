@@ -169,13 +169,16 @@ more of the old.
 | Rung | Act | Power | Setup | Verb | State |
 | --- | --- | --- | --- | --- | --- |
 | **Spalling** | 0 | Hand, hammer | Raw ore on a stone anvil, struck into crushed ore and gangue | Spall | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
-| **Rocker box** | 0 | Hand | Crushed ore rocked with water in a cradle at a stream; the heavy fraction stays | Wash | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
+| Sifter Mesh | 0 | Hand | Crouch in water, crushed ore off hand, 2 calories and 40 ticks between uses. Keep six nuggets. | Pan | #3861 |
+| **Rocker Box** | 0 | Hand | Six rocks beside water, three beside a current, nine nuggets | Wash | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
 | **Crank stamp mill** | 1 | Crank | Stamps lifted by a cam; a stack of raw ore crushed, with gravel | Crank | **Built** ([#2336](https://github.com/cybersicilian/exilecraft/issues/2336)) |
 | Crushing wheels, fan washing | 1-3 | Rotation | Create's own | Feed | Create |
 | Gas-wash plant | 6 (acid grade 7) | Electricity | One formed plant after Mekanism's design (no jar): ore washed with oxygen gives ×3; an Oritech pump on the outer end of the manifold enables hydrochloric acid for ×4 (#2490 M10) | Wash with gas | [#2340](https://github.com/cybersicilian/exilecraft/issues/2340): written (`chemistry/gaswash/GasWashPlant`), not compiled |
-| Oritech's chain | 7 | Electricity | Oritech's pulverizer and its own chain | Feed | Oritech |
-| Dissolving plant | 9 | Electricity | Moon ores (wolframite, bauxite) dissolved and recrystallised into tungsten powder and aluminium: new metals, ×1, no multiplier. Sintering tungsten into carbide is the materials ladder's (#1080). Written (`chemistry/dissolving/DissolvingPlant`), not compiled; the Moon's ore rows are #943's | Dissolve | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
-| Flotation and electrolysis | 3-7 | Electricity | The lab's purity line, toward Act 7's purity signature (the clean room) | Refine | The materials and lab sessions' |
+| Deployer | 1–3 | Rotation | Reuse a mesh on tailings for sand or a magnet on black sand for iron oxide | Screen or separate | #3861 |
+| Grinder and Centrifuge | 7 | Electricity | Whole or crushed feed, water or sulfuric acid, selective roast and foundry | Concentrate | #3861 |
+| Dissolving plant | 9 | Electricity | Calcined alumina to aluminium dust at 1:1. Optional wolframite and bauxite tags depend on deposit providers. Sintering tungsten into carbide is the materials ladder's (#1080). Written (`chemistry/dissolving/DissolvingPlant`), not compiled; the Moon's ore rows are #943's | Dissolve | [#2343](https://github.com/cybersicilian/exilecraft/issues/2343) |
+| Flotation and Roasting | Lab ring 2 | Heat | Fish oil, water, two crushed lead or zinc in the tub and hearth give three oxide dusts | Concentrate | #3861 |
+| Electrolysis | Lab ring 7 | Electricity | Leach nickel in hydrochloric acid, then recover metal and chlorine | Refine | Lab |
 
 The parts of the built dressing rungs (`exile_core` `dressing/`, #2336):
 
@@ -186,22 +189,26 @@ The parts of the built dressing rungs (`exile_core` `dressing/`, #2336):
   - Each ore costs 3 calories and gives 1.5 Mining XP. A townsperson works it through `SpallingStoneBlock.WORK`.
 - **Rocker box** (`exile_core:rocker_box`): a woven screen between two planks, three planks beneath and a wooden peg under each end.
   - It works only with water beside it, on any side or under it.
-  - A crushed ore (`#create:crushed_raw_materials`) is tipped into the hopper. Six bare-handed rocks leave the heavy
-    fraction behind.
+  - A crushed ore (`#create:crushed_raw_materials`) is tipped into the hopper. A horizontal flow advances two strokes per use, still water one.
   - No tool. Each ore costs 2 calories and gives 1 Mining XP.
 - **Crank stamp mill** (`exile_core:crank_stamp_mill`): two logs, a stick, two copper ingots, a cordage and three
   cobblestone.
   - It is the crank sawmill's pattern: a crank, a tray, and a mortar box that takes a stack. Three turns an ore give
     crushed ore and a gravel.
   - Funnels feed it and empty it, and a deployer or a townsperson can turn the crank.
-- **Yields** come from Create's own recipes, read by type id (`dressing/OreDressing`), so any ore Create or an addon
-  crushes and washes dresses here too. Breaking gives the `create:crushing` recipe's guaranteed first result for
-  the raw ore; washing gives the `create:splashing` recipe's guaranteed first result. Create's chance extras stay
-  with the rotation rung.
-  - The rungs are `rules/work/Dressing`: SPALLING, ROCKER_BOX and CRANK_STAMP_MILL, all at a yield of 1/1. They differ
-    by setup.
-  - Without Create nothing dresses.
-- **Tests:** `dressing/DressingGameTest` (it skips without Create) and `DressingTest` (the rungs).
+### Ore Ownership and Checks
+
+[#3861](https://github.com/cybersicilian/exilecraft/issues/3861) connects the family manifest and industrial supplements through `tools/progression/ore_processing.py`. Run it after provider generation. The emitted `exile/ore_processing` table names the raw stock, crushed stock, guaranteed wash, canonical metal, eligible gas feeds and exact Create operations. Cassiterite drops oxide and has a wash route for existing crushed tin. A missing or changed primary recipe stops hand work. Machine-only trace rolls stay on the powered line.
+
+| Feed | Decision | Verification |
+| --- | --- | --- |
+| Raw or crushed Fe, Cu, Ni, Au, Pt | Grinder gives 1 + 6/9 or 1 + 3/9 clumps. Centrifuge each once. Roast Fe, Cu and Ni to oxide with sulfur dioxide capture. Reduce 2 for 3. | Six whole pieces give 15 principal ingots. Six crushed give 12. Count secondary metals separately. |
+| Lead and zinc | Retort captures sulfur dioxide from raw ore. Flotation takes crushed stock. Both spend two for three oxide, then two oxide and charcoal for two ingots before perks. | Check heat, workshop ring, bucket, feed and final identity. |
+| Gas wash | Require a listed ore or raw piece with a single matching furnace metal. No processed stock, fuel, gem or uranium. Keep the grade fitting. | No crushed output from an ore-block grinder may become a fresh gas charge. |
+| Tinkers and IE | Stop at compatible stock. Tinkers owns pouring and forging. IE owns blast steel and recoverable slag. MineTorio uses common iron plates. | Keep casting IDs and inventories. Check slag glass and competing refinement cuts. |
+| Special deposits | Keep native prismium dust for the veil, spent-fuel chemistry for reactor products and platinum out of ordinary nickel. Preserve the existing titanium and lithium owners. | The Moon ore tags can be empty. Clay through hydroxide and alumina supplies a separate working feed to the late plant. |
+
+Run `python3 tools/progression/check_ore_processing.py --index PATH` against the full provider index and `python3 tools/progression/test_ore_processing.py` for mutation tests. The checker resolves item and tag collisions in single-input ore operations and bounds homogeneous metal recovery in nugget units. Dynamic machine code, perk outcomes, generated tags at runtime and fluid transfer still require the combined pack. Run `DressingGameTest`, the lab and plant tests there, then check remote Ledger sync and player interaction after reload.
 
 ### Metal Stock, Wire and Fasteners
 

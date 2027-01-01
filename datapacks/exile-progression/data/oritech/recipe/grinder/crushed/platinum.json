@@ -1,4 +1,5 @@
 {
+  "type": "oritech:grinder",
   "ingredients": [
     {
       "item": "create:crushed_raw_platinum"
@@ -6,13 +7,13 @@
   ],
   "results": [
     {
-      "count": 1,
-      "id": "oritech:platinum_clump"
+      "id": "oritech:platinum_clump",
+      "count": 1
     },
     {
-      "count": 3,
-      "id": "oritech:small_platinum_clump"
+      "id": "oritech:small_platinum_clump",
+      "count": 3
     }
   ],
-  "type": "oritech:grinder"
+  "time": 40
 }

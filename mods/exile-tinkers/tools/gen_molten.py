@@ -13,7 +13,7 @@ hidden, so no cast may make them); "alloy" ({"inputs": [{"tag", "amount"}], "amo
 for an alloy metal, which alloys only with the Keeper's Crucible in the shell (#930). The table's "reused" rows are
 metals whose molten fluid is another mod's: only their #c:molten_<metal> tag is written (one fluid per metal).
 
-No part casting (tconstruct:material_fluid): these metals' parts are forged at the anvil. No alloy unless the row
+gen_workshop_casts.py links eligible melts to rough anvil blanks. No alloy unless the row
 names one: the rest come from a boss, an ore, a mana pool or a machine, so a fluid alloy would skip a gate.
 """
 import json

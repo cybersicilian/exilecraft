@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_tinkers:wand_binding_cast"
+    },
+    "P": {
+      "item": "tconstruct:scorched_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_tinkers:wand_binding_refractory_cast"
+  }
+}

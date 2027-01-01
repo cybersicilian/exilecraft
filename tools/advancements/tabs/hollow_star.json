@@ -3,7 +3,8 @@
   "mod": "exile_frontier",
   "act": 10,
   "title": "The Hollow Star",
-  "description": "Take the war engines' cores, kill the four Reach bosses, make the Cannon's lens, reach the Stellar Cannon and kill the Hollow Star.",
+  "description": "Take the war engines' cores, kill the four Reach bosses, make the Cannon's lens, reach the Stellar Cannon and kill the Hollow Star. Short of dust for the Starlit Lens? Recycle Fulgurium Wire at the Storm Ground Works.",
+  "plan_step": "frame_storm_ground",
   "icon": "minecraft:end_crystal",
   "background": "exile_core:textures/gui/advancements/backgrounds/hollow_star.png",
   "signature": {

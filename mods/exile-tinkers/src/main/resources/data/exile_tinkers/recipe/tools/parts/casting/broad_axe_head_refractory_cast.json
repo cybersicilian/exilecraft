@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "exile_tinkers:broad_axe_head_refractory_cast"
+  },
+  "item_cost": 8,
+  "result": "tconstruct:broad_axe_head"
+}

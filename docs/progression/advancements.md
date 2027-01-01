@@ -110,6 +110,20 @@ before it is parsed, by the rules in `data/exile_core/exile/advancement_filter.j
 - Everything else is dropped, recipe unlocks (`*:recipes/*`) included (the Ledger is the pack's recipe viewer). The log
   states how many were kept, silenced and dropped.
 
+## Multiblock Plans
+
+Use **Open Build Plan** or **Shift + Enter** on an advancement. The Ledger opens the first size
+in the server's family list. Use **Esc** or the return arrow to resume the same advancement.
+Ahead of the unlock act, the entry shows the act instead. The planner carries only a family
+identifier, act and optional example title. Only the server supplies layouts.
+
+For [#3793](https://github.com/cybersicilian/exilecraft/issues/3793), follow Cordage → Read a
+Multiblock Plan → Set the Sifter in Place → Sifter. Check Materials, Grid, a blocked hologram,
+a rebound Ledger key, formation and one paid batch. Try a shared Sifter without building it.
+From Plan Ahead, check a future plan, then an unlocked multi-size plan with a saved folder
+filter active. Verify the return arrow restores the selected step and search. In Act 6 with
+blueprints enabled, check the page name and copying opposite corners.
+
 ## Ordering steps within an act
 
 Keep material prerequisites in `tools/stages/needs.txt`. The advancement generator restores each route
@@ -157,7 +171,9 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | `act` | Act tabs only (0-10). The tab's root is the act's opening; it loads whatever mods are missing (no mod conditions), so its icon must be vanilla's or the tab mod's. |
 | `opens` | The root's criteria. An act tab without `opens` opens when the previous act's root and every `required` node of its tab are earned (a node whose mod is missing is skipped; the root keeps acts in order). A trade tab needs `opens`. |
 | `any`, `frame` (tab) | On the tab: `any` makes one of `opens` enough; `frame` is the root's frame (default `task`). |
-| `sequence` (tab) | `true`: every node also waits on its parent (its parent joins its `after`), so the tab fills in strictly in order; criteria still count from the first login, so anything done early completes the moment its parent does. Landfall uses it. |
+| `sequence` (tab or node) | When true, the display parent joins `after`. Actions still count early. A node can override the tab default. In Landfall, using a shared Sifter counts even if another player built it. |
+| `plan_step` (act tab) | Name a local step with a plan from this act. The opening entry offers that plan as a suggestion. Explain when it helps in the description. |
+| `plan` (node) | Supply a layout ID for preparatory or controller objectives. Formation and work criteria resolve automatically by family, including size and mirror variants. |
 | `parent` | The node it hangs from (default the root); a bare id is this tab's. One parent (vanilla's tree). |
 | `after` | More nodes that must be earned first, as one extra criterion. Bare ids are this tab's. |
 | `frame` | `task` (default), `goal` (a station, a material, a place), `challenge` (a boss, or Act 0's capstone, Landfall's `turning`). An act tab's boss kill is its last required node, after its summoner; the boss's drop heads the next tab. |

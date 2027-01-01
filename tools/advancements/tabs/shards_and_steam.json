@@ -3,7 +3,8 @@
   "mod": "exile_frontier",
   "act": 2,
   "title": "Shards and Steam",
-  "description": "Put steam to work, explore the caves and defend a settlement. Breaking the third natural Discord Heart calls the Splinter Matriarch.",
+  "description": "Put steam to work, explore the caves and defend a settlement. Breaking the third natural Discord Heart calls the Splinter Matriarch. If your curing racks stand empty, set a Fish Weir in a river.",
+  "plan_step": "frame_fish_weir",
   "icon": "minecraft:amethyst_cluster",
   "background": "exile_core:textures/gui/advancements/backgrounds/shards_and_steam.png",
   "signature": {

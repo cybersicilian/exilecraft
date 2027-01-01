@@ -60,6 +60,7 @@ public class ListSearch<T> {
     private final Set<String> on = new HashSet<>();
     private Ink ink = Ink.LEDGER;
     private EditBox box;
+    private boolean focusOnCreate;
     private String typed = "";
     private List<T> kept = List.of();
     /** Each row's words, put together once for each search. */
@@ -146,6 +147,7 @@ public class ListSearch<T> {
             box.setMaxLength(40);
             box.setHint(hint.copy().withStyle(s -> s.withColor(ink.faded() & 0xFFFFFF)));
             box.setValue(typed);
+            if (focusOnCreate) box.setFocused(true);
             box.setResponder(q -> {
                 if (!q.equals(typed)) changed();
                 typed = q;
@@ -242,7 +244,8 @@ public class ListSearch<T> {
 
     /** Whether what is typed goes to the line. */
     public void focus(boolean here) {
-        if (box != null && box.isFocused() != here) box.setFocused(here);
+        if (box == null) focusOnCreate = here;
+        else if (box.isFocused() != here) box.setFocused(here);
     }
 
     public boolean charTyped(char ch, int modifiers) { return box != null && box.charTyped(ch, modifiers); }

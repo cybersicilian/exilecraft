@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.0,
+  "ingredient": {
+    "tag": "c:raw_materials/lead"
+  },
+  "result": {
+    "id": "chemlib:lead_ingot",
+    "count": 1
+  }
+}

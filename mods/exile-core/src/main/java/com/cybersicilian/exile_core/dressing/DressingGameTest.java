@@ -55,10 +55,32 @@ public final class DressingGameTest {
 
     /** False (and the test passed as skipped) when Create's crushing recipe for raw iron is not loaded. */
     private static boolean createLoaded(GameTestHelper helper) {
-        if (OreDressing.breaks(helper.getLevel(), new ItemStack(Items.RAW_IRON))) return true;
+        if (net.neoforged.fml.ModList.get().isLoaded("create")) {
+            helper.assertTrue(OreDressing.breaks(helper.getLevel(), new ItemStack(Items.RAW_IRON)), "missing iron route with Create installed");
+            return true;
+        }
         ExileCore.LOGGER.warn("Dressing GameTest skipped: no create:crushing recipe for raw iron (Create not loaded)");
         helper.succeed();
         return false;
+    }
+
+    @GameTest(template = "room7")
+    public static void oreStagesAreExclusive(GameTestHelper h) {
+        var level = h.getLevel();
+        for (var item : List.of(Items.COAL_ORE, Items.DIAMOND_ORE, Items.REDSTONE_ORE,
+                Items.RAW_IRON_BLOCK, Items.IRON_NUGGET, Items.IRON_INGOT, Items.GRAVEL)) {
+            h.assertTrue(OreFlows.gasMetal(level, new ItemStack(item)).isEmpty(), "gas must refuse " + item);
+        }
+        if (!createLoaded(h)) return;
+        ItemStack raw = new ItemStack(Items.RAW_IRON);
+        var crushed = OreDressing.handBroken(level, raw);
+        var washed = OreDressing.handWashed(level, crushed);
+        h.assertTrue(crushed.getCount() == 1 && washed.is(Items.IRON_NUGGET) && washed.getCount() == 9, "1 → 1 → 9");
+        h.assertTrue(OreDressing.sample(washed).getCount() == 6 && washed.getCount() == 9, "field mesh leaves a third behind");
+        h.assertTrue(!OreDressing.breaks(level, crushed) && !OreDressing.washes(level, washed), "no repeated step");
+        h.assertTrue(OreFlows.gasMetal(level, crushed).isEmpty() && OreFlows.gasMetal(level, raw).is(Items.IRON_INGOT),
+                "only unprocessed iron enters the gas plant");
+        h.succeed();
     }
 
     @GameTest(template = "room7")
@@ -115,6 +137,25 @@ public final class DressingGameTest {
         level.destroyBlock(pos, false);
         helper.assertItemEntityPresent(crushed.getItem(), AT, 2);
         helper.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void aCurrentHalvesWorkWithoutDoublingMetal(GameTestHelper h) {
+        if (!createLoaded(h)) return;
+        h.setBlock(AT, DressingRegistry.ROCKER_BOX.get().defaultBlockState());
+        h.setBlock(AT.east(), Blocks.WATER.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL, 1));
+        var level = h.getLevel();
+        var pos = h.absolutePos(AT);
+        List<ItemStack> got = new ArrayList<>();
+        var who = worker(h, got);
+        var feed = OreDressing.handBroken(level, new ItemStack(Items.RAW_IRON));
+        h.assertTrue(RockerBoxBlock.tip(level, pos, feed, who) && feed.isEmpty(), "spent one charge");
+        for (int i = 0; i < Dressing.ROCKER_BOX.strokes() / 2; i++) {
+            h.assertTrue(got.isEmpty() && RockerBoxBlock.rock(level, pos, who), "sluice stroke " + i);
+        }
+        h.assertTrue(count(got, Items.IRON_NUGGET) == 9 && !RockerBoxBlock.rock(level, pos, who), "one wash only");
+        h.succeed();
     }
 
     @GameTest(template = "room7")

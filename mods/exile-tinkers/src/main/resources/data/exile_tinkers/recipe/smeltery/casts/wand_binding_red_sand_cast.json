@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:molding_table",
+  "material": {
+    "tag": "tconstruct:casts/red_sand"
+  },
+  "pattern": {
+    "type": "tconstruct:material",
+    "match": {
+      "item": "exile_tinkers:wand_binding"
+    }
+  },
+  "result": "exile_tinkers:wand_binding_sand_cast"
+}

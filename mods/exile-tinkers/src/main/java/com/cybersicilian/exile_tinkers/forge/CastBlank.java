@@ -18,7 +18,7 @@ import slimeknights.tconstruct.library.tools.part.IMaterialItem;
  * ({@link DrawGrid.Work#cast}) and the name "Steel Pick Head Blank". It is the same stack the anvil makes of a piece
  * lifted part-way, so the forge takes it as it is: lay it on an anvil, heat it, draw out the rest. The cast's metal
  * all comes back: the blank carries the ingots the cast took, and the anvil returns those the part does not use.
- * Metals with no row (cast iron) and parts not on the wheel (handles, boots plating) still cast finished.
+ * Metals with no row (cast iron) and parts not on the wheel (repair kits) still cast finished.
  */
 public final class CastBlank {
     /** Molten metal in one ingot, Tinkers' {@code FluidValues.INGOT}. */
@@ -57,7 +57,9 @@ public final class CastBlank {
             return cast;
         }
         ForgeTable.Part p = part.get();
-        int ingots = Math.max(p.ingots(), Math.round(fluidMb / (float) INGOT_MB));
+        // Reject underpayment or a fractional ingot. Never round a short pour up into stock.
+        if (fluidMb % INGOT_MB != 0 || fluidMb / INGOT_MB < p.ingots()) return ItemStack.EMPTY;
+        int ingots = fluidMb / INGOT_MB;
         ItemStack blank = new ItemStack(ingot.get(), ingots);
         DrawGrid.Work draw = DrawGrid.Work.cast(p.pattern(), p.rootX(), p.rootY());
         MeltFlaws flaws = MeltFlaws.lay(draw, purity, (p.id() + "|" + material).hashCode());

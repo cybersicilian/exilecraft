@@ -3,6 +3,11 @@ import json
 from pathlib import Path
 
 
+def follows_parent(tab: dict, node: dict) -> bool:
+    """A display branch need not require a second player to repeat the builder's work."""
+    return bool(node.get("parent") and node.get("sequence", tab.get("sequence")))
+
+
 def sequence(tabs, problems, namespaces):
     """Add record prerequisites, leaving the actions (including alternate solutions) sticky."""
     paths = json.loads(Path(__file__).with_name("journeys.json").read_text(encoding="utf-8"))
@@ -14,7 +19,7 @@ def sequence(tabs, problems, namespaces):
         # pushes a combined checklist line over the normal split threshold.
         for node in nodes.values():
             original = list(node.get("after", []))
-            if tab.get("sequence") and node.get("parent") and node["parent"] not in original:
+            if follows_parent(tab, node) and node["parent"] not in original:
                 original.insert(0, node["parent"])
             if original:
                 node["_previous"] = original
@@ -101,7 +106,7 @@ def roles(tabs):
         base = f"{t['mod']}:{t['tab']}/"
         for key, n in t["nodes"].items():
             deps = list(n.get("after", []))
-            if t.get("sequence") and n.get("parent"):
+            if follows_parent(t, n):
                 deps.append(n["parent"])
             dependencies[base + key] = {a if ":" in a else base + a for a in deps}
     todo = list(main)

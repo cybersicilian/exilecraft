@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XX",
+    "XX"
+  ],
+  "key": {
+    "X": {
+      "item": "exile_tinkers:fitted_hinge"
+    }
+  },
+  "result": {
+    "id": "minecraft:iron_trapdoor",
+    "count": 1
+  }
+}

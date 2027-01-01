@@ -48,13 +48,21 @@ final class PlateDesk {
     private long lastRender;
     final GripPlane contacts=new GripPlane();
 
+    private final int extra;
+
     PlateDesk(MachinePanel initial,InstrumentMotion motion,MachineModel model,
               LongSupplier clock,Consumer<MachinePanels.Act> send) {
+        this(initial,motion,model,clock,send,null);
+    }
+
+    PlateDesk(MachinePanel initial,InstrumentMotion motion,MachineModel model,
+              LongSupplier clock,Consumer<MachinePanels.Act> send,PanelShape placement) {
+        extra=height(placement)-H;
         this.model=model;
         this.clock=clock;
         input=new CabinetInput(motion,send);
         glass=motion.glass;
-        deck=new InstrumentDeck(input,clock,initial,RackLayout.Bay.PLATE);
+        deck=new InstrumentDeck(input,clock,initial,extra==0?RackLayout.Bay.PLATE:RackLayout.Bay.TALL);
         navigation();
         meters=new PanelMeters(initial);
         data=initial;
@@ -162,7 +170,7 @@ final class PlateDesk {
 
     private void fitWork() {
         var next=WorkFace.resolve(input.motion.windows,meters.count(),
-                key->deck.switches.control(key)!=null,deck::mountable,SightRail.mask(data.gauges()));
+                key->deck.switches.control(key)!=null,deck::mountable,SightRail.mask(data.gauges())).expand(extra);
         if(workFace!=null && !workFace.equals(next) && page==WORK)cancel();
         if(!next.equals(workFace))workFace=next;
     }
@@ -304,9 +312,10 @@ final class PlateDesk {
         }
         if (line==null || line.getString().isBlank()) line=tr("surface.help");
         ink.plane(9.55);
-        if (ink.console()) ink.push(0,ConsoleFace.FOOT,1,1);
+        int footer=ink.console()?ConsoleFace.FOOT:extra;
+        if (footer!=0) ink.push(0,footer,1,1);
         CabinetType.footer(ink,label,line);
-        if (ink.console()) ink.pop();
+        if (footer!=0) ink.pop();
     }
 
     private int shift() { return page==WORK || tabs.contains(selected)?0:BANK_TOP; }

@@ -1,0 +1,27 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "U   U",
+    " OXO ",
+    " M M "
+  ],
+  "key": {
+    "M": {
+      "tag": "c:plates/steel"
+    },
+    "O": {
+      "item": "oritech:carbon_fibre_strands"
+    },
+    "U": {
+      "item": "exile_core:steel_rod"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_flywheel_weight"
+    }
+  },
+  "result": {
+    "id": "exile_core:flywheel_counterweight",
+    "count": 1
+  }
+}

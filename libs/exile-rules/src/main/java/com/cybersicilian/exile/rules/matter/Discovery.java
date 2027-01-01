@@ -17,7 +17,7 @@ public final class Discovery {
     public enum Process {
         LAB(Set.of(STABLE, UNSTABLE, INERT),
                 "Repeated bench trial. STABLE accepts just the candidate specimen, UNSTABLE loses cohesion, INERT leaves the inputs separate. "
-                +"Ve is a proposed trace constituent of End stock with a spent matrix. No new energy, powers, native goods or exclusive jobs."),
+                +"Ve is a proposed trace in End stock. Q lines are candidate derivatives of Ve and one seed, with spent residue. Rule on this line alone. No new energy, powers, native goods or exclusive jobs."),
         CONTACT(Set.of(INERT, SCATTER, COUPLE),
                 "100 pulse units. 60 thermal loss. Remaining 40 dissipate (INERT), scatter as light (SCATTER) or excite aligned crystal (COUPLE). No stored power."),
         BOND(Set.of(STABLE, UNSTABLE),

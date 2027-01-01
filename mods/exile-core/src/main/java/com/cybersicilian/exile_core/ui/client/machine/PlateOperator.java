@@ -139,8 +139,9 @@ final class PlateOperator {
         if (mc.level!=level || !eligible(mc) || !hits(mc,cell,plate)) return false;
         var camera=mc.gameRenderer.getMainCamera();
         var relative=camera.getPosition().subtract(Vec3.atCenterOf(cell));
-        var eye=placement==null?relative:PanelWall.localEye(relative,plate.face());
-        var ray=new Vec3(camera.getLookVector());
+        boolean single=PanelWall.single(placement);
+        var eye=PanelWall.plateSpace(placement==null?relative:PanelWall.localEye(relative,plate.face()),single);
+        var ray=PanelWall.plateSpace(new Vec3(camera.getLookVector()),single);
         // Hover the projected controls, falling back to their face around the bezel.
         var shell=desk==null?InstrumentAssets.current().housing().select(plate.era(),
                 InstrumentAssets.resolve(InstrumentAssets.current(),mc,origin,plate.glance().title()).id()):desk.shell();
@@ -148,7 +149,7 @@ final class PlateOperator {
         if(desk!=null) aim=desk.contacts.through(plate,eye,ray,aim,desk.gripped());
         if (aim==null) return false;
         x=aim.u()*PlateFrame.W;
-        y=aim.v()*PlateFrame.H;
+        y=aim.v()*PlateFrame.height(placement);
         return true;
     }
 
@@ -235,7 +236,7 @@ final class PlateOperator {
         if (t.desk==null || t.desk.book()!=book) {
             var motion=new InstrumentMotion(book,InstrumentAssets.resolve(book,mc,panel),panel,
                     Util.getMillis(),s->play(t.level,t.cell,s));
-            t.desk=new PlateDesk(panel,motion,new MachineModel(),Util::getMillis,t::send);
+            t.desk=new PlateDesk(panel,motion,new MachineModel(),Util::getMillis,t::send,t.placement);
             t.desk.approach(t.placement);
             if (t.placement!=null && !t.placement.joined())
                 WallDesks.approach(t.level,t.origin,t.plate,t.desk);

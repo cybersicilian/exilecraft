@@ -51,6 +51,7 @@ public final class DressingRegistry {
             () -> BlockEntityType.Builder.of(CrankStampMillBlockEntity::new, CRANK_STAMP_MILL.get()).build(null));
 
     public static void init(IEventBus modBus) {
+        OreFlows.init();
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);

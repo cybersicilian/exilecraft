@@ -3,7 +3,8 @@
   "mod": "exile_frontier",
   "act": 9,
   "title": "Above the Sky",
-  "description": "Cross the outer End, reach orbit with a working air supply, establish a lunar home and defeat the three war engines.",
+  "description": "Cross the outer End, reach orbit with a working air supply, establish a lunar home and defeat the three war engines. When water runs low on the Moon, feed scraps to a Reclaimer.",
+  "plan_step": "frame_reclaimer",
   "icon": "minecraft:firework_rocket",
   "background": "exile_core:textures/gui/advancements/backgrounds/above_the_sky.png",
   "signature": {
@@ -358,7 +359,8 @@
           "say": "Place a factory controller"
         }
       ],
-      "required": false
+      "required": false,
+      "plan": "exile_core:factory_hall"
     },
     "ward_torch": {
       "pillar": "settle",

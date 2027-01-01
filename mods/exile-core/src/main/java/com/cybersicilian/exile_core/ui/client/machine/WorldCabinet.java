@@ -54,7 +54,7 @@ final class WorldCabinet {
         int tileIndex=tile==null?-1:tile.index();
         var mc=Minecraft.getInstance();
         var book=InstrumentAssets.current();
-        project(level,origin,plate,pose,buffers,book,operator!=null,tile==null?0:PanelWall.RISE,(ink,distant) -> {
+        project(level,origin,plate,pose,buffers,book,operator!=null,tile,(ink,distant) -> {
             var face=plate.face();
             var cell=origin.offset(plate.control());
             if (tile!=null) ink.fitted(level,origin,tile);
@@ -75,11 +75,14 @@ final class WorldCabinet {
     /** One projection and depth budget for local controls and remote receivers. */
     static void project(Level level,BlockPos origin,Plate plate,PoseStack pose,MultiBufferSource buffers,
                         InstrumentBook book,boolean focused,DrawFace draw) {
-        project(level,origin,plate,pose,buffers,book,focused,0,draw);
+        project(level,origin,plate,pose,buffers,book,focused,null,draw);
     }
 
     private static void project(Level level,BlockPos origin,Plate plate,PoseStack pose,MultiBufferSource buffers,
-                                InstrumentBook book,boolean focused,float standoff,DrawFace draw) {
+                                InstrumentBook book,boolean focused,PanelWall.Tile tile,DrawFace draw) {
+        float standoff=tile==null?0:PanelWall.RISE;
+        var shape=tile==null?null:tile.shape();
+        float half=PanelWall.single(shape)?PanelWall.SINGLE_HALF_HEIGHT:HALF_H;
         var mc=Minecraft.getInstance();
         if (mc.level!=level || rendering) return;
         var cell=origin.offset(plate.control());
@@ -100,8 +103,8 @@ final class WorldCabinet {
             pose.translate(plate.control().getX()+.5,plate.control().getY()+.5,plate.control().getZ()+.5);
             pose.mulPose(Axis.YP.rotationDegrees(-face.toYRot()));
             float scale=mount.scale();
-            pose.translate(-HALF_W*scale,mount.rise()+HALF_H*scale,MachinePlate.OUT+standoff-mount.inset());
-            pose.scale(2*HALF_W*scale/W,-2*HALF_H*scale/H,(float)HousingBook.UNIT*scale);
+            pose.translate(-HALF_W*scale,mount.rise()+half*scale,MachinePlate.OUT+standoff-mount.inset());
+            pose.scale(2*HALF_W*scale/W,-2*half*scale/height(shape),(float)HousingBook.UNIT*scale);
             var ink=new WorldInk(mc.font,pose,buffers,mesh,world.finish(plate.era()),MachinePlate.material(plate.era()),
                     light,close,lateral,-eye.y/max(.06,range));
             draw.draw(ink,range>world.mechanisms());
@@ -126,11 +129,13 @@ final class WorldCabinet {
         // Extra cells show the process up close. At a distance, repeat the public bank.
         boolean enlarged=tileIndex>0 && tileIndex<=n;
         int count=enlarged?1:n;
+        if (ink.extra()!=0) ink.push(0,ink.extra()*.5,1,1);
         for (int i=0;i<count;i++) {
             int source=enlarged?tileIndex-1:i;
             var travel=PlateMotion.gaugePart(layout,source).travel();
             PanelMeters.distant(ink,distantGauge(count,i),travel,InstrumentResponse.bounded(plate.gauges().get(source).share()));
         }
+        if (ink.extra()!=0) ink.pop();
     }
 
     private static void glance(Minecraft mc,WorldInk ink,View view,Plate plate,
@@ -193,7 +198,7 @@ final class WorldCabinet {
         if (motion.tileIndex<=0) {
             var station=motion.station(plate);
             ink.shared=true;
-            var work=station.work();
+            var work=station.work(ink.extra());
             FaceInstruments.bed(ink,work,plate.era(),motion.rig,station.control("drive"));
             for(var p:work.pockets()) {
                 var box=p.box();
@@ -220,7 +225,7 @@ final class WorldCabinet {
             }
             ink.shared=false;
             ink.plane(9.55);
-            ink.text(status,288,330,416,24,CREAM);
+            ink.text(status,288,330+ink.extra(),416,24,CREAM);
             return;
         }
         int i=motion.tileIndex-1;
@@ -229,6 +234,6 @@ final class WorldCabinet {
         else engine(ink,motion.rig,box,motion.phase(),moving,(plate.glance().load()&1)!=0,
                 (plate.glance().load()&2)!=0,PlateMotion.fault(kind),heat,motion.glass);
         ink.plane(9.55);
-        ink.text(status,288,330,416,24,CREAM);
+        ink.text(status,288,330+ink.extra(),416,24,CREAM);
     }
 }

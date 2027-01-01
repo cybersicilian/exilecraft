@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " H ",
+    " XD",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "create:andesite_casing"
+    },
+    "D": {
+      "tag": "c:rods/iron"
+    },
+    "H": {
+      "item": "tconstruct:small_blade"
+    },
+    "X": {
+      "item": "exile_tinkers:fitted_blade_guard"
+    }
+  },
+  "result": {
+    "id": "create:mechanical_saw",
+    "count": 1
+  }
+}

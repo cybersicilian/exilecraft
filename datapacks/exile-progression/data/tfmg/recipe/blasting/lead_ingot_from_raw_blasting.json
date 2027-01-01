@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.0,
+  "ingredient": {
+    "tag": "c:raw_materials/lead"
+  },
+  "result": {
+    "id": "chemlib:lead_ingot",
+    "count": 1
+  }
+}

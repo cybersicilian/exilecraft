@@ -19,6 +19,7 @@
     "AnvilIronDefaultMixin",
     "AnchorBootsMixin",
     "CastBlankMixin",
+    "CastingFrameMixin",
     "WieldToolStackMixin",
     "WieldModifierUtilMixin",
     "WieldAffixMixin",

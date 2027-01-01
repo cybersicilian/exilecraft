@@ -1,0 +1,15 @@
+{
+  "type": "oritech:grinder",
+  "ingredients": [
+    {
+      "item": "oritech:uranium_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "oritech:raw_uranium",
+      "count": 5
+    }
+  ],
+  "time": 40
+}

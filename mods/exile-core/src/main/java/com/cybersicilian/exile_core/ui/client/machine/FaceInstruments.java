@@ -17,9 +17,9 @@ final class FaceInstruments {
 
     static void bed(WorldInk ink,FaceLayout face,Era era,Rig rig,SwitchMotion handle) {
         int c=iron(ink);
-        ink.stockFace(12,55,504,248,1.05,shade(c,.69));
+        ink.stockFace(12,55,504,248+ink.extra(),1.05,shade(c,.69));
         ink.solid(12,55,504,4,1.12,0xaf110b09,ink.light);
-        ink.solid(12,300,504,3,1.13,shade(c,1.27),ink.light);
+        ink.solid(12,300+ink.extra(),504,3,1.13,shade(c,1.27),ink.light);
         var press=PressWindow.parts(rig,ink.shell.skin().radiance())!=null;
         FaceHarness.fit(ink,face,era,press);
         FaceCoupler.draw(ink,face,era,press);

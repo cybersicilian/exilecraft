@@ -14,6 +14,7 @@ import java.util.Optional;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -50,6 +51,7 @@ public final class PressedParts {
     /** Hooks the press line into Exile Core's {@link PressWork}. */
     static void register() {
         PressWork.register(PressedParts::press);
+        com.cybersicilian.exile_core.stock.Machining.reserve(stack -> stack.has(Forge.WORK.get()));
         com.cybersicilian.exile_core.compat.MachineRuns.partMaker(PressedParts::machinePart);
     }
 
@@ -115,6 +117,8 @@ public final class PressedParts {
         }
         ForgeTable.Metal m = metal.get();
         ForgeTable.Part p = part.get();
+        if (!p.makes(m) || !work.material().equals(m.material())
+                || !BuiltInRegistries.ITEM.getKey(p.result()).equals(work.result())) return PressWork.Outcome.REFUSED;
         if (!m.coldWork() && Heat.of(in, level.getGameTime()) < m.workTemp()) {
             return PressWork.Outcome.REFUSED;
         }
