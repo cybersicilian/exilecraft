@@ -71,6 +71,29 @@ public final class WandBookGameTest {
         for(var id:FlightStock.bill(Flight.DEFAULT,program.flight()))p.getInventory().setItem(i++,item(id));
     }
     @GameTest(template="empty",batch="wand_fittings")
+    public static void inspectingAVesselDoesNotInitializeIt(GameTestHelper h){
+        if(absent(h))return;
+        var p=maker(h,"wand_read");
+        var spell=FlightProgram.example(FlightExample.DRAGONFLY);
+        for(var wand:List.of(item("exile_tinkers:wand"),item("exile_tinkers:staff"),
+                p.getOffhandItem(),frame(p,"mage"))){
+            var snapshot=wand.copy();
+            var initial=wand.save(p.registryAccess()).copy();
+            int stamp=WandBook.stamp(p,wand);
+            var holder=(VesselHolder)wand.getItem();
+            for(int pass=0;pass<2;pass++){
+                var current=VesselHolder.inspect(wand);
+                h.assertTrue(current!=null && current.stats().equals(holder.stats(wand)),"frame changed");
+                holder.cuts(wand);
+                WandBook.preview(p,wand,spell,0);
+                h.assertTrue(WandBook.stamp(p,wand)==stamp,"inspection changed request stamp");
+                h.assertTrue(ItemStack.matches(snapshot,wand) && initial.equals(wand.save(p.registryAccess())),
+                        "inspection mutated "+wand.getItem());
+            }
+        }
+        h.succeed();
+    }
+    @GameTest(template="empty",batch="wand_fittings")
     public static void aRecalledFlightUsesStockOnceAndMovesOnlyAfterTheUpgrade(GameTestHelper h){
         if(absent(h))return;
         var p=maker(h,"wand_book");
@@ -81,7 +104,8 @@ public final class WandBookGameTest {
         float mana=Spellcraft.body().mana(p);
         var result=WandBook.preview(p,before,recalled,0);
         h.assertTrue(!result.fits() && result.report().load().parallel()>=3,"swarm is wider than the conduit");
-        h.assertTrue(WandBook.equip(p,move(p,recalled))==WandBook.Status.WRITE,"clipboard cannot equip");
+        var unbound=WandBook.equip(p,move(p,recalled));
+        h.assertTrue(unbound==WandBook.Status.WRITE,"clipboard cannot equip, got "+unbound);
         var message=write(p,recalled);
         h.assertTrue(FlightBook.write(p,message)==FlightBook.Status.STOCK,"missing ingredients");
         h.assertTrue(ItemStack.matches(blank,p.getMainHandItem()) && ItemStack.matches(before,p.getOffhandItem()),"changed unpaid draft");
@@ -118,7 +142,8 @@ public final class WandBookGameTest {
         h.assertTrue(FlightBook.write(p,write(p,program))==FlightBook.Status.SAVED,"write");
         var wand=frame(p,"mage");
         p.setItemInHand(hand,wand);
-        h.assertTrue(WandBook.equip(p,move(p,program))==WandBook.Status.EQUIPPED,"arm");
+        var equipped=WandBook.equip(p,move(p,program));
+        h.assertTrue(equipped==WandBook.Status.EQUIPPED,"arm, got "+equipped);
         wand.remove(DeckItems.STATE.get());
         var original=wand.copy();
         float before=Spellcraft.body().mana(p);
@@ -156,7 +181,9 @@ public final class WandBookGameTest {
             var snapshot=wand.copy();
             // First a real held vessel with insufficient capacity, then a detached higher-tier vessel.
             var played=DeckRuntime.play(p,wand,VesselHolder.of(strong));
-            h.assertTrue(played.fired()==0 && ItemStack.matches(snapshot,wand),"refusal changed deck or card");
+            String reason=wand==weak?"over capacity":"not held";
+            h.assertTrue(played.fired()==0,reason+" fired");
+            h.assertTrue(ItemStack.matches(snapshot,wand),reason+" changed deck or card");
             h.assertTrue(!p.getCooldowns().isOnCooldown(wand.getItem()) && Spellcraft.body().mana(p)==mana,"refusal charged");
         }
         p.setItemInHand(InteractionHand.OFF_HAND,strong);

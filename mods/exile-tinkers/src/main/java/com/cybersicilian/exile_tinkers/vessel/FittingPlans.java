@@ -94,7 +94,7 @@ final class FittingPlans implements PlanSource {
 
     /** Read the actual Tinkers cut, including its bath and carving, without rebuilding the original tool. */
     static List<ItemStack> cuts(ItemStack vessel) {
-        var tool=ToolStack.from(vessel);
+        var tool=Vessels.readTool(vessel);
         var types=ToolPartsHook.parts(tool.getDefinition());
         var materials=tool.getMaterials();
         var marks=vessel.get(Forge.PART_MARKS.get());

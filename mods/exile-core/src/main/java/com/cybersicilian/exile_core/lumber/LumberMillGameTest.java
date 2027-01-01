@@ -10,9 +10,10 @@ import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
-import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
-import java.util.Optional;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.QueueView;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -104,11 +105,7 @@ public final class LumberMillGameTest {
             h.assertTrue(s.count() == 8 - LumberMill.BATCH, "four logs left on the deck");
             h.assertTrue(count(s, Items.OAK_PLANKS) == 6 * LumberMill.BATCH, "boards: six planks a log, got " + count(s, Items.OAK_PLANKS));
 
-            MachineSettings.set(master, MillPanel.PLAN, CutPlan.MIXED.ordinal());
-            power.receiveEnergy(LumberMill.MAX_IN, false);
-            h.assertTrue(LumberMill.cut(master, level, 1) >= 1, "a mixed cut saws");
-            s = LumberMill.stock(master);
-            h.assertTrue(count(s, Items.OAK_SLAB) > 0 && count(s, Items.STICK) > 0, "mixed: slabs and sticks beside the planks");
+            s = mixedCut(h, master, controller, power, s);
             ItemStack bark = Milling.bark(new ItemStack(Items.OAK_LOG));
             h.assertTrue(bark.isEmpty() || count(s, bark.getItem()) >= LumberMill.BATCH, "the debarker peels each oak log");
             h.assertTrue(Milling.bark(new ItemStack(Items.STRIPPED_OAK_LOG)).isEmpty(), "a stripped log gives no bark");
@@ -141,6 +138,89 @@ public final class LumberMillGameTest {
                     controller.offset(b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1))) level.removeBlock(q, false);
             h.killAllEntitiesOfClass(ItemEntity.class);
         }
+    }
+
+    private static FormedStock mixedCut(GameTestHelper h, FormedMasterBlockEntity master, BlockPos controller,
+                                        IEnergyStorage power, FormedStock before) {
+        var level = h.getLevel();
+        int plan = CutPlan.MIXED.ordinal();
+        MachineSettings.set(master, MillPanel.PLAN, plan);
+        int price = LumberMill.feFor(master);
+        int charge = power.receiveEnergy(LumberMill.MAX_IN, false);
+        h.assertTrue(charge == 2 * price && LumberMill.charge(master) == charge, "two funded mixed logs");
+
+        var preview = MillPanel.recipe(master).batch();
+        h.assertTrue(preview != null && preview.costs().getFirst().amount() == 1
+                && preview.costs().getLast().amount() == price, "mixed preview must quote one log");
+        h.assertTrue(shown(preview, Items.OAK_PLANKS) == 4, "mixed preview must retain four boards");
+        h.assertTrue(shown(preview, Items.OAK_SLAB) == 2, "mixed preview must saw two oak slabs");
+        h.assertTrue(shown(preview, Items.STICK) == 2, "mixed preview must cut two sticks");
+        var quote = LumberMill.INSTANCE.production(master).pass(plan, before.kind(), LumberMill.BATCH, 0, false);
+        h.assertTrue(quote.status() == QueueView.Status.READY && quote.units() == 2, "wrong funded width");
+        var bill = quote.bill().batch();
+        h.assertTrue(bill != null && bill.costs().getFirst().amount() == 2
+                && bill.costs().getLast().amount() == charge, "wrong payment on the order");
+        h.assertTrue(LumberMill.charge(master) == charge && LumberMill.stock(master).count() == before.count()
+                && LumberMill.stock(master).made() == before.made(), "preview changed stock or power");
+
+        blockedTable(h, master, controller, before, charge, plan);
+        int cut = LumberMill.cut(master, level, 1);
+        var paid = LumberMill.stock(master);
+        h.assertTrue(cut == 2 && paid.count() == before.count() - cut
+                && LumberMill.charge(master) == charge - cut * price, "wrong payment after clearing tables");
+        for (var product : preview.products()) {
+            var icon = product.icon();
+            int delivered = matching(paid, icon) - matching(before, icon);
+            int ordered = bill.products().stream().filter(q -> ItemStack.isSameItemSameComponents(q.icon(), icon))
+                    .mapToInt(MachinePanel.Quantity::amount).sum();
+            h.assertTrue(delivered == cut * product.amount() && delivered == ordered,
+                    "mixed yield differs from the preview or order for " + icon);
+        }
+        int made = paid.made() - before.made();
+        h.assertTrue(made == cut * preview.products().stream().mapToInt(MachinePanel.Quantity::amount).sum()
+                && made == bill.products().stream().mapToInt(MachinePanel.Quantity::amount).sum(), "unquoted product");
+        h.assertTrue(count(paid, Items.OAK_SLAB) == 4, "mixed cut missed its oak slabs");
+        h.assertTrue(count(paid, Items.STICK) == 4, "mixed cut missed its sticks");
+
+        var spruce = Milling.cut(level, new ItemStack(Items.STRIPPED_SPRUCE_LOG), CutPlan.SLABS);
+        h.assertTrue(spruce.stream().anyMatch(i -> i.is(Items.SPRUCE_SLAB) && i.getCount() == 12)
+                && spruce.stream().noneMatch(i -> i.is(Items.OAK_SLAB)), "slabs must follow the log species");
+        return paid;
+    }
+
+    private static void blockedTable(GameTestHelper h, FormedMasterBlockEntity master, BlockPos controller,
+                                     FormedStock before, int charge, int plan) {
+        var level = h.getLevel();
+        IItemHandler output = level.getCapability(Capabilities.ItemHandler.BLOCK, controller.east(2), Direction.EAST);
+        if (output == null) throw new AssertionError("missing exterior table output");
+        var blocked = LumberMill.stock(master);
+        int first = blocked.table().size();
+        // Leave room for the boards and one new stack, short of the full mixed cut.
+        for (int i = first; i < blocked.slots() - 1; i++)
+            h.assertTrue(blocked.lay(new ItemStack(Items.WOODEN_SHOVEL)) == 0, "could not fill table");
+        LumberMill.save(master, blocked);
+        h.assertTrue(blocked.table().size() == blocked.slots() - 1, "wrong blocked fixture");
+        h.assertTrue(MillPanel.state(master).kind() == MachinePanel.Kind.BLOCKED
+                && LumberMill.cut(master, level, 1) == 0, "incomplete mixed cut accepted");
+        var denied = LumberMill.INSTANCE.production(master).pass(plan, before.kind(), LumberMill.BATCH, 0, true);
+        h.assertTrue(denied.status() == QueueView.Status.FULL && denied.units() == 0, "partial order accepted");
+        h.assertTrue(output.extractItem(first, 1, true).is(Items.WOODEN_SHOVEL), "no simulated pull");
+        var held = LumberMill.stock(master);
+        h.assertTrue(held.count() == before.count() && held.made() == blocked.made()
+                && LumberMill.charge(master) == charge, "blocked cut spent a log or power");
+        for (int i = blocked.table().size() - 1; i >= first; --i)
+            h.assertTrue(output.extractItem(i, 1, false).is(Items.WOODEN_SHOVEL), "failed to clear table");
+        h.assertTrue(LumberMill.stock(master).made() == before.made()
+                && MillPanel.state(master).kind() == MachinePanel.Kind.WORKING, "saw did not recover");
+    }
+
+    private static int shown(MachinePanel.Batch batch, Item item) {
+        return batch.products().stream().filter(q -> q.icon().is(item)).mapToInt(MachinePanel.Quantity::amount).sum();
+    }
+
+    private static int matching(FormedStock stock, ItemStack sample) {
+        return stock.table().stream().filter(i -> ItemStack.isSameItemSameComponents(i, sample))
+                .mapToInt(ItemStack::getCount).sum();
     }
 
     private static int count(FormedStock s, Item item) {

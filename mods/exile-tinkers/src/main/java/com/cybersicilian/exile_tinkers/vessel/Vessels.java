@@ -29,6 +29,7 @@ import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
 import slimeknights.tconstruct.library.tools.definition.module.material.ToolMaterialHook;
 import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
 import slimeknights.tconstruct.library.tools.nbt.MaterialNBT;
+import slimeknights.tconstruct.library.tools.nbt.ToolDataComponents;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import slimeknights.tconstruct.library.tools.part.ToolPartItem;
 
@@ -105,8 +106,13 @@ public final class Vessels {
         return WandFittings.frame(stack,staff).stats();
     }
 
+    /** Reading a fresh vessel must not initialize its tool data or invalidate a pending equipment request. */
+    static ToolStack readTool(ItemStack stack) {
+        return ToolDataComponents.getTag(stack) == null ? ToolStack.copyFrom(stack) : ToolStack.from(stack);
+    }
+
     static Vessel.Stats cut(ItemStack stack, boolean staff) {
-        ToolStack tool = ToolStack.from(stack);
+        ToolStack tool = readTool(stack);
         List<MaterialStatsId> slots = ToolMaterialHook.stats(tool.getDefinition());
         MaterialNBT materials = tool.getMaterials();
         IMaterialRegistry registry = MaterialRegistry.getInstance();

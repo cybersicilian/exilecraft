@@ -126,7 +126,7 @@ public final class VesselTraits {
             for (InteractionHand hand:InteractionHand.values()) {
                 var stack=p.getItemInHand(hand);
                 if (WandFittings.has(stack,com.cybersicilian.exile.rules.spellcraft.WandParts.Part.COPPER_SOCKET)
-                        && !slimeknights.tconstruct.library.tools.nbt.ToolStack.from(stack).isBroken()) socket=true;
+                        && !Vessels.readTool(stack).isBroken()) socket=true;
             }
             boolean nativeTrait=holds(p,CONDUCTIVE);
             if (nativeTrait || socket) leap(p,hit,src,amount,nativeTrait && socket?LEAP*1.5:LEAP);

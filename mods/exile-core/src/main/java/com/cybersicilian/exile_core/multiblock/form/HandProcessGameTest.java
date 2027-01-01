@@ -1,9 +1,12 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
-import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
-import com.cybersicilian.exile_core.multiblock.panel.FormedHost;
+import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
+import com.cybersicilian.exile.rules.multiblock.form.FormSearch;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.multiblock.MultiblockService;
+import com.cybersicilian.exile_core.multiblock.panel.FormedHost;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
 import net.minecraft.core.Direction;
@@ -12,6 +15,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -49,9 +53,12 @@ public final class HandProcessGameTest {
                 var frame = FormGameTest.build(h, id, FormGameTest.hammer());
                 try {
                     var at = h.absolutePos(frame.controller());
+                    if (net.minecraft.util.GsonHelper.getAsBoolean(definition.properties(), "strike_controller", false))
+                        prepareFootprint(h, frame);
                     var outcome = frame.hammer().isEmpty() ? FormService.strike(level, at, player, spec -> true)
                             : FormService.strike(level, at, player, frame.hammer());
-                    h.assertTrue(outcome == FormService.Outcome.FORMED, id + " must form");
+                    if (outcome != FormService.Outcome.FORMED)
+                        h.fail(id + " must form, got " + outcome + " at " + at + ". " + explain(h, frame, definition.pattern()));
                     var master = (FormedMasterBlockEntity) level.getBlockEntity(at);
                     h.assertTrue(master != null && id.equals(master.definition()), id + " claimed by another frame");
                     var stroke = h.absolutePos(frame.struck());
@@ -101,8 +108,12 @@ public final class HandProcessGameTest {
                     h.assertTrue(pay.getCount() == job.cost(), id + " doubled during recovery");
                     if (job.result() instanceof HandProcess.Product p)
                         h.assertTrue(player.getInventory().countItem(p.item()) == before + p.count(), id + " wrong yield");
-                    if (job.result() instanceof HandProcess.Treatment t)
+                    if (job.result() instanceof HandProcess.Treatment t) {
+                        var applied = player.getEffect(t.effect());
+                        h.assertTrue(applied != null && applied.getDuration() == t.seconds() * 20,
+                                id + " wrong treatment or duration");
                         h.assertTrue(player.removeEffect(t.effect()), id + " missing effect");
+                    }
                     if (riddle) {
                         master.data().remove("stroke_ready");
                         int clay = player.getInventory().countItem(Items.CLAY_BALL);
@@ -131,6 +142,35 @@ public final class HandProcessGameTest {
         } finally {
             MockPlayers.leave(player);
         }
+    }
+
+    /** A long, irregular build can miss a whole corner chunk. The real strike checks the full rectangle. */
+    private static void prepareFootprint(GameTestHelper h, FormGameTest.Frame frame) {
+        var b = frame.bounds();
+        var from = h.absolutePos(frame.controller().offset(b.minX(), 0, b.minZ()));
+        var to = h.absolutePos(frame.controller().offset(b.maxX(), 0, b.maxZ()));
+        var level = h.getLevel();
+        var missing = ChunkPos.rangeClosed(new ChunkPos(from), new ChunkPos(to))
+                .filter(c -> !level.hasChunk(c.x, c.z)).toList();
+        if (!missing.isEmpty()) {
+            ExileCore.LOGGER.info("Hand process test {} loading missing chunks {} before strike", frame.id(), missing);
+            for (var c : missing) level.getChunk(c.x, c.z);
+        }
+        h.assertTrue(level.hasChunksAt(from, to), frame.id() + " incomplete test area from " + from + " to " + to);
+    }
+
+    /** Record the first bad cell before the fixture is cleared. Test coordinates include the template rotation. */
+    private static String explain(GameTestHelper h, FormGameTest.Frame frame, MultiblockPattern pattern) {
+        var missing = FormSearch.missing(pattern, (x, y, z) ->
+                MultiblockService.info(h.getBlockState(frame.controller().offset(x, y, z))), 0);
+        if (missing.isEmpty()) {
+            var spec = FormTable.INSTANCE.get(frame.id()).orElseThrow();
+            return "All cells match. Expected " + spec.tool() + ", held " + frame.hammer();
+        }
+        var first = missing.getFirst();
+        var at = frame.controller().offset(first.dx(), first.dy(), first.dz());
+        return missing.size() + " mismatches. First " + first.key() + " at " + h.absolutePos(at)
+                + " expected " + pattern.keys().get(first.key()) + ", found " + h.getBlockState(at);
     }
 
     private static void sift(GameTestHelper h, HandProcess job, FormedMasterBlockEntity m) {

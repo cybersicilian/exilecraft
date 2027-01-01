@@ -14,7 +14,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.*;
-import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 /** A removable mounting over a cut, plus a channel, socket stones and a passive inscription. */
 public final class WandFittings {
@@ -44,7 +43,7 @@ public final class WandFittings {
     static VesselHolder.Frame frame(ItemStack stack,boolean staff) {
         var parts=read(stack);
         return new VesselHolder.Frame(Vessels.cut(stack,staff),parts.orElse(Build.BARE),
-                ToolStack.from(stack).isBroken(),parts.isPresent(),stack.has(installed.get()));
+                Vessels.readTool(stack).isBroken(),parts.isPresent(),stack.has(installed.get()));
     }
     /** One blank first, then the listed loose materials. Missing optional material makes its one recipe unavailable. */
     static List<String> materials(Part part) {

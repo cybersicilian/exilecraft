@@ -25,7 +25,6 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
 import slimeknights.tconstruct.library.tools.item.ModifiableItem;
-import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 /**
  * A wand or a staff (#736): a Tinkers tool that casts its deck. Use plays the next cast with the stats its parts give
@@ -70,7 +69,7 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (ToolStack.from(stack).isBroken()) return InteractionResultHolder.fail(stack);
+        if (Vessels.readTool(stack).isBroken()) return InteractionResultHolder.fail(stack);
         if (staff && !bothHandsFree(player, hand)) {
             if (player instanceof ServerPlayer sp) com.cybersicilian.exile_core.cue.Cue.no(sp, Why.WRONG_TOOL);
             return InteractionResultHolder.fail(stack);
@@ -97,14 +96,14 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
             CastHandling.tap(stack, entity, timeLeft);
             return;
         }
-        if (!(entity instanceof ServerPlayer p) || ToolStack.from(stack).isBroken()) return;
+        if (!(entity instanceof ServerPlayer p) || Vessels.readTool(stack).isBroken()) return;
         if (!bothHandsFree(p, p.getUsedItemHand())) return;
         CastHandling.release(p, stats(stack), HOLD-timeLeft);
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (!staff && entity instanceof ServerPlayer p && !ToolStack.from(stack).isBroken())
+        if (!staff && entity instanceof ServerPlayer p && !Vessels.readTool(stack).isBroken())
             DeckRuntime.use(p,p.getUsedItemHand(),stats(stack));
         return stack;
     }
