@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 15:01 MST, by codex-mcp-client: Added GTNH stock and hand filing in e15b0e32eb (#3860). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 15:01 MST, by codex-mcp-client: Added .11 machines, Veil Series, agreements and espionage in 7a61359858 (#3859). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -78,7 +78,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Chemistry #3852](https://github.com/cybersicilian/exilecraft/issues/3852).** The animal tether has an ID-specific C H O N S makeup; lead metal rows retain Pb. Solver and 69 wiki tests passed. Full table regeneration and rendered wiki verification remain open: the worktree lacks fetched pack jars and the generator reported missing chart elements. Regenerate with the verified pack inputs, compare all rows, and check the tether and metal pages before closing #3852.
 
-**2027-01-01 · [.11 Lab Bench](docs/materials/lab-bench.md) · [#3859][3859].** Opt-in trials, specimens and private notes. 38 Java and 15 Python tests passed. Keep .10 off.
+**2027-01-01 · [.11 Lab Bench](docs/materials/lab-bench.md) · [#3859][3859].** Machines, Veil Series, agreements and espionage. 49 Java tests passed. Off on .10.
 
 **2026-12-31 · [Focus Textures #3857](https://github.com/cybersicilian/exilecraft/issues/3857).** Pinned 1.5.0 and upstream 1.5.4 archives match published SHA-512 hashes; 1.5.4 contains both missing PNGs. Modrinth lists LGPL-2.1-only; asset-specific permission and owner choice remain open. Core’s always-on `mod_look` is a candidate delivery path. The pinned original rituals and pack Love and Fertility override specify Mystic Core; effective in-game behavior is unverified. Keep 1.5.0 pinned; do not ship copied assets until permission and owner approval. No client, normal-pack log or wiki stock render check has run.
 
@@ -124,7 +124,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 - Blocked, M, #3860 — Check hand filing, gear pours, press ownership, legacy molds and supported basins on .10.
 
-- Agents, XL, [#3859][3859] — Verify two-player trials, vise, roles, reload and switch off.
+- Agents, XL, [#3859][3859] — Verify powered chains, privacy, vise, reload and .10 off.
 
 - Blocked, M, #3858 — Check worker programs, native fallback and all seven targets in the next authorized build.
 
@@ -476,7 +476,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - #3860 — Keep forging primary and Tinkers in charge of piped pours. The vise and shop share cuts so material, temper and GTNH yields agree.
 
-- [#3859][3859] — Keep native grants, fixed stock and slot stamps. Require repeats. Samples omit methods.
+- [#3859][3859] — Keep native costs and identities. Share future reports with continuous consent.
 
 [3859]: https://github.com/cybersicilian/exilecraft/issues/3859
 
@@ -495,6 +495,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 15:01 MST** · codex-mcp-client · `h-33ba30` — Added .11 machines, Veil Series, agreements and espionage in 7a61359858 (#3859). **Next:** Verify powered chains, two-player privacy and .10 off under #3859.
 - **2027-01-01 15:01 MST** · codex-mcp-client · `h-037dae` — Added GTNH stock and hand filing in e15b0e32eb (#3860). **Next:** Keep #3838 on hold.
 - **2027-01-01 14:50 MST** · codex-mcp-client · `h-463980` — Linked 85 Ledger entries to 57 multiblock families, with a Sifter tutorial and a recommendation for each act (#3793). **Next:** Check Shift + Enter, return, holograms and shared Sifter credit in the next combined build under #3793.
 - **2027-01-01 14:40 MST** · codex-mcp-client · `h-b7c4f2` — Inventory Recipes beside player and worn-pack inventories (#3862). **Next:** Check first-open timing, layout and input on the next authorized client after #3838 clearance. **Issues:** opened #3862.
