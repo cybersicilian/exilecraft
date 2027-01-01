@@ -420,7 +420,8 @@
       "recipe_items": [
         "create:item_vault",
         "create:andesite_funnel"
-      ]
+      ],
+      "operates": "create:item_vault"
     },
     "jungle_temple": {
       "pillar": "explore",
@@ -1545,7 +1546,8 @@
           "match": "createbigcannons:bronze_cannon_chamber",
           "say": "A bored bronze chamber"
         }
-      ]
+      ],
+      "operates": "createbigcannons:cannon_drill"
     },
     "powder_room": {
       "pillar": "store",
@@ -2510,6 +2512,117 @@
         "alexscaves:azure_neodymium_ingot",
         "alexscaves:hologram_projector"
       ]
+    },
+    "post_seismic_listening_station": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:note_block",
+      "title": "Seismic Listening Station",
+      "description": "Face the plan toward the approach. Place Fire Control on the barrel. Use it empty-handed to commission or inspect the post. Follow the needles to revealed attackers.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/seismic_listening_station",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "post_ballista_tower": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:spectral_arrow",
+      "title": "Ballista Tower",
+      "description": "Face the plan toward the approach. Place Arrow Turret on the barrel. Use it empty-handed to commission or inspect the post. The tower fires heavy critical arrows.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/ballista_tower",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:arrow_turret"
+      ]
+    },
+    "post_artillery_battery": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:tnt",
+      "title": "Artillery Battery",
+      "description": "Face the plan toward the approach. Place Fire Control on the barrel. Use it empty-handed to commission or inspect the post. Watch the lift cycle with each shot.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/artillery_battery",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "install_casting_sand": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "createbigcannons:casting_sand",
+      "title": "Cannon Casting",
+      "description": "Carry the Casting Sand. Hold Shift over the item for construction details. Once cool, remove the casting sand and take the unbored pieces to the Cannon Drill.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "createbigcannons:casting_sand",
+          "say": "Carry the Casting Sand"
+        }
+      ],
+      "exists": [
+        "createbigcannons:casting_sand"
+      ],
+      "recipe_items": [
+        "createbigcannons:casting_sand"
+      ],
+      "operates": "createbigcannons:casting_sand"
+    },
+    "install_mellarium_base": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "complicated_bees:mellarium_base",
+      "title": "Mellarium",
+      "description": "Carry the Mellarium Base. Hold Shift over the item for construction details. Collect combs and offspring through the output module.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "complicated_bees:mellarium_base",
+          "say": "Carry the Mellarium Base"
+        }
+      ],
+      "exists": [
+        "complicated_bees:mellarium_base"
+      ],
+      "recipe_items": [
+        "complicated_bees:mellarium_base"
+      ],
+      "operates": "complicated_bees:mellarium_base"
     }
   }
 }

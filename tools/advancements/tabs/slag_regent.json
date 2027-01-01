@@ -75,7 +75,8 @@
           "say": "Place a foundry controller"
         }
       ],
-      "required": false
+      "required": false,
+      "operates": "tconstruct:foundry_controller"
     },
     "fortress": {
       "pillar": "explore",
@@ -1378,6 +1379,171 @@
       "requires": [
         "alexsmobs"
       ]
+    },
+    "post_grave_bell": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:bell",
+      "title": "Grave Bell",
+      "description": "Face the plan toward the approach. Place Fire Control on the barrel. Use it empty-handed to commission or inspect the post. A temporary soul pursues an enemy until it hits an obstruction or fades..",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/grave_bell",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "install_blastbrick_reinforced": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "immersiveengineering:blastbrick_reinforced",
+      "title": "Improved Blast Furnace",
+      "description": "Carry the Reinforced Blast Brick. Hold Shift over the item for construction details. Collect steel at the front and slag at the back.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "immersiveengineering:blastbrick_reinforced",
+          "say": "Carry the Reinforced Blast Brick"
+        }
+      ],
+      "exists": [
+        "immersiveengineering:blastbrick_reinforced"
+      ],
+      "recipe_items": [
+        "immersiveengineering:blastbrick_reinforced"
+      ],
+      "operates": "immersiveengineering:blastbrick_reinforced"
+    },
+    "install_blastfurnace_preheater": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "immersiveengineering:blastfurnace_preheater",
+      "title": "Blast Furnace Preheater",
+      "description": "Carry the Blastfurnace Preheater. Hold Shift over the item for construction details. Check the furnace for faster steel batches.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "immersiveengineering:blastfurnace_preheater",
+          "say": "Carry the Blastfurnace Preheater"
+        }
+      ],
+      "exists": [
+        "immersiveengineering:blastfurnace_preheater"
+      ],
+      "recipe_items": [
+        "immersiveengineering:blastfurnace_preheater"
+      ],
+      "operates": "immersiveengineering:blastfurnace_preheater"
+    },
+    "install_ara_vitae": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "neovitae:ara_vitae",
+      "title": "Blood Altar",
+      "description": "Carry the Ara Vitae. Hold Shift over the item for construction details. Take the transformed offering.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "neovitae:ara_vitae",
+          "say": "Carry the Ara Vitae"
+        }
+      ],
+      "exists": [
+        "neovitae:ara_vitae"
+      ],
+      "recipe_items": [
+        "neovitae:ara_vitae"
+      ],
+      "operates": "neovitae:ara_vitae"
+    },
+    "install_altar_infusion": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "vampirism:altar_infusion",
+      "title": "Altar of Infusion",
+      "description": "Carry the Altar of Infusion. Hold Shift over the item for construction details. Check your vampire level when the rite ends.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "vampirism:altar_infusion",
+          "say": "Carry the Altar of Infusion"
+        }
+      ],
+      "exists": [
+        "vampirism:altar_infusion"
+      ],
+      "recipe_items": [
+        "vampirism:altar_infusion"
+      ],
+      "operates": "vampirism:altar_infusion"
+    },
+    "install_dark_altar": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "goety:dark_altar",
+      "title": "Dark Altar",
+      "description": "Carry the Dark Altar. Hold Shift over the item for construction details. Collect the ritual product at the altar or check for the summoned servant.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "goety:dark_altar|goety:dark_altar_blackstone|goety:dark_altar_crypt_stone|goety:dark_altar_deepslate|goety:dark_altar_end_stone|goety:dark_altar_highrock|goety:dark_altar_marble|goety:dark_altar_nether_brick|goety:dark_altar_ominous_stone|goety:dark_altar_prismarine|goety:dark_altar_stone",
+          "say": "Carry the Dark Altar"
+        }
+      ],
+      "exists": [
+        "goety:dark_altar"
+      ],
+      "recipe_items": [
+        "goety:dark_altar"
+      ],
+      "operates": "goety:dark_altar"
+    },
+    "install_thruster": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "createpropulsion:thruster",
+      "title": "Large Thruster",
+      "description": "Carry the Thruster. Hold Shift over the item for construction details. Check the direction of thrust before extending the bank.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "createpropulsion:thruster",
+          "say": "Carry the Thruster"
+        }
+      ],
+      "exists": [
+        "createpropulsion:thruster"
+      ],
+      "recipe_items": [
+        "createpropulsion:thruster"
+      ],
+      "operates": "createpropulsion:thruster"
     }
   }
 }

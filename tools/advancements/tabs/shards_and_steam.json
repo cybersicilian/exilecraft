@@ -95,7 +95,8 @@
         "create:steam_engine",
         "create:fluid_tank",
         "create:mechanical_pump"
-      ]
+      ],
+      "operates": "create:steam_engine"
     },
     "arm": {
       "pillar": "store",
@@ -765,7 +766,8 @@
           "match": "create:blaze_burner|#create:passive_boiler_heaters",
           "say": "Put heat under it"
         }
-      ]
+      ],
+      "operates": "create:fluid_tank"
     },
     "harmonizer": {
       "pillar": "settle",
@@ -1115,7 +1117,8 @@
           "say": "Crushed raw gold",
           "match": "create:crushed_raw_gold"
         }
-      ]
+      ],
+      "operates": "create:crushing_wheel"
     },
     "pit_maintenance": {
       "parent": "pit_crush",
@@ -2679,6 +2682,30 @@
       "requires": [
         "irons_spellbooks"
       ]
+    },
+    "working_the_line": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "exile_core:brass_machine_core",
+      "title": "Working the Line",
+      "description": "Complete any production route. Point a wall-mounted Smart Observer at each working station and put a separate Machine Core behind each observer. Use a book on a core to read its available routes.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:production_route",
+          "match": "*",
+          "say": "Complete a production route"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:brass_machine_core",
+        "create:content_observer",
+        "minecraft:book"
+      ],
+      "operates": "exile_core:brass_machine_core"
     }
   }
 }

@@ -3,7 +3,9 @@ import json
 import unittest
 from pathlib import Path
 
+from advancement_operations import FIELDS
 from advancement_plans import attach
+from ids import Ids
 from test_act_multiblocks import frames
 from walk import Player, load
 
@@ -24,6 +26,8 @@ class AdvancementPlans(unittest.TestCase):
     def test_all_families_and_only_their_unlock_acts(self):
         expected = {(family, act) for act, family, _, _ in frames()}
         expected.update({("exile_core:factory_hall", 9), ("exile_core:storehouse", 0)})
+        for path in ROOT.glob("mods/*/src/main/resources/data/*/exile/multiblocks/fortifications/*.json"):
+            expected.add(("exile_core:fortifications/" + path.stem, json.loads(path.read_text())["act"]))
         actual = {(p["family"], p["act"]) for p in self.plans.values()}
         self.assertEqual(expected, actual)
         for key in self.routes:
@@ -36,6 +40,71 @@ class AdvancementPlans(unittest.TestCase):
             self.assertIn(plan["title"], {self.routes[k]["title"] for k in tab["nodes"]
                                          if k in self.plans and self.plans[k]["family"] == plan["family"]})
             self.assertEqual(set(plan), {"act", "family", "title"})
+
+    def test_first_run_in_the_unlock_act_and_after_earning(self):
+        by_act = {t["act"]: {self.routes[key]["operation"] for key in t["nodes"]
+                             if "operation" in self.routes.get(key, {})} for t in self.tabs}
+        for step, route in self.routes.items():
+            if step.endswith("/root"):
+                self.assertNotIn("operation", route)
+                continue
+            if plan := route.get("plan"):
+                self.assertIn(route["operation"], by_act[plan["act"]], step)
+            if prefix := route.get("operation"):
+                for key in FIELDS:
+                    self.assertTrue(self.lang[prefix + "." + key].strip(), step)
+        assets = ROOT / "mods/exile-core/src/main/resources/assets/exile_core"
+        for row in json.loads((assets / "installations.json").read_text()):
+            controllers = {row["host"]} if row.get("host") else set(row["recipes"].values())
+            self.assertTrue(any("exile_core.adv.operation." + c.replace(":", ".") in by_act[row["act"]]
+                                for c in controllers), row["name"])
+        ids = Ids.load()
+        data = assets.parents[1] / "data/exile_core/exile"
+        for frame in json.loads((data / "native_frames.json").read_text()).values():
+            host = frame["block"]
+            row = ids.look("item", host)
+            prefix = "exile_core.adv.operation." + host.replace(":", ".")
+            if row.change in {"hide", "cut", "merge"}:
+                self.assertNotIn(prefix, set().union(*by_act.values()), host)
+            else:
+                self.assertIn(prefix, by_act[row.act], host)
+
+    def test_inspect_and_run_are_separate_optional_actions(self):
+        for tab in self.tabs:
+            for step in tab["nodes"]:
+                if not ("/post_" in step or "/install_" in step or step.endswith("/working_the_line")):
+                    continue
+                self.assertNotIn(step, tab["required"])
+                route = self.routes[step]
+                self.assertIn("operation", route)
+                c = self.advs[step]["criteria"]["c0"]
+                if "/post_" in step:
+                    self.assertEqual(c["conditions"]["trigger"], "exile_core:commissioned")
+                    self.assertEqual(c["conditions"]["match"], route["plan"]["family"])
+                    self.assertEqual(tab["act"], route["plan"]["act"])
+                elif "/install_" in step:
+                    self.assertEqual(c["trigger"], "exile_core:holding")
+                    self.assertIn(route["icon"], route["items"])
+                else:
+                    self.assertEqual(c["conditions"]["trigger"], "exile_core:production_route")
+                    self.assertEqual(tab["act"], 2)
+
+    def test_first_batch_and_next_route(self):
+        def words(step, field):
+            return self.lang[self.routes[step]["operation"] + "." + field]
+        self.assertEqual(words(LAND + "frame_gravel_riddle", "supply"), "3 × Gravel → 1 × Flint.")
+        self.assertIn("Hand Crank", words(LAND + "sifter_frame", "run"))
+        self.assertIn("Cinnabar Dust", words("exile_frontier:wither/frame_relay_stripper", "supply"))
+        self.assertIn("Resistance for 2 min", words("exile_frontier:ender_dragon/frame_void_anchor", "supply"))
+        self.assertIn("Enderic Laser", words("exile_frontier:wither/frame_deep_bore", "run"))
+        data = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/production_routes"
+        job = json.loads((data / "workshops.json").read_text())["millstone_screening"]
+        step = "exile_frontier:shards_and_steam/working_the_line"
+        for part in ("feed", "extra", "product"):
+            stack = job[part]
+            self.assertIn(f"{stack['count']} {stack['item'].split(':')[1]}",
+                          words(step, "result" if part == "product" else "supply"))
+        self.assertIn(job["name"], words(LAND + "sifter_frame", "next"))
 
     def test_variants_routes_and_trades(self):
         for step, family, act in (

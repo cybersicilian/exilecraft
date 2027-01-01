@@ -28,7 +28,8 @@
           "match": "goety:dark_altar",
           "say": "Place a dark altar"
         }
-      ]
+      ],
+      "operates": "goety:dark_altar"
     },
     "servant": {
       "parent": "dark_altar",
@@ -64,7 +65,8 @@
           "match": "neovitae:ara_vitae",
           "say": "Place a blood altar"
         }
-      ]
+      ],
+      "operates": "neovitae:ara_vitae"
     },
     "sigil": {
       "parent": "blood_altar",

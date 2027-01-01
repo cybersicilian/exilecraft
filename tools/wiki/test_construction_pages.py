@@ -61,6 +61,15 @@ class ConstructionTests(unittest.TestCase):
         self.assertIn('href="#kiln_2_mirrored"', self.pages["build-exile-core-kiln.html"])
         self.assertGreaterEqual(len(plans.families["hbm:rbmk"]), 17)
 
+    def test_first_run_on_goals_and_plans(self):
+        self.assertIn("class=", self.pages["build-exile-core-fortifications-frost-spire.html"])
+        for host in self.plans.families:
+            self.assertIn("<h2>First Run</h2>", self.pages[address(host) + ".html"])
+        for key, instructions in self.plans.instructions.items():
+            page = self.plans.annotate(key + ".html", "<article><h1>Goal</h1></article>")
+            self.assertIn(instructions, page, key)
+        self.assertIn("16 RPM", self.pages["build-exile-core-power-loom.html"])
+
     def test_links_and_anchors(self):
         field = json.loads((HERE / "field/sections/blueprints.json").read_text())
         self.assertIn("field-pin-a-building-guide", {row["slug"] for row in field})

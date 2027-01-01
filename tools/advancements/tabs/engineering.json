@@ -131,7 +131,8 @@
         "exile_core:iron_gear",
         "create:chute",
         "create:crushing_wheel"
-      ]
+      ],
+      "operates": "create:mechanical_crafter"
     },
     "bronze_upgrade": {
       "parent": "upgrade",

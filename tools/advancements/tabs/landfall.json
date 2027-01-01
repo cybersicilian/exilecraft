@@ -2740,7 +2740,8 @@
         "create:windmill_bearing",
         "exile_core:installation_sail_boss",
         "exile_core:wooden_peg"
-      ]
+      ],
+      "operates": "create:windmill_bearing"
     },
     "mill_coop": {
       "pillar": "power",
@@ -2774,7 +2775,8 @@
       ],
       "after": [
         "mill_loft"
-      ]
+      ],
+      "operates": "create:windmill_bearing"
     },
     "sifter_mesh": {
       "pillar": "make",

@@ -170,6 +170,8 @@ public final class Fortification {
             var fault=pos.offset(survey.firstFault());
             info=survey.missing()+" missing · repair at "+fault.toShortString();
         } else {
+            // A complete reinspection counts for shared posts and older saves too.
+            com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:commissioned", id.toString());
             var mode=be.settings().stoodDown()?Component.translatable("exile_core.machine.post.hold")
                     :needsFuel && plan.fuel()!=null?Component.translatable("exile_core.machine.post.supply",plan.fuel().label())
                     :Component.translatable("exile_core.machine.post.ready");

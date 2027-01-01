@@ -7,9 +7,6 @@
   "plan_step": "frame_descent_rig",
   "icon": "minecraft:end_rod",
   "background": "exile_core:textures/gui/advancements/backgrounds/ender_dragon.png",
-  "gaps": {
-    "magic": "The ender school, the Ender Source Jar and the archmage's book all need the End, so the step is Act 9's: above_the_sky/ender_jar."
-  },
   "signature": {
     "node": "autocraft",
     "type": "recursion",
@@ -105,7 +102,8 @@
           "say": "Place an infusion altar"
         }
       ],
-      "required": false
+      "required": false,
+      "operates": "mysticalagriculture:infusion_altar"
     },
     "network": {
       "pillar": "store",
@@ -131,7 +129,8 @@
       "flags": [
         "me_network"
       ],
-      "required": false
+      "required": false,
+      "operates": "ae2:controller"
     },
     "storage_bus": {
       "pillar": "store",
@@ -349,7 +348,8 @@
       ],
       "after": [
         "nether_star"
-      ]
+      ],
+      "operates": "celestech:rocket_shipyard"
     },
     "reactor": {
       "pillar": "power",
@@ -368,7 +368,8 @@
           "match": "oritech:reactor_controller",
           "say": "Place a reactor controller"
         }
-      ]
+      ],
+      "operates": "oritech:reactor_controller"
     },
     "airship": {
       "pillar": "move",
@@ -557,7 +558,8 @@
           "match": "oritech:atomic_forge_block",
           "say": "Place an atomic forge"
         }
-      ]
+      ],
+      "operates": "oritech:atomic_forge_block"
     },
     "machine_addons": {
       "pillar": "make",
@@ -626,7 +628,8 @@
           "match": "celestech:gas_centrifuge",
           "say": "Place a gas centrifuge"
         }
-      ]
+      ],
+      "operates": "celestech:gas_centrifuge"
     },
     "draconium": {
       "pillar": "make",
@@ -656,7 +659,8 @@
           "say": "A fusion crafting core"
         }
       ],
-      "required": false
+      "required": false,
+      "operates": "draconicevolution:crafting_core"
     },
     "energy_core": {
       "pillar": "power",
@@ -671,7 +675,8 @@
           "say": "An Energy Core"
         }
       ],
-      "required": false
+      "required": false,
+      "operates": "draconicevolution:energy_core"
     },
     "singularity": {
       "pillar": "store",
@@ -1223,6 +1228,459 @@
       "recipe_items": [
         "alexscaves:radon_lamp_blue"
       ]
+    },
+    "post_arcane_shield_generator": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:amethyst_cluster",
+      "title": "Arcane Shield Generator",
+      "description": "Face the plan toward the approach. Place Fire Control on the barrel. Use it empty-handed to commission or inspect the post. The shield intercepts incoming hostile projectiles.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/arcane_shield_generator",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "install_shrinker_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:shrinker_block",
+      "title": "Addon Splicer",
+      "description": "Carry the Addon Splicer. Hold Shift over the item for construction details. Take the upgraded addon and fit it to a compatible machine.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:shrinker_block",
+          "say": "Carry the Addon Splicer"
+        }
+      ],
+      "exists": [
+        "oritech:shrinker_block"
+      ],
+      "recipe_items": [
+        "oritech:shrinker_block"
+      ],
+      "operates": "oritech:shrinker_block"
+    },
+    "install_big_solar_panel_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:big_solar_panel_block",
+      "title": "Big Solar Panel",
+      "description": "Carry the Big Solar Panel. Hold Shift over the item for construction details. Draw FE from storage to run machines after dark.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:big_solar_panel_block",
+          "say": "Carry the Big Solar Panel"
+        }
+      ],
+      "exists": [
+        "oritech:big_solar_panel_block"
+      ],
+      "recipe_items": [
+        "oritech:big_solar_panel_block"
+      ],
+      "operates": "oritech:big_solar_panel_block"
+    },
+    "install_accelerator_controller": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:accelerator_controller",
+      "title": "Particle Accelerator",
+      "description": "Carry the Accelerator Controller. Hold Shift over the item for construction details. Watch the detector and empty the collection point after each successful run.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:accelerator_controller",
+          "say": "Carry the Accelerator Controller"
+        }
+      ],
+      "exists": [
+        "oritech:accelerator_controller"
+      ],
+      "recipe_items": [
+        "oritech:accelerator_controller"
+      ],
+      "operates": "oritech:accelerator_controller"
+    },
+    "install_assembler_matrix_frame": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "extendedae:assembler_matrix_frame",
+      "title": "Assembler Matrix",
+      "description": "Carry the Assembler Matrix Frame. Hold Shift over the item for construction details. Request a patterned item from the terminal.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "extendedae:assembler_matrix_frame",
+          "say": "Carry the Assembler Matrix Frame"
+        }
+      ],
+      "exists": [
+        "extendedae:assembler_matrix_frame"
+      ],
+      "recipe_items": [
+        "extendedae:assembler_matrix_frame"
+      ],
+      "operates": "extendedae:assembler_matrix_frame"
+    },
+    "install_dragonforge_fire_core_disabled": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "iceandfire:dragonforge_fire_core_disabled",
+      "title": "Fire Dragonforge",
+      "description": "Carry the Fire Dragonforge Core. Hold Shift over the item for construction details. Take Fire Dragonsteel from the core when forging finishes.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "iceandfire:dragonforge_fire_core_disabled",
+          "say": "Carry the Fire Dragonforge Core"
+        }
+      ],
+      "exists": [
+        "iceandfire:dragonforge_fire_core_disabled"
+      ],
+      "recipe_items": [
+        "iceandfire:dragonforge_fire_core_disabled"
+      ],
+      "operates": "iceandfire:dragonforge_fire_core_disabled"
+    },
+    "install_dragonforge_ice_core_disabled": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "iceandfire:dragonforge_ice_core_disabled",
+      "title": "Ice Dragonforge",
+      "description": "Carry the Ice Dragonforge Core. Hold Shift over the item for construction details. Take Ice Dragonsteel from the core when forging finishes.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "iceandfire:dragonforge_ice_core_disabled",
+          "say": "Carry the Ice Dragonforge Core"
+        }
+      ],
+      "exists": [
+        "iceandfire:dragonforge_ice_core_disabled"
+      ],
+      "recipe_items": [
+        "iceandfire:dragonforge_ice_core_disabled"
+      ],
+      "operates": "iceandfire:dragonforge_ice_core_disabled"
+    },
+    "install_dragonforge_lightning_core_disabled": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "iceandfire:dragonforge_lightning_core_disabled",
+      "title": "Lightning Dragonforge",
+      "description": "Carry the Lightning Dragonforge Core. Hold Shift over the item for construction details. Take Lightning Dragonsteel from the core when forging finishes.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "iceandfire:dragonforge_lightning_core_disabled",
+          "say": "Carry the Lightning Dragonforge Core"
+        }
+      ],
+      "exists": [
+        "iceandfire:dragonforge_lightning_core_disabled"
+      ],
+      "recipe_items": [
+        "iceandfire:dragonforge_lightning_core_disabled"
+      ],
+      "operates": "iceandfire:dragonforge_lightning_core_disabled"
+    },
+    "install_gaia_pylon": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "botania:gaia_pylon",
+      "title": "Gaia Guardian Arena",
+      "description": "Carry the Gaia Pylon. Hold Shift over the item for construction details. Defeat the Gaia Guardian and collect Gaia Spirits for advanced Botania crafts.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "botania:gaia_pylon",
+          "say": "Carry the Gaia Pylon"
+        }
+      ],
+      "exists": [
+        "botania:gaia_pylon"
+      ],
+      "recipe_items": [
+        "botania:gaia_pylon"
+      ],
+      "operates": "botania:gaia_pylon"
+    },
+    "install_energy_core_stabilizer": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "draconicevolution:energy_core_stabilizer",
+      "title": "Core Stabilizer",
+      "description": "Carry the Energy Core Stabilizer. Hold Shift over the item for construction details. Check the core’s stored charge.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "draconicevolution:energy_core_stabilizer",
+          "say": "Carry the Energy Core Stabilizer"
+        }
+      ],
+      "exists": [
+        "draconicevolution:energy_core_stabilizer"
+      ],
+      "recipe_items": [
+        "draconicevolution:energy_core_stabilizer"
+      ],
+      "operates": "draconicevolution:energy_core_stabilizer"
+    },
+    "install_launch_platform": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:launch_platform",
+      "title": "Launch Platform",
+      "description": "Carry the Launch Platform. Hold Shift over the item for construction details. Track the flight and unload the returning asteroid resources before sending another rocket.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:launch_platform",
+          "say": "Carry the Launch Platform"
+        }
+      ],
+      "exists": [
+        "celestech:launch_platform"
+      ],
+      "recipe_items": [
+        "celestech:launch_platform"
+      ],
+      "operates": "celestech:launch_platform"
+    },
+    "install_cryogenizer": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:cryogenizer",
+      "title": "Cryogenizer",
+      "description": "Carry the Cryogenizer. Check the recipe for parts. Pump the chilled output into storage.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:cryogenizer",
+          "say": "Carry the Cryogenizer"
+        }
+      ],
+      "exists": [
+        "celestech:cryogenizer"
+      ],
+      "recipe_items": [
+        "celestech:cryogenizer"
+      ],
+      "operates": "celestech:cryogenizer"
+    },
+    "install_implant_table": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:implant_table",
+      "title": "Implant Table",
+      "description": "Carry the Implant Table. Check the recipe for parts. Bring the completed implant to the Surgery Chair.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:implant_table",
+          "say": "Carry the Implant Table"
+        }
+      ],
+      "exists": [
+        "celestech:implant_table"
+      ],
+      "recipe_items": [
+        "celestech:implant_table"
+      ],
+      "operates": "celestech:implant_table"
+    },
+    "install_magnetic_rolling_mill": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:magnetic_rolling_mill",
+      "title": "Magnetic Rolling Mill",
+      "description": "Carry the Magnetic Rolling Mill. Check the recipe for parts. Take 1 Solar Alloy Plate.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:magnetic_rolling_mill",
+          "say": "Carry the Magnetic Rolling Mill"
+        }
+      ],
+      "exists": [
+        "celestech:magnetic_rolling_mill"
+      ],
+      "recipe_items": [
+        "celestech:magnetic_rolling_mill"
+      ],
+      "operates": "celestech:magnetic_rolling_mill"
+    },
+    "install_pem_electrolyzer": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:pem_electrolyzer",
+      "title": "PEM Electrolyzer",
+      "description": "Carry the PEM Electrolyzer. Check the recipe for parts. Collect 100 mB hydrogen and 50 mB oxygen.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:pem_electrolyzer",
+          "say": "Carry the PEM Electrolyzer"
+        }
+      ],
+      "exists": [
+        "celestech:pem_electrolyzer"
+      ],
+      "recipe_items": [
+        "celestech:pem_electrolyzer"
+      ],
+      "operates": "celestech:pem_electrolyzer"
+    },
+    "install_structure_loader": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:structure_loader",
+      "title": "Structure Loader",
+      "description": "Carry the Structure Loader. Check the recipe for parts. Place the package on a clear site.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:structure_loader",
+          "say": "Carry the Structure Loader"
+        }
+      ],
+      "exists": [
+        "celestech:structure_loader"
+      ],
+      "recipe_items": [
+        "celestech:structure_loader"
+      ],
+      "operates": "celestech:structure_loader"
+    },
+    "install_surgery_chair": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:surgery_chair",
+      "title": "Surgery Chair",
+      "description": "Carry the Surgery Chair. Check the recipe for parts. Check the fitted implant and its effect before making another for that slot.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:surgery_chair",
+          "say": "Carry the Surgery Chair"
+        }
+      ],
+      "exists": [
+        "celestech:surgery_chair"
+      ],
+      "recipe_items": [
+        "celestech:surgery_chair"
+      ],
+      "operates": "celestech:surgery_chair"
+    },
+    "install_tracking_antenna": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:tracking_antenna",
+      "title": "Tracking Antenna",
+      "description": "Carry the Tracking Antenna. Check the recipe for parts. Track the mining mission and recover cargo when the rocket returns.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:tracking_antenna",
+          "say": "Carry the Tracking Antenna"
+        }
+      ],
+      "exists": [
+        "celestech:tracking_antenna"
+      ],
+      "recipe_items": [
+        "celestech:tracking_antenna"
+      ],
+      "operates": "celestech:tracking_antenna"
+    },
+    "install_unstable_container": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:unstable_container",
+      "title": "Schrödinger’s Safe",
+      "description": "Carry the Schrödinger’s Safe. Check the recipe for parts. Retrieve the stored stack at the safe.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:unstable_container",
+          "say": "Carry the Schrödinger’s Safe"
+        }
+      ],
+      "exists": [
+        "oritech:unstable_container"
+      ],
+      "recipe_items": [
+        "oritech:unstable_container"
+      ],
+      "operates": "oritech:unstable_container"
     }
   }
 }

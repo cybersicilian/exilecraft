@@ -104,7 +104,12 @@
     "exile_frontier:first_spark/storehouse",
     "exile_frontier:first_spark/regulated",
     "exile_frontier:first_spark/fieldwork_telecore",
-    "exile_frontier:first_spark/fieldwork_holocoder"
+    "exile_frontier:first_spark/fieldwork_holocoder",
+    "exile_frontier:first_spark/post_seismic_listening_station",
+    "exile_frontier:first_spark/post_ballista_tower",
+    "exile_frontier:first_spark/post_artillery_battery",
+    "exile_frontier:first_spark/install_casting_sand",
+    "exile_frontier:first_spark/install_mellarium_base"
   ],
   "required": [
     "exile_frontier:first_spark/overhead",

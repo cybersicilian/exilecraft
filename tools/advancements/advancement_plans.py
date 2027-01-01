@@ -9,12 +9,14 @@ WORKED = "exile_core:worked_frame"
 
 def catalog(root: Path) -> dict[str, tuple[str, int]]:
     layouts = {}
-    for path in root.glob("mods/*/src/main/resources/data/*/exile/multiblocks/*.json"):
+    for path in root.glob("mods/*/src/main/resources/data/*/exile/multiblocks/**/*.json"):
+        folder = next(p for p in path.parents if p.name == "multiblocks")
+        name = path.relative_to(folder).with_suffix("").as_posix()
         data = json.loads(path.read_text(encoding="utf-8"))
-        namespace = path.parents[2].name
-        family = data.get("form", {}).get("group") or path.stem
+        namespace = folder.parents[1].name
+        family = data.get("form", {}).get("group") or name
         act = data.get("act", data.get("upgrades", {}).get("act", 1))
-        layouts[f"{namespace}:{path.stem}"] = (f"{namespace}:{family}", act)
+        layouts[f"{namespace}:{name}"] = (f"{namespace}:{family}", act)
     return layouts
 
 
@@ -34,7 +36,7 @@ def attach(root: str, tabs: list[dict], routes: dict, problems: list[str]) -> No
                 targets.add(layouts[node["plan"]])
             for c in node.get("criteria", []):
                 event = c.get("trigger")
-                if c["kind"] != "hint" or event not in (FORMED, WORKED):
+                if c["kind"] != "hint" or event not in (FORMED, WORKED, "exile_core:commissioned"):
                     continue
                 for pattern in c.get("match", "").split("|"):
                     pattern = pattern.strip()

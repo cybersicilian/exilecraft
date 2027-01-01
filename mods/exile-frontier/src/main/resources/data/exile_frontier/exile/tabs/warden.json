@@ -68,7 +68,8 @@
     "exile_frontier:warden/frame_gas_wash_plant",
     "exile_frontier:warden/quiet",
     "exile_frontier:warden/fieldwork_sky_samples",
-    "exile_frontier:warden/fieldwork_sky_pool"
+    "exile_frontier:warden/fieldwork_sky_pool",
+    "exile_frontier:warden/install_heavy_engineering"
   ],
   "required": [
     "exile_frontier:warden/excavator",

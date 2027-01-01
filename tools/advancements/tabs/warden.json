@@ -1229,6 +1229,30 @@
         "aether",
         "botania"
       ]
+    },
+    "install_heavy_engineering": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "immersiveengineering:heavy_engineering",
+      "title": "Excavator and Bucket Wheel",
+      "description": "Carry the Heavy Engineering Block. Hold Shift over the item for construction details. Collect the deposit’s ores and route them to washing or smelting.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "immersiveengineering:heavy_engineering",
+          "say": "Carry the Heavy Engineering Block"
+        }
+      ],
+      "exists": [
+        "immersiveengineering:heavy_engineering"
+      ],
+      "recipe_items": [
+        "immersiveengineering:heavy_engineering"
+      ],
+      "operates": "immersiveengineering:heavy_engineering"
     }
   }
 }

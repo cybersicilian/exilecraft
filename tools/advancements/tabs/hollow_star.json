@@ -378,7 +378,8 @@
           "say": "A reactor core"
         }
       ],
-      "required": false
+      "required": false,
+      "operates": "draconicevolution:reactor_core"
     },
     "starseed": {
       "pillar": "make",
@@ -1415,6 +1416,27 @@
       "requires": [
         "mysticalagriculture",
         "oritech"
+      ]
+    },
+    "post_strategic_defense_array": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:glowstone",
+      "title": "Strategic Defense Array",
+      "description": "Face the plan toward the approach. Place Fire Control on the barrel. Use it empty-handed to commission or inspect the post. The array intercepts volleys and marks targets for linked guns.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/strategic_defense_array",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:fire_control"
       ]
     }
   }

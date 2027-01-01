@@ -351,7 +351,8 @@
           "say": "Place an enchanting apparatus"
         }
       ],
-      "required": false
+      "required": false,
+      "operates": "ars_nouveau:enchanting_apparatus"
     },
     "manasteel": {
       "pillar": "make",
@@ -473,7 +474,8 @@
           "say": "27 blast bricks",
           "count": 27
         }
-      ]
+      ],
+      "operates": "immersiveengineering:blastbrick"
     },
     "coke_bricks": {
       "pillar": "power",
@@ -490,7 +492,8 @@
           "say": "27 coke bricks",
           "count": 27
         }
-      ]
+      ],
+      "operates": "immersiveengineering:cokebrick"
     },
     "redstone_link": {
       "pillar": "power",
@@ -1292,6 +1295,51 @@
       "requires": [
         "undergarden"
       ]
+    },
+    "post_frost_spire": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:snowball",
+      "title": "Frost Spire",
+      "description": "Face the plan toward the approach. Place Fire Control on the barrel. Use it empty-handed to commission or inspect the post. The spire slows groups.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/frost_spire",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "install_cannon_builder": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "createbigcannons:cannon_builder",
+      "title": "Cannon Builder",
+      "description": "Carry the Cannon Builder. Hold Shift over the item for construction details. Retract the builder and check the joined layers before mounting the cannon.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "createbigcannons:cannon_builder",
+          "say": "Carry the Cannon Builder"
+        }
+      ],
+      "exists": [
+        "createbigcannons:cannon_builder"
+      ],
+      "recipe_items": [
+        "createbigcannons:cannon_builder"
+      ],
+      "operates": "createbigcannons:cannon_builder"
     }
   }
 }

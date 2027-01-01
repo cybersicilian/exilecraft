@@ -141,7 +141,8 @@
           "match": "tconstruct:foundry_controller",
           "say": "Place a foundry controller"
         }
-      ]
+      ],
+      "operates": "tconstruct:foundry_controller"
     },
     "steel": {
       "parent": "bronze",

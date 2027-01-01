@@ -124,6 +124,20 @@ From Plan Ahead, check a future plan, then an unlocked multi-size plan with a sa
 filter active. Verify the return arrow restores the selected step and search. In Act 6 with
 blueprints enabled, check the page name and copying opposite corners.
 
+### First Run
+
+Read **First Run** below the checklist, including on earned goals and in **Plan Ahead**.
+The checklist determines credit. A fort needs a complete empty-hand inspection. A hand-fed
+machine credits its operator. A component goal asks for the item, even if you build later.
+For production lines, follow **Working the Line** in Act 2. The last core shows the bill.
+Use it again to finish. A preview, interrupted line or moved reserve earns no credit.
+
+The generator joins the plan family or the node’s explicit `operates` ID to
+`tools/advancements/operations.json` and `installation_operations.json`. Hand-fed entries
+supply only the purpose. Costs, doses and yields come from the machine definition.
+Installations use their Shift tooltip notes. Keep construction and operating text separate
+from rewards. The core book checks which production routes are available in the current pack.
+
 ## Ordering steps within an act
 
 Keep material prerequisites in `tools/stages/needs.txt`. The advancement generator restores each route

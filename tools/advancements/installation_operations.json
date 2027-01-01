@@ -1,0 +1,383 @@
+{
+  "tconstruct:smeltery_controller": {
+    "run": "Put lava in the tank and raw metal in the controller. Wait for the metal to melt, then open a faucet over a cast.",
+    "result": "Cool the pour and take the part or ingot. Keep the drain clear before starting another metal."
+  },
+  "tconstruct:foundry_controller": {
+    "run": "Feed the tank a fuel hot enough for your ore. Load the controller and select the metal at the bottom.",
+    "result": "Open the faucet above a cast. Collect the metal and drain the remaining byproducts separately."
+  },
+  "immersiveengineering:cokebrick": {
+    "run": "Put coal in the oven and leave space for creosote. The closed oven heats itself.",
+    "result": "Take Coal Coke for the Blast Furnace and drain creosote for treated wood."
+  },
+  "immersiveengineering:blastbrick": {
+    "run": "Load iron and Coal Coke. The coke supplies the heat for steelmaking.",
+    "result": "Collect steel and slag. Save steel for reinforced bricks and mechanical parts."
+  },
+  "immersiveengineering:blastbrick_reinforced": {
+    "run": "Form the furnace with an Engineer’s Hammer. Feed iron and Coal Coke through the hopper. Power the optional preheaters.",
+    "result": "Collect steel at the front and slag at the back. Empty both to sustain production."
+  },
+  "immersiveengineering:blastfurnace_preheater": {
+    "run": "Connect FE on top of each blower. Run iron and Coal Coke through the reinforced furnace.",
+    "result": "Check the furnace for faster steel batches. The blowers speed up the smelt while coke still supplies fuel."
+  },
+  "immersiveengineering:heavy_engineering": {
+    "run": "Form the wheel and body with the Engineer’s Hammer. Supply FE and place a conveyor at the discharge.",
+    "result": "Collect the deposit’s ores and route them to washing or smelting. Survey another site when the vein runs out."
+  },
+  "oritech:assembler_block": {
+    "run": "Choose an assembly recipe. Sort its ingredients into the four input positions and connect FE.",
+    "result": "Take assembled components from the output. Keep the recipe proportions when feeding by belt."
+  },
+  "oritech:fragment_forge_block": {
+    "run": "Feed supported ore into the powered jaws. Supply FE and keep both outputs clear.",
+    "result": "Collect crushed material and byproducts for refining. Keep raw Tensium for the Act 10 precision route."
+  },
+  "oritech:foundry_block": {
+    "run": "Choose an alloy recipe and put each metal in its own input. Connect the machine to FE.",
+    "result": "Collect the alloy from the output. Switch both feeds together before changing recipes."
+  },
+  "oritech:refinery_block": {
+    "run": "Pump crude oil into the intake and supply FE. Fit the required column modules before starting.",
+    "result": "Draw off the separate oil fractions. A full fraction tank can stall the whole line."
+  },
+  "oritech:centrifuge_block": {
+    "run": "Choose a separation recipe, load its mixture and supply FE. Connect tanks for fluid products.",
+    "result": "Take the separated products from their individual outlets. Empty every output before refilling."
+  },
+  "oritech:cooler_block": {
+    "run": "Pump water into the chiller and connect FE. Leave output space before starting.",
+    "result": "Collect ice for storage or cooling. Check the water tank if production stops."
+  },
+  "oritech:atomic_forge_block": {
+    "run": "Load the dusts from an Atomic Forge recipe. Direct powered Enderic Lasers into the receivers.",
+    "result": "Take the fused component when the cycle finishes. Check beam alignment if progress stops."
+  },
+  "oritech:powered_furnace_block": {
+    "run": "Load smeltable ore and connect FE. The wire provides the furnace heat.",
+    "result": "Take smelted metal from the output and feed it to your parts line."
+  },
+  "oritech:shrinker_block": {
+    "run": "Match the addons to a splicing recipe and supply FE. Check the target machine’s free sockets first.",
+    "result": "Take the upgraded addon and fit it to a compatible machine."
+  },
+  "oritech:laser_arm_block": {
+    "run": "Connect FE to the laser. Aim at a receiver such as the Deep Bore’s controller and keep the beam clear.",
+    "result": "Read the charge at the receiver. Use a mirror to reach a port around a corner."
+  },
+  "oritech:deep_drill_block": {
+    "run": "Clear the path to bedrock and connect FE. Keep the drill’s collection side accessible.",
+    "result": "Move extracted resources into storage. Check the shaft and power if extraction stalls."
+  },
+  "oritech:big_solar_panel_block": {
+    "run": "Expose the panels to daylight and connect their output to an energy buffer. No fuel is consumed.",
+    "result": "Draw FE from storage to run machines after dark."
+  },
+  "oritech:reactor_controller": {
+    "run": "Use the reactor controller’s fuel and control slots. Check the shutdown signal and leave capacity on the energy line.",
+    "result": "Collect FE from the output port. Watch the controller gauges and stop before the buffer fills."
+  },
+  "oritech:accelerator_controller": {
+    "run": "Load the particle source, supply FE to the ring and start a run from the controller.",
+    "result": "Watch the detector and empty the collection point after each successful run."
+  },
+  "oritech:machine_speed_addon": {
+    "run": "Fit the module to a free addon face. Keep the host supplied with its usual power and ingredients.",
+    "result": "Compare batch times. Increase input and extraction rates if the faster machine starts waiting."
+  },
+  "oritech:machine_efficiency_addon": {
+    "run": "Attach the module to the machine and repeat a powered batch with the same ingredients.",
+    "result": "Read the charge used per finished item. The benefit is lower energy demand."
+  },
+  "oritech:machine_yield_addon": {
+    "run": "Fit the addon to a compatible machine and feed its usual recipe and power.",
+    "result": "Collect the extra yield in the host’s output. Keep the secondary outlet clear."
+  },
+  "createdieselgenerators:large_diesel_engine": {
+    "run": "Pipe liquid fuel into the manifold and connect the shared crankshaft to a load.",
+    "result": "Read shaft speed and available stress. Extend the bank when a new machine overloads it."
+  },
+  "createbigcannons:casting_sand": {
+    "run": "Pour the recipe’s molten metal into the mould stack. The melt supplies the heat.",
+    "result": "Once cool, remove the casting sand and take the unbored pieces to the Cannon Drill."
+  },
+  "createbigcannons:cannon_drill": {
+    "run": "Turn the casting on a bearing. Supply the drill with shaft rotation and water, then advance the bit along the axis.",
+    "result": "Retract after the full pass and take the bored part to the Cannon Builder."
+  },
+  "createbigcannons:cannon_builder": {
+    "run": "Fit the bored tube and matching outer layers. Drive the builder along the aligned barrel with rotation.",
+    "result": "Retract the builder and check the joined layers before mounting the cannon."
+  },
+  "ae2:controller": {
+    "run": "Power the controller with an Energy Acceptor or compatible energy connection. Cable storage and a terminal to it.",
+    "result": "Check that the terminal sees stored items. Divide channels across faces before adding crafting machines."
+  },
+  "ae2:crafting_unit": {
+    "run": "Fit crafting storage and connect the CPU to a powered ME network with patterns and ingredients.",
+    "result": "Request a craft at a terminal. Watch the CPU finish the job and return the result to storage."
+  },
+  "ae2:quantum_ring": {
+    "run": "Connect a powered ME network at each end. Insert one linked singularity in each chamber.",
+    "result": "Check remote storage at the terminal. Keep power available at both ends to maintain the link."
+  },
+  "extendedae:assembler_matrix_frame": {
+    "run": "Load crafting patterns and connect the matrix to powered ME storage and a Crafting CPU.",
+    "result": "Request a patterned item from the terminal. Finished crafts return to the network."
+  },
+  "cyberspace:virtual_machine_core": {
+    "run": "Use the completed Virtual Machine core to access its world. Check that the casing and connection are complete.",
+    "result": "Enter your private building space. Use the same installation to reach it again."
+  },
+  "complicated_bees:mellarium_base": {
+    "run": "Install a breeding pair and provide the bees’ flowers and climate. Use climate modules where needed.",
+    "result": "Collect combs and offspring through the output module. Keep breeding stock for the next mutation."
+  },
+  "iceandfire:dragonforge_fire_core_disabled": {
+    "run": "Use the Dragonsteel recipe’s metal with Fire Dragon Blood in the core. Let a fire dragon breathe into the matching input.",
+    "result": "Take Fire Dragonsteel from the core when forging finishes."
+  },
+  "iceandfire:dragonforge_ice_core_disabled": {
+    "run": "Use the Dragonsteel recipe’s metal with Ice Dragon Blood in the core. Let an ice dragon breathe into the matching input.",
+    "result": "Take Ice Dragonsteel from the core when forging finishes."
+  },
+  "iceandfire:dragonforge_lightning_core_disabled": {
+    "run": "Use the Dragonsteel recipe’s metal with Lightning Dragon Blood in the core. Let a lightning dragon power the matching input.",
+    "result": "Take Lightning Dragonsteel from the core when forging finishes."
+  },
+  "neovitae:ara_vitae": {
+    "run": "Fill the altar’s life reserve. Place the offering for a rite your altar tier supports and maintain its blood supply.",
+    "result": "Take the transformed offering. Keep enough blood in reserve to power sigils."
+  },
+  "vampirism:altar_infusion": {
+    "run": "Bring the next vampire rite’s blood and offerings. Activate the altar at night within the completed pillar ring.",
+    "result": "Check your vampire level when the rite ends. Strengthen the pillars before the next rite."
+  },
+  "ars_nouveau:arcane_core": {
+    "run": "Put reagents on the surrounding pedestals. Supply Source from a nearby jar when the recipe requires it.",
+    "result": "Use the central ingredient on the apparatus above the core and collect the enchanted result there."
+  },
+  "ars_nouveau:enchanting_apparatus": {
+    "run": "Place the recipe’s reagents on pedestals. Keep a charged Source Jar nearby and use the main item on the apparatus last.",
+    "result": "Wait for the reagents to lift. Take the crafted item from the apparatus."
+  },
+  "mysticalagriculture:infusion_altar": {
+    "run": "Put a seed base on the altar and the recipe’s essence and crop materials on the eight pedestals. Pulse the altar.",
+    "result": "Take the infused seed from the centre. Plant it on suitable farmland to grow resource essence."
+  },
+  "mysticalagriculture:infusion_pedestal": {
+    "run": "Fill the ring with the required essence and crop materials. Set the seed base in the centre and pulse the altar.",
+    "result": "Watch the pedestal items move inward. Collect the infused seed at the altar."
+  },
+  "goety:dark_altar": {
+    "run": "Check the ritual’s surroundings and soul cost. Supply the pedestal ingredients and use the central offering last.",
+    "result": "Collect the ritual product at the altar or check for the summoned servant. Refill souls before repeating."
+  },
+  "botania:gaia_pylon": {
+    "run": "Clear the arena, prepare for combat and use Terrasteel on the charged cairn to begin.",
+    "result": "Defeat the Gaia Guardian and collect Gaia Spirits for advanced Botania crafts."
+  },
+  "draconicevolution:energy_core": {
+    "run": "Activate the completed shell at the core. Use an energy pylon with glass and set it to input. Connect your generator.",
+    "result": "Watch stored energy rise. Set another pylon to output and connect your machines."
+  },
+  "draconicevolution:energy_core_stabilizer": {
+    "run": "Place stabilizers on all four axes at core height. Activate the complete core and feed power through an input pylon.",
+    "result": "Check the core’s stored charge. The stabilizers support storage while the pylons transfer power."
+  },
+  "draconicevolution:reactor_core": {
+    "run": "Check the controller’s fuel supply, containment charge and reserve power. Start from the controller once the gauges are ready.",
+    "result": "Watch containment as you draw energy through the output. Keep power available for shutdown."
+  },
+  "draconicevolution:crafting_core": {
+    "run": "Set the catalyst in the core, distribute ingredients among the injectors and supply FE. Start the craft at the core.",
+    "result": "Wait for the injectors to discharge and take the fused item from the centre."
+  },
+  "create:steam_engine": {
+    "run": "Keep the heated boiler supplied with water. Watch steam production as the engines take their load.",
+    "result": "Take rotation from the shafts. Check water flow and heat before adding engines."
+  },
+  "create:mechanical_crafter": {
+    "run": "Drive a crafter by shaft and load each ingredient in its recipe position. Cover empty cells or signal the wall to start.",
+    "result": "Collect the assembled item at the final arrow. Check for loops if parts stop moving."
+  },
+  "create:fluid_tank": {
+    "run": "Feed liquid by pipe. Drive the pump by shaft and set its direction toward the tank.",
+    "result": "Read the level through the window. Reverse the pump or fit an outlet to feed a boiler."
+  },
+  "create:item_vault": {
+    "run": "Feed stacks through a funnel or storage interface. The vault itself needs no drive.",
+    "result": "Draw items through an output funnel onto a belt. Keep space available at the receiving machine."
+  },
+  "create:crushing_wheel": {
+    "run": "Drive the pair in opposite directions and drop ore into the gap above the wheels.",
+    "result": "Catch crushed ore and byproducts below. Send the crushed stock to a washing line."
+  },
+  "create:windmill_bearing": {
+    "run": "Attach at least eight sails and use the bearing to start. Wind drives it without fuel.",
+    "result": "Connect the rear shaft to a millstone. Add sails when the load exceeds available stress."
+  },
+  "createpropulsion:thruster": {
+    "run": "Supply both propellants and apply the thruster control signal with the exhaust path clear.",
+    "result": "Check the direction of thrust before extending the bank. Keep both feeds flowing in flight."
+  },
+  "celestech:rocket_shipyard": {
+    "run": "Supply power, the rocket recipe’s parts and propellants. Program the mining trip on a Mission Tablet.",
+    "result": "Move the assembled rocket to the launch site for an asteroid mission. Leave storage for the returning cargo."
+  },
+  "celestech:launch_platform": {
+    "run": "Supply the assembled rocket, fuel and power. Set the mission destination and use the launch controls.",
+    "result": "Track the flight and unload the returning asteroid resources before sending another rocket."
+  },
+  "celestech:drone_hangar": {
+    "run": "Power the hangar and load a drone. Set the mission and check the supply slots before dispatch.",
+    "result": "Leave room to receive the drone and unload its cargo between trips."
+  },
+  "celestech:star_radar": {
+    "run": "Supply power and a Star Tablet. Scan for a Flare Star and save the target to the tablet.",
+    "result": "Take the marked tablet to the Stellar Cannon. Keep the recovered Stellar Matter sorted by star type."
+  },
+  "celestech:giant_crucible": {
+    "run": "Load a compatible giant star in its cell. Connect the output bus to an empty energy store before starting.",
+    "result": "Watch the charge build in storage. Check the star’s remaining life before relying on continuous power."
+  },
+  "celestech:stellar_fabricator": {
+    "run": "Power the tier 1 fabricator. Load 6 steel sheets, a Containment Crystal and a Basic Circuit.",
+    "result": "Take the Star Tablet to the Star Radar to save your first target."
+  },
+  "celestech:nebula_condenser": {
+    "run": "Supply power, Flare Star matter, 2 Stardust, 1 Flare Plasma, 1,000 mB Nebula Gas and 2,000 mB hydrogen.",
+    "result": "Collect the Nebula Core and keep it with its cell for the stellar power line."
+  },
+  "celestech:matter_compactor": {
+    "run": "Supply power and the matter stacks for a compaction recipe. Keep the product slot clear.",
+    "result": "Take the dense material from the output and refill each input for another batch."
+  },
+  "celestech:dwarf_reactor": {
+    "run": "Load a compatible dwarf star in its cell. Connect the power outlet to storage before starting.",
+    "result": "Check stored energy and the star’s remaining life. Keep spare capacity for the next run."
+  },
+  "celestech:penrose_engine": {
+    "run": "Load a stellar black hole from the Supernova Chamber. Feed 16 items per graviton and connect energy storage.",
+    "result": "Collect gravitons and route energy into the buffer. Check the feed if extraction stops."
+  },
+  "celestech:gravitational_collapser": {
+    "run": "Supply power and the selected collapse recipe’s material stacks. Check field charge before triggering the cycle.",
+    "result": "Take the compressed product from the output before loading another batch."
+  },
+  "celestech:supernova_chamber": {
+    "run": "Supply power and a Hypergiant with an empty tier 5 cell for the collapse. Leave room for the charged cell.",
+    "result": "Take the captured stellar black hole to the Penrose Engine."
+  },
+  "celestech:dark_matter_collector": {
+    "run": "Keep the aperture clear and connect power. Let the collector accumulate material with space in its output.",
+    "result": "Move dark matter into storage. Empty the buffer before starting another collection cycle."
+  },
+  "celestech:cryogenizer": {
+    "supply": "Route the recipe fluid into the intake. Leave space in the cold tank.",
+    "run": "Supply FE to chill the fluid. Check the tank before changing feed.",
+    "result": "Pump the chilled output into storage. Pair with a Nebula Condenser and Vacuum Freezer for Orbital Cold Storage."
+  },
+  "celestech:forge_core": {
+    "supply": "Load a compatible stellar cell at the core. Connect the energy outlet to a buffer.",
+    "run": "Start the generator and monitor the cell’s remaining life. Keep the output connected.",
+    "result": "Use the stored power for heavy machines. Pair the forge with a Sintering Furnace and Giant Crucible for Stellar Bloom."
+  },
+  "celestech:foundry_core": {
+    "supply": "For a Stellar Diamond, load a coal block and a White Dwarf in a tier 2 foundry.",
+    "run": "Use the star’s heat. Adjust orbit to hold the crucible just above 7,226.85 °C. Move outward if it overheats.",
+    "result": "Take the Stellar Diamond from the foundry. Check the star type before changing recipes."
+  },
+  "celestech:gas_centrifuge": {
+    "supply": "Feed air and connect separate tanks to the gas outlets.",
+    "run": "Supply FE and let the rotor separate the mixture. Keep every outlet clear.",
+    "result": "Collect nitrogen, oxygen and argon. Reserve argon for titanium in the Plasma Arc Furnace."
+  },
+  "celestech:implant_table": {
+    "supply": "Choose an implant recipe for this tier in a clean room.",
+    "run": "Load the components in the displayed pattern and power the table. Check the output before repeating.",
+    "result": "Bring the completed implant to the Surgery Chair."
+  },
+  "celestech:magnetic_rolling_mill": {
+    "supply": "Load 1 Solar Alloy into the mill. Keep the product slot free.",
+    "run": "Supply 40 kW for 4 seconds to roll the ingot flat.",
+    "result": "Take 1 Solar Alloy Plate. Switch to 2 Degenerate Matter for a Degenerate Plate."
+  },
+  "celestech:neutron_stabilizer": {
+    "supply": "Load a compatible stellar cell and connect energy storage. Check the controller before starting.",
+    "run": "Draw power into the buffer. Keep a spare cell for when the current star expires.",
+    "result": "Feed the stored power to orbital machines. Add the stabilizer to the Isotope Service route to charge portable equipment."
+  },
+  "celestech:pem_electrolyzer": {
+    "supply": "Feed 100 mB water to the intake. Connect a different tank to each gas output.",
+    "run": "Supply FE for the one-second cycle. Drain both products before the next batch.",
+    "result": "Collect 100 mB hydrogen and 50 mB oxygen. Keep hydrogen for the Nebula Condenser and oxygen for ore washing."
+  },
+  "celestech:plasma_arc_furnace": {
+    "supply": "Load 2 Ilmenite Dust and 1 coal. Add 100 mB argon from the Gas Centrifuge.",
+    "run": "Supply electrical power for 30 seconds. Keep the gas line full.",
+    "result": "Take 1 Titanium Ingot for orbital equipment. Switch to steel and Condensed Plasma for Solar Alloy."
+  },
+  "celestech:security_console": {
+    "supply": "Set up the console near the installation you want to manage. Check its access settings before connecting equipment.",
+    "run": "For Patrol Sweep, link a machine core at the console, Drone Hangar and Star Radar. Bring 2 Processing Units and 1 Sighting Lens.",
+    "result": "Use the route book at each stop in order and pay at the radar to apply the patrol effect."
+  },
+  "celestech:stellar_cannon": {
+    "supply": "Scan a Flare Star with the Star Radar and save it on a Star Tablet.",
+    "run": "Power the cannon, use the marked tablet to aim and fire. Match the cannon tier to the target.",
+    "result": "Collect Stellar Matter. Keep each star type separate for making cores at the Nebula Condenser."
+  },
+  "celestech:structure_loader": {
+    "supply": "Choose a blueprint and bring its listed stock and assembler. Check the minimum tier and footprint.",
+    "run": "Load the full bill and supply the energy shown. Take the assembler and choose the package.",
+    "result": "Place the package on a clear site. Check the controller’s construction tooltip before adding adjacent machines."
+  },
+  "celestech:surgery_chair": {
+    "supply": "Bring a compatible implant from the Implant Table and leave the chair accessible.",
+    "run": "Use the chair’s controls to select the implant and a free slot. Check the displayed requirements before fitting it.",
+    "result": "Check the fitted implant and its effect before making another for that slot."
+  },
+  "celestech:tracking_antenna": {
+    "supply": "Bring a Mission Tablet and a rocket built at the Rocket Shipyard. Leave the antenna clear.",
+    "run": "Use the antenna for navigation and set an asteroid destination. Supply the rocket at the launch site.",
+    "result": "Track the mining mission and recover cargo when the rocket returns."
+  },
+  "oritech:power_pole_block": {
+    "supply": "Connect the first pole to an FE supply. Place another within linking range by the load.",
+    "run": "Use the designator to link the poles and connect the receiving machine.",
+    "result": "Check the machine’s charge. Add another linked pole to extend the line."
+  },
+  "oritech:refinery_module_block": {
+    "supply": "Fit this section to the refinery column. Leave a separate pipe for each fraction.",
+    "run": "Supply crude oil and FE at the base. Keep the outlets clear as the column runs.",
+    "result": "Collect each fraction in its own tank for the next fuel recipe."
+  },
+  "oritech:unstable_container": {
+    "supply": "Keep a clear face on the safe. Start with a spare stack to test access.",
+    "run": "Use the container directly. Check its contents before routing valuable supplies.",
+    "result": "Retrieve the stored stack at the safe. Leave space for later deliveries."
+  },
+  "celestech:implant_table_2": {
+    "supply": "Check the tier II pattern in a clean room. Bring the previous implant and the upgrade components listed for your recipe.",
+    "run": "Load the components in the displayed pattern and power the table. Check the output before repeating.",
+    "result": "Bring the completed implant to the Surgery Chair."
+  },
+  "celestech:implant_table_3": {
+    "supply": "Check the tier III pattern in a clean room. Bring the previous implant and the upgrade components listed for your recipe.",
+    "run": "Load the components in the displayed pattern and power the table. Check the output before repeating.",
+    "result": "Bring the completed implant to the Surgery Chair."
+  },
+  "celestech:implant_table_4": {
+    "supply": "Check the tier IV pattern in a clean room. Bring the previous implant and the upgrade components listed for your recipe.",
+    "run": "Load the components in the displayed pattern and power the table. Check the output before repeating.",
+    "result": "Bring the completed implant to the Surgery Chair."
+  },
+  "celestech:implant_table_5": {
+    "supply": "Check the tier V pattern in a clean room. Bring the previous implant and the upgrade components listed for your recipe.",
+    "run": "Load the components in the displayed pattern and power the table. Check the output before repeating.",
+    "result": "Bring the completed implant to the Surgery Chair."
+  }
+}

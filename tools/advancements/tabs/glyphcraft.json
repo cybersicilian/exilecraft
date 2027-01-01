@@ -82,7 +82,8 @@
           "match": "ars_nouveau:enchanting_apparatus",
           "say": "Place an enchanting apparatus"
         }
-      ]
+      ],
+      "operates": "ars_nouveau:enchanting_apparatus"
     },
     "ritual": {
       "parent": "apparatus",

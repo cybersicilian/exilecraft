@@ -173,7 +173,8 @@
       "after": [
         "heart_of_the_deep"
       ],
-      "required": false
+      "required": false,
+      "operates": "oritech:powered_furnace_block"
     },
     "refinery": {
       "pillar": "make",
@@ -194,7 +195,8 @@
           "say": "Place a refinery"
         }
       ],
-      "required": false
+      "required": false,
+      "operates": "oritech:refinery_block"
     },
     "asphalt": {
       "pillar": "build",
@@ -244,7 +246,8 @@
           "say": "Place a laser arm"
         }
       ],
-      "required": false
+      "required": false,
+      "operates": "oritech:laser_arm_block"
     },
     "beam_pulley": {
       "pillar": "move",
@@ -1347,6 +1350,432 @@
         "ae2",
         "exile_core"
       ]
+    },
+    "post_storm_coil": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:lightning_rod",
+      "title": "Storm Coil",
+      "description": "Face the plan toward the approach. Place Fire Control on the barrel. Use it empty-handed to commission or inspect the post. The coil strikes visible hostiles without setting fires.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/storm_coil",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:fire_control"
+      ]
+    },
+    "post_anti_air_battery": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:firework_rocket",
+      "title": "Anti-Air Battery",
+      "description": "Face the plan toward the approach. Place Musket Turret on the barrel. Use it empty-handed to commission or inspect the post. The battery covers airborne approaches.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/anti_air_battery",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:musket_turret"
+      ]
+    },
+    "install_assembler_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:assembler_block",
+      "title": "Assembler",
+      "description": "Carry the Assembler. Hold Shift over the item for construction details. Take assembled components from the output.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:assembler_block",
+          "say": "Carry the Assembler"
+        }
+      ],
+      "exists": [
+        "oritech:assembler_block"
+      ],
+      "recipe_items": [
+        "oritech:assembler_block"
+      ],
+      "operates": "oritech:assembler_block"
+    },
+    "install_fragment_forge_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:fragment_forge_block",
+      "title": "Fragment Forge",
+      "description": "Carry the Fragment Forge. Hold Shift over the item for construction details. Collect crushed material and byproducts for refining.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:fragment_forge_block",
+          "say": "Carry the Fragment Forge"
+        }
+      ],
+      "exists": [
+        "oritech:fragment_forge_block"
+      ],
+      "recipe_items": [
+        "oritech:fragment_forge_block"
+      ],
+      "operates": "oritech:fragment_forge_block"
+    },
+    "install_foundry_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:foundry_block",
+      "title": "Oritech Foundry",
+      "description": "Carry the Foundry. Hold Shift over the item for construction details. Collect the alloy from the output.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:foundry_block",
+          "say": "Carry the Foundry"
+        }
+      ],
+      "exists": [
+        "oritech:foundry_block"
+      ],
+      "recipe_items": [
+        "oritech:foundry_block"
+      ],
+      "operates": "oritech:foundry_block"
+    },
+    "install_centrifuge_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:centrifuge_block",
+      "title": "Centrifuge",
+      "description": "Carry the Centrifuge. Hold Shift over the item for construction details. Take the separated products from their individual outlets.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:centrifuge_block",
+          "say": "Carry the Centrifuge"
+        }
+      ],
+      "exists": [
+        "oritech:centrifuge_block"
+      ],
+      "recipe_items": [
+        "oritech:centrifuge_block"
+      ],
+      "operates": "oritech:centrifuge_block"
+    },
+    "install_cooler_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:cooler_block",
+      "title": "Industrial Chiller",
+      "description": "Carry the Industrial Chiller. Hold Shift over the item for construction details. Collect ice for storage or cooling.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:cooler_block",
+          "say": "Carry the Industrial Chiller"
+        }
+      ],
+      "exists": [
+        "oritech:cooler_block"
+      ],
+      "recipe_items": [
+        "oritech:cooler_block"
+      ],
+      "operates": "oritech:cooler_block"
+    },
+    "install_machine_speed_addon": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:machine_speed_addon",
+      "title": "Speed Addon",
+      "description": "Carry the Machine Speed Addon. Hold Shift over the item for construction details. Compare batch times.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:machine_speed_addon",
+          "say": "Carry the Machine Speed Addon"
+        }
+      ],
+      "exists": [
+        "oritech:machine_speed_addon"
+      ],
+      "recipe_items": [
+        "oritech:machine_speed_addon"
+      ],
+      "operates": "oritech:machine_speed_addon"
+    },
+    "install_machine_efficiency_addon": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:machine_efficiency_addon",
+      "title": "Efficiency Addon",
+      "description": "Carry the Machine Efficiency Addon. Hold Shift over the item for construction details. Read the charge used per finished item.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:machine_efficiency_addon",
+          "say": "Carry the Machine Efficiency Addon"
+        }
+      ],
+      "exists": [
+        "oritech:machine_efficiency_addon"
+      ],
+      "recipe_items": [
+        "oritech:machine_efficiency_addon"
+      ],
+      "operates": "oritech:machine_efficiency_addon"
+    },
+    "install_machine_yield_addon": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:machine_yield_addon",
+      "title": "Yield Addon",
+      "description": "Carry the Machine Yield Addon. Hold Shift over the item for construction details. Collect the extra yield in the host’s output.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:machine_yield_addon",
+          "say": "Carry the Machine Yield Addon"
+        }
+      ],
+      "exists": [
+        "oritech:machine_yield_addon"
+      ],
+      "recipe_items": [
+        "oritech:machine_yield_addon"
+      ],
+      "operates": "oritech:machine_yield_addon"
+    },
+    "install_large_diesel_engine": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "createdieselgenerators:large_diesel_engine",
+      "title": "Modular Diesel Engine",
+      "description": "Carry the Large Diesel Engine. Hold Shift over the item for construction details. Read shaft speed and available stress.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "createdieselgenerators:large_diesel_engine",
+          "say": "Carry the Large Diesel Engine"
+        }
+      ],
+      "exists": [
+        "createdieselgenerators:large_diesel_engine"
+      ],
+      "recipe_items": [
+        "createdieselgenerators:large_diesel_engine"
+      ],
+      "operates": "createdieselgenerators:large_diesel_engine"
+    },
+    "install_controller": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "ae2:controller",
+      "title": "ME Controller",
+      "description": "Carry the ME Controller. Hold Shift over the item for construction details. Check that the terminal sees stored items.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ae2:controller",
+          "say": "Carry the ME Controller"
+        }
+      ],
+      "exists": [
+        "ae2:controller"
+      ],
+      "recipe_items": [
+        "ae2:controller"
+      ],
+      "operates": "ae2:controller"
+    },
+    "install_crafting_unit": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "ae2:crafting_unit",
+      "title": "Crafting CPU",
+      "description": "Carry the Crafting Unit. Hold Shift over the item for construction details. Request a craft at a terminal.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "ae2:crafting_unit",
+          "say": "Carry the Crafting Unit"
+        }
+      ],
+      "exists": [
+        "ae2:crafting_unit"
+      ],
+      "recipe_items": [
+        "ae2:crafting_unit"
+      ],
+      "operates": "ae2:crafting_unit"
+    },
+    "install_virtual_machine_core": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "cyberspace:virtual_machine_core",
+      "title": "Virtual Machine",
+      "description": "Carry the Virtual Machine Core. Hold Shift over the item for construction details. Enter your private building space.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "cyberspace:virtual_machine_core",
+          "say": "Carry the Virtual Machine Core"
+        }
+      ],
+      "exists": [
+        "cyberspace:virtual_machine_core"
+      ],
+      "recipe_items": [
+        "cyberspace:virtual_machine_core"
+      ],
+      "operates": "cyberspace:virtual_machine_core"
+    },
+    "install_infusion_altar": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "mysticalagriculture:infusion_altar",
+      "title": "Infusion Altar",
+      "description": "Carry the Infusion Altar. Hold Shift over the item for construction details. Take the infused seed from the centre.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:infusion_altar",
+          "say": "Carry the Infusion Altar"
+        }
+      ],
+      "exists": [
+        "mysticalagriculture:infusion_altar"
+      ],
+      "recipe_items": [
+        "mysticalagriculture:infusion_altar"
+      ],
+      "operates": "mysticalagriculture:infusion_altar"
+    },
+    "install_infusion_pedestal": {
+      "pillar": "magic",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "mysticalagriculture:infusion_pedestal",
+      "title": "Infusion Pedestal",
+      "description": "Carry the Infusion Pedestal. Hold Shift over the item for construction details. Watch the pedestal items move inward.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:infusion_pedestal",
+          "say": "Carry the Infusion Pedestal"
+        }
+      ],
+      "exists": [
+        "mysticalagriculture:infusion_pedestal"
+      ],
+      "recipe_items": [
+        "mysticalagriculture:infusion_pedestal"
+      ],
+      "operates": "mysticalagriculture:infusion_pedestal"
+    },
+    "install_power_pole_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:power_pole_block",
+      "title": "Power Pole",
+      "description": "Carry the Power Pole. Check the recipe for parts. Check the machine’s charge.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:power_pole_block",
+          "say": "Carry the Power Pole"
+        }
+      ],
+      "exists": [
+        "oritech:power_pole_block"
+      ],
+      "recipe_items": [
+        "oritech:power_pole_block"
+      ],
+      "operates": "oritech:power_pole_block"
+    },
+    "install_refinery_module_block": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:refinery_module_block",
+      "title": "Refinery Module",
+      "description": "Carry the Refinery Module. Check the recipe for parts. Collect each fraction in its own tank for the next fuel recipe.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "oritech:refinery_module_block",
+          "say": "Carry the Refinery Module"
+        }
+      ],
+      "exists": [
+        "oritech:refinery_module_block"
+      ],
+      "recipe_items": [
+        "oritech:refinery_module_block"
+      ],
+      "operates": "oritech:refinery_module_block"
     }
   }
 }

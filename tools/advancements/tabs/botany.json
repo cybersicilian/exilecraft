@@ -146,7 +146,8 @@
           "match": "botania:gaia_guardian",
           "say": "Kill the Gaia Guardian"
         }
-      ]
+      ],
+      "operates": "botania:gaia_pylon"
     },
     "managlass": {
       "parent": "mana_pool",

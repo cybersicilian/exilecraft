@@ -105,7 +105,8 @@
           "say": "Place a smeltery controller"
         }
       ],
-      "parent": "blast"
+      "parent": "blast",
+      "operates": "tconstruct:smeltery_controller"
     },
     "coke": {
       "pillar": "make",
@@ -357,7 +358,8 @@
           "match": "create:fluid_tank",
           "say": "Place a fluid tank"
         }
-      ]
+      ],
+      "operates": "create:fluid_tank"
     },
     "schematic": {
       "pillar": "build",
@@ -862,7 +864,8 @@
           "match": "create:crushing_wheel",
           "say": "Place a crushing wheel"
         }
-      ]
+      ],
+      "operates": "create:crushing_wheel"
     },
     "gauges": {
       "pillar": "power",
@@ -2890,6 +2893,90 @@
       ],
       "requires": [
         "butterflies"
+      ]
+    },
+    "post_archers_nest": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:target",
+      "title": "Archer’s Nest",
+      "description": "Face the plan toward the approach. Place Arrow Turret on the barrel. Use it empty-handed to commission or inspect the post. It covers the approach from above.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/archers_nest",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:arrow_turret"
+      ]
+    },
+    "post_musket_emplacement": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:gunpowder",
+      "title": "Musket Emplacement",
+      "description": "Face the plan toward the approach. Place Musket Turret on the barrel. Use it empty-handed to commission or inspect the post. The gun targets attackers.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/musket_emplacement",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:musket_turret"
+      ]
+    },
+    "post_gatehouse": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:oak_fence_gate",
+      "title": "Gatehouse",
+      "description": "Face the plan toward the approach. Place Arrow Turret on the barrel. Use it empty-handed to commission or inspect the post. Enemies trigger covering fire and close the gates.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/gatehouse",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:arrow_turret"
+      ]
+    },
+    "post_watchtower": {
+      "pillar": "fight",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:spyglass",
+      "title": "Watchtower",
+      "description": "Face the plan toward the approach. Place Arrow Turret on the barrel. Use it empty-handed to commission or inspect the post. The tower marks visible targets and sounds a raid alarm to muster guards..",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:commissioned",
+          "match": "exile_core:fortifications/watchtower",
+          "say": "Inspect the complete post"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:arrow_turret"
       ]
     }
   }

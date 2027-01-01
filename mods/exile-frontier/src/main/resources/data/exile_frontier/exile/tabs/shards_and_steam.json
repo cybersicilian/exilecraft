@@ -109,7 +109,8 @@
     "exile_frontier:shards_and_steam/frame_fish_weir",
     "exile_frontier:shards_and_steam/gap",
     "exile_frontier:shards_and_steam/fieldwork_den_map",
-    "exile_frontier:shards_and_steam/fieldwork_winter_watch"
+    "exile_frontier:shards_and_steam/fieldwork_winter_watch",
+    "exile_frontier:shards_and_steam/working_the_line"
   ],
   "required": [
     "exile_frontier:shards_and_steam/steam",

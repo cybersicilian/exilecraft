@@ -210,6 +210,7 @@ final class RouteWork {
             p.getInventory().setChanged();
         }
         entry.putLong("ready", now + r.ticks());
+        com.cybersicilian.exile_core.hints.ExileHints.fire(p, "exile_core:production_route", r.id());
         Cue.mark(p, core);
         hint(p, "✓ " + r.name() + " · " + (r.ticks() / 20.0) + "s");
     }

@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 15:40 MST, by codex-mcp-client: Published Starfall Wiki plans on user/Ian at 31f86669c1 via Pages run 53209635449. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 15:46 MST, by codex-mcp-client: First Run on 205 Ledger steps covers 70 plan families, 90 installations and Working the Line. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-01 · [Multiblock First Run](docs/progression/advancements.md#first-run)** · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793). 205 Ledger steps cover 70 plan families and 90 other installations, plus Act 2 production routes. All 76 new goals are optional. The 74 advancement tests and nine wiki tests passed. Java syntax checked only. Check Sifter, fort reinspection and route payment in the next authorised game run.
 
 **2027-01-01 · [Live Wiki Plans](https://cybersicilian.github.io/exilecraft/multiblocks.html).** [Pages run 53209635449](https://github.com/cybersicilian/exilecraft/actions/runs/53209635449) published `31f86669c1` on `user/Ian` with the relevant Ledger data and wiki changes on `d3c6b9bfa`. All 32,426 generated pages passed the link check. Verified 672 live links across 340 pages, all 57 search entries, 92 layout anchors and 180 linked walkthroughs. The build precedes the separate fortification expansion. Imported wiring tips now use the pack's current signals and readers before the wiki adds item links.
 
@@ -511,6 +513,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 15:46 MST** · codex-mcp-client · `h-496408` — First Run on 205 Ledger steps covers 70 plan families, 90 installations and Working the Line. **Next:** Check inspection and route credit in #3793 during the next authorised build.
 - **2027-01-01 15:40 MST** · codex-mcp-client · `h-ba9bfb` — Published Starfall Wiki plans on user/Ian at 31f86669c1 via Pages run 53209635449. **Next:** This snapshot predates the separate fortification changes.
 - **2027-01-01 15:34 MST** · codex-mcp-client · `h-96b58d` — Matched all 13 fortifications to their controller guides. **Next:** Include the matching Ledger and construction changes in the normal wiki publication.
 - **2027-01-01 15:33 MST** · codex-mcp-client · `h-2c7e97` — Crafting Methods lists discovered routes for inventory lookups, including eligible By Hand grids and paged stations (#3862). **Next:** After #3838, check native ore pages, JEI loading, hand autofill, discovery, high GUI scale and station overflow under #3862.

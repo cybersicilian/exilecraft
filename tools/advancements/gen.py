@@ -31,6 +31,7 @@ import sys
 import journey
 import advancement_recipes
 import advancement_plans
+import advancement_operations
 import labels
 import signatures
 
@@ -438,6 +439,7 @@ def generate(tabs, problems):
             side["nodes"].sort(key=lambda ref: "/route_" not in ref)
         files[f"{base}/data/{mod}/exile/tabs/{tab}.json"] = dump(side)
     advancement_plans.attach(ROOT, tabs, routes, problems)
+    advancement_operations.attach(ROOT, tabs, routes, lang, problems)
     path = f"{res('exile_core')}/assets/exile_core/progress/routes.json"
     files[path] = "{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}"
                                       for k, v in routes.items()) + "\n}\n"

@@ -65,7 +65,8 @@
     "exile_frontier:hollow_star/frame_cloning_vat",
     "exile_frontier:hollow_star/frame_rift_stabilizer",
     "exile_frontier:hollow_star/fieldwork_grist",
-    "exile_frontier:hollow_star/fieldwork_insanium"
+    "exile_frontier:hollow_star/fieldwork_insanium",
+    "exile_frontier:hollow_star/post_strategic_defense_array"
   ],
   "required": [
     "exile_frontier:hollow_star/lens",

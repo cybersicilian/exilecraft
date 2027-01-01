@@ -247,7 +247,8 @@
           "say": "Place a star radar"
         }
       ],
-      "required": false
+      "required": false,
+      "operates": "celestech:star_radar"
     },
     "nebula_condenser": {
       "pillar": "power",
@@ -263,7 +264,8 @@
           "match": "celestech:nebula_condenser",
           "say": "Place a nebula condenser"
         }
-      ]
+      ],
+      "operates": "celestech:nebula_condenser"
     },
     "spatial": {
       "pillar": "store",
@@ -304,7 +306,8 @@
           "match": "ae2:quantum_ring",
           "say": "Place a quantum ring"
         }
-      ]
+      ],
+      "operates": "ae2:quantum_ring"
     },
     "implant": {
       "pillar": "survive",
@@ -325,7 +328,8 @@
           "match": "celestech:implante_*",
           "say": "An implant"
         }
-      ]
+      ],
+      "operates": "celestech:implant_table"
     },
     "hermetic_seal": {
       "pillar": "survive",
@@ -592,7 +596,8 @@
           "match": "celestech:plasma_arc_furnace",
           "say": "Place a plasma arc furnace"
         }
-      ]
+      ],
+      "operates": "celestech:plasma_arc_furnace"
     },
     "rolling_mill": {
       "pillar": "make",
@@ -609,7 +614,8 @@
           "match": "celestech:magnetic_rolling_mill",
           "say": "Place a rolling mill"
         }
-      ]
+      ],
+      "operates": "celestech:magnetic_rolling_mill"
     },
     "carbide": {
       "pillar": "make",
@@ -641,7 +647,8 @@
           "match": "oritech:deep_drill_block",
           "say": "Place a Bedrock Extractor"
         }
-      ]
+      ],
+      "operates": "oritech:deep_drill_block"
     },
     "moon_home": {
       "pillar": "settle",
@@ -1402,6 +1409,438 @@
         "exile_core:aluminum_spring",
         "tfmg:aluminum_wire"
       ]
+    },
+    "install_drone_hangar": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:drone_hangar",
+      "title": "Drone Hangar",
+      "description": "Carry the Drone Hangar. Hold Shift over the item for construction details. Leave room to receive the drone and unload its cargo between trips.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:drone_hangar",
+          "say": "Carry the Drone Hangar"
+        }
+      ],
+      "exists": [
+        "celestech:drone_hangar"
+      ],
+      "recipe_items": [
+        "celestech:drone_hangar"
+      ],
+      "operates": "celestech:drone_hangar"
+    },
+    "install_giant_crucible": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:giant_crucible",
+      "title": "Giant Crucible",
+      "description": "Carry the Giant Crucible. Hold Shift over the item for construction details. Watch the charge build in storage.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:giant_crucible",
+          "say": "Carry the Giant Crucible"
+        }
+      ],
+      "exists": [
+        "celestech:giant_crucible"
+      ],
+      "recipe_items": [
+        "celestech:giant_crucible"
+      ],
+      "operates": "celestech:giant_crucible"
+    },
+    "install_stellar_fabricator": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:stellar_fabricator",
+      "title": "Stellar Fabricator",
+      "description": "Carry the Stellar Fabricator. Hold Shift over the item for construction details. Take the Star Tablet to the Star Radar to save your first target.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:stellar_fabricator",
+          "say": "Carry the Stellar Fabricator"
+        }
+      ],
+      "exists": [
+        "celestech:stellar_fabricator"
+      ],
+      "recipe_items": [
+        "celestech:stellar_fabricator"
+      ],
+      "operates": "celestech:stellar_fabricator"
+    },
+    "install_matter_compactor": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:matter_compactor",
+      "title": "Matter Compactor",
+      "description": "Carry the Matter Compactor. Hold Shift over the item for construction details. Take the dense material from the output and refill each input for another batch.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:matter_compactor",
+          "say": "Carry the Matter Compactor"
+        }
+      ],
+      "exists": [
+        "celestech:matter_compactor"
+      ],
+      "recipe_items": [
+        "celestech:matter_compactor"
+      ],
+      "operates": "celestech:matter_compactor"
+    },
+    "install_dwarf_reactor": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:dwarf_reactor",
+      "title": "Dwarf Reactor",
+      "description": "Carry the Dwarf Reactor. Hold Shift over the item for construction details. Check stored energy and the star’s remaining life.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:dwarf_reactor",
+          "say": "Carry the Dwarf Reactor"
+        }
+      ],
+      "exists": [
+        "celestech:dwarf_reactor"
+      ],
+      "recipe_items": [
+        "celestech:dwarf_reactor"
+      ],
+      "operates": "celestech:dwarf_reactor"
+    },
+    "install_penrose_engine": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:penrose_engine",
+      "title": "Penrose Engine",
+      "description": "Carry the Penrose Engine. Hold Shift over the item for construction details. Collect gravitons and route energy into the buffer.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:penrose_engine",
+          "say": "Carry the Penrose Engine"
+        }
+      ],
+      "exists": [
+        "celestech:penrose_engine"
+      ],
+      "recipe_items": [
+        "celestech:penrose_engine"
+      ],
+      "operates": "celestech:penrose_engine"
+    },
+    "install_gravitational_collapser": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:gravitational_collapser",
+      "title": "Gravitational Collapser",
+      "description": "Carry the Gravitational Collapser. Hold Shift over the item for construction details. Take the compressed product from the output before loading another batch.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:gravitational_collapser",
+          "say": "Carry the Gravitational Collapser"
+        }
+      ],
+      "exists": [
+        "celestech:gravitational_collapser"
+      ],
+      "recipe_items": [
+        "celestech:gravitational_collapser"
+      ],
+      "operates": "celestech:gravitational_collapser"
+    },
+    "install_supernova_chamber": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:supernova_chamber",
+      "title": "Supernova Chamber",
+      "description": "Carry the Supernova Chamber. Hold Shift over the item for construction details. Take the captured stellar black hole to the Penrose Engine.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:supernova_chamber",
+          "say": "Carry the Supernova Chamber"
+        }
+      ],
+      "exists": [
+        "celestech:supernova_chamber"
+      ],
+      "recipe_items": [
+        "celestech:supernova_chamber"
+      ],
+      "operates": "celestech:supernova_chamber"
+    },
+    "install_dark_matter_collector": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:dark_matter_collector",
+      "title": "Dark Matter Collector",
+      "description": "Carry the Dark Matter Collector. Hold Shift over the item for construction details. Move dark matter into storage.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:dark_matter_collector",
+          "say": "Carry the Dark Matter Collector"
+        }
+      ],
+      "exists": [
+        "celestech:dark_matter_collector"
+      ],
+      "recipe_items": [
+        "celestech:dark_matter_collector"
+      ],
+      "operates": "celestech:dark_matter_collector"
+    },
+    "install_forge_core": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:forge_core",
+      "title": "Stellar Forge",
+      "description": "Carry the Forge. Check the recipe for parts. Use the stored power for heavy machines.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:forge_core",
+          "say": "Carry the Forge"
+        }
+      ],
+      "exists": [
+        "celestech:forge_core"
+      ],
+      "recipe_items": [
+        "celestech:forge_core"
+      ],
+      "operates": "celestech:forge_core"
+    },
+    "install_foundry_core": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:foundry_core",
+      "title": "Stellar Foundry",
+      "description": "Carry the Stellar Foundry. Check the recipe for parts. Take the Stellar Diamond from the foundry.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:foundry_core",
+          "say": "Carry the Stellar Foundry"
+        }
+      ],
+      "exists": [
+        "celestech:foundry_core"
+      ],
+      "recipe_items": [
+        "celestech:foundry_core"
+      ],
+      "operates": "celestech:foundry_core"
+    },
+    "install_neutron_stabilizer": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:neutron_stabilizer",
+      "title": "Neutron Stabilizer",
+      "description": "Carry the Neutron Stabilizer. Check the recipe for parts. Feed the stored power to orbital machines.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:neutron_stabilizer",
+          "say": "Carry the Neutron Stabilizer"
+        }
+      ],
+      "exists": [
+        "celestech:neutron_stabilizer"
+      ],
+      "recipe_items": [
+        "celestech:neutron_stabilizer"
+      ],
+      "operates": "celestech:neutron_stabilizer"
+    },
+    "install_security_console": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:security_console",
+      "title": "Security Console",
+      "description": "Carry the Security Console. Check the recipe for parts. Use the route book at each stop in order and pay at the radar to apply the patrol effect.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:security_console",
+          "say": "Carry the Security Console"
+        }
+      ],
+      "exists": [
+        "celestech:security_console"
+      ],
+      "recipe_items": [
+        "celestech:security_console"
+      ],
+      "operates": "celestech:security_console"
+    },
+    "install_stellar_cannon": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:stellar_cannon",
+      "title": "Portable Stellar Cannon",
+      "description": "Carry the Portable Stellar Cannon. Check the recipe for parts. Collect Stellar Matter.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:stellar_cannon",
+          "say": "Carry the Portable Stellar Cannon"
+        }
+      ],
+      "exists": [
+        "celestech:stellar_cannon"
+      ],
+      "recipe_items": [
+        "celestech:stellar_cannon"
+      ],
+      "operates": "celestech:stellar_cannon"
+    },
+    "install_implant_table_2": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:implant_table_2",
+      "title": "Implant Table II",
+      "description": "Carry the Implant Table II. Check the recipe for parts. Bring the completed implant to the Surgery Chair.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:implant_table_2",
+          "say": "Carry the Implant Table II"
+        }
+      ],
+      "exists": [
+        "celestech:implant_table_2"
+      ],
+      "recipe_items": [
+        "celestech:implant_table_2"
+      ],
+      "operates": "celestech:implant_table_2"
+    },
+    "install_implant_table_3": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:implant_table_3",
+      "title": "Implant Table III",
+      "description": "Carry the Implant Table III. Check the recipe for parts. Bring the completed implant to the Surgery Chair.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:implant_table_3",
+          "say": "Carry the Implant Table III"
+        }
+      ],
+      "exists": [
+        "celestech:implant_table_3"
+      ],
+      "recipe_items": [
+        "celestech:implant_table_3"
+      ],
+      "operates": "celestech:implant_table_3"
+    },
+    "install_implant_table_4": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:implant_table_4",
+      "title": "Implant Table IV",
+      "description": "Carry the Implant Table IV. Check the recipe for parts. Bring the completed implant to the Surgery Chair.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:implant_table_4",
+          "say": "Carry the Implant Table IV"
+        }
+      ],
+      "exists": [
+        "celestech:implant_table_4"
+      ],
+      "recipe_items": [
+        "celestech:implant_table_4"
+      ],
+      "operates": "celestech:implant_table_4"
+    },
+    "install_implant_table_5": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "celestech:implant_table_5",
+      "title": "Implant Table V",
+      "description": "Carry the Implant Table V. Check the recipe for parts. Bring the completed implant to the Surgery Chair.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "celestech:implant_table_5",
+          "say": "Carry the Implant Table V"
+        }
+      ],
+      "exists": [
+        "celestech:implant_table_5"
+      ],
+      "recipe_items": [
+        "celestech:implant_table_5"
+      ],
+      "operates": "celestech:implant_table_5"
     }
   }
 }
