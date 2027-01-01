@@ -275,7 +275,10 @@ hand drive on a machine that has one.
 }
 ```
 
-The viewport is 528 by 384 on the block. Left and right widths are 98–162 and 106–158.
+Author pockets in the 528 by 384 drawing. A single fitted operator panel uses a 528 by 566
+face. The top and bottom rails keep their size. The game maps pocket edges between rows 58
+and 301 into the taller space and refits the instruments. Inset mounts keep the original drawing.
+Left and right widths are 98–162 and 106–158.
 The split is 90–151 units below the work area top. A hand drive uses 96–160 units of the
 lower row. Keep at least 96 for its adjacent service window. Choose up to 16 options per
 window, in priority order. Use the first supported binding that has not already been fitted.
@@ -286,7 +289,7 @@ drawer. The run, halt and drive controls have protected coordinates. An empty li
 the state indicator in the recess.
 
 Drawers support 1–4 columns or 0 for automatic packing. Configure up to three rows.
-A single plate fits two rows below the page selector. The full screen fits all three.
+A full-height single panel and the full screen fit all three rows. A compact plate fits two.
 Spanning instruments retain their width. Overflow continues in another drawer. Work stays
 first. The other named tabs take priority, then remaining applicable tabs follow. The full
 screen retains its native player, Tinkers and upgrade interactions. The two projections

@@ -21,7 +21,7 @@ final class PublicStation {
     private boolean manual;
     private Hardware hardware;
     private List<SwitchMotion> front=List.of();
-    private FaceLayout work;
+    private FaceLayout work,tallWork;
     private int gaugeCount=-1,volumes;
 
     PublicStation(PlateMotion motion,Plate plate,Material body) {
@@ -89,6 +89,7 @@ final class PublicStation {
             var plan=motion.book.windows().forRig(motion.rig.id());
             front=ConsoleStation.pick(plan.displays(),visible::get);
             work=WorkFace.resolve(plan,count,visible::containsKey,null,mask);
+            tallWork=null;
             volumes=mask;
             gaugeCount=count;
         }
@@ -96,6 +97,11 @@ final class PublicStation {
     }
 
     FaceLayout work() { return work; }
+    FaceLayout work(int extra) {
+        if (extra==0) return work;
+        if (tallWork==null) tallWork=work.expand(extra);
+        return tallWork;
+    }
     List<SwitchMotion> controls() { return front; }
 
     SwitchMotion control(String id) { return visible.get(id); }

@@ -194,7 +194,9 @@ public final class PlateSight {
         if (plate == null || block.getDirection() != plate.face()) return null;
         var eye = p.getEyePosition().subtract(Vec3.atCenterOf(cell));
         if (fitted) eye=PanelWall.localEye(eye,plate.face());
-        return plate.aimedAtCabinet(eye, p.getViewVector(1f)) ? Target.of(plate, level.getBlockEntity(cell), footprint,console) : null;
+        boolean single=fitted && !console;
+        return plate.aimedAtCabinet(PanelWall.plateSpace(eye,single),PanelWall.plateSpace(p.getViewVector(1f),single))
+                ? Target.of(plate, level.getBlockEntity(cell), footprint,console) : null;
     }
 
     private static boolean passive(ServerPlayer p,BlockPos pos) {

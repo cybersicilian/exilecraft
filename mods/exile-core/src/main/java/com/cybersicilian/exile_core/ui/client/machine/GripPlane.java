@@ -12,17 +12,18 @@ import net.minecraft.world.phys.Vec3;
 /** A hand meets the cap, not the block behind it. The server still checks the same
  * face, paid installation, sight envelope and reach. No cursor position goes on the wire. */
 final class GripPlane {
-    private record Scale(Plane plane,SwitchBinding binding,double depth) {
+    private record Scale(Plane plane,SwitchBinding binding,double depth,int height) {
         boolean marked(Plate.Aim at) {
             return at!=null && binding.spec().rotary().marked(binding,
-                    plane.x(at.u()*W),plane.y(at.v()*H))>=0;
+                    plane.x(at.u()*W),plane.y(at.v()*height))>=0;
         }
         double radius(Plate.Aim at) {
             if(at==null)return Double.POSITIVE_INFINITY;
-            return binding.spec().rotary().radius(plane.x(at.u()*W),plane.y(at.v()*H));
+            return binding.spec().rotary().radius(plane.x(at.u()*W),plane.y(at.v()*height));
         }
     }
     private record Contact(Area face,double depth,Scale scale) {}
+    private int height=H;
     private double picked=-1;
     private final ArrayList<Contact> raised=new ArrayList<>(3);
 
@@ -44,6 +45,7 @@ final class GripPlane {
     }
 
     void track(WorldInk ink,SwitchMotion h,Plane plane) {
+        height=ink.height();
         var shape=h.binding.spec().shape();
         double lift=switch(shape) {
             case START -> SwitchJoints.startHeight(h.push());
@@ -58,7 +60,7 @@ final class GripPlane {
         double distance=ink.shell.offset()+HousingBook.UNIT*ink.capDepth(lift,plane.scale());
         var scale=shape==ControlRack.Shape.SELECTOR && h.binding.main().max()<=6?
                 new Scale(plane,h.binding,ink.shell.offset()+HousingBook.UNIT*
-                        ink.capDepth(RotaryDrive.SCALE_Z,plane.scale())):null;
+                        ink.capDepth(RotaryDrive.SCALE_Z,plane.scale()),height):null;
         raised.add(new Contact(contact(shape,plane),distance,scale));
     }
 
@@ -87,9 +89,9 @@ final class GripPlane {
                     depth=scale.depth();
                 } else if(scale.radius(at)>20 || scale.marked(at))at=null;
             }
-            if (at!=null && part.face().has(at.u()*W,at.v()*H)) {
+            if (at!=null && part.face().has(at.u()*W,at.v()*height)) {
                 if(depth>highest) { highest=depth;result=at; }
-            } else if(highest<0 && base!=null && part.face().has(base.u()*W,base.v()*H)) {
+            } else if(highest<0 && base!=null && part.face().has(base.u()*W,base.v()*height)) {
                 // The surface behind the grip would have been hit, but the actual
                 // cap was missed. Do not redirect that hand onto an adjacent tab.
                 result=new Plate.Aim(0,0);

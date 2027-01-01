@@ -21,6 +21,16 @@ public final class PanelWall {
 
     /** Extra stand-off from the stock plate to clear the structural face and its trim. */
     public static final float RISE=.032f;
+    /** Leave space for the flanges. Joined consoles use their own continuous surface. */
+    public static final float SINGLE_HALF_HEIGHT=.45f;
+    public static boolean single(PanelShape shape) { return shape!=null && !shape.console(); }
+
+    /** Transform both origin and direction into the standard plate's coordinates.
+     * The depth parameter stays unchanged, including on oblique hits on raised parts. */
+    public static net.minecraft.world.phys.Vec3 plateSpace(net.minecraft.world.phys.Vec3 v,boolean single) {
+        return single?v.multiply(1,MachinePlates.HALF_H/SINGLE_HALF_HEIGHT,1):v;
+    }
+
     public static net.minecraft.world.phys.Vec3 localEye(net.minecraft.world.phys.Vec3 eye,Direction side) {
         return eye.relative(side,-RISE);
     }

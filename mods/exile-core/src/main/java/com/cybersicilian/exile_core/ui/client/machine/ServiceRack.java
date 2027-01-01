@@ -69,7 +69,7 @@ final class ServiceRack {
         var windows=input.motion.windows;
         assigned.clear();
         gaugePages.clear();
-        boolean wall=bay.equals(Bay.PLATE);
+        boolean wall=bay.plate();
         for (var page:windows.tabs()) {
             var tab=page.service;
             if (tab==null) continue;
@@ -259,7 +259,7 @@ final class ServiceRack {
         ink.pop();
         // Opening the inventory uses the normal block interaction and permission check.
         // Never send a PUT, TAKE or ORDER on the remote world channel.
-        if (bay.equals(Bay.PLATE)) action=cell(box,action.name(),tr("surface.open"),null);
+        if (bay.plate()) action=cell(box,action.name(),tr("surface.open"),null);
         hits.add(new Hit(box,action,null,-1));
     }
 

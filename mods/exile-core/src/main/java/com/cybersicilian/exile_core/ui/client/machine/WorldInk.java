@@ -75,6 +75,8 @@ class WorldInk extends InstrumentCanvas {
         return clamp(lineHeight/max(.01,hypot(m.m10,m.m11)),regular,room);
     }
     boolean carries(int edge) { return (sharedEdges & edge) != 0; }
+    int height() { return PlateFrame.height(shape); }
+    int extra() { return height()-PlateFrame.H; }
     boolean console() { return shape!=null && shape.console(); }
     boolean joins(int edge) { return shape!=null && shape.has(edge); }
     private double z, phase, returnDepth;
@@ -487,12 +489,12 @@ class WorldInk extends InstrumentCanvas {
     /** Keep a single continuous grain around the chamfers and folded inside corners. */
     void lining(ConsoleSkin skin,double x,double y,double u,double v) {
         double dx=ConsoleOutline.X,dy=ConsoleOutline.Y;
-        double w=PlateFrame.W+2*dx,h=PlateFrame.H+2*dy;
+        double w=PlateFrame.W+2*dx,h=height()+2*dy;
         double s=(flipU?-1:1)/w,t=(flipV?-1:1)/h;
         double left=flipU?1:0,top=flipV?1:0;
         var batch=mesh.batch(skin.backing(),0xff000000|skin.glaze(),false,light);
         batch.point(m,x,y,1,left+(x+dx)*s,top+(y+dy)*t,0,0,1);
-        for(int i=0;i<2;i++) batch.point(m,PlateFrame.W*.5,PlateFrame.H*.5,1,.5,.5,0,0,1);
+        for(int i=0;i<2;i++) batch.point(m,PlateFrame.W*.5,height()*.5,1,.5,.5,0,0,1);
         batch.point(m,u,v,1,left+(u+dx)*s,top+(v+dy)*t,0,0,1);
     }
 
