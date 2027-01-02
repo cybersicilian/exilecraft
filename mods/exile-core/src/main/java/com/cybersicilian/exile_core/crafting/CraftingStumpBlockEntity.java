@@ -307,21 +307,21 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     /** Inlays a bare cell, if it touches an owned one and the player can pay its ring's coins. */
     void buy(ServerPlayer player, int row, int col) {
         if (kind.tray()) {
-            Cue.no(player, worldPosition, Why.MISSING);   // a tray's places come with its tier, not with coins
+            StationPanel.explainTier(player, this, 0, row * size + col + 1);
             return;
         }
         CraftGrid g = grid();
         int ring = CraftGrid.ringOf(row, col);
-        if (g.owns(row, col)) return;
         if (ring > size) {
             Cue.no(player, worldPosition, Why.PLACE);
             return;
         }
         refreshTier();
         if (ring > tierRing()) {
-            Cue.no(player, worldPosition, Why.MISSING);   // the ring past its tier waits for the next one (workroom, parts, block)
+            StationPanel.explainTier(player, this, ring, 0);
             return;
         }
+        if (g.owns(row, col)) return;
         if (!g.canBuy(row, col)) {
             Cue.no(player, worldPosition, Why.PLACE);   // a new cell must touch an inlaid one
             return;
@@ -343,7 +343,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     void showCost(ServerPlayer player, int row, int col) {
         int ring = CraftGrid.ringOf(row, col);
         StationAssignments.Cost cost = StationAssignments.INSTANCE.station(station()).cellCost(ring);
-        if (cost == null || !grid().canBuy(row, col)) {
+        if (ring > tierRing() || cost == null || !grid().canBuy(row, col)) {
             buy(player, row, col); // explains why not, or (free cell) inlays it
             return;
         }
@@ -458,16 +458,18 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (all && gridEmpty() && last != null) RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS);
         if (kind.tray()) {
             // a tray is worked: strokes at the front edge before the set comes off (more for a bigger bill)
-            Match first = matchNow(batch);
-            if (first == null || first.fit() == null) {
-                Cue.no(player, worldPosition, Why.MISSING);
+            var search = TrayWork.search(this, batch);
+            TrayWork.Fit first = search.fit();
+            if (first == null) {
+                if (search.required() > 0) StationPanel.explainTier(player, this, search.required());
+                else Cue.no(player, worldPosition, Why.MISSING);
                 return;
             }
             if (!underItsSky(first.holder())) {   // a night or moon working, by day (#2904): no stroke is wasted
                 Cue.no(player, worldPosition, skyWhy(first.holder()) == Why.PLACE ? Why.PLACE : Why.TIME);
                 return;
             }
-            if (!TrayWork.stroke(player, this, first.fit())) return;
+            if (!TrayWork.stroke(player, this, first)) return;
         }
         int made = 0;
         var operation=assembly();

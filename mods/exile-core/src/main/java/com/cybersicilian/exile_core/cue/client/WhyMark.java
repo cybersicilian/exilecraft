@@ -44,7 +44,8 @@ final class WhyMark {
             CueRenderer.ghost(pose, buffers, mc, s.items(), age);
             pose.popPose();
         }
-        if (s.named()) name(pose, buffers, mc.font, Component.translatable(
+        if (s.kind() == Cue.UPGRADE) name(pose, buffers, mc.font, s.caption());
+        else if (s.named()) name(pose, buffers, mc.font, Component.translatable(
                 s.kind() == Cue.SNEAK_PRICE ? "exile_core.crafting.cell_short" : why.nameKey()));
     }
 

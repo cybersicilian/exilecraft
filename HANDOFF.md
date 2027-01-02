@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · Station Feedback · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Anvil placement and strikes name the required hardness. Locked cells and tray recipes show the next upgrade. Awaiting combined build and playtest.
+
 2027-01-02 — Third-person work clips mirror the player's main arm. [Offhand checks](tools/diegetics/README.md#offhand-and-placement-checks) cover both views and steel kits. In-game signoff awaits the next requested build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
 2027-01-02 — TrainingPace scales XP by activity and level with smooth diminishing returns across bursts, party payback and mastery overflow. JDK 21 `python3 tools/skills/check_pace.py` passed all 151 direct rates across 98 boundaries. Pack unbuilt by policy.
@@ -554,6 +556,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 09:26 MST** · me · `h-26bf4f` — Added in-world upgrade guidance for soft anvils and tier-locked crafting surfaces (#3838). **Next:** On the next shared #3838 build run ForgeGameTest and BenchTierGameTest, compare steel on iron vs steel, locked cells vs priced cells and blocked tray recipes.
 
 - **2027-01-02 09:28 MST** · me · `h-e7e9b7` — Mirrored third-person offhand work for left-handed players and added kit and clip regression checks (#3838). **Next:** On next requested combined build run tools/diegetics/README.md Offhand and Placement Checks, including both perspectives, Survival burns and occupied surfaces (#3838).
 

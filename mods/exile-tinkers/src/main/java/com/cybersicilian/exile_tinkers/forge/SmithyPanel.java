@@ -120,7 +120,7 @@ public final class SmithyPanel extends BlockEntityHost<TinkerStationBlockEntity>
             ItemStack piece = w.get().piece();
             Optional<ForgeTable.Anvil> anvil = ForgeTable.anvilAt(be.getLevel(), be.getBlockPos());
             if (anvil.isPresent() && anvil.get().tier() < metal.get().anvil())
-                return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable(KEY + "why.too_hard", piece.getHoverName()))
+                return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, AnvilMetal.requirement(metal.get().anvil()))
                         .pointing(top, piece.copyWithCount(1));
             if (!metal.get().coldWork() && Heat.of(piece, now()) < metal.get().workTemp())
                 return MachinePanel.State.of(MachinePanel.Kind.STARVED, Component.translatable(KEY + "why.cold", piece.getHoverName()))

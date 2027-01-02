@@ -2,6 +2,7 @@ package com.cybersicilian.exile_tinkers.forge;
 
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
@@ -23,6 +24,15 @@ public final class AnvilMetal {
     public static final MaterialId UNMADE = new MaterialId("tconstruct", "iron");
 
     private AnvilMetal() {
+    }
+
+    /** Iron and steel are examples of sufficient hardness, independent of the smithy's room grade. */
+    static Component requirement(int tier) {
+        return switch (tier) {
+            case 1 -> Component.translatableWithFallback("exile_tinkers.anvil.need_iron", "Needs an Iron Anvil or harder");
+            case 2 -> Component.translatableWithFallback("exile_tinkers.anvil.need_steel", "Needs a Steel Anvil or harder");
+            default -> Component.translatableWithFallback("exile_tinkers.anvil.need_tier", "Needs a tier %s anvil", tier);
+        };
     }
 
     /** The Tinkers material id of the block at {@code pos}; empty when it carries none (no metal, or an unknown one). */

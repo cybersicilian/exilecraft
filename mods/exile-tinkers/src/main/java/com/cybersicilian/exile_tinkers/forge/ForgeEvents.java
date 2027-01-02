@@ -190,7 +190,7 @@ public final class ForgeEvents {
                             BlockPos at, long now) {
         ItemStack held = player.getItemInHand(hand);
         if (anvil.tier() < metal.anvil()) {
-            Cue.no(player, at.below(), Why.WRONG_TOOL);
+            Cue.upgrade(player, at.below(), AnvilMetal.requirement(metal.anvil()));
             return;
         }
         // A piece already under way goes down whole; fresh ingots one at a time.

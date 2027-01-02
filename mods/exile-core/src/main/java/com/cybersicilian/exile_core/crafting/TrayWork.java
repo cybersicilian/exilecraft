@@ -66,8 +66,17 @@ final class TrayWork {
 
     @Nullable
     static Fit match(CraftingStumpBlockEntity be, @Nullable BatchRecipes batch) {
+        return search(be, batch).fit();
+    }
+
+    /** A tier refusal only when the ingredients fit and no usable recipe wins. */
+    record Search(@Nullable Fit fit, int required) {
+        static final Search EMPTY = new Search(null, 0);
+    }
+
+    static Search search(CraftingStumpBlockEntity be, @Nullable BatchRecipes batch) {
         Level level = be.getLevel();
-        if (level == null) return null;
+        if (level == null) return Search.EMPTY;
         int places = be.places();
         int[] counts = new int[places];
         ItemStack[] items = new ItemStack[places];
@@ -77,11 +86,12 @@ final class TrayWork {
             counts[p] = items[p].getCount();
             if (counts[p] > 0) { laid++; total += counts[p]; }
         }
-        if (laid == 0) return null;
+        if (laid == 0) return Search.EMPTY;
         Optional<StationLadder> ladder = StationLadders.INSTANCE.forStation(be.station());
         int built = level.isClientSide || ladder.isEmpty() ? Integer.MAX_VALUE
                 : StationTiers.at(level, be.getBlockPos(), be.station()).map(StationTiers.Standing::built).orElse(1);
         Fit best = null;
+        int required = Integer.MAX_VALUE;
         int bestScore = -1;
         ItemStack first = items[firstLaid(counts)];
         var candidates = batch == null ? level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)
@@ -94,7 +104,11 @@ final class TrayWork {
             if (!anyTakes(ings, first)) continue;
             if (!StationAssignments.INSTANCE.allows(be.station(), h, level.registryAccess())) continue;
             Fit fit = fit(be, h, ings, items, counts, ladder.orElse(null));
-            if (fit == null || fit.rank() > built) continue;
+            if (fit == null) continue;
+            if (fit.rank() > built) {
+                required = Math.min(required, fit.rank());
+                continue;
+            }
             int score = (h.id().equals(be.last()) ? 4 : 0)
                     + (StationAssignments.INSTANCE.owns(be.station(), h, level.registryAccess()) ? 2 : 0)
                     + (fit.units() == total ? 1 : 0);
@@ -103,7 +117,7 @@ final class TrayWork {
                 bestScore = score;
             }
         }
-        return best;
+        return new Search(best, best == null && required != Integer.MAX_VALUE ? required : 0);
     }
 
     private static int firstLaid(int[] counts) {

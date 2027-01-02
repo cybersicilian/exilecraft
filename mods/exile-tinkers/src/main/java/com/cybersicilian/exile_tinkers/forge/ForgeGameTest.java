@@ -207,6 +207,9 @@ public final class ForgeGameTest {
         long now = level.getGameTime();
         ItemStack steel = new ItemStack(item("tconstruct:steel_ingot"), 2);
         ForgeEvents.heat(steel, HeatLevel.HOT.celsius(), 200, now, 0);
+        int required = ForgeTable.metalFor(steel).orElseThrow().anvil();
+        helper.assertTrue(AnvilMetal.requirement(required).getString().contains("Steel Anvil"),
+                "steel should point the smith to a Steel Anvil");
         WorkpieceBlockEntity onIron = lay(helper, Forge.IRON_ANVIL.get().defaultBlockState(), steel, now);
         if (onIron.blow(smith, 9, 3, now + 10) != WorkpieceBlockEntity.Strike.NONE) {
             helper.fail("steel was struck on an iron anvil");

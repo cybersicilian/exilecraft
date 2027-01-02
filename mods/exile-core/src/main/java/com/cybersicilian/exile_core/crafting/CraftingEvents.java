@@ -93,7 +93,7 @@ public final class CraftingEvents {
             } else if (stump.kind().tray() && !stump.owns(r, c)) {
                 // past the tray's places: the bare work surface (what a lower tier left there can be taken back)
                 if (!stump.item(r, c).isEmpty()) stump.take(sp, r, c);
-                else Cue.no(sp, pos, Why.EMPTY);
+                else StationPanel.explainTier(sp, stump, 0, r * stump.size() + c + 1);
             } else if (!stump.owns(r, c)) {
                 if (sneak) stump.buy(sp, r, c);
                 else stump.showCost(sp, r, c);

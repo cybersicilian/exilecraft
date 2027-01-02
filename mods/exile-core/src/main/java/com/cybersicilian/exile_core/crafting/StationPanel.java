@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.station.StationTier;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
 import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
 import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
@@ -102,18 +103,26 @@ public final class StationPanel extends BlockEntityHost<CraftingStumpBlockEntity
      * station), else the tier it stands at.
      */
     public static MachinePanel.State ladderState(Level level, BlockPos at, StationTiers.Standing standing) {
+        return ladderState(level, at, standing, false);
+    }
+
+    private static MachinePanel.State ladderState(Level level, BlockPos at, StationTiers.Standing standing, boolean compact) {
         StationLadder ladder = standing.ladder();
         if (standing.built() < standing.blockRank()) {
             StationTier next = ladder.tier(standing.built() + 1);
             if (next.workroom() && !standing.workroom())
-                return MachinePanel.State.of(MachinePanel.Kind.STARVED, Component.translatable(KEY + "why.workroom", next.rank()))
+                return MachinePanel.State.of(MachinePanel.Kind.STARVED, compact
+                        ? Component.translatableWithFallback(KEY + "next.room", "Enclose a dedicated workroom")
+                        : Component.translatable(KEY + "why.workroom", next.rank()))
                         .pointing(at, ItemStack.EMPTY);
             Set<String> missing = new TreeSet<>(next.parts());
             missing.removeAll(StationTiers.kinds(level, at, ladder));
             if (!missing.isEmpty()) {
                 String first = missing.iterator().next();
                 return MachinePanel.State.of(MachinePanel.Kind.STARVED,
-                        Component.translatable(KEY + "why.parts", next.rank(), names(ladder, missing))).pointing(at, stack(ladder, first));
+                        compact ? Component.translatableWithFallback(KEY + "next.part", "Needs %s", name(ladder, first))
+                                : Component.translatable(KEY + "why.parts", next.rank(), names(ladder, missing)))
+                        .pointing(at, stack(ladder, first));
             }
         } else {
             var upgrade = ladder.upgrade(standing.tier().station());
@@ -125,6 +134,25 @@ public final class StationPanel extends BlockEntityHost<CraftingStumpBlockEntity
             }
         }
         return MachinePanel.State.of(MachinePanel.Kind.IDLE, Component.translatable(KEY + "why.idle", standing.built(), ladder.top()));
+    }
+
+    /** Show the same next step as the slate, even when the target is several tiers away. */
+    static void explainTier(ServerPlayer player, CraftingStumpBlockEntity be, int ring, int places) {
+        int rank = TierWork.standing(be).map(s -> s.ladder().needs(ring, places).orElse(0)).orElse(0);
+        explainTier(player, be, rank);
+    }
+
+    static void explainTier(ServerPlayer player, CraftingStumpBlockEntity be, int rank) {
+        var standing = TierWork.standing(be);
+        if (standing.isEmpty() || rank <= standing.get().built() || rank > standing.get().ladder().top()) {
+            Cue.no(player, be.getBlockPos(), Why.PLACE);
+            return;
+        }
+        var s = standing.get();
+        MachinePanel.State next = ladderState(player.serverLevel(), be.getBlockPos(), s, true);
+        Component label = Component.translatableWithFallback(KEY + "tier_gap", "Tier %s → %s  %s",
+                s.built(), rank, next.why());
+        Cue.upgrade(player, be.getBlockPos(), label, next.wanted());
     }
 
     @Override

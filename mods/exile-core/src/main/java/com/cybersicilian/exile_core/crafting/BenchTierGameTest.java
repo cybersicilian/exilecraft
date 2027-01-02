@@ -3,6 +3,13 @@ package com.cybersicilian.exile_core.crafting;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Why;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
@@ -68,6 +75,24 @@ public final class BenchTierGameTest {
             expectRing(h, bench, 3, "a workbench with a carpenter's table in the open");
             h.succeed();
         });
+    }
+
+    @GameTest(template = "empty")
+    public static void upgradeCaptionDoesNotBleedIntoTheNextCue(GameTestHelper h) {
+        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess(), ConnectionType.NEOFORGE);
+        try {
+            var label = Component.translatableWithFallback("test.tier", "Tier %s → %s", 1, 2);
+            var cue = new Cue.Show(Cue.UPGRADE, Vec3.ZERO, 0, 0, java.util.List.of(), (byte) Why.MISSING.ordinal(), true, label);
+            var mark = new Cue.Show(Cue.MARK, Vec3.ZERO, 0, 0, java.util.List.of());
+            Cue.Show.CODEC.encode(buf, cue);
+            Cue.Show.CODEC.encode(buf, mark);
+            var read = Cue.Show.CODEC.decode(buf);
+            h.assertTrue(read.named() && read.caption().equals(label) && read.reason() == Why.MISSING, "upgrade caption");
+            h.assertTrue(Cue.Show.CODEC.decode(buf).equals(mark) && !buf.isReadable(), "ordinary cue after upgrade");
+        } finally {
+            buf.release();
+        }
+        h.succeed();
     }
 
     /** A novice pays once for the new cell. It lies idle if the workroom is dismantled. */

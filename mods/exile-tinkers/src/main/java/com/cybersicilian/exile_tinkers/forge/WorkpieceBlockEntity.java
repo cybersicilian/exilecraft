@@ -260,7 +260,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         }
         ForgeTable.Metal metal = found.get();
         if (anvil.get().tier() < metal.anvil()) {
-            Cue.no(player, worldPosition.below(), Why.WRONG_TOOL);
+            Cue.upgrade(player, worldPosition.below(), AnvilMetal.requirement(metal.anvil()));
             return Strike.NONE;
         }
         if (now - lastStrike < STRIKE_TICKS) {

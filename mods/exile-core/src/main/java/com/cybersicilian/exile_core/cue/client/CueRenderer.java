@@ -78,7 +78,7 @@ public final class CueRenderer {
         // Keep refusals and item requests. A duplicate glance would also hide the next-step mark.
         if (s.kind() == Cue.GLANCE && s.reason() == null && hasCabinet(mc, BlockPos.containing(s.at()))) return;
         switch (s.kind()) {
-            case 0, 1, 4 -> {   // no, want, mark: dust where you tried
+            case 0, 1, 4, Cue.UPGRADE -> {   // no, want, mark: dust where you tried
                 if (mc.level != null) {
                     for (int i = 0; i < 4; i++) {
                         mc.level.addParticle(ParticleTypes.SMOKE, s.at().x + (Math.random() - 0.5) * 0.4,
@@ -100,7 +100,8 @@ public final class CueRenderer {
         for (Iterator<Live> it = LIVE.iterator(); it.hasNext(); ) {
             Live l = it.next();
             if (l.show.at().distanceToSqr(s.at()) >= 0.25) continue;
-            if (l.show.kind() == s.kind() && l.show.reason() == null && s.reason() == null && now - l.seen < l.life()) carried = l;
+            if (l.show.kind() == s.kind() && now - l.seen < l.life()
+                    && (s.kind() == Cue.UPGRADE || l.show.reason() == null && s.reason() == null)) carried = l;
             it.remove();
         }
         LIVE.add(carried == null ? new Live(s, now, now, 0f) : new Live(s, carried.born, now, carried.needle(now)));

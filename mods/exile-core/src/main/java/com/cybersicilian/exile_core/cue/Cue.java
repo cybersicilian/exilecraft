@@ -10,6 +10,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
@@ -59,14 +61,18 @@ public final class Cue {
     }
 
     /** The kinds of {@link Show}; public so a Ponder scene can play the same cues (compat/ponder/SceneCues). */
-    public static final byte NO = 0, WANT = 1, GLANCE = 2, SPENT = 3, MARK = 4, SHOW = 5, SNEAK_PRICE = 6;
+    public static final byte NO = 0, WANT = 1, GLANCE = 2, SPENT = 3, MARK = 4, SHOW = 5, SNEAK_PRICE = 6, UPGRADE = 7;
 
     /**
      * Server to client: one cue for this player to see. {@code why} is a refusal's reason ({@link Why} ordinal, -1 for
      * none); {@code named} asks for the mark's name under it, the first time this player meets it.
      */
-    public record Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items, byte why, boolean named)
-            implements CustomPacketPayload {
+    public record Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items, byte why, boolean named,
+                       Component caption) implements CustomPacketPayload {
+        public Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items, byte why, boolean named) {
+            this(kind, at, value, tint, items, why, named, Component.empty());
+        }
+
         public Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items) {
             this(kind, at, value, tint, items, (byte) -1, false);
         }
@@ -87,6 +93,8 @@ public final class Cue {
                     for (ItemStack s : m.items) ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, s);
                     buf.writeByte(m.why);
                     buf.writeBoolean(m.named);
+                    // Only upgrade cues carry a contextual label. Keep all other packets byte-for-byte unchanged.
+                    if (m.kind == UPGRADE) ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, m.caption);
                 },
                 buf -> {
                     byte kind = buf.readByte();
@@ -96,7 +104,8 @@ public final class Cue {
                     int n = Math.min(buf.readVarInt(), 8);
                     List<ItemStack> items = new ArrayList<>(n);
                     for (int i = 0; i < n; i++) items.add(ItemStack.OPTIONAL_STREAM_CODEC.decode(buf));
-                    return new Show(kind, at, value, tint, items, buf.readByte(), buf.readBoolean());
+                    return new Show(kind, at, value, tint, items, buf.readByte(), buf.readBoolean(),
+                            kind == UPGRADE ? ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf) : Component.empty());
                 });
 
         @Override
@@ -182,6 +191,13 @@ public final class Cue {
      */
     public static void no(ServerPlayer player, BlockPos pos, Why why, ItemStack... answer) {
         refuse(player, Vec3.atCenterOf(pos), why, ghosts(answer));
+    }
+
+    /** A station upgrade varies by recipe and room. Keep the required change visible on every refusal. */
+    public static void upgrade(ServerPlayer player, BlockPos pos, Component caption, ItemStack... examples) {
+        Vec3 at = Vec3.atCenterOf(pos);
+        Stuck.refused(player, at, Why.MISSING);
+        send(player, new Show(UPGRADE, at, 0, 0, ghosts(examples), (byte) Why.MISSING.ordinal(), true, caption));
     }
 
     static void refuse(ServerPlayer player, Vec3 at, Why why, List<ItemStack> ghosts) {
@@ -358,7 +374,7 @@ public final class Cue {
     }
 
     private static void send(ServerPlayer player, Show show) {
-        if (show.kind == NO || show.kind == WANT || show.kind == SNEAK_PRICE && show.reason() != null) {
+        if (show.kind == UPGRADE || show.kind == NO || show.kind == WANT || show.kind == SNEAK_PRICE && show.reason() != null) {
             player.playNotifySound(SoundEvents.DECORATED_POT_INSERT_FAIL, SoundSource.BLOCKS, 0.7f, 1.0f);
         }
         ToClient.send(player, show);
