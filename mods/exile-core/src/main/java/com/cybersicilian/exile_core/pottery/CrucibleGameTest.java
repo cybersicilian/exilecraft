@@ -92,7 +92,24 @@ public final class CrucibleGameTest {
         ItemStack raw = new ItemStack(Items.RAW_COPPER, 2);
         crucible.addCharge(player, raw);
         if (!raw.isEmpty()) { helper.fail("Crucible did not accept two raw copper"); return; }
+        var at = crucible.getBlockPos();
+        var side = at.getCenter().add(0, -0.25, 0);
+        for (var dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            var hit = helper.getLevel().clip(new net.minecraft.world.level.ClipContext(
+                    side.relative(dir, 0.9), side, net.minecraft.world.level.ClipContext.Block.OUTLINE,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE, player));
+            helper.assertTrue(hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK
+                    && hit.getBlockPos().equals(at) && hit.getDirection() == dir, "Missed pot from " + dir);
+        }
+        helper.runAfterDelay(40, () -> {
+            var dial = crucible.dial();
+            helper.assertTrue(dial != null && dial.gauge() == com.cybersicilian.exile_core.cue.Cue.Gauge.PROGRESS
+                    && dial.share() > 0 && dial.share() < 1 && crucible.amount() == 0, "First piece shows no progress");
+        });
         helper.runAfterDelay(1210, () -> {
+            var dial = crucible.dial();
+            helper.assertTrue(dial != null && dial.gauge() == com.cybersicilian.exile_core.cue.Cue.Gauge.FILL
+                    && dial.share() == 180.0 / CrucibleBlockEntity.CAPACITY, "Finished melt should show volume");
             ResourceLocation copper = ResourceLocation.parse("tconstruct:molten_copper");
             if (crucible.amount() != 180 || !copper.equals(crucible.fluid())) {
                 helper.fail("Expected 180 mB molten copper after heating; got " + crucible.molten()); return;

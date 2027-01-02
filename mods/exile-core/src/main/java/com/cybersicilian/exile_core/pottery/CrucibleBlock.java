@@ -36,21 +36,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * side to lift it, metal and all, and pour it into a clay mould on the ground (#1842: where you take hold of it, not
  * a sneak mode). Its parts go by the face you use, since it sits down into its fire by {@link #seat}.
  *
- * <p>Set on a heat source lower than a block (a campfire is 7 px tall), it sits down onto it instead of floating over
- * it: its shape and its drawing ({@code PotteryRenderers.Crucible}) drop by {@link #seat}. The pot is drawn by its
- * renderer, so it can sit in the fire, show the metal rising and the pieces still melting.
+ * <p>The body stays in its own block for side picks. Clay feet reach down to the fuel.
  */
 public class CrucibleBlock extends BaseEntityBlock {
     public static final MapCodec<CrucibleBlock> CODEC = simpleCodec(CrucibleBlock::new);
-    /** By how many pixels it has sat down, 0 to 15. */
-    private static final VoxelShape[] SHAPES = new VoxelShape[16];
-    static {
-        // Two raised ears remain easy to grab from above even with the pot sunk into a campfire.
-        for (int d = 0; d < SHAPES.length; d++) {
-            SHAPES[d] = Shapes.or(box(4, -d, 4, 12, 8 - d, 12),
-                    box(2, 6 - d, 6, 4, 11 - d, 10), box(12, 6 - d, 6, 14, 11 - d, 10));
-        }
-    }
+    private static final VoxelShape SHAPE = Shapes.or(box(4, 0, 4, 12, 8, 12),
+            box(2, 6, 6, 4, 11, 10), box(12, 6, 6, 14, 11, 10));
 
     public CrucibleBlock(Properties props) { super(props); }
 
@@ -62,20 +53,17 @@ public class CrucibleBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return SHAPES[seat(level, pos)];
+        return SHAPE;
     }
 
-    /**
-     * How far, in pixels, the crucible sits down into the heat source under it: to that block's top, so it rests on a
-     * campfire's logs or a pit kiln's fuel. Nothing but a heat source lowers it.
-     */
-    public static int seat(BlockGetter level, BlockPos pos) {
+    /** Visual supports span the gap to the logs or pit fuel, in pixels. */
+    public static int legHeight(BlockGetter level, BlockPos pos) {
         BlockPos at = pos.below();
         BlockState below = level.getBlockState(at);
         if (!below.is(PotteryRegistry.CRUCIBLE_HEAT)) return 0;
         VoxelShape shape = below.getShape(level, at);
         double top = shape.isEmpty() ? 0 : shape.max(net.minecraft.core.Direction.Axis.Y);
-        return net.minecraft.util.Mth.clamp((int) Math.round((1 - top) * 16), 0, SHAPES.length - 1);
+        return net.minecraft.util.Mth.clamp((int) Math.round((1 - top) * 16), 0, 16);
     }
 
     @Override
@@ -148,9 +136,9 @@ public class CrucibleBlock extends BaseEntityBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (!(level.getBlockEntity(pos) instanceof CrucibleBlockEntity c) || c.amount() <= 0) return;
-        if (c.charge().isEmpty() && heated(level, pos)) Waits.ready(level, pos.getX() + 0.5, pos.getY() + 0.6 - seat(level, pos) / 16.0, pos.getZ() + 0.5, 0.15, random);
+        if (c.charge().isEmpty() && heated(level, pos)) Waits.ready(level, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 0.15, random);
         if (random.nextInt(4) != 0) return;
-        level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.4 + random.nextDouble() * 0.2, pos.getY() + 0.55 - seat(level, pos) / 16.0,
+        level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.4 + random.nextDouble() * 0.2, pos.getY() + 0.55,
                 pos.getZ() + 0.4 + random.nextDouble() * 0.2, 0, 0.02, 0);
     }
 }

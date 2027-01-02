@@ -91,7 +91,7 @@ final class PotteryRenderers {
     }
 
     /**
-     * The crucible, drawn whole here so it can sit down onto the fire under it ({@code CrucibleBlock.seat}): a fired
+     * The crucible stands on fired clay feet above the flames. A fired
      * clay pot, 8 px across and 8 tall with 1 px walls, open at the top, so you look into it. Inside, the melt rises
      * with its fill, glowing while there is fire under it and dull when cold; the pieces still melting lie in it, the
      * one melting now shrinking away into the melt.
@@ -106,8 +106,7 @@ final class PotteryRenderers {
         public void render(CrucibleBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             net.minecraft.world.level.Level level = be.getLevel();
             pose.pushPose();
-            if (level != null) pose.translate(0, -CrucibleBlock.seat(level, be.getBlockPos()) * P, 0);
-            pot(pose, buffers, light);
+            pot(pose, buffers, light, level == null ? 0 : CrucibleBlock.legHeight(level, be.getBlockPos()));
             boolean hot = level != null && CrucibleBlock.heated(level, be.getBlockPos());
             double now = level == null ? 0 : level.getGameTime() + (double) partialTick;
             float surface = P;   // the inside floor's top
@@ -145,11 +144,19 @@ final class PotteryRenderers {
         }
 
         /** The pot: four 1 px walls drawn whole (so their inner faces show) and the floor's top. */
-        private static void pot(PoseStack pose, MultiBufferSource buffers, int light) {
+        private static void pot(PoseStack pose, MultiBufferSource buffers, int light, int legs) {
             com.mojang.blaze3d.vertex.VertexConsumer vc = buffers.getBuffer(RenderType.cutout());
             net.minecraft.client.renderer.texture.TextureAtlasSprite s = Boxes.sprite(CLAY);
             PoseStack.Pose p = pose.last();
             int o = OverlayTexture.NO_OVERLAY, white = 0xFFFFFFFF;
+            if (legs > 0) {
+                for (int x = 4; x <= 10; x += 6) {
+                    for (int z = 4; z <= 10; z += 6) {
+                        Boxes.box(vc, p, s, x * P, -legs * P, z * P, (x + 2) * P, 0, (z + 2) * P,
+                                0xFF995840, light, o, Boxes.ALL & ~(1 << net.minecraft.core.Direction.UP.ordinal()));
+                    }
+                }
+            }
             // Raised grips match the two pickable ears on CrucibleBlock.
             for (int x = 2; x <= 12; x += 10) {
                 Boxes.box(vc, p, s, x * P, 6 * P, 6 * P, (x + 2) * P, 11 * P, 10 * P, white, light, o, Boxes.ALL);

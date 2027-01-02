@@ -146,19 +146,26 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         java.util.List<Tell.Figure> out = new java.util.ArrayList<>();
         out.add(Tell.Figure.of(Tell.Figure.COUNT, net.minecraft.world.item.Items.BUCKET, amount + "/" + CAPACITY + " mB"));
         if (!charge.isEmpty()) out.add(new Tell.Figure(Tell.Figure.COUNT, charge.copyWithCount(1), Component.literal("\u00d7" + charge.getCount())));
+        if (!charge.isEmpty()) out.add(Tell.Figure.of(Tell.Figure.TIME, net.minecraft.world.item.Items.CLOCK,
+                (int) (100 * meltShare()) + "%"));
         return out;
     }
 
     /** Read at rest, while a player looks (cue/Tell, docs/diegetic-tells.md layer 2). */
     @Override
     public @Nullable Tell.Dial dial() {
-        return amount <= 0 && charge.isEmpty() ? null : Tell.Dial.of(Cue.Gauge.FILL, amount / (double) CAPACITY, charge);
+        return amount <= 0 && charge.isEmpty() ? null : reading();
+    }
+
+    private Tell.Dial reading() {
+        return charge.isEmpty() ? Tell.Dial.of(Cue.Gauge.FILL, amount / (double) CAPACITY)
+                : Tell.Dial.of(Cue.Gauge.PROGRESS, meltShare(), charge);
     }
 
     public void status(ServerPlayer player) {
-        // the fill dial with what is still melting in its face; no fire under it puffs cold ash below
+        Tell.Dial dial = reading();
         boolean hot = level != null && CrucibleBlock.heated(level, worldPosition);
-        Cue.glance(player, worldPosition, Cue.Gauge.FILL, amount / (double) CAPACITY, charge);
+        Cue.glance(player, worldPosition, dial.gauge(), dial.share(), charge);
         if (!hot) Cue.mark(player, worldPosition.below());
     }
 
