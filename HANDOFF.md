@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · [#3880](https://github.com/cybersicilian/exilecraft/issues/3880) · Thaumatic Lenses.** 70a96fd943 adds the spell readers and scoped sentry casting in power/thaumic and compat. The #3879 optics own the injector, routing and bench. Isolated Java 21 compilation with the optics sources succeeded. Recipe and progression entries checked. In-game checks await the combined candidate.
+
 **2027-01-02 · [Nightly .11 Agenda](docs/handoff/nightly-11-agenda.md).** Laser power, shared genetics and the Act 7 Gene Lab join material discovery. Verify the staged laser grid in the full pack. Build the Gene Lab and connect bee and tree breeding to the shared genome.
 
 **2027-01-02 · [#3859][3859] · Lab Bench.** Removed trial surveillance. Hand and crate reports require an agreement active at both ends. 33 material rule tests and three lab checks passed. Verify delivery and revocation in the combined pack.
@@ -131,6 +133,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, [#3880](https://github.com/cybersicilian/exilecraft/issues/3880) — On the combined .11 candidate verify engraved pages and last-lens payment across a mirror.
 
 - Agents, XL, [#810](https://github.com/cybersicilian/exilecraft/issues/810) and [#54](https://github.com/cybersicilian/exilecraft/issues/54) — Implement shared breeding and the Act 7 Gene Lab. Prove an earned allele survives imprinting, breeding and reload.
 
@@ -231,6 +235,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3880](https://github.com/cybersicilian/exilecraft/issues/3880) — Run LensSpellGameTest and verify spell families, reloading, author presence, override and handheld/hunter coverage in the pack.
 
 - [#3878](https://github.com/cybersicilian/exilecraft/issues/3878) — Run greenhouse_breeding with Tinkers and verify both forms in play.
 
@@ -452,6 +458,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Current gotchas and operational cautions](docs/handoff/gotchas-2026-12-29.md).
 
 ## Decisions
+
+- #3880. Snapshot a selected spell at engraving, reserve a forged flight's maximum cost for its own delayed effects and restore sentry mana after each prepaid resolution.
 
 - #3878. Grow in the house and repair the original with matching tissue pairs and names.
 
