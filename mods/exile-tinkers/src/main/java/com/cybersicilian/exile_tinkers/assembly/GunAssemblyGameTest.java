@@ -88,7 +88,16 @@ public final class GunAssemblyGameTest {
         long t = level.getGameTime() + 1;
         for (int i = 0; i <= bench.joint().drives() && helper.getBlockEntity(top) instanceof AssemblyBlockEntity; i++) {
             t = straight(t + 1, bench.phase());
-            bench.strike(smith, 0.0, t);
+            boolean last = i == bench.joint().drives();
+            bench.strike(smith, last ? -0.35 : 0.0, t);
+        }
+        if (bench.joint().locked() || bench.joint().tilt() != 1 || !bench.preview().is(item("irons_artifice:musket"))) {
+            helper.fail("A crooked gun must stay on the bench for correction");
+            return;
+        }
+        if (!bench.strike(smith, 0.35, straight(t + 1, bench.phase()))) {
+            helper.fail("A corrective blow should finish the musket");
+            return;
         }
         ItemStack musket = popped(helper, top, item("irons_artifice:musket"));
         GunBuild build = musket.isEmpty() ? null : musket.get(Gunsmith.GUN_BUILD.get());

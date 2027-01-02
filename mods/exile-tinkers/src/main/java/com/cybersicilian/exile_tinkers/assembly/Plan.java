@@ -15,6 +15,9 @@ public interface Plan {
     /** Checked again for the actual maker before each blow, including the one that locks the joint. */
     default boolean maySeat(net.minecraft.server.level.ServerPlayer maker) { return true; }
 
+    /** A precision joint stays one blow short until its alignment is true. */
+    default boolean requiresAlignment() { return false; }
+
     /** Re-seating the same piece must not mint crafting XP. */
     default boolean trains() { return true; }
 

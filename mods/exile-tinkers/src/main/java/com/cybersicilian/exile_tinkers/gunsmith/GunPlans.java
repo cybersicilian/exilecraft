@@ -128,6 +128,9 @@ public final class GunPlans extends SimpleJsonResourceReloadListener implements 
         public com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.GUNSMITHING; }
 
         @Override
+        public boolean requiresAlignment() { return true; }
+
+        @Override
         public ResourceLocation id() {
             return spec.id();
         }

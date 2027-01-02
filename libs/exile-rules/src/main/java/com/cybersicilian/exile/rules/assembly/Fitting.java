@@ -54,6 +54,11 @@ public final class Fitting {
             return new Joint(false, 0, 0, drivesFor(parts));
         }
 
+        /** Keep the last drive open on a precision joint until a blow leaves it straight. */
+        public Joint requireAlignment() {
+            return locked() && tilt != 0 ? new Joint(true, tilt, drives - 1, drives) : this;
+        }
+
         public boolean locked() {
             return seated && driven >= drives;
         }

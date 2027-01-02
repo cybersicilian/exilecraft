@@ -145,6 +145,9 @@ public class AssemblyBlockEntity extends BlockEntity {
         boolean steady = TableEffects.has(player, TableEffects.STEADY_HANDS);
         double sway = Fitting.sway(now, phase());
         boolean seating = !joint.seated();
+        if (seating && chosen.get().requiresAlignment()) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("exile_tinkers.fit.align"), true);
+        }
         joint = Fitting.strike(joint, Fitting.Side.of(offset), sway, steady);
         Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
         ServerLevel server = (ServerLevel) level;
@@ -158,6 +161,13 @@ public class AssemblyBlockEntity extends BlockEntity {
         }
         server.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, preview), at.x, at.y, at.z, 4,
                 0.12, 0.02, 0.12, 0.04);
+        if (joint.locked() && chosen.get().requiresAlignment() && joint.tilt() != 0) {
+            // Keep the actual lean. The next corrective blow can lock without paying for a second set of parts.
+            joint = joint.requireAlignment();
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                    joint.tilt() > 0 ? "exile_tinkers.fit.right" : "exile_tinkers.fit.left",
+                    Math.abs(joint.tilt())), true);
+        }
         if (joint.locked()) {
             finish(player, chosen.get());
         } else {
