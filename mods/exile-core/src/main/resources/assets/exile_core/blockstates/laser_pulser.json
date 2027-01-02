@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "lit=false,powered=false": {
+      "model": "exile_core:block/laser_pulser"
+    },
+    "lit=true,powered=false": {
+      "model": "exile_core:block/laser_pulser_lit"
+    },
+    "powered=true": {
+      "model": "exile_core:block/laser_pulser_closed"
+    }
+  }
+}

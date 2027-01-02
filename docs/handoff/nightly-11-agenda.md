@@ -10,6 +10,8 @@ The private Oritech 1.2.15 fork is staged. Both builds and 19 staging tests pass
 - [ ] [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) · Build an Act 9 Quantum Illuminator network in the full pack. Set and clear addresses with paper, change prism roles, unload and reload an outlet, and check equal division of paid power across loaded outputs. Test mirrors, obstruction and loss of the last outlet.
 - [ ] [#3868](https://github.com/cybersicilian/exilecraft/issues/3868) and [#3847](https://github.com/cybersicilian/exilecraft/issues/3847) · Check optical bank throughput, shared charge and discharge limits, extension removal and saved charge. Exercise mounted machine inputs on valid and invalid faces and reconcile source debit with delivered work and losses.
 
+- [ ] [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) · Craft Silvered Glass, Runeglass and all five optics. Check two- and three-way division, recombination, mirror routing and blocked paths. Engrave opposite faces with different spells and verify the replacement rule, injector spending, portable engravings and the receiver clock with a full store.
+
 ## Genetics
 
 [Exile Genomics](../genomics.md) already supports crops and livestock. Bees still use Complicated Bees chromosomes. The shared rules and the installed breeding paths need to agree.

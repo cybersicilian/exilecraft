@@ -11,7 +11,7 @@
       "tag": "c:ingots/brass"
     },
     "G": {
-      "tag": "c:glass_panes/colorless"
+      "item": "exile_core:silvered_glass"
     },
     "R": {
       "tag": "c:rods/wooden"

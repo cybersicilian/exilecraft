@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "ESE",
+    " M "
+  ],
+  "key": {
+    "E": {
+      "item": "oritech:enderic_lens"
+    },
+    "M": {
+      "item": "oritech:laser_mirror"
+    },
+    "S": {
+      "item": "exile_core:silvered_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:laser_combiner",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "lit": "false"
+      },
+      "apply": {
+        "model": "exile_core:block/thaumatic_lens"
+      }
+    },
+    {
+      "when": {
+        "lit": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/thaumatic_lens_lit"
+      }
+    },
+    {
+      "when": {
+        "mark_north": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/thaumatic_lens_mark"
+      }
+    },
+    {
+      "when": {
+        "mark_east": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/thaumatic_lens_mark",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "mark_south": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/thaumatic_lens_mark",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "mark_west": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/thaumatic_lens_mark",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "mark_up": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/thaumatic_lens_mark",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "mark_down": "true"
+      },
+      "apply": {
+        "model": "exile_core:block/thaumatic_lens_mark",
+        "x": 90
+      }
+    }
+  ]
+}

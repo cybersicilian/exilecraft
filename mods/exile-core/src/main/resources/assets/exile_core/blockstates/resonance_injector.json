@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "lit=false,powered=false": {
+      "model": "exile_core:block/resonance_injector"
+    },
+    "lit=true,powered=false": {
+      "model": "exile_core:block/resonance_injector_lit"
+    },
+    "powered=true": {
+      "model": "exile_core:block/resonance_injector"
+    }
+  }
+}

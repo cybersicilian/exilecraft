@@ -106,12 +106,22 @@ separate unit.
     mirrors, burn crossings and work items or power laser targets. Light expires each tick. The link has no wire or
     shaft connection. The existing Laser Receiver can convert the light at the far end. Requires the private fork (#267).
 
+## Nightly .11 Optics
+
+Silver foil on crystal glass makes Silvered Glass at the Workbench. It carries the reflecting surface of a Laser Mirror, the Enderic Lens and the other optical parts. Lead Glass supplies the dense core of Runeglass, with Resonium for its inscriptions.
+
+The Act 7 optics use Engineering 46. Set two or three output faces on a Laser Refractor. Its input divides evenly and whole-unit remainders go to the first faces in block direction order. A Laser Combiner gathers the inputs and sends their power through the marked output. Sneak-use an input to choose its spell. With that input dark the output carries plain light.
+
+Feed Liquid Resonance into the Resonance Injector. Use the Arcana Bench with a Thaumatic Lens in the main hand and a known spell in the off hand. Sneak-use cycles the selected face. Use copies that spell to the face. The author must be present to supply the spell. Blank faces pass the current spell. Each engraved entry replaces it. The injector rate divides across branches, and a full spell cost accumulates before firing.
+
+A Laser Pulser starts at 10 clear ticks and 10 opaque ticks. The top and bottom adjust by one tick, the sides by ten. Sneak to decrease. A rising signal restarts the clear phase. A Laser Receiver reports each tick of arrival on the following tick, independently of stored electricity.
+
 ## Extension points
 
 - How Create lines move up to wires and beams (the Electric Heater, beam heat, beam processing, the switched mirror):
   [design-calls-power-tiers.md](design-calls-power-tiers.md).
 
-- A beam splitter, coloured beams (filters, like the wire colours), or beam weapons and turrets, each only once play
+- Coloured beams (filters, like the wire colours), or beam weapons and turrets, each only once play
   asks for it.
 - The rates (receiver loss, mirror range, beam damage) are numbers to tune in play. They live in exile-rules units
   next to `units/EnergyUnits`, with tests.

@@ -5,10 +5,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
-import rearth.oritech.block.behavior.LaserArmBlockBehavior;
-import rearth.oritech.block.entity.laser.LaserMirrorBlockEntity;
 import rearth.oritech.init.OritechConfig;
-import rearth.oritech.init.TagContent;
+import java.util.ArrayList;
 
 /** A paid pulse from an optical outlet. The outlet has no wire input, miner, or emitter inventory. */
 public final class BeamOutlet {
@@ -18,28 +16,13 @@ public final class BeamOutlet {
         if (power <= 0) return;
         var config = OritechConfig.laserArmConfig;
         int range = config.range.get();
-        BlockPos first = LaserBeams.nextSolid(level, origin, face.getNormal(), range);
-        Vec3 head = origin.getCenter();
-        if (first == null) {
-            BlockPos last = origin;
-            for (int i = 0; i < range && level.isLoaded(last.relative(face)); i++) last = last.relative(face);
-            if (last.equals(origin)) return;
-            shine(level, head, last.getCenter());
-            BeamWork.work(level, java.util.List.of(head, last.getCenter()), power);
-            return;
-        }
-        var path = LaserBeams.trace(level, first, range, config.maxMirrorHops.get());
-        for (var bounce : path.bounces()) {
-            if (level.getBlockEntity(bounce.mirror()) instanceof LaserMirrorBlockEntity mirror)
-                mirror.light(level.getGameTime(), bounce.next());
-        }
-        var points = LaserBeams.points(level, head, first, path, range);
+        int hops = config.maxMirrorHops.get();
+        var points = new ArrayList<Vec3>();
+        BlockPos target = BeamRelays.trace(level, origin, face, range, hops, points);
         for (int i = 1; i < points.size(); i++) shine(level, points.get(i - 1), points.get(i));
-        if (BeamWork.work(level, points, power) > 0 || path.target() == null) return;
-        BlockPos target = path.target();
-        var state = level.getBlockState(target);
-        if (state.is(TagContent.LASER_POWERED))
-            LaserArmBlockBehavior.power(level, target, state, level.getBlockEntity(target), power, null);
+        if (BeamWork.work(level, points, power) > 0 || target == null) return;
+        if (!BeamRelays.receive(level, target, points, power, null, range, hops))
+            BeamRelays.power(level, target, power, null);
     }
 
     private static void shine(ServerLevel level, Vec3 from, Vec3 to) {

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "PSP",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/silver"
+    },
+    "C": {
+      "item": "exile_core:resonium_focus"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "item": "exile_core:silvered_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:resonance_injector",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

@@ -15,6 +15,7 @@
     }
   },
   "recipes": [
+    "exile_core:laser/silvered_glass",
     "exile_core:primitive_machine_frame",
     "exile_core:brass_machine_frame",
     "exile_core:bronze_machine_frame",

@@ -104,6 +104,31 @@ public final class LaserGridGameTest {
     }
 
     @GameTest(template = "laser_room", timeoutTicks = 100)
+    public static void aFullReceiverReportsOnlyTheArrivalTick(GameTestHelper h) {
+        var target = new BlockPos(4, 2, 4);
+        h.setBlock(target, BlockContent.LASER_RECEIVER);
+        var receiver = (LaserReceiverBlockEntity) h.getBlockEntity(target);
+        var beam = receiver.getEnergyStorage(null);
+        beam.setAmount(beam.getCapacity());
+        var level = h.getLevel();
+        var pos = h.absolutePos(target);
+        h.runAtTickTime(2, () -> {
+            h.assertValueEqual(level.getSignal(pos, Direction.UP), 0, "stored energy stays quiet");
+            rearth.oritech.api.laser.BeamOutlet.emit(level, pos.west(), Direction.EAST, 128);
+        });
+        h.runAtTickTime(3, () -> {
+            receiver.serverTick(level, pos, receiver.getBlockState(), receiver);
+            h.assertValueEqual(level.getSignal(pos, Direction.UP), 15, "a full receiver still detects a pulse");
+        });
+        h.runAtTickTime(4, () -> {
+            receiver.serverTick(level, pos, receiver.getBlockState(), receiver);
+            h.assertValueEqual(level.getSignal(pos, Direction.UP), 0, "the pulse ends");
+            h.assertValueEqual(receiver.getStored(), beam.getCapacity(), "the store remains full");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "laser_room", timeoutTicks = 100)
     public static void aBeamBendsOffAMirrorIntoAReceiver(GameTestHelper h) {
         var probe = laser(h);
         var mirror = ahead(h, probe, 6);

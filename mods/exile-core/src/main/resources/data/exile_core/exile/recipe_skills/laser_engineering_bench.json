@@ -1,0 +1,12 @@
+{
+  "skill": "engineering",
+  "level": 46,
+  "recipes": [
+    "exile_core:laser/runeglass",
+    "exile_core:laser/laser_refractor",
+    "exile_core:laser/laser_combiner",
+    "exile_core:laser/thaumatic_lens",
+    "exile_core:laser/resonance_injector",
+    "exile_core:laser/laser_pulser"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "CTC",
+    " W "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:resonium_focus"
+    },
+    "T": {
+      "item": "exile_core:runeglass"
+    },
+    "W": {
+      "item": "exile_core:silver_wire"
+    }
+  },
+  "result": {
+    "id": "exile_core:thaumatic_lens",
+    "count": 1
+  }
+}

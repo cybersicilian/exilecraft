@@ -14,7 +14,7 @@
   "pattern": [
     " M ",
     "SGS",
-    " M "
+    " L "
   ],
   "key": {
     "M": {
@@ -24,6 +24,9 @@
       "item": "ae2:silicon"
     },
     "G": {
+      "item": "exile_core:silvered_glass"
+    },
+    "L": {
       "item": "exile_core:lead_glass"
     }
   },

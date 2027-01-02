@@ -54,6 +54,8 @@ public class LaserArmBlockBehavior {
     public static boolean power(Level world, BlockPos blockPos, BlockState blockState, BlockEntity blockEntity,
                                 long transferCapacity, BlockPos emitter) {
         if (transferCapacity <= 0) return false;
+        if (blockEntity instanceof rearth.oritech.block.entity.laser.LaserReceiverBlockEntity receiver)
+            receiver.arrive(world.getGameTime());
         var storageCandidate = EnergyApi.BLOCK.find(world, blockPos, blockState, blockEntity, null);
         if (storageCandidate == null && blockEntity instanceof EnergyApi.BlockProvider provider)
             storageCandidate = provider.getEnergyStorage(null);

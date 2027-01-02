@@ -45,6 +45,7 @@ import rearth.oritech.init.OritechConfig;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.energy.EnergyApi;
 import rearth.oritech.api.laser.BeamEnergy;
+import rearth.oritech.api.laser.BeamRelays;
 import rearth.oritech.api.laser.BeamWork;
 import rearth.oritech.api.laser.LaserBeams;
 import rearth.oritech.block.entity.laser.LaserMirrorBlockEntity;
@@ -187,7 +188,8 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
             if (world.getBlockEntity(bounce.mirror()) instanceof LaserMirrorBlockEntity mirror) mirror.light(time, bounce.next());
         if (time % 10 == 0) burnCrossing(world, path);
         // pack change 15 (#1345): an item in the beam's path takes this tick's FE first; the beam goes on to its target, lit
-        if (BeamWork.work(world, LaserBeams.points(world, laserHead, currentTarget, path, range), energyRequiredToFire()) > 0) {
+        var points = LaserBeams.points(world, laserHead, currentTarget, path, range);
+        if (BeamWork.work(world, points, energyRequiredToFire()) > 0) {
             payForPulse(cost);
             lastFiredAt = time;
             return;
@@ -195,6 +197,12 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
         
         var targetBlockPos = path.target();
         if (targetBlockPos == null) {   // the beam leaves into open air: it still shines, and still costs
+            payForPulse(cost);
+            lastFiredAt = time;
+            return;
+        }
+        if (world instanceof ServerLevel server && BeamRelays.receive(server, targetBlockPos, points,
+                energyRequiredToFire(), getBlockPos(), range, OritechConfig.laserArmConfig.maxMirrorHops.get())) {
             payForPulse(cost);
             lastFiredAt = time;
             return;
@@ -899,7 +907,7 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
     /** Pack change 13: a beam feeds only laser blocks (and passes on through mirrors); anything else, it cuts. */
     public boolean isTargetingEnergyContainer() {
         var state = level.getBlockState(currentTarget);
-        return state.is(TagContent.LASER_POWERED) || LaserBeams.isMirror(state);
+        return state.is(TagContent.LASER_POWERED) || LaserBeams.isMirror(state) || BeamRelays.accepts(state.getBlock());
     }
     
     public boolean isTargetingBuddingAmethyst() {

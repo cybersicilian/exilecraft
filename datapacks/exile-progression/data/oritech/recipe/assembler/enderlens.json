@@ -1,0 +1,24 @@
+{
+  "type": "oritech:assembler",
+  "ingredients": [
+    {
+      "item": "oritech:adamant_ingot"
+    },
+    {
+      "tag": "c:carbon_fibre"
+    },
+    {
+      "item": "oritech:enderic_compound"
+    },
+    {
+      "item": "exile_core:silvered_glass"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "oritech:enderic_lens"
+    }
+  ],
+  "time": 144
+}

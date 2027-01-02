@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "MSM",
+    " L "
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/silver"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "M": {
+      "item": "oritech:laser_mirror"
+    },
+    "S": {
+      "item": "exile_core:silvered_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:laser_refractor",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

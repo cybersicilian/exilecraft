@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F",
+    "G"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:foils/silver"
+    },
+    "G": {
+      "tag": "c:glass_blocks/crystal"
+    }
+  },
+  "result": {
+    "id": "exile_core:silvered_glass",
+    "count": 1
+  }
+}

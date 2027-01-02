@@ -69,6 +69,11 @@ public class LaserReceiverBlockEntity extends NetworkedBlockEntity implements En
     
     @Override
     public void serverTick(Level world, BlockPos pos, BlockState state, NetworkedBlockEntity blockEntity) {
+        long last = world.getGameTime() - 1;
+        boolean signal = arrived == last || previous == last;
+        var lit = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
+        if (state.getValue(lit) != signal)
+            world.setBlock(pos, state.setValue(lit, signal), net.minecraft.world.level.block.Block.UPDATE_ALL);
         if (stored.getAmount() <= 0) return;
         for (var side : Direction.values()) {
             var neighbour = EnergyApi.BLOCK.find(world, pos.relative(side), side.getOpposite());
@@ -78,6 +83,17 @@ public class LaserReceiverBlockEntity extends NetworkedBlockEntity implements En
         }
     }
     
+    private long arrived = Long.MIN_VALUE;
+    private long previous = Long.MIN_VALUE;
+
+    /** Sample the completed tick, independent of the emitter and receiver ticker order. */
+    public void arrive(long tick) {
+        if (tick != arrived) {
+            previous = arrived;
+            arrived = tick;
+        }
+    }
+
     public long getStored() {
         return stored.getAmount();
     }

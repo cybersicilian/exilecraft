@@ -36,7 +36,7 @@ class QuarryRoutes(unittest.TestCase):
                 self.assertEqual(enabled, want, (root, installed))
             for name, r in recipes.items():
                 slots = Counter(next(iter(r["key"][c].values())) for row in r["pattern"] for c in row if c != " ")
-                optics = ({"c:plates/silver": 1, "exile_core:lead_glass": 1} if name == "quarry_optics"
+                optics = ({"c:plates/silver": 1, "exile_core:silvered_glass": 1} if name == "quarry_optics"
                           else {MIRROR: 1, "c:plates/plastic": 1})
                 self.assertEqual(slots, Counter({"oritech:motor": 2, "oritech:plating": 1, "c:plates/plastic": 4,
                                                  "c:rods/steel": 2}) + Counter(optics))

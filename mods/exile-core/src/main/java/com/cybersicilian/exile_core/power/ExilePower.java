@@ -39,6 +39,7 @@ public final class ExilePower {
         ResonanceCoil.init(modBus);
         GeothermalVents.init(modBus);
         com.cybersicilian.exile_core.power.quantum.QuantumIlluminator.init(modBus);
+        com.cybersicilian.exile_core.power.beam.optics.Optics.init(modBus);
         LaserOptics.init(modBus);   // ruby rod and sapphire glass, the laser grid's gems (#1516)
         com.cybersicilian.exile_core.power.beam.BeamWork.init(modBus);   // beam processing (#1345)
         com.cybersicilian.exile_core.power.lumen.LumenLens.init(modBus);   // the Lumen, Belt Mk3 (#2419)

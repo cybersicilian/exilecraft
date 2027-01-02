@@ -1,0 +1,26 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "exile_core:block/laser_combiner",
+    "mark": "exile_core:block/laser_combiner_mark"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        -0.01
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mark"
+        }
+      }
+    }
+  ]
+}

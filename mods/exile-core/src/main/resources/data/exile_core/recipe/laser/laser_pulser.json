@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "LSL",
+    " W ",
+    " K "
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:clock"
+    },
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "S": {
+      "item": "exile_core:silvered_glass"
+    },
+    "W": {
+      "item": "exile_core:silver_wire"
+    }
+  },
+  "result": {
+    "id": "exile_core:laser_pulser",
+    "count": 1
+  }
+}

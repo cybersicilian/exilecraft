@@ -19,6 +19,12 @@
     }
   },
   "recipes": [
+    "exile_core:laser/runeglass",
+    "exile_core:laser/laser_refractor",
+    "exile_core:laser/laser_combiner",
+    "exile_core:laser/thaumatic_lens",
+    "exile_core:laser/resonance_injector",
+    "exile_core:laser/laser_pulser",
     "exile_core:cobalt_input_hatch",
     "exile_core:cobalt_output_hatch",
     "exile_core:cobalt_fluid_hatch",

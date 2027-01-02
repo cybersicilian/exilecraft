@@ -6,7 +6,7 @@
       "tag": "c:plates/silver"
     },
     "g": {
-      "tag": "c:glass_blocks/crystal"
+      "item": "exile_core:silvered_glass"
     },
     "s": {
       "tag": "c:ingots/steel"

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "LSL",
+    " R "
+  ],
+  "key": {
+    "L": {
+      "item": "exile_core:lead_glass"
+    },
+    "R": {
+      "item": "exile_core:resonium_dust"
+    },
+    "S": {
+      "item": "exile_core:silvered_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:runeglass",
+    "count": 1
+  }
+}

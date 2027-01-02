@@ -14,7 +14,7 @@
   "pattern": [
     "TMT",
     "SGS",
-    "TMT"
+    "TLT"
   ],
   "key": {
     "T": {
@@ -27,6 +27,9 @@
       "item": "oritech:superconductor"
     },
     "G": {
+      "item": "exile_core:silvered_glass"
+    },
+    "L": {
       "item": "exile_core:sapphire_glass"
     }
   },

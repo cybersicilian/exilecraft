@@ -3099,6 +3099,30 @@
       "station": "create:mechanical_crafter"
     },
     {
+      "id": "exile_core:laser_combiner",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:laser_pulser",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:laser_refractor",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:lead_glass",
       "act": 7,
       "change": "keep",
@@ -3121,6 +3145,14 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:resonance_injector",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:ritual_cleansing",
       "act": 5,
       "change": "keep",
@@ -3135,6 +3167,14 @@
       "station": "create:mechanical_saw"
     },
     {
+      "id": "exile_core:runeglass",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:sapphire_glass",
       "act": 7,
       "change": "keep",
@@ -3144,6 +3184,22 @@
       "id": "exile_core:sapphire_glass_pane",
       "act": 7,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:silvered_glass",
+      "act": 2,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:thaumatic_lens",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "oritech:accelerator_controller",
