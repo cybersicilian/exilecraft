@@ -2,14 +2,21 @@ package com.cybersicilian.exile_core.mixin.compat.create;
 
 import com.cybersicilian.exile_core.compat.belt.BeltHolds;
 import com.cybersicilian.exile_core.compat.create.LineMeter;
+import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
-import net.minecraft.world.item.ItemStack;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.transport.BeltInventory;
+import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -26,6 +33,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = BeltInventory.class, remap = false)
 abstract class BeltHoldMixin {
     @Shadow @Final BeltBlockEntity belt;
+
+    // Create checks for a direct input twice: when choosing the end stop and when handing off cargo.
+    // Original machines have ordinary block entities, even where a funnel can already feed them.
+    @WrapOperation(method = {"resolveEnding", "tick"}, at = @At(value = "INVOKE",
+            target = "Lcom/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour;get(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType;)Lcom/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour;"))
+    private BlockEntityBehaviour exile$machineEnd(BlockGetter view, BlockPos at, BehaviourType<?> type,
+                                                  Operation<BlockEntityBehaviour> original) {
+        var input = original.call(view, at, type);
+        if (input != null || type != DirectBeltInputBehaviour.TYPE || !(view instanceof ServerLevel level))
+            return input;
+        var handler = FormedItemFaces.fixedInput(level, at, belt.getMovementFacing().getOpposite());
+        if (handler == null) return null;
+
+        // This adapter lives only for the lookup. Create still owns the remainder, spacing and tunnel flaps.
+        return new DirectBeltInputBehaviour(belt).setInsertionHandler((cargo, direction, simulate) ->
+                ItemHandlerHelper.insertItemStacked(handler, cargo.stack.copy(), simulate));
+    }
 
     @WrapOperation(method = "tick", at = @At(value = "FIELD", opcode = org.objectweb.asm.Opcodes.PUTFIELD,
             target = "Lcom/simibubi/create/content/kinetics/belt/transport/TransportedItemStack;beltPosition:F"))

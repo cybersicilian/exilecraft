@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -39,6 +40,22 @@ public final class FormedItemFaces {
         FACES.put(behaviour, face);
     }
 
+    /** A belt end may use a fixed working face, including a retained station. Resolve the
+     * public sided capability first so claims, crate markings and machine valves still apply. */
+    @Nullable
+    public static IItemHandler fixedInput(ServerLevel level, BlockPos pos, Direction side) {
+        if (!level.isLoaded(pos)) return null;
+        var cell = level.getBlockEntity(pos);
+        if (cell == null || cell.isRemoved()) return null;
+        var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
+        if (handler == null) return null;
+        var master = FormedParts.loadedMaster(level, pos).orElseGet(() -> KeptUse.owner(cell).orElse(null));
+        if (master == null) return null;
+        if (master.frameOffsets().isEmpty()) return handler;
+        var plan = FramePlans.get(master.definition(), master.spec());
+        return plan != null && !plan.ports().containsKey("input") ? handler : null;
+    }
+
     /** Registers the provider on the mod bus, so {@code ExileCore} needs no line for it. */
     @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
     public static final class ModEvents {
@@ -53,7 +70,7 @@ public final class FormedItemFaces {
     }
 
     @Nullable
-    private static IItemHandler routed(FormedPartBlockEntity be, net.minecraft.core.Direction side) {
+    private static IItemHandler routed(FormedPartBlockEntity be, Direction side) {
         var level=be.getLevel();
         if (MachineFrame.staged(be.getBlockState()))
             return be.nativeDesign().isEmpty()?SitePort.items(be,side):NativeAccess.items(be,side);

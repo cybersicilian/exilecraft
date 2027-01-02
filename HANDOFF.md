@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) · Fixed Multiblock Transport.** Create belt ends can feed the public sided item handler on an original formed cell or retained station. The Create compatibility tests cover the Sifter through a tunnel and funnels, and the retained kiln hatch. Checked the pinned Create signatures and source diff. Compilation and play checks await the next combined build.
+
 **2027-01-02 · [#3872](https://github.com/cybersicilian/exilecraft/issues/3872) · [The Recurrence](docs/progression/families/endgame.md#the-recurrence).** A woken empty Cannon charger accepts one Starseed by hand or item transfer. A machine starts the same fights without a party. Collect Infinite Potential at the last arena, melt it into 90 mB of Molten Infinity and cast an ingot. The source and recipe checks cover the chain. The combined pack still needs the live fight and casting check.
 
 **2027-01-02 · [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) · Vehicle Production and Asphalt Paver.** The pinned jar audit covers 31 vehicles, six emplacements, the scout drone, 45 gated recipes and 24 ammunition IDs. The 35 road surfaces passed chartability checks. See [Warfare](docs/warfare.md). Source only. The next shared build needs live checks.
@@ -133,6 +135,8 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Run the fixed transport GameTests on the next authorized combined build and check a live belt line.
 
 - Blocked, M, #3872 — Test a player-built Recurrence line and Tinkers casting on the combined pack.
 
@@ -225,6 +229,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Run fixedMachineTransfers and retainedKilnHatchUsesNativeAdmission in BeltBodyGameTest. Check a fixed Sifter and Grain Silo with a tunnel, bulk feed, a full inlet and output funnels. Verify a sealed paid connection and a dismantled machine reject direct delivery.
 
 - [#3872](https://github.com/cybersicilian/exilecraft/issues/3872) — Verify the charger feed, fight through reload and cast Infinity from the last arena's reward.
 
@@ -440,6 +446,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Current gotchas and operational cautions](docs/handoff/gotchas-2026-12-29.md).
 
 ## Decisions
+
+- [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Use the machine’s public sided item handler for the two Create belt-end lookups. Create keeps the unaccepted remainder and controls spacing and tunnel movement. A fitted input takes precedence over direct delivery.
 
 - [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) — Keep the native vehicle table and use the Sintering Furnace for carbide and Grand Assembly for emitters. The paver uses shared road placement and pays per tile.
 
