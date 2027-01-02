@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.ask.Asks;
 import com.cybersicilian.exile_core.ask.Tracker;
 import com.cybersicilian.exile_core.ask.QuestPins;
+import com.cybersicilian.exile_core.client.EffectRows;
 import com.cybersicilian.exile_core.ledger.client.LedgerScreen;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
@@ -12,7 +13,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -77,11 +77,7 @@ public final class QuestTracker {
      * harmful ones in a second row ending 51 down), else {@link #TOP}.
      */
     static int top(Minecraft mc) {
-        int under = 0;
-        for (MobEffectInstance e : mc.player.getActiveEffects()) {
-            if (e.showIcon()) under = Math.max(under, e.getEffect().value().isBeneficial() ? 25 : 51);
-        }
-        return under == 0 ? TOP : under + 3;
+        return Math.max(TOP, EffectRows.clearance(mc));
     }
 
     /** The panel's height for {@code n} quests. */
