@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 18:54 MST, by codex-mcp-client: Integrated the Arrastra and Rocker Box with native frames, fittings, drives, previews, animated models, Ponder and wiki plans. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 21:16 MST, by codex-mcp-client: Shared variant data behind existing IDs in 2009d0982b (#3865). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-01 · [#3865](https://github.com/cybersicilian/exilecraft/issues/3865) · [Shared Variant Data](docs/variant-data.md).** Public IDs and recipes are unchanged. Both profiles retained about 5.6 MiB less heap in the 266,869-file model index replay. All 32 mixed blockstate samples shrank per profile. All 74,903 recipe rule lookups matched. The 59 selected Java unit tests and offline compatibility checks passed. The full build and live save, crafting, reload and memory checks are pending with [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
+
 **2027-01-01 · [#3866](https://github.com/cybersicilian/exilecraft/issues/3866) · Starfall Wiki.** Pages run 53241500292 deployed 87807b8e6. Checked 450 public heat routes against first-tick station behavior, 321 grid links across 237 pages, and 22,127 registered IDs. Another 180 bills come from station and kitchen data. The public snapshot uses previously published items only. Keep the private server capture outside the repository. Refresh the public projection on the next pack change.
 
 **2027-01-01 · [#3864](https://github.com/cybersicilian/exilecraft/issues/3864) · Thermal Recipes.** Pages run 53233500137 published the furnace fix. The full server audit used N10-3838-F01-04 with all 363 manifest server jars, current datapacks and the updated Core classes. At first tick all 62,238 unique recipes passed 244 rule files and exact ledger cuts. Seven late bulb recipes were removed. Both fossil ID cuts held, the four iron inputs and glass passed, and the server shut down cleanly. Keep [#3866](https://github.com/cybersicilian/exilecraft/issues/3866) for 50 unmatched wiki heat recipe IDs.
@@ -106,23 +108,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-31 · [Nightly .10 Memory and Seattle](docs/memory-budget.md#nightly-10-client-and-seattle-checks) · #3838.** Hold remains. Launcher 108 and server flags checked. Seattle .9 active, updates paused. Require tools/perf/check_release.py on the matched Compact 4096 MiB and dedicated 8192 MiB pair after clearance. Refresh supervisor for five packs. No .10 runtime proof.
 
-**2026-12-31 · Industry #3838.** Flour and Signal Wires reviewed. Run `python3 -B tools/multiblocks/industry.py` for current rows.
-
-**2026-12-31 · [Signal Wire](http://exo/office/o-bf13c91d81cc) · #3838.** Levels 0–15, Extract dials, powered controls and wired relay recipes. Run SignalWireGameTest and check mixed colours after the hold.
-
-**2026-12-31 · [Regional Supplies](docs/progression/variant-supplies.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Local rock, clay, silt, black sand, coats and stalks reach frames, crafting and the Ledger. Offline replay and 12 failure cases passed. Build held. See guide for survival checks.
-
-**2026-12-31 · Metals and Signals #90, #3838.** [Pack audit](tools/pack-audit/README.md) clean. After hold check Smart Observer service links, old pulses, AE2 steps, Store alarms, Signal Dial, cargo, climate, Wet Finger, Count, one-way cells and framed controls.
+[December 30–31 Industry, Signals, Materials, Filters, Crafting and Orders](docs/handoff/december-30-31-checks.md#feature-checks)
 
 **2026-12-31 · [Nightly .10 Source Integration](docs/handoff/nightly-10-source-integration-2026-12-31.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The combined candidate remains on hold; preserve the recorded test evidence, release constraints and pending checks.
-
-**2026-12-30 · Portable Item Filters [#3851](https://github.com/cybersicilian/exilecraft/issues/3851).** Filter and Routing Filter share native editors. Legacy stacks protected. Unbuilt.
-
-**2026-12-30 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751).** [Campfires, Gliders, Pressure, Machines and Research](docs/handoff/candidate-checks-2026-12-30.md) remain on the combined candidate checklist.
-
-**2026-12-30 · [Crafting Checks](docs/handoff/crafting-checks-2026-12-30.md).** Verify Spellbuilding #3850, Pack Materials #3838 and Ritual Cairn #3789 in the shared candidate.
-
-**2026-12-31 · [Orders #3848](docs/multiblocks/machine-interfaces.md#production-orders).** Five processors. Unbuilt, test in #3849.
 
 **2026-12-31 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All ten .9 client and nine server omissions ran. Across 135 copied-world checks, ten failures matched the control. Ian explicitly accepted loss of Freeze materials, placed fluid and Extended Wrenches in existing saves. Use fresh worlds and leave original saves untouched. Check 46 on the client HUD. Both sides remove 71, 75, 86, 87, 102, 133, 184, 185 and 186. Verify 416 Packwiz pins and fresh terrain, map and automation routes. The first 186 crashed in game-rule setup. A single background worker let it finish. Preserve both receipts. All 63 groups have findings. Thirteen had related failures.
 
@@ -140,6 +128,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 ## Triage
 
+- Blocked, M, [#3865](https://github.com/cybersicilian/exilecraft/issues/3865) — Use the next integrated [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) build to verify both profiles on the same pre-change save copy with matching client and server.
 
 - Agent, M, #3864 — Verify heat migration and the generated planner against the next integrated pack.
 
@@ -183,82 +172,9 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 - Agents, L, #3834 — Verify both saves, rooms, freight, sky and shop returns on the #3838 pair.
 - Human, M, #3823 — Check arch, eleven assignments, shared sky, cameos and private function in play.
 
-- Human, M, #3819 — Check hand joinery, saw filters and masonry on the next combined build.
-
-- Human, M, #3818 — Check improvised routes in Survival.
-
-- Human, S, #3814 — On the published #3798 pair check one-click launch, two players, switching and sign-out.
-
-- Human, S, #3816 — Two-player rope and tally checks.
-- Human, S, #3815 — Check terrain seams and chunk rebuilds on both .9 profiles.
-
-- Human, L, #3813 — Verify 10 + 10 draws, exclusions, learning supports and flaw trials on paired profiles.
-
-- Human, S, #3812 — Follow signs to old and new halls. Check Census Boards, the roll and growth.
-- Human, S, #3811 — Run both paper tests on an improvised line, then check train, air, inscriber and crown credit in Survival.
-
-- Human, S, #3810 — Check remedies and rejoin.
-
-- Human, S, #3809 — Check early stores, sack pickup, stockpile credit after night, chest/barrel placement, shared work, saves and both power networks.
-
-- Human, S, #3807 — Try both tiers in a fresh lodge, sheepfold and settler capital after .9 integration.
-
-- Human, S, #3808 — Cycle parts and aim straight down across all three grids in the next client.
-
-- Human, S, #3805 — Verify survival slots, clothing swaps and wearable effects in .9.
-
-- Human, S, #3806 — Follow a regional road to the seat and compare surfaces after reload.
-
-- Human, S, #3804 — Check Precision 0/20/45, compact labels, half portions, last calorie and six meals on paired .9.
-
-- Human, S, #3800 — Check the Towns spread and both shortcuts in .9.
-
-- Human, S, #3797 — Check a summons before and after replying, then decline or finish.
-
-- Human, S, #3801 — Check invitations, trade cancellation and first discovery credit with two clients in .9.
-
-- Human, S, #3794 — Try the free stump traps, kitchen, pouch and bulk production with #3790 on .9.
-
-- Human, S, #3799 — Check bearings, privacy, expiry and doubled margins after .9.
-
-- Human, S, #3796 — Try Grandma, Gnome and plain Disguise over a helmet, then an imprinted Wicked Mask in the helmet slot.
-
-- Human, S, #3802 — Check cordage and partial grids up to 6×6.
+[39 Earlier Playtests for the Human Lane](docs/handoff/december-30-31-checks.md#human-playtests)
 
 - Agents, L, #3798 — Complete the paired gameplay, visual and performance checks on Nightly .9.
-
-- Human, S, #3790 — Check steading and hub furnishings, resident sleep, theft, both shelter crafts, claim and independent fitted versions.
-
-- Human, S, #3793 — Test routed and direct pins beside quest and recipe slips.
-
-- Human, S, #3792 — Check the dial during treatment, early release and Splint Self in the next paired build.
-
-- Human, S, #3795 — Test herbs, tonic and rejoin.
-- Human, S, #3791 — Test care order, tips and two broken legs.
-
-- Human, S, #3788 — Check crate rendering and retrieval after reload in Survival.
-
-- Human, S, #3787 — Check chest transfers and grid splits on the paired .9 client and server.
-
-- Human, L, #1821 — Check Alt + Use in the combined build. Try a missed target, a party command and a returned parcel.
-
-- Human, S, #3785 — Check counts, split preview and release on 3×3 and 6×6 grids.
-
-- Human, S, #3786 — Check 9 vs 10 garnets on a stump with Carry On.
-
-- Human, S, #3784 — Verify first join and reconnect with Iris on Windows AMD in the next combined client.
-
-- Human, S, #3783 — Strafe past the Wake Hall stair. Check the orange pillar rings and wall textures with Lantern enabled.
-
-- Human, S, #3782 — Search Cassowary, sketch it and reopen the Ledger on the next combined build.
-
-- Human, S, #3781 — Inspect found and crafted gear in both profiles without the temporary pack.
-
-- Human, S, #3780 — Check J/H on a mount and with a blueprint, custom keys on update, then sideways and backward sprints and jumps.
-
-- Human, S, #3760 — Form a patterned silo, recover a tuned meter and verify mixed grades at both benches.
-
-- Human, M, #3769 — Verify modular bays, shared supplies and removal in the next authorized game run.
 
 - Blocked, M, #267 — Keep the pack pin. On an approved fork build verify LaserGridGameTest and one receiver driving a 256 RPM motor.
 
@@ -298,6 +214,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3865](https://github.com/cybersicilian/exilecraft/issues/3865) — [Variant checks](docs/variant-data.md#live-checks-and-rollback) on the [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) pair. Compare furniture, saved grids, exact and tagged crafting, XP, drops, rejoin, heap and reload time.
 
 - [#3864](https://github.com/cybersicilian/exilecraft/issues/3864) — Run SmeltingGameTest.retiredFurnacesHaveNoRecipes and verify the managed wiki build and published recipe index for iron, glass and cut items.
 
@@ -506,6 +423,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+- [#3865](https://github.com/cybersicilian/exilecraft/issues/3865) — Pool exact immutable values and repeated path fragments while keeping every registry key. Components can cost more per stack and would require migration for existing worlds.
 - [#3864](https://github.com/cybersicilian/exilecraft/issues/3864) — Reapply the same removal rules after startup and reload. Cut indirect fossil outputs by ID. Preserve heat inputs for the kiln, hearth and beam under pack-owned IDs. The ledger's broad recipe descriptions defer to the pack's precise rule files so specific kept recipes survive.
 
 - #3860 — Keep forging primary and Tinkers in charge of piped pours. The vise and shop share cuts so material, temper and GTNH yields agree.
@@ -530,6 +448,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2027-01-01 21:16 MST** · codex-mcp-client · `h-cc2c44` — Shared variant data behind existing IDs in 2009d0982b (#3865). **Next:** On the next #3838 pair, run the #3865 old-save, crafting, furniture, rejoin, reload and memory checks in docs/variant-data.md. **Issues:** opened #3865.
 - **2027-01-01 18:54 MST** · codex-mcp-client · `h-b696ed` — Integrated the Arrastra and Rocker Box with native frames, fittings, drives, previews, animated models, Ponder and wiki plans. **Next:** Keep compilation, GameTests, remote Ledger and visual checks in the private #3838 queue.
 - **2027-01-01 18:22 MST** · codex-mcp-client · `h-93a8cc` — Landed e586f384b8 locally. **Next:** Under #3863 confirm managed replay and fill sparse entries. **Issues:** opened #3863.
 - **2027-01-01 17:56 MST** · codex-mcp-client · `h-4f6972` — Recipes and Nearby tabs now flank the nameplate and open independent outer panels. **Next:** Verify #3862 with the #3838 release owner at multiple GUI scales, including backpack tabs, focus, transfers, highlights and recipe methods.
