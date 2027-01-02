@@ -1,0 +1,7 @@
+# Nightly .11 Compatibility Evidence
+
+`resources.py PACK.mrpack --revision COMMIT` compares the private pack's embedded `overrides/mods/exile_core.jar` with tracked resource paths under core at a Git revision. It reads both inputs without extracting or writing them and prints JSON to stdout. Pin a commit for repeatable results; `HEAD` changes as main advances. The pack hash in the result identifies the exact input. Run the focused fixture with `python3 -B -m unittest discover -s tools/compatibility11 -v`.
+
+This is **resource inventory only**, not a registry or save compatibility test. A missing blockstate does not prove a missing block, and an item model does not establish an item registration. Generated registrations and resources require separate inspection. The model categories describe JSON parent shape, not safety or cause; each missing path is listed for further investigation. Invalid or missing archives fail rather than returning an empty comparison.
+
+For the private .10.2 pack compared with main `f81bc1261`, the tool reports 17 missing blockstate files (15 multipart, two variants) and 773 missing item model files (767 block parents, six without a parent). These are audit leads. #3897 remains open: compare actual item, block, block entity and component registrations, including generated registrations, against `bd2f1978c` and inspect serialization. Test populated .10.2 saves on integrated and dedicated servers through load, play, save twice and rejoin. No resource comparison can establish the required save compatibility.
