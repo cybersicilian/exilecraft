@@ -39,6 +39,7 @@
     "T": "exile_frontier:prismium_block"
   },
   "form": {
+    "control": {"part": "terminal", "face": "south"},
     "parts": {
       "C": "terminal",
       "P": "power",

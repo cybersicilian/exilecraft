@@ -53,6 +53,7 @@
     "B": "minecraft:crying_obsidian"
   },
   "form": {
+    "control": {"part": "infinity", "face": "south"},
     "parts": {
       "C": "base",
       "T": "hearth",

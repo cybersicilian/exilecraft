@@ -81,6 +81,7 @@
     "J": "exile_core:starsteel_block"
   },
   "form": {
+    "control": {"part": "weather", "face": "west"},
     "parts": {
       "C": "singularity",
       "W": "weather",

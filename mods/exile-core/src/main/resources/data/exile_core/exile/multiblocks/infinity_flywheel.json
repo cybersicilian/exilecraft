@@ -38,6 +38,7 @@
     "S": "exile_core:starsteel_block"
   },
   "form": {
+    "control": {"part": "drive", "face": "south"},
     "parts": {
       "C": "drive",
       "O": "outlet",

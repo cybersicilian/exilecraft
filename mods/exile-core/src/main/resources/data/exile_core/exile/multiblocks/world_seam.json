@@ -43,6 +43,7 @@
     "D": "create:chute"
   },
   "form": {
+    "control": {"part": "link", "face": "south"},
     "parts": {
       "C": "link",
       "R": "relic",

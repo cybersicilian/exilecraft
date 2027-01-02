@@ -52,6 +52,7 @@
     "U": "create:fluid_pipe"
   },
   "form": {
+    "control": {"part": "line", "face": "south"},
     "parts": {
       "C": "line",
       "P": "power",

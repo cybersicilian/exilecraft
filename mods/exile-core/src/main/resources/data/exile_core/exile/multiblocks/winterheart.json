@@ -44,6 +44,7 @@
     "D": "create:chute"
   },
   "form": {
+    "control": {"part": "range", "face": "south"},
     "parts": {
       "C": "range",
       "R": "relic",

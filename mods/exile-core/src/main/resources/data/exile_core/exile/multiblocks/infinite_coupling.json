@@ -42,6 +42,7 @@
     "U": "exile_frontier:prismium_block"
   },
   "form": {
+    "control": {"part": "range", "face": "south"},
     "parts": {
       "C": "range",
       "R": "relic",

@@ -45,6 +45,7 @@
     "D": "create:chute"
   },
   "form": {
+    "control": {"part": "survey", "face": "south"},
     "parts": {
       "C": "survey",
       "R": "relic",
