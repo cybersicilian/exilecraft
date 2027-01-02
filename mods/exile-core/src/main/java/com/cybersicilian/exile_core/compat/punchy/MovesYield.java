@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat.punchy;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.anim.client.ReloadPose;
 import com.cybersicilian.exile_core.anim.client.WorkPose;
 import com.cybersicilian.exile_core.technique.client.TechniqueClient;
 import java.lang.reflect.Method;
@@ -43,7 +44,7 @@ final class MovesYield {
                 return;
             }
             Function<Object, Object> reader = p -> p instanceof Entity e
-                    && (WorkPose.playing(e) || TechniqueClient.playing(e)) ? special : none;
+                    && (ReloadPose.playing(e) || WorkPose.playing(e) || TechniqueClient.playing(e)) ? special : none;
             Object handle = register.invoke(null, reader);
             registration = handle instanceof AutoCloseable c ? c : () -> {};
             ExileCore.LOGGER.info("Punchy! Moves yields to work beats and techniques (AnimationIntent)");

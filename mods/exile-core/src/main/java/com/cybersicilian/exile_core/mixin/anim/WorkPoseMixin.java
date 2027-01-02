@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin.anim;
 
+import com.cybersicilian.exile_core.anim.client.ReloadPose;
 import com.cybersicilian.exile_core.anim.client.WorkPose;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,6 +20,7 @@ public abstract class WorkPoseMixin {
     @Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
     private void exile$workPose(LivingEntity entity, float swing, float amount, float age, float yaw, float pitch,
                                 CallbackInfo ci) {
-        WorkPose.apply((PlayerModel<?>) (Object) this, entity, age);
+        PlayerModel<?> model = (PlayerModel<?>) (Object) this;
+        if (!ReloadPose.apply(model, entity, age)) WorkPose.apply(model, entity, age);
     }
 }

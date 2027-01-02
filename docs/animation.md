@@ -156,7 +156,7 @@ most, so every species' rig bends them alike). Moment = one beat; held = a condi
 | `gun_aim` | held | NTGL sights up (`AimingHandler.isAiming`) | `gun_aim` | none (local) |
 | `aim_shaky` / `aim_unsteady` | held | readied weapon's spread by skill, `AimSpread` ≥ 3.5° / ≥ 1° (`CombatMoves`; guns only aimed, Hold Breath steady) | sway clips | none (local) |
 | `gun_fire` | moment | `GunFireEvent.Post` on the client | recoil clip + camera kick | none (local) |
-| `gun_reload`, `gun_reloading`, `gun_chamber` | moment, held, moment | NTGL `ClientReloadHandler` start, while, end with gun still held | reload, loop, chamber | none (local) |
+| `gun_reload`, `gun_reloading`, `gun_chamber` | moment, held, moment | NTGL `ClientReloadHandler` start, while, end with gun still held | reload, loop, chamber | `ReloadPose` samples all three from NTGL’s synced hand flags, mirrored for the left arm |
 | `gun_jam` | moment | the misfire click (`block.dispenser.fail`) at you with a gun in hand (GunWear, Percussion Lock) | jam clip + kick | none (local) |
 | `bow_nock`, `bow_draw`, `bow_loose` | moment, held, moment | bow use starts, holds, ends at power ≥ 0.1 (`CombatMoves`) | nock, draw, loose | `useitem` on the bow: `bow_draw` |
 | `crossbow_crank`, `crossbow_latch`, `crossbow_loose` | held, moment, moment | crossbow charging, charged, shot on click | crank, latch, loose | `crossbow`: `crossbow_crank` |

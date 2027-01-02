@@ -43,7 +43,10 @@ public final class WorkPose {
         float t = time(clip, seen, ageInTicks);
         if (t < 0) return;
         // Clips are authored with the tool on the right. Reflect only the clip, never the base pose.
-        boolean left = entity.getMainArm() == HumanoidArm.LEFT;
+        applyClip(model, clip, t, entity.getMainArm() == HumanoidArm.LEFT);
+    }
+
+    static void applyClip(HumanoidModel<?> model, Clips.Clip clip, float t, boolean left) {
         int side = left ? -1 : 1;
         bone(clip, "head", model.head, t, side);
         bone(clip, "body", model.body, t, side);
