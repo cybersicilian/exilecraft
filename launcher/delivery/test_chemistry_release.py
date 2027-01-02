@@ -22,11 +22,17 @@ class Release(unittest.TestCase):
             versions.require_chemistry(LABEL[:-1] + "1", archive=z)
 
     def test_pinned_evidence(self):
-        record = dict(version=LABEL, archive="a"*64, manifest="b"*64, evidence="c"*64,
+        record = dict(version=LABEL, archive="a"*64, manifest="b"*64, evidence="c"*64, counts="d"*64,
                       registry=True, generated=True, components=True, tooltips=True,
                       recipes=True, providers=True, noSurplus=True)
         with patch.object(versions, "CHEMISTRY_APPROVALS", (record,)):
-            versions.require_chemistry(LABEL, checksum="a"*64, manifest="b"*64)
+            with patch("subprocess.run") as replay:
+                replay.return_value.returncode = 1
+                with self.assertRaisesRegex(ValueError, "#3889"):
+                    versions.require_chemistry(LABEL, checksum="a"*64, manifest="b"*64)
+                replay.return_value.returncode = 0
+                versions.require_chemistry(LABEL, checksum="a"*64, manifest="b"*64)
+                self.assertEqual(replay.call_count, 2)
             for args in ({}, {"checksum": "d"*64}, {"manifest": "d"*64}):
                 with self.assertRaisesRegex(ValueError, "#3889"):
                     versions.require_chemistry(LABEL, **args)

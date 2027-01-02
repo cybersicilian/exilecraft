@@ -147,15 +147,31 @@ def require_chemistry(version, *, archive=None, checksum=None, manifest=None):
     for report in CHEMISTRY_APPROVALS:
         if report.get("version") != version or not (checksum or manifest):
             continue
-        if any(not re.fullmatch("[0-9a-f]{64}", report.get(k, "")) for k in ("archive", "manifest", "evidence")):
+        if any(not re.fullmatch("[0-9a-f]{64}", report.get(k, "")) for k in ("archive", "manifest", "evidence", "counts")):
             continue
         if checksum is not None and report["archive"] != checksum:
             continue
         if manifest is not None and report["manifest"] != manifest:
             continue
         required = ("registry", "generated", "components", "tooltips", "recipes", "providers", "noSurplus")
-        if all(report.get(k) is True for k in required):
-            return
+        if not all(report.get(k) is True for k in required):
+            continue
+        import json
+        from pathlib import Path
+        import subprocess
+        import sys
+        if archive is not None:
+            with ZipFile(BytesIO(archive.read("overrides/mods/exile_core.jar"))) as core:
+                data = core.read("assets/exile_core/element_counts.json")
+                if sha256(data).hexdigest() != report["counts"]:
+                    raise ValueError("Stale #3889 shipped counts")
+        verifier = Path(__file__).resolve().parents[2] / "tools/chemistry/proof.py"
+        if not verifier.is_file():
+            raise ValueError("Missing #3889 verifier")
+        result = subprocess.run([sys.executable, "-B", str(verifier), json.dumps(report)])
+        if result.returncode:
+            raise ValueError("Failed #3889 chemistry evidence replay")
+        return
     raise ValueError("0.10.2 blocked by #3889: missing, stale or failing quantitative chemistry evidence")
 
 

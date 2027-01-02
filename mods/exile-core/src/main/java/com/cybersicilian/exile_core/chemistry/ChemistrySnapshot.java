@@ -24,6 +24,7 @@ final class ChemistrySnapshot {
         var gson = new Gson();
         var root = new JsonObject();
         var items = new JsonObject();
+        var resolved = new JsonObject();
         var remainders = new JsonObject();
         var recipes = new JsonObject();
         Map<String, List<String>> tags = new TreeMap<>();
@@ -34,7 +35,9 @@ final class ChemistrySnapshot {
             var key = BuiltInRegistries.ITEM.getKey(item).toString();
             var stack = new ItemStack(item);
             items.add(key, gson.toJsonTree(MakeupData.of(item).elements()));
-            if (ElementCounts.of(stack).isEmpty()) missing++;
+            var counts = ElementCounts.of(stack);
+            resolved.add(key, gson.toJsonTree(counts));
+            if (counts.isEmpty()) missing++;
             stack.getTags().forEach(tag -> tags.computeIfAbsent(tag.location().toString(),
                     ignored -> new ArrayList<>()).add(key));
             try {
@@ -58,6 +61,7 @@ final class ChemistrySnapshot {
         root.addProperty("itemCount", BuiltInRegistries.ITEM.size() - 1);
         root.addProperty("recipeCount", loaded.size());
         root.add("items", items);
+        root.add("resolved", resolved);
         root.add("recipes", recipes);
         root.add("tags", gson.toJsonTree(tags));
         root.add("remainders", remainders);
