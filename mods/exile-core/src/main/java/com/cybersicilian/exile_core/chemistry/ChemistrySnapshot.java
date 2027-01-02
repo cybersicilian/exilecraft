@@ -18,6 +18,8 @@ import net.minecraft.world.item.armortrim.ArmorTrim;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.DecoratedPotRecipe;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.minecraft.world.item.crafting.SmithingTrimRecipe;
@@ -73,6 +75,29 @@ final class ChemistrySnapshot {
         return results;
     }
 
+    /** The four pot faces are independent. Exercise each ingredient in each slot. */
+    private static JsonObject pots(ServerLevel level, DecoratedPotRecipe recipe, Gson gson) {
+        var results = new JsonObject();
+        for (var holder : BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.DECORATED_POT_INGREDIENTS)) {
+            var samples = new ArrayList<Map<String, String>>();
+            for (int face : List.of(1, 3, 5, 7)) {
+                var grid = new ArrayList<ItemStack>();
+                for (int i = 0; i < 9; i++) {
+                    grid.add(i == face ? new ItemStack(holder)
+                            : i % 2 == 1 ? new ItemStack(Items.BRICK) : ItemStack.EMPTY);
+                }
+                var input = CraftingInput.of(3, 3, grid);
+                if (!recipe.matches(input, level)) break;
+                var result = recipe.assemble(input, level.registryAccess());
+                if (!result.is(Items.DECORATED_POT) || result.getCount() != 1) break;
+                if (recipe.getRemainingItems(input).stream().anyMatch(stack -> !stack.isEmpty())) break;
+                samples.add(ElementCounts.of(result));
+            }
+            results.add(BuiltInRegistries.ITEM.getKey(holder.value()).toString(), gson.toJsonTree(samples));
+        }
+        return results;
+    }
+
     static int write(ServerLevel level) {
         var gson = new Gson();
         var root = new JsonObject();
@@ -102,11 +127,15 @@ final class ChemistrySnapshot {
                 remainders.add(key, unsupported(error));
             }
         }
+        var potResults = new JsonObject();
         var trimResults = new JsonObject();
         var loaded = level.getRecipeManager().getRecipes();
         for (var holder : loaded) {
             var id = holder.id().toString();
             try {
+                if (holder.value() instanceof DecoratedPotRecipe pot) {
+                    potResults.add(id, pots(level, pot, gson));
+                }
                 if (holder.value() instanceof SmithingTrimRecipe recipe) {
                     trimResults.add(id, trims(level, recipe, gson));
                 }
@@ -120,6 +149,7 @@ final class ChemistrySnapshot {
         root.add("items", items);
         root.add("resolved", resolved);
         root.add("recipes", recipes);
+        root.add("pots", potResults);
         root.add("trims", trimResults);
         root.add("tags", gson.toJsonTree(tags));
         root.add("remainders", remainders);

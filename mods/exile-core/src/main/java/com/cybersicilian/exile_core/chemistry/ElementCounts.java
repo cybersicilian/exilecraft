@@ -13,6 +13,7 @@ import java.util.Map;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /** Per-piece counts in Atomizer units. A partial bill must never stand in for a complete stack. */
 public final class ElementCounts {
@@ -76,6 +77,12 @@ public final class ElementCounts {
         var base = ROWS.get(key);
         if (base == null || !base.keySet().containsAll(MakeupData.of(stack).elements())) return Map.of();
         var counts = new LinkedHashMap<>(base);
+        var pot = stack.get(DataComponents.POT_DECORATIONS);
+        if (pot != null) {
+            if (!stack.is(Items.DECORATED_POT)) return Map.of();
+            counts.clear();
+            if (!add(counts, pot.ordered().stream().map(ItemStack::new).toList(), depth)) return Map.of();
+        }
         var trim = stack.get(DataComponents.TRIM);
         if (trim != null) {
             var ingredient = trim.material().value().ingredient().value();

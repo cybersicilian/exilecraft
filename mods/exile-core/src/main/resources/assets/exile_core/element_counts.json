@@ -67569,8 +67569,23 @@
     "Al": "256",
     "Ca": "256"
   },
+  "minecraft:angler_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:anvil": {
     "Fe": "31744"
+  },
+  "minecraft:archer_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
+  "minecraft:arms_up_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
   },
   "minecraft:azure_bluet": {
     "C": "384",
@@ -67894,6 +67909,11 @@
     "Fe": "256",
     "Mg": "256"
   },
+  "minecraft:blade_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:blast_furnace": {
     "Fe": "5120",
     "Si": "14080",
@@ -68043,6 +68063,11 @@
     "N": "512",
     "O": "128"
   },
+  "minecraft:brewer_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:brewing_stand": {
     "S": "768",
     "Py": "96",
@@ -68148,6 +68173,11 @@
   },
   "minecraft:bucket": {
     "Fe": "3072"
+  },
+  "minecraft:burn_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
   },
   "minecraft:cactus": {
     "C": "384",
@@ -68696,6 +68726,11 @@
     "Mg": "4",
     "Ca": "24"
   },
+  "minecraft:danger_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:dark_oak_boat": {
     "C": "1920",
     "H": "3200",
@@ -68786,6 +68821,11 @@
     "Si": "2048",
     "O": "4096",
     "Px": "64"
+  },
+  "minecraft:decorated_pot": {
+    "Al": "1024",
+    "Si": "1024",
+    "O": "4096"
   },
   "minecraft:deepslate": {
     "Si": "1280",
@@ -68995,6 +69035,11 @@
     "Ca": "256",
     "Nl": "64"
   },
+  "minecraft:explorer_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:exposed_chiseled_copper": {
     "Cu": "2304"
   },
@@ -69047,10 +69092,20 @@
     "N": "512",
     "O": "128"
   },
+  "minecraft:flow_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:flower_pot": {
     "Al": "640",
     "Si": "640",
     "O": "2560"
+  },
+  "minecraft:friend_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
   },
   "minecraft:furnace": {
     "Si": "10240",
@@ -69312,6 +69367,21 @@
     "Al": "128",
     "Ca": "128"
   },
+  "minecraft:guster_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
+  "minecraft:heart_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
+  "minecraft:heartbreak_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:heavy_core": {
     "Fe": "8192",
     "W": "1024",
@@ -69333,6 +69403,11 @@
     "Al": "1024",
     "Si": "1024",
     "O": "4096"
+  },
+  "minecraft:howl_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
   },
   "minecraft:ice": {
     "H": "2000",
@@ -69974,6 +70049,11 @@
   "minecraft:minecart": {
     "Fe": "5120"
   },
+  "minecraft:miner_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -70021,6 +70101,11 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "minecraft:mourner_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
   },
   "minecraft:mud": {
     "Si": "128",
@@ -70529,6 +70614,11 @@
     "Si": "24",
     "S": "8"
   },
+  "minecraft:plenty_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:pointed_dripstone": {
     "Ca": "256",
     "C": "256",
@@ -70770,6 +70860,11 @@
     "Si": "1024",
     "O": "2048",
     "Px": "32"
+  },
+  "minecraft:prize_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
   },
   "minecraft:purple_banner": {
     "C": "5952",
@@ -71144,6 +71239,11 @@
     "N": "11/3",
     "S": "28/3"
   },
+  "minecraft:scrape_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:sea_pickle": {
     "C": "384",
     "H": "640",
@@ -71166,8 +71266,18 @@
     "Si": "1024",
     "O": "4096"
   },
+  "minecraft:sheaf_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:shears": {
     "Fe": "2048"
+  },
+  "minecraft:shelter_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
   },
   "minecraft:shield": {
     "C": "2304",
@@ -71183,6 +71293,11 @@
     "Ca": "256",
     "Fe": "128",
     "Mg": "128"
+  },
+  "minecraft:skull_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
   },
   "minecraft:smithing_table": {
     "Fe": "2048",
@@ -71248,6 +71363,11 @@
     "O": "1792",
     "Al": "128",
     "Ca": "128"
+  },
+  "minecraft:snort_pottery_sherd": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
   },
   "minecraft:snout_armor_trim_smithing_template": {
     "C": "458752",

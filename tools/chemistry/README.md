@@ -66,3 +66,9 @@ Only fixed single-result smithing transformations with ordinary item or tag inpu
 The runtime snapshot records `trims[recipe][template][base][addition]` with per-element totals from the actual smithing output. Each compatible registered material is applied to a fresh trimmable base. Successive materials are also applied over a hidden previous trim and compared with the fresh output. The hidden version must have identical quantities.
 
 The audit requires all ingredient choices to have quantities and every observed output to equal the untrimmed base plus one new material. Spent templates and replaced coatings are discarded. Missing registry matches, omitted samples, unknown remainders and component mismatches block signoff. Re-run the registry capture after code, tag or recipe changes. Synthetic samples are only for testing the checker.
+
+## Decorated Pots
+
+The default shell contains four bricks. A decorated stack replaces the default shell with its four ordered faces, using a brick for each blank position. Container contents are added separately. Vanilla pottery sherds each retain one brick of fired clay. Additional ingredients require their own quantities.
+
+The registry probe crafts each loaded pot ingredient in each of the four positions with three other bricks. Every sample must equal those inputs with no crafting returns. The test suite includes a sherd with a different composition to catch double counting. Live evidence is still required.

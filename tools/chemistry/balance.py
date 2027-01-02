@@ -282,9 +282,38 @@ def check_trims(row, tags, remainders, bills, evidence):
             raise Unsupported(f"trim quantity mismatch {base} + {material}")
 
 
-def audit(recipes, bills, tags, remainders, *, trims=None):
+def check_pots(row, tags, remainders, bills, evidence):
+    """The component stores four independent faces. Blank faces default to brick."""
+    fields(row, "type category")
+    tag = "minecraft:decorated_pot_ingredients"
+    brick, pot = "minecraft:brick", "minecraft:decorated_pot"
+    faces = tags.get(tag)
+    if not isinstance(faces, list) or brick not in faces or not isinstance(evidence, dict):
+        raise Unsupported("missing pot ingredients or samples")
+    missing = sorted(k for k in {*faces, pot} if not bills.get(k))
+    if missing:
+        raise MissingStock(missing)
+    if bills[pot] != {s: 4 * n for s, n in bills[brick].items()}:
+        raise Unsupported("incorrect blank pot")
+    for key in faces:
+        if key in remainders:
+            raise Unsupported("unexpected pot return " + key)
+        samples = evidence[key]
+        if not isinstance(samples, list) or len(samples) != 4:
+            raise Unsupported("incomplete pot faces " + key)
+        expected = Counter({s: 3 * n for s, n in bills[brick].items()})
+        expected.update(bills[key])
+        for sample in samples:
+            if vector(sample, expected.keys()) != expected:
+                raise Unsupported("incorrect pot face " + key)
+
+
+def audit(recipes, bills, tags, remainders, *, trims=None, pots=None):
     for name, row in recipes.items():
         try:
+            if row["type"] == "minecraft:crafting_decorated_pot":
+                check_pots(row, tags, remainders, bills, (pots or {}).get(name))
+                continue
             if row["type"] == "minecraft:smithing_trim":
                 check_trims(row, tags, remainders, bills, (trims or {}).get(name))
                 continue

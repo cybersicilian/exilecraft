@@ -29,7 +29,7 @@ def check(snapshot, bills):
             yield name, None, "unsupported", str(error)
             continue
         yield from audit({name: row}, bills, snapshot["tags"], snapshot["remainders"],
-                         trims=snapshot.get("trims"))
+                         trims=snapshot.get("trims"), pots=snapshot.get("pots"))
 
 
 def main():

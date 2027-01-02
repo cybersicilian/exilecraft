@@ -73,6 +73,13 @@ def compile_stock(assets):
     add_joinery(bills)
     add_pigments(bills)
     add_equipment(bills)
+    # A blank shell contains four brick faces. Each vanilla sherd
+    # substitutes one face. Other providers need their own stock.
+    brick = bills["minecraft:brick"]
+    for key in table["items"]:
+        if key.startswith("minecraft:") and key.endswith("_pottery_sherd"):
+            bills[key] = brick.copy()
+    bills["minecraft:decorated_pot"] = {s: 4 * n for s, n in brick.items()}
     add_finishes(bills)
     return {k: {s: str(v) for s, v in row.items()} for k, row in sorted(bills.items())}
 
