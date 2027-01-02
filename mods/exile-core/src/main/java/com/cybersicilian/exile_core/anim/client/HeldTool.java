@@ -10,7 +10,9 @@ import com.cybersicilian.exile_core.critters.CritterNet;
 import com.cybersicilian.exile_core.dressing.SifterMesh;
 import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
 import com.cybersicilian.exile_core.food.husbandry.Livestock;
+import com.cybersicilian.exile_core.food.client.BowDrillClient;
 import com.cybersicilian.exile_core.lockpick.LockItems;
+import com.cybersicilian.exile_core.survey.Survey;
 import com.cybersicilian.exile_core.lumber.Sawing;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.paint.Paints;
@@ -46,6 +48,8 @@ public record HeldTool(Item item, boolean offhand) {
     private static final TagKey<Item> STONES = tag("exile_tinkers:hammerstones");
     private static final TagKey<Item> CARVING = tag("exile_tinkers:carving_knives");
     private static final TagKey<Item> MALLETS = tag("exile_core:tools/soft_mallets");
+    private static final TagKey<Item> ROLLERS = tag("c:tools/rolling_pin");
+    private static final ResourceLocation IE_CUTTER = ResourceLocation.parse("immersiveengineering:wirecutter");
     private static final TagKey<Item> MORTARS = tag("exile_core:kitchen_tools/mortar");
 
     private static TagKey<Item> tag(String id) {
@@ -66,13 +70,14 @@ public record HeldTool(Item item, boolean offhand) {
         return switch (verb) {
             case PUMP -> stack.is(AlchemyRegistry.BELLOWS.get());
             case STIR -> stack.is(AlchemyRegistry.PADDLE.get()) || id.endsWith("spoon");
-            case POUR, TIP_IN -> vessel(stack, id);
+            case POUR -> vessel(stack, id);
+            case TIP_IN -> stack.is(AlchemyRegistry.MORTAR.get()) || vessel(stack, id);
             case CRANK -> stack.is(Tags.Items.TOOLS_WRENCH) || stack.is(MachineBoosts.SCREWDRIVERS);
             case CLAMP -> stack.is(Tags.Items.TOOLS_WRENCH) || stack.is(TONGS) || stack.is(CARVING) || stack.is(STONES) || stack.getItem() instanceof CrucibleItem;
             case QUENCH -> stack.is(TONGS);
             case SHEAR -> stack.is(WireCutters.CUTTERS) || stack.is(Tags.Items.TOOLS_SHEAR) || stack.canPerformAction(ItemAbilities.SHEARS_HARVEST);
             case GRIND -> stack.is(MORTARS) || id.endsWith("pestle");
-            case KNEAD -> id.endsWith("rolling_pin");
+            case KNEAD -> stack.is(ROLLERS) || id.endsWith("rolling_pin");
             case CUT -> stack.is(CARVING) || stack.is(HuntingPerks.KNIVES) || stack.is(KnifeBandolier.KNIVES) || id.endsWith("knife");
             case STRIKE, PULL -> stack.is(FormRegistry.FORMING_HAMMERS) || stack.is(HAMMERS) || stack.is(STONES)
                     || stack.is(MALLETS) || stack.is(ItemTags.AXES) || stack.is(ItemTags.PICKAXES) || id.endsWith("hammer");
@@ -106,21 +111,47 @@ public record HeldTool(Item item, boolean offhand) {
             case FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_RIGHT_HAND -> left = false;
             default -> { return null; }
         }
+        boolean off = left != (owner.getMainArm() == HumanoidArm.LEFT);
+        ItemStack current = off ? owner.getOffhandItem() : owner.getMainHandItem();
+        if (current.isEmpty() || !stack.is(current.getItem())) return null;
+        float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+        if (stack.is(CampfireRegistry.BOW_DRILL.get()) && owner.isUsingItem()
+                && owner.getUseItem() == current && !CombatPose.busy(owner))
+            return new ToolParts(ToolMechanism.DRILL, BowDrillClient.stroke(owner.getTicksUsingItem() + partial));
+        // The painted needle points 37 degrees clockwise from the top of the compass face.
+        if (stack.is(Survey.BRASS_COMPASS.get()))
+            return new ToolParts(ToolMechanism.COMPASS, owner.getViewYRot(partial) + 180 + 37);
+        if (stack.is(Survey.SEXTANT.get()))
+            return new ToolParts(ToolMechanism.SEXTANT, 50 * owner.level().getTimeOfDay(partial) - 25);
+        if (stack.is(Survey.THEODOLITE.get()))
+            return new ToolParts(ToolMechanism.THEODOLITE, -owner.getViewXRot(partial) * .35f);
         BeatsClient.Seen beat = BeatsClient.recent(owner);
         if (beat == null || beat.tool() == null) return null;
         HeldTool tool = beat.tool();
-        if (tool.offhand != (left != (owner.getMainArm() == HumanoidArm.LEFT)) || !stack.is(tool.item)) return null;
-        ItemStack current = tool.offhand ? owner.getOffhandItem() : owner.getMainHandItem();
-        if (!current.is(tool.item)) return null;
+        if (tool.offhand != off || !current.is(tool.item)) return null;
         Clips.Clip clip = Clips.get(beat.verb().clip());
         if (clip == null || clip.length() <= 0) return null;
-        float age = owner.tickCount - beat.at() + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+        float age = owner.tickCount - beat.at() + partial;
         float t = age / (20 * clip.length());
         if (t > 0 && t < 1) {
             WorkBeat motion = beat.verb();
             if (motion == WorkBeat.CLAMP && !stack.is(TONGS))
                 motion = stack.is(Tags.Items.TOOLS_WRENCH) ? WorkBeat.CRANK
                         : stack.getItem() instanceof CrucibleItem ? WorkBeat.POUR : WorkBeat.TAP;
+            ToolMechanism mechanism = switch (motion) {
+                case GRIND -> stack.is(AlchemyRegistry.MORTAR.get()) ? ToolMechanism.MORTAR : null;
+                case TIP_IN -> stack.is(AlchemyRegistry.MORTAR.get()) ? ToolMechanism.LOAD : null;
+                case LIGHT -> stack.is(Items.FLINT_AND_STEEL) ? ToolMechanism.STRIKER
+                        : stack.is(CampfireRegistry.BOW_DRILL.get()) ? ToolMechanism.DRILL : null;
+                case KNEAD -> stack.is(ROLLERS) ? ToolMechanism.ROLLER : null;
+                case INSCRIBE -> stack.getItem() instanceof SketchingKitItem ? ToolMechanism.SKETCH : null;
+                case EXAMINE -> stack.getItem() instanceof AssayKitItem ? ToolMechanism.ASSAY : null;
+                case SHEAR -> IE_CUTTER.equals(BuiltInRegistries.ITEM.getKey(tool.item)) ? ToolMechanism.CUTTER : null;
+                default -> null;
+            };
+            if (mechanism == ToolMechanism.DRILL)
+                return new ToolParts(mechanism, (float) Math.sin(4 * Math.PI * t) * pulse(t, .5f));
+            if (mechanism != null) return new ToolParts(mechanism, t);
             ToolJoint joint = switch (motion) {
                 case PUMP -> ToolJoint.BELLOWS;
                 case CLAMP, QUENCH -> ToolJoint.TONGS;

@@ -1,16 +1,18 @@
 package com.cybersicilian.exile_core.anim.client;
 
 import com.cybersicilian.exile_core.anim.WorkBeat;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 
 /** Coordinates in the source sprite, origin at top left. Each leaf is rigid around the common pin. */
-enum ToolJoint {
+enum ToolJoint implements ToolRig {
     BELLOWS(3.5f, 12.5f, 8),
     TONGS(9, 6, 10),
     SHEARS(4.5f, 11.5f, 6),
     CUTTERS(10, 5, 8);
 
     enum Leaf {
-        PIN(0, 0), UPPER(-1, .035f), LOWER(1, -.035f),
+        SPINDLE(0, 0), BACK(0, 0), MOVING(0, 0), LIP(0, 0), PIN(0, 0), UPPER(-1, .035f), LOWER(1, -.035f),
         PLEAT_A(-.65f, -.08f), PLEAT_B(-.32f, -.1f), RIDGE(0, -.06f),
         PLEAT_C(.32f, -.12f), PLEAT_D(.65f, -.14f);
 
@@ -34,7 +36,16 @@ enum ToolJoint {
     private static final int[] LEFT =  {16,16,16, 8, 7, 7, 6, 5, 5, 5, 5};
     private static final int[] RIGHT = {-1,-1,-1, 8,12,12,12,12,10, 9, 6};
 
-    Leaf leaf(int col, int row, String layer) {
+    @Override
+    public void move(PoseStack pose, Leaf leaf, float angle) {
+        float px = x / 16, py = 1 - y / 16;
+        pose.translate(px, py, leaf.depth * Math.abs(angle) / (16 * travel));
+        pose.mulPose(Axis.ZP.rotationDegrees(leaf.turn * angle));
+        pose.translate(-px, -py, 0);
+    }
+
+    @Override
+    public Leaf leaf(int col, int row, String layer) {
         int diagonal = col + row;
         if (this == BELLOWS) {
             if (row >= 11 && col <= 5) return Leaf.PIN;

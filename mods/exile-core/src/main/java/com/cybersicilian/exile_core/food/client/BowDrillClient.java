@@ -49,7 +49,7 @@ public final class BowDrillClient {
         return entity.getTicksUsingItem() + partialTick;
     }
 
-    static float stroke(float ticks) {
+    public static float stroke(float ticks) {
         return Mth.sin(ticks * RAD_PER_TICK);
     }
 

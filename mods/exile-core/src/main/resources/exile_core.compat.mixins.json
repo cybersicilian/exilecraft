@@ -58,6 +58,7 @@
     "extendedae.MatrixPatternMixin",
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
+    "ubesdelight.RollingPinMixin",
     "celestech.CieloLocalSkyMixin",
     "celestech.MissionReturnsMixin",
     "celestech.BuildCostsMixin",

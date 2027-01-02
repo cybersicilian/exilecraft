@@ -105,12 +105,19 @@ Held tools share the body's beat. `HeldTool.capture` matches the tool in either 
 Only first- and third-person hand views move. The clip duration sets the clock, and combat interrupts both poses.
 For a rigid tool, match its tag in `HeldTool.matches` and check `stroke` against the clip's contact frame.
 
-For hinged tools, `HeldToolMixin` passes the active item's render layers to `ToolParts`. It extrudes the visible
+For articulated tools, `HeldToolMixin` passes the active item's render layers to `ToolParts`. It extrudes the visible
 pixels of each 16×16 sprite into sections and reuses them until resource reload or cache eviction. `ToolJoint`
 assigns sections in sprite coordinates with the origin at top left. Tongs and cutters cross at the pivot.
 The shears flex around the heel on both snips. The bellows nozzle stays fixed while the boards rotate and
 the five leather bands overlap. Recheck the hinge and leather boundaries when changing the art. Other
 resolutions use the original item draw. Test both hands, a repeated stroke, switching away and the inventory.
+
+Use `ToolMechanism` for a piece moving independently of a base. Its `backing` selects a texel from the same
+sprite to fill the surface uncovered by the piece. The mortar rim sits above the pestle on both faces.
+Loading raises the pestle and grinding sweeps it around the bowl. A held bow drill follows the draw cycle
+and instruments follow the player's view or the sun. The baking mat sends a kneading beat only when its
+recipe matches. The roller uses the original 3D barrel and handles, with travel tied to the barrel radius.
+Run `ToolMechanismTest` and `ToolJointTest` when changing part boundaries, pivots or stroke timing.
 
 The verbs are motions, not stations (`anim/WorkBeat`), so a new station picks one and needs no clip of its own. A step
 file's `action` maps to a verb (`WorkBeat.of(StepProcess.Action)`), and a workshop appliance's verb comes from its

@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 · Held tools now separate the pestle, drill, roller, kit parts and survey readings. Six isolated tests passed. Check both hand views in the next client pass [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
+
 2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Latest private candidate with 30 carved welcome titles (85 px), replacing the 72 px version. ~/Documents/Codex/2027-01-02/ever-2/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 e6e47829c5246332f9daaa67b7f807409be5959fecd2e6032acd8d6cab06be42. Java 21 incremental repack, only DimensionWelcome.class and 30 sheets changed. Client check pending. Seattle .10.1 held [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
 
 2027-01-02 · Nightly .11.1 only · [Regional Kitchens](docs/economy.md#regional-kitchens--nightly-111) [#3895](https://github.com/cybersicilian/exilecraft/issues/3895). Four kitchen orders share cooks and seats. Market audits and 24 focused tests passed against cached classes. No Gradle or pack launch.
@@ -604,6 +606,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 11:35 MST** · me · `h-896c00` — Articulated the pestle, drill, roller, kits, striker, cutters and survey instruments **Next:** Verify both hand views on the next approved client run (#3838).
 
 - **2027-01-02 11:24 MST** · me · `h-1d7e50` — Nightly .11.1 Regional Kitchens (#3895). **Next:** Verify the .11.1 pack in Survival and linked towns under #3895. **Issues:** opened #3895.
 
