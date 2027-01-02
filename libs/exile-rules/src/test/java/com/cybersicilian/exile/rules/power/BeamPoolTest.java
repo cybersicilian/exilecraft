@@ -48,4 +48,3 @@ class BeamPoolTest {
         pool.distribute(List.of("moon"), (end, share) -> assertEquals(Long.MAX_VALUE, share));
     }
 }
-
