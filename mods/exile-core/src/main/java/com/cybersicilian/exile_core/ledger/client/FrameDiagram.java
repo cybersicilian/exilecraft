@@ -69,7 +69,7 @@ final class FrameDiagram {
             if (block != Blocks.AIR || !choice.isEmpty() && !"minecraft:air".equals(choice)
                     || choice.isEmpty() && material.options().stream()
                     .noneMatch(m -> m.kind() == BlockMatcher.Kind.ANY || m.kind() == BlockMatcher.Kind.AIR)) {
-                int units = materials.add(state, icon, cells, provider != null && !provider.automatic(state), exact != null);
+                int units = materials.add(state, icon, cells, provider != null && !provider.automatic(state), exact != null, material.options());
                 if (block == Blocks.WATER && exact == null) tip.add(tr("frames.current"));
                 else if (units != cells) tip.add(tr("frames.units", units));
             }

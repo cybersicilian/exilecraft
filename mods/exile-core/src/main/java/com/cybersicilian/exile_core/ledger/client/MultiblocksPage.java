@@ -476,7 +476,7 @@ final class MultiblocksPage {
     boolean scroll(double x, double y, double delta, boolean shift) {
         if (diagram == null || delta == 0) return false;
         if (yard.open()) return yard.scroll(delta,shift);
-        if (stock) return diagram.materials.scroll.scrolled(x, y, delta);
+        if (stock) return diagram.materials.scroll(x, y, delta, shift);
         if (isometric) {
             if (viewport != null) viewport.scroll(x, y, delta, shift);
             return true; // Never turn the page while zooming across the edge.

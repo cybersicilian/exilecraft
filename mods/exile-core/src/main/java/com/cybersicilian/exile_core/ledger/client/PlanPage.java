@@ -9,16 +9,13 @@ import com.cybersicilian.exile_core.recipes.Jotter;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.Thing;
-import com.cybersicilian.exile_core.storage.nearby.NearbyStorage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import net.minecraft.Util;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * What making a list of things takes: on the left each goal and, under it, what it is made of, down to what has to be
@@ -27,22 +24,17 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * thing only one recipe makes is made by it. Under them, the prices on the slips carried ({@link PriceNews}, #2125).
  */
 final class PlanPage extends ThingPage {
-    private static final int ROW = 18, STEP = 10, LOOK_MS = 2000;
+    private static final int ROW = 18, STEP = 10;
 
     private final ListScroll rows = new ListScroll(), gather = new ListScroll();
     private final PlanSheet sheet = new PlanSheet();
     private final PriceNews news = new PriceNews();
-    private long asked;
     private final List<int[]> goalRows = new ArrayList<>();
 
     PlanPage(LedgerScreen book) { super(book); }
 
     @Override
     protected void write(LedgerCtx c) {
-        if (Util.getMillis() - asked > LOOK_MS) {
-            asked = Util.getMillis();
-            PacketDistributor.sendToServer(new NearbyStorage.Look());
-        }
         sheet.work(store());
         List<PlanSheet.Row> written = sheet.rows();
         c.header(tr("plan"), c.lx());

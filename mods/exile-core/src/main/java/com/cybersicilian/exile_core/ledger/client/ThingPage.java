@@ -129,8 +129,15 @@ abstract class ThingPage {
         return true;
     }
 
+    private static long nextLook;
+
     /** What the character carries, and what lies in storage near them, by key. */
     static java.util.Map<String, Long> store() {
+        long now = net.minecraft.Util.getMillis();
+        if (now >= nextLook) {
+            nextLook = now + 2000;
+            com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel.prefetch();
+        }
         java.util.Map<String, Long> out = new java.util.HashMap<>();
         com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel.contents().forEach((id, n) -> out.merge(id.toString(), n, Long::sum));
         for (ItemStack s : Minecraft.getInstance().player.getInventory().items) {

@@ -9,7 +9,14 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.Minecraft;
+import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Items;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -23,11 +30,47 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 
 /** Count a complete design once. Facing variants share stock. Carried amounts stay live. */
 final class FrameMaterials {
-    private record Row(ItemStack stack, int required, int hand) {}
-    private final Map<Item, Row> byItem = new LinkedHashMap<>();
+    private record Row(List<ItemStack> choices, int required, int hand) {}
+
+    private static Set<Item> choices(ItemStack icon, List<BlockMatcher> options) {
+        Set<Item> items = new LinkedHashSet<>();
+        items.add(icon.getItem());
+        for (var option : options) {
+            var id = ResourceLocation.tryParse(option.value());
+            if (id == null) continue;
+            if (option.kind() == BlockMatcher.Kind.EXACT)
+                BuiltInRegistries.BLOCK.getOptional(id).ifPresent(block -> items.add(block.asItem()));
+            if (option.kind() == BlockMatcher.Kind.TAG)
+                BuiltInRegistries.BLOCK.getTagOrEmpty(TagKey.create(Registries.BLOCK, id))
+                        .forEach(block -> items.add(block.value().asItem()));
+        }
+        items.remove(Items.AIR);
+        return items;
+    }
+
+    private static long count(Map<String, Long> stock, ItemStack stack) {
+        return stock.getOrDefault(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), 0L);
+    }
+    private final Map<Set<Item>, Row> byItem = new LinkedHashMap<>();
     private List<Row> rows;
     private int handCells;
-    final ListScroll scroll = new ListScroll();
+    private final Map<Row, Integer> selected = new java.util.HashMap<>();
+    private int left, firstY, firstRow, endRow;
+
+    boolean scroll(double x, double y, double delta, boolean shift) {
+        int index = firstRow + (int) ((y - firstY) / 18);
+        if (shift && x >= left && x < left + w() && y >= firstY && index < endRow) {
+            var row = rows.get(index);
+            if (row.choices.size() > 1) {
+                int current = selected.getOrDefault(row, 0);
+                selected.put(row, Math.floorMod(current + (delta < 0 ? 1 : -1), row.choices.size()));
+                return true;
+            }
+        }
+        return scroll.scrolled(x, y, delta);
+    }
+
+    private final ListScroll scroll = new ListScroll();
 
     // A plan counts spaces. A shopping list counts items. Authored frames use one key
     // for both halves of each door. Personal blueprints supply exact states per key.
@@ -52,7 +95,7 @@ final class FrameMaterials {
         return tip;
     }
 
-    int add(BlockState state, ItemStack icon, int cells, boolean byHand, boolean exact) {
+    int add(BlockState state, ItemStack icon, int cells, boolean byHand, boolean exact, List<BlockMatcher> options) {
         if (cells == 0) return 0;
         boolean pair = state.getBlock() instanceof SlabBlock && state.getValue(SlabBlock.TYPE) == SlabType.DOUBLE;
         byHand |= pair || state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
@@ -60,10 +103,17 @@ final class FrameMaterials {
         if (byHand) handCells += cells;
         int required = itemCount(state, cells, exact);
         if (!icon.isEmpty() && required > 0) {
-            byItem.merge(icon.getItem(), new Row(icon, required, byHand ? required : 0),
-                    (a, b) -> new Row(a.stack, a.required + b.required, a.hand + b.hand));
+            var items = choices(icon, exact ? List.of() : options);
+            byItem.merge(items, new Row(items.stream().map(ItemStack::new).toList(), required, byHand ? required : 0),
+                    (a, b) -> new Row(a.choices, a.required + b.required, a.hand + b.hand));
         }
         return required;
+    }
+
+    private static int firstAvailable(Row row, Map<String, Long> stock) {
+        for (int i = 0; i < row.choices.size(); i++)
+            if (count(stock, row.choices.get(i)) > 0) return i;
+        return 0;
     }
 
     void draw(LedgerCtx c, int top, int bottom) {
@@ -75,22 +125,38 @@ final class FrameMaterials {
         top += 13;
         int fit = Math.max(1, (bottom - top - 11) / 18);
         int from = scroll.from(rows.size(), fit, x, top, w(), bottom - top);
-        var player = Minecraft.getInstance().player;
+        left = x;
+        firstY = top;
+        firstRow = from;
+        endRow = Math.min(rows.size(), from + fit);
+        var stock = ThingPage.store();
         for (int i = from; i < Math.min(rows.size(), from + fit); i++) {
             Row row = rows.get(i);
-            int have = 0;
-            if (player != null) for (var stack : player.getInventory().items)
-                if (stack.is(row.stack.getItem())) have += stack.getCount();
+            long have = 0;
+            for (var choice : row.choices) have += count(stock, choice);
+            int active = selected.computeIfAbsent(row, ignored -> firstAvailable(row, stock));
+            ItemStack shown = row.choices.get(active);
             int y = top + 18 * (i - from);
             String amount = have + " / " + row.required;
-            Component name = row.stack.getHoverName();
-            c.g().renderItem(row.stack, x, y);
-            c.g().drawString(c.font(), c.font().plainSubstrByWidth(name.getString(), w() - 32 - c.font().width(amount)),
+            Component name = shown.getHoverName();
+            String more = row.choices.size() > 1 ? " +" + (row.choices.size() - 1) : "";
+            c.g().renderItem(shown, x, y);
+            c.g().drawString(c.font(), c.font().plainSubstrByWidth(name.getString(), w() - 32 - c.font().width(amount + more)) + more,
                     x + 20, y + 4, INK, false);
             if (row.hand > 0) c.text(Component.literal("*"), x + 15, y, RED_INK);
             c.right(amount, right, y + 4, have < row.required ? RED_INK : INK);
             var shortage = tr("frames.shortfall", Math.max(0, row.required - have), row.hand);
-            c.hot().add(x, y, w(), 17, LedgerRecipes.making(row.stack), withSource(row.stack, List.of(name, shortage)));
+            var facts = new ArrayList<>(List.of(name, shortage));
+            if (row.choices.size() > 1) {
+                facts.add(tr("frames.variants"));
+                int start = active / 6 * 6;
+                for (int j = start; j < Math.min(start + 6, row.choices.size()); j++) {
+                    var choice = row.choices.get(j);
+                    facts.add(Component.literal((j == active ? "› " : "") + count(stock, choice) + " × ")
+                            .append(choice.getHoverName()));
+                }
+            }
+            c.hot().add(x, y, w(), 17, LedgerRecipes.making(shown), withSource(shown, facts));
         }
         scroll.arrows(c.g(), c.font(), x + 5, bottom - 10, fit, c.hot());
     }
