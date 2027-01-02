@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -216,6 +218,7 @@ final class FieldAnimals {
         String line=StockHandling.line(c.mob);
         d.putUUID("keeper",c.p.getUUID());
         d.putString("brand",label(c.p)); c.mob.setCustomName(Component.literal(label(c.p)+" · "+line));
+        Beats.beat(c.p, WorkBeat.SHEAR, "husbandry");
         c.mob.setCustomNameVisible(true); c.h.hurtAndBreak(1,c.p,EquipmentSlot.MAINHAND); return true;
     }
     static boolean history(PerkAction c,Mob m) {

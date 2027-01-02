@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 10:04 MST, by me: Derived offhand Field Notes from tool capabilities and registered actions (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 10:08 MST, by me: Crucible cooling and remelt (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+2027-01-02 · Held tools now follow 25 work verbs in both hand views. Bellows compress at 0.45 s. Work clips, motion samples, Java syntax and render targets checked. No build or client run. See docs/animation.md and [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) for the client pass.
 
 2027-01-02 · Item Chemistry [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) targets 0.10.2 at e04fe99f5. Check the full registry and tabs with #3838. Main retains .11 integrations for #3883.
 
@@ -577,28 +579,23 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 10:07 MST** · me · `h-a7b73b` — Animated held tools across 25 work verbs **Next:** Check first and third person in the next approved client pass (#3838).
+
 - **2027-01-02 10:03 MST** · me · `h-f58f6f` — Item Chemistry (#3889) landed on 0.10.2 at e04fe99f5. **Next:** Verify the live registry and tabs with #3838 and repeat with #3883.
 
 - **2027-01-02 10:04 MST** · me · `h-0b392a` — Derived offhand Field Notes from tool capabilities and registered actions (#3838). **Next:** Run offhandNotesFollowTools on the combined build (#3838).
 - **2027-01-02 10:04 MST** · me · `h-d201d7` — Gun fitting, live ammunition, material models and phased reloads (#3838). **Next:** Next requested build: run both gun bench GameTests and verify GUI, F5 and both ammo families.
 - **2027-01-02 09:59 MST** · me · `h-6e19dc` — Added offhand instructions to shared item Field Notes for seven tool categories (#3838). **Next:** Verify tool notes in the next combined client build (#3838).
-- **2027-01-02 09:56 MST** · me · `main` `496c3fe`→`ecb5c2e` (3 commits) · `h-eaebb6` — Flint fills an outstanding fitting before it strikes. Valid gun and tool layouts show next ingredient with the plus. Focused javac and 23,437 matcher cases passed (#3838). **Next:** Run gunPlanBuildsAMusket with Iron’s Arms on the next requested integrated build. Check ghost at the stump. **Decided:** Use the loaded recipe predicates, shortest completion then earliest act. Leave finished layouts hammerable.
 
 - **2027-01-02 09:36 MST** · me · `h-a5ffcc` — Added two-handed work beats, consumable visuals, anvil and assembly base loading, station hints and supported steel kits (#3838). **Next:** On next requested build run StationGameTest.loadPartsThroughBenchSide and tools/diegetics/README.md Offhand checks in both views. Check the final additive and bucket return. **Decided:** Reuse server work beats and real stock acceptance. Keep ambiguous assembly starts on sneak. The client retains only a short-lived picture of a spent item.
 
-- **2027-01-02 09:36 MST** · me · `h-9ff039` — Item Chemistry (#3889) landed at b78c32ced. **Next:** Run MakeupGameTest.everyItemHasChemistry and inspect tooltip tabs on the combined .11 build alongside #3883. **Issues:** opened #3889.
 
-- **2027-01-02 09:26 MST** · me · `h-26bf4f` — Added in-world upgrade guidance for soft anvils and tier-locked crafting surfaces (#3838). **Next:** On the next shared #3838 build run ForgeGameTest and BenchTierGameTest, compare steel on iron vs steel, locked cells vs priced cells and blocked tray recipes.
 
-- **2027-01-02 09:28 MST** · me · `h-e7e9b7` — Mirrored third-person offhand work for left-handed players and added kit and clip regression checks (#3838). **Next:** On next requested combined build run tools/diegetics/README.md Offhand and Placement Checks, including both perspectives, Survival burns and occupied surfaces (#3838).
 
-- **2027-01-02 08:43 MST** · me · `h-a63740` — 786fda948 guards null still and flowing NeoTinkers tank textures client-side. **Next:** At next requested build check Creative tanks with missing and normal textures.
-- **2027-01-02 01:17 MST** · codex-mcp-client · `h-677e15` — Implemented .11 Chemvault, Atomizer, Fabricator and conduit. **Next:** Run atom_machines and the .11 checklist with the release owner, including .10 isolation, storage recovery and two concurrent Fabricators. **Issues:** opened #3883.
 
-- **2027-01-01 23:24 MST** · codex-mcp-client · `h-f1d696` — Landed 2472bb3fa9 for Nightly .11 laser optics, paired with 70a96fd943 spell adapters. **Next:** Run the #3879 .11 agenda alongside #3880. **Issues:** opened #3879.
 
-- **2027-01-01 22:12 MST** · codex-mcp-client · `h-0e84af` — #3870: Drivable Asphalt Paver, six in-world emplacement conversions and Wayfarer Piloting. **Next:** Shared build only.
-- **2027-01-01 21:46 MST** · codex-mcp-client · `h-162f64` — Superb Warfare roster production and Asphalt Paver #3870. **Next:** Use the next shared candidate to test menu gates, placement and firing, and asphalt with limited stock and obstacles. **Issues:** opened #3870.
+[January 1–2 Work Deltas](docs/handoff/january-1-2-work-deltas.md)
+
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->

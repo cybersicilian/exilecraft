@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.measure;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import javax.annotation.Nullable;
@@ -107,6 +109,7 @@ public final class Measures {
         if (n <= 0) return 0;
         FluidStack go = new FluidStack(fluid, Math.min(room, Measure.ofParts(n, perBucket)));
         if (h.fill(go, FluidAction.SIMULATE) != go.getAmount()) return 0;
+        Beats.beat(player, WorkBeat.POUR, "field");
         if (player.hasInfiniteMaterials()) return n;
         h.fill(go, FluidAction.EXECUTE);
         swap(player, hand, held, h.getContainer());
@@ -118,6 +121,7 @@ public final class Measures {
         ItemStack held = player.getItemInHand(hand);
         IFluidHandlerItem h = handler(held);
         if (h == null || mb <= 0 || h.drain(mb, FluidAction.SIMULATE).getAmount() != mb) return false;
+        Beats.beat(player, WorkBeat.POUR, "field");
         if (player.hasInfiniteMaterials()) return true;
         h.drain(mb, FluidAction.EXECUTE);
         swap(player, hand, held, h.getContainer());
@@ -165,6 +169,7 @@ public final class Measures {
         if (level.isClientSide()) return;
         BucketPickup pickup = (BucketPickup) state.getBlock();
         if (pickup.pickupBlock(player, level, at, state).isEmpty()) return;
+        Beats.beat(player, WorkBeat.POUR, "field");
         pickup.getPickupSound(state).ifPresent(s -> level.playSound(null, at, s, player.getSoundSource(), 1f, 1f));
         if (!player.hasInfiniteMaterials()) swap(player, e.getHand(), held, Measure.brim(held));
     }

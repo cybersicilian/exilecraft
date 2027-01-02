@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.hints.ScenePose;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -187,6 +189,7 @@ public class ClayFormingBlockEntity extends BlockEntity implements ScenePose {
             r = form.add(pattern, x, z);
         }
         if (r != ClayForm.Add.ADDED) return;
+        Beats.beat(player, WorkBeat.KNEAD, "pottery");
         if (level != null) level.playSound(null, worldPosition, SoundEvents.MUD_PLACE, SoundSource.BLOCKS, 0.5f, 1.4f);
         squish(x, y, z, true);
         if (form.matches(pattern)) finish(player);

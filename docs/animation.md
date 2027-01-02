@@ -101,6 +101,13 @@ whose `WorkPose` plays the same third-person clip file Moves reads (`anim/client
 an artisan at work strikes, stirs and cranks with the player's own clips, and watching them (Watchers) reads. Players
 and townsfolk call one line, `Beats.beat(worker, verb, family)`, where the station already plays its stroke's sound.
 
+Held tools share the body's beat. `HeldTool.capture` matches the tool in either hand when the beat arrives.
+`HeldToolMixin` supplies the holder during the item draw, after the display transform and before centring the model.
+Only first- and third-person hand views move. The clip duration sets the clock, and combat interrupts both poses.
+For a new tool, match its tag in `HeldTool.matches` and check its motion in `stroke` against the clip's contact frame.
+The diagonal squeeze assumes a sprite whose long axis runs from lower left to upper right. Check that axis if the
+art changes. Test both hands, a repeated stroke, switching away mid-stroke, and an inventory view.
+
 The verbs are motions, not stations (`anim/WorkBeat`), so a new station picks one and needs no clip of its own. A step
 file's `action` maps to a verb (`WorkBeat.of(StepProcess.Action)`), and a workshop appliance's verb comes from its
 domain (`WorkBeat.forWorkshop`). The clips are `exile.work.<verb>`, written by `tools/anim/work_clips.py` from one table:

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.Optional;
@@ -62,6 +64,7 @@ public final class HearthPerks {
         long now = level.getGameTime();
         ItemStack held = p.getMainHandItem();
         if (state.getValue(CampfireBlock.LIT) && held.getItem() instanceof ShovelItem) {
+            Beats.beat(p, WorkBeat.TILL, "field");
             fuel.putLong(BANKED,now+BANKED_FOR);
             fire.setChanged();
         } else if (!state.getValue(CampfireBlock.LIT) && held.isEmpty() && !state.getValue(CampfireBlock.WATERLOGGED)) {
@@ -80,6 +83,7 @@ public final class HearthPerks {
         Optional<Item> slab = slabOf(BuiltInRegistries.BLOCK.getKey(e.getState().getBlock()));
         if (slab.isEmpty() || e.getState().is(Tags.Blocks.ORES)) return;
         BlockPos pos = e.getPos();
+        Beats.beat(p, WorkBeat.TAP, "masonry");
         e.getDrops().clear();
         e.getDrops().add(new ItemEntity(e.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(slab.get(), 2)));
     }

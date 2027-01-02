@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -99,6 +101,7 @@ public final class FishingGround {
             c.o.shrink(1);
             give(c.p,bucket);
         }
+        Beats.beat(c.p, WorkBeat.NET, "field");
         fish.playSound(fish.getPickupSound(),1,1);
         fish.discard();
         c.h.hurtAndBreak(1,c.p,net.minecraft.world.entity.EquipmentSlot.MAINHAND);

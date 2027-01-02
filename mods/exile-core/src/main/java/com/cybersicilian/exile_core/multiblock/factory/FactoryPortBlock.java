@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.factory;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Shell;
 import com.mojang.serialization.MapCodec;
@@ -90,6 +92,7 @@ public final class FactoryPortBlock extends BaseEntityBlock {
         if (!stack.is(WRENCHES)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FactoryPortBlockEntity be) {
             Role next = state.getValue(ROLE).next();
+            Beats.beat(player, WorkBeat.CRANK, "mechanical");
             be.setRole(next);   // the port's face shows its role (blockstate role=...)
             if (player instanceof ServerPlayer sp) Cue.mark(sp, pos);
             com.cybersicilian.exile_core.event.HandActs.portTurned(player);   // Engineering (#2145)

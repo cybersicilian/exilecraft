@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.bestiary;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.bestiary.Specimen;
 import com.cybersicilian.exile_core.bestiary.SketchCue.Subject;
 import com.cybersicilian.exile_core.net.ToClient;
@@ -45,6 +47,7 @@ public final class SketchingKitItem extends Item {
             subject = book.get() == Specimen.Book.HERBARIUM ? Subject.PLANT : Subject.MINERAL;
         }
         sp.getCooldowns().addCooldown(this, BestiaryConfig.sketchCooldown());
+        Beats.beat(sp, WorkBeat.INSCRIBE, "field");
         stack.hurtAndBreak(1, sp, LivingEntity.getSlotForHand(hand));
         ToClient.send(sp, new SketchCue(subject));
         return InteractionResultHolder.success(stack);

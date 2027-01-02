@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.api.OffhandUse;
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.combat.KnifeBandolier;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -61,6 +63,7 @@ public final class PreservePerks {
         long goodFrom = (long) Math.ceil(s.freshDays());
         food.setCount(Math.max(1, (food.getCount() + 1) / 2));
         food.set(ExileFood.STAMP.get(), new FoodStamp(today - goodFrom, s.grade(), s.cookLevel(), s.freshDays(), s.rotDays(), s.rots()));
+        Beats.beat(p, WorkBeat.CUT, "kitchen");
         blade.hurtAndBreak(1, p, EquipmentSlot.OFFHAND);
         p.level().playSound(null, p.blockPosition(), SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.6f, 1.3f);
     }

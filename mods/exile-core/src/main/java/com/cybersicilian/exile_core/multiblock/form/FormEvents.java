@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.dressing.DressingRegistry;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +24,9 @@ public final class FormEvents {
         if (state.is(DressingRegistry.SPALLING_STONE.get()) && !Worktop.items(level, e.getPos()).isEmpty()) return;
         if (MachineFrame.staged(state) && e.getFace()!=null && level.getBlockEntity(e.getPos()) instanceof FormedPartBlockEntity part
                 && part.fitted() && part.rack().role(e.getFace())!=FrameSocket.Role.FRAME) return;
-        if (FormService.strike(level, e.getPos(), e.getEntity(), e.getItemStack()) == FormService.Outcome.NONE) return;
+        var outcome = FormService.strike(level, e.getPos(), e.getEntity(), e.getItemStack());
+        if (outcome == FormService.Outcome.NONE) return;
+        if (outcome == FormService.Outcome.FORMED) Beats.beat(e.getEntity(), WorkBeat.STRIKE, "smithy");
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
     }

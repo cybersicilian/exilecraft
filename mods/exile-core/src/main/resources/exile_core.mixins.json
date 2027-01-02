@@ -325,6 +325,7 @@
     "character.BookEditAuthorMixin",
     "character.SpeciesBodyMixin",
     "anim.WorkPoseMixin",
+    "anim.HeldToolMixin",
     "character.SpeciesHandMixin",
     "character.SpeciesBackMixin",
     "character.SpeciesElytraMixin",

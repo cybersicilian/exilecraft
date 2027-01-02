@@ -153,6 +153,8 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         if (waxed) {
             Beats.beat(player, WorkBeat.CLAMP, "smithy");
             wax.consume(1, player);
+        } else {
+            Beats.beat(player, WorkBeat.POUR, "smithy");
         }
         cast = result;
         coolTotal = Math.max(1, c.coolTicks());

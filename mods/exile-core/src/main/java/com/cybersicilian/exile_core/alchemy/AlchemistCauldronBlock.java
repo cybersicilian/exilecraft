@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -196,6 +198,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
                 if (left.isEmpty()) stack.shrink(1);
                 else player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, left));
             }
+            Beats.beat(sp, WorkBeat.POUR, "apothecary");
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
             return ItemInteractionResult.SUCCESS;
         }
@@ -270,6 +273,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
                     msg = Component.translatable("exile_core.alchemy.bottled", out.getHoverName());
                     com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "craft", out.copy());   // the first brew: how to keep it
                     give(player, out);
+                    Beats.beat(player, WorkBeat.POUR, "apothecary");
                     level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1f);
                 } else {
                     msg = null;
@@ -458,6 +462,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
             AlchemyTables.MapEntry water = AlchemyTables.map("water");
             if (water == null || !be.pourWater(water, player)) return false;
             if (!creative) player.setItemInHand(hand, new ItemStack(Items.GLASS_BOTTLE));
+            Beats.beat(player, WorkBeat.POUR, "apothecary");
             level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1f, 1f);
             return true;
         }
@@ -468,6 +473,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
         ItemStack out = null;
         if (stack.is(Items.GLASS_BOTTLE)) {
             out = PotionContents.createItemStack(Items.POTION, Potions.WATER);
+            Beats.beat(player, WorkBeat.POUR, "apothecary");
             level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1f);
         } else if (stack.is(ItemTags.DYEABLE) && stack.has(DataComponents.DYED_COLOR)) {
             out = stack.copyWithCount(1);

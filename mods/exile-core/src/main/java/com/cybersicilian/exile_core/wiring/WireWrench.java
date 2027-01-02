@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.core.BlockPos;
@@ -40,6 +42,7 @@ final class WireWrench {
             give(player, be.facadeItem());
             be.setFacade(null, null);
             be.pluck();   // bare again, the strands spring loose
+            Beats.beat(player, WorkBeat.CRANK, "mechanical");
             WireBundleBlock.click(level, pos);
             return;
         }
@@ -54,6 +57,7 @@ final class WireWrench {
         be.pluck();
         modeCue((ServerLevel) level, pos, side, next);
         com.cybersicilian.exile_core.event.HandActs.wireTurned(player);   // Engineering (#2145)
+        Beats.beat(player, WorkBeat.CRANK, "mechanical");
         WireBundleBlock.click(level, pos);
     }
 

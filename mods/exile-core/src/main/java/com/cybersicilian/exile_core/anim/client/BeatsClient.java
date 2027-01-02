@@ -31,7 +31,7 @@ public final class BeatsClient {
     public static final int IDLE = 60;
 
     /** A beat seen: the verb and the entity's {@code tickCount} when it landed. */
-    public record Seen(WorkBeat verb, int at) {}
+    public record Seen(WorkBeat verb, int at, HeldTool tool) {}
 
     private static final IdentityHashMap<Entity, Seen> SEEN = new IdentityHashMap<>();
     private static String heldFamily = "";
@@ -64,7 +64,7 @@ public final class BeatsClient {
             SEEN.remove(e);
             return;
         }
-        Seen seen = new Seen(verb, e.tickCount);
+        Seen seen = new Seen(verb, e.tickCount, HeldTool.capture(e, verb));
         SEEN.put(e, seen);
         if ((verb == WorkBeat.CLAMP || verb == WorkBeat.TIP_IN) && e instanceof net.minecraft.world.entity.player.Player player) {
             HandedRenderer.rememberOffhand(player, seen);

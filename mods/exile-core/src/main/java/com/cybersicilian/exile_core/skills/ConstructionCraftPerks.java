@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -172,6 +174,7 @@ public final class ConstructionCraftPerks {
             if (!level.setBlockAndUpdate(pos, profile)) return;
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
+            Beats.beat(p, WorkBeat.STRIKE, "masonry");
             held.hurtAndBreak(1, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
             level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.7F, 1.3F);
             ExileXp.awardFirst(p, Skill.CONSTRUCTION, 3.0, "mouldings:" + BuiltInRegistries.BLOCK.getKey(moulding));
@@ -209,6 +212,7 @@ public final class ConstructionCraftPerks {
                 && BuiltWork.shutter(level, pos, state)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
+            Beats.beat(p, WorkBeat.STRIKE, "masonry");
             held.hurtAndBreak(1, p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
             level.playSound(null, pos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.8F, 1.1F);
             ExileXp.awardFirst(p, Skill.CONSTRUCTION, 4.0, "murder_holes");

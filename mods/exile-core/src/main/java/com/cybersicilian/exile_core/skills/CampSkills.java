@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
 
 import com.cybersicilian.exile.rules.Skill;
@@ -57,6 +59,7 @@ public final class CampSkills {
             var drain = location(p, at);
             drain.putLong("until", p.level().getGameTime() + 24000);
             state(p).put(DRAIN, drain);
+            Beats.beat(p, WorkBeat.TILL, "field");
             held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
             credit(p, at, DRAIN);
             return true;

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -80,6 +82,7 @@ public final class MachineWrench {
                 ? fieldRepair(p, level, e.getPos().relative(e.getHitVec().getDirection()))
                 : p.getMainHandItem().isEmpty() && toggleOverclock(p, level, e.getPos());
         if (!done) return;
+        Beats.beat(p, WorkBeat.CRANK, "mechanical");
         p.swing(e.getHand(), true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.act0.carving;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_tinkers.act0.Act0;
@@ -86,6 +88,7 @@ public class CarvingBlock extends BaseEntityBlock {
                 && level.getBlockEntity(pos) instanceof CarvingBlockEntity carving) {
             int[] px = PixelFace.pixel(state.getValue(FACING), pos, hit.getLocation());
             if (carving.cut(server, px[0], px[1])) {
+                Beats.beat(server, WorkBeat.CUT, "carpentry");
                 WorkpieceBlock.wear(server, hand, stack);
             }
         }

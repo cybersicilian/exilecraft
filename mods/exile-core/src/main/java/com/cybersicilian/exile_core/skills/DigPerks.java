@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.compat.UltimineKey;
@@ -79,6 +81,7 @@ public final class DigPerks {
             var v = e.getPos().getCenter();
             var item = new ItemEntity(e.getLevel(), v.x, v.y, v.z, find.copy());
             item.setDefaultPickUpDelay();
+            Beats.beat(p, WorkBeat.BRUSH, "field");
             e.getDrops().add(item);
             e.getLevel().playSound(null, e.getPos(), SoundEvents.BRUSH_SAND_COMPLETED, SoundSource.BLOCKS, 1, 1);
             return;

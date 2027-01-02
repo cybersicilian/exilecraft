@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.calendar.Season;
 import com.cybersicilian.exile.rules.growth.BloomStage;
 import com.cybersicilian.exile_core.character.Characters;
@@ -32,6 +34,7 @@ public final class FlowerCare {
 
     static boolean clip(PerkAction c) {
         if (!spent(c.l,c.b,c.s) || !FieldMarks.place(c,CLIPPED,0,OPEN + GardenBeds.DAY)) return false;
+        Beats.beat(c.p, WorkBeat.SHEAR, "farm");
         c.h.hurtAndBreak(1,c.p,EquipmentSlot.MAINHAND);
         GardenView.show(c.l,c.b,BloomStage.BUD);
         return true;

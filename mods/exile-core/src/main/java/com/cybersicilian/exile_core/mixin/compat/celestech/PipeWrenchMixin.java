@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.mixin.compat.celestech;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -32,6 +34,9 @@ abstract class PipeWrenchMixin {
     @Inject(method = "useItemOn", at = @At("HEAD"), cancellable = true)
     private void exile$anyWrench(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit, CallbackInfoReturnable<ItemInteractionResult> cir) {
-        if (stack.is(Tags.Items.TOOLS_WRENCH)) cir.setReturnValue(usarLlave(level, pos, player, hit));
+        if (!stack.is(Tags.Items.TOOLS_WRENCH)) return;
+        ItemInteractionResult result = usarLlave(level, pos, player, hit);
+        if (result.consumesAction()) Beats.beat(player, WorkBeat.CRANK, "mechanical");
+        cir.setReturnValue(result);
     }
 }

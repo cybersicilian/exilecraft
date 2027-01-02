@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile_core.bestiary.Bestiary;
 import com.cybersicilian.exile_core.bestiary.BestiaryBook;
@@ -297,6 +299,7 @@ public final class ForagePerks {
             if (cutting.isEmpty()) return;
             times.put(pos.immutable(), now);
             if (times.size() > 512) times.values().removeIf(t -> now - t >= CUTTING_COOLDOWN);
+            Beats.beat(p, WorkBeat.SHEAR, "farm");
             if (!p.getAbilities().instabuild) held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
             if (!p.getInventory().add(cutting)) p.drop(cutting, false);
             ExileXp.awardFirst(p, Skill.FORAGING, 4.0, "cutting:" + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
@@ -437,6 +440,7 @@ public final class ForagePerks {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             if (!PerkAction.ready(p, "findTinder", 200)) return;
+            Beats.beat(p, WorkBeat.LIGHT, "field");
             if (!p.getAbilities().instabuild)
                 herb.hurtAndBreak(1, p, net.minecraft.world.entity.LivingEntity.getSlotForHand(e.getHand()));
             PerkAction.give(p, new ItemStack(Items.DEAD_BUSH));

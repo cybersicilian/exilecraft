@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.rockhound;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.SeamlessOres;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -114,6 +116,7 @@ public final class Assay {
         Result r = result(id);
         if (r == null) return false;
         if (!(level instanceof ServerLevel server) || !(player instanceof ServerPlayer sp)) return true;
+        Beats.beat(sp, WorkBeat.EXAMINE, "field");
         show(server, r, at);
         kit.hurtAndBreak(1, sp, LivingEntity.getSlotForHand(hand));
         sp.getCooldowns().addCooldown(kit.getItem(), 10);

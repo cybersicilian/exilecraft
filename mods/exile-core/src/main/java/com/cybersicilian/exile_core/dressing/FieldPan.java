@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.dressing;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -48,6 +50,7 @@ public final class FieldPan {
         for (var other : SifterMesh.values())
             net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(other.id)
                     .ifPresent(item -> player.getCooldowns().addCooldown(item, grade.ticks));
+        Beats.beat(player, WorkBeat.ROCK, "field");
         player.getInventory().placeItemBackInInventory(sample);
         level.sendParticles(ParticleTypes.SPLASH, player.getX(), player.getY() + .6, player.getZ(), 12, .2, .1, .2, .03);
         level.playSound(null, player.blockPosition(), SoundEvents.BOAT_PADDLE_WATER, SoundSource.PLAYERS, .6f, 1.2f);

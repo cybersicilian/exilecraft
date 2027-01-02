@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import java.util.Optional;
@@ -49,7 +51,10 @@ public final class LogStumps {
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, log), pos.getX() + 0.5, pos.getY() + 1.0,
                 pos.getZ() + 0.5, 16, 0.25, 0.05, 0.25, 0.05);
         level.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 0.8f, 1.0f);
-        if (by != null) ExileHints.fire(by, "place", stump, pos);
+        if (by != null) {
+            Beats.beat(by, WorkBeat.CUT, "carpentry");
+            ExileHints.fire(by, "place", stump, pos);
+        }
     }
 
     /** {@code exile_core:stump_logs/<wood>}: the logs a knife cuts into that wood's stump (gen_crafting_stumps.py). */

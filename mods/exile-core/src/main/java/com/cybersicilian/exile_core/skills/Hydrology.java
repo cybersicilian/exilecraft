@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -119,6 +121,7 @@ final class Hydrology {
         if (!(s.is(Blocks.DIRT) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT_PATH))
                 || !allowed(p,b) || Locks.keepsOut(l,b,p) || !l.isEmptyBlock(b.above())) return false;
         if (!l.setBlockAndUpdate(b,Irrigators.DITCH.get().defaultBlockState())) return false;
+        Beats.beat(p, WorkBeat.TILL, "farm");
         if (!p.getAbilities().instabuild) p.getMainHandItem().hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
         if (has(p,BOTH_BANKS) && Ditches.waterBanks(l,b))
             ExileXp.awardFirst(p, Skill.named("hydrology"), 5.0, "both_banks");

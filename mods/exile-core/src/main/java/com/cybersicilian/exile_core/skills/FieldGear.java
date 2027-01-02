@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.hunt.pelt.Pelts;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -156,6 +158,7 @@ final class FieldGear {
             com.cybersicilian.exile_core.food.CookingPerks.dress(outputs);
         if (body.is(POLE.get()))
             outputs.add(new ItemStack(Items.STICK));
+        if (!old) Beats.beat(p, WorkBeat.CUT, "field");
         body.shrink(1);
         if (!old)
             knife.hurtAndBreak(1, p, EquipmentSlot.OFFHAND);

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
 
 import com.cybersicilian.exile_core.character.Characters;
@@ -147,6 +149,7 @@ final class GardenBeds {
     private static boolean take(PerkAction c) {
         ItemStack result = cutting(c.l,c.b,c.s);
         if (result.isEmpty() || !ready(c.p,"gardenCutting",DAY)) return false;
+        Beats.beat(c.p, WorkBeat.SHEAR, "farm");
         c.h.hurtAndBreak(1,c.p,EquipmentSlot.MAINHAND);
         give(c.p,result);
         return true;
@@ -171,6 +174,7 @@ final class GardenBeds {
     private static boolean trim(PerkAction c) {
         if (!FieldMarks.place(c,"hedge",0,4L*DAY)) return false;
         FieldMarks.get(c.l).sites.get(c.b.asLong()).putInt("facing",c.face.get3DDataValue());
+        Beats.beat(c.p, WorkBeat.SHEAR, "farm");
         c.h.hurtAndBreak(1,c.p,EquipmentSlot.MAINHAND);
         return true;
     }

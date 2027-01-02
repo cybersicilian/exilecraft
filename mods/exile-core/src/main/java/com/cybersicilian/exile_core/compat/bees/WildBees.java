@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat.bees;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.ByName;
 import java.lang.invoke.MethodHandle;
@@ -55,6 +57,7 @@ public final class WildBees {
         if (caught.isEmpty()) return;
         for (ItemStack s : caught) if (!p.getInventory().add(s)) p.drop(s, false);
         com.cybersicilian.exile_core.event.SkillActs.scooped(p, bee);   // Husbandry
+        Beats.beat(p, WorkBeat.NET, "husbandry");
         e.getItemStack().hurtAndBreak(1, p, e.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);

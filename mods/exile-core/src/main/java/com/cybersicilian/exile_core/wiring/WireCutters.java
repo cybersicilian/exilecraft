@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -31,8 +33,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * wrench's sneak-click; the wrench now only turns modes and lifts facades, so no tool has a sneak mode for strands.
  * Used on a block with an actuator set in (#3388), they take the actuator back out.
  */
-final class WireCutters {
-    static final TagKey<Item> CUTTERS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "tools/wire_cutters"));
+public final class WireCutters {
+    public static final TagKey<Item> CUTTERS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "tools/wire_cutters"));
 
     private WireCutters() {}
 
@@ -50,6 +52,7 @@ final class WireCutters {
             if (e.getEntity() instanceof ServerPlayer player) {
                 Worker who = Worker.of(player);
                 if (who.spends()) who.receive(new ItemStack(Wiring.ACTUATOR.get()));
+                Beats.beat(who, WorkBeat.SHEAR, "mechanical");
                 who.use(held);
             }
             level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.6f, 1.2f);
@@ -76,6 +79,7 @@ final class WireCutters {
                 spare.shrink(1);
                 who.receive(new ItemStack(Wiring.wire(part.colour())));
             }
+            Beats.beat(who, WorkBeat.SHEAR, "mechanical");
             who.use(held);
             be.pluck();
             WireBundleBlock.click(level, pos);
@@ -88,6 +92,7 @@ final class WireCutters {
         be.pluck();
         be.remove(colour);
         if (who.spends()) who.receive(new ItemStack(Wiring.wire(colour, be.isSignal())));
+        Beats.beat(who, WorkBeat.SHEAR, "mechanical");
         who.use(cutters);
         if (be.empty()) level.removeBlock(pos, false);
         level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 0.6f, 1.5f);

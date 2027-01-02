@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.paint;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.body.Grime;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.ArrayList;
@@ -60,6 +62,7 @@ public final class PaintUse {
             splash(level, pos, kind);
             spend(player, hand, pot);
         }
+        if (painted > 0) Beats.beat(player, WorkBeat.BRUSH, "field");
         return painted;
     }
 
@@ -104,6 +107,7 @@ public final class PaintUse {
     /** Clears the paint at {@code pos} with one of {@code soap}; true if there was paint. */
     public static boolean scrape(ServerLevel level, BlockPos pos, Player player, ItemStack soap) {
         if (!Paints.set(level, pos, Paint.NONE)) return false;
+        Beats.beat(player, WorkBeat.BRUSH, "field");
         soap.consume(1, player);
         Cue.burst(level, Vec3.atCenterOf(pos), SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, 0.7f, 1.2f, ParticleTypes.BUBBLE_POP, 8);
         return true;

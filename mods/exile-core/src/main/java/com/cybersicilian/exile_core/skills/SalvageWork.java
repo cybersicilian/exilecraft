@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.api.OffhandUse;
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -43,6 +45,7 @@ final class SalvageWork {
                     if (nail.isEmpty()) return false;
                     var board=new ItemStack(c.h.getItem());
                     c.h.shrink(1);
+                    Beats.beat(c.p, WorkBeat.PULL, "field");
                     c.o.hurtAndBreak(1,c.p,EquipmentSlot.OFFHAND);
                     give(c.p,board);
                     PartsBook.receive(c.p,nail,"minecraft:oak_boat");

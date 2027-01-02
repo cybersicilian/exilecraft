@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.api.OffhandUse;
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.gear.BrokenGear;
@@ -283,6 +285,7 @@ public final class SmithingMakePerks {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             held.consume(4, p);
+            Beats.beat(p, WorkBeat.SHEAR, "smithy");
             if (!ExileSkills.has(p, RINGMAKER)) p.getOffhandItem().hurtAndBreak(1, p, EquipmentSlot.OFFHAND);
             ItemStack mail = new ItemStack(Items.CHAIN, 2);
             if (!p.getInventory().add(mail)) p.drop(mail, false);
@@ -302,6 +305,7 @@ public final class SmithingMakePerks {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
                 if (!p.getAbilities().instabuild) held.shrink(1);
+                Beats.beat(p, WorkBeat.SHEAR, "smithy");
                 if (!ExileSkills.has(p, REMELT)) p.getOffhandItem().hurtAndBreak(1, p, EquipmentSlot.OFFHAND);
                 var ingot = BuiltInRegistries.ITEM.getKey(recovered.getItem());
                 p.getInventory().placeItemBackInInventory(recovered);

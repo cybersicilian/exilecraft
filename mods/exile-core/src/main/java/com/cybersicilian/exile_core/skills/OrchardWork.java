@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.compat.TreeWork;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -92,6 +94,7 @@ final class OrchardWork {
             }
         }
         c.o.consume(1, c.p);
+        Beats.beat(c.p, WorkBeat.SHEAR, "farm");
         c.h.hurtAndBreak(1, c.p, EquipmentSlot.MAINHAND);
         Cue.done(c.l, c.b);
         return true;
@@ -104,6 +107,7 @@ final class OrchardWork {
         if (site == null || site.getBoolean("pruned")) return false;
         site.putBoolean("pruned", true);
         FieldMarks.get(c.l).setDirty();
+        Beats.beat(c.p, WorkBeat.SHEAR, "farm");
         c.h.hurtAndBreak(1, c.p, EquipmentSlot.MAINHAND);
         Cue.done(c.l, c.b);
         return true;

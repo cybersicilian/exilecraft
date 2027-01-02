@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -39,6 +41,7 @@ public final class PotteryEvents {
         if (!player.isShiftKeyDown() && face == Direction.UP && held.is(PotteryRegistry.IGNITERS) && !KilnHearths.drill(held)
                 && clicked.is(PotteryRegistry.CHARCOAL_LOGS) && level.getBlockState(pos.above()).canBeReplaced()) {
             if (!level.isClientSide() && player instanceof ServerPlayer sp && CharcoalPitBlockEntity.tryLight(level, pos, sp)) {
+                Beats.beat(sp, WorkBeat.LIGHT, "pottery");
                 if (held.isDamageableItem()) held.hurtAndBreak(1, player, LivingEntity.getSlotForHand(e.getHand()));
                 else if (!held.is(Items.TORCH) && !player.getAbilities().instabuild) held.shrink(1);
                 cancel(e);

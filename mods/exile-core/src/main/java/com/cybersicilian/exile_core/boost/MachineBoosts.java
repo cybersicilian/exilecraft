@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.boost;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.factory.MachineBoost;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -181,6 +183,7 @@ public final class MachineBoosts {
     public static boolean unscrew(BlockEntity be, ItemStack driver, com.cybersicilian.exile_core.work.Worker who) {
         if (!driver.is(SCREWDRIVERS) || get(be).empty()) return false;
         for (ItemStack s : takeOut(be)) who.receive(s);
+        Beats.beat(who, WorkBeat.CRANK, "mechanical");
         who.use(driver);
         return true;
     }

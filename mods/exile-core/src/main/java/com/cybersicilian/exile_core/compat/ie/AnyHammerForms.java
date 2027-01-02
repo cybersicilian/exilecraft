@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat.ie;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -30,6 +32,7 @@ public final class AnyHammerForms {
         if (e.isCanceled() || e.getLevel().isClientSide() || !e.getItemStack().is(FORMING_HAMMERS)) return;
         if (!ModList.get().isLoaded("immersiveengineering")) return;
         if (IeForming.tryForm(e.getLevel(), e.getPos(), e.getFace(), e.getEntity(), e.getItemStack())) {
+            Beats.beat(e.getEntity(), WorkBeat.STRIKE, "smithy");
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
         }
