@@ -9,9 +9,9 @@
       "SSSSS"
     ],
     [
-      "B   B",
+      "B P B",
       " W W ",
-      "  W  ",
+      "U W  ",
       " W W ",
       "R C I"
     ],
@@ -38,14 +38,18 @@
     "R": "minecraft:amethyst_block",
     "I": "exile_frontier:prismium_block",
     "L": "minecraft:sea_lantern",
-    "K": "minecraft:gold_block"
+    "K": "minecraft:gold_block",
+    "P": "immersiveengineering:coil_lv",
+    "U": "exile_frontier:prismium_block"
   },
   "form": {
     "parts": {
       "C": "survey",
       "R": "relic",
       "I": "infinity",
-      "K": "stock"
+      "K": "stock",
+      "P": "power",
+      "U": "service"
     }
   },
   "properties": {

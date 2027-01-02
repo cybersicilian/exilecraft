@@ -123,6 +123,22 @@ Fit a Wakesteel Ingot and an Infinity Ingot to the Iteration Engine. Put a barre
 
 The engine replaces one missing solid block every half second while its operator is in the dimension. It draws a matching block from the barrel for each repair. Occupied cells, containers and blocks with changing states stay outside the survey.
 
+## Connect the Boss Machines
+
+Wire each machine's side contact to a ring contact with Fulgurium Wire laid on a solid floor. Keep the run level and continuous. Feed FE into the copper coil on each supplier. The machine needs its relic and Infinity Ingot installed. Touch a contact or the power inlet to check the charge.
+
+| Wing | Required Service |
+| --- | --- |
+| Every wing | Deep Silence for containment |
+| Weather or Ecology | Atmospheric Engine |
+| Daylight or Minerals | Eternal Hearth |
+| Gravity | Infinite Coupling |
+| Time | Winterheart and Iteration Engine |
+| Restoration | Iteration Engine |
+| Seam | World Seam |
+
+Daylight and Weather together also need Winterheart. Each supplier draws 2,000 FE per second plus 1,000 per wing it serves. Combined daylight and weather add 2,000 FE to cooling. Combined gravity and seam add 2,000 FE to rotation. A break in the wire stops the engine. Repair the line and replenish the charge to restart it.
+
 ## Run the World Engine
 
 Build the nine-wide ring. Fit a Singularity in the lodestone and supply FE to the copper coil. Each wing runs outward from its socket. Use a three-by-three bed at socket height, with three Sea Lanterns along its middle, one block above the bed. At the corners extend the beds sideways, parallel to the weather and daylight wings.

@@ -123,11 +123,17 @@ public final class WorldEngine implements FormedBehaviour {
             InfinityField.remove(m);
             return;
         }
-        if (m.data().getLong("paidUntil") <= now) {
-            if (!Charge.spend(m, POWER, 4_000 * demand)) {
-                InfinityField.remove(m);
-                return;
-            }
+        boolean pay = m.data().getLong("paidUntil") <= now;
+        if (pay && Charge.stored(m, POWER) < 4_000 * demand) {
+            InfinityField.remove(m);
+            return;
+        }
+        if (!SupplyNetwork.serve(m, SupplyNetwork.enabled(m), pay)) {
+            InfinityField.remove(m);
+            return;
+        }
+        if (pay) {
+            Charge.spend(m, POWER, 4_000 * demand);
             m.data().putLong("paidUntil", now + PULSE);
             m.changed();
         }
@@ -202,8 +208,14 @@ public final class WorldEngine implements FormedBehaviour {
             }
             data.remove("paidUntil");
             InfinityField.remove(m);
-        } else if (!part.equals(POWER)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        } else if (!part.equals(POWER) && !part.equals("service"))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         m.changed();
+        if (data.contains("serviceFault")) {
+            operator.displayClientMessage(Component.translatable("exile_core.infinity.missing_service",
+                    Component.translatable("exile_core.infinity." + data.getString("serviceFault"))), true);
+            return ItemInteractionResult.CONSUME;
+        }
         operator.displayClientMessage(Component.translatable("exile_core.infinity.track", load(m), stability(m),
                 Charge.stored(m, POWER), Component.translatable(data.getBoolean("rain")
                         ? "exile_core.infinity.rain" : "exile_core.infinity.clear")), true);

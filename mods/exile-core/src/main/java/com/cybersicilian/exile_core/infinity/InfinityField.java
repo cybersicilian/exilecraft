@@ -51,6 +51,12 @@ public final class InfinityField implements FormedBehaviour {
         FormBehaviours.register(id("iteration_engine"), new InfinityField("wakesteel_ingot"));
         FormBehaviours.register(id("world_seam"), new InfinityField("dragon_membrane"));
         FormBehaviours.register(id("infinite_coupling"), new InfinityField("drawsteel_ingot"));
+        for (var service : com.cybersicilian.exile.rules.infinity.SupplyPlan.Service.values()) {
+            var field = FormBehaviours.of(id(service.machine)).orElseThrow();
+            com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces.register(field, (m, level, part) ->
+                    part.equals("power") ? new com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces.Charge(
+                            m, SupplyNetwork.POWER, 128_000, 8_000) : null);
+        }
     }
 
     static ResourceLocation id(String name) {
@@ -156,6 +162,13 @@ public final class InfinityField implements FormedBehaviour {
         if (!(player instanceof ServerPlayer operator) || player instanceof FakePlayer) return ItemInteractionResult.FAIL;
         boolean weatherControl = machine.definition().equals(id("atmospheric_engine"))
                 && (port.equals("direction") || port.equals("strength") || port.equals("rain"));
+        if (port.equals("service") || port.equals("power")) {
+            if (!stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            operator.displayClientMessage(Component.translatable("exile_core.infinity.service",
+                    com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces.Charge.stored(machine, SupplyNetwork.POWER),
+                    Component.translatable(powered(machine) ? "exile_core.infinity.connected" : "exile_core.infinity.stopped")), true);
+            return ItemInteractionResult.CONSUME;
+        }
         boolean link = machine.definition().equals(id("world_seam")) && port.equals("link");
         boolean survey = machine.definition().equals(id("iteration_engine")) && port.equals("survey");
         if (!port.equals(RELIC) && !port.equals(INGOT) && !port.equals("range") && !weatherControl && !survey && !link)

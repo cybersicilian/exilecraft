@@ -9,9 +9,9 @@
       "SSSSS"
     ],
     [
-      "B   B",
+      "B P B",
       " W W ",
-      "  W  ",
+      "U W  ",
       " W W ",
       "R C I"
     ],
@@ -20,7 +20,7 @@
       " W W ",
       "  W  ",
       " W W ",
-      "D P F"
+      "D J F"
     ],
     [
       "S   S",
@@ -39,8 +39,10 @@
     "I": "exile_frontier:prismium_block",
     "L": "minecraft:sea_lantern",
     "D": "minecraft:gold_block",
-    "P": "minecraft:lapis_block",
-    "F": "minecraft:iron_block"
+    "P": "immersiveengineering:coil_lv",
+    "F": "minecraft:iron_block",
+    "J": "minecraft:lapis_block",
+    "U": "exile_frontier:prismium_block"
   },
   "form": {
     "parts": {
@@ -48,8 +50,10 @@
       "R": "relic",
       "I": "infinity",
       "D": "direction",
-      "P": "rain",
-      "F": "strength"
+      "P": "power",
+      "F": "strength",
+      "J": "rain",
+      "U": "service"
     }
   },
   "properties": {

@@ -1,4 +1,8 @@
 {
+  "exile_core.infinity.service": "Service · %s FE · %s",
+  "exile_core.infinity.connected": "Ready",
+  "exile_core.infinity.stopped": "Missing parts",
+  "exile_core.infinity.missing_service": "Connect and power %s.",
   "exile_core.infinity.track": "Load %s / %s · %s FE · %s",
   "exile_core.infinity.rain": "Rain",
   "exile_core.infinity.clear": "Clear",
@@ -16912,7 +16916,7 @@
   "exile_core.adv.operation.exile_core.accumulator_bank.result": "Build the Bronze bank and both side coils, then add central layers. Each bank holds 1,200,000 FE and moves 1,000 FE per tick at Bronze. Each grade adds the same again.",
   "exile_core.adv.operation.exile_core.flywheel_bank.supply": "Face the Flywheel Output away from the rear. Fit a Mechanical Power Receiver and drive it at 1 to 128 RPM.",
   "exile_core.adv.operation.exile_core.flywheel_bank.run": "Leave Bank Mode on Charge to wind the flywheels. Switch to Release to drive a separate line at 32 RPM with 64 SU.",
-  "exile_core.adv.operation.exile_core.flywheel_bank.result": "Build the Brass through Duratium banks in order. Each stores 153,600 SU-ticks and moves 32 SU per tick at Brass. Each higher frame grade adds that much to every bank.",
+  "exile_core.adv.operation.exile_core.flywheel_bank.result": "Each Brass bank stores 8 million SU-ticks and transfers up to 2,048 SU. Each higher grade adds the same again per bank. The shaft draws only spare stress.",
   "exile_core.adv.operation.exile_core.optical_reservoir.supply": "Aim an Enderic Laser at the front controller. Point the rear toward a beam-powered machine within 32 blocks.",
   "exile_core.adv.operation.exile_core.optical_reservoir.run": "Charge the reservoir, then switch Bank Mode to Release. Use mirrors to turn the beam around corners.",
   "exile_core.adv.operation.exile_core.optical_reservoir.result": "Build the Cobalt bank, then the collimator, prism and resonator pairs, left first. Each holds 4,800,000 FE and moves 4,000 FE per tick. Duratium doubles both ratings.",

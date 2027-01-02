@@ -59,7 +59,7 @@ public final class InfinityGameTest {
             FormGameTest.useOn(level, port(master, "infinity"), operator, item(INGOT));
             h.assertTrue(!InfinityField.contains(level, center, "winterheart"), "ingot alone cannot freeze");
             FormGameTest.useOn(level, port(master, "relic"), operator, item(FROST));
-            h.assertTrue(RoomClimates.outdoor(level, center).celsius() == -12, "the cold reaches the climate reader");
+            h.assertTrue(RoomClimates.outdoor(level, center).tempC() == -12, "the cold reaches the climate reader");
             h.assertTrue(!InfinityField.contains(level, center.east(9), "winterheart"), "initial radius is eight");
             FormGameTest.handOn(level, center, operator);
             h.assertTrue(InfinityField.contains(level, center.east(16), "winterheart"), "the dial extends the field");
@@ -75,7 +75,63 @@ public final class InfinityGameTest {
     }
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "infinity")
-    public static void combinedWingsNeedBracingAndCharge(GameTestHelper h) {
+    public static void supplyMustRemainConnectedAndPaid(GameTestHelper h) {
+        var silence = ResourceLocation.parse("exile_core:deep_silence");
+        var carapace = item(ResourceLocation.parse("exile_frontier:warden_carapace"));
+        var wire = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_frontier:fulgurium_wire"));
+        if (!FormGameTest.placeable(WorldEngine.ID) || !FormGameTest.placeable(silence)
+                || item(INGOT).isEmpty() || carapace.isEmpty() || wire == Blocks.AIR) {
+            h.succeed();
+            return;
+        }
+        var ring = FormGameTest.buildAt(h, WorldEngine.ID, FormGameTest.hammer(), new BlockPos(2, 0, 1));
+        var field = FormGameTest.buildAt(h, silence, FormGameTest.hammer(), new BlockPos(14, 0, 0));
+        var level = h.getLevel();
+        var route = new java.util.ArrayList<BlockPos>();
+        try {
+            var engine = form(h, ring);
+            var source = form(h, field);
+            source.data().put("infinity", item(INGOT).save(level.registryAccess()));
+            source.data().put("relic", carapace.save(level.registryAccess()));
+            source.data().putInt(SupplyNetwork.POWER, 2_000);
+            BlockPos from = port(source, "service");
+            BlockPos to = engine.worldPos(engine.layout().cellsOf("service").stream()
+                    .filter(cell -> cell.dx() == 4 && cell.dz() == -3).findFirst().orElseThrow());
+            h.assertTrue(from.getZ() == to.getZ() && from.getY() == to.getY(), "aligned contacts");
+            for (int x = to.getX() + 1; x < from.getX(); x++) {
+                BlockPos wirePos = new BlockPos(x, from.getY(), from.getZ());
+                level.setBlockAndUpdate(wirePos.below(), Blocks.STONE.defaultBlockState());
+                level.setBlockAndUpdate(wirePos, wire.defaultBlockState());
+                route.add(wirePos);
+            }
+            var required = java.util.Set.of(com.cybersicilian.exile.rules.infinity.SupplyPlan.Wing.WEATHER);
+            h.assertTrue(!SupplyNetwork.serve(engine, required, true), "no atmosphere, no debit");
+            h.assertTrue(Charge.stored(source, SupplyNetwork.POWER) == 2_000, "an incomplete set costs nothing");
+            var single = java.util.Set.of(com.cybersicilian.exile.rules.infinity.SupplyPlan.Wing.DAYLIGHT);
+            h.assertTrue(!SupplyNetwork.serve(engine, single, true), "no hearth, no debit");
+            h.assertTrue(Charge.stored(source, SupplyNetwork.POWER) == 2_000, "charge retained");
+            var services = java.util.Set.of(com.cybersicilian.exile.rules.infinity.SupplyPlan.Service.CONTAINMENT);
+            h.assertTrue(SupplyNetwork.connected(engine, services), "a live wire reaches containment");
+            var gap = route.getFirst();
+            level.setBlockAndUpdate(gap, Blocks.AIR.defaultBlockState());
+            h.assertTrue(!SupplyNetwork.connected(engine, services), "a severed wire stops the service");
+            level.setBlockAndUpdate(gap, wire.defaultBlockState());
+            h.assertTrue(SupplyNetwork.connected(engine, services), "reconnection restores the service");
+            source.data().remove("infinity");
+            h.assertTrue(!SupplyNetwork.connected(engine, services), "recovering the ingot stops the service");
+        } finally {
+            for (var pos : route) {
+                level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+                level.setBlockAndUpdate(pos.below(), Blocks.AIR.defaultBlockState());
+            }
+            FormGameTest.clear(h, field);
+            FormGameTest.clear(h, ring);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "infinity")
+    public static void combinedWingsNeedBracingChargeAndLiveServices(GameTestHelper h) {
         if (!FormGameTest.placeable(WorldEngine.ID) || item(INGOT).isEmpty() || item(SINGULARITY).isEmpty()) {
             h.succeed();
             return;
@@ -114,11 +170,10 @@ public final class InfinityGameTest {
                 extra.add(pos);
             }
             engine.serverTick(master);
-            h.assertTrue(Charge.stored(master, "power") == 0, "both wings pay one combined pulse");
-            h.assertTrue(InfinityField.contains(level, center, "daylight")
-                    && InfinityField.weather(level, center) != null, "both wings operate");
-            engine.serverTick(master);
-            h.assertTrue(InfinityField.contains(level, center, "daylight"), "no second debit in the same tick");
+            h.assertTrue(Charge.stored(master, "power") == 40_000, "a missing service spends nothing");
+            h.assertTrue(!InfinityField.contains(level, center, "daylight")
+                    && InfinityField.weather(level, center) == null, "no service, no field");
+            h.assertTrue(!master.data().getString("serviceFault").isEmpty(), "the missing service is reported");
             level.setBlockAndUpdate(extra.getFirst(), Blocks.AIR.defaultBlockState());
             engine.serverTick(master);
             h.assertTrue(!InfinityField.contains(level, center, "daylight"), "an incomplete wing stops the ring");

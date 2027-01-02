@@ -9,9 +9,9 @@
       "SSSSS"
     ],
     [
+      "B P B",
       "B   B",
-      "B   B",
-      "S   S",
+      "US  S",
       "B   B",
       "R C I"
     ],
@@ -36,13 +36,17 @@
     "C": "minecraft:lodestone",
     "R": "minecraft:amethyst_block",
     "I": "exile_frontier:prismium_block",
-    "L": "minecraft:sea_lantern"
+    "L": "minecraft:sea_lantern",
+    "P": "immersiveengineering:coil_lv",
+    "U": "exile_frontier:prismium_block"
   },
   "form": {
     "parts": {
       "C": "link",
       "R": "relic",
-      "I": "infinity"
+      "I": "infinity",
+      "P": "power",
+      "U": "service"
     }
   },
   "properties": {
