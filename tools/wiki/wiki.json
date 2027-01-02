@@ -12,6 +12,19 @@
     "tools/wiki/ledger"
   ],
   "vanilla_assets": null,
+  "act_icons": {
+    "0": "exile_core:item/copper_lantern",
+    "1": "exile_frontier:item/cracked_seal",
+    "2": "exile_frontier:item/splinter_core",
+    "3": "exile_frontier:item/gearwork_heart",
+    "4": "exile_frontier:item/keepers_crucible",
+    "5": "exile_frontier:item/regents_ember",
+    "6": "exile_frontier:item/warden_carapace",
+    "7": "exile_core:alchemy/effect/wither_curse",
+    "8": "exile_frontier:item/dragon_membrane",
+    "9": "exile_frontier:item/seal_shard",
+    "10": "exile_frontier:item/lodestar"
+  },
   "mods": {
     "minecraft": {
       "name": "Minecraft",

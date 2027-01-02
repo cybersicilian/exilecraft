@@ -223,6 +223,38 @@ class PlayerWikiTests(unittest.TestCase):
             self.assertNotIn(rid, atlas.next)
             self.assertNotIn(rid, atlas.roots)
 
+    def test_each_act_has_its_own_rendered_icon(self):
+        from icons import render
+
+        wiki = build.Wiki()
+        with (patch.object(build, "W", wiki), patch.object(build, "ALL_ROOTS", []),
+              patch.object(build, "ACT_NAMES", {}), patch.object(build, "TITLE_MAP", {})):
+            for key in build.CONF["act_icons"].values():
+                ns, name = key.split(":")
+                assets = build.ROOT / build.MODS[ns]["dir"] / "src/main/resources/assets"
+                wiki.tex[key] = assets / ns / "textures" / (name + ".png")
+            build.read_player_progression()
+            build.assign_slugs()
+            data = build.export()
+            data.update(meta={"reference": False}, guides=[])
+            images = {key: path.read_bytes() for key, path in wiki.tex.items() if key in wiki.used_tex}
+            site = Site(data, lambda spec: spec["i"].split("/")[-1] + ".png" if spec else None)
+            index = site.listing(site.acts)
+            progression = layout.progression_table(site)
+            home = layout.view_main(site, 0)
+            rendered = set()
+            for act in site.acts:
+                sprite = act["sp"]
+                image = render(sprite, images, {})
+                self.assertTrue(image, act["t"])
+                rendered.add(image)
+                source = f'src="icons/{site.icon(sprite)}"'
+                self.assertIn(source, site.infobox(act, lambda _: None))
+                self.assertIn(source, index)
+                self.assertIn(source, progression)
+                self.assertIn(source, home)
+            self.assertEqual(len(rendered), len(site.acts))
+
     def test_player_ladder_only_links_existing_bosses(self):
         wiki = build.Wiki()
         wiki.item_page("exile_frontier:tolling_ring", "boss")

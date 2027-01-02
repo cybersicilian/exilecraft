@@ -280,14 +280,14 @@ def progression_table(site: Site) -> str:
             goal = esc(a.get("goal", ""))
             if a.get("map"):
                 goal += " " + site.link(a["map"], f'Act {a["a"]} Map →')
-            rows.append((site.link(a["s"], a["t"]), info.get("Gate", ""), goal, info.get("Materials", "")))
+            rows.append((site.page_link(a, a["t"]), info.get("Gate", ""), goal, info.get("Materials", "")))
         return table(("Act", "Opens With", "What to Do", "Materials"), rows)
 
     rows = []
     for a in site.acts:
         get = lambda k: next((v for kk, v in a.get("ib") or [] if kk == k), "")
         n = sum(1 for q in site.pages if q.get("a") == a["a"] and q["k"] != "act")
-        rows.append(f'<tr><td>{site.link(a["s"], a["t"])}</td><td>{site.fix_links(get("Gate"))}</td><td>{site.fix_links(get("Tech that opens"))}</td>'
+        rows.append(f'<tr><td>{site.page_link(a, a["t"])}</td><td>{site.fix_links(get("Gate"))}</td><td>{site.fix_links(get("Tech that opens"))}</td>'
                     f'<td>{site.fix_links(get("World that opens"))}</td><td class="num">{get("Level band")}</td><td class="num">{n}</td></tr>')
     return ('<p>The pack is played in eleven acts. Each ends with a boss whose core the next act\'s tech needs. Open an act to see every page placed in it.</p>'
             '<div class="tw"><table class="wt"><thead><tr><th>Act</th><th>Gate</th><th>Technology</th><th>World</th><th class="num">Levels</th>'
@@ -346,7 +346,7 @@ def view_guide(site: Site, g: dict) -> str:
 def view_main(site: Site, _n_recipes: int) -> str:
     w = site.w
     acts = "".join(
-        f'<li>{site.link(act["s"], "Act " + str(act["a"]) + " · " + (w["acts"].get(str(act["a"])) or act["t"]))}</li>'
+        f'<li>{site.page_link(act, "Act " + str(act["a"]) + " · " + (w["acts"].get(str(act["a"])) or act["t"]))}</li>'
         for act in site.acts
     )
     categories = "".join(

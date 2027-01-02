@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-01 · [Starfall Wiki](tools/wiki/wiki.json).** The eleven acts use distinct pack sprites across their infoboxes, index, progression table and home page. The offline player test checks rendered PNG uniqueness and image links. Local main.
+
 **2027-01-01 · [Starfall Wiki](tools/wiki/article_reference.py) · [#3863](https://github.com/cybersicilian/exilecraft/issues/3863).** Recipe grids, article tables, room effects and disambiguation landed locally. The local preview passed links on 34,757 pages. Verify the managed pack replay before publication.
 
 **2027-01-01 · [Joinery](docs/progression/manufacturing.md) · [#3819](https://github.com/cybersicilian/exilecraft/issues/3819).** Check paired metal fittings and the powered routes on the next authorized combined build.

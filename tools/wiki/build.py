@@ -3313,6 +3313,9 @@ def export(reference: bool = False) -> dict:
             rec["brews"] = p["brews"]
         if p.get("perk_art"):
             rec["perk_art"] = p["perk_art"]
+        if p["k"] == "act" and (texture := CONF["act_icons"].get(str(p["a"]))):
+            if texture in W.tex:
+                p["s"] = {"i": texture}
         if p.get("s"):
             rec["sp"] = p["s"]
             W.used_tex.update(sprite_texes(p["s"]))

@@ -219,6 +219,10 @@ class Site:
         return {"t": p["t"] if p else (it.get("t") or rid.split(":")[-1].replace("_", " ")), "s": p["s"] if p else (it.get("s") or self.w.get("ids", {}).get(rid)),
                 "sp": p.get("sp") if p else it.get("sp"), "k": p["k"] if p else "item"}
 
+    def page_link(self, page: Page, label: str) -> str:
+        icon = self.slot(page.get("sp"), page["t"], page["k"])
+        return f'<a class="il" href="{self.href(page["s"])}">{icon}<span>{esc(label)}</span></a>'
+
     def item_link(self, rid: str, n: Any = None) -> str:
         if rid.startswith("#"):
             return self.tag_link(rid[1:], n)
@@ -438,7 +442,7 @@ class Site:
             cells = {"type": esc(kind), "act": esc(p.get("a")), "mod": esc(mod)}
             a = f' data-a="{esc(p["a"])}"' if p.get("a") is not None else ""
             tds = "".join(f'<td{" class=num" if c == "act" else ""}>{cells[c]}</td>' for c in cols)
-            out.append(f'<tr{a}><td><a class="il" href="{self.href(p["s"])}">{self.slot(p.get("sp"), p["t"], p["k"])}<span>{esc(p["t"])}</span></a></td>{tds}</tr>')
+            out.append(f'<tr{a}><td>{self.page_link(p, p["t"])}</td>{tds}</tr>')
         return f'<div class="tw"><table class="wt list"><thead><tr><th>Page</th>{head}</tr></thead><tbody>{"".join(out)}</tbody></table></div>'
 
     def navbox(self, key: str, cur: str) -> str:
