@@ -107,9 +107,9 @@ public final class BowDrillClient {
             float saw = stroke(t);
             float turn = Mth.abs(Mth.cos(t * RAD_PER_TICK));
             float effort = progress(t);
-            // vanilla's applyItemArmTransform base, then lowered toward the hearth
+            // vanilla's applyItemArmTransform base, then centre the hearth below the crosshair
             pose.translate(side * 0.56f, -0.52f + equipProcess * -0.6f, -0.72f);
-            pose.translate(side * -0.18f + 0.22f * saw, -0.16f + 0.03f * turn, 0.04f * Mth.cos(t * RAD_PER_TICK));
+            pose.translate(side * -0.24f + 0.14f * saw, 0.24f + 0.03f * turn, -0.34f + 0.04f * Mth.cos(t * RAD_PER_TICK));
             float tremble = effort * 0.6f * Mth.sin(t * 2.7f);
             pose.mulPose(Axis.XP.rotationDegrees(-25f + tremble));
             pose.mulPose(Axis.YP.rotationDegrees(side * 30f + 10f * saw));

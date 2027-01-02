@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 11:24 MST, by me: Nightly .11.1 Regional Kitchens (#3895). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 12:54 MST, by me: Two-handed tool grips and camera framing verified in 35 paired dev scenarios (#3838) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Combined private candidate ~/Documents/Codex/2027-01-02/goal-exilecraft-guns-should-be-harder/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 346ddeda98a08efd687389b43a3f7356a652b50c26c16401d5089e8436d9cf2b. All 16 changed Java sources from 05db29f73 to ff01c849f compiled together on Java 21. Source snapshot e2d293ad3 includes a12f6fe66 resolved-count export and sand and gravel fixes. Gun workshop, material models, backpack counts, reloads, 85 px welcomes and quantitative Chemistry included. Verified 176 stock entries, ten offline tests and 378 external mod hashes. [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) still holds release. Pre-fix raw audit flagged four Create outcomes. Targeted sediment checks now pass. Unresolved inputs and three malformed resources still require review. Raw recipes are incomplete evidence. Run quantifiedRegistry and check.py, check both tooltip modes and paired play before signoff. Seattle .10.1 remains held under [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
 
-2027-01-02 · Held tools now separate the pestle, drill, roller, kit parts and survey readings. Six isolated tests passed. Check both hand views in the next client pass [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
+**Last updated:** 2027-01-02 12:54 MST, by me: Two-handed tool grips and camera framing verified in 35 paired dev scenarios (#3838) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 2027-01-02 · Nightly .11.1 only · [Regional Kitchens](docs/economy.md#regional-kitchens--nightly-111) [#3895](https://github.com/cybersicilian/exilecraft/issues/3895). Four kitchen orders share cooks and seats. Market audits and 24 focused tests passed against cached classes. No Gradle or pack launch.
 
@@ -612,6 +612,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 12:54 MST** · me · `h-e4294c` — Two-handed tool grips and camera framing verified in 35 paired dev scenarios (#3838) **Next:** Check optional mod triggers with the full pack under #3838.
 
 - **2027-01-02 12:52 MST** · me · `h-551d6b` — Patch a726921c2 accounts for current trim and requires runtime assembly evidence. **Next:** Check actual smithing and replacement at authorized registry run.
 

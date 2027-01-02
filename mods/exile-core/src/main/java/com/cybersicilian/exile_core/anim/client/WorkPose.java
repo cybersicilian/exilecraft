@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.anim.client;
 
+import com.cybersicilian.exile_core.food.campfire.BowDrillItem;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -37,6 +38,12 @@ public final class WorkPose {
     /** Adds the entity's work clip, if one is playing, to the model's pose. Client render thread only. */
     public static void apply(HumanoidModel<?> model, LivingEntity entity, float ageInTicks) {
         BeatsClient.Seen seen = BeatsClient.recent(entity);
+        if (ageInTicks == 0) return;
+        if (entity.isUsingItem() && entity.getUseItem().getItem() instanceof BowDrillItem) {
+            TwoHandedTool.poseArms(model, entity);
+            sleeves(model);
+            return;
+        }
         if (seen == null) return;
         Clips.Clip clip = Clips.get(seen.verb().clip());
         if (clip == null) return;
@@ -44,12 +51,33 @@ public final class WorkPose {
         if (t < 0) return;
         // Clips are authored with the tool on the right. Reflect only the clip, never the base pose.
         applyClip(model, clip, t, entity.getMainArm() == HumanoidArm.LEFT);
+        TwoHandedTool.poseArms(model, entity);
+        sleeves(model);
+    }
+
+    private static void sleeves(HumanoidModel<?> model) {
+        if (model instanceof PlayerModel<?> player) {
+            player.leftSleeve.copyFrom(model.leftArm);
+            player.rightSleeve.copyFrom(model.rightArm);
+        }
     }
 
     static void applyClip(HumanoidModel<?> model, Clips.Clip clip, float t, boolean left) {
         int side = left ? -1 : 1;
         bone(clip, "head", model.head, t, side);
+        float pitch = model.body.xRot;
         bone(clip, "body", model.body, t, side);
+        // Split the bend across equal-length torso and legs. The hips follow the waist
+        // and the counter-rotation keeps both feet planted through a standing stroke.
+        if (!model.riding && !model.crouching && model.swimAmount == 0) {
+            float lean = (model.body.xRot - pitch) * .5f;
+            model.body.xRot -= lean;
+            float hip = 12 * Mth.sin(lean);
+            model.leftLeg.z += hip;
+            model.rightLeg.z += hip;
+            model.leftLeg.xRot -= lean;
+            model.rightLeg.xRot -= lean;
+        }
         bone(clip, "right_arm", left ? model.leftArm : model.rightArm, t, side);
         bone(clip, "left_arm", left ? model.rightArm : model.leftArm, t, side);
         bone(clip, "right_leg", left ? model.leftLeg : model.rightLeg, t, side);

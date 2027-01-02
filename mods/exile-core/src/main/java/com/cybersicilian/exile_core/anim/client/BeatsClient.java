@@ -14,6 +14,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 
 /**
@@ -79,6 +80,11 @@ public final class BeatsClient {
             heldFamily = family;
         }
         heldUntil = clock + IDLE;
+    }
+
+    @SubscribeEvent
+    public static void hands(RenderHandEvent event) {
+        TwoHandedTool.first(event);
     }
 
     @SubscribeEvent

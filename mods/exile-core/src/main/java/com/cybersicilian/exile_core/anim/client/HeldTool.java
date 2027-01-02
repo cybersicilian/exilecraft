@@ -40,6 +40,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.Tags;
+import org.joml.Vector3f;
 
 /** Resolve the working hand once per beat. A replacement tool never inherits the old tool's stroke. */
 public record HeldTool(Item item, boolean offhand) {
@@ -48,7 +49,7 @@ public record HeldTool(Item item, boolean offhand) {
     private static final TagKey<Item> STONES = tag("exile_tinkers:hammerstones");
     private static final TagKey<Item> CARVING = tag("exile_tinkers:carving_knives");
     private static final TagKey<Item> MALLETS = tag("exile_core:tools/soft_mallets");
-    private static final TagKey<Item> ROLLERS = tag("c:tools/rolling_pin");
+    static final TagKey<Item> ROLLERS = tag("c:tools/rolling_pin");
     private static final ResourceLocation IE_CUTTER = ResourceLocation.parse("immersiveengineering:wirecutter");
     private static final TagKey<Item> MORTARS = tag("exile_core:kitchen_tools/mortar");
 
@@ -115,6 +116,9 @@ public record HeldTool(Item item, boolean offhand) {
         ItemStack current = off ? owner.getOffhandItem() : owner.getMainHandItem();
         if (current.isEmpty() || !stack.is(current.getItem())) return null;
         float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+        boolean survey = stack.is(Survey.BRASS_COMPASS.get()) || stack.is(Survey.SEXTANT.get())
+                || stack.is(Survey.THEODOLITE.get());
+        if (survey && view.firstPerson()) frame(pose, left, 1);
         if (stack.is(CampfireRegistry.BOW_DRILL.get()) && owner.isUsingItem()
                 && owner.getUseItem() == current && !CombatPose.busy(owner))
             return new ToolParts(ToolMechanism.DRILL, BowDrillClient.stroke(owner.getTicksUsingItem() + partial));
@@ -134,6 +138,7 @@ public record HeldTool(Item item, boolean offhand) {
         float age = owner.tickCount - beat.at() + partial;
         float t = age / (20 * clip.length());
         if (t > 0 && t < 1) {
+            if (view.firstPerson()) frame(pose, left, ease(Math.min(1, Math.min(t, 1 - t) * 6)));
             WorkBeat motion = beat.verb();
             if (motion == WorkBeat.CLAMP && !stack.is(TONGS))
                 motion = stack.is(Tags.Items.TOOLS_WRENCH) ? WorkBeat.CRANK
@@ -150,7 +155,7 @@ public record HeldTool(Item item, boolean offhand) {
                 default -> null;
             };
             if (mechanism == ToolMechanism.DRILL)
-                return new ToolParts(mechanism, (float) Math.sin(4 * Math.PI * t) * pulse(t, .5f));
+                return new ToolParts(mechanism, drillStroke(t));
             if (mechanism != null) return new ToolParts(mechanism, t);
             ToolJoint joint = switch (motion) {
                 case PUMP -> ToolJoint.BELLOWS;
@@ -159,9 +164,31 @@ public record HeldTool(Item item, boolean offhand) {
                 default -> null;
             };
             if (joint != null) return new ToolParts(joint, joint.angle(motion, t));
-            stroke(pose, motion, t);
+            if (motion != WorkBeat.ROCK || off || !owner.getOffhandItem().isEmpty()) stroke(pose, motion, t);
         }
         return null;
+    }
+
+    // GameRenderer puts camera rotation on the hand stack and cancels it at draw time.
+    // Measure the model centre in view space, then rotate only the correction back.
+    private static void frame(PoseStack pose, boolean left, float weight) {
+        var camera = Minecraft.getInstance().gameRenderer.getMainCamera().rotation();
+        var matrix = pose.last().pose();
+        var centre = camera.transformInverse(matrix.getTranslation(new Vector3f()));
+        float side = left ? -1 : 1;
+        float inward = Math.max(0, side * centre.x - .39f);
+        float up = Math.max(0, -.24f - centre.y);
+        float back = Math.max(0, 1.08f + centre.z);
+        var shift = camera.transform(centre.set(-side * inward, up, -back).mul(weight));
+        matrix.translateLocal(shift.x, shift.y, shift.z);
+        // Unroll the handheld display tilt before turning the working face toward the player.
+        pose.mulPose(Axis.ZP.rotationDegrees(-side * 25));
+        pose.mulPose(Axis.YP.rotationDegrees(side * 52 * weight));
+        pose.mulPose(Axis.ZP.rotationDegrees(side * 25));
+    }
+
+    static float drillStroke(float t) {
+        return (float) Math.sin(4 * Math.PI * t) * pulse(t, .5f);
     }
 
     private static float ease(float x) {

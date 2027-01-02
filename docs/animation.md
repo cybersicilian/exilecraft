@@ -105,6 +105,13 @@ Held tools share the body's beat. `HeldTool.capture` matches the tool in either 
 Only first- and third-person hand views move. The clip duration sets the clock, and combat interrupts both poses.
 For a rigid tool, match its tag in `HeldTool.matches` and check `stroke` against the clip's contact frame.
 
+With an empty offhand, the mortar, bellows, drill, sifter and rolling pin use both arms. `TwoHandedTool`
+places the model once and transforms the two wrist targets through the moving parts on that same surface.
+The first-person pass draws the player's sleeves. Third person aims both arms from the shoulders.
+Keep the one-handed path for an occupied offhand. Check the work stroke facing both toward and away
+from spawn, since the hand stack includes camera rotation. The core dev client needs `-PwithMagic`
+for Ars Nouveau GameTest registration.
+
 For articulated tools, `HeldToolMixin` passes the active item's render layers to `ToolParts`. It extrudes the visible
 pixels of each 16×16 sprite into sections and reuses them until resource reload or cache eviction. `ToolJoint`
 assigns sections in sprite coordinates with the origin at top left. Tongs and cutters cross at the pivot.
