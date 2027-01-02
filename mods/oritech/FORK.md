@@ -166,3 +166,5 @@ The fork only changes what data cannot:
 
 18. **Control Unit Readings (#3838).** The addon resolves its loaded controller for each sample. Input mode and
     a missing controller clear the dial. A wire on an Extract socket can then follow the reading down to zero.
+
+19. **Optical Outlets (#3876).** BeamOutlet traces a paid pulse along a facing, following mirrors, working items and powering the same tagged targets as the Enderic Laser. The outlet has no electrical store or mining head.

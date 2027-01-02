@@ -33,17 +33,9 @@ public class LaserArmBlockBehavior {
             return false;
         
         // Pack change 13 (#1104): a beam powers only laser blocks. Any other block, energy store or not, it cuts.
-        if (blockState.is(TagContent.LASER_POWERED)) {
-            var storageCandidate = EnergyApi.BLOCK.find(world, blockPos, blockState, blockEntity, null);
-            // if the storage is not exposed (e.g. catalyst / deep drill / atomic forge), get it directly
-            if (storageCandidate == null && blockEntity instanceof EnergyApi.BlockProvider provider)
-                storageCandidate = provider.getEnergyStorage(null);
-            if (storageCandidate != null)
-                return transferPowerBehavior.fireAtBlock(world, laserEntity, block, blockPos, blockState, blockEntity);
-            // another mod's laser block with no store of its own (AE2's quantum link, the Stellar Cannon)
-            return BeamSinks.deliver(blockEntity, laserEntity.energyRequiredToFire(), laserEntity.getBlockPos()) > 0;
-        }
-        
+        if (blockState.is(TagContent.LASER_POWERED))
+            return power(world, blockPos, blockState, blockEntity, laserEntity.energyRequiredToFire(), laserEntity.getBlockPos());
+
         // an unregistered budding block, attempt to energize it
         if (blockState.is(TagContent.LASER_ACCELERATED))
             return energizeBuddingBehavior.fireAtBlock(world, laserEntity, block, blockPos, blockState, blockEntity);
@@ -58,6 +50,44 @@ public class LaserArmBlockBehavior {
         return true;
     }
     
+    /** Shared terminal for an arm or a paid optical outlet. Only arms have an emitter store. */
+    public static boolean power(Level world, BlockPos blockPos, BlockState blockState, BlockEntity blockEntity,
+                                long transferCapacity, BlockPos emitter) {
+        if (transferCapacity <= 0) return false;
+        var storageCandidate = EnergyApi.BLOCK.find(world, blockPos, blockState, blockEntity, null);
+        if (storageCandidate == null && blockEntity instanceof EnergyApi.BlockProvider provider)
+            storageCandidate = provider.getEnergyStorage(null);
+        if (storageCandidate == null)
+            return BeamSinks.deliver(blockEntity, transferCapacity, emitter) > 0;
+
+        if (blockEntity instanceof UnstableContainerBlockEntity unstableContainerBlockEntity)
+            storageCandidate = unstableContainerBlockEntity.laserInputStorage;
+        var insertAmount = storageCandidate.getCapacity() - storageCandidate.getAmount();
+        if (insertAmount <= 0 || storageCandidate.getCapacity() <= 1)
+            return false;
+        // Offer the whole pulse. The store limits its own intake *after* conversion:
+        // one free electrical unit in a receiver needs two beam units at 75%.
+        if (storageCandidate instanceof DynamicEnergyStorage dynamicStorage) {
+            var inserted = dynamicStorage.insertIgnoringLimit(transferCapacity, true);
+            if (inserted > 0 && inserted <= transferCapacity) {
+                dynamicStorage.insertIgnoringLimit(transferCapacity, false);
+                dynamicStorage.update();
+                if (blockEntity instanceof AtomicForgeBlockEntity atomicForgeBlock)
+                    atomicForgeBlock.lastWorkedAt = world.getGameTime();
+                return true;
+            }
+            return false;
+        } else {
+            var inserted = storageCandidate.insert(transferCapacity, true);
+            if (inserted > 0 && inserted <= transferCapacity) {
+                storageCandidate.insert(transferCapacity, false);
+                storageCandidate.update();
+                return true;
+            }
+            return false;
+        }
+    }
+
     public static void registerDefaults() {
         noop = new LaserArmBlockBehavior() {
             @Override
@@ -72,43 +102,7 @@ public class LaserArmBlockBehavior {
         transferPowerBehavior = new LaserArmBlockBehavior() {
             @Override
             public boolean fireAtBlock(Level world, LaserArmBlockEntity laserEntity, Block block, BlockPos blockPos, BlockState blockState, BlockEntity blockEntity) {
-                var storageCandidate = EnergyApi.BLOCK.find(world, blockPos, blockState, blockEntity, null);
-                
-                if (storageCandidate == null && blockEntity instanceof EnergyApi.BlockProvider energyProvider)
-                    storageCandidate = energyProvider.getEnergyStorage(null);
-                
-                if (blockEntity instanceof UnstableContainerBlockEntity unstableContainerBlockEntity)
-                    storageCandidate = unstableContainerBlockEntity.laserInputStorage;
-                
-                var insertAmount = storageCandidate.getCapacity() - storageCandidate.getAmount();
-                if (insertAmount <= 0 || storageCandidate.getCapacity() <= 1)
-                    return false;
-                
-                // Offer the whole pulse. The store limits its own intake *after* conversion:
-                // one free electrical unit in a receiver needs two beam units at 75%.
-                var transferCapacity = laserEntity.energyRequiredToFire();
-                
-                if (storageCandidate instanceof DynamicEnergyStorage dynamicStorage) {
-                    var inserted = dynamicStorage.insertIgnoringLimit(transferCapacity, true);
-                    if (inserted > 0 && inserted <= transferCapacity) {
-                        dynamicStorage.insertIgnoringLimit(transferCapacity, false);
-                        dynamicStorage.update();
-                        
-                        if (blockEntity instanceof AtomicForgeBlockEntity atomicForgeBlock)
-                            atomicForgeBlock.lastWorkedAt = world.getGameTime();
-                        
-                        return true;
-                    }
-                    return false;
-                } else {
-                    var inserted = storageCandidate.insert(transferCapacity, true);
-                    if (inserted > 0 && inserted <= transferCapacity) {
-                        storageCandidate.insert(transferCapacity, false);
-                        storageCandidate.update();
-                        return true;
-                    }
-                    return false;
-                }
+                return power(world, blockPos, blockState, blockEntity, laserEntity.energyRequiredToFire(), laserEntity.getBlockPos());
             }
         };
         LaserArmBlock.registerBlockBehavior(BlockContent.ATOMIC_FORGE_BLOCK, transferPowerBehavior);

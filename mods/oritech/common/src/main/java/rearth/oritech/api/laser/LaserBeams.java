@@ -64,7 +64,7 @@ public final class LaserBeams {
         return new Path(null, bounces);
     }
 
-    private static @Nullable BlockPos nextSolid(Level level, BlockPos from, Vec3i step, int range) {
+    static @Nullable BlockPos nextSolid(Level level, BlockPos from, Vec3i step, int range) {
         var at = from.mutable();
         for (int i = 0; i < range; i++) {
             at.move(step);
