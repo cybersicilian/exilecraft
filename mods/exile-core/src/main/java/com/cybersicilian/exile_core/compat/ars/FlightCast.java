@@ -88,7 +88,7 @@ final class FlightCast {
         if (flight.equals(Flight.DEFAULT)) return;
         var book=BoundSpell.tool(p,e.context);
         var caster=FlightPages.open(book).orElse(null);
-        if (caster==null || flight.mechanical() && (!Spellforge.allowed(p,book,caster.getSpell(),true)
+        if (caster==null || flight.mechanical() && (!ArsLens.launching(p, e.context) && !Spellforge.allowed(p,book,caster.getSpell(),true)
                 || !CircleGate.mayCast(p,Spellforge.carrier(caster.getSpell(),flight).circle()))) {
             e.setCanceled(true);
             return;

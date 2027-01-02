@@ -58,6 +58,7 @@ record BoundSpell(FlightProgram program,Spell source,Map<Integer,Spell> seals,in
     static ItemStack tool(ServerPlayer player,SpellContext context) {
         ItemStack tool=context.getCasterTool();
         if (tool==null || tool.isEmpty()) return ItemStack.EMPTY;
+        if (ArsLens.launching(player, context)) return tool;
         var active=DeckRuntime.active(player);
         if (active==null) return ItemStack.isSameItemSameComponents(player.getMainHandItem(),tool)
                 ? player.getMainHandItem():ItemStack.EMPTY;

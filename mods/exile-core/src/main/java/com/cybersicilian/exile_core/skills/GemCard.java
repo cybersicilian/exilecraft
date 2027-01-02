@@ -13,7 +13,7 @@ import net.minecraft.world.item.Items;
 
 /** A tuned, cut stone occupies a normal payload slot and fires a shard of its school. */
 final class GemCard implements CardSource {
-    private static final int MANA = 5;
+    static final int MANA = 5;
 
     private static Optional<School> pitch(ItemStack card) {
         if (!GemcuttingPerks.cut(card)) return Optional.empty();

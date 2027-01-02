@@ -31,14 +31,15 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Server-only, one first impact per projectile and one short echo chain per caster. */
 final class ForgeImpact {
-    private record Shot(ItemStack book, Weave weave, int stamp, int price, LoadedCard link, ArsPractice.Trial study) {
+    private record Shot(ItemStack book, Weave weave, int stamp, int price, LoadedCard link, ArsPractice.Trial study, boolean prepaid) {
         boolean held(ServerPlayer p) {
-            return link==null?book==p.getMainHandItem():link.seated(p,book);
+            return prepaid || (link==null?book==p.getMainHandItem():link.seated(p,book));
         }
     }
     private record Echo(Shot shot, HitResult hit, ServerLevel level, int row, int left, int iteration, long due) {}
     private static final Map<EntityProjectileSpell, Shot> shots = new WeakHashMap<>();
     private static final Map<UUID, Echo> pending = new HashMap<>();
+    private static final List<Echo> paid = new ArrayList<>();
     private static final ThreadLocal<Map<SpellContext, Integer>> fees = ThreadLocal.withInitial(IdentityHashMap::new);
 
     static void init() {
@@ -46,12 +47,13 @@ final class ForgeImpact {
         bus.addListener(EventPriority.LOWEST, ForgeImpact::launch);
         bus.addListener(EventPriority.LOWEST, ForgeImpact::impact);
         bus.addListener(ForgeImpact::tick);
+        bus.addListener(ForgeImpact::tickLenses);
         bus.addListener((SpellCostCalcEvent.Pre e) -> charge(e));
         bus.addListener((SpellCostCalcEvent.Post e) -> charge(e));
         bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) pending.remove(p.getUUID());
         });
-        bus.addListener((ServerStoppedEvent e) -> { pending.clear(); shots.clear(); });
+        bus.addListener((ServerStoppedEvent e) -> { pending.clear(); shots.clear(); paid.clear(); });
     }
 
     private static void charge(SpellCostCalcEvent event) {
@@ -79,15 +81,15 @@ final class ForgeImpact {
         if (weave == null || caster == null || caster.getCurrentSlot() != weave.source()
                 || !BoundSpell.matches(p,caster.getSpell(),context)
                 || tag.getInt("stamp") != Spellforge.stamp(caster)
-                || !Spellforge.allowed(p, book, caster.getSpell(), true)) return;
-        shots.put(bolt, new Shot(book, weave, tag.getInt("stamp"), tag.getInt("price"),DeckRuntime.active(p),ArsPractice.find(context)));
+                || !ArsLens.launching(p, context) && !Spellforge.allowed(p, book, caster.getSpell(), true)) return;
+        shots.put(bolt, new Shot(book, weave, tag.getInt("stamp"), tag.getInt("price"),DeckRuntime.active(p),ArsPractice.find(context),ArsLens.launching(p, context)));
     }
 
     private static void impact(SpellProjectileHitEvent event) {
         var bolt = event.getProjectile();
         if (!(bolt.getOwner() instanceof ServerPlayer p)) return;
         Shot shot = shots.remove(bolt);
-        if (shot == null || !shot.held(p) || pending.containsKey(p.getUUID())) return;
+        if (shot == null || !shot.held(p) || !shot.prepaid && pending.containsKey(p.getUUID())) return;
         var hit = event.getHitResult();
         if (hit == null || hit.getType() == HitResult.Type.MISS) return;
         var level = p.serverLevel();
@@ -101,7 +103,29 @@ final class ForgeImpact {
         int index = shot.weave.match(signs);
         if (index < 0) return;
         int count = shot.weave.strands().get(index).count(signs);
-        if (count > 0) pending.put(p.getUUID(), new Echo(shot, hit, level, index, count, 1, level.getGameTime() + 1));
+        if (count <= 0) return;
+        var echo = new Echo(shot, hit, level, index, count, 1, level.getGameTime() + 1);
+        if (shot.prepaid) paid.add(echo);
+        else pending.put(p.getUUID(), echo);
+    }
+
+    // Sentries do not get player ticks. Each paid projectile owns its own pending effect.
+    private static void tickLenses(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        for (var echo : List.copyOf(paid)) {
+            long now = echo.level.getGameTime();
+            if (now < echo.due) continue;
+            paid.remove(echo);
+            var caster = com.cybersicilian.exile_core.spellcraft.deck.Sentries.caster(echo.level);
+            var book = SpellCasterRegistry.from(echo.shot.book);
+            var strand = echo.shot.weave.strands().get(echo.row);
+            var spell = book.getSpell(strand.seal());
+            int cost = spell.getCost() + Spellforge.fee(book, echo.shot.weave, echo.row, echo.shot.price);
+            int circle = ArsCards.circle(spell) + strand.limit() - 1;
+            boolean fired = com.cybersicilian.exile_core.power.thaumic.LensSpell.paid(caster, cost, circle,
+                    () -> play(caster, echo));
+            if (fired && echo.left > 1)
+                paid.add(new Echo(echo.shot, echo.hit, echo.level, echo.row, echo.left - 1, echo.iteration + 1, now + 12));
+        }
     }
 
     private static void drops(ItemStack book, int delta) {
@@ -150,7 +174,7 @@ final class ForgeImpact {
         boolean rain = strand.vessel() == Weave.Vessel.RAIN;
         if (rain && tag.getInt("drops") < 1) return false;
         var spell = caster.getSpell(strand.seal());
-        if (!Spellforge.allowed(p, book, spell, false) ||
+        if ((!shot.prepaid && !Spellforge.allowed(p, book, spell, false)) ||
                 !CircleGate.mayCast(p, ArsCards.circle(spell) + strand.limit() - 1)) return false;
         ArsSpellcraft.mirror(p);
         var context = new SpellContext(echo.level, spell, p, new PlayerCaster(p), book);
