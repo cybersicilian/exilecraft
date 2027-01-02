@@ -22,7 +22,6 @@ final class ResearchDesk {
         for (String action:List.of("accept","end"))
             root.then(Commands.literal(action).then(Commands.argument("id",StringArgumentType.word())
                     .executes(ctx->answer(ctx.getSource().getPlayerOrException(),action,ctx.getArgument("id",String.class)))));
-        root.then(Commands.literal("watch").executes(ctx->FieldObservation.watch(ctx.getSource().getPlayerOrException())));
         event.getDispatcher().register(Commands.literal("exile").then(root));
     }
     static MutableComponent action(String verb,String label) {
@@ -42,6 +41,24 @@ final class ResearchDesk {
         p.sendSystemMessage(text.append(action(" end "+a.id(),invite?"Decline":a.active()?"End Agreement":"Withdraw")));
     }
 
+    static Set<UUID> agreementsAtStart(ServerPlayer author) {
+        var book=MaterialArchive.get(author.server).register.agreements;
+        long now=author.server.overworld().getGameTime();
+        return book==null?Set.of():book.active(Characters.id(author),now);
+    }
+
+    static void shareReport(ServerPlayer author,Set<UUID> atStart,String report) {
+        var archive=MaterialArchive.get(author.server);
+        var book=archive.register.agreements;
+        if (book==null) return;
+        long now=author.server.overworld().getGameTime();
+        for (var person:book.recipients(Characters.id(author),atStart,now)) {
+            archive.receive(person.id(),Characters.name(author)+" · "+report);
+            var partner=Characters.awake(author.server,person.id());
+            if (partner!=null) tell(partner,"New research report from "+Characters.name(author)+" in Diary → History.");
+        }
+    }
+
     static int list(ServerPlayer p) {
         var archive=MaterialArchive.get(p.server);
         var book=archive.register.agreements;
@@ -50,8 +67,6 @@ final class ResearchDesk {
         tell(p,"Research Agreements · "+TERMS);
         tell(p,"Use /exile research offer <player> near a colleague. Read reports in Ledger → Diary → History.");
         for (var a:book.list(Characters.id(p),now)) row(p,a,now);
-        if (p.server.isPvpAllowed()) p.sendSystemMessage(Component.literal(
-                "Espionage · A witnessed attempt counts as theft. Use a spyglass and one plain paper.").append(action(" watch","Watch a Trial")));
         return 1;
     }
     private static int offer(ServerPlayer p,ServerPlayer other) {

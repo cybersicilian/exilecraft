@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · [#3859][3859] · Lab Bench.** Removed trial surveillance. Hand and crate reports require an agreement active at both ends. 33 material rule tests and three lab checks passed. Verify delivery and revocation in the combined pack.
+
 **2027-01-02 · #3878 · [Biotic Gear](docs/genomics.md#biotic-weapons-and-armor).** Greenhouse spear and coat growth and repair. 19 genome tests and cached compilation passed.
 
 **2027-01-02 · [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) · [Quantum Illuminator](docs/progression/design-calls-laser-power.md#calls).** Act 9, Engineering 65. Named paper links 7 × 4 × 9 prisms. Sneak-use empty-handed to switch ends. Live insertions pool power across dimensions and divide it between loaded outputs. Three BeamPool tests and all four orientations with 572 missing-cell checks passed. The private Oritech outlet and Exile Core still need the combined build and a live test. The progression map passed. Broader checks reported unrelated warfare rows and generated-file drift.
@@ -112,7 +114,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Chemistry #3852](https://github.com/cybersicilian/exilecraft/issues/3852).** The animal tether has an ID-specific C H O N S makeup; lead metal rows retain Pb. Solver and 69 wiki tests passed. Full table regeneration and rendered wiki verification remain open: the worktree lacks fetched pack jars and the generator reported missing chart elements. Regenerate with the verified pack inputs, compare all rows, and check the tether and metal pages before closing #3852.
 
-**2027-01-01 · [.11 Lab Bench](docs/materials/lab-bench.md) · [#3859][3859].** Machines, Veil Series, agreements and espionage. 49 Java tests passed. Off on .10.
+**2027-01-01 · [.11 Lab Bench](docs/materials/lab-bench.md) · [#3859][3859].** Machines, Veil Series and voluntary research agreements. Off on .10.
 
 **2026-12-31 · [Focus Textures #3857](https://github.com/cybersicilian/exilecraft/issues/3857).** Pinned 1.5.0 and upstream 1.5.4 archives match published SHA-512 hashes; 1.5.4 contains both missing PNGs. Modrinth lists LGPL-2.1-only; asset-specific permission and owner choice remain open. Core’s always-on `mod_look` is a candidate delivery path. The pinned original rituals and pack Love and Fertility override specify Mystic Core; effective in-game behavior is unverified. Keep 1.5.0 pinned; do not ship copied assets until permission and owner approval. No client, normal-pack log or wiki stock render check has run.
 

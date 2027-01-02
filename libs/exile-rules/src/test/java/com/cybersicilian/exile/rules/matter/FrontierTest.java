@@ -148,31 +148,6 @@ class FrontierTest {
         assertEquals(List.of(b),book.recipients(a.id(),book.active(a.id(),now),now));
     }
 
-    @Test void aWatcherMustStayAndNeverReadsTheMethodOrVerdict() {
-        var run=new Run(trace,1,iron,2,setup);
-        var watch=new TrialWatch();
-        watch.observe(true,List.of());
-        var notes=watch.finish(run).orElseThrow().notes();
-        assertTrue(notes.contains("iron_ingot") && notes.contains("SEPARATE"));
-        assertFalse(notes.contains("glass") || notes.contains("overworld") || notes.contains("STABLE"));
-        assertTrue(watch.finish(run).isEmpty());
-        var lost=new TrialWatch();
-        assertFalse(lost.observe(false,List.of()));
-        assertFalse(lost.observe(true,List.of()));
-        assertTrue(lost.finish(run).isEmpty());
-    }
-
-    @Test void earlierWitnessesSurviveUntilTheAttemptEnds() {
-        var watch=new TrialWatch();
-        watch.observe(true,List.of(a.id(),b.id()));
-        watch.observe(true,List.of(a.id()));
-        watch.observe(true,List.of());
-        var result=watch.finish(new Run(trace,1,iron,3,setup)).orElseThrow();
-        assertTrue(result.caught());
-        assertEquals(List.of(a.id(),b.id()),result.witnesses());
-        assertEquals("",result.notes());
-    }
-
     @Test void generatedCrystalCanConductButStillNeedsASeparateRuling() {
         var crystal=new Run(trace,1,iron,2,setup).proposal().material("exile_core:lab_specimen");
         var receiver=new Product(List.of("Si","O"),Material.Form.CRYSTAL,Phase.BLOCK,1).material("minecraft:quartz_pillar");

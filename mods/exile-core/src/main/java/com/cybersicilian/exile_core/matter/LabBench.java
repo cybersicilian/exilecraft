@@ -50,7 +50,7 @@ public final class LabBench {
         }
     }
     private record View(UUID character,WorkshopTableBlockEntity table,ItemStack a,ItemStack b,
-                        Settings settings,UUID nonce,long expiry,Run run,Response quoted,FieldObservation observation,CrateSeries series) {}
+                        Settings settings,UUID nonce,long expiry,Run run,Response quoted,Set<UUID> agreements,CrateSeries series) {}
     private static final Map<ServerPlayer,View> views=new WeakHashMap<>();
     private static final Settings DEFAULTS=new Settings(Method.MIX,1,1,1);
 
@@ -59,10 +59,7 @@ public final class LabBench {
         NeoForge.EVENT_BUS.addListener(LabBench::tick);
         NeoForge.EVENT_BUS.addListener(ResearchDesk::commands);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e)->{
-            if (e.getEntity() instanceof ServerPlayer p) {
-                views.remove(p);
-                FieldObservation.cancel(p);
-            }
+            if (e.getEntity() instanceof ServerPlayer p) views.remove(p);
         });
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e)->e.getDispatcher().register(
                 Commands.literal("exile").then(Commands.literal("lab")
@@ -123,7 +120,7 @@ public final class LabBench {
         var lab=at(p,table);
         var token=UUID.randomUUID();
         views.put(p,new View(Characters.id(p),table,a.copy(),b.copy(),settings,token,
-                p.level().getGameTime()+1200,null,Response.UNRESOLVED,null,null));
+                p.level().getGameTime()+1200,null,Response.UNRESOLVED,Set.of(),null));
         var title=Component.literal("Lab Bench · Tier "+lab.tier()+" · "+lab.vessel()+" · "+(lab.lens()?"lens":"unaided"));
         title.append(ResearchDesk.action("","Research Agreements"));
         if (a.is(Items.PAPER)) {
@@ -257,7 +254,7 @@ public final class LabBench {
                     return stop(p,"A crate run is already underway.");
             }
             views.put(p,new View(v.character,v.table,v.a,v.b,v.settings,v.nonce,now+20L*run.setup().seconds(),run,
-                    decision.result(),new FieldObservation(p,v.table),series));
+                    decision.result(),ResearchDesk.agreementsAtStart(p),series));
             say(p,"Keep both hands steady and face the bench for "+run.setup().seconds()+" s.");
             return 1;
         } catch (IllegalArgumentException invalid) {
@@ -293,7 +290,6 @@ public final class LabBench {
 
     private static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
-        FieldObservation.expire(p);
         View v=views.get(p);
         if (v==null) return;
         long now=p.level().getGameTime();
@@ -303,7 +299,6 @@ public final class LabBench {
             say(p,"Trial interrupted. No charge spent.");
             return;
         }
-        v.observation.check(p);
         long remaining=v.expiry-now;
         if (remaining>0 && remaining%20!=0) return;
         views.remove(p);
@@ -346,11 +341,11 @@ public final class LabBench {
         var next=v.series.next();
         String text=observed(v,lab)+" · "+v.series.output(v.run).getHoverName().getString();
         archive.record(p,text);
-        v.observation.finish(p,v.run,text);
+        ResearchDesk.shareReport(p,v.agreements,text);
         say(p,"Crate run · "+(CrateSeries.LIMIT-next.remaining())+"/"+CrateSeries.LIMIT+" delivered.");
         if (!next.ready(p,v.table,v.run)) return false;
         views.put(p,new View(v.character,v.table,v.a,v.b,v.settings,v.nonce,now+20L*v.run.setup().seconds(),
-                v.run,v.quoted,new FieldObservation(p,v.table),next));
+                v.run,v.quoted,ResearchDesk.agreementsAtStart(p),next));
         return true;
     }
 
@@ -390,7 +385,7 @@ public final class LabBench {
         String finding=d.finding(trial).map(k->label(k)+" · ").orElse("");
         String text=observed(v,lab)+" · "+finding+report;
         note(p,text);
-        v.observation.finish(p,v.run,text);
+        ResearchDesk.shareReport(p,v.agreements,text);
     }
     private static String observed(View v,LabApparatus lab) {
         return lab.lens()?v.run.procedure():v.run.charge()+" · "+label(v.settings.method)
