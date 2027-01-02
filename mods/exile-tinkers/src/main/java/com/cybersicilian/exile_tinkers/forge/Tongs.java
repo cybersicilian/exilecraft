@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.cue.Why;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -31,7 +30,7 @@ public final class Tongs {
             if (burns(player.getMainHandItem(), player.getOffhandItem(), now)
                     || burns(player.getOffhandItem(), player.getMainHandItem(), now)) {
                 player.igniteForSeconds(BURN_SECONDS);
-                Cue.no(player, Why.WRONG_TOOL);
+                Cue.want(player, Cue.hands(player), new ItemStack(Forge.TONGS.get()));
             }
         }
     }
@@ -45,6 +44,11 @@ public final class Tongs {
     /** True when the stack is a pair of tongs. */
     public static boolean holds(ItemStack stack) {
         return stack.is(Forge.TONGS_TAG);
+    }
+
+    /** Only the tool opposite the working stack participates, including a left-handed load. */
+    static boolean opposite(ServerPlayer player, InteractionHand hand) {
+        return holds(hand == InteractionHand.MAIN_HAND ? player.getOffhandItem() : player.getMainHandItem());
     }
 
     /** True when the player has tongs in either hand. */

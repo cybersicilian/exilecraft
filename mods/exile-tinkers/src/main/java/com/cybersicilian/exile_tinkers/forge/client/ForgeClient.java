@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge.client;
 
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import com.cybersicilian.exile_tinkers.assembly.ToolPlans;
 import com.cybersicilian.exile_tinkers.forge.Forge;
 import com.cybersicilian.exile_tinkers.forge.ForgeTable;
 import com.cybersicilian.exile_tinkers.forge.Forged;
@@ -60,6 +61,13 @@ public final class ForgeClient {
             ForgeTable.metalFor(stack).ifPresent(metal -> event.getToolTip().add(Component.translatable(
                     "exile_tinkers.forging.tooltip.working_heat", (int) metal.workTemp())
                     .withStyle(ChatFormatting.GRAY)));
+            if (ToolPlans.isPart(stack)) {
+                event.getToolTip().add(Component.translatable("exile_tinkers.forging.tooltip.assemble")
+                        .withStyle(ChatFormatting.GRAY));
+            } else if (heat != null && !stack.has(Forge.FORGED.get())) {
+                event.getToolTip().add(Component.translatable("exile_tinkers.forging.tooltip.lay")
+                        .withStyle(ChatFormatting.GRAY));
+            }
             Work work = stack.get(Forge.WORK.get());
             if (work != null) {
                 event.getToolTip().add(Component.translatable("exile_tinkers.forging.tooltip.work",

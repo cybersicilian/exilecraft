@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.compat.TreeTonics;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -103,6 +105,7 @@ public class BrewItem extends Item {
                 }
                 if (!level.isClientSide()) {
                     coat(player, weapon, brew);
+                    Beats.beat(player, WorkBeat.CLAMP, "apothecary");
                     level.playSound(null, player.blockPosition(), SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.PLAYERS, 0.8f, 1.2f);
                 }
                 consume(player, stack);

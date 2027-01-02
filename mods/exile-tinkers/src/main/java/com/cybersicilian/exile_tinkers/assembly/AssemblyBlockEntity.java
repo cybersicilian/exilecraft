@@ -79,12 +79,17 @@ public class AssemblyBlockEntity extends BlockEntity {
 
     /** Lays another part beside the ones there; false when it won't take it (full, or the head is already seated). */
     public boolean add(ServerPlayer player, ItemStack stack) {
-        if (joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack, parts)) {
+        if (!ToolPlans.canLay(stack, parts)) {
+            Cue.no(player, worldPosition, Why.WRONG_TOOL);
+            return false;
+        }
+        if (joint.seated() || parts.size() >= MAX_PARTS) {
             Cue.no(player, worldPosition, Why.FULL);
             return false;
         }
         parts.add(stack.copyWithCount(1));
         stack.consume(1, player);
+        Beats.beat(player, WorkBeat.LAY, "smithy");
         level.playSound(null, worldPosition, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.3F);
         replan(Optional.empty());
         return true;

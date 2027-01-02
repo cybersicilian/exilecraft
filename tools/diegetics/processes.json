@@ -655,14 +655,14 @@
       {"at": [0, 0, 0], "block": "tconstruct:tinkers_anvil"}
     ],
     "items": ["tconstruct:pick_head[custom_data={Material:\"tconstruct:flint\"}]", "tconstruct:tool_handle[custom_data={Material:\"tconstruct:wood\"}]", "tconstruct:tool_binding[custom_data={Material:\"tconstruct:flint\"}]", "exile_tinkers:loose_granite"],
-    "note": "Crouch and put the head on the anvil. Add handle and binding, then use the granite until the tool locks."
+    "note": "Use the head on the anvil top or side. Aim at the same anvil to add the handle and binding, then use the granite until the tool locks."
   },
   "exile_core:assembly": {
     "blocks": [
       {"at": [0, 0, 0], "block": "exile_core:oak_crafting_stump[facing=toward]"}
     ],
     "items": ["tconstruct:pick_head[custom_data={Material:\"tconstruct:flint\"}]", "tconstruct:tool_handle[custom_data={Material:\"tconstruct:wood\"}]", "tconstruct:tool_binding[custom_data={Material:\"tconstruct:flint\"}]", "exile_tinkers:loose_granite"],
-    "note": "Crouch and put the head on the stump. Add handle and binding. Use granite on the top to seat the head, then strike from the side you want to adjust."
+    "note": "Use the head on the stump top or side. Aim at the stump to add the handle and binding. Use granite on the top to seat the head, then strike from the side you want to adjust."
   },
   "exile_core:workpiece": {
     "blocks": [
@@ -682,12 +682,12 @@
   },
   "exile_tinkers:quench": {
     "blocks": [
-      {"at": [0, 0, 0], "block": "tconstruct:tinkers_anvil"},
+      {"at": [0, 0, 0], "block": "tconstruct:tinkers_anvil{Material:\"tconstruct:steel\"}"},
       {"at": [2, 0, 0], "block": "minecraft:campfire[lit=true]"},
       {"at": [-2, 0, 0], "block": "minecraft:water_cauldron[level=3]"}
     ],
-    "items": ["alloyed:steel_ingot 2", "tconstruct:sledge_hammer"],
-    "note": "forge a steel part on the anvil (heat it at the fire, strike the chalk); it comes off soft and hot: use it on the water cauldron while it glows. Reheat at the fire if it has cooled"
+    "items": ["alloyed:steel_ingot 2", "tconstruct:sledge_hammer", "exile_tinkers:tongs"],
+    "note": "Put tongs in your offhand. Hold Use with steel at the fire until it flares. Use the anvil top or side, hammer the chalk marks, then use the glowing part on the water cauldron. Reheat if cold."
   },
   "exile_tinkers:socket": {
     "blocks": [

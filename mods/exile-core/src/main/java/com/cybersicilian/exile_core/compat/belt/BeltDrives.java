@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat.belt;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.belt.BeltDrive;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -270,6 +272,7 @@ public final class BeltDrives {
         seg.setChanged();
         seg.sendData();
         level.invalidateCapabilities(pos);
+        Beats.beat(p, WorkBeat.CLAMP, "mechanical");
         if (!p.getAbilities().instabuild) off.shrink(1);
         level.playSound(null, pos, SoundEvents.COPPER_PLACE, SoundSource.BLOCKS, 1.0f, 1.1f);
         ExileHints.fire(p, "place", FITTED);
@@ -287,6 +290,7 @@ public final class BeltDrives {
         seg.setChanged();
         seg.sendData();
         level.invalidateCapabilities(pos);
+        Beats.beat(p, WorkBeat.CLAMP, "mechanical");
         if (!p.getAbilities().instabuild) off.shrink(1);
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 1.2f);
         ExileHints.fire(p, "place", FITTED_BEAM);

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.matter;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.matter.*;
 import com.cybersicilian.exile.rules.matter.Laboratory.*;
 import com.cybersicilian.exile.rules.matter.WorldWeights.Response;
@@ -338,6 +340,7 @@ public final class LabBench {
             var id=archive.specimens.confirm(d,v.run,v.character,level.getGameTime());
             if (id.isEmpty()) { say(p,"Specimen register unavailable. Stock retained."); return; }
             ItemStack out=SpecimenBlock.stack(id.get(),v.run.proposal().phase());
+            if (v.settings.m > 0) Beats.beat(p, WorkBeat.TIP_IN, "lab");
             spend(p,p.getMainHandItem(),v.settings.n);
             spend(p,p.getOffhandItem(),v.settings.m);
             give(p,out);
@@ -398,7 +401,10 @@ public final class LabBench {
         var next=s.product().change(step,lab.heat()>0,lab.pressure()>1,v.b.is(Items.WATER_BUCKET) && v.b.getComponentsPatch().isEmpty());
         if (next.isEmpty()) return stop(p,"Check the phase, heat, seal and solvent.");
         p.getMainHandItem().shrink(1);
-        if (step==Change.DISSOLVE) spend(p,p.getOffhandItem(),1);
+        if (step==Change.DISSOLVE) {
+            Beats.beat(p, WorkBeat.TIP_IN, "lab");
+            spend(p,p.getOffhandItem(),1);
+        }
         give(p,SpecimenBlock.stack(s.id(),next.get().phase()));
         note(p,v.a.getHoverName().getString()+" · "+label(step)+" → "+next.get().phase());
         return 1;
@@ -417,6 +423,7 @@ public final class LabBench {
         var reading=d.observe(trial.get(),true,ExileServices.judge(),p.serverLevel().getServer());
         if (reading.result()==Response.STABLE) {
             if (!facing.apply(p.getMainHandItem(),face)) return stop(p,"The backing changed.");
+            Beats.beat(p, WorkBeat.CLAMP, "lab");
             p.getOffhandItem().shrink(1);
             p.getInventory().setChanged();
         }

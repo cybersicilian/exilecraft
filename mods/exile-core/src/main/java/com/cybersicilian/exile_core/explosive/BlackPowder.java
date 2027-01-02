@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.explosive;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -169,9 +171,10 @@ public final class BlackPowder {
             if (mix.total() >= BOWL) { Cue.no(player, Why.FULL); return; }
             Mix next = mix.plus(p);
             mortar.set(BOWL_MIX.get(), next);
-            if (!player.getAbilities().instabuild) other.shrink(1);
+            Beats.beat(player, WorkBeat.TIP_IN, "lab");
             player.level().playSound(null, player.blockPosition(), SoundEvents.SAND_PLACE, SoundSource.PLAYERS, 0.5f, 1.2f);
             Cue.glance(player, Cue.hands(player), Cue.Gauge.PROGRESS, next.total() / (double) BOWL, other.copyWithCount(1));
+            if (!player.getAbilities().instabuild) other.shrink(1);
             return;
         }
         boolean trained = ExileSkills.has(player, TRUE_RATIO);
@@ -180,6 +183,7 @@ public final class BlackPowder {
             Cue.no(player, Why.MISSING);
             return;
         }
+        Beats.beat(player, WorkBeat.GRIND, "lab");
         mortar.remove(BOWL_MIX.get());
         player.level().playSound(null, player.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.6f, 1.0f);
         if (grade < 0) {

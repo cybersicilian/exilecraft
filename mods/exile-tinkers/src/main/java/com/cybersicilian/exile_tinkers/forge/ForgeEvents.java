@@ -39,7 +39,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *       other metals just cool (they work-harden instead);</li>
  *   <li>a heat source ({@link ForgeTable#heatAt}: Exile Core's {@code Heat.at}, else {@code heat_sources.json}):
  *       heat the piece towards that fire's rung of the heat ladder;</li>
- *   <li>the top of an anvil ({@code anvils.json}): lay it down to work ({@link WorkpieceBlock}).</li>
+ *   <li>the top or side of an anvil ({@code anvils.json}): lay it down to work ({@link WorkpieceBlock}).</li>
  * </ul>
  * Sneak-use on a piece turns the part wheel; with an empty hand it lifts the piece. All decisions are server side.
  */
@@ -128,9 +128,18 @@ public final class ForgeEvents {
             heatInHand(player, hand, metal.get(), fire.get(), pos, now);
             return true;
         }
-        if (block.getDirection() == Direction.UP && ForgeTable.anvilAt(state).isPresent()
-                && level.getBlockState(pos.above()).canBeReplaced() && !held.has(Forge.FORGED.get())) {
-            lay(player, hand, metal.get(), ForgeTable.anvilAt(level, pos).get(), pos.above(), now);
+        if (block.getDirection() == Direction.DOWN || held.has(Forge.FORGED.get())) return false;
+        var anvil = ForgeTable.anvilAt(level, pos);
+        if (anvil.isPresent()) {
+            if (level.getBlockEntity(pos.above()) instanceof WorkpieceBlockEntity piece) {
+                if (!feed(player, hand, piece, now)) Cue.no(player, pos.above(), Why.WRONG_TOOL);
+                return true;
+            }
+            if (!level.getBlockState(pos.above()).canBeReplaced()) {
+                Cue.no(player, pos.above(), Why.FULL);
+                return true;
+            }
+            lay(player, hand, metal.get(), anvil.get(), pos.above(), now);
             return true;
         }
         return false;
@@ -153,6 +162,13 @@ public final class ForgeEvents {
         double retention = Smith.heatRetention(player);
         double temp = ForgeHeat.heated(was, fire.celsius(), continuous ? since : HEAT_STEP);
         Heat.set(piece, temp, now, retention);
+        // Holding use repeats every four ticks. Start once per grip, never restart mid-stroke.
+        if (!continuous) {
+            if (Tongs.opposite(player, hand)) Beats.beat(player, WorkBeat.CLAMP, "smithy");
+            else if (!player.isCreative() && temp < WorkpieceBlock.GLOW_AT) {
+                Cue.show(player, Cue.hands(player), new ItemStack(Forge.TONGS.get()));
+            }
+        }
         // Return loose ingots only after the hot one bears its heat component. Otherwise add() can merge
         // the stack back into the selected slot and heat every ingot in it.
         if (piece != held && !player.getInventory().add(held)) player.drop(held, false);
@@ -186,6 +202,17 @@ public final class ForgeEvents {
         return temp;
     }
 
+    /** The anvil base and the thin piece on top accept the same stock. A refusal also handles the click. */
+    static boolean feed(ServerPlayer player, InteractionHand hand, WorkpieceBlockEntity piece, long now) {
+        ItemStack held = player.getItemInHand(hand);
+        int before = held.getCount();
+        if (!piece.add(player, held, now) && !piece.fold(player, held, now)) return false;
+        if (held.getCount() < before) {
+            Beats.beat(player, Tongs.opposite(player, hand) ? WorkBeat.CLAMP : WorkBeat.LAY, "smithy");
+        }
+        return true;
+    }
+
     private static void lay(ServerPlayer player, InteractionHand hand, ForgeTable.Metal metal, ForgeTable.Anvil anvil,
                             BlockPos at, long now) {
         ItemStack held = player.getItemInHand(hand);
@@ -200,6 +227,7 @@ public final class ForgeEvents {
         if (level.getBlockEntity(at) instanceof WorkpieceBlockEntity entity) {
             entity.lay(held.split(held.has(Forge.WORK.get()) ? held.getCount() : 1), now);
             level.playSound(null, at, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.9F, 0.9F);
+            Beats.beat(player, Tongs.opposite(player, hand) ? WorkBeat.CLAMP : WorkBeat.LAY, "smithy");
             entity.glance(player, now);
         }
     }
@@ -209,6 +237,7 @@ public final class ForgeEvents {
         player.serverLevel().removeBlock(pos, false);
         if (player.getMainHandItem().isEmpty()) {
             player.setItemInHand(InteractionHand.MAIN_HAND, taken);
+            Beats.beat(player, Tongs.holds(player.getOffhandItem()) ? WorkBeat.CLAMP : WorkBeat.TAKE, "smithy");
         } else if (!player.getInventory().add(taken)) {
             player.drop(taken, false);
         }

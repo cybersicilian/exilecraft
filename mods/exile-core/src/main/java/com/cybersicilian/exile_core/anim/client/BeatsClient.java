@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.Moves;
 import com.cybersicilian.exile_core.anim.WorkBeat;
+import com.cybersicilian.exile_core.cue.client.HandedRenderer;
 import java.util.IdentityHashMap;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraft.client.Minecraft;
@@ -63,7 +64,11 @@ public final class BeatsClient {
             SEEN.remove(e);
             return;
         }
-        SEEN.put(e, new Seen(verb, e.tickCount));
+        Seen seen = new Seen(verb, e.tickCount);
+        SEEN.put(e, seen);
+        if ((verb == WorkBeat.CLAMP || verb == WorkBeat.TIP_IN) && e instanceof net.minecraft.world.entity.player.Player player) {
+            HandedRenderer.rememberOffhand(player, seen);
+        }
         if (e != mc.player) return;
         Moves.moment(verb.moment());   // rules and camera kicks hear it
         Moves.play(verb.moment());   // its first-person clip, exile.work.<verb> (PunchySink.clipName)

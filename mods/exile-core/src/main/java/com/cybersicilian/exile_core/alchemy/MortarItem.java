@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.alchemy.AlchemyIngredient;
@@ -49,6 +51,7 @@ public class MortarItem extends Item {
             float before = grind(ing);
             float after = (float) AlchemyIngredient.grindOnce(before, AlchemyEffects.CFG);
             ing.set(AlchemyRegistry.GRIND.get(), after);
+            Beats.beat(player, WorkBeat.GRIND, "apothecary");
             level.playSound(null, player.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.5f, 1.4f);
             // how fine it is now: the dial at your hands, the ingredient in its face (exact grind is on the tooltip)
             if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.glance(sp, Cue.hands(sp), Cue.Gauge.PROGRESS, after, ing);

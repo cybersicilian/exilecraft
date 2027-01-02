@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * well it all lines up and is assembled"). Tools and weapons are no longer built in the Tinker Station's menu
  * ({@code mixin/ToolBuildingRecipeMixin}); instead:
  * <ol>
- *   <li>Sneak-use a part on the top of a bench ({@code #exile_tinkers:assembly_benches}: the Tinker Station, the
+ *   <li>Use a part on the top or side of a bench ({@code #exile_tinkers:assembly_benches}: the Tinker Station, the
  *       Tinkers anvils, a crafting stump) to lay it down ({@link AssemblyEvents}); use more parts on it to lay them
  *       beside it. When they make a tool, its ghost shows; use it with an empty hand to turn to another tool the same
  *       parts make.</li>

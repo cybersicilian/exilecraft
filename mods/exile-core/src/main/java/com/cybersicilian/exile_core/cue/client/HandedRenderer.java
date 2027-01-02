@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_core.cue.client;
 
+import com.cybersicilian.exile_core.anim.client.BeatsClient;
 import com.cybersicilian.exile_core.cue.Handed;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -38,6 +42,17 @@ public final class HandedRenderer {
 
     private static final List<Live> LIVE = new ArrayList<>();
 
+    // A successful beat can precede the slot update by less than one frame. Keep only the picture,
+    // never a reference to a mutable inventory stack. Normal held items follow the real arm.
+    private record Grip(Player player, BeatsClient.Seen beat, ItemStack item) {}
+    private static final List<Grip> GRIPS = new ArrayList<>();
+
+    public static void rememberOffhand(Player player, BeatsClient.Seen beat) {
+        GRIPS.removeIf(g -> g.player == player);
+        ItemStack held = player.getOffhandItem();
+        if (!held.isEmpty() && GRIPS.size() < MAX_LIVE) GRIPS.add(new Grip(player, beat, held.copyWithCount(1)));
+    }
+
     private HandedRenderer() {}
 
     public static void init() {
@@ -45,7 +60,7 @@ public final class HandedRenderer {
         NeoForge.EVENT_BUS.addListener(HandedRenderer::render);
     }
 
-    static void clear() { LIVE.clear(); }
+    static void clear() { LIVE.clear(); GRIPS.clear(); }
 
     static void add(Handed.Fly fly) {
         long leaves = System.currentTimeMillis();
@@ -57,10 +72,10 @@ public final class HandedRenderer {
     }
 
     static void render(RenderLevelStageEvent e) {
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || LIVE.isEmpty()) return;
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || (LIVE.isEmpty() && GRIPS.isEmpty())) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) {
-            LIVE.clear();
+            clear();
             return;
         }
         long now = System.currentTimeMillis();
@@ -72,6 +87,38 @@ public final class HandedRenderer {
             Vec3 hand = t >= 1 ? null : hand(mc, e.getCamera(), l.taker);
             if (hand == null) it.remove();   // there, or the taker is gone
             else draw(e.getPoseStack(), buffers, mc, e.getCamera(), l.piece, hand, Math.max(0, t), seed++);
+        }
+        for (Iterator<Grip> it = GRIPS.iterator(); it.hasNext(); ) {
+            Grip grip = it.next();
+            Player player = grip.player;
+            float age = player.tickCount - grip.beat.at() + mc.getTimer().getGameTimeDeltaPartialTick(false);
+            if (age >= 9 || player.level() != mc.level || BeatsClient.recent(player) != grip.beat) {
+                it.remove();
+                continue;
+            }
+            ItemStack nowHeld = player.getOffhandItem();
+            if (ItemStack.isSameItem(nowHeld, grip.item)) continue;
+            if (!nowHeld.isEmpty() && !nowHeld.is(Items.BUCKET) && !nowHeld.is(Items.GLASS_BOTTLE)) {
+                it.remove();
+                continue;
+            }
+            Camera camera = e.getCamera();
+            Vec3 from = hand(mc, camera, player.getId(), true);
+            Vec3 to = hand(mc, camera, player.getId());
+            if (from == null || to == null || player.isInvisible()) continue;
+            float t = MadeRenderer.smooth(Math.max(0, age / 9));
+            Vec3 at = from.lerp(to, t * 0.65).add(0, 0.14 * Mth.sin(t * Mth.PI), 0);
+            Vec3 local = at.subtract(camera.getPosition());
+            PoseStack pose = e.getPoseStack();
+            pose.pushPose();
+            pose.translate(local.x, local.y, local.z);
+            pose.mulPose(camera.rotation());
+            float sign = player.getMainArm() == HumanoidArm.LEFT ? 1 : -1;
+            pose.mulPose(new Quaternionf().rotationZ(sign * t * 1.1f));
+            float size = IN_HAND * Math.min(1, 3 * (1 - t));
+            pose.scale(size, size, size);
+            MadeRenderer.draw(pose, buffers, mc, grip.item, LevelRenderer.getLightColor(mc.level, BlockPos.containing(at)), seed++);
+            pose.popPose();
         }
         buffers.endBatch();
     }
@@ -97,9 +144,15 @@ public final class HandedRenderer {
      */
     @Nullable
     static Vec3 hand(Minecraft mc, Camera cam, int id) {
+        return hand(mc, cam, id, false);
+    }
+
+    @Nullable
+    private static Vec3 hand(Minecraft mc, Camera cam, int id, boolean offhand) {
         Entity who = mc.level == null ? null : mc.level.getEntity(id);
         if (who == null) return null;
         float side = who instanceof LivingEntity l && l.getMainArm() == HumanoidArm.LEFT ? -1 : 1;
+        if (offhand) side = -side;
         if (who == cam.getEntity() && !cam.isDetached()) {
             Vector3f way = new Vector3f(cam.getLookVector()).mul(0.6f)
                     .add(new Vector3f(cam.getLeftVector()).mul(-0.35f * side)).add(new Vector3f(cam.getUpVector()).mul(-0.4f));

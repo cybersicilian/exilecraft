@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat.belt;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.belt.BeltBody;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -113,6 +115,7 @@ public final class BeltBodies {
             return;
         }
         if (fit(seg, body.get()) == 0) return;
+        Beats.beat(p, WorkBeat.CLAMP, "mechanical");
         if (!p.getAbilities().instabuild) lace.shrink(need);
         level.playSound(null, e.getPos(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.BLOCKS, 0.8f, 1.1f);
         p.swing(InteractionHand.MAIN_HAND, true);

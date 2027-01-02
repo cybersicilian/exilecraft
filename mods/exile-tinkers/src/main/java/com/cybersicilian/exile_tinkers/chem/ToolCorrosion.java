@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.chem;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.chemistry.Corrosion;
 import com.cybersicilian.exile_core.chemistry.MakeupData;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
@@ -136,7 +138,7 @@ public final class ToolCorrosion {
             if (!bottle.isEmpty() && !player.getInventory().add(bottle)) player.drop(bottle, false);
         }
         player.level().playSound(null, player.blockPosition(), SoundEvents.HONEYCOMB_WAX_ON, SoundSource.PLAYERS, 0.8F, 0.9F);
-        player.swing(InteractionHand.OFF_HAND, true);
+        Beats.beat(player, WorkBeat.TIP_IN, "smithy");
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
     }

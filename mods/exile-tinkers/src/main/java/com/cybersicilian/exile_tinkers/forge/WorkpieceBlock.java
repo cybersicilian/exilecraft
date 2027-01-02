@@ -128,7 +128,7 @@ public class WorkpieceBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.SUCCESS;
         }
-        if (piece.add(server, stack, now) || piece.fold(server, stack, now)) {
+        if (ForgeEvents.feed(server, hand, piece, now)) {
             return ItemInteractionResult.SUCCESS;
         }
         piece.glance(server, now);

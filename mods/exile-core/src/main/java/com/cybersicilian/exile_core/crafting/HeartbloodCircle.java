@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 
 import com.cybersicilian.exile_core.ExileCore;
@@ -466,6 +468,7 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
         if (c.spell.count()>0) {
             var held=p.getOffhandItem();
             var offered=held.copy();
+            Beats.beat(p, WorkBeat.TIP_IN, "arcana");
             held.consume(c.spell.count(),p);
             int paid=offered.getCount()-held.getCount();
             if (paid>0) ProcessWork.commit(c.master,30,new ProcessWork.Batch().add(offered,paid),

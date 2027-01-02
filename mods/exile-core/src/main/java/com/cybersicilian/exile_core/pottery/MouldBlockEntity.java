@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -148,7 +150,10 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         var wax = player.getOffhandItem();
         waxed = wax.is(Items.HONEYCOMB) && ExileSkills.has(player,
                 com.cybersicilian.exile_core.skills.SmithingMakePerks.LOST_WAX);
-        if (waxed) wax.consume(1, player);
+        if (waxed) {
+            Beats.beat(player, WorkBeat.CLAMP, "smithy");
+            wax.consume(1, player);
+        }
         cast = result;
         coolTotal = Math.max(1, c.coolTicks());
         coolLeft = coolTotal;

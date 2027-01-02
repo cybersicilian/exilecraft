@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat.drill;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -98,6 +100,7 @@ public final class CarbideHeads {
             Cue.no(p, e.getPos(), Why.DONE);
             return;
         }
+        Beats.beat(p, WorkBeat.CLAMP, "mechanical");
         if (!p.getAbilities().instabuild) head.shrink(1);
         level.playSound(null, e.getPos(), SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.BLOCKS, 0.8f, 1.3f);
         p.swing(InteractionHand.MAIN_HAND, true);

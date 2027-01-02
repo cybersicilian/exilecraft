@@ -66,7 +66,11 @@ public enum WorkBeat {
     /** A wide sweep of a butterfly net. */
     NET,
     /** A found specimen lifted and turned in the light (rockhounding). */
-    EXAMINE;
+    EXAMINE,
+    /** Close both hands on a piece, reach out and release (tongs or a bracing tool). */
+    CLAMP,
+    /** Bring a second ingredient over the first, tip it in and withdraw. */
+    TIP_IN;
 
     private static final WorkBeat[] ALL = values();
 

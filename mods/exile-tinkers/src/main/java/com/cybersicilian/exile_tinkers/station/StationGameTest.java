@@ -10,6 +10,7 @@ import com.cybersicilian.exile_tinkers.forge.PartGrades;
 import java.util.Optional;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
+import com.cybersicilian.exile_tinkers.assembly.AssemblyBlockEntity;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.UUID;
@@ -211,6 +212,29 @@ public final class StationGameTest {
         helper.assertTrue(parts.size() == 2, "handle and binding only, got " + parts);
         assertPart(helper, parts, "tool_handle", "tconstruct:wood");
         assertPart(helper, parts, "tool_binding", "tconstruct:string");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void loadPartsThroughBenchSide(GameTestHelper helper) {
+        ServerPlayer smith = worker(helper);
+        smith.setShiftKeyDown(false);
+        BlockPos pos = at(helper);
+        var level = helper.getLevel();
+        level.setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.get(tconstruct("tinker_station")).defaultBlockState());
+        var hit = new BlockHitResult(Vec3.atCenterOf(pos).add(0.5, 0, 0), Direction.EAST, pos, false);
+        hold(smith, part("pick_head", "tconstruct:iron", helper));
+        level.setBlockAndUpdate(pos.above(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        smith.gameMode.useItemOn(smith, level, smith.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+        helper.assertTrue(!smith.getMainHandItem().isEmpty() && level.getBlockState(pos.above()).is(net.minecraft.world.level.block.Blocks.STONE),
+                "blocked bench preserves both the head and obstruction");
+        level.removeBlock(pos.above(), false);
+        smith.gameMode.useItemOn(smith, level, smith.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+        helper.assertTrue(smith.getMainHandItem().isEmpty(), "side use places the head without sneaking");
+        hold(smith, part("tool_handle", "tconstruct:wood", helper));
+        smith.gameMode.useItemOn(smith, level, smith.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+        helper.assertTrue(smith.getMainHandItem().isEmpty() && level.getBlockEntity(pos.above()) instanceof AssemblyBlockEntity bench
+                && bench.parts().size() == 2, "same side takes a second part exactly once");
         helper.succeed();
     }
 

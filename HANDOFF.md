@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 — Two-handed station actions, offhand tongs cues and top or side loading are in source. The Diegetics checks and isolated placement and pose probes passed. Run the bench-side GameTest and [offhand play checks](tools/diegetics/README.md#offhand-and-placement-checks) on the next requested build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
+
 **2027-01-02 · [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) · Item Chemistry.** All 6,636 retained literal item IDs in the progression map have element rows. The .11 atom catalog passes 44 effective composition checks, including coal and wet clay. See [Item Chemistry](docs/materials/atom-machines.md#item-chemistry). No Gradle build or game run.
 
 **2027-01-02 · Station Feedback · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Anvil placement and strikes name the required hardness. Locked cells and tray recipes show the next upgrade. Awaiting combined build and playtest.
@@ -564,6 +566,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 09:36 MST** · me · `h-a5ffcc` — Added two-handed work beats, consumable visuals, anvil and assembly base loading, station hints and supported steel kits (#3838). **Next:** On next requested build run StationGameTest.loadPartsThroughBenchSide and tools/diegetics/README.md Offhand checks in both views. Check the final additive and bucket return. **Decided:** Reuse server work beats and real stock acceptance. Keep ambiguous assembly starts on sneak. The client retains only a short-lived picture of a spent item.
 
 - **2027-01-02 09:36 MST** · me · `h-9ff039` — Item Chemistry (#3889) landed at b78c32ced. **Next:** Run MakeupGameTest.everyItemHasChemistry and inspect tooltip tabs on the combined .11 build alongside #3883. **Issues:** opened #3889.
 

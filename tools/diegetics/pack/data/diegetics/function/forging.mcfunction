@@ -7,6 +7,7 @@ fill ~-4 ~-1 ~-1 ~4 ~-1 ~1 minecraft:stone_bricks
 fill ~-4 ~ ~-1 ~4 ~2 ~1 minecraft:air
 setblock ~2 ~ ~ minecraft:smooth_stone
 setblock ~3 ~ ~ tconstruct:tinkers_anvil
+setblock ~4 ~ ~ tconstruct:tinkers_anvil{Material:"tconstruct:steel"}
 setblock ~-2 ~ ~ minecraft:campfire[lit=true]
 setblock ~-3 ~-1 ~ minecraft:lava
 setblock ~-1 ~-1 ~ minecraft:water
@@ -16,3 +17,4 @@ give @s minecraft:iron_ingot 16
 give @s alloyed:steel_ingot 16
 give @s minecraft:copper_ingot 16
 give @s exile_tinkers:tongs
+tellraw @s {"text":"Put tongs in your offhand. Hold Use with steel at the fire until it flares. Use the far steel anvil, then hammer the chalk marks and quench the glowing part in water.","color":"aqua"}

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import net.minecraft.util.RandomSource;
 import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile_core.work.Worker;
@@ -125,12 +127,14 @@ public final class ApplianceBlock extends BaseEntityBlock {
                             "Check the phase, heat or power. The leaching tub needs water in your other hand or its tank."));
                 else {
                     stack.shrink(1);
-                    if (state.is(Workshops.LEACHING_TUB.get()) && solvent) {
+                    boolean pour = state.is(Workshops.LEACHING_TUB.get()) && solvent;
+                    if (pour) {
                         water.shrink(1);
                         var empty=new ItemStack(net.minecraft.world.item.Items.BUCKET);
                         if (!sp.addItem(empty)) sp.drop(empty,false);
                     }
                     appliance.use(Worker.of(sp),ItemStack.EMPTY);
+                    if (pour) Beats.beat(sp, WorkBeat.TIP_IN, "lab");
                 }
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);

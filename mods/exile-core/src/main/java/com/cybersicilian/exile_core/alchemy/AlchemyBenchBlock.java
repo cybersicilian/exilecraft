@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile_core.part.Part;
 import com.cybersicilian.exile_core.storage.TableShelf;
@@ -88,9 +90,9 @@ public class AlchemyBenchBlock extends Block implements EntityBlock, Part.Parted
         ItemStack additive = player.getOffhandItem();
         AlchemyFinish finish = AlchemyTables.finishFor(additive);
         if (finish == null) ApothecaryBench.openFinishes(sp, pos, stack);
-        else ApothecaryBench.finish(sp, pos, stack, finish, () -> {
+        else if (ApothecaryBench.finish(sp, pos, stack, finish, () -> {
             if (!player.getAbilities().instabuild) additive.shrink(1);
-        });
+        })) Beats.beat(sp, WorkBeat.TIP_IN, "apothecary");
         return ItemInteractionResult.SUCCESS;
     }
 

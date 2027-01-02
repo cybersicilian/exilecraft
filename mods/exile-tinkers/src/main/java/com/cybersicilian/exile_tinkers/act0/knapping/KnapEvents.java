@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.act0.knapping;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.carving.CarvingBlock;
 import com.cybersicilian.exile_tinkers.act0.carving.CarvingBlockEntity;
@@ -78,7 +80,7 @@ public final class KnapEvents {
         }
         consume(event);
         if (player instanceof ServerPlayer server) {
-            lay(server, (ServerLevel) level, above, stack);
+            lay(server, (ServerLevel) level, above, stack, event.getHand());
         }
     }
 
@@ -91,6 +93,10 @@ public final class KnapEvents {
         if (!(stack.getItem() instanceof BlockItem) || stack.is(Act0.LOOSE_ROCKS)) {
             return true;
         }
+        return braced(player, hand, stack);
+    }
+
+    private static boolean braced(Player player, InteractionHand hand, ItemStack stack) {
         ItemStack other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND
                 : InteractionHand.MAIN_HAND);
         return stack.is(Act0.CARVING_STOCK) ? other.is(Act0.CARVING_KNIVES) : other.is(Act0.HAMMERSTONES);
@@ -101,7 +107,8 @@ public final class KnapEvents {
         event.setCancellationResult(InteractionResult.SUCCESS);
     }
 
-    private static void lay(ServerPlayer player, ServerLevel level, BlockPos at, ItemStack stack) {
+    private static void lay(ServerPlayer player, ServerLevel level, BlockPos at, ItemStack stack, InteractionHand hand) {
+        boolean braced = braced(player, hand, stack);
         Optional<KnapTable.Stone> row = KnapTable.stoneFor(stack);
         if (row.isEmpty()) {
             return;
@@ -118,6 +125,7 @@ public final class KnapEvents {
             if (level.getBlockEntity(at) instanceof CarvingBlockEntity piece && piece.lay(stack, stone, material)) {
                 level.playSound(null, at, stone.display().defaultBlockState().getSoundType().getPlaceSound(),
                         SoundSource.BLOCKS, 0.8F, 1.0F);
+                Beats.beat(player, braced ? WorkBeat.CLAMP : WorkBeat.LAY, "carpentry");
                 stack.consume(1, player);
             } else {
                 level.removeBlock(at, false);
@@ -136,6 +144,7 @@ public final class KnapEvents {
         level.setBlock(at, Act0.KNAP_SURFACE.get().defaultBlockState(), Block.UPDATE_ALL);
         if (level.getBlockEntity(at) instanceof KnapSurfaceBlockEntity surface) {
             surface.lay(stack, stone, material);
+            Beats.beat(player, braced ? WorkBeat.CLAMP : WorkBeat.LAY, "masonry");
             level.playSound(null, at, stone.display().defaultBlockState().getSoundType().getPlaceSound(),
                     SoundSource.BLOCKS, 0.8F, 1.0F);
             stack.consume(1, player);
