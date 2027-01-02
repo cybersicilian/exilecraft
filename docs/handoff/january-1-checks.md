@@ -35,4 +35,3 @@
 **2027-01-01 · [Chemistry #3852](https://github.com/cybersicilian/exilecraft/issues/3852).** Tether and Pb rows passed solver and 69 wiki tests. Regenerate with verified pack jars and compare rows and rendered pages before closure.
 
 **2027-01-01 · [.11 Lab Bench](../../docs/materials/lab-bench.md) · [#3859](https://github.com/cybersicilian/exilecraft/issues/3859).** Machines, Veil Series and private observations. Off on .10.
-
