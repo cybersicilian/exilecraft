@@ -404,10 +404,10 @@ public final class LedgerScreen extends Screen {
         g.pose().popPose();
         if (tip != null && !tip.isEmpty()) g.renderTooltip(font, wrapTip(tip), mouseX, mouseY);
         else if (film == null && things() != null && !book.hover((int) (mouseX / k), (int) (mouseY / k))) things().tip(g, font, mouseX / k, mouseY / k, mouseX, mouseY);
-        if (film == null && spread.things() && !settingsOnly() && JeiHold.waiting()) readingNote(g);
+        if (film == null && spread.things() && !settingsOnly() && JeiHold.requested()) readingNote(g);
     }
 
-    /** The first Craft spread of a session reads the other recipe books (#3009): this frame says so before the wait. */
+    /** Only show the blocking startup notice after an explicit request for external methods. */
     private void readingNote(GuiGraphics g) {
         Component note = tr("reading_recipes");
         int w = font.width(note) + 12, cx = book.centreX(), cy = book.centreY();
@@ -417,7 +417,6 @@ public final class LedgerScreen extends Screen {
         g.fill(cx - w / 2, cy - 9, cx + w / 2, cy + 9, 0xE0201810);
         g.drawCenteredString(font, note, cx, cy - 4, 0xFFE8DCC0);
         g.pose().popPose();
-        JeiHold.ask();
     }
 
     /** A tooltip's lines folded at {@link #TIP_W}, so a page's explanations can live in its tooltips (#1412). */

@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 — [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Ledger component clicks now leave JEI held. Check Storehouse Controller on a fresh connection for a native shaped method, then test explicit JEI loading and Back. Source checks only, awaiting shared build.
+
 2027-01-02 — [Gunnery](https://github.com/cybersicilian/exilecraft/issues/3838). All 11 gun plans match the firearm tags. Shooter-only NTGL damage and delayed rounds train Gunnery. Verified against pinned jars, uncompiled. Run gunDamageAfterSwappingToBow in the next approved combined GameTest pass.
 
 2027-01-02 · Held tools now follow 25 work verbs in both hand views. Bellows compress at 0.45 s. Work clips, motion samples, Java syntax and render targets checked. No build or client run. See docs/animation.md and [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) for the client pass.

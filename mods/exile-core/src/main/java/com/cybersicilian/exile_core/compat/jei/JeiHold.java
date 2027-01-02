@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
  * took 70-88 s on 9 Dec: nothing drew, and the creation sheet waited behind it. Its screens are off (the Ledger is the
  * viewer, {@link LedgerJeiPlugin}), so only the Ledger's Craft spreads want what other mods told it, and the Ledger reads
  * its own pages without it ({@code RecipeBook.library} is optional). So the start waits at the hold
- * ({@code StartEventObserverHoldMixin}) until a Catalogue, Recipes or Plan spread is opened: that frame draws a note,
+ * ({@code StartEventObserverHoldMixin}) until the player explicitly requests external methods. The Ledger draws a note,
  * and the next client tick lets JEI start. Other mods' recipes then join the Ledger ({@code RecipeBook#library}).
  *
  * <p>Holds no JEI types, so the Ledger may ask it whether or not JEI is installed: without JEI nothing waits.
@@ -41,7 +41,7 @@ public final class JeiHold {
         if (released) return false;
         if (waiting == null) {
             heldAt = System.nanoTime();
-            ExileCore.LOGGER.info("JEI's start is held until the Ledger's Craft spreads are opened (#3009)");
+            ExileCore.LOGGER.info("JEI's start is held until external methods are requested (#3009)");
         }
         waiting = w;
         return true;
@@ -54,7 +54,9 @@ public final class JeiHold {
     public static boolean waiting() { return waiting != null && !released; }
 
     /** The Ledger wants other mods' recipes: JEI starts on the next client tick, after this frame has shown. */
-    public static void ask() { asked = true; }
+    public static void ask() { if (waiting()) asked = true; }
+
+    public static boolean requested() { return asked && waiting(); }
 
     private static void tick() {
         Waiting w = waiting;

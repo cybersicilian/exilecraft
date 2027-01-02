@@ -5,6 +5,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.FADED;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.GOLD;
 import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.INK;
 
+import com.cybersicilian.exile_core.compat.jei.JeiHold;
 import com.cybersicilian.exile_core.hints.client.HowToKey;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.Jotter;
@@ -162,14 +163,20 @@ final class RecipesPage extends ThingPage {
     private void head(LedgerCtx c) {
         int x = backButton(c);
         Component title = view.open == null ? tr("recipes") : view.open.title();
+        int rx = c.lx() + LedgerCtx.w();
+        int end = view.thing == null ? rx : rx - 36;
+        if (JeiHold.waiting()) {
+            end -= 24;
+            LedgerInk.slip(c.g(), end, c.top(), 23, 17, false);
+            c.text(Component.literal("JEI"), end + 3, c.top() + 4, INK);
+            c.hot().add(end, c.top(), 23, 17, JeiHold::ask, List.of(tr("load_jei"), tr("load_jei_tip")));
+        }
         if (view.thing == null) {
-            label(c, title, x, c.top() + 4, c.lx() + LedgerCtx.w() - x);
+            label(c, title, x, c.top() + 4, end - x);
             return;
         }
         thing(c, view.thing, x + 1, c.top() + 1, List.of());
-        c.text(c.font().width(view.thing.name()) < LedgerCtx.w() - 80 ? view.thing.name() : Component.literal(c.font().plainSubstrByWidth(view.thing.name().getString(), LedgerCtx.w() - 80)),
-                x + 22, c.top() + 4, INK);
-        int rx = c.lx() + LedgerCtx.w();
+        label(c, view.thing.name(), x + 22, c.top() + 4, end - x - 25);
         way(c, Look.MAKING, rx - 36);
         way(c, Look.USING, rx - 18);
     }
@@ -194,7 +201,8 @@ final class RecipesPage extends ThingPage {
 
     private void kinds(LedgerCtx c, List<PageKind> kinds) {
         int y = c.top() + HEAD, x = c.lx(), width = LedgerCtx.w();
-        String count = kinds.size() + (view.searching() ? "…" : "");
+        String count = kinds.isEmpty() && view.searching() ? tr("indexing").getString()
+                : kinds.size() + (view.searching() ? "…" : "");
         label(c, tr(view.look == Look.USING ? "uses" : "methods"), x, y + 3, width - c.font().width(count) - 5);
         c.right(count, x + width, y + 3, FADED);
         if (firstColumn == 0) return;
