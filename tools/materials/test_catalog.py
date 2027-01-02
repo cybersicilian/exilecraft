@@ -39,10 +39,18 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(set(elements),{"H","O"},part)
             else:
                 self.assertTrue({"Si","O"}<=set(elements),part)
-                if form in {"FIRED","REFRACTORY","EARTH","BRICK"}:
+                if form in {"FIRED","REFRACTORY","BRICK"}:
                     self.assertIn("Al",elements,part)
         self.assertNotIn("minecraft:iron_chestplate_copper_trim",catalog["forms"])
         self.assertEqual(catalog["forms"]["minecraft:waxed_weathered_cut_copper_slab"],"METAL")
+
+    def test_unfired_earth_retains_dirt(self):
+        assets = RES / "assets/exile_core"
+        counts = read(assets / "element_counts.json")
+        dirt = read(assets / "atom_recipes.json")["minecraft:dirt"]["atoms"]
+        expected = {element: str(n) for element, n in dirt.items()}
+        for item in ("dirt", "mud", "packed_mud", "mud_bricks"):
+            self.assertEqual(counts["minecraft:" + item], expected, item)
 
     def test_signature_inputs_are_still_required(self):
         coil = read(DATA/"recipe/resonance_coil.json")
