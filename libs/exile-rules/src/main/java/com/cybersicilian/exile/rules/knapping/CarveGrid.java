@@ -97,6 +97,14 @@ public final class CarveGrid {
         return new Cut(outcome(after), after, tore);
     }
 
+    /** A single shallow cut, without following the grain into the pattern. Never remove part material. */
+    public static Cut pareWaste(Work w, int x, int y) {
+        if (!PixelMask.inGrid(x, y) || w.piece().has(x, y) || !w.stock().has(x, y))
+            return new Cut(KnapGrid.Outcome.EMPTY, w, false);
+        Work after = new Work(w.piece(), w.stock().without(x, y), w.rough(), w.tore(), w.grain());
+        return new Cut(outcome(after), after, false);
+    }
+
     private static boolean boundedByPiece(PixelMask piece, int x, int y, int dx, int dy) {
         for (x += dx, y += dy; x >= 0 && x < PixelMask.SIZE && y >= 0 && y < PixelMask.SIZE; x += dx, y += dy) {
             if (piece.has(x, y)) return true;

@@ -7,7 +7,6 @@ import com.cybersicilian.exile_core.ui.client.IconLine.Piece;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.forge.ForgedTools;
 import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
-import com.cybersicilian.exile_tinkers.gunsmith.GunPlans;
 import com.cybersicilian.exile_tinkers.gunsmith.GunForms;
 import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
 import com.cybersicilian.exile_tinkers.modifier.client.ModifierIcons;
@@ -44,9 +43,8 @@ public final class GunTooltips {
         List<Component> lines = event.getToolTip();
         GunBuild build = event.getItemStack().get(Gunsmith.GUN_BUILD.get());
         if (build == null) {
-            if (GunBuild.parts().contains(event.getItemStack().getItem())) {
-                lines.add(Component.translatable("exile_tinkers.fit.tolerance",
-                        GunPlans.GunPlan.finishingTolerance(event.getItemStack())).withStyle(ChatFormatting.GRAY));
+            if (!GunBuild.finishedPart(event.getItemStack())) {
+                lines.add(GunBuild.instruction(event.getItemStack()).withStyle(ChatFormatting.GOLD));
             }
             ResourceLocation form = event.getItemStack().get(Gunsmith.GUN_FORM.get());
             if (form != null) {

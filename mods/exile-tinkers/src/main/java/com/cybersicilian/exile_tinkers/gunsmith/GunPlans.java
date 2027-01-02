@@ -99,7 +99,7 @@ public final class GunPlans extends SimpleJsonResourceReloadListener implements 
     public static List<Predicate<ItemStack>> inputs(Spec spec) {
         List<Predicate<ItemStack>> wanted = new ArrayList<>();
         for (Item part : GunBuild.parts()) {
-            wanted.add(stack -> stack.is(part) && part instanceof IMaterialItem m
+            wanted.add(stack -> stack.is(part) && GunBuild.finishedPart(stack) && part instanceof IMaterialItem m
                     && m.canUseMaterial(IMaterialItem.getMaterialFromStack(stack).getId()));
         }
         wanted.addAll(spec.fittings());
@@ -126,23 +126,6 @@ public final class GunPlans extends SimpleJsonResourceReloadListener implements 
     public record GunPlan(Spec spec, List<ItemStack> ordered, HolderLookup.Provider registries) implements Plan {
         @Override
         public com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.GUNSMITHING; }
-
-        @Override
-        public int tolerance(int drive) {
-            // Finish barrel, lock and stock in plan order. Cast blanks need the same trimming as Rough work.
-            if (drive >= ordered.size()) return 2;
-            return finishingTolerance(ordered.get(drive));
-        }
-
-        public static int finishingTolerance(ItemStack part) {
-            var made = part.get(com.cybersicilian.exile_tinkers.forge.Forge.FORGED.get());
-            if (made == null) return 1;
-            return switch (made.quality()) {
-                case ROUGH -> 1;
-                case PLAIN -> 2;
-                case FINE, SUPERIOR, MASTERWORK -> 3;
-            };
-        }
 
         @Override
         public ResourceLocation id() {

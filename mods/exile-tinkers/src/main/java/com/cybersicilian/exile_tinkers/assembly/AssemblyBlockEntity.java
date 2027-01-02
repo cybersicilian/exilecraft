@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.assembly;
 
+import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.assembly.Fitting;
@@ -79,6 +80,10 @@ public class AssemblyBlockEntity extends BlockEntity {
 
     /** Lays another part beside the ones there; false when it won't take it (full, or the head is already seated). */
     public boolean add(ServerPlayer player, ItemStack stack) {
+        if (!GunBuild.finishedPart(stack)) {
+            player.displayClientMessage(GunBuild.instruction(stack), true);
+            return false;
+        }
         if (!ToolPlans.canLay(stack, parts)) {
             Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return false;
@@ -100,7 +105,7 @@ public class AssemblyBlockEntity extends BlockEntity {
      * the head already seated, or a part no plan here uses). Seating stays the hand's (or the grand assembly table's).
      */
     public boolean layFromHub(ItemStack stack) {
-        if (stack.isEmpty() || joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack, parts)) {
+        if (stack.isEmpty() || !GunBuild.finishedPart(stack) || joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack, parts)) {
             return false;
         }
         parts.add(stack.copyWithCount(1));
@@ -145,18 +150,7 @@ public class AssemblyBlockEntity extends BlockEntity {
         boolean steady = TableEffects.has(player, TableEffects.STEADY_HANDS);
         double sway = Fitting.sway(now, phase());
         boolean seating = !joint.seated();
-        Plan active = chosen.get();
-        int drive = joint.driven();
         joint = Fitting.strike(joint, Fitting.Side.of(offset), sway, steady);
-        if (!seating) joint = joint.checkDrive(active.tolerance(drive));
-        if (!joint.locked() && active.tolerance(joint.driven()) != Integer.MAX_VALUE) {
-            int next = joint.driven();
-            int limit = active.tolerance(next);
-            var part = next < active.ordered().size() ? active.ordered().get(next).getHoverName() : preview.getHoverName();
-            String cue = Math.abs(joint.tilt()) <= limit ? "align" : joint.tilt() > 0 ? "right" : "left";
-            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                    "exile_tinkers.fit." + cue, part, limit), true);
-        }
         Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
         ServerLevel server = (ServerLevel) level;
         Vec3 at = Vec3.atCenterOf(worldPosition).add(0, -0.4, 0);

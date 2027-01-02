@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_tinkers.gunsmith;
 
+import net.minecraft.network.chat.Component;
+import com.cybersicilian.exile_tinkers.forge.Forge;
+import com.cybersicilian.exile_tinkers.forge.Craft;
 import com.cybersicilian.exile.rules.assembly.ToolGrade;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.gunsmithing.GunStats;
@@ -76,6 +79,25 @@ public record GunBuild(Piece barrel, Piece lock, Piece stock, ForgeQuality fit, 
     public static final StreamCodec<ByteBuf, GunBuild> STREAM = StreamCodec.composite(
             Piece.STREAM, GunBuild::barrel, Piece.STREAM, GunBuild::lock, Piece.STREAM, GunBuild::stock,
             Forged.QUALITY_STREAM, GunBuild::fit, Forged.QUALITY_STREAM, GunBuild::grade, GunBuild::new);
+
+    public static boolean metalPart(Item item) {
+        return item == Gunsmith.BARREL.get() || item == Gunsmith.LOCK.get();
+    }
+
+    /** Only gun pieces need a workshop stamp. Recovered pieces retain their original craft and grade. */
+    public static boolean finishedPart(ItemStack stack) {
+        boolean stock = stack.is(Gunsmith.STOCK.get());
+        if (!stock && !metalPart(stack.getItem())) return true;
+        Forged made = stack.get(Forge.FORGED.get());
+        if (made == null) return false;
+        return stock ? made.craft() == Craft.WHITTLED || made.craft() == Craft.CARVED
+                : made.craft() == Craft.FORGED;
+    }
+
+    public static net.minecraft.network.chat.MutableComponent instruction(ItemStack stack) {
+        return Component.translatable(stack.is(Gunsmith.STOCK.get())
+                ? "exile_tinkers.gun.carve" : "exile_tinkers.gun.forge");
+    }
 
     /** The build of a barrel, lock and stock (in that order) fitted with this fit. */
     public static GunBuild of(List<ItemStack> ordered, ForgeQuality fit) {

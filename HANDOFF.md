@@ -76,7 +76,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 [January 2 Workshop and Interface Checks](docs/handoff/january-2-workshop-checks.md)
 
-[January 2 Gun Checks](docs/handoff/january-2-gun-checks.md) — fitting, reloads and balance. Client and GameTest checks pending under #3838.
+[January 2 Gun Checks](docs/handoff/january-2-gun-checks.md) — forging barrels and locks, carving stocks, reloads and balance. Client and GameTest checks pending under #3838.
 
 2027-01-02 — [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) Creative filters retired entries and groups stock in eight themed tabs. Verify the combined client.
 

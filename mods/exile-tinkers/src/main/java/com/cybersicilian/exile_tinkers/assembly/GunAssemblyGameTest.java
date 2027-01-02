@@ -54,6 +54,22 @@ public final class GunAssemblyGameTest {
         helper.setBlock(top.below(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("tconstruct:tinker_station")));
         helper.setBlock(top, Assembly.ASSEMBLY.get().defaultBlockState().setValue(AssemblyBlock.FACING, Direction.EAST));
         AssemblyBlockEntity bench = (AssemblyBlockEntity) helper.getBlockEntity(top);
+        ItemStack blank = TinkersParts.part(Gunsmith.BARREL.get(), "tconstruct:iron");
+        ItemStack pressed = part(Gunsmith.LOCK.get(), "tconstruct:iron");
+        pressed.set(Forge.FORGED.get(), Forged.byHand(ForgeQuality.FINE, "Tester",
+                ResourceLocation.parse("tconstruct:iron"), Craft.PRESSED));
+        ItemStack stock = TinkersParts.part(Gunsmith.STOCK.get(), "tconstruct:bone");
+        if (bench.add(smith, blank) || blank.isEmpty() || bench.layFromHub(pressed)
+                || GunBuild.finishedPart(stock) || !bench.parts().isEmpty()) {
+            helper.fail("Unworked or pressed gun parts must stay off the bench");
+            return;
+        }
+        stock.set(Forge.FORGED.get(), Forged.byHand(ForgeQuality.ROUGH, "Tester",
+                ResourceLocation.parse("tconstruct:bone"), Craft.CARVED));
+        if (!GunBuild.finishedPart(stock)) {
+            helper.fail("Even a Rough carved stock must work");
+            return;
+        }
         for (ItemStack laid : List.of(fine(part(Gunsmith.BARREL.get(), "tconstruct:iron")),
                 part(Gunsmith.LOCK.get(), "tconstruct:iron"), part(Gunsmith.STOCK.get(), "tconstruct:wood"))) {
             if (!bench.add(smith, laid)) {
@@ -86,25 +102,17 @@ public final class GunAssemblyGameTest {
             return;
         }
         long t = level.getGameTime() + 1;
-        // Seat, finish the Fine barrel one step off, then miss the ungraded lock by one.
-        for (double offset : new double[]{0, -0.35, -0.35}) {
-            t = straight(t + 1, bench.phase());
-            bench.strike(smith, offset, t);
-        }
-        if (bench.joint().driven() != 1 || bench.joint().tilt() != 2 || !bench.preview().is(item("irons_artifice:musket"))) {
-            helper.fail("The lock needs another trim without losing the barrel");
-            return;
-        }
+        // A three-step lean affects grade, but never demands an extra drive.
         int drives = bench.joint().drives();
-        for (int i = 1; i < drives; i++) {
+        for (int i = 0; i <= drives; i++) {
             t = straight(t + 1, bench.phase());
-            bench.strike(smith, i == 1 ? 0.35 : 0.0, t);
+            bench.strike(smith, i > 0 && i <= 3 ? -0.35 : 0.0, t);
         }
         ItemStack musket = popped(helper, top, item("irons_artifice:musket"));
         GunBuild build = musket.isEmpty() ? null : musket.get(Gunsmith.GUN_BUILD.get());
         if (build == null || !build.barrel().material().equals("tconstruct:iron")
-                || build.barrel().grade() != ForgeQuality.FINE || build.fit() != ForgeQuality.SUPERIOR) {
-            helper.fail("expected a musket with an iron Fine barrel and a one-step fit, got " + musket + " " + build);
+                || build.barrel().grade() != ForgeQuality.FINE || build.fit() != ForgeQuality.PLAIN) {
+            helper.fail("expected a musket with an iron Fine barrel and a three-step fit, got " + musket + " " + build);
             return;
         }
         helper.succeed();
@@ -166,7 +174,13 @@ public final class GunAssemblyGameTest {
     }
 
     static ItemStack part(Item part, String material) {
-        return TinkersParts.part(part, material);
+        ItemStack stack = TinkersParts.part(part, material);
+        if (GunBuild.parts().contains(part)) {
+            Craft craft = part == Gunsmith.STOCK.get() ? Craft.WHITTLED : Craft.FORGED;
+            stack.set(Forge.FORGED.get(), Forged.byHand(ForgeQuality.PLAIN, "Tester",
+                    ResourceLocation.parse(material), craft));
+        }
+        return stack;
     }
 
     private static ItemStack fine(ItemStack part) {

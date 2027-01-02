@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
 import com.cybersicilian.exile_core.character.Characters;
@@ -63,7 +64,7 @@ public final class PressedParts {
 
     /** {@code smith} finished {@code part} in {@code metal} on the anvil: a press of theirs may make it from now on. */
     static void learn(ServerPlayer smith, ForgeTable.Part part, ForgeTable.Metal metal) {
-        if (smith instanceof FakePlayer || smith.getServer() == null) {
+        if (GunBuild.metalPart(part.result()) || smith instanceof FakePlayer || smith.getServer() == null) {
             return;
         }
         Patterns.learn(smith.getServer(), Characters.id(smith), pattern(part, metal));
@@ -117,6 +118,7 @@ public final class PressedParts {
         }
         ForgeTable.Metal m = metal.get();
         ForgeTable.Part p = part.get();
+        if (GunBuild.metalPart(p.result())) return PressWork.Outcome.REFUSED;
         if (!p.makes(m) || !work.material().equals(m.material())
                 || !BuiltInRegistries.ITEM.getKey(p.result()).equals(work.result())) return PressWork.Outcome.REFUSED;
         if (!m.coldWork() && Heat.of(in, level.getGameTime()) < m.workTemp()) {

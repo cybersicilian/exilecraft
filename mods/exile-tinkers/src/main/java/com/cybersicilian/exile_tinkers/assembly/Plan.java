@@ -15,9 +15,6 @@ public interface Plan {
     /** Checked again for the actual maker before each blow, including the one that locks the joint. */
     default boolean maySeat(net.minecraft.server.level.ServerPlayer maker) { return true; }
 
-    /** Maximum lean after a zero-based drive. Ordinary plans grade any fit. */
-    default int tolerance(int drive) { return Integer.MAX_VALUE; }
-
     /** Re-seating the same piece must not mint crafting XP. */
     default boolean trains() { return true; }
 

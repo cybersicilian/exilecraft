@@ -40,7 +40,7 @@ NONE_MODIFIER = {"type": "neoforge:none"}
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by",
         "notes"]
 BENCH = "exile_tinkers:assembly"
-PARTS = "a barrel, lock and stock (Exile Tinkers) trimmed individually to grade tolerance on the assembly bench"
+PARTS = "an anvil-forged barrel and lock and a carved stock (any grade) on the assembly bench"
 
 # gun -> (act, fittings in words); the plans themselves are Exile Tinkers data (gun_plans/).
 IRONS_GUNS = {

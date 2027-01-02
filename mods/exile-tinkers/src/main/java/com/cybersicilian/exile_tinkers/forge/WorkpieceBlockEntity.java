@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.api.WorkPreview;
 import com.cybersicilian.exile_core.hints.ScenePose;
@@ -297,6 +298,12 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         // a blow on slag the melt left works that flaw out; anywhere else it is the grid's own blow (#304)
         MeltFlaws.Struck struck = work.flaws().blow(work.draw(), x, y, heat);
         DrawGrid.Blow blow = struck.blow();
+        // Leave a recoverable outline. A thin spot and the normal spare metal still affect the grade.
+        if (GunBuild.metalPart(part.get().result()) && DrawGrid.damagesOutline(blow)) {
+            if (heat != DrawGrid.Temp.TOO_COLD) player.displayClientMessage(
+                    net.minecraft.network.chat.Component.translatable("exile_tinkers.gun.edge"), true);
+            return Strike.NONE;
+        }
         work = work.with(blow.work()).withFlaws(struck.flaws());
         ring(blow.mark(), x, y, temp);
         Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)

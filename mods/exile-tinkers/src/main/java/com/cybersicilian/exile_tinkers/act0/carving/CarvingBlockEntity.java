@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.act0.carving;
 
+import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
 import com.cybersicilian.exile_tinkers.act0.WorkTarget;
 import com.cybersicilian.exile.rules.knapping.CarveGrid;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
@@ -164,7 +165,20 @@ public class CarvingBlockEntity extends BlockEntity implements ScenePose, WorkPr
         CarveGrid.Cut c = last != null && now - last.tick() <= STROKE_GAP
                 ? CarveGrid.stroke(work, last.x(), last.y(), x, y)
                 : CarveGrid.cut(work, x, y);
-        strokes.put(player.getUUID(), new Stroke(x, y, now));
+        if (chosen.result() == Gunsmith.STOCK.get() && c.outcome() == KnapGrid.Outcome.RUINED) {
+            // Stop a long stroke before it splits the stock. A short paring cut can still remove waste
+            // against the grain when the next tear would be the third nick.
+            strokes.remove(player.getUUID());
+            if (work.piece().has(x, y)) {
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                        "exile_tinkers.gun.outline"), true);
+                return false;
+            }
+            c = CarveGrid.pareWaste(work, x, y);
+            if (c.outcome() == KnapGrid.Outcome.EMPTY) return false;
+        } else {
+            strokes.put(player.getUUID(), new Stroke(x, y, now));
+        }
         if (c.outcome() == KnapGrid.Outcome.EMPTY) {
             return false;
         }

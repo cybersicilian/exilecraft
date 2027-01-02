@@ -54,12 +54,6 @@ public final class Fitting {
             return new Joint(false, 0, 0, drivesFor(parts));
         }
 
-        /** Each drive finishes one piece. Keep its correction but retry that drive if outside tolerance. */
-        public Joint checkDrive(int tolerance) {
-            if (driven == 0 || Math.abs(tilt) <= tolerance) return this;
-            return new Joint(true, tilt, driven - 1, drives);
-        }
-
         public boolean locked() {
             return seated && driven >= drives;
         }

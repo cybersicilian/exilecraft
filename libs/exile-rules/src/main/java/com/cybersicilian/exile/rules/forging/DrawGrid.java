@@ -156,6 +156,12 @@ public final class DrawGrid {
         return new Blow(drawn.metal().equals(w.metal()) ? Mark.MISSED : Mark.DREW, drawn);
     }
 
+    /** True when a prospective blow cracks a cell or spends metal needed to complete the pattern. */
+    public static boolean damagesOutline(Blow blow) {
+        return blow.mark() == Mark.CRACKED || blow.mark() == Mark.BURRED
+                && blow.work().reserve() < blow.work().missing().count();
+    }
+
     /** Up to {@link #PUSH} pixels of the lump onto the edge of the metal nearest (x, y), one at a time. */
     private static Work push(Work w, int x, int y) {
         PixelMask metal = w.metal();
