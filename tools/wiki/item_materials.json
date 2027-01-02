@@ -9,7 +9,8 @@
   ],
   "Al": [
    "exile_core:aluminum_foil",
-   "exile_core:aluminum_spring"
+   "exile_core:aluminum_spring",
+   "immersiveengineering:stick_aluminum"
   ],
   "Al Si O": [
    "exile_core:clothes/porcelain_mask",
@@ -44,6 +45,8 @@
    "minecraft:golden_sword"
   ],
   "Au Cu": [
+   "tconstruct:molten_rose_gold",
+   "tconstruct:molten_rose_gold_bucket",
    "tconstruct:rose_gold_block",
    "tconstruct:rose_gold_ingot",
    "tconstruct:rose_gold_nugget"
@@ -271,12 +274,16 @@
    "exile_core:cobalt_screw"
   ],
   "Co S Py": [
-   "exile_frontier:cinderite_ingot"
+   "exile_frontier:cinderite_ingot",
+   "exile_tinkers:molten_cinderite",
+   "exile_tinkers:molten_cinderite_bucket",
+   "exile_tinkers:molten_cinderite_fluid"
   ],
   "Cu": [
    "exile_core:copper_foil",
    "exile_core:copper_gear",
-   "exile_core:copper_spring"
+   "exile_core:copper_spring",
+   "satiscraftory:wire"
   ],
   "Cu C H": [
    "exile_core:wire_bundle"
@@ -313,12 +320,30 @@
    "exile_core:brass_wire"
   ],
   "Fe": [
+   "createbigcannons:molten_nethersteel",
    "exile_core:iron_foil",
    "exile_core:iron_gear",
    "exile_core:iron_spring",
-   "minecraft:cauldron"
+   "exile_tinkers:molten_cloggrum",
+   "exile_tinkers:molten_cloggrum_fluid",
+   "exile_tinkers:molten_elementium",
+   "exile_tinkers:molten_elementium_fluid",
+   "exile_tinkers:molten_forgotten_metal",
+   "exile_tinkers:molten_forgotten_metal_bucket",
+   "exile_tinkers:molten_forgotten_metal_fluid",
+   "exile_tinkers:molten_manasteel",
+   "exile_tinkers:molten_manasteel_fluid",
+   "exile_tinkers:molten_pyrium",
+   "exile_tinkers:molten_pyrium_fluid",
+   "exile_tinkers:molten_terrasteel",
+   "exile_tinkers:molten_terrasteel_fluid",
+   "immersiveengineering:stick_iron",
+   "minecraft:cauldron",
+   "minetorio:iron_stick",
+   "tconstruct:molten_cinderslime"
   ],
   "Fe C": [
+   "celestech:placa_acero",
    "exile_core:cast_iron_gear",
    "exile_core:cast_iron_rod",
    "exile_core:cast_iron_wire",
@@ -331,8 +356,10 @@
    "exile_core:steel_rod",
    "exile_core:steel_screw",
    "exile_core:steel_spring",
+   "immersiveengineering:stick_steel",
    "oritech:biosteel_block",
-   "oritech:biosteel_dust"
+   "oritech:biosteel_dust",
+   "oritech:still_molten_biosteel_bucket"
   ],
   "Fe C H O": [
    "minecraft:iron_axe",
@@ -342,20 +369,36 @@
    "minecraft:iron_sword"
   ],
   "Fe C H O N Tn": [
+   "tconstruct:molten_slimesteel",
+   "tconstruct:molten_slimesteel_bucket",
    "tconstruct:slimesteel_block",
    "tconstruct:slimesteel_ingot",
    "tconstruct:slimesteel_nugget"
   ],
   "Fe C Py": [
    "exile_core:starfire_tempered_alloy",
-   "exile_frontier:scorchsteel_ingot"
+   "exile_frontier:scorchsteel_ingot",
+   "exile_tinkers:molten_scorchsteel",
+   "exile_tinkers:molten_scorchsteel_bucket",
+   "exile_tinkers:molten_scorchsteel_fluid"
   ],
   "Fe C Rs": [
+   "exile_tinkers:molten_rogdorium",
+   "exile_tinkers:molten_rogdorium_bucket",
+   "exile_tinkers:molten_rogdorium_fluid",
+   "exile_tinkers:molten_starsteel_bucket",
+   "exile_tinkers:molten_starsteel_fluid",
    "tconstruct:knightmetal_block",
    "tconstruct:knightmetal_ingot",
    "tconstruct:knightmetal_nugget",
+   "tconstruct:molten_knightmetal",
+   "tconstruct:molten_knightmetal_bucket",
    "twilightforest:knightmetal_block",
-   "twilightforest:knightmetal_ingot"
+   "twilightforest:knightmetal_ingot",
+   "undergarden:dreadrock_rogdorium_ore",
+   "undergarden:rogdorium",
+   "undergarden:rogdorium_block",
+   "undergarden:rogdorium_nugget"
   ],
   "Fe C Si O Ag Rs": [
    "exile_core:fabricator"
@@ -388,6 +431,11 @@
    "mysticalagradditions:insanium_block",
    "mysticalagradditions:insanium_ingot",
    "mysticalagradditions:insanium_nugget",
+   "mysticalagradditions:molten_imperium_bucket",
+   "mysticalagradditions:molten_inferium_bucket",
+   "mysticalagradditions:molten_prudentium_bucket",
+   "mysticalagradditions:molten_supremium_bucket",
+   "mysticalagradditions:molten_tertium_bucket",
    "mysticalagriculture:awakened_supremium_block",
    "mysticalagriculture:awakened_supremium_ingot",
    "mysticalagriculture:awakened_supremium_nugget",
@@ -429,14 +477,18 @@
    "exile_core:salt_line"
   ],
   "Ni": [
+   "celestech:placa_niquel",
    "exile_core:nickel_foil",
    "exile_core:nickel_spring",
    "exile_core:nickel_wire"
   ],
   "Nl": [
+   "avaritia_integration:molten_neutron_bucket",
    "minecraft:barrier"
   ],
   "Nl Rs": [
+   "avaritia_integration:molten_infinity_bucket",
+   "avaritia_integration:molten_infinity_fluid",
    "enderio:infinity_rod",
    "exile_core:folded_space"
   ],
@@ -460,7 +512,10 @@
    "botania:crystal_bow_pulling_2",
    "botania:crystal_bow_pulling_3",
    "botania:crystal_bow_pulling_4",
-   "botania:crystal_bow_pulling_5"
+   "botania:crystal_bow_pulling_5",
+   "exile_tinkers:molten_gaia",
+   "exile_tinkers:molten_gaia_bucket",
+   "exile_tinkers:molten_gaia_fluid"
   ],
   "Si O": [
    "apotheosis:gem",
@@ -521,6 +576,27 @@
    "exile_core:zinc_gear",
    "exile_core:zinc_rod",
    "exile_core:zinc_wire"
+  ],
+  "C Rs": [
+   "avaritia_integration:molten_crystal_matrix_bucket"
+  ],
+  "Li": [
+   "celestech:lingote_litio"
+  ],
+  "Si O Al Ca Na Zn": [
+   "createdeco:andesite_sheet"
+  ],
+  "Ir": [
+   "celestech:placa_iridio"
+  ],
+  "Ca P Px Si O Mg Fe C H N Rs": [
+   "createcasing:refined_radiance_sheet",
+   "exile_tinkers:molten_refined_radiance",
+   "exile_tinkers:molten_refined_radiance_bucket",
+   "exile_tinkers:molten_refined_radiance_fluid"
+  ],
+  "W Au Py": [
+   "immersiveengineering:stick_netherite"
   ]
  },
  "estimates": {
@@ -774,7 +850,6 @@
    "immersiveengineering:alu_wallmount",
    "immersiveengineering:slab_alu_scaffolding_standard",
    "immersiveengineering:stairs_alu_scaffolding_standard",
-   "immersiveengineering:stick_aluminum",
    "satiscraftory:screws"
   ],
   "Al C H O Fe Hg S Fg Si Ca Na Zn Cu Ti": [
@@ -1445,8 +1520,7 @@
    "goety:ominous_pyre"
   ],
   "Al Si O Co": [
-   "tconstruct:cinderslime",
-   "tconstruct:molten_cinderslime"
+   "tconstruct:cinderslime"
   ],
   "Al Si O Co C H N S Cu Zn Fe Mg": [
    "exile_core:cobalt_mounted_yard_fish_weir"
@@ -1898,7 +1972,6 @@
    "decocraft:sconce_1_rose_gold_on",
    "decocraft:sconce_2_rose_gold_on",
    "decocraft:shower_system_rose_gold_on",
-   "tconstruct:molten_rose_gold",
    "tconstruct:rose_gold"
   ],
   "Au Fe C": [
@@ -10171,7 +10244,6 @@
    "tconstruct:earthslime",
    "tconstruct:leaping",
    "tconstruct:molten_queens_slime",
-   "tconstruct:molten_slimesteel",
    "tconstruct:overforced",
    "tconstruct:power",
    "tconstruct:queens_slime",
@@ -12280,9 +12352,6 @@
   "Cu Sn Fe Si O Al Ca Na Zn C H N S": [
    "exile_core:bronze_mounted_windmill_bay_governor"
   ],
-  "Cu Sn Pb": [
-   "satiscraftory:wire"
-  ],
   "Cu Sn Si O": [
    "exile_core:annealing_rack"
   ],
@@ -12684,9 +12753,7 @@
    "avaritia_integration:infinity_screw",
    "avaritia_integration:infinity_storage_part",
    "avaritia_integration:matrix_mechanical_mixer",
-   "avaritia_integration:molten_infinity_bucket",
    "avaritia_integration:molten_infinity_bucket_base",
-   "avaritia_integration:molten_neutron_bucket",
    "avaritia_integration:neutron_bolt",
    "avaritia_integration:neutron_dense_plate",
    "avaritia_integration:neutron_double_plate",
@@ -12888,17 +12955,10 @@
    "exile_tinkers:leivekilth_boots",
    "exile_tinkers:leivekilth_helmet",
    "exile_tinkers:leivekilth_leggings",
-   "exile_tinkers:molten_cinderite_bucket",
    "exile_tinkers:molten_cloggrum_bucket",
    "exile_tinkers:molten_elementium_bucket",
-   "exile_tinkers:molten_forgotten_metal_bucket",
-   "exile_tinkers:molten_gaia_bucket",
    "exile_tinkers:molten_manasteel_bucket",
    "exile_tinkers:molten_pyrium_bucket",
-   "exile_tinkers:molten_refined_radiance_bucket",
-   "exile_tinkers:molten_rogdorium_bucket",
-   "exile_tinkers:molten_scorchsteel_bucket",
-   "exile_tinkers:molten_starsteel_bucket",
    "exile_tinkers:molten_terrasteel_bucket",
    "exile_tinkers:molten_wrought_iron",
    "exile_tinkers:molten_wrought_iron_bucket",
@@ -13375,7 +13435,6 @@
    "create_submarine:steel_cable",
    "createbigcannons:ap_autocannon_round",
    "createbigcannons:molten_cast_iron",
-   "createbigcannons:molten_nethersteel",
    "createbigcannons:sliding_breechblock",
    "cyberspace:cyberblock",
    "decocraft:115_dpop_almarod",
@@ -13527,18 +13586,9 @@
    "exile_tinkers:fitted_flywheel_weight",
    "exile_tinkers:fitted_hinge",
    "exile_tinkers:keepers_ladle",
-   "exile_tinkers:molten_forgotten_metal",
-   "exile_tinkers:molten_forgotten_metal_fluid",
-   "exile_tinkers:molten_manasteel",
-   "exile_tinkers:molten_manasteel_fluid",
-   "exile_tinkers:molten_scorchsteel",
-   "exile_tinkers:molten_scorchsteel_fluid",
    "exile_tinkers:molten_shadow_steel",
    "exile_tinkers:molten_shadow_steel_bucket",
    "exile_tinkers:molten_shadow_steel_fluid",
-   "exile_tinkers:molten_starsteel_fluid",
-   "exile_tinkers:molten_terrasteel",
-   "exile_tinkers:molten_terrasteel_fluid",
    "exile_tinkers:rough_axle",
    "exile_tinkers:rough_cast_iron_gear",
    "exile_tinkers:rough_crankshaft",
@@ -13674,7 +13724,6 @@
    "superbwarfare:glock_18_icon",
    "superbwarfare:parachute",
    "tconstruct:knightmetal",
-   "tconstruct:molten_knightmetal",
    "tconstruct:molten_steel",
    "tconstruct:molten_steeleaf",
    "tconstruct:pig_iron",
@@ -14365,8 +14414,6 @@
    "immersiveengineering:slab_steel_scaffolding_wooden_top",
    "immersiveengineering:stairs_steel_scaffolding_wooden_top",
    "immersiveengineering:steel_scaffolding_wooden_top",
-   "immersiveengineering:stick_iron",
-   "immersiveengineering:stick_steel",
    "immersiveengineering:toolbox",
    "immersiveengineering:toolupgrade_buzzsaw_spareblades",
    "immersiveengineering:toolupgrade_chemthrower_multitank",
@@ -14394,7 +14441,6 @@
    "legendary_monsters:sharp_battle_axe2d",
    "legendary_monsters:sharp_battle_axe3d",
    "manifold:container",
-   "minetorio:iron_stick",
    "minetorio:rocket_launcher",
    "monsterexpansion:taunt_shield",
    "mowziesmobs:sculptor_staff",
@@ -14827,7 +14873,6 @@
    "avaritia_integration:extreme_depot",
    "avaritia_integration:infinity_crux",
    "avaritia_integration:infinity_grinding_ball",
-   "avaritia_integration:molten_infinity_fluid",
    "avaritia_integration:neutron_collector",
    "avaritia_integration:neutron_grinding_ball",
    "avaritia_integration:processing_addon_infinity",
@@ -14890,20 +14935,6 @@
    "exile_tinkers:jhp_round",
    "exile_tinkers:matriarchs_leg",
    "exile_tinkers:mite_lash",
-   "exile_tinkers:molten_cinderite",
-   "exile_tinkers:molten_cinderite_fluid",
-   "exile_tinkers:molten_cloggrum",
-   "exile_tinkers:molten_cloggrum_fluid",
-   "exile_tinkers:molten_elementium",
-   "exile_tinkers:molten_elementium_fluid",
-   "exile_tinkers:molten_gaia",
-   "exile_tinkers:molten_gaia_fluid",
-   "exile_tinkers:molten_pyrium",
-   "exile_tinkers:molten_pyrium_fluid",
-   "exile_tinkers:molten_refined_radiance",
-   "exile_tinkers:molten_refined_radiance_fluid",
-   "exile_tinkers:molten_rogdorium",
-   "exile_tinkers:molten_rogdorium_fluid",
    "exile_tinkers:moonwake_lute",
    "exile_tinkers:moonweave_footwraps",
    "exile_tinkers:moonweave_hood",
@@ -15400,10 +15431,7 @@
    "celestech:nucleo_nebulosa_pulsar",
    "celestech:nucleo_nebulosa_supergigante_roja",
    "celestech:nucleo_nebulosa_variable_cefeida",
-   "celestech:placa_acero",
    "celestech:placa_degenerada",
-   "celestech:placa_iridio",
-   "celestech:placa_niquel",
    "celestech:silicio",
    "chipped:multimeter",
    "chiselsandbits:chiseledplant",
@@ -16175,7 +16203,6 @@
    "avaritia_integration:crystal_matrix_double_plate",
    "avaritia_integration:crystal_matrix_long_rod",
    "avaritia_integration:crystal_matrix_screw",
-   "avaritia_integration:molten_crystal_matrix_bucket",
    "create_submarine:submarine_staff_base_model_crystal",
    "create_submarine:submarine_staff_crystal",
    "create_submarine:submarine_staff_topcore_1_crystal",
@@ -18951,7 +18978,6 @@
    "voltaic:upgradeiteminput"
   ],
   "Rs Li": [
-   "celestech:lingote_litio",
    "mysticalagriculture:lithium_essence"
   ],
   "Rs Li Cu Hg S Fg Fe C H O": [
@@ -22465,9 +22491,6 @@
   ],
   "W Au Py Al Si O": [
    "molten_metals:molten_netherite_ceramic_ingot_mold"
-  ],
-  "W Au Py C H O": [
-   "immersiveengineering:stick_netherite"
   ],
   "W Au Py C H O Si": [
    "immersiveengineering:reinforced_window"

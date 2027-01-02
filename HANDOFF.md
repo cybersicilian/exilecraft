@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 · Item Chemistry [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) targets 0.10.2 at e04fe99f5. Check the full registry and tabs with #3838. Main retains .11 integrations for #3883.
+
 2027-01-02 — Offhand Field Notes now follow tool capabilities, gameplay predicates and the optional `exile_core:offhand_tools` tag. Run `offhandNotesFollowTools` and check Ledger text on the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
 2027-01-02 — [Gun Fitting and Reloads](https://github.com/cybersicilian/exilecraft/issues/3838). All 11 plans need zero final tilt. Failed fits keep the parts. GunReadout tracks loaded rounds and inventory plus slot reserves. AssembledGunModels uses part sprites outside first person to preserve native sights. Isolated Java probes passed for alignment, masks and reload transitions. Six generated clips match. Next requested build should run GunAssemblyGameTest and CgsGunGameTest, then check both gun families in hand, F5 and inventory. NTGL backpack reserves are outside the counter.
@@ -170,7 +172,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Triage
 
-- Blocked, M, [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Run the combined .11 registry test and tooltip checks with #3883. Require zero missing item IDs after reload.
+- Blocked, M, [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Run the 0.10.2 (#3838) and .11 registry tests and tooltip checks with #3883. Require zero missing item IDs after reload.
 
 - Blocked, M, [#3856](https://github.com/cybersicilian/exilecraft/issues/3856) — Integration owner to check novice, veteran and reset on the same equipment.
 
@@ -574,6 +576,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 10:03 MST** · me · `h-f58f6f` — Item Chemistry (#3889) landed on 0.10.2 at e04fe99f5. **Next:** Verify the live registry and tabs with #3838 and repeat with #3883.
 
 - **2027-01-02 10:04 MST** · me · `h-0b392a` — Derived offhand Field Notes from tool capabilities and registered actions (#3838). **Next:** Run offhandNotesFollowTools on the combined build (#3838).
 - **2027-01-02 10:04 MST** · me · `h-d201d7` — Gun fitting, live ammunition, material models and phased reloads (#3838). **Next:** Next requested build: run both gun bench GameTests and verify GUI, F5 and both ammo families.

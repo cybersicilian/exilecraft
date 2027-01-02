@@ -137,6 +137,22 @@ class ItemChemistry(unittest.TestCase):
             required = {s for p in recipe["key"].values() for s in self.items[p["item"]]}
             self.assertEqual(required, set(self.items["exile_core:" + name]), name)
 
+    def test_material_forms(self):
+        rows = self.table["items"]
+        ingots = {}
+        for key, row in rows.items():
+            if match := re.fullmatch(r"[^:]+:(.+)_ingot", key):
+                ingots.setdefault(match[1], set()).add(row)
+        for key, row in rows.items():
+            match = re.fullmatch(r"[^:]+:(?:still_)?molten_(.+?)(?:_bucket|_fluid)?", key)
+            if match and len(stock := ingots.get(match[1], set())) == 1:
+                self.assertIn(row, stock, key)
+        for form, stock in [("immersiveengineering:stick_iron", "minecraft:iron_ingot"),
+                            ("celestech:placa_niquel", "chemlib:nickel_ingot"),
+                            ("undergarden:rogdorium_nugget", "undergarden:rogdorium"),
+                            ("createcasing:refined_radiance_sheet", "create:refined_radiance")]:
+            self.assertEqual(rows[form], rows[stock], form)
+
     def test_solver_wont_confuse_fabricator_with_cloth(self):
         solver = makeup.Solver(read(HERE / "makeup.json"))
         self.assertFalse(solver.seed("fabricator", False))
