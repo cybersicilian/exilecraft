@@ -1,12 +1,16 @@
 package com.cybersicilian.exile_core.food.campfire;
 
-import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.fire.FuelTable;
+import com.cybersicilian.exile_core.progress.CreativeSections;
+import com.cybersicilian.exile_core.world.SaltLicks;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -14,6 +18,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -49,6 +54,7 @@ public final class CampfireRegistry {
     public static final DeferredItem<Item> ASH_FLATBREAD = ITEMS.registerSimpleItem("ash_flatbread",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build()));
     public static final DeferredItem<Item> DRIED_HERBS = ITEMS.registerSimpleItem("dried_herbs", new Item.Properties());
+    public static final DeferredItem<Item> SINEW = ITEMS.registerSimpleItem("sinew", new Item.Properties());
     public static final DeferredItem<Item> RAW_HIDE = ITEMS.registerSimpleItem("raw_hide", new Item.Properties());
     public static final DeferredItem<Item> DRY_LEATHER = ITEMS.registerSimpleItem("dry_leather", new Item.Properties());
     public static final DeferredItem<Item> BARKED_HIDE = ITEMS.registerSimpleItem("barked_hide", new Item.Properties());
@@ -58,7 +64,16 @@ public final class CampfireRegistry {
 
     private CampfireRegistry() {}
 
+    private static void dropSinew(LivingDropsEvent event) {
+        var animal = event.getEntity();
+        if (!animal.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) return;
+        if (animal.isBaby() || !animal.getType().is(SaltLicks.GRAZERS) || !animal.getRandom().nextBoolean()) return;
+        event.getDrops().add(new ItemEntity(animal.level(), animal.getX(), animal.getY(), animal.getZ(),
+                new ItemStack(SINEW.get())));
+    }
+
     public static void init(IEventBus modBus) {
+        NeoForge.EVENT_BUS.addListener(CampfireRegistry::dropSinew);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         // Fuel is energy (FireRules): the fuel table serves the campfire and the pit kiln alike.
@@ -80,6 +95,7 @@ public final class CampfireRegistry {
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 e.accept(DRIED_HERBS.get());
                 e.accept(RAW_HIDE.get());
+                e.accept(SINEW.get());
                 e.accept(BARKED_HIDE.get());
                 e.accept(DRY_LEATHER.get());
             }

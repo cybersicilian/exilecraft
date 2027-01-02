@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 · Adult grazers can drop Sinew (one at 50%). Splints, rod holders and tackle belts use #exile_core:lashings. Tool bindings and carving accept Sinew as Tinkers string material without widening #c:strings. Data checked, unbuilt per checkout policy.
+
 2027-01-02 · MysticAg e174ead547 links the Wither to First Iron Harvest in The Fields. The Dragon still requires only altar placement for this branch.
 
 [Prior .10.2 Builds](docs/handoff/january-2-nightly-10-2-builds.md)

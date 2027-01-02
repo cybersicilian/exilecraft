@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_core:sinew"
+  },
+  "material": "tconstruct:string",
+  "needed": 1,
+  "value": 1
+}

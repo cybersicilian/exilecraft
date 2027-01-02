@@ -9,7 +9,7 @@
       "tag": "c:rods/wooden"
     },
     {
-      "item": "minecraft:string"
+      "tag": "exile_core:lashings"
     }
   ],
   "result": {

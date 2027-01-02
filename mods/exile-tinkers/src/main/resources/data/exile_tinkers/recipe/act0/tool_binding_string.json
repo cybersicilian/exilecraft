@@ -2,12 +2,14 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {
-      "tag": "c:strings"
-    },
-    {
-      "tag": "c:strings"
-    }
+    [
+      { "tag": "c:strings" },
+      { "item": "exile_core:sinew" }
+    ],
+    [
+      { "tag": "c:strings" },
+      { "item": "exile_core:sinew" }
+    ]
   ],
   "result": {
     "id": "tconstruct:tool_binding",

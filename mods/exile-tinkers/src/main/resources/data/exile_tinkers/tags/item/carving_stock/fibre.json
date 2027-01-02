@@ -1,6 +1,7 @@
 {
   "values": [
     "#c:strings",
+    "exile_core:sinew",
     {
       "id": "exile_tinkers:cordage",
       "required": false
