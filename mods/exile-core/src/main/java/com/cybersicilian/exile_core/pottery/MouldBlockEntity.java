@@ -105,7 +105,7 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
 
     boolean accepts(ItemStack stack) {
         Molten m = stack.get(PotteryRegistry.MOLTEN.get());
-        if (!empty() || m == null || !(stack.getItem() instanceof CrucibleItem)) return false;
+        if (!empty() || m == null || m.frozen() || !(stack.getItem() instanceof CrucibleItem)) return false;
         PotteryTables.Casting c = PotteryTables.casting(getBlockState().getBlock().asItem(), m.fluid());
         return c != null && m.amount() >= c.amount() && !c.result().make().isEmpty();
     }
@@ -119,6 +119,12 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
     public boolean pour(ServerPlayer player, ItemStack crucible) {
         Molten m = crucible.get(PotteryRegistry.MOLTEN.get());
         if (m == null || m.amount() <= 0) return false;
+        if (m.frozen()) {
+            Cue.no(player, worldPosition, Why.HEAT);
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                    "exile_core.pottery.crucible.remelt"), true);
+            return true;
+        }
         if (!empty()) {
             if (hot()) showWait(player);
             else Cue.no(player, worldPosition, Why.FULL);
@@ -143,7 +149,7 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
         result.setCount(result.getCount() * pours);
         int spent = c.amount() * pours;
         int left = m.amount() - spent;
-        if (left > 0) crucible.set(PotteryRegistry.MOLTEN.get(), new Molten(m.fluid(), left));
+        if (left > 0) crucible.set(PotteryRegistry.MOLTEN.get(), m.portion(left));
         else crucible.remove(PotteryRegistry.MOLTEN.get());
         fluid = m.fluid();
         pouredAmount = spent;
@@ -187,10 +193,10 @@ public class MouldBlockEntity extends BlockEntity implements Tell {
                 || level.isClientSide() || !(receiver.getItem() instanceof CrucibleItem) || receiver.getCount() != 1)
             return false;
         var old = receiver.get(PotteryRegistry.MOLTEN.get());
-        if (old != null && !old.fluid().equals(fluid)) return false;
+        if (old != null && (old.frozen() || !old.fluid().equals(fluid))) return false;
         int held = old == null ? 0 : old.amount();
         if (held < 0 || pouredAmount > CrucibleBlockEntity.CAPACITY - held) return false;
-        receiver.set(PotteryRegistry.MOLTEN.get(), new Molten(fluid, held + pouredAmount));
+        receiver.set(PotteryRegistry.MOLTEN.get(), old == null ? new Molten(fluid, pouredAmount) : old.portion(held + pouredAmount));
         release();
         return true;
     }

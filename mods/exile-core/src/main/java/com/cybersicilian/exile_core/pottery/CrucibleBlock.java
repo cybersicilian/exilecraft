@@ -136,8 +136,8 @@ public class CrucibleBlock extends BaseEntityBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (!(level.getBlockEntity(pos) instanceof CrucibleBlockEntity c) || c.amount() <= 0) return;
-        if (c.charge().isEmpty() && heated(level, pos)) Waits.ready(level, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 0.15, random);
-        if (random.nextInt(4) != 0) return;
+        if (c.charge().isEmpty() && c.liquidShare() >= 1 && heated(level, pos)) Waits.ready(level, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 0.15, random);
+        if (c.liquidShare() <= 0 || random.nextInt(4) != 0) return;
         level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.4 + random.nextDouble() * 0.2, pos.getY() + 0.55,
                 pos.getZ() + 0.4 + random.nextDouble() * 0.2, 0, 0.02, 0);
     }

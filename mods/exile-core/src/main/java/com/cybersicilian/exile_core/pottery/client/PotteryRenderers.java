@@ -99,6 +99,7 @@ final class PotteryRenderers {
     static final class Crucible implements BlockEntityRenderer<CrucibleBlockEntity> {
         private static final ResourceLocation CLAY = ResourceLocation.fromNamespaceAndPath("exile_core", "block/fired_clay");
         private static final float P = 1 / 16f;
+        private static final ResourceLocation INGOT = ResourceLocation.withDefaultNamespace("block/iron_block");
         /** Where the pieces lie, block units, and how many are drawn at most. */
         private static final float[][] PIECES = {{0.46f, 0.47f}, {0.55f, 0.55f}, {0.52f, 0.42f}};
 
@@ -114,11 +115,16 @@ final class PotteryRenderers {
             if (be.amount() > 0 && be.fluid() != null) {
                 surface = (1 + 6.5f * fill) * P;
                 int c = Molten.colour(be.fluid());
-                if (hot) molten(pose, buffers, c, 5 * P, 5 * P, 11 * P, 11 * P, surface);
-                else Boxes.box(buffers.getBuffer(RenderType.cutout()), pose.last(), Boxes.sprite(Boxes.LAVA), 5 * P,
-                        surface - 0.01f, 5 * P, 11 * P, surface, 11 * P, 0xFF000000 | dim(c), light, OverlayTexture.NO_OVERLAY,
-                        1 << net.minecraft.core.Direction.UP.ordinal());
-                if (be.dross()) {
+                // The static metal skin closes over the glowing pool from all four edges.
+                float inset = 3 * P * (1 - be.liquidShare());
+                if (inset > 0) {
+                    Boxes.box(buffers.getBuffer(RenderType.cutout()), pose.last(), Boxes.sprite(INGOT), 5 * P,
+                            surface - 0.01f, 5 * P, 11 * P, surface, 11 * P, 0xFF000000 | dim(c), light,
+                            OverlayTexture.NO_OVERLAY, 1 << net.minecraft.core.Direction.UP.ordinal());
+                }
+                if (be.liquidShare() > 0) molten(pose, buffers, c, 5 * P + inset, 5 * P + inset,
+                        11 * P - inset, 11 * P - inset, surface + P / 32);
+                if (be.dross() && be.liquidShare() > 0) {
                     int face = 1 << net.minecraft.core.Direction.UP.ordinal();
                     var crust = buffers.getBuffer(RenderType.cutout());
                     var sprite = Boxes.sprite(Boxes.LAVA);
@@ -130,7 +136,7 @@ final class PotteryRenderers {
             }
             ItemStack charge = be.charge();
             int shown = Math.min(PIECES.length, charge.getCount());
-            float melted = charge.isEmpty() ? 0 : Waits.share(be, be.meltShare(), be.meltLeft(), hot, now);
+            float melted = charge.isEmpty() ? 0 : Waits.share(be, be.meltShare(), be.meltLeft(), hot && be.liquidShare() >= 1, now);
             Arrivals.Seats seats = Arrivals.seats(be, PIECES.length, now);
             for (int i = 0; i < PIECES.length; i++) {
                 Arrivals.Seat seat = seats.at(i, i < shown ? charge : ItemStack.EMPTY);

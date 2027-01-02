@@ -74,21 +74,22 @@ final class SmithingFieldWork {
         if (source == receiver || !(source.getItem() instanceof CrucibleItem)) return false;
         var from = source.get(PotteryRegistry.MOLTEN.get());
         var into = receiver.get(PotteryRegistry.MOLTEN.get());
-        if (from == null || from.amount() <= 0) return false;
+        if (from == null || from.frozen() || from.amount() <= 0) return false;
         int n = Math.min(Math.min(90, from.amount()), CrucibleBlockEntity.CAPACITY - (into == null ? 0 : into.amount()));
-        if (n <= 0 || !fill(receiver, new Molten(from.fluid(), n))) return false;
+        if (n <= 0 || !fill(receiver, from.portion(n))) return false;
         if (n == from.amount()) source.remove(PotteryRegistry.MOLTEN.get());
-        else source.set(PotteryRegistry.MOLTEN.get(), new Molten(from.fluid(), from.amount() - n));
+        else source.set(PotteryRegistry.MOLTEN.get(), from.portion(from.amount() - n));
         return true;
     }
 
     private static boolean fill(ItemStack container, Molten metal) {
         if (!(container.getItem() instanceof CrucibleItem) || container.getCount() != 1) return false;
         var current = container.get(PotteryRegistry.MOLTEN.get());
-        if (current != null && !current.fluid().equals(metal.fluid())) return false;
+        if (current != null && (current.frozen() || !current.fluid().equals(metal.fluid()))) return false;
         int held = current == null ? 0 : current.amount();
         if (held < 0 || metal.amount() <= 0 || metal.amount() > CrucibleBlockEntity.CAPACITY - held) return false;
-        container.set(PotteryRegistry.MOLTEN.get(), new Molten(metal.fluid(), metal.amount() + held));
+        container.set(PotteryRegistry.MOLTEN.get(), new Molten(metal.fluid(), metal.amount() + held,
+                current == null ? metal.heat() : Math.min(current.heat(), metal.heat()), false));
         return true;
     }
 

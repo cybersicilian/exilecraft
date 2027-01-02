@@ -54,7 +54,16 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         return true;
     }
     private ItemStack charge = ItemStack.EMPTY;
+    private int heat = Molten.HOT;
+    private boolean frozen;
     private int progress;
+
+    public float liquidShare() { return heat / (float) Molten.HOT; }
+    public boolean frozen() { return frozen; }
+
+    private boolean fired() {
+        return level != null && CrucibleBlock.heated(level, worldPosition);
+    }
     // A remote client has no server recipe table. Only the current piece's duration travels with the pot.
     private int syncedDuration;
     /** The charge was put in by a smith with Hand Crucible: it melts twice as fast. */
@@ -89,7 +98,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         return quick ? (left + 1) / 2 : left;
     }
 
-    @Nullable public Molten molten() { return fluid == null || amount <= 0 ? null : new Molten(fluid, amount); }
+    @Nullable public Molten molten() { return fluid == null || amount <= 0 ? null : new Molten(fluid, amount, heat, frozen); }
 
     /** Puts as many of the held pieces in as the crucible has room for, once they melt. */
     public void addCharge(ServerPlayer player, ItemStack stack) {
@@ -125,7 +134,8 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
     @Override
     public @Nullable com.cybersicilian.exile_core.work.Step next() {
         if (level == null) return null;
-        if (amount > 0 && charge.isEmpty())
+        if (amount > 0 && frozen && fired()) return null;
+        if (amount > 0 && !frozen && charge.isEmpty())
             return new com.cybersicilian.exile_core.work.Step.Stroke("lift", ItemStack::isEmpty, java.util.List.of());
         if (!CrucibleBlock.heated(level, worldPosition))
             return new com.cybersicilian.exile_core.work.Step.Blocked(java.util.List.of(worldPosition.below()));
@@ -146,7 +156,12 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         java.util.List<Tell.Figure> out = new java.util.ArrayList<>();
         out.add(Tell.Figure.of(Tell.Figure.COUNT, net.minecraft.world.item.Items.BUCKET, amount + "/" + CAPACITY + " mB"));
         if (!charge.isEmpty()) out.add(new Tell.Figure(Tell.Figure.COUNT, charge.copyWithCount(1), Component.literal("\u00d7" + charge.getCount())));
-        if (!charge.isEmpty()) out.add(Tell.Figure.of(Tell.Figure.TIME, net.minecraft.world.item.Items.CLOCK,
+        Tell.Dial thermal = thermalDial();
+        if (thermal != null) {
+            String phase = heat == 0 && !fired() ? "solid" : fired() ? "remelting" : "cooling";
+            out.add(new Tell.Figure(Tell.Figure.TIME, thermal.holds().getFirst(),
+                    Component.translatable("exile_core.pottery.crucible." + phase, (int) (100 * thermal.share()))));
+        } else if (!charge.isEmpty()) out.add(Tell.Figure.of(Tell.Figure.TIME, net.minecraft.world.item.Items.CLOCK,
                 (int) (100 * meltShare()) + "%"));
         return out;
     }
@@ -157,7 +172,18 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         return amount <= 0 && charge.isEmpty() ? null : reading();
     }
 
+    private @Nullable Tell.Dial thermalDial() {
+        if (amount <= 0) return null;
+        if (!fired()) return Tell.Dial.of(Cue.Gauge.PROGRESS, (Molten.HOT - heat) / (double) Molten.HOT,
+                new ItemStack(net.minecraft.world.item.Items.SNOWBALL));
+        if (heat < Molten.HOT) return Tell.Dial.of(Cue.Gauge.HEAT, liquidShare(),
+                new ItemStack(net.minecraft.world.item.Items.BLAZE_POWDER));
+        return null;
+    }
+
     private Tell.Dial reading() {
+        Tell.Dial thermal = thermalDial();
+        if (thermal != null) return thermal;
         return charge.isEmpty() ? Tell.Dial.of(Cue.Gauge.FILL, amount / (double) CAPACITY)
                 : Tell.Dial.of(Cue.Gauge.PROGRESS, meltShare(), charge);
     }
@@ -165,7 +191,7 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
     public void status(ServerPlayer player) {
         Tell.Dial dial = reading();
         boolean hot = level != null && CrucibleBlock.heated(level, worldPosition);
-        Cue.glance(player, worldPosition, dial.gauge(), dial.share(), charge);
+        Cue.glance(player, worldPosition, dial.gauge(), dial.share(), dial.holds().toArray(ItemStack[]::new));
         if (!hot) Cue.mark(player, worldPosition.below());
     }
 
@@ -181,10 +207,21 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
     void setMolten(@Nullable Molten m) {
         fluid = m == null ? null : m.fluid();
         amount = m == null ? 0 : m.amount();
+        heat = m == null ? Molten.HOT : m.heat();
+        frozen = m != null && m.frozen();
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CrucibleBlockEntity c) {
-        if (c.charge.isEmpty() || level.getGameTime() % 5 != 0 || !CrucibleBlock.heated(level, pos)) return;
+        if (level.getGameTime() % 5 != 0 || (c.amount == 0 && c.charge.isEmpty())) return;
+        boolean fired = CrucibleBlock.heated(level, pos);
+        if (c.amount > 0 && (fired ? c.heat < Molten.HOT : c.heat > 0)) {
+            Molten metal = c.molten();
+            if (metal == null) return;
+            c.setMolten(metal.advance(fired, 5));
+            c.changed();
+            return;
+        }
+        if (!fired || c.charge.isEmpty()) return;
         PotteryTables.Melting m = PotteryTables.melting(c.charge);
         if (m == null) return;
         c.progress += c.quick ? 10 : 5;
@@ -237,6 +274,8 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
             tag.putString("fluid", fluid.toString());
             tag.putInt("amount", amount);
             tag.putBoolean("dross", dross);
+            tag.putInt("heat", heat);
+            tag.putBoolean("frozen", frozen);
         }
         if (!charge.isEmpty()) tag.put("charge", charge.save(registries));
         tag.putInt("progress", progress);
@@ -248,6 +287,8 @@ public class CrucibleBlockEntity extends BlockEntity implements KeepsState, Tell
         super.loadAdditional(tag, registries);
         fluid = tag.contains("fluid") ? ResourceLocation.tryParse(tag.getString("fluid")) : null;
         amount = tag.getInt("amount");
+        heat = tag.contains("heat") ? Math.clamp(tag.getInt("heat"), 0, Molten.HOT) : Molten.HOT;
+        frozen = heat == 0 || (heat < Molten.HOT && tag.getBoolean("frozen"));
         dross = tag.getBoolean("dross");
         charge = tag.contains("charge") ? ItemStack.parseOptional(registries, tag.getCompound("charge")) : ItemStack.EMPTY;
         progress = tag.getInt("progress");

@@ -27,6 +27,47 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class CrucibleGameTest {
     private CrucibleGameTest() {}
 
+    @GameTest(template = "empty", timeoutTicks = 1000)
+    public static void coolAndRemelt(GameTestHelper h) {
+        if (!ModList.get().isLoaded("tconstruct")) { h.succeed(); return; }
+        BlockPos pot = new BlockPos(1, 2, 1), mouldAt = new BlockPos(3, 2, 1);
+        h.setBlock(pot.below(), Blocks.STONE);
+        h.setBlock(pot, PotteryRegistry.CRUCIBLE.get());
+        h.setBlock(mouldAt, PotteryRegistry.PICK_HEAD_MOULD.get());
+        com.cybersicilian.exile_core.gametest.BorderTicks.keep(h, pot, mouldAt);
+        CrucibleBlockEntity c = h.getBlockEntity(pot);
+        MouldBlockEntity mould = h.getBlockEntity(mouldAt);
+        Molten batch = new Molten(ResourceLocation.parse("tconstruct:molten_copper"), 180);
+        c.setMolten(batch);
+        ItemStack held = new ItemStack(PotteryRegistry.CRUCIBLE_ITEM.get());
+        ServerPlayer smith = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "remelt_test"));
+        h.runAfterDelay(300, () -> {
+            var dial = c.dial();
+            h.assertTrue(dial != null && dial.share() > 0.45 && dial.share() < 0.55
+                    && dial.holds().getFirst().is(Items.SNOWBALL), "Missing cooling reading");
+        });
+        h.runAfterDelay(610, () -> {
+            held.set(PotteryRegistry.MOLTEN.get(), c.molten());
+            h.assertTrue(c.frozen() && !mould.accepts(held), "Solid metal accepted");
+            mould.pour(smith, held);
+            h.assertTrue(mould.empty() && c.molten().equals(held.get(PotteryRegistry.MOLTEN.get())),
+                    "Cold pour changed the batch");
+            h.setBlock(pot.below(), Blocks.CAMPFIRE);
+        });
+        h.runAfterDelay(760, () -> {
+            held.set(PotteryRegistry.MOLTEN.get(), c.molten());
+            var dial = c.dial();
+            h.assertTrue(dial != null && dial.share() > 0.45 && dial.share() < 0.55
+                    && dial.holds().getFirst().is(Items.BLAZE_POWDER) && !mould.accepts(held),
+                    "Partial remelt should show heat and block pouring");
+        });
+        h.runAfterDelay(920, () -> {
+            held.set(PotteryRegistry.MOLTEN.get(), c.molten());
+            h.assertTrue(batch.equals(c.molten()) && mould.accepts(held), "Remelt lost metal or stayed locked");
+            h.succeed();
+        });
+    }
+
     @GameTest(template = "empty")
     public static void partialLiftAndShortPour(GameTestHelper h) {
         if (!ModList.get().isLoaded("tconstruct")) { h.succeed(); return; }
