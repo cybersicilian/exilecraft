@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:atomizer"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "TRT",
+    "SFS"
+  ],
+  "key": {
+    "F": {
+      "item": "exile_core:steel_machine_frame"
+    },
+    "G": {
+      "item": "exile_core:lead_glass"
+    },
+    "R": {
+      "item": "exile_core:resonance_coil"
+    },
+    "S": {
+      "item": "exile_core:cut_steel"
+    },
+    "T": {
+      "item": "exile_core:steel_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:atomizer",
+    "count": 1
+  }
+}

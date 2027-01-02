@@ -8,6 +8,8 @@
     {"id": "exile_core:formed_master", "required": false},
     {"id": "create:belt", "required": false},
     {"id": "exile_core:lumen_lens", "required": false},
-    {"id": "exile_core:quantum_illuminator", "required": false}
+    {"id": "exile_core:quantum_illuminator", "required": false},
+    {"id": "exile_core:atomizer", "required": false},
+    {"id": "exile_core:fabricator", "required": false}
   ]
 }

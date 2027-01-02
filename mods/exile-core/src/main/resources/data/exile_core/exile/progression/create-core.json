@@ -14322,6 +14322,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:atom_conduit",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:atomizer",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:beam_face",
       "act": 7,
       "change": "recipe",
@@ -14343,6 +14359,14 @@
       "station": "exile:grand_assembly_table"
     },
     {
+      "id": "exile_core:chemvault",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:drawing_bench",
       "act": 1,
       "change": "keep"
@@ -14354,6 +14378,14 @@
       "skill": "engineering",
       "level": 15,
       "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:fabricator",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:lumen_lens",

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:chemvault"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "FBR",
+    "SGS"
+  ],
+  "key": {
+    "B": {
+      "item": "exile_core:runeglass"
+    },
+    "F": {
+      "item": "exile_core:steel_machine_frame"
+    },
+    "G": {
+      "item": "exile_core:lead_glass"
+    },
+    "R": {
+      "item": "exile_core:resonance_coil"
+    },
+    "S": {
+      "item": "exile_core:cut_steel"
+    }
+  },
+  "result": {
+    "id": "exile_core:chemvault",
+    "count": 1
+  }
+}

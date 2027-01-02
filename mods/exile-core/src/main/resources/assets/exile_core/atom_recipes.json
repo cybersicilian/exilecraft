@@ -1,0 +1,290 @@
+{
+  "minecraft:stone": {
+    "grade": 1,
+    "atoms": {
+      "Si": 512,
+      "O": 2048,
+      "Al": 256,
+      "Ca": 256
+    }
+  },
+  "minecraft:dirt": {
+    "grade": 1,
+    "atoms": {
+      "Si": 128,
+      "O": 512,
+      "C": 128,
+      "H": 128,
+      "N": 32,
+      "P": 16,
+      "K": 16
+    }
+  },
+  "minecraft:sand": {
+    "grade": 2,
+    "atoms": {
+      "Si": 1024,
+      "O": 2048
+    }
+  },
+  "minecraft:glass": {
+    "grade": 2,
+    "atoms": {
+      "Si": 1024,
+      "O": 2048
+    }
+  },
+  "minecraft:quartz": {
+    "grade": 2,
+    "atoms": {
+      "Si": 1024,
+      "O": 2048
+    }
+  },
+  "minecraft:coal": {
+    "grade": 2,
+    "atoms": {
+      "C": 1024
+    }
+  },
+  "minecraft:coal_block": {
+    "grade": 2,
+    "atoms": {
+      "C": 9216
+    }
+  },
+  "minecraft:iron_ingot": {
+    "grade": 3,
+    "atoms": {
+      "Fe": 1024
+    }
+  },
+  "minecraft:iron_block": {
+    "grade": 3,
+    "atoms": {
+      "Fe": 9216
+    }
+  },
+  "minecraft:copper_ingot": {
+    "grade": 3,
+    "atoms": {
+      "Cu": 1024
+    }
+  },
+  "minecraft:copper_block": {
+    "grade": 3,
+    "atoms": {
+      "Cu": 9216
+    }
+  },
+  "minecraft:gold_ingot": {
+    "grade": 4,
+    "atoms": {
+      "Au": 8192
+    }
+  },
+  "minecraft:gold_block": {
+    "grade": 4,
+    "atoms": {
+      "Au": 73728
+    }
+  },
+  "minecraft:diamond": {
+    "grade": 5,
+    "atoms": {
+      "C": 65536
+    }
+  },
+  "minecraft:diamond_block": {
+    "grade": 5,
+    "atoms": {
+      "C": 589824
+    }
+  },
+  "chemlib:tin_ingot": {
+    "grade": 3,
+    "atoms": {
+      "Sn": 1024
+    }
+  },
+  "chemlib:tin_metal_block": {
+    "grade": 3,
+    "atoms": {
+      "Sn": 9216
+    }
+  },
+  "chemlib:silver_ingot": {
+    "grade": 3,
+    "atoms": {
+      "Ag": 2048
+    }
+  },
+  "chemlib:silver_metal_block": {
+    "grade": 3,
+    "atoms": {
+      "Ag": 18432
+    }
+  },
+  "chemlib:lead_ingot": {
+    "grade": 3,
+    "atoms": {
+      "Pb": 1024
+    }
+  },
+  "chemlib:lead_metal_block": {
+    "grade": 3,
+    "atoms": {
+      "Pb": 9216
+    }
+  },
+  "chemlib:nickel_ingot": {
+    "grade": 4,
+    "atoms": {
+      "Ni": 4096
+    }
+  },
+  "chemlib:nickel_metal_block": {
+    "grade": 4,
+    "atoms": {
+      "Ni": 36864
+    }
+  },
+  "chemlib:osmium_ingot": {
+    "grade": 5,
+    "atoms": {
+      "Os": 16384
+    }
+  },
+  "chemlib:osmium_metal_block": {
+    "grade": 5,
+    "atoms": {
+      "Os": 147456
+    }
+  },
+  "chemlib:aluminum_ingot": {
+    "grade": 5,
+    "atoms": {
+      "Al": 16384
+    }
+  },
+  "chemlib:aluminum_metal_block": {
+    "grade": 5,
+    "atoms": {
+      "Al": 147456
+    }
+  },
+  "chemlib:platinum_ingot": {
+    "grade": 5,
+    "atoms": {
+      "Pt": 16384
+    }
+  },
+  "chemlib:platinum_metal_block": {
+    "grade": 5,
+    "atoms": {
+      "Pt": 147456
+    }
+  },
+  "chemlib:titanium_ingot": {
+    "grade": 6,
+    "atoms": {
+      "Ti": 32768
+    }
+  },
+  "chemlib:titanium_metal_block": {
+    "grade": 6,
+    "atoms": {
+      "Ti": 294912
+    }
+  },
+  "chemlib:tungsten_ingot": {
+    "grade": 6,
+    "atoms": {
+      "W": 32768
+    }
+  },
+  "chemlib:tungsten_metal_block": {
+    "grade": 6,
+    "atoms": {
+      "W": 294912
+    }
+  },
+  "alloyed:steel_ingot": {
+    "grade": 4,
+    "atoms": {
+      "Fe": 1024,
+      "C": 1024
+    }
+  },
+  "alloyed:steel_block": {
+    "grade": 4,
+    "atoms": {
+      "Fe": 9216,
+      "C": 9216
+    }
+  },
+  "create:zinc_ingot": {
+    "grade": 3,
+    "atoms": {
+      "Zn": 1024
+    }
+  },
+  "create:zinc_block": {
+    "grade": 3,
+    "atoms": {
+      "Zn": 9216
+    }
+  },
+  "tconstruct:cobalt_ingot": {
+    "grade": 4,
+    "atoms": {
+      "Co": 8192
+    }
+  },
+  "ae2:silicon": {
+    "grade": 2,
+    "atoms": {
+      "Si": 1024
+    }
+  },
+  "minecraft:charcoal": {
+    "grade": 2,
+    "atoms": {
+      "C": 1024
+    }
+  },
+  "minecraft:gravel": {
+    "grade": 1,
+    "atoms": {
+      "Si": 512,
+      "O": 2048,
+      "Al": 256,
+      "Ca": 256
+    }
+  },
+  "minecraft:clay_ball": {
+    "grade": 1,
+    "atoms": {
+      "Al": 256,
+      "Si": 256,
+      "O": 1024
+    }
+  },
+  "minecraft:amethyst_shard": {
+    "grade": 2,
+    "atoms": {
+      "Si": 1024,
+      "O": 2048,
+      "Fe": 64
+    }
+  },
+  "minecraft:obsidian": {
+    "grade": 3,
+    "atoms": {
+      "Si": 2048,
+      "O": 4096,
+      "Mg": 256,
+      "Fe": 256
+    }
+  }
+}

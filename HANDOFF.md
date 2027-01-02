@@ -64,6 +64,10 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+[January 1 Checks](docs/handoff/january-1-checks.md)
+
+**2027-01-02 · [#3883](https://github.com/cybersicilian/exilecraft/issues/3883) · Nightly .11 Atom Machines.** [Chemvault, Atomizer and Fabricator](docs/materials/atom-machines.md) use the materials switch. Targeted Java compilation and isolated checks of 44 bills, 1,331 chamber sizes and all rotations passed. The two GameTests and the combined pack remain to be run.
+
 **2027-01-02 · [#3869](https://github.com/cybersicilian/exilecraft/issues/3869) · [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) · [#3877](https://github.com/cybersicilian/exilecraft/issues/3877) · Infinity and Production.** Act 6–9 fittings, the seven boss machines, eight World Engine wings, physical service routes, 86-part assembly, Recurrence challenges, five industrial builds and five Endless abilities are in source. See exile-core/infinity, exile-frontier/boss, exile-tinkers/infinity, libs/exile-rules/infinity and guide-automation.md. Seven recipe tests, 395 installation outputs, 13 frame layouts in four rotations, 256 service combinations and eight reward masks passed. The mod changes await compilation and gameplay verification. [#3873](https://github.com/cybersicilian/exilecraft/issues/3873) tracks matrix drift.
 
 **2027-01-02 · [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) · Nightly .11 Laser Optics.** Silvered Glass, Runeglass, five devices, per-face spell snapshots and arrival redstone are in source. Focused Java checks, pulse arithmetic and recipe checks passed. The combined pack still needs the [optics checks](docs/handoff/nightly-11-agenda.md#laser-power).
@@ -137,6 +141,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, [#3883](https://github.com/cybersicilian/exilecraft/issues/3883) — On the combined .11 build verify the three structures, atom conservation, study, shared withdrawals and the disabled path.
 
 - Agents, XL, [#3877](https://github.com/cybersicilian/exilecraft/issues/3877) — Exercise the seven service lines, bearing railway, commissioning and moon outpost. Verify the supply and recovery path for each stage.
 - Agents, XL, [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) — Complete the Dimensional Manifold and paired boss stages. Verify the five abilities and multiplayer rewards in the combined pack.
@@ -244,6 +250,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3883](https://github.com/cybersicilian/exilecraft/issues/3883) — Run the [Atom Machines sequence](docs/handoff/nightly-11-agenda.md#atom-machines) with the .11 release owner. Check study, stock recovery, automation and reloads.
 
 - [#3869](https://github.com/cybersicilian/exilecraft/issues/3869) — Verify the post–Act 3 production chains in survival, including the Enderic Laser and Bedrock Extractor.
 - [#3873](https://github.com/cybersicilian/exilecraft/issues/3873) — Check the missing iron pouring entry and reconcile the generated progression reports.
@@ -475,6 +483,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+- **Atom Machines (#3883).** Reuse MakeupData for identities and explicit game units for quantities. A complete bill settles in one tick, so no partial reservation survives a restart. Revalidate the connected route before each payment.
+
 - #3874 and #3877. Two challenges pay three ingots. Full operation uses ten ring ingots, seven suppliers and a second Seam endpoint. Keep each machine's stock and sockets recoverable. The tool's single catalyst selects its ability. Omniform takes custody of the other tools.
 
 - #3880. Hunter and Portable Laser shots enter registered optics on a paid hit. A relay takes the pulse in place of direct damage, mining or an explosion. Check both handheld modes, hunter targeting and ordinary hits in the next fork candidate.
@@ -513,6 +523,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 01:17 MST** · codex-mcp-client · `h-677e15` — Implemented .11 Chemvault, Atomizer, Fabricator and conduit. **Next:** Run atom_machines and the .11 checklist with the release owner, including .10 isolation, storage recovery and two concurrent Fabricators. **Issues:** opened #3883.
 
 - **2027-01-01 23:24 MST** · codex-mcp-client · `h-f1d696` — Landed 2472bb3fa9 for Nightly .11 laser optics, paired with 70a96fd943 spell adapters. **Next:** Run the #3879 .11 agenda alongside #3880. **Issues:** opened #3879.
 

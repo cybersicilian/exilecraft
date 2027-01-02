@@ -1,0 +1,60 @@
+{
+  "act": 7,
+  "controller": "C",
+  "requires_item": "exile_core:atomizer",
+  "layers": [
+    [
+      "SSSSS",
+      "SFFFS",
+      "SFFFS",
+      "SFFFS",
+      "SSSSS"
+    ],
+    [
+      "SGGGS",
+      "GAAAG",
+      "GBRBG",
+      "GAAAG",
+      "SGCGS"
+    ],
+    [
+      "SGGGS",
+      "GAAAG",
+      "GBRBG",
+      "GAAAG",
+      "SGPGS"
+    ],
+    [
+      "SGGGS",
+      "GAAAG",
+      "GBRBG",
+      "GAAAG",
+      "SGGGS"
+    ],
+    [
+      "SSSSS",
+      "SFFFS",
+      "SFFFS",
+      "SFFFS",
+      "SSSSS"
+    ]
+  ],
+  "keys": {
+    "A": "air",
+    "B": "exile_core:runeglass",
+    "F": "exile_core:steel_machine_frame",
+    "G": "exile_core:lead_glass",
+    "P": "exile_core:atom_conduit",
+    "R": "exile_core:resonance_coil",
+    "S": "exile_core:cut_steel"
+  },
+  "properties": {
+    "plan": {
+      "controller": "exile_core:atomizer"
+    }
+  },
+  "upgrades": {
+    "slots": 0,
+    "act": 7
+  }
+}

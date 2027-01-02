@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:fabricator"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "MLM",
+    "SFS"
+  ],
+  "key": {
+    "B": {
+      "item": "exile_core:runeglass"
+    },
+    "F": {
+      "item": "exile_core:steel_machine_frame"
+    },
+    "L": {
+      "item": "exile_core:thaumatic_lens"
+    },
+    "M": {
+      "item": "exile_core:silver_gear"
+    },
+    "S": {
+      "item": "exile_core:cut_steel"
+    }
+  },
+  "result": {
+    "id": "exile_core:fabricator",
+    "count": 1
+  }
+}

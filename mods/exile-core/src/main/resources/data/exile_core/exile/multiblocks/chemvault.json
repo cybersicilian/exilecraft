@@ -1,0 +1,86 @@
+{
+  "act": 7,
+  "controller": "C",
+  "requires_item": "exile_core:chemvault",
+  "layers": [
+    [
+      "SSSSSSS",
+      "SSSSSSS",
+      "SSSSSSS",
+      "SSSSSSS",
+      "SSSSSSS",
+      "SSSSSSS",
+      "SSSSSSS"
+    ],
+    [
+      "SGGGGGS",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "SIGCGOS"
+    ],
+    [
+      "SGGGGGS",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "SGGGGGS"
+    ],
+    [
+      "SGGGGGS",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "SGGGGGS"
+    ],
+    [
+      "SGGGGGS",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "SGGGGGS"
+    ],
+    [
+      "SGGGGGS",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "GAAAAAG",
+      "SGGGGGS"
+    ],
+    [
+      "SSSSSSS",
+      "SSSSSSS",
+      "SSSSSSS",
+      "SSSSSSS",
+      "SSSSSSS",
+      "SSSSSSS",
+      "SSSSSSS"
+    ]
+  ],
+  "keys": {
+    "A": "air",
+    "G": "exile_core:lead_glass",
+    "I": "exile_core:atom_conduit",
+    "O": "exile_core:atom_conduit",
+    "S": "exile_core:cut_steel"
+  },
+  "properties": {
+    "plan": {
+      "controller": "exile_core:chemvault"
+    }
+  },
+  "upgrades": {
+    "slots": 0,
+    "act": 7
+  }
+}

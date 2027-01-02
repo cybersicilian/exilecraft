@@ -1,0 +1,70 @@
+{
+  "act": 7,
+  "controller": "C",
+  "requires_item": "exile_core:fabricator",
+  "layers": [
+    [
+      "SSSSS",
+      "SFFFS",
+      "SFFFS",
+      "SFFFS",
+      "SFFFS",
+      "SFFFS",
+      "SSSSS"
+    ],
+    [
+      "SGGGS",
+      "GAAAG",
+      "GAAAG",
+      "GBLBG",
+      "GAAAG",
+      "GAAAG",
+      "SGCGS"
+    ],
+    [
+      "SGGGS",
+      "GAAAG",
+      "GAAAG",
+      "GBLBG",
+      "GAAAG",
+      "GAAAG",
+      "SGPGS"
+    ],
+    [
+      "SGGGS",
+      "GAAAG",
+      "GAAAG",
+      "GBLBG",
+      "GAAAG",
+      "GAAAG",
+      "SGGGS"
+    ],
+    [
+      "SSSSS",
+      "SFFFS",
+      "SFFFS",
+      "SFFFS",
+      "SFFFS",
+      "SFFFS",
+      "SSSSS"
+    ]
+  ],
+  "keys": {
+    "A": "air",
+    "B": "exile_core:runeglass",
+    "F": "exile_core:steel_machine_frame",
+    "G": "exile_core:lead_glass",
+    "L": "exile_core:thaumatic_lens",
+    "P": "exile_core:atom_conduit",
+    "S": "exile_core:cut_steel"
+  },
+  "properties": {
+    "plan": {
+      "controller": "exile_core:fabricator"
+    }
+  },
+  "upgrades": {
+    "slots": 0,
+    "act": 7
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "exile_core:block/fabricator_lit",
+    "side": "exile_core:block/steel_tiles",
+    "top": "exile_core:block/cut_steel"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:atom_conduit"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "GBG",
+    "SSS"
+  ],
+  "key": {
+    "B": {
+      "item": "exile_core:runeglass"
+    },
+    "G": {
+      "item": "exile_core:lead_glass"
+    },
+    "S": {
+      "item": "exile_core:cut_steel"
+    }
+  },
+  "result": {
+    "id": "exile_core:atom_conduit",
+    "count": 8
+  }
+}

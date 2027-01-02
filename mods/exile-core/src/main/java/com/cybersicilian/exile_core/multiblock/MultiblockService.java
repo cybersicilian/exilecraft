@@ -41,7 +41,11 @@ public final class MultiblockService implements MultiblockAccess {
 
     /** Whether everything a structure at {@code controller} could reach is loaded, so a check means something. */
     public static boolean loaded(ServerLevel level, BlockPos controller, MultiblockDefinition def) {
-        int r = def.reach();
+        return loaded(level, controller, def.reach());
+    }
+
+    /** Use a cached reach when a controller repeatedly checks an unchanged structure. */
+    public static boolean loaded(ServerLevel level, BlockPos controller, int r) {
         return level.hasChunksAt(controller.offset(-r, 0, -r), controller.offset(r, 0, r));
     }
 

@@ -1,0 +1,11 @@
+{
+  "exile_core:chemvault": {
+    "build": 16
+  },
+  "exile_core:atomizer": {
+    "build": 16
+  },
+  "exile_core:fabricator": {
+    "build": 16
+  }
+}

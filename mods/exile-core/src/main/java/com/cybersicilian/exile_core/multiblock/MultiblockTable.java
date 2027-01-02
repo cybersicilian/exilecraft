@@ -31,7 +31,10 @@ public final class MultiblockTable extends SimpleJsonResourceReloadListener {
         com.cybersicilian.exile_core.multiblock.form.FrameComponentTable.apply(rm, files);
         files.forEach((id, json) -> {
             try {
-                out.put(id, MultiblockDefinition.parse(id, json.getAsJsonObject()));
+                var root = json.getAsJsonObject();
+                if (root.has("requires_item") && !net.minecraft.core.registries.BuiltInRegistries.ITEM
+                        .containsKey(ResourceLocation.parse(root.get("requires_item").getAsString()))) return;
+                out.put(id, MultiblockDefinition.parse(id, root));
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad multiblock file {}: {}", id, ex.getMessage());
             }

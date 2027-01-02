@@ -29,6 +29,7 @@ public final class MultiblockRegistry {
         com.cybersicilian.exile_core.multiblock.form.FrameComponent.init(modBus);
         FrameGuide.init(modBus);
         StorehouseRegistry.init(modBus);
+        com.cybersicilian.exile_core.chemistry.atoms.AtomBlocks.init(modBus);
         com.cybersicilian.exile_core.multiblock.factory.FactoryRegistry.init(modBus);
         com.cybersicilian.exile_core.multiblock.form.FormRegistry.init(modBus);
         com.cybersicilian.exile_core.multiblock.upgrade.UpgradeBlocks.init(modBus);   // #2404

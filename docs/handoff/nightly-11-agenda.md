@@ -6,6 +6,14 @@ January 2, 2027. Ian added laser power, genetics and the Act 7 Gene Lab to the .
 
 Use the [Lab Bench](../materials/lab-bench.md) for experiments, Veil Series discovery and private observations. Verify specimen processing, crate batches, material properties, spell contacts and Tinkers facings under [#3859](https://github.com/cybersicilian/exilecraft/issues/3859). Check that each character sees only their own notes after reload.
 
+## Atom Machines
+
+[#3883](https://github.com/cybersicilian/exilecraft/issues/3883) · Use the [Chemvault, Atomizer and Fabricator guide](../materials/atom-machines.md) with the Material Discovery switch on both sides. Verify that the three blocks, recipes and previews are absent with the switch off.
+
+- [ ] Craft and form the three controllers. Connect both routes. Feed sand and study eight glass, including a reload at seven. Check the stored silicon and oxygen, FE costs and one complete glass output.
+- [ ] Expand the chamber with stock inside. Check a broken shell, a smaller overfull vault and a full output. Connect two Fabricators to one outlet and check that one bill pays for exactly one product. Reload with a queued order and interrupt the route.
+- [ ] Verify grade and skill gates, a second untrained machine, altered stacks, hopper faces, laser input and controller recovery in the combined pack.
+
 ## Storehouse Network
 
 [#3882](https://github.com/cybersicilian/exilecraft/issues/3882) · Enable `-Dexile.storage11=true` on both sides of the disposable .11 world. The switch defaults to off. The [storage design](http://exo/office/o-36e8b59aedac) starts with physical stores and builds on AE2.

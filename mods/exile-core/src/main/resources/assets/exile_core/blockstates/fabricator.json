@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "exile_core:block/fabricator",
+      "y": 0
+    },
+    "facing=north,formed=true": {
+      "model": "exile_core:block/fabricator_lit",
+      "y": 0
+    },
+    "facing=east,formed=false": {
+      "model": "exile_core:block/fabricator",
+      "y": 90
+    },
+    "facing=east,formed=true": {
+      "model": "exile_core:block/fabricator_lit",
+      "y": 90
+    },
+    "facing=south,formed=false": {
+      "model": "exile_core:block/fabricator",
+      "y": 180
+    },
+    "facing=south,formed=true": {
+      "model": "exile_core:block/fabricator_lit",
+      "y": 180
+    },
+    "facing=west,formed=false": {
+      "model": "exile_core:block/fabricator",
+      "y": 270
+    },
+    "facing=west,formed=true": {
+      "model": "exile_core:block/fabricator_lit",
+      "y": 270
+    }
+  }
+}

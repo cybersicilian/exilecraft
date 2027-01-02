@@ -136,9 +136,16 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
                 && MachinePlates.watched(level,worldPosition)) machineHost().ifPresent(MachineHost::refreshPlate);
     }
 
+    /** A variable structure can resolve its current dimensions before the normal shape check. */
+    protected void survey(ServerLevel level) {}
+
+    /** Maximum reach across all dimensions, including a structure that has yet to form. */
+    protected int watchReach(int base) { return base; }
+
     /** Re-reads the shape now. Does nothing when the footprint is not all loaded (it cannot be judged). */
     public final void recheck() {
         if (!(level instanceof ServerLevel sl)) return;
+        survey(sl);
         Optional<MultiblockDefinition> def = definition();
         if (def.isEmpty() || !MultiblockService.loaded(sl, worldPosition, def.get())) {
             frameSite.close();
@@ -245,7 +252,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level instanceof ServerLevel sl) definition().ifPresentOrElse(d -> MultiblockWatcher.track(sl, worldPosition, d.reach() + UPGRADE_WATCH),
+        if (level instanceof ServerLevel sl) definition().ifPresentOrElse(d -> MultiblockWatcher.track(sl, worldPosition, watchReach(d.reach()) + UPGRADE_WATCH),
                 () -> MultiblockWatcher.track(sl, worldPosition, 8));
     }
 
