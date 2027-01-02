@@ -94,7 +94,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
 
-2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 13,448 item and 55 fluid bills in .10.2. All vanilla plank alternatives quantified. All 250 vanilla stonecutting routes checked offline. Copper and red nether brick retain substrate-first profiles. Unfired mud retains paid dirt stock. Large independent ingredient sets checked per element. Recheck live tags, components and unsupported providers before approval.
+2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 13,448 item and 55 fluid bills in .10.2. All vanilla plank alternatives quantified. All 250 vanilla stonecutting routes checked offline. Copper and red nether brick retain substrate-first profiles. Unfired mud retains paid dirt stock. Large independent ingredient sets checked per element. Trim evidence required for every recipe, template, base and addition. Pending Java compilation and live capture. Recheck other components and unsupported providers before approval.
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -612,6 +612,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 12:52 MST** · me · `h-551d6b` — Patch a726921c2 accounts for current trim and requires runtime assembly evidence. **Next:** Check actual smithing and replacement at authorized registry run.
 
 - **2027-01-02 12:47 MST** · me · `h-ea1771` — Patch 6c9565d02 adds equipment, workstations and nine smithing transforms. **Next:** Audit trim stacks, special recipes, missing food and remaining providers before #3889 approval.
 

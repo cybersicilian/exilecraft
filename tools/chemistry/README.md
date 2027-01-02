@@ -60,3 +60,9 @@ Game pigments model carbon black, calcite, mineral blue and organic colors. Flow
 Stone tools retain the shared cobblestone substrate. Chainmail uses one iron bar per armor position and horse armor uses seven units of its material. Each upgrade retains the diamond base and the netherite ingot. Template duplication pays seven diamonds and a backing per additional copy. The upgrade consumes its template. The template need not survive in the item.
 
 Only fixed single-result smithing transformations with ordinary item or tag inputs are modeled here. Unchanged components on the base cancel. Result component patches, multi-output transformations and trim recipes still require separate validation. Dynamic stack coverage remains mandatory.
+
+## Armor Trim Evidence
+
+The runtime snapshot records `trims[recipe][template][base][addition]` with per-element totals from the actual smithing output. Each compatible registered material is applied to a fresh trimmable base. Successive materials are also applied over a hidden previous trim and compared with the fresh output. The hidden version must have identical quantities.
+
+The audit requires all ingredient choices to have quantities and every observed output to equal the untrimmed base plus one new material. Spent templates and replaced coatings are discarded. Missing registry matches, omitted samples, unknown remainders and component mismatches block signoff. Re-run the registry capture after code, tag or recipe changes. Synthetic samples are only for testing the checker.

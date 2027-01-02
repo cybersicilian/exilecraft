@@ -250,10 +250,46 @@ def expand(row, tags, remainders, *, audit_bills=None):
             yield Outcome(consumed, sum(branch, Counter()), back, catalysts, Counter())
 
 
-def audit(recipes, bills, tags, remainders):
+def check_trims(row, tags, remainders, bills, evidence):
+    """Require the observed single output to equal the base plus the new coating.
+
+    This is stricter than the surplus check. No template or previous trim may
+    subsidize the result. Replacing a coating discards the old one.
+    """
+    fields(row, "type template base addition")
+    if not isinstance(evidence, dict) or not evidence:
+        raise Unsupported("missing trim evidence")
+
+    def members(role):
+        fields(row[role], "item tag")
+        keys = []
+        for choice in options(row[role], tags):
+            key, count = next(iter(choice.items()))
+            if count != 1 or key in remainders:
+                raise Unsupported("unexpected trim ingredient " + key)
+            keys.append(key)
+        return keys
+
+    slots = [members(role) for role in ("template", "base", "addition")]
+    missing = sorted(k for k in set().union(*slots) if not bills.get(k))
+    if missing:
+        raise MissingStock(missing)
+    for template, base, material in product(*slots):
+        expected = Counter(bills[base])
+        expected.update(bills[material])
+        actual = vector(evidence[template][base][material], expected.keys())
+        if actual != expected:
+            raise Unsupported(f"trim quantity mismatch {base} + {material}")
+
+
+def audit(recipes, bills, tags, remainders, *, trims=None):
     for name, row in recipes.items():
         try:
-            for index, outcome in enumerate(expand(row, tags, remainders, audit_bills=bills)):
+            if row["type"] == "minecraft:smithing_trim":
+                check_trims(row, tags, remainders, bills, (trims or {}).get(name))
+                continue
+            branches = expand(row, tags, remainders, audit_bills=bills)
+            for index, outcome in enumerate(branches):
                 required = set().union(outcome.inputs, outcome.outputs, outcome.returns,
                                        outcome.catalysts, outcome.waste)
                 missing = sorted(k for k in required if not bills.get(k))

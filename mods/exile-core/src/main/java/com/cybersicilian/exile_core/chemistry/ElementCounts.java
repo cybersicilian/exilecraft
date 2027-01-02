@@ -76,6 +76,13 @@ public final class ElementCounts {
         var base = ROWS.get(key);
         if (base == null || !base.keySet().containsAll(MakeupData.of(stack).elements())) return Map.of();
         var counts = new LinkedHashMap<>(base);
+        var trim = stack.get(DataComponents.TRIM);
+        if (trim != null) {
+            var ingredient = trim.material().value().ingredient().value();
+            var coating = ROWS.get(BuiltInRegistries.ITEM.getKey(ingredient).toString());
+            if (coating == null || coating.isEmpty()) return Map.of();
+            coating.forEach((symbol, amount) -> counts.merge(symbol, amount, Amount::plus));
+        }
         var contents = stack.get(DataComponents.CONTAINER);
         if (contents != null && !add(counts, contents.nonEmptyItems(), depth)) return Map.of();
         var bundle = stack.get(DataComponents.BUNDLE_CONTENTS);

@@ -28,7 +28,8 @@ def check(snapshot, bills):
         except (KeyError, ValueError, TypeError, AttributeError) as error:
             yield name, None, "unsupported", str(error)
             continue
-        yield from audit({name: row}, bills, snapshot["tags"], snapshot["remainders"])
+        yield from audit({name: row}, bills, snapshot["tags"], snapshot["remainders"],
+                         trims=snapshot.get("trims"))
 
 
 def main():
