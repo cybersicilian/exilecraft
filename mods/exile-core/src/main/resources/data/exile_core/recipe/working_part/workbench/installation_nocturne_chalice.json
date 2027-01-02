@@ -11,7 +11,7 @@
       "tag": "c:ingots/gold"
     },
     "A": {
-      "item": "minecraft:obsidian"
+      "item": "exile_core:silvered_glass"
     },
     "B": {
       "item": "neovitae:sands_of_vitae"

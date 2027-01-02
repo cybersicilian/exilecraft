@@ -17,7 +17,7 @@
   ],
   "key": {
     "B": {
-      "item": "minecraft:brick"
+      "item": "exile_core:firebricks"
     },
     "A": {
       "item": "chemlib:hydroxylapatite"

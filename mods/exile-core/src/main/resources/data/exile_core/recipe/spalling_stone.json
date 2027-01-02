@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "SFS",
-    "SSS"
+    "SWS"
   ],
   "key": {
     "S": {
@@ -11,6 +11,9 @@
     },
     "F": {
       "item": "minecraft:flint"
+    },
+    "W": {
+      "item": "exile_core:wooden_frame"
     }
   },
   "result": {

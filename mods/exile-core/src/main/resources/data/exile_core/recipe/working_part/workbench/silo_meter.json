@@ -13,7 +13,7 @@
       "tag": "c:rods/iron"
     },
     "B": {
-      "item": "create:cogwheel"
+      "item": "exile_core:wooden_peg"
     }
   },
   "result": {

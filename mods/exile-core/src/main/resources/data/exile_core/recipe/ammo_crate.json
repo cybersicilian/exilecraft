@@ -3,10 +3,11 @@
   "category": "misc",
   "pattern": [
     "PNP",
-    "P P",
+    "F F",
     "PNP"
   ],
   "key": {
+    "F": { "item": "exile_core:wooden_frame" },
     "P": {
       "tag": "minecraft:planks"
     },

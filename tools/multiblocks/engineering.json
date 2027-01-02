@@ -157,7 +157,8 @@
       "A": "exile_core:bronze_gear"
     },
     "quench_nozzle": {
-      "A": "create:fluid_valve"
+      "A": "create:fluid_valve",
+      "B": "exile_core:steel_rod"
     },
     "scrubber_packing": {
       "A": "create:fluid_pipe",
@@ -179,28 +180,31 @@
       "D": "immersiveengineering:component_steel"
     },
     "phase_insulator": {
-      "D": "ae2:quartz_glass"
+      "D": "exile_core:lead_glass"
     },
     "descent_pawl": {
       "D": "oritech:carbon_fibre_strands"
     },
     "pearl_separator": {
-      "D": "ae2:engineering_processor"
+      "D": "ae2:engineering_processor",
+      "A": "exile_core:sapphire_glass"
     },
     "collimator": {
-      "D": "oritech:enderic_lens"
+      "D": "oritech:enderic_lens",
+      "A": "exile_core:lead_glass"
     },
     "vacuum_header": {
       "D": "immersiveengineering:radiator"
     },
     "flux_shutter": {
-      "D": "oritech:processing_unit"
+      "D": "oritech:processing_unit",
+      "B": "exile_core:lead_glass"
     },
     "acid_sight_glass": {
       "D": "oritech:polymer_resin"
     },
     "sintering_element": {
-      "D": "tfmg:fireproof_brick",
+      "D": "exile_core:firebricks",
       "C": "pantographsandwires:graphite_ingot",
       "B": "createaddition:electrum_wire"
     },
@@ -232,7 +236,7 @@
       "D": "tfmg:fireproof_brick"
     },
     "lehr_damper": {
-      "B": "minecraft:terracotta"
+      "B": "exile_core:firebricks"
     },
     "digester_valve": {
       "C": "create:fluid_valve",
@@ -247,7 +251,8 @@
       "B": "exile_core:bronze_gear"
     },
     "vapour_riser": {
-      "A": "create:fluid_pipe"
+      "A": "create:fluid_pipe",
+      "B": "exile_core:silvered_glass"
     },
     "loom_heddle": {
       "A": "exile_core:steel_gear",
@@ -258,7 +263,8 @@
       "D": "immersiveengineering:component_steel"
     },
     "spirit_trap": {
-      "D": "ars_nouveau:source_gem_block"
+      "D": "ars_nouveau:source_gem_block",
+      "B": "exile_core:silvered_glass"
     },
     "ion_grid": {
       "D": "pantographsandwires:graphite_ingot"
@@ -295,7 +301,17 @@
     "surge_arrester": {
       "C": "minecraft:lightning_rod",
       "D": "createaddition:capacitor",
-      "B": "oritech:superconductor"
+      "B": "oritech:superconductor",
+      "A": "exile_core:silver_wire"
+    },
+    "silo_meter": {
+      "B": "exile_core:wooden_peg"
+    },
+    "cleaving_guide": {
+      "B": "exile_core:steel_rod"
+    },
+    "spirit_baffle": {
+      "B": "exile_core:starglass_shard"
     }
   },
   "structure": {
@@ -331,10 +347,7 @@
         "minecraft:oak_planks",
         "#minecraft:planks"
       ],
-      "K": [
-        "minecraft:oak_planks",
-        "#minecraft:planks"
-      ],
+      "K": "exile_core:primitive_machine_frame",
       "R": [
         "minecraft:oak_stairs",
         "#minecraft:wooden_stairs"
@@ -348,10 +361,7 @@
       ]
     },
     "spring_house": {
-      "W": [
-        "minecraft:terracotta",
-        "minecraft:bricks"
-      ],
+      "W": "exile_core:kiln_bricks",
       "P": [
         "minecraft:oak_fence",
         "#minecraft:wooden_fences"
@@ -368,11 +378,7 @@
       ]
     },
     "curing_chamber": {
-      "W": [
-        "minecraft:packed_mud",
-        "minecraft:terracotta",
-        "minecraft:mud_bricks"
-      ],
+      "W": "exile_core:kiln_bricks",
       "P": [
         "minecraft:stripped_spruce_log",
         "minecraft:stripped_oak_log",
@@ -404,10 +410,7 @@
       ]
     },
     "greenhouse": {
-      "F": [
-        "minecraft:terracotta",
-        "minecraft:bricks"
-      ],
+      "F": "exile_core:kiln_bricks",
       "P": [
         "minecraft:stripped_oak_log",
         "#minecraft:logs"
@@ -422,10 +425,7 @@
       ]
     },
     "milking_parlour": {
-      "L": [
-        "minecraft:bricks",
-        "minecraft:smooth_stone"
-      ],
+      "L": "exile_core:kiln_bricks",
       "W": [
         "minecraft:spruce_planks",
         "#minecraft:planks"
@@ -436,13 +436,11 @@
       ]
     },
     "glazing_lehr": {
-      "B": "tfmg:fireproof_bricks"
+      "B": "exile_core:firebricks",
+      "a": "exile_core:kiln_bricks"
     },
     "pulp_beater": {
-      "B": [
-        "minecraft:smooth_stone",
-        "minecraft:terracotta"
-      ]
+      "B": "exile_core:kiln_bricks"
     },
     "abattoir": {
       "S": [
@@ -560,9 +558,9 @@
       "H": "create:andesite_casing"
     },
     "great_cauldron": {
-      "C": "minecraft:terracotta",
+      "C": "exile_core:firebricks",
       "B": [
-        "tfmg:fireproof_bricks",
+        "exile_core:firebricks",
         "immersiveengineering:blastbrick_reinforced"
       ]
     },
@@ -653,10 +651,7 @@
         "minecraft:deepslate",
         "minecraft:polished_deepslate"
       ],
-      "W": [
-        "minecraft:terracotta",
-        "minecraft:bricks"
-      ],
+      "W": "exile_core:steel_bricks",
       "R": [
         "immersiveengineering:steel_scaffolding_standard",
         "create:metal_girder",

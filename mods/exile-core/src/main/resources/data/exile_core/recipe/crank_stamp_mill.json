@@ -11,7 +11,7 @@
       "tag": "minecraft:logs"
     },
     "R": {
-      "tag": "c:rods/wooden"
+      "item": "exile_core:spalling_stone"
     },
     "I": {
       "tag": "c:ingots/copper"

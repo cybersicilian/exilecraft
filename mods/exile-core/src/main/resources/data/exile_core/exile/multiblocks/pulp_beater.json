@@ -12,10 +12,7 @@
     ]
   ],
   "keys": {
-    "B": [
-      "minecraft:smooth_stone",
-      "minecraft:terracotta"
-    ],
+    "B": "exile_core:kiln_bricks",
     "S": "minecraft:oak_log",
     "C": "exile_core:beater_roll",
     "a": "create:andesite_casing",

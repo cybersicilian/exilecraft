@@ -15,7 +15,7 @@
       "item": "create:fluid_pipe"
     },
     "B": {
-      "item": "create:metal_girder"
+      "item": "exile_core:steel_grate"
     }
   },
   "result": {

@@ -17,7 +17,7 @@
       "tag": "exile_core:cordage"
     },
     "S": {
-      "tag": "c:rods/wooden"
+      "item": "exile_core:sawhorse"
     },
     "P": {
       "tag": "minecraft:planks"

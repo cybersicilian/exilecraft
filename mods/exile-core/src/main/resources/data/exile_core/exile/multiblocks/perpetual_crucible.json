@@ -49,7 +49,7 @@
     "T": "exile_core:blast_furnace",
     "I": "exile_frontier:prismium_block",
     "S": "exile_core:starsteel_block",
-    "R": "minecraft:bricks",
+    "R": "exile_core:firebricks",
     "B": "minecraft:crying_obsidian"
   },
   "form": {

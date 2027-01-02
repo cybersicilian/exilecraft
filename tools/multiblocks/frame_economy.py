@@ -16,12 +16,12 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path('mods/exile-core/src/main/resources/data/exile_core')
 TIERS = {
-    'primitive': (0, 2, ['WSW', 'LWL'], {'W':'minecraft:planks','S':'minecraft:stone_crafting_materials','L':'c:leathers'}),
-    'brass': (1, 4, ['RPR', 'S S', 'RPR'], None),
-    'bronze': (3, 4, ['SRRS', 'P  P', 'SRRS'], None),
-    'steel': (4, 6, ['SRRS', 'RP R', 'R PR', 'SRRS'], None),
-    'cobalt': (5, 8, ['SRPRS', 'RR RR', 'P   P', 'RR RR', 'SRPRS'], None),
-    'duratium': (8, 12, ['SRPPRS', 'RSRRSR', 'PR  RP', 'PR  RP', 'RSRRSR', 'SRPPRS'], None),
+    'primitive': (0, 2, ['WSW', 'LFL'], {'W':'minecraft:planks','S':'minecraft:stone_crafting_materials','L':'c:leathers'}),
+    'brass': (1, 4, ['RPR', 'SFS', 'RPR'], None),
+    'bronze': (3, 4, ['SRRS', 'PF P', 'SRRS'], None),
+    'steel': (4, 6, ['SRRS', 'RPFR', 'R PR', 'SRRS'], None),
+    'cobalt': (5, 8, ['SRPRS', 'RR RR', 'P F P', 'RR RR', 'SRPRS'], None),
+    'duratium': (8, 12, ['SRPPRS', 'RSRRSR', 'PRF RP', 'PR  RP', 'RSRRSR', 'SRPPRS'], None),
 }
 
 
@@ -53,6 +53,8 @@ def run(root, output):
         result = recipe['result']
         if expected is None:
             expected = {k: 'c:' + name + '/' + grade for k, name in [('R','rods'),('P','plates'),('S','screws')]}
+        prior = 'wooden_frame' if grade == 'primitive' else tuple(TIERS)[tuple(TIERS).index(grade)-1] + '_machine_frame'
+        expected = {**expected, 'F': 'item:exile_core:' + prior}
         actual = {k: v.get('tag', 'item:' + v.get('item', '')) for k, v in recipe['key'].items()}
         if recipe.get('type') != 'exile_core:shaped' or recipe['pattern'] != pattern or result != {'id': rid, 'count': count} or actual != expected:
             issues.append(f'{rid}: recipe differs from six-tier specification: {recipe}')
@@ -77,7 +79,8 @@ def run(root, output):
     if len(ids) != len(set(ids)):
         issues.append('duplicate layout IDs')
     found_sites = {r['id'].split(':', 1)[-1].split('/')[-1] for r in layouts} & set(site_names)
-    if len(layouts) != 105 or len(found_sites) != 15 or found_sites != set(site_names):
+    designs = set(read(data / 'exile/interface_frames.json')) | set(read(data / 'exile/site_frames.json'))
+    if set(ids) != designs or found_sites != set(site_names):
         issues.append(f'coverage: {len(layouts)} layouts; sites found {len(found_sites)}; missing {sorted(set(site_names)-found_sites)}')
     fields = ['design_id','kind','size','design','grade','frames','recipe_id','yield','batches','crafted','excess','line_item_costs','recipe_act','progression_station','progression_skill','progression_level','station','station_grade','station_ring','station_act','station_skill','station_level','station_workroom','station_parts','station_formed']
     output.parent.mkdir(parents=True, exist_ok=True)

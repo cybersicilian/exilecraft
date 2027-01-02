@@ -11,7 +11,7 @@
       "tag": "c:plates/brass"
     },
     "S": {
-      "tag": "c:screws"
+      "item": "exile_core:brass_machine_frame"
     },
     "K": {
       "tag": "c:ingots/cast_iron"

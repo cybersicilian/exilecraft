@@ -1,1 +1,1 @@
-{"type":"exile_core:shaped","category":"misc","pattern":["PPP","RCR","PLP"],"key":{"P":{"tag":"minecraft:planks"},"R":{"tag":"c:rods/wooden"},"C":{"item":"exile_tinkers:cordage"},"L":{"tag":"c:leathers"}},"result":{"id":"exile_core:wooden_operator_panel","count":1}}
+{"type":"exile_core:shaped","category":"misc","pattern":["PPP","RCR","PLP"],"key":{"P":{"tag":"minecraft:planks"},"R":{"item":"exile_core:wooden_peg"},"C":{"item":"exile_tinkers:cordage"},"L":{"tag":"c:leathers"}},"result":{"id":"exile_core:wooden_operator_panel","count":1}}

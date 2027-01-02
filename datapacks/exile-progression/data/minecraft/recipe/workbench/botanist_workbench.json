@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "exile_core:prep_table"
+    },
+    "/": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "item": "minecraft:flower_pot"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "S#S",
+    "/ /"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:botanist_workbench"
+  },
+  "type": "minecraft:crafting_shaped"
+}

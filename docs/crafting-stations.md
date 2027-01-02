@@ -9,6 +9,21 @@ and [#723](https://github.com/cybersicilian/exilecraft/issues/723) (4x4, 5x5, 6x
 and the tier sets the ring each bench works to. The artisan processes (kitchen, Arcana, smithy, lab, apothecary, textile,
 and real carpentry under the carpenter's shop, #1187) get no grid: a parts tray and their own hands-on steps.
 
+## Workshop Progression
+
+Make Wooden Frames from sticks and cordage. Use them for the first Workbench, Sawhorse and Spalling Stone.
+Set the Sawhorse into a Carpenter’s Table or Crank Sawmill. Put a Spalling Stone in a Quern, Mason Table
+or Crank Stamp Mill. A Sewing Table supplies the bed of a Loom Table. Fit the Bench Vise into a
+Tinkering Table or Gunsmith’s Vise.
+
+A pit-fired Clay Cauldron lines the first Alchemy Bench, Retort and iron Cauldron. Bind two fired Roof
+Shingles with a tray of Unfired Bricks to make four Kiln Bricks. These line the Chemist’s Bench and
+Roasting Hearth. Fire spare Kiln Bricks through a built Kiln Hatch for Firebricks. Keep them for the
+Blast Furnace, Anvil, Glassblower, Electric Heater and hotter industrial linings.
+
+For the frame sequence and batch sizes see [Structural Grades](multiblocks/machine-interfaces.md#structural-grades).
+Keep the previous installation running while you craft its successor. Each recipe consumes loose parts.
+
 ## The rule
 
 1. **Grids for general crafting, processes for the artisans.** The crafting stump stays the Act 0 grid (Ian's card,

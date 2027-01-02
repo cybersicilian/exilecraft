@@ -11,7 +11,7 @@
     "SSSSS",
     "S M S",
     "  C  ",
-    " SSS "
+    " SFS "
   ],
   "key": {
     "S": {
@@ -22,6 +22,9 @@
     },
     "C": {
       "item": "oritech:machine_core_1"
+    },
+    "F": {
+      "item": "exile_core:steel_machine_frame"
     }
   },
   "result": {

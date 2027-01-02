@@ -11,7 +11,7 @@
       "tag": "minecraft:small_flowers"
     },
     "S": {
-      "tag": "c:cobblestones"
+      "item": "exile_core:kiln_bricks"
     }
   },
   "result": {

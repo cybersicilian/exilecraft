@@ -4,6 +4,9 @@
   "ingredients": [
     {
       "item": "minecraft:cauldron"
+    },
+    {
+      "item": "exile_core:clay_cauldron"
     }
   ],
   "result": {

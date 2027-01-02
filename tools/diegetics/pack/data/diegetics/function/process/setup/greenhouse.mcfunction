@@ -1,5 +1,5 @@
 # Builds exile_core:greenhouse before the player; called by process/greenhouse turned to their heading.
-fill ^2 ^-1 ^2 ^-2 ^-1 ^6 minecraft:bricks
+fill ^2 ^-1 ^2 ^-2 ^-1 ^6 exile_core:kiln_bricks
 fill ^1 ^-1 ^3 ^-1 ^-1 ^5 minecraft:farmland[moisture=7]
 setblock ^0 ^-1 ^4 minecraft:water
 fill ^2 ^0 ^2 ^-2 ^1 ^6 minecraft:glass

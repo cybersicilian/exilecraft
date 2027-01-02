@@ -11,7 +11,7 @@
       "tag": "minecraft:planks"
     },
     "S": {
-      "tag": "c:rods/wooden"
+      "item": "exile_core:wooden_frame"
     }
   },
   "result": {

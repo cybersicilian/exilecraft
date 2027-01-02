@@ -104,7 +104,7 @@ def collect():
         recipe = read(HERE.parents[1] / path)
         row = add('frame', 'exile_core:' + name, path, recipe, act=act)
         assert recipe['pattern'] == pattern and recipe['result']['count'] == count, path
-        assert set(recipe['key']) == set('WSL' if metal == 'primitive' else 'RPS'), path
+        assert set(recipe['key']) == set('WSLF' if metal == 'primitive' else 'RPSF'), path
         row.update(construction=recipe['pattern'], materials=recipe['key'], function='Machine Frame',
                    yield_count=count, grade=metal)
     for role, panel in PANELS.items():

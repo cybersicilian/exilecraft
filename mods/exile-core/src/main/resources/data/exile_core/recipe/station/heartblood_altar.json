@@ -14,7 +14,7 @@
       "tag": "exile_core:ritual_root"
     },
     "S": {
-      "item": "minecraft:stone_bricks"
+      "item": "exile_core:kiln_bricks"
     },
     "A": {
       "tag": "c:gems/amethyst"

@@ -21,10 +21,7 @@
   ],
   "keys": {
     "C": "exile_core:rain_cistern",
-    "W": [
-      "minecraft:terracotta",
-      "minecraft:bricks"
-    ],
+    "W": "exile_core:kiln_bricks",
     "S": "create:fluid_pipe",
     "P": [
       "minecraft:oak_fence",

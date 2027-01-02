@@ -11,7 +11,7 @@
       "tag": "c:plates/iron"
     },
     "B": {
-      "tag": "c:plates/brass"
+      "item": "exile_core:brass_wire"
     },
     "H": {
       "item": "minecraft:hopper"

@@ -49,7 +49,8 @@ public final class FrameStockCheck {
     private static FormSpec spec(JsonObject form) {
         var parts = new HashMap<Character, String>();
         form.getAsJsonObject("parts").entrySet().forEach(e -> parts.put(e.getKey().charAt(0), e.getValue().getAsString()));
-        return new FormSpec(form.has("tool") ? form.get("tool").getAsString() : null, form.get("model").getAsString(),
+        return new FormSpec(form.has("tool") ? form.get("tool").getAsString() : null,
+                form.has("model") ? form.get("model").getAsString() : null,
                 parts, form.has("group") ? form.get("group").getAsString() : null, names(form, "keep"));
     }
 

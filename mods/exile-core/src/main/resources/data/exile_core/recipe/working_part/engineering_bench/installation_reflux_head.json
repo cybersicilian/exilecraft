@@ -14,7 +14,7 @@
       "item": "create:fluid_pipe"
     },
     "B": {
-      "item": "create:copper_sheet"
+      "item": "exile_core:silver_wire"
     }
   },
   "result": {

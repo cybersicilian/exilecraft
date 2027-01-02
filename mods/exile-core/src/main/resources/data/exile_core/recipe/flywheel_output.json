@@ -17,7 +17,7 @@
       "item": "create:shaft"
     },
     "B": {
-      "item": "create:brass_casing"
+      "item": "exile_core:brass_machine_frame"
     },
     "M": {
       "item": "create:precision_mechanism"

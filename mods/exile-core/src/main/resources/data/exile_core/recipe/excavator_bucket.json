@@ -13,7 +13,7 @@
       "tag": "c:plates/steel"
     },
     "B": {
-      "item": "minecraft:piston"
+      "item": "exile_core:steel_gear"
     }
   },
   "result": {

@@ -60,7 +60,11 @@ def family(name, frame):
 
 
 def act(frame):
-    return frame["act"] if "act" in frame else frame["upgrades"]["act"]
+    if "act" in frame:
+        return frame["act"]
+    if "upgrades" in frame and "act" in frame["upgrades"]:
+        return frame["upgrades"]["act"]
+    return frame["properties"]["plan"]["act"]
 
 
 def materials(frame):

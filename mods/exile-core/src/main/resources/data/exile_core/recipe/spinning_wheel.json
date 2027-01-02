@@ -29,7 +29,7 @@
       "item": "createaddition:spool"
     },
     "P": {
-      "tag": "minecraft:planks"
+      "item": "exile_core:wooden_frame"
     }
   },
   "result": {

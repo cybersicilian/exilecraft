@@ -181,11 +181,11 @@
   },
   "exile_core:alchemy_bench": {
     "recipe": "exile_core:alchemy_bench",
-    "hint": "At a stump, stand 2 glass bottles and a block of glass on 3 planks. Set the bench near your brewing supplies."
+    "hint": "Set a pit-fired Clay Cauldron between two glass bottles on three planks."
   },
   "exile_core:ammo_crate": {
     "recipe": "exile_core:ammo_crate",
-    "hint": "Bind 6 planks with 2 iron nuggets on a stump. Carry a stack of matching rounds to load the crate."
+    "hint": "Bind two Wooden Frames and four planks with two iron nuggets on a stump. Carry a stack of matching rounds to load the crate."
   },
   "exile_core:armour_rack": {
     "recipe": "exile_core:armour_rack",
@@ -197,7 +197,7 @@
   },
   "exile_core:arrow_turret": {
     "recipe": "exile_core:arrow_turret",
-    "hint": "Mount a Tinkers’ longbow on 4 planks with an iron ingot. Put a stocked arrow rack against the turret."
+    "hint": "Mount a Tinkers’ longbow on two Wooden Frames with two planks and an iron ingot. Put a stocked arrow rack against the turret."
   },
   "exile_core:barbed_coping": {
     "recipe": "exile_core:barbed_coping",
@@ -235,10 +235,6 @@
     "action": "gather",
     "hint": "Look beside lava in the Nether. Pick an open bloom during Overworld daylight with lava within 2 m."
   },
-  "exile_core:clay_cauldron": {
-    "action": "shape",
-    "hint": "Shape 9 clay balls by hand. Fire the blank for 800 s in a pit kiln. Stand the pot above a campfire and fill it with water."
-  },
   "exile_core:clay_cooking_pot": {
     "action": "shape",
     "hint": "Use 6 clay balls to form the pot. Fire the finished blank in a pit kiln. Save the fired pot to line a cast iron cooking pot later."
@@ -257,11 +253,11 @@
   },
   "exile_core:crank_sawmill": {
     "recipe": "exile_core:crank_sawmill",
-    "hint": "At a stump, set a saw between 2 logs. Add 2 cordage, a stick and 3 planks. Leave room to work the crank."
+    "hint": "Fit a saw between two logs over a Sawhorse. Bind it with cordage and support it with three planks."
   },
   "exile_core:crank_stamp_mill": {
     "recipe": "exile_core:crank_stamp_mill",
-    "hint": "Build a frame with 2 logs over 3 cobblestones. Add 2 copper ingots, a stick and cordage."
+    "hint": "Set a Spalling Stone between two logs. Add two copper ingots and cordage above three cobblestones."
   },
   "exile_core:crank_stone_saw": {
     "recipe": "exile_core:crank_stone_saw",
@@ -281,7 +277,7 @@
   },
   "exile_core:drip_line": {
     "recipe": "exile_core:drip_line",
-    "hint": "Pair a row of 3 bronze sheets with 3 dirt blocks at the stump to make 3 sections of drip line."
+    "hint": "Lay three bronze plates over three Woven Panels to make three Drip Lines."
   },
   "exile_core:dump_bed": {
     "recipe": "exile_core:dump_bed",
@@ -353,7 +349,7 @@
   },
   "exile_core:musket_turret": {
     "recipe": "exile_core:musket_turret",
-    "hint": "Mount a musket on 4 planks with an iron ingot. Set the ammunition store against it."
+    "hint": "Mount a musket on two Wooden Frames with two planks and an iron ingot. Set the ammunition store against it."
   },
   "exile_core:nightlace": {
     "action": "gather",
@@ -385,7 +381,7 @@
   },
   "exile_core:quern": {
     "recipe": "exile_core:quern",
-    "hint": "Set 4 rough stones on 2 logs and fit a stick on top. Grind wheat, barley, oats, rye, millet, sorghum, amaranth or quinoa. Turn the handle twice for one flour."
+    "hint": "Seat a Spalling Stone between two logs. Add three rough stones and a wooden handle. Turn twice to grind grain into flour."
   },
   "exile_core:rainleaf": {
     "action": "gather",
@@ -421,7 +417,7 @@
   },
   "exile_core:spinning_wheel": {
     "recipe": "exile_core:spinning_wheel",
-    "hint": "Fit a slab between wooden rods. Place cordage, a steel rod and an empty Spool underneath, then a plank under each end. Bring wool to spin."
+    "hint": "Use two Wooden Frames for the legs. Fit a spool and steel axle under the slab and bind the wooden rods with cordage."
   },
   "alloyed:steel_nugget": {
     "recipe": "alloyed:crafting/steel_nugget_from_decompacting",
@@ -681,7 +677,7 @@
   },
   "exile_tinkers:gunsmith_vise": {
     "recipe": "exile_tinkers:gunsmith_vise",
-    "hint": "At a stump, set an iron block between 2 iron rods. Put one iron plate over each rod and 3 smooth stone slabs below."
+    "hint": "Mount a Bench Vise on three smooth stone slabs. Fit iron rods beside it and iron plates above the rods."
   },
   "exile_tinkers:lapidary_wheel": {
     "recipe": "exile_tinkers:lapidary_wheel",
@@ -963,10 +959,6 @@
     "recipe": "minecraft:glowstone",
     "hint": "Break glowstone in the Nether for dust. Press 4 dust into a square on the stump."
   },
-  "minecraft:grass_block": {
-    "action": "site",
-    "hint": "Use turf already on the site. Let exposed dirt beside it turn green before planting."
-  },
   "minecraft:item_frame": {
     "recipe": "minecraft:item_frame",
     "hint": "Stretch leather between 2 wooden frames. Put a peg above and cordage below, with sticks at the corners. A builder can sell you the display."
@@ -1089,7 +1081,7 @@
   },
   "tconstruct:tinkers_anvil": {
     "recipe": "tconstruct:tables/tinkers_anvil_material",
-    "hint": "Use 3 blocks of the same forging metal across the top. Set them over 4 blocks of seared brick, one at the centre and three along the base."
+    "hint": "Put three matching metal blocks across the top and three seared blocks across the base. Use Firebricks for the waist."
   },
   "tconstruct:travelers_chestplate": {
     "recipe": "tconstruct:tools/armor/travelers/chestplate",
@@ -1122,10 +1114,6 @@
   "vinery:wine_bottle": {
     "recipe": "vinery:wine_bottle",
     "hint": "Stack 2 glass bottles at the stump for 2 wine bottles. Save an empty one for the barrel."
-  },
-  "exile_core:silver_foil": {
-    "recipe": "exile_core:metal_family/foil/silver",
-    "hint": "Beat a silver sheet with a soft mallet for 2 foil, or use a Mechanical Press for 4. Use one foil behind a crystal pane in the Implant Mirror."
   },
   "exile_core:steel_spring": {
     "recipe": "exile_core:metal_family/spring/steel",

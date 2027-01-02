@@ -1,1 +1,1 @@
-{"type":"exile_core:shaped","category":"misc","pattern":["SRPRS","RR RR","P   P","RR RR","SRPRS"],"key":{"R":{"tag":"c:rods/cobalt"},"P":{"tag":"c:plates/cobalt"},"S":{"tag":"c:screws/cobalt"}},"result":{"id":"exile_core:cobalt_machine_frame","count":8}}
+{"type":"exile_core:shaped","category":"misc","pattern":["SRPRS","RR RR","P F P","RR RR","SRPRS"],"key":{"R":{"tag":"c:rods/cobalt"},"P":{"tag":"c:plates/cobalt"},"S":{"tag":"c:screws/cobalt"},"F":{"item":"exile_core:steel_machine_frame"}},"result":{"id":"exile_core:cobalt_machine_frame","count":8}}

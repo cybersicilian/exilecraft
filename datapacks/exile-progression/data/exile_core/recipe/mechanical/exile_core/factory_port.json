@@ -4,7 +4,7 @@
   "category": "misc",
   "key": {
     "B": {
-      "tag": "c:plates/brass"
+      "item": "exile_core:brass_wire"
     },
     "F": {
       "item": "create:brass_funnel"

@@ -49,7 +49,7 @@
     "G": "#c:glass_panes",
     "R": "minecraft:redstone",
     "S": "#c:ingots/steel",
-    "W": "#c:wires/copper"
+    "W": "exile_core:red_signal_wire"
    },
    "why": "Set a broad instrument window over the stockpile switch. A pair of leads runs down to the separated console feet."
   },

@@ -766,15 +766,9 @@
     "controller": "B",
     "slots": {
       "W": {
-        "base": [
-          "minecraft:packed_mud",
-          "minecraft:terracotta",
-          "minecraft:mud_bricks"
-        ],
+        "base": "exile_core:kiln_bricks",
         "choices": [
-          "minecraft:packed_mud",
-          "minecraft:terracotta",
-          "minecraft:mud_bricks"
+          "exile_core:kiln_bricks"
         ]
       },
       "P": {
@@ -1204,13 +1198,9 @@
         ]
       },
       "W": {
-        "base": [
-          "minecraft:terracotta",
-          "minecraft:bricks"
-        ],
+        "base": "exile_core:steel_bricks",
         "choices": [
-          "minecraft:terracotta",
-          "minecraft:bricks"
+          "exile_core:steel_bricks"
         ]
       },
       "R": {
@@ -1423,9 +1413,15 @@
     "controller": "C",
     "slots": {
       "B": {
-        "base": "tfmg:fireproof_bricks",
+        "base": "exile_core:firebricks",
         "choices": [
-          "tfmg:fireproof_bricks"
+          "exile_core:firebricks"
+        ]
+      },
+      "a": {
+        "base": "exile_core:kiln_bricks",
+        "choices": [
+          "exile_core:kiln_bricks"
         ]
       },
       "c": {
@@ -1674,18 +1670,18 @@
     "controller": "C",
     "slots": {
       "C": {
-        "base": "minecraft:terracotta",
+        "base": "exile_core:firebricks",
         "choices": [
-          "minecraft:terracotta"
+          "exile_core:firebricks"
         ]
       },
       "B": {
         "base": [
-          "tfmg:fireproof_bricks",
+          "exile_core:firebricks",
           "immersiveengineering:blastbrick_reinforced"
         ],
         "choices": [
-          "tfmg:fireproof_bricks",
+          "exile_core:firebricks",
           "immersiveengineering:blastbrick_reinforced"
         ]
       }
@@ -1695,13 +1691,9 @@
     "controller": "S",
     "slots": {
       "F": {
-        "base": [
-          "minecraft:terracotta",
-          "minecraft:bricks"
-        ],
+        "base": "exile_core:kiln_bricks",
         "choices": [
-          "minecraft:terracotta",
-          "minecraft:bricks"
+          "exile_core:kiln_bricks"
         ]
       },
       "P": {
@@ -1740,13 +1732,9 @@
     "controller": "S",
     "slots": {
       "F": {
-        "base": [
-          "minecraft:terracotta",
-          "minecraft:bricks"
-        ],
+        "base": "exile_core:kiln_bricks",
         "choices": [
-          "minecraft:terracotta",
-          "minecraft:bricks"
+          "exile_core:kiln_bricks"
         ]
       },
       "P": {
@@ -1785,13 +1773,9 @@
     "controller": "S",
     "slots": {
       "F": {
-        "base": [
-          "minecraft:terracotta",
-          "minecraft:bricks"
-        ],
+        "base": "exile_core:kiln_bricks",
         "choices": [
-          "minecraft:terracotta",
-          "minecraft:bricks"
+          "exile_core:kiln_bricks"
         ]
       },
       "P": {
@@ -2003,13 +1987,9 @@
     "controller": "C",
     "slots": {
       "L": {
-        "base": [
-          "minecraft:bricks",
-          "minecraft:smooth_stone"
-        ],
+        "base": "exile_core:kiln_bricks",
         "choices": [
-          "minecraft:bricks",
-          "minecraft:smooth_stone"
+          "exile_core:kiln_bricks"
         ]
       },
       "W": {
@@ -2196,13 +2176,9 @@
     "controller": "C",
     "slots": {
       "B": {
-        "base": [
-          "minecraft:smooth_stone",
-          "minecraft:terracotta"
-        ],
+        "base": "exile_core:kiln_bricks",
         "choices": [
-          "minecraft:smooth_stone",
-          "minecraft:terracotta"
+          "exile_core:kiln_bricks"
         ]
       },
       "c": {
@@ -2382,13 +2358,9 @@
     "controller": "C",
     "slots": {
       "W": {
-        "base": [
-          "minecraft:terracotta",
-          "minecraft:bricks"
-        ],
+        "base": "exile_core:kiln_bricks",
         "choices": [
-          "minecraft:terracotta",
-          "minecraft:bricks"
+          "exile_core:kiln_bricks"
         ]
       },
       "P": {
@@ -2815,13 +2787,9 @@
         ]
       },
       "K": {
-        "base": [
-          "minecraft:oak_planks",
-          "#minecraft:planks"
-        ],
+        "base": "exile_core:primitive_machine_frame",
         "choices": [
-          "minecraft:oak_planks",
-          "#minecraft:planks"
+          "exile_core:primitive_machine_frame"
         ]
       },
       "R": {

@@ -19,7 +19,7 @@
       "tag": "c:rods/steel"
     },
     "W": {
-      "tag": "c:wires/copper"
+      "item": "exile_core:red_signal_wire"
     }
   },
   "pattern": [

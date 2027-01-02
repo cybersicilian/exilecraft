@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PLP",
+    "FLF",
     " S "
   ],
   "key": {
-    "P": {
-      "tag": "minecraft:planks"
+    "F": {
+      "item": "exile_core:wooden_frame"
     },
     "L": {
       "item": "minecraft:leather"

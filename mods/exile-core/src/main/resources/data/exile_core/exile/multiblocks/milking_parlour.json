@@ -22,10 +22,7 @@
     ]
   ],
   "keys": {
-    "L": [
-      "minecraft:bricks",
-      "minecraft:smooth_stone"
-    ],
+    "L": "exile_core:kiln_bricks",
     "W": [
       "minecraft:spruce_planks",
       "#minecraft:planks"

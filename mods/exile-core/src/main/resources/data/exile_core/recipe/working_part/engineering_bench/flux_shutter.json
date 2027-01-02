@@ -14,7 +14,7 @@
       "item": "minecraft:daylight_detector"
     },
     "B": {
-      "item": "minecraft:tinted_glass"
+      "item": "exile_core:lead_glass"
     },
     "D": {
       "item": "oritech:processing_unit"

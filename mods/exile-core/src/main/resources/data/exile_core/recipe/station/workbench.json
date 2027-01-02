@@ -11,7 +11,7 @@
       "tag": "minecraft:planks"
     },
     "L": {
-      "tag": "minecraft:logs"
+      "item": "exile_core:wooden_frame"
     },
     "C": {
       "tag": "exile_core:cordage"

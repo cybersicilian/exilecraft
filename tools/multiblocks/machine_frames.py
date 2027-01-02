@@ -56,12 +56,12 @@ def model(role, trim):
 
 
 TIERS = {
-    'primitive': (0, 2, ['WSW', 'LWL']),
-    'brass': (1, 4, ['RPR', 'S S', 'RPR']),
-    'bronze': (3, 4, ['SRRS', 'P  P', 'SRRS']),
-    'steel': (4, 6, ['SRRS', 'RP R', 'R PR', 'SRRS']),
-    'cobalt': (5, 8, ['SRPRS', 'RR RR', 'P   P', 'RR RR', 'SRPRS']),
-    'duratium': (8, 12, ['SRPPRS', 'RSRRSR', 'PR  RP', 'PR  RP', 'RSRRSR', 'SRPPRS']),
+    'primitive': (0, 2, ['WSW', 'LFL']),
+    'brass': (1, 4, ['RPR', 'SFS', 'RPR']),
+    'bronze': (3, 4, ['SRRS', 'PF P', 'SRRS']),
+    'steel': (4, 6, ['SRRS', 'RPFR', 'R PR', 'SRRS']),
+    'cobalt': (5, 8, ['SRPRS', 'RR RR', 'P F P', 'RR RR', 'SRPRS']),
+    'duratium': (8, 12, ['SRPPRS', 'RSRRSR', 'PRF RP', 'PR  RP', 'RSRRSR', 'SRPPRS']),
 }
 WOOD = {'wooden_input_hatch':('input',['P P','RLR',' P ']),
         'wooden_output_hatch':('output',[' P ','RLR','P P']),
@@ -69,9 +69,9 @@ WOOD = {'wooden_input_hatch':('input',['P P','RLR',' P ']),
 
 
 def wooden_recipe(name, pattern):
-    materials = {'P':'minecraft:planks','R':'c:rods/wooden','C':'exile_tinkers:cordage','L':'c:leathers'}
+    materials = {'P':'minecraft:planks','R':'exile_core:wooden_peg','C':'exile_tinkers:cordage','L':'c:leathers'}
     return {'type':'exile_core:shaped', 'category':'misc', 'pattern':pattern,
-            'key':{k:{'item' if k=='C' else 'tag':t} for k,t in materials.items() if k in ''.join(pattern)},
+            'key':{k:{'item' if k in ('C','R') else 'tag':t} for k,t in materials.items() if k in ''.join(pattern)},
             'result':{'id':'exile_core:'+name,'count':1}}
 
 
@@ -86,6 +86,9 @@ def frame_recipe(grade):
     else:
         key = {k: {'tag': 'c:'+form+'/'+grade} for k, form in
                [('R', 'rods'), ('P', 'plates'), ('S', 'screws')]}
+    grades = tuple(TIERS)
+    prior = 'wooden_frame' if grade == 'primitive' else grades[grades.index(grade) - 1] + '_machine_frame'
+    key['F'] = {'item': 'exile_core:' + prior}
     return {'type': 'exile_core:shaped', 'category': 'misc', 'pattern': pattern,
             'key': key, 'result': {'id': 'exile_core:'+grade+'_machine_frame', 'count': count}}
 

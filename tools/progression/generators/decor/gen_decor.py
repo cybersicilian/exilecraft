@@ -390,8 +390,22 @@ BENCH = {
     "alchemy_bench": (2, "Amethyst and gold (Act 2) instead of a brewing stand and an enchanting table, Alchemy 10",
                       "alchemy", {"B": {"tag": "c:gems/amethyst"}, "E": {"tag": "c:ingots/gold"}}),
 }
+SUPPORTS = {
+    'carpenters_table': 'sawhorse', 'mason_table': 'spalling_stone', 'loom_table': 'sewing_table',
+    'botanist_workbench': 'prep_table', 'glassblower': 'workbench',
+    'alchemy_bench': 'alchemy_bench', 'tinkering_table': 'bench_vise',
+}
 rch = recipes(m)
 for b, (a, gate, sk, keys) in BENCH.items():
+    keys = {**keys, '#': {'item': 'exile_core:' + SUPPORTS[b]}}
+    if b in ('mason_table', 'glassblower'):
+        keys['B'] = {'item': 'exile_core:kiln_bricks' if b == 'mason_table' else 'exile_core:firebricks'}
+    if b == 'carpenters_table':
+        keys.update(A={'item': 'minecraft:flint'}, I={'item': 'minecraft:flint'})
+    if b == 'mason_table':
+        keys['I'] = {'tag': 'c:cobblestones'}
+    if b == 'glassblower':
+        keys['F'] = {'item': 'exile_core:blast_furnace'}
     rid = f"minecraft:workbench/{b}"
     v = json.loads(json.dumps(rch[rid]))
     for k, ing in keys.items():

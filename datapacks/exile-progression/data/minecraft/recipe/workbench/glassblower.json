@@ -2,10 +2,10 @@
   "category": "misc",
   "key": {
     "#": {
-      "item": "minecraft:crafting_table"
+      "item": "exile_core:workbench"
     },
     "B": {
-      "item": "minecraft:bricks"
+      "item": "exile_core:firebricks"
     },
     "F": {
       "item": "exile_core:blast_furnace"

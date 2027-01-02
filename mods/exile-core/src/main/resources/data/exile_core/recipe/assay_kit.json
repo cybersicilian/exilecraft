@@ -2,8 +2,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
   "ingredients": [
-    {"tag": "exile_core:vinegar"},
-    {"item": "minecraft:brick"}
+    {
+      "tag": "exile_core:vinegar"
+    },
+    {
+      "item": "exile_core:roof_shingles"
+    }
   ],
-  "result": {"id": "exile_core:assay_kit", "count": 1}
+  "result": {
+    "id": "exile_core:assay_kit",
+    "count": 1
+  }
 }

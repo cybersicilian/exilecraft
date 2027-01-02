@@ -8,7 +8,7 @@
   ],
   "key": {
     "L": {
-      "tag": "minecraft:logs"
+      "item": "exile_core:wooden_frame"
     },
     "P": {
       "tag": "minecraft:planks"

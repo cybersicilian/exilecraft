@@ -13,7 +13,7 @@
       "item": "minecraft:copper_ingot"
     },
     "B": {
-      "item": "minecraft:glass"
+      "item": "exile_core:kiln_bricks"
     }
   },
   "result": {

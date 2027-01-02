@@ -32,10 +32,7 @@
     ]
   ],
   "keys": {
-    "F": [
-      "minecraft:terracotta",
-      "minecraft:bricks"
-    ],
+    "F": "exile_core:kiln_bricks",
     "P": [
       "minecraft:stripped_oak_log",
       "#minecraft:logs"

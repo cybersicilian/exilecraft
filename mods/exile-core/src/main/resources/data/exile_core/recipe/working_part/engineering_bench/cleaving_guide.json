@@ -14,7 +14,7 @@
       "tag": "c:plates/steel"
     },
     "B": {
-      "item": "minecraft:quartz"
+      "item": "exile_core:steel_rod"
     }
   },
   "result": {

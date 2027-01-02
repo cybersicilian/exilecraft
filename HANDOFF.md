@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 10:52 MST, by me: Nearby crafting, construction and material payments. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 11:23 MST, by me: Chained stations, frames and fittings through prior Exilecraft parts (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+2027-01-02 · Station Progression (#3838). Wooden Frames lead into benches and graded machine frames. All working parts and installation fittings use earlier Exilecraft ingredients. Layout and supply checks passed for 112 active plans and three optional plans modeled locally. Unbuilt. Existing structures may need replacement parts.
 
 2027-01-02 · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) · Replace ordinary Kiln and Blast Furnace walls with Kiln Bricks and Firebricks respectively. Copper hinges let a built Kiln fire the shaft lining before first iron. All 13 layouts checked, unbuilt.
 
@@ -593,6 +595,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 11:23 MST** · me · `h-196665` — Chained stations, frames and fittings through prior Exilecraft parts (#3838). **Next:** Verify in game at the next requested build (#3838).
 - **2027-01-02 10:49 MST** · me · `h-6e6dad` — Kiln Bricks from pit-fired shingles and a wet tray. **Next:** Run KilnGameTest and SmeltingGameTest on the next requested build (#3838).
 - **2027-01-02 10:52 MST** · me · `h-843ea8` — Nearby crafting, construction and material payments. **Next:** Combined Survival verification #3893. **Issues:** opened #3893.
 

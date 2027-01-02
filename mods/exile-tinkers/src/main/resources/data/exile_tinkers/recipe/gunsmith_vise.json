@@ -14,7 +14,7 @@
       "tag": "c:rods/iron"
     },
     "B": {
-      "tag": "c:storage_blocks/iron"
+      "item": "exile_core:bench_vise"
     },
     "S": {
       "item": "minecraft:smooth_stone_slab"

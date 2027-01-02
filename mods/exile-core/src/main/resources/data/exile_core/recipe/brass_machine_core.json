@@ -14,7 +14,7 @@
       "tag": "c:screws"
     },
     "C": {
-      "item": "create:brass_casing"
+      "item": "exile_core:brass_machine_frame"
     },
     "M": {
       "item": "create:cogwheel"

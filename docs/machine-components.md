@@ -59,8 +59,8 @@ Counts include the centre block and all surrounding materials for one craft. The
 | Act | Part | Standard recipe | Four more to tune |
 | ---: | --- | --- | --- |
 | 2 | Weir Tripline | 2 × `#exile_core:cordage`, 2 × `tide:fishing_line`, 1 × `minecraft:spruce_fence` | `create:copper_sheet` |
-| 2 | Silo Meter | 1 × `create:cogwheel`, 2 × `#c:rods/iron`, 1 × `minecraft:spruce_trapdoor` | `create:copper_sheet` |
-| 3 | Lehr Damper | 2 × `exile_core:bronze_rod`, 2 × `minecraft:terracotta`, 1 × `minecraft:copper_grate` | `alloyed:bronze_ingot` |
+| 2 | Silo Meter | 1 × `exile_core:wooden_peg`, 2 × `#c:rods/iron`, 1 × `minecraft:spruce_trapdoor` | `create:copper_sheet` |
+| 3 | Lehr Damper | 2 × `exile_core:bronze_rod`, 2 × `exile_core:firebricks`, 1 × `minecraft:copper_grate` | `alloyed:bronze_ingot` |
 | 3 | Milk Manifold | 2 × `minecraft:bucket`, 2 × `exile_core:bronze_rod`, 1 × `create:mechanical_pump` | `alloyed:bronze_ingot` |
 | 3 | Pulp Cam | 2 × `exile_core:bronze_gear`, 2 × `exile_core:bronze_rod`, 1 × `create:cogwheel` | `alloyed:bronze_ingot` |
 | 4 | Carcass Trolley | 4 × `exile_core:bronze_gear`, 1 × `create:mechanical_bearing`, 1 × `minecraft:chain` | `exile_core:bronze_wire` |
@@ -69,10 +69,10 @@ Counts include the centre block and all surrounding materials for one craft. The
 | 4 | Lathe Spindle | 4 × `exile_core:bronze_gear`, 2 × `create:shaft`, 1 × `immersiveengineering:coil_lv` | `exile_core:bronze_wire` |
 | 4 | Stone Feed Bed | 3 × `exile_core:bronze_gear`, 3 × `create:shaft`, 1 × `minecraft:smooth_stone` | `exile_core:bronze_wire` |
 | 5 | Jaw Bearing | 2 × `exile_core:steel_gear`, 2 × `#c:plates/steel`, 1 × `create:mechanical_bearing` | `alloyed:steel_ingot` |
-| 5 | Quench Nozzle | 2 × `#c:plates/steel`, 2 × `create:fluid_valve`, 1 × `create:fluid_pipe` | `alloyed:steel_ingot` |
-| 5 | Vapour Riser | 2 × `minecraft:glass`, 1 × `create:mechanical_pump`, 2 × `create:fluid_pipe` | `alloyed:steel_ingot` |
-| 5 | Cleaving Guide | 2 × `#c:plates/steel`, 1 × `create:metal_girder`, 3 × `minecraft:quartz` | `alloyed:steel_ingot` |
-| 5 | Spirit Baffle | 2 × `minecraft:bone`, 1 × `neovitae:rune_blank`, 3 × `minecraft:soul_sand` | `alloyed:steel_ingot` |
+| 5 | Quench Nozzle | 2 × `exile_core:steel_rod`, 2 × `create:fluid_valve`, 1 × `create:fluid_pipe` | `alloyed:steel_ingot` |
+| 5 | Vapour Riser | 2 × `exile_core:silvered_glass`, 1 × `create:mechanical_pump`, 2 × `create:fluid_pipe` | `alloyed:steel_ingot` |
+| 5 | Cleaving Guide | 2 × `#c:plates/steel`, 1 × `create:metal_girder`, 3 × `exile_core:steel_rod` | `alloyed:steel_ingot` |
+| 5 | Spirit Baffle | 2 × `exile_core:starglass_shard`, 1 × `neovitae:rune_blank`, 3 × `minecraft:soul_sand` | `alloyed:steel_ingot` |
 | 6 | Planter Carriage | 4 × `exile_core:steel_gear`, 2 × `create:shaft`, 1 × `immersiveengineering:component_steel` | `exile_core:steel_gear` |
 | 6 | Scrubber Packing | 4 × `create:fluid_pipe`, 3 × `exile_core:steel_grate`, 1 × `createaddition:electric_motor`, 1 × `create:fluid_valve` | `exile_core:steel_gear` |
 | 6 | Loom Heddle | 4 × `create:shaft`, 6 × `minecraft:string`, 2 × `exile_core:steel_gear`, 1 × `create:precision_mechanism` | `exile_core:steel_gear` |
@@ -81,16 +81,16 @@ Counts include the centre block and all surrounding materials for one craft. The
 | 7 | Drill Coupling | 2 × `exile_core:steel_gear`, 2 × `create:mechanical_drill`, 1 × `immersiveengineering:component_steel`, 1 × `createaddition:electric_motor` | `chemlib:silver_ingot` |
 | 7 | Press Platen | 4 × `create:mechanical_press`, 1 × `immersiveengineering:component_steel`, 2 × `exile_core:steel_gear`, 1 × `createaddition:electric_motor` | `chemlib:silver_ingot` |
 | 7 | Contact Bank | 2 × `exile_core:bronze_wire`, 2 × `createaddition:electrum_wire`, 1 × `create:copper_sheet`, 1 × `createaddition:capacitor` | `chemlib:silver_ingot` |
-| 7 | Spirit Trap | 2 × `minecraft:soul_sand`, 3 × `ars_nouveau:scryers_crystal`, 1 × `ars_nouveau:arcane_core`, 1 × `ars_nouveau:source_gem_block` | `chemlib:silver_ingot` |
+| 7 | Spirit Trap | 2 × `minecraft:soul_sand`, 3 × `exile_core:silvered_glass`, 1 × `ars_nouveau:arcane_core`, 1 × `ars_nouveau:source_gem_block` | `chemlib:silver_ingot` |
 | 8 | Ion Grid | 4 × `exile_core:lead_wire`, 2 × `exile_core:lead_glass`, 2 × `pantographsandwires:graphite_ingot`, 1 × `oritech:advanced_battery` | `exile_core:silver_wire` |
 | 8 | Descent Pawl | 2 × `oritech:carbon_fibre_strands`, 2 × `#c:plates/steel`, 1 × `createaddition:electric_motor`, 2 × `exile_core:steel_gear` | `exile_core:silver_wire` |
-| 8 | Collimator | 1 × `ae2:fluix_crystal`, 2 × `minecraft:amethyst_block`, 1 × `oritech:advanced_battery`, 2 × `oritech:enderic_lens` | `exile_core:silver_wire` |
-| 8 | Pearl Separator | 2 × `minecraft:amethyst_block`, 3 × `oritech:enderic_lens`, 2 × `ae2:engineering_processor`, 1 × `celestech:containment_crystal` | `exile_core:silver_wire` |
-| 8 | Phase Insulator | 2 × `ae2:quartz_glass`, 2 × `ae2:fluix_crystal`, 1 × `celestech:containment_crystal`, 2 × `oritech:advanced_battery` | `exile_core:silver_wire` |
-| 9 | Flux Shutter | 4 × `minecraft:daylight_detector`, 1 × `minecraft:tinted_glass`, 2 × `oritech:processing_unit`, 1 × `oritech:accelerator_motor` | `exile_core:resonance_coil` |
+| 8 | Collimator | 1 × `ae2:fluix_crystal`, 2 × `exile_core:lead_glass`, 1 × `oritech:advanced_battery`, 2 × `oritech:enderic_lens` | `exile_core:silver_wire` |
+| 8 | Pearl Separator | 2 × `exile_core:sapphire_glass`, 3 × `oritech:enderic_lens`, 2 × `ae2:engineering_processor`, 1 × `celestech:containment_crystal` | `exile_core:silver_wire` |
+| 8 | Phase Insulator | 2 × `exile_core:lead_glass`, 2 × `ae2:fluix_crystal`, 1 × `celestech:containment_crystal`, 2 × `oritech:advanced_battery` | `exile_core:silver_wire` |
+| 9 | Flux Shutter | 4 × `minecraft:daylight_detector`, 1 × `exile_core:lead_glass`, 2 × `oritech:processing_unit`, 1 × `oritech:accelerator_motor` | `exile_core:resonance_coil` |
 | 9 | Acid Sight Glass | 2 × `create:mechanical_pump`, 2 × `exile_core:resonance_coil`, 2 × `exile_core:sapphire_glass`, 2 × `oritech:polymer_resin` | `exile_core:resonance_coil` |
 | 9 | Reclamation Auger | 2 × `exile_core:steel_gear`, 3 × `#c:plates/steel`, 2 × `create:mechanical_bearing`, 1 × `oritech:motor`, 1 × `create:mechanical_drill` | `exile_core:resonance_coil` |
-| 9 | Sintering Element | 2 × `#c:plates/steel`, 2 × `createaddition:electrum_wire`, 1 × `pantographsandwires:graphite_ingot`, 2 × `tfmg:fireproof_brick` | `exile_core:resonance_coil` |
+| 9 | Sintering Element | 2 × `#c:plates/steel`, 2 × `createaddition:electrum_wire`, 1 × `pantographsandwires:graphite_ingot`, 2 × `exile_core:firebricks` | `exile_core:resonance_coil` |
 | 9 | Phase Winding | 2 × `exile_core:silver_wire`, 3 × `minecraft:amethyst_block`, 2 × `oritech:superconductor`, 1 × `minecraft:quartz_block` | `exile_core:resonance_coil` |
 | 9 | Transit Resonator | 2 × `minecraft:obsidian`, 2 × `exile_core:lumen_lens`, 1 × `minecraft:quartz_block`, 2 × `ae2:engineering_processor` | `exile_core:resonance_coil` |
 | 9 | Vacuum Header | 2 × `#c:plates/steel`, 2 × `exile_core:lead_wire`, 1 × `create:fluid_pipe`, 1 × `immersiveengineering:radiator` | `exile_core:resonance_coil` |
@@ -107,7 +107,7 @@ Counts include the centre block and all surrounding materials for one craft. The
 | 10 | Temper Baffle | 2 × `minecraft:nether_brick`, 3 × `#c:plates/steel`, 2 × `tfmg:fireproof_brick`, 1 × `exile_core:steel_grate` | `exile_core:lumen_lens` |
 | 10 | Arc Gap | 2 × `exile_core:lead_rod`, 2 × `exile_core:lead_wire`, 2 × `pantographsandwires:graphite_ingot`, 1 × `oritech:superconductor` | `exile_core:lumen_lens` |
 | 10 | Grounding Braid | 2 × `exile_core:bronze_wire`, 2 × `#c:plates/steel`, 1 × `minecraft:copper_ingot`, 2 × `oritech:superconductor` | `exile_core:lumen_lens` |
-| 10 | Surge Arrester | 2 × `minecraft:quartz`, 2 × `oritech:superconductor`, 1 × `minecraft:lightning_rod`, 2 × `createaddition:capacitor` | `exile_core:lumen_lens` |
+| 10 | Surge Arrester | 2 × `exile_core:silver_wire`, 2 × `oritech:superconductor`, 1 × `minecraft:lightning_rod`, 2 × `createaddition:capacitor` | `exile_core:lumen_lens` |
 
 ## Construction data
 

@@ -31,11 +31,12 @@ def inputs(pack, rid, row):
     metal = row["key"]["m"]
     allowed = stock.load(TINKERS / "tinkering/tags/materials/anvil_metals.json")["values"]
     check(rid == ANVIL and row["type"] == "tconstruct:crafting_shaped_materials"
-          and row["pattern"] == ["mmm", " s ", "sss"] and row["parts"] == [metal]
+          and row["pattern"] == ["mmm", " f ", "sss"] and row["parts"] == [metal]
+          and row["key"]["f"] == {"item": "exile_core:firebricks"}
           and metal["material"]["tag"] == "exile_tinkers:anvil_metals"
           and any(v.get("id") == "tconstruct:iron" for v in allowed if isinstance(v, dict))
           and "tconstruct:seared_bricks" in pack.cell(row["key"]["s"]), "anvil material")
-    return [{"minecraft:iron_block"}] * 3 + [{"tconstruct:seared_bricks"}] * 4, "exile_core:crafting_stump"
+    return [{"minecraft:iron_block"}] * 3 + [{"exile_core:firebricks"}] + [{"tconstruct:seared_bricks"}] * 3, "exile_core:crafting_stump"
 
 
 def fittings(pack, sources):

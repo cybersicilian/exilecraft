@@ -85,8 +85,7 @@
     },
     "choices": {
       "W": [
-        "minecraft:terracotta",
-        "minecraft:bricks"
+        "exile_core:steel_bricks"
       ],
       "R": [
         "immersiveengineering:steel_scaffolding_standard",

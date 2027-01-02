@@ -10,7 +10,7 @@
       "item": "create:shaft"
     },
     "A": {
-      "item": "create:copper_sheet"
+      "item": "exile_core:brass_wire"
     },
     "B": {
       "item": "create:fluid_pipe"

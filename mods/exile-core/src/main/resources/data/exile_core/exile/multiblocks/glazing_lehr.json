@@ -16,10 +16,10 @@
     ]
   ],
   "keys": {
-    "B": "tfmg:fireproof_bricks",
+    "B": "exile_core:firebricks",
     "S": "minecraft:glass",
     "C": "exile_core:annealing_rack",
-    "a": "minecraft:terracotta",
+    "a": "exile_core:kiln_bricks",
     "b": "minecraft:magma_block",
     "c": [
       "exile_core:lehr_damper",

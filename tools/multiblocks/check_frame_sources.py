@@ -59,7 +59,7 @@ def read_world(root=parts.ROOT):
     for root in roots:
         for path in sorted(Path(root).glob("*/exile/ingredient_swaps/*.json")):
             swaps.update(stock.load(path).get("swaps", {}))
-    return Pack(raw, tags, origin, (Unifier(tags), StationModel(tags, roots), original), swaps)
+    return Pack(raw, tags, origin, (Unifier(tags), StationModel(tags, roots), original), swaps, items)
 
 
 @dataclass
@@ -69,6 +69,7 @@ class Pack:
     origin: dict
     world: tuple
     swaps: dict
+    items: set[str]
 
     def supply(self):
         """Check quantities and consumables that a set of ingredient ids cannot express."""
@@ -312,9 +313,10 @@ def graph(pack, plans, sources, services):
             evidence[key] = dict(station=where, count=count, cells=Counter(picked), requires=sorted(deps))
             # Tool wear is separate from the stock spent per batch.
             if recipe["type"] == "exile_core:tool_shapeless":
-                require({"tag": "exile_core:tools/files"} in recipe["ingredients"]
-                        and "exile_tinkers:file" in picked, f"model the tool for {key}")
-                retained = {"exile_tinkers:file"}
+                tools = {"files": "exile_tinkers:file", "soft_mallets": "exile_tinkers:soft_mallet"}
+                retained = {item for tag, item in tools.items()
+                            if {"tag": "exile_core:tools/" + tag} in recipe["ingredients"]}
+                require(len(retained) == 1 and retained <= set(picked), f"model the tool for {key}")
             elif where == "ae2:inscriber" and recipe["mode"] == "inscribe":
                 retained = {k for k in picked if k.endswith("_press")}
             else:
@@ -366,6 +368,18 @@ def solve(needs):
 def controls(graph):
     # Prove that the test notices the original loops and missing power, tools and site services.
     for forgotten, target in [
+        ("exile_core:wooden_frame", "exile_core:workbench"),
+        ("exile_core:sawhorse", "chipped:carpenters_table"),
+        ("exile_core:spalling_stone", "chipped:mason_table"),
+        ("job:pit", "exile_core:kiln_bricks"),
+        ("job:kiln", "exile_core:firebricks"),
+        ("exile_core:firebricks", "frame:bloomery_3"),
+        ("exile_core:primitive_machine_frame", "frame:windmill"),
+        ("exile_core:wooden_frame", "exile_core:duratium_machine_frame"),
+        ("exile_core:steel_machine_frame", "exile_core:hydraulic_press"),
+        ("exile_core:firebricks", "frame:greenhouse_5x5"),
+        ("exile_core:red_signal_wire", "frame:rbmk_3"),
+        ("exile_core:silver_wire", "frame:accumulator_bank"),
         ("tconstruct:pickaxe", "frame:gravel_riddle"),
         ("tconstruct:tool_binding", "minecraft:cobblestone"),
         ("tconstruct:small_blade", "tconstruct:pickaxe"),
@@ -532,6 +546,9 @@ def audit(pack, plans, sources, services, report=None):
     stock.check_routes(sources, plans)
     needs, evidence = graph(pack, plans, sources, services)
     depth = solve(needs)
+    for part, _ in stock.part_rows():
+        require(any(item.startswith("exile_") for item in evidence[part]["cells"]),
+                f"{part} must use an earlier Exilecraft ingredient")
     supply_checks.native(services, needs, evidence)
     import production_routes
     import production_balance
@@ -573,4 +590,15 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--report", help="Optional JSON build order and chosen alternatives")
     args = parser.parse_args()
-    audit(read_world(), stock.frames(), stock.sources(), stock.load(stock.HERE / "frame_equipment.json"), args.report)
+    pack = read_world()
+    # MultiblockTable skips requires_item plans on profiles without optional Material Blocks.
+    plans = stock.frames()
+    sources = stock.sources()
+    for name, plan in list(plans.items()):
+        if "requires_item" in plan and plan["requires_item"] not in pack.items:
+            plans.pop(name)
+            print("Inactive in this index:", name)
+    for key, row in list(sources.items()):
+        if "requires_item" in row and row["requires_item"] not in pack.items:
+            sources.pop(key)
+    audit(pack, plans, sources, stock.load(stock.HERE / "frame_equipment.json"), args.report)

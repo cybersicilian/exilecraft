@@ -20,7 +20,7 @@
     "D": "minecraft:iron_door",
     "I": "#c:plates/iron",
     "P": "#c:ingots/prometheum",
-    "W": "#c:wires/copper",
+    "W": "exile_core:red_signal_wire",
     "R": "#c:rods/steel"
    },
    "why": "Carry two precision drives on steel rails at the sides of the factory door. Prometheum contacts bridge the top of the frame."
@@ -38,7 +38,7 @@
     " S  S "
    ],
    "key": {
-    "B": "#c:plates/brass",
+    "B": "exile_core:brass_wire",
     "H": "minecraft:hopper",
     "I": "#c:plates/iron",
     "P": "create:fluid_pipe",
@@ -161,7 +161,7 @@
     "L": "minecraft:lever",
     "P": "#c:plates/plastic",
     "S": "#c:plates/steel",
-    "W": "#c:wires/copper",
+    "W": "exile_core:silver_wire",
     "G": "#c:plates/brass"
    },
    "why": "Use a lever to open the gap between insulated contacts. A brass joint carries the arm above the two feet."

@@ -2,10 +2,10 @@
   "category": "misc",
   "key": {
     "#": {
-      "item": "minecraft:crafting_table"
+      "item": "exile_core:spalling_stone"
     },
     "B": {
-      "item": "minecraft:brick"
+      "item": "exile_core:kiln_bricks"
     },
     "I": {
       "tag": "c:cobblestones"

@@ -54,10 +54,7 @@
       "minecraft:deepslate",
       "minecraft:polished_deepslate"
     ],
-    "W": [
-      "minecraft:terracotta",
-      "minecraft:bricks"
-    ],
+    "W": "exile_core:steel_bricks",
     "R": [
       "immersiveengineering:steel_scaffolding_standard",
       "create:metal_girder",

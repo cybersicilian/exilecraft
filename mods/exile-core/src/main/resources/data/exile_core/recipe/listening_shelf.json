@@ -8,7 +8,7 @@
   ],
   "key": {
     "P": {
-      "tag": "minecraft:planks"
+      "item": "exile_core:woven_panel"
     },
     "E": {
       "item": "minecraft:echo_shard"

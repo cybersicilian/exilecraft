@@ -20,14 +20,14 @@ The `minimum_grade` field sets the first permitted grade. Older drawings name it
 
 | Act | Grade | Joinery | Grid | Frames | Pattern |
 |---:|---|---|---|---:|---|
-| 0 | Primitive | Workbench | 3×2 | 2 | `WSW/LWL` |
-| 1 | Brass | Workbench | 3×3 | 4 | `RPR/S.S/RPR` |
-| 3 | Bronze | Fine Workbench | 4×3 | 4 | `SRRS/P..P/SRRS` |
-| 4 | Steel | Fine Workbench | 4×4 | 6 | `SRRS/RP.R/R.PR/SRRS` |
-| 5 | Cobalt | Engineering Bench | 5×5 | 8 | `SRPRS/RR.RR/P...P/RR.RR/SRPRS` |
-| 8 | Duratium | Grand Assembly Table | 6×6 | 12 | `SRPPRS/RSRRSR/PR..RP/PR..RP/RSRRSR/SRPPRS` |
+| 0 | Primitive | Workbench | 3×2 | 2 | `WSW/LFL` |
+| 1 | Brass | Workbench | 3×3 | 4 | `RPR/SFS/RPR` |
+| 3 | Bronze | Fine Workbench | 4×3 | 4 | `SRRS/PF.P/SRRS` |
+| 4 | Steel | Fine Workbench | 4×4 | 6 | `SRRS/RPFR/R.PR/SRRS` |
+| 5 | Cobalt | Engineering Bench | 5×5 | 8 | `SRPRS/RR.RR/P.F.P/RR.RR/SRPRS` |
+| 8 | Duratium | Grand Assembly Table | 6×6 | 12 | `SRPPRS/RSRRSR/PRF.RP/PR..RP/RSRRSR/SRPPRS` |
 
-In the first row W means planks, S stone and L leather. Metal grades use matching rods R, plates P and screws S. Dots mark empty places. File two rods for eight matching screws. A file can make rods from ingots before a rolling mill is available. A soft mallet also forms a Duratium plate. The Fine Workbench needs the joinery workroom and Carpenter's Table. Fit a 5×5 pattern at the Engineering Bench and a 6×6 pattern at a formed Grand Assembly Table. The joinery ladder and each recipe's Act both apply.
+F is one Wooden Frame for the Primitive batch. Each metal batch takes one Machine Frame from the preceding row. In the first row W means planks, S stone and L leather. Metal grades use matching rods R, plates P and screws S. Dots mark empty places. File two rods for eight matching screws. A file can make rods from ingots before a rolling mill is available. A soft mallet also forms a Duratium plate. The Fine Workbench needs the joinery workroom and Carpenter's Table. Fit a 5×5 pattern at the Engineering Bench and a 6×6 pattern at a formed Grand Assembly Table. The joinery ladder and each recipe's Act both apply.
 
 ## Physical and Logical Ownership
 

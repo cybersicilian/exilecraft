@@ -11,7 +11,7 @@
       "tag": "c:ingots/copper"
     },
     "R": {
-      "tag": "c:rods/wooden"
+      "item": "exile_core:wooden_peg"
     },
     "S": {
       "tag": "c:cobblestones"

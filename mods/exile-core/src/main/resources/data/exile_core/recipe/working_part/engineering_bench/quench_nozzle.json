@@ -13,7 +13,7 @@
       "item": "create:fluid_valve"
     },
     "B": {
-      "tag": "c:plates/steel"
+      "item": "exile_core:steel_rod"
     }
   },
   "result": {

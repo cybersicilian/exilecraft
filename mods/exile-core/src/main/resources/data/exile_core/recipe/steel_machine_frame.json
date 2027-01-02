@@ -1,1 +1,1 @@
-{"type":"exile_core:shaped","category":"misc","pattern":["SRRS","RP R","R PR","SRRS"],"key":{"R":{"tag":"c:rods/steel"},"P":{"tag":"c:plates/steel"},"S":{"tag":"c:screws/steel"}},"result":{"id":"exile_core:steel_machine_frame","count":6}}
+{"type":"exile_core:shaped","category":"misc","pattern":["SRRS","RPFR","R PR","SRRS"],"key":{"R":{"tag":"c:rods/steel"},"P":{"tag":"c:plates/steel"},"S":{"tag":"c:screws/steel"},"F":{"item":"exile_core:bronze_machine_frame"}},"result":{"id":"exile_core:steel_machine_frame","count":6}}

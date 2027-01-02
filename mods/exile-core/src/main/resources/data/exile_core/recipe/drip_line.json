@@ -10,7 +10,7 @@
       "tag": "c:plates/bronze"
     },
     "D": {
-      "item": "minecraft:dirt"
+      "item": "exile_core:woven_panel"
     }
   },
   "result": {

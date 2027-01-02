@@ -32,10 +32,7 @@
       "minecraft:oak_planks",
       "#minecraft:planks"
     ],
-    "K": [
-      "minecraft:oak_planks",
-      "#minecraft:planks"
-    ],
+    "K": "exile_core:primitive_machine_frame",
     "R": [
       "minecraft:oak_stairs",
       "#minecraft:wooden_stairs"

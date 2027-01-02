@@ -3,12 +3,15 @@
   "category": "misc",
   "pattern": [
     "I I",
-    "I I",
+    "ICI",
     "III"
   ],
   "key": {
     "I": {
       "tag": "c:plates/iron"
+    },
+    "C": {
+      "item": "exile_core:clay_cauldron"
     }
   },
   "result": {

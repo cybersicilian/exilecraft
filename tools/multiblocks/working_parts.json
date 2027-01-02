@@ -297,7 +297,7 @@
     "key": {
       "W": "exile_core:silver_wire",
       "Q": "minecraft:quartz",
-      "L": "exile_core:lead_glass",
+      "L": "exile_core:silvered_glass",
       "E": "minecraft:end_stone"
     },
     "casing": "exile_core:block/cut_silver"
@@ -329,7 +329,7 @@
     ],
     "key": {
       "B": "alloyed:steel_block",
-      "S": "#c:plates/steel",
+      "S": "exile_core:steel_rod",
       "E": "minecraft:end_stone",
       "O": "minecraft:obsidian"
     },
@@ -383,7 +383,7 @@
       "F": "exile_core:beam_face",
       "W": "exile_core:silver_wire",
       "P": "#c:ingots/platinum",
-      "L": "exile_core:lead_glass",
+      "L": "exile_core:silvered_glass",
       "B": "exile_core:lumen_lens"
     },
     "casing": "exile_core:block/silver_tiles"

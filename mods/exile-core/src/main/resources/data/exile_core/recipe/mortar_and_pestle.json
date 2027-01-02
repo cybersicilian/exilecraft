@@ -9,7 +9,7 @@
       "item": "minecraft:stone"
     },
     {
-      "tag": "c:rods/wooden"
+      "item": "exile_core:wooden_peg"
     }
   ],
   "result": {

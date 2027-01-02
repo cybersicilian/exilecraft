@@ -13,7 +13,7 @@
       "tag": "c:glass_panes"
     },
     "B": {
-      "item": "minecraft:glass_bottle"
+      "item": "exile_core:clay_cauldron"
     }
   },
   "result": {

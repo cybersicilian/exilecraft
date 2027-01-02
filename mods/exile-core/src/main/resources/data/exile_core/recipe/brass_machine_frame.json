@@ -1,1 +1,1 @@
-{"type":"exile_core:shaped","category":"misc","pattern":["RPR","S S","RPR"],"key":{"R":{"tag":"c:rods/brass"},"P":{"tag":"c:plates/brass"},"S":{"tag":"c:screws/brass"}},"result":{"id":"exile_core:brass_machine_frame","count":4}}
+{"type":"exile_core:shaped","category":"misc","pattern":["RPR","SFS","RPR"],"key":{"R":{"tag":"c:rods/brass"},"P":{"tag":"c:plates/brass"},"S":{"tag":"c:screws/brass"},"F":{"item":"exile_core:primitive_machine_frame"}},"result":{"id":"exile_core:brass_machine_frame","count":4}}

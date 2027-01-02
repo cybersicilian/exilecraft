@@ -16,7 +16,7 @@
       "tag": "c:plates/brass"
     },
     "B": {
-      "item": "minecraft:piston"
+      "item": "exile_core:steel_gear"
     }
   },
   "result": {

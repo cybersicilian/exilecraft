@@ -33,11 +33,7 @@
     ]
   ],
   "keys": {
-    "W": [
-      "minecraft:packed_mud",
-      "minecraft:terracotta",
-      "minecraft:mud_bricks"
-    ],
+    "W": "exile_core:kiln_bricks",
     "P": [
       "minecraft:stripped_spruce_log",
       "minecraft:stripped_oak_log",

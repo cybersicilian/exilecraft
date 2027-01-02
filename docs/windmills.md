@@ -10,10 +10,10 @@ Create's windmill bearing no longer turns anything with blocks glued to it.
 
 | Layer | Cells | What |
 | --- | --- | --- |
-| 0 to 4 | walls (W) 3 by 3, hollow | the tower: cobblestone, stone bricks, bricks, mud bricks, planks or logs |
+| 0 to 4 | walls (W) 3 by 3, hollow | the tower: cobblestone, bricks, mud bricks or quarried stone |
 | 0 to 1 | door (D) in the front wall, kept | a real door: the tower is a room you walk into |
 | 2 | plate (P) over the door | the control part: plate and panel |
-| 5 | cap (C, K the controller) | planks or logs |
+| 5 | cap (C, K the controller) | planks with a Primitive Machine Frame at K |
 | 5 | windshaft (B), front middle, kept | Create's windmill bearing, facing out of the front |
 | 6 | ridge (R) | wooden stairs, slabs or planks |
 

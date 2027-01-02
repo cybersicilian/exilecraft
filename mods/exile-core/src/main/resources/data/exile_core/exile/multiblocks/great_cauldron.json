@@ -13,9 +13,9 @@
     ]
   ],
   "keys": {
-    "C": "minecraft:terracotta",
+    "C": "exile_core:firebricks",
     "B": [
-      "tfmg:fireproof_bricks",
+      "exile_core:firebricks",
       "immersiveengineering:blastbrick_reinforced"
     ],
     "H": [

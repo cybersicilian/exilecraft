@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "avaritia:crystal_matrix_ingot"
+    }
+  },
+  "result": {
+    "id": "avaritia:crystal_matrix",
+    "count": 1
+  }
+}

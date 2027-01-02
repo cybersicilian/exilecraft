@@ -9,7 +9,7 @@
       "tag": "c:plates/iron"
     },
     "C": {
-      "item": "minecraft:charcoal"
+      "item": "exile_core:woven_panel"
     }
   },
   "pattern": [

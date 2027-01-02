@@ -10,7 +10,7 @@
       "tag": "c:plates/plastic"
     },
     "F": {
-      "item": "create:fluid_pipe"
+      "item": "exile_core:drip_line"
     }
   },
   "result": {

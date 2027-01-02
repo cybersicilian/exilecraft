@@ -1,1 +1,1 @@
-{"type":"exile_core:shaped","category":"misc","pattern":[" P ","RLR","P P"],"key":{"P":{"tag":"minecraft:planks"},"R":{"tag":"c:rods/wooden"},"L":{"tag":"c:leathers"}},"result":{"id":"exile_core:wooden_output_hatch","count":1}}
+{"type":"exile_core:shaped","category":"misc","pattern":[" P ","RLR","P P"],"key":{"P":{"tag":"minecraft:planks"},"R":{"item":"exile_core:wooden_peg"},"L":{"tag":"c:leathers"}},"result":{"id":"exile_core:wooden_output_hatch","count":1}}

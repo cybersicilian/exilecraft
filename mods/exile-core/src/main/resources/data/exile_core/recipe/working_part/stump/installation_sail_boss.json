@@ -13,7 +13,7 @@
       "item": "minecraft:stick"
     },
     "B": {
-      "item": "minecraft:string"
+      "item": "exile_core:woven_panel"
     }
   },
   "result": {

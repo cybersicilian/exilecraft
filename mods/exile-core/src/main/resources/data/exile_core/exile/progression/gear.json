@@ -4428,6 +4428,13 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:hydraulic_press",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:hydroponic_tray",
       "act": 9,
       "change": "keep"
@@ -5212,6 +5219,13 @@
       "change": "keep",
       "skill": "construction",
       "level": 1
+    },
+    {
+      "id": "exile_core:robotic_arm",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "station": "exile:engineering_bench"
     },
     {
       "id": "exile_core:rock_salt",

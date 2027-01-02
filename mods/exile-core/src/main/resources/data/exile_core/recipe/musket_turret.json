@@ -5,9 +5,10 @@
   "pattern": [
     " M ",
     "PIP",
-    "P P"
+    "F F"
   ],
   "key": {
+    "F": { "item": "exile_core:wooden_frame" },
     "M": { "item": "irons_artifice:musket" },
     "P": { "tag": "minecraft:planks" },
     "I": { "tag": "c:ingots/iron" }

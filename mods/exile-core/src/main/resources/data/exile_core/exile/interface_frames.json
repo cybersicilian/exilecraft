@@ -1140,27 +1140,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "B": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "R": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "T": [
@@ -1456,27 +1452,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "B": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "R": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "T": [
@@ -1797,27 +1789,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "B": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "R": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "T": [
@@ -2163,27 +2151,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "B": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "R": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "T": [
@@ -2554,27 +2538,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "B": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "R": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "T": [
@@ -2970,27 +2950,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "B": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "R": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:bricks",
-        "#exile_core:refractory_walls",
-        "minecraft:nether_bricks",
-        "minecraft:polished_blackstone_bricks"
+        "exile_core:firebricks",
+        "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:bricks",
+        "exile_core:firebricks",
         "#exile_core:refractory_walls"
       ],
       "T": [
@@ -4008,9 +3984,7 @@
     },
     "choices": {
       "W": [
-        "minecraft:packed_mud",
-        "minecraft:terracotta",
-        "minecraft:mud_bricks"
+        "exile_core:kiln_bricks"
       ],
       "P": [
         "minecraft:stripped_spruce_log",
@@ -7983,7 +7957,7 @@
     },
     "choices": {
       "B": [
-        "tfmg:fireproof_bricks"
+        "exile_core:firebricks"
       ],
       "S": [
         "minecraft:glass"
@@ -7992,7 +7966,7 @@
         "exile_core:annealing_rack"
       ],
       "a": [
-        "minecraft:terracotta"
+        "exile_core:kiln_bricks"
       ],
       "b": [
         "minecraft:magma_block"
@@ -9220,10 +9194,10 @@
     },
     "choices": {
       "C": [
-        "minecraft:terracotta"
+        "exile_core:firebricks"
       ],
       "B": [
-        "tfmg:fireproof_bricks",
+        "exile_core:firebricks",
         "immersiveengineering:blastbrick_reinforced"
       ],
       "H": [
@@ -9405,8 +9379,7 @@
     },
     "choices": {
       "F": [
-        "minecraft:terracotta",
-        "minecraft:bricks"
+        "exile_core:kiln_bricks"
       ],
       "G": [
         "minecraft:glass",
@@ -9655,8 +9628,7 @@
     },
     "choices": {
       "F": [
-        "minecraft:terracotta",
-        "minecraft:bricks"
+        "exile_core:kiln_bricks"
       ],
       "G": [
         "minecraft:glass",
@@ -9915,8 +9887,7 @@
     },
     "choices": {
       "F": [
-        "minecraft:terracotta",
-        "minecraft:bricks"
+        "exile_core:kiln_bricks"
       ],
       "G": [
         "minecraft:glass",
@@ -10553,19 +10524,19 @@
     },
     "choices": {
       "C": [
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "F": [
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "L": [
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "H": [
@@ -10830,31 +10801,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "F": [
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "L": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "H": [
@@ -11119,31 +11082,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "F": [
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "L": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "H": [
@@ -11439,31 +11394,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "F": [
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "L": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "H": [
@@ -11792,31 +11739,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "F": [
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "L": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "H": [
@@ -12145,31 +12084,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "F": [
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "L": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "H": [
@@ -12533,31 +12464,23 @@
     },
     "choices": {
       "C": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "W": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "F": [
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "L": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "P": [
-        "minecraft:terracotta",
-        "#minecraft:terracotta",
-        "minecraft:bricks",
+        "exile_core:kiln_bricks",
         "#exile_core:refractory_walls"
       ],
       "H": [
@@ -15695,8 +15618,7 @@
     },
     "choices": {
       "B": [
-        "minecraft:smooth_stone",
-        "minecraft:terracotta"
+        "exile_core:kiln_bricks"
       ],
       "S": [
         "minecraft:oak_log"
@@ -17385,8 +17307,7 @@
         "exile_core:rain_cistern"
       ],
       "W": [
-        "minecraft:terracotta",
-        "minecraft:bricks"
+        "exile_core:kiln_bricks"
       ],
       "S": [
         "create:fluid_pipe"
@@ -21158,8 +21079,7 @@
         "#minecraft:planks"
       ],
       "K": [
-        "minecraft:oak_planks",
-        "#minecraft:planks"
+        "exile_core:primitive_machine_frame"
       ],
       "R": [
         "minecraft:oak_stairs",

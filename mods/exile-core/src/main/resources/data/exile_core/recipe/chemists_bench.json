@@ -7,7 +7,7 @@
   ],
   "key": {
     "B": {
-      "item": "minecraft:brick"
+      "item": "exile_core:kiln_bricks"
     },
     "S": {
       "tag": "minecraft:wooden_slabs"
