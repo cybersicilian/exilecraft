@@ -43,8 +43,11 @@ These are Ian's standing rules. The full text, with the reasons, is `docs/progre
 6. **Names in Title Case** ("Pit Kiln", "Storage Jar"), in lang files and docs.
 7. **No vanilla gear.** Tools, weapons and armour are Tinkers (plus Apotheosis affixes), or Tinkers prefabs.
    No XP (Resonance replaces it); emeralds are a gem, never money; money is gem beads and cannot be crafted.
-8. **Acts are soft gates.** Never make content go dark below an act. Default to a cost (slower, botch chance,
-   rarer, further out), not a wall, unless a hard lock is the point.
+8. **Progress through the work.** Pace the Acts through materials, equipment, distance and discovery.
+   Follow [Production and Practice](docs/progression/README.md#production-and-practice). At level 1 a
+   player with the right setup can make every recipe and form, maintain and run every multiblock.
+   Practice can steady aim or widen a timing window. An accurate player can compensate. Preserve a
+   valid result and its credit at every skill level.
 9. **Never leave a hole.** Cut only what has a working replacement in the pack today.
 10. **Don't block on balance.** Pick a sensible default, write it in `docs/progression/DESIGN-CALLS.md`, move on.
     Only choices that change Ian's goal go to Ian (see "Asking Ian" below).

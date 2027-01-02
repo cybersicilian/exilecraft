@@ -9,10 +9,10 @@ report  Per act: the ledger's live rows (cut, hide and merge left out; blocks an
         unless --all) and its verbs (distinct things to do: a row's "verb:" note, else its mod, kind and the last word
         of its id, so one family of more resources counts once, #2371), each per level of the act's skill span, and
         the acts whose verbs per level sit far below their neighbours' (valleys) or far above (crowds). Writes nothing.
-apply   Applies docs/progression/pacing.json: every selected ledger row moves to its move's act (act, level and the
-        "Act N" and "<Skill> L" in its gate; notes gain "paced: <id>"), the named matrix subsystems' first act moves,
-        and each move's keys are written as recipe training ratings to exile_core/exile/recipe_skills/pacing/<id>.json. With --index the keys also take
-        every grid recipe that makes a moved row (from the jars and our data packs). Idempotent: a moved row no
+apply   Applies docs/progression/pacing.json: each selected row and the named matrix subsystems move to the target Act.
+        The skill rating and Act references follow the move. Notes gain "paced: <id>"
+        and each move writes its training ratings to exile_core/exile/recipe_skills/pacing/<id>.json.
+        With --index, include grid recipes for the moved items from jars and data packs. A moved row no
         longer matches its from-acts. regen.sh runs it before build.py, so family generators can't undo it.
 check   Exits 1 when apply would change anything (a generator wrote rows back, or a key file is stale), and with
         --index when a row sits before its materials' act and is not a known finding (act_audit.py --check, #1652).
@@ -99,7 +99,7 @@ def selects(sel, fam, row):
 
 
 def repace(row, move, levels, to=None):
-    """The row moved to the move's act (or `to`), its level and gate text following."""
+    """Keep a row's Act references and training rating together as it moves."""
     old_act, to = int(row["act"]), move["to"] if to is None else to
     old_level = row.get("level") or str(levels[old_act])
     new = dict(row, act=str(to))
@@ -386,7 +386,8 @@ def main(argv):
             open(path, "w", encoding="utf-8", newline="").write(text)
             print(f"wrote {os.path.relpath(path, ROOT)}")
     for mid, to, rows, keys in summary:
-        print(f"  {mid:<24} -> Act {to}: {rows} rows, {keys} soft keys")
+        rated = f"{keys} rated recipes" if isinstance(keys, int) else "ratings need --index"
+        print(f"  {mid:<24} -> Act {to}: {rows} rows, {rated}")
     if cmd == "check":
         for path in sorted(out):
             print(f"stale: {os.path.relpath(path, ROOT)}")

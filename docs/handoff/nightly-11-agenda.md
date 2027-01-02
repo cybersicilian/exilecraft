@@ -20,7 +20,8 @@ Use the [Lab Bench](../materials/lab-bench.md) for experiments, Veil Series disc
 
 - [ ] Craft and form the three controllers. Connect both routes. Feed sand and study eight glass, including a reload at seven. Check the stored silicon and oxygen, FE costs and one complete glass output.
 - [ ] Expand the chamber with stock inside. Check a broken shell, a smaller overfull vault and a full output. Connect two Fabricators to one outlet and check that one bill pays for exactly one product. Reload with a queued order and interrupt the route.
-- [ ] Verify grade and skill gates, a second untrained machine, altered stacks, hopper faces, laser input and controller recovery in the combined pack.
+- [ ] At Chemistry 1, feed the Atomizer, study glass and commission the Fabricator. Repeat at 99 with the same stock. Check both results and first-study XP. In Act 7, a gold sample stays in hand. In Act 8, a new chemist can study it.
+- [ ] Verify each grade’s sample count, a second Fabricator with no studies, altered stacks, hopper faces, laser input and controller recovery in the combined pack.
 
 ## Storehouse Network
 
