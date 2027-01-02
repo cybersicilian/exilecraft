@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.compat;
 import com.cybersicilian.exile_core.compat.belt.BeltBodies;
 import com.cybersicilian.exile_core.compat.belt.BeltBodyGameTest;
 import com.cybersicilian.exile_core.compat.belt.BeltDrives;
+import com.cybersicilian.exile_core.compat.create.tank.TankTiers;
+import com.cybersicilian.exile_core.compat.create.tank.TierTankGameTest;
 import com.cybersicilian.exile_core.body.SicknessSources;
 import com.cybersicilian.exile_core.boost.MachineBoosts;
 import com.cybersicilian.exile_core.pollution.PollutionTable;
@@ -65,6 +67,7 @@ final class CreateCompat {
         ContraptionStores.init();
         // A broken fluid tank block carries its share of the tank's fluid on its item (#2861).
         TankShares.init();
+        TankTiers.init(modBus);   // restore tier tank registrations (#3897)
         // Geothermal vents (#1118): a vent cap on a vent is a boiler heater that needs no fuel.
         BoilerHeater capHeat = (level, pos, state) -> VentCapBlock.heat(level, pos);
         BoilerHeater.REGISTRY.registerProvider(block -> block == GeothermalVents.CAP.get() ? capHeat : null);
@@ -94,6 +97,7 @@ final class CreateCompat {
             e.register(com.cybersicilian.exile_core.compat.drill.CarbideHeadGameTest.class);   // #3295
             e.register(BasinCookingGameTest.class);   // #2924
             e.register(HorseCrankGameTest.class);
+            e.register(TierTankGameTest.class);   // #3897
             e.register(TankSharesGameTest.class);   // #2861
         });
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First runs are mixins.
