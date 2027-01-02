@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+2027-01-02 · Nightly .10.1 · #3838. Only the tank guard from 786fda948 and version labels change in the .10 archive. Java 21 probe and entry comparisons passed. No game boot or Seattle reset.
 2027-01-01 MST. [Nightly .10 delivery and verification](https://github.com/cybersicilian/exilecraft/issues/3838) uses the matched F01-11 private evidence and the production projection without private GameTest fixtures. PackGuard passed all 94 drawings and the server loaded 59,791 recipes. The release decision allows outstanding checks. Keep all 54 later GameTest batches open, including the corrected laser fixture, and revisit 62 invalid loot overlays and 20 Seamless Ores entries. Six human signoffs and the continuous Three Scales and Finance save are due Jan 2. Preserve the .9 rollback, Seattle access controls and paused updates. Check published pointers and reset receipts before any further live action.
 
 

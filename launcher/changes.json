@@ -12,6 +12,16 @@
       ]
     },
     {
+      "name": "Modpack 0.1.0-alpha.20270101.10.1",
+      "versionId": "0.1.0-alpha.20270101.10.1",
+      "items": [
+        "Opening the Creative inventory no longer crashes when a Tinkers tank has a missing fluid texture. The tank shows the missing texture pattern instead."
+      ],
+      "date": "02 JAN 2027",
+      "manifest": "9458208092802d060e7d233c7ea167f68d65e30bc1d6149f4f81df95f28a97af",
+      "archive": "f63d30046abd3ed1d037e85ef7fbb0c6f847a169a54cee0e1f1631c071eb5aba"
+    },
+    {
       "name": "Modpack 0.1.0-alpha.20270101.10",
       "versionId": "0.1.0-alpha.20270101.10",
       "items": [

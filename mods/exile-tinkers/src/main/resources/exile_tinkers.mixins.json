@@ -30,6 +30,7 @@
     "client.ArmorLookLayerMixin",
     "client.InlayAtlasMixin",
     "client.InlayTextureMixin",
+    "client.TankTextureMixin",
     "client.ModifierIconManagerAccessor",
     "client.TinkerStationLayoutsMixin",
     "client.SlotButtonHoverMixin",
