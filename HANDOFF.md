@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 10:44 MST, by me: Added offhand Field Notes CI audit and missing notes (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 10:45 MST, by me: 7a8218be1 powers formed Grand Assembly with native heads. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -587,6 +587,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 10:45 MST** · me · `h-3f8d72` — 7a8218be1 powers formed Grand Assembly with native heads. **Next:** Run BenchTierGameTest at next build.
 - **2027-01-02 10:44 MST** · me · `h-add5fb` — Added offhand Field Notes CI audit and missing notes (#3838). **Next:** Verify offhand tooltips next build (#3838).
 - **2027-01-02 10:34 MST** · me · `h-5e447f` — Audited offhand tool notes and added shared ability checks, skill and station instructions, and optional pack tags (#3838). **Next:** Run offhandNotesFollowTools and verify station priority with Left Handed and third-party items on current pack (#3838).
 - **2027-01-02 10:34 MST** · me · `h-d5b982` — Gunnery covers 11 gun plans and shooter-only damage (#3838). **Next:** Run gunDamageAfterSwappingToBow at the next approved combined GameTest pass.
