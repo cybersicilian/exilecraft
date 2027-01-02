@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 10:45 MST, by me: 7a8218be1 powers formed Grand Assembly with native heads. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 10:52 MST, by me: Nearby crafting, construction and material payments. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+2027-01-02 · Nearby supplies cover grid fills, builds and material bills. Type checks and isolated simulations passed. Survival pending [#3893](https://github.com/cybersicilian/exilecraft/issues/3893).
 
 [January 2 Workshop and Interface Checks](docs/handoff/january-2-workshop-checks.md)
 
@@ -294,6 +296,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3893](https://github.com/cybersicilian/exilecraft/issues/3893) · Verify nearby supplies and refunds in Survival.
 
 - [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) — Verify the Creative cleanup with modded variants and Creative-only items after reload.
 
@@ -586,6 +590,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 10:52 MST** · me · `h-843ea8` — Nearby crafting, construction and material payments. **Next:** Combined Survival verification #3893. **Issues:** opened #3893.
 
 - **2027-01-02 10:49 MST** · me · `main` `52703db`→`a5d9fb0` (13 commits) · `h-331dab` — Organized Creative into eight themed groups. Retired entries removed from category and search lists. Standalone and datapack checks passed. **Next:** Check full client tabs and search under #3891. **Decided:** Keep explicit Creative-only supplies, variant stacks and item owners. Use the shared progression tag. **Issues:** opened #3891.
 
