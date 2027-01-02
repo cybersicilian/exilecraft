@@ -17,8 +17,13 @@ creatures and Act 0 content jobs in the pack's own systems. Ian's verdicts on th
 
 The vanilla furnace is cut. A kiln does what it did that is not ore or food.
 
+At recipe reload, after the pack applies its removal rules, Exile Core moves surviving smelting and blasting
+records to the `exile_core:firing` and `exile_core:blast` tables. The new IDs use
+`exile_core:thermal/<namespace>/<path>`. The kiln, hearth and beam read those tables. The vanilla furnace
+and blast furnace recipe lists are empty. The wiki applies the same routing before it builds the recipe graph.
+
 - **What a kiln fires.** Each kiln reads Exile Core's `exile/kiln_firing` table first (pottery). After that it takes any
-  `minecraft:smelting` recipe whose input is not refused by `exile/kiln/rules.json`, so every mod's glass, brick,
+  `exile_core:firing` recipe whose input is not refused by `exile/kiln/pack.json`, so every mod's glass, brick,
   smooth stone, terracotta and dye recipes keep working. The kiln refuses ores and raw metals, which go to the
   crucible (Fire) and the blast furnace (Hot). It refuses food, which goes to the campfire and the kitchen, and logs,
   which go to the charcoal pit. So there is one route per job.
@@ -55,7 +60,7 @@ block at the foot of a shaft.
   `#exile_core:blast_furnace_walls` (bricks, stone and deepslate bricks, Tinkers' seared bricks), and open at the top.
   A taller shaft holds more charge.
 - **Charge from the top.** Drop ore and coke into the shaft by hand, from a chute, or off a belt. The hearth takes
-  what falls onto it: any item with a `minecraft:blasting` recipe (or a smelting recipe the kiln refuses as ore), and
+  what falls onto it: any item with a `exile_core:blast` recipe (or a firing recipe the kiln refuses as ore), and
   fuel from `#exile_core:blast_furnace/fuels` (coke).
 - **Blast air.** Pump the bellows (`exile_core:bellows`, the alchemy tool) on the hearth. Each pump blows for a few
   seconds, and a Create deployer holding bellows does the same. While the blast runs and coke burns, the heat climbs.

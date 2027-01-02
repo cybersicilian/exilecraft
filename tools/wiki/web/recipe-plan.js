@@ -25,9 +25,9 @@ const RecipePlan = (() => {
     if (method.chance < 1) score += 80;
     if (/\/(recycling|salvage)\/|:(recycling|salvage)\/|_revert$|_from_.*block$|_from_nuggets$/.test(r.id)) score += 45;
     if (r.id === method.item.id) score += 1;
-    else if (r.id.endsWith("_from_smelting_raw_" + method.item.id.split(":").pop().replace(/_ingot$/, ""))) score += 1;
+    else if (r.id.endsWith("_from_blasting_raw_" + method.item.id.split(":").pop().replace(/_ingot$/, ""))) score += 1;
     else if (/^minecraft:crafting_|^exile_core:(shaped|tool_shapeless|kitchen|forming|prep)/.test(r.type)) score += 4;
-    else if (/^minecraft:(smelting|blasting|stonecutting)$/.test(r.type)) score += 7;
+    else if (/^(exile_core:(firing|blast)|minecraft:stonecutting)$/.test(r.type)) score += 7;
     else if (r.type.includes("mechanical_crafting")) score += 15;
     else score += 11;
     if (/emptying|splashing|dyeing|unpacking|conversion|_from_storage/.test(r.id)) score += 25;

@@ -15,6 +15,10 @@ from recipe_parts import map_text
 # Machines that carry out a named process. Never infer a machine by dropping
 # the mod name (Oritech Grinder and a food grinder are different things).
 MACHINES = {
+    "Blast Furnace Hearth": "exile_core:blast_furnace",
+    "Built Kiln": "exile_core:kiln_hatch",
+    "Smoking Station": "smoker:smoking_station",
+    "Mason Table": "chipped:mason_table",
     "Create Mechanical Crafting": "create:mechanical_crafter",
     "Create Deploying": "create:deployer",
     "Create Cutting": "create:mechanical_saw",

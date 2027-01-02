@@ -39,7 +39,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
+import com.cybersicilian.exile_core.smelting.ThermalRecipe;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
@@ -210,7 +210,7 @@ public final class ContaminationGameTest {
     public static void hotPotatoBakesHot(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         RecipeHolder<?> recipe = level.getRecipeManager()
-                .getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(new ItemStack(Items.POTATO)), level).orElse(null);
+                .getRecipeFor(ThermalRecipe.FIRING.get(), new SingleRecipeInput(new ItemStack(Items.POTATO)), level).orElse(null);
         if (recipe == null) {
             ExileCore.LOGGER.info("ContaminationGameTest: no potato smelting recipe; the furnace case is skipped");
             helper.succeed();

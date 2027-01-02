@@ -11,7 +11,7 @@ import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
+import com.cybersicilian.exile_core.smelting.ThermalRecipe;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
@@ -35,7 +35,7 @@ public final class FurnaceFlavorGameTest {
     public static void aSavouryPotatoBakesAFinerDish(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         RecipeHolder<?> recipe = level.getRecipeManager()
-                .getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(new ItemStack(Items.POTATO)), level).orElse(null);
+                .getRecipeFor(ThermalRecipe.FIRING.get(), new SingleRecipeInput(new ItemStack(Items.POTATO)), level).orElse(null);
         if (recipe == null) {
             ExileCore.LOGGER.info("FurnaceFlavorGameTest: no potato smelting recipe; skipped");
             h.succeed();

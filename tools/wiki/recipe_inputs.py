@@ -121,6 +121,70 @@ def merge_tag(target: set[str], definition: dict, registered=None) -> None:
             update(name)
 
 
+def available(row: dict, excluded: set[str]) -> bool:
+    """A required input must have a surviving choice. Never advertise a removed product."""
+    for slot in row["out"]:
+        if excluded.intersection(slot.get("o", ())):
+            return False
+    for slot in row["in"]:
+        if not slot.get("o"):
+            continue
+        options = [item for item in slot["o"] if item not in excluded]
+        if not options or (slot.get("all") and len(options) != len(slot["o"])):
+            return False
+        slot["o"] = options
+        if "direct" in slot:
+            slot["direct"] = [item for item in slot["direct"] if item in options]
+    for line in row.get("g", ()):
+        for cell in line:
+            if cell and "o" in cell:
+                cell["o"] = [item for item in cell["o"] if item not in excluded]
+                if not cell["o"]:
+                    return False
+    return True
+
+
+def thermal_routes(rows: list[dict], rules: dict, foods: set[str]) -> list[dict]:
+    """Mirror ThermalRecipe.migrate and KilnRecipes. Explicit firings and blast inputs take priority."""
+    blast = {item for row in rows if row["ty"] in ("minecraft:blasting", "exile_core:blast")
+             for item in row["in"][0].get("o", ())}
+    pottery = {item for row in rows if row["ty"] == "exile_core:kiln"
+               for item in row["in"][0].get("o", ())}
+    active = []
+    for row in rows:
+        kind = row["ty"]
+        if kind not in ("minecraft:smelting", "minecraft:blasting", "exile_core:firing", "exile_core:blast"):
+            active.append(row)
+            continue
+        if kind.startswith("minecraft:"):
+            row["id"] = "exile_core:thermal/" + row["id"].replace(":", "/", 1)
+            row["ty"] = "exile_core:blast" if kind == "minecraft:blasting" else "exile_core:firing"
+        source = row["in"][0]
+        items = source.get("o", ())
+        metal = [item for item in items if item in blast or rules["metal"].matches(item)]
+        kiln = [item for item in items if item not in pottery and item not in foods
+                and item not in metal and not rules["refuse"].matches(item)]
+        outputs = row["out"][0].get("o", ())
+        if foods.intersection(outputs):
+            kiln = []
+        if row["ty"] == "exile_core:firing":
+            metal = [item for item in metal if item not in blast]
+        built = any(rules["built_only"].matches(item) for item in outputs)
+        for station, choices in (("Blast Furnace Hearth", metal), ("Built Kiln" if built else "Kiln", kiln)):
+            if not choices:
+                continue
+            # BlastRules.SMELT_TICKS and KilnRecipes.firing use different clocks.
+            ticks = 200 if choices is metal else max(2000, min(16000, 40 * row.get("time", 200)))
+            route = {**row, "st": station, "time": ticks, "in": [{**source, "o": choices}]}
+            if choices != items:
+                for key in ("tag", "tags", "direct"):
+                    route["in"][0].pop(key, None)
+            if metal and kiln:
+                route["id"] += "/" + ("hearth" if choices is metal else "kiln")
+            active.append(route)
+    return active
+
+
 def dependencies_of(recipes: list[dict], candidates: list[dict], *, roots: Iterable[str] = ()) -> list[dict]:
     """Find dependencies of recipe inputs and independently browsable products.
 

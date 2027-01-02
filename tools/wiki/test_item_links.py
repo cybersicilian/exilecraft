@@ -438,11 +438,13 @@ class ItemLinkTests(unittest.TestCase):
         recipe = dict(id="test:craft", ty="minecraft:crafting_shapeless", st="Crafting Grid",
                       **{"in": [slot], "out": [{"o": ["test:ice"]}]})
         figure = StepRecipes(self.site, {}).figure(recipe)
-        caption, grid = figure.split('<div class="step-diagram">')
+        caption, grid = figure.split('<div class="step-diagram" role="group"')
+        self.assertIn('href="ice.html"', caption)
+        self.assertIn('icons/ice.png', caption)
+        self.assertIn('recipe-chain.html?recipe=test:craft', caption)
         for target in ("empty-focus", "ice"):
-            for part in (caption, grid):
-                self.assertIn(f'href="{target}.html"', part)
-                self.assertIn(f'icons/{target}.png', part)
+            self.assertIn(f'href="{target}.html"', grid)
+            self.assertIn(f'icons/{target}.png', grid)
 
     def test_guide_item_and_advancement_are_sibling_actions(self):
         from reference_context import GUIDED

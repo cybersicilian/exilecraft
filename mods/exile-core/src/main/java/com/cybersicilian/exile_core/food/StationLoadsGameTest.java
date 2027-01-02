@@ -23,7 +23,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
+import com.cybersicilian.exile_core.smelting.ThermalRecipe;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -65,7 +65,7 @@ public final class StationLoadsGameTest {
     public static void aTaintedPotatoBakesTainted(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         RecipeHolder<?> recipe = level.getRecipeManager()
-                .getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(new ItemStack(Items.POTATO)), level).orElse(null);
+                .getRecipeFor(ThermalRecipe.FIRING.get(), new SingleRecipeInput(new ItemStack(Items.POTATO)), level).orElse(null);
         if (recipe == null) {
             ExileCore.LOGGER.info("StationLoadsGameTest: no potato smelting recipe; the furnace case is skipped");
             helper.succeed();

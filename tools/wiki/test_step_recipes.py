@@ -65,6 +65,26 @@ class RecipeHelpTests(unittest.TestCase):
         guide = StepRecipes(site_with(rows), {"alloy": ["create:andesite_alloy"]})
         self.assertIn("2 × Any Iron Nugget or Any Copper Nugget", guide.section("alloy"))
 
+    def test_retired_furnaces_and_mixed_ingredients(self):
+        rows = []
+        for kind in ("smelting", "blasting"):
+            build.add_recipe("test:" + kind, {"type": "minecraft:" + kind, "ingredient": "minecraft:raw_iron",
+                             "result": {"id": "minecraft:iron_ingot"}}, "test", rows)
+        build.add_recipe("test:glass", {"type": "minecraft:smelting", "ingredient": "minecraft:sand",
+                         "result": {"id": "minecraft:glass"}}, "test", rows)
+        rules = {key: build.recipe_rules.IdPatterns() for key in ("metal", "refuse", "built_only")}
+        hearth, kiln = build.RI.thermal_routes(rows, rules, set())
+        self.assertEqual(hearth["id"], "exile_core:thermal/test/blasting")
+        self.assertEqual(hearth["st"], "Blast Furnace Hearth")
+        self.assertEqual(kiln["st"], "Kiln")
+        self.assertEqual((hearth["time"], kiln["time"]), (200, 8000))
+        removed = {"minecraft:furnace", "minecraft:blast_furnace"}
+        mixed = {"in": [{"o": ["minecraft:furnace", "minecraft:iron_ingot"]}], "out": [{"o": ["test:bar"]}]}
+        self.assertTrue(build.RI.available(mixed, removed))
+        self.assertEqual(mixed["in"][0]["o"], ["minecraft:iron_ingot"])
+        self.assertFalse(build.RI.available({"in": [{"o": ["minecraft:furnace"]}], "out": []}, removed))
+        self.assertFalse(build.RI.available({"in": [], "out": [{"o": ["minecraft:blast_furnace"]}]}, removed))
+
     def test_process_and_unordered_recipe(self):
         rows = []
         build.add_recipe("test:smelt", {"type": "minecraft:smelting", "ingredient": {"item": "test:ore"},
@@ -73,13 +93,15 @@ class RecipeHelpTests(unittest.TestCase):
                          "result": {"id": "test:ring"}}, "test", rows)
         build.add_recipe("test:bar", {"type": "minecraft:crafting_shapeless", "ingredients": ["test:bar"],
                          "result": {"id": "test:bar"}}, "test", rows)
+        rules = {key: build.recipe_rules.IdPatterns() for key in ("metal", "refuse", "built_only")}
+        rows = build.RI.thermal_routes(rows, rules, set())
         guide = StepRecipes(site_with(rows), {"step": ["test:bar", "test:ring", "test:ring"]})
         self.assertEqual(guide.section("missing"), "")
         self.assertEqual(guide.preview("missing", "none"), "")
         self.assertEqual(guide.preview("step", "step").count("<figure"), 1)
         html = guide.section("step")
         self.assertEqual(html.count("<figure"), 2)
-        self.assertIn('<a class="station-link" href="process-furnace.html">Furnace</a> · 5 s', html)
+        self.assertIn('<a class="station-link" href="process-kiln.html">Kiln</a> · 3 min 20 s', html)
         self.assertIn("Shapeless", html)
         self.assertNotIn("cgrid", html)
 
