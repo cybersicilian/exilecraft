@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 07:54 MST, by codex-mcp-client: 801d59d3e1 updates the .11 Syllabary editor with Dusk styling, symbolic stroke actions, inline ink and replacement feedback. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 08:43 MST, by me: 786fda948 guards null still and flowing NeoTinkers tank textures client-side. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-02 · NeoTinkers Tanks.** 786fda948 guards null still and flowing NeoTinkers tank textures client-side.
 
 **2027-01-02 · Skip History · [#3887](https://github.com/cybersicilian/exilecraft/issues/3887).** New worlds can skip the pre-Wake survey and simulation via More → Game Rules → Miscellaneous. The default keeps history enabled. Source checks passed for the creation and retry guards. Uncompiled under the shared build policy.
 
@@ -549,6 +551,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 08:43 MST** · me · `h-a63740` — 786fda948 guards null still and flowing NeoTinkers tank textures client-side. **Next:** At next requested build check Creative tanks with missing and normal textures.
 - **2027-01-02 01:17 MST** · codex-mcp-client · `h-677e15` — Implemented .11 Chemvault, Atomizer, Fabricator and conduit. **Next:** Run atom_machines and the .11 checklist with the release owner, including .10 isolation, storage recovery and two concurrent Fabricators. **Issues:** opened #3883.
 
 - **2027-01-01 23:24 MST** · codex-mcp-client · `h-f1d696` — Landed 2472bb3fa9 for Nightly .11 laser optics, paired with 70a96fd943 spell adapters. **Next:** Run the #3879 .11 agenda alongside #3880. **Issues:** opened #3879.
