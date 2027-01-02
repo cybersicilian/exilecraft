@@ -30,3 +30,9 @@ Run `python3 -B tools/chemistry/capture_substances.py PACK` against the private 
 Run `python3 -B tools/chemistry/capture_finishes.py PACK MODS` to verify the source digest and extracted Chipped groups. Add `--write` to refresh reviewed groups. Regenerate stock after changes. Workbenches allow either direction inside each matching ingredient. Checking every member against a pivot in both directions tests every equivalence without combining separate ingredients. The registry audit uses live tags. Raw groups without quantified stock remain unresolved.
 
 One ice block represents one bucket of water. Packing uses nine blocks per step. Dye is discarded during finishing and stained glass, terracotta and glazed terracotta retain the substrate counts. These conventions still require verification against the complete loaded provider set.
+
+## Stonecutting and Material Units
+
+Run `python3 -B tools/chemistry/capture_masonry.py SERVER-UNPACKED.jar` against the unpacked 1.21.1 server. Use `--write` to refresh the graph after review. Regenerate stock and run the chemistry tests. The graph checks the yield of each path including cuts from intermediate products. Runtime recipes can override these defaults and still need independent validation.
+
+Quantities are game units. Weathering preserves the copper substrate, wax splits with each cut, wool retains four strings, and carpet retains two thirds of a wool block. Concrete retains sand and gravel. Pigment and other unretained inputs can be lost. Bone meal models mineral and collagen together. Regional rock inclusions and fantasy minerals are modeled feedstocks.
