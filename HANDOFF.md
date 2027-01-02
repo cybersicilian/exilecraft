@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · [#3869](https://github.com/cybersicilian/exilecraft/issues/3869) · [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) · [#3877](https://github.com/cybersicilian/exilecraft/issues/3877) · Infinity and Production.** Act 6–9 fittings, the seven boss machines, eight World Engine wings, physical service routes, 86-part assembly, Recurrence challenges, five industrial builds and five Endless abilities are in source. See exile-core/infinity, exile-frontier/boss, exile-tinkers/infinity, libs/exile-rules/infinity and guide-automation.md. Seven recipe tests, 395 installation outputs, 13 frame layouts in four rotations, 256 service combinations and eight reward masks passed. The mod changes await compilation and gameplay verification. [#3873](https://github.com/cybersicilian/exilecraft/issues/3873) tracks matrix drift.
+
 **2027-01-02 · [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) · Nightly .11 Laser Optics.** Silvered Glass, Runeglass, five devices, per-face spell snapshots and arrival redstone are in source. Focused Java checks, pulse arithmetic and recipe checks passed. The combined pack still needs the [optics checks](docs/handoff/nightly-11-agenda.md#laser-power).
 
 **2027-01-02 · [#3880](https://github.com/cybersicilian/exilecraft/issues/3880) · Thaumatic Lenses.** 70a96fd943 adds the spell readers and scoped sentry casting in power/thaumic and compat. The #3879 optics own the injector, routing and bench. Isolated Java 21 compilation with the optics sources succeeded. Recipe and progression entries checked. Hunter and portable inputs compile against the transformed Oritech dependencies. In-game checks await the combined candidate.
@@ -135,6 +137,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Agents, XL, [#3877](https://github.com/cybersicilian/exilecraft/issues/3877) — Exercise the seven service lines, bearing railway, commissioning and moon outpost. Verify the supply and recovery path for each stage.
+- Agents, XL, [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) — Complete the Dimensional Manifold and paired boss stages. Verify the five abilities and multiplayer rewards in the combined pack.
 
 - Blocked, M, [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) — Verify the .11 optical route, six-face lens and full-receiver clock on the next combined build.
 
@@ -239,6 +244,11 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3869](https://github.com/cybersicilian/exilecraft/issues/3869) — Verify the post–Act 3 production chains in survival, including the Enderic Laser and Bedrock Extractor.
+- [#3873](https://github.com/cybersicilian/exilecraft/issues/3873) — Check the missing iron pouring entry and reconcile the generated progression reports.
+- [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) — Complete the remaining industrial links, boss combinations and the full playthrough. Test save/reload, ingot recovery, Starseed refunds and multiplayer ownership.
+- [#3877](https://github.com/cybersicilian/exilecraft/issues/3877) — Validate active service loss and restart, manufacturing, real train routing, staged stability, region effects and moon terraforming.
 
 - [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) — Run the full-receiver GameTest and verify the [optics sequence](docs/handoff/nightly-11-agenda.md#laser-power) in a disposable .11 world.
 
@@ -464,6 +474,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Current gotchas and operational cautions](docs/handoff/gotchas-2026-12-29.md).
 
 ## Decisions
+
+- #3874 and #3877. Two challenges pay three ingots. Full operation uses ten ring ingots, seven suppliers and a second Seam endpoint. Keep each machine's stock and sockets recoverable. The tool's single catalyst selects its ability. Omniform takes custody of the other tools.
 
 - #3880. Hunter and Portable Laser shots enter registered optics on a paid hit. A relay takes the pulse in place of direct damage, mining or an explosion. Check both handheld modes, hunter targeting and ordinary hits in the next fork candidate.
 
