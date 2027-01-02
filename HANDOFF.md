@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 · MysticAg e174ead547 links the Wither to First Iron Harvest in The Fields. The Dragon still requires only altar placement for this branch.
+
 [Prior .10.2 Builds](docs/handoff/january-2-nightly-10-2-builds.md)
 
 2027-01-02 — [Gunnery and Gunsmithing](https://github.com/cybersicilian/exilecraft/issues/3838). Both gun families use shared perk and chamber checks. NTGL retains the round on player damage. Forge, carving, gun recipes and repairs train Gunsmithing. Seven focused checks and 27-source type analysis passed. Unbuilt. Next approved combined run should exercise gunTradeAndChambers, gunDamageAfterSwappingToBow, paired fire, fan, launcher splash and paid rounds on both adapters.
@@ -610,6 +612,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 12:09 MST** · me · `h-376171` — MysticAg e174ead547 links Wither and Star to The Fields through the first ripe iron harvest. **Next:** During the next pack playtest, follow Star Grit in The Fields and right-click ripe Iron Seeds.
 
 - **2027-01-02 12:08 MST** · me · `h-983d8f` — 00e5a3293 resolves 4,849 captured generated batches (#3889). **Next:** Test actual chest alternatives and fitted recipes at runtime.
 
