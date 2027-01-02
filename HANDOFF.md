@@ -330,11 +330,10 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - #3874 and #3877. Two challenges pay three ingots. Full operation uses ten ring ingots, seven suppliers and a second Seam endpoint. Keep each machine's stock and sockets recoverable. The tool's single catalyst selects its ability. Omniform takes custody of the other tools.
 
-- #3880. Hunter and Portable Laser shots enter registered optics on a paid hit. A relay takes the pulse in place of direct damage, mining or an explosion. Check both handheld modes, hunter targeting and ordinary hits in the next fork candidate.
+- #3880. Hunter and Portable Laser shots enter registered optics on a paid hit. A relay takes the pulse in place of direct damage, mining or an explosion. Check both handheld modes, hunter targeting and ordinary hits in the next fork candidate. Snapshot a selected spell at engraving, reserve a forged flight's maximum cost for its own delayed effects and restore sentry mana after each prepaid resolution.
 
 - #3879. Silver foil and crystal glass supply the optical base. A marked combiner input selects one spell. Sample arrival on the following tick for ticker-order independence.
 
-- #3880. Snapshot a selected spell at engraving, reserve a forged flight's maximum cost for its own delayed effects and restore sentry mana after each prepaid resolution.
 
 - #3878. Grow in the house and repair the original with matching tissue pairs and names.
 
