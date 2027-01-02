@@ -24,6 +24,26 @@
       "exile_core:vacuum_freezer",
       "exile_core:void_anchor"
     ],
+    "advanced": [
+      "exile_core:atmospheric_engine",
+      "exile_core:atomizer",
+      "exile_core:chemvault",
+      "exile_core:deep_silence",
+      "exile_core:dimensional_manifold",
+      "exile_core:eternal_hearth",
+      "exile_core:fabricator",
+      "exile_core:folded_factory",
+      "exile_core:infinite_coupling",
+      "exile_core:infinite_seam",
+      "exile_core:infinity_flywheel",
+      "exile_core:iteration_engine",
+      "exile_core:perpetual_crucible",
+      "exile_core:quantum_illuminator",
+      "exile_core:temporal_foundry",
+      "exile_core:winterheart",
+      "exile_core:world_engine",
+      "exile_core:world_seam"
+    ],
     "heat": [
       "exile_core:kiln",
       "exile_core:bloomery",
@@ -298,6 +318,7 @@
       "value": 0.2,
       "groups": [
         "hand",
+        "advanced",
         "heat",
         "cutting",
         "work",

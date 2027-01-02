@@ -1,6 +1,6 @@
 {
   "windows": {"displays": {"sights": [{"side": "left", "gauge": 0, "source": "tank.2.0"}]}, "upper": ["meter.tank", "meter.pressure", "gauge.0"], "lower": ["control.redstone", "meter.flow", "gauge.1"], "tabs": ["work", "input", "wash", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
-  "machines": ["exile_core:gas_wash_plant"],
+  "machines": ["exile_core:gas_wash_plant", "exile_core:flywheel_bank"],
   "signatures": ["wheel"],
   "material": "era",
   "face": "combined",

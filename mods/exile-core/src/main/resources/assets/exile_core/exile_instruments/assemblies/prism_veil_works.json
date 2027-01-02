@@ -1,6 +1,6 @@
 {
   "windows": {"tabs": ["work", "process_heat", "stroke", "input", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
-  "machines": ["exile_core:prism_veil_works"],
+  "machines": ["exile_core:prism_veil_works", "exile_core:optical_reservoir"],
   "signatures": ["iris"],
   "material": "ceramic",
   "face": "workshop",
