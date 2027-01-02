@@ -212,6 +212,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
             controls.poll(this);
         if (current != null && current.ticks()) current.serverTick(this);
         if (level == null) return;
+        FormedService.of(this).ifPresent(service -> service.tick(this));
         long beat = level.getGameTime() + worldPosition.asLong();
         if (Math.floorMod(beat, MachinePlates.REFRESH_TICKS) == 0) {
             // Resolve the drive before sampling the public stroke, including a stop or a restart.

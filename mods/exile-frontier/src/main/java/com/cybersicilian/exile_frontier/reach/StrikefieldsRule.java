@@ -43,7 +43,7 @@ public final class StrikefieldsRule {
     public static final double OFF_RULE_RATE = 0.25;
     /** Energy injected into a capacitor directly beneath or beside a struck lightning rod. */
     public static final int STRIKE_FE = 50_000;
-    private static final int TICK_INTERVAL = 120;
+    private static final int TICK_INTERVAL = StormBank.PERIOD;
     private static final int ROD_SCAN = 24;
 
     private StrikefieldsRule() {}
@@ -76,15 +76,20 @@ public final class StrikefieldsRule {
         if (Reach.of(level).orElse(null) != Reach.STRIKEFIELDS) return;
         if (level.getGameTime() % TICK_INTERVAL != 0 || level.players().isEmpty()) return;
 
+        var struck = new java.util.HashSet<BlockPos>();
         for (ServerPlayer player : level.players()) {
             if (player.isSpectator()) continue;
             BlockPos at = player.blockPosition();
             boolean thunder = Sky.source(level).storms(level, at, 0).stream()
                     .anyMatch(storm -> storm.kind().soaks() && storm.covers(player.getX(), player.getZ()));
             if (!thunder) continue;
-            BlockPos rod = tallestRodNear(level, at, ROD_SCAN);
+            var rods = new java.util.ArrayList<BlockPos>();
+            BlockPos rod = tallestRodNear(level, at, ROD_SCAN, rods);
             if (rod != null && (rod.getY() >= player.getEyeY() || !level.canSeeSky(at))) {
-                strikeRod(level, rod);
+                if (struck.add(rod)) {
+                    strikeRod(level, rod);
+                    strikeField(level, rod, rods, struck);
+                }
                 continue;
             }
             // No lightning rod in range: hazard seeks an exposed player as tallest conductor
@@ -111,9 +116,11 @@ public final class StrikefieldsRule {
             bolt.setVisualOnly(true);
             level.addFreshEntity(bolt);
         }
-        int injected = 0;
+        int injected = StormBank.collect(level, rod, STRIKE_FE);
         for (Direction d : Direction.values()) {
+            if (injected >= STRIKE_FE) break;
             BlockPos neighbor = rod.relative(d);
+            if (!com.cybersicilian.exile_core.world.LoadedBlockGrid.ready(level, neighbor)) continue;
             IEnergyStorage store = level.getCapability(Capabilities.EnergyStorage.BLOCK, neighbor, d.getOpposite());
             if (store == null) store = level.getCapability(Capabilities.EnergyStorage.BLOCK, neighbor, null);
             if (store != null && store.canReceive()) {
@@ -134,15 +141,34 @@ public final class StrikefieldsRule {
         return injected;
     }
 
-    private static BlockPos tallestRodNear(ServerLevel level, BlockPos center, int radius) {
+    /** One storm pulse can reach each installed collector above the same Works. Ordinary rods still take one bolt. */
+    private static void strikeField(ServerLevel level, BlockPos tallest, java.util.List<BlockPos> rods,
+                                    java.util.Set<BlockPos> struck) {
+        var master = com.cybersicilian.exile_core.multiblock.form.FormedParts.loadedMaster(level, tallest.below()).orElse(null);
+        if (master == null || !ReachWorks.GROUND.matches(master) || !ReachWorks.active(master)) return;
+        int remaining = ReachWorks.GROUND.tier(master) - 1;
+        for (var rod : rods) {
+            if (remaining == 0 || ReachWorks.state(master).getInt("fe") >= ReachWorks.GROUND.tier(master) * StormBank.CAPACITY) break;
+            if (struck.contains(rod) || !level.canSeeSky(rod.above())
+                    || com.cybersicilian.exile_core.multiblock.form.FormedParts.loadedMaster(level, rod.below()).orElse(null) != master) continue;
+            struck.add(rod);
+            strikeRod(level, rod);
+            remaining--;
+        }
+    }
+
+    private static BlockPos tallestRodNear(ServerLevel level, BlockPos center, int radius, java.util.List<BlockPos> rods) {
         BlockPos best = null;
         int bestY = Integer.MIN_VALUE;
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
+                if (!com.cybersicilian.exile_core.world.LoadedBlockGrid.ready(level, center.getX() + dx, center.getZ() + dz)) continue;
                 BlockPos top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
                         center.offset(dx, 0, dz)).below();
                 if (!level.getBlockState(top).is(Blocks.LIGHTNING_ROD)) continue;
-                if (top.getY() > bestY && top.distSqr(center) <= (double) radius * radius) {
+                if (top.distSqr(center) > (double) radius * radius) continue;
+                rods.add(top.immutable());
+                if (top.getY() > bestY) {
                     bestY = top.getY();
                     best = top.immutable();
                 }

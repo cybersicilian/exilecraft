@@ -19,6 +19,44 @@ public final class StrikefieldsGameTest {
     private StrikefieldsGameTest() {}
 
     @GameTest(template = "empty")
+    public static void stormGroundPreservesTheStrikeAndPriorityBudgets(GameTestHelper h) {
+        var bank = new net.minecraft.nbt.CompoundTag();
+        bank.putInt("tier", 2);
+        int strike = StrikefieldsRule.STRIKE_FE;
+        h.assertTrue(StormBank.capture(bank, 120, 1, strike) == strike, "first rod charges its bank");
+        var loaded = bank.copy();
+        h.assertTrue(StormBank.capture(loaded, 120, 1, strike) == 0, "a saved rod cannot charge twice");
+        h.assertTrue(StormBank.capture(loaded, 120, 2, strike) == strike, "a second module admits a second rod");
+        h.assertTrue(StormBank.capture(loaded, 120, 3, strike) == 0, "collector count limits the surge");
+        int capacity = 2 * StormBank.CAPACITY;
+        loaded.putInt("fe", capacity - 17);
+        h.assertTrue(StormBank.capture(loaded, 240, 1, strike) == 17, "only the free capacity is taken");
+        h.assertTrue(loaded.getInt("fe") == capacity, "bank remains bounded");
+        h.assertTrue(StormBank.allowance(capacity / 5 + 9, 2, false) == 9, "ordinary output stops at the reserve");
+        h.assertTrue(StormBank.allowance(capacity / 5, 2, true) == 2 * StormBank.OUTPUT, "priority can use the reserve");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void freightWaitsForAnEntirePallet(GameTestHelper h) {
+        var state = Blocks.BARREL.defaultBlockState();
+        var source = new net.minecraft.world.level.block.entity.BarrelBlockEntity(BlockPos.ZERO, state);
+        var sink = new net.minecraft.world.level.block.entity.BarrelBlockEntity(BlockPos.ZERO, state);
+        var iron = net.minecraft.world.item.Items.IRON_INGOT;
+        source.setItem(0, new net.minecraft.world.item.ItemStack(iron, 64));
+        for (int i = 0; i < sink.getContainerSize(); i++)
+            sink.setItem(i, new net.minecraft.world.item.ItemStack(iron, 64));
+        sink.getItem(0).shrink(1);
+        h.assertTrue(!ReachBatches.ship(source, sink), "partial room stops the shipment");
+        h.assertTrue(source.getItem(0).getCount() == 64 && sink.getItem(0).getCount() == 63, "no partial commit");
+        sink.setItem(1, net.minecraft.world.item.ItemStack.EMPTY);
+        h.assertTrue(ReachBatches.ship(source, sink), "one free slot admits the stack");
+        h.assertTrue(source.isEmpty() && sink.getItem(0).getCount() == 64 && sink.getItem(1).getCount() == 63,
+                "the entire shipment arrives once");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void strikefieldsRuleHallAndFaunaExist(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         h.assertTrue(StrikefieldsRule.machineRate(level) == 1.0, "overworld runs at full rate");

@@ -345,7 +345,7 @@ record HandProcess(Item input, int cost, Result result, int recovery, List<HandP
     private boolean framed(FormedMachine m) {
         return m instanceof FormedMasterBlockEntity master && !master.frameOffsets().isEmpty();
     }
-    private boolean designSupportsCrank(FormedMachine m) {
+    boolean designSupportsCrank(FormedMachine m) {
         var plan=FramePlans.get(m.definition(),m.spec());
         return plan!=null && plan.ports().containsKey("crank");
     }

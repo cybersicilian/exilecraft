@@ -116,6 +116,13 @@ public final class LongNoonRule {
 
     private static int pushFe(ServerLevel level, BlockPos target, Direction face, int budget, Set<IEnergyStorage> served) {
         if (budget <= 0 || readable(level, target) == null) return 0;
+        var master = com.cybersicilian.exile_core.multiblock.form.FormedParts.loadedMaster(level, target).orElse(null);
+        if (master != null && ReachWorks.VEIL.matches(master) && ReachWorks.VEIL.tier(master) > 0
+                && Reach.of(level).orElse(null) == Reach.LONG_NOON) {
+            int sent = ReachWorks.charge(master, budget);
+            if (sent > 0) glint(level, target);
+            return sent;
+        }
         IEnergyStorage store = level.getCapability(Capabilities.EnergyStorage.BLOCK, target, face);
         if (store == null) {
             // A missing port may be a deliberate face rule. Only fall back for a wholly unsided device.

@@ -75,6 +75,7 @@ final class FormUnform {
                     && part.masterPos().equals(master.controllerPos())) part.rack().drop(level);
         }
         FormedBody.dust(level, master.controllerPos(), master.originals());   // comes apart; the client plays it back (#2547)
+        FormedService.of(master).ifPresent(service -> service.remove(master));
         FormBehaviours.of(master.definition()).ifPresent(b -> b.unforming(master));
         BlockPos controller = master.controllerPos();
         for (BlockPos offset : master.originals().keySet()) {
