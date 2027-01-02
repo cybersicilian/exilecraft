@@ -72,7 +72,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 public final class MachineShop implements FormedBehaviour, MachinePanelSource, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "machine_shop");
     static final String RACK = "rack", LATHE = "lathe", BINS = "bins", POWER = "power";
-    static final String STOCK = "shop", CHARGE = "charge", NEXT = "next", PERIOD = "period";
+    static final String STOCK = "shop", CHARGE = "charge", NEXT = "next", PERIOD = "period", TOOL = "shop_tool";
     /** Pieces the rack holds before upgrades: {@link Stock#MACHINE_SHOP}'s batch. */
     static final int RACK_PIECES = Stock.MACHINE_SHOP.batch();
     static final int BIN_SLOTS = 12;
@@ -106,9 +106,13 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource, Q
     }
 
     static void save(FormedMachine m, FormedStock s) {
-        s.write(m.data(), STOCK, m.level().registryAccess());
+        s.write(m, STOCK, RACK, BINS);
         ProcessFeed.stock(m, s.total());
         m.changed();
+    }
+
+    static int capacity(FormedMachine m) {
+        return com.cybersicilian.exile_core.multiblock.form.RackBanks.energyLimit(m,CAPACITY);
     }
 
     static int charge(FormedMachine m) { return FormedEnergyFaces.Charge.stored(m, CHARGE); }
@@ -117,6 +121,29 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource, Q
     /** FE one piece costs under the machine's upgrades. */
     static int feFor(FormedMachine m) {
         return (int) Math.ceil(FE_PER_PIECE * MachinePanels.upgrades(m).stats().fuel());
+    }
+
+    /** A paid, removable tool specializes one plan. An empty toolpost retains legacy operation. */
+    static PartsPlan toolPlan(ItemStack tool) {
+        if (tool.is(Items.IRON_AXE)) return PartsPlan.PLATES;
+        if (tool.is(Items.IRON_PICKAXE)) return PartsPlan.RODS;
+        if (tool.is(Items.SHEARS)) return PartsPlan.WIRE;
+        if (tool.is(Items.IRON_SWORD)) return PartsPlan.SCREWS;
+        return null;
+    }
+
+    static ItemStack tool(FormedMachine m) {
+        return ItemStack.parseOptional(m.level().registryAccess(), m.data().getCompound(TOOL));
+    }
+
+    static boolean toolAllows(FormedMachine m, PartsPlan plan) {
+        ItemStack installed = tool(m);
+        return installed.isEmpty() || toolPlan(installed) == plan;
+    }
+
+    static int toolFeFor(FormedMachine m, PartsPlan plan) {
+        int base = feFor(m);
+        return tool(m).isEmpty() ? base : Math.max(1, (int) Math.ceil(base * 0.75));
     }
 
     static int rackCap(FormedMachine m) { return MachinePanels.upgrades(m).stats().scaled(RACK_PIECES); }
@@ -129,7 +156,7 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource, Q
     /** Read at rest while a player looks: the lathe shows its charge, bins with parts ask to be cleared. */
     @Override
     public Tell tell(FormedMachine m, String part) {
-        if (LATHE.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, charge(m) / (double) CAPACITY, new ItemStack(Items.REDSTONE)));
+        if (LATHE.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, charge(m) / (double) capacity(m), new ItemStack(Items.REDSTONE)));
         if (!BINS.equals(part)) return null;
         List<ItemStack> bins = stock(m).table();
         return bins.isEmpty() ? null : Tell.Reading.of(null, new Step.Take(bins.get(0).copy()));
@@ -138,13 +165,27 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource, Q
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         boolean rack = RACK.equals(part);
+        if (LATHE.equals(part) && (toolPlan(stack) != null || (stack.isEmpty() && player.isShiftKeyDown()))) {
+            if (!(m.level() instanceof ServerLevel)) return ItemInteractionResult.SUCCESS;
+            ItemStack old = tool(m);
+            if (stack.isEmpty() && old.isEmpty()) return ItemInteractionResult.CONSUME;
+            m.data().remove(TOOL);
+            if (!stack.isEmpty()) {
+                ItemStack installed = stack.copyWithCount(1);
+                m.data().put(TOOL, installed.save(m.level().registryAccess()));
+                if (!player.getAbilities().instabuild) stack.shrink(1);
+            }
+            if (!old.isEmpty() && !player.getInventory().add(old)) player.drop(old, false);
+            m.changed();
+            return ItemInteractionResult.CONSUME;
+        }
         if (!rack && !(stack.isEmpty() && (LATHE.equals(part) || BINS.equals(part)))) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (rack && stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
         ServerPlayer sp = player instanceof ServerPlayer p ? p : null;
         BlockPos at = hit.getBlockPos();
         if (LATHE.equals(part)) {
-            if (sp != null) Cue.glance(sp, at, Cue.Gauge.FILL, charge(m) / (double) CAPACITY, new ItemStack(Items.REDSTONE));
+            if (sp != null) Cue.glance(sp, at, Cue.Gauge.FILL, charge(m) / (double) capacity(m), new ItemStack(Items.REDSTONE));
             return ItemInteractionResult.CONSUME;
         }
         FormedStock s = stock(m);
@@ -188,11 +229,14 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource, Q
         var level = (ServerLevel) m.level();
         var s = stock(m);
         boolean laser = laserGrade(m);
-        int fe = feFor(m);
         return new StockLine(m, s, "pieces", ShopPanel.PLAN, BATCH, m.data().getInt(PERIOD), CHARGE, null,
                 input -> Machining.machines(level, input, laser),
-                (input, plan, n) -> new StockLine.Cost(n, Machining.parts(level, input,
-                        com.cybersicilian.exile.rules.work.PartsPlan.of(plan), n, laser), n * fe, 0),
+                (input, plan, n) -> {
+                    PartsPlan selected = PartsPlan.of(plan);
+                    if (!toolAllows(m, selected)) return null;
+                    return new StockLine.Cost(n, Machining.parts(level, input, selected, n, laser),
+                            n * toolFeFor(m, selected), 0);
+                },
                 n -> {
                     MachineRecord.add(m, n);
                     save(m, s);
@@ -218,7 +262,8 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource, Q
 
     /** How many pieces the next pass takes: what the rack holds, up to {@code jobs} x {@link #BATCH}, that the charge pays for. */
     static int pass(FormedMachine m, FormedStock s, int jobs, boolean laser) {
-        int fe = Math.max(1, feFor(m));
+        if (!toolAllows(m, ShopPanel.plan(m))) return 0;
+        int fe = toolFeFor(m, ShopPanel.plan(m));
         int pieces = Math.min(Math.min(s.count(), Math.max(1, jobs) * BATCH), charge(m) / fe);
         // Release whole extra lanes first. A single funded pass still commits atomically.
         if (m.level() instanceof ServerLevel level) {
@@ -239,7 +284,7 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource, Q
         int n = pass(m, s, jobs, laser);
         if (n <= 0) return 0;
         List<ItemStack> made = Machining.parts(level, s.kind(), ShopPanel.plan(m), n, laser);
-        if (made.isEmpty() || !s.fits(made) || !FormedEnergyFaces.Charge.spend(m, CHARGE, n * feFor(m))) return 0;
+        if (made.isEmpty() || !s.fits(made) || !FormedEnergyFaces.Charge.spend(m, CHARGE, n * toolFeFor(m, ShopPanel.plan(m)))) return 0;
         for (ItemStack p : made) s.lay(p.copy());
         var stock = s.kind();
         s.use(n);
@@ -265,6 +310,9 @@ public final class MachineShop implements FormedBehaviour, MachinePanelSource, Q
         BlockPos at = m.controllerPos();
         List<ItemStack> drop = new ArrayList<>(s.clearBed());
         drop.addAll(s.lift(-1));
+        ItemStack installed = tool(m);
+        if (!installed.isEmpty()) drop.add(installed);
+        m.data().remove(TOOL);
         for (ItemStack i : drop) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, i);
         m.data().remove(STOCK);
         m.data().remove(CHARGE);

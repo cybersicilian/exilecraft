@@ -1,7 +1,7 @@
 package com.cybersicilian.exile.compat.plan;
 
 import com.cybersicilian.exile.compat.ExileCompat;
-import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FrameDrawings;
 import com.cybersicilian.exile_core.progress.Acts;
 import java.util.Map;
 import java.util.UUID;
@@ -125,7 +125,7 @@ public final class BlueprintSharing {
 
     static boolean unlocked(ResourceLocation design, int act) {
         return act >= DroneOrders.FIRST_ACT && (Design.personal(design)
-                || MultiblockTable.INSTANCE.get(design).filter(def -> def.act() <= act).isPresent());
+                || FrameDrawings.resolve(design).filter(def -> def.act() <= act).isPresent());
     }
 
     static Notice offer(ServerPlayer from, ServerPlayer to, ResourceLocation id, int sourceAct, int targetAct) {
@@ -137,7 +137,7 @@ public final class BlueprintSharing {
 
     private static Notice storeOffer(ServerPlayer from, UUID target, ResourceLocation id, int sourceAct) {
         if (!unlocked(id, sourceAct)) return reply(Result.LOCKED, target);
-        String name = Design.personal(id) ? DesignLibrary.of(from).name(id) : Design.clean(id.getPath().replace('_', ' '));
+        String name = Design.personal(id) ? DesignLibrary.of(from).name(id) : Design.clean(FrameDrawings.original(id).getPath().replace('_', ' '));
         if (name == null) return reply(Result.UNAVAILABLE, target);
         var offer = new Offer(UUID.randomUUID(), from.getUUID(), from.getGameProfile().getName(), id, name);
         var result = DesignLibrary.of(from.server, target).offer(offer);

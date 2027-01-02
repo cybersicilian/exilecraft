@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BCB",
+    "PPP"
+  ],
+  "key": {
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "exile_core:brass_spring"
+    },
+    "C": {
+      "item": "exile_core:copper_gear"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_upgrade_connector",
+    "count": 1
+  }
+}

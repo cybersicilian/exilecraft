@@ -68,7 +68,7 @@ public final class FrameCraftGameTest {
             for (String name:java.util.List.of("wooden_input_hatch","wooden_output_hatch","wooden_operator_panel"))
                 make(h,name,"exile_core:"+name,1,false);
             make(h,"frame_stock/duratium_plate","exile_core:duratium_plate",1,true);
-            for (var role:FrameSocket.Role.values()) if (role!=FrameSocket.Role.FRAME) {
+            for (var role:FrameSocket.Role.values()) if (role!=FrameSocket.Role.FRAME && role!=FrameSocket.Role.UPGRADE) {
                 for (var grade:PanelGrade.values()) {
                     var part=FacadeItem.stack(role,grade);
                     var key=BuiltInRegistries.ITEM.getKey(part.getItem());

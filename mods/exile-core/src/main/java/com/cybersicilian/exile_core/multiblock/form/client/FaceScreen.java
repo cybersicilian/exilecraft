@@ -99,7 +99,13 @@ final class FaceScreen extends Screen {
 
     private void pickValue(Enum<?> value) {
         if (value instanceof Op operation) op=operation;
-        if (value instanceof Target route) target=route;
+        if (value instanceof Target route) {
+            if (station() && (route==Target.RUN || target==Target.RUN)) {
+                stationPreset(route==Target.RUN);
+                return;
+            }
+            target=route;
+        }
         if (value instanceof Mode filter) {
             mode=filter;
             if (filter==Mode.OPEN || filter==Mode.CLOSED) text[0]="";
@@ -114,7 +120,8 @@ final class FaceScreen extends Screen {
             case TARGET -> { for (var t:Target.values()) if (view.permits(t)) options.add(t); }
             case MODE -> { for (var m:Mode.values()) if (!power() || m==Mode.OPEN || m==Mode.CLOSED) options.add(m); }
             case FIELD -> {
-                String[] sensors={"@charge","@capacity","@percent","@running","@blocked","@hot","@state",
+                String[] sensors=station()?new String[]{"@wire","@connected","@level","@service","@charge",
+                        "@capacity","@percent","@fluid/minecraft:water"}:new String[]{"@charge","@capacity","@percent","@running","@blocked","@hot","@state",
                         "@input/minecraft:iron_ore","@output/minecraft:iron_ingot","@fluid/minecraft:water","@drain/minecraft:water"};
                 for (int i=0;i<sensors.length;i++) {
                     String sensor=sensors[i];
@@ -134,7 +141,7 @@ final class FaceScreen extends Screen {
         key(12,202,w-24,17,tr("back"),()->pick(null));
     }
 
-    private boolean power() { return view.role()==Role.RECEIVER || view.role()==Role.GENERATOR; }
+    private boolean power() { return view.role()==Role.RECEIVER || view.role()==Role.GENERATOR || view.role()==Role.OPTICAL; }
 
     private Component fieldLabel(int i) {
         if (signal) {
@@ -177,13 +184,30 @@ final class FaceScreen extends Screen {
             fields.add(input);
         }
         if (signal) key(w-31,65,19,18,Component.literal("…"),()->pick(Picker.FIELD)).setTooltip(Tooltip.create(tr("fields")));
-        if (signal) {
+        if (station()) {
+            key(12,153,(w-26)/2,18,Component.literal("Run on Wire"),()->stationPreset(true))
+                    .setTooltip(Tooltip.create(Component.literal("A high wire permits paid service. It cannot start the host.")));
+            key(14+(w-26)/2,153,(w-26)/2,18,Component.literal("Report Charge"),()->stationPreset(false));
+        } else if (signal) {
             key(12,153,(w-26)/2,18,tr("stock"),()->preset("@output/minecraft:iron_ingot","500","1000"));
             key(14+(w-26)/2,153,(w-26)/2,18,tr("charge"),()->preset("@percent","20","90"));
         }
         key(12,198,92,19,tr("cancel"),this::onClose);
         apply=key(w-112,198,100,19,tr("apply"),this::save);
         validateForm();
+    }
+
+    private boolean station() {
+        return signal && view.permits(Target.RUN) && view.permits(Target.CHANNEL) && !view.permits(Target.ALARM);
+    }
+
+    private void stationPreset(boolean input) {
+        op=Op.READ;
+        text[0]=input?"@wire":"@level";
+        text[1]=text[2]="";
+        text[3]=input?"run":"level";
+        target=input?Target.RUN:Target.CHANNEL;
+        pick(null);
     }
 
     private void preset(String field,String low,String high) {
@@ -204,7 +228,12 @@ final class FaceScreen extends Screen {
 
     private void validateForm() {
         try {
-            if (signal) edit().program();
+            if (signal) {
+                var p=edit().program();
+                if (!view.permits(target) || station() && target==Target.RUN
+                        && (op!=Op.READ || !"@wire".equals(p.a()) || !p.b().isEmpty() || !p.c().isEmpty()))
+                    throw new IllegalArgumentException();
+            }
             else if (edit().hatch(view.role(),view.grade()).usesSample() && !view.values().filter().contains("@sample"))
                 throw new IllegalArgumentException();
             apply.active=true;

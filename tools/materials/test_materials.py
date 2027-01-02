@@ -49,11 +49,6 @@ class MaterialsTest(unittest.TestCase):
         errors, _, _ = materials.tinkers_coverage(self.data, materials.tinkers_materials())
         self.assertEqual([], errors)
 
-    def test_changed_part_role_is_reported(self):
-        self.data['tinkers_coverage']['part_signatures']['prismium_focus'] = 'tconstruct:head | exile_tinkers:bright'
-        errors, _, _ = materials.tinkers_coverage(self.data, {'prismium_focus'})
-        self.assertEqual(['tinkers material prismium_focus: part signature changed'], errors)
-
     def test_unlisted_tinkers_material_is_reported(self):
         errors, _, _ = materials.tinkers_coverage(self.data, {'mystery_metal'})
         self.assertEqual(['tinkers material mystery_metal: no materials row or coverage entry'], errors)

@@ -44,7 +44,129 @@
       "cost": 16,
       "recovery": 70,
       "output": "minecraft:glass",
-      "count": 4
+      "count": 4,
+      "alternatives": [
+        {
+          "input": "minecraft:glass_bottle",
+          "cost": 6,
+          "recovery": 78,
+          "output": "minecraft:glass",
+          "count": 3
+        },
+        {
+          "input": "minecraft:clay",
+          "cost": 3,
+          "recovery": 116,
+          "output": "minecraft:terracotta",
+          "count": 3
+        },
+        {
+          "input": "minecraft:clay_ball",
+          "cost": 8,
+          "recovery": 92,
+          "output": "minecraft:brick",
+          "count": 8
+        },
+        {
+          "input": "create:rose_quartz",
+          "cost": 2,
+          "recovery": 130,
+          "output": "create:polished_rose_quartz",
+          "count": 2,
+          "requires_mod": "create"
+        },
+        {
+          "input": "exile_core:focus_lens",
+          "cost": 1,
+          "recovery": 102,
+          "output": "minecraft:glass_pane",
+          "count": 1,
+          "coproducts": [
+            {
+              "output": "create:brass_nugget",
+              "count": 8,
+              "requires_mod": "create"
+            }
+          ]
+        },
+        {
+          "input": "minecraft:white_terracotta",
+          "cost": 4,
+          "recovery": 118,
+          "output": "minecraft:white_glazed_terracotta",
+          "count": 4
+        },
+        {
+          "input": "minecraft:yellow_terracotta",
+          "cost": 4,
+          "recovery": 118,
+          "output": "minecraft:yellow_glazed_terracotta",
+          "count": 4
+        },
+        {
+          "input": "minecraft:red_terracotta",
+          "cost": 4,
+          "recovery": 118,
+          "output": "minecraft:red_glazed_terracotta",
+          "count": 4
+        },
+        {
+          "input": "minecraft:blue_terracotta",
+          "cost": 4,
+          "recovery": 118,
+          "output": "minecraft:blue_glazed_terracotta",
+          "count": 4
+        },
+        {
+          "input": "minecraft:black_terracotta",
+          "cost": 4,
+          "recovery": 118,
+          "output": "minecraft:black_glazed_terracotta",
+          "count": 4
+        },
+        {
+          "input": "minecraft:green_terracotta",
+          "cost": 4,
+          "recovery": 118,
+          "output": "minecraft:green_glazed_terracotta",
+          "count": 4
+        },
+        {
+          "input": "minecraft:white_stained_glass_pane",
+          "cost": 16,
+          "recovery": 76,
+          "output": "minecraft:white_stained_glass",
+          "count": 4
+        },
+        {
+          "input": "minecraft:red_stained_glass_pane",
+          "cost": 16,
+          "recovery": 76,
+          "output": "minecraft:red_stained_glass",
+          "count": 4
+        },
+        {
+          "input": "minecraft:orange_stained_glass_pane",
+          "cost": 16,
+          "recovery": 76,
+          "output": "minecraft:orange_stained_glass",
+          "count": 4
+        },
+        {
+          "input": "minecraft:blue_stained_glass_pane",
+          "cost": 16,
+          "recovery": 76,
+          "output": "minecraft:blue_stained_glass",
+          "count": 4
+        },
+        {
+          "input": "minecraft:green_stained_glass_pane",
+          "cost": 16,
+          "recovery": 76,
+          "output": "minecraft:green_stained_glass",
+          "count": 4
+        }
+      ]
     },
     "mechanism": "flue",
     "model": "exile_core:formed/glazing_lehr",

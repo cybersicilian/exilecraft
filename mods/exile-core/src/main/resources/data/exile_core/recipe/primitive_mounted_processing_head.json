@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "SAS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:millstone"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:hand_crank"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_processing_head",
+    "count": 1
+  }
+}

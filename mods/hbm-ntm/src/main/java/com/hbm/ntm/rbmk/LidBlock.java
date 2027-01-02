@@ -39,6 +39,7 @@ public final class LidBlock extends Block {
         if (!rodItem && !outgasItem) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         ServerPlayer sp = (ServerPlayer) player;
+        ItemStack offered = stack.copy();
         boolean took;
         if (rodItem) {
             took = column.insertRod(stack);
@@ -50,6 +51,9 @@ public final class LidBlock extends Block {
             ReactorCrew.get().refused(sp, pos, why);
             return ItemInteractionResult.CONSUME;
         }
+        RbmkReactors.owner(sp.serverLevel(), column).ifPresent(r ->
+                r.activity().moved(ReactorActivity.Kind.HAND_IN, level.getGameTime(), 12,
+                        pos, column.getBlockPos(), null, -1, offered, offered.getCount() - stack.getCount()));
         level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.8f, 0.7f);
         ReactorCrew.get().trained(sp, REFUEL_XP);
         return ItemInteractionResult.CONSUME;
@@ -101,7 +105,11 @@ public final class LidBlock extends Block {
             ReactorCrew.get().refused(sp, pos, ReactorCrew.Refusal.EMPTY);
             return InteractionResult.CONSUME;
         }
+        ItemStack taken = out.copy();
         if (!player.getInventory().add(out)) player.drop(out, false);
+        RbmkReactors.owner(sp.serverLevel(), column).ifPresent(r ->
+                r.activity().moved(ReactorActivity.Kind.HAND_OUT, level.getGameTime(), 12,
+                        column.getBlockPos(), pos, null, -1, taken, taken.getCount()));
         level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.8f, 0.7f);
         ReactorCrew.get().trained(sp, REFUEL_XP);
         return InteractionResult.CONSUME;

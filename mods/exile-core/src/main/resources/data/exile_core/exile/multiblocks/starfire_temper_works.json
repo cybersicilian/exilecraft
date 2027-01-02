@@ -81,7 +81,31 @@
       "cost": 4,
       "recovery": 160,
       "effect": "minecraft:strength",
-      "seconds": 300
+      "seconds": 300,
+      "alternatives": [
+        {
+          "input": "minecraft:blaze_rod",
+          "cost": 3,
+          "recovery": 174,
+          "effect": "minecraft:strength",
+          "seconds": 360
+        },
+        {
+          "input": "exile_core:pyrrhium_dust",
+          "cost": 1,
+          "recovery": 178,
+          "effect": "minecraft:fire_resistance",
+          "seconds": 440
+        },
+        {
+          "input": "exile_frontier:regents_ember",
+          "cost": 1,
+          "recovery": 193,
+          "effect": "minecraft:strength",
+          "seconds": 420,
+          "requires_mod": "exile_frontier"
+        }
+      ]
     },
     "mechanism": "hammer",
     "group": "starfire_temper",

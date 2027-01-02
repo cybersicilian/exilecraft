@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.soil.gantry;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.WorkPass;
 import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -54,7 +55,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  *   <li><b>Bin</b> (a kept barrel): seed in, harvest out, so hoppers and funnels reach it.</li>
  *   <li><b>Head</b> (the controller): the plate, bin, drive and the row it is on; it opens the panel ({@link GantryPanel}).</li>
  * </ul>
- * Each pass works one row (more with jobs upgrades): a ripe crop is reaped by its own drops and resown at once from one
+ * Each pass works one position (more with jobs upgrades): a ripe crop is reaped by its own drops and resown at once from one
  * of its seeds (from the bin if the drops held none); picked plants (berry bushes) are picked and stay, stems give their
  * fruit, and an empty cell is sown from the bin with the first plant that will grow there ({@link GantryCrops}, #2606). The harvest goes to the bin; a bin with no empty slot stops it. It is the
  * second road beside Create's harvester, which only reaps (rule 13). Unformed, the drive and bin stand as they were.
@@ -73,7 +74,7 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
     /** Ticks a row at 64 RPM, before upgrades. */
     static final int BASE_TICKS = 100;
     static final int CHECK_TICKS = 10;
-    static final String NEXT = "next", PERIOD = "period", ROW = "row";
+    static final String NEXT = "next", PERIOD = "period", ROW = "row", COLUMN = "gantry_column", HEAD_ROW = "gantry_head_row", HEAD_COLUMN = "gantry_head_column";
     static final FieldGantry INSTANCE = new FieldGantry();
 
     private FieldGantry() {}
@@ -89,7 +90,10 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
 
         @SubscribeEvent
         public static void setup(FMLCommonSetupEvent e) {
-            for (int n : LENGTHS) FormBehaviours.register(id(n), INSTANCE);
+            for (int n : LENGTHS) {
+                FormBehaviours.register(id(n), INSTANCE);
+                MachineActivity.serverOnly(id(n), GantryLoad.KEY);
+            }
         }
     }
 
@@ -121,48 +125,106 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
-        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
+        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) {
+            // Rehydrate only standing stock after a load. Never restart the cut.
+            if (GantryLoad.pending(m) && MachineActivity.state(m.data()).isEmpty()) {
+                new GantryPass(m, speed(m)).publish(MachineSettings.running(m) ? "blocked" : "held");
+                m.changed();
+            }
+            return;
+        }
         float rpm = speed(m);
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
-        int period = rowTicks(rpm, ups);
+        int period = Math.max(1, rowTicks(rpm, ups) / 5);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
         if (MachineSettings.running(m)) pass(m, level, rpm, ups.jobs());
-        m.changed();
+        else {
+            new GantryPass(m, rpm).publish("held");
+            m.changed();
+        }
     }
 
     static int rowTicks(float rpm, UpgradeStats ups) {
         return ups.ticks(Math.max(10, Math.round(BASE_TICKS * 64f / Math.max(MIN_RPM, Math.abs(rpm)))));
     }
 
-    /** Rolls the gantry over {@code rows} rows (one at least), reaping and resowing each; the row it ends on is kept. */
-    static Pass pass(FormedMachine m, ServerLevel level, float rpm, int rows) {
-        if (Math.abs(rpm) < MIN_RPM) return new Pass(0, 0, Step.NO_DRIVE);
+    /** Moves the head over {@code positions} cells (one at least), reaping and resowing each. */
+    static Pass pass(FormedMachine m, ServerLevel level, float rpm, int positions) {
+        var motion = new GantryPass(m, rpm);
+        if (!Float.isFinite(rpm) || Math.abs(rpm) < MIN_RPM)
+            return stopped(m, motion, "no_drive", Step.NO_DRIVE);
         IItemHandler bin = bin(m, level);
-        if (bin == null) return new Pass(0, 0, Step.NO_BIN);
-        List<List<BlockPos>> plot = rows(m);
-        if (plot.isEmpty()) return new Pass(0, 0, Step.IDLE_ROW);
+        if (bin == null) return stopped(m, motion, "no_bin", Step.NO_BIN);
         var travel = new WorkPass(m);
+        var carry = new GantryLoad(m);
+        if (GantryLoad.pending(m)) {
+            int received = carry.deliver(bin, travel);
+            if (received > 0) travel.finish(m.data().getInt(PERIOD));
+            return stopped(m, motion, GantryLoad.pending(m) ? "blocked" : "delivered",
+                    received > 0 ? Step.WORKED : Step.BIN_FULL);
+        }
+        List<List<BlockPos>> plot = rows(m);
+        if (plot.isEmpty()) return stopped(m, motion, "idle", Step.IDLE_ROW);
+        var crops = new GantryCrops(carry);
         int reaped = 0, sown = 0;
         boolean full = false;
-        for (int i = 0; i < Math.max(1, rows) && !full; i++) {
+        // Each step addresses one physical cell. Persist both the next cursor and
+        // the last head position so reloads and blocked output resume in place.
+        for (int i = 0; i < Math.max(1, positions) && !full; i++) {
             int row = Math.floorMod(m.data().getInt(ROW), plot.size());
-            for (BlockPos p : plot.get(row)) {
-                if (!hasRoom(bin)) { full = true; break; }
+            List<BlockPos> cells = plot.get(row);
+            if (cells.isEmpty()) break;
+            int column = Math.floorMod(m.data().getInt(COLUMN), cells.size());
+            BlockPos p = cells.get(column);
+            m.data().putInt(HEAD_ROW, row);
+            m.data().putInt(HEAD_COLUMN, column);
+            if (!level.hasChunkAt(p)) break;
+            var target = GantryPass.crop(p, level.getBlockState(p));
+            boolean fruit = !p.equals(target);
+            if (fruit && !level.hasChunkAt(target)) break;
+            if (!fruit || plot.stream().anyMatch(bed -> bed.contains(target))) {
+                var before = level.getBlockState(target);
+                if (!before.isAir() && !hasRoom(bin)) { full = true; break; }
                 var tray = travel.new Tray(p, bin);
-                if (GantryCrops.reap(level, p, tray)) { tray.accept(); reaped++; }
-                else if (GantryCrops.sow(level, p, tray)) { tray.accept(); sown++; }
+                if (crops.harvest(level, p, tray)) {
+                    tray.accept();
+                    reaped++;
+                    motion.action(row, target, before, level.getBlockState(target), fruit);
+                } else if (!GantryLoad.pending(m) && !fruit && before.isAir() && crops.plant(level, p, tray)) {
+                    tray.accept();
+                    sown++;
+                    motion.action(row, p, before, level.getBlockState(p), false);
+                }
+                if (GantryLoad.pending(m)) { full = true; break; }
             }
-            if (!full) m.data().putInt(ROW, (row + 1) % plot.size());
+            column++;
+            if (column == cells.size()) {
+                column = 0;
+                m.data().putInt(ROW, (row + 1) % plot.size());
+            }
+            m.data().putInt(COLUMN, column);
         }
         if (reaped + sown > 0) {
             travel.finish(m.data().getInt(PERIOD));
             MachineRecord.add(m, reaped + sown);
             level.playSound(null, m.controllerPos(), SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.6f, 0.9f);
         }
+        motion.publish(full ? "blocked" : reaped + sown > 0 ? "worked" : "idle");
         m.changed();
         Step step = reaped + sown > 0 ? Step.WORKED : full ? Step.BIN_FULL : Step.IDLE_ROW;
         return new Pass(reaped, sown, step);
+    }
+
+    private static Pass stopped(FormedMachine m, GantryPass motion, String status, Step step) {
+        motion.publish(status);
+        m.changed();
+        return new Pass(0, 0, step);
+    }
+
+    @Override
+    public void unforming(FormedMachine m) {
+        if (m.level() instanceof ServerLevel) new GantryLoad(m).release();
     }
 
     /** The plot's crop cells (the top interior layer) in rows across its long side, nearest the head first. */
@@ -194,14 +256,14 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
     /** How far along the plot the gantry stands, 0 to 1. */
     static float rowShare(FormedMachine m) {
         int n = rows(m).size();
-        return n <= 1 ? 0f : Math.floorMod(m.data().getInt(ROW), n) / (float) (n - 1);
+        return n <= 1 ? 0f : Math.floorMod(m.data().getInt(HEAD_ROW), n) / (float) (n - 1);
     }
 
     static float speed(FormedMachine m) {
         return cell(m, DRIVE).map(p -> KineticSpeed.at(m.level(), p)).orElse(0f);
     }
 
-    /** Whether the bin has an empty slot for a row's harvest. */
+    /** Whether the bin has an empty slot for a cell's harvest. */
     static boolean hasRoom(IItemHandler h) {
         for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).isEmpty()) return true;
         return false;
@@ -221,6 +283,9 @@ public final class FieldGantry implements FormedBehaviour, MachinePanelSource {
         m.data().putLong(NEXT, m.level().getGameTime() + BASE_TICKS);
         m.data().putInt(PERIOD, BASE_TICKS);
         m.data().putInt(ROW, 0);
+        m.data().putInt(COLUMN, 0);
+        m.data().putInt(HEAD_ROW, 0);
+        m.data().putInt(HEAD_COLUMN, 0);
     }
 
     // ---- Panel and plate (GantryPanel) --------------------------------------------------------------------------

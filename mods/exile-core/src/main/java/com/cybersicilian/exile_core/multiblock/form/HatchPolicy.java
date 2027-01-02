@@ -69,7 +69,7 @@ public record HatchPolicy(Mode mode,List<Match> filter,int rate,int batch,int re
         var choices=new ArrayList<Match>();
         boolean liquid=role==Role.FLUID || role==Role.DRAIN;
         if (!expression.isEmpty()) {
-            if (role==Role.RECEIVER || role==Role.GENERATOR) throw new IllegalArgumentException();
+            if (role==Role.RECEIVER || role==Role.GENERATOR || role==Role.OPTICAL) throw new IllegalArgumentException();
             for (String part:expression.split(",",-1)) {
                 String key=part.strip();
                 if (key.equals("@sample") && !liquid && !choices.contains(Sample.INSTANCE)) {

@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBS",
+    "ACDA",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:filter"
+    },
+    "D": {
+      "item": "exile_core:bronze_spring"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_installation_separator_spindle",
+    "count": 1
+  }
+}

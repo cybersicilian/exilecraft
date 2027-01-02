@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASSA",
+    "BCDB",
+    "PPPP"
+  ],
+  "key": {
+    "C": {
+      "item": "create:propeller"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "exile_core:bronze_grate"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    },
+    "D": {
+      "item": "exile_core:bronze_spring"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yard_kiln",
+    "count": 1
+  }
+}

@@ -1,5 +1,12 @@
 package com.cybersicilian.exile_core.geo.bore;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
+import com.cybersicilian.exile_core.multiblock.form.MeteredOutlet;
+import net.minecraft.nbt.Tag;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.units.LaserPower;
@@ -109,15 +116,44 @@ public final class DeepBoreGameTest {
             h.assertTrue(spoil != null && count(spoil, Items.RAW_IRON) > 0, "the hematite lens brings up raw iron");
             h.assertTrue(count(spoil, Items.RAW_IRON) < 40, "mixed: rubble comes up too");
             var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
-            h.assertTrue(scene.inputs().isEmpty() && scene.outputs().stream().mapToInt(ProcessWork.Goods::units).sum() == 40
+            h.assertTrue(scene.inputs().isEmpty() && scene.outputs().stream().mapToInt(ProcessWork.Goods::units).sum() == drilled.items() + cut.items()
                     && scene.outputs().stream().filter(g -> g.sample().is(Items.RAW_IRON)).mapToInt(ProcessWork.Goods::units).sum()
                     == count(spoil, Items.RAW_IRON), "the cut carries the accepted mix and leaves the lens in place");
+            var q = MachineActivity.state(master.data());
+            var cuts = q.getList("cuts", Tag.TAG_COMPOUND);
+            h.assertTrue(cuts.size() == 2 && cuts.getCompound(0).getInt("items") == drilled.items()
+                    && "minecraft:netherite_ingot".equals(cuts.getCompound(0).getString("calibration"))
+                    && cuts.getCompound(1).getInt("items") == 40
+                    && "apotheosis:core/ballast".equals(cuts.getCompound(1).getString("calibration"))
+                    && q.getLong("charge_used") == 2 * DeepBore.CUT_FE, "paid rolls merged across the lens switch");
+            var assay = cuts.getCompound(1).getList("goods", Tag.TAG_COMPOUND);
+            int iron = 0, total = 0;
+            for (int i = 0; i < assay.size(); i++) {
+                var part = assay.getCompound(i);
+                total += part.getInt("count");
+                if ("minecraft:raw_iron".equals(part.getString("item"))) iron += part.getInt("count");
+            }
+            h.assertTrue(total == 40 && iron == count(spoil, Items.RAW_IRON), "second cut's exact mix");
             h.assertTrue(BeamCharge.get(master) == DeepBore.CHARGE_FE - DeepBore.CUT_FE, "the cut spent its charge");
 
             MachinePlates.refresh(master);
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
             h.assertTrue(plate.isPresent() && plate.get().gauges().get(1).share() > 0f, "the plate shows the spoil");
 
+            var water = new FluidStack(Fluids.WATER, 500);
+            var well = new FluidTank(920);
+            h.assertTrue(MeteredOutlet.quote(well, water, 4, 500, 0) == 500
+                    && well.getFluidAmount() == 0, "upgraded bore should fit a single whole dose, nonspending");
+            var pos = DeepBore.cell(master, DeepBore.WELL).orElseThrow();
+            var port = MeteredOutlet.at(master, pos, well);
+            h.assertTrue(port != null && !port.pending(), "kept well missing");
+            well.fill(water.copyWithAmount(800), IFluidHandler.FluidAction.EXECUTE);
+            h.assertTrue(port.offer(water, true) == 120 && port.held().getAmount() == 380
+                    && port.retry().isEmpty(), "the shortfall alone belongs to the kept cell");
+            well.drain(500, IFluidHandler.FluidAction.EXECUTE);
+            var again = MeteredOutlet.at(master, pos, well);
+            h.assertTrue(again != null && again.retry().getAmount() == 380 && !port.pending()
+                    && well.getFluidAmount() == 800 && again.retry().isEmpty(), "the well accepted a delivery twice");
             BlockPos spoilAt = DeepBore.cell(master, DeepBore.SPOIL).orElseThrow();
             level.destroyBlock(roof, true);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the roof unforms the bore");

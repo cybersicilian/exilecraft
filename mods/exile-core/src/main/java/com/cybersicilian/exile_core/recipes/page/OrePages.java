@@ -7,7 +7,7 @@ import com.cybersicilian.exile.rules.work.Dressing;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.chemistry.gaswash.GasWashPlant;
 import com.cybersicilian.exile_core.dressing.DressingRegistry;
-import com.cybersicilian.exile_core.dressing.FieldPan;
+import com.cybersicilian.exile_core.dressing.SifterMesh;
 import com.cybersicilian.exile_core.dressing.OreDressing;
 import com.cybersicilian.exile_core.dressing.OreFlows;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
@@ -20,6 +20,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -40,12 +41,15 @@ public final class OrePages {
         ItemStack stack = event.getItemStack();
         if (stack.isEmpty() || !Known.knowsItem(BuiltInRegistries.ITEM.getKey(stack.getItem()))) return;
         Component line = null;
-        if (OreFlows.is(stack, FieldPan.MESH)) line = tr("ore.mesh");
+        var mesh = SifterMesh.held(stack);
+        if (mesh != null) line = tr("ore.mesh", mesh.ticks, mesh.sampleCount(9));
         for (var flow : OreFlows.all()) {
             if (flow.crush() != null && OreFlows.is(stack, flow.raw())) {
                 line = tr(flow.gas() && Known.knowsItem(id("scrubber_drum")) ? "ore.raw" : "ore.crush");
             } else if (OreFlows.is(stack, flow.crushed())) {
-                line = tr("ore.heavy", OreDressing.sampleCount(flow.count()), flow.count(), flow.count());
+                line = tr("ore.heavy", SifterMesh.FIBRE.sampleCount(flow.count()),
+                        SifterMesh.COPPER.sampleCount(flow.count()), SifterMesh.IRON.sampleCount(flow.count()),
+                        flow.count(), flow.count());
             }
         }
         if (line != null) event.getToolTip().add(line.copy().withStyle(ChatFormatting.GRAY));
@@ -58,18 +62,35 @@ public final class OrePages {
         Things stone = Things.of(DressingRegistry.SPALLING_STONE_ITEM.get());
         Things mill = Things.of(DressingRegistry.CRANK_STAMP_MILL_ITEM.get());
         Things box = Things.of(DressingRegistry.ROCKER_BOX_ITEM.get());
-        Things mesh = Things.of(item(FieldPan.MESH));
         Things drum = Things.of(item(id("scrubber_drum")));
         PageKind hand = PageKind.of(id("ore_dressing"), box);
         PageKind gas = PageKind.of(id("ore_gas"), drum);
-        for (var maker : new Things[]{stone, mill, box, mesh}) if (!maker.isEmpty()) book.maker(hand, maker);
+        for (var maker : new Things[]{stone, mill, box}) if (!maker.isEmpty()) book.maker(hand, maker);
         if (!drum.isEmpty()) book.maker(gas, drum);
+        var screens = OreFlows.sifting(mc.getSingleplayerServer() != null);
+        for (var grade : SifterMesh.values()) {
+            var screen = Things.of(item(grade.id));
+            if (screen.isEmpty()) continue;
+            book.maker(hand, screen);
+            for (var row : screens) {
+                var feed = BuiltInRegistries.ITEM.getKey(row.feed().getItem());
+                String path = "/ores/sift/" + grade.id.getPath() + "/" + feed.getNamespace() + "/" + feed.getPath();
+                book.page(new Operation(hand, id(path), screen, Things.key("exile_tinkers:loose_stone", 1),
+                        Things.of(row.feed()), Things.EMPTY, Things.of(row.product()), Things.EMPTY, tr("ore.sift", grade.ticks)));
+            }
+        }
         for (var f : OreFlows.all()) {
             ItemStack raw = item(f.raw()), crushed = item(f.crushed());
             ItemStack broken = f.breakOre(mc.level, raw);
             if (!broken.isEmpty()) {
                 var spall = Dressing.SPALLING;
                 var crank = Dressing.CRANK_STAMP_MILL;
+                int batch = Dressing.ARRASTRA.batch();
+                add(book, hand, f, "arrastra", stone, Things.of(ItemTags.WOODEN_FENCES), raw.copyWithCount(batch),
+                        Things.EMPTY, broken.copyWithCount(batch * broken.getCount()),
+                        OreDressing.gangue(batch * Dressing.ARRASTRA.byproducts()), tr("ore.arrastra", batch));
+                add(book, hand, f, "formed_mill", stone, Things.of(ItemTags.WOODEN_FENCES), raw, Things.EMPTY,
+                        broken, OreDressing.gangue(1), tr("ore.formed_mill"));
                 add(book, hand, f, "spall", stone, Things.of(FormRegistry.FORMING_HAMMERS), raw, Things.EMPTY,
                         broken, OreDressing.gangue(spall.byproducts()), tr("ore.spall", spall.strokes()));
                 add(book, hand, f, "crank", mill, Things.EMPTY, raw, Things.EMPTY, broken,
@@ -79,8 +100,14 @@ public final class OrePages {
             if (!heavy.isEmpty()) {
                 add(book, hand, f, "wash", box, Things.EMPTY, crushed, Things.EMPTY, heavy,
                         ItemStack.EMPTY, tr("ore.wash", Dressing.ROCKER_BOX.strokes()));
-                add(book, hand, f, "pan", mesh, Things.EMPTY, crushed, Things.EMPTY,
-                        OreDressing.sample(heavy), ItemStack.EMPTY, tr("ore.pan"));
+                int batch = Dressing.BANKED_ROCKER.batch();
+                add(book, hand, f, "banked", box, Things.of(ItemTags.LOGS, 2), crushed.copyWithCount(batch),
+                        Things.EMPTY, heavy.copyWithCount(batch * heavy.getCount()), ItemStack.EMPTY, tr("ore.banked", batch));
+                add(book, hand, f, "formed_box", box, Things.of(ItemTags.LOGS, 2), crushed, Things.EMPTY, heavy,
+                        ItemStack.EMPTY, tr("ore.formed_box"));
+                for (var grade : SifterMesh.values())
+                    add(book, hand, f, "pan/" + grade.id.getPath(), Things.of(item(grade.id)), Things.EMPTY, crushed,
+                            Things.EMPTY, grade.sample(heavy), ItemStack.EMPTY, tr("ore.pan"));
             }
             if (cost == null || !f.gas()) continue;
             var ingot = OreFlows.gasMetal(mc.level, raw);

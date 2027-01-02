@@ -1,4 +1,70 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:black_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:blue_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:brown_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:cyan_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:gray_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:green_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_blue_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_gray_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:lime_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:magenta_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:orange_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:pink_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:purple_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:red_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:white_flywheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:yellow_flywheel"
+    }
+  ],
   "type": "create:splashing",
   "ingredients": [
     [

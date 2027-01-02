@@ -70,7 +70,7 @@ public final class PlateSight {
             channel.playToServer(Request.TYPE, Request.CODEC, (request, ctx) -> ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer player) handle(player, request);
             }));
-            channel.playToClient(Frame.TYPE, Frame.CODEC, (frame, ctx) -> ctx.enqueueWork(() ->
+            e.registrar(MachinePanels.VIEW_VERSION).playToClient(Frame.TYPE, Frame.CODEC, (frame, ctx) -> ctx.enqueueWork(() ->
                     accept(frame,ctx.player().registryAccess())));
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> forget(e.getEntity().getUUID()));

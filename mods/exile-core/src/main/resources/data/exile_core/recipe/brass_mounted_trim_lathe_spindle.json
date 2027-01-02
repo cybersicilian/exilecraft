@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BCB",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:lathe_spindle"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:mechanical_bearing"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_trim_lathe_spindle",
+    "count": 1
+  }
+}

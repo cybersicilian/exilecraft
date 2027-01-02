@@ -13,11 +13,17 @@ import net.minecraft.world.phys.Vec3;
 final class PressRig {
     private PressRig() {}
 
-    static void draw(BodyMesh m,Press p,DrivenPose pose,WorkingParts.Load load,boolean moving,double ticks) {
+    static double thickness(Press p,DrivenPose pose) {
+        double gap=p.shoulder()+pose.slide()-p.dieHeight()-p.bed().y-p.pad();
+        return clamp(gap,0,.17);
+    }
+
+    static void draw(BodyMesh m,Press p,DrivenPose pose,WorkingParts.Load load,double heat,double ticks,
+                     double formed,double compressed) {
         var base=p.bed();
         double bottom=p.shoulder()+pose.slide()-p.dieHeight();
         double width=p.dieWidth(),span=width*.448,top=base.y+p.pad();
-        boolean heating=moving && load.count()>0;
+        boolean heating=heat>0 && load.count()>0;
         double close=.5-.5*cos(pose.turn()*2*PI);
         var platen=new Vec3(base.x,bottom,base.z);
         var iron=m.shaft.dim(.77);
@@ -28,20 +34,46 @@ final class PressRig {
         m.box(iron,platen.add(0,p.dieHeight()*.10,0),width*.91,p.dieHeight()*.20,width*.91);
         var ceramic=m.brace;
         var warm=BodyMesh.light(0xff000000|p.colour());
-        double billetHeight=min(.128,bottom-top-.008);
+        // After the dwell the briquette keeps its compressed height when the die retracts.
+        double billetHeight=formed>0?min(compressed,thickness(p,pose)):thickness(p,pose);
         var job=new Vec3(base.x,top+billetHeight/2,base.z);
-        if (load.input()!=null && billetHeight>.01)
-            m.box(load.input(),job,width*.763,billetHeight,width*.66);
+        double finalWidth=p.shoe().width()-2*p.shoe().clearance();
+        double spanX=width*.763*(1-formed)+finalWidth*formed;
+        double spanZ=width*.66*(1-formed)+finalWidth*formed;
+        if (formed>=.5 && !load.charges().isEmpty() && load.output()!=null && billetHeight>.01) {
+            int pieces=min(load.outCount(),2);
+            for (int i=0;i<pieces;i++)
+                m.box(load.output(),job.add(0,0,spanZ*((i+.5)/pieces-.5)),spanX*.966,
+                        billetHeight,spanZ*.92/pieces);
+        } else if (!load.charges().isEmpty() && billetHeight>.01) {
+            int n=load.charges().size();
+            double depth=spanZ/n;
+            for (int i=0;i<n;i++) {
+                var texture=load.charges().get(i);
+                if (texture!=null) m.box(texture,job.add(0,0,depth*(i-(n-1)*.5)),
+                        spanX,billetHeight,depth);
+            }
+        } else if (load.input()!=null && billetHeight>.01)
+            m.box(load.input(),job,spanX,billetHeight,spanZ);
         if (heating) {
-            double amount=p.heat()*(.58+.37*close+.045*sin(1.2*ticks));
+            double amount=heat*p.heat()*(.58+.37*close+.045*sin(1.2*ticks));
             var gleam=warm.tint(((int)(amount*212)<<24)|p.colour());
-            m.box(gleam,job,width*.775,billetHeight+.004,width*.675);
-            m.box(warm.dim(.66+.4*amount),job.add(0,-.29*billetHeight,0),width*.786,.013,width*.68);
+            m.box(gleam,job,spanX*1.015,billetHeight,spanZ*1.023);
+            m.box(warm.dim(.66+.4*amount),job.add(0,-.29*billetHeight,0),spanX*1.03,.013,spanZ*1.03);
+            // The bottom lip catches more light near contact. On the return
+            // stroke, reflected intensity falls off with the opening gap.
+            double opening=max(0,bottom-top-billetHeight);
+            int bounce=(int)(amount*146/(1+opening*opening*27));
+            if (bounce>1) {
+                var face=warm.tint(bounce<<24|p.colour());
+                m.box(face,platen.add(0,p.dieHeight()*.094,0),width*.914,p.dieHeight()*.194,width*.914);
+                m.box(face,base.add(0,p.pad()*.794,0),width*1.041,p.pad()*.414,width*1.041);
+            }
             if (m.detail) {
                 // Edge glow uses ordinary entity translucency so it survives without a shader pack.
                 for (int i=1;i<=3;i++) {
                     var glow=warm.tint(((int)(amount*41/(i+.3))<<24)|p.colour());
-                    m.box(glow,job,width*(.789+i*.058),billetHeight+i*.028,width*(.69+i*.062));
+                    m.box(glow,job,spanX*(1.034+i*.076),billetHeight,spanZ*(1.043+i*.094));
                 }
             }
         }
@@ -71,9 +103,9 @@ final class PressRig {
                 // Keep the discharge outside the travel all the way down to the anvil.
                 var tip=new Vec3(post.x,low,post.z);
                 var knee=new Vec3(base.x+side*width*.59,top+billetHeight*.79,base.z);
-                var contact=job.add(side*width*.382,.019,0);
-                arc(m,tip,knee,ticks*1.34+side,side,p.heat());
-                arc(m,knee,contact,ticks*1.72-side,side,p.heat());
+                var contact=job.add(side*spanX*.5,.019,0);
+                arc(m,tip,knee,ticks*1.34+side,side,p.heat()*heat);
+                arc(m,knee,contact,ticks*1.72-side,side,p.heat()*heat);
             }
         }
     }

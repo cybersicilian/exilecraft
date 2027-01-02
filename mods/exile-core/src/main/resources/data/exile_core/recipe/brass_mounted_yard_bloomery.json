@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "SCS",
+    "BPB"
+  ],
+  "key": {
+    "C": {
+      "item": "create:fluid_pipe"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:propeller"
+    },
+    "B": {
+      "item": "exile_core:brass_grate"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_yard_bloomery",
+    "count": 1
+  }
+}

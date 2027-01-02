@@ -4,6 +4,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "dndecor"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:belt_connector"
     }
   ],
   "type": "minecraft:crafting_shapeless",

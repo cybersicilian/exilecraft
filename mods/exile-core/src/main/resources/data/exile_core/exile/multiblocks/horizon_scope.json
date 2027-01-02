@@ -56,7 +56,30 @@
       "cost": 2,
       "recovery": 120,
       "effect": "minecraft:night_vision",
-      "seconds": 360
+      "seconds": 360,
+      "alternatives": [
+        {
+          "input": "minecraft:glowstone_dust",
+          "cost": 4,
+          "recovery": 122,
+          "effect": "minecraft:night_vision",
+          "seconds": 120
+        },
+        {
+          "input": "minecraft:prismarine_crystals",
+          "cost": 3,
+          "recovery": 125,
+          "effect": "minecraft:water_breathing",
+          "seconds": 180
+        },
+        {
+          "input": "minecraft:echo_shard",
+          "cost": 1,
+          "recovery": 158,
+          "effect": "minecraft:night_vision",
+          "seconds": 480
+        }
+      ]
     },
     "mechanism": "drum",
     "model": "exile_core:formed/horizon_scope",

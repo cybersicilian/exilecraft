@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABS",
+    "SCA",
+    "P P"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:starglass_shard"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "exile_core:brass_wire"
+    },
+    "B": {
+      "item": "exile_core:iron_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_installation_induction_cradle",
+    "count": 1
+  }
+}

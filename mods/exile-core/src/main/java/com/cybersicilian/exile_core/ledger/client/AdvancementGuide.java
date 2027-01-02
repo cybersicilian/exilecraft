@@ -45,8 +45,12 @@ final class AdvancementGuide implements GoalPath.Graph<ResourceLocation> {
     private final Map<ResourceLocation, Plan> plans = new HashMap<>();
     @Nullable Plan plan(ResourceLocation id) { return plans.get(id); }
 
+    private final Map<ResourceLocation, String> operations = new HashMap<>();
+    @Nullable String operation(ResourceLocation id) { return operations.get(id); }
+
     private record Spec(String icon, String title, String frame, String parent, List<List<String>> groups,
-                        List<String> mods, List<String> items, Map<String, List<String>> links, List<String> any, Plan plan) {
+                        List<String> mods, List<String> items, Map<String, List<String>> links, List<String> any, Plan plan,
+                        String operation) {
         boolean present() {
             return (mods == null || mods.stream().allMatch(ModList.get()::isLoaded))
                     && (items == null || items.stream().allMatch(i -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(i))));
@@ -94,6 +98,7 @@ final class AdvancementGuide implements GoalPath.Graph<ResourceLocation> {
         }
         for (var id : nodes.keySet()) {
             Spec spec = specs.get(id);
+            if (spec.operation() != null) operations.put(id, spec.operation());
             if (spec.plan() != null) plans.put(id, spec.plan());
             rules.put(id, spec.groups().stream().map(group -> group.stream().map(key -> {
                 var refs = spec.links() == null ? List.<String>of() : spec.links().getOrDefault(key, List.of());

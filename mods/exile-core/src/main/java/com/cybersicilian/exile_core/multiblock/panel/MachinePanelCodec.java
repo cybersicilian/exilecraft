@@ -136,6 +136,7 @@ final class MachinePanelCodec {
                 o.writeVarInt(row.priority());
                 o.writeEnum(row.gate());
                 o.writeEnum(row.status());
+                o.writeUUID(row.orderKey());
             });
         }
         fields[6] = take(b);
@@ -220,7 +221,7 @@ final class MachinePanelCodec {
                 b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readBoolean(), b.readBoolean(), b.readBoolean(),
                 b.readVarInt(), readText(b), readList(b, o -> new QueueView.Row(o.readVarInt(), o.readVarInt(),
                 readText(o), readStack(o), o.readVarInt(), o.readVarInt(), o.readEnum(QueueView.Mode.class),
-                o.readVarInt(), o.readEnum(QueueView.Gate.class), o.readEnum(QueueView.Status.class)))) : null;
+                o.readVarInt(), o.readEnum(QueueView.Gate.class), o.readEnum(QueueView.Status.class), o.readUUID()))) : null;
         MachinePanel.Recipe recipe = new MachinePanel.Recipe(queue, locked, selectable, batch, orders);
         List<MachinePanel.Setting> settings = readList(b, o -> new MachinePanel.Setting(o.readUtf(), readStack(o), readText(o),
                 readList(o, MachinePanelCodec::readText), o.readVarInt()));

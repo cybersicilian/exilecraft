@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.stoneworks;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.FormedStress;
+import com.cybersicilian.exile_core.multiblock.form.SawStations;
 import com.cybersicilian.exile_core.compat.KineticSpeed;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -10,7 +11,11 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
-import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
+import com.cybersicilian.exile_core.multiblock.form.PanelControl;
+import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
+import com.cybersicilian.exile_core.multiblock.form.StockLine;
+import com.cybersicilian.exile_core.multiblock.form.StockMotion;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -53,12 +58,12 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  *   <li><b>Plate</b> (the frame in front of the saw): bed, tables and drive; it opens the panel ({@link YardPanel}),
  *       whose Form setting picks bricks, polished or tiles.</li>
  * </ul>
- * With the drive at {@link #MIN_RPM} or more, each cut dresses {@link #BATCH} blocks (times the jobs upgrades give)
+ * With the drive at {@link #MIN_RPM} or more, each cut dresses {@link #BATCH} blocks on the primary bed
  * every {@link #cutTicks} ticks: faster with the drive and speed upgrades. While it has work the drive carries
  * {@link #STRESS} su per RPM ({@link FormedStress}). Funnels and chutes reach the bed and the tables ({@link YardItems}).
  * Unformed, the bed and the tables drop.
  */
-public final class StoneYard implements FormedBehaviour, MachinePanelSource {
+public final class StoneYard implements FormedBehaviour, MachinePanelSource, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "stoneworks_yard");
     static final String BED = "bed", SAW = "saw", TABLES = "tables", DRIVE = "drive";
     /** Slowest drive that turns the saw. */
@@ -131,7 +136,7 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
 
     /** Loads {@code stack} on the bed if the yard can dress it as set; how many went on. */
     static int load(FormedMachine m, ServerLevel level, YardStore y, ItemStack stack) {
-        if (StoneDressing.product(level, ID, stack, YardPanel.form(m)).isEmpty()) return 0;
+        if (!YardItems.accepts(m, stack)) return 0;
         int moved = y.load(stack, bedCap(m));
         if (moved == 0) return 0;
         save(m, level, y);
@@ -142,32 +147,40 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
     @Override
     public boolean ticks() { return true; }
 
-    @Override
-    public void serverTick(FormedMachine m) {
-        if (!(m.level() instanceof ServerLevel level)) return;
-        long now = level.getGameTime();
-        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
-        float rpm = speed(m);
-        UpgradeStats ups = MachinePanels.upgrades(m).stats();
-        int period = cutTicks(rpm, ups);
-        m.data().putLong(NEXT, now + period);
-        m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) cut(m, level, rpm, ups.jobs());
-        stress(m, level);
-        m.changed();
+    /** A channel selects an order. Only a complete, independently driven saw can take it. */
+    @Override public int maxPanelLanes() { return 8; }
+
+    @Override public QueuedProcessor.Line production(FormedMachine m) {
+        var level = (ServerLevel)m.level();
+        var store = YardStore.read(m.data(),level.registryAccess());
+        var stone = new YardCuts(level);
+        return new StockLine(m,store.stock(),"cuts",YardPanel.FORM,BATCH,m.data().getInt(PERIOD),
+                "stoneworks",null,stone::accepts,stone::quote, n -> {
+                    MachineRecord.add(m,n);
+                    save(m,level,store);
+                    level.playSound(null,m.controllerPos(),SoundEvents.UI_STONECUTTER_TAKE_RESULT,SoundSource.BLOCKS,.7f,.9f);
+                });
     }
 
-    /**
-     * The drive carries the yard's stress while it has work (running, rubble on the bed, room on the tables), whatever
-     * its speed, so an overstressed drive stays stalled until it gets more power, rather than flickering (#2600).
-     */
+    @Override public void serverTick(FormedMachine m) {
+        if (m.level() instanceof ServerLevel level) YardDrive.tick(m,level);
+    }
+
+    static int demand(FormedMachine m, ServerLevel level) {
+        if (OrderBook.enabled(m)) return SawStations.demand(m,OrderBook.demand(m));
+        if (!MachineSettings.running(m)) return 0;
+        var y=YardStore.read(m.data(),level.registryAccess());
+        if (y.count()==0) return 0;
+        var product=StoneDressing.product(level,ID,y.kind(),YardPanel.form(m));
+        if (product.isEmpty()) return 0;
+        int available=Math.min(y.count(),y.room(product));
+        int jobs=PanelControl.jobs(m,MachinePanels.upgrades(m).stats().jobs());
+        if (!PanelControl.modular(m)) return Math.min(jobs,Math.ceilDiv(available,BATCH));
+        return SawStations.demand(m,Math.min(jobs,available<=BATCH?Math.min(1,available):1+available-BATCH));
+    }
+
     static void stress(FormedMachine m, ServerLevel level) {
-        Optional<BlockPos> drive = m.layout().cellsOf(DRIVE).stream().findFirst().map(m::worldPos);
-        if (drive.isEmpty()) return;
-        YardStore y = YardStore.read(m.data(), level.registryAccess());
-        ItemStack product = y.count() == 0 ? ItemStack.EMPTY : StoneDressing.product(level, ID, y.kind(), YardPanel.form(m));
-        boolean work = MachineSettings.running(m) && !product.isEmpty() && y.room(product) > 0;
-        FormedStress.set(level, drive.get(), work ? STRESS : 0f);
+        YardDrive.engage(m,level,demand(m,level));
     }
 
     /** Ticks a cut takes at {@code rpm}: {@link #BASE_TICKS} at 64 RPM, halved at 128, under the speed upgrades. */
@@ -177,7 +190,7 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
     }
 
     /**
-     * One cut: with the drive at {@link #MIN_RPM} or more, dresses up to {@code jobs} x {@link #BATCH} blocks from the
+     * One cut: with the drive at {@link #MIN_RPM} or more, dresses the main batch (legacy yards keep their old capacity) from the
      * bed onto the tables in the form set. Returns how many were made. GameTests pass their own speed.
      */
     static int cut(FormedMachine m, ServerLevel level, float rpm, int jobs) {
@@ -186,7 +199,8 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
         if (y.count() == 0) return 0;
         ItemStack product = StoneDressing.product(level, ID, y.kind(), YardPanel.form(m));
         if (product.isEmpty()) return 0;
-        int n = Math.min(Math.min(y.count(), Math.max(1, jobs) * BATCH), y.room(product));
+        int width=PanelControl.modular(m)?BATCH:Math.max(1,jobs)*BATCH;
+        int n = Math.min(Math.min(y.count(), width), y.room(product));
         if (n <= 0) return 0;
         var stone = y.kind();
         y.use(n);
@@ -210,15 +224,17 @@ public final class StoneYard implements FormedBehaviour, MachinePanelSource {
     }
 
     static void save(FormedMachine m, Level level, YardStore y) {
+        var previous = m.data().getCompound(YardStore.TAG);
         y.write(m.data(), level.registryAccess());
-        ProcessFeed.stock(m, y.count());
+        StockMotion.committed(m, previous, m.data().getCompound(YardStore.TAG), y.tables(), "tables", BED, TABLES);
+        ProcessFeed.stock(m, y.total());
         m.changed();
     }
 
     @Override
     public void formed(FormedMachine m) {
         new YardStore().write(m.data(), m.level().registryAccess());
-        m.data().putLong(NEXT, m.level().getGameTime() + BASE_TICKS);
+        m.data().putLong(NEXT, m.level().getGameTime());
         m.data().putInt(PERIOD, BASE_TICKS);
     }
 

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
@@ -93,6 +94,13 @@ public final class GreenhouseLadderGameTest {
             h.assertTrue(level.getBlockState(soil).getValue(FarmBlock.MOISTURE) == FarmBlock.MAX_MOISTURE, "the bed is wet");
             h.assertTrue(vat.waterLevels() == 2, "the wetting drew a level from the cistern");
 
+            var first = MachineActivity.state(master.data());
+            h.assertTrue(first.getLongArray("wet").length == 1 && first.getLongArray("wet")[0] == BedWork.cell(master, soil)
+                    && first.getIntArray("wet_known")[0] == 1 && first.getLongArray("wet_from")[0] == BedWork.cell(master, cistern),
+                    "first actual irrigated bed and payer");
+            int balance = master.data().getInt(GreenhouseParts.OWED);
+            h.assertTrue(GreenhouseParts.water(master, level) == 0 && balance == master.data().getInt(GreenhouseParts.OWED)
+                    && first.equals(MachineActivity.state(master.data())), "already wet soil spends nothing");
             var roof = Fittings.port(master, "gutter").orElseThrow().at();
             level.setBlockAndUpdate(roof, level.getBlockState(cistern));
             if (!(level.getBlockEntity(roof) instanceof AlchemistCauldronBlockEntity gutter))
@@ -102,6 +110,8 @@ public final class GreenhouseLadderGameTest {
             level.setBlockAndUpdate(soil, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 0));
             h.assertTrue(GreenhouseParts.water(master, level) == 1 && gutter.waterLevels() == 2 && vat.waterLevels() == 2,
                     "the gutter should pay once before the cistern");
+            h.assertTrue(MachineActivity.state(master.data()).getLongArray("wet_from")[0] == BedWork.cell(master, roof),
+                    "gutter flow starts at the actual roof inlet");
             level.removeBlock(roof, false);
 
             EnumSet<GrowRoom.Test> lit = EnumSet.of(GrowRoom.Test.LIT);

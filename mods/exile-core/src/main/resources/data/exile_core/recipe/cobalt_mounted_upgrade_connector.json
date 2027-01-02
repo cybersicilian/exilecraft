@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPAPS",
+    "RB BR",
+    "ADCDA",
+    "P E P",
+    "SRRRS"
+  ],
+  "key": {
+    "A": {
+      "item": "exile_core:red_wire"
+    },
+    "B": {
+      "item": "createaddition:capacitor"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    },
+    "D": {
+      "item": "createaddition:servo_motor"
+    },
+    "E": {
+      "item": "exile_core:cobalt_rod"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_upgrade_connector",
+    "count": 1
+  }
+}

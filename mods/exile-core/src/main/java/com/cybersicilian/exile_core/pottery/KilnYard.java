@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.multiblock.form.ThermalFlow;
 import com.cybersicilian.exile.rules.ProcessJob;
 import com.cybersicilian.exile.rules.StageBoard;
 import com.cybersicilian.exile_core.fire.FuelTable;
@@ -54,7 +55,11 @@ final class KilnYard {
             CHESTS_FULL = "chests_full", HELD = "held", BY_HAND = "by_hand";
     private static final String CARRY = "carry", DONE = "done", WHY = "why", IDLE = "idle", IN = "in", LIGHT = "light", OUT = "out";
 
+    private static final String BACK = "return", QUEUE = "hatch_returns";
+
     private KilnYard() {}
+
+    static boolean carrying(CompoundTag data) { return data.getCompound(TAG).contains(CARRY); }
 
     /** A piece on the board: as it is now, what it fires into, and where it stands. */
     record Piece(ItemStack shown, ItemStack product, BlockPos at) {}
@@ -73,14 +78,22 @@ final class KilnYard {
         }
         Optional<Carry> carry = Carry.read(yard, CARRY, level.registryAccess());
         if (carry.isPresent()) {
-            Optional<Carry> on = carry.get().step(level);
-            if (on.isPresent()) on.get().write(yard, CARRY, level.registryAccess());
-            else {
+            Carry c = carry.get();
+            if (c.left() > 1) {
+                c.step(level).orElseThrow().write(yard,CARRY,level.registryAccess());
+            } else if (c.left() <= 0 && yard.getInt(IDLE) > 0) {
+                yard.putInt(IDLE,yard.getInt(IDLE)-1);
+            } else {
+                // A quote is not a delivery. Remove the live token before calling another inventory.
                 yard.remove(CARRY);
-                arrive(level, kiln, yard, carry.get());
-                yard.putInt(IDLE, 0);   // set down: the next carry is planned at once
+                yard.putInt(IDLE,0);
+                yard.remove(WHY);
+                arrive(level,kiln,yard,c);
+                if (!yard.contains(CARRY)) resume(yard);
                 changed = true;
             }
+        } else if (resume(yard)) {
+            changed = true;
         } else if (mode != Mode.HAND) {
             int idle = yard.getInt(IDLE);   // counted here, not from the game time, so a GameTest can tick it in a loop
             if (idle > 0) yard.putInt(IDLE, idle - 1);
@@ -131,40 +144,100 @@ final class KilnYard {
         return got.isPresent();
     }
 
-    /** The carry is set down: pieces and fuel go in, an igniter lights it and comes back, fired pieces go in a chest. */
+    /** Only transfer custody into an actual accepting handler. Keep a rejected or partial
+     * remainder in the same saved carry, including a returned igniter or empty bucket. */
     private static void arrive(ServerLevel level, KilnHatchBlockEntity kiln, CompoundTag yard, Carry c) {
-        List<HubStores.Bin> bins = bins(level, kiln);
-        Worker hand = hand(level, bins, kiln.getBlockPos());
-        ItemStack item = c.item();
-        switch (c.kind()) {
-            case IN -> {
-                kiln.offer(hand, item);
-                HubStores.store(level, bins, c.from(), item);   // what the kiln left goes back where it came from
+        if (c.item().isEmpty()) return;
+        if (IN.equals(c.kind()) || LIGHT.equals(c.kind())) {
+            var hand = Worker.mob(FakePlayerFactory.getMinecraft(level), skill -> 0, rest -> {
+                returning(level,yard,c,rest);
+                return ItemStack.EMPTY;
+            });
+            Courier.arrive(level,kiln.getBlockPos());
+            if (IN.equals(c.kind())) kiln.offer(hand,c.item());
+            else kiln.ignite(hand,c.item());
+            returning(level,yard,c,c.item());
+            return;
+        }
+        List<HubStores.Bin> stores = bins(level,kiln);
+        ItemStack left = c.item().copy();
+        for (var bin : stores) {
+            if (!bin.at().equals(c.to())) continue;
+            left = net.neoforged.neoforge.items.ItemHandlerHelper.insertItem(bin.items(),left,false);
+            int n = c.item().getCount() - left.getCount();
+            if (n > 0) {
+                var arrived = c.item().copyWithCount(n);
+                Courier.arrive(level,bin.at());
+                if (OUT.equals(c.kind())) record(level,yard,bin.at(),arrived);
+                ThermalFlow.delivered(kiln, OUT.equals(c.kind()) ? "kiln_bin" : "kiln_return",
+                        c.from(),bin.at(),arrived,n);
             }
-            case LIGHT -> {
-                kiln.ignite(hand, item);
-                HubStores.store(level, bins, c.from(), item);
-            }
-            default -> {
-                ItemStack done = item.copy();
-                HubStores.store(level, bins, c.to(), item);
-                ListTag list = yard.getList(DONE, Tag.TAG_COMPOUND);
-                CompoundTag d = new CompoundTag();
-                d.put("item", done.saveOptional(level.registryAccess()));
-                d.putLong("at", c.to().asLong());
-                list.add(d);
-                while (list.size() > StageBoard.MAX_ROWS) list.remove(0);
-                yard.put(DONE, list);
+            break;
+        }
+        if (left.isEmpty()) return;
+        // Walk any reroute from the refused bin. Never teleport the load to another chest.
+        for (var bin : stores) {
+            if (bin.at().equals(c.to())) continue;
+            var refused = net.neoforged.neoforge.items.ItemHandlerHelper.insertItem(bin.items(),left.copy(),true);
+            if (refused.getCount() < left.getCount()) {
+                Carry.start(c.kind(),left,c.to(),bin.at()).write(yard,CARRY,level.registryAccess());
+                return;
             }
         }
+        new Carry(c.kind(),left,c.from(),c.to(),c.total(),0).write(yard,CARRY,level.registryAccess());
+        yard.putInt(IDLE,DECIDE_EVERY);
+        yard.putString(WHY,CHESTS_FULL);
     }
 
-    /** The yard's hands at the hatch: it spends what it uses, and what it is handed goes to the yard's containers. */
-    private static Worker hand(ServerLevel level, List<HubStores.Bin> bins, BlockPos hatch) {
-        return Worker.mob(FakePlayerFactory.getMinecraft(level), skill -> 0, rest -> {
-            HubStores.store(level, bins, hatch, rest.copy());
-            return ItemStack.EMPTY;
-        });
+    private static void record(ServerLevel level, CompoundTag yard, BlockPos at, ItemStack actual) {
+        var list = yard.getList(DONE, Tag.TAG_COMPOUND);
+        var d = new CompoundTag();
+        d.put("item",actual.saveOptional(level.registryAccess()));
+        d.putLong("at",at.asLong());
+        list.add(d);
+        while (list.size() > StageBoard.MAX_ROWS) list.remove(0);
+        yard.put(DONE,list);
+    }
+
+    private static void returning(ServerLevel level, CompoundTag yard, Carry c, ItemStack rest) {
+        if (rest.isEmpty()) return;
+        Carry back = Carry.start(BACK,rest.copy(),c.to(),c.from());
+        if (!yard.contains(CARRY)) {
+            back.write(yard,CARRY,level.registryAccess());
+            return;
+        }
+        var queue = yard.getList(QUEUE,Tag.TAG_COMPOUND);
+        var next = new CompoundTag();
+        back.write(next,CARRY,level.registryAccess());
+        queue.add(next);
+        yard.put(QUEUE,queue);
+    }
+
+    private static boolean resume(CompoundTag yard) {
+        var queue = yard.getList(QUEUE,Tag.TAG_COMPOUND);
+        if (queue.isEmpty()) return false;
+        yard.put(CARRY,queue.getCompound(0).getCompound(CARRY));
+        queue.remove(0);
+        if (queue.isEmpty()) yard.remove(QUEUE);
+        return true;
+    }
+
+    /** Consume the token before handing out an item, even if unforming is re-entered.
+     * Completed board entries and kept shelf stock are not additional drops. */
+    static List<ItemStack> detach(ServerLevel level, CompoundTag data) {
+        var yard = data.getCompound(TAG);
+        var items = new ArrayList<ItemStack>();
+        do {
+            Carry.read(yard,CARRY,level.registryAccess()).map(Carry::item)
+                    .filter(s -> !s.isEmpty()).ifPresent(items::add);
+            yard.remove(CARRY);
+        } while (resume(yard));
+        return items;
+    }
+
+    static void release(ServerLevel level, CompoundTag data, BlockPos controller) {
+        for (var stack : detach(level,data))
+            net.minecraft.world.level.block.Block.popResource(level,controller,stack);
     }
 
     /** The containers in the yard; never a kiln hatch (this one or another). */
@@ -198,7 +271,7 @@ final class KilnYard {
             ItemStack item = c.item();
             boolean goingOut = OUT.equals(c.kind());
             if (goingOut || IN.equals(c.kind()) && item.is(PotteryRegistry.FIRABLE)) {
-                out.add(goingOut ? entry(new Piece(item, item, c.to()), 0, c.total(), 2, c.left(), null)
+                out.add(goingOut ? entry(new Piece(item, item, c.to()), 0, c.total(), 2, Math.max(1,c.left()), c.left() <= 0 ? CHESTS_FULL : null)
                         : entry(new Piece(item, fired(level, item), hatch), c.total(), kiln.firingTicks(List.of(item)), 0, c.left(), null));
             }
         });

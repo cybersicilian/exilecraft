@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.station.StationLadder;
 import com.cybersicilian.exile_core.ExileCore;
@@ -68,13 +69,29 @@ public final class GreatCauldronGameTest {
             pipe.fill(half, FluidAction.EXECUTE);
             WaterSupply.refill(master, h.absolutePos(vatAt));
             h.assertTrue(!vat.hasLiquid() && pipe.getFluidInTank(0).getAmount() == 500, "partial bucket paid");
+            CauldronWork.refresh(master, vat);
+            var empty = MachineActivity.state(master.data());
+            h.assertTrue("empty".equals(empty.getString("status")) && empty.getInt("thirds") == 0
+                    && empty.getInt("supply") == 500 && empty.getInt("batch") == GreatCauldron.batch(level, h.absolutePos(vatAt)),
+                    "half a bucket is only in the pipe");
             pipe.fill(half, FluidAction.EXECUTE);
             MachineSettings.set(master, MachineSettings.REDSTONE, MachineSettings.powered(master) ? 2 : 1);
             WaterSupply.refill(master, h.absolutePos(vatAt));
             h.assertTrue(!vat.hasLiquid(), "refill ignored transfer setting");
+            CauldronWork.refresh(master, vat);
+            h.assertTrue(!MachineActivity.state(master.data()).getBoolean("running")
+                    && MachineActivity.events(master.data(), level.getGameTime()).stream()
+                    .noneMatch(e -> "vat_fill".equals(e.getString("type"))), "no flow from a held cistern");
             MachineSettings.set(master, MachineSettings.REDSTONE, 0);
             WaterSupply.refill(master, h.absolutePos(vatAt));
             h.assertTrue(vat.plainWater() && pipe.getFluidInTank(0).isEmpty(), "a full bucket fills the empty vat");
+            CauldronWork.refresh(master, vat);
+            var filled = MachineActivity.state(master.data());
+            h.assertTrue(filled.getInt("water") == 3 && filled.getInt("supply") == 0
+                    && filled.getFloat("surface") == AlchemistCauldronBlock.vessel(vat.getBlockState()).level(3)
+                    && MachineActivity.events(master.data(), level.getGameTime()).stream().filter(e ->
+                         "vat_fill".equals(e.getString("type")) && e.getInt("slot") == 0 && e.getLong("value") == 3).count() == 1,
+                    "one real level rise above the iron bed");
             pipe.fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE);
             AlchemyTables.Ingredient ing = AlchemyTables.ingredientFor(new ItemStack(found.item()));
             for (int i = 0; i < found.n(); i++) h.assertTrue(vat.addIngredient(p, ing, 1f) == null, "the herb goes in");
@@ -83,6 +100,10 @@ public final class GreatCauldronGameTest {
             WaterSupply.refill(master, h.absolutePos(vatAt));
             h.assertTrue(pipe.getFluidInTank(0).getAmount() == 1000, "refill overwrote a brew");
             h.assertTrue(vat.brewKind() != null, "steered and pumped, the vat is brewed (the hearth under it is kept and lit)");
+            var ready = MachineActivity.state(master.data());
+            h.assertTrue(ready.getBoolean("heated") && ready.getInt("vials") == -1 && "ready".equals(ready.getString("status"))
+                    && MachineActivity.events(master.data(), level.getGameTime()).stream().anyMatch(e ->
+                    "vat_heat".equals(e.getString("type")) && e.getLong("value") == 1), "the final paid pump precedes bottling");
             var bottle = new ItemStack(vat.brewKind() == com.cybersicilian.exile.rules.alchemy.BrewKind.FLASK
                     ? AlchemyRegistry.FLASK_BODY.get() : net.minecraft.world.item.Items.GLASS_BOTTLE);
             var vessel = bottle.copy();
@@ -97,8 +118,17 @@ public final class GreatCauldronGameTest {
                     && scene.outputs().size() == 1 && scene.outputs().getFirst().units() == 1
                     && p.getInventory().items.stream().anyMatch(scene.outputs().getFirst()::matches),
                     "the paid bottle leaves the formed cauldron with the actual brew");
+            var first = MachineActivity.state(master.data());
+            h.assertTrue(first.getInt("vials") == vat.vialsLeft() && first.getInt("vials") > 0
+                    && MachineActivity.events(master.data(), level.getGameTime()).stream().filter(e ->
+                    "vat_vial".equals(e.getString("type")) && e.getInt("count") == 1
+                    && e.getLong("value") == vat.vialsLeft()).count() == 1, "one manual issue with the actual remaining load");
             for (int i = 0; i < 100 && vat.hasLiquid(); i++) if (!vat.bottle(p).isEmpty()) vials++;
-            int want = AlchemyPlayers.vialsPerBrew(p) * 3;
+            int want = AlchemyPlayers.vialsPerBrew(p) * GreatCauldron.batch(level, pos);
+            CauldronWork.refresh(master, vat);
+            h.assertTrue(MachineActivity.state(master.data()).getInt("thirds") == 0
+                    && MachineActivity.state(master.data()).getInt("supply") == 1000,
+                    "the finished pot does not consume the next refill");
             h.assertTrue(vials == want, "the great cauldron bottles " + want + " vials, not " + vials);
 
             level.destroyBlock(h.absolutePos(f.struck()), true);

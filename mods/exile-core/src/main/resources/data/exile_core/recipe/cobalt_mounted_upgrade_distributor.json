@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SRARS",
+    "PBDBP",
+    "ADCDA",
+    "PEBEP",
+    "SRARS"
+  ],
+  "key": {
+    "A": {
+      "item": "exile_core:red_wire"
+    },
+    "B": {
+      "item": "createaddition:capacitor"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    },
+    "D": {
+      "item": "exile_core:actuator"
+    },
+    "E": {
+      "item": "createaddition:servo_motor"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_upgrade_distributor",
+    "count": 1
+  }
+}

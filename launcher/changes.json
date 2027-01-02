@@ -12,6 +12,26 @@
       ]
     },
     {
+      "name": "Modpack 0.1.0-alpha.20270101.10",
+      "versionId": "0.1.0-alpha.20270101.10",
+      "items": [
+        "Before you play — Seattle starts fresh with a new world, new characters and a clean map. Back up local saves before updating. Use the same .10 version as your server.",
+        "First Tools — Whittle two sticks into a Hammer Head and a Tool Handle, then join them at the Crafting Stump to make a Soft Mallet.",
+        "Regional Supplies — Use local stone for early workshop parts, or try cattails for sticks and reeds for paper.",
+        "Crafting — Unlock larger layouts as you progress. Use the Ledger to see which station and grid a recipe needs.",
+        "Recipes — Open Recipes beside your inventory to search for an item, compare crafting methods and return to the same search.",
+        "Machines — Open a fitted operator panel to check current work, available resources, automation and diagnostics.",
+        "Machines — Use Signal Wire to carry a dial setting from 0 to 15 to a compatible control.",
+        "Workshop — Screen tailings on the Sifter for sand. Check the Ledger for the materials and tools a machine needs before you assemble it.",
+        "Town Work — Assign a named worker at the Command Post and check the reserved supplies and wages for the shift.",
+        "Town Work — Use the Survey Desk Council to decide on roads, reserves or trade that affect how supplies reach a workshop.",
+        "Finance — Review the fees, due date and repayment before signing a local financing contract. Prices, wages and balances use gem beads."
+      ],
+      "date": "02 JAN 2027",
+      "manifest": "2336e7eba741466271b388cd7f4751460f57382d285d8265d428890bf6241dc8",
+      "archive": "5b6c8bc1d864994655154bb50ee786892e9f74a415439ddf68cbd396c9187c0d"
+    },
+    {
       "name": "Modpack 0.1.0-alpha.20261227.9",
       "versionId": "0.1.0-alpha.20261227.9",
       "manifest": "bc98cbc5771081bbbb29fddd8eb4d1ece7a9cfb8b2e52cd7d326507115fa072a",

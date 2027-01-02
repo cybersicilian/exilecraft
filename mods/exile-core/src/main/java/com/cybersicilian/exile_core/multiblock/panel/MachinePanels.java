@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.multiblock.panel;
 
+import com.cybersicilian.exile_core.multiblock.form.PanelGrip;
 import com.cybersicilian.exile_core.multiblock.form.ControlPart;
 import com.cybersicilian.exile_core.multiblock.form.SiteFrames;
+import com.cybersicilian.exile_core.multiblock.form.NativeCabinet;
 import net.minecraft.core.RegistryAccess;
 import com.cybersicilian.exile_core.multiblock.upgrade.UpgradeTable;
 import net.minecraft.network.chat.HoverEvent;
@@ -18,6 +20,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.upgrade.MachineUpgrades;
+import com.cybersicilian.exile_core.multiblock.form.RackBanks;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.work.Workables;
 import java.util.ArrayList;
@@ -66,6 +69,8 @@ public final class MachinePanels {
     /** How far from the controller or its plate a player may stand and keep the panel. */
     public static final double REACH = 8;
     static final int REFRESH_TICKS = 10;
+    /** Every channel carrying a Show must negotiate the same recipe-band encoding. */
+    static final String VIEW_VERSION = "5";
     static final int MAX_GHOSTS = 8;
     public static final String CLOSE = "close", SETTING = "setting", WHY = "why", GHOST = "ghost";
     /** A click on a row of the Jobs band (#2669): ghosts the station the job stands at, with what it makes. */
@@ -131,8 +136,20 @@ public final class MachinePanels {
 
     static final class Watch {
         final GlobalPos at;
+        NativeCabinet cabinet;
+        PanelGrip grip;
+        BlockPos rackHost() { return cabinet==null?at.pos():cabinet.root(); }
+        boolean rackControl(MachineHost host) { return cabinet!=null || !(host instanceof MachineHost.Monitor); }
         PanelBands sent;
         final SignalTrace trace = new SignalTrace();
+        final com.cybersicilian.exile_core.multiblock.form.RackDesk directory =
+                new com.cybersicilian.exile_core.multiblock.form.RackDesk();
+
+        void screen(ServerPlayer viewer, MachineHost host, Common common, boolean opens) {
+            send(viewer, common, opens);
+            // A new lease carries its own ticket. A sight heartbeat never opens this directory.
+            if (sent!=null) directory.send(viewer, at.pos(), rackHost(), rackControl(host), opens);
+        }
         final PanelKnowledge.Delivery skills = new PanelKnowledge.Delivery();
 
         Watch(GlobalPos at) { this.at = at; }
@@ -170,8 +187,9 @@ public final class MachinePanels {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             PanelKnowledge.register(r);
-            ResourceFrame.register(e.registrar("1"));
-            e.registrar("4").playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() ->
+            UpgradePage.register(e.registrar(VIEW_VERSION));
+            ResourceFrame.register(e.registrar(VIEW_VERSION));
+            e.registrar(VIEW_VERSION).playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() ->
                     accept(msg,ctx.player().registryAccess())));
             r.playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer player) act(player, msg);
@@ -283,12 +301,46 @@ public final class MachinePanels {
 
     /** Opens a host's panel for {@code player} and keeps it current. */
     public static void open(ServerPlayer player, MachineHost host) {
+        // Works may open a nearby modular cabinet from its directory. It must still
+        // select a real paid face, with the same lease as a physical click.
+        if (host instanceof FormedHost formed && formed.machine() instanceof FormedMasterBlockEntity master
+                && !master.frameOffsets().isEmpty()) {
+            for (var tile:PanelWall.tiles(master)) {
+                var cell=master.controllerPos().offset(tile.offset());
+                if (openFitted(player,master.controllerPos(),cell,tile.face())) return;
+            }
+            return;
+        }
+        start(player,host,null);
+    }
+
+    public static boolean openFitted(ServerPlayer player,BlockPos root,BlockPos cell,net.minecraft.core.Direction side) {
+        var grip=PanelGrip.at(player,root,cell,side);
+        if (grip==null) return false;
+        var machine=host(player.serverLevel(),root);
+        if (machine.isEmpty() || !root.equals(machine.get().controllerPos())) return false;
+        start(player,machine.get(),grip);
+        return true;
+    }
+
+    private static void start(ServerPlayer player,MachineHost host,PanelGrip grip) {
+        if (host instanceof FormedHost formed && formed.machine() instanceof FormedMasterBlockEntity master
+                && player.serverLevel().mayInteract(player, master.getBlockPos()))
+            com.cybersicilian.exile_core.progress.OperatorCredit.attend(master, player);
         Watch watch = new Watch(GlobalPos.of(player.level().dimension(), host.controllerPos().immutable()));
+        watch.grip=grip;
         PlateSight.forget(player.getUUID());
+        if (host instanceof NativeCabinet cabinet) {
+            if (!cabinet.valid(player)) return;
+            watch.cabinet=cabinet;
+            WATCHING.put(player.getUUID(),watch);
+            watch.screen(player,host,common(host),true);
+            return;
+        }
         WATCHING.put(player.getUUID(), watch);
         com.cybersicilian.exile_core.multiblock.works.Works.adopt(player, host);   // a machine from before Works joins its first user's
         host.refreshPlate();
-        watch.send(player, common(host), true);
+        watch.screen(player, host, common(host), true);
     }
 
     private static void refresh(MinecraftServer server) {
@@ -296,7 +348,7 @@ public final class MachinePanels {
         for (Iterator<Map.Entry<UUID, Watch>> it = WATCHING.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<UUID, Watch> e = it.next();
             ServerPlayer player = server.getPlayerList().getPlayer(e.getKey());
-            Optional<MachineHost> master = player == null ? Optional.empty() : watched(player, e.getValue().at);
+            Optional<MachineHost> master = player == null ? Optional.empty() : watched(player, e.getValue());
             if (master.isEmpty()) {
                 if (player != null && e.getValue().sent != null)
                     ToClient.send(player, new Show(new PanelBands(new byte[PanelBands.COUNT][]), false));
@@ -304,16 +356,27 @@ public final class MachinePanels {
                 continue;
             }
             Watch watch = e.getValue();
-            watch.send(player, panels.computeIfAbsent(watch.at, ignored -> common(master.get())), false);
+            // Two faces at one cell may expose different sided readings.
+            var frame=watch.cabinet==null?panels.computeIfAbsent(watch.at, ignored -> common(master.get()))
+                    :common(master.get());
+            watch.screen(player, master.get(), frame, false);
         }
     }
 
     /** The host at {@code at}, if it still stands (formed, placed) in the player's level and within reach. */
-    private static Optional<MachineHost> watched(ServerPlayer player, GlobalPos at) {
+    private static Optional<MachineHost> watched(ServerPlayer player, Watch watch) {
+        var at=watch.at;
         ServerLevel level = player.serverLevel();
         if (!player.isAlive() || !level.dimension().equals(at.dimension())) return Optional.empty();
-        if (!inReach(player, at.pos())) return Optional.empty();
-        return host(level, at.pos());
+        if (watch.cabinet!=null) return watch.cabinet.valid(player)?Optional.of(watch.cabinet):Optional.empty();
+        if (watch.grip!=null) {
+            if (!watch.grip.valid(player,at.pos())) return Optional.empty();
+        } else if (!inReach(player,at.pos())) return Optional.empty();
+        var found=host(level,at.pos());
+        if (watch.grip==null && found.orElse(null) instanceof FormedHost fitted
+                && fitted.machine() instanceof FormedMasterBlockEntity master && !master.frameOffsets().isEmpty())
+            return Optional.empty();
+        return found;
     }
 
     /** Keep an edge-mounted plate usable on large frames. The client and server use the same synced offset. */
@@ -340,10 +403,18 @@ public final class MachinePanels {
             WATCHING.remove(player.getUUID());
             return;
         }
-        Optional<MachineHost> found = watched(player, at);
+        if (UpgradePage.action(msg.action()) && !watch.directory.begin(player.getServer().getTickCount())) return;
+        Optional<MachineHost> found = watched(player, watch);
         if (found.isEmpty() || player.isSpectator() || !player.isAlive()) return;
         MachineHost host = found.get();
-        if (operate(player, host, msg)) watch.send(player, common(host), false);
+        if (UpgradePage.action(msg.action())) {
+            boolean writable=watch.rackControl(host);
+            watch.directory.request(player,msg,watch.rackHost(),writable);
+            watch.directory.send(player,at.pos(),watch.rackHost(),writable,false);
+            return;
+        }
+        if (watch.cabinet!=null) return;
+        if (operate(player, host, msg)) watch.screen(player, host, common(host), false);
     }
 
     static boolean openFor(UUID id) { return WATCHING.containsKey(id); }
@@ -488,6 +559,13 @@ public final class MachinePanels {
 
     /** The upgrades standing against a host's footprint, by its {@link MachineHost#upgradeSpec}. */
     public static UpgradeSearch.Result upgrades(MachineHost host) {
+        var legacy=legacy(host);
+        return host.level() instanceof ServerLevel level ? RackBanks.apply(level,host.controllerPos(),legacy) : legacy;
+    }
+
+    public static UpgradeSearch.Result legacy(FormedMachine machine) { return legacy(new FormedHost(machine)); }
+
+    private static UpgradeSearch.Result legacy(MachineHost host) {
         MultiblockDefinition.UpgradeSpec spec = host.upgradeSpec();
         if (spec.slots() == 0 || !(host.level() instanceof ServerLevel level)) return UpgradeSearch.Result.NONE;
         if (host instanceof FormedHost formed) {

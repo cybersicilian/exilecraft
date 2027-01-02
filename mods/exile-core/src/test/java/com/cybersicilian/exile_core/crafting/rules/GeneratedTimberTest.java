@@ -176,7 +176,7 @@ class GeneratedTimberTest {
             var pair = fit(source, true, target);
             assertEquals(1, pair.size());
             var changed = pair.get("other:unrelated").getAsJsonObject().getAsJsonArray("ingredients");
-            assertEquals("#c:dyes/light_blue", id(changed.get(0)));
+            assertEquals("#exile_core:finishes/light_blue", id(changed.get(0)));
             assertEquals(inputs.get(1), changed.get(1));
             assertEquals("#c:light_blue_dyes", id(inputs.get(0)));
         }

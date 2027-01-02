@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.smelting;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
@@ -81,6 +83,25 @@ public final class SinteringFurnaceGameTest {
                         "the output chute holds the sintered ingots: " + out);
                 h.assertTrue(SinteringFurnace.argon(master) == 0 && SinteringFurnace.sinter(master, 1) == 0,
                         "no argon, no sintering");
+                var outlet = SinteringFurnace.INSTANCE.ports(master).face(SinteringFurnace.OUTPUT);
+                if (outlet == null) throw new AssertionError("missing output face");
+                var beforeTake = MachineActivity.events(master.data(), level.getGameTime());
+                h.assertTrue(beforeTake.stream().anyMatch(e -> "stock_in".equals(e.getString("type"))
+                        && e.getInt("count") == loadCount), "no accepted powder");
+                var probe = outlet.extractItem(0, 1, true);
+                h.assertTrue(probe.is(r.output().getItem()) && probe.getCount() == 1
+                        && MachineActivity.events(master.data(), level.getGameTime()).equals(beforeTake),
+                        "simulated collection sent a discharge");
+                var removed = outlet.extractItem(0, 1, false);
+                var departures = MachineActivity.events(master.data(), level.getGameTime()).stream()
+                        .filter(e -> "stock_out".equals(e.getString("type"))).toList();
+                int left = r.output().getCount() - 1;
+                h.assertTrue(removed.is(probe.getItem()) && departures.size() == 1
+                        && departures.getFirst().getInt("count") == 1 && departures.getFirst().getLong("value") == left
+                        && !departures.getFirst().contains("to"), "direct collection invented a route");
+                var job = ProcessWork.Job.read(master.data(), level.registryAccess());
+                h.assertTrue(job.unshipped().stream().mapToInt(ProcessWork.Goods::units).sum() == left,
+                        "removed material still in the die");
             } else {
                 ExileCore.LOGGER.info("Sintering furnace GameTest: no carbide powder or no #c:argon here; the cycle is skipped");
             }

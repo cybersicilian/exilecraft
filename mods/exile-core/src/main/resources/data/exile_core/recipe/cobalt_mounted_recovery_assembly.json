@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBBS",
+    "R D R",
+    "ACPEA",
+    "P P P",
+    "S R S"
+  ],
+  "key": {
+    "C": {
+      "item": "create:millstone"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "exile_core:steel_grate"
+    },
+    "B": {
+      "item": "create:brass_funnel"
+    },
+    "D": {
+      "item": "create:shaft"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_recovery_assembly",
+    "count": 1
+  }
+}

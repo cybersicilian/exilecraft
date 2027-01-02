@@ -63,8 +63,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
             if (formed >= 1f) FormedBodyRenderer.dressings(be, blocks, partial, pose, buffers, glow);   // state on the body, once it has settled
         }
         if (formed >= 1f) {
-            FormedBodyRenderer.signature(be, blocks, partial, pose, buffers, glow);
-            ProcessDisplay.draw(be,partial,pose,buffers,glow);
+            ProcessDisplay.draw(be,blocks,partial,pose,buffers,glow,Float.NaN);
         }
         pose.popPose();
         FormedBodyRenderer.dress(be, blocks, partial, pose, buffers, light);
@@ -165,8 +164,7 @@ public final class FormedMasterRenderer implements BlockEntityRenderer<FormedMas
                     1f, 1f, 1f, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             pose.popPose();
             FormedBodyRenderer.dressings(be, blocks, 0, pose, buffers, LightTexture.FULL_BRIGHT, phase,moving);
-            FormedBodyRenderer.signature(be, blocks, 0, pose, buffers, LightTexture.FULL_BRIGHT, phase);
-            ProcessDisplay.draw(be,0,pose,buffers,LightTexture.FULL_BRIGHT);
+            ProcessDisplay.draw(be,blocks,0,pose,buffers,LightTexture.FULL_BRIGHT,phase);
             // GuiGraphics.flush() disables the depth test. Flush the inset directly so rear faces
             // stay behind the body. The following pin is intentionally on top.
             buffers.endBatch();

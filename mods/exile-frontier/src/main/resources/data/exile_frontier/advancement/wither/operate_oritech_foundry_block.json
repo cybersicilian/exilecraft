@@ -1,0 +1,68 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "oritech:foundry_block"
+    }
+  ],
+  "parent": "exile_frontier:wither/install_foundry_block",
+  "display": {
+    "icon": {
+      "id": "exile_core:installation_induction_cradle"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.operate_oritech_foundry_block"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.operate_oritech_foundry_block.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:route_station",
+        "match": "oritech:foundry_block",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:operated",
+        "match": "oritech:foundry_block",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0",
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

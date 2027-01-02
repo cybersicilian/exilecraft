@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_core.soil.reclaimer;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -77,7 +79,9 @@ final class ReclaimerPanel {
         if (Reclaimer.sludge(m) < p.sludge())
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_sludge")).pointing(at(m, Reclaimer.INLET), new ItemStack(Items.BONE_MEAL));
         if (Reclaimer.charge(m) < Reclaimer.PRESS_FE)
-            return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_beam")).pointing(at(m, Reclaimer.VALVE), laserGhost());
+            return PanelReadings.powerShortage(m,
+                    MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_beam"))
+                            .pointing(at(m, Reclaimer.VALVE), laserGhost()));
         Tank t = tank(m);
         if (t.capacity() > 0 && t.amount() >= t.capacity())
             return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("water_full")).pointing(at(m, Reclaimer.WATER), ItemStack.EMPTY);
@@ -104,7 +108,7 @@ final class ReclaimerPanel {
         MachinePanel.Buffer in = new MachinePanel.Buffer(new ItemStack(Items.COMPOSTER, Math.max(1, Math.min(99, Math.round(solids)))),
                 solids / Math.max(1f, cap), Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.solids", Math.round(solids), cap));
         MachinePanel.Buffer sl = new MachinePanel.Buffer(new ItemStack(spec.sludge(), Math.max(1, Math.min(99, sludge))),
-                Math.min(1f, sludge / (float) spec.load()), Cue.Gauge.WEAR.tint, false, Component.translatable(KEY + "flow.sludge", sludge));
+                Math.min(1f, sludge / (float) Math.max(1, cap)), Cue.Gauge.WEAR.tint, false, Component.translatable(KEY + "flow.sludge", sludge));
         MachinePanel.Buffer water = new MachinePanel.Buffer(new ItemStack(Items.WATER_BUCKET), t.share(), Cue.Gauge.WATER.tint, false,
                 Component.translatable(KEY + "flow.water", t.amount(), t.capacity()));
         MachinePanel.Buffer out = new MachinePanel.Buffer(p.present() ? new ItemStack(p.item()) : ItemStack.EMPTY,
@@ -117,10 +121,16 @@ final class ReclaimerPanel {
         if (!MachinePanels.PUT.equals(action) || !(m.level() instanceof ServerLevel level)) return false;
         IItemHandler inlet = Reclaimer.items(m, level, Reclaimer.INLET);
         ItemStack hand = player.getMainHandItem();
-        if (inlet == null || hand.isEmpty()) return false;
+        if (inlet == null || hand.isEmpty() || !Reclaimer.INSTANCE.acceptsFeed(m, hand)) return false;
+        int before = hand.getCount();
         ItemStack left = ItemHandlerHelper.insertItemStacked(inlet, hand.copy(), false);
-        boolean moved = left.getCount() < hand.getCount();
+        boolean moved = left.getCount() < before;
         player.setItemInHand(InteractionHand.MAIN_HAND, left);
+        if (moved) {
+            MachineActivity.emit(m, "reclaim_in", 12, null, at(m, Reclaimer.INLET), hand,
+                    before - left.getCount(), -1, 0);
+            m.changed();
+        }
         return moved;
     }
 

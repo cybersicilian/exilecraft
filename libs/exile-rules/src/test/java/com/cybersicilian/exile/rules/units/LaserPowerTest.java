@@ -7,6 +7,24 @@ import org.junit.jupiter.api.Test;
 
 class LaserPowerTest {
     @Test
+    void aPulseIsPricedOnceForItsUsefulOutput() {
+        assertEquals(160, LaserPower.pulseCost(128));
+        assertEquals(96, LaserPower.received(128));
+        assertEquals(2, LaserPower.pulseCost(1));
+        assertEquals(0, LaserPower.pulseCost(0));
+        assertEquals(0, LaserPower.pulseCost(-1));
+        assertEquals(2_147_483_647, LaserPower.pulseCost(1_717_986_917));
+        assertEquals(0, LaserPower.pulseCost(1_717_986_918));
+        assertEquals(0, LaserPower.pulseCost(Integer.MAX_VALUE));
+        for (int pulse = 1; pulse <= 4096; pulse++) {
+            int price = LaserPower.pulseCost(pulse);
+            assertEquals(pulse, price * 80 / 100);
+            assertTrue((price - 1) * 80 / 100 < pulse);
+            assertTrue(LaserPower.received(pulse) * 100 <= price * 60);
+        }
+    }
+
+    @Test
     void theReceiverAlwaysLosesSome() {
         assertEquals(96, LaserPower.received(128));
         assertEquals(0, LaserPower.received(1));

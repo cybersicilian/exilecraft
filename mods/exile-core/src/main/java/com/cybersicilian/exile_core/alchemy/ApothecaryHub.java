@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import net.minecraft.core.HolderLookup;
+import javax.annotation.Nullable;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.ProcessJob;
 import com.cybersicilian.exile.rules.StageBoard;
@@ -30,10 +32,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 
@@ -65,9 +65,11 @@ final class ApothecaryHub {
             BUCKET = "bucket", TANK = "tank", GLASS = "glass", OUT = "out";
     /** What the courier last saw in a pot: brewing or plain, finished, or tipped out by hand (then left for its base). */
     private static final String FULL = "full", READY = "ready", TIPPED = "tipped";
-    private static final int BUCKET_MB = 1000;
+    private static final String REFUND_SOURCE = "water_return";
 
     private ApothecaryHub() {}
+
+    static boolean isProduct(Carry load) { return OUT.equals(load.kind()); }
 
     /** A cauldron's row: where it is, what it makes (or the pot itself), and the vessel it bottles into. */
     record Pot(BlockPos at, ItemStack product, Item vessel) {}
@@ -95,13 +97,14 @@ final class ApothecaryHub {
     }
 
     /** A tank or barrel touching the bench or a cauldron that holds a bucket of water. */
-    private static Optional<BlockPos> tank(ServerLevel level, BlockPos bench, Room room) {
+    private static Optional<BlockPos> tank(ServerLevel level, BlockPos bench, Room room, CompoundTag hub) {
+        if (CourierWater.ready(hub)) return Optional.of(bench);
         Set<BlockPos> near = new LinkedHashSet<>();
         for (BlockPos at : around(bench, room)) for (Direction d : Direction.values()) near.add(at.relative(d));
         for (BlockPos p : near) {
-            if (level.getBlockEntity(p) instanceof AlchemistCauldronBlockEntity) continue;
+            if (!level.hasChunkAt(p) || level.getBlockEntity(p) instanceof AlchemistCauldronBlockEntity) continue;
             IFluidHandler h = level.getCapability(Capabilities.FluidHandler.BLOCK, p, null);
-            if (h != null && h.drain(new FluidStack(Fluids.WATER, BUCKET_MB), IFluidHandler.FluidAction.SIMULATE).getAmount() >= BUCKET_MB) return Optional.of(p);
+            if (CourierWater.offers(hub, h)) return Optional.of(p);
         }
         return Optional.empty();
     }
@@ -113,8 +116,8 @@ final class ApothecaryHub {
     }
 
     /** Whether water is in reach: a bucket on the shelves or a tank. */
-    private static boolean water(ServerLevel level, BlockPos bench, Room room) {
-        return HubStores.count(room.shelves(), ApothecaryHub::waterBucket) > 0 || tank(level, bench, room).isPresent();
+    private static boolean water(ServerLevel level, BlockPos bench, Room room, CompoundTag hub) {
+        return HubStores.count(room.shelves(), ApothecaryHub::waterBucket) > 0 || tank(level, bench, room, hub).isPresent();
     }
 
     // --- a pot's state, read from the pot ----------------------------------------------------------------------
@@ -168,9 +171,24 @@ final class ApothecaryHub {
         else {
             Room room = room(level, bench);
             changed |= survey(level, hub, room);
-            if (!hub.contains(CARRY)) {
+            if (CourierWater.rejected(hub) && !hub.contains(REFUND_SOURCE))
+                changed |= recoverMoved(level, bench, hub);
+            if (CourierWater.rejected(hub) && hub.contains(REFUND_SOURCE)) {
+                var source = BlockPos.of(hub.getLong(REFUND_SOURCE));
+                if (level.hasChunkAt(source)) {
+                    changed |= CourierWater.recover(hub, level.getCapability(Capabilities.FluidHandler.BLOCK,
+                            source, null), level.registryAccess());
+                    if (!CourierWater.rejected(hub)) hub.remove(REFUND_SOURCE);
+                }
+            }
+            if (VialDelivery.waiting(hub)) {
+                if (carry.isEmpty()) changed |= VialDelivery.retry(level, hub, room.shelves());
+            } else if (!hub.contains(CARRY)) {
+                int held = CourierWater.held(hub);
+                boolean rejected = CourierWater.rejected(hub);
                 plan(level, bench, hub, room);
-                changed |= hub.contains(CARRY);
+                changed |= hub.contains(CARRY) || held != CourierWater.held(hub) || VialDelivery.waiting(hub)
+                        || rejected != CourierWater.rejected(hub);
             }
             hub.putInt(IDLE, DECIDE_EVERY);
         }
@@ -210,13 +228,27 @@ final class ApothecaryHub {
         return changed;
     }
 
-    /** Starts the next carry: a vessel to a finished brew first, then water to an empty pot. */
+    // A moved bench has no valid old address. Recover an unexpected return
+    // only into the exact same liquid in a tank touching its new position.
+    private static boolean recoverMoved(ServerLevel level, BlockPos bench, CompoundTag hub) {
+        for (var side : Direction.values()) {
+            var pos = bench.relative(side);
+            if (!level.hasChunkAt(pos)) continue;
+            var tank = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, null);
+            if (CourierWater.compatible(hub, tank, level.registryAccess())
+                    && CourierWater.recover(hub, tank, level.registryAccess())) return true;
+        }
+        return false;
+    }
+
+    /** Starts the next carry, with an empty vessel before the next water delivery. */
     private static void plan(ServerLevel level, BlockPos bench, CompoundTag hub, Room room) {
         boolean shelfRoom = HubStores.roomFor(room.shelves(), new ItemStack(AlchemyRegistry.DRAUGHT.get())).isPresent();
         for (AlchemistCauldronBlockEntity pot : shelfRoom ? room.pots() : List.<AlchemistCauldronBlockEntity>of()) {
             if (!courierBottles(pot) || brewer(level, pot) == null) continue;
             Item vessel = vessel(pot);
-            Optional<HubStores.Taken> got = HubStores.take(room.shelves(), s -> s.is(vessel), 1);
+            Optional<HubStores.Taken> got = VialDelivery.take(level, hub, room.shelves(), s -> s.is(vessel));
+            if (VialDelivery.waiting(hub)) return;
             if (got.isPresent()) {
                 go(level, hub, GLASS, got.get().stack(), got.get().from().at(), pot.getBlockPos());
                 return;
@@ -225,17 +257,24 @@ final class ApothecaryHub {
         CompoundTag memo = hub.getCompound(MEMO);
         for (AlchemistCauldronBlockEntity pot : room.pots()) {
             if (pot.hasLiquid() || memo.contains(key(pot.getBlockPos()))) continue;
-            Optional<HubStores.Taken> bucket = HubStores.take(room.shelves(), ApothecaryHub::waterBucket, 1);
+            if (CourierWater.ready(hub) && CourierWater.reserve(hub, null, level.registryAccess())) {
+                go(level, hub, TANK, new ItemStack(Items.WATER_BUCKET), bench, pot.getBlockPos());
+                return;
+            }
+            Optional<HubStores.Taken> bucket = VialDelivery.take(level, hub, room.shelves(), ApothecaryHub::waterBucket);
+            if (VialDelivery.waiting(hub)) return;
             if (bucket.isPresent()) {
                 go(level, hub, BUCKET, bucket.get().stack(), bucket.get().from().at(), pot.getBlockPos());
                 return;
             }
-            Optional<BlockPos> tank = tank(level, bench, room);
-            IFluidHandler h = tank.map(p -> level.getCapability(Capabilities.FluidHandler.BLOCK, p, null)).orElse(null);
-            if (h != null && h.drain(new FluidStack(Fluids.WATER, BUCKET_MB), IFluidHandler.FluidAction.EXECUTE).getAmount() > 0) {
-                go(level, hub, TANK, new ItemStack(Items.WATER_BUCKET), tank.get(), pot.getBlockPos());
-                return;
-            }
+            var tank = tank(level, bench, room, hub);
+            if (tank.isEmpty()) continue;
+            var source = tank.get();
+            var handler = level.getCapability(Capabilities.FluidHandler.BLOCK, source, null);
+            if (CourierWater.reserve(hub, handler, level.registryAccess()))
+                go(level, hub, TANK, new ItemStack(Items.WATER_BUCKET), source, pot.getBlockPos());
+            else if (CourierWater.rejected(hub)) hub.putLong(REFUND_SOURCE, source.asLong());
+            return;
         }
     }
 
@@ -246,34 +285,38 @@ final class ApothecaryHub {
     /** The carry is set down: water poured in, a vessel filled and its vial carried out, a vial shelved. */
     private static void arrive(ServerLevel level, BlockPos bench, CompoundTag hub, Carry c) {
         List<HubStores.Bin> shelves = room(level, bench).shelves();
-        AlchemistCauldronBlockEntity pot = level.getBlockEntity(c.to()) instanceof AlchemistCauldronBlockEntity p ? p : null;
+        AlchemistCauldronBlockEntity pot = level.hasChunkAt(c.to())
+                && level.getBlockEntity(c.to()) instanceof AlchemistCauldronBlockEntity p ? p : null;
         ItemStack item = c.item();
         switch (c.kind()) {
             case BUCKET -> {
-                boolean poured = pot != null && pot.fillWater();
+                boolean poured = item.getCount() == 1 && waterBucket(item) && pot != null && pot.fillWater();
                 if (poured) level.playSound(null, c.to(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
                 ItemStack back = !poured ? item : item.getItem() instanceof BucketItem ? new ItemStack(Items.BUCKET) : item.getCraftingRemainingItem();
-                HubStores.store(level, shelves, c.from(), back);
+                VialDelivery.giveBack(level, hub, shelves, c.from(), back);
             }
             case TANK -> {
                 if (pot != null && pot.fillWater()) level.playSound(null, c.to(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
                 else {
-                    IFluidHandler h = level.getCapability(Capabilities.FluidHandler.BLOCK, c.from(), null);
-                    if (h != null) h.fill(new FluidStack(Fluids.WATER, BUCKET_MB), IFluidHandler.FluidAction.EXECUTE);
+                    IFluidHandler h = c.from().equals(bench) || !level.hasChunkAt(c.from()) ? null
+                            : level.getCapability(Capabilities.FluidHandler.BLOCK, c.from(), null);
+                    CourierWater.refused(hub, h);
                 }
             }
             case GLASS -> {
                 ServerPlayer brewer = pot == null ? null : brewer(level, pot);
-                ItemStack vial = brewer != null && courierBottles(pot) && item.is(vessel(pot)) ? pot.bottle(brewer) : ItemStack.EMPTY;
+                ItemStack vial = item.getCount() == 1 && brewer != null && courierBottles(pot) && item.is(vessel(pot)) ? pot.bottle(brewer) : ItemStack.EMPTY;
                 if (vial.isEmpty()) {
-                    HubStores.store(level, shelves, c.from(), item);
+                    VialDelivery.giveBack(level, hub, shelves, c.from(), item);
                     return;
                 }
                 level.playSound(null, c.to(), SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1f);
                 BlockPos to = HubStores.roomFor(shelves, vial).map(HubStores.Bin::at).orElse(c.from());
                 go(level, hub, OUT, vial, c.to(), to);
+                CauldronWork.issue(pot, "vat_carry", vial);
             }
-            default -> HubStores.store(level, shelves, c.to(), item);
+            case OUT -> VialDelivery.arrive(level, hub, shelves, c);
+            default -> VialDelivery.giveBack(level, hub, shelves, c.to(), item);
         }
     }
 
@@ -288,6 +331,13 @@ final class ApothecaryHub {
         level.playSound(null, at, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.2f, 1.5f);
         if (r.outcome() == AlchemyCauldron.HeatOutcome.BREWED) Cue.done(level, at);
         return true;
+    }
+
+    @Nullable
+    static CompoundTag travelling(CompoundTag data, HolderLookup.Provider access) {
+        var hub = data.getCompound(TAG);
+        boolean water = Carry.read(hub, CARRY, access).filter(c -> TANK.equals(c.kind())).isPresent();
+        return VialDelivery.pack(hub, access, CourierWater.pack(hub, water));
     }
 
     /** The bench is broken: what the courier carries is set down where it stood. */
@@ -306,8 +356,9 @@ final class ApothecaryHub {
         CompoundTag hub = data.getCompound(TAG), memo = hub.getCompound(MEMO);
         Optional<Carry> carry = Carry.read(hub, CARRY, level.registryAccess());
         Room room = room(level, bench);
-        boolean water = water(level, bench, room);
-        boolean fullShelves = HubStores.roomFor(room.shelves(), new ItemStack(AlchemyRegistry.DRAUGHT.get())).isEmpty();
+        boolean water = water(level, bench, room, hub);
+        var pending = VialDelivery.pending(hub, level.registryAccess()).filter(ApothecaryHub::isProduct);
+        boolean fullShelves = VialDelivery.waiting(hub) || HubStores.roomFor(room.shelves(), new ItemStack(AlchemyRegistry.DRAUGHT.get())).isEmpty();
         List<StageBoard.Entry<Pot>> out = new ArrayList<>();
         for (AlchemistCauldronBlockEntity pot : room.pots()) {
             BlockPos at = pot.getBlockPos();
@@ -315,17 +366,23 @@ final class ApothecaryHub {
             Optional<AlchemyBrew> brew = c == null ? Optional.empty() : c.result();
             ItemStack product = brew.filter(b -> !b.sludge())
                     .map(b -> AlchemistCauldronBlockEntity.vessel(b, pot.mapId(), 0, 0)).orElseGet(() -> new ItemStack(level.getBlockState(at).getBlock().asItem()));
+            var blocked = pending.filter(k -> k.from().equals(at));
+            var outgoing = carry.filter(k -> isProduct(k) && k.from().equals(at));
+            product = blocked.or(() -> outgoing).map(Carry::item).orElse(product);
             Pot key = new Pot(at, product, pot.brewKind() == null ? Items.GLASS_BOTTLE : vessel(pot));
             int pumps = AlchemyEffects.CFG.heatPumps();
             List<ProcessJob.Stage> stages = List.of(new ProcessJob.Stage(ProcessJob.Kind.CARRY, S_WATER, carryTicks(carry, BUCKET, TANK, at)),
                     ProcessJob.Stage.work(S_HEAT, 1), ProcessJob.Stage.work(S_BREW, 1), ProcessJob.Stage.work(S_BELLOWS, pumps * PUMP_TICKS),
                     new ProcessJob.Stage(ProcessJob.Kind.CARRY, S_BOTTLE, carryTicks(carry, GLASS, GLASS, at)),
-                    new ProcessJob.Stage(ProcessJob.Kind.CARRY, S_OUT, carry.filter(k -> OUT.equals(k.kind()) && k.from().equals(at)).map(Carry::total).orElse(ProcessJob.MIN_CARRY_TICKS)));
+                    new ProcessJob.Stage(ProcessJob.Kind.CARRY, S_OUT, blocked.or(() -> outgoing).map(Carry::total).orElse(ProcessJob.MIN_CARRY_TICKS)));
             String hold = running ? null : BY_HAND;
             int index, left = 1;
             String why;
             Optional<Carry> mine = carry.filter(k -> OUT.equals(k.kind()) ? k.from().equals(at) : k.to().equals(at));
-            if (mine.isPresent()) {
+            if (blocked.isPresent()) {
+                index = 5;
+                why = CHESTS_FULL;
+            } else if (mine.isPresent()) {
                 index = switch (mine.get().kind()) { case GLASS -> 4; case OUT -> 5; default -> 0; };
                 left = mine.get().left();
                 why = null;

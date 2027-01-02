@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BCB"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:culture_diffuser"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:mechanical_bearing"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_trim_culture_diffuser",
+    "count": 1
+  }
+}

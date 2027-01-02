@@ -15,6 +15,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.FormedTableFace;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -147,7 +148,23 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
         int period = ups.ticks(CYCLE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (MachineSettings.running(m)) cycle(m, level, NightLines::roll, running(m, level), ups.yield());
+        boolean enabled=MachineSettings.running(m);
+        boolean open=running(m,level);
+        int caught=enabled ? cycle(m, level, NightLines::roll, open, ups.yield()) : 0;
+        var at=water(m,level);
+        var basket=WeirBasket.read(m.data(),level.registryAccess());
+        var sample=new net.minecraft.nbt.CompoundTag();
+        sample.putString("kind","weir");
+        sample.putLong("sampled",now);
+        sample.putInt("period",period);
+        sample.putBoolean("flowing",open);
+        at.ifPresent(p -> sample.putLong("water",MachineActivity.local(m,p).asLong()));
+        String result=!enabled ? "held" : at.isEmpty() ? "dry" : !open ? "still" :
+                release(m).isPresent() ? "bypass" : caught>0 ? "caught" : basket.full() ? "full" :
+                TrapWater.stock(level,at.get())<=0 ? "depleted" : "miss";
+        sample.putString("status",result);
+        sample.putInt("caught",caught);
+        MachineActivity.sample(m,sample);
         m.changed();
     }
 
@@ -179,6 +196,7 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
         int wings = Bays.count(m);
         for (int i = 0; i < wings; i++) {
             BlockPos channel = Bays.at(m, 3 + 4 * i, 0, -2);
+            if (!level.hasChunkAt(channel) || !level.getFluidState(channel).is(FluidTags.WATER)) continue;
             var plan = RunningWater.at(level, channel);
             if (plan == RunningWater.Answer.RUNNING
                     || plan == RunningWater.Answer.UNKNOWN && level.getBiome(channel).is(BiomeTags.IS_RIVER)
@@ -190,6 +208,8 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
                 int accepted = 0;
                 while (accepted < fish.getCount() && !basket.full() && TrapWater.take(level, water.get()))
                     accepted += basket.add(fish.copyWithCount(1));
+                if (accepted<=0) continue;
+                MachineActivity.emit(m,"weir_catch",24,water.get(),catchCell(m),fish,accepted,-1,basket.items());
                 pass.leg(water.get(), true, fish, accepted);
                 caught += accepted;
             }
@@ -239,7 +259,7 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
     /** The weir's water: its kept water cell nearest the basket that still holds water. */
     static Optional<BlockPos> water(FormedMachine m, Level level) {
         return m.layout().cellsOf(WATER).stream().map(m::worldPos)
-                .filter(p -> level.getFluidState(p).is(FluidTags.WATER))
+                .filter(level::hasChunkAt).filter(p -> level.getFluidState(p).is(FluidTags.WATER))
                 .min(Comparator.comparingDouble((BlockPos p) -> p.distSqr(m.controllerPos())));
     }
 
@@ -255,6 +275,7 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
         if (plan == RunningWater.Answer.UNKNOWN && level.getBiome(m.controllerPos()).is(BiomeTags.IS_RIVER)) return true;
         for (var cell : m.layout().cellsOf(WATER)) {
             BlockPos p = m.worldPos(cell);
+            if (!level.hasChunkAt(p)) continue;
             FluidState f = level.getFluidState(p);
             if (f.is(FluidTags.WATER) && (!f.isSource() || f.getFlow(level, p).lengthSqr() > 0)) return true;
         }
@@ -265,8 +286,15 @@ public final class FishWeir implements FormedBehaviour, MachinePanelSource {
         return water(m, level).map(p -> TrapWater.stock(level, p)).orElse(0);
     }
 
+    private static BlockPos catchCell(FormedMachine m) {
+        var cells=m.layout().cellsOf(BASKET);
+        return cells.size()==1 ? m.worldPos(cells.getFirst()) : null;
+    }
+
     static void save(FormedMachine m, Level level, WeirBasket basket) {
+        var before=m.data().getList(WeirBasket.TAG,net.minecraft.nbt.Tag.TAG_COMPOUND);
         basket.write(m.data(), level.registryAccess());
+        com.cybersicilian.exile_core.multiblock.form.StockMotion.removed(m,before,basket.stacks(),"weir_lift",BASKET);
         m.changed();
     }
 

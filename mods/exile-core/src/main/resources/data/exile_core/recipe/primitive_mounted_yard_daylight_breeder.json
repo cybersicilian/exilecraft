@@ -1,0 +1,23 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "SCS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:wooden_frame"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:rope_hinge"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_daylight_breeder",
+    "count": 1
+  }
+}

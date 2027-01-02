@@ -1,4 +1,70 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:black_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:blue_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:brown_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:cyan_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:gray_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:green_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_blue_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_gray_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:lime_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:magenta_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:orange_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:pink_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:purple_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:red_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:white_display_board"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:yellow_display_board"
+    }
+  ],
   "type": "create:splashing",
   "ingredients": [
     [

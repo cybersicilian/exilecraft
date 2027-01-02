@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "ABA",
+    "SPS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:chute"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:belt_connector"
+    },
+    "B": {
+      "item": "exile_core:iron_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_yard_storehouse",
+    "count": 1
+  }
+}

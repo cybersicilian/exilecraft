@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "draconicevolution:energy_core_stabilizer"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/install_energy_core_stabilizer",
+  "display": {
+    "icon": {
+      "id": "exile_core:installation_field_vane"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.operate_draconicevolution_energy_core_stabilizer"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.operate_draconicevolution_energy_core_stabilizer.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:route_station",
+        "match": "draconicevolution:energy_core_stabilizer",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

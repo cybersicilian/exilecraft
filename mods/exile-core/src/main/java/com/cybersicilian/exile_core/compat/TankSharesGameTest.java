@@ -45,8 +45,12 @@ public final class TankSharesGameTest {
 
     /** Two stacked tanks, joined, filled with a block and a half of water; then {@code check}. */
     private static void filled(GameTestHelper h, Runnable check) {
-        h.setBlock(LOW, tank());
-        h.setBlock(HIGH, tank());
+        filled(h,tank(),check);
+    }
+
+    private static void filled(GameTestHelper h, Block stock, Runnable check) {
+        h.setBlock(LOW, stock);
+        h.setBlock(HIGH, stock);
         h.runAfterDelay(5, () -> {
             FluidTankBlockEntity low = h.getBlockEntity(LOW);
             FluidTankBlockEntity controller = low.getControllerBE();
@@ -65,7 +69,7 @@ public final class TankSharesGameTest {
         h.assertTrue(drops.size() == 1, "one drop, the tank (got " + drops.size() + ")");
         ItemStack item = drops.get(0).getItem().copy();
         drops.get(0).discard();
-        h.assertTrue(item.is(tank().asItem()), "the drop is a tank");
+        h.assertTrue(item.is(h.getBlockState(kept).getBlock().asItem()), "the drop is a tank");
         CustomData data = item.get(DataComponents.BLOCK_ENTITY_DATA);
         h.assertTrue(data != null && data.copyTag().contains("TankContent"), "it carries its share");
         FluidStack carried = new FluidTank(Integer.MAX_VALUE)
@@ -117,4 +121,27 @@ public final class TankSharesGameTest {
             h.succeed();
         });
     }
+
+    private static void encased(GameTestHelper h,String material,boolean breakController) {
+        var id=ResourceLocation.parse("createcasing:"+material+"_fluid_tank");
+        var stock=BuiltInRegistries.BLOCK.getOptional(id).orElseThrow();
+        filled(h,stock,()->{
+            var target=breakController?LOW:HIGH;
+            h.getLevel().destroyBlock(h.absolutePos(target),true);
+            var item=checkSplit(h,target,breakController?HIGH:LOW);
+            h.setBlock(AGAIN,stock);
+            h.assertTrue(BlockItem.updateCustomBlockEntityTag(h.getLevel(),null,h.absolutePos(AGAIN),item),
+                    "restore "+id);
+            FluidTankBlockEntity placed=h.getBlockEntity(AGAIN);
+            h.assertTrue(placed.getTankInventory().getFluidAmount()==perBlock()/2,"wrong isolated share "+id);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch=BATCH)
+    public static void zincTankShare(GameTestHelper h) { encased(h,"zinc",false); }
+    @GameTest(template="empty",templateNamespace="exile_core",batch=BATCH)
+    public static void brassTankShare(GameTestHelper h) { encased(h,"brass",true); }
+    @GameTest(template="empty",templateNamespace="exile_core",batch=BATCH)
+    public static void andesiteTankShare(GameTestHelper h) { encased(h,"andesite",false); }
 }

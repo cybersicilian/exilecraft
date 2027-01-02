@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABS",
+    "SCA"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:woven_panel"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:wooden_peg"
+    },
+    "B": {
+      "item": "exile_tinkers:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_installation_resistance_bank",
+    "count": 1
+  }
+}

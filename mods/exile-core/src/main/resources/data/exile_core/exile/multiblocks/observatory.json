@@ -35,6 +35,12 @@
     "act": 7
   },
   "properties": {
+    "observatory": {
+      "exposure_ticks": 40,
+      "book": "ars_nouveau:archmage_book_upgrade",
+      "crystal": "minecraft:end_crystal",
+      "chart": "exile_core:survey/star_chart"
+    },
     "plan": {
       "shape_keys": {
         "a": "P"

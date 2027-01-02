@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABBS",
+    "SCDR",
+    "PA P"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:bronze_gear"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    },
+    "A": {
+      "item": "exile_core:bronze_spring"
+    },
+    "B": {
+      "item": "create:mechanical_bearing"
+    },
+    "D": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_efficiency_regulator",
+    "count": 1
+  }
+}

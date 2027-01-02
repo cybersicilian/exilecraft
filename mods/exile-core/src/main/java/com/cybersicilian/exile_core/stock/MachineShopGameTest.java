@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.stock;
 
+import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.work.PartsPlan;
 import com.cybersicilian.exile_core.ExileCore;
@@ -100,7 +101,7 @@ public final class MachineShopGameTest {
             feed(power, cost);
             var original = MachineShop.stock(master);
             var almostFull = MachineShop.stock(master);
-            for (int i = 0; i < almostFull.slots() - 1; i++) almostFull.lay(new ItemStack(Items.STONE, 64));
+            for (int i = 0; i < almostFull.slots() - 1; i++) almostFull.lay(FormGameTest.fullStack(Items.STONE));
             int space = sheet.getMaxStackSize() - sheet.getCount();
             if (space > 0) almostFull.lay(sheet.copyWithCount(space));
             MachineShop.save(master, almostFull);
@@ -164,7 +165,7 @@ public final class MachineShopGameTest {
             var loaded = MachineShop.stock(master);
             var tight = MachineShop.stock(master);
             tight.table().clear();
-            for (int i = 0; i < tight.slots() - 1; i++) tight.lay(new ItemStack(Items.STONE, 64));
+            for (int i = 0; i < tight.slots() - 1; i++) tight.lay(FormGameTest.fullStack(Items.STONE));
             int lastSpace = sheet.getMaxStackSize() - lane * sheet.getCount();
             if (lastSpace > 0) tight.lay(sheet.copyWithCount(lastSpace));
             h.assertTrue(MachineShop.pass(master, tight, 2, false) == lane, "extra pass blocked a fitting pass");

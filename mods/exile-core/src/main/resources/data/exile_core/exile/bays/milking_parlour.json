@@ -1,6 +1,6 @@
 {
   "bay": {
-    "effect": "Adds a pen for four more adults per round with its own troughs and creep gate. All pens use the original rack.",
+    "effect": "Fit a Stall Row Governor and replace the second back plank with a barrel in each new frame row. Each works four fed adults with its own pails, shears, troughs and safe exit. Existing plank rows share the original rack.",
     "start": [
       7,
       -1,
@@ -20,7 +20,12 @@
       "T": "animal_feeding_trough:feeding_trough",
       "F": "minecraft:spruce_fence",
       "G": "minecraft:spruce_fence_gate",
-      "A": "minecraft:air"
+      "A": "minecraft:air",
+      "B": [
+        "minecraft:barrel",
+        "minecraft:spruce_planks",
+        "minecraft:oak_planks"
+      ]
     },
     "layers": [
       [
@@ -30,7 +35,7 @@
         "PPPPPPP"
       ],
       [
-        "PPTTTPP",
+        "PBTTTPP",
         "FAAAAAF",
         "FAAAAAF",
         "FFFGFFF"

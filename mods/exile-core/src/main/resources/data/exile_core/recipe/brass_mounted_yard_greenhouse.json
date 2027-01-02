@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "SCS",
+    "BPB"
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "exile_core:starglass_shard"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_yard_greenhouse",
+    "count": 1
+  }
+}

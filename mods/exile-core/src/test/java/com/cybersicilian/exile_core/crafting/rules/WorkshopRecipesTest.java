@@ -181,7 +181,7 @@ class WorkshopRecipesTest {
         }
         assertTrue(powered("book").has("mod:canvas"));
         assertTrue(hand("lamp").has("minecraft:lantern"));
-        assertTrue(hand("pot").has("minecraft:clay_ball"));
+        assertTrue(hand("pot").has("#exile_core:pottery/clay"));
     }
 
     @Test void basicDriveNeedsNoPressAndInstalledPartsAreNeverWaived() {
@@ -301,7 +301,7 @@ class WorkshopRecipesTest {
 
 
     @Test void finishingOnlyChargesNewWorkAndPreservesTheStockAndInserts() {
-        add("chest", "exile_core:elm_chest", 1, "010/0 0/000", "trees:elm_planks", "#c:ingots/copper");
+        add("chest", "exile_core:elm_chest", 1, "010/0 0/000", "trees:elm_planks", "#c:rods/copper");
         add("plate", "everycomp:pack/trees/elm_pressure_plate", 1, "00", "trees:elm_planks");
         add("lamp", "createdeco:green_brass_lamp", 1, "0/1/2", "#c:nuggets/brass",
                 "minecraft:glow_berries", "#c:plates/brass");
@@ -316,7 +316,7 @@ class WorkshopRecipesTest {
         assertTrue(hand("plate").has("#exile_core:cordage"));
         assertFalse(hand("plate").has("#c:nuggets/iron"));
         assertTrue(hand("chest").has(HINGE));
-        assertTrue(hand("chest").has("#c:ingots/copper"));
+        assertTrue(hand("chest").has("#c:rods/copper"));
         assertEquals(8, powered("chest").parts.size());
         assertTrue(hand("lamp").has("#c:glass_panes"));
         assertTrue(powered("lamp").has("minecraft:glow_berries"));
@@ -570,7 +570,9 @@ class WorkshopRecipesTest {
         var repaint = add("repaint", "mcwdoors:garage_black_door", 8, "000/010/000",
                 "mcwdoors:garage_white_door", "minecraft:black_dye").deepCopy();
         apply(true);
-        assertTrue(hand("sliding").has("minecraft:lever") && hand("sliding").has("minecraft:copper_ingot"));
+        assertTrue(hand("sliding").has("minecraft:lever"));
+        assertEquals(2, hand("sliding").parts.stream().filter(i -> id(i).equals("#c:screws")).count());
+        assertFalse(powered("sliding").has("#c:screws"));
         assertTrue(powered("sliding").has("minecraft:lever"));
         assertFalse(powered("sliding").has("minecraft:copper_ingot"));
         assertEquals(1, powered("sliding").count);

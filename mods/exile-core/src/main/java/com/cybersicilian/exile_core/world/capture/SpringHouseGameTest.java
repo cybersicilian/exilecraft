@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.capture;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile.rules.WaterCapture;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
@@ -73,7 +74,14 @@ public final class SpringHouseGameTest {
             BlockPos spout = SpringHouse.spout(master).orElseThrow(() -> new AssertionError("no spout cell"));
             IFluidHandler face = level.getCapability(Capabilities.FluidHandler.BLOCK, spout, Direction.SOUTH);
             h.assertTrue(face != null, "the spout is a fluid face");
+            h.assertTrue(face.drain(1000,IFluidHandler.FluidAction.SIMULATE).getAmount()==1000
+                    && SpringHouse.held(master)==WaterCapture.SPRING_TANK_MB,"pump preview depleted the spring");
             h.assertTrue(face.drain(1000, IFluidHandler.FluidAction.EXECUTE).getAmount() == 1000, "a pump draws water at the spout");
+            var draws=MachineActivity.events(master.data(),level.getGameTime()).stream()
+                    .filter(e -> e.getString("type").equals("spring_draw")).toList();
+            h.assertTrue(draws.size()==1 && draws.getFirst().getInt("count")==1000
+                    && draws.getFirst().getLong("from")==MachineActivity.local(master,spout).asLong(),
+                    "a pump preview or wrong valve appeared as a real payment");
             h.assertTrue(face.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "nothing pours back in");
 
             BlockPos post = controller.offset(b.minX(), 1, b.minZ());

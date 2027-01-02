@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/post_arcane_shield_generator",
+  "display": {
+    "icon": {
+      "id": "exile_core:fire_control"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.operate_arcane_shield_generator"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.operate_arcane_shield_generator.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:operated",
+        "match": "exile_core:fortifications/arcane_shield_generator",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:ender_dragon/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

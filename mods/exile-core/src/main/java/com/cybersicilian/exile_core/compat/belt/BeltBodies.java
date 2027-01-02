@@ -43,6 +43,8 @@ public final class BeltBodies {
     public static void init(IEventBus game) {
         game.addListener(BeltBodies::onUse);
         LevelBlockGrid.installSeal((level, pos) -> level.getBlockEntity(pos) instanceof BeltBodyHolder h && h.exile$body().sealed());
+        LevelBlockGrid.installOpening((level, pos) -> level.getBlockEntity(pos) instanceof BeltBodyHolder h
+                && !h.exile$body().sealed() && !level.getBlockState(pos).isCollisionShapeFullBlock(level, pos));
     }
 
     /** The lacing a body is fitted with. */

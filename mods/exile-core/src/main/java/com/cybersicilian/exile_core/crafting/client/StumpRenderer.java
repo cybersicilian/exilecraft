@@ -185,6 +185,13 @@ public class StumpRenderer implements BlockEntityRenderer<CraftingStumpBlockEnti
         if (be.getLevel() != null) {
             float now = be.getLevel().getGameTime() + partialTick;
             remember(be, (long) now);
+            // A formed table can supply an exact paid cell list. Its moving
+            // carrier takes over the craft tween, never the live grid or counts.
+            if ((mem.start>=0 || !result.isEmpty()) &&
+                    com.cybersicilian.exile_core.ui.client.machine.ProductionMotion.paidTable(be)) {
+                mem.start=-1;
+                tweening=true;
+            }
             if (mem.start >= 0) {
                 float t = (now - mem.start) / CRAFT_TICKS;
                 if (t >= 1f) mem.start = -1;

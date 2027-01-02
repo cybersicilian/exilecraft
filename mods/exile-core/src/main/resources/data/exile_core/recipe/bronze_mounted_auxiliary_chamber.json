@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPS",
+    "BCDB",
+    "RAAR"
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    },
+    "A": {
+      "item": "exile_core:actuator"
+    },
+    "B": {
+      "item": "exile_core:gearwork_kit"
+    },
+    "D": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_auxiliary_chamber",
+    "count": 1
+  }
+}

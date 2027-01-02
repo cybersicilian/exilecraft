@@ -1,13 +1,12 @@
 package com.cybersicilian.exile_core.teleporter;
 
-import com.cybersicilian.exile_core.multiblock.form.Bays;
-import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
+import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
-import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -60,29 +59,27 @@ final class PadPanel {
 
     static MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
-        TeleporterPad.Link link = link(m);
         BlockPos socket = at(m, TeleporterPad.SOCKET);
-        switch (link.pairing()) {
-            case NO_KEY -> { return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_key")).pointing(socket, ItemStack.EMPTY); }
-            case NO_PARTNER -> { return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_partner")).pointing(socket, TeleporterPad.key(m)); }
-            case CROSSED -> { return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("crossed")).pointing(socket, TeleporterPad.key(m)); }
-            case PAIRED -> {}
-        }
-        BlockPos far = link.partner();
-        if (far == null) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_partner")).pointing(socket, TeleporterPad.key(m));
-        var cargo = m.level() instanceof ServerLevel server
-                ? TeleporterPad.cargo(server, TeleporterPad.padBox(m), Bays.count(m) > 0)
-                : List.<net.minecraft.world.entity.Entity>of();
-        long mass = TeleporterPad.mass(cargo);
-        if (TeleporterPad.charge(m) < mass * TeleporterPad.sendFe(m, TeleporterPad.distance(m.controllerPos(), far)))
-            return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_beam")).pointing(m.controllerPos(), laserGhost());
-        Optional<FormedMasterBlockEntity> loaded = m.level() instanceof ServerLevel level ? TeleporterPad.pad(level, far, false) : Optional.empty();
-        if (loaded.isPresent() && BeamCharge.get(loaded.get()) < mass * TeleporterPad.catchFe(loaded.get()))
-            return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("far_dark"));
-        if (loaded.isPresent() && m.level() instanceof ServerLevel server
-                && TeleporterPad.destinations(server, m, loaded.get(), cargo, TeleporterPad.padBox(loaded.get())).size() != cargo.size())
-            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_room"));
-        return MachinePanel.State.of(MachinePanel.Kind.IDLE, why("ready"));
+        if (!(m.level() instanceof ServerLevel server)) return MachinePanel.State.of(MachinePanel.Kind.IDLE, why("unloaded"));
+        var phase = PadTransit.phase(m, server);
+        var text = why(phase.name().toLowerCase(Locale.ROOT));
+        return switch (phase) {
+            case SENDING, RECEIVING -> MachinePanel.State.of(MachinePanel.Kind.WORKING, text);
+            case NO_KEY -> MachinePanel.State.of(MachinePanel.Kind.BLOCKED, text).pointing(socket, ItemStack.EMPTY);
+            case NO_PARTNER, CROSSED -> MachinePanel.State.of(MachinePanel.Kind.BLOCKED, text).pointing(socket, TeleporterPad.key(m));
+            case NO_BEAM -> PanelReadings.powerShortage(m,
+                    MachinePanel.State.of(MachinePanel.Kind.STARVED, text).pointing(m.controllerPos(), laserGhost()));
+            case FAR_DARK -> {
+                var far = link(m).partner();
+                boolean unavailable = far != null && TeleporterPad.pad(server, far, false)
+                        .map(remote -> FormedBeams.receiverUnavailable(remote.definition())).orElse(false);
+                yield MachinePanel.State.of(MachinePanel.Kind.STARVED, unavailable ? why("far_unavailable") : text);
+            }
+            case NO_ROOM, FAR_HELD, BUSY -> MachinePanel.State.of(MachinePanel.Kind.BLOCKED, text);
+            case UNLOADED -> MachinePanel.State.of(MachinePanel.Kind.IDLE, text);
+            case HELD -> MachineSettings.stopped(m);
+            default -> MachinePanel.State.of(MachinePanel.Kind.IDLE, why("ready"));
+        };
     }
 
     static MachinePanel.Flow flow(FormedMachine m) {

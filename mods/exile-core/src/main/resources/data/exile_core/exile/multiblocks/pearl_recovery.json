@@ -56,7 +56,50 @@
       "cost": 1,
       "recovery": 120,
       "output": "minecraft:ender_pearl",
-      "count": 1
+      "count": 1,
+      "alternatives": [
+        {
+          "input": "minecraft:end_rod",
+          "cost": 4,
+          "recovery": 110,
+          "output": "minecraft:blaze_rod",
+          "count": 1
+        },
+        {
+          "input": "minecraft:ender_chest",
+          "cost": 2,
+          "recovery": 180,
+          "output": "minecraft:ender_pearl",
+          "count": 1,
+          "coproducts": [
+            {
+              "output": "minecraft:obsidian",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "input": "minecraft:end_crystal",
+          "cost": 2,
+          "recovery": 180,
+          "output": "minecraft:ender_pearl",
+          "count": 1,
+          "coproducts": [
+            {
+              "output": "minecraft:glass",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "input": "minecraft:ender_pearl",
+          "cost": 4,
+          "recovery": 168,
+          "output": "garnished:crushed_ender_pearl",
+          "count": 3,
+          "requires_mod": "garnished"
+        }
+      ]
     },
     "mechanism": "basin",
     "model": "exile_core:formed/pearl_recovery",

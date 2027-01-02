@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABBS",
+    "SCDR",
+    "PA P",
+    "SRRS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:screws/steel"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "A": {
+      "item": "exile_core:steel_spring"
+    },
+    "B": {
+      "item": "createaddition:capacitor"
+    },
+    "D": {
+      "item": "exile_core:red_wire"
+    }
+  },
+  "result": {
+    "id": "exile_core:steel_mounted_yard_fusion_reactor",
+    "count": 1
+  }
+}

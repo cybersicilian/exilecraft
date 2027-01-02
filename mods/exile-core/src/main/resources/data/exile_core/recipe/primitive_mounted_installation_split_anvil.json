@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "SAS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:hand_crank"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "create:hand_crank"
+    },
+    "B": {
+      "item": "create:depot"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_installation_split_anvil",
+    "count": 1
+  }
+}

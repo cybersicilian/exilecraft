@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "ABA",
+    "SPS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:acid_sight_glass"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "exile_core:iron_gear"
+    },
+    "B": {
+      "item": "exile_core:brass_spring"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_trim_acid_sight_glass",
+    "count": 1
+  }
+}

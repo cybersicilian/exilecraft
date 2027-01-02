@@ -59,13 +59,24 @@ public class CharcoalPitBlockEntity extends BlockEntity implements Tell {
             BlockPos p = queue.poll();
             for (Direction d : Direction.values()) {
                 BlockPos n = p.relative(d);
-                if (seen.contains(n) || !level.getBlockState(n).is(PotteryRegistry.CHARCOAL_LOGS)) continue;
+                if (seen.contains(n)) continue;
+                if (!level.hasChunkAt(n)) return null;
+                if (!level.getBlockState(n).is(PotteryRegistry.CHARCOAL_LOGS)) continue;
                 seen.add(n);
                 if (seen.size() > MAX_LOGS) return null;
                 queue.add(n);
             }
         }
         return seen;
+    }
+
+    /** Do not interpret an unloaded part of the charge or its seal as air or mutate it. */
+    private static boolean loaded(Level level, Iterable<BlockPos> logs) {
+        for (BlockPos log : logs) {
+            if (!level.hasChunkAt(log)) return false;
+            for (Direction d : Direction.values()) if (!level.hasChunkAt(log.relative(d))) return false;
+        }
+        return true;
     }
 
     /** Sealed: every face of the pile touches another log, the firepit, or a sturdy block that won't burn. */
@@ -88,12 +99,13 @@ public class CharcoalPitBlockEntity extends BlockEntity implements Tell {
      */
     public static boolean tryLight(Level level, BlockPos topLog, ServerPlayer player) {
         BlockPos fire = topLog.above();
-        if (!level.getBlockState(fire).canBeReplaced()) return false;
+        if (!level.hasChunkAt(fire) || !level.getBlockState(fire).canBeReplaced()) return false;
         Set<BlockPos> pile = pile(level, topLog);
         if (pile == null) {
             Cue.no(player, topLog, Why.PLACE);
             return false;
         }
+        if (!loaded(level, pile)) return false;
         if (!sealed(level, pile, fire)) {
             if (pile.size() >= 2) Cue.no(player, topLog, Why.MISSING);   // air gets in: the open faces smoke on the pile itself
             return false;
@@ -142,7 +154,8 @@ public class CharcoalPitBlockEntity extends BlockEntity implements Tell {
             level.removeBlock(pos, false);
             return;
         }
-        if (level.getGameTime() % 100 == 0) {
+        if (!loaded(level, pit.logs)) return;
+        if (level.getGameTime() % 100 == 0 || pit.left <= 1) {
             if (!sealed(level, new HashSet<>(pit.logs), pos)) {
                 pit.burnAway(level, pos);
                 return;

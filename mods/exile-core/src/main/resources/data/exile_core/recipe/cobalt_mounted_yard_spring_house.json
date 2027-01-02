@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SRARS",
+    "B R B",
+    "PDCAP",
+    "S E S",
+    " PPP "
+  ],
+  "key": {
+    "C": {
+      "item": "create:electron_tube"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "B": {
+      "item": "exile_core:steel_spring"
+    },
+    "D": {
+      "item": "create:mechanical_pump"
+    },
+    "E": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_yard_spring_house",
+    "count": 1
+  }
+}

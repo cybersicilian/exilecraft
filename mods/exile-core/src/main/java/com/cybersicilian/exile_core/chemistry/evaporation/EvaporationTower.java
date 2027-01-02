@@ -114,7 +114,7 @@ public final class EvaporationTower implements FormedBehaviour, MachinePanelSour
     }
 
     static void save(FormedMachine m, FormedStock s) {
-        s.write(m.data(), STOCK, m.level().registryAccess());
+        s.write(m, STOCK, "", OUTLET);
         m.changed();
     }
 
@@ -200,7 +200,7 @@ public final class EvaporationTower implements FormedBehaviour, MachinePanelSour
             if (mb <= 0) break;
             Evaporation.Boil b = Evaporation.boil(boiled, mb);
             List<ItemStack> made = crystals(b);
-            if (!s.fits(made)) break;
+            if (!canStore(b, made, s)) break;
             input.fluid(FormedFluidFaces.Tank.use(m, BRINE, mb),mb);
             output.addAll(made);
             for (ItemStack p : made) s.lay(p.copy());
@@ -214,6 +214,12 @@ public final class EvaporationTower implements FormedBehaviour, MachinePanelSour
         save(m, s);
         if (level.random.nextInt(4) == 0) level.playSound(null, m.controllerPos(), SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.5f, 0.7f);
         return total;
+    }
+
+    /** The panel and execution must agree on the products of this exact cycle. */
+    static boolean canStore(Evaporation.Boil boil, List<ItemStack> made, FormedStock stock) {
+        return made.stream().mapToInt(ItemStack::getCount).sum() == boil.salt() + boil.lithium()
+                && stock.fits(made);
     }
 
     /** The salt and lithium of one boil, as the pack's own items ({@code #c:dusts/salt}, {@code #c:dusts/lithium}). */

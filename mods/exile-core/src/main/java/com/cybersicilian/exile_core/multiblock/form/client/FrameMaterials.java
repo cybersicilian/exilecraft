@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.multiblock.form.client;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.form.FormLook;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.form.MachineFrame;
 import com.cybersicilian.exile_core.multiblock.form.client.BlockFaceGrid.Vertex;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -40,17 +41,19 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
     // Values never reference the master or its level. Drop atlas references at renderer reload.
     private static final Map<FormedMasterBlockEntity, Entry> CACHE = new WeakHashMap<>();
     private static Map<String, Map<String, int[][]>> bindings;
+    private static Map<String, Map<String, int[][]>> frameSurfaces;
     private static final FormLook.Body UNIT = new FormLook.Body(1, 8, 8, 8);
     private final List<BakedQuad> faces;
 
     static void reset() {
         CACHE.clear();
         bindings = null;
+        frameSurfaces = null;
         ProcessDisplay.reset();
     }
 
-    private static Map<String, Map<String, int[][]>> read() {
-        var file = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "formed_materials.json");
+    private static Map<String, Map<String, int[][]>> read(String path) {
+        var file = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path);
         try (var reader = Minecraft.getInstance().getResourceManager().openAsReader(file)) {
             var type = new TypeToken<Map<String, Map<String, int[][]>>>() {};
             var result = new Gson().fromJson(reader, type);
@@ -73,9 +76,10 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
         // only changes the second pass. Never project an already cut housing again.
         BakedModel painted = same ? last.painted : source;
         if (!same) {
-            if (bindings == null) bindings = read();
-            var slots = bindings.get(master.model());
-            if (slots != null && !slots.isEmpty()) {
+            if (bindings == null) bindings = read("formed_materials.json");
+            if (frameSurfaces == null) frameSurfaces = read("formed_frame_surfaces.json");
+            var slots = bindings.getOrDefault(master.model(), Map.of());
+            if (!slots.isEmpty() || (!master.frameOffsets().isEmpty() && frameSurfaces.containsKey(master.model()))) {
                 var skin = new FrameMaterials(source, master, space, slots, null);
                 if (!skin.faces.isEmpty()) painted = skin;
             }
@@ -91,7 +95,13 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
                            Map<String, int[][]> slots, @Nullable FaceOpenings openings) {
         super(source);
         var surfaces = new HashMap<String, Surface>();
-        slots.forEach((name, cells) -> surfaces.put(name, new Surface(master, cells)));
+        slots.forEach((name, cells) -> surfaces.put(name, new Surface(master, cells, false)));
+        // The client may not have the server's patterns. The resource carries the
+        // original drawing order, excluding foundations and free-standing posts.
+        // Never let a trim entry override existing stock, or repaint an opening.
+        if (openings == null && !master.frameOffsets().isEmpty())
+            frameSurfaces.getOrDefault(master.model(), Map.of()).forEach((name, cells) ->
+                    surfaces.computeIfAbsent(name, key -> new Surface(master, cells, true)));
         var sprites = new IdentityHashMap<BlockState, EnumMap<Direction, Tile>>();
         var quads = source.getQuads(null, null, RandomSource.create(42), ModelData.EMPTY, null);
         var output = new ArrayList<BakedQuad>(quads.size());
@@ -254,7 +264,7 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
         private boolean uniform = true;
         private BlockState first;
 
-        Surface(FormedMasterBlockEntity master, int[][] cells) {
+        Surface(FormedMasterBlockEntity master, int[][] cells, boolean framesOnly) {
             if (cells == null) return;
             for (int[] cell : cells) {
                 if (cell == null || cell.length != 3) continue;
@@ -266,6 +276,7 @@ final class FrameMaterials extends BakedModelWrapper<BakedModel> {
                 }
                 var pos = new BlockPos(x, cell[1], z);
                 var state = master.originalAt(pos);
+                if (framesOnly && !(state.getBlock() instanceof MachineFrame)) continue;
                 if (state.getRenderShape() != RenderShape.MODEL) continue;
                 if (first == null) first = state;
                 if (first != state) uniform = false;

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.digester;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.ExileFood;
@@ -82,6 +83,16 @@ public final class BiogasDigesterGameTest {
             h.assertTrue(BiogasDigester.cycle(master, level, 1) == BiogasDigester.Step.DIGESTED, "a cycle digests a unit");
             IFluidHandler dome = BiogasDigester.dome(master, level);
             h.assertTrue(dome != null && dome.getFluidInTank(0).getAmount() == 250, "250 mB of methane rise into the dome");
+            var update = MachineActivity.state(master.data());
+            h.assertTrue(update.getInt("gas_added") == 250 && update.getInt("completed") == 1
+                    && update.getInt("stored_mb") == 250 && update.getInt("sludge_items") == 0,
+                    "charge, settlement and dome meter refer to the same accepted unit");
+            var small = new net.neoforged.neoforge.fluids.capability.templates.FluidTank(420);
+            var sample = dome.getFluidInTank(0).copyWithAmount(1);
+            h.assertTrue(DigesterWork.quote(small, sample, 4, 250, 0) == 250
+                    && DigesterWork.quote(small, sample, 4, 250, 80) == 420
+                    && DigesterWork.quote(small, sample, 1, 250, 80) == 170
+                    && small.getFluidAmount() == 0, "quote a smaller batch and credit a previous short delivery");
             h.assertTrue(Math.round(BiogasDigester.load(master)) == 7, "the tank drew the rot and digested one");
             h.assertTrue(hatch.getStackInSlot(0).isEmpty() || !hatch.getStackInSlot(0).is(ExileFood.ROT.get()), "the hatch gave up its rot");
             boolean ironLeft = false;
@@ -94,17 +105,24 @@ public final class BiogasDigesterGameTest {
             if (outlet != null) for (int i = 0; i < outlet.getSlots(); i++) meal |= outlet.getStackInSlot(i).is(Items.BONE_MEAL);
             h.assertTrue(meal, "four units of sludge leave the outlet as bone meal");
 
+            h.assertTrue(MachineActivity.state(master.data()).getInt("sludge_items") == 1,
+                    "only the accepted fourth-unit solid appears on the chute");
             MachinePlates.refresh(master);
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
             h.assertTrue(plate.isPresent() && plate.get().gauges().get(0).share() > 0f, "the valve's plate shows the load");
 
             BlockPos domeAt = BiogasDigester.cell(master, BiogasDigester.DOME).orElseThrow();
+            // Simulate residue that could not enter a blocked outlet before dismantling.
+            master.data().putFloat(BiogasDigester.SLUDGE, 8);
             level.destroyBlock(shell, true);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the shell unforms the tank");
             IFluidHandler standing = level.getCapability(Capabilities.FluidHandler.BLOCK, domeAt, null);
             h.assertTrue(standing != null && standing.getFluidInTank(0).getAmount() == 4 * 250, "the dome stands with its gas");
             int rot = level.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(controller).inflate(3))
                     .stream().filter(e -> e.getItem().is(ExileFood.ROT.get())).mapToInt(e -> e.getItem().getCount()).sum();
+            int residue = level.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(controller).inflate(3))
+                    .stream().filter(e -> e.getItem().is(Items.BONE_MEAL)).mapToInt(e -> e.getItem().getCount()).sum();
+            h.assertTrue(residue == 2, "whole buffered residue must survive unforming");
             h.assertTrue(rot == 4 && rot + standing.getFluidInTank(0).getAmount()/250 == 8,
                     "eight inputs must equal four digested and four released, found " + rot);
             h.assertTrue(BiogasDigester.warmth(35) == 1 && BiogasDigester.warmth(-10) == 0.1

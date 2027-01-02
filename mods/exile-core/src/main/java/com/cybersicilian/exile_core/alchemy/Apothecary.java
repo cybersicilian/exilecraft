@@ -10,7 +10,6 @@ import com.cybersicilian.exile_core.workshop.WorkshopScanner;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -57,26 +56,12 @@ public final class Apothecary {
 
     /** Whether the pack and the shelves together hold everything a repeat takes (in creative, always). */
     public static boolean carries(ServerPlayer p, AlchemyPlayers.Needs needs, List<IItemHandler> shelves) {
-        if (needs.unknown() != null) return false;
-        if (p.getAbilities().instabuild) return true;
-        for (Map.Entry<List<String>, Integer> n : needs.items()) {
-            if (AlchemyPlayers.count(p, n.getKey()) + count(shelves, n.getKey()) < n.getValue()) return false;
-        }
-        return true;
+        return new BrewStock(p, needs, shelves).ready();
     }
 
-    /** Takes a repeat's makings: from the pack first, the rest off the shelves (call {@link #carries} first). */
+    /** Keep the public helper for existing callers. A refusal leaves the bill unpaid. */
     public static void take(ServerPlayer p, AlchemyPlayers.Needs needs, List<IItemHandler> shelves) {
-        for (Map.Entry<List<String>, Integer> n : needs.items()) {
-            int fromPack = Math.min(n.getValue(), AlchemyPlayers.count(p, n.getKey()));
-            AlchemyPlayers.take(p, n.getKey(), fromPack);
-            int left = n.getValue() - fromPack;
-            for (IItemHandler h : shelves) {
-                for (int i = 0; i < h.getSlots() && left > 0; i++) {
-                    if (AlchemyTables.matchesAny(h.getStackInSlot(i), n.getKey())) left -= h.extractItem(i, left, false).getCount();
-                }
-            }
-        }
+        new BrewStock(p, needs, shelves).pay(p);
     }
 
     /** Matching items on the shelves, each stack once: both halves of a double chest hand out the same stacks. */

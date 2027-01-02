@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.multiblock.form.ThermalFlow;
 import com.cybersicilian.exile_core.multiblock.form.Fittings;
 import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.ExileCore;
@@ -13,7 +14,6 @@ import com.cybersicilian.exile_core.multiblock.form.KeptUse;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
-import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile.rules.StageBoard;
 import com.cybersicilian.exile_core.process.hub.HubBoard;
@@ -55,9 +55,8 @@ public final class KilnForm implements FormedBehaviour, MachinePanelSource {
 
 
     public static final String HATCH = "hatch", FIREBOX = "firebox", FLUE = "flue";
-    /** How often the damper follows the settings and a finished firing is counted. */
+    /** How often to resolve the exhaust and send visible smoke. */
     static final int CHECK_TICKS = 20;
-    static final String WAS_FIRED = "was_fired";
 
     @SubscribeEvent
     public static void setup(FMLCommonSetupEvent e) {
@@ -101,33 +100,59 @@ public final class KilnForm implements FormedBehaviour, MachinePanelSource {
 
     @Override
     public void serverTick(FormedMachine machine) {
-        if (machine.level() instanceof ServerLevel sl && MachineSettings.running(machine)) {
-            // The kiln yard (#2673): the courier carries every tick; a told firing goes back to full loads once lit.
-            KilnPanel.hatch(machine).ifPresent(kiln -> {
-                KilnYard.Mode mode = yardMode(machine);
-                if (KilnYard.tick(sl, kiln, machine.data(), mode)) machine.changed();
-                if (mode == KilnYard.Mode.NOW && kiln.lit()) MachineSettings.set(machine, KilnYard.SETTING, KilnYard.Mode.FULL.ordinal());
-            });
+        if (!(machine.level() instanceof ServerLevel sl)) return;
+        if (KeptUse.pos(machine,HATCH).filter(sl::hasChunkAt).isEmpty()) {
+            ThermalFlow.missing(machine);
+            return;
         }
-        if (Math.floorMod(machine.level().getGameTime() + machine.controllerPos().asLong(), CHECK_TICKS) != 0) return;
-        KilnPanel.hatch(machine).ifPresent(kiln -> {
-            kiln.damp(!MachineSettings.running(machine));
-            kiln.route(Fittings.fitted(machine, "exhaust").orElse(null));
-            var outlet = kiln.exhaust(kiln.getBlockPos());
-            if (kiln.lit() && !kiln.damped() && !outlet.equals(kiln.getBlockPos()) && machine.level() instanceof ServerLevel level
-                    && (level.canSeeSky(outlet) || !com.cybersicilian.exile_core.food.campfire.Flues.vented(level, kiln.getBlockPos())))
-                level.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE,
-                        outlet.getX() + .5, outlet.getY() + .05, outlet.getZ() + .5, 2, .08, .1, .08, .012);
-            CompoundTag data = machine.data();
-            if (kiln.fired() == data.getBoolean(WAS_FIRED)) return;
-            data.putBoolean(WAS_FIRED, kiln.fired());
-            if (kiln.fired()) MachineRecord.add(machine, kiln.pieceCount());
-            machine.changed();
-        });
+        var kept = KilnPanel.hatch(machine);
+        if (kept.isEmpty()) {
+            ThermalFlow.missing(machine);
+            return;
+        }
+        var kiln = kept.get();
+        boolean running = MachineSettings.running(machine);
+        boolean toggle = kiln.damp(!running);
+        if (running) {
+            KilnYard.Mode mode = yardMode(machine);
+            if (KilnYard.tick(sl,kiln,machine.data(),mode)) machine.changed();
+            else if (KilnYard.carrying(machine.data()) && machine instanceof net.minecraft.world.level.block.entity.BlockEntity master)
+                master.setChanged(); // persist the in-flight position without syncing an entire panel each tick
+            if (mode == KilnYard.Mode.NOW && kiln.lit())
+                MachineSettings.set(machine,KilnYard.SETTING,KilnYard.Mode.FULL.ordinal());
+        }
+        long now = sl.getGameTime() + machine.controllerPos().asLong();
+        if (toggle || Math.floorMod(now,4)==0) sample(machine, kiln);
+        if (Math.floorMod(now, CHECK_TICKS) != 0) return;
+        kiln.route(Fittings.fitted(machine, "exhaust").orElse(null));
+        var outlet = kiln.exhaust(kiln.getBlockPos());
+        if (kiln.lit() && !kiln.damped() && !outlet.equals(kiln.getBlockPos())
+                && (sl.canSeeSky(outlet) || !com.cybersicilian.exile_core.food.campfire.Flues.vented(sl, kiln.getBlockPos())))
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                    outlet.getX() + .5, outlet.getY() + .05, outlet.getZ() + .5, 2, .08, .1, .08, .012);
+    }
+
+    private static void sample(FormedMachine machine, KilnHatchBlockEntity kiln) {
+        var q = new CompoundTag();
+        q.putString("kind","kiln");
+        q.putBoolean("lit",kiln.lit());
+        q.putBoolean("held",kiln.damped());
+        q.putBoolean("fired",kiln.fired());
+        q.putInt("capacity",kiln.room());
+        q.putInt("count",kiln.pieceCount());
+        q.putInt("fuel",kiln.energy());
+        q.putInt("kindling",kiln.kindling());
+        q.putInt("total",kiln.burnTotal());
+        q.putInt("left",kiln.burnLeft());
+        q.putString("status",kiln.damped() ? "held" : kiln.lit() ? "firing" : kiln.fired() ? "fired"
+                : kiln.pieces().isEmpty() ? "empty" : "loaded");
+        ThermalFlow.read(machine,kiln,q);
     }
 
     @Override
     public void unforming(FormedMachine machine) {
+        if (machine.level() instanceof ServerLevel server)
+            KilnYard.release(server,machine.data(),machine.controllerPos());
         KilnPanel.hatch(machine).ifPresent(kiln -> { kiln.route(null); kiln.damp(false); });   // unformed, the hatch fires by hand again
     }
 

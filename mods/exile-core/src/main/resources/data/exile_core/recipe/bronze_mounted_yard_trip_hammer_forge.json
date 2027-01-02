@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAAS",
+    "BCDB",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:bronze_spring"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "exile_core:actuator"
+    },
+    "B": {
+      "item": "create:shaft"
+    },
+    "D": {
+      "item": "exile_core:bronze_gear"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yard_trip_hammer_forge",
+    "count": 1
+  }
+}

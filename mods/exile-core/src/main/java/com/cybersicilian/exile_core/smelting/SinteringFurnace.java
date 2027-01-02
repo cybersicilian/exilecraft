@@ -2,8 +2,6 @@ package com.cybersicilian.exile_core.smelting;
 
 import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.ExileCore;
-import com.cybersicilian.exile_core.matter.SpecimenMachines;
-import com.cybersicilian.exile.rules.matter.SpecimenProcesses;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
@@ -23,6 +21,7 @@ import com.cybersicilian.exile_core.multiblock.form.StockMachine;
 import com.cybersicilian.exile_core.multiblock.form.StockPort;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
+import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
@@ -42,6 +41,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Containers;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -75,7 +75,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  */
 public final class SinteringFurnace implements StockMachine, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "sintering_furnace");
-    public static final String GAS = "gas", PRESS = "press", OUTPUT = "output", POWER = "power";
+    public static final String GAS = "gas", PRESS = "press", OUTPUT = "output", POWER = "power", RAM = "ram";
     public static final TagKey<Fluid> ARGON = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "argon"));
     static final String STOCK = "sinter", GAS_KEY = "argon", CHARGE = "charge", NEXT = "next";
     static final int DEFAULT_TICKS = 600, CHECK_TICKS = 10;
@@ -97,7 +97,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         public static void setup(FMLCommonSetupEvent e) {
             FormBehaviours.register(ID, INSTANCE);
             FormedFluidFaces.register(INSTANCE, (m, level, part) -> GAS.equals(part) ? gasTank(m) : null);
-            FormedEnergyFaces.register(INSTANCE, (m, level, part) -> POWER.equals(part) ? charge(m) : null);
+            FormedEnergyFaces.register(INSTANCE, (m, level, part) -> (POWER.equals(part) || RAM.equals(part)) ? charge(m) : null);
         }
     }
 
@@ -140,16 +140,6 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         return Optional.empty();
     }
 
-    /** The bed and its queue both use the same sealed powder quote. Its normal argon,
-     * electricity, time and output gates remain with the manual and scheduled passes. */
-    static Optional<Recipe> match(FormedMachine m,ItemStack powder) {
-        if (!SpecimenMachines.sample(powder)) return match(powder);
-        if (!(m.level() instanceof ServerLevel level)) return Optional.empty();
-        return SpecimenMachines.quote(level,powder,SpecimenProcesses.Station.SINTER,
-                new SpecimenProcesses.Conditions(1700,false,true))
-                .map(q->new Recipe(q.result(),1,defaultArgonMb(),defaultFe()));
-    }
-
     public static FormedFluidFaces.Tank gasTank(FormedMachine m) {
         return new FormedFluidFaces.Tank(m, GAS_KEY, TANK_MB, f -> f.defaultFluidState().is(ARGON), FormedFluidFaces.Way.IN);
     }
@@ -164,7 +154,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
     }
 
     static void save(FormedMachine m, FormedStock s) {
-        s.write(m.data(), STOCK, m.level().registryAccess());
+        s.write(m, STOCK, PRESS, OUTPUT);
         m.changed();
     }
 
@@ -177,7 +167,10 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         return out.isEmpty() ? null : Tell.Reading.of(null, new com.cybersicilian.exile_core.work.Step.Take(out.get(0).copy()));
     }
 
-    static int argon(FormedMachine m) { return FormedFluidFaces.Tank.held(m, GAS_KEY).getAmount(); }
+    static int argon(FormedMachine m) {
+        var held = FormedFluidFaces.Tank.held(m, GAS_KEY);
+        return !held.isEmpty() && held.getFluid().defaultFluidState().is(ARGON) ? held.getAmount() : 0;
+    }
 
     static double charged(FormedMachine m) {
         FormedEnergyFaces.Charge c = charge(m);
@@ -217,7 +210,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         if (!PRESS.equals(part) || stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         FormedStock s = stock(m);
         if (load(m, s, stack) == 0 && sp != null) {
-            if (match(m,stack).isEmpty()) Cue.no(sp, at, Why.WRONG_TOOL);
+            if (match(stack).isEmpty()) Cue.no(sp, at, Why.WRONG_TOOL);
             else if (!s.bedTakes(stack)) Cue.no(sp, at, Why.WRONG_TOOL, s.kind().copyWithCount(1));
             else Cue.no(sp, at, Why.FULL);
         }
@@ -232,7 +225,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
 
     @Override public StockPort ports(FormedMachine m) {
         return new StockPort(PRESS, OUTPUT, OUTPUT_SLOTS, () -> stock(m), s -> save(m, s),
-                item -> match(m,item).isPresent(), () -> MachinePanels.upgrades(m).stats().scaled(PRESS_CAP));
+                item -> match(item).isPresent(), () -> MachinePanels.upgrades(m).stats().scaled(PRESS_CAP));
     }
 
     @Override public float progress(FormedMachine m) {
@@ -245,16 +238,38 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
     @Override public QueuedProcessor.Line production(FormedMachine m) {
         var s = stock(m);
         int before = s.made();
-        return new StockLine(m, s, "batches", null, 1, PanelReadings.period(m, baseTicks()), CHARGE, GAS_KEY,
-                input -> match(m,input).isPresent(),
-                (input, plan, n) -> match(m,input).map(r -> new StockLine.Cost(r.inCount(),
+        var tooling=new SinterTools.Stroke(m,s);
+        var line = new StockLine(m, s, "batches", null, 1, PanelReadings.period(m, baseTicks()), CHARGE, GAS_KEY,
+                input -> match(input).isPresent(),
+                (input, plan, n) -> match(input).map(r -> new StockLine.Cost(r.inCount(),
                         List.of(r.output().copy()), r.fe(), r.argonMb())).orElse(null),
                 n -> {
                     MachineRecord.add(m, s.made() - before);
+                    tooling.finish(s);
                     save(m, s);
-                    m.level().playSound(null, m.controllerPos(), SoundEvents.BLASTFURNACE_FIRE_CRACKLE,
-                            SoundSource.BLOCKS, 0.8f, 0.85f);
+                    soundBatch(m);
                 });
+        // StockLine checks the amount; old or edited saves may contain a different fluid.
+        return new QueuedProcessor.Line() {
+            @Override public String unit() { return line.unit(); }
+            @Override public int plans() { return line.plans(); }
+            @Override public int selected() { return line.selected(); }
+            @Override public net.minecraft.network.chat.Component name(int plan) { return line.name(plan); }
+            @Override public boolean accepts(ItemStack stack) { return line.accepts(stack); }
+            @Override public List<ItemStack> inputs() { return line.inputs(); }
+            @Override public QueuedProcessor.Pass pass(int plan, ItemStack filter, int budget, int target, boolean execute) {
+                var preview = line.pass(plan, filter, budget, target, false);
+                if (preview.status() == com.cybersicilian.exile_core.multiblock.panel.QueueView.Status.READY
+                        && argon(m) == 0)
+                    return QueuedProcessor.Pass.stop(com.cybersicilian.exile_core.multiblock.panel.QueueView.Status.FLUID);
+                if (preview.status()!=com.cybersicilian.exile_core.multiblock.panel.QueueView.Status.READY) return preview;
+                var permit=tooling.admit(execute);
+                if (permit!=com.cybersicilian.exile_core.multiblock.panel.QueueView.Status.READY)
+                    return QueuedProcessor.Pass.stop(permit);
+                return execute?line.pass(plan,filter,budget,target,true):preview;
+            }
+            @Override public void finish(int units) { line.finish(units); }
+        };
     }
 
     @Override public int maxPanelLanes() { return 8; }
@@ -262,6 +277,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
     @Override
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
+        SinterTools.tick(m,level);
         long now = level.getGameTime();
         if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         var ups = MachinePanels.upgrades(m).stats();
@@ -276,14 +292,16 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
      */
     public static int sinter(FormedMachine m, int jobs) {
         FormedStock s = stock(m);
+        var tooling=new SinterTools.Stroke(m,s);
         var input = new ProcessWork.Batch();
         var output = new ProcessWork.Batch();
         int made = 0;
         for (int i = 0; i < Math.max(1, jobs) && s.count() > 0; i++) {
-            Recipe r = match(m,s.kind()).orElse(null);
+            Recipe r = match(s.kind()).orElse(null);
             if (r == null || s.count() < r.inCount()) break;
             ItemStack out = r.output().copy();
             if (argon(m) < r.argonMb() || FormedEnergyFaces.Charge.stored(m, CHARGE) < r.fe() || !s.fits(List.of(out))) break;
+            if (tooling.admit(true)!=com.cybersicilian.exile_core.multiblock.panel.QueueView.Status.READY) break;
             if (r.fe() > 0 && !FormedEnergyFaces.Charge.spend(m, CHARGE, r.fe())) break;
             input.fluid(FormedFluidFaces.Tank.use(m, GAS_KEY, r.argonMb()),r.argonMb()).add(s.kind(),r.inCount());
             output.add(out);
@@ -294,9 +312,21 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         if (made == 0) return 0;
         ProcessWork.commit(m,PanelReadings.period(m,baseTicks()),input,output);
         MachineRecord.add(m, made);
+        tooling.finish(s);
         save(m, s);
-        m.level().playSound(null, m.controllerPos(), SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.8f, 0.85f);
+        soundBatch(m);
         return made;
+    }
+
+    /** Both production paths emit one feed stroke and heat cue per successful batch group.
+     * On the classic furnace the controller is behind four rows of refractory housing. */
+    private static void soundBatch(FormedMachine m) {
+        var origin = m.controllerPos();
+        var at = MachinePlates.of(m.data())
+                .map(plate -> plate.soundPosition(origin.offset(plate.control())))
+                .orElseGet(() -> Vec3.atCenterOf(origin));
+        m.level().playSound(null, at.x, at.y, at.z, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, .65f, .85f);
+        m.level().playSound(null, at.x, at.y, at.z, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1f, .85f);
     }
 
     @Override
@@ -305,13 +335,19 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
         PanelReadings.schedule(m, NEXT, m.level().getGameTime(), baseTicks());
     }
 
+    @Override public void unloaded(FormedMachine m) { SinterTools.release(m); }
+
     @Override
     public void unforming(FormedMachine m) {
+        SinterTools.release(m);
+        com.cybersicilian.exile_core.multiblock.form.ServiceReserve.recover(m,CHARGE,GAS_KEY);
         Level level = m.level();
         FormedStock s = stock(m);
         BlockPos at = m.controllerPos();
         for (ItemStack p : s.clearBed()) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, p);
         for (ItemStack out : s.lift(-1)) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, out);
+        for (var item:SinterTools.hot(m).lift(-1)) Containers.dropItemStack(level,at.getX()+.5,at.getY()+1,at.getZ()+.5,item);
+        m.data().remove("sinter_cooling");
         m.data().remove(STOCK);
     }
 
@@ -322,14 +358,16 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
     }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
-        return PanelReadings.supplies(gasTank(m), charge(m), "argon");
+        return SinterTools.gauges(m,PanelReadings.supplies(gasTank(m),charge(m),"argon"));
     }
 
     @Override public MachinePanel.State state(FormedMachine m) {
+        var issue=SinterTools.issue(m);
+        if (issue!=null && MachineSettings.running(m)) return issue;
         if (OrderBook.enabled(m)) return OrderBook.state(m);
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         var stock = stock(m);
-        var job = match(m,stock.kind()).orElse(null);
+        var job = match(stock.kind()).orElse(null);
         if (job == null) return PanelReadings.need(m, PRESS, Items.AIR, "powder");
         if (stock.count() < job.inCount()) return PanelReadings.need(m, PRESS, stock.kind().getItem(),
                 "short", job.inCount() - stock.count(), stock.kind().getHoverName());
@@ -341,7 +379,7 @@ public final class SinteringFurnace implements StockMachine, QueuedProcessor {
 
     @Override public MachinePanel.Recipe recipe(FormedMachine m) {
         var input = stock(m).kind();
-        return match(m,input).map(job -> PanelReadings.inlet(
+        return match(input).map(job -> PanelReadings.inlet(
                 PanelReadings.batch(input.copyWithCount(job.inCount()), job.output(), PanelReadings.period(m, baseTicks()),
                         PanelControl.jobs(m, PanelReadings.stats(m).jobs()), job.fe(), job.argonMb(), "argon"), gasTank(m), List.of(ARGON)))
                 .orElse(MachinePanel.Recipe.NONE);

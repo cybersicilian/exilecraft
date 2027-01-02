@@ -1,0 +1,87 @@
+{
+  "controller": "C",
+  "layers": [
+    [
+      "BBB"
+    ],
+    [
+      "SCS"
+    ]
+  ],
+  "keys": {
+    "B": [
+      "minecraft:cobblestone",
+      "minecraft:stone",
+      "#c:cobblestones"
+    ],
+    "S": [
+      "minecraft:oak_log",
+      "#minecraft:logs"
+    ],
+    "C": "exile_core:rocker_box"
+  },
+  "form": {
+    "parts": {
+      "B": "bed",
+      "S": "frame",
+      "C": "plate"
+    },
+    "control": {
+      "part": "plate",
+      "station": "frame",
+      "face": "south"
+    },
+    "process": {
+      "input": "create:crushed_raw_copper",
+      "cost": 1,
+      "recovery": 40,
+      "output": "create:copper_nugget",
+      "count": 9
+    },
+    "mechanism": "wash",
+    "model": "exile_core:formed/rocker_box",
+    "body": {
+      "scale": 1,
+      "at": [
+        8,
+        -0.5,
+        8.4
+      ]
+    },
+    "signature": {
+      "part": "cradle",
+      "model": "exile_core:formed/rocker_box_cradle",
+      "pivot": [
+        8,
+        7,
+        8
+      ],
+      "axis": "x",
+      "motion": "rock",
+      "swing": 9,
+      "scale": 1
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/rocker_box_sluice",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": 1.5
+      },
+      {
+        "model": "exile_core:formed/rocker_box_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 0
+  },
+  "properties": {
+    "strike_controller": true
+  }
+}

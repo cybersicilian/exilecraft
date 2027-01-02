@@ -16,16 +16,16 @@ import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.fluids.FluidStack;
 
-/** Every thing the character has met, in the order of the creative tabs, and the search over them. */
+/** Every item the pack exposes, in the order of the creative tabs, and the search over them. */
 public final class Catalogue {
     /** How long one frame may spend reading words for a search, or building the cold catalogue (#3074). */
     private static final long SLICE_NS = 4_000_000, BUILD_SLICE_NS = 3_000_000;
-    private static final int CHECK_STEP = 64;
+    private static final int CHECK_STEP = 16;
 
     static final boolean DEFER = PerfProfiles.launchOption("ledgerItems", true);
 
@@ -42,23 +42,20 @@ public final class Catalogue {
                 Iterators.transform(List.copyOf(members.apply(group)).iterator(), candidate::apply)));
     }
 
-    private interface Slot {}
-
-    public interface Candidate extends Slot {
-        default boolean discovered() { return true; }
-        /** Absent keys on deferred providers require a conservative replay. */
-        @Nullable default ResourceLocation discoveryItem() { return null; }
+    public interface Candidate {
         /** Resolve on the client thread. Null means the source hides this candidate. */
         @Nullable Thing visible();
     }
 
     /** A thing and the words it is found by, each read once, when a search first needs them. */
-    public static final class Entry implements Query.Words, Slot {
+    public static final class Entry implements Query.Words {
         public final Thing thing;
         private String name, mod, tags, tooltip;
 
-        private final int index;
-        private Entry(Thing thing, int index) { this.thing = thing; this.index = index; }
+        private Entry(Thing thing) { this.thing = thing; }
+
+        @Override
+        public String identifier() { return thing.id().toString(); }
 
         @Override
         public String name() { return name != null ? name : (name = Search.plain(thing.name().getString())); }
@@ -93,14 +90,10 @@ public final class Catalogue {
     }
 
     /** The words any thing is found by, met or not: a stack in an open container ({@code ledger/client/SlotDimmer}). */
-    public static Entry words(Thing thing) { return new Entry(thing, -1); }
+    public static Entry words(Thing thing) { return new Entry(thing); }
 
-    private static RecipeBook.Library from;
     private static Iterator<? extends Candidate> raw;
-    private static int knownCursor, generation;
-    private static DiscoveryIndex waiting = new DiscoveryIndex();
-    private static boolean unindexed;
-    private static List<Slot> everything;
+    private static int generation;
     private static List<Entry> all = new ArrayList<>(), allView = Collections.unmodifiableList(all);
     private static boolean allReady;
 
@@ -109,32 +102,22 @@ public final class Catalogue {
     private static final java.util.concurrent.ConcurrentMap<String, String> MOD_WORDS =
             new java.util.concurrent.ConcurrentHashMap<>();
 
-    /** A disconnect invalidates the source even when the next server reuses the same library (or none). */
+    /** Drop connection-local labels before the disconnect reload. */
     static void releaseSources() {
         MOD_WORDS.clear();
-        from = null;
-        everything = null;
-        raw = null;
     }
 
-    /** Discovery alone can reuse the expensive source scan within a connection. */
+    /** Recipe sources changed. The next open rebuilds incrementally, including previously hidden entries. */
     static void reload() {
-        if (RecipeBook.library() != from) releaseSources();
-        waiting = new DiscoveryIndex();
-        unindexed = false;
+        raw = null;
         all = new ArrayList<>();
         allView = Collections.unmodifiableList(all);
-        knownCursor = 0;
         allReady = false;
         generation++;
     }
 
-    static void discovered(List<String> ids) {
-        if (unindexed || RecipeBook.library() != from) { reload(); return; }
-        waiting.release(ids);
-        if (waiting.pending()) allReady = false;
-        generation++;
-    }
+    /** Only the discovery filters and action state depend on a character's progress. */
+    static void discoveryChanged() { generation++; }
 
     public static String modName(String ns) {
         return ModList.get().getModContainerById(ns).map(c -> c.getModInfo().getDisplayName()).orElse(ns);
@@ -143,11 +126,11 @@ public final class Catalogue {
     /** Increments whenever the catalogue resets on reload or newly discovered items (#3074). */
     public static int generation() { return generation; }
 
-    /** True once every visible and discovered entry has been materialized for the current generation. */
+    /** True once every pack-visible entry has been materialized for the current generation. */
     public static boolean ready() { return allReady; }
 
     /**
-     * The known catalogue entries, materialized incrementally within {@value #BUILD_SLICE_NS} ns per frame on cold
+     * The searchable entries, materialized incrementally within {@value #BUILD_SLICE_NS} ns per frame on cold
      * opens or reloads (#3074). Returns the same growing unmodifiable view until {@link #reload()} runs.
      */
     public static List<Entry> all() {
@@ -161,66 +144,35 @@ public final class Catalogue {
 
     /** Advances cold catalogue materialization up to {@code until} nanoseconds. */
     private static void step(long until) {
-        if (everything == null) {
-            from = RecipeBook.library();
+        if (raw == null) {
+            RecipeBook.Library from = RecipeBook.library();
             Iterator<? extends Candidate> source = from == null ? items()
                     : DEFER && from instanceof Provider provider ? provider.candidates() : direct(from.everythingIterator());
             raw = Iterators.concat(source, direct(EffectThing.all().iterator()));
-            everything = new ArrayList<>();
-            knownCursor = 0;
-            all.clear();
         }
         int checked = 0;
-        boolean inserted = false;
-        while (true) {
-            int retry = waiting.poll();
-            if (retry < 0 && knownCursor == everything.size()) {
-                if (raw == null || !raw.hasNext()) {
-                    raw = null;
-                    allReady = true;
-                    return;
-                }
-                everything.add(raw.next());
-            }
-            int index = retry >= 0 ? retry : knownCursor++;
-            Slot slot = everything.get(index);
-            if (slot instanceof Candidate candidate && candidate.discovered()) {
-                Thing thing = candidate.visible();
-                // A null slot remembers an exclusion. Pending candidates survive discovery changes.
-                slot = thing == null || RecipeBook.hidden(thing) ? null : new Entry(thing, index);
-                everything.set(index, slot);
-            }
-            if (slot instanceof Candidate missing) {
-                ResourceLocation key = missing.discoveryItem();
-                if (key == null) unindexed = true;
-                else waiting.deferItem(key, index);
-            } else if (slot instanceof Entry entry) {
-                if (!Known.knows(entry.thing)) waiting.defer(entry.thing.family(), index);
-                else if (retry < 0) all.add(entry);
-                else {
-                    int at = Collections.binarySearch(all, entry, java.util.Comparator.comparingInt(e -> e.index));
-                    if (at < 0) all.add(-at - 1, entry);
-                    // A filter cursor may already be beyond the insertion, including on a later frame.
-                    if (!inserted) { generation++; inserted = true; }
-                }
-            }
+        while (raw.hasNext()) {
+            Thing thing = raw.next().visible();
+            if (thing != null && !RecipeBook.hidden(thing)) all.add(words(thing));
             if ((++checked & (CHECK_STEP - 1)) == 0 && Util.getNanos() >= until) return;
         }
+        raw = null;
+        allReady = true;
     }
 
     private static Iterator<Candidate> direct(Iterator<? extends Thing> source) {
         return Iterators.transform(source, thing -> () -> thing);
     }
 
-    /** The inventory can browse before JEI starts. Defer unknown stacks just like the JEI provider. */
+    /** The inventory can browse the item registry without starting JEI. */
     private static Iterator<Candidate> items() {
-        return Iterators.transform(BuiltInRegistries.ITEM.iterator(), RegistryItem::new);
+        Iterator<Candidate> items = Iterators.transform(BuiltInRegistries.ITEM.iterator(), RegistryItem::new);
+        Iterator<Candidate> fluids = Iterators.transform(BuiltInRegistries.FLUID.iterator(), fluid -> () ->
+                fluid.isSource(fluid.defaultFluidState()) ? new FluidThing(new FluidStack(fluid, 1), 1) : null);
+        return Iterators.concat(items, fluids);
     }
 
     private record RegistryItem(Item item) implements Candidate {
-        @Override public ResourceLocation discoveryItem() { return BuiltInRegistries.ITEM.getKey(item); }
-        @Override public boolean discovered() { return !DEFER || !Known.on() || Known.knowsItem(discoveryItem()); }
-
         @Override public Thing visible() {
             ItemStack stack = new ItemStack(item);
             return stack.isEmpty() ? null : ItemThing.of(stack);
@@ -263,6 +215,8 @@ public final class Catalogue {
             return found;
         }
 
-        public boolean done() { return read >= in.size() && (in != allView || allReady); }
+        public boolean done() {
+            return (query.empty() && keep == null || read >= in.size()) && (in != allView || allReady);
+        }
     }
 }

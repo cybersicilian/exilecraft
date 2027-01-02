@@ -1,0 +1,8 @@
+{
+  "skill": "engineering",
+  "level": 1,
+  "hard": true,
+  "recipes": [
+    "exile_core:working_part/workbench/mill_runner"
+  ]
+}

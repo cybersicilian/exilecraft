@@ -172,7 +172,7 @@ final class WorldCabinet {
             if (sounds.getOrDefault(origin,Long.MIN_VALUE)==tick) return;
             if (sounds.size()>=96 && !sounds.containsKey(origin)) sounds.remove(sounds.keySet().iterator().next());
             sounds.put(origin,tick);
-            PlateOperator.play(level,view.cell(),clip);
+            PlateOperator.play(level,plate.soundPosition(view.cell()),clip);
         });
         if(motion.glass.installed() && (ink.close || tileIndex<=0 || motion.sights.isEmpty()))
             motion.glass.observe(master,plate,tick);
@@ -224,8 +224,9 @@ final class WorldCabinet {
                 }
             }
             ink.shared=false;
+            if (ink.extra()>0) BatchReadout.glance(ink,kind,motion.progress());
             ink.plane(9.55);
-            ink.text(status,288,330+ink.extra(),416,24,CREAM);
+            ink.text(status,288,ink.extra()>0?337+ink.extra():330,416,24,CREAM);
             return;
         }
         int i=motion.tileIndex-1;

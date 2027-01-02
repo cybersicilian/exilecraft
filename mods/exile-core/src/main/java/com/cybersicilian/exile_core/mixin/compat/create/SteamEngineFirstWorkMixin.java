@@ -29,7 +29,9 @@ abstract class SteamEngineFirstWorkMixin {
         if (shaft == null || shaft.getSpeed() == 0) return;
         if (!exile$worked) exile$worked = MachineRuns.worked(self);
         if (sample && shaft.getGeneratedSpeed() == shaft.getSpeed()
-                && ((KineticLoadAccess) shaft).exile$networkLoad() > 0)
+                && ((KineticLoadAccess) shaft).exile$networkLoad() > 0) {
+            com.cybersicilian.exile_core.progress.OperatorCredit.completed(self);
             WorkEvidence.nearby(level, self.getBlockPos(), "steam");
+        }
     }
 }

@@ -59,7 +59,44 @@
       "cost": 3,
       "recovery": 120,
       "output": "minecraft:blaze_powder",
-      "count": 1
+      "count": 1,
+      "alternatives": [
+        {
+          "input": "minecraft:magma_cream",
+          "cost": 4,
+          "recovery": 140,
+          "output": "minecraft:blaze_powder",
+          "count": 2
+        },
+        {
+          "input": "minecraft:blaze_rod",
+          "cost": 2,
+          "recovery": 98,
+          "output": "minecraft:blaze_powder",
+          "count": 4
+        },
+        {
+          "input": "minecraft:tnt",
+          "cost": 2,
+          "recovery": 145,
+          "output": "minecraft:gunpowder",
+          "count": 6,
+          "coproducts": [
+            {
+              "output": "minecraft:sand",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "input": "minecraft:netherrack",
+          "cost": 4,
+          "recovery": 128,
+          "output": "create:cinder_flour",
+          "count": 3,
+          "requires_mod": "create"
+        }
+      ]
     },
     "mechanism": "flue",
     "model": "exile_core:formed/charge_retort",

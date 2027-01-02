@@ -58,7 +58,31 @@
       "cost": 2,
       "recovery": 90,
       "effect": "minecraft:fire_resistance",
-      "seconds": 180
+      "seconds": 180,
+      "alternatives": [
+        {
+          "input": "minecraft:blaze_powder",
+          "cost": 3,
+          "recovery": 86,
+          "effect": "minecraft:fire_resistance",
+          "seconds": 90
+        },
+        {
+          "input": "minecraft:honeycomb",
+          "cost": 4,
+          "recovery": 88,
+          "effect": "minecraft:regeneration",
+          "seconds": 8
+        },
+        {
+          "input": "exile_frontier:regents_ember",
+          "cost": 1,
+          "recovery": 140,
+          "effect": "minecraft:fire_resistance",
+          "seconds": 360,
+          "requires_mod": "exile_frontier"
+        }
+      ]
     },
     "mechanism": "basin",
     "model": "exile_core:formed/cinder_bath",

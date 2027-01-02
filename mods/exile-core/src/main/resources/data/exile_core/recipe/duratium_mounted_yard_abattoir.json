@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBBBS",
+    "RA  AR",
+    "P DC P",
+    " PEAP ",
+    "AR  RA",
+    "SPPPPS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "create:belt_connector"
+    },
+    "B": {
+      "item": "exile_core:nickel_spring"
+    },
+    "D": {
+      "item": "create:smart_chute"
+    },
+    "E": {
+      "item": "exile_core:actuator"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_yard_abattoir",
+    "count": 1
+  }
+}

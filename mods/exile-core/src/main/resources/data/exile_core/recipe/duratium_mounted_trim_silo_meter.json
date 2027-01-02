@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPPPS",
+    "RA  AR",
+    "P BC P",
+    "P DB P",
+    "RE  ER",
+    "SPPPPS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:silo_meter"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "exile_core:duratium_rod"
+    },
+    "B": {
+      "item": "exile_core:seal_kit"
+    },
+    "D": {
+      "item": "exile_core:sapphire_glass"
+    },
+    "E": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_trim_silo_meter",
+    "count": 1
+  }
+}

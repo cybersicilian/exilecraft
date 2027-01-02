@@ -1,0 +1,64 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "draconicevolution"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    }
+  ],
+  "parent": "exile_frontier:hollow_star/draconic_reactor",
+  "display": {
+    "icon": {
+      "id": "exile_core:installation_chaos_cage"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.hollow_star.operate_draconicevolution_reactor_core"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.hollow_star.operate_draconicevolution_reactor_core.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:route_station",
+        "match": "draconicevolution:reactor_core",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:operated",
+        "match": "draconicevolution:reactor_core",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:hollow_star/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0",
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

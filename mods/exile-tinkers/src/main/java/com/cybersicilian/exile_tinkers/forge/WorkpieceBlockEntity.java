@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_tinkers.forge.trip.HammerMotion;
+
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.api.WorkPreview;
 import com.cybersicilian.exile_core.hints.ScenePose;
@@ -309,7 +311,8 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         // a smith who reads flaws (Smithing 60) isn't done until they are worked out; below that the slag stays in
         if (work.flaws().done(work.draw(), smithing(player))) {
             finish(player, metal, part.get(), work, anvil.get());
-            return Strike.DONE;
+            // A missing part provider cannot complete the work. Keep the metal.
+            if (piece.isEmpty()) return Strike.DONE;
         }
         piece.set(Forge.WORK.get(), work);
         sync(now);
@@ -422,7 +425,9 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
         ItemStack rest = CastBlank.rest(piece, piece.getCount() - Smith.ingots(player, part));
         piece = ItemStack.EMPTY;
         // A hub-laid piece goes back to its hub (#2674), which carries it on; otherwise into the smith's pack.
-        if (hub == null || !com.cybersicilian.exile_tinkers.forge.trip.SmithyHub.caught(level, hub, made, rest)) {
+        boolean caught = hub != null && com.cybersicilian.exile_tinkers.forge.trip.SmithyHub.caught(level, hub, made, rest);
+        HammerMotion.product(HammerMotion.owner(level, worldPosition, hub), made, caught);
+        if (!caught) {
             give(player, made);
             if (!rest.isEmpty()) {
                 give(player, rest);

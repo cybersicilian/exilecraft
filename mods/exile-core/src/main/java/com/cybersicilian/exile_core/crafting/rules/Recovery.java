@@ -53,7 +53,8 @@ final class Recovery {
         // One slab, post and peg per length. Some rails are salvageable as fences
         // for six chips each. The full-plank and balcony layouts keep four lengths.
         if (b.shaped && (b.out.endsWith("_railing") || b.out.endsWith("_banister"))
-                && b.shape(3, 6) && b.has(PEG) && b.has("minecraft:stick")
+                && b.shape(3, 6) && b.has(PEG)
+                && b.stock.stream().anyMatch(part -> ConstructionRecipes.rods(id(part)))
                 && pieces(b, "_slab") == 2) return limit(b, 2);
         // A recovered button can return one plank at a cutting board or up to eight chips.
         if (!b.shaped && !b.stone && b.out.endsWith("_button") && b.shape(1, 1)

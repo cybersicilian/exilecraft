@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPS",
+    "BCDB",
+    "RAAR"
+  ],
+  "key": {
+    "C": {
+      "item": "create:belt_connector"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    },
+    "A": {
+      "item": "exile_tinkers:cordage"
+    },
+    "B": {
+      "item": "create:shaft"
+    },
+    "D": {
+      "item": "exile_core:bronze_spring"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yard_power_loom",
+    "count": 1
+  }
+}

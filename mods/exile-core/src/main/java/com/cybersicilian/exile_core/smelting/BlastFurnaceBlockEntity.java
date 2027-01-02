@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.smelting;
 
+import com.cybersicilian.exile_core.multiblock.form.ThermalFlow;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 
 import com.cybersicilian.exile_core.anim.WorkBeat;
@@ -86,7 +87,6 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     private final UpgradeWatch ups = new UpgradeWatch();
     /** The shaft when last scanned, its upgrades' footprint; null while it isn't formed. */
     @Nullable private Chamber.Box shaft;
-    private double liningFuel = 1;
     /** Fuel burned under blast, carried as a fraction so an efficiency upgrade can burn part of a unit a tick. */
     private double burnDebt;
     /**
@@ -113,6 +113,15 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     public List<ItemStack> chargeView() { return java.util.Collections.unmodifiableList(charge); }
 
     List<ItemStack> metal() { return metal; }
+
+    /** Same ordered stacks the tap draws from. Expose the retained stock, never grant an extraction. */
+    public List<ItemStack> metalView() { return java.util.Collections.unmodifiableList(metal); }
+
+    private boolean blowingNow, refused;
+    boolean blowingNow() { return blowingNow && !shut; }
+    boolean refused() { return refused; }
+    int workDone() { return work; }
+    int duration() { return Math.max(1,upgrades().ticks(BlastRules.SMELT_TICKS)); }
 
     int fuel() { return fuel; }
 
@@ -146,8 +155,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     /** Taps metal stack {@code index} for {@code who}, or empty. */
     ItemStack tap(Worker who, int index) {
         if (index < 0 || index >= metal.size()) return ItemStack.EMPTY;
-        if (index > 0) metal.add(0, metal.remove(index));
-        return tap(who);
+        return removeMetal(who, index);
     }
 
     private int charged() {
@@ -162,8 +170,6 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         Chamber.Scan s = BlastFurnaceBlock.scan(level, worldPosition);
         height = s.formed() ? s.box().sizeY() : 0;
         shaft = s.formed() ? s.box() : null;
-        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED)
-            liningFuel = com.cybersicilian.exile_core.matter.MaterialBlocks.furnace(level, upgradeFootprint());
         if (level instanceof net.minecraft.server.level.ServerLevel sl) ups.read(sl, this);
         return s;
     }
@@ -212,14 +218,17 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
             if (n > 0 && !simulate) {
                 fuel += n * e;
                 feed(s, n);
-                setChanged();
+                ThermalFlow.in(this,"bloom_fuel",s,n,fuel);
+                changed();
             }
             return n;
         }
         if (KilnRecipes.metal(level, s).isEmpty()) return 0;
         int n = Math.min(s.getCount(), upgrades().scaled(BlastRules.capacity(height)) - charged());
         if (n > 0 && !simulate) {
+            var before = ThermalFlow.before(charge);
             add(charge, s.copyWithCount(n));
+            ThermalFlow.loaded(this,"bloom_load",charge,before,-1);
             changed();
         }
         return Math.max(0, n);
@@ -259,7 +268,12 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
             who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));
             return false;
         }
-        for (int n = Swing.stroke(who, worldPosition, TEMPO, Skill.SMITHING, WorkBeat.PUMP, "smithy"); n > 0; n--) blast = BlastRules.pump(blast);
+        int strokes = Swing.stroke(who, worldPosition, TEMPO, Skill.SMITHING, WorkBeat.PUMP, "smithy");
+        for (int n = strokes; n > 0; n--) blast = BlastRules.pump(blast);
+        if (strokes > 0) {
+            ThermalFlow.action(this,"bloom_pump",TEMPO,strokes,blast);
+            changed();
+        }
         if (level instanceof ServerLevel sl) {
             Direction f = getBlockState().getValue(FACING);
             sl.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 0.6f);
@@ -279,6 +293,15 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
             while (!metal.isEmpty()) who.receive(tap(who));
             return;
         }
+        if (level != null && !charge.isEmpty() && KilnRecipes.metal(level,charge.get(0)).isEmpty()) {
+            ItemStack returned = charge.remove(0);
+            work = 0;
+            refused = false;
+            ThermalFlow.out(this,"bloom_return",returned,0,-1);
+            who.receive(returned);
+            changed();
+            return;
+        }
         Chamber.Scan s = scan();
         if (!s.formed()) {
             Cue.no(player, worldPosition, Why.MISSING);
@@ -290,7 +313,12 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     /** Taps one stack of metal; a player tapping it learns Smithing by it. */
     private ItemStack tap(Worker who) {
         if (metal.isEmpty()) return ItemStack.EMPTY;
-        ItemStack s = metal.remove(0);
+        return removeMetal(who,0);
+    }
+
+    private ItemStack removeMetal(Worker who, int index) {
+        ItemStack s = metal.remove(index);
+        ThermalFlow.out(this,"bloom_out",s,index,-1);
         who.asPlayer().ifPresent(p -> ExileXp.award(p, Skill.SMITHING, s.getCount() * XP_PER_INGOT));
         if (level != null) level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 1.2f);
         changed();
@@ -369,30 +397,45 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
     public static void serverTick(Level level, BlockPos pos, BlockState state, BlastFurnaceBlockEntity be) {
         long t = level.getGameTime();
         if (t % 40 == 0) be.scan();
-        if (t % 10 == 0 && !be.shut) be.takeFalling();
+        if (be.shut) be.blast = 0;
+        else if (t % 10 == 0) be.takeFalling();
         boolean blowing = be.blast > 0 && be.fuel > 0 && be.formed();
         if (be.blast > 0) be.blast--;
         if (blowing) {
-            be.burnDebt += BlastRules.BURN_PER_TICK * be.upgrades().fuel() * be.liningFuel;
+            be.burnDebt += BlastRules.BURN_PER_TICK * be.upgrades().fuel();
             int burn = (int) be.burnDebt;
             be.burnDebt -= burn;
             be.fuel = Math.max(0, be.fuel - burn);
         }
         else if (be.fuel > 0 && be.celsius > BlastRules.AMBIENT && t % 4 == 0) be.fuel--;
         if (be.fuel == 0) be.fed.clear();
+        be.blowingNow = blowing;
         be.celsius = BlastRules.step(be.celsius, blowing, be.fuel > 0);
-        if (BlastRules.smelting(be.celsius) && !be.charge.isEmpty()) {
+        if (be.charge.isEmpty()) be.refused = false;
+        if (!be.shut && be.formed() && BlastRules.smelting(be.celsius) && !be.charge.isEmpty()) {
             be.work += BlastRules.parallel(be.height);
-            int smelt = be.upgrades().ticks(BlastRules.SMELT_TICKS);
+            int smelt = be.duration();
             if (be.work >= smelt) {
+                int made = 0;
                 var paid=new ProcessWork.Operation();
                 while (be.work >= smelt && !be.charge.isEmpty()) {
+                    // A data reload can retire a recipe while the ore is already inside.
+                    int n = be.smeltOne(paid);
+                    if (n == 0) {
+                        be.refused = true;
+                        be.work = Math.max(0, smelt - BlastRules.parallel(be.height));
+                        break;
+                    }
+                    be.refused = false;
+                    made += n;
                     be.work -= smelt;
-                    be.smeltOne(paid);
                 }
                 int interval=Math.ceilDiv(smelt, Math.max(1,BlastRules.parallel(be.height)));
-                paid.retained(be,Math.min(interval,32),ProcessWork.Destination.CHUTE);
-                be.changed();
+                if (!paid.input().empty()) {
+                    paid.retained(be,Math.min(interval,32),ProcessWork.Destination.CHUTE);
+                    ThermalFlow.finished(be,made);
+                    be.changed();
+                }
             } else if (t%10==0) {
                 level.sendBlockUpdated(pos,state,state,Block.UPDATE_CLIENTS);
             }
@@ -404,17 +447,18 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         if (t % 100 == 0) be.setChanged();
     }
 
-    private void smeltOne(ProcessWork.Operation paid) {
+    private int smeltOne(ProcessWork.Operation paid) {
         ItemStack ore = charge.get(0);
         ItemStack out = KilnRecipes.metal(level, ore);
+        if (out.isEmpty()) return 0;
         paid.input().add(ore,1);
         ore.shrink(1);
         if (ore.isEmpty()) charge.remove(0);
-        if (!out.isEmpty()) {
-            if (upgrades().yield() > 0 && level.random.nextDouble() < upgrades().yield()) out.grow(1);   // a yield upgrade's extra
-            paid.output().add(out);
-            add(metal, out);
-        }
+        if (upgrades().yield() > 0 && level.random.nextDouble() < upgrades().yield()) out.grow(1);
+        paid.output().add(out);
+        int produced = out.getCount();
+        add(metal, out);
+        return produced;
     }
 
     void dropAll() {
@@ -465,6 +509,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
             if (!simulate) {
                 s.shrink(out.getCount());
                 if (s.isEmpty()) metal.remove(slot - 1);
+                ThermalFlow.out(BlastFurnaceBlockEntity.this,"bloom_out",out,slot-1,-1);
                 changed();
             }
             return out;
@@ -485,6 +530,7 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         tag.put("fed", save(fed, registries));
         tag.putInt("fuel", fuel);
         tag.putInt("blast", blast);
+        tag.putDouble("blast_fraction",burnDebt);
         tag.putInt("work", work);
         tag.putInt("height", height);
         tag.putBoolean("shut", shut);
@@ -499,6 +545,8 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         load(tag.getList("fed", Tag.TAG_COMPOUND), fed, registries);
         fuel = tag.getInt("fuel");
         blast = tag.getInt("blast");
+        double debt = tag.getDouble("blast_fraction");
+        burnDebt = debt >= 0 && debt < 1 ? debt : 0;
         work = tag.getInt("work");
         visibleProgress = Math.clamp(tag.getFloat("show_work"),0f,1f);
         height = tag.getInt("height");

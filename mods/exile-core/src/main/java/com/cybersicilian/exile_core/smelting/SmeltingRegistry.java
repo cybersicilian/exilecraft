@@ -56,6 +56,7 @@ public final class SmeltingRegistry {
     }
 
     public static void init(IEventBus modBus) {
+        ThermalRecipe.init(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);

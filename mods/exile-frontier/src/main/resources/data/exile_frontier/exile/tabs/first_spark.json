@@ -104,7 +104,21 @@
     "exile_frontier:first_spark/storehouse",
     "exile_frontier:first_spark/regulated",
     "exile_frontier:first_spark/fieldwork_telecore",
-    "exile_frontier:first_spark/fieldwork_holocoder"
+    "exile_frontier:first_spark/fieldwork_holocoder",
+    "exile_frontier:first_spark/post_seismic_listening_station",
+    "exile_frontier:first_spark/post_ballista_tower",
+    "exile_frontier:first_spark/post_artillery_battery",
+    "exile_frontier:first_spark/install_casting_sand",
+    "exile_frontier:first_spark/install_mellarium_base",
+    "exile_frontier:first_spark/operate_milking_parlour",
+    "exile_frontier:first_spark/operate_greenhouse",
+    "exile_frontier:first_spark/operate_seismic_listening_station",
+    "exile_frontier:first_spark/operate_ballista_tower",
+    "exile_frontier:first_spark/operate_artillery_battery",
+    "exile_frontier:first_spark/operate_createbigcannons_casting_sand",
+    "exile_frontier:first_spark/operate_createbigcannons_cannon_drill",
+    "exile_frontier:first_spark/operate_complicated_bees_mellarium_base",
+    "exile_frontier:first_spark/operate_create_item_vault"
   ],
   "required": [
     "exile_frontier:first_spark/overhead",

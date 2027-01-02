@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPAAPS",
+    "R BD R",
+    "AECCEA",
+    "ADCCDA",
+    "R EB R",
+    "SPAAPS"
+  ],
+  "key": {
+    "A": {
+      "item": "oritech:superconductor"
+    },
+    "B": {
+      "item": "exile_core:platinum_wire"
+    },
+    "C": {
+      "item": "exile_core:resonance_coil"
+    },
+    "D": {
+      "item": "exile_core:seal_kit"
+    },
+    "E": {
+      "item": "exile_core:actuator"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_upgrade_distributor",
+    "count": 1
+  }
+}

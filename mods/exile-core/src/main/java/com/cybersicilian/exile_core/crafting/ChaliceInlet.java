@@ -52,13 +52,15 @@ record ChaliceInlet(com.cybersicilian.exile_core.multiblock.form.FormedMasterBlo
     @Override public int fill(FluidStack resource, FluidAction action) {
         if (!isFluidValid(0,resource) || !live() || !MachineSettings.running(master)) return 0;
         int mask = HeartbloodCircle.cups(master);
-        var fill = RitualRules.pump(mask,partial(master),resource.getAmount());
+        int was = partial(master);
+        var fill = RitualRules.pump(mask,was,resource.getAmount());
         if (fill.accepted()>0 && action.execute()) {
             HeartbloodEffects.poured(master,fill.cups() & ~mask,RitualRules.firstCup(mask,false),
                     HeartbloodCircle.partialCup(master));
             for (int i=0;i<4;i++) if (((mask^fill.cups()) & 1<<i)!=0) master.data().putBoolean("cup_"+i,true);
             master.data().putInt(PARTIAL,fill.partial());
             master.data().putBoolean("awakened",fill.cups()!=0);
+            RitualWork.pumped(master, mask, was, fill.accepted());
             master.changed();
         }
         return fill.accepted();

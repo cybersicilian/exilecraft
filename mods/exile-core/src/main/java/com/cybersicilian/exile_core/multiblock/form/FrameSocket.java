@@ -32,17 +32,17 @@ public class FrameSocket extends FormedBlock {
         FRAME(""), INPUT("input_hatch"), OUTPUT("output_hatch"), FLUID("fluid_hatch"), DRAIN("drain_hatch"),
         RECEIVER("power_receiver"), GENERATOR("generator_module"), PANEL("operator_panel"),
         METER("charge_meter"), RELAY("charge_relay"), SIGNAL("signal_interface"), CRANK("hand_crank"),
-        SHAFT("mechanical_power_receiver"), DYNAMO("alternator_module");
+        SHAFT("mechanical_power_receiver"), DYNAMO("alternator_module"), UPGRADE("mounted_upgrade"), OPTICAL("optical_power_receiver");
         final String id;
         Role(String id) { this.id=id; }
         public boolean legacy() { return this==METER || this==RELAY; }
         boolean rotary() { return this==SHAFT || this==DYNAMO; }
-        public boolean rated() { return this==INPUT || this==OUTPUT || this==FLUID || this==DRAIN || this==RECEIVER || this==GENERATOR; }
+        public boolean rated() { return this==INPUT || this==OUTPUT || this==FLUID || this==DRAIN || this==RECEIVER || this==GENERATOR || this==OPTICAL; }
         public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
     }
 
     private static final MapCodec<FrameSocket> CODEC=simpleCodec(FrameSocket::new);
-    public static final EnumProperty<Role> ROLE=EnumProperty.create("role",Role.class);
+    public static final EnumProperty<Role> ROLE=EnumProperty.create("role",Role.class,r->r!=Role.UPGRADE && r!=Role.OPTICAL);
 
     public FrameSocket(Properties props) {
         super(props);
@@ -56,8 +56,16 @@ public class FrameSocket extends FormedBlock {
         builder.add(ROLE,BlockStateProperties.HORIZONTAL_FACING);
     }
 
+    /** Operation accepts an unbroken paid receipt. Placement and previews always
+     * use current geometry. All owner, clearance and capability checks remain in force. */
     public static boolean allows(FormedMasterBlockEntity m,BlockPos pos,Role role,Direction face) {
-        var plan=FramePlans.get(m.definition(),m.spec());
+        return mayFit(m,pos,role,face) || role!=Role.OPTICAL && FramePlans.fitted(m)!=null
+                && PaidSocketHistory.inPlace(m,pos,role,face);
+    }
+
+    private static boolean mayFit(FormedMasterBlockEntity m,BlockPos pos,Role role,Direction face) {
+        if (role==Role.OPTICAL && !com.cybersicilian.exile_core.compat.laser.DirectBeams.lensesAvailable()) return false;
+        var plan=FramePlans.fitted(m);
         var offset=pos.subtract(m.controllerPos());
         return plan!=null && face!=null && m.originalAt(offset).getBlock() instanceof MachineFrame
                 && plan.allows(FramePlans.offset(offset),m.rotation(),role.getSerializedName(),face.getStepX(),face.getStepZ());
@@ -77,7 +85,8 @@ public class FrameSocket extends FormedBlock {
         var rack=part.rack();
         if (next.isEmpty()) {
             if (rack.role(side)==Role.FRAME) return false;
-        } else if (!(next.getItem() instanceof FacadeItem item) || !allows(m,pos,item.role(),side)
+        } else if (!(next.getItem() instanceof FacadeItem item) || !mayFit(m,pos,item.role(),side)
+                || item instanceof FrameTool tool && !RackFit.accepts(m,tool)
                 || !clear(level,pos,side) || ItemStack.isSameItemSameComponents(next,rack.item(side))) return false;
         rack.replace(side,next);
         return true;
@@ -95,7 +104,7 @@ public class FrameSocket extends FormedBlock {
         var message=Component.empty();
         boolean found=false;
         if (level.getBlockState(pos).getBlock() instanceof FrameSocket) {
-            for (var role:Role.values()) if (!role.legacy() && allows(m,pos,role,face)) {
+            for (var role:Role.values()) if (!role.legacy() && mayFit(m,pos,role,face)) {
                 if (found) message.append(" · ");
                 message.append(Component.translatable("exile_core.frame."+role.getSerializedName()));
                 found=true;
@@ -152,6 +161,12 @@ public class FrameSocket extends FormedBlock {
             FaceConsole.open(sp,master,part,side);
         } else describe(sp,master,pos,side,rack);
         return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override protected void neighborChanged(BlockState state,Level level,BlockPos pos,Block from,BlockPos fromPos,boolean moving) {
+        super.neighborChanged(state,level,pos,from,fromPos,moving);
+        if (level instanceof ServerLevel server && server.getBlockEntity(pos) instanceof FormedPartBlockEntity part
+                && part.fitted()) RackGrid.changed(part);
     }
 
     @Override protected boolean isSignalSource(BlockState state) { return FormedParts.isFormed(state); }

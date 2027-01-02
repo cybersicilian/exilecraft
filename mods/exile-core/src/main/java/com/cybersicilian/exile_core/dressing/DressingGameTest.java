@@ -77,6 +77,9 @@ public final class DressingGameTest {
         var washed = OreDressing.handWashed(level, crushed);
         h.assertTrue(crushed.getCount() == 1 && washed.is(Items.IRON_NUGGET) && washed.getCount() == 9, "1 → 1 → 9");
         h.assertTrue(OreDressing.sample(washed).getCount() == 6 && washed.getCount() == 9, "field mesh leaves a third behind");
+        h.assertTrue(SifterMesh.COPPER.sample(washed).getCount() == 7
+                && SifterMesh.IRON.sample(washed).getCount() == 8 && washed.getCount() == 9,
+                "mesh upgrades must preserve the wash recipe and leave a reason to build a box");
         h.assertTrue(!OreDressing.breaks(level, crushed) && !OreDressing.washes(level, washed), "no repeated step");
         h.assertTrue(OreFlows.gasMetal(level, crushed).isEmpty() && OreFlows.gasMetal(level, raw).is(Items.IRON_INGOT),
                 "only unprocessed iron enters the gas plant");
@@ -155,6 +158,76 @@ public final class DressingGameTest {
             h.assertTrue(got.isEmpty() && RockerBoxBlock.rock(level, pos, who), "sluice stroke " + i);
         }
         h.assertTrue(count(got, Items.IRON_NUGGET) == 9 && !RockerBoxBlock.rock(level, pos, who), "one wash only");
+        h.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void theBanksHoldFourCharges(GameTestHelper h) {
+        if (!createLoaded(h)) return;
+        h.setBlock(AT, DressingRegistry.ROCKER_BOX.get().defaultBlockState());
+        h.setBlock(AT.east(), Blocks.WATER.defaultBlockState().setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL, 1));
+        h.setBlock(AT.north(), Blocks.OAK_LOG.defaultBlockState());
+        var level = h.getLevel();
+        var pos = h.absolutePos(AT);
+        h.assertFalse(RockerBoxBlock.banked(level, pos), "one bank");
+        h.setBlock(AT.south(), Blocks.OAK_LOG.defaultBlockState());
+        List<ItemStack> got = new ArrayList<>();
+        var who = worker(h, got);
+        var feed = OreDressing.handBroken(level, new ItemStack(Items.RAW_IRON)).copyWithCount(5);
+        h.assertTrue(RockerBoxBlock.tip(level, pos, feed, who) && feed.getCount() == 1, "four in the hopper");
+        h.assertTrue(RockerBoxBlock.rock(level, pos, who), "first stroke");
+        h.setBlock(AT.north(), Blocks.AIR.defaultBlockState());
+        h.assertFalse(RockerBoxBlock.rock(level, pos, who), "cannot wash a batch without both banks");
+        h.setBlock(AT.north(), Blocks.OAK_LOG.defaultBlockState());
+        h.setBlock(AT.east(), Blocks.WATER.defaultBlockState());
+        h.assertFalse(RockerBoxBlock.rock(level, pos, who), "batch requires flow");
+        h.setBlock(AT.east(), Blocks.WATER.defaultBlockState().setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL, 1));
+        h.assertTrue(RockerBoxBlock.rock(level, pos, who) && got.isEmpty(), "no early catch");
+        h.assertTrue(RockerBoxBlock.rock(level, pos, who) && count(got, Items.IRON_NUGGET) == 36, "four full catches");
+        h.assertFalse(RockerBoxBlock.rock(level, pos, who), "paid once");
+        h.succeed();
+    }
+
+    @GameTest(template = "room7")
+    public static void oneLapGrindsOneBatch(GameTestHelper h) {
+        if (!createLoaded(h)) return;
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++)
+            h.setBlock(AT.offset(x, -1, z), Blocks.COBBLESTONE.defaultBlockState());
+        h.setBlock(AT, DressingRegistry.SPALLING_STONE.get().defaultBlockState());
+        var level = h.getLevel();
+        var pos = h.absolutePos(AT);
+        List<ItemStack> got = new ArrayList<>();
+        var who = worker(h, got);
+        var raw = new ItemStack(Items.RAW_IRON, 5);
+        var crushed = OreDressing.handBroken(level, raw);
+        h.assertFalse(Arrastra.load(level, pos, raw, who), "missing pivot");
+        h.setBlock(AT.above(), Blocks.OAK_FENCE.defaultBlockState());
+        h.assertTrue(Arrastra.load(level, pos, raw, who) && raw.getCount() == 1, "four in the mill");
+        h.assertFalse(Arrastra.load(level, pos, raw, who), "no second load");
+        var side = level.getBlockState(pos).getValue(HorizontalDirectionalBlock.FACING);
+        for (int i = 0; i < 4; i++) {
+            int x = side.getStepX(), z = side.getStepZ();
+            if (i == 1) {
+                h.setBlock(AT.west(), Blocks.OAK_LOG.defaultBlockState());
+                h.assertFalse(Arrastra.push(level, pos, x, z, who), "obstructed sweep");
+                h.setBlock(AT.west(), Blocks.AIR.defaultBlockState());
+                h.setBlock(AT.east().below(), Blocks.AIR.defaultBlockState());
+                h.assertFalse(Arrastra.push(level, pos, x, z, who), "broken floor");
+                h.setBlock(AT.east().below(), Blocks.STONE.defaultBlockState());
+            }
+            h.assertTrue(got.isEmpty() && Arrastra.push(level, pos, x, z, who), "quarter turn " + i);
+            h.assertFalse(Arrastra.push(level, pos, x, z, who), "no repeat from one side");
+            side = side.getClockWise();
+        }
+        h.assertTrue(count(got, crushed.getItem()) == 4 && count(got, Items.GRAVEL) == 4, "one catch per ore");
+        h.assertFalse(Arrastra.loaded(level, pos), "empty after one lap");
+        var second = new ItemStack(Items.RAW_IRON, 3);
+        h.assertTrue(Arrastra.load(level, pos, second, who) && second.isEmpty(), "partial batch");
+        h.assertTrue(Arrastra.push(level, pos, side.getStepX(), side.getStepZ(), who), "start a new lap");
+        h.setBlock(AT.above(), Blocks.AIR.defaultBlockState());
+        var returned = Arrastra.unload(level, pos, who.body());
+        h.assertTrue(returned.is(Items.RAW_IRON) && returned.getCount() == 3, "recover after losing pivot");
+        h.assertTrue(Arrastra.unload(level, pos, who.body()).isEmpty(), "recover only once");
         h.succeed();
     }
 

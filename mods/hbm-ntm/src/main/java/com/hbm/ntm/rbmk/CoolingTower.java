@@ -73,7 +73,11 @@ public final class CoolingTower {
         @Override
         public FluidStack drain(int max, FluidAction action) {
             if (!(level instanceof ServerLevel sl) || max <= 0) return FluidStack.EMPTY;
-            int got = RbmkReactors.near(sl, worldPosition, PanelBlock.REACH).map(r -> r.drainCondensate(max, action.simulate())).orElse(0);
+            var reactor = RbmkReactors.near(sl, worldPosition, PanelBlock.REACH);
+            if (reactor.isEmpty()) return FluidStack.EMPTY;
+            int got = reactor.get().drainCondensate(max, action.simulate());
+            if (got > 0 && action.execute())
+                reactor.get().activity().cooled(worldPosition, got, sl.getGameTime());
             return got <= 0 ? FluidStack.EMPTY : new FluidStack(Fluids.WATER, got);
         }
     }

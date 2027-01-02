@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASSA",
+    "BCDB",
+    "PPPP"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "item": "exile_core:bronze_grate"
+    },
+    "D": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_heat_exchanger",
+    "count": 1
+  }
+}

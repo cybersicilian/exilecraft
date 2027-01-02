@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "ACA"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_tinkers:cordage"
+    },
+    "B": {
+      "item": "exile_core:woven_panel"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_fish_weir",
+    "count": 1
+  }
+}

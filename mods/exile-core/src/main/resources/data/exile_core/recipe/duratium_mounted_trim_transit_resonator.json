@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPPPS",
+    "BA  AB",
+    " RCDR ",
+    "P EE P",
+    "BR  RB",
+    "SPRRPS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:transit_resonator"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "exile_core:nickel_spring"
+    },
+    "B": {
+      "item": "exile_core:platinum_wire"
+    },
+    "D": {
+      "item": "oritech:superconductor"
+    },
+    "E": {
+      "item": "exile_core:sapphire_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_trim_transit_resonator",
+    "count": 1
+  }
+}

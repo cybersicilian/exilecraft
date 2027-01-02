@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "SCS",
+    "BPB"
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_pump"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:fluid_valve"
+    },
+    "B": {
+      "item": "exile_core:brass_spring"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_biogas_digester_bay_governor",
+    "count": 1
+  }
+}

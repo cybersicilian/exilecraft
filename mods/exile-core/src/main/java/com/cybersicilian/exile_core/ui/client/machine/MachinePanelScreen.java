@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
+import com.cybersicilian.exile_core.multiblock.panel.UpgradePage;
 import static com.cybersicilian.exile_core.ui.client.machine.CabinetInk.*;
 import static com.cybersicilian.exile_core.ui.client.machine.CabinetInput.cell;
 import static com.cybersicilian.exile_core.ui.client.machine.InstrumentBook.Area;
@@ -60,6 +61,8 @@ public final class MachinePanelScreen extends Screen {
     private PortTable.Sort sort = new PortTable.Sort(PortTable.Column.TYPE, false);
     private boolean closed, stoppedOnly;
     private int focus=-1, peek;
+    private UpgradePage upgrades;
+    private long upgradeTicket=Long.MIN_VALUE;
     private Area hovered;
     private long tooltipAt;
     private static final int TOOLTIP_DELAY_MS=325;
@@ -86,6 +89,7 @@ public final class MachinePanelScreen extends Screen {
 
     public static void install() {
         MachinePanels.onShow = MachinePanelScreen::show;
+        UpgradePage.display = MachinePanelScreen::showUpgrades;
         MachinePanels.onRemoved = () -> {
             if (Minecraft.getInstance().screen instanceof MachinePanelScreen open) {
                 open.closed = true;
@@ -94,6 +98,25 @@ public final class MachinePanelScreen extends Screen {
         };
         HostPlateRenderer.install();
         PlateOperator.install();
+    }
+
+    /** Called by the client packet handler after decoding a rack page on the client thread. */
+    private static void showUpgrades(UpgradePage snapshot) {
+        var screen=Minecraft.getInstance().screen;
+        if (!(screen instanceof MachinePanelScreen open) || open.closed || !open.panel.at().equals(snapshot.host())) return;
+        var previous=open.upgrades;
+        if (snapshot.ticket()<open.upgradeTicket) return;
+        open.upgradeTicket=snapshot.ticket();
+        open.upgrades=snapshot.available()?snapshot:null;
+        boolean changed=previous==null || previous.ticket()!=snapshot.ticket();
+        if (snapshot.startHere() && snapshot.available() && previous==null) open.page=UPGRADES;
+        if (open.page==UPGRADES && changed && open.input!=null) {
+            open.input.cancel();
+            open.positions.put(UPGRADES,0);
+            open.focus=-1;
+            open.hovered=null;
+        }
+        if (open.input!=null && (changed || open.page==UPGRADES)) open.arrange();
     }
 
     static void show(MachinePanel p) {
@@ -148,6 +171,7 @@ public final class MachinePanelScreen extends Screen {
             send.accept(new MachinePanels.Act(panel.at(),MachinePanels.CLOSE,"",0));
             closed=true;
         }
+        upgrades=null;
         Moves.condition(PANEL,false);
     }
 
@@ -173,13 +197,14 @@ public final class MachinePanelScreen extends Screen {
             case PORTS -> new PortTable(font,width,panel.at(),this::locate,open("feed"),open("eject"))
                     .arrange(panel.ports(),sort,this::sort);
             case SETUP -> sheet.setup(this::locate);
+            case UPGRADES -> new UpgradeTable(font,width,upgrades,send,this::locate).rows();
             case JOBS -> sheet.orders(stoppedOnly,this::filter,this::locate);
         };
     }
 
     private void arrange() {
         hits.clear();
-        pages=MachinePage.pages(panel,deck);
+        pages=MachinePage.pages(panel,deck,upgrades!=null);
         if (wall!=null) {
             wall.observe(panel,width,height);
             var tabs=new ArrayList<>(pages);
@@ -213,7 +238,7 @@ public final class MachinePanelScreen extends Screen {
     }
 
     private int visible() { return Math.min(VISIBLE,rows.size()); }
-    private int fixed() { return page==PORTS || page==JOBS?1:0; }
+    private int fixed() { return page==PORTS || page==JOBS || page==UPGRADES?1:0; }
     private int last() { return Math.max(0,rows.size()-VISIBLE); }
     private void selectPage(MachinePage tab) {
         if (page==tab || !pages.contains(tab) && tab!=PROCESS) return;

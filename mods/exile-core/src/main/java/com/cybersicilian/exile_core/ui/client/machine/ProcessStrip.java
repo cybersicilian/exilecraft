@@ -172,12 +172,12 @@ final class ProcessStrip {
         var batch=panel.recipe().batch();
         boolean thermal=motion.rig.firebox();
         double share=motion.progress();
-        int pct=share>=1?100:min(99,(int)floor(share*100+1e-5));
+        int pct=BatchReadout.percent(share);
         var readout=Component.literal(pct+"%");
         boolean noProgress=batch==null && share<=0 && panel.flow().out().isEmpty();
         if (noProgress) readout=InstrumentMotion.status(panel).copy();
         else if (batch!=null && batch.ticks()>0 && share<1)
-            readout.append("    ").append(duration(max(1,(int)ceil((1-share)*batch.ticks()-1e-4))));
+            readout.append("    ").append(duration(BatchReadout.remaining(batch.ticks(),share)));
         else if (!InstrumentMotion.running(panel)) readout.append("   ").append(InstrumentMotion.status(panel));
         ink.push(rail.x(),rail.y(),rail.w()/310.,rail.h()/39.);
         if (thermal) {

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.Greenhouse;
 import com.cybersicilian.exile.rules.RoomClimate;
@@ -39,7 +40,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * hydroponic trays stand in its beds ({@link HydroponicLoop}).
  *
  * <p>Panel (#2582): the stove is the control part, its plate the held climate and the burn ({@link GreenhousePanel}).
- * The master ticks only to make the panel's settings true ({@link GreenhousePanel#apply}, every
+ * The master tends the beds, refreshes climate readings and applies settings ({@link GreenhousePanel#apply}, every
  * {@link GreenhousePanel#CHECK_TICKS}) and keep the plate current: Hold or the redstone rule banks the stove, Vent
  * opens or shuts the roof.
  */
@@ -89,7 +90,7 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
     @Override
     public void serverTick(FormedMachine m) {
         if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), GreenhousePanel.CHECK_TICKS) == 0) GreenhousePanel.apply(m);
-        if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), HydroponicLoop.FEED_TICKS) == 0) HydroponicLoop.tick(m);   // Act 9 trays (#2348)
+        if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), HydroponicLoop.FEED_TICKS) == 0 && MachineSettings.running(m)) HydroponicLoop.tick(m);   // Act 9 trays (#2348)
         if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), GreenhouseParts.TICKS) == 0) GreenhouseParts.tick(m);   // cistern, stove smoke
         if (m.level() instanceof ServerLevel level && MachineSettings.running(m)) GreenhouseHub.get().tick(m, level);   // the breeding hub (#2678)
     }
@@ -141,6 +142,7 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
 
     /** Sets the stove's burn on the machine and in the index. */
     private static void fire(FormedMachine m, ItemStack paid) {
+        MachineActivity.emit(m, "house_fuel", 24, null, m.controllerPos(), paid, paid.getCount(), -1, 0);
         ProcessWork.commit(m, 24, new ProcessWork.Batch().add(paid), new ProcessWork.Batch(), ProcessWork.Destination.EFFECT);
     }
 

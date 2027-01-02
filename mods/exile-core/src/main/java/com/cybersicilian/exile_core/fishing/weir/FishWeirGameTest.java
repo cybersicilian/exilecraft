@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.fishing.weir;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -111,6 +112,12 @@ public final class FishWeirGameTest {
             int caught = FishWeir.cycle(master, level, x -> roll, true, 0);
             WeirBasket basket = WeirBasket.read(master.data(), level.registryAccess());
             h.assertTrue(caught == 1 && basket.items() == 1 && basket.stacks().get(0).is(Items.COD), "a lift keeps the cod, not the stick");
+            var catchEvents=MachineActivity.events(master.data(),level.getGameTime()).stream()
+                    .filter(e -> e.getString("type").equals("weir_catch")).toList();
+            h.assertTrue(catchEvents.size()==1 && catchEvents.getFirst().getInt("count")==caught
+                    && catchEvents.getFirst().getString("item").equals("minecraft:cod")
+                    && catchEvents.getFirst().getLong("from")==MachineActivity.local(master,water).asLong(),
+                    "a bypass, a missed roll and the stick must not start a fish");
             var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
             h.assertTrue(FishWeir.stock(master, level) == stock - caught && scene.legs().size() == 1
                     && scene.legs().getFirst().outward() && scene.legs().getFirst().cargo().sample().is(Items.COD)
@@ -129,6 +136,9 @@ public final class FishWeirGameTest {
             h.assertTrue(player.getInventory().items.stream().anyMatch(s -> s.is(Items.COD)), "an empty hand lifts the catch out");
 
             h.assertTrue(chute.extractItem(0, 1, false).isEmpty(), "duplicated the lifted catch");
+            var lifts=MachineActivity.events(master.data(),level.getGameTime()).stream()
+                    .filter(e -> e.getString("type").equals("weir_lift")).toList();
+            h.assertTrue(lifts.size()==1 && lifts.getFirst().getInt("count")==1,"only the hand lifted a fish");
             level.destroyBlock(stake, true);
             h.assertTrue(chute.getSlots() == 0, "a retained basket stayed connected");
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking a stake unforms the weir");

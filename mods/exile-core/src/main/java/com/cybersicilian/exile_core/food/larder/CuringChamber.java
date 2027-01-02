@@ -88,6 +88,7 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
         }
         if (!HOOKS.equals(part) || !hanging && !stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
+        if (!reconcile(m)) return ItemInteractionResult.FAIL;
         ChamberRacks racks = ChamberRacks.read(m.data(), level.registryAccess());
         BlockPos chain = hit.getBlockPos();
         CuringRack rack = racks.at(chain.subtract(m.controllerPos()));
@@ -111,6 +112,7 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
                 ItemStack cut = saved.takeDown(level, cook, s -> true, readyOnly);
                 if (cut.isEmpty()) continue;
                 reserve.storeReserve(m.data(), level.registryAccess());
+                HookFlow.recovered(m,chain,cut);
                 pass.leg(chain, true, cut, cut.getCount());
                 pass.finish(16);
                 cook.getInventory().setItem(slot, cut);
@@ -123,16 +125,18 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
             Cue.no(cook, chain, Why.TIME);
             return ItemInteractionResult.CONSUME;
         }
+        int occupied = HookFlow.occupied(rack);
         if (hanging) {
             var portion = stack.copyWithCount(1);
             if (!rack.hang(stack, today)) {
                 if (cook != null) Cue.no(cook, chain, Why.FULL);   // every hook on this chain is full
                 return ItemInteractionResult.CONSUME;
             }
+            HookFlow.hung(m,chain,rack,occupied);
             pass.leg(chain, false, portion, 1);
             level.playSound(null, chain, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8f, 0.9f);
         } else {
-            rack.advance(today, room(m, level), ServiceWork.rate(m));
+            rack.advance(today, climate(m, chain.subtract(m.controllerPos()), room(m, level)), ServiceWork.rate(m));
             boolean readyOnly = CuringPanel.readyOnly(m);
             ItemStack cut = readyOnly ? rack.takeDown(level, cook, s -> true, true) : rack.takeDown(level, cook);
             if (cut.isEmpty()) {
@@ -142,6 +146,7 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
             }
             if (cut.has(ExileFood.CURED.get())) MachineRecord.add(m, 1);
             pass.leg(chain, true, cut, cut.getCount());
+            HookFlow.taken(m,chain,rack,occupied,cut);
             if (!player.getInventory().add(cut)) player.drop(cut, false);
             level.playSound(null, chain, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 0.6f, 1.1f);
         }
@@ -159,7 +164,9 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
         Level level = m.level();
         if (!(level instanceof ServerLevel server) || (level.getGameTime() + m.controllerPos().asLong()) % CHECK_TICKS != 0) return;
         long today = FoodStacks.today(server);
-        if (reconcile(m) && m.data().getLong(ChamberRacks.DAY) < today) advance(m, today, room(m, server));
+        boolean complete=reconcile(m);
+        HookFlow.climate(m,complete);
+        if (complete && m.data().getLong(ChamberRacks.DAY) < today) advance(m, today, room(m, server));
     }
 
     /** Brings every chain up to {@code today} in the room {@code roomNow} gives (asked at most once). */
@@ -230,7 +237,12 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
             var offset = entry.getKey();
             var storage = floors.computeIfAbsent(offset.getY(), y ->
                     com.google.common.base.Suppliers.memoize(climate(m, offset, once)::get));
-            moved |= entry.getValue().advance(today, storage, speed);
+            var chain=entry.getValue();
+            int was=HookFlow.ready(chain);
+            if (chain.advance(today,storage,speed)) {
+                HookFlow.ripened(m,m.controllerPos().offset(offset),chain,was);
+                moved=true;
+            }
         }
         m.data().putLong(ChamberRacks.DAY, today);
         if (moved) racks.write(m.data(), m.level().registryAccess());
@@ -309,8 +321,13 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
         var pass = new WorkPass(m);
         for (var entry : racks.all().entrySet()) {
             int available = held.getCount();
+            int beforeHooks=HookFlow.occupied(entry.getValue());
             while (!held.isEmpty() && entry.getValue().hang(held, today)) { /* one cut per hook */ }
-            if (!simulate) pass.leg(m.controllerPos().offset(entry.getKey()), false, portion, available - held.getCount());
+            if (!simulate && available>held.getCount()) {
+                var chain=m.controllerPos().offset(entry.getKey());
+                HookFlow.hung(m,chain,entry.getValue(),beforeHooks);
+                pass.leg(chain,false,portion,available-held.getCount());
+            }
             if (held.isEmpty()) break;
         }
         int hung = before - held.getCount();
@@ -327,10 +344,12 @@ public final class CuringChamber implements FormedBehaviour, MachinePanelSource 
         var level = m.level();
         var racks = ChamberRacks.read(m.data(), level.registryAccess());
         for (var entry : racks.all().entrySet()) {
+            int before=HookFlow.occupied(entry.getValue());
             var cut = entry.getValue().takeDown(level, null, s -> !CuringRack.cheese(s), true);
             if (cut.isEmpty()) continue;
             if (!simulate) {
                 var pass = new WorkPass(m);
+                HookFlow.taken(m,m.controllerPos().offset(entry.getKey()),entry.getValue(),before,cut);
                 pass.leg(m.controllerPos().offset(entry.getKey()), true, cut, cut.getCount());
                 pass.finish(16);
                 racks.write(m.data(), level.registryAccess());

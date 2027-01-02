@@ -52,6 +52,7 @@ public final class FormedStock {
         CompoundTag t = data.getCompound(tag);
         s.kind = ItemStack.parseOptional(registries, t.getCompound("kind"));
         s.count = s.kind.isEmpty() ? 0 : Math.max(0, t.getInt("count"));
+        if (s.count == 0) s.kind = ItemStack.EMPTY;
         for (Tag e : t.getList("reserves", Tag.TAG_COMPOUND)) {
             var row = (CompoundTag) e;
             var material = ItemStack.parseOptional(registries, row.getCompound("kind"));
@@ -65,6 +66,13 @@ public final class FormedStock {
             if (!stack.isEmpty() && s.table.size() < slots) s.table.add(stack);
         }
         return s;
+    }
+
+    /** Called only after the detached mutation succeeds. A simulated transfer never reaches this write. */
+    public void write(FormedMachine m, String tag, String inlet, String outlet) {
+        var previous = m.data().getCompound(tag);
+        write(m.data(), tag, m.level().registryAccess());
+        StockMotion.committed(m, previous, m.data().getCompound(tag), table, "table", inlet, outlet);
     }
 
     public void write(CompoundTag data, String tag, HolderLookup.Provider registries) {

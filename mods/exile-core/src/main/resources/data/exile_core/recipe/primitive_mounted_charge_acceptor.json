@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABS",
+    "SCA"
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_tinkers:cordage"
+    },
+    "B": {
+      "item": "exile_core:wooden_peg"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_charge_acceptor",
+    "count": 1
+  }
+}

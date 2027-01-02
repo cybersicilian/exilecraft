@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.food.husbandry.abattoir;
 
-import com.cybersicilian.exile_core.multiblock.form.WorkPass;
+import com.cybersicilian.exile_core.food.husbandry.PenWork;
+import com.cybersicilian.exile_core.multiblock.form.TransferShelf;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
@@ -28,6 +30,8 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import com.cybersicilian.exile_core.multiblock.form.HusbandryStations;
+import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,7 +57,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * The formed abattoir (#2352, docs/multiblocks.md § Mekanism and Industrial Foregoing, formed): Act 4, the Mill era. Its
@@ -92,7 +95,10 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
         private ModEvents() {}
 
         @SubscribeEvent
-        public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, INSTANCE); }
+        public static void setup(FMLCommonSetupEvent e) {
+            MachineActivity.serverOnly(ID, TransferShelf.RETURN);
+            FormBehaviours.register(ID, INSTANCE);
+        }
     }
 
     /** One cut the tables dress out of every carcass. */
@@ -121,12 +127,15 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
 
     @Override
     public boolean ticks() { return true; }
+    @Override public int maxPanelLanes() { return 4; }
 
     @Override
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
         if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) == 0) {
+            HusbandryStations.refresh(m);
+            PenWork.refresh(m, "abattoir", cell(m, BIN));
             m.data().putInt(PENNED, stock(m, level).size());
         }
         if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
@@ -135,46 +144,68 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
         if (MachineSettings.running(m)) kill(m, level, ups.jobs(), ups.yield());
+        else new PenWork(m, "abattoir", cell(m, BIN)).publish("held");
         m.changed();
     }
 
     /** Kills and dresses up to {@code jobs} carcasses from the floor into the bin. */
     static Kill kill(FormedMachine m, ServerLevel level, int jobs, double yield) {
+        HusbandryStations.refresh(m);
+        var work = new PenWork(m, "abattoir", cell(m, BIN));
         IItemHandler bin = bin(m, level);
-        if (bin == null) return new Kill(0, 0, Step.NO_BIN);
+        if (bin == null) return done(m, level, work, new Kill(0, 0, Step.NO_BIN));
+        if (TransferShelf.queued(m)) {
+            work.deliver(bin);
+            return new Kill(0, 0, TransferShelf.queued(m) ? Step.BIN_FULL : Step.NO_STOCK);
+        }
         List<Animal> stock = stock(m, level);
-        if (stock.isEmpty()) return new Kill(0, 0, Step.NO_STOCK);
-        var pass = new WorkPass(m);
+        if (stock.isEmpty()) return done(m, level, work, new Kill(0, 0, Step.NO_STOCK));
         int carcasses = 0, items = 0;
+        var routes=HusbandryStations.routes(m,bin);
+        boolean modular=PanelControl.modular(m);
+        int quota=modular?Math.min(routes.size(),PanelControl.jobs(m,jobs)):Math.max(1,jobs);
+        int cursor=0;
         for (Animal a : stock) {
-            if (carcasses >= Math.max(1, jobs)) break;
-            if (!hasRoom(bin)) return done(m, level, pass, new Kill(carcasses, items, carcasses > 0 ? Step.BUTCHERED : Step.BIN_FULL));
+            if (carcasses>=quota) break;
+            while (cursor<routes.size() && !hasRoom(routes.get(cursor))) cursor++;
+            if (TransferShelf.queued(m) || cursor==routes.size()) return done(m,level,work,
+                    new Kill(carcasses,items,carcasses>0?Step.BUTCHERED:Step.BIN_FULL));
+            var target=routes.get(cursor);
+            if (!takes(a)) continue;
+            var point = a.blockPosition();
             EntityType<?> species = a.getType();
             List<ItemStack> carcass = slaughter(a, level);
             if (carcass == null) continue;
+            work.acted(point, species, "dress");
             for (Cut c : cuts(m, species)) {
                 int n = c.count() + (level.random.nextDouble() < yield ? 1 : 0);
                 if (n > 0) carcass.add(new ItemStack(c.item(), n));
             }
             for (ItemStack s : carcass) {
                 items += s.getCount();
-                ItemStack left = ItemHandlerHelper.insertItemStacked(bin, s.copy(), false);
-                pass.leg(a.blockPosition(), true, s, s.getCount() - left.getCount());
-                if (!left.isEmpty()) a.spawnAtLocation(left);
+                var destination=target==bin?bin(m,level):target;
+                if (destination == null) work.shelf().keep(point, s);
+                else {
+                    int accepted = work.shelf().deposit(destination, point, s, true);
+                    work.pass().leg(point, true, s, accepted);
+                }
             }
             carcasses++;
+            if (modular) cursor++;
         }
-        return done(m, level, pass, new Kill(carcasses, items, carcasses > 0 ? Step.BUTCHERED : Step.NO_STOCK));
+        return done(m, level, work, new Kill(carcasses, items, carcasses > 0 ? Step.BUTCHERED : Step.NO_STOCK));
     }
 
-    private static Kill done(FormedMachine m, ServerLevel level, WorkPass pass, Kill k) {
+    private static Kill done(FormedMachine m, ServerLevel level, PenWork work, Kill k) {
         if (k.carcasses() > 0) {
-            pass.finish(m.data().getInt(PERIOD));
+            work.pass().finish(m.data().getInt(PERIOD));
             MachineRecord.add(m, k.carcasses());
             Tending.pay(m, level, Tending.ABATTOIR, k.carcasses());
             level.playSound(null, m.controllerPos(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.BLOCKS, 0.6f, 0.8f);
+            HusbandryStations.refresh(m);
             m.data().putInt(PENNED, stock(m, level).size());
         }
+        work.publish(k.step().name().toLowerCase(java.util.Locale.ROOT));
         m.changed();
         return k;
     }
@@ -201,12 +232,15 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
 
     /** The animals the floor will take: adult livestock on it, never named, tamed, leashed or ridden. */
     static List<Animal> stock(FormedMachine m, ServerLevel level) {
-        return level.getEntitiesOfClass(Animal.class, floor(m), Abattoir::takes);
+        AABB floor = floor(m);
+        // The spatial query intersects bounding boxes; custody requires the animal's
+        // position to be inside the pen, not merely its body touching the boundary.
+        return level.getEntitiesOfClass(Animal.class, floor, a -> floor.contains(a.position()) && takes(a));
     }
 
     static boolean takes(Animal a) {
         if (!a.isAlive() || a.isBaby() || !a.getType().is(LIVESTOCK)) return false;
-        if (a.hasCustomName() || a.isLeashed() || a.isVehicle()) return false;
+        if (a.hasCustomName() || a.isLeashed() || a.isVehicle() || a.isPassenger()) return false;
         return !(a instanceof OwnableEntity o) || o.getOwnerUUID() == null;
     }
 
@@ -260,6 +294,11 @@ public final class Abattoir implements FormedBehaviour, MachinePanelSource {
     @Nullable
     static IItemHandler bin(FormedMachine m, Level level) {
         return cell(m, BIN).map(p -> KeptStores.access(m,Capabilities.ItemHandler.BLOCK,p)).orElse(null);
+    }
+
+    @Override
+    public void unforming(FormedMachine m) {
+        if (m.level() instanceof ServerLevel) new TransferShelf(m).release();
     }
 
     @Override

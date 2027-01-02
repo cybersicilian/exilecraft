@@ -1,4 +1,70 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:black_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:blue_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:brown_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:cyan_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:gray_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:green_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_blue_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_gray_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:lime_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:magenta_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:orange_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:pink_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:purple_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:red_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:white_large_industrial_cogwheel"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:yellow_large_industrial_cogwheel"
+    }
+  ],
   "type": "create:splashing",
   "ingredients": [
     [

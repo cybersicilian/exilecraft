@@ -265,6 +265,12 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (SCENE_SUPPLIERS.equals(mixinClassName))
             return sharedTrial("sceneSuppliers") && loaded("neoforge", "21.1.267")
                     && com.cybersicilian.exile_core.compat.RegistrySuppliers.Scenes.supported(targetClassName, CompatMixinPlugin::loaded);
+        if (mixinClassName.equals(ORITECH + "MirrorBeamMixin"))
+            return loaded("oritech", "1.2.15");
+        if (mixinClassName.equals(ORITECH + "DirectBeamMixin")
+                || mixinClassName.equals(ORITECH + "OritechWireWorkMixin")
+                || mixinClassName.equals(ORITECH + "OritechChillerMixin"))
+            return loaded("oritech", "1.2.14");
         if (mixinClassName.equals(ORITECH + "DeferredScreensMixin"))
             return sharedTrial("deferredScreens")
                     && loaded("oritech", "1.2.14");

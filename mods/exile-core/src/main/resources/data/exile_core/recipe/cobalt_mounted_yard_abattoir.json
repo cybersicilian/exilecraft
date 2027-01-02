@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBBS",
+    "R D R",
+    "ACPEA",
+    "P P P",
+    "S R S"
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "create:belt_connector"
+    },
+    "B": {
+      "item": "exile_core:steel_spring"
+    },
+    "D": {
+      "item": "create:smart_chute"
+    },
+    "E": {
+      "item": "createaddition:servo_motor"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_yard_abattoir",
+    "count": 1
+  }
+}

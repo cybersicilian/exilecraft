@@ -1,0 +1,38 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPPS",
+    "RAAAR",
+    "BCCCB",
+    "PDDDP",
+    "SRRRS"
+  ],
+  "key": {
+    "A": {
+      "item": "exile_core:cobalt_rod"
+    },
+    "B": {
+      "item": "exile_core:red_wire"
+    },
+    "C": {
+      "item": "createaddition:copper_spool"
+    },
+    "D": {
+      "item": "createaddition:capacitor"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_upgrade_conduit",
+    "count": 1
+  }
+}

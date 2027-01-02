@@ -40,6 +40,9 @@ public final class Plans {
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(TABLE.get());
         });
-        modBus.addListener((RegisterGameTestsEvent e) -> e.register(PlanGameTest.class));
+        modBus.addListener((RegisterGameTestsEvent e) -> {
+            e.register(PlanGameTest.class);
+            e.register(FrameOrdersGameTest.class);
+        });
     }
 }

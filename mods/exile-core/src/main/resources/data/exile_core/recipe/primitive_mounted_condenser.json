@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "SCS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "B": {
+      "item": "exile_core:clay_cauldron"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_condenser",
+    "count": 1
+  }
+}

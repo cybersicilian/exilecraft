@@ -83,8 +83,12 @@ public final class LedgerClient {
         com.cybersicilian.exile_core.multiblock.FrameGuide.onList = rows -> {
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) {
                 s.multiblocks.yard.accept(java.util.List.of());
+                s.multiblocks.mounts(java.util.Map.of());
                 s.multiblocks.accept(rows);
             }
+        };
+        com.cybersicilian.exile_core.multiblock.form.MountBook.onList = kits -> {
+            if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.multiblocks.mounts(kits);
         };
         com.cybersicilian.exile_core.multiblock.service.YardArchive.onList = rows -> {
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.multiblocks.yard.accept(rows);

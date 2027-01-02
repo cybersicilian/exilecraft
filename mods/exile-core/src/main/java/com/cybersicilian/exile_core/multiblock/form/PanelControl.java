@@ -107,6 +107,10 @@ public final class PanelControl {
         var face = best(faces(m));
         if (face == null) return base;
         var result = new ArrayList<>(base);
+        if (FusionServices.installed(m)) {
+            result.add(FusionServices.RESERVE);
+            result.add(FusionServices.SHUTTER);
+        }
         int max = limit(m, face);
         if (max > 1) result.add(cap(max));
         if (!base.contains(MachineSettings.REDSTONE) && !base.contains(MachineSettings.TRANSFER)) return result;

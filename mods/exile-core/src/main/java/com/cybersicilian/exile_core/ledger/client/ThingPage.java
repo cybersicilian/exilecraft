@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.ledger.client;
 
 import com.cybersicilian.exile_core.recipes.Jotter;
+import com.cybersicilian.exile_core.recipes.Known;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
 import com.cybersicilian.exile_core.recipes.Thing;
@@ -86,7 +87,7 @@ abstract class ThingPage {
         Minecraft mc = Minecraft.getInstance();
         if (button == 0 && Screen.hasControlDown() && mc.player.isCreative() && !t.stack().isEmpty()) {
             take(t.stack());
-        } else if (button == 0 && Screen.hasShiftDown() && SketchCarry.offers(book.parent(), t)) {
+        } else if (button == 0 && Screen.hasShiftDown() && Known.visible(t) && SketchCarry.offers(book.parent(), t)) {
             SketchCarry.take(book.parent(), t);
         } else if (button == 0 || button == 1) {
             book.recipes(t, button == 0 ? Look.MAKING : Look.USING);
@@ -113,7 +114,7 @@ abstract class ThingPage {
         if (RecipeKeys.MAKING.matches(keyCode, scanCode)) book.recipes(t, Look.MAKING);
         else if (RecipeKeys.USING.matches(keyCode, scanCode)) book.recipes(t, Look.USING);
         else if (RecipeKeys.MARK.matches(keyCode, scanCode)) Jotter.mark(t);
-        else if (keyCode == GLFW.GLFW_KEY_P) Jotter.goal(t, Jotter.goalFor(t) + 1);
+        else if (keyCode == GLFW.GLFW_KEY_P && Known.visible(t)) Jotter.goal(t, Jotter.goalFor(t) + 1);
         else return false;
         return true;
     }

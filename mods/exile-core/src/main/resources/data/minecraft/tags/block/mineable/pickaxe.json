@@ -145,14 +145,50 @@
     "exile_core:cast_iron_trapdoor",
     "exile_core:cast_iron_lantern",
     "exile_core:raw_tin_block",
-    {"id": "exile_core:resonance_distributor", "required": false},
-    {"id": "exile_core:resonance_solar_collector", "required": false},
-    {"id": "exile_core:lunar_well", "required": false},
-    {"id": "exile_core:resonance_lightning_rod", "required": false},
-    {"id": "exile_core:soul_furnace", "required": false},
-    {"id": "exile_core:resonance_reclaimer", "required": false},
-    {"id": "exile_core:geothermal_crucible", "required": false},
-    {"id": "exile_core:leyline_tap", "required": false},
-    {"id": "exile_core:resonance_rune", "required": false}
+    {
+      "id": "exile_core:resonance_distributor",
+      "required": false
+    },
+    {
+      "id": "exile_core:resonance_solar_collector",
+      "required": false
+    },
+    {
+      "id": "exile_core:lunar_well",
+      "required": false
+    },
+    {
+      "id": "exile_core:resonance_lightning_rod",
+      "required": false
+    },
+    {
+      "id": "exile_core:soul_furnace",
+      "required": false
+    },
+    {
+      "id": "exile_core:resonance_reclaimer",
+      "required": false
+    },
+    {
+      "id": "exile_core:geothermal_crucible",
+      "required": false
+    },
+    {
+      "id": "exile_core:leyline_tap",
+      "required": false
+    },
+    {
+      "id": "exile_core:resonance_rune",
+      "required": false
+    },
+    "exile_core:mill_runner",
+    {
+      "id": "exile_core:reinforced_fluid_tank",
+      "required": false
+    },
+    {
+      "id": "exile_core:laminated_fluid_tank",
+      "required": false
+    }
   ]
 }

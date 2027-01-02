@@ -100,21 +100,14 @@ public final class Scan {
     /** Reads the block at {@code pos} for {@code p}; returns the element symbols shown (empty for an unknown thing). */
     public static List<String> scan(ServerPlayer p, ServerLevel level, BlockPos pos) {
         place(p, level, pos);
-        var state = com.cybersicilian.exile_core.matter.MaterialBlocks.exposed(level, pos, level.getBlockState(pos));
-        Item item = state.getBlock().asItem();
-        boolean blocks = com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED;
-        if (item == Items.AIR && !blocks) return List.of();
-        var blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        var surface = com.cybersicilian.exile_core.matter.MaterialBlocks.surface(level,pos,state);
-        Makeup makeup = blocks ? surface.map(com.cybersicilian.exile.rules.matter.Material::makeup)
-                .orElseGet(()->MakeupData.of(blockId)) : MakeupData.of(item);
-        if (makeup.isEmpty() && item != Items.AIR) makeup = MakeupData.of(item);
+        Item item = level.getBlockState(pos).getBlock().asItem();
+        if (item == Items.AIR) return List.of();
+        Makeup makeup = MakeupData.of(item);
         Progress progress = ExileXp.of(p).progress();
         ElementChart chart = ElementChartData.chart();
         List<String> shown = new ArrayList<>();
         double x = pos.getX() + 0.5, y = pos.getY() + 1.1, z = pos.getZ() + 0.5;
-        List<String> constituents = blocks && makeup.isEmpty() ? MakeupData.constituents(blockId) : makeup.elements();
-        for (String symbol : constituents) {
+        for (String symbol : makeup.elements()) {
             if (chart.element(symbol).isEmpty()) continue;
             shown.add(symbol);
             ElementChartData.Entry entry = ElementChartData.entries().get(symbol);
@@ -122,8 +115,7 @@ public final class Scan {
         }
         if (shown.isEmpty()) return shown;
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.4f);
-        String key = FIRST + surface.map(com.cybersicilian.exile.rules.matter.Material::id)
-                .orElseGet(()->(item == Items.AIR ? blockId : BuiltInRegistries.ITEM.getKey(item)).toString());
+        String key = FIRST + BuiltInRegistries.ITEM.getKey(item);
         if (!progress.seen(key)) {
             ExileXp.awardFirst(p, Skill.ARCANA, XP * (1 + item.getDefaultInstance().getRarity().ordinal()), key);
         }

@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPS",
+    "BCDB",
+    "RAAR"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:actuator"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    },
+    "A": {
+      "item": "exile_core:actuator"
+    },
+    "B": {
+      "item": "create:depot"
+    },
+    "D": {
+      "item": "exile_core:bronze_spring"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_installation_split_anvil",
+    "count": 1
+  }
+}

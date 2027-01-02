@@ -106,10 +106,11 @@ public final class GreatCauldron implements FormedBehaviour, MachinePanelSource 
     @Override public boolean ticks() { return true; }
 
     @Override public void serverTick(FormedMachine m) {
-        if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), 5) == 0
-                && WaterSupply.ready(m) && !vat(m).map(AlchemistCauldronBlockEntity::hasLiquid).orElse(false)
-                && ServiceWork.refillDue(m))
-            KeptUse.pos(m, VAT).ifPresent(at -> WaterSupply.refill(m, at));
+        if (Math.floorMod(m.level().getGameTime() + m.controllerPos().asLong(), 5) != 0) return;
+        var vessel = vat(m).orElse(null);
+        if (vessel != null && !vessel.hasLiquid() && WaterSupply.ready(m) && ServiceWork.refillDue(m))
+            WaterSupply.refill(m, vessel.getBlockPos());
+        CauldronWork.refresh(m, vessel);
     }
 
     @Override public List<MachineSettings.Def> settings() { return List.of(MachineSettings.TRANSFER); }

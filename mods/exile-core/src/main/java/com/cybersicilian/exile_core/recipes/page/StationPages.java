@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.crafting.RecipeRack;
 import com.cybersicilian.exile_core.crafting.StationAssignments;
 import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.ledger.client.LedgerRecipes;
+import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.Things;
 import java.util.ArrayList;
@@ -27,7 +28,7 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * The crafting grid's recipes, sorted by the station that makes them ({@code exile/stations}): your own hands (the
- * inventory's one cell) and the crafting stump. There is no crafting table in the pack, so vanilla's Crafting
+ * inventory's unlocked grid) and the crafting stump. There is no crafting table in the pack, so vanilla's Crafting
  * category gives way to these: each recipe is drawn on the station's own surface, and a stump recipe that reaches into
  * the outer ring says so, with what an inlaid cell costs.
  */
@@ -112,23 +113,29 @@ final class StationPages {
         int[] ownCells();
     }
 
-    /** Your own grid: one cell, one ingredient. */
+    /** The compact single-input pages are already filed under By Hand. Keep the original id for saved plans. */
+    @Nullable
+    static Page handDiagram(Leaf leaf, PageKind hand) {
+        if (!(leaf instanceof OwnStump stump) || stump.hasHandPage() || stump.inputs().isEmpty()) return null;
+        return new Hand(hand, stump.id(), stump.grid());
+    }
+
     static final class Hand extends Page implements OwnGrid {
-        private final Things input;
-        private final Things output;
+        private final Grid grid;
+        private final int side;
 
         Hand(PageKind category, ResourceLocation id, Grid grid) {
             super(category, id, 92, 30);
-            Things in = Things.EMPTY;
-            for (Things i : grid.cells()) if (!i.isEmpty()) { in = i; break; }
-            this.input = in;
-            this.output = grid.output();
-            inputs.add(input);
-            outputs.add(output);
+            this.grid = grid;
+            for (Things i : grid.cells()) if (!i.isEmpty()) inputs.add(i);
+            outputs.add(grid.output());
+            side = inputs.size() == 1 ? 1 : grid.outerCells() > 0 ? 3 : 2;
+            width += (side - 1) * 18;
+            height += (side - 1) * 18;
         }
 
         @Override
-        public int[] ownCells() { return new int[]{0}; }
+        public int[] ownCells() { return side == 1 ? new int[]{0} : grid.ownCells(); }
 
         @Override
         public boolean byHand() { return true; }
@@ -138,11 +145,22 @@ final class StationPages {
 
         @Override
         protected void draw(PageSheet w) {
-            w.addDrawable(6, 7, 16, 16, (g, mx, my, d) -> HAND_ICON.draw(g, 0, 0));
-            w.addTooltipText(List.of(tr("hand.tip")), 6, 7, 16, 16);
-            w.addSlot(input, 26, 6);
-            w.addTexture(Plate.EMPTY_ARROW, 46, 7);
-            w.addSlot(output, 70, 6);
+            int mid = height / 2;
+            w.addDrawable(6, mid - 8, 16, 16, (g, mx, my, d) -> HAND_ICON.draw(g, 0, 0));
+            w.addTooltipText(List.of(tr(side == 3 ? "fill.ring" : "hand.tip")), 6, mid - 8, 16, 16);
+            if (side == 1) w.addSlot(inputs.getFirst(), 26, 6);
+            else {
+                for (int i = 0; i < grid.cells().size(); i++) {
+                    int cell = grid.slot(i), col = cell % grid.side(), row = cell / grid.side();
+                    if (row < side && col < side) w.addSlot(grid.cells().get(i), 26 + col * 18, 6 + row * 18);
+                }
+                if (grid.shapeless()) {
+                    w.addTexture(Plate.SHAPELESS, width - 46, 4);
+                    w.addTooltipText(List.of(tr("stump.shapeless")), width - 46, 4, 9, 8);
+                }
+            }
+            w.addTexture(Plate.EMPTY_ARROW, width - 46, mid - 8);
+            w.addSlot(grid.output(), width - 22, mid - 9);
         }
     }
 
@@ -253,6 +271,7 @@ final class StationPages {
         }
 
         Grid grid() { return grid; }
+        boolean hasHandPage() { return byHandToo; }
 
         static String tagName(StationAssignments.Cost cost) {
             ResourceLocation t = cost.tag().location();

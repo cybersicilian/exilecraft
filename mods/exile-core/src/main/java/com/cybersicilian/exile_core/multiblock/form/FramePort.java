@@ -35,7 +35,7 @@ record FramePort(FormedConnection link, BlockState state, InterfacePlan plan,
         if (role!=first && role!=second || !FrameSocket.allows(link.master(),pos,role,side)
                 || !(be.original().getBlock() instanceof MachineFrame)) return null;
         var m=link.master();
-        var plan=FramePlans.get(m.definition(),m.spec());
+        var plan=FramePlans.fitted(m);
         String key=switch (role) {
             case SHAFT -> "crank";
             case DYNAMO -> "receiver";
@@ -79,7 +79,14 @@ record FramePort(FormedConnection link, BlockState state, InterfacePlan plan,
         var m=link.master();
         if (kept==null) return FormedItemFaces.at(link.level(),target);
         if (capability(Capabilities.ItemHandler.BLOCK)==null) return null;
-        var store=new LivePorts.Items(keptAccess(Capabilities.ItemHandler.BLOCK),
+        var stations=HusbandryStations.bindings(m);
+        var store=new LivePorts.Items(new LivePorts.Access<>() {
+            @Override public <R> R use(R fallback,Function<IItemHandler,R> action) {
+                if (!stations.equals(HusbandryStations.bindings(m))) return fallback;
+                var storage=HusbandryStations.combined(m,capability(Capabilities.ItemHandler.BLOCK));
+                return storage==null?fallback:action.apply(storage);
+            }
+        },
                 () -> MachineSettings.feeds(m), () -> MachineSettings.ejects(m), m.governor());
         return new LivePorts.Items(new LivePorts.Bound<>(store,this::open),()->true,()->true,new LivePorts.Limits() {
             @Override public boolean permits(ItemStack stack) { return link.behaviour().acceptsFeed(m,stack); }
@@ -102,12 +109,12 @@ record FramePort(FormedConnection link, BlockState state, InterfacePlan plan,
     boolean open() {
         if (rates.delivering) return false;
         var target=switch (role) {
-            case DYNAMO -> com.cybersicilian.exile.rules.wiring.SignalProgram.Target.RECEIVER;
+            case DYNAMO, OPTICAL -> com.cybersicilian.exile.rules.wiring.SignalProgram.Target.RECEIVER;
             case SHAFT -> com.cybersicilian.exile.rules.wiring.SignalProgram.Target.RUN;
             default -> com.cybersicilian.exile.rules.wiring.SignalProgram.Target.valueOf(role.name());
         };
         return link.open() && FrameSignals.permits(link.master(),target) && !part.isRemoved() && part.fitted() && part.rack().revision(face)==revision && part.rack().rates(face)==rates && part.getBlockState()==state
                 && link.level().getBlockEntity(link.pos())==part
-                && FramePlans.get(link.master().definition(),link.master().spec())==plan;
+                && FramePlans.fitted(link.master())==plan;
     }
 }

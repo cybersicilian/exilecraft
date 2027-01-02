@@ -28,6 +28,8 @@ public final class FormClient {
             e.registerBlockEntityRenderer(FormRegistry.MASTER_BE.get(), FormedMasterRenderer::new);
             e.registerBlockEntityRenderer(FormRegistry.PART_BE.get(), FacadeRenderer::new);
             e.registerBlockEntityRenderer(FormRegistry.INFO_BE.get(), InfoPanelRenderer::new);
+            IntakeRotor.register(e);
+            e.registerBlockEntityRenderer(com.cybersicilian.exile_core.multiblock.form.UpgradeLine.ENTITY.get(), LineRenderer::new);
         });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> Minecraft.getInstance().getResourceManager()
                 .listResources(FOLDER, file -> file.getPath().endsWith(".json")).keySet().forEach(file -> {

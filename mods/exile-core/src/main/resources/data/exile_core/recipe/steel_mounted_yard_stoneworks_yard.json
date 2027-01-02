@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPS",
+    "RAAR",
+    "BCDB",
+    "SPPS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:screws/steel"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "A": {
+      "item": "create:belt_connector"
+    },
+    "B": {
+      "item": "create:mechanical_bearing"
+    },
+    "D": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "exile_core:steel_mounted_yard_stoneworks_yard",
+    "count": 1
+  }
+}

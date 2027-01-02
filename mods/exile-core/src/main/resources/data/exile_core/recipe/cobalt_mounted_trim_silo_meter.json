@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPPS",
+    "A B A",
+    "RCDER",
+    "A B A",
+    "SPPPS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:silo_meter"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "exile_core:cobalt_rod"
+    },
+    "B": {
+      "item": "exile_core:steel_spring"
+    },
+    "D": {
+      "item": "create:electron_tube"
+    },
+    "E": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_trim_silo_meter",
+    "count": 1
+  }
+}

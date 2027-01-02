@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.latex;
 
 import com.cybersicilian.exile_core.multiblock.form.KeptStores;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
@@ -13,6 +14,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.PanelControl;
 import com.cybersicilian.exile_core.multiblock.panel.QueueView.Status;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.Tag;
 import com.cybersicilian.exile_core.multiblock.form.OrderBook;
@@ -70,10 +72,10 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * </ol>
  * Power (#2618): Act 7 runs on electricity, so the press draws FE through the <b>power</b> block behind it (a copper
  * block: any FE wire or connector feeds it, {@link FormedEnergyFaces}), as the lumber mill does. The racks dry in the
- * open air and cost nothing. Bowls: latex is tapped into a bowl, so each latex the tank takes gives its bowl back, into
+ * open air and cost nothing. Bowls: latex is tapped into a bowl, so each newly paid latex gives its bowl back on pressing, into
  * the output barrel, else the intake, else onto the ground by the tank.
  * Latex comes from rubber taps (exile-wilderness, Act 3). Checked every {@link #CYCLE_TICKS}, shortened by speed
- * upgrades. Unformed, the barrels and the tank stand as they were; batches on the racks and the charge are lost.
+ * upgrades. Unformed, the barrels and tank remain; pending paid items and charge are returned. Old batches with no provenance cannot mint new ingredients.
  */
 public final class LatexWorks implements FormedBehaviour, MachinePanelSource, QueuedProcessor {
     @Override public boolean acceptsFeed(FormedMachine machine,ItemStack stack) {
@@ -138,7 +140,7 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
     @Override
     public boolean ticks() { return true; }
 
-    private static final String DRYING = "drying_batches";
+    private static final String DRYING = "drying_batches", ESCROW = "latex_paid_inputs";
 
     @Override public QueuedProcessor.Line production(FormedMachine m) {
         var level = (ServerLevel) m.level();
@@ -186,9 +188,17 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
         if (MachineSettings.running(m)) {
             int jobs = PanelControl.jobs(m, ups.jobs());
             boolean queued = OrderBook.enabled(m);
-            if (!queued || m.data().getInt(HANGING) > 0) work(m, level, jobs, ups);
-            if (queued) OrderBook.run(m);
+            int before = m.data().getInt(HANGING);
+            if (!queued || before > 0) work(m, level, jobs, ups);
+            if (queued) {
+                OrderBook.run(m);
+            } else if (before > 0) {
+                // Intake can fill free hooks while earlier batches dry or wait for the press.
+                int room = rackLimit(m, jobs, ups) - m.data().getInt(HANGING);
+                if (room > 0) hang(m, level, Spec.of(m.definition()), room);
+            }
         }
+        sample(m, level, Spec.of(m.definition()));
         m.changed();
     }
 
@@ -225,6 +235,26 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
                 pressed++;
             }
             if (pressed == 0) return shortCharge ? Step.NO_POWER : Step.OUTPUT_FULL;
+            var returned = new BowlRoutes();
+            // Older saves have no escrow and precede all newly hung batches.
+            var escrow = m.data().getList(ESCROW, Tag.TAG_COMPOUND);
+            int legacy = Math.max(0, hanging - escrow.size());
+            int redeemed = Math.max(0, pressed - legacy);
+            IItemHandler intake = items(m, level, INTAKE);
+            for (int i = 0; i < redeemed && !escrow.isEmpty(); i++) {
+                var row = escrow.getCompound(0);
+                escrow.remove(0);
+                var bowl = ItemStack.parseOptional(level.registryAccess(), row.getCompound("container"));
+                if (!bowl.isEmpty()) {
+                    if (intake != null) returned.add(giveBack(m, level, intake, bowl.copy()));
+                    else {
+                        returned.add(new Distribution(0, 0, bowl.getCount()));
+                        Containers.dropItemStack(level, m.controllerPos().getX() + 0.5, m.controllerPos().getY() + 1, m.controllerPos().getZ() + 0.5, bowl.copy());
+                    }
+                    flow.output().add(bowl);
+                }
+            }
+            if (escrow.isEmpty()) m.data().remove(ESCROW); else m.data().put(ESCROW, escrow);
             m.data().putInt(HANGING, hanging - pressed);
             if (pressed == ready && !later.isEmpty()) {
                 var next = (CompoundTag) later.remove(0);
@@ -233,8 +263,13 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
                 if (later.isEmpty()) m.data().remove(DRYING);
             }
             MachineRecord.add(m, pressed);
+            MachineActivity.emit(m, "latex_press", Math.clamp(m.data().getInt(PERIOD), 12, 48),
+                    cell(m, PRESS).orElse(null), cell(m, OUTPUT).orElse(null),
+                    new ItemStack(spec.sheet()), pressed, -1, (long) pressed * fe);
+            sample(m, level, spec);
             ProcessWork.commit(m,Math.clamp(m.data().getInt(PERIOD),12,48),flow.input(),flow.output(),
                     ProcessWork.Destination.CHUTE);
+            returned.publish(m, spec, Math.clamp(m.data().getInt(PERIOD), 12, 48));
             level.playSound(null, cell(m, PRESS).orElse(m.controllerPos()), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4f, 1.4f);
             m.changed();
             return Step.PRESSED;
@@ -262,7 +297,11 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
                 var need = new FluidStack(Fluids.WATER, spec.waterMb());
                 var drained = water.drain(need, IFluidHandler.FluidAction.EXECUTE);
                 if (drained.getAmount() != spec.waterMb() || !FluidStack.isSameFluidSameComponents(need, drained)) {
-                    if (!drained.isEmpty()) water.fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                    if (!drained.isEmpty()) {
+                        int back=water.fill(drained.copy(), IFluidHandler.FluidAction.EXECUTE);
+                        drained.shrink(Math.clamp(back,0,drained.getAmount()));
+                        com.cybersicilian.exile_core.multiblock.form.ServiceReserve.returnToTank(m,drained);
+                    }
                     restore(m, level, intake, paid);
                     noWater = true;
                     break;
@@ -270,9 +309,16 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
                 flow.input().fluid(drained, drained.getAmount());
             }
             flow.input().addAll(paid);
+            // Retain the exact paid stacks until pressing; their bowls are returned only on completion.
+            var row = new CompoundTag();
+            var inputs = new ListTag();
+            for (var stack : paid) inputs.add(stack.save(level.registryAccess()));
+            row.put("inputs", inputs);
             var bowls = new ItemStack(spec.container(), spec.perSheet());
-            flow.output().add(bowls);
-            giveBack(m, level, intake, bowls);
+            if (!bowls.isEmpty()) row.put("container", bowls.save(level.registryAccess()));
+            var escrow = m.data().getList(ESCROW, Tag.TAG_COMPOUND);
+            escrow.add(row);
+            m.data().put(ESCROW, escrow);
             batches++;
         }
         if (batches == 0) return noWater ? Step.NO_WATER : Step.NO_LATEX;
@@ -295,6 +341,10 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
             m.data().put(DRYING, later);
         }
         ProcessWork.chute(m, Math.min(spec.dryTicks(), 60), flow);
+        int interval = Math.min(spec.dryTicks(), 60);
+        MachineActivity.emit(m, "latex_hang", interval, cell(m, INTAKE).orElse(null), m.controllerPos(),
+                new ItemStack(spec.latex()), batches * spec.perSheet(), hanging, (long) batches * spec.waterMb());
+        sample(m, level, spec);
         level.playSound(null, m.controllerPos(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.6f, 0.8f);
         m.changed();
         return Step.HUNG;
@@ -307,9 +357,13 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
     }
 
     private static int rackLimit(FormedMachine m, int jobs, UpgradeStats ups) {
-        int places = Math.max(1, rackCells(m)) * Math.max(1, jobs);
-        // A fractional extra place needs one hook even on a short rack.
-        return (int) Math.ceil(places * ups.capacity());
+        int base=rackCells(m);
+        // Each complete drying harp supplies two distinct hooks per course.
+        // Rebuilding, pausing or disconnecting one never deletes a paid batch.
+        int extra=com.cybersicilian.exile_core.multiblock.form.RackGrid.workCells(m,"auxiliary_chamber","D").size();
+        long installed=(long) base+extra;
+        long requested=(long) Math.ceil((double) base*Math.max(1,jobs)*ups.capacity());
+        return Math.clamp(Math.min(installed,requested),0,Integer.MAX_VALUE);
     }
 
     @Nullable
@@ -336,7 +390,8 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
     }
 
     private static boolean outletReady(@Nullable IItemHandler out, Spec spec) {
-        return out != null && ItemHandlerHelper.insertItemStacked(out, new ItemStack(spec.sheet()), true).isEmpty();
+        return spec.sheet() != Items.AIR && out != null
+                && ItemHandlerHelper.insertItemStacked(out, new ItemStack(spec.sheet()), true).isEmpty();
     }
 
     static int rackCells(FormedMachine m) { return m.layout().cellsOf(RACKS).size(); }
@@ -349,16 +404,66 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
         return (int) Math.ceil(spec.fePerSheet() * MachinePanels.upgrades(m).stats().fuel());
     }
 
-    /** The tapped latex's bowls go back: into the output barrel, else the intake, else onto the ground by the tank. */
-    private static void giveBack(FormedMachine m, ServerLevel level, IItemHandler intake, ItemStack bowls) {
-        if (bowls.isEmpty()) return;
+    // Drying batches remain authoritative, including when a refit removes hooks.
+    private static void sample(FormedMachine m, ServerLevel level, Spec spec) {
+        var state = new CompoundTag();
+        int hanging = m.data().getInt(HANGING);
+        long now = level.getGameTime();
+        int price = feFor(m, spec);
+        boolean open = outletReady(m, level, spec);
+        int available = availableLatex(m, level, spec);
+        boolean wet = waterReady(m, level, spec);
+        state.putInt("rack_slots", rackLimit(m));
+        state.putInt("latex_per_sheet", spec.perSheet());
+        state.putInt("water_mb", spec.waterMb());
+        state.putInt("fe_per_sheet", price);
+        state.putInt("available", available);
+        state.putBoolean("water_ready", wet);
+        state.putBoolean("outlet_ready", open);
+        state.putString("sheet", BuiltInRegistries.ITEM.getKey(spec.sheet()).toString());
+        state.putString("status", !MachineSettings.running(m) ? "held"
+                : hanging > 0 ? (now < m.data().getLong(DRY_AT) ? "drying"
+                    : !open ? "output_full" : charge(m) < price ? "no_power" : "ready")
+                : available < spec.perSheet() ? "no_latex" : !wet ? "no_water" : "supplied");
+        MachineActivity.sample(m, state);
+    }
+
+    private record Distribution(int output, int intake, int dropped) {}
+
+    private static final class BowlRoutes {
+        int output, intake, dropped;
+
+        void add(Distribution route) {
+            output += route.output();
+            intake += route.intake();
+            dropped += route.dropped();
+        }
+
+        void publish(FormedMachine m, Spec spec, int ticks) {
+            var item = new ItemStack(spec.container());
+            if (output > 0) MachineActivity.emit(m, "side", ticks, m.controllerPos(), cell(m, OUTPUT).orElse(null),
+                    item, output, -1, 0);
+            if (intake > 0) MachineActivity.emit(m, "bowl_return", ticks, m.controllerPos(), cell(m, INTAKE).orElse(null),
+                    item, intake, -1, 0);
+            if (dropped > 0) MachineActivity.emit(m, "bowl_drop", ticks, m.controllerPos(), m.controllerPos().above(),
+                    item, dropped, -1, 0);
+        }
+    }
+
+    /** Restore uses the same route but never publishes a paid bowl return. */
+    private static Distribution giveBack(FormedMachine m, ServerLevel level, IItemHandler intake, ItemStack bowls) {
+        if (bowls.isEmpty()) return new Distribution(0, 0, 0);
+        int all = bowls.getCount();
         IItemHandler out = items(m, level, OUTPUT);
         ItemStack left = out == null ? bowls : ItemHandlerHelper.insertItemStacked(out, bowls, false);
+        int remaining = left.getCount();
         left = ItemHandlerHelper.insertItemStacked(intake, left, false);
+        int toDrop = left.getCount();
         if (!left.isEmpty()) {
             BlockPos at = m.controllerPos().above();
             Containers.dropItemStack(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, left);
         }
+        return new Distribution(all - remaining, remaining - toDrop, toDrop);
     }
 
     static int count(IItemHandler h, Item item) {
@@ -410,6 +515,26 @@ public final class LatexWorks implements FormedBehaviour, MachinePanelSource, Qu
     @Nullable
     static IItemHandler items(FormedMachine m, Level level, String part) {
         return cell(m, part).filter(level::isLoaded).map(p -> KeptStores.access(m,Capabilities.ItemHandler.BLOCK,p)).orElse(null);
+    }
+
+    /** Return only inputs whose containers have not already been returned. Water remains consumed. */
+    @Override
+    public void unforming(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level)) return;
+        var escrow = m.data().getList(ESCROW, Tag.TAG_COMPOUND);
+        // Clear before any drops, so a second callback cannot redeem the same rows.
+        m.data().remove(ESCROW);
+        com.cybersicilian.exile_core.multiblock.form.ServiceReserve.recover(m,CHARGE);
+
+        for (var entry : escrow) {
+            var inputs = ((CompoundTag) entry).getList("inputs", Tag.TAG_COMPOUND);
+            for (var raw : inputs) {
+                var stack = ItemStack.parseOptional(level.registryAccess(), (CompoundTag) raw);
+                if (!stack.isEmpty()) Containers.dropItemStack(level, m.controllerPos().getX() + 0.5,
+                        m.controllerPos().getY() + 1, m.controllerPos().getZ() + 0.5, stack);
+            }
+        }
+        m.changed();
     }
 
     @Override

@@ -25,15 +25,21 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The Alchemy bench's block entity: it holds nothing itself, and is here so the bench can stand up the recipe-card rack
+ * The Alchemy bench's block entity: it keeps the courier's refused loads and prepaid liquid and stands up the recipe-card rack
  * ({@link RackHost}) as the apothecary's hub (Ian, 2026-12-03). Picks go to {@link ApothecaryBench#pick}. Its plate opens
  * the apothecary's panel ({@link ApothecaryPanel}), and while it runs its courier fills and bottles the room's
  * cauldrons ({@link ApothecaryHub}, #2675); that state lives in the panel's attachment. Under the top it keeps a
  * {@link Shelf} (#1863), drawn where its things stand and lent to the room as any container.
  */
-@KeepsState.Exempt("keeps nothing on its item: the rack, the apothecary's courier in its panel attachment, and a shelf that "
-        + "spills when it is broken")
-public final class AlchemyBenchBlockEntity extends BlockEntity implements RackHost, MachineHost.Hosted, Shows, TableShelf.Host {
+public final class AlchemyBenchBlockEntity extends BlockEntity implements RackHost, MachineHost.Hosted, Shows, TableShelf.Host, KeepsState {
+    /** The shelf and ordinary carries spill separately. Preserve prepaid water and any refused parcel. */
+    @Override public boolean changedByRemoval() { return true; }
+
+    @Override
+    public CompoundTag travelling(BlockEntity be, CompoundTag saved, HolderLookup.Provider registries) {
+        return ApothecaryHub.travelling(new ApothecaryPanel(this).data(), registries);
+    }
+
     /** How often the plate is read again while nothing is clicked. */
     private static final long PLATE_TICKS = 100;
 
@@ -66,6 +72,11 @@ public final class AlchemyBenchBlockEntity extends BlockEntity implements RackHo
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         shelf.load(tag, registries);
+        if (tag.contains("ApothecaryMeasure") || tag.contains("ApothecaryParcel")) {
+            var data = new ApothecaryPanel(this).data();
+            CourierWater.restore(data, tag);
+            VialDelivery.restore(data, tag, worldPosition, registries);
+        }
     }
 
     @Override

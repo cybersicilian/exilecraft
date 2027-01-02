@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.silo;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
@@ -92,6 +93,15 @@ public final class GrainSiloGameTest {
             ItemStack wheat = new ItemStack(Items.WHEAT, stackSize);
             behaviour.use(master, GrainSilo.HATCH, player, InteractionHand.MAIN_HAND, wheat, top);
             behaviour.use(master, GrainSilo.HATCH, player, InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT, 40), top);
+            var oldGrain = master.data().getCompound(SiloStore.TAG).copy();
+            var oldMoves = MachineActivity.events(master.data(), level.getGameTime()).size();
+            int cap = GrainSilo.capacity(master);
+            h.assertTrue(MachineActivity.state(master.data()).getInt("capacity") == cap, "current fitted limit");
+            h.assertTrue(GrainSilo.sight(master, 1) && !GrainSilo.sight(master, 1), "changed limit reports once");
+            h.assertTrue(oldGrain.equals(master.data().getCompound(SiloStore.TAG))
+                    && oldMoves == MachineActivity.events(master.data(), level.getGameTime()).size(),
+                    "a smaller sight maximum cannot trim paid grain or replay a transfer");
+            GrainSilo.sight(master, cap);
             h.assertTrue(wheat.isEmpty(), "a stack of wheat pours in at the hatch");
             h.assertTrue(SiloStore.read(master.data(), level.registryAccess()).count() == stackSize + 40, "the silo holds what was poured");
 
@@ -129,6 +139,13 @@ public final class GrainSiloGameTest {
             h.assertTrue(intake.extractItem(0, 1, false).isEmpty(), "nothing comes out of the hatch");
             h.assertTrue(spout.insertItem(0, new ItemStack(Items.WHEAT), false).getCount() == 1, "nothing goes in at the chute");
             ItemStack funnelled = spout.extractItem(0, 16, false);
+            var transfers=MachineActivity.events(master.data(),level.getGameTime());
+            var movement=transfers.getLast();
+            h.assertTrue(movement.getString("type").equals("silo_out") && movement.getInt("count")==16
+                    && movement.getLong("value")==40 && movement.getString("item").equals("minecraft:wheat"),
+                    "the real chute withdrawal has to keep the post-action amount and grain");
+            h.assertTrue(transfers.stream().filter(e -> e.getString("type").equals("silo_in")
+                    && e.getLong("value")==56 && e.getInt("count")==16).count()==1,"only the actual 16 wheat entered");
             var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
             h.assertTrue(scene.outputs().size() == 1 && scene.outputs().getFirst().units() == 16
                     && scene.outputs().getFirst().sample().is(Items.WHEAT), "only the actual drawn grain leaves the chute");

@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -20,6 +21,7 @@ import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import com.cybersicilian.exile_core.sky.LocalSky;
+import com.cybersicilian.exile_core.sky.SkySight;
 import com.google.gson.JsonObject;
 import java.util.List;
 import java.util.Optional;
@@ -95,7 +97,7 @@ public final class DaylightBreeder implements StockMachine {
     }
 
     static void save(FormedMachine m, FormedStock s) {
-        s.write(m.data(), STOCK, m.level().registryAccess());
+        s.write(m, STOCK, BLANKET, "");
         m.changed();
     }
 
@@ -106,6 +108,8 @@ public final class DaylightBreeder implements StockMachine {
         int got = Math.min(Math.max(0, n), tritium(m));
         if (got > 0) {
             m.data().putInt(TRITIUM, tritium(m) - got);
+            MachineActivity.emit(m, "tritium_out", 10, m.controllerPos(), null, ItemStack.EMPTY, got, -1, tritium(m));
+            if (m.level() instanceof ServerLevel server) observe(m, server);
             m.changed();
         }
         return got;
@@ -182,21 +186,47 @@ public final class DaylightBreeder implements StockMachine {
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
-        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
-        PanelReadings.schedule(m, NEXT, now, MachinePanels.upgrades(m).stats().ticks(breedTicks()));
-        if (!MachineSettings.running(m) || LocalSky.nightAt(level, m.controllerPos())) return;
-        if (shaded(m).isEmpty() && !breed(m)) return;
-        int rows = Bays.count(m);
-        for (int row = 1; row <= rows; row++) {
-            if (clearRow(m, level, row) && !breed(m)) break;
+        boolean due = WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS);
+        if (due) {
+            PanelReadings.schedule(m, NEXT, now, MachinePanels.upgrades(m).stats().ticks(breedTicks()));
+            if (MachineSettings.running(m) && !LocalSky.nightAt(level, m.controllerPos())) {
+                boolean space = shaded(m).isPresent() || breed(m, 0);
+                int rows = Bays.count(m);
+                for (int row = 1; space && row <= rows; row++)
+                    if (clearRow(m, level, row)) space = breed(m, row);
+            }
         }
+        if (due || Math.floorMod(now + m.controllerPos().asLong(), 20) == 0 || MachineActivity.state(m.data()).isEmpty())
+            if (observe(m, level)) m.changed();
     }
 
-    /** One breeding: one lithium off the blanket becomes one tritium, when there is lithium and room. True if it bred. */
-    public static boolean breed(FormedMachine m) {
+    private static boolean observe(FormedMachine m, ServerLevel level) {
+        var state = new net.minecraft.nbt.CompoundTag();
+        var at = m.controllerPos();
+        int rows = Bays.count(m), mask = shaded(m).isEmpty() ? 1 : 0;
+        boolean night = LocalSky.nightAt(level, at);
+        for (int row = 1; row <= rows; row++)
+            if (clearRow(m, level, row)) mask |= 1 << row;
+        state.putInt("rows", rows);
+        state.putInt("clear_rows", mask);
+        state.putInt("tritium", tritium(m));
+        state.putInt("limit", tritiumCap());
+        state.putBoolean("night", night);
+        String status = !MachineSettings.running(m) ? "held" : night ? "night" : mask == 0 ? "shaded"
+                : tritium(m) >= tritiumCap() ? "full" : stock(m).count() == 0 ? "empty" : "collecting";
+        state.putString("status", status);
+        if (!night && mask != 0) SkySight.target(state, "sun", SkySight.at(level, at).sun(), m.rotation());
+        return MachineActivity.sample(m, state);
+    }
+
+    /** Direct calls refer to the original blanket. A numbered row pays only when clear. */
+    public static boolean breed(FormedMachine m) { return breed(m, 0); }
+
+    private static boolean breed(FormedMachine m, int row) {
         FormedStock s = stock(m);
         if (s.count() == 0 || tritium(m) >= tritiumCap()) return false;
         var lithium=new ProcessWork.Batch().add(s.kind(),1);
+        var paid = s.kind().copyWithCount(1);
         s.use(1);
         // Collector rows work on the same tick. Combine only their paid lithium.
         var previous=ProcessWork.Job.read(m.data(),m.level().registryAccess());
@@ -204,6 +234,8 @@ public final class DaylightBreeder implements StockMachine {
             for (var g:previous.inputs()) lithium.add(g.sample(),g.units());
         ProcessWork.commit(m,PanelReadings.period(m,breedTicks()),lithium,new ProcessWork.Batch());
         m.data().putInt(TRITIUM, tritium(m) + 1);
+        MachineActivity.emit(m, "breed", Math.min(60, PanelReadings.period(m, breedTicks())),
+                m.controllerPos(), row == 0 ? null : Bays.at(m, 0, 2, row), paid, 1, row, tritium(m));
         MachineRecord.add(m, 1);
         save(m, s);
         return true;

@@ -13,6 +13,15 @@ final class FittedRecipes {
     static final String MORTAR = "#exile_core:mortar", CLAY = "#exile_core:pottery/clay";
     private FittedRecipes() {}
 
+    static String metalFastener(boolean hasScrews) {
+        return hasScrews ? SCREWS : "minecraft:iron_nugget";
+    }
+
+    static boolean metalStock(String id) {
+        return id.endsWith("_ingot") || id.startsWith("#c:ingots/") || id.startsWith("#c:plates/")
+                || id.endsWith("_sheet") || id.endsWith("_plate") || id.endsWith(":iron_bars");
+    }
+
     static String text(JsonElement e) {
         return e != null && e.isJsonPrimitive() && e.getAsJsonPrimitive().isString() ? e.getAsString() : "";
     }
@@ -77,6 +86,12 @@ final class FittedRecipes {
         r.add("pattern", pattern);
         r.add("key", key);
         return r;
+    }
+
+    static JsonObject metalLeaf(JsonObject source, JsonElement stock, String fastener, String... rows) {
+        JsonObject leaf = fitted(source, stock, 1, rows);
+        leaf.getAsJsonObject("key").add("C", ingredient(fastener));
+        return leaf;
     }
 
     static JsonObject cut(JsonObject source, int count, String tool, JsonElement... materials) {

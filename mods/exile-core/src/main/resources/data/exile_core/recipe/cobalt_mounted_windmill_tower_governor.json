@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPAPS",
+    "RB BR",
+    " RDC ",
+    " PEP ",
+    " S S "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:steel_gear"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "create:mechanical_bearing"
+    },
+    "B": {
+      "item": "exile_core:cobalt_rod"
+    },
+    "D": {
+      "item": "create:shaft"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_windmill_tower_governor",
+    "count": 1
+  }
+}

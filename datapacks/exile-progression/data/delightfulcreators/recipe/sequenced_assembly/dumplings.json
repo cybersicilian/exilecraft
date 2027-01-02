@@ -47,21 +47,7 @@
           "item": "delightfulcreators:incomplete_dumplings"
         },
         {
-          "children": [
-            {
-              "tag": "c:foods/raw_chicken"
-            },
-            {
-              "tag": "c:foods/raw_pork"
-            },
-            {
-              "tag": "c:foods/raw_beef"
-            },
-            {
-              "tag": "exile_core:foraged_mushrooms"
-            }
-          ],
-          "type": "neoforge:compound"
+          "tag": "exile_core:dumpling_filling"
         }
       ],
       "results": [

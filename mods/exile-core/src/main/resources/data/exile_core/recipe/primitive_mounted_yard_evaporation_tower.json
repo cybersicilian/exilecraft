@@ -1,0 +1,23 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "SCS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:rope_hinge"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "create:hand_crank"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_evaporation_tower",
+    "count": 1
+  }
+}

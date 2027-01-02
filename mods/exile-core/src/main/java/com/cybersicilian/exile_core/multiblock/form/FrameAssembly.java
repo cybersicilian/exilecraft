@@ -51,6 +51,7 @@ final class FrameAssembly {
     static boolean fits(FormedPartBlockEntity part,InterfacePlan plan,BlockPos offset,int turn) {
         if (!part.fitted() || !part.masterPos().equals(part.getBlockPos())) return false;
         var rack=part.rack();
+        if (rack.annex()) return false;
         for (var side:rack.faces()) {
             var role=rack.role(side);
             if (role!=Role.FRAME && !allows(plan,offset,turn,side,role)) return false;
@@ -59,6 +60,7 @@ final class FrameAssembly {
     }
 
     private static boolean available(BlockPos at, ServerPlayer actor,Direction face,Role role) {
+        if (role==Role.OPTICAL && !com.cybersicilian.exile_core.compat.laser.DirectBeams.lensesAvailable()) return false;
         for (var site:FramePlans.sites(face)) if (site.accepts(at,actor,face,role)) return true;
         return false;
     }
@@ -77,13 +79,20 @@ final class FrameAssembly {
                 || !level.mayInteract(actor,at) || stack!=actor.getItemInHand(hand)) return ItemInteractionResult.FAIL;
         var old=level.getBlockEntity(at) instanceof FormedPartBlockEntity be && be.fitted()
                 ? be.rack().item(side) : ItemStack.EMPTY;
+        if (install && stack.getItem() instanceof FrameTool tool && tool.rack()
+                || staged && level.getBlockEntity(at) instanceof FormedPartBlockEntity existing
+                && existing.fitted() && existing.rack().annex())
+            return annex(actor,state,at,side,stack,old,install);
         if ((sample || stack.isEmpty()) && level.getBlockEntity(at) instanceof FormedPartBlockEntity target && target.fitted()) {
             var rack=target.rack();
             var role=rack.role(side);
             var site=SiteFrames.resolve(actor.serverLevel(),at,side,role);
             boolean controlled=site!=null && target.masterPos().equals(site.origin())
                     && (role==Role.INPUT || role==Role.OUTPUT);
-            boolean bound=role.rated() && NativeAccess.link(target,side)!=null;
+            var link=role.rated() || !sample && role==Role.SIGNAL ? NativeAccess.link(target,side):null;
+            boolean bound=link!=null && ControllerRights.permits(actor,link.root(),ControllerRights.Action.OPERATE)
+                    && (!link.design().service()
+                    || ServicePosts.permitted(actor,target.masterPos(),link.design()));
             if ((controlled || bound) && actor.mayBuild() && level.mayInteract(actor,target.masterPos())) {
                 if (sample) {
                     if (!rack.teach(side,stack,actor.isShiftKeyDown())) return ItemInteractionResult.FAIL;
@@ -91,8 +100,12 @@ final class FrameAssembly {
                             ?"exile_core.face.denied":"exile_core.face.allowed",stack.getHoverName()),true);
                     return ItemInteractionResult.SUCCESS;
                 }
+                if (stack.isEmpty() && (DockInterlock.toggle(actor,link) || AssemblerCells.toggle(actor,link)))
+                    return ItemInteractionResult.SUCCESS;
                 if (!actor.isShiftKeyDown()) {
-                    FaceConsole.open(actor,null,target,side);
+                    if (bound && role==Role.SIGNAL && !link.design().service())
+                        NativeSignals.describe(actor,link);
+                    else FaceConsole.open(actor,null,target,side);
                     return ItemInteractionResult.SUCCESS;
                 }
             }
@@ -100,7 +113,8 @@ final class FrameAssembly {
         if (sample) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (stack.isEmpty()) {
             if (level.getBlockEntity(at) instanceof FormedPartBlockEntity part
-                    && (SiteFrames.open(actor,part,side) || NativeAccess.panel(actor,part,side)))
+                    && (SiteFrames.open(actor,part,side) || NativeAccess.panel(actor,part,side)
+                    || ServicePosts.explain(actor,part,side)))
                 return ItemInteractionResult.SUCCESS;
             if (!old.isEmpty()) actor.displayClientMessage(old.getHoverName(),true);
             return ItemInteractionResult.SUCCESS;
@@ -111,11 +125,26 @@ final class FrameAssembly {
             var item=(FacadeItem)FacadeItem.recovered(stack).getItem();
             var site=SiteFrames.prepare(actor.serverLevel(),at,side,item.role());
             var nativeSite=site==null?NativeFrames.prepare(actor.serverLevel(),at,side,item.role()):null;
+            if (nativeSite!=null && !StagingDeck.permits(actor.serverLevel(),nativeSite,at,side)) {
+                actor.displayClientMessage(Component.translatable("exile_core.frame.clearance"),true);
+                return ItemInteractionResult.FAIL;
+            }
             if (nativeSite!=null) {
+                if (!ControllerRights.permits(actor,nativeSite.at(),ControllerRights.Action.FIT))
+                    return ItemInteractionResult.FAIL;
+                if (nativeSite.layout().service() && !ServicePosts.permitted(actor,nativeSite.at(),nativeSite.layout()))
+                    return ItemInteractionResult.FAIL;
                 nativeKey=nativeSite.layout().key();
                 site=nativeSite.at();
             }
             if (site!=null) owner=site;
+            if (item instanceof FrameTool tool && site!=null
+                    && !(nativeSite!=null && nativeSite.layout().service()
+                          ? StationTools.accepts(nativeSite.layout().drawing().block(),tool)
+                          : RackFit.accepts(actor.serverLevel(),site,tool))) {
+                actor.displayClientMessage(Component.literal("This installation cannot use "+stack.getHoverName().getString()),true);
+                return ItemInteractionResult.SUCCESS;
+            }
             if (!FrameSocket.clear(level,at,side) || !level.mayInteract(actor,owner)
                     || staged && level.getBlockEntity(at) instanceof FormedPartBlockEntity prior
                         && (!prior.masterPos().equals(owner) || !prior.nativeDesign().equals(nativeKey))
@@ -140,9 +169,52 @@ final class FrameAssembly {
             part.nativeDesign(nativeKey);
             part.set(owner,state,null);
         }
-        if (staged && !level.mayInteract(actor,part.masterPos())) return ItemInteractionResult.FAIL;
+        if (staged && (!level.mayInteract(actor,part.masterPos()) || !part.nativeDesign().isEmpty()
+                && !ControllerRights.permits(actor,part.masterPos(),ControllerRights.Action.FIT))) return ItemInteractionResult.FAIL;
         var rack=part.rack();
         rack.replace(side,install?FacadeItem.recovered(stack):ItemStack.EMPTY);
+        pay(actor,at,stack,old,install);
+        if (!install && rack.faces().stream().allMatch(f->rack.role(f)==Role.FRAME))
+            level.setBlock(at,MachineFrame.loose(state),FormService.QUIET);
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    /** A rack is a player-built structure. Recovery never depends on an unbroken link. */
+    private static ItemInteractionResult annex(ServerPlayer actor,BlockState state,BlockPos at,Direction side,
+                                                ItemStack stack,ItemStack old,boolean install) {
+        var level=actor.serverLevel();
+        if (side==null || !side.getAxis().isHorizontal()) return ItemInteractionResult.FAIL;
+        var prior=level.getBlockEntity(at) instanceof FormedPartBlockEntity part && part.fitted()?part.rack():null;
+        if (MachineFrame.staged(state) && (prior==null || !prior.annex())) return ItemInteractionResult.FAIL;
+        if (stack.isEmpty() || install && (actor.isShiftKeyDown() || ItemStack.isSameItemSameComponents(stack,old))) {
+            if (prior!=null) RackGrid.inspect(actor,at,side,prior);
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (!actor.mayBuild() || prior!=null && !prior.canRefit(actor,!install))
+            return ItemInteractionResult.FAIL;
+        if (install) {
+            if (!(stack.getItem() instanceof FrameTool tool) || !FrameSocket.clear(level,at,side))
+                return ItemInteractionResult.FAIL;
+            var bracket=prior==null?null:prior.bracket();
+            boolean replacing=prior!=null && prior.module(side) instanceof FrameTool previous && previous.rack();
+            if (tool.rack() ? bracket!=null && !replacing : bracket==null || replacing
+                    || tool.grade().compareTo(bracket.grade())>0) {
+                actor.displayClientMessage(Component.literal("Fit one Upgrade Rack first. Match or exceed the assembly's grade."),true);
+                return ItemInteractionResult.SUCCESS;
+            }
+        } else if (!FormService.isTool(stack) || old.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (prior==null && !level.setBlock(at,state.setValue(MachineFrame.STAGED,true),FormService.QUIET))
+            return ItemInteractionResult.FAIL;
+        if (!(level.getBlockEntity(at) instanceof FormedPartBlockEntity part)) {
+            if (prior==null) level.setBlock(at,state,FormService.QUIET);
+            return ItemInteractionResult.FAIL;
+        }
+        if (prior==null) {
+            part.set(at,state,null);
+            part.rack().commission(actor);
+        }
+        var rack=part.rack();
+        rack.replace(side,install?stack:ItemStack.EMPTY);
         pay(actor,at,stack,old,install);
         if (!install && rack.faces().stream().allMatch(f->rack.role(f)==Role.FRAME))
             level.setBlock(at,MachineFrame.loose(state),FormService.QUIET);

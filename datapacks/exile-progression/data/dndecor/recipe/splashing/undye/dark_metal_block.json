@@ -1,4 +1,70 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:black_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:blue_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:brown_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:cyan_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:gray_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:green_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_blue_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_gray_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:lime_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:magenta_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:orange_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:pink_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:purple_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:red_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:white_dark_metal_block"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:yellow_dark_metal_block"
+    }
+  ],
   "type": "create:splashing",
   "ingredients": [
     [

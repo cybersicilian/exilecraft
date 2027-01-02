@@ -16,7 +16,7 @@
       "type": "neoforge:components",
       "items": "farmersdelight:bone_broth",
       "components": {
-        "minecraft:item_name": "Soup Stock"
+        "minecraft:item_name": "{\"text\":\"Soup Stock\"}"
       }
     },
     {

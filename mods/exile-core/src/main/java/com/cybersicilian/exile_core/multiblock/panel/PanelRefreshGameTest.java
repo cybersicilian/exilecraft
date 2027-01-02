@@ -51,6 +51,8 @@ public final class PanelRefreshGameTest {
                 "progress or snapshot changed");
         var orders = shown.recipe().orders();
         h.assertTrue(orders != null && orders.revision() == 17 && orders.active() == 2 && orders.rows().size() == 1
+                && orders.find(new java.util.UUID(1, 17)).orElseThrow().position() == 0
+                && orders.find(new java.util.UUID(1, 18)).isEmpty()
                 && orders.rows().getFirst().gate() == QueueView.Gate.NO_SIGNAL
                 && orders.rows().getFirst().filter().getCount() == 1
                 && orders.rows().getFirst().mode() == QueueView.Mode.MAINTAIN, "lost order during refresh");
@@ -169,7 +171,7 @@ public final class PanelRefreshGameTest {
         var name = Component.literal("Mill");
         var in = new MachinePanel.Buffer(stack, .5f, 0, false, name, MachinePanel.Buffer.PUT);
         var row = new QueueView.Row(1, 0, name, stack.copyWithCount(1), 8, 8, QueueView.Mode.MAINTAIN, 1,
-                QueueView.Gate.NO_SIGNAL, QueueView.Status.STOCKED);
+                QueueView.Gate.NO_SIGNAL, QueueView.Status.STOCKED, new java.util.UUID(1, 17));
         var orders = new QueueView(17, true, 8, 2, 4, true, true, false, true, 4, name, List.of(row));
         return new MachinePanel(BlockPos.ZERO, name, MachinePanel.Era.MILL,
                 MachinePanel.State.of(MachinePanel.Kind.WORKING, name), List.of(),

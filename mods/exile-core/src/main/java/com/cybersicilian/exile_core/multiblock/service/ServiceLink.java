@@ -24,7 +24,7 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
     static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     static ResourceLocation id(BlockState state) { return BuiltInRegistries.BLOCK.getKey(state.getBlock()); }
 
-    static ResourceLocation host(ServerLevel level, BlockPos pos) {
+    public static ResourceLocation host(ServerLevel level, BlockPos pos) {
         if (!level.isLoaded(pos)) return null;
         var be = level.getBlockEntity(pos);
         if (be instanceof FormedPartBlockEntity p) {
@@ -42,12 +42,14 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
         return id(level.getBlockState(pos));
     }
 
-    static boolean isolated(ServerLevel level, BlockPos pos) {
+    public static boolean isolated(ServerLevel level, BlockPos pos) {
         var lever = level.getBlockState(pos.above());
         return lever.is(Blocks.LEVER) && lever.getValue(net.minecraft.world.level.block.LeverBlock.POWERED);
     }
 
-    static ServiceLink from(ServerLevel level, BlockPos core, Direction side) {
+    public static boolean supports(ResourceLocation host) { return ServiceBook.current().hosts().contains(host); }
+
+    public static ServiceLink from(ServerLevel level, BlockPos core, Direction side) {
         if (side == null || !side.getAxis().isHorizontal() || !level.isLoaded(core)
                 || !(level.getBlockState(core).getBlock() instanceof ServiceCore) || isolated(level, core)) return null;
         var eye = core.relative(side.getOpposite());
@@ -112,6 +114,7 @@ public record ServiceLink(BlockPos core, BlockPos target, Direction side, Resour
                 effects.add(module.at(link.effectiveTier(level, module)).effect());
             }
         }
-        return effects == null ? UpgradeStats.NONE : UpgradeStats.of(effects);
+        return com.cybersicilian.exile_core.multiblock.form.RackBanks.apply(level,pos,
+                effects == null ? UpgradeStats.NONE : UpgradeStats.of(effects));
     }
 }

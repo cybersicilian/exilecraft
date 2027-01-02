@@ -17,6 +17,19 @@ class PlateSightTest {
         return new Plate(BlockPos.ZERO,facing,MachinePanel.Era.HEARTH,List.of(),mount);
     }
 
+    @Test void controlSoundsAreOutsideTheMountedCellInEveryRotation() {
+        var origin = new BlockPos(40, 102, 40);
+        for (var facing : Direction.Plane.HORIZONTAL) {
+            var offset = BlockPos.ZERO.relative(facing, 4).above();
+            var cell = origin.offset(offset);
+            var plate = new Plate(offset, facing, MachinePanel.Era.HEARTH, List.of(), new Mount(.8f, .125f, .25f));
+            var sound = plate.soundPosition(cell);
+            assertEquals(cell.relative(facing), BlockPos.containing(sound));
+            assertEquals(cell.getY() + .625, sound.y, 1e-6);
+            assertEquals(.75, sound.subtract(Vec3.atCenterOf(cell)).dot(Vec3.atLowerCornerOf(facing.getNormal())), 1e-6);
+        }
+    }
+
     @Test void rotatedRaisedAndInsetWorktopsProjectTheSamePoints() {
         for (var facing:Direction.Plane.HORIZONTAL) for (var mount:List.of(
                 Mount.FULL,Mount.ofTexels(.55f,9,1.5f),Mount.ofTexels(.42f,6,2))) {

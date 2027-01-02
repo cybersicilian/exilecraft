@@ -50,7 +50,52 @@
       "cost": 1,
       "recovery": 90,
       "output": "minecraft:quartz",
-      "count": 2
+      "count": 2,
+      "alternatives": [
+        {
+          "input": "minecraft:smooth_quartz",
+          "cost": 1,
+          "recovery": 98,
+          "output": "minecraft:quartz",
+          "count": 2
+        },
+        {
+          "input": "minecraft:chiseled_quartz_block",
+          "cost": 1,
+          "recovery": 96,
+          "output": "minecraft:quartz",
+          "count": 2
+        },
+        {
+          "input": "minecraft:quartz_slab",
+          "cost": 2,
+          "recovery": 90,
+          "output": "minecraft:quartz",
+          "count": 2
+        },
+        {
+          "input": "minecraft:quartz_bricks",
+          "cost": 1,
+          "recovery": 98,
+          "output": "minecraft:quartz",
+          "count": 2
+        },
+        {
+          "input": "minecraft:amethyst_block",
+          "cost": 2,
+          "recovery": 108,
+          "output": "minecraft:amethyst_shard",
+          "count": 5
+        },
+        {
+          "input": "ae2:certus_quartz_crystal",
+          "cost": 3,
+          "recovery": 104,
+          "output": "ae2:certus_quartz_dust",
+          "count": 3,
+          "requires_mod": "ae2"
+        }
+      ]
     },
     "mechanism": "press",
     "model": "exile_core:formed/quartz_splitter",

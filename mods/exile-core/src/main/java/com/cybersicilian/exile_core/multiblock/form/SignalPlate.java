@@ -35,10 +35,15 @@ final class SignalPlate {
     }
 
     Step evaluate(InstrumentReadings local,ServerLevel level,FormedPartBlockEntity part,Direction face) {
+        return step(local==null ? null:local::read,level,part,face);
+    }
+
+    Step step(java.util.function.Function<String,SignalValue> local,ServerLevel level,
+              FormedPartBlockEntity part,Direction face) {
         nextWire=null;
         if (invalid || local==null) return new Step(memory,SignalValue.MISSING);
         return program.evaluate(memory,ref->{
-            if (ref.startsWith("@")) return local.read(ref);
+            if (ref.startsWith("@")) return local.apply(ref);
             if (nextWire==null) nextWire=SignalCircuit.sample(level,part.getBlockPos(),face);
             return nextWire.value(ref);
         });

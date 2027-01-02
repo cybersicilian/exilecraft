@@ -1,0 +1,140 @@
+{
+  "legacy/oritech:deep_drill_block/deep_drill_block/horizontal": {
+    "block": "oritech:deep_drill_block",
+    "kind": "oritech",
+    "orientation": "horizontal",
+    "height": 0,
+    "plan": {
+      "controller": "C",
+      "layers": [
+        [
+          "F F",
+          "F F",
+          "FFF"
+        ],
+        [
+          " C ",
+          "   ",
+          "   "
+        ]
+      ],
+      "frame": "F",
+      "choices": {
+        "C": [
+          "oritech:deep_drill_block"
+        ]
+      },
+      "required": [],
+      "blocked": [],
+      "minimum_grade": "cobalt",
+      "grades": [
+        "cobalt",
+        "duratium"
+      ],
+      "ports": {
+        "output": "controller"
+      },
+      "controls": [
+        "panel"
+      ],
+      "arrangements": [
+        [
+          {
+            "role": "panel",
+            "offset": [
+              -1,
+              -1,
+              0
+            ],
+            "face": [
+              0,
+              -1
+            ]
+          },
+          {
+            "role": "output",
+            "offset": [
+              1,
+              -1,
+              0
+            ],
+            "face": [
+              0,
+              -1
+            ]
+          },
+          {
+            "role": "output",
+            "offset": [
+              -1,
+              -1,
+              1
+            ],
+            "face": [
+              -1,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "role": "panel",
+            "offset": [
+              0,
+              -1,
+              2
+            ],
+            "face": [
+              0,
+              1
+            ]
+          },
+          {
+            "role": "output",
+            "offset": [
+              -1,
+              -1,
+              0
+            ],
+            "face": [
+              -1,
+              0
+            ]
+          },
+          {
+            "role": "output",
+            "offset": [
+              -1,
+              -1,
+              1
+            ],
+            "face": [
+              -1,
+              0
+            ]
+          }
+        ]
+      ]
+    },
+    "sides": {
+      "output": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    },
+    "work": {
+      "action": "MINE",
+      "slots": "positions",
+      "feed": [],
+      "receipts": [
+        0
+      ],
+      "fluids": -1,
+      "gauge": "",
+      "divisor": 1,
+      "bay": []
+    }
+  }
+}

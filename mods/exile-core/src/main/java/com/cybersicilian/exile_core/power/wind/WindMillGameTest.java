@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.power.wind;
 
 import com.cybersicilian.exile_core.multiblock.form.Fittings;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
@@ -23,19 +24,14 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/**
- * The formed windmill (#2700, {@link WindMill}): the tower mill built from {@code exile/multiblocks/windmill.json} and
- * struck forms; before that its windmill bearing gives no speed, after it the mill under open sky gives the windshaft
- * its speed ({@link WindShafts}, what Create's bearing generates), and a block standing in the sails' sweep stops it
- * with the panel pointing at that block. Skipped where Create's bearing is not loaded.
- */
+/** Retired towers remain recoverable. Standalone bearings use native sail counts. */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class WindMillGameTest {
     private WindMillGameTest() {}
 
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_windmill", timeoutTicks = 200)
-    public static void aFormedMillTurnsItsWindshaftUntilTheSweepIsBlocked(GameTestHelper h) {
+    public static void aRestoredMillTurnsItsWindshaftUntilTheSweepIsBlocked(GameTestHelper h) {
         if (!FormGameTest.placeable(WindMill.ID)) {
             ExileCore.LOGGER.warn("WindMillGameTest skipped: {} is not placeable here (no Create?)", WindMill.ID);
             h.succeed();
@@ -50,9 +46,10 @@ public final class WindMillGameTest {
         BlockState bearing = level.getBlockState(shaft);
         h.assertTrue(bearing.hasProperty(BlockStateProperties.FACING), "the windshaft cell holds no facing bearing: " + bearing);
         level.setBlockAndUpdate(shaft, bearing.setValue(BlockStateProperties.FACING, Direction.SOUTH));   // out of the cap's front
-        h.assertTrue(WindShafts.speed(level, shaft) == 0f, "a windmill bearing outside a formed mill gives speed");
-
-        h.assertTrue(FormGameTest.strike(h, f) == FormService.Outcome.FORMED, "the tower mill built from its file did not form");
+        h.assertTrue(!WindShafts.owned(level.getBlockEntity(shaft)), "a loose bearing was claimed");
+        h.assertTrue(FormGameTest.strike(h, f) != FormService.Outcome.FORMED, "the retired tower formed anew");
+        com.cybersicilian.exile_core.multiblock.form.WindSaveFixture.restore(h, f.controller());
+        h.assertTrue(WindShafts.owned(level.getBlockEntity(shaft)), "the restored shaft has no exclusive owner");
         if (!(h.getBlockEntity(f.controller()) instanceof FormedMasterBlockEntity master)) {
             h.fail("no master after forming the windmill");
             return;
@@ -74,12 +71,53 @@ public final class WindMillGameTest {
                         "a block in the sails' sweep did not stop the mill: " + WindMill.read(master)))
                 .thenExecute(() -> {
                     WindMill.Reading r = WindMill.read(master);
+                    var pose = MachineActivity.state(master.data());
+                    h.assertTrue("sweep".equals(pose.getString("status")) && pose.getFloat("rpm") == 0
+                            && pose.getInt("ramp") == 0 && pose.getLong("at") == MachineActivity.local(master, blocker).asLong(),
+                            "moving blades swept through a solid block");
                     h.assertTrue(r.halt() == WindMill.Halt.SWEEP && blocker.equals(r.at()),
                             "the stopped mill doesn't point at the block in its sweep: " + r);
                     level.removeBlock(blocker, false);
                     FormGameTest.clear(h, f);
                 })
                 .thenSucceed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_windmill", timeoutTicks = 200)
+    public static void nativeSailsDriveALooseBearing(GameTestHelper h) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("create")) {
+            h.succeed();
+            return;
+        }
+        Sails.run(h);
+    }
+
+    private static final class Sails {
+        static void run(GameTestHelper h) {
+            var world = h.getLevel();
+            var at = h.absolutePos(new BlockPos(5,5,5));
+            var block = com.simibubi.create.AllBlocks.WINDMILL_BEARING.get();
+            world.setBlockAndUpdate(at,block.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.SOUTH));
+            var bearing = (com.simibubi.create.content.contraptions.bearing.WindmillBearingBlockEntity) world.getBlockEntity(at);
+            h.assertTrue(bearing != null && !WindShafts.owned(bearing), "loose shaft has a legacy owner");
+            h.assertTrue(bearing.getGeneratedSpeed()==0, "bare bearing generated power");
+            var hub = at.south();
+            world.setBlockAndUpdate(hub,Blocks.OAK_LOG.defaultBlockState());
+            for (var side : List.of(Direction.UP, Direction.DOWN, Direction.WEST, Direction.EAST)) {
+                for (int n=1;n<=4;n++) world.setBlockAndUpdate(hub.relative(side,n), Blocks.WHITE_WOOL.defaultBlockState());
+            }
+            var joint = new net.minecraft.world.phys.AABB(hub.offset(-4,-4,0)).minmax(new net.minecraft.world.phys.AABB(hub.offset(4,4,0)));
+            world.addFreshEntity(new com.simibubi.create.content.contraptions.glue.SuperGlueEntity(world,joint));
+            bearing.assemble();
+            h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(bearing.isRunning() && Math.abs(bearing.getGeneratedSpeed())>0,
+                        "native sails failed to rotate"))
+                .thenExecute(() -> {
+                    h.assertTrue(WindShafts.speed(world,at)==0 && !WindShafts.owned(bearing), "second wind authority");
+                    bearing.disassemble();
+                    h.assertTrue(!bearing.isRunning() && bearing.getGeneratedSpeed()==0, "loose shaft kept power after disassembly");
+                }).thenSucceed();
+        }
     }
 
     /**

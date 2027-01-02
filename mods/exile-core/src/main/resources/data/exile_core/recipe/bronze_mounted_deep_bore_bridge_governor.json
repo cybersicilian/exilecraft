@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "BAAS",
+    "RCDP",
+    " AP "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:bronze_gear"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "exile_core:bronze_wire"
+    },
+    "D": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_deep_bore_bridge_governor",
+    "count": 1
+  }
+}

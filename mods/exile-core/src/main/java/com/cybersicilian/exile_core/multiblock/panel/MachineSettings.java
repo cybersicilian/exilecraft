@@ -80,7 +80,7 @@ public final class MachineSettings {
                 && Signal.accepts(get(machine,REDSTONE),site==Input.HIGH);
         int redstone = get(machine, REDSTONE);
         if (redstone == 0) return true;
-        return Signal.accepts(redstone, powered(machine));
+        return admits(machine,redstone==1);
     }
 
     /** The State band for a machine {@link #running} stops: held from its panel, or waiting on its redstone setting (#2582). */
@@ -111,7 +111,10 @@ public final class MachineSettings {
         var site=machine.signalInput();
         if (site!=Input.LEGACY) return new Signal(site==Input.HIGH ? 15 : 0,false,site!=Input.UNAVAILABLE);
         var master=framed(machine);
-        if (master!=null) return new Signal(FrameTelemetry.wired(master) ? 15 : 0, frameDemand(machine));
+        if (master!=null) {
+            var input=FrameTelemetry.strength(master);
+            return new Signal(input.orElse(0), input.isPresent() && frameDemand(machine), input.isPresent());
+        }
         Level level = machine.level();
         int strength = 0;
         for (BlockPos cell : machine.signalCells()) {
@@ -133,13 +136,22 @@ public final class MachineSettings {
         return false;
     }
 
-    /** Hot path for work and transport. Stop at the first source without sampling a meter. */
-    public static boolean powered(PanelHost machine) {
+    /** Both polarities need a valid reading. Never treat an unknown level as a low one. */
+    public static boolean admits(PanelHost machine,boolean high) {
         var site=machine.signalInput();
-        if (site!=Input.LEGACY) return site==Input.HIGH;
-        if (frameDemand(machine)) return true;
+        if (site!=Input.LEGACY) return site!=Input.UNAVAILABLE && (site==Input.HIGH)==high;
         var master=framed(machine);
-        if (master!=null) return FrameTelemetry.wired(master);
+        if (master!=null) {
+            var input=FrameTelemetry.strength(master);
+            return input.isPresent() && (input.getAsInt()>0 || frameDemand(machine))==high;
+        }
+        return legacyPower(machine)==high;
+    }
+
+    public static boolean powered(PanelHost machine) { return admits(machine,true); }
+
+    private static boolean legacyPower(PanelHost machine) {
+        if (frameDemand(machine)) return true;
         Level level = machine.level();
         for (BlockPos cell : machine.signalCells()) {
             if (level.isLoaded(cell) && level.hasNeighborSignal(cell)) return true;

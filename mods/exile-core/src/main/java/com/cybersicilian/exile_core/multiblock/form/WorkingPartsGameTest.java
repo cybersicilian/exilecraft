@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
+import com.cybersicilian.exile_core.dressing.SifterMesh;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.RecipeSkills;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
@@ -26,6 +27,41 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class WorkingPartsGameTest {
     private WorkingPartsGameTest() {}
 
+    @GameTest(template = "empty", batch = "working_parts", timeoutTicks = 200)
+    public static void meshSetsRecovery(GameTestHelper h) {
+        var id = ResourceLocation.parse("exile_core:gravel_riddle");
+        var level = h.getLevel();
+        for (var grade : SifterMesh.values()) {
+            var block = BuiltInRegistries.BLOCK.getOptional(grade.id).orElseThrow();
+            var frame = FormGameTest.build(h, id, FormGameTest.hammer());
+            try {
+                h.setBlock(frame.controller(), block);
+                var at = h.absolutePos(frame.controller());
+                var outcome = FormGameTest.strikeAt(h, frame.controller(), frame.hammer());
+                h.assertTrue(outcome == FormService.Outcome.FORMED, grade + " failed to form");
+                var master = (FormedMasterBlockEntity)level.getBlockEntity(at);
+                var job = (HandProcess) FormBehaviours.of(id).orElseThrow();
+                var port = job.ports(master);
+                var bed = port.read().get();
+                bed.load(new ItemStack(Items.GRAVEL, 6), 64);
+                port.save().accept(bed);
+                job.work(master, level);
+                job.work(master, level);
+                var spent = port.read().get();
+                h.assertTrue(spent.count() == 3 && spent.table().size() == 1
+                        && ItemStack.matches(spent.table().getFirst(), new ItemStack(Items.FLINT)), grade + " wrong catch");
+                h.assertTrue(master.data().getInt("stroke_period") == grade.ticks, grade + " wrong timing");
+                var side = frame.placed().keySet().stream().filter(p -> !p.equals(frame.controller()))
+                        .filter(p -> h.getBlockState(p).is(FormRegistry.PART.get())).findFirst().orElseThrow();
+                level.destroyBlock(h.absolutePos(side), true);
+                h.assertBlockPresent(block, frame.controller());
+            } finally {
+                FormGameTest.clear(h, frame);
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest(template = "empty", batch = "working_parts", timeoutTicks = 300)
     public static void eachFittingHasACraftAndReturns(GameTestHelper h) {
         var level = h.getLevel();
@@ -42,7 +78,7 @@ public final class WorkingPartsGameTest {
             var def = MultiblockTable.INSTANCE.get(id).orElseThrow();
             var pattern = def.pattern();
             var options = pattern.keys().get(pattern.controller());
-            if (options == null || options.size() != 1 || options.getFirst().kind() != BlockMatcher.Kind.EXACT) continue;
+            if (options == null || options.isEmpty() || options.getFirst().kind() != BlockMatcher.Kind.EXACT) continue;
             var socket = ResourceLocation.parse(options.getFirst().value());
             String name = socket.getPath();
             if (!socket.getNamespace().equals(ExileCore.MODID) || !WorkingParts.NAMES.contains(name)) continue;

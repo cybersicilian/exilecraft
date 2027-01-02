@@ -82,6 +82,12 @@ public final class CuringRack {
     /** What hangs on hook {@code i} (empty when none), for the renderers. */
     public ItemStack cut(int i) { return cuts[i]; }
 
+    /** Raw elapsed days and measured effective cool days. Detached racks are outside the
+     * chamber view. A wheel or waxed cut keeps the original rest and grade rules. */
+    public long daysOnHook(int i) { return hooks[i]==null ? 0 : hooks[i].hungDays(); }
+    public double coolDays(int i) { return hooks[i]==null ? 0 : hooks[i].coolDays(); }
+    public long lastSampleDay(int i) { return hooks[i]==null ? 0 : hooks[i].lastDay(); }
+
     /** Whether hook {@code i}'s cut is still curing: it turns in the draught; a cured cut and a heavy wheel hang still. */
     public boolean curing(int i) { return hooks[i] != null && !hooks[i].cured() && !rests(cuts[i]); }
 

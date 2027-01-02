@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "celestech:gravitational_collapser"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/root",
+  "display": {
+    "icon": {
+      "id": "celestech:gravitational_collapser"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.install_gravitational_collapser"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.install_gravitational_collapser.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "celestech:gravitational_collapser",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

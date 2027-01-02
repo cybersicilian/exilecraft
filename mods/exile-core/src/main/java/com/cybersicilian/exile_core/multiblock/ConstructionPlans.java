@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.multiblock;
 
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.google.gson.JsonObject;
+import com.cybersicilian.exile_core.multiblock.form.FrameDrawings;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -24,8 +25,9 @@ public final class ConstructionPlans {
 
     public static BlockPlan resolve(MultiblockDefinition def, ToIntFunction<String> carried) {
         Map<String, List<String>> tags = new HashMap<>();
-        return BlockPlan.of(def.pattern(), controllerBlock(def),
+        var resolved = BlockPlan.of(def.pattern(), controllerBlock(def),
                 tag -> tags.computeIfAbsent(tag, ConstructionPlans::tagMembers), ConstructionPlans::known, carried);
+        return FrameDrawings.allocate(def, resolved, carried);
     }
 
     /** How many of each block (by id) the player's inventory holds as items. */

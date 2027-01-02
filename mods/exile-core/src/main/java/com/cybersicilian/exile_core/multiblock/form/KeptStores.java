@@ -65,6 +65,7 @@ public final class KeptStores extends SavedData {
         var plan=master.unforming() || !master.sealedStores()?null:FramePlans.get(master.definition(),master.spec());
         if (plan!=null) for (var cell:master.layout().kept())
             if (plan.ports().containsValue(cell.part())) next.add(master.worldPos(cell).asLong());
+        if (plan!=null) HusbandryStations.claims(master,server,next);
         if (was==null && next.isEmpty() || next.equals(was)) return;
         var changed=new LongOpenHashSet();
         if (was!=null) for (long p:was) {
@@ -78,6 +79,7 @@ public final class KeptStores extends SavedData {
         if (next.isEmpty()) index.claims.remove(controller);
         else index.claims.put(controller,next);
         index.setDirty();
+        if (!master.unforming() && was!=null && !changed.isEmpty()) master.invalidateFaces();
         for (long p:changed) {
             var pos=BlockPos.of(p);
             if (server.isLoaded(pos)) server.invalidateCapabilities(pos);

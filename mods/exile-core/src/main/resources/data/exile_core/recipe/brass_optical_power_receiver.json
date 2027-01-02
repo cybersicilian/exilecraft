@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SBS","ACA"," P "],"key":{"C":{"item":"exile_core:brass_power_receiver"},"P":{"tag":"c:plates/brass"},"S":{"tag":"c:screws/brass"},"A":{"item":"exile_core:sapphire_glass_pane"},"B":{"item":"exile_core:ruby_rod"}},"result":{"id":"exile_core:brass_optical_power_receiver","count":1}}

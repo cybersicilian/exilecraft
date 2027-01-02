@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.reach;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
@@ -76,10 +77,32 @@ public final class RiftStabilizer implements FormedBehaviour, MachinePanelSource
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level) || !(m instanceof BlockEntity be)
                 || Math.floorMod(level.getGameTime() + m.controllerPos().asLong(), 20) != 0) return;
-        boolean ready = BeamCharge.covers(be, ServiceWork.cost(m, CROSS_FE)) && rift(m, level).isPresent();
-        if (ready == m.data().getBoolean("gate_ready")) return;
-        m.data().putBoolean("gate_ready", ready);
-        m.changed();
+        var target = window(m, level);
+        if (report(m, level, target, be, ServiceWork.cost(m, CROSS_FE))) m.changed();
+    }
+
+    /** The anchors can settle only around a real, unambiguous natural opening. */
+    private static boolean report(FormedMachine m, ServerLevel level, Window target, BlockEntity be, long cost) {
+        var sample = new net.minecraft.nbt.CompoundTag();
+        long charge = BeamCharge.get(be);
+        sample.putLong("charge", charge);
+        sample.putLong("limit", CHARGE_FE);
+        sample.putLong("cost", cost);
+        String status = target.reason();
+        if (target.reach() != null) {
+            sample.putString("reach", target.reach().id);
+            sample.putLong("window", MachineActivity.local(m, target.opening()).asLong());
+            status = level.getServer().getLevel(target.reach().dimension) == null ? "no_level"
+                    : charge < cost ? "no_beam" : "ready";
+        }
+        sample.putString("status", status);
+        boolean ready = "ready".equals(status);
+        boolean changed = MachineActivity.sample(m, sample);
+        if (ready != m.data().getBoolean("gate_ready")) {
+            m.data().putBoolean("gate_ready", ready);
+            changed = true;
+        }
+        return changed;
     }
 
     @Override
@@ -91,23 +114,26 @@ public final class RiftStabilizer implements FormedBehaviour, MachinePanelSource
             Cue.read(sp, reading(m, level, sp));
             return ItemInteractionResult.CONSUME;
         }
-        Optional<Reach> reach = rift(m, level);
-        if (reach.isEmpty()) {
+        Window target = window(m, level);
+        long cost = ServiceWork.cost(m, CROSS_FE);
+        if (m instanceof BlockEntity port && report(m, level, target, port, cost)) m.changed();
+        if (target.reach() == null) {
             Cue.no(sp, hit.getBlockPos(), Why.MISSING);
             ExileHints.fire(sp, "exile_frontier:reach_guide", "window", HintTip.Where.of(level.getBlockState(hit.getBlockPos()), hit.getBlockPos()));
             return ItemInteractionResult.CONSUME;
         }
-        long cost = ServiceWork.cost(m, CROSS_FE);
         // A real crossing is held even before the first beam charge arrives.
         ExileHints.fire(sp, HINT, "formed");
         if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, cost)) {
             Cue.no(sp, m.controllerPos(), Why.EMPTY);
             return ItemInteractionResult.CONSUME;
         }
-        if (ReachTravel.enter(sp, reach.get())) {
+        if (ReachTravel.enter(sp, target.reach())) {
+            com.cybersicilian.exile_core.progress.OperatorCredit.award(sp, ID.toString());
             BeamCharge.drain(be, cost);
             m.data().putLong("work_motion_until", level.getGameTime() + 40);
-            m.data().putBoolean("gate_ready", BeamCharge.covers(be, cost));
+            MachineActivity.emit(m, "rift_cross", 40, target.opening(), null, ItemStack.EMPTY, 1, -1, cost);
+            report(m, level, target, be, cost);
             m.changed();
         } else {
             Cue.no(sp, hit.getBlockPos(), Why.PLACE);
@@ -145,7 +171,7 @@ public final class RiftStabilizer implements FormedBehaviour, MachinePanelSource
      * The loaded, rotated window must contain one stable opening and otherwise air. A pocket elsewhere in
      * the machine or across the wall cannot divert a crossing. Do not guess when a data pack names two Reaches.
      */
-    record Window(Reach reach, String reason) {}
+    record Window(Reach reach, String reason, BlockPos opening) {}
 
     static Optional<Reach> rift(FormedMachine m, ServerLevel level) {
         return Optional.ofNullable(window(m, level).reach());
@@ -153,21 +179,22 @@ public final class RiftStabilizer implements FormedBehaviour, MachinePanelSource
 
     private static Window window(FormedMachine m, ServerLevel level) {
         Reach found = null;
+        BlockPos opening = null;
         String problem = null;
         for (var cell : m.layout().kept()) {
             if (cell.key() != 'W') continue;
             BlockPos pos = m.worldPos(cell);
-            if (!LoadedBlockGrid.ready(level, pos)) return new Window(null, "unloaded");
+            if (!LoadedBlockGrid.ready(level, pos)) return new Window(null, "unloaded", null);
             BlockState state = level.getBlockState(pos);
             if (state.isAir()) continue;
             if (found != null) problem = "multiple";
             if (state.hasProperty(RiftBlock.BRIEF) && state.getValue(RiftBlock.BRIEF)) problem = "brief";
             Reach next = Reach.single(state).orElse(null);
             if (next == null) problem = "ambiguous";
-            if (found == null) found = next;
+            if (found == null) { found = next; opening = pos.immutable(); }
         }
-        if (problem != null) return new Window(null, problem);
-        return found == null ? new Window(null, "empty") : new Window(found, null);
+        if (problem != null) return new Window(null, problem, null);
+        return found == null ? new Window(null, "empty", null) : new Window(found, null, opening);
     }
 
     /** At rest the plate and port read the charge, as crossings left. */
@@ -191,6 +218,8 @@ public final class RiftStabilizer implements FormedBehaviour, MachinePanelSource
         if (target.reach() == null) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED,
                 Component.translatable("exile_frontier.stabilizer.window_" + target.reason()))
                 .pointing(PanelReadings.at(m, PLATE), ItemStack.EMPTY);
+        if (level.getServer().getLevel(target.reach().dimension) == null)
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.translatable("exile_frontier.stabilizer.no_level"));
         long cost = ServiceWork.cost(m, CROSS_FE);
         if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, cost))
             return PanelReadings.need(m, "port", Items.AIR, "charge", cost);

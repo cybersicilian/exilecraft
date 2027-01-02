@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPAAPS",
+    "RB  BR",
+    " RDDR ",
+    " PEC P",
+    " RPPR ",
+    " S  S "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:steel_gear"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "create:mechanical_bearing"
+    },
+    "B": {
+      "item": "exile_core:duratium_rod"
+    },
+    "D": {
+      "item": "create:shaft"
+    },
+    "E": {
+      "item": "exile_core:sapphire_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_windmill_tower_governor",
+    "count": 1
+  }
+}

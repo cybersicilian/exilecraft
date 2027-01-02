@@ -12,6 +12,11 @@ import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
+import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
+import com.cybersicilian.exile_core.multiblock.form.StockLine;
+import com.cybersicilian.exile_core.multiblock.panel.QueueView.Status;
+import net.minecraft.network.chat.Component;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
 import com.cybersicilian.exile_core.multiblock.form.StockPort;
@@ -65,7 +70,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * </ul>
  * Unformed, the washer's ore and the column's dust drop; the acid and the charge are lost with the frame.
  */
-public final class DissolvingPlant implements StockMachine {
+public final class DissolvingPlant implements StockMachine, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "dissolving_plant");
     public static final String TANK = "tank", WASHER = "washer", COLUMN = "column", POWER = "power";
     public static final TagKey<Fluid> ACID = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "hydrochloric_acid"));
@@ -89,7 +94,7 @@ public final class DissolvingPlant implements StockMachine {
         @SubscribeEvent
         public static void setup(FMLCommonSetupEvent e) {
             FormBehaviours.register(ID, INSTANCE);
-            FormedFluidFaces.register(INSTANCE, (m, level, part) -> TANK.equals(part) ? tank(m) : null);
+            FormedFluidFaces.register(INSTANCE, (m, level, part) -> TANK.equals(part) ? new LeachFeed.Valve(m) : null);
             FormedEnergyFaces.register(INSTANCE, (m, level, part) -> POWER.equals(part) ? charge(m) : null);
         }
     }
@@ -133,11 +138,11 @@ public final class DissolvingPlant implements StockMachine {
     }
 
     public static FormedStock stock(FormedMachine m) {
-        return FormedStock.read(m.data(), STOCK, COLUMN_SLOTS, m.level().registryAccess());
+        return FormedStock.read(m.data(), STOCK, COLUMN_SLOTS, m.level().registryAccess()).mixed(OrderBook.enabled(m));
     }
 
     static void save(FormedMachine m, FormedStock s) {
-        s.write(m.data(), STOCK, m.level().registryAccess());
+        s.write(m, STOCK, WASHER, COLUMN);
         m.changed();
     }
 
@@ -165,7 +170,7 @@ public final class DissolvingPlant implements StockMachine {
         if (TANK.equals(part)) {
             if (stack.isEmpty()) {
                 if (sp != null) Cue.glance(sp, at, Cue.Gauge.FILL, acid(m) / (double) TANK_MB, new ItemStack(Items.BUCKET));
-            } else if (!FluidUtil.interactWithFluidHandler(player, hand, tank(m)) && sp != null) {
+            } else if (!FluidUtil.interactWithFluidHandler(player, hand, new LeachFeed.Valve(m)) && sp != null) {
                 Cue.no(sp, at, acid(m) >= TANK_MB ? Why.FULL : Why.WRONG_TOOL);
             }
             return ItemInteractionResult.CONSUME;
@@ -212,17 +217,84 @@ public final class DissolvingPlant implements StockMachine {
         return PanelReadings.progress(m, NEXT, BASE_TICKS);
     }
 
+    private StockLine line(FormedMachine m) {
+        var s = stock(m);
+        return new StockLine(m, s, "ores", null, BATCH, PanelReadings.period(m, BASE_TICKS),
+                CHARGE, ACID_KEY, input -> !product(input).isEmpty(),
+                (input, plan, n) -> {
+                    var dust = product(input);
+                    if (dust.isEmpty() || n > Integer.MAX_VALUE / Math.max(1, acidPerOre())
+                            || (fePerOre() > 0 && n > Integer.MAX_VALUE / fePerOre())) return null;
+                    return new StockLine.Cost(n, List.of(dust.copyWithCount(n)),
+                            n * fePerOre(), n * acidPerOre());
+                }, n -> {
+                    MachineRecord.add(m, n);
+                    save(m, s);
+                    m.level().playSound(null, m.controllerPos(), SoundEvents.BREWING_STAND_BREW,
+                            SoundSource.BLOCKS, 0.6f, 0.7f);
+                });
+    }
+
+    @Override public QueuedProcessor.Line production(FormedMachine m) {
+        return new QueuedProcessor.Line() {
+            @Override public String unit() { return "ores"; }
+            @Override public Component name(int plan) { return Component.translatable("exile_core.machine.production.dissolve"); }
+            @Override public boolean accepts(ItemStack stack) { return !product(stack).isEmpty(); }
+            @Override public List<ItemStack> inputs() { return line(m).inputs(); }
+
+            @Override public QueuedProcessor.Pass pass(int plan,ItemStack filter,int budget,int target,boolean execute) {
+                if (plan!=0 || budget<=0) return QueuedProcessor.Pass.stop(Status.RECIPE);
+                if (LeachFeed.active(m) || LeachFeed.blocked(m)) return QueuedProcessor.Pass.stop(Status.FULL);
+                var held=FormedFluidFaces.Tank.held(m,ACID_KEY);
+                if (!held.isEmpty() && !held.getFluid().defaultFluidState().is(ACID))
+                    return QueuedProcessor.Pass.stop(Status.FLUID);
+                var selected=line(m);
+                var quote=selected.pass(plan,filter,budget,target,false);
+                if (!execute) return quote;
+                if (quote.status()==Status.FLUID && held.isEmpty()) {
+                    // Import only for an admissible order. Never retain a stock snapshot across a pipe callback.
+                    var stock=selected.stock();
+                    for (int i=0;i<stock.kinds();i++) {
+                        var ore=stock.kind(i);
+                        if (!filter.isEmpty() && !ItemStack.isSameItemSameComponents(filter,ore)) continue;
+                        var out=product(ore);
+                        if (out.isEmpty() || target>0 && stock.onTable(out)>=target) continue;
+                        if (!stock.fits(List.of(out))) return QueuedProcessor.Pass.stop(Status.FULL);
+                        if (!LeachFeed.pull(m,ore.copyWithCount(1))) return QueuedProcessor.Pass.stop(
+                                LeachFeed.blocked(m)?Status.FULL:Status.FLUID);
+                        if (!MachineSettings.running(m) || !OrderBook.enabled(m))
+                            return QueuedProcessor.Pass.stop(Status.PAUSED);
+                        selected=line(m);
+                        break;
+                    }
+                }
+                if (LeachFeed.active(m) || LeachFeed.blocked(m)) return QueuedProcessor.Pass.stop(Status.FULL);
+                var pass=selected.pass(plan,filter,budget,target,true);
+                // Persist this washer's payment before another lane can access a remote tank.
+                if (pass.units()>0) selected.finish(pass.units());
+                return pass;
+            }
+        };
+    }
+
+    @Override public int maxPanelLanes() { return 8; }
+
     @Override
     public boolean ticks() { return true; }
 
     @Override
     public void serverTick(FormedMachine m) {
-        if (!(m.level() instanceof ServerLevel level)) return;
+        // A fluid callback must not advance the deadline or enter the scheduler.
+        if (!(m.level() instanceof ServerLevel level) || LeachFeed.active(m)) return;
         long now = level.getGameTime();
         if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         var ups = MachinePanels.upgrades(m).stats();
         PanelReadings.schedule(m, NEXT, now, ups.ticks(BASE_TICKS));
-        if (MachineSettings.running(m)) dissolve(m, ups.jobs());
+        if (OrderBook.enabled(m)) OrderBook.run(m,ups.jobs());
+        else if (MachineSettings.running(m) && !LeachFeed.blocked(m)) {
+            boolean ready = acid(m) > 0 || LeachFeed.pull(m);
+            if (ready && !LeachFeed.blocked(m)) dissolve(m, ups.jobs());
+        }
     }
 
     /**
@@ -230,6 +302,7 @@ public final class DissolvingPlant implements StockMachine {
      * each onto the column. Stops at the first ore short of acid, power or room. Returns the dust made.
      */
     public static int dissolve(FormedMachine m, int jobs) {
+        if (LeachFeed.active(m) || LeachFeed.blocked(m)) return 0;
         FormedStock s = stock(m);
         ItemStack dust = product(s.kind());
         if (dust.isEmpty()) return 0;
@@ -260,6 +333,9 @@ public final class DissolvingPlant implements StockMachine {
 
     @Override
     public void unforming(FormedMachine m) {
+        com.cybersicilian.exile_core.multiblock.form.ServiceReserve.recover(m,CHARGE,ACID_KEY);
+        com.cybersicilian.exile_core.multiblock.form.ServiceReserve.returnToTank(m,
+                FormedFluidFaces.Tank.use(m, LeachFeed.RECOVERY, Integer.MAX_VALUE));
         Level level = m.level();
         FormedStock s = stock(m);
         BlockPos at = m.controllerPos();
@@ -280,6 +356,8 @@ public final class DissolvingPlant implements StockMachine {
 
     @Override public MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        if (LeachFeed.blocked(m)) return PanelReadings.full(m, TANK);
+        if (OrderBook.enabled(m)) return OrderBook.state(m);
         var stock = stock(m);
         var dust = product(stock.kind());
         if (dust.isEmpty()) return PanelReadings.need(m, WASHER, Items.AIR, "ore");

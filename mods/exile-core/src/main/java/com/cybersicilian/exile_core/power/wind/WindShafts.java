@@ -11,18 +11,21 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * The speed each formed windmill gives its windshaft (docs/windmills.md): Create's windmill bearing turns only as the
- * kept windshaft of a formed mill, at the speed {@link WindMill} sets here, never from blocks glued to it.
- * {@code mixin/compat/create/WindshaftSpeedMixin} reads it for every windmill bearing; a bearing with no entry gives 0.
- * Server side, per level, and lost on restart on purpose: each mill sets its own again on its next check. Create's
- * classes are named only in {@link Create}, which loads only when Create does.
- */
+/** Compatibility for windshafts kept by an already formed legacy tower. */
 public final class WindShafts {
     private static final boolean CREATE = ModList.get().isLoaded(ExileCompat.CREATE);
     private static final Map<Level, Map<Long, Float>> SPEEDS = new WeakHashMap<>();
 
     private WindShafts() {}
+
+    /** Only a loaded, formed tower can claim its own kept bearing. Zero RPM is still owned. */
+    public static boolean owned(@Nullable BlockEntity bearing) {
+        if (bearing == null || bearing.isRemoved()) return false;
+        return com.cybersicilian.exile_core.multiblock.form.KeptUse.owner(bearing)
+                .filter(m -> WindMill.ID.equals(m.definition()))
+                .flatMap(WindMill::shaft)
+                .filter(bearing.getBlockPos()::equals).isPresent();
+    }
 
     /** The speed the mill gives the windshaft at {@code pos} in RPM; 0 when no formed mill holds it. */
     public static float speed(Level level, BlockPos pos) {
@@ -49,7 +52,16 @@ public final class WindShafts {
         if (CREATE && !level.isClientSide && level.isLoaded(pos)) Create.refresh(level.getBlockEntity(pos));
     }
 
+    /** Read applied rotation after the network's stress and speed checks. */
+    static float measured(Level level, BlockPos pos) {
+        return CREATE && !level.isClientSide() && level.isLoaded(pos) ? Create.measured(level.getBlockEntity(pos)) : 0;
+    }
+
     private static final class Create {
+        static float measured(@Nullable BlockEntity be) {
+            return be instanceof GeneratingKineticBlockEntity g && Float.isFinite(g.getSpeed()) ? g.getSpeed() : 0;
+        }
+
         static void refresh(@Nullable BlockEntity be) {
             if (be instanceof GeneratingKineticBlockEntity g) g.updateGeneratedRotation();
         }

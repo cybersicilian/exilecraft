@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "celestech:supernova_chamber"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/root",
+  "display": {
+    "icon": {
+      "id": "celestech:supernova_chamber"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.install_supernova_chamber"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.install_supernova_chamber.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "celestech:supernova_chamber",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:above_the_sky/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

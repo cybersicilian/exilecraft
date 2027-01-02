@@ -10,7 +10,7 @@ import net.minecraft.world.phys.Vec3;
 final class SieveRig {
     private SieveRig() {}
 
-    static void draw(BodyMesh m,Sieve s,DrivenPose pose) {
+    static void draw(BodyMesh m,Sieve s,DrivenPose pose,@javax.annotation.Nullable SieveDrive mount) {
         for (int side=0;side<2;side++) for (int end=0;end<2;end++) {
             var lower=new Vec3(side==0?s.rear().x:s.front().x,s.rear().y,end==0?s.rear().z:s.front().z);
             var top=new Vec3(lower.x,s.ceiling(),lower.z);
@@ -41,9 +41,9 @@ final class SieveRig {
         m.axle(m.shaft,a,a.z-.037,z-.064,.099);
         m.axle(m.edge,a,z-.066,z-.033,.085);
         m.axle(m.brace,a,z-.039,z-.025,.058);
-        m.axle(m.shaft,a,z-.042,z+.052,.033);
+        m.axle(m.shaft,a,z-.042,z+(mount==null?.052:.026),.033);
         m.bar(m.frame,hub.add(0,0,-.035),pin.add(0,0,-.035),.075,.035);
-        m.axle(m.edge,pin,z-.054,z+.044,.024);
+        m.axle(m.edge,pin,z-.054,z+(mount==null?.044:.023),.024);
         m.axle(m.edge,eye,s.front().z-.015,z+.019,.023);
         m.bar(m.shaft,eye,pin,.042,.018);
         if (m.detail) {
@@ -51,6 +51,11 @@ final class SieveRig {
             m.axle(m.edge,eye,z-.011,z+.016,.037);
             m.axle(m.brace,eye,z+.014,z+.024,.021);
             m.axle(m.edge,pin,z-.015,z+.015,.037);
+        }
+        if (mount!=null) {
+            m.axle(m.brace,hub,z+.012,z+.029,.040);
+            mount.draw(m,s,pose);
+            return;
         }
         m.bar(m.edge,hub.add(0,0,.032),grip.add(0,0,.032),.054,.026);
         m.axle(m.brace,hub,z+.016,z+.053,.046);
@@ -64,16 +69,43 @@ final class SieveRig {
         }
     }
 
+    /** Additional wire lies on the woven borders, never across the apertures.
+     * Move the entire insert with the carrier, including a parked half-turn. */
+    static void insert(BodyMesh m,Sieve s,DrivenPose pose,@javax.annotation.Nullable BodyMesh.Finish wire) {
+        if (wire==null) return;
+        var w=s.weave();
+        var c=pose.tray(w.centre());
+        double x=w.pitchX()*w.columns(),z=w.pitchZ()*w.rows();
+        double thickness=min(.009,min(w.pitchX()-w.gapX(),w.pitchZ()-w.gapZ())*.55);
+        for (int i=0;i<=w.columns();i++) {
+            if (m.detail || i==0 || i==w.columns())
+                m.box(wire,c.add(w.pitchX()*i-x/2,thickness*.5,0),thickness,thickness,z+thickness);
+        }
+        for (int j=0;j<=w.rows();j++) {
+            m.box(wire,c.add(0,thickness*.45,w.pitchZ()*j-z/2),x,thickness*.90,thickness);
+        }
+    }
+
+    static void bracket(BodyMesh m,WorkingParts.Catch rack) {
+        // A split hoop on a saddle under the rear beam holds the actual vessel.
+        var c=rack.vessel();
+        m.box(m.frame,c.add(0,-.139,0),.303,.031,.258);
+        for (int side=-1;side<=1;side+=2) {
+            var foot=c.add(side*.131,-.141,-.110);
+            var hook=c.add(side*.131,.145,-.175);
+            m.rod(m.shaft,foot,hook,.014);
+            m.box(m.brace,hook,.061,.045,.055);
+            m.box(m.edge,c.add(side*.141,-.065,0),.022,.041,.244);
+        }
+        m.box(m.edge,c.add(0,-.065,.116),.286,.040,.019);
+    }
+
     /** Only the received paid stack can cross the moving weave. The next input
      * stays in its own bed until recovery, and the catch shows actual tray stock. */
     static void contents(BodyMesh m,Sieve s,DrivenPose pose,WorkingParts.Load load,double part,boolean recovering) {
         var feed=load.input();
-        var bin=s.drawer();
-        if (load.output()!=null) {
-            int n=min(m.detail?10:3,load.outCount());
-            for (int i=0;i<n;i++)
-                m.box(load.output(),bin.add((i%5-2)*.154,.057,.081-(i/5)*.18),.115,.092,.129);
-        }
+        // The real table is rendered exactly once by the material pass, after
+        // subtracting quantities already handed to the player or a port.
         if (feed==null) return;
         int chips=min(s.weave().capacity(),min(m.detail?27:6,min(load.count(),12)*3));
         for (int i=0;i<chips;i++) {

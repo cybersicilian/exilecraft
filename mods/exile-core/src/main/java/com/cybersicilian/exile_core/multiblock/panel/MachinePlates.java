@@ -82,6 +82,13 @@ public final class MachinePlates {
             return new Plate(control, face, era, gauges, mount, mode, faceState);
         }
 
+        /** Place the emitter just outside the housing so the casing cannot muffle its own controls.
+         * The caller supplies the mounted cell in world coordinates, including any wall offset. */
+        public net.minecraft.world.phys.Vec3 soundPosition(BlockPos cell) {
+            return net.minecraft.world.phys.Vec3.atCenterOf(cell)
+                    .add(face.getStepX() * .75, mount.rise(), face.getStepZ() * .75);
+        }
+
         public boolean hitsLever(Direction side, net.minecraft.world.phys.Vec3 fromCentre) {
             if (side != face || lever == Lever.NONE || !mount.equals(Mount.FULL)) return false;
             double x = across(fromCentre);

@@ -29,6 +29,7 @@ import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -119,7 +120,8 @@ public final class CorePages {
             r.maker(CRAFTING, Things.of(i.get()));
         });
         // the bigger grid stations also make the stump's recipes (exile/stations "also"); their own pages are by station
-        CraftingRegistry.STATION_ITEMS.values().forEach(i -> r.maker(STUMP, Things.of(i.get())));
+        otherBenches(r, STUMP, StationAssignments.STUMP);
+        r.alternative(STUMP, HAND, leaf -> StationPages.handDiagram(leaf, HAND));
         r.maker(CLAY_FORMING, Things.of(PotteryRegistry.CLAY));
         r.maker(PIT_KILN, Things.of(PotteryRegistry.KINDLING));
         r.maker(FIRE_FUEL, Things.of(Items.CAMPFIRE));
@@ -141,6 +143,13 @@ public final class CorePages {
         r.maker(ALCHEMY, Things.of(AlchemyRegistry.MORTAR.get()));
         r.maker(ALCHEMY_FINISH, Things.of(AlchemyRegistry.BENCH_ITEM.get()));
         r.maker(COOKS_TABLE, Things.of(ExileFood.COOKS_TABLE_ITEM.get()));
+    }
+
+    private static void otherBenches(RecipeBook.Writer r, PageKind kind, ResourceLocation assigned) {
+        CraftingRegistry.STATION_ITEMS.forEach((station, item) -> {
+            if (!station.id().equals(assigned) && StationAssignments.INSTANCE.alsoMakes(station.id(), assigned))
+                r.maker(kind, Things.of(item.get()));
+        });
     }
 
     // ---- crafting, by station -----------------------------------------------------------------------------------
@@ -173,8 +182,14 @@ public final class CorePages {
                 // a later station (workbench, carpentry bench...): its own page set, named by its station id
                 PageKind c = other.computeIfAbsent(a.station(), s -> {
                     Item icon = BuiltInRegistries.ITEM.getOptional(s).orElse(Items.STICK);
-                    PageKind cat = PageKind.of(Paper.id("station/" + s.getNamespace() + "/" + s.getPath()), Things.of(icon));
-                    if (icon != Items.STICK) r.maker(cat, Things.of(icon));
+                    ResourceLocation id = Paper.id("station/" + s.getNamespace() + "/" + s.getPath());
+                    PageKind cat = PageKind.of(id, Things.of(icon));
+                    if (icon != Items.STICK) {
+                        cat = new PageKind(id, Component.translatableWithFallback(id.toLanguageKey("recipe_kind"),
+                                icon.getDescription().getString()), cat.icon());
+                        r.maker(cat, Things.of(icon));
+                    }
+                    otherBenches(r, cat, s);
                     return cat;
                 });
                 ResourceLocation page = Paper.id("/station/" + a.station().getPath() + "/" + path);

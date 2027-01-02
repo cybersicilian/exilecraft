@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "ABA",
+    "SPS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "exile_core:brass_spring"
+    },
+    "B": {
+      "item": "exile_core:starglass_shard"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_yard_heartblood_circle",
+    "count": 1
+  }
+}

@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
 import java.util.EnumMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import com.cybersicilian.exile_core.wiring.WireBundleBlockEntity;
 import java.util.Map;
 import java.util.Set;
@@ -27,10 +29,90 @@ public final class FaceRack {
         long revision;
         long motion=Long.MIN_VALUE;
         boolean demand;
+        boolean enabled=true;
+        boolean guarded;
+        boolean carried;
+        AssemblerCells.Consent pair;
+        int priority=1;
+        int channel=-1;
+        long ready;
+        long worked;
         int dial=-1, previous=-1;
         long adjusted=Long.MIN_VALUE;
         SignalPlate signal;
         Mount(Direction face) { rates=new FrameRates(part,face); }
+    }
+
+    private boolean annex;
+    private BlockPos bound;
+    private java.util.UUID builder;
+    private java.lang.ref.WeakReference<ServerPlayer> installer;
+    boolean annex() { return annex; }
+    BlockPos binding() { return bound; }
+    boolean canRefit(ServerPlayer actor,boolean removing) {
+        if (bound==null) return builder==null || builder.equals(actor.getUUID());
+        var level=actor.serverLevel();
+        if (level.hasChunkAt(bound)) return ControllerRights.permits(actor,bound,ControllerRights.Action.FIT);
+        // Never load a distant owner from a click. Allow the original builder
+        // to take paid parts back from a dark branch, never to add benefits there.
+        return removing && actor.getUUID().equals(builder);
+    }
+    void commission(ServerPlayer player) {
+        if (!annex) {
+            annex=true;
+            builder=player.getUUID();
+            installer=new java.lang.ref.WeakReference<>(player);
+        }
+    }
+
+    /** Only the placer may initially lend this loose rack to a machine. A reconnect
+     * must use the saved owner, even when the other half of a loop is unloaded. */
+    boolean bind(ServerLevel level, BlockPos host) {
+        if (!annex || bracket()==null) return false;
+        if (bound!=null) return bound.equals(host);
+        var player=builder==null ? null : level.getServer().getPlayerList().getPlayer(builder);
+        if (player==null && installer!=null) player=installer.get();
+        if (player==null || !player.isAlive() || player.isRemoved() || player.serverLevel()!=level || !player.mayBuild()
+                || !ControllerRights.permits(player,host,ControllerRights.Action.FIT)
+                || !level.mayInteract(player,part.getBlockPos())) return false;
+        bound=host.immutable();
+        installer=null;
+        part.setChanged();
+        return true;
+    }
+    FrameTool bracket() {
+        for (var side:faces()) if (module(side) instanceof FrameTool tool && tool.rack()) return tool;
+        return null;
+    }
+    boolean enabled(Direction side) {
+        var m=mounts.get(side);
+        return m!=null && m.enabled;
+    }
+    int priority(Direction side) { return mounts.containsKey(side) ? mounts.get(side).priority : 1; }
+    int channel(Direction side) { return mounts.containsKey(side)?mounts.get(side).channel:-1; }
+    boolean ready(Direction side,long tick) { return mounts.containsKey(side) && mounts.get(side).ready<=tick; }
+    long worked(Direction side) { return mounts.containsKey(side)?mounts.get(side).worked:0; }
+    void stroke(Direction side,long until,int units) {
+        var mount=mounts.get(side);
+        if (mount!=null && units>0) {
+            mount.ready=until;
+            mount.worked+=units;
+            part.setChanged();
+        }
+    }
+    boolean adjust(Direction side,long revision,boolean enabled,int priority,int channel) {
+        var m=mounts.get(side);
+        if (m==null || !(part.getLevel() instanceof ServerLevel) || revision!=m.revision
+                || !(module(side) instanceof FrameTool tool) || tool.connector() || tool.rack()
+                || priority<0 || priority>3 || channel< -1 || channel>7) return false;
+        if (m.enabled==enabled && m.priority==priority && m.channel==channel) return true;
+        m.channel=channel;
+        m.enabled=enabled;
+        m.priority=priority;
+        m.revision++;
+        part.setChanged();
+        RackGrid.changed(part);
+        return true;
     }
 
     FaceRack(FormedPartBlockEntity part) { this.part=part; }
@@ -65,7 +147,9 @@ public final class FaceRack {
 
     boolean program(Direction face,com.cybersicilian.exile.rules.wiring.SignalProgram config) {
         var previous=signal(face);
-        if (previous==null || !(part.getLevel() instanceof ServerLevel)) return false;
+        if (previous==null || !(part.getLevel() instanceof ServerLevel)
+                || ServicePosts.is(part) && !StationSignal.supported(config))
+            return false;
         if (!previous.invalid() && previous.program.equals(config)) return true;
         var mount=mounts.get(face);
         mount.signal=new SignalPlate(config);
@@ -99,11 +183,58 @@ public final class FaceRack {
         return true;
     }
 
+    AssemblerCells.Consent pair(Direction side) {
+        var m=mounts.get(side);
+        return m==null?null:m.pair;
+    }
+    void pair(Direction side,AssemblerCells.Consent value) {
+        var m=mounts.get(side);
+        m.pair=value;
+        m.revision++;
+        part.setChanged();
+        if (part.getLevel() instanceof ServerLevel level) level.invalidateCapabilities(part.getBlockPos());
+    }
+
+    // This receipt follows one uninterrupted installation. New fittings, including
+    // a replacement of the same grade, can never acquire a receipt by saving.
+    boolean paidBeforeChange(Direction face,Role role) {
+        var mount=mounts.get(face);
+        return mount!=null && mount.carried && !mount.stack.isEmpty() && role(face)==role;
+    }
+
+    boolean guarded(Direction face) { return mounts.containsKey(face) && mounts.get(face).guarded; }
+    boolean toggleGuard(Direction face) {
+        var mount=mounts.get(face);
+        mount.guarded=!mount.guarded;
+        mount.revision++;
+        part.setChanged();
+        if (part.getLevel() instanceof ServerLevel level) level.invalidateCapabilities(part.getBlockPos());
+        return mount.guarded;
+    }
+
     void replace(Direction face, ItemStack stack) {
         var mount=mounts.computeIfAbsent(face,Mount::new);
+        if (role(face)==Role.PANEL && ServicePosts.is(part)) {
+            part.supply.sample=-1;
+            part.supply.pressure=0;
+        }
+        mount.pair=null;
+        mount.guarded=false;
+        mount.carried=false;
         mount.stack=stack.copyWithCount(1);
+        if (part.getLevel() instanceof ServerLevel level && !part.stationFamily().isEmpty()) {
+            part.supply.recover(level,faces().stream().noneMatch(f->role(f)==Role.RECEIVER),
+                    faces().stream().noneMatch(f->role(f)==Role.FLUID));
+        }
+        RackGrid.refit(part,face);
+        mount.channel=-1;
+        mount.worked=0;
+        // A hot swap cannot reset this socket's previous work deadline.
+        mount.enabled=true;
+        mount.priority=1;
         mount.rates.policy(HatchPolicy.OPEN);
-        mount.signal=role(face)==Role.SIGNAL?new SignalPlate(com.cybersicilian.exile.rules.wiring.SignalProgram.DEFAULT):null;
+        mount.signal=role(face)==Role.SIGNAL?new SignalPlate(ServicePosts.is(part)
+                ? ServiceReadings.DEFAULT:com.cybersicilian.exile.rules.wiring.SignalProgram.DEFAULT):null;
         mount.revision++;
         mount.motion=Long.MIN_VALUE;
         mount.dial=mount.previous=-1;
@@ -113,6 +244,8 @@ public final class FaceRack {
         FrameSignals.changed(part);
         FrameDrives.changed(part);
         NativeWork.changed(part);
+        RackGrid.changed(part);
+        NativeSignals.refit(part);
         part.setChanged();
         var level=part.getLevel();
         var pos=part.getBlockPos();
@@ -127,14 +260,18 @@ public final class FaceRack {
     }
 
     void drop(ServerLevel level) {
+        part.supply.recover(level,true,true);
         FrameDrives.forget(part);
+        RackGrid.forget(part);
         for (var mount:mounts.values()) {
             var item=FacadeItem.recovered(mount.stack);
+            mount.carried=false;
             mount.stack=ItemStack.EMPTY;
             mount.signal=null;
             mount.revision++;
             if (!item.isEmpty()) Block.popResource(level,part.getBlockPos(),item);
         }
+        NativeSignals.refit(part);
     }
 
     // Publish only changes to the visible detent. An unknown reading parks the pointer below zero.
@@ -146,6 +283,11 @@ public final class FaceRack {
         mount.adjusted=part.getLevel().getGameTime();
         if (part.getLevel() instanceof ServerLevel level)
             level.blockEvent(part.getBlockPos(),part.getBlockState().getBlock(),DIAL,(mark+1)*8+face.get3DDataValue());
+    }
+
+    public int lamp(Direction face) {
+        var mount=mounts.get(face);
+        return mount==null ? -1 : mount.dial;
     }
 
     public float pointer(Direction face,float partial) {
@@ -193,6 +335,13 @@ public final class FaceRack {
         var settings=new CompoundTag();
         var pointers=new CompoundTag();
         var revisions=new CompoundTag();
+        var controls=new CompoundTag();
+        var clock=new CompoundTag();
+        if (annex) {
+            tag.putBoolean("upgrade_rack",true);
+            if (!client && bound!=null) tag.putLong("rack_owner",bound.asLong());
+            if (!client && builder!=null) tag.putUUID("rack_builder",builder);
+        }
         for (var e:mounts.entrySet()) {
             if (!client) {
                 var policy=e.getValue().rates.policy();
@@ -207,11 +356,34 @@ public final class FaceRack {
                 if (!spent.isEmpty()) usage.put(e.getKey().getName(),spent);
             }
             if (client && e.getValue().dial>=0) pointers.putByte(e.getKey().getName(),(byte)e.getValue().dial);
-            if (client && e.getValue().revision!=0) revisions.putLong(e.getKey().getName(),e.getValue().revision);
+            if (role(e.getKey())==Role.UPGRADE) {
+                var m=e.getValue();
+                controls.putByte(e.getKey().getName(),(byte)(m.priority | (m.enabled?4:0) | ((m.channel+1)<<3)));
+                if (!client) {
+                    clock.putLong(e.getKey().getName(),m.ready);
+                    clock.putLong("n_"+e.getKey().getName(),m.worked);
+                }
+            }
+            if (!client && e.getValue().pair!=null) {
+                var pairing=e.getValue().pair;
+                tag.putLong("cell_peer_"+e.getKey().getName(),pairing.root().asLong());
+                tag.putUUID("cell_owner_"+e.getKey().getName(),pairing.builder());
+            }
+            if (e.getValue().guarded) tag.putBoolean("service_guard_"+e.getKey().getName(),true);
+            if (e.getValue().revision!=0) revisions.putLong(e.getKey().getName(),e.getValue().revision);
             var item=e.getValue().stack;
             if (!item.isEmpty()) faces.put(e.getKey().getName(),(client?new ItemStack(item.getItem()):item).save(registries));
         }
+        int carried=0;
+        for (var e:mounts.entrySet()) {
+            if (e.getValue().carried && !e.getValue().stack.isEmpty())
+                carried|=1 << e.getKey().get3DDataValue();
+        }
+        // An explicit zero distinguishes newly built racks from old, unversioned saves.
+        tag.putInt("original_paid_faces",carried);
         tag.put(KEY,faces);
+        if (!controls.isEmpty()) tag.put("upgrade_controls",controls);
+        if (!clock.isEmpty()) tag.put("rack_clock",clock);
         if (!pointers.isEmpty()) tag.put("dials",pointers);
         if (!revisions.isEmpty()) tag.put("mount_serial",revisions);
         if (!settings.isEmpty()) tag.put("hatch_settings",settings);
@@ -243,11 +415,39 @@ public final class FaceRack {
                     rack.mounts.computeIfAbsent(side,rack::newMount).stack=stack.copyWithCount(1);
             }
         }
+        rack.annex=tag.getBoolean("upgrade_rack");
+        if (!rack.annex && state.getBlock() instanceof FrameSocket && !MachineFrame.staged(state)
+                && part.nativeDesign().isEmpty()) {
+            int carried=tag.contains("original_paid_faces")?tag.getInt("original_paid_faces"):-1;
+            for (var e:rack.mounts.entrySet()) {
+                var mount=e.getValue();
+                mount.carried=!mount.stack.isEmpty() && (carried & (1 << e.getKey().get3DDataValue()))!=0;
+            }
+        }
+        if (rack.annex && tag.contains("rack_owner")) rack.bound=BlockPos.of(tag.getLong("rack_owner"));
+        if (rack.annex && tag.hasUUID("rack_builder")) rack.builder=tag.getUUID("rack_builder");
+        var controls=tag.getCompound("upgrade_controls");
+        var revisions=tag.getCompound("mount_serial");
+        for (var side:rack.faces()) {
+            var mount=rack.mounts.get(side);
+            mount.revision=revisions.getLong(side.getName());
+            if (tag.hasUUID("cell_owner_"+side.getName()) && tag.contains("cell_peer_"+side.getName()))
+                mount.pair=new AssemblerCells.Consent(tag.getUUID("cell_owner_"+side.getName()),
+                        BlockPos.of(tag.getLong("cell_peer_"+side.getName())));
+            mount.guarded=tag.getBoolean("service_guard_"+side.getName());
+            if (rack.role(side)==Role.UPGRADE && controls.contains(side.getName())) {
+                int flags=controls.getByte(side.getName());
+                mount.enabled=(flags&4)!=0;
+                mount.priority=flags&3;
+                mount.channel=Math.clamp((flags>>>3)-1,-1,7);
+                var clock=tag.getCompound("rack_clock");
+                mount.ready=clock.getLong(side.getName());
+                mount.worked=Math.max(0,clock.getLong("n_"+side.getName()));
+            }
+        }
         // The display copy carries only the needle, never a stored filter or a trusted command.
         if (part.getLevel()!=null && part.getLevel().isClientSide) {
             var pointers=tag.getCompound("dials");
-            var revisions=tag.getCompound("mount_serial");
-            for (var side:rack.faces()) rack.mounts.get(side).revision=revisions.getLong(side.getName());
             for (var side:rack.faces()) if (pointers.contains(side.getName()))
                 rack.mounts.get(side).dial=Math.clamp(pointers.getByte(side.getName()),-1,15);
             return rack;
@@ -262,8 +462,12 @@ public final class FaceRack {
             rates.policy(policy);
         }
         var programs=tag.getCompound("signal_programs");
-        for (var side:rack.faces()) if (rack.role(side)==Role.SIGNAL)
-            rack.mounts.get(side).signal=SignalPlate.restore(programs.getCompound(side.getName()));
+        for (var side:rack.faces()) if (rack.role(side)==Role.SIGNAL) {
+            var device=SignalPlate.restore(programs.getCompound(side.getName()));
+            if (ServicePosts.is(part) && !StationSignal.supported(device.program))
+                device=SignalPlate.restore(new CompoundTag());
+            rack.mounts.get(side).signal=device;
+        }
         return rack;
     }
     private Mount newMount(Direction face) { return new Mount(face); }

@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASSA",
+    "BCDB",
+    "PPPP"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:fluid_valve"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    },
+    "D": {
+      "item": "create:mechanical_pump"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_condenser",
+    "count": 1
+  }
+}

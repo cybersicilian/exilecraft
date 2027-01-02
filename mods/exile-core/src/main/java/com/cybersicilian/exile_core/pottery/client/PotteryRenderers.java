@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.part.client.Eases;
 import com.cybersicilian.exile_core.part.client.Arrivals;
 import com.cybersicilian.exile_core.part.Waits;
 import com.cybersicilian.exile.rules.pottery.Chamber;
+import com.cybersicilian.exile_core.ui.client.machine.KilnTray;
 import com.cybersicilian.exile_core.pottery.CrucibleBlock;
 import com.cybersicilian.exile_core.pottery.CrucibleBlockEntity;
 import com.cybersicilian.exile_core.pottery.KilnHatchBlockEntity;
@@ -252,11 +253,16 @@ final class PotteryRenderers {
             float heat = be.lit() ? 0.6f + 0.4f * Waits.share(be, (float) be.progress(), be.burnLeft(), fire, now) : 0;
             float glow = Eases.to(be, 0, heat, HEATS, now);
             Arrivals.Seats seats = Arrivals.seats(be, SEATS, now);
+            var pallet=KilnTray.current(be,partialTick);
             int unit = 0;
             for (ItemStack s : be.pieces()) {
                 int shown = Math.min(PER_STACK, s.getCount());
                 for (int i = 0; i < shown && unit < room; i++, unit++) {
-                    piece(be, box, unit, cols, perLayer, unit < SEATS ? seats.at(unit, s) : new Arrivals.Seat(s, 0, 1), glow, pose, buffers);
+                    var seat=unit<SEATS?seats.at(unit,s):new Arrivals.Seat(s,0,1);
+                    var at=pallet==null?null:pallet.shift(unit,s);
+                    if (at==null) piece(be,box,unit,cols,perLayer,seat,glow,pose,buffers);
+                    else flatItem(s,pose,buffers,Eases.lit(light,glow),(float)at.x,(float)at.y,(float)at.z,
+                            .42f,unit,be.getLevel());
                 }
             }
             for (; unit < Math.min(SEATS, room); unit++) {

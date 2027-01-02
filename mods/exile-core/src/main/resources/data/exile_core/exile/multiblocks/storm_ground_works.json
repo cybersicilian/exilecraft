@@ -67,7 +67,31 @@
       "cost": 48,
       "recovery": 180,
       "output": "exile_core:fulgurium_dust",
-      "count": 8
+      "count": 8,
+      "alternatives": [
+        {
+          "input": "exile_frontier:raw_fulgurium",
+          "cost": 8,
+          "recovery": 185,
+          "output": "exile_core:fulgurium_dust",
+          "count": 6,
+          "requires_mod": "exile_frontier"
+        },
+        {
+          "input": "exile_core:pyrrhium_coil",
+          "cost": 3,
+          "recovery": 151,
+          "output": "exile_core:pyrrhium_dust",
+          "count": 7
+        },
+        {
+          "input": "minecraft:lightning_rod",
+          "cost": 3,
+          "recovery": 115,
+          "output": "minecraft:copper_ingot",
+          "count": 6
+        }
+      ]
     },
     "mechanism": "arrester",
     "group": "storm_ground",

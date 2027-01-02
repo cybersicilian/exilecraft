@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "ACA"
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "exile_core:woven_panel"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_installation_separator_spindle",
+    "count": 1
+  }
+}

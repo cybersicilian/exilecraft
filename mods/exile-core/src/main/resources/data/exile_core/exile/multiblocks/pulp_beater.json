@@ -45,7 +45,71 @@
       "cost": 6,
       "recovery": 70,
       "output": "minecraft:paper",
-      "count": 3
+      "count": 3,
+      "alternatives": [
+        {
+          "input": "minecraft:sugar_cane",
+          "cost": 4,
+          "recovery": 58,
+          "output": "minecraft:paper",
+          "count": 4
+        },
+        {
+          "input": "exile_tinkers:plant_fibre",
+          "cost": 6,
+          "recovery": 70,
+          "output": "minecraft:paper",
+          "count": 3,
+          "requires_mod": "exile_tinkers"
+        },
+        {
+          "input": "createdieselgenerators:wood_chip",
+          "cost": 6,
+          "recovery": 85,
+          "output": "minecraft:paper",
+          "count": 3,
+          "requires_mod": "createdieselgenerators"
+        },
+        {
+          "input": "supplementaries:flax",
+          "cost": 5,
+          "recovery": 74,
+          "output": "minecraft:paper",
+          "count": 3,
+          "requires_mod": "supplementaries"
+        },
+        {
+          "input": "farmersdelight:straw",
+          "cost": 6,
+          "recovery": 72,
+          "output": "minecraft:paper",
+          "count": 2,
+          "requires_mod": "farmersdelight"
+        },
+        {
+          "input": "exile_tinkers:bark_strip",
+          "cost": 6,
+          "recovery": 96,
+          "output": "minecraft:paper",
+          "count": 2,
+          "requires_mod": "exile_tinkers"
+        },
+        {
+          "input": "minecraft:paper",
+          "cost": 4,
+          "recovery": 62,
+          "output": "create:pulp",
+          "count": 2,
+          "requires_mod": "create"
+        },
+        {
+          "input": "minecraft:book",
+          "cost": 2,
+          "recovery": 88,
+          "output": "minecraft:paper",
+          "count": 4
+        }
+      ]
     },
     "mechanism": "drum",
     "model": "exile_core:formed/pulp_beater",

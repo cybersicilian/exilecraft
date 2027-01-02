@@ -72,8 +72,18 @@ public final class FarmersPot {
 
     /** True when the block at {@code pos} is Farmer's Delight's cooking pot. */
     public static boolean isPot(@Nullable Level level, BlockPos pos) {
-        return loaded() && level != null
-                && BLOCK_ID.equals(BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()));
+        if (!loaded() || level == null) return false;
+        var block = level.getBlockState(pos).getBlock();
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
+        if (BLOCK_ID.equals(id)) return true;
+        // The plain fallback has no Farmer's Delight entity or sided handlers.
+        if (!ResourceLocation.fromNamespaceAndPath("exile_core", "clay_cooking_pot").equals(id)
+                || !(block instanceof net.minecraft.world.level.block.EntityBlock)) return false;
+        BlockEntity be = level.getBlockEntity(pos);
+        return be != null && be.getClass().getName().equals(POT_BE_CLASS)
+                && level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.UP) != null
+                && level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.NORTH) != null
+                && level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.DOWN) != null;
     }
 
     /** True when {@code pos} is a Farmer's Delight cooking pot over a lit heat source (or conductor). */

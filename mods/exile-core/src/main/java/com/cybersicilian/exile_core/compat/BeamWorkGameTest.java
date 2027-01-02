@@ -4,6 +4,9 @@ import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.power.beam.BeamRecipe;
 import com.cybersicilian.exile_core.power.beam.BeamWork;
+import com.cybersicilian.exile_core.smelting.ThermalRecipe;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import com.cybersicilian.exile_core.world.DropFreeBuild;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -112,13 +115,33 @@ public final class BeamWorkGameTest {
         });
     }
 
-    /** No beam recipe: blasting falls back to smelting, so sand on a depot becomes glass. */
+    /** The loaded blast recipe takes precedence. Red sand also exercises the ordinary firing fallback. */
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = BATCH)
     public static void withNoBeamRecipeABeamBlastsBySmelting(GameTestHelper h) {
         withStandIn(h, () -> {
-            IItemHandler inv = depot(h, DEPOT, new ItemStack(Items.SAND));
-            fire(h, TICKS, true);
-            h.assertTrue(count(inv, Items.GLASS) == 1, "the beam didn't blast the depot's sand to glass");
+            var level = h.getLevel();
+            var recipes = level.getRecipeManager();
+            var sand = new SingleRecipeInput(new ItemStack(Items.SAND));
+            var blast = recipes.getRecipeFor(ThermalRecipe.BLAST.get(), sand, level);
+            var expected = blast.map(r -> r.value().assemble(sand, level.registryAccess())).orElseGet(() -> new ItemStack(Items.GLASS));
+            h.assertTrue(!expected.isEmpty() && expected.getCount() == 1, "invalid sand recipe");
+            IItemHandler inv = depot(h, DEPOT, sand.item().copy());
+            fire(h, TICKS - 1, true);
+            h.assertTrue(count(inv, Items.SAND) == 1 && count(inv, expected.getItem()) == 0, "early blast");
+            fire(h, 1, true);
+            h.assertTrue(count(inv, expected.getItem()) == 1 && count(inv, Items.SAND) == 0, "wrong sand product");
+            var red = new SingleRecipeInput(new ItemStack(Items.RED_SAND));
+            h.assertTrue(recipes.getRecipeFor(ThermalRecipe.BLAST.get(), red, level).isEmpty()
+                    && recipes.getRecipeFor(ThermalRecipe.FIRING.get(), red, level).isPresent(), "missing fallback route");
+            var fallback = depot(h, DEPOT.south(), red.item().copy());
+            var next = beam(h).stream().map(v -> v.add(0, 0, 1)).toList();
+            for (int t = 0; t < TICKS; t++) {
+                h.assertTrue(BeamWork.work(level, next, STOCK) == STOCK, "missing fallback debit " + t);
+                if (t < TICKS - 1) h.assertTrue(count(fallback, Items.RED_SAND) == 1
+                        && count(fallback, Items.GLASS) == 0, "early fallback");
+            }
+            h.assertTrue(count(inv, expected.getItem()) == 1, "second beam disturbed the first depot");
+            h.assertTrue(count(fallback, Items.GLASS) == 1 && count(fallback, Items.RED_SAND) == 0, "no glass from red sand");
         });
     }
 
@@ -129,10 +152,20 @@ public final class BeamWorkGameTest {
             BlockPos at = new BlockPos(4, 2, 2);
             ItemEntity quartz = new ItemEntity(h.getLevel(), h.absolutePos(at).getX() + 0.5, h.absolutePos(at).getY() + 0.1,
                     h.absolutePos(at).getZ() + 0.5, new ItemStack(Items.QUARTZ, 3), 0, 0, 0);
-            h.getLevel().addFreshEntity(quartz);
-            fire(h, TICKS, true);
+            h.assertTrue(h.getLevel().addFreshEntity(quartz), "the test stack never entered the beam");
+            fire(h, TICKS - 1, true);
+            DropFreeBuild.run(h.getLevel(), () -> fire(h, 2, false));
+            h.assertTrue(lying(h, at, Items.QUARTZ) == 3 && lying(h, at, Items.AMETHYST_SHARD) == 0,
+                    "refused output consumed quartz or left an unpaid result");
+            fire(h, 1, true);
             h.assertTrue(lying(h, at, Items.AMETHYST_SHARD) == 1, "the quartz lying in the beam wasn't cut");
             h.assertTrue(lying(h, at, Items.QUARTZ) == 2, "the rest of the quartz's stack is gone");
+            fire(h, TICKS - 1, true);
+            h.assertTrue(lying(h, at, Items.QUARTZ) == 2 && lying(h, at, Items.AMETHYST_SHARD) == 1,
+                    "old progress leaked into the next item");
+            fire(h, 1, true);
+            h.assertTrue(lying(h, at, Items.QUARTZ) == 1 && lying(h, at, Items.AMETHYST_SHARD) == 2,
+                    "the second paid split lost or duplicated an item");
         });
     }
 
@@ -145,8 +178,24 @@ public final class BeamWorkGameTest {
             fire(h, TICKS, true);
             h.assertTrue(count(near, Items.AMETHYST_SHARD) == 1, "the nearer depot's quartz wasn't cut first");
             h.assertTrue(count(far, Items.AMETHYST_SHARD) == 0, "the farther depot's quartz was cut in the same 40 ticks");
-            fire(h, TICKS, true);
-            h.assertTrue(count(far, Items.AMETHYST_SHARD) == 1, "the farther depot's quartz wasn't cut next");
+            // A real pack may fire the newly made shard. It still precedes the farther depot.
+            var level = h.getLevel();
+            var shard = new SingleRecipeInput(new ItemStack(Items.AMETHYST_SHARD));
+            var firing = level.getRecipeManager().getRecipeFor(ThermalRecipe.FIRING.get(), shard, level);
+            if (firing.isPresent()) {
+                var product = firing.get().value().assemble(shard, level.registryAccess());
+                h.assertTrue(!product.isEmpty() && product.getCount() == 1, "invalid firing product");
+                fire(h, TICKS - 1, true);
+                h.assertTrue(count(near, Items.AMETHYST_SHARD) == 1 && count(far, Items.QUARTZ) == 1, "early second job");
+                fire(h, 1, true);
+                h.assertTrue(count(near, product.getItem()) == 1 && count(near, Items.AMETHYST_SHARD) == 0
+                        && count(far, Items.QUARTZ) == 1, "the nearer firing did not own the next 40 pulses");
+            }
+            fire(h, TICKS - 1, true);
+            h.assertTrue(count(far, Items.QUARTZ) == 1 && count(far, Items.AMETHYST_SHARD) == 0, "early far cut");
+            fire(h, 1, true);
+            h.assertTrue(count(far, Items.AMETHYST_SHARD) == 1 && count(far, Items.QUARTZ) == 0,
+                    "the farther depot's quartz wasn't cut next");
         });
     }
 

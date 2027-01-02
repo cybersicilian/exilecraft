@@ -99,7 +99,10 @@ public final class EndgameMachines {
 
     /** A fusion completed: its owner's first run of that recipe pays. Called before DE clears the recipe. */
     public static void fusionDone(BlockEntity core) {
-        if (call(core, "getActiveRecipe") instanceof RecipeHolder<?> holder) MachineRuns.ranHolder(core, holder);
+        if (call(core, "getActiveRecipe") instanceof RecipeHolder<?> holder) {
+            MachineRuns.ranHolder(core, holder);
+            com.cybersicilian.exile_core.progress.OperatorCredit.completed(core);
+        }
     }
 
     /** The core's tick: hums while it fuses. */
@@ -143,6 +146,7 @@ public final class EndgameMachines {
         if (reactor.getLevel() == null || !MachineHum.due(reactor.getLevel(), reactor.getBlockPos())) return paid;
         Object state = managed(reactor, "reactorState");
         if (!(state instanceof Enum<?> e) || !"RUNNING".equals(e.name())) return paid;
+        com.cybersicilian.exile_core.progress.OperatorCredit.completed(reactor);
         MachineHum.hum(reactor.getLevel(), reactor.getBlockPos(), reactor.getBlockState());
         return paid || MachineRuns.worked(reactor);
     }

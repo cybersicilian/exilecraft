@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.power.beam;
 
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.laser.DirectBeams;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
@@ -97,15 +98,21 @@ public final class BeamWork {
         ItemStack stack = entity.getItem();
         ItemStack out = BeamRecipes.result(level, stack);
         if (out.isEmpty()) return false;
+        long prior = SPENT.getOrDefault(entity, 0L);
         if (!spend(entity, fe)) return true;
         if (stack.getCount() <= 1) {
             entity.setItem(out);
             return true;
         }
-        entity.setItem(stack.copyWithCount(stack.getCount() - 1));
         ItemEntity made = new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), out, 0, 0, 0);
         made.setDefaultPickUpDelay();
-        level.addFreshEntity(made);
+        // NeoForge discards the vanilla drop when it schedules a custom replacement.
+        // A plain refusal commits neither the item nor the finishing pulse.
+        if (!level.addFreshEntity(made) && !(made.isRemoved() && out.getItem().hasCustomEntity(out))) {
+            if (prior > 0) SPENT.put(entity, prior);
+            return false;
+        }
+        entity.setItem(stack.copyWithCount(stack.getCount() - 1));
         return true;
     }
 
@@ -135,6 +142,8 @@ public final class BeamWork {
 
     private static void hookOritech() {
         if (!ModList.get().isLoaded("oritech")) return;
+        // Upstream 1.2.14 has no Worker API. Its verified arm invokes work before block intake.
+        if (DirectBeams.stockProcessing()) return;
         try {
             Class<?> worker = Class.forName(WORKER);
             Object proxy = Proxy.newProxyInstance(worker.getClassLoader(), new Class<?>[] {worker}, BeamWork::invoke);

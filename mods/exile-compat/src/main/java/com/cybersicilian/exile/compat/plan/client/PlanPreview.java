@@ -206,6 +206,7 @@ public final class PlanPreview implements LedgerBlueprints {
     }
 
     @Override public void export(FrameGuide frame, Component name) {
+        if (com.cybersicilian.exile_core.multiblock.form.RetrofitPlans.is(frame.id())) return;
         var tag = page(frame);
         BlueprintInfo.set(tag, BlueprintInfo.cleanLabel(name.getString()), "", List.of());
         String code = BlueprintCode.of(tag);
@@ -292,6 +293,7 @@ public final class PlanPreview implements LedgerBlueprints {
     }
 
     @Override public void writeSheet(FrameGuide frame) {
+        if (com.cybersicilian.exile_core.multiblock.form.RetrofitPlans.is(frame.id())) return;
         if (!schematics() || !frame.complete()) return;
         try {
             String file = JournalSheets.write(frame, key -> state(frame.id(), key));

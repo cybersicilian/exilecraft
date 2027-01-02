@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
@@ -58,6 +59,10 @@ public final class FusionGameTest {
             h.assertTrue(DaylightBreeder.breed(m), "one breeding with lithium on the blanket");
             h.assertTrue(DaylightBreeder.tritium(m) == 1, "one lithium bred one tritium: " + DaylightBreeder.tritium(m));
             h.assertTrue(DaylightBreeder.draw(m, 5) == 1 && DaylightBreeder.draw(m, 1) == 0, "the tritium is drawn once");
+            var activity = MachineActivity.events(m.data(), level.getGameTime());
+            h.assertTrue(activity.stream().filter(e -> "breed".equals(e.getString("type")) && e.getLong("value") == 1).count() == 1
+                    && activity.stream().filter(e -> "tritium_out".equals(e.getString("type")) && e.getInt("count") == 1).count() == 1,
+                    "the breeder recorded an unpaid or duplicate fuel movement");
             level.destroyBlock(controller.above(), false);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking a collector unforms the breeder");
             h.succeed();
@@ -96,6 +101,15 @@ public final class FusionGameTest {
             var powerAt = FusionReactor.cell(m, FusionReactor.POWER_PORT).orElseThrow();
             var cable = level.getCapability(Capabilities.EnergyStorage.BLOCK, powerAt, null);
             h.assertTrue(cable != null && cable.canExtract() && !cable.canReceive(), "power port direction");
+            long now = level.getGameTime();
+            var ignition = MachineActivity.events(m.data(), now);
+            h.assertTrue(ignition.stream().anyMatch(e -> "fusion_ignite".equals(e.getString("type"))
+                    && e.getLong("value") == FusionReactor.igniteFe())
+                    && ignition.stream().anyMatch(e -> "fusion_fuel".equals(e.getString("type")) && e.getInt("count") == 1)
+                    && ignition.stream().anyMatch(e -> "fusion_generate".equals(e.getString("type"))
+                    && e.getLong("value") == FusionReactor.energy(m)), "ignition, fuel draw or generation missing");
+            h.assertTrue(cable.extractEnergy(1, true) == 1 && MachineActivity.events(m.data(), now).equals(ignition),
+                    "quoted export moved FE");
             FusionReactor.burn(m, FusionReactor.burnTicks(), fuel);
             int left = m.data().getInt(FusionReactor.BURN);
             h.assertTrue(cable.getEnergyStored() == cable.getMaxEnergyStored()
@@ -106,6 +120,9 @@ public final class FusionGameTest {
                 FusionReactor.burn(m, FusionReactor.burnTicks(), fuel);
             }
             h.assertTrue(tritium[0] == 0 && !FusionReactor.lit(m), "with the tritium gone the plasma goes out");
+            h.assertTrue(MachineActivity.events(m.data(), now).stream()
+                    .anyMatch(e -> "fusion_export".equals(e.getString("type")) && e.getLong("value") > 0)
+                    && !MachineActivity.state(m.data()).contains("generated"), "stale burn or missing export");
             // Add a complete torus. An ignition paid at the old rate cannot light it.
             String[] rows = {"MGFGM", "W   W", "W   W", "W   W", "FSFSF"};
             try {

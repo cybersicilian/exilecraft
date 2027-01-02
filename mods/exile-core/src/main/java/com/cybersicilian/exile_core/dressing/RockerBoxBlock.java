@@ -30,6 +30,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -105,8 +106,13 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
     private static Optional<HeldPieceBlockEntity> box(ServerLevel level, BlockPos pos) {
         if (!(level.getBlockEntity(pos) instanceof HeldPieceBlockEntity box)) return Optional.empty();
         if (box.piece().isEmpty()) {
+            // Read before take removes the legacy display and its work counter.
+            int worked = Mth.clamp(Worktop.worked(level, pos, ORE), 0, Dressing.ROCKER_BOX.strokes());
             ItemStack left = Worktop.take(level, pos, ORE);
-            if (!left.isEmpty()) box.put(left);
+            if (!left.isEmpty()) {
+                box.put(left);
+                box.work(worked);
+            }
         }
         return Optional.of(box);
     }
@@ -127,7 +133,11 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
-        if (ore(sl, pos).isEmpty()) {
+        if (!sp.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+        if (sp.isShiftKeyDown() && !ore(sl, pos).isEmpty()) {
+            sp.getInventory().placeItemBackInInventory(box(sl, pos).orElseThrow().take());
+            Cue.took(sl, pos);
+        } else if (ore(sl, pos).isEmpty()) {
             Cue.want(sp, pos, OreDressing.crushedSample());
         } else if (!watered(sl, pos)) {
             Cue.want(sp, pos, new ItemStack(Items.WATER_BUCKET));
@@ -155,15 +165,38 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
         return false;
     }
 
-    /** Tips one crushed ore from {@code held} into the hopper; false when one is there already or it doesn't wash. */
+    /** Opposite logs brace the cradle. The current must cross the open side of the channel. */
+    static boolean banked(Level level, BlockPos pos) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (!level.hasChunkAt(pos.relative(d)) || !level.hasChunkAt(pos.relative(d.getClockWise()))
+                    || !level.hasChunkAt(pos.relative(d.getCounterClockWise()))) continue;
+            var water = level.getFluidState(pos.relative(d));
+            if (water.is(FluidTags.WATER) && !water.isSource()
+                    && level.getBlockState(pos.relative(d.getClockWise())).is(BlockTags.LOGS)
+                    && level.getBlockState(pos.relative(d.getCounterClockWise())).is(BlockTags.LOGS))
+                return true;
+        }
+        return false;
+    }
+
+    /** Tips a single charge or a braced batch from {@code held} into the hopper; false when one is there already or it doesn't wash. */
     static boolean tip(ServerLevel level, BlockPos pos, ItemStack held, Worker who) {
         HeldPieceBlockEntity box = box(level, pos).orElse(null);
         if (box == null || !box.piece().isEmpty() || !OreDressing.washes(level, held)) return false;
-        ItemStack one = held.copyWithCount(1);
-        if (who.spends()) held.shrink(1);
-        box.put(one);
+        int limit = banked(level, pos) ? Dressing.BANKED_ROCKER.batch() : Dressing.ROCKER_BOX.batch();
+        ItemStack load = held.copyWithCount(Math.min(limit, held.getCount()));
+        if (who.spends()) held.shrink(load.getCount());
+        box.put(load);
         level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8f, 1.0f);
         return true;
+    }
+
+    private static ItemStack catchFor(ServerLevel level, BlockPos pos, ItemStack ore) {
+        var rung = ore.getCount() > 1 ? Dressing.BANKED_ROCKER : Dressing.ROCKER_BOX;
+        if (ore.getCount() > rung.batch() || ore.getCount() > 1 && !banked(level, pos)) return ItemStack.EMPTY;
+        var one = OreDressing.washed(level, ore, rung);
+        int count = one.getCount() * ore.getCount();
+        return one.isEmpty() || count > one.getMaxStackSize() ? ItemStack.EMPTY : one.copyWithCount(count);
     }
 
     /** One rock of the cradle; false when the hopper is empty or no water stands beside the box. */
@@ -171,8 +204,13 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
         HeldPieceBlockEntity box = box(level, pos).orElse(null);
         if (box == null || box.piece().isEmpty() || !watered(level, pos)) return false;
         ItemStack ore = box.piece();
-        ItemStack heavy = OreDressing.washed(level, ore, Dressing.ROCKER_BOX);
-        if (heavy.isEmpty()) return false;
+        ItemStack heavy = catchFor(level, pos, ore);
+        if (heavy.isEmpty()) {
+            if (ore.getCount() > 1 && !banked(level, pos))
+                who.cue(p -> Cue.want(p, pos, new ItemStack(sluicing(level, pos) ? Items.OAK_LOG : Items.WATER_BUCKET)));
+            else who.cue(p -> Cue.no(p, pos, Why.WRONG_TOOL));
+            return false;
+        }
         int done = Math.min(Dressing.ROCKER_BOX.strokes(), box.work(
                 Swing.stroke(who, pos, WORK.strokeTicks(), Skill.MINING, WorkBeat.ROCK, "dressing") * (sluicing(level, pos) ? 2 : 1)));
         Optional<ServerPlayer> player = who.asPlayer();
@@ -186,7 +224,7 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
             who.cue(p -> Cue.glance(p, pos, Cue.Gauge.PROGRESS, Dressing.ROCKER_BOX.progress(done), heavy));
             return true;
         }
-        if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES)) {
+        if (player.isPresent() && who.spends() && !ExileXp.of(player.get()).calories().trySpend(CALORIES * ore.getCount())) {
             Cue.spent(player.get());
             return true;   // the last rock waits for a meal
         }
@@ -196,7 +234,7 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
         if (player.isPresent()) {
             Block.popResource(level, pos.above(), heavy);
             if (!heavy.isEmpty()) WorkEvidence.credit(player.get(), "wash_ore");
-            ExileXp.award(player.get(), Skill.MINING, XP);
+            ExileXp.award(player.get(), Skill.MINING, XP * ore.getCount());
         } else {
             who.receive(heavy);
         }
@@ -244,6 +282,6 @@ public class RockerBoxBlock extends HandStationBlock implements Tell.Source {
         if (box == null || box.piece().isEmpty()) return null;
         ItemStack ore = box.piece();
         int done = box.worked();
-        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, Dressing.ROCKER_BOX.progress(done), OreDressing.washed(level, ore, Dressing.ROCKER_BOX)));
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, Dressing.ROCKER_BOX.progress(done), catchFor(level, pos, ore)));
     }
 }

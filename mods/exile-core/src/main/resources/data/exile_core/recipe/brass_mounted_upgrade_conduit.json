@@ -1,0 +1,27 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "ACA",
+    "SPS"
+  ],
+  "key": {
+    "A": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_upgrade_conduit",
+    "count": 1
+  }
+}

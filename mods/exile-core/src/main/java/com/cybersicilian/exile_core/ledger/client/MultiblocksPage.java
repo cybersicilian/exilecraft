@@ -8,6 +8,8 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerClient.blueprints
 import com.mojang.authlib.GameProfile;
 import com.cybersicilian.exile_core.multiblock.ConstructionOrders;
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
+import com.cybersicilian.exile_core.multiblock.form.FrameDrawings;
+import com.cybersicilian.exile_core.multiblock.form.RetrofitPlans;
 import com.cybersicilian.exile_core.progress.client.ActCardClient;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -63,6 +65,20 @@ final class MultiblocksPage {
 
     private static boolean custom(FrameGuide f) { return blueprints != null && blueprints.personal(f.id()); }
     private List<Family> families;
+    private final Map<ResourceLocation, FrameGuide> modular = new LinkedHashMap<>();
+    private FrameChange change;
+    private Map<ResourceLocation,com.cybersicilian.exile_core.multiblock.form.MountBook.Kit> routes = Map.of();
+    private int route;
+    private com.cybersicilian.exile_core.multiblock.form.PanelGrade grade;
+
+    void mounts(Map<ResourceLocation,com.cybersicilian.exile_core.multiblock.form.MountBook.Kit> kits) {
+        routes = kits;
+        if (diagram != null && !kits.isEmpty()) refit();
+    }
+
+    private void refit() {
+        diagram = diagram.refit(FittingRoute.of(routes.get(diagram.frame.id()),route,grade));
+    }
     private Family selected;
     private FrameDiagram diagram;
     private int layer;
@@ -88,6 +104,17 @@ final class MultiblocksPage {
             }
             sizes.sort(Comparator.comparingInt(f -> f.width() * f.depth() * f.height()));
             FrameGuide first = sizes.getFirst();
+            if (RetrofitPlans.is(first.id())) {
+                Component host = FrameDiagram.nameOf(first.family());
+                if (RetrofitPlans.post(first.id())) {
+                    var label=Component.translatableWithFallback("exile_core.ledger.frames.posts","%s • Service Posts",host);
+                    return new Family(label,ServicePostNotes.hint(first.family()),first.act(),sizes,mirrors);
+                }
+                var name = Component.translatableWithFallback("exile_core.ledger.frames.rails", "%s • Rails", host);
+                var use = Component.translatableWithFallback("exile_core.ledger.frames.retrofit",
+                        "Build the machine first. Aim at its controller to fit the rails.");
+                return new Family(name, use, first.act(), sizes, mirrors);
+            }
             String ns = first.id().getNamespace(), group = first.family();
             String words = Character.toUpperCase(group.charAt(0)) + group.substring(1).replace('_', ' ');
             Component name = Component.translatableWithFallback(ns + ".multiblock." + group,
@@ -103,8 +130,14 @@ final class MultiblocksPage {
         personal = unlocked() ? blueprints.designs() : List.of();
         Map<String, List<FrameGuide>> groups = new LinkedHashMap<>();
         for (FrameGuide row : personal) groups.put(row.id().toString(), List.of(row));
+        modular.clear();
         for (FrameGuide row : rows) {
-            groups.computeIfAbsent(row.id().getNamespace() + ":" + row.family(), key -> new ArrayList<>()).add(row);
+            if (FrameDrawings.modular(row.id())) {
+                modular.put(FrameDrawings.original(row.id()), row);
+                continue;
+            }
+            String group=row.id().getNamespace() + ":" + row.family() + (RetrofitPlans.post(row.id()) ? "/service" : "");
+            groups.computeIfAbsent(group,key -> new ArrayList<>()).add(row);
         }
         families = groups.values().stream().map(Family::of)
                 .sorted(Comparator.<Family, Boolean>comparing(f -> !custom(f.sizes.getFirst()))
@@ -113,18 +146,26 @@ final class MultiblocksPage {
         search.reread();
         selected = null;
         diagram = null;
+        if (bookmark == null) return;
+        var target = FrameDrawings.original(bookmark);
         for (Family f : families) for (FrameGuide size : f.sizes) {
             FrameGuide mirror = f.mirrors.get(size.id());
-            if (size.id().equals(bookmark) || mirror != null && mirror.id().equals(bookmark)) {
-                select(f, size.id().equals(bookmark) ? size : mirror, savedLayer);
+            if (size.id().equals(target) || mirror != null && mirror.id().equals(target)) {
+                var choice = size.id().equals(target) ? size : mirror;
+                select(f, drawing(choice, FrameDrawings.modular(bookmark)), savedLayer);
                 return;
             }
         }
     }
 
+    private FrameGuide drawing(FrameGuide standard, boolean framed) {
+        return framed ? modular.getOrDefault(standard.id(), standard) : standard;
+    }
+
     private void select(Family family, FrameGuide size, int y) {
         yard.close();
         missingPlan = false;
+        if (selected != null && family != selected) { route = 0; grade = null; }
         selected = family;
         bookmark = size.id();
         savedLayer = y;
@@ -132,7 +173,8 @@ final class MultiblocksPage {
         cancelDrag();
         if (custom(size)) size = blueprints.resolve(size.id());
         if (size == null) return;
-        diagram = new FrameDiagram(size);
+        diagram = new FrameDiagram(size,null,FittingRoute.of(routes.get(size.id()),route,grade));
+        change = FrameChange.of(modular.get(FrameDrawings.original(size.id())));
         model = null;
         if (organizeWhenLoaded) {
             organizeWhenLoaded = false;
@@ -320,6 +362,8 @@ final class MultiblocksPage {
         c.header(heading, x);
         if (!yard.open()) FrameProjection.receipt(c, f);
         int y = c.top() + 20;
+        var original = FrameDrawings.original(f.id());
+        boolean framed = FrameDrawings.modular(f.id());
         var service = custom(f) ? null : yard.match(f);
         if (service != null) {
             BlueprintInk.YARD.button(c,end-18,y,18,yard.open(),() -> {
@@ -332,12 +376,12 @@ final class MultiblocksPage {
             }
         }
         if (!custom(f)) {
-            var use = Component.translatableWithFallback(f.id().getNamespace() + ".multiblock.use." + f.id().getPath(),
+            var use = Component.translatableWithFallback(original.getNamespace() + ".multiblock.use." + original.getPath(),
                     selected.use.getString());
             if (service == null) y = c.wrap(use, x, y, INK) + 4;
             else y = Math.max(y+18,LedgerInk.wrap(c.g(),c.font(),use,x,y,w()-22,INK)+4);
         }
-        var match = FrameVariantSelection.find(selected.sizes, selected.mirrors, f, FrameGuide::id);
+        var match = FrameVariantSelection.find(selected.sizes, selected.mirrors, f, row -> FrameDrawings.original(row.id()));
         if (match == null) {
             // A library refresh may have removed the row while its diagram was open.
             selected = null;
@@ -349,15 +393,33 @@ final class MultiblocksPage {
         boolean mirrored = match.mirrored();
         int at = match.index();
         FrameGuide base = selected.sizes.get(at), mirror = selected.mirrors.get(base.id());
-        int sizeWidth = mirror == null ? w() : w() - 27;
+        int sizeWidth = w() - (mirror == null ? 0 : 27);
+        if (change != null) {
+            sizeWidth -= 27;
+            FrameGuide standard = mirrored ? mirror : base;
+            change.button(c, x + sizeWidth + 3, y - 1, framed,
+                    () -> select(selected, drawing(standard, !framed), layer));
+        }
         Component size = tr("frames.size", f.width(), f.depth(), f.height());
+        if (RetrofitPlans.is(f.id())) {
+            String direction = RetrofitPlans.facingName(f.id());
+            if (direction.equals("down") || direction.equals("up") || selected.sizes.size() > 1)
+                size = Component.literal(switch (direction) { case "down" -> "↓ "; case "up" -> "↑ "; default -> "↔ "; }).append(size);
+        }
         stepper(c, x, y, sizeWidth, size, at, selected.sizes.size(), i -> {
             FrameGuide choice = selected.sizes.get(i);
-            select(selected, mirrored ? selected.mirrors.getOrDefault(choice.id(), choice) : choice, 0);
+            select(selected, drawing(mirrored ? selected.mirrors.getOrDefault(choice.id(), choice) : choice, framed), 0);
         });
         if (mirror != null) BlueprintInk.MIRROR.button(c, end - 24, y - 1, 24, mirrored,
-                () -> select(selected, mirrored ? base : mirror, layer));
+                () -> select(selected, drawing(mirrored ? base : mirror, framed), layer));
         y += 16;
+        if (diagram.fittings != null) {
+            diagram.fittings.controls(c,y,i -> { route = i; refit(); },i -> {
+                grade = com.cybersicilian.exile_core.multiblock.form.PanelGrade.values()[i];
+                refit();
+            });
+            y += 17;
+        }
         BlueprintInk.GRID.button(c, x, y, 18, !stock && !isometric, () -> {
             stock = false;
             cancelDrag();
@@ -374,7 +436,7 @@ final class MultiblocksPage {
         int top = y + 18, bottom = c.bottom() - (unlocked() ? 20 : 17);
         if (stock) {
             c.text(tr("frames.stock"), x + 62, y + 4, INK);
-            if (unlocked() && blueprints.schematics())
+            if (unlocked() && blueprints.schematics() && !RetrofitPlans.is(f.id()))
                 button(c, end - 58, y + 1, 58, tr("frames.sheet"), "write_sheet",
                         f.complete() ? () -> blueprints.writeSheet(f) : null);
             diagram.materials.draw(c, top, bottom);
@@ -427,10 +489,12 @@ final class MultiblocksPage {
         boolean active = FrameProjection.active(), tools = unlocked();
         boolean share = tools && blueprints.canShare();
         boolean edit = tools && custom(f), organize = edit && blueprints.canFile();
-        int count = 1 + (active ? 1 : 0) + (tools ? 2 : 0) + (edit ? 1 : 0) + (organize ? 1 : 0) + (share ? 1 : 0);
+        boolean export = tools && !RetrofitPlans.is(f.id());
+        int count = 1 + (active ? 1 : 0) + (tools ? 1 : 0) + (export ? 1 : 0) + (edit ? 1 : 0) + (organize ? 1 : 0) + (share ? 1 : 0);
         int slot = w() / count;
-        Component hint = custom(f) ? selected.use : Component.translatableWithFallback(
-                f.id().getNamespace() + ".multiblock.finish." + f.id().getPath(),
+        var original = FrameDrawings.original(f.id());
+        Component hint = custom(f) || RetrofitPlans.is(f.id()) ? selected.use : Component.translatableWithFallback(
+                original.getNamespace() + ".multiblock.finish." + original.getPath(),
                 tr(f.formed() ? "frames.strike" : "frames.controller").getString());
         c.hot().add(x, c.top(), w() - 24, 16, null, List.of(selected.name, hint));
         if (organize) {
@@ -445,7 +509,7 @@ final class MultiblocksPage {
             BlueprintInk.EDIT.button(c, x, y, slot - 2, false, blueprints.atBench() ? () -> blueprints.draft(f.id()) : null);
             x += slot;
         }
-        if (tools) {
+        if (export) {
             BlueprintInk.EXPORT.button(c, x, y, slot - 2, false, f.complete() ? () -> blueprints.export(f, selected.name) : null);
             x += slot;
         }

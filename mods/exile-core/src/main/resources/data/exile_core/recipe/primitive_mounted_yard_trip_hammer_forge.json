@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BCB"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:rope_hinge"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "create:hand_crank"
+    },
+    "B": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_trip_hammer_forge",
+    "count": 1
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAAS",
+    "RBBR",
+    "PCDP",
+    " SP "
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:screws/steel"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "A": {
+      "item": "exile_tinkers:cordage"
+    },
+    "B": {
+      "item": "exile_core:steel_grate"
+    },
+    "D": {
+      "item": "create:propeller"
+    }
+  },
+  "result": {
+    "id": "exile_core:steel_mounted_curing_chamber_bay_governor",
+    "count": 1
+  }
+}

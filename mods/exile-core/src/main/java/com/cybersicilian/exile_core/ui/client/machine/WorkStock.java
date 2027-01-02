@@ -1,13 +1,13 @@
 package com.cybersicilian.exile_core.ui.client.machine;
 
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
-import com.cybersicilian.exile_core.multiblock.form.FormedStock;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork.Goods;
+import com.cybersicilian.exile_core.multiblock.form.ProcessWork.Job;
 import com.cybersicilian.exile_core.multiblock.panel.BatchClock;
-import java.util.Map;
-import java.util.WeakHashMap;
+import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.model.data.ModelData;
@@ -17,31 +17,39 @@ import net.neoforged.neoforge.client.model.data.ModelData;
  * one is crossing the mesh. Never treat a recipe preview or a refill as a payment.
  * Stored stacks are the server's complete item/component snapshots, read only.
  */
-record WorkStock(ItemStack feed,int amount,ItemStack tray,ItemStack paid) {
-    static final WorkStock EMPTY=new WorkStock(ItemStack.EMPTY,0,ItemStack.EMPTY,ItemStack.EMPTY);
-    private record Entry(CompoundTag packet,WorkStock view) {}
-    private static final Map<FormedMasterBlockEntity,Entry> views=new WeakHashMap<>();
+final class WorkStock {
+    private WorkStock() {}
 
-    static WorkStock of(FormedMasterBlockEntity master,boolean sieve) {
-        var data=master.data();
-        if (master.getLevel()==null || sieve!=data.getBoolean("hand_process")
-                || !sieve && !data.contains("sinter",10)) return EMPTY;
-        // Client loadAdditional replaces the compound on every received packet.
-        var previous=views.get(master);
-        if (previous!=null && previous.packet()==data) return previous.view();
-        var registries=master.getLevel().registryAccess();
-        var bin=FormedStock.read(data,sieve?"stroke_stock":"sinter",sieve?1:6,registries);
-        var next=bin.count()>0?bin.kind():ItemStack.EMPTY;
-        var out=bin.table().isEmpty()?ItemStack.EMPTY:bin.table().getFirst();
-        boolean paid=sieve && !data.getBoolean("stroke_free") && BatchClock.started(data)!=BatchClock.UNKNOWN;
-        var input=paid?ItemStack.parseOptional(registries,data.getCompound("stroke_input")):ItemStack.EMPTY;
-        var result=new WorkStock(next,bin.count(),out,input);
-        views.put(master,new Entry(data,result));
-        return result;
+    static WorkingParts.Load load(WorkingBook.Site site,Goods material,@Nullable Job job,@Nullable StrokeStock stock,int light) {
+        var feed=chip(material.sample(),light);
+        var wire=stock==null?null:chip(stock.screen().sample(),light);
+        List<BodyMesh.Finish> charges=List.of();
+        if (site.drive() instanceof WorkingBook.Press && !material.empty() && stock!=null)
+            charges=stock.inputs().stream().map(g->chip(g.sample(),light)).toList();
+        var product=stock!=null && stock.cooling().occupied() ? stock.cooling().lots().getFirst()
+                : job!=null && !job.unshipped().isEmpty() ? job.unshipped().getFirst() : Goods.EMPTY;
+        return new WorkingParts.Load(feed,material.units(),chip(product.sample(),light),product.units(),charges,wire);
     }
 
-    /** A missing receipt during recovery is unknown, even if the bed is full. */
-    ItemStack onMesh(boolean recovering) { return recovering?paid:feed; }
+    static Goods material(FormedMasterBlockEntity master,WorkingBook.Site site,WorkingParts.Frame frame,
+                          @Nullable Job job,@Nullable Goods bed) {
+        if (site.drive() instanceof WorkingBook.Press) {
+            if (job==null || job.inputs().isEmpty() || frame.fraction()<site.stroke().approach()
+                    || frame.fraction()>site.stroke().clear()) return Goods.EMPTY;
+            return job.inputs().getFirst();
+        }
+        if (!frame.recovering()) return bed==null?Goods.EMPTY:bed;
+        var data=master.data();
+        if (data.getBoolean("stroke_free") || data.getCompound("process_view").getBoolean("free")) return Goods.EMPTY;
+        long started=BatchClock.started(data);
+        if (started==BatchClock.UNKNOWN) return Goods.EMPTY;
+        if (job!=null && job.start()==started && job.period()==data.getInt("stroke_period")
+                && !job.inputs().isEmpty()) return job.inputs().getFirst();
+        // Old saves may only have the individual stroke receipt. A refill is never a fallback.
+        if (!data.contains("stroke_input",10) || master.getLevel()==null) return Goods.EMPTY;
+        var legacy=ItemStack.parseOptional(master.getLevel().registryAccess(),data.getCompound("stroke_input"));
+        return legacy.isEmpty()?Goods.EMPTY:new Goods(legacy,legacy.getCount());
+    }
 
     /** Loose fragments inherit the particle sprite of the resolved model. Prominent
      * stacks use Minecraft's own item renderer, including component-driven overrides. */

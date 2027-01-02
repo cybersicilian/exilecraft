@@ -47,8 +47,9 @@ import org.joml.Vector3f;
  * slab of hard rock. Use a raw ore on it to lay one down; strike it with any hammer ({@code #exile_core:forming_hammers},
  * hammerstones and Tinkers hammers), a stroke a use. After {@link Dressing#SPALLING}'s strokes the ore spalls into
  * crushed ore ({@link OreDressing#broken}) and a gravel of gangue, the hammer wears by one and the work trains Mining.
- * An empty hand lifts the ore back off. No block entity: the ore is a {@link Worktop} item, its stroke count the
- * worktop's work counter. A townsperson spalls through {@link #WORK}. The same face beats a cold ingot flat into a
+ * An empty hand lifts the ore back off. The ore is a {@link Worktop} item, its stroke count the
+ * worktop's work counter. A wooden pivot and stone bed turn this station into an {@link Arrastra}.
+ * A townsperson spalls through {@link #WORK}. The same face beats a cold ingot flat into a
  * plate under the hammer ({@link Beating}, the metal stock ladder's hand rung, #2337); one piece lies on it at a time.
  */
 public class SpallingStoneBlock extends HandStationBlock implements Tell.Source {
@@ -68,7 +69,7 @@ public class SpallingStoneBlock extends HandStationBlock implements Tell.Source 
     private static final VoxelShape SHAPE = Block.box(1, 0, 2, 15, 10, 14);
 
     public SpallingStoneBlock(Properties props) {
-        super(SHAPE, 1, () -> DressingRegistry.SPALLING_STONE_BE.get(), props);
+        super(SHAPE, 2, () -> DressingRegistry.SPALLING_STONE_BE.get(), props);
     }
 
     @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
@@ -87,6 +88,8 @@ public class SpallingStoneBlock extends HandStationBlock implements Tell.Source 
             Cue.no(sp, pos, Why.FULL);
         } else if (ingot) {
             if (!Beating.lay(sl, pos, held, who)) Cue.no(sp, pos, Why.WRONG_TOOL);   // an ingot no press takes
+        } else if (!player.isShiftKeyDown() && Arrastra.built(sl, pos)) {
+            if (!Arrastra.load(sl, pos, held, who)) Cue.no(sp, pos, Why.WRONG_TOOL);
         } else if (!lay(sl, pos, held, who)) {
             Cue.no(sp, pos, Why.WRONG_TOOL);   // a raw material Create doesn't crush
         }
@@ -96,6 +99,7 @@ public class SpallingStoneBlock extends HandStationBlock implements Tell.Source 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel sl)) return InteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer sp && Arrastra.use(sl, pos, sp)) return InteractionResult.SUCCESS;
         ItemStack ore = Worktop.take(sl, pos, ORE, player);
         if (ore.isEmpty()) ore = Beating.take(sl, pos, player);
         if (ore.isEmpty()) return InteractionResult.PASS;
@@ -161,6 +165,7 @@ public class SpallingStoneBlock extends HandStationBlock implements Tell.Source 
     public static final Workable WORK = new Workable() {
         @Override
         public Step next(ServerLevel level, BlockPos pos) {
+            if (Arrastra.loaded(level, pos)) return new Step.Blocked(List.of(pos));
             if (Worktop.items(level, pos).isEmpty()) return Step.Load.batchOf("raw ore", OreDressing::isRaw, Step.Load.ARMLOAD, new ItemStack(Items.RAW_IRON));
             return new Step.Stroke(s -> s.is(FormRegistry.FORMING_HAMMERS), List.of());
         }
@@ -195,6 +200,7 @@ public class SpallingStoneBlock extends HandStationBlock implements Tell.Source 
     @Override
     public Tell tellAt(ServerLevel level, BlockPos pos) {
         ItemStack ore = Worktop.get(level, pos, ORE);
+        if (ore.isEmpty() && Arrastra.loaded(level, pos)) return Arrastra.tell(level, pos);
         if (ore.isEmpty()) return Beating.tell(level, pos);
         int done = Worktop.worked(level, pos, ORE);
         return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.PROGRESS, Dressing.SPALLING.progress(done), OreDressing.broken(level, ore, Dressing.SPALLING)));

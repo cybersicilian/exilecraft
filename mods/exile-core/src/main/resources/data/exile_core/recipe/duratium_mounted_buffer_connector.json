@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBPPAS",
+    "RA  BR",
+    "P DC P",
+    "P EE P",
+    "RB  AR",
+    "SAPPBS"
+  ],
+  "key": {
+    "C": {
+      "item": "oritech:superconductor"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "exile_core:resonance_coil"
+    },
+    "B": {
+      "item": "exile_core:duratium_rod"
+    },
+    "D": {
+      "item": "exile_core:platinum_wire"
+    },
+    "E": {
+      "item": "oritech:superconductor"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_buffer_connector",
+    "count": 1
+  }
+}

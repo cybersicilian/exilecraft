@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "BAS",
+    "SCA"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_tinkers:cordage"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:rope_hinge"
+    },
+    "B": {
+      "item": "exile_core:clay_cauldron"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_gas_wash_plant_bridge_governor",
+    "count": 1
+  }
+}

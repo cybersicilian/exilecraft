@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAAS",
+    "BCDB",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:bronze_gear"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:large_cogwheel"
+    },
+    "B": {
+      "item": "create:shaft"
+    },
+    "D": {
+      "item": "exile_core:bronze_spring"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_speed_drive",
+    "count": 1
+  }
+}

@@ -66,10 +66,15 @@ final class FacadeRenderer implements net.minecraft.client.renderer.blockentity.
             pose.translate(-.5,-.5,-.5);
             boolean panel=module.role()==Role.PANEL;
             layer(module.model()+(panel&&!loose?"_base":""),pose,out,blocks,light);
-            if (!loose) join(part,side,module,pose,out,blocks,light);
+            if (module instanceof com.cybersicilian.exile_core.multiblock.form.FrameTool tool)
+                LineRenderer.fitting(tool,rack,side,partial,pose,out,blocks,light);
+            else if (!loose) join(part,side,module,pose,out,blocks,light);
+            if (panel && !part.stationFamily().isEmpty())
+                instrument(part,side,module.grade(),partial,pose,out,blocks,light);
             if (module.role().rated()) {
                 float phase=rack.progress(side,partial);
-                if (module.role()==Role.RECEIVER || module.role()==Role.GENERATOR) pose.translate(0,0,-phase*.04);
+                if (module.role()==Role.OPTICAL) pose.translate(0,0,-phase*.018);
+                else if (module.role()==Role.RECEIVER || module.role()==Role.GENERATOR) pose.translate(0,0,-phase*.04);
                 else pose.translate(0,phase*.31,0);
                 layer(module.model()+"_moving",pose,out,blocks,light);
             } else if (module.role()==Role.SHAFT || module.role()==Role.DYNAMO) {
@@ -137,7 +142,36 @@ final class FacadeRenderer implements net.minecraft.client.renderer.blockentity.
         }
     }
 
-    private static void layer(String id,PoseStack pose,MultiBufferSource out,BlockRenderDispatcher blocks,int light) {
+    /** Only commissions and readings move a station gauge. A parked cross
+     * means no result. Even the beam dial stops when the sampling stroke ends. */
+    private static void instrument(FormedPartBlockEntity part,net.minecraft.core.Direction side,
+            com.cybersicilian.exile_core.multiblock.form.PanelGrade grade,float partial,
+            PoseStack pose,MultiBufferSource out,BlockRenderDispatcher blocks,int light) {
+        String name=part.stationFamily();
+        String age=grade.name().toLowerCase(java.util.Locale.ROOT);
+        String path="exile_core:formed/facades/stations/"+age+"_"+name.substring(name.indexOf(':')+1);
+        layer(path,pose,out,blocks,light);
+        var rack=part.rack();
+        float reading=rack.pointer(side,partial);
+        if (reading<0) layer("exile_core:formed/facades/mounted/"+age+"_fault",pose,out,blocks,light);
+        float u=Math.clamp(reading/15f,0f,1f);
+        pose.pushPose();
+        pose.translate(.5,.5,0);
+        switch (name) {
+            case "exile_core:clean_room" -> pose.mulPose(Axis.ZP.rotationDegrees(-115+230*u));
+            case "exile_core:greenhouse" -> pose.translate((u-.5)*.49,0,0);
+            case "exile_core:grow_room" -> pose.translate((u-.5)*.39,0,0);
+            case "hbm:rbmk" -> pose.translate(0,(u-.5)*.36,0);
+            case "oritech:reactor_controller" -> pose.translate(0,(u-.5)*.25,0);
+            case "oritech:accelerator_controller" ->
+                    pose.mulPose(Axis.ZP.rotationDegrees(75*u+(reading>0?360*rack.turn(side,partial):0)));
+        }
+        pose.translate(-.5,-.5,0);
+        layer(path+"_moving",pose,out,blocks,light);
+        pose.popPose();
+    }
+
+    static void layer(String id,PoseStack pose,MultiBufferSource out,BlockRenderDispatcher blocks,int light) {
         var model=FormedMasterRenderer.model(id);
         if (model!=null) blocks.getModelRenderer().renderModel(pose.last(),out.getBuffer(Sheets.cutoutBlockSheet()),
                 null,model,1,1,1,light,OverlayTexture.NO_OVERLAY);

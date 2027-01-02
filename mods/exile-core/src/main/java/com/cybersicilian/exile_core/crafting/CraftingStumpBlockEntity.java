@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.crafting;
 
-import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 
 import com.cybersicilian.exile_core.skills.Teaching;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -462,14 +461,30 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, layout.input(), level), level.registryAccess());
     }
 
+    private boolean batching;
+
     /**
      * Works the recipe on the grid once, or, sneaking, a whole batch: as often as the grid allows, then the stump
      * lays the same recipe out again from your inventory and the storage in reach and keeps going, until something
      * runs out or {@link #BATCH_CAP} crafts. A batch on a bare grid repeats the last recipe worked here. Trains the
-     * station's skill per craft.
+     * station's skill per craft. Refresh the public grid once after a repeat craft.
+     * A mid-batch refill can otherwise look like a second pickup of spent stock.
      */
     void craft(ServerPlayer player, boolean all) {
         if (level == null) return;
+        boolean group = all && !batching && TableWork.applies(this);
+        if (group) batching = true;
+        try {
+            craftSets(player, all);
+        } finally {
+            if (group) {
+                batching = false;
+                TableWork.changed(this);
+            }
+        }
+    }
+
+    private void craftSets(ServerPlayer player, boolean all) {
         StationAssignments.Station station = StationAssignments.INSTANCE.station(station());
         BatchRecipes batch = all ? new BatchRecipes() : null;
         if (all && gridEmpty() && last != null) RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS);
@@ -525,7 +540,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 if (Teaching.patient(player)) break;
                 // reaching above your skill (ReachRules): the set is spent, the lesson is kept
                 Spent lost = spend(layout, h, back -> give(player, back), true);
-                if (operation!=null) operation.input().addAll(lost.consumed());
+                if (operation != null) operation.add(h.id(), lost, ItemStack.EMPTY, ItemStack.EMPTY);
                 int spentSet = lost.used();
                 com.cybersicilian.exile.rules.Skill learns = rule != null ? rule.skill() : station.skill();
                 if (learns != null) ExileXp.award(player, learns, rule != null && rule.xp() > 0 ? rule.xp() : spentSet * station.xpPerIngredient());
@@ -572,10 +587,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             com.cybersicilian.exile_core.skills.Workshop.crafted(player, out);
             if (shown.isEmpty()) shown = out.copy();
             var extra=TierWork.extra(player, this, out, level.random.nextDouble());
-            if (operation!=null) {
-                operation.input().addAll(consumed);
-                operation.output().add(out).add(extra);
-            }
+            if (operation != null) operation.add(h.id(), spent, out, extra);
             give(player, extra);   // finer work wastes less
             give(player, out);
             Teaching.finish(player);
@@ -585,7 +597,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             com.cybersicilian.exile_core.recipes.Patterns.handCrafted(player, h.id(), trains);   // toward its pattern (#2570)
             made++;
         }
-        if (operation!=null) operation.retained(this,30,ProcessWork.Destination.PLAYER);
+        if (operation != null) operation.finish("player");
         if (made == 0) {
             if (botched > 0) changed();
             else if (all && last != null) Cue.no(player, worldPosition, Why.MISSING);
@@ -593,18 +605,20 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         }
         sound(kind == StationKind.HEARTBLOOD_ALTAR ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.WOOD_HIT, 0.9f, 0.8f);
         crafted(shown);
+        if (kind == StationKind.GRAND_ASSEMBLY_TABLE || kind == StationKind.HEARTBLOOD_ALTAR)
+            com.cybersicilian.exile_core.multiblock.form.KeptUse.owner(this)
+                    .ifPresent(machine -> com.cybersicilian.exile_core.progress.OperatorCredit.award(player, machine.definition().toString()));
         com.cybersicilian.exile_core.multiblock.panel.MachineRecord.add(
                 com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost.store(this), made);   // the panel's Record band (#2556)
         changed();
     }
 
-    @Nullable ProcessWork.Operation assembly() {
-        return kind==StationKind.GRAND_ASSEMBLY_TABLE || kind==StationKind.HEARTBLOOD_ALTAR
-                ? new ProcessWork.Operation() : null;
+    @Nullable TableWork assembly() {
+        return TableWork.applies(this) ? new TableWork(this) : null;
     }
 
     /** What one craft took off the grid: how many items, and those that didn't come back as a remainder. */
-    record Spent(int used, List<ItemStack> consumed) {}
+    record Spent(int used, List<ItemStack> consumed, List<TableWork.Cell> picks) {}
 
     /**
      * Takes one set off the grid for a craft of {@code h}. A remainder (an emptied bucket) stays on its cell when
@@ -614,11 +628,18 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         NonNullList<ItemStack> rest = h.value().getRemainingItems(layout.input());
         int used = 0;
         List<ItemStack> consumed = new ArrayList<>();
+        var picks = TableWork.applies(this) ? new ArrayList<TableWork.Cell>() : null;
         for (int i = 0; i < rest.size(); i++) {
             int idx = i < layout.cellOf().length ? layout.cellOf()[i] : -1;
             if (idx < 0) continue;   // a gap, or the station standing in for itself
             ItemStack here = items.get(idx);
             if (!here.isEmpty()) {
+                if (picks != null) {
+                    var remainder = rest.get(i);
+                    boolean placed = !remainder.isEmpty() && keep && here.getCount() == 1;
+                    picks.add(new TableWork.Cell(idx, TableWork.id(here), 1, TableWork.id(remainder),
+                            remainder.getCount(), placed));
+                }
                 if (rest.get(i).isEmpty()) consumed.add(here.copyWithCount(1));
                 here.shrink(1);
                 used++;
@@ -629,7 +650,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             if (keep && items.get(idx).isEmpty()) items.set(idx, left);
             else back.accept(left);
         }
-        return new Spent(used, consumed);
+        return new Spent(used, consumed, picks == null ? List.of() : List.copyOf(picks));
     }
 
     /**
@@ -686,6 +707,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (level != null && !level.isClientSide) {
             updateResult();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+            if (!batching) TableWork.changed(this);
         }
     }
 

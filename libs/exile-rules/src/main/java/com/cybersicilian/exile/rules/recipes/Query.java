@@ -12,7 +12,8 @@ import java.util.regex.PatternSyntaxException;
  * What a player typed over the Catalogue. Words narrow (every one must be found), {@code |} offers another choice,
  * {@code -word} leaves things out, {@code "two words"} keep together and {@code /…/} is a pattern. A word looks in a
  * thing's name and tooltip; {@code @word} looks in its mod, {@code #word} in its tags, {@code $word} in its tooltip
- * alone. A pattern that cannot be read is taken as plain words, so a half-typed one still finds things.
+ * alone, and {@code &word} in the resource id. A pattern that cannot be read is taken as plain words,
+ * so a half-typed one still finds things.
  */
 public final class Query {
     /**
@@ -21,6 +22,8 @@ public final class Query {
      */
     public interface Words {
         String name();
+
+        default String identifier() { return ""; }
 
         /** The mod's id and its name. */
         String mod();
@@ -31,12 +34,13 @@ public final class Query {
         String tooltip();
     }
 
-    private enum Where { ANY, MOD, TAG, TOOLTIP }
+    private enum Where { ANY, MOD, TAG, TOOLTIP, ID }
 
     private record Term(Where where, boolean not, String text, Pattern pattern) {
         boolean finds(Words w) {
             boolean in = switch (where) {
                 case ANY -> in(w.name()) || in(w.tooltip());
+                case ID -> in(w.identifier());
                 case MOD -> in(w.mod());
                 case TAG -> in(w.tags());
                 case TOOLTIP -> in(w.tooltip());
@@ -112,7 +116,7 @@ public final class Query {
     }
 
     /** Only marks so far, so a quote or a slash here opens one rather than being part of a word. */
-    private static boolean prefix(CharSequence word) { return word.chars().allMatch(c -> "-@#$".indexOf(c) >= 0); }
+    private static boolean prefix(CharSequence word) { return word.chars().allMatch(c -> "-@#$&".indexOf(c) >= 0); }
 
     private static void flush(List<String> out, StringBuilder word) {
         if (!word.isEmpty()) out.add(word.toString());
@@ -123,6 +127,7 @@ public final class Query {
         boolean not = word.startsWith("-");
         String rest = not ? word.substring(1) : word;
         Where where = rest.isEmpty() ? Where.ANY : switch (rest.charAt(0)) {
+            case '&' -> Where.ID;
             case '@' -> Where.MOD;
             case '#' -> Where.TAG;
             case '$' -> Where.TOOLTIP;

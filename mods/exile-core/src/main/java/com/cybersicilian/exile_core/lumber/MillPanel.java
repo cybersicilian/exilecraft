@@ -54,7 +54,7 @@ final class MillPanel {
                         s.total() / (float) Math.max(1, cap), s.total() + "/" + cap, "", KEY + "gauge.deck"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.OAK_PLANKS, s.table().size() / (float) s.slots(),
                         Integer.toString(s.made()), "", KEY + "gauge.tables"),
-                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, fe / (float) LumberMill.CAPACITY, fe + "/" + LumberMill.CAPACITY,
+                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, fe / (float) LumberMill.capacity(m), fe + "/" + LumberMill.capacity(m),
                         KEY + "unit.fe", KEY + "gauge.charge"));
     }
 
@@ -90,7 +90,7 @@ final class MillPanel {
         // Each log is paid for and fitted separately, even within one pass.
         int jobs = Math.max(1, PanelControl.jobs(m, MachinePanels.upgrades(m).stats().jobs()));
         return PanelReadings.machining(stock.kind().copyWithCount(1), product(m, stock),
-                m.data().getInt(LumberMill.PERIOD), LumberMill.BATCH * jobs, LumberMill.feFor(m));
+                m.data().getInt(LumberMill.PERIOD), LumberMill.BATCH * (PanelControl.modular(m)?1:jobs), LumberMill.feFor(m));
     }
 
     /** Take a table stack out, take a stack of logs back off the deck, or load the main hand on the deck. */

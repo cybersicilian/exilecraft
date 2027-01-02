@@ -31,6 +31,13 @@ public interface FormedBehaviour {
     /** One server tick, only when {@link #ticks()}. */
     default void serverTick(FormedMachine machine) {}
 
+    /** Validate a complete candidate before any world cells are replaced. */
+    default boolean canForm(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos controller,
+                            com.cybersicilian.exile.rules.multiblock.form.FormLayout layout, boolean framed) { return true; }
+
+    /** Release transient external resources when the master chunk unloads. */
+    default void unloaded(FormedMachine machine) {}
+
     /** The machine was just formed (set up {@link FormedMachine#data()}). */
     default void formed(FormedMachine machine) {}
 

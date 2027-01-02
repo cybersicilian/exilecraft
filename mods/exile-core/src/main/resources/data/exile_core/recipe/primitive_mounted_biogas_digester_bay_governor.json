@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "CAS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:hand_crank"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:rope_hinge"
+    },
+    "B": {
+      "item": "exile_core:wooden_frame"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_biogas_digester_bay_governor",
+    "count": 1
+  }
+}

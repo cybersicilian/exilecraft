@@ -29,11 +29,12 @@ public final class FieldPan {
         if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getEntity() instanceof ServerPlayer player)
                 || !NicheActs.real(player) || player.isSpectator() || !player.isShiftKeyDown()) return;
         var mesh = player.getMainHandItem();
-        if (!OreFlows.is(mesh, MESH) || player.getCooldowns().isOnCooldown(mesh.getItem())) return;
+        var grade = SifterMesh.held(mesh);
+        if (grade == null || player.getCooldowns().isOnCooldown(mesh.getItem())) return;
         var level = player.serverLevel();
         if (!level.getFluidState(player.blockPosition()).is(FluidTags.WATER)) return;
         ItemStack feed = player.getOffhandItem();
-        ItemStack sample = OreDressing.sample(OreDressing.handWashed(level, feed));
+        ItemStack sample = grade.sample(OreDressing.handWashed(level, feed));
         if (sample.isEmpty()) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
@@ -44,7 +45,9 @@ public final class FieldPan {
             }
             feed.shrink(1);
         }
-        player.getCooldowns().addCooldown(mesh.getItem(), 40);
+        for (var other : SifterMesh.values())
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(other.id)
+                    .ifPresent(item -> player.getCooldowns().addCooldown(item, grade.ticks));
         player.getInventory().placeItemBackInInventory(sample);
         level.sendParticles(ParticleTypes.SPLASH, player.getX(), player.getY() + .6, player.getZ(), 12, .2, .1, .2, .03);
         level.playSound(null, player.blockPosition(), SoundEvents.BOAT_PADDLE_WATER, SoundSource.PLAYERS, .6f, 1.2f);

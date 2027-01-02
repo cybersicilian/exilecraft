@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAAS",
+    "RBBR",
+    "PCDP",
+    " SP "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:steel_gear"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:screws/steel"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "A": {
+      "item": "create:mechanical_bearing"
+    },
+    "B": {
+      "item": "exile_core:steel_rod"
+    },
+    "D": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "exile_core:steel_mounted_windmill_tower_governor",
+    "count": 1
+  }
+}

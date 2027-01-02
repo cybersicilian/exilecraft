@@ -68,16 +68,23 @@ public final class WireSignals {
         if (level instanceof ServerLevel server) Actuators.around(server, pos);
     }
 
-    /** Read the installed panel's cable only. Use the same side and colour rules as
-     * instruments, without evaluating programs or reading the controller's output. */
-    public static boolean drives(Level level, BlockPos panel, Direction outward) {
+    /** An unconnected, loaded input reads zero. Ambiguous colours, a missing neighbouring
+     * chunk and a network awaiting its first sample cannot authorize an inverted action. */
+    public static java.util.OptionalInt measure(Level level, BlockPos panel, Direction outward) {
         var wire=panel.relative(outward);
-        if (!level.isLoaded(wire) || !level.shouldTickBlocksAt(wire)) return false;
+        if (level.isClientSide || !level.isLoaded(wire) || !level.shouldTickBlocksAt(wire))
+            return java.util.OptionalInt.empty();
         var input=WireGrid.receive(level,panel,outward);
-        return input!=null && input.net()!=null && input.net().tiles().length<=WireGrid.MAX_TILES
-                && level.getBlockEntity(wire) instanceof WireBundleBlockEntity tile && !tile.isRemoved()
-                && !input.net().stale() && input.net().settled && tile.look().toBlock(input.colour(),outward.getOpposite())
-                && tile.lit(input.colour());
+        if (input==null) return java.util.OptionalInt.of(0);
+        var net=input.net();
+        if (net==null || net.stale() || !net.settled || net.tiles().length>WireGrid.MAX_TILES
+                || !(level.getBlockEntity(wire) instanceof WireBundleBlockEntity tile) || tile.isRemoved()
+                || !tile.look().toBlock(input.colour(),outward.getOpposite())) return java.util.OptionalInt.empty();
+        return java.util.OptionalInt.of(tile.strength(input.colour()));
+    }
+
+    public static boolean drives(Level level, BlockPos panel, Direction outward) {
+        return measure(level,panel,outward).orElse(0)>0;
     }
 
     private static void refresh(Level level, WireBundleBlockEntity from, WireColour c) {

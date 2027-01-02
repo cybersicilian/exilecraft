@@ -37,7 +37,7 @@
     "model": "exile_core:formed/machine_shop",
     "body": {"scale": 1.6667, "at": [8, 19.44, 9.788]},
     "signature": {"part": "chuck", "model": "exile_core:formed/machine_shop_chuck", "pivot": [-12.16, 23.2, 8], "axis": "x", "motion": "spin", "scale": 1.32},
-    "dress": [{"model": "exile_core:formed/machine_shop_stock", "when": ["working"]}, {"model": "exile_core:formed/machine_shop_toolpost", "slide": "$cycle", "axis": "x", "step": 21}],
+    "dress": [{"model": "exile_core:formed/machine_shop_stock", "when": ["key:shop.count"]}, {"model": "exile_core:formed/machine_shop_toolpost", "slide": "$cycle", "axis": "x", "step": 21}],
     "parts": {
       "S": "lathe",
       "B": "rack",

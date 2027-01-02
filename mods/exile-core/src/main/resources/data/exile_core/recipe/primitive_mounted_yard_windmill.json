@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BCB"
+  ],
+  "key": {
+    "C": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "create:cogwheel"
+    },
+    "B": {
+      "item": "create:mechanical_bearing"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_windmill",
+    "count": 1
+  }
+}

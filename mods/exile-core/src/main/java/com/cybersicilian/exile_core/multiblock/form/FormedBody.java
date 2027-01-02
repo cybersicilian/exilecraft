@@ -85,7 +85,10 @@ public final class FormedBody {
      * and the machine (#2614).
      */
     @Nullable
-    public UpgradeSearch.Result upgrades() { return upgrades; }
+    public UpgradeSearch.Result upgrades() {
+        return upgrades==null || attachedTo==null ? upgrades : RackBanks.apply(attachedTo,upgrades);
+    }
+    private FormedMasterBlockEntity attachedTo;
 
     public boolean moving(FormedMasterBlockEntity master, long now) {
         var data = master.data();
@@ -155,7 +158,8 @@ public final class FormedBody {
         if (!upgrades) return changed;
         BlockPos c = master.controllerPos();
         List<BlockPos> now = new ArrayList<>();
-        this.upgrades = MachinePanels.upgrades(master); // the field the behaviours read; the parameter only says whether to
+        attachedTo = master;
+        this.upgrades = MachinePanels.legacy(master); // the field the behaviours read; the parameter only says whether to
         for (UpgradeSearch.Found f : this.upgrades.found()) now.add(new BlockPos(f.pos().x() - c.getX(), f.pos().y() - c.getY(), f.pos().z() - c.getZ()));
         if (!now.equals(fitted)) {
             fitted = List.copyOf(now);

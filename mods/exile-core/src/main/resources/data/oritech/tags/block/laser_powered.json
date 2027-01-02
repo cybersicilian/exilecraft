@@ -7,6 +7,7 @@
     {"id": "exile_core:electric_heater", "required": false},
     {"id": "exile_core:formed_master", "required": false},
     {"id": "create:belt", "required": false},
+    {"id": "exile_core:beam_face", "required": false},
     {"id": "exile_core:lumen_lens", "required": false}
   ]
 }

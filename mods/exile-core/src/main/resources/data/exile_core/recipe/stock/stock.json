@@ -16,7 +16,7 @@
       "type": "neoforge:components",
       "items": "minecraft:bone",
       "components": {
-        "minecraft:item_name": "Stock Bone"
+        "minecraft:item_name": "{\"text\":\"Stock Bone\"}"
       }
     },
     {

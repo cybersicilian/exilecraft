@@ -16,7 +16,7 @@ public final class PackClient {
     private PackClient() {}
 
     /** Right of the panel: the vanity strip, and below it Sophisticated's settings tabs (24 wide). */
-    private static final int RIGHT_INSET = Math.max(24, VanityLayout.STRIP_WIDTH);
+    private static final int SETTINGS = 24, RIGHT_INSET = Math.max(SETTINGS, VanityLayout.STRIP_WIDTH);
 
     public static void init(IEventBus modBus) {
         InventoryViews.register(s -> s instanceof PackInventoryScreen, RIGHT_INSET, 1,

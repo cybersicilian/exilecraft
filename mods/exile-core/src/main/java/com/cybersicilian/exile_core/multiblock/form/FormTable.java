@@ -8,6 +8,7 @@ import com.google.gson.JsonObject;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -16,6 +17,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * The optional {@code "form"} block of every {@code data/<ns>/exile/multiblocks/*.json} file, as a {@link FormSpec} by
@@ -28,9 +30,32 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
     private volatile Map<ResourceLocation, FormSpec> specs = Map.of();
     private volatile Map<ResourceLocation, ControlPart> controls = Map.of();
     private volatile Map<ResourceLocation, FormLook> looks = Map.of();
-    private volatile Map<ResourceLocation, HandProcess> processes = Map.of();
+    private volatile Map<ResourceLocation, FormedBehaviour> processes = Map.of();
 
     Optional<FormedBehaviour> process(ResourceLocation id) { return Optional.ofNullable(processes.get(id)); }
+
+    /** Project the same paid operations for a local book and a synced client. */
+    public record Exchange(ItemStack feed, ItemStack product) {}
+
+    public List<Exchange> exchanges(ResourceLocation id) {
+        var process = processes.get(id);
+        if (process instanceof HandProcess hand) return exchanges(hand);
+        if (process instanceof GlazingLehr lehr) return exchanges(lehr.unframed());
+        return List.of();
+    }
+
+    public static List<Exchange> exchangesFrom(JsonElement layout) {
+        if (layout == null) return List.of();
+        var form = layout.getAsJsonObject().getAsJsonObject("form");
+        return form == null || !form.has("process") ? List.of() : exchanges(HandProcess.parse(form.getAsJsonObject("process")));
+    }
+
+    private static List<Exchange> exchanges(HandProcess base) {
+        if (base == null) return List.of();
+        return java.util.stream.Stream.concat(java.util.stream.Stream.of(base), base.alternatives().stream())
+                .filter(job -> job.result() instanceof HandProcess.Product)
+                .map(job -> new Exchange(new ItemStack(job.input(), job.cost()), job.result().display())).toList();
+    }
 
     private FormTable() { super(new Gson(), "exile/multiblocks"); }
 
@@ -50,7 +75,7 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
         Map<ResourceLocation, FormSpec> out = new LinkedHashMap<>();
         Map<ResourceLocation, ControlPart> controlParts = new LinkedHashMap<>();
         Map<ResourceLocation, FormLook> lookOf = new LinkedHashMap<>();
-        Map<ResourceLocation, HandProcess> jobs = new LinkedHashMap<>();
+        Map<ResourceLocation, FormedBehaviour> jobs = new LinkedHashMap<>();
         files.forEach((id, json) -> {
             if (!json.isJsonObject() || !json.getAsJsonObject().has("form")) return;
             try {
@@ -61,7 +86,13 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
                     // A Core-only world can lack a material supplied by a companion mod.
                     String ns = ResourceLocation.parse(GsonHelper.getAsString(job, "input")).getNamespace();
                     if (!ns.equals("minecraft") && !net.neoforged.fml.ModList.get().isLoaded(ns)) return;
-                    jobs.put(id, HandProcess.parse(job));
+                    if (job.has("output")) {
+                        String output = ResourceLocation.parse(GsonHelper.getAsString(job, "output")).getNamespace();
+                        if ((id.equals(DressingFrames.MILL) || id.equals(DressingFrames.BOX))
+                                && !output.equals("minecraft") && !net.neoforged.fml.ModList.get().isLoaded(output)) return;
+                    }
+                    var hand = HandProcess.parse(job);
+                    jobs.put(id, id.toString().equals("exile_core:glazing_lehr") ? new GlazingLehr(hand) : hand);
                 }
                 out.put(id, spec);
                 ControlPart.parse(form).ifPresent(c -> controlParts.put(id, c));

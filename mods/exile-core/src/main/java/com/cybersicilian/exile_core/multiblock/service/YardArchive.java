@@ -46,8 +46,10 @@ public record YardArchive(List<YardGuide> rows) implements CustomPacketPayload {
     }
 
     public static ResourceLocation family(FrameGuide frame) {
-        var key=ResourceLocation.tryBuild(frame.id().getNamespace(),frame.family());
-        return key==null?frame.id():key;
+        var original=com.cybersicilian.exile_core.multiblock.form.FrameDrawings.original(frame.id());
+        var key=com.cybersicilian.exile_core.multiblock.form.RetrofitPlans.is(original)
+                ? ResourceLocation.tryParse(frame.family()) : ResourceLocation.tryBuild(original.getNamespace(),frame.family());
+        return key==null?original:key;
     }
 
     static YardArchive available(List<FrameGuide> unlocked,ServiceBook.Table table,

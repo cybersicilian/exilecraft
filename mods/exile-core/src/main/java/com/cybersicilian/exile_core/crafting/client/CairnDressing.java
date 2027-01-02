@@ -55,6 +55,10 @@ final class CairnDressing implements FormedDressings.Dressing {
         double t = ((now % 240)+partial)*Math.PI/120;
         float phase = HeartbloodCircle.channelPhase(be,now,partial);
         boolean awake = star || phase>0 || data.getBoolean("awakened");
+        boolean circuit=com.cybersicilian.exile_core.ui.client.machine.ProductionMotion.circuit(be);
+        // Keep the real glow, levels and casting sign. The new circuit
+        // animates only the paid cup mask, and owns the flow to the altar.
+        if (circuit) t=Minecraft.getInstance().options.screenEffectScale().get()<=.05 ? 0 : phase*Math.PI;
         int glow = awake ? LightTexture.FULL_BRIGHT : light;
         pose.pushPose();
         pose.translate(.5,0,.5);
@@ -69,7 +73,7 @@ final class CairnDressing implements FormedDressings.Dressing {
                 drawPart(ledge,pose,buffers,light,4);
                 pose.pushPose();
                 double wave = t*4 - c.tier*Math.PI/2 + side*Math.PI/2;
-                double lift = awake ? .28+.12*Math.sin(wave)+phase*.35 : 0;
+                double lift = circuit ? phase*.58 : awake ? .28+.12*Math.sin(wave)+phase*.35 : 0;
                 pose.translate(c.tier,.26+(c.tier+1)/16.0+lift,c.tier);
                 if (awake) pose.mulPose(Axis.YP.rotation((float)((t+phase*Math.PI)*(c.tier%2==0 ? 1 : -1))));
                 drawPart(key,pose,buffers,glow,1);
@@ -87,7 +91,7 @@ final class CairnDressing implements FormedDressings.Dressing {
             var d = HeartbloodCircle.cupPos(be,i).subtract(be.controllerPos());
             pose.pushPose();
             pose.translate(d.getX()*.875,1+5./16,d.getZ()*.875);
-            float beat = (float)Math.pow(Math.max(0,Math.cos(t*12+i*.48)),4);
+            float beat = circuit ? phase : (float)Math.pow(Math.max(0,Math.cos(t*12+i*.48)),4);
             var jewel = models.getModel(PULSE);
             if (jewel!=models.getMissingModel()) drawPart(jewel,pose,buffers,LightTexture.FULL_BRIGHT,.91f+.18f*beat);
             long remaining=full ? data.getLong("pour_until_"+i)-now : 0;
@@ -104,7 +108,7 @@ final class CairnDressing implements FormedDressings.Dressing {
             }
             pose.popPose();
         }
-        if (awake) {
+        if (awake && !circuit) {
             var ember = models.getModel(EMBER);
             for (int i=0;i<4;i++) {
                 if (!data.getBoolean("cup_"+i) || now<data.getLong("pour_until_"+i)

@@ -27,11 +27,6 @@ abstract class OritechOutputMixin {
     @Inject(method = "canAddToSlot(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z",
             at = @At("HEAD"), cancellable = true, require = 0)
     private void exile$echoRoom(ItemStack input, ItemStack slot, CallbackInfoReturnable<Boolean> cir) {
-        if (com.cybersicilian.exile_core.matter.SpecimenMachines.sample(input)) {
-            cir.setReturnValue(slot.isEmpty() || ItemStack.isSameItemSameComponents(input,slot)
-                    && slot.getCount()+input.getCount()<=slot.getMaxStackSize());
-            return;
-        }
         if (slot.isEmpty() || !sure((BlockEntity) (Object) this)) return;
         int out = input.getCount() * (int) MachineBoost.ECHO_OUTPUT;
         cir.setReturnValue(slot.is(input.getItem()) && slot.getCount() + out <= slot.getMaxStackSize());

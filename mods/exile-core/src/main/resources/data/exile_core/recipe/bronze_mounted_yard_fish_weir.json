@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBS",
+    "ACDA",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "exile_tinkers:cordage"
+    },
+    "B": {
+      "item": "create:brass_funnel"
+    },
+    "D": {
+      "item": "create:belt_connector"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yard_fish_weir",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "AC",
+    "SB"
+  ],
+  "key": {
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "exile_tinkers:cordage"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_upgrade_distributor",
+    "count": 1
+  }
+}

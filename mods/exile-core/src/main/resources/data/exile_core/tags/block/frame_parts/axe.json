@@ -1,6 +1,8 @@
 {
   "values": [
+    "exile_core:copper_sifter_mesh",
     "exile_core:drying_beam",
+    "exile_core:iron_sifter_mesh",
     "exile_core:riddle_mesh"
   ]
 }

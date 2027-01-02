@@ -2,15 +2,21 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "pattern": [
-    "SS",
-    "CC"
+    "FH",
+    "AT"
   ],
   "key": {
-    "S": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "H": {
+      "item": "exile_core:rope_hinge"
+    },
+    "A": {
       "tag": "c:rods/wooden"
     },
-    "C": {
-      "tag": "exile_core:cordage"
+    "T": {
+      "tag": "minecraft:planks"
     }
   },
   "result": {

@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "SAS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "create:cogwheel"
+    },
+    "B": {
+      "item": "create:large_cogwheel"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_machine_shop",
+    "count": 1
+  }
+}

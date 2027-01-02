@@ -90,6 +90,14 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:brass_optical_power_receiver",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:brass_output_hatch",
       "act": 1,
       "change": "keep",
@@ -226,6 +234,14 @@
     {
       "id": "exile_core:bronze_operator_panel",
       "act": 3,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:bronze_optical_power_receiver",
+      "act": 7,
       "change": "keep",
       "skill": "construction",
       "level": 20,
@@ -382,6 +398,14 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:cobalt_optical_power_receiver",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 45,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:cobalt_output_hatch",
       "act": 5,
       "change": "keep",
@@ -514,6 +538,14 @@
       "station": "exile:grand_assembly_table"
     },
     {
+      "id": "exile_core:duratium_optical_power_receiver",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 70,
+      "station": "exile:grand_assembly_table"
+    },
+    {
       "id": "exile_core:duratium_output_hatch",
       "act": 8,
       "change": "keep",
@@ -632,6 +664,12 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:primitive_optical_power_receiver",
+      "act": 7,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_core:primitive_output_hatch",
       "act": 0,
       "change": "keep",
@@ -724,6 +762,14 @@
     {
       "id": "exile_core:steel_operator_panel",
       "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 20,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:steel_optical_power_receiver",
+      "act": 7,
       "change": "keep",
       "skill": "construction",
       "level": 20,

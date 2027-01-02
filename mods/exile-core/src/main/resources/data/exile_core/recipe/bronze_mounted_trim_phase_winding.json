@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABBS",
+    "SCDR",
+    "PA P"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:phase_winding"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    },
+    "A": {
+      "item": "exile_core:bronze_spring"
+    },
+    "B": {
+      "item": "exile_core:bronze_wire"
+    },
+    "D": {
+      "item": "createaddition:copper_spool"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_trim_phase_winding",
+    "count": 1
+  }
+}

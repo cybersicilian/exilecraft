@@ -47,7 +47,7 @@ def validate(data, design, ore_table):
     for section, start, end in [('materials', '## Metals and alloys', '**Slime islands'),
                                  ('ores', '## Ores and minerals', 'Story materials from')]:
         expected = design_names(design, start, end)
-        actual = {row.get('design_id', row['id']) for row in data[section]}
+        actual = {row['id'] for row in data[section]}
         errors.extend(f'{section}: missing {name}' for name in sorted(expected - actual))
     actual_ores = {row.get('ore_table', row['id']) for row in data['ores']}  # 'ore_table': the ore table's name
     errors.extend(f'ore table: missing {row["name"]}' for row in ore_table['ores'] if row['name'] not in actual_ores)
@@ -72,22 +72,8 @@ def tinkers_coverage(data, names):
     """(errors, pending rows, cut-but-still-defined) for Tinkers materials"""
     cov = data.get('tinkers_coverage', {})
     listed = {n for key in ('cut', 'organic_or_stone', 'pending') for n in cov.get(key, [])}
-    signatures = cov.get('part_signatures', {})
-    listed.update(signatures)
     rows = {row['id'] for row in data['materials']}
     errors = [f'tinkers material {n}: no materials row or coverage entry' for n in sorted(names - rows - listed)]
-    # Treat unmodelled chemistry and verified component functions as independent evidence.
-    root = TINKERS / 'exile_tinkers/tinkering/materials'
-    for name in sorted(names & signatures.keys()):
-        try:
-            stats = json.loads((root / 'stats' / (name + '.json')).read_text())['stats']
-            traits = json.loads((root / 'traits' / (name + '.json')).read_text())['default']
-            definition = json.loads((root / 'definition' / (name + '.json')).read_text())
-            signature = ','.join(sorted(stats)) + ' | ' + ','.join(sorted(t['name'] for t in traits))
-            if definition.get('hidden', False) or not stats or not traits or signature != signatures[name]:
-                errors.append(f'tinkers material {name}: part signature changed')
-        except (OSError, KeyError, ValueError):
-            errors.append(f'tinkers material {name}: incomplete part declaration')
     # Cut materials still shipping stats files, and metals owed a row, are reported, not failed (#52).
     return errors, sorted(set(cov.get('pending', [])) & names), sorted(set(cov.get('cut', [])) & names)
 

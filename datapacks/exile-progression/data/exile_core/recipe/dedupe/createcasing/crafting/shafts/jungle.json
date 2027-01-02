@@ -14,5 +14,11 @@
   "result": {
     "count": 12,
     "id": "createcasing:jungle_shaft"
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "createcasing:jungle_shaft"
+    }
+  ]
 }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.smelting;
 
+import com.cybersicilian.exile_core.multiblock.form.ThermalFlow;
 import com.cybersicilian.exile.rules.pottery.BlastRules;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
@@ -10,7 +11,6 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.KeptUse;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
-import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
@@ -46,9 +46,8 @@ public final class BloomeryForm implements FormedBehaviour, MachinePanelSource {
 
 
     public static final String TAPHOLE = "taphole", BELLOWS = "bellows", THROAT = "throat", PLATE = "plate";
-    /** How often the tuyere follows the settings and new metal is counted. */
-    static final int CHECK_TICKS = 20;
-    static final String METAL_SEEN = "metal_seen";
+    /** Minimum time between ordinary display measurements. The tuyere follows settings each tick. */
+    static final int CHECK_TICKS = 4;
 
     @SubscribeEvent
     public static void setup(FMLCommonSetupEvent e) {
@@ -79,18 +78,44 @@ public final class BloomeryForm implements FormedBehaviour, MachinePanelSource {
 
     @Override
     public void serverTick(FormedMachine machine) {
-        if (Math.floorMod(machine.level().getGameTime() + machine.controllerPos().asLong(), CHECK_TICKS) != 0) return;
-        BloomeryPanel.hearth(machine).ifPresent(hearth -> {
-            hearth.shut(!MachineSettings.running(machine));
-            int metal = 0;
-            for (ItemStack s : hearth.metal()) metal += s.getCount();
-            CompoundTag data = machine.data();
-            int seen = data.getInt(METAL_SEEN);
-            if (metal == seen) return;
-            if (metal > seen) MachineRecord.add(machine, metal - seen);
-            data.putInt(METAL_SEEN, metal);
-            machine.changed();
-        });
+        if (KeptUse.pos(machine,TAPHOLE).filter(machine.level()::hasChunkAt).isEmpty()) {
+            ThermalFlow.missing(machine);
+            return;
+        }
+        var kept = BloomeryPanel.hearth(machine);
+        if (kept.isEmpty()) {
+            ThermalFlow.missing(machine);
+            return;
+        }
+        var hearth = kept.get();
+        boolean toggle = hearth.shut(!MachineSettings.running(machine));
+        long tick = machine.level().getGameTime() + machine.controllerPos().asLong();
+        if (toggle || Math.floorMod(tick,CHECK_TICKS)==0) sample(machine,hearth);
+    }
+
+    private static void sample(FormedMachine m, BlastFurnaceBlockEntity h) {
+        int count = h.chargeCount();
+        boolean ready = h.height() >= BlastRules.MIN_HEIGHT;
+        boolean work = ready && count>0 && !h.shut() && !h.refused() && BlastRules.smelting(h.celsius());
+        var q = new CompoundTag();
+        q.putString("kind","bloomery");
+        q.putBoolean("lit",h.blowingNow());
+        q.putBoolean("held",h.shut());
+        q.putBoolean("smelting",work);
+        q.putInt("height",h.height());
+        q.putInt("parallel",BlastRules.parallel(h.height()));
+        q.putInt("capacity",h.chargeRoom());
+        q.putInt("count",count);
+        q.putInt("metal",h.metal().stream().mapToInt(ItemStack::getCount).sum());
+        q.putInt("fuel",h.fuel());
+        q.putInt("blast",h.blast());
+        q.putDouble("celsius",h.celsius());
+        q.putInt("period",h.duration());
+        q.putInt("work",h.workDone());
+        q.putString("status", !ready ? "broken" : h.shut() ? "held" : h.refused() ? "wrong"
+                : work ? "smelting" : h.blowingNow() ? "heating" : count==0 ? "empty"
+                : h.fuel()<=0 ? "fuel" : "air");
+        ThermalFlow.read(m,h,q);
     }
 
     @Override

@@ -71,6 +71,13 @@ public final class FormedStress {
         return total;
     }
 
+    /** The contribution of one owner, rather than the aggregate shaft load. */
+    public static float at(@Nullable Level level, BlockPos pos, BlockPos source) {
+        if (LOADS.isEmpty() || level == null || level.isClientSide) return 0f;
+        var cells = LOADS.get(GlobalPos.of(level.dimension(), pos));
+        return cells == null ? 0f : cells.getOrDefault(source, 0f);
+    }
+
     private static final class Create {
         static void tell(@Nullable BlockEntity be) {
             if (be instanceof KineticBlockEntity k && k.hasNetwork()) k.getOrCreateNetwork().updateStressFor(k, k.calculateStressApplied());

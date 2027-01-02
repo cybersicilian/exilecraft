@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPPS",
+    "R A R",
+    "PBCBP",
+    "R D R",
+    "SE ES"
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "create:electron_tube"
+    },
+    "B": {
+      "item": "exile_core:steel_spring"
+    },
+    "D": {
+      "item": "exile_core:steel_gear"
+    },
+    "E": {
+      "item": "createaddition:servo_motor"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_yard_observatory",
+    "count": 1
+  }
+}

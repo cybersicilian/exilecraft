@@ -113,8 +113,11 @@ public final class MachineFrame extends FrameSocket {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(FrameSignals::sample);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(FrameDrives::tick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(NativeWork::tick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(RackGrid::tick);
         FaceConsole.init(bus);
         FacadeItem.register(items,bus);
+        ServiceReserve.register(items);
+        com.cybersicilian.exile_core.soil.reclaimer.ReclaimerReserve.register(items);
         items.register(bus);
     }
 }

@@ -1,4 +1,70 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:black_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:blue_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:brown_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:cyan_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:gray_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:green_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_blue_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_gray_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:lime_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:magenta_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:orange_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:pink_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:purple_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:red_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:white_small_deepslate_tiles"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:yellow_small_deepslate_tiles"
+    }
+  ],
   "type": "create:splashing",
   "ingredients": [
     [

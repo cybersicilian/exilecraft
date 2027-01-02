@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBS",
+    "ACDA",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "create:millstone"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:filter"
+    },
+    "B": {
+      "item": "create:filter"
+    },
+    "D": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_recovery_assembly",
+    "count": 1
+  }
+}

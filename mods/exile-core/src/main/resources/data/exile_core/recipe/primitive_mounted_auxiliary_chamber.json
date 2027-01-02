@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "SAS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "create:hand_crank"
+    },
+    "B": {
+      "item": "exile_core:wooden_frame"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_auxiliary_chamber",
+    "count": 1
+  }
+}

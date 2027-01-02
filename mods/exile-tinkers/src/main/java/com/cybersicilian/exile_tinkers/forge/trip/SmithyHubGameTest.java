@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.gametest.BorderTicks;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
@@ -120,10 +121,30 @@ public final class SmithyHubGameTest {
                         && level.getBlockEntity(piecePos) instanceof WorkpieceBlockEntity w && first.at(SmithyJob.ANVIL)) {
                     Work before = w.piece().get(Forge.WORK.get());
                     int had = before == null ? 0 : before.draw().blows();
+                    var at = before == null ? null : com.cybersicilian.exile.rules.forging.DrawGrid.bestBlow(before.draw());
+                    var face = com.cybersicilian.exile_tinkers.forge.WorkpieceBlock.smithFacing(w.getBlockState());
                     TripHammerForge.strike(m, now);
+                    var impacts = MachineActivity.events(m.data(), now).stream()
+                            .filter(e -> e.getString("type").startsWith("hammer_") && e.getLong("start") == now).toList();
+                    if (!impacts.isEmpty()) {
+                        var blow = impacts.getFirst();
+                        h.assertTrue(impacts.size() == 1 && at != null && blow.getInt("slot") == at[1] * 16 + at[0]
+                                && blow.getLong("value") == face.get2DDataValue()
+                                && blow.getLong("from") == MachineActivity.local(m, piecePos).asLong()
+                                && blow.getString("item").equals("minecraft:iron_ingot"), "wrong confirmed pixel, bearing or metal");
+                        var history = MachineActivity.events(m.data(), now);
+                        TripHammerForge.strike(m, now);
+                        h.assertTrue(history.equals(MachineActivity.events(m.data(), now)), "a duplicate blow got through");
+                    }
                     last[0] = now;
                     Work after = level.getBlockEntity(piecePos) instanceof WorkpieceBlockEntity w2 ? w2.piece().get(Forge.WORK.get()) : null;
                     if (after == null || after.draw().blows() > had) struck[0]++;
+                    if (after == null || after.draw().blows() > had)
+                        h.assertTrue(impacts.size() == 1, "a real impact was lost");
+                    if (!first.made.isEmpty()) h.assertTrue(MachineActivity.events(m.data(), now).stream().anyMatch(e ->
+                            "forge_product".equals(e.getString("type")) && e.getLong("value") == 1
+                                    && "tconstruct:pick_head".equals(e.getString("item"))),
+                            "finished product did not return to the hub");
                 }
                 h.assertFalse(first.made.isEmpty(), "the first head is not made yet (its job at stage " + first.job.index()
                         + " of " + first.job.stages().size() + " " + first.job.current() + ", " + first.job.left()

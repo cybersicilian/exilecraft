@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.multiblock.form.client;
 
 import com.cybersicilian.exile_core.ui.client.machine.WorkingParts;
+import com.cybersicilian.exile_core.ui.client.machine.ActivityMotion;
+import com.cybersicilian.exile_core.ui.client.machine.ProductionMotion;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.FormLook;
 import com.cybersicilian.exile_core.multiblock.form.FormedBody;
@@ -105,12 +107,24 @@ public final class FormedBodyRenderer {
     /** The panel supplies its interpolated cycle, including a latched stop. The world uses the native timers. */
     static void signature(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, float partial, PoseStack pose,
                           MultiBufferSource buffers, int light, float phaseOverride) {
+        signature(be,blocks,partial,pose,buffers,light,phaseOverride,null);
+    }
+
+    static void signature(FormedMasterBlockEntity be, BlockRenderDispatcher blocks, float partial, PoseStack pose,
+                          MultiBufferSource buffers, int light, float phaseOverride, @Nullable ProcessDisplay.Contact contact) {
         FormLook.Signature s = be.body().look().signature().orElse(null);
         Level level = be.getLevel();
-        if (s == null || level == null) return;
+        if (level == null) return;
+        var motion=contact!=null && contact.motion!=null?contact.motion:
+                ActivityMotion.draw(be,partial,pose,buffers,light,!Float.isNaN(phaseOverride));
+        if (s==null || motion!=null && motion.ownsModel()) return;
         BakedModel model = FormedMasterRenderer.model(s.model());
         if (model == null) return;
-        var coupled = WorkingParts.draw(be,s,partial,pose,buffers,light,!Float.isNaN(phaseOverride));
+        if (BasinRenderer.draw(be,s,model,blocks,partial,pose,buffers,light)) return;
+        var coupled = WorkingParts.draw(be,s,partial,pose,buffers,light,!Float.isNaN(phaseOverride),
+                contact==null?null:contact.view.job(),contact==null?null:contact.view.bed(),
+                contact==null?null:contact.view.stock());
+        if (contact!=null && coupled!=null) contact.seat=coupled.seat();
         float angle = 0f;
         if (Float.isNaN(phaseOverride)) {
             var route=ProcessRoutes.get(be.model());
@@ -122,7 +136,12 @@ public final class FormedBodyRenderer {
                 phaseOverride=job.inputs().isEmpty()?job.phase(level.getGameTime(),partial):1;
             }
         }
-        if (coupled != null) {
+        var cutting=SawLine.sample(be,ProcessRoutes.get(be.model()),partial);
+        if (motion!=null) {
+            angle=motion.stroke();
+        } else if (cutting!=null) {
+            angle=cutting.angle();
+        } else if (coupled != null) {
             angle = coupled.pixels();
         } else if (be.data().getBoolean("hand_process")) {
             // A real stroke starts immediately. Accelerate, coast, settle exactly at the rest pose, even on a long-lived world.
@@ -152,6 +171,10 @@ public final class FormedBodyRenderer {
             angle = s.angle((double) level.getGameTime() + partial, cycle, beat);
         }
         pose.pushPose();
+        if (motion!=null) {
+            var delta=motion.offset();
+            pose.translate(delta.x/16,delta.y/16,delta.z/16);
+        }
         if (coupled != null) pose.translate(0,coupled.rise(),0);
         pose.translate(s.px() / 16f, s.py() / 16f, s.pz() / 16f);
         if (s.motion() == FormLook.Motion.SLIDE) {   // to and fro along the axis, in pixels (#2550)
@@ -162,6 +185,8 @@ public final class FormedBodyRenderer {
             case Y -> Axis.YP.rotationDegrees(angle);
             case Z -> Axis.ZP.rotationDegrees(angle);
         });
+        if (motion!=null && motion.pitch()!=0) pose.mulPose(Axis.XP.rotationDegrees(motion.pitch()));
+        if (motion!=null && motion.spin()!=0) pose.mulPose(Axis.ZP.rotationDegrees(motion.spin()));
         if (s.scale() > 0) {   // a model authored about its own centre, set on the pivot and scaled
             float scale = s.scale() * Mth.clamp(be.data().getFloat("signature_scale"), 1f, 2f);
             pose.scale(scale, scale, scale);
@@ -201,20 +226,36 @@ public final class FormedBodyRenderer {
         long now = level.getGameTime();
         var route=ProcessRoutes.get(be.model());
         for (FormLook.Dress d : be.body().look().dress()) {
+            if (ActivityMotion.replaces(be,d.model())) continue;
             if (route!=null && d.model().equals(route.standIn())) continue;
             if (!moving && (d.when().contains("until:stroke_ready")
                     || !Float.isNaN(phaseOverride) && d.when().contains("working"))) continue;
             if (!d.shows(be.body().state(), be.data(), now)) continue;
-            float fill = d.fill(be.data());
+            float fill = ProductionMotion.level(be,d.model(),d.fill(be.data()));
             if (fill <= 0f) continue;
             BakedModel model = FormedMasterRenderer.model(d.model());
             if (model == null) continue;
             pose.pushPose();
             float by;
-            if (d.slide().equals("$turn") && be.body().look().signature().isPresent()) {
+            float observed=Float.isNaN(phaseOverride)?partial:
+                    net.minecraft.client.Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+            var cutting=SawLine.sample(be,route,observed);
+            var reading=ActivityMotion.indicator(be,d.model());
+            float guided=route!=null && (d.slide().startsWith("$") || d.slide().equals("row"))
+                    ?ProductionMotion.slide(be,d.model(),d.step(),now,observed,ProcessDisplay.view(be,route)):Float.NaN;
+            if (Float.isFinite(guided) && !d.slide().equals("$turn")) {
+                by=guided/16f;
+                double height=ProductionMotion.raise(be,d.model(),now,observed,ProcessDisplay.view(be,route));
+                if (height!=0) pose.translate(0,height/16,0);
+            } else if (Float.isFinite(reading) && d.slide().equals("$cycle")) {
+                by=reading*d.step()/16f;
+            } else if (cutting!=null && d.slide().equals("$cycle") && d.model().equals(cutting.tool().carriage())
+                    && d.axis()==Direction.Axis.X) {
+                by=cutting.slide();
+            } else if (d.slide().equals("$turn") && be.body().look().signature().isPresent()) {
                 var pin = be.body().look().signature().orElseThrow();
                 float t = Float.isNaN(phaseOverride) ? strokePhase(be, level, partial) : phaseOverride;
-                float degrees = t > 0 && t < 1 ? d.step() * be.body().stroke().sample(t) : 0;
+                float degrees = Float.isFinite(guided)?guided:t > 0 && t < 1 ? d.step() * be.body().stroke().sample(t) : 0;
                 pose.translate(pin.px()/16f, pin.py()/16f, pin.pz()/16f);
                 pose.mulPose(switch (d.axis()) {
                     case X -> Axis.XP.rotationDegrees(degrees);
@@ -229,12 +270,19 @@ public final class FormedBodyRenderer {
                 int cycle = signature == null || signature.cycle().isEmpty() ? 0 : be.data().getInt(signature.cycle());
                 int period = cycle > 0 ? cycle : FormLook.DEFAULT_CYCLE;
                 float phase = Float.isNaN(phaseOverride) ? ((now % period) + partial) / period : phaseOverride;
+                // A paired batch clock supplies the same parked position as the panel on a stop.
+                // Timed material routes own their own feed coordinate instead.
+                double clock = com.cybersicilian.exile_core.multiblock.panel.BatchClock.position(be.data(),now,partial);
+                boolean clockPose = Float.isNaN(phaseOverride) && (route==null || !route.timed())
+                        && Double.isFinite(clock) && (moving
+                        || com.cybersicilian.exile_core.multiblock.panel.BatchClock.parkedForDisplay(be.data()));
+                if (clockPose) phase=(float)clock;
                 if (route!=null && route.timed() && Float.isNaN(phaseOverride)) phase=ProcessDisplay.advance(be,now,partial)*.5f;
                 if (route!=null && route.action()==ProcessRoutes.Action.ASSEMBLE && Float.isNaN(phaseOverride)) {
                     // The claw seats the components before the ram descends.
                     float paid=ProcessDisplay.view(be,route).job().phase(now,partial);
                     by=d.step()*Mth.sin(Math.min(1,paid/.32f)*Mth.PI)/16f;
-                } else by = !Float.isNaN(phaseOverride) || be.body().moving(be, now) || route!=null && route.timed()
+                } else by = !Float.isNaN(phaseOverride) || clockPose || be.body().moving(be, now) || route!=null && route.timed()
                         ? d.step() * (.5f - .5f * Mth.cos(phase * Mth.TWO_PI)) / 16f : 0;
             } else if (d.slide().equals("$stroke") || d.slide().equals("$pulse")) {
                 float t = Float.isNaN(phaseOverride) ? strokePhase(be, level, partial) : phaseOverride;
@@ -246,6 +294,9 @@ public final class FormedBodyRenderer {
                 by = d.step() * amount / 16f;
             } else by = d.slid(be.data()) / 16f;
             if (by != 0f) pose.translate(d.axis() == Direction.Axis.X ? by : 0, d.axis() == Direction.Axis.Y ? by : 0, d.axis() == Direction.Axis.Z ? by : 0);
+            // The gantry traveller shares the carriage's rail position.
+            if (d.slide().equals("gantry_head_column"))
+                pose.translate(0, 0, -be.data().getInt("gantry_head_row"));
             if (fill < 1f) {
                 pose.translate(0, d.base() / 16f, 0);
                 pose.scale(1f, fill, 1f);

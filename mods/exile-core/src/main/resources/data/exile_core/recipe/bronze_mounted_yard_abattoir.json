@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBS",
+    "ACDA",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:belt_connector"
+    },
+    "B": {
+      "item": "exile_core:bronze_spring"
+    },
+    "D": {
+      "item": "create:brass_funnel"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yard_abattoir",
+    "count": 1
+  }
+}

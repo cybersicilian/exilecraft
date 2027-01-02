@@ -1,5 +1,14 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.process.hub.Carry;
+import com.cybersicilian.exile_core.process.hub.HubStores;
+import java.util.Map;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import com.cybersicilian.exile.rules.ProcessJob;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
@@ -40,6 +49,116 @@ public final class ApothecaryHubGameTest {
     private static final int MAX_TICKS = 2000;
 
     private ApothecaryHubGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void aRepeatSpendsOneStockUnitOnlyOnce(GameTestHelper h) {
+        var p = MockPlayers.join(h, "exile_brew_bill");
+        try {
+            p.getAbilities().instabuild = false;
+            p.getInventory().clearContent();
+            var narrow = List.of("minecraft:clay_ball");
+            var broad = List.of("minecraft:clay_ball", "minecraft:flint");
+            var needs = new AlchemyPlayers.Needs(List.of(Map.entry(broad, 1), Map.entry(narrow, 1)), null);
+            p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.CLAY_BALL));
+            var shortBill = new BrewStock(p, needs, List.of());
+            h.assertTrue(!shortBill.ready() && shortBill.covered().cardinality() == 1 && shortBill.pay(p).isEmpty()
+                    && p.getOffhandItem().getCount() == 1, "one clay ball cannot pay two lines");
+            var shelf = new ItemStackHandler(1);
+            shelf.setStackInSlot(0, new ItemStack(Items.FLINT));
+            var paid = new BrewStock(p, needs, List.of(shelf)).pay(p).orElseThrow();
+            h.assertTrue(paid.size() == 2 && paid.stream().anyMatch(s -> s.is(Items.CLAY_BALL))
+                    && paid.stream().anyMatch(s -> s.is(Items.FLINT)) && shelf.getStackInSlot(0).isEmpty()
+                    && p.getOffhandItem().isEmpty(), "reassign a flexible line so the narrow line is still paid");
+
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.CLAY_BALL));
+            var shortShelf = new ItemStackHandler(1) {
+                @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                    return super.extractItem(slot, simulate ? amount : Math.min(1, amount), simulate);
+                }
+            };
+            shelf.setStackInSlot(0, new ItemStack(Items.FLINT));
+            shortShelf.setStackInSlot(0, new ItemStack(Items.FLINT, 2));
+            var large = new AlchemyPlayers.Needs(List.of(Map.entry(narrow, 1), Map.entry(List.of("minecraft:flint"), 3)), null);
+            var changed = new BrewStock(p, large, List.of(shelf, shortShelf));
+            h.assertTrue(changed.ready() && changed.pay(p).isEmpty() && shelf.getStackInSlot(0).getCount() == 1
+                    && shortShelf.getStackInSlot(0).getCount() == 2 && p.getMainHandItem().getCount() == 1,
+                    "a short execution must roll back both shelves before touching the pack");
+            var stale = new BrewStock(p, large, List.of(shelf, shortShelf));
+            shelf.setStackInSlot(0, new ItemStack(Items.DIRT));
+            h.assertTrue(stale.pay(p).isEmpty() && shelf.getStackInSlot(0).is(Items.DIRT)
+                    && shortShelf.getStackInSlot(0).getCount() == 2, "a stale shelf quote is never payment");
+        } finally {
+            MockPlayers.leave(p);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void refusedCourierWaterSurvivesAnInterruptedTrip(GameTestHelper h) {
+        var access = h.getLevel().registryAccess();
+        var tank = new FluidTank(2000) {
+            @Override public FluidStack drain(FluidStack request, FluidAction action) {
+                return super.drain(action.execute() ? request.copyWithAmount(Math.min(375, request.getAmount()))
+                        : request, action);
+            }
+            @Override public int fill(FluidStack resource, FluidAction action) { return 0; }
+        };
+        tank.setFluid(new FluidStack(Fluids.WATER, 1000));
+        var hub = new CompoundTag();
+        h.assertTrue(CourierWater.offers(hub, tank) && !CourierWater.reserve(hub, tank, access)
+                && CourierWater.held(hub) == 375 && tank.getFluidAmount() == 625,
+                "a positive short withdrawal has not filled a bucket");
+        var saved = CourierWater.pack(hub, false);
+        var data = new CompoundTag();
+        CourierWater.restore(data, saved);
+        var recovered = data.getCompound(ApothecaryHub.TAG);
+        var fresh = new FluidTank(2000);
+        fresh.setFluid(tank.getFluid().copy());
+        h.assertTrue(CourierWater.reserve(recovered, fresh, access)
+                && fresh.getFluidAmount() == 0 && CourierWater.held(recovered) == 0,
+                "only the missing 625 mB is due after re-placement");
+        Carry.start("tank", new ItemStack(Items.WATER_BUCKET), h.absolutePos(BENCH), h.absolutePos(HOT))
+                .write(recovered, "carry", access);
+        var travelling = ApothecaryHub.travelling(data, access);
+        var second = new CompoundTag();
+        CourierWater.restore(second, travelling);
+        var held = second.getCompound(ApothecaryHub.TAG);
+        h.assertTrue(!held.contains("carry") && CourierWater.reserve(held, null, access)
+                && !CourierWater.reserve(held, null, access), "no item bucket or second pour after break in flight");
+        var partial = new FluidTank(425);
+        CourierWater.refused(held, partial);
+        h.assertTrue(CourierWater.held(held) == 575 && partial.getFluidAmount() == 425
+                && CourierWater.reserve(held, partial, access)
+                && !CourierWater.ready(held) && partial.getFluidAmount() == 0, "return and redraw one occupied-pot bucket");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aDeliveredVialCanWaitWithoutPayingTwice(GameTestHelper h) {
+        var level = h.getLevel();
+        var hub = new CompoundTag();
+        var access = level.registryAccess();
+        var origin = h.absolutePos(HOT);
+        var blocked = h.absolutePos(SHELF).offset(131072, 0, 0);
+        h.assertTrue(!level.hasChunkAt(blocked), "the missing receiver must stay unloaded");
+        var out = Carry.start("out", new ItemStack(Items.HONEY_BOTTLE), origin, blocked);
+        VialDelivery.arrive(level, hub, List.of(), out);
+        h.assertTrue(VialDelivery.waiting(hub) && !VialDelivery.retry(level, hub, List.of()),
+                "the rejected vial stays with the courier");
+        var data = new CompoundTag();
+        data.put(ApothecaryHub.TAG, hub);
+        var parcel = ApothecaryHub.travelling(data, access);
+        var moved = new CompoundTag();
+        VialDelivery.restore(moved, parcel, h.absolutePos(BENCH), access);
+        var after = moved.getCompound(ApothecaryHub.TAG);
+        var shelf = new ItemStackHandler(1);
+        var bins = List.of(new HubStores.Bin(h.absolutePos(SHELF), shelf));
+        h.assertTrue(!ApothecaryHub.isProduct(VialDelivery.pending(after, access).orElseThrow())
+                && VialDelivery.retry(level, after, bins) && !VialDelivery.waiting(after)
+                && !VialDelivery.retry(level, after, bins) && shelf.getStackInSlot(0).is(Items.HONEY_BOTTLE)
+                && shelf.getStackInSlot(0).getCount() == 1, "only one delivery and no stale brew destination");
+        h.succeed();
+    }
 
     @GameTest(template = "empty")
     public static void twoCauldronsShowTheirStepsAndAColdOneStopsBeforeTheBellows(GameTestHelper h) {

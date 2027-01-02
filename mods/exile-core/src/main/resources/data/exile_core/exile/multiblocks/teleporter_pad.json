@@ -78,6 +78,7 @@
     "act": 9
   },
   "properties": {
+    "teleporter_pad": {"alignment_ticks": 20},
     "plan": {
       "shape_keys": {
         "a": "P",

@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SRARS",
+    "B R B",
+    "PDCAP",
+    "S E S",
+    " PPP "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:steel_grate"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "item": "create:propeller"
+    },
+    "D": {
+      "item": "create:fluid_valve"
+    },
+    "E": {
+      "item": "exile_core:steel_spring"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_yard_sintering_furnace",
+    "count": 1
+  }
+}

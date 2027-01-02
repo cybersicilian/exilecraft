@@ -17,6 +17,29 @@ record YardStrip(List<Reading> readings) {
     record Reading(ItemStack icon, Component number, double bare, double current,
                    boolean full, List<Component> detail) {}
 
+    static ItemStack coupler(YardGuide guide,String age) {
+        var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("exile_core",
+                age+"_mounted_yard_"+guide.host().getPath());
+        return BuiltInRegistries.ITEM.getOptional(id).map(ItemStack::new).orElse(ItemStack.EMPTY);
+    }
+
+    /** A direct build buys one assembly. Each icon opens the actual grade's recipe.
+     * The old per-core effect values belong exclusively to the earlier service arm. */
+    static YardStrip mounted(YardGuide guide) {
+        var entries=new ArrayList<Reading>();
+        for (var age:List.of("primitive","brass","bronze","steel","cobalt","duratium")) {
+            var icon=coupler(guide,age);
+            if (icon.isEmpty()) continue;
+            var tips=new ArrayList<Component>();
+            tips.add(icon.getHoverName());
+            tips.add(tr("frames.yard_mount"));
+            if (guide.host().toString().equals("hbm:rbmk")) tips.add(tr("frames.diagnostic_bank"));
+            if (guide.host().toString().equals("exile_core:greenhouse")) tips.add(tr("frames.thermal_bed"));
+            entries.add(new Reading(icon,Component.empty(),0,0,false,FrameMaterials.withSource(icon,tips)));
+        }
+        return new YardStrip(List.copyOf(entries));
+    }
+
     static YardStrip project(YardGuide guide, int count, boolean high) {
         var entries = new ArrayList<Reading>();
         for (var r : guide.ratings()) {
@@ -57,13 +80,14 @@ record YardStrip(List<Reading> readings) {
             if (i > 0 && area >= 22) c.g().fill(l, y+2, l+1, y+12, PAPER_EDGE);
             int iconSize = Math.min(12, area-3);
             int space = area - 19;
-            boolean numerical = space > 0 && 4*c.font().width(row.number()) <= 5*space;
+            boolean recipe = row.icon().getItem() instanceof com.cybersicilian.exile_core.multiblock.form.FrameTool;
+            boolean numerical = !recipe && space > 0 && 4*c.font().width(row.number()) <= 5*space;
             int anchor = numerical ? l+2 : l+(area-iconSize)/2;
             if (!row.icon().isEmpty()) FrameDiagram.icon(c.g(), row.icon(), anchor, y, iconSize);
             else MultiblocksPage.fitted(c, anchor, y-1, iconSize, Component.literal(Integer.toString(i+1)), INK);
             if (numerical) MultiblocksPage.fitted(c, l+15, y-1, space, row.number(), INK);
-            drawScale(c, l+2, r-2, y+12, row);
-            c.hot().add(l, y, area, 14, null, row.detail());
+            if (!recipe) drawScale(c, l+2, r-2, y+12, row);
+            c.hot().add(l, y, area, 14, recipe ? LedgerRecipes.making(row.icon()) : null, row.detail());
         }
         return 16;
     }

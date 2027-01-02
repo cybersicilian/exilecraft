@@ -6,10 +6,14 @@ import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.knapping.KnapTable;
+import com.cybersicilian.exile_tinkers.assembly.AssemblyBlock;
+import com.cybersicilian.exile_tinkers.assembly.ToolPlans;
 import com.cybersicilian.exile_tinkers.forge.Carved;
 import com.cybersicilian.exile_tinkers.forge.Craft;
 import com.cybersicilian.exile_tinkers.forge.Forge;
 import com.cybersicilian.exile_tinkers.forge.Forged;
+import com.cybersicilian.exile_tinkers.registry.TinkersItems;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -55,6 +59,40 @@ public final class WhittleGameTest {
             return;
         }
         helper.succeed();
+    }
+
+    /** Follow the two stick patterns through the same Tinkers plans the stump offers. */
+    @GameTest(template = "empty")
+    public static void softMalletFromTwoSticks(GameTestHelper helper) {
+        Setup first = setup(helper);
+        if (first == null) return;
+        ItemStack handle = whittle(helper, first, false);
+        if (handle == null) return;
+        // setup clears the fake player's inventory before laying the second stick.
+        ItemStack kept = handle.copy();
+        Setup second = setup(helper);
+        if (second == null) return;
+        var head = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tconstruct:hammer_head"));
+        var stick = KnapTable.stone(STICK).orElseThrow();
+        int choices = KnapTable.patternsFor(stick).size();
+        while (!second.carving.target().is(head) && choices-- > 0) second.carving.cycle(second.carver);
+        helper.assertTrue(second.carving.target().is(head), "Stick cannot cycle to Hammer Head");
+        cutWaste(second, 1000);
+        for (ItemStack part : second.carver.getInventory().items) {
+            if (!part.is(head)) continue;
+            for (var plan : ToolPlans.plans(helper.getLevel(), List.of(part, kept))) {
+                if (plan.output() != TinkersItems.SOFT_MALLET.get()) continue;
+                helper.assertTrue(plan.maySeat(second.carver), "Cannot seat the wooden mallet");
+                ItemStack tool = plan.finish(ForgeQuality.PLAIN);
+                helper.assertTrue(tool.is(TinkersItems.SOFT_MALLET.get()) && tool.is(AssemblyBlock.SOFT_MALLETS),
+                        "Wooden parts must produce a working Soft Mallet");
+                helper.succeed();
+                return;
+            }
+            helper.fail("No Soft Mallet plan for a whittled head and handle");
+            return;
+        }
+        helper.fail("No Hammer Head came off the stick");
     }
 
     @GameTest(template = "empty")
@@ -154,13 +192,12 @@ public final class WhittleGameTest {
     private static void cutWaste(Setup s, long t) {
         for (int pass = 0; pass < 4 * PixelMask.SIZE && !s.carving.isRemoved(); pass++) {
             CarveGrid.Work w = s.carving.work();
-            CarveGrid.Grain g = w.grain();
             for (int y = 0; y < PixelMask.SIZE && !s.carving.isRemoved(); y++) {
                 for (int x = 0; x < PixelMask.SIZE && !s.carving.isRemoved(); x++) {
                     w = s.carving.work();
                     boolean waste = w.stock().has(x, y) && !w.piece().has(x, y);
-                    boolean outerEnd = !w.stock().has(x - g.dx, y - g.dy) || !w.stock().has(x + g.dx, y + g.dy);
-                    if (waste && outerEnd) {
+                    // A hammer head also has enclosed waste that can be pared without tearing.
+                    if (waste && !CarveGrid.cut(w, x, y).tore()) {
                         s.carving.cut(s.carver, x, y, t);
                         t += 100;
                     }

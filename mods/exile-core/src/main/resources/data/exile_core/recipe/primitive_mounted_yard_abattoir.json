@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "ACA"
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "create:belt_connector"
+    },
+    "B": {
+      "item": "exile_core:rope_hinge"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_abattoir",
+    "count": 1
+  }
+}

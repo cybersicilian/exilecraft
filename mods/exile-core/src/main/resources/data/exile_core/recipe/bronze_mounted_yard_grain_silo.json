@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SCPS",
+    "ABBA",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:gearwork_kit"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:brass_funnel"
+    },
+    "B": {
+      "item": "create:brass_funnel"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yard_grain_silo",
+    "count": 1
+  }
+}

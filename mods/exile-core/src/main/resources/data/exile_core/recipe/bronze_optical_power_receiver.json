@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SAAS","RBCR","P  P"],"key":{"C":{"item":"exile_core:bronze_power_receiver"},"P":{"tag":"c:plates/bronze"},"S":{"tag":"c:screws/bronze"},"R":{"tag":"c:rods/bronze"},"A":{"item":"exile_core:sapphire_glass_pane"},"B":{"item":"exile_core:ruby_rod"}},"result":{"id":"exile_core:bronze_optical_power_receiver","count":1}}

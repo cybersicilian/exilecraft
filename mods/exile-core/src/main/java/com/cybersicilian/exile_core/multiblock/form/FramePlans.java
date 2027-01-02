@@ -25,8 +25,9 @@ public final class FramePlans {
     private FramePlans() {}
     private record Index(Map<ResourceLocation,InterfacePlan> plans,
                          Map<ResourceLocation,MultiblockDefinition> variants,
-                         Map<Direction,List<FrameAssembly.Site>> sites) {}
-    private static volatile Index index=new Index(Map.of(),Map.of(),Map.of());
+                         Map<Direction,List<FrameAssembly.Site>> sites,
+                         InterfacePlan savedRing,MultiblockDefinition savedVariant) {}
+    private static volatile Index index=new Index(Map.of(),Map.of(),Map.of(),null,null);
 
     static List<FrameAssembly.Site> sites(Direction side) {
         return index.sites().getOrDefault(side,List.of());
@@ -42,8 +43,19 @@ public final class FramePlans {
                 var id=ResourceLocation.parse(e.getKey());
                 var def=definitions.get(id);
                 if (def==null) continue;
-                var p=gson.fromJson(e.getValue(),InterfacePlan.class);
+                var value=e.getValue();
                 var pattern=eligible(def);
+                if (table.equals("legacy_reactor_frames") && id.equals(
+                        com.cybersicilian.exile_core.power.fusion.FusionReactor.ID)
+                        && List.of(BlockMatcher.parse("oritech:reactor_energy_port")).equals(pattern.keys().get('O'))) {
+                    // Only the old in-plane support drawing used the item-only outlet label.
+                    // Keep all saved block states and receipts intact and match every other key.
+                    var choices=value.getAsJsonObject().getAsJsonObject("choices");
+                    var outlet=choices==null?null:choices.getAsJsonArray("O");
+                    if (outlet!=null && outlet.size()==1 && outlet.get(0).getAsString().equals("oritech:flux_gate"))
+                        outlet.set(0,new com.google.gson.JsonPrimitive("oritech:reactor_energy_port"));
+                }
+                var p=gson.fromJson(value,InterfacePlan.class);
                 if (p.matches(pattern)) next.put(id,p);
                 else com.cybersicilian.exile_core.ExileCore.LOGGER.warn(
                         "Changed structural pattern or material alternatives for {}, keeping original construction",id);
@@ -63,6 +75,7 @@ public final class FramePlans {
         next.forEach((id,plan)->{
             var variant=compile(definitions.get(id),plan);
             variants.put(id,variant);
+            if (!FrameBenefits.structural(id)) return;
             var pattern=variant.pattern();
             var controller=pattern.keys().get(pattern.controller());
             if (controller==null || controller.isEmpty()) return;
@@ -79,7 +92,12 @@ public final class FramePlans {
             }
         });
         sites.replaceAll((side,list)->List.copyOf(list));
-        index=new Index(Map.copyOf(next),Map.copyOf(variants),Map.copyOf(sites));
+        var reactor=com.cybersicilian.exile_core.power.fusion.FusionReactor.ID;
+        var prior=read(manager,definitions,"legacy_reactor_frames").get(reactor);
+        // The old wall replacement is used only to decode a paid, existing assembly.
+        // It is never a selectable pattern, drawing, formation site or alternative.
+        index=new Index(Map.copyOf(next),Map.copyOf(variants),Map.copyOf(sites),prior,
+                prior==null?null:compile(definitions.get(reactor),prior));
     }
 
     static InterfacePlan get(ResourceLocation id, FormSpec spec) {
@@ -89,6 +107,22 @@ public final class FramePlans {
         if (!p.frame().equals("@") && !bearing(p,spec,p.frame())) return null;
         for (var additional:p.members()) if (!bearing(p,spec,additional)) return null;
         return p;
+    }
+
+    static boolean legacyRingAvailable() {
+        return index.savedRing()!=null && index.savedVariant()!=null;
+    }
+
+    static boolean originalRing(FormedMachine m) {
+        return com.cybersicilian.exile_core.power.fusion.FusionReactor.ID.equals(m.definition())
+                && m instanceof FormedMasterBlockEntity master && !master.frameOffsets().isEmpty()
+                && master.frameOffsets().stream().allMatch(offset->offset.getY()==0);
+    }
+    static InterfacePlan fitted(FormedMachine m) {
+        return originalRing(m)?index.savedRing():get(m.definition(),m.spec());
+    }
+    static MultiblockDefinition fittedVariant(FormedMachine m,MultiblockDefinition base) {
+        return originalRing(m)?index.savedVariant():alternative(base,m.spec());
     }
 
     private static boolean bearing(InterfacePlan plan,FormSpec spec,String key) {
@@ -103,6 +137,11 @@ public final class FramePlans {
     }
 
     static InterfacePlan.Offset offset(BlockPos o) { return new InterfacePlan.Offset(o.getX(),o.getY(),o.getZ()); }
+
+    /** Choosing a pattern for a new strike is separate from reconstructing a paid save. */
+    static MultiblockDefinition construction(MultiblockDefinition def, FormSpec spec) {
+        return FrameBenefits.structural(def.id()) ? alternative(def,spec) : null;
+    }
 
     static MultiblockDefinition alternative(MultiblockDefinition def, FormSpec spec) {
         return get(def.id(),spec)==null ? null : index.variants().get(def.id());

@@ -204,6 +204,9 @@ public enum CompatPatch {
      * chips on its upgrade board, at the machine's tier (Ian, 2026-12-01; {@code celestech.OritechAddonChips}, #1399).
      */
     CELESTECH_ORITECH_ADDONS(Set.of("UpgradeBoardAddonsMixin", "ControllerAddonsMixin"), Set.of(), Mods.CELESTECH),
+    /** Optional panel veto at the CelesTech processing admission check (#3848). */
+    CELESTECH_PANEL_VETO(Set.of("ProcessingPanelVetoMixin",
+            "ProcessTickVetoMixin", "ChargePanelVetoMixin", "PlatformPanelVetoMixin", "ShipyardPanelVetoMixin"), Set.of(), Mods.CELESTECH, Mods.EXILE_CORE),
     /**
      * Create Cosmonautics draws its universe only in space: off the overworld, or above the build limit. The overworld's
      * stars are the local sky's ({@code cosmonautics.GroundUniverseMixin}, #2490 M15, #1882).
@@ -413,8 +416,6 @@ public enum CompatPatch {
      * matching stack ({@code minetorio.DepotEnds}, {@code minetorio.DepotEndRoboportMixin}, {@code minetorio.DepotEndRobotMixin}).
      */
     MINETORIO_DEPOT_ENDS(Set.of("DepotEndRoboportMixin", "DepotEndRobotMixin", "RobotOrdersMixin"), Set.of(), Mods.MINETORIO, "create"),
-    MINETORIO_FLEET_ORDERS(Set.of("FleetOrdersMixin", "SpidertronOrdersMixin"), Set.of(),
-            Mods.MINETORIO, Mods.CC_TWEAKED, Mods.EXILE_CORE),
     /** MineTorio's tabs beside the inventory take the UI kit's parchment and ink ({@code minetorio.KitTabsMixin}). */
     MINETORIO_KIT_TABS("KitTabsMixin", null, Mods.MINETORIO),
     /** Dusty Decorations' papers and lures roll only textures they have; one placement in five crashed the server. */

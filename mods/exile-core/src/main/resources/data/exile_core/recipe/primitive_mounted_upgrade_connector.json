@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "AB",
+    "CS"
+  ],
+  "key": {
+    "A": {
+      "item": "exile_core:wooden_frame"
+    },
+    "B": {
+      "item": "exile_tinkers:cordage"
+    },
+    "C": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_upgrade_connector",
+    "count": 1
+  }
+}

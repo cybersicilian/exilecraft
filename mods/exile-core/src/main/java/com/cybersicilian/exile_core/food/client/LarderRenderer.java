@@ -66,10 +66,20 @@ public final class LarderRenderer implements BlockEntityRenderer<LarderBlockEnti
      */
     static void hang(ItemRenderer items, Arrivals.Seat seat, CuringRack rack, int i, float t, PoseStack pose, MultiBufferSource buffers,
                      int light, int overlay, Level level, int seed) {
+        hang(items, seat, rack, i, t, pose, buffers, light, overlay, level, seed, 1, 0);
+    }
+
+    static void hang(ItemRenderer items, Arrivals.Seat seat, CuringRack rack, int i, float t, PoseStack pose, MultiBufferSource buffers,
+                     int light, int overlay, Level level, int seed, float draft, float dry) {
         ItemStack cut = seat.stack();
         pose.translate(0f, -seat.above(), 0f);   // up onto the hook, and down off it
         if (CuringRack.cheese(cut)) pose.translate(0f, -NET_DROP, 0f);
-        if (rack.curing(i)) pose.mulPose(Axis.YP.rotationDegrees(12f * (1 - 0.8f * rack.cure(i)) * (float) Math.sin(t / 30f + i * 1.7f)));
+        if (draft > 0 && rack.curing(i)) pose.mulPose(Axis.YP.rotationDegrees(12f * draft * (1 - 0.8f * rack.cure(i)) * (float) Math.sin(t / 30f + i * 1.7f)));
+        if (dry > 0 && !CuringRack.cheese(cut)) {
+            float loss = .13f * Math.clamp(dry, 0f, 1f);
+            pose.translate(0, SCALE * loss * .22f, 0);
+            pose.scale(1 - loss, 1 - loss * .44f, 1 - loss);
+        }
         float scale = SCALE * seat.size();
         pose.scale(scale, scale, scale);
         items.renderStatic(cut, ItemDisplayContext.FIXED, light, overlay, pose, buffers, level, seed);

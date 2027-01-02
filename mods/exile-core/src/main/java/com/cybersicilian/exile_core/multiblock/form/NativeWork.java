@@ -33,6 +33,7 @@ final class NativeWork {
     }
 
     static void changed(FormedPartBlockEntity part) {
+        if (ServicePosts.is(part)) { forget(part); return; }
         if (part.nativeDesign().isEmpty() || !(part.getLevel() instanceof ServerLevel level)) return;
         if (part.isRemoved() || !part.fitted() || !MachineFrame.staged(part.getBlockState())) {
             forget(part);
@@ -40,6 +41,13 @@ final class NativeWork {
         }
         ACTIVE.computeIfAbsent(level,k->new HashMap<>()).computeIfAbsent(part.masterPos(),k->new Station())
                 .members.add(part.getBlockPos().immutable());
+    }
+
+    /** The complete fitted set, including hatches that have no upgrade on the same block. */
+    static java.util.Set<BlockPos> stationMembers(ServerLevel level,BlockPos root) {
+        var stations=ACTIVE.get(level);
+        var station=stations==null?null:stations.get(root);
+        return station==null?java.util.Set.of():java.util.Collections.unmodifiableSet(station.members);
     }
 
     static void tick(LevelTickEvent.Post event) {
@@ -107,8 +115,14 @@ final class NativeWork {
             if (!Objects.equals(layout,last)) retire(level);
             var reading=NativeProbe.sample(level,owner,design.drawing(),in!=null?in.side():pivot.side());
             if (reading==null) { retire(level);return; }
+            if (prior!=null && Float.isFinite(reading.phase()) && reading.phase()>prior.phase())
+                RackGrid.operated(level,root);
             if (prior==null || !reading.inputs().same(prior.inputs()) || !reading.outputs().same(prior.outputs())) {
-                if (prior!=null && reading.outputs().gained(prior.outputs())) released=level.getGameTime();
+                if (prior!=null && reading.outputs().gained(prior.outputs())) {
+                    released=level.getGameTime();
+                    if (prior.phase()>reading.phase() && spec.slots().equals("procesado"))
+                        com.cybersicilian.exile_core.progress.OperatorCredit.completed(owner);
+                }
                 description=NativeWindow.pack(level.registryAccess(),spec.action(),in,out,layout.bay(),
                         reading.inputs().batch(),reading.outputs().batch(),released);
             }

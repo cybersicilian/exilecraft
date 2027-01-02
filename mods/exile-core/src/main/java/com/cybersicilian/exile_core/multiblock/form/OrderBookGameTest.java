@@ -83,6 +83,11 @@ public final class OrderBookGameTest {
         var paid = ProcessWork.Job.read(m.data(), registries);
         h.assertTrue(paid.inputs().size() == 1 && paid.inputs().getFirst().sample().is(Items.SPRUCE_LOG)
                 && paid.inputs().getFirst().units() == 1 && !paid.outputs().isEmpty(), "wrong paid material");
+        var spruce = PaidLanes.read(m.data(), paid);
+        h.assertTrue(spruce.size() == 1 && spruce.getFirst().lane() == 1 && spruce.getFirst().plan() == 1
+                && spruce.getFirst().input().sample().is(Items.SPRUCE_LOG) && spruce.getFirst().units() == 1
+                && spruce.getFirst().reagent().isEmpty() && spruce.getFirst().fe() == 16000 - m.data().getInt("charge"),
+                "idle lane borrowed the paid spruce pass");
         desk.fit(PanelGrade.COBALT);
         h.assertTrue(desk.view().lanes() == 4 && desk.edit("priority:0:0") && !desk.edit("gate:0:0"), "cobalt limits");
         actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BIRCH_LOG));
@@ -118,6 +123,27 @@ public final class OrderBookGameTest {
         var paired = ProcessWork.Job.read(m.data(), registries);
         h.assertTrue(paired.inputs().size() == 1 && paired.inputs().getFirst().sample().is(Items.OAK_LOG)
                 && paired.inputs().getFirst().units() == 2, "one paid lane overwrote another");
+        var assisted = PaidLanes.read(m.data(), paired);
+        h.assertTrue(assisted.size() == 2 && assisted.stream().allMatch(lane -> lane.lane() == 0
+                && lane.units() == 1 && lane.input().units() == 1 && !lane.outputs().isEmpty()),
+                "assisted passes must preserve the actual lane and separate logs");
+        var copy = m.data().copy();
+        var job = copy.getCompound(ProcessWork.JOB);
+        var sent = new int[paired.outputs().size()];
+        sent[0] = assisted.getFirst().outputs().getFirst().units();
+        job.putIntArray("shipped", sent);
+        var first = paired.outputs().getFirst().sample();
+        var rest = PaidLanes.read(copy, ProcessWork.Job.read(copy, registries));
+        h.assertTrue(rest.size() == 2 && rest.getFirst().unshipped().stream().noneMatch(g -> g.matches(first))
+                && rest.getLast().unshipped().stream().anyMatch(g -> g.matches(first) && g.units() == sent[0]),
+                "already shipped material appeared twice");
+        var words = job.getIntArray("paid_lanes").clone();
+        words[0] = -1;
+        job.putIntArray("paid_lanes", words);
+        h.assertTrue(PaidLanes.read(copy, ProcessWork.Job.read(copy, registries)).isEmpty(), "bad lane accepted");
+        job.remove("paid_lanes");
+        h.assertTrue(PaidLanes.read(copy, ProcessWork.Job.read(copy, registries)).isEmpty(),
+                "old aggregate invented a lane");
         h.setBlock(chamber, net.minecraft.world.level.block.Blocks.AIR);
         h.assertTrue(desk.view().active() == 1, "removed chamber still available");
         FormGameTest.clear(h, f);

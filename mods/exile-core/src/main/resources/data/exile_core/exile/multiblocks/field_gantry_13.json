@@ -67,7 +67,7 @@
     "model": "exile_core:formed/field_gantry_13",
     "body": {"scale": 5, "at": [8, 9.36, -104]},
     "signature": {"part": "winch", "model": "exile_core:formed/field_gantry_13_winch", "pivot": [8, 21, 8], "axis": "x", "motion": "spin", "scale": 1},
-    "dress": [{"model": "exile_core:formed/field_gantry_13_carriage", "slide": "row", "axis": "z", "step": -16}, {"model": "exile_core:formed/field_gantry_13_traveller", "slide": "$cycle", "axis": "x", "step": 71}],
+    "dress": [{"model": "exile_core:formed/field_gantry_13_carriage", "slide": "gantry_head_row", "axis": "z", "step": -16}, {"model": "exile_core:formed/field_gantry_13_traveller", "slide": "gantry_head_column", "axis": "x", "step": 17.75}],
     "group": "field_gantry",
     "keep": [
       "K",

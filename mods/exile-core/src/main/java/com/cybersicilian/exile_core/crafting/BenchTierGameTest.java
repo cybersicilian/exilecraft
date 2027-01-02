@@ -1,5 +1,11 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.multiblock.form.KeptUse;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
+import com.cybersicilian.exile_core.worktop.Worktop;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import org.joml.Vector3f;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
@@ -155,6 +161,24 @@ public final class BenchTierGameTest {
                 p.setGameMode(GameType.CREATIVE);
                 for (int row = 2; row <= 5; row++) table.buy(p, row, 0);   // rings 3 to 6, each touching the last
                 if (!table.owns(5, 0)) throw new GameTestAssertException("a creative player inlays a ring 6 cell on the formed table");
+                var owner = KeptUse.owner(table).orElseThrow();
+                table.setAt(5, 0, new ItemStack(Items.IRON_NUGGET, 2));
+                var q = MachineActivity.state(owner.data());
+                h.assertTrue(TableWork.table(q).getInt("width") == 6
+                        && (TableWork.table(q).getLong("enabled") & (1L << 30)) != 0
+                        && TableWork.live(q).stream().anyMatch(c -> c.slot() == 30 && c.count() == 2),
+                        "physical grid projection retains the original row and column");
+                table.setAt(5, 0, ItemStack.EMPTY);
+                h.assertTrue(TableWork.taken(MachineActivity.state(owner.data())).stream()
+                        .anyMatch(c -> c.slot() == 30 && c.count() == 2), "only the removed amount leaves");
+                var top = table.getBlockPos();
+                var seat = new Vector3f(.3f, 0, .3f);
+                var first = new ItemStack(Items.IRON_INGOT, 2);
+                h.assertTrue(Worktop.placeIfEmpty(h.getLevel(), top, StumpWork.MADE, first, seat)
+                        && !Worktop.placeIfEmpty(h.getLevel(), top, StumpWork.MADE, new ItemStack(Items.STICK), seat),
+                        "no replacement while a previous set still waits");
+                h.assertTrue(ItemStack.matches(first, Worktop.take(h.getLevel(), top, StumpWork.MADE))
+                        && Worktop.take(h.getLevel(), top, StumpWork.MADE).isEmpty(), "one accepted set and one collection");
             } finally {
                 MockPlayers.leave(p);
             }

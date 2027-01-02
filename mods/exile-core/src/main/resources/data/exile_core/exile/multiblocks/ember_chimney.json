@@ -74,7 +74,30 @@
       "cost": 1,
       "recovery": 140,
       "effect": "minecraft:haste",
-      "seconds": 300
+      "seconds": 300,
+      "alternatives": [
+        {
+          "input": "minecraft:blaze_powder",
+          "cost": 5,
+          "recovery": 115,
+          "effect": "minecraft:haste",
+          "seconds": 90
+        },
+        {
+          "input": "minecraft:magma_cream",
+          "cost": 3,
+          "recovery": 150,
+          "effect": "minecraft:fire_resistance",
+          "seconds": 240
+        },
+        {
+          "input": "exile_core:pyrrhium_coil",
+          "cost": 1,
+          "recovery": 195,
+          "effect": "minecraft:haste",
+          "seconds": 750
+        }
+      ]
     },
     "mechanism": "flue",
     "model": "exile_core:formed/ember_chimney",

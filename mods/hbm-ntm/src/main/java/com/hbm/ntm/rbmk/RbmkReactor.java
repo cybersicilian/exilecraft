@@ -47,6 +47,10 @@ public final class RbmkReactor {
     final int minX, minZ, width, depth;
     final RbmkSim.Grid grid;
     private final ColumnBlockEntity[] columns;
+    private final ReactorActivity activity = new ReactorActivity();
+
+    /** Optional consumer view. No subscription, inventory or saved motion state. */
+    public ReactorActivity activity() { return activity; }
 
     private double manual;
     private boolean scram;
@@ -124,7 +128,15 @@ public final class RbmkReactor {
             ColumnState s = grid.cells[i];
             if (s == null) continue;
             leaked += s.leaked;
-            if (s.outgasDone > 0 && columns[i] != null) columns[i].finishOutgas(s.outgasDone);
+            if (s.outgasDone > 0 && columns[i] != null) {
+                var column = columns[i];
+                int before = column.outgasOut().getCount();
+                column.finishOutgas(s.outgasDone);
+                var product = column.outgasOut();
+                if (product.getCount() > before)
+                    activity.moved(ReactorActivity.Kind.SEALED, now, 20, posOf(i), posOf(i),
+                            null, -1, product, product.getCount() - before);
+            }
             if (s.type == ColumnType.BOILER) {
                 if (s.boilerLevel != boilerBefore[i]) Boilers.changed(level, posOf(i).above());
                 if (s.boiled > 0) condensate = Math.min(CONDENSATE_MAX, condensate + s.boilerLevel * CONDENSE_PER_LEVEL);

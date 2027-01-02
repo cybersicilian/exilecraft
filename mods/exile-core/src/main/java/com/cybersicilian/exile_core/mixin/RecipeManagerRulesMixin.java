@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.mixin;
 
 import com.cybersicilian.exile.rules.recipes.RecipeRules;
 import com.cybersicilian.exile_core.crafting.rules.RecipeRuleFiles;
+import com.cybersicilian.exile_core.smelting.ThermalRecipe;
 import com.google.gson.JsonElement;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,20 +77,23 @@ abstract class RecipeManagerRulesMixin {
     private void exile$removeParsed(Map<ResourceLocation, JsonElement> recipes, ResourceManager resources,
             ProfilerFiller profiler, CallbackInfo ci) {
         RecipeRules rules = RecipeRuleFiles.last().rules();
-        if (!rules.hasParsedRules()) {
-            RecipeRuleFiles.removedParsed(0);
-            return;
-        }
         RecipeManager self = (RecipeManager) (Object) this;
         List<RecipeHolder<?>> kept = new ArrayList<>();
         int removed = 0;
+        boolean migrated = false;
         for (RecipeHolder<?> holder : self.getRecipes()) {
             Recipe<?> recipe = holder.value();
             ResourceLocation type = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
-            if (rules.removesParsed(holder.id().toString(), type == null ? null : type.toString(), exile$output(recipe))) removed++;
-            else kept.add(holder);
+            if (rules.hasParsedRules() && rules.removesParsed(holder.id().toString(),
+                    type == null ? null : type.toString(), exile$output(recipe))) {
+                removed++;
+                continue;
+            }
+            RecipeHolder<?> active = ThermalRecipe.migrate(holder, registries);
+            migrated |= active != holder;
+            kept.add(active);
         }
-        if (removed > 0) self.replaceRecipes(kept);
+        if (removed > 0 || migrated) self.replaceRecipes(kept);
         RecipeRuleFiles.removedParsed(removed);
     }
 

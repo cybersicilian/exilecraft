@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "BCB",
+    "PAP"
+  ],
+  "key": {
+    "C": {
+      "item": "create:millstone"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:brass_hand"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_processing_head",
+    "count": 1
+  }
+}

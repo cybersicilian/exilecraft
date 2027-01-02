@@ -15,12 +15,13 @@ public final class ShelterUpgrades {
     private static final Map<Character, String> PARTS = Map.of(
             'H', "exile_core:rope_hinge", 'F', "exile_core:wooden_frame", 'J', "exile_core:wooden_peg",
             'R', "exile_tinkers:rawhide_strip", 'W', "exile_core:woven_panel",
-            'C', "minecraft:copper_ingot", 'L', "minecraft:lever");
+            'L', "minecraft:lever");
 
     public static UnaryOperator<JsonElement> forPack() {
         ModList mods = ModList.get();
         if (!mods.isLoaded("exile_tinkers") || !mods.isLoaded("exile_wilderness")) return UnaryOperator.identity();
-        return ShelterUpgrades::upgrade;
+        String fastener = FittedRecipes.metalFastener(mods.isLoaded("satiscraftory"));
+        return source -> upgrade(source, fastener);
     }
 
     private static String text(JsonElement value) {
@@ -33,6 +34,10 @@ public final class ShelterUpgrades {
     }
 
     static JsonElement upgrade(JsonElement source) {
+        return upgrade(source, FittedRecipes.SCREWS);
+    }
+
+    static JsonElement upgrade(JsonElement source, String fastener) {
         if (!(source instanceof JsonObject recipe) || !(recipe.get("result") instanceof JsonObject result)) return source;
         String out = text(result.get("id"));
         boolean bag = out.startsWith("camping:sleeping_bag_");
@@ -58,11 +63,12 @@ public final class ShelterUpgrades {
             String row = solidRow(rows.get(0), 2);
             if (row.isEmpty() || !row.equals(solidRow(rows.get(1), 2)) || !row.equals(solidRow(rows.get(2), 2))) return source;
             if (!(key.get(row.substring(0, 1)) instanceof JsonObject stock)) return source;
-            String item = text(stock.get("item")), tag = text(stock.get("tag"));
-            // Metal leaves get copper fittings and a lever. Other panels hang on a pegged, strapped frame.
-            if (item.endsWith("_ingot") || item.endsWith("_metal_sheet") || item.endsWith(":iron_bars")
-                    || tag.startsWith("c:ingots/") || tag.startsWith("c:plates/")) {
-                return fit(recipe, stock, null, "CAA", "LAA", "CAA");
+            String item = FittedRecipes.id(stock);
+            // Metal leaves get paired screws and a lever. Other panels hang on a pegged, strapped frame.
+            if (FittedRecipes.metalStock(item)) {
+                JsonObject leaf = fit(recipe, stock, null, "CAA", "LAA", "CAA");
+                leaf.getAsJsonObject("key").add("C", FittedRecipes.ingredient(fastener));
+                return leaf;
             }
             if (item.endsWith("_door")) return source; // combining sliding panels
             return fit(recipe, stock, null, "HAJ", "FAA", "HAR");
@@ -108,7 +114,7 @@ public final class ShelterUpgrades {
             pattern.add(row);
             for (char symbol : row.toCharArray()) {
                 String name = String.valueOf(symbol);
-                if (symbol == ' ' || key.has(name)) continue;
+                if (symbol == ' ' || symbol == 'C' || key.has(name)) continue;
                 JsonObject part = new JsonObject();
                 part.addProperty("item", PARTS.get(symbol));
                 key.add(name, part);

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
+import com.cybersicilian.exile_core.compat.create.tank.TankTiers;
+import com.cybersicilian.exile_core.compat.create.tank.TierTankEntity;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.keep.KeepsStateTable;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
@@ -32,7 +34,14 @@ final class TankShares implements KeepsState {
 
     private TankShares() {}
 
-    static void init() { KeepsStateTable.code(TYPE, new TankShares()); }
+    static void init() {
+        var shares = new TankShares();
+        KeepsStateTable.code(TYPE, shares);
+        for (var grade : TankTiers.GRADES) KeepsStateTable.code(grade.id(), shares);
+        // Create Encased registers Create's tank entity under one type per casing material.
+        for (String material : new String[] {"andesite", "brass", "zinc"})
+            KeepsStateTable.code(ResourceLocation.fromNamespaceAndPath("createcasing", material + "_fluid_tank"), shares);
+    }
 
     /** The fluid breaking this block of its tank takes out of the tank: what the rest can't hold. */
     static FluidStack share(FluidTankBlockEntity part) {
@@ -41,8 +50,8 @@ final class TankShares implements KeepsState {
         FluidStack all = controller.getTankInventory().getFluid();
         if (all.isEmpty()) return FluidStack.EMPTY;
         int blocks = controller.getWidth() * controller.getWidth() * controller.getHeight();
-        int stays = (blocks - 1) * FluidTankBlockEntity.getCapacityMultiplier();
-        int amount = all.getAmount() - stays;
+        long stays = (long) Math.max(0, blocks - 1) * controller.getTankSize(0);
+        int amount = (int) Math.max(0, all.getAmount() - stays);
         return amount > 0 ? all.copyWithAmount(amount) : FluidStack.EMPTY;
     }
 
@@ -57,6 +66,7 @@ final class TankShares implements KeepsState {
         holder.setFluid(share);
         CompoundTag tag = new CompoundTag();
         tag.put("TankContent", holder.writeToNBT(registries, new CompoundTag()));
+        if (part instanceof TierTankEntity) tag.putInt("ExileTankShare", share.getAmount());
         return tag;
     }
 

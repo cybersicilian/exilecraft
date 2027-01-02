@@ -119,21 +119,10 @@ public final class StationWork implements ItemFitter {
         }
         LazyToolStack made = result.getResult();
         ItemStack before = bench.getTinkerableStack().copy();
-        List<ItemStack> consumed = new ArrayList<>();
-        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
-            for (int i=0;i<bench.getInputCount();i++) consumed.add(bench.getInput(i).copy());
-        }
         recipe.updateInputs(made, bench, true);
-        for (int i=0;i<consumed.size();i++) {
-            var left=bench.getInput(i);
-            if (left.getCount()>=consumed.get(i).getCount() && ItemStack.isSameItemSameComponents(left,consumed.get(i)))
-                consumed.set(i,ItemStack.EMPTY);
-        }
         bench.finish();
         ItemStack worked = made.getStack();
-        var swapped=com.cybersicilian.exile_tinkers.forge.PartState.replaceFromVise(before,worked,consumed,
-                recipe instanceof slimeknights.tconstruct.tables.recipe.TinkerStationPartSwapping);
-        cameOff(before, worked, swapped).forEach(part -> HandBench.give(smith, part));
+        cameOff(before, worked).forEach(part -> HandBench.give(smith, part));
         return Optional.of(worked);
     }
 
@@ -142,7 +131,7 @@ public final class StationWork implements ItemFitter {
      * as salvage would give it ({@code station/Salvage}: each part of its own material, and a broken piece loses its
      * first part, the one that broke). Tinkers' own part swap spends the old part, so the vise hands it back itself.
      */
-    private static List<ItemStack> cameOff(ItemStack before, ItemStack after, java.util.Set<Integer> swapped) {
+    private static List<ItemStack> cameOff(ItemStack before, ItemStack after) {
         if (!(before.getItem() instanceof IModifiable modifiable) || before.getItem() != after.getItem()
                 || !ToolStack.isInitialized(before) || !ToolStack.isInitialized(after)) {
             return List.of();
@@ -154,12 +143,10 @@ public final class StationWork implements ItemFitter {
         List<ItemStack> off = new ArrayList<>();
         for (int i = 0; i < Math.min(parts.size(), Math.min(old.size(), now.size())); i++) {
             String had = old.get(i).getVariant().toString();
-            if ((!swapped.contains(i) && had.equals(now.get(i).getVariant().toString())) || had.equals(UNKNOWN)
-                    || i == 0 && was.isBroken()) {
+            if (had.equals(now.get(i).getVariant().toString()) || had.equals(UNKNOWN) || i == 0 && was.isBroken()) {
                 continue;
             }
-            off.add(com.cybersicilian.exile_tinkers.forge.PartState.recover(before,was,i,
-                    parts.get(i).withMaterial(old.get(i).getVariant())));
+            off.add(parts.get(i).withMaterial(old.get(i).getVariant()));
         }
         return off;
     }

@@ -92,6 +92,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
         this.ownData = ownData;
         sealedStores=!sockets.isEmpty();
         invalidate();
+        FrameOptics.onFormation(this);
         KeptStores.reconcile(this);
         body.formed(this, level == null ? 0 : level.getGameTime());   // the client plays the forming from here (#2547)
         if (level != null && !level.isClientSide()) {
@@ -121,7 +122,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
 
     public Optional<FormLayout> knownLayout() {
         if (layout == null) layout = MultiblockTable.INSTANCE.get(definition).map(d -> {
-            var modular=sockets.isEmpty()?null:FramePlans.alternative(d,spec());
+            var modular=sockets.isEmpty()?null:FramePlans.fittedVariant(this,d);
             return new FormLayout(modular==null?d.pattern():modular.pattern(), rotation, spec());
         }).orElse(null);
         return Optional.ofNullable(layout);
@@ -241,10 +242,11 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
                 server.setBlock(worldPosition,getBlockState().setValue(FormedMasterBlock.TICKING,true),
                         Block.UPDATE_CLIENTS);
             reconnect(FormBehaviours.of(definition).orElse(null));
+            RackDispatch.restore(this);
             boolean relooked = body.relook(this);
             // Older saves predate the mesh flag. Reconcile loaded frame states only.
             if (!sockets.isEmpty()) {
-                var plan=FramePlans.get(definition,spec());
+                var plan=FramePlans.fitted(this);
                 if (plan!=null)
                     for (var offset:sockets) {
                         var pos=worldPosition.offset(offset);
@@ -260,6 +262,7 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
 
     @Override
     public void onChunkUnloaded() {
+        if (level != null && !level.isClientSide()) FormBehaviours.of(definition).ifPresent(b -> b.unloaded(this));
         super.onChunkUnloaded();
         unloading = true;
     }
@@ -356,7 +359,12 @@ public final class FormedMasterBlockEntity extends BlockEntity implements Formed
             list.add(c);
         });
         tag.put("originals", list);
-        var state = ProcessWork.snapshot(data, level==null?0:level.getGameTime(), network);
+        long now = level == null ? 0 : level.getGameTime();
+        var state = ProcessWork.snapshot(data, now, network);
+        MachineActivity.project(definition, state, now, network);
+        // Tracking clients do not hold a panel lease; keep receipts in server saves only.
+        if (network && state.contains("production_orders", Tag.TAG_COMPOUND))
+            state.getCompound("production_orders").remove("dispatch_receipts");
         if (network && level != null && !level.isClientSide) {
             int slot = OrderBook.nextStockSlot(this);
             if (slot > 0) state.putInt("process_slot", slot);

@@ -118,8 +118,6 @@ public final class ToolPlans {
             }
             // a wand or staff built on a doped crystal is tuned to its school (the shard bath, #1123)
             for (ItemStack part : ordered) {
-                if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED
-                        && !part.is(com.cybersicilian.exile_tinkers.vessel.Vessels.FOCUS_CRYSTAL.get())) continue;
                 if (com.cybersicilian.exile_core.chemistry.ShardBath.carry(part, tool)) {
                     break;
                 }

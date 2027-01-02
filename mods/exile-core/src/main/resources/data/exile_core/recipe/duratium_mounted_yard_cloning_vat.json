@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPAAPS",
+    "RB  BR",
+    " RDDR ",
+    " PEC P",
+    " RPPR ",
+    " S  S "
+  ],
+  "key": {
+    "C": {
+      "item": "create:propeller"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "exile_core:sapphire_glass"
+    },
+    "B": {
+      "item": "exile_core:seal_kit"
+    },
+    "D": {
+      "item": "exile_core:resonance_coil"
+    },
+    "E": {
+      "item": "exile_core:sapphire_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_yard_cloning_vat",
+    "count": 1
+  }
+}

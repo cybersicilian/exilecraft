@@ -49,6 +49,25 @@ public final class WireCuttersGameTest {
         WireCutters.cut(h.getLevel(), abs, be, WireColour.BLUE, who, cutters);
         h.assertBlockNotPresent(Wiring.BUNDLE.get(), AT);
         h.assertTrue(got.size() == 2 && got.get(1).is(Wiring.wire(WireColour.BLUE)), "the last strand comes back too");
+        // The same cutter must return signal wire and leave the other signal strand intact.
+        h.setBlock(AT, Wiring.SIGNAL_BUNDLE.get());
+        WireBundleBlockEntity signal = (WireBundleBlockEntity) h.getBlockEntity(AT);
+        h.assertTrue(signal.isSignal(), "the installed bundle carries signals");
+        h.assertTrue(signal.add(WireColour.RED), "the red signal strand is installed");
+        h.assertTrue(signal.add(WireColour.BLUE), "the blue signal strand is installed");
+        h.assertTrue(signal.has(WireColour.RED) && signal.has(WireColour.BLUE), "both signal strands are present before cutting");
+        int beforeSignalCut = got.size();
+        int beforeSignalWear = cutters.getDamageValue();
+
+        WireCutters.cut(h.getLevel(), abs, signal, WireColour.RED, who, cutters);
+        h.assertFalse(signal.has(WireColour.RED), "the red signal strand is cut out");
+        h.assertTrue(signal.has(WireColour.BLUE), "the blue signal strand stays");
+        h.assertBlockPresent(Wiring.SIGNAL_BUNDLE.get(), AT);
+        h.assertTrue(got.size() == beforeSignalCut + 1
+                && got.get(beforeSignalCut).is(Wiring.wire(WireColour.RED, true))
+                && got.get(beforeSignalCut).getCount() == 1, "one red signal wire comes back whole: " + got);
+        h.assertTrue(cutters.getDamageValue() == beforeSignalWear + 1, "cutting signal wire wears the cutters once");
+
         h.succeed();
     }
 }

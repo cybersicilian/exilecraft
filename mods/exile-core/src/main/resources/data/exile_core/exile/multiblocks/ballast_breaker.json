@@ -48,7 +48,120 @@
       "cost": 3,
       "recovery": 90,
       "output": "minecraft:gravel",
-      "count": 3
+      "count": 3,
+      "alternatives": [
+        {
+          "input": "minecraft:stone",
+          "cost": 3,
+          "recovery": 84,
+          "output": "minecraft:cobblestone",
+          "count": 3
+        },
+        {
+          "input": "minecraft:cobblestone",
+          "cost": 4,
+          "recovery": 92,
+          "output": "minecraft:gravel",
+          "count": 3
+        },
+        {
+          "input": "minecraft:cobbled_deepslate",
+          "cost": 4,
+          "recovery": 118,
+          "output": "minecraft:gravel",
+          "count": 3
+        },
+        {
+          "input": "minecraft:stone_bricks",
+          "cost": 4,
+          "recovery": 96,
+          "output": "minecraft:cobblestone",
+          "count": 3
+        },
+        {
+          "input": "minecraft:bricks",
+          "cost": 3,
+          "recovery": 94,
+          "output": "minecraft:brick",
+          "count": 7,
+          "coproducts": [
+            {
+              "output": "minecraft:sand",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "input": "minecraft:sandstone",
+          "cost": 2,
+          "recovery": 78,
+          "output": "minecraft:sand",
+          "count": 5
+        },
+        {
+          "input": "minecraft:deepslate_bricks",
+          "cost": 4,
+          "recovery": 110,
+          "output": "minecraft:cobbled_deepslate",
+          "count": 3
+        },
+        {
+          "input": "immersiveengineering:slag",
+          "cost": 4,
+          "recovery": 118,
+          "output": "minecraft:gravel",
+          "count": 2,
+          "requires_mod": "immersiveengineering",
+          "coproducts": [
+            {
+              "output": "minecraft:sand",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "input": "minecraft:raw_iron",
+          "cost": 2,
+          "recovery": 154,
+          "output": "create:crushed_raw_iron",
+          "count": 2,
+          "requires_mod": "create",
+          "coproducts": [
+            {
+              "output": "minecraft:gravel",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "input": "minecraft:raw_copper",
+          "cost": 2,
+          "recovery": 145,
+          "output": "create:crushed_raw_copper",
+          "count": 2,
+          "requires_mod": "create",
+          "coproducts": [
+            {
+              "output": "minecraft:sand",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "input": "minecraft:raw_gold",
+          "cost": 2,
+          "recovery": 150,
+          "output": "create:crushed_raw_gold",
+          "count": 2,
+          "requires_mod": "create",
+          "coproducts": [
+            {
+              "output": "minecraft:sand",
+              "count": 1
+            }
+          ]
+        }
+      ]
     },
     "mechanism": "drum",
     "model": "exile_core:formed/ballast_breaker",

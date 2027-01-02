@@ -1,0 +1,136 @@
+{
+  "exile_core:fusion_reactor": {
+    "controller": "L",
+    "layers": [
+      [
+        "mgFgm",
+        "w   w",
+        "T   O",
+        "w   w",
+        "FsLsF"
+      ]
+    ],
+    "frame": "F",
+    "required": [
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "members": [],
+    "structural": {
+      "F": "frame"
+    },
+    "posts": [],
+    "blocked": [],
+    "grades": [
+      "duratium"
+    ],
+    "ports": {
+      "generator": "power_port"
+    },
+    "choices": {
+      "L": [
+        "exile_core:injection_lens"
+      ],
+      "T": [
+        "create:fluid_valve"
+      ],
+      "O": [
+        "oritech:flux_gate"
+      ],
+      "m": [
+        "oritech:accelerator_motor"
+      ],
+      "g": [
+        "oritech:accelerator_ring"
+      ],
+      "w": [
+        "exile_core:resonance_coil"
+      ],
+      "s": [
+        "exile_core:lead_glass"
+      ]
+    },
+    "minimum_grade": "duratium",
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "generator",
+          "offset": [
+            2,
+            0,
+            0
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "generator",
+          "offset": [
+            -2,
+            0,
+            0
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            2,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "generator",
+          "offset": [
+            -2,
+            0,
+            0
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "generator",
+          "offset": [
+            2,
+            0,
+            0
+          ],
+          "face": [
+            1,
+            0
+          ]
+        }
+      ]
+    ]
+  }
+}

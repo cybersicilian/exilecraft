@@ -28,6 +28,17 @@ public final class ServiceEye {
         return SMART.isPresent() && state.is(SMART.get());
     }
 
+    /** A guided wall placement must look back into the anchor, including on a rotated blueprint. */
+    public static BlockState point(BlockState state,Direction toward) {
+        if (toward==null || !toward.getAxis().isHorizontal()) return state;
+        if (!isEye(state) || TARGET==null || !state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) return state;
+        return wall(state.setValue(BlockStateProperties.HORIZONTAL_FACING,toward),TARGET);
+    }
+
+    private static <T extends Comparable<T>> BlockState wall(BlockState state,Property<T> property) {
+        return property.getValue("wall").map(value->state.setValue(property,value)).orElse(state);
+    }
+
     /** Direction toward the watched machine. A non-horizontal eye has no service arm. */
     public static Direction target(BlockState state) {
         if (!isEye(state) || TARGET == null || !AttachFace.WALL.equals(state.getValue(TARGET))

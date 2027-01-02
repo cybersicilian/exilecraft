@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "iron": "exile_core:formed/mill/stock_g_414651",
+    "particle": "exile_core:formed/mill/stock_g_414651"
+  },
+  "elements": [
+    {"from":[4,3,12.1],"to":[5.25,3.75,15.15],"faces":{"east":{"texture":"#iron","uv":[6.475,7.625,9.525,8.375]},"west":{"texture":"#iron","uv":[6.475,7.625,9.525,8.375]},"up":{"texture":"#iron","uv":[7.375,6.475,8.625,9.525]},"down":{"texture":"#iron","uv":[7.375,6.475,8.625,9.525]},"north":{"texture":"#iron","uv":[7.375,7.625,8.625,8.375]},"south":{"texture":"#iron","uv":[7.375,7.625,8.625,8.375]}}},
+    {"from":[4,12.125,12.1],"to":[5.25,12.875,15.15],"faces":{"east":{"texture":"#iron","uv":[6.475,7.625,9.525,8.375]},"west":{"texture":"#iron","uv":[6.475,7.625,9.525,8.375]},"up":{"texture":"#iron","uv":[7.375,6.475,8.625,9.525]},"down":{"texture":"#iron","uv":[7.375,6.475,8.625,9.525]},"north":{"texture":"#iron","uv":[7.375,7.625,8.625,8.375]},"south":{"texture":"#iron","uv":[7.375,7.625,8.625,8.375]}}},
+    {"from":[10.75,3,12.1],"to":[12.0,3.75,15.15],"faces":{"east":{"texture":"#iron","uv":[6.475,7.625,9.525,8.375]},"west":{"texture":"#iron","uv":[6.475,7.625,9.525,8.375]},"up":{"texture":"#iron","uv":[7.375,6.475,8.625,9.525]},"down":{"texture":"#iron","uv":[7.375,6.475,8.625,9.525]},"north":{"texture":"#iron","uv":[7.375,7.625,8.625,8.375]},"south":{"texture":"#iron","uv":[7.375,7.625,8.625,8.375]}}},
+    {"from":[10.75,12.125,12.1],"to":[12.0,12.875,15.15],"faces":{"east":{"texture":"#iron","uv":[6.475,7.625,9.525,8.375]},"west":{"texture":"#iron","uv":[6.475,7.625,9.525,8.375]},"up":{"texture":"#iron","uv":[7.375,6.475,8.625,9.525]},"down":{"texture":"#iron","uv":[7.375,6.475,8.625,9.525]},"north":{"texture":"#iron","uv":[7.375,7.625,8.625,8.375]},"south":{"texture":"#iron","uv":[7.375,7.625,8.625,8.375]}}}
+  ]
+}

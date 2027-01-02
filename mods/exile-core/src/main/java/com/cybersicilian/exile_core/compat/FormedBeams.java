@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
+import com.cybersicilian.exile_core.multiblock.form.FrameOptics;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -26,16 +27,38 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 public final class FormedBeams {
     private static final Map<ResourceLocation, Long> CAPACITY = new ConcurrentHashMap<>();
 
+    // A declared capacity is independent of the laser provider accepting the sink.
+    // Until common setup completes there has been no registration failure.
+    private static volatile boolean registrationFailed;
+
     private FormedBeams() {}
+
+    public static boolean receiverUnavailable(ResourceLocation definition) {
+        return registrationFailed && definition != null && CAPACITY.containsKey(definition);
+    }
 
     /** The formed machine {@code definition} takes a beam into its charge, up to {@code capacity} FE. */
     public static void accept(ResourceLocation definition, long capacity) { CAPACITY.put(definition, capacity); }
 
+    /** One shared store for the original intake and any fitted optical windows. */
+    public static long capacity(ResourceLocation definition) { return CAPACITY.getOrDefault(definition, 0L); }
+
     /** FE the machine took of {@code fe}: 0 for a definition that takes no beam, or when its charge is full. */
     static long sink(BlockEntity be, long fe) {
         if (!(be instanceof FormedMasterBlockEntity master)) return 0;
-        Long cap = CAPACITY.get(master.definition());
-        return cap == null ? 0 : BeamCharge.fill(be, fe, cap);
+        if (fe <= 0 || !FrameOptics.controllerOpen(master)) return 0;
+        long cap = intakeLimit(master);
+        return cap <= BeamCharge.get(be) ? 0 : BeamCharge.fill(be, fe, cap);
+    }
+
+    /** Apply the service shutter to the shared store, including every optical facade.
+     * Reducing the intake limit must never reduce the charge already stored. */
+    public static long intakeLimit(FormedMasterBlockEntity master) {
+        if (master.isRemoved() || master.unforming()) return 0;
+        long rated = capacity(master.definition());
+        if (rated > 0 && com.cybersicilian.exile_core.power.fusion.FusionReactor.ID.equals(master.definition()))
+            return com.cybersicilian.exile_core.power.fusion.FusionReactor.beamLimit(master, rated);
+        return rated;
     }
 
     @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
@@ -47,7 +70,8 @@ public final class FormedBeams {
     }
 
     private static void register() {
-        if (ModList.get().isLoaded("oritech") && !BeamCharge.registerSink(FormRegistry.MASTER.get(), FormedBeams::sink)) {
+        registrationFailed = !BeamCharge.registerSink(FormRegistry.MASTER.get(), FormedBeams::sink);
+        if (registrationFailed && ModList.get().isLoaded("oritech")) {
             ExileCore.LOGGER.warn("Formed beams: no Oritech laser sink for the formed master; formed machines take no beam");
         }
     }

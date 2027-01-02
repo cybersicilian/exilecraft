@@ -62,7 +62,72 @@
       "cost": 4,
       "recovery": 130,
       "output": "minecraft:ice",
-      "count": 1
+      "count": 1,
+      "alternatives": [
+        {
+          "input": "minecraft:water_bucket",
+          "cost": 1,
+          "recovery": 140,
+          "output": "minecraft:ice",
+          "count": 1,
+          "coproducts": [
+            {
+              "output": "minecraft:bucket",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "input": "minecraft:powder_snow_bucket",
+          "cost": 1,
+          "recovery": 128,
+          "output": "minecraft:snow_block",
+          "count": 1,
+          "coproducts": [
+            {
+              "output": "minecraft:bucket",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "input": "minecraft:ice",
+          "cost": 9,
+          "recovery": 166,
+          "output": "minecraft:packed_ice",
+          "count": 1
+        },
+        {
+          "input": "minecraft:packed_ice",
+          "cost": 9,
+          "recovery": 218,
+          "output": "minecraft:blue_ice",
+          "count": 1
+        },
+        {
+          "input": "minecraft:kelp",
+          "cost": 8,
+          "recovery": 100,
+          "output": "minecraft:dried_kelp",
+          "count": 8
+        },
+        {
+          "input": "exile_wilderness:sunmelon_slice",
+          "cost": 4,
+          "recovery": 124,
+          "output": "exile_wilderness:dried_sunmelon",
+          "count": 4,
+          "requires_mod": "exile_wilderness"
+        },
+        {
+          "input": "create:pulp",
+          "cost": 4,
+          "recovery": 130,
+          "output": "minecraft:paper",
+          "count": 3,
+          "requires_mod": "create"
+        }
+      ]
     },
     "mechanism": "basin",
     "model": "exile_core:formed/vacuum_freezer",

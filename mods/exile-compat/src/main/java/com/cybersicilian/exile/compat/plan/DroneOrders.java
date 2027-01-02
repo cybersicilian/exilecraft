@@ -9,6 +9,8 @@ import com.cybersicilian.exile_core.multiblock.ConstructionPlans;
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
 import com.cybersicilian.exile_core.multiblock.MultiblockService;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FrameDrawings;
+import com.cybersicilian.exile_core.multiblock.form.RetrofitPlans;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.projectreddog.minetorio.blueprint.Blueprint;
 import com.projectreddog.minetorio.blueprint.GhostBlock;
@@ -34,6 +36,8 @@ final class DroneOrders {
     private final Request order;
     private final ArrayDeque<Blueprint.Entry> pending = new ArrayDeque<>();
     private int jobs, skipped, ticks;
+    private long revision;
+    private int minimumAct = FIRST_ACT;
     private Design design;
     private FrameGuide projection;
     private Places.Cursor cursor;
@@ -84,12 +88,13 @@ final class DroneOrders {
     }
 
     Status prepare(ServerPlayer p, int act) {
-        var def = MultiblockTable.INSTANCE.get(order.frame()).orElse(null);
+        var def = FrameDrawings.resolve(order.frame()).orElse(null);
         if (!eligible(p) || act < FIRST_ACT || def != null && def.act() > act || order.facing().getAxis().isVertical())
             return Status.DENIED;
         BlockPos at = order.site().pos();
         if (!p.canInteractWithBlock(at, 1.0) || !allowed(p, at)) return Status.RANGE;
         if (def == null) {
+            if (!Design.personal(order.frame())) return Status.DENIED;
             design = DesignLibrary.of(p).get(order.frame());
             if (design == null) return Status.DENIED;
             projection = design.guide();
@@ -99,10 +104,17 @@ final class DroneOrders {
             validating = true;
             return Status.QUEUED;
         }
+        revision = MultiblockTable.INSTANCE.revision();
+        minimumAct = Math.max(FIRST_ACT,def.act());
         var bag = ConstructionPlans.carried(p);
         var plan = ConstructionPlans.resolve(def, id -> bag.getOrDefault(id, 0));
         var guide = FrameGuide.of(def, plan);
         if (!plan.complete() || order.layout() != ConstructionOrders.layout(guide)) return Status.STALE;
+        boolean retrofit = RetrofitPlans.is(order.frame());
+        if (retrofit) {
+            if (!RetrofitPlans.ready(p, order.frame(), at, order.facing())) return Status.STALE;
+            at = at.subtract(RetrofitPlans.offset(guide, order.facing()));
+        }
         var tag = PlanBlueprints.blueprint(plan);
         var entries = Blueprint.entries(p.serverLevel(), tag, Blueprint.stampCorner(tag, at, order.facing()),
                 Blueprint.rotation(tag, order.facing()));
@@ -113,11 +125,20 @@ final class DroneOrders {
             BlockPos pos = entry.offset();
             if (!guide.position(at, order.facing(), cell.x(), cell.y(), cell.z()).equals(pos)) return Status.STALE;
             if (!allowed(p, pos)) return Status.DENIED;
+            if (retrofit && cell.key() == RetrofitPlans.ANCHOR) {
+                if (!pos.equals(order.site().pos())) return Status.STALE;
+                continue;
+            }
             var state = p.level().getBlockState(pos);
             var options = guide.palette().get(cell.key()).options();
-            if (BlockMatcher.anyMatches(options, MultiblockService.info(state))) continue;
+            if (BlockMatcher.anyMatches(options,MultiblockService.info(state))
+                    && RetrofitPlans.oriented(order.frame(),cell.key(),state,order.facing())) continue;
+            var oriented=RetrofitPlans.place(order.frame(),cell.key(),entry.state(),order.facing());
+            if (!RetrofitPlans.oriented(order.frame(),cell.key(),oriented,order.facing())) return Status.STALE;
+            if (oriented!=entry.state()) entry=new Blueprint.Entry(pos,oriented,entry.settings());
             if (p.level().getBlockEntity(pos) instanceof GhostBlockEntity existing
-                    && BlockMatcher.anyMatches(options, MultiblockService.info(existing.target()))) continue;
+                    && BlockMatcher.anyMatches(options,MultiblockService.info(existing.target()))
+                    && RetrofitPlans.oriented(order.frame(),cell.key(),existing.target(),order.facing())) continue;
             // Never overwrite obstructions or create extra parts outside the validated footprint.
             if (!state.isAir() || !Design.automatic(entry.state()))
                 skipped++;
@@ -155,7 +176,16 @@ final class DroneOrders {
 
     /** Bound large reactor layouts and recheck each cell just before placing its ghost. */
     boolean step(ServerPlayer p) {
-        if (!eligible(p)) { failure = Status.DENIED; return true; }
+        if (!eligible(p) || Acts.of(p) < minimumAct) { failure = Status.DENIED; return true; }
+        if (design == null && revision != MultiblockTable.INSTANCE.revision()) {
+            failure = Status.STALE;
+            return true;
+        }
+        if (RetrofitPlans.is(order.frame()) && (!allowed(p, order.site().pos())
+                || !RetrofitPlans.ready(p, order.frame(), order.site().pos(), order.facing()))) {
+            failure = Status.STALE;
+            return true;
+        }
         if (design != null) {
             fill(p);
             if (failure != null) return true;

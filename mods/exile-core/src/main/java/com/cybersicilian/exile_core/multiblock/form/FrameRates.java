@@ -53,7 +53,7 @@ final class FrameRates implements LivePorts.Limits {
         return switch (role) {
             case INPUT, OUTPUT -> grade.items;
             case FLUID, DRAIN -> grade.millibuckets;
-            case GENERATOR, RECEIVER -> grade.fe;
+            case GENERATOR, RECEIVER, OPTICAL -> grade.fe;
             default -> 0;
         };
     }
@@ -64,7 +64,7 @@ final class FrameRates implements LivePorts.Limits {
         return switch (module.role()) {
             case INPUT, OUTPUT -> "  "+PhysicalUnits.ITEM_RATE.show(grade.items);
             case FLUID, DRAIN -> "  "+PhysicalUnits.FLUID_RATE.show(grade.millibuckets);
-            case GENERATOR, RECEIVER -> "  "+EnergyUnits.watts(grade.fe);
+            case GENERATOR, RECEIVER, OPTICAL -> "  "+EnergyUnits.watts(grade.fe);
             default -> "";
         };
     }
@@ -118,6 +118,11 @@ final class FrameRates implements LivePorts.Limits {
         return part.rack().role(face)==FrameSocket.Role.FLUID && policy.accepts(stack);
     }
     public boolean filtersOutput() { return policy.filtered(); }
+
+    /** The same tick window survives refits. Only a real beam may consume this allowance. */
+    int optical() {
+        return part.rack().role(face)==FrameSocket.Role.OPTICAL ? allow(energy,max()) : 0;
+    }
 
     public boolean acceptsPower() { return policy.enabled() && part.rack().role(face)==FrameSocket.Role.RECEIVER; }
     public boolean suppliesPower() { return policy.enabled() && part.rack().role(face)==FrameSocket.Role.GENERATOR; }

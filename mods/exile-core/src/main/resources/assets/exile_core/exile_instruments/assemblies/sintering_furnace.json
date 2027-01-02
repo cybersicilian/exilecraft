@@ -7,13 +7,17 @@
     "pivot": [8, 24, -24],
     "swing": -10,
     "scale": 1,
+    "fitted": true,
+    "stroke": {"ticks":100, "approach":0.27, "bottom":0.43, "lift":0.51, "clear":0.64, "leave":0.79, "ramp":0.16},
+    "transfer": {"bend":[1.3125,0.3125,-1.5], "mouth":[3,0.3125,-1.5], "diameter":0.30},
     "stock": {"frame": "exile_core:textures/formed/star/stock_d_232634.png", "shaft": "exile_core:textures/formed/star/stock_p_8d9ba2.png", "edge": "exile_core:textures/formed/star/stock_j_af6134.png", "brace": "exile_core:textures/formed/star/stock_c_e6dec6.png"},
     "glass": [
       {"center": [-0.5365, 1.405, -3.788], "normal": "north", "width": 0.917, "height": 0.79, "tint": "a4dcea", "opacity": 0.06, "gloss": 0.88, "warmth": 0.12},
       {"center": [0.5055, 0.945, -3.788], "normal": "north", "width": 1.003, "height": 1.71, "tint": "a4dcea", "opacity": 0.06, "gloss": 0.92, "warmth": 0.54},
       {"center": [1.542, 0.945, -3.788], "normal": "north", "width": 0.904, "height": 1.71, "tint": "a4dcea", "opacity": 0.06, "gloss": 0.82, "warmth": 0.43}
     ],
-    "press": {"bed": [0.5, 0.048, -1.5], "shoulder": 1.0625, "die_width": 1.05, "die_height": 0.148, "pad": 0.087, "spacing": 0.927, "tips": 0.658, "crown": 1.99, "heat": 0.94, "colour": "ff8528"}
+    "press": {"bed": [0.5, 0.048, -1.5], "shoulder": 1.0625, "die_width": 1.05, "die_height": 0.148, "pad": 0.087, "spacing": 0.927, "tips": 0.658, "crown": 1.99, "heat": 0.94, "colour": "ff8528",
+      "shoe": {"width": 5.25, "depth": 0.48, "height": 3.2, "clearance": 0.2, "lift": 5}}
   },
   "windows": {
     "front": [

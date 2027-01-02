@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "ae2:controller"
+    }
+  ],
+  "parent": "exile_frontier:wither/install_controller",
+  "display": {
+    "icon": {
+      "id": "exile_core:installation_channel_backplane"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.operate_ae2_controller"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.operate_ae2_controller.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:route_station",
+        "match": "ae2:controller",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.multiblock.form.ThermalFlow;
 import com.cybersicilian.exile.rules.ProcessJob;
 import com.cybersicilian.exile.rules.StageBoard;
 import com.cybersicilian.exile_core.ExileCore;
@@ -10,7 +11,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import com.cybersicilian.exile_core.process.hub.Carry;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -86,12 +89,47 @@ public final class KilnYardGameTest {
         helper.assertTrue(count(chest, Items.BOWL) == 8, "eight fired bowls should be in the chest, found " + count(chest, Items.BOWL));
         List<StageBoard.Entry<KilnYard.Piece>> done = KilnYard.entries(level, kiln, data, KilnYard.Mode.FULL);
         helper.assertTrue(done.size() == 1 && done.get(0).job().at(ProcessJob.Kind.COLLECT), "the fired bowls show as done");
+        partial(helper,level,kiln,chest);
         helper.succeed();
     }
 
     /** Ticks the yard until {@code until} holds, at most {@link #MAX_TICKS}. */
     private static void run(ServerLevel level, KilnHatchBlockEntity kiln, CompoundTag data, KilnYard.Mode mode, BooleanSupplier until) {
         for (int i = 0; i < MAX_TICKS && !until.getAsBoolean(); i++) KilnYard.tick(level, kiln, data, mode);
+    }
+
+    /** A loaded courier discovers three spaces at the quoted chest. The unpaid remainder
+     * waits at the bin. Reload, disassembly and retry must each preserve its exact count. */
+    private static void partial(GameTestHelper helper, ServerLevel level, KilnHatchBlockEntity kiln, IItemHandler chest) {
+        for (int i = 0; i < chest.getSlots(); i++) {
+            chest.extractItem(i,64,false);
+            var fill = i == 0 ? new ItemStack(Items.BOWL,61) : new ItemStack(Items.BRICK,64);
+            helper.assertTrue(chest.insertItem(i,fill,false).isEmpty(),"fixture could not fill bin");
+        }
+        CompoundTag data = new CompoundTag(), yard = new CompoundTag();
+        data.put(KilnYard.TAG,yard);
+        Carry.start("out",new ItemStack(Items.BOWL,8),kiln.getBlockPos(),helper.absolutePos(CHEST))
+                .write(yard,"carry",level.registryAccess());
+        run(level,kiln,data,KilnYard.Mode.HAND,() -> KilnYard.CHESTS_FULL.equals(yard.getString("why")));
+        helper.assertTrue(count(chest,Items.BOWL) == 64 && KilnYard.carrying(data),"partial output was not held");
+        var held = Carry.read(yard,"carry",level.registryAccess()).orElseThrow();
+        helper.assertTrue(held.left()==0 && held.item().getCount()==5,"arrival credited an unaccepted remainder");
+        var saved = data.copy();
+        for (int tick=0; tick<35; tick++) KilnYard.tick(level,kiln,saved,KilnYard.Mode.HAND);
+        var done = saved.getCompound(KilnYard.TAG).getList("done",Tag.TAG_COMPOUND);
+        helper.assertTrue(done.size()==1 && count(chest,Items.BOWL)==64,"full retry replayed delivery");
+        var removed = saved.copy();
+        var returned = KilnYard.detach(level,removed);
+        helper.assertTrue(returned.size()==1 && returned.get(0).is(Items.BOWL) && returned.get(0).getCount()==5
+                && KilnYard.detach(level,removed).isEmpty(),"teardown did not return exactly the carried five");
+        chest.extractItem(0,5,false);
+        run(level,kiln,saved,KilnYard.Mode.HAND,() -> !KilnYard.carrying(saved));
+        helper.assertTrue(count(chest,Items.BOWL)==64 && !KilnYard.carrying(saved)
+                && saved.getCompound(KilnYard.TAG).getList("done",Tag.TAG_COMPOUND).size()==2
+                && KilnYard.detach(level,saved).isEmpty(),"reload failed to deliver just five");
+        var seen = ThermalFlow.shelves(List.of(new ItemStack(Items.BOWL,17)),1);
+        helper.assertTrue(seen.difference(List.of(new ItemStack(Items.BOWL,16)))==-1
+                && seen.difference(List.of(new ItemStack(Items.BOWL,15)))==15,"shelf cap displaced a hidden bowl");
     }
 
     private static int count(IItemHandler h, Item item) {

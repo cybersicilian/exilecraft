@@ -12,6 +12,8 @@ import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.PanelControl;
+import com.cybersicilian.exile_core.multiblock.form.SawStations;
+import com.cybersicilian.exile_core.multiblock.form.ServiceReserve;
 import com.cybersicilian.exile_core.multiblock.form.OrderBook;
 import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
@@ -61,7 +63,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  *   <li><b>Tables</b>: an empty hand takes what is cut.</li>
  *   <li><b>Plate</b>: deck, tables and charge; opens the panel ({@link MillPanel}), whose Plan setting picks the cut.</li>
  * </ul>
- * Each cut saws up to {@link #BATCH} logs (times jobs upgrades) every {@link #BASE_TICKS} (shortened by speed upgrades),
+ * Each cut saws up to {@link #BATCH} logs on the primary blade every {@link #BASE_TICKS} (shortened by speed upgrades),
  * spending {@link #FE_PER_LOG} each (times the upgrades' fuel factor), and only when the tables take all a log gives.
  * Funnels reach the deck and the tables ({@link MillItems}). Unformed, the deck and the tables drop.
  */
@@ -101,9 +103,13 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource, Qu
     }
 
     static void save(FormedMachine m, FormedStock s) {
-        s.write(m.data(), STOCK, m.level().registryAccess());
+        s.write(m, STOCK, DECK, TABLES);
         ProcessFeed.stock(m, s.total());
         m.changed();
+    }
+
+    static int capacity(FormedMachine m) {
+        return com.cybersicilian.exile_core.multiblock.form.RackBanks.energyLimit(m,CAPACITY);
     }
 
     static int charge(FormedMachine m) { return FormedEnergyFaces.Charge.stored(m, CHARGE); }
@@ -119,7 +125,7 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource, Qu
     /** Read at rest while a player looks: the saw shows its charge, tables with timber ask to be cleared. */
     @Override
     public Tell tell(FormedMachine m, String part) {
-        if (SAW.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, charge(m) / (double) CAPACITY, new ItemStack(Items.REDSTONE)));
+        if (SAW.equals(part)) return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FILL, charge(m) / (double) capacity(m), new ItemStack(Items.REDSTONE)));
         if (!TABLES.equals(part)) return null;
         List<ItemStack> table = stock(m).table();
         return table.isEmpty() ? null : Tell.Reading.of(null, new Step.Take(table.get(0).copy()));
@@ -134,7 +140,7 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource, Qu
         ServerPlayer sp = player instanceof ServerPlayer p ? p : null;
         BlockPos at = hit.getBlockPos();
         if (SAW.equals(part)) {
-            if (sp != null) Cue.glance(sp, at, Cue.Gauge.FILL, charge(m) / (double) CAPACITY, new ItemStack(Items.REDSTONE));
+            if (sp != null) Cue.glance(sp, at, Cue.Gauge.FILL, charge(m) / (double) capacity(m), new ItemStack(Items.REDSTONE));
             return ItemInteractionResult.CONSUME;
         }
         FormedStock s = stock(m);
@@ -205,12 +211,16 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource, Qu
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
         if (OrderBook.enabled(m)) OrderBook.run(m);
-        else if (MachineSettings.running(m)) cut(m, level, PanelControl.jobs(m, ups.jobs()));
+        else if (MachineSettings.running(m)) {
+            int jobs=PanelControl.jobs(m,ups.jobs());
+            cut(m,level,jobs);
+            SawStations.schedule(m,jobs);
+        }
         m.changed();
     }
 
     /**
-     * One cut: up to {@code jobs} x {@link #BATCH} logs from the deck, each cut to the plan set, while the charge pays
+     * One cut: one base batch (legacy installations retain their extra lanes) from the deck, each cut to the plan set, while the charge pays
      * for it and the tables take all it gives. Returns how many logs were cut. GameTests call it directly.
      */
     static int cut(FormedMachine m, ServerLevel level, int jobs) {
@@ -220,7 +230,9 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource, Qu
         var timber = new ProcessWork.Batch();
         var products = new ProcessWork.Batch();
         int n = 0;
-        while (n < Math.max(1, jobs) * BATCH && s.count() > 0) {
+        // Framed extra tools process separately from the original arbor.
+        int base=PanelControl.modular(m)?1:Math.max(1,jobs);
+        while (n < base * BATCH && s.count() > 0) {
             List<ItemStack> made = Milling.cut(level, s.kind(), plan);
             if (made.isEmpty() || !s.fits(made) || !FormedEnergyFaces.Charge.spend(m, CHARGE, fe)) break;
             for (ItemStack p : made) s.lay(p.copy());
@@ -254,7 +266,7 @@ public final class LumberMill implements FormedBehaviour, MachinePanelSource, Qu
         drop.addAll(s.lift(-1));
         for (ItemStack i : drop) Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, i);
         m.data().remove(STOCK);
-        m.data().remove(CHARGE);
+        ServiceReserve.recover(m,CHARGE);
     }
 
     // ---- Panel and plate (MillPanel) -----------------------------------------------------------------------------

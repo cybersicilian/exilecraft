@@ -1,0 +1,31 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAAS",
+    "BCDB",
+    "BDCB",
+    "SAAS"
+  ],
+  "key": {
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "item": "exile_core:bronze_gear"
+    },
+    "D": {
+      "item": "create:mechanical_bearing"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_upgrade_distributor",
+    "count": 1
+  }
+}

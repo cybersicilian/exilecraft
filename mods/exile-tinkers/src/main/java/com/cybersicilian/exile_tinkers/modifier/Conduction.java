@@ -50,8 +50,6 @@ public final class Conduction {
         IMaterialRegistry registry = MaterialRegistry.getInstance();
         for (MaterialVariant m : ToolStack.from(stack).getMaterials().getList()) {
             if (registry.isInTag(m.getId(), MATERIALS)) return true;
-            if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED && com.cybersicilian.exile_tinkers.forge.ComponentMaterials
-                    .of(m.getId().toString()).filter(part->part.conductivity()>=.2).isPresent()) return true;
         }
         return false;
     }

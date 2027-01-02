@@ -90,11 +90,17 @@ public final class RecipeBook {
 
     /** What a mod's pages are written with. */
     public static final class Writer {
+        private final List<Alternative> alternatives = new ArrayList<>();
         private final Map<PageKind, List<Page>> pages = new LinkedHashMap<>();
         private final Map<ResourceLocation, List<Things>> makers = new LinkedHashMap<>();
         private final List<Predicate<Leaf>> drops = new ArrayList<>();
         private final Set<ResourceLocation> without = new HashSet<>();
         private final List<Supplier<Page>> later = new ArrayList<>();
+
+        /** Another diagram for the same recipe. Only the full browser needs it, never the plan or reverse index. */
+        public void alternative(PageKind from, PageKind to, Function<Leaf, Leaf> diagram) {
+            alternatives.add(new Alternative(from, to, diagram));
+        }
 
         public void page(Page p) { pages.computeIfAbsent(p.kind(), k -> new ArrayList<>()).add(p); }
 
@@ -161,13 +167,13 @@ public final class RecipeBook {
     /** Revisit visible recipes and plans without rebuilding the writers or re-indexing the plugins. */
     static void discovered(List<String> ids) {
         edition++;
-        Catalogue.discovered(ids);
+        Catalogue.discoveryChanged();
         MakeNow.discovered(ids);
     }
 
     static void discoveryChanged() {
         edition++;
-        Catalogue.reload();
+        Catalogue.discoveryChanged();
         MakeNow.discoveryChanged();
     }
 
@@ -263,10 +269,33 @@ public final class RecipeBook {
         return sources().flatMap(s -> s.leaves(kind, t, look).stream()).toList();
     }
 
-    /** What a kind's recipes are made at, as far as the character has met them. */
+    private record Alternative(PageKind from, PageKind to, Function<Leaf, Leaf> diagram) {}
+
+    public static Stream<PageKind> alternatives(PageKind from) {
+        return written().alternatives.stream().filter(a -> a.from.equals(from)).map(Alternative::to);
+    }
+
+    /**
+     * Extra diagrams use indexed pack pages after removals. Each step yields at most one diagram
+     * (null if inapplicable) so even a long run of rejected candidates respects the reader's deadline.
+     */
+    public static Stream<Leaf> browse(PageKind kind, @Nullable Thing t, Look look) {
+        Stream<Leaf> result = leaves(kind, t, look).stream();
+        for (Alternative a : written().alternatives) {
+            if (!a.to.equals(kind)) continue;
+            Stream<Leaf> originals = written().leaves(a.from, t, look).stream();
+            // Looking up a bench as a station must never imply it is a hand ingredient.
+            result = Stream.concat(result, originals.map(leaf -> look == Look.USING && t != null
+                    && leaf.inputs().stream().noneMatch(slot -> slot.takes(t)) ? null : a.diagram.apply(leaf)));
+        }
+        return result;
+    }
+
+    /** All compatible stations for browsing, including undiscovered alternatives. */
     public static List<Things> makers(PageKind kind) {
         Set<String> seen = new LinkedHashSet<>();
-        return allMakers(kind).map(Things::discovered).filter(m -> !m.isEmpty() && seen.add(m.first().key())).toList();
+        return allMakers(kind).flatMap(m -> m.displayed().options().stream())
+                .filter(option -> seen.add(option.key())).map(Things::of).toList();
     }
 
     private static Stream<Things> allMakers(PageKind kind) {
@@ -330,7 +359,7 @@ public final class RecipeBook {
 
     // ---- what shows --------------------------------------------------------------------------------------------
 
-    /** A visible step can teach an item before the player has made it. Never unlock it in the catalogue. */
+    /** A visible step can teach an item before the player has made it. This illustration grants no discovery. */
     public static boolean illustrates(Leaf leaf, Thing target) {
         return available(leaf) && !hidden(target) && leaf.outputs().stream().anyMatch(o -> o.takes(target))
                 && !leaf.inputs().isEmpty() && leaf.inputs().stream().noneMatch(i -> i.takes(target))
@@ -339,18 +368,15 @@ public final class RecipeBook {
                         .noneMatch(slot -> !slot.isEmpty() && slot.options().stream().allMatch(RecipeBook::hidden));
     }
 
-    /** Respect pack removals and hidden outputs in every view. */
-    private static boolean available(Leaf leaf) {
+    /** The recipe browser respects pack removals and hidden outputs, independently of discovery. */
+    public static boolean available(Leaf leaf) {
         if (!(leaf instanceof Page) && written().drops.stream().anyMatch(d -> d.test(leaf))) return false;
         List<Things> out = leaf.outputs();
         if (!out.isEmpty() && out.stream().allMatch(o -> !o.isEmpty() && o.options().stream().allMatch(RecipeBook::hidden))) return false;
         return true;
     }
 
-    /**
-     * Not dropped, not only making hidden things, and wholly of what the character has met, made where they have met,
-     * making at least one thing they have met (as {@link MakeNow} asks): a recipe for only unmet things stays hidden.
-     */
+    /** Discovery still governs plan choices, autofill and passive hints. */
     public static boolean shows(Leaf leaf) {
         if (!available(leaf)) return false;
         if (!Known.on()) return true;
@@ -366,12 +392,14 @@ public final class RecipeBook {
 
     /** The pack's own pages, indexed by what they make and take. */
     private static final class Written implements Source {
+        private final List<Alternative> alternatives;
         private final Map<PageKind, List<Page>> pages;
         private final Map<ResourceLocation, List<Things>> makers;
         private final List<Predicate<Leaf>> drops;
         private final Map<String, Map<PageKind, Collection<Leaf>>> making, using;
 
         Written(Writer w) {
+            alternatives = List.copyOf(w.alternatives);
             pages = w.index.pages;
             makers = w.makers;
             drops = w.drops;

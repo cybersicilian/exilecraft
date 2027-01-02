@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBBBS",
+    "RA  AR",
+    "P DC P",
+    " PEAP ",
+    "AR  RA",
+    "SPPPPS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:brass_funnel"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "exile_core:sapphire_glass"
+    },
+    "B": {
+      "item": "exile_tinkers:cordage"
+    },
+    "D": {
+      "item": "create:fluid_valve"
+    },
+    "E": {
+      "item": "exile_core:sapphire_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_fish_weir_bay_governor",
+    "count": 1
+  }
+}

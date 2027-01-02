@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.larder;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
@@ -89,6 +90,11 @@ public final class CuringChamberGameTest {
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, salted, hit);
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, salted, hit);
             h.assertTrue(salted.isEmpty(), "two salted cuts hang on one chain");
+            var hooks=MachineActivity.events(master.data(),level.getGameTime()).stream()
+                    .filter(e -> e.getString("type").equals("hook_in")).toList();
+            h.assertTrue(hooks.size()==2 && hooks.get(0).getInt("slot")==0 && hooks.get(1).getInt("slot")==1
+                    && hooks.stream().allMatch(e -> e.getLong("to")==MachineActivity.local(master,chain).asLong()),
+                    "accepted cuts need distinct hooks on this chain");
             var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
             h.assertTrue(scene.legs().size() == 1 && !scene.legs().getFirst().outward()
                     && scene.legs().getFirst().offset().equals(chain.subtract(controller))
@@ -142,6 +148,10 @@ public final class CuringChamberGameTest {
 
             CuringChamber.advance(master, FoodStacks.today(level) + 3, () -> Spoilage.Storage.CELLAR);
             var ready = out.extractItem(0, 1, true);
+            var reports=MachineActivity.events(master.data(),level.getGameTime());
+            h.assertTrue(reports.stream().filter(e -> e.getString("type").equals("hook_ready")).count()==2
+                    && reports.stream().noneMatch(e -> e.getString("type").equals("hook_out")),
+                    "only real hooks cure and a preview cannot move one");
             h.assertTrue(ready.is(Items.BEEF) && ready.has(ExileFood.CURED.get()), "missing cured preview");
             behaviour.use(master, CuringChamber.HOOKS, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
             h.assertTrue(player.getInventory().items.stream().anyMatch(s -> s.is(Items.BEEF) && s.has(ExileFood.CURED.get())),

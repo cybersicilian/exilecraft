@@ -82,7 +82,7 @@ final class BodyMesh {
                 a.add(-u,-v,r),b.add(-u,-v,r),b.add(u,v,r),a.add(u,v,r));
     }
 
-    private void solid(Finish mat,Vec3 a,Vec3 b,Vec3 c,Vec3 d,Vec3 e,Vec3 f,Vec3 g,Vec3 h) {
+    void solid(Finish mat,Vec3 a,Vec3 b,Vec3 c,Vec3 d,Vec3 e,Vec3 f,Vec3 g,Vec3 h) {
         quad(mat,a,d,c,b); quad(mat,e,f,g,h);
         quad(mat,a,e,h,d); quad(mat,f,b,c,g);
         quad(mat,d,h,g,c); quad(mat,a,b,f,e);

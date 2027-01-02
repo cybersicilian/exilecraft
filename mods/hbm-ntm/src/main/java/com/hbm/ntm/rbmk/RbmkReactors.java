@@ -39,12 +39,26 @@ public final class RbmkReactors {
         return r;
     }
 
+    /** Manual hatch actions belong to the reactor owning that exact kept column. */
+    static Optional<RbmkReactor> owner(ServerLevel level, ColumnBlockEntity column) {
+        if (column.isRemoved()) return Optional.empty();
+        for (var r : of(level).values()) {
+            if (r.melted() || level.getGameTime() - r.lastTick > STALE) continue;
+            int i = r.index(column.getBlockPos());
+            if (i >= 0 && i < r.columns().length && r.columns()[i] == column) return Optional.of(r);
+        }
+        return Optional.empty();
+    }
+
     /** Forgets the reactor at {@code console} (unformed or melted). */
     public static void close(ServerLevel level, BlockPos console) { of(level).remove(console); }
 
     /** The running reactor whose console is nearest {@code pos}, within {@code radius} blocks. */
     public static Optional<RbmkReactor> near(ServerLevel level, BlockPos pos, int radius) {
         long now = level.getGameTime();
+        // An exact console lookup shares the same freshness and safety checks as a radius search.
+        if (radius == 0)
+            return get(level, pos).filter(r -> pos.equals(r.console()) && !r.melted() && now - r.lastTick <= STALE);
         RbmkReactor best = null;
         double bestD = (double) radius * radius;
         for (RbmkReactor r : of(level).values()) {

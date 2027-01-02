@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "stoneworks:chiseled_end_stone"
+    }
+  ],
   "ingredient": {
     "item": "stoneworks:chiseled_end_stone"
   },

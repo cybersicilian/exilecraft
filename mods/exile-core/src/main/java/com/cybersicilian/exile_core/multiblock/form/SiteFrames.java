@@ -22,6 +22,7 @@ import java.util.WeakHashMap;
 import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -90,6 +91,30 @@ public final class SiteFrames {
         return design==null ? null : design.variant();
     }
 
+    /** A historical drawing remains readable for loaded sites and recovery. A plain
+     * pile of frames cannot commission a retired building. A paid fitting can predate
+     * the first completed survey, so check its saved controller and actual face. */
+    public static boolean admitted(ServerLevel world,BlockPos origin,ResourceLocation id,int turn) {
+        var design=designs.get(id);
+        if (design==null || turn<0 || turn>=4 || !world.hasChunkAt(origin)) return false;
+        if (FrameBenefits.structural(id)) return true;
+        if (!(world.getBlockEntity(origin) instanceof Owner owner)) return false;
+        if (owner.frameSite().keeps(id,turn)) return true;
+        for (var offset:design.rotations().get(turn).members()) {
+            var at=origin.offset(offset);
+            if (!world.hasChunkAt(at) || !MachineFrame.staged(world.getBlockState(at))) continue;
+            if (!(world.getBlockEntity(at) instanceof FormedPartBlockEntity part)
+                    || part.isRemoved() || !part.fitted() || !part.masterPos().equals(origin)
+                    || !part.nativeDesign().isEmpty() || part.rack().annex()) continue;
+            for (var face:part.rack().faces()) {
+                var role=part.rack().role(face);
+                if (role!=Role.FRAME && design.plan().allows(FramePlans.offset(offset),turn,
+                        role.getSerializedName(),face.getStepX(),face.getStepZ())) return true;
+            }
+        }
+        return false;
+    }
+
     public static InterfacePlan plan(ResourceLocation id) {
         var design=designs.get(id);
         return design==null ? null : design.plan();
@@ -110,7 +135,8 @@ public final class SiteFrames {
             if (state.getValue(MachineFrame.BOUND)) return false;
             if (!MachineFrame.staged(state)) continue;
             if (!(world.getBlockEntity(pos) instanceof FormedPartBlockEntity part)
-                    || !part.masterPos().equals(origin) || !part.fitted()) return false;
+                    || !part.masterPos().equals(origin) || !part.fitted() || part.rack().annex()
+                    || !part.nativeDesign().isEmpty()) return false;
             for (var face:part.rack().faces()) {
                 var role=part.rack().role(face);
                 if (role!=Role.FRAME && !design.plan().allows(FramePlans.offset(offset),turn,
@@ -132,6 +158,7 @@ public final class SiteFrames {
         var block=world.getBlockState(pos).getBlock();
         if (!(block instanceof MachineFrame frame)) return null;
         for (var design:designs.values()) {
+            if (!FrameBenefits.structural(design.variant().id())) continue;
             var p=design.plan();
             if (!p.grades().contains(MachineFrame.GRADES[frame.grade]) ||
                     !p.controls().contains(role.getSerializedName()) && !p.ports().containsKey(role.getSerializedName())) continue;
@@ -159,6 +186,23 @@ public final class SiteFrames {
         private final BlockEntity controller;
         private Design design;
         private int turn;
+        private ResourceLocation savedCourse;
+        private int savedTurn;
+
+        /** Room saves before this field recorded formation and turn only. Try their
+         * own rotation once the original pattern fails. A positive native match
+         * retires the hint, even over an unload. A broken paid site remains repairable. */
+        public void loadCourse(CompoundTag tag,ResourceLocation id,boolean formed,int rotation) {
+            savedCourse=(tag.contains("framedCourse") ? tag.getBoolean("framedCourse") : formed) ? id : null;
+            savedTurn=rotation;
+        }
+        public void saveCourse(CompoundTag tag) {
+            tag.putBoolean("framedCourse",savedCourse!=null);
+        }
+        private boolean keeps(ResourceLocation id,int rotation) {
+            return id.equals(savedCourse) && savedTurn==rotation;
+        }
+
         private long revision;
         private boolean surveyed;
         private boolean suspended;
@@ -181,6 +225,11 @@ public final class SiteFrames {
 
         public void close() { surveyed=false; update(null,0); }
         public void select(ResourceLocation id,int rotation) {
+            if (!java.util.Objects.equals(savedCourse,id) || id!=null && savedTurn!=rotation) {
+                savedCourse=id;
+                savedTurn=rotation;
+                controller.setChanged();
+            }
             surveyed=controller.getLevel() instanceof ServerLevel && (id==null || designs.containsKey(id));
             update(id,rotation);
         }
@@ -237,7 +286,9 @@ public final class SiteFrames {
                         || !part.fitted() || !origin().equals(part.masterPos())) return Input.UNAVAILABLE;
                 for (var face:part.rack().faces()) if (part.rack().role(face)==Role.SIGNAL) {
                     if (resolve(world,pos,face,Role.SIGNAL)!=this) return Input.UNAVAILABLE;
-                    if (WireSignals.drives(world,pos,face)) high=true;
+                    var measured=WireSignals.measure(world,pos,face);
+                    if (measured.isEmpty()) return Input.UNAVAILABLE;
+                    if (measured.getAsInt()>0) high=true;
                 }
             }
             return high ? Input.HIGH : Input.LOW;
@@ -280,7 +331,7 @@ public final class SiteFrames {
         var world=actor.serverLevel();
         var link=resolve(world,part.getBlockPos(),side,role);
         return link!=null && link.origin().equals(part.masterPos()) && world.mayInteract(actor,link.origin())
-                && MachinePanels.open(actor,link.origin());
+                && MachinePanels.openFitted(actor,link.origin(),part.getBlockPos(),side);
     }
 
     /** The client sees the synced rack and offset. Only the server can validate the current survey. */

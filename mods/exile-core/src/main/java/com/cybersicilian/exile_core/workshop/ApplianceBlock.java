@@ -114,27 +114,6 @@ public final class ApplianceBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (hand==InteractionHand.MAIN_HAND && com.cybersicilian.exile_core.matter.SpecimenMachines.sample(stack)
-                && com.cybersicilian.exile_core.matter.SpecimenMachines.station(state).isPresent()
-                && level.getBlockEntity(pos) instanceof ApplianceBlockEntity appliance && !appliance.busy()) {
-            if (player instanceof ServerPlayer sp && !sp.isSpectator() && sp.mayBuild() && level.mayInteract(sp,pos)) {
-                var water=sp.getOffhandItem();
-                boolean solvent=water.is(net.minecraft.world.item.Items.WATER_BUCKET) && water.getComponentsPatch().isEmpty();
-                if (!appliance.process(stack,solvent,false))
-                    sp.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                            "Check the phase, heat or power. The leaching tub needs water in your other hand or its tank."));
-                else {
-                    stack.shrink(1);
-                    if (state.is(Workshops.LEACHING_TUB.get()) && solvent) {
-                        water.shrink(1);
-                        var empty=new ItemStack(net.minecraft.world.item.Items.BUCKET);
-                        if (!sp.addItem(empty)) sp.drop(empty,false);
-                    }
-                    appliance.use(Worker.of(sp),ItemStack.EMPTY);
-                }
-            }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        }
         if (!(level.getBlockEntity(pos) instanceof ApplianceBlockEntity be) || !be.busy()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }

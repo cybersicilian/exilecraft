@@ -23,7 +23,7 @@ final class YardPage implements FrameDiagram.Inlay {
     private YardGuide guide;
     private FrameDiagram diagram;
     private int act, count, layer;
-    private boolean high;
+    private boolean high, mounted;
     private Component min, max;
     private List<Component> modules, grades;
     private ItemStack cap;
@@ -51,11 +51,20 @@ final class YardPage implements FrameDiagram.Inlay {
         count = layer = 0;
         min = dimensions(guide.size(0));
         max = dimensions(guide.size(guide.maximum()));
-        cap = new ItemStack(BuiltInRegistries.BLOCK.get(guide.modules().getFirst()));
+        mounted = com.cybersicilian.exile_core.multiblock.form.FrameDrawings.modular(host.id())
+                || com.cybersicilian.exile_core.multiblock.form.RetrofitPlans.is(host.id());
+        cap = mounted ? YardStrip.coupler(guide,"primitive")
+                : new ItemStack(BuiltInRegistries.BLOCK.get(guide.modules().getFirst()));
         var tips = new ArrayList<Component>();
         tips.add(Component.literal(guide.name()));
-        for (var id : guide.modules()) tips.add(FrameDiagram.nameOf(id.toString()));
-        tips.add(tr("frames.yard_mount"));
+        if (mounted) {
+            tips.add(cap.getHoverName());
+            tips.add(tr("frames.yard_mount"));
+            tips.add(tr("frames.yard_grades"));
+        } else {
+            for (var id : guide.modules()) tips.add(FrameDiagram.nameOf(id.toString()));
+            tips.add(tr("frames.yard_legacy"));
+        }
         modules = FrameMaterials.withSource(cap,tips);
         build();
     }
@@ -68,7 +77,7 @@ final class YardPage implements FrameDiagram.Inlay {
         var frame = guide.diagram(act,count,high);
         layer = Math.min(layer,frame.height()-1);
         diagram = new FrameDiagram(frame,this);
-        strip = YardStrip.project(guide, count, high);
+        strip = mounted ? YardStrip.mounted(guide) : YardStrip.project(guide, count, high);
         courses = new int[frame.depth()];
         for (var s : guide.spots()) if (s.course() <= count)
             courses[frame.depth()-s.out()] = s.course();
@@ -76,7 +85,7 @@ final class YardPage implements FrameDiagram.Inlay {
         var tile = diagram.tiles.get(guide.role());
         var tips = new ArrayList<Component>();
         tips.add(tr(high ? "frames.yard_high" : "frames.yard_low"));
-        boolean useful = guide.ratings().isEmpty() || guide.ratings().stream().anyMatch(r -> r.upgrade(count));
+        boolean useful = mounted || guide.ratings().isEmpty() || guide.ratings().stream().anyMatch(r -> r.upgrade(count));
         tips.add(tr(useful ? "frames.yard_swap" : "frames.yard_same"));
         for (var id : guide.high()) tips.add(FrameDiagram.nameOf(id.toString()));
         grades = List.copyOf(tips);
@@ -148,7 +157,7 @@ final class YardPage implements FrameDiagram.Inlay {
         diagram.draw(c,layer,y+16,c.bottom());
     }
 
-    @Override public Component edge() { return tr("frames.yard_edge"); }
+    @Override public Component edge() { return tr(mounted ? "frames.mount_edge" : "frames.yard_edge"); }
 
     @Override public void mark(LedgerCtx c,int x,int y,int cell,int row,char key) {
         int n=courses[row];

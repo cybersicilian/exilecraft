@@ -47,6 +47,11 @@ public final class LevelBlockGrid implements BlockGrid {
     /** Blocks with a block entity that close a wall though their shape is open (a sealed belt, #2392); none by default. */
     private static volatile BiPredicate<Level, BlockPos> seal = (level, pos) -> false;
 
+    private static volatile BiPredicate<Level, BlockPos> opening = (level, pos) -> false;
+
+    /** Some partial collision bodies leave the room open even though they support cargo. */
+    public static void installOpening(BiPredicate<Level, BlockPos> predicate) { opening = opening.or(predicate); }
+
     /** Called by a compat that seals (Create's belt bodies), so this class names no mod. */
     public static void installSeal(BiPredicate<Level, BlockPos> sealing) { seal = seal.or(sealing); }
 
@@ -62,6 +67,7 @@ public final class LevelBlockGrid implements BlockGrid {
         if (s.getBlock() instanceof com.cybersicilian.exile_core.storage.StorageBoxBlock
                 && com.cybersicilian.exile_core.skills.BuiltWork.recessed(level,cursor))return Kind.WALL;
         if (s.hasBlockEntity() && seal.test(level, cursor)) return Kind.WALL;   // a sealed belt (#2392)
+        if (s.hasBlockEntity() && opening.test(level, cursor)) return Kind.OPEN;
         boolean solid = s.isCollisionShapeFullBlock(level, cursor);
         // Chiseled blocks in a shell must remain boundaries even when their shape is partial; a full block of
         // decoration (a Chipped variant, a timber frame) is wall too, scored as the shell's detail work (#921). The

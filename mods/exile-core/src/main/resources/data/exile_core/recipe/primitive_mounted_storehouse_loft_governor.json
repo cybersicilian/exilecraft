@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:wooden_frame"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_tinkers:cordage"
+    },
+    "B": {
+      "item": "create:large_cogwheel"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_storehouse_loft_governor",
+    "count": 1
+  }
+}

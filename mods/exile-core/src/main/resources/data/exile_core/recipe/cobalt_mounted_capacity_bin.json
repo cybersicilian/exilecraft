@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPPS",
+    "A B A",
+    "RCDER",
+    "A B A",
+    "SPPPS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "create:brass_funnel"
+    },
+    "B": {
+      "item": "create:belt_connector"
+    },
+    "D": {
+      "item": "exile_core:cobalt_rod"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_capacity_bin",
+    "count": 1
+  }
+}

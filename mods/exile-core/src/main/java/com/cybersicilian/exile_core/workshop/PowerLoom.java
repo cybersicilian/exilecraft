@@ -10,6 +10,11 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
+import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.multiblock.form.FormedParts;
+import com.cybersicilian.exile_core.multiblock.form.MachineFrame;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
@@ -27,6 +32,7 @@ import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -62,7 +68,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  * {@code properties.power_loom.weaves}: yarn id to {@code in} (yarn a bolt) and {@code out} (and {@code count}). While it
  * has work the drive carries {@link #STRESS} su per RPM ({@link FormedStress}). Unformed, the warp and the cloth drop.
  */
-public final class PowerLoom implements StockMachine {
+public final class PowerLoom implements StockMachine, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "power_loom");
     public static final String WARP = "warp", HEDDLES = "heddles", CLOTH = "cloth", SHAFT = "shaft";
     /** Slowest drive that throws the shuttle. */
@@ -120,7 +126,7 @@ public final class PowerLoom implements StockMachine {
     }
 
     static void save(FormedMachine m, FormedStock s) {
-        s.write(m.data(), TAG, m.level().registryAccess());
+        s.write(m, TAG, WARP, CLOTH);
         m.changed();
     }
 
@@ -180,6 +186,10 @@ public final class PowerLoom implements StockMachine {
         return PanelReadings.progress(m, NEXT, BASE_TICKS);
     }
 
+    @Override public QueuedProcessor.Line production(FormedMachine m) { return new LoomLine(m); }
+
+    @Override public int maxPanelLanes() { return 8; }
+
     @Override
     public boolean ticks() { return true; }
 
@@ -192,7 +202,8 @@ public final class PowerLoom implements StockMachine {
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
         PanelReadings.schedule(m, NEXT, now, passTicks(rpm, ups));
         boolean run = MachineSettings.running(m);
-        if (run) pass(m, rpm, ups.jobs());
+        if (OrderBook.enabled(m)) OrderBook.run(m, 1);
+        else if (run) pass(m, rpm, ups.jobs());
         shaft(m).ifPresent(p -> FormedStress.set(level, p, run && hasWork(m) ? STRESS : 0f));
         m.changed();
     }
@@ -205,7 +216,7 @@ public final class PowerLoom implements StockMachine {
     /** Yarn on the warp enough for a bolt, and room on the cloth beam for it. */
     static boolean hasWork(FormedMachine m) {
         FormedStock s = stock(m);
-        return weave(s.kind()).filter(w -> s.count() >= w.in() && s.fits(List.of(w.out().copy()))).isPresent();
+        return mountedBolts(m) > 0 && weave(s.kind()).filter(w -> s.count() >= w.in() && s.fits(List.of(w.out().copy()))).isPresent();
     }
 
     /**
@@ -213,13 +224,14 @@ public final class PowerLoom implements StockMachine {
      * warp onto the cloth beam. Returns the bolts woven. GameTests pass their own speed.
      */
     public static int pass(FormedMachine m, float rpm, int jobs) {
-        if (rpm < MIN_RPM) return 0;
+        int mounted = mountedBolts(m);
+        if (rpm < MIN_RPM || mounted == 0) return 0;
         FormedStock s = stock(m);
         Optional<Weave> w = weave(s.kind());
         if (w.isEmpty()) return 0;
         var yarn=s.kind();
         int bolts = 0;
-        for (int i = 0; i < Math.max(1, jobs) * BOLTS && s.count() >= w.get().in(); i++) {
+        for (int i = 0; i < Math.max(1, jobs) * mounted && s.count() >= w.get().in(); i++) {
             if (!s.fits(List.of(w.get().out().copy()))) break;
             s.use(w.get().in());
             s.lay(w.get().out().copy());
@@ -232,6 +244,39 @@ public final class PowerLoom implements StockMachine {
         save(m, s);
         m.level().playSound(null, m.controllerPos(), SoundEvents.UI_LOOM_SELECT_PATTERN, SoundSource.BLOCKS, 0.8f, 0.8f);
         return bolts;
+    }
+
+    /** Framed looms use their mounted transport and three individually chosen heddles.
+     * Each tuned heddle adds one bolt per pass; unframed looms retain their original capacity.
+     * The original states are already saved by formation and restored on unforming.
+     */
+    static int mountedBolts(FormedMachine m) {
+        if (!(m instanceof FormedMasterBlockEntity master)) return BOLTS;
+        boolean framed = master.originals().values().stream().anyMatch(s -> s.getBlock() instanceof MachineFrame);
+        if (!framed) return BOLTS;
+        var shafts = m.layout().cellsOf(SHAFT);
+        if (shafts.size() != 1 || !BuiltInRegistries.BLOCK.getKey(
+                m.level().getBlockState(m.worldPos(shafts.get(0))).getBlock()).toString().equals("create:shaft")) return 0;
+        int heddles = 0, tuned = 0, warp = 0, cloth = 0;
+        for (var cell : m.layout().cells()) {
+            BlockPos at = m.worldPos(cell);
+            var original = master.originalAt(at.subtract(m.controllerPos()));
+            if (cell.key() == 'F' || cell.key() == 'W' || cell.key() == 'C') {
+                // A missing/replaced part is not a mounted part, even if its saved original remains.
+                if (FormedParts.master(m.level(), at).orElse(null) != master) return 0;
+                if (cell.key() == 'W' || cell.key() == 'C') {
+                    if (!original.is(BlockTags.LOGS)) return 0;
+                    if (cell.key() == 'W') warp++;
+                    else cloth++;
+                } else {
+                    String id = BuiltInRegistries.BLOCK.getKey(original.getBlock()).toString();
+                    if (id.equals("exile_core:tuned_loom_heddle")) tuned++;
+                    else if (!id.equals("exile_core:loom_heddle")) return 0;
+                    heddles++;
+                }
+            }
+        }
+        return warp == 1 && cloth == 1 && heddles == 3 ? BOLTS + tuned : 0;
     }
 
     /** The drive's speed at the kept shaft (RPM, unsigned). */
@@ -265,6 +310,7 @@ public final class PowerLoom implements StockMachine {
     }
 
     @Override public MachinePanel.State state(FormedMachine m) {
+        if (OrderBook.enabled(m)) return OrderBook.state(m);
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         var stock = stock(m);
         var job = weave(stock.kind()).orElse(null);
@@ -273,6 +319,8 @@ public final class PowerLoom implements StockMachine {
                 "short", job.in() - stock.count(), stock.kind().getHoverName());
         if (!stock.fits(List.of(job.out()))) return PanelReadings.full(m, CLOTH);
         if (speed(m) < MIN_RPM) return PanelReadings.need(m, SHAFT, Items.AIR, "drive_low", (int) MIN_RPM);
+        if (mountedBolts(m) == 0) return MachinePanel.State.of(MachinePanel.Kind.STARVED,
+                net.minecraft.network.chat.Component.translatable("exile_core.machine.reading.loom_parts_missing"));
         return PanelReadings.making(job.out());
     }
 

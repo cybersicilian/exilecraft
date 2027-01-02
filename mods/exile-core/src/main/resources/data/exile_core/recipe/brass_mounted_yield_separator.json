@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "ACA",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:chute"
+    },
+    "B": {
+      "item": "create:filter"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_yield_separator",
+    "count": 1
+  }
+}

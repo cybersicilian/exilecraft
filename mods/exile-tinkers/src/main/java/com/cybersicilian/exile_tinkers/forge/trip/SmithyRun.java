@@ -65,7 +65,14 @@ final class SmithyRun {
         ItemStack shown = j.piece.isEmpty() ? j.made : j.piece;
         Courier.step(level, j.from, to, shown, j.job.progress(), now);
         if (j.job.left() <= 1) {
+            ItemStack before = shown.copy();
             String why = arrive(m, level, j, dest, to, now);
+            if (!SmithyJob.QUENCH.equals(dest)) {
+                // The bloomery can take only part of a load, leaving the courier waiting.
+                int moved = SmithyJob.BLOOMERY.equals(dest) ? before.getCount() - j.piece.getCount()
+                        : why == null ? before.getCount() : 0;
+                HammerMotion.transferred(m, dest, j.from, to, before, moved, Math.round(Heat.of(before, now)));
+            }
             if (why != null) return hold(j, why);
             Courier.arrive(level, to);
             j.from = to;
@@ -100,7 +107,9 @@ final class SmithyRun {
                 Optional<ForgeTable.Quench> bath = ForgeTable.quenchAt(level.getBlockState(to), level.getFluidState(to));
                 Optional<ForgeTable.Metal> metal = ForgeTable.metal(j.metal);
                 if (bath.isEmpty() || metal.isEmpty()) return "missing";
-                ForgeEvents.quench(smith, j.piece, metal.get(), bath.get(), to, now);   // the temper its heat gives, as by hand
+                long heat = Math.round(Heat.of(j.piece, now));
+                if (ForgeEvents.quench(smith, j.piece, metal.get(), bath.get(), to, now))
+                    HammerMotion.transferred(m, dest, j.from, to, j.piece, j.piece.getCount(), heat);
                 j.made = j.piece.copy();
                 return null;
             }
@@ -237,6 +246,7 @@ final class SmithyRun {
     private static void reheat(FormedMachine m, ServerLevel level, SmithyJob j, WorkpieceBlockEntity w, ForgeTable.Metal metal, long now) {
         BlockPos anvil = TripHammerForge.anvil(m);
         ItemStack taken = w.takePiece();
+        HammerMotion.transferred(m, "reheat", anvil, anvil, taken, taken.getCount(), Math.round(Heat.of(taken, now)));
         level.removeBlock(anvil, false);
         j.piece = taken;
         List<ProcessJob.Stage> stages = new ArrayList<>(SmithyHub.forging(m, SmithyHub.room(m), anvil, metal, Heat.of(taken, now),

@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SRPPRS",
+    "BA  AB",
+    " RCDR ",
+    "P DE P",
+    " RBBR ",
+    "SP  PS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:seal_kit"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "item": "create:propeller"
+    },
+    "D": {
+      "item": "create:fluid_valve"
+    },
+    "E": {
+      "item": "exile_core:seal_kit"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_yard_sintering_furnace",
+    "count": 1
+  }
+}

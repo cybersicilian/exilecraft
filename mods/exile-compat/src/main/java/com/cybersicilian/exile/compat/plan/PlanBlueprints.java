@@ -3,7 +3,7 @@ package com.cybersicilian.exile.compat.plan;
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.multiblock.ConstructionPlans;
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
-import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.FrameDrawings;
 import com.projectreddog.minetorio.blueprint.BlueprintInfo;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,11 +49,13 @@ public final class PlanBlueprints {
 
     /** A definition laid out, choosing blocks by what the builder carries ({@code b -> 0} for the defaults). */
     public static Optional<BlockPlan> plan(ResourceLocation id, ToIntFunction<String> carried) {
-        return MultiblockTable.INSTANCE.get(id).map(def -> ConstructionPlans.resolve(def, carried));
+        return FrameDrawings.resolve(id).map(def -> ConstructionPlans.resolve(def, carried));
     }
 
     /** A definition's plan as a MineTorio blueprint tag, labelled with its name; empty when it is incomplete. */
     public static Optional<CompoundTag> blueprint(ResourceLocation id, String label, ToIntFunction<String> carried) {
+        // Native rails need a live controller. Never export one as an unpaid replacement block.
+        if (com.cybersicilian.exile_core.multiblock.form.RetrofitPlans.is(id)) return Optional.empty();
         return plan(id, carried).filter(BlockPlan::complete).map(p -> {
             CompoundTag tag = blueprint(p);
             BlueprintInfo.set(tag, BlueprintInfo.cleanLabel(label), "", List.of());

@@ -17,6 +17,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
@@ -61,6 +63,20 @@ public final class SmeltingGameTest {
         int took = be.take(iron, false);
         if (took != ore) helper.fail("The hearth took " + took + " of " + ore + " raw iron (shaft " + be.height() + ")");
         return be;
+    }
+
+    @GameTest(template = "room7", timeoutTicks = 1600)
+    public static void retiredFurnacesHaveNoRecipes(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var recipes = level.getRecipeManager();
+        helper.assertTrue(recipes.getAllRecipesFor(RecipeType.SMELTING).isEmpty(), "Vanilla smelting survived");
+        helper.assertTrue(recipes.getAllRecipesFor(RecipeType.BLASTING).isEmpty(), "Vanilla blasting survived");
+        var raw = new ItemStack(Items.RAW_IRON);
+        helper.assertTrue(com.cybersicilian.exile_core.pottery.KilnRecipes.metal(level, raw).is(Items.IRON_INGOT),
+                "The hearth lost raw iron");
+        helper.assertTrue(recipes.getRecipeFor(ThermalRecipe.BLAST.get(), new SingleRecipeInput(raw), level)
+                .orElseThrow().id().getNamespace().equals(ExileCore.MODID), "Retired recipe ID survived");
+        helper.succeed();
     }
 
     @GameTest(template = "room7", timeoutTicks = 1600)

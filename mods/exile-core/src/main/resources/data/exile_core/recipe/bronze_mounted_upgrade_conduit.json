@@ -1,0 +1,34 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPS",
+    "ABBA",
+    "RCCR",
+    "SPPS"
+  ],
+  "key": {
+    "A": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "item": "exile_core:bronze_spring"
+    },
+    "C": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_upgrade_conduit",
+    "count": 1
+  }
+}

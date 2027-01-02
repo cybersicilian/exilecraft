@@ -1,0 +1,92 @@
+{
+  "_comment": "Keep the runner path empty. Connect a downward-facing Create shaft above the Gearbox. Each wheel mills four items per pass and loads the shaft at 4 SU per RPM.",
+  "controller": "H",
+  "layers": [
+    [
+      " FFF ",
+      "FSSSF",
+      "FSSSF",
+      "FSSSF",
+      " FFF "
+    ],
+    [
+      " BBB ",
+      "BXXXB",
+      "IRARO",
+      "BXXXB",
+      " BPB "
+    ],
+    [
+      "     ",
+      " XXX ",
+      " XHX ",
+      " XXX ",
+      "     "
+    ]
+  ],
+  "keys": {
+    "F": [
+      "minecraft:stripped_spruce_log",
+      "minecraft:stripped_oak_log"
+    ],
+    "S": "minecraft:smooth_stone",
+    "B": "minecraft:stone_bricks",
+    "I": "minecraft:stripped_oak_log",
+    "O": "minecraft:iron_bars",
+    "P": "minecraft:polished_andesite",
+    "R": "exile_core:mill_runner",
+    "A": "create:andesite_casing",
+    "H": "create:gearbox",
+    "X": "air"
+  },
+  "form": {
+    "group": "millstone_basin",
+    "model": "exile_core:formed/millstone_basin",
+    "body": {
+      "scale": 2,
+      "at": [
+        8,
+        -8,
+        8
+      ]
+    },
+    "signature": {
+      "model": "exile_core:formed/millstone_basin_spindle",
+      "part": "spindle",
+      "axis": "y",
+      "motion": "spin",
+      "pivot": [
+        8,
+        -5,
+        8
+      ],
+      "scale": 2
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "parts": {
+      "S": "floor",
+      "F": "frame",
+      "B": "rim",
+      "H": "spindle",
+      "R": "runner",
+      "I": "hopper",
+      "O": "sifter",
+      "A": "bearing",
+      "P": "plate"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 1
+  },
+  "properties": {
+    "millstone_basin": {
+      "feed_per_runner": 4,
+      "stress_per_runner": 4,
+      "recipe_type": "create:milling"
+    }
+  }
+}

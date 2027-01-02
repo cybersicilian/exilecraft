@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BCB"
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:woven_panel"
+    },
+    "B": {
+      "item": "exile_tinkers:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_curing_chamber",
+    "count": 1
+  }
+}

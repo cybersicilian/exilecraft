@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAAS",
+    "BCDB",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:bronze_spring"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:propeller"
+    },
+    "B": {
+      "item": "exile_tinkers:cordage"
+    },
+    "D": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_windmill_bay_governor",
+    "count": 1
+  }
+}

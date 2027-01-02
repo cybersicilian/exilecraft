@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPS",
+    "ACDA",
+    "RBBR",
+    "SPPS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:silo_meter"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:screws/steel"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "A": {
+      "item": "exile_core:steel_rod"
+    },
+    "B": {
+      "item": "exile_core:steel_spring"
+    },
+    "D": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "exile_core:steel_mounted_trim_silo_meter",
+    "count": 1
+  }
+}

@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.chemistry;
 
 import com.cybersicilian.exile.rules.chemistry.Makeup;
-import com.cybersicilian.exile.rules.matter.Material;
 import com.cybersicilian.exile.rules.chemistry.MakeupTable;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.SeamlessOres;
@@ -45,19 +44,6 @@ public final class MakeupData extends SimpleJsonResourceReloadListener {
 
     private static volatile MakeupTable table = MakeupTable.EMPTY;
     private static volatile Map<String, List<String>> base;
-    private static volatile MaterialCatalog catalog=new MaterialCatalog();
-
-    public static java.util.Optional<Material> material(ResourceLocation id) {
-        return catalog.material(id.toString());
-    }
-
-    public static com.cybersicilian.exile.rules.matter.Assembly.Response assembly(ResourceLocation id) {
-        return catalog.response(id.toString());
-    }
-
-    public static List<String> constituents(ResourceLocation id) {
-        return catalog.constituents(id.toString());
-    }
 
     private MakeupData() { super(new Gson(), DIR); }
 
@@ -75,26 +61,13 @@ public final class MakeupData extends SimpleJsonResourceReloadListener {
         Map<String, Makeup.Compound> compounds = new LinkedHashMap<>();
         Map<String, Map<String, Integer>> rows = new HashMap<>();
         files.forEach((file, json) -> read(file.toString(), json, compounds, rows));
-        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
-            var next=new MaterialCatalog();
-            files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> next.read(e.getValue()));
-            next.checkRecipes(rm);
-            catalog=next;
-        }
         table = build(compounds, rows);
-        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED)
-            com.cybersicilian.exile_core.world.RoomClimates.materialsChanged();
     }
 
     /** The table from the jar's own data, for a client whose server's data it can't see. */
     public static void loadBuiltIn() {
         Map<String, Makeup.Compound> compounds = new LinkedHashMap<>();
         Map<String, Map<String, Integer>> rows = new HashMap<>();
-        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
-            var next=new MaterialCatalog();
-            next.read(jar(BUILT_IN.replace("compounds.json","structures.json")));
-            catalog=next;
-        }
         JsonElement json = jar(BUILT_IN);
         if (json != null) read(BUILT_IN, json, compounds, rows);
         table = build(compounds, rows);

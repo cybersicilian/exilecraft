@@ -125,6 +125,6 @@ public final class PanelWall {
         // Never reinterpret an opening click as a hit on the legacy lever.
         var offset=hit.getBlockPos().subtract(master.controllerPos());
         if (MachinePlates.of(master.data()).isPresent() && find(tiles(master),offset,hit.getDirection())!=null)
-            MachinePanels.open(player,master);
+            MachinePanels.openFitted(player,master.controllerPos(),hit.getBlockPos(),hit.getDirection());
     }
 }

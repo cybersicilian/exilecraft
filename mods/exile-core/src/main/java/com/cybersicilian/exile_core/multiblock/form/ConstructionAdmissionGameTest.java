@@ -175,6 +175,7 @@ public final class ConstructionAdmissionGameTest {
             var table = MultiblockTable.INSTANCE;
             var available = table.ids().stream().map(ResourceLocation::toString).collect(java.util.stream.Collectors.toSet());
             h.assertTrue(!available.isEmpty() && available.equals(fixtures.keySet()),"Construction registry differs from map");
+            int offered=0;
             for (var entry : fixtures.entrySet()) {
                 var name = entry.getKey();
                 var id = ResourceLocation.parse(name);
@@ -185,8 +186,21 @@ public final class ConstructionAdmissionGameTest {
                 var variant = expect.standing() ? SiteFrames.variant(id)
                         : FramePlans.alternative(def, FormTable.INSTANCE.get(id).orElseThrow());
                 h.assertTrue(variant != null, name + " missing modular pattern");
+                // Exercise all historical patterns, including retained installations, for decoding
+                // and salvage. Only approved new construction may offer a drawing or strike path.
                 probe(h, name, variant.pattern(), expect, true);
+                var advertised=FrameDrawings.alternative(def);
+                h.assertTrue(advertised.isPresent()==FrameBenefits.structural(id),name+" wrong drawing policy");
+                if (advertised.isPresent()) offered++;
+                if (!expect.standing()) {
+                    var spec=FormTable.INSTANCE.get(id).orElseThrow();
+                    var fresh=FramePlans.construction(def,spec);
+                    h.assertTrue((fresh!=null)==advertised.isPresent(),name+" wrong new construction policy");
+                    if (fresh!=null) h.assertTrue(fresh==variant,name+" installed variant differs");
+                }
             }
+            h.assertTrue(offered==28,"26 structural drawings plus two basin sizes");
+            h.assertTrue(FramePlans.legacyRingAvailable(),"Legacy Fusion ring did not resolve on the deployed palette");
         } catch (java.io.IOException e) {
             throw new IllegalStateException("Cannot read construction fixtures",e);
         }

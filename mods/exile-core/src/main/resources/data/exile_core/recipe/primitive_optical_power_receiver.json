@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SBS","ACA"],"key":{"C":{"item":"exile_core:primitive_power_receiver"},"S":{"item":"exile_core:wooden_peg"},"A":{"item":"exile_core:sapphire_glass_pane"},"B":{"item":"exile_core:ruby_rod"}},"result":{"id":"exile_core:primitive_optical_power_receiver","count":1}}

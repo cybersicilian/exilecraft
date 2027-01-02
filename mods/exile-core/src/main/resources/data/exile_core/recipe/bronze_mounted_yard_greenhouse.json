@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASSA",
+    "BCDB",
+    "PPPP"
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:electron_tube"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    },
+    "D": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yard_greenhouse",
+    "count": 1
+  }
+}

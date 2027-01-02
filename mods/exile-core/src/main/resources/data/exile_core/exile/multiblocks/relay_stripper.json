@@ -52,7 +52,87 @@
       "cost": 2,
       "recovery": 110,
       "output": "minecraft:redstone",
-      "count": 3
+      "count": 3,
+      "alternatives": [
+        {
+          "input": "exile_core:timer_3s",
+          "cost": 2,
+          "recovery": 110,
+          "output": "minecraft:redstone",
+          "count": 3
+        },
+        {
+          "input": "exile_core:timer_5s",
+          "cost": 2,
+          "recovery": 110,
+          "output": "minecraft:redstone",
+          "count": 3
+        },
+        {
+          "input": "exile_core:red_signal_wire",
+          "cost": 16,
+          "recovery": 90,
+          "output": "createaddition:copper_wire",
+          "count": 1,
+          "requires_mod": "createaddition",
+          "coproducts": [
+            {
+              "output": "minecraft:redstone",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "input": "create:redstone_contact",
+          "cost": 4,
+          "recovery": 110,
+          "output": "minecraft:redstone",
+          "count": 2,
+          "requires_mod": "create",
+          "coproducts": [
+            {
+              "output": "minecraft:iron_nugget",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "input": "create:electron_tube",
+          "cost": 3,
+          "recovery": 120,
+          "output": "minecraft:iron_nugget",
+          "count": 9,
+          "requires_mod": "create",
+          "coproducts": [
+            {
+              "output": "minecraft:glass_pane",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "input": "create:precision_mechanism",
+          "cost": 3,
+          "recovery": 156,
+          "output": "create:golden_sheet",
+          "count": 1,
+          "requires_mod": "create",
+          "coproducts": [
+            {
+              "output": "minecraft:iron_nugget",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "input": "oritech:magnetic_coil",
+          "cost": 3,
+          "recovery": 128,
+          "output": "minecraft:copper_ingot",
+          "count": 1,
+          "requires_mod": "oritech"
+        }
+      ]
     },
     "mechanism": "drum",
     "model": "exile_core:formed/relay_stripper",

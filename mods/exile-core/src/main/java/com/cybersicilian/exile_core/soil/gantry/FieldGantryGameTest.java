@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.soil.gantry;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
@@ -84,7 +85,7 @@ public final class FieldGantryGameTest {
             h.assertTrue(ItemHandlerHelper.insertItemStacked(bin, new ItemStack(Items.WHEAT_SEEDS, 3), false).isEmpty(), "seed goes in the bin");
 
             h.assertTrue(FieldGantry.pass(master, level, 0f, 5).step() == FieldGantry.Step.NO_DRIVE, "no drive, no pass");
-            FieldGantry.Pass pass = FieldGantry.pass(master, level, 64f, 5);
+            FieldGantry.Pass pass = FieldGantry.pass(master, level, 64f, plot.size());
             h.assertTrue(pass.reaped() == 1, "the ripe wheat is reaped (got " + pass.reaped() + ")");
             h.assertTrue(pass.sown() >= 3, "bare cells are sown from the bin: its three seeds and the reaped wheat's spare ones (got " + pass.sown() + ")");
             BlockState after = level.getBlockState(ripe);
@@ -92,10 +93,28 @@ public final class FieldGantryGameTest {
             h.assertTrue(count(bin, Items.WHEAT) >= 1, "the wheat is in the bin");
             var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
             h.assertTrue(scene.legs().stream().anyMatch(l -> l.outward() && l.cargo().sample().is(Items.WHEAT)
-                    && l.offset().equals(ripe.subtract(controller)))
+                    && l.offset().equals(MachineActivity.local(master, ripe)))
                     && scene.legs().stream().filter(l -> !l.outward()).mapToInt(l -> l.cargo().units()).sum() >= pass.sown(),
                     "the picked crop and seed deliveries follow their actual cells " + ripe.subtract(controller) + " sow " + pass.sown() + " rotation " + master.rotation() + " " + scene.legs());
 
+            var targets = GantryPass.targets(MachineActivity.state(master.data()));
+            h.assertTrue(targets.size() == pass.reaped() + pass.sown() && targets.stream()
+                    .anyMatch(t -> t.at().equals(MachineActivity.local(master, ripe))
+                            && t.tool().equals("replant") && t.crop().equals("minecraft:wheat")),
+                    "actual crop cell and successful sowing only");
+            int cursor = master.data().getInt(FieldGantry.ROW);
+            int column = master.data().getInt(FieldGantry.COLUMN);
+            int beforeRetry = count(bin, Items.WHEAT);
+            new GantryLoad(master).keep(ripe, new ItemStack(Items.WHEAT, 2));
+            FieldGantry.pass(master, level, 0f, 1);
+            h.assertTrue(GantryLoad.pending(master) && count(bin, Items.WHEAT) == beforeRetry,
+                    "no drive cannot move held goods");
+            FieldGantry.Pass retry = FieldGantry.pass(master, level, -64f, 1);
+            h.assertTrue(!GantryLoad.pending(master) && count(bin, Items.WHEAT) == beforeRetry + 2
+                    && retry.reaped() == 0 && retry.sown() == 0 && master.data().getInt(FieldGantry.ROW) == cursor
+                    && master.data().getInt(FieldGantry.COLUMN) == column
+                    && GantryPass.targets(MachineActivity.state(master.data())).isEmpty(),
+                    "recovered goods arrive once, without a second crop action or an advance");
             MachinePlates.refresh(master);
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
             h.assertTrue(plate.isPresent() && plate.get().gauges().get(1).share() > 0f, "the head's plate shows the bin");

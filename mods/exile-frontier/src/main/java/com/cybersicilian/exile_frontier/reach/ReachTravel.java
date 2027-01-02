@@ -61,7 +61,10 @@ public final class ReachTravel {
         ReachLanding.stamp(from, to, landing);
         if (!move(player, to, feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5)) return false;
         player.getPersistentData().put(FROM, from);
-        flash(to, landing);
+        // A smaller, local response at the actual return marker, only after arrival.
+        to.sendParticles(ParticleTypes.REVERSE_PORTAL, landing.getX() + 0.5, landing.getY() + 1.0,
+                landing.getZ() + 0.5, 12, 0.26, 0.32, 0.26, 0.02);
+        to.playSound(null, landing, SoundEvents.PORTAL_TRAVEL, SoundSource.BLOCKS, 0.22f, 1.4f);
         ReachResidents.arrived(to, reach, landing);
         Cue.mark(player, landing);
         ExileHints.fire(player, "exile_frontier:reach_guide", "landing",

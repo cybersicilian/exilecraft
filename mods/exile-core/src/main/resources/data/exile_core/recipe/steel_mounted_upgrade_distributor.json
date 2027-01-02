@@ -1,0 +1,34 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAAS",
+    "BCDB",
+    "PDDP",
+    "SAAS"
+  ],
+  "key": {
+    "A": {
+      "item": "exile_core:red_wire"
+    },
+    "B": {
+      "item": "exile_core:steel_gear"
+    },
+    "C": {
+      "item": "exile_core:actuator"
+    },
+    "D": {
+      "item": "exile_core:steel_spring"
+    },
+    "S": {
+      "tag": "c:screws/steel"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "exile_core:steel_mounted_upgrade_distributor",
+    "count": 1
+  }
+}

@@ -15,6 +15,15 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 public final class ServicePorts {
     private ServicePorts() {}
 
+    /** Optional direction policy for a host which reverses a port in place.
+     * Item and fluid handler interfaces have no general direction query.
+     * The host policy is checked before fitting and again on each access.
+     */
+    public interface Directional {
+        boolean puts();
+        boolean takes();
+    }
+
     public static void register(RegisterCapabilitiesEvent e, Block[] cores) {
         bind(e, cores, Capabilities.ItemHandler.BLOCK, LivePorts.Items::new);
         bind(e, cores, Capabilities.FluidHandler.BLOCK, LivePorts.Fluids::new);

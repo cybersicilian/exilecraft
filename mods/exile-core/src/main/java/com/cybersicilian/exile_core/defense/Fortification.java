@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.defense;
 
+import com.cybersicilian.exile_core.multiblock.form.SiteFrames;
 import com.cybersicilian.exile_core.multiblock.panel.MachineHost;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePlates;
 import com.cybersicilian.exile_core.multiblock.panel.BlockPlates;
@@ -22,7 +23,26 @@ import net.minecraft.world.phys.Vec3;
 
 /** A commissioned turret keeps the identity of its site through damage, not on its item. */
 public final class Fortification {
-    public record Display(FortPlan.Motion motion, BlockPos drive, int turn, boolean running, Map<String,BlockPos> surfaces) {}
+    /** Only surveying hardware scans at rest. A gate movement, a heard dig and a
+     * charged support action have their own envelope, separate from turret recoil. */
+    public record Display(FortPlan.Motion motion,BlockPos drive,int turn,boolean running,
+                          Map<String,BlockPos> surfaces,long action,int duration,boolean supplied) {
+        public float phase(double now) {
+            double elapsed=now-action;
+            if (!running || !supplied || duration<=0 || action<0 || !Double.isFinite(elapsed)
+                    || elapsed<0 || elapsed>=duration) return 0;
+            double p=elapsed/duration;
+            return (float)(p*p*(3-2*p));
+        }
+        public boolean scanning() {
+            return running && supplied && switch (motion) {
+                case RADAR,DISH,SCOPE -> true;
+                default -> false;
+            };
+        }
+    }
+    private long movement;
+    private int duration;
     private ResourceLocation id;
     private int turn;
     private boolean framed;
@@ -53,7 +73,19 @@ public final class Fortification {
     boolean online() { return active && survey!=null && survey.works(); }
     boolean commissioned() { return id!=null; }
     boolean gun() { return plan!=null && plan.fuel()==null && plan.job()!=SEISMIC; }
-    void shortage(boolean empty) { needsFuel=empty; }
+    void shortage(TurretBlockEntity be,boolean empty) {
+        if (needsFuel==empty) return;
+        needsFuel=empty;
+        if (empty) duration=0;
+        if (be.getLevel() instanceof ServerLevel level) show(be,level);
+    }
+    void moved(TurretBlockEntity be) {
+        if (!(be.getLevel() instanceof ServerLevel level) || !online()) return;
+        needsFuel=false;
+        movement=level.getGameTime();
+        duration=Math.clamp(interval(),4,40);
+        show(be,level);
+    }
 
     Optional<MachineHost> panel(TurretBlockEntity be) {
         return id==null || plan==null ? Optional.empty()
@@ -102,6 +134,9 @@ public final class Fortification {
         tag.putLong("drive",display.drive().asLong());
         tag.putInt("turn",display.turn());
         tag.putBoolean("running",display.running());
+        tag.putLong("driveAction",display.action());
+        tag.putInt("driveTicks",display.duration());
+        tag.putBoolean("driveStarved",!display.supplied());
         var sources=new CompoundTag();
         display.surfaces().forEach((key,pos) -> sources.putLong(key,pos.asLong()));
         tag.put("surfaces",sources);
@@ -122,12 +157,19 @@ public final class Fortification {
         readings.clear();
         needsFuel=false;
         display=null;
+        movement=0;
+        duration=0;
         if (tag.contains("motion")) {
             var sources=tag.getCompound("surfaces");
             var offsets=new HashMap<String,BlockPos>();
             for (String key : sources.getAllKeys()) offsets.put(key,BlockPos.of(sources.getLong(key)));
-            display=new Display(FortPlan.Motion.valueOf(tag.getString("motion")),
-                    BlockPos.of(tag.getLong("drive")),tag.getInt("turn")&3,tag.getBoolean("running"),Map.copyOf(offsets));
+            FortPlan.Motion motion;
+            try { motion=FortPlan.Motion.valueOf(tag.getString("motion")); }
+            catch (IllegalArgumentException badMotion) { return; }
+            display=new Display(motion,
+                    BlockPos.of(tag.getLong("drive")),tag.getInt("turn")&3,tag.getBoolean("running"),Map.copyOf(offsets),
+                    tag.getLong("driveAction"),tag.contains("driveAction") ? Math.clamp(tag.getInt("driveTicks"),0,40) : 0,
+                    !tag.getBoolean("driveStarved"));
         }
     }
 
@@ -144,7 +186,10 @@ public final class Fortification {
                     var check=candidate.scan(level,pos,r);
                     if (check==null) continue;
                     boolean alternative=check.missing()!=0;
-                    if (alternative) check=candidate.scan(level,pos,r,null,true);
+                    if (alternative) {
+                        if (!SiteFrames.admitted(level,pos,candidate.definition().id(),r)) continue;
+                        check=candidate.scan(level,pos,r,null,true);
+                    }
                     if (check==null || check.missing()!=0) continue;
                     int act=candidate.definition().act();
                     if (!player.isCreative() && Acts.of(player)<act) {
@@ -170,6 +215,9 @@ public final class Fortification {
             var fault=pos.offset(survey.firstFault());
             info=survey.missing()+" missing · repair at "+fault.toShortString();
         } else {
+            // A complete reinspection counts for shared posts and older saves too.
+            com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:commissioned", id.toString());
+            com.cybersicilian.exile_core.progress.OperatorCredit.attend(be, player);
             var mode=be.settings().stoodDown()?Component.translatable("exile_core.machine.post.hold")
                     :needsFuel && plan.fuel()!=null?Component.translatable("exile_core.machine.post.supply",plan.fuel().label())
                     :Component.translatable("exile_core.machine.post.ready");
@@ -223,6 +271,7 @@ public final class Fortification {
         var current=FortPlan.get(id);
         if (plan!=current) {
             readings.clear();
+            duration=0;
             needsFuel=false;
             if (current!=null && reserve.reconcile(current.fuel())) be.setChanged();
         }
@@ -236,6 +285,7 @@ public final class Fortification {
         if(repairs.changed())be.setChanged();
         if (survey!=null && plan.job()==SEISMIC) ListeningDrums.register(level,be.getBlockPos());
         else ListeningDrums.forget(level,be.getBlockPos());
+        if (needsFuel && survey!=null && FortActions.restocked(level,be,this)) needsFuel=false;
         nextSurvey=level.getGameTime()+20;
         show(be,level);
     }
@@ -245,7 +295,9 @@ public final class Fortification {
         // Use this survey's result. The panel never scans a frame or a magazine by itself.
         if (MachinePlates.watched(level,be.getBlockPos()))
             panel(be).ifPresentOrElse(MachineHost::refreshPlate,()->BlockPlates.refresh(be,Optional.empty()));
-        var view=survey==null || broken('!') ? null : new Display(plan.motion(),point('!'),turn,online(),plan.surfaces().get(turn));
+        if (!online()) duration=0;
+        var view=survey==null || broken('!') ? null : new Display(plan.motion(),point('!'),turn,online(),
+                plan.surfaces().get(turn),movement,duration,!needsFuel);
         if (!Objects.equals(view,display)) {
             display=view;
             var state=be.getBlockState();

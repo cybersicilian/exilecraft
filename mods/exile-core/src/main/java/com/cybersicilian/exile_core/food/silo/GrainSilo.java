@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.food.silo;
 
+import com.cybersicilian.exile_core.multiblock.form.FormedBody;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import net.minecraft.nbt.CompoundTag;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -9,6 +12,7 @@ import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
@@ -47,8 +51,8 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
  *   <li><b>Plate</b> (the wall over the chute): the gauge outside, fill and the grain's age; it opens the panel
  *       ({@link SiloPanel}).</li>
  * </ul>
- * Grain is sealed while it is in ({@link SiloStore}). Unformed, everything held drops at the chute. The machine never
- * ticks: nothing in it changes but by hand.
+ * Grain is sealed while it is in ({@link SiloStore}). Unformed, everything held drops at the chute. Only an actual transfer changes the grain count.
+ * The master also refreshes the sight when the fitted capacity changes.
  */
 public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
     /** Heights a silo forms at, its whole height in blocks (one template each, group {@code grain_silo}). */
@@ -122,11 +126,13 @@ public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
     /** As {@link #pour(FormedMachine, ServerLevel, SiloStore, ItemStack)}; a hopper's or chute's trickle ({@link SiloItems}) pours quietly. */
     static int pour(FormedMachine m, ServerLevel level, SiloStore store, ItemStack stack, boolean sound) {
         var grain = stack.copyWithCount(1);
-        int moved = store.pour(stack, capacity(m), FoodStacks.today(level));
+        int limit = capacity(m);
+        int moved = store.pour(stack, limit, FoodStacks.today(level));
         if (moved == 0) return 0;
         ProcessWork.commit(m, 20, new ProcessWork.Batch().add(grain, moved),
                 new ProcessWork.Batch(), ProcessWork.Destination.CHUTE);
-        save(m, level, store);
+        MachineActivity.emit(m,"silo_in",20,null,only(m,HATCH),grain,moved,-1,store.count());
+        save(m, level, store, limit);
         if (!sound) return moved;
         BlockPos hatch = m.layout().cellsOf(HATCH).stream().findFirst().map(m::worldPos).orElse(m.controllerPos());
         level.playSound(null, hatch, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 0.8f, 1.3f);
@@ -144,16 +150,27 @@ public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
         if (out.isEmpty()) return out;
         ProcessWork.commit(m, 16, new ProcessWork.Batch(), new ProcessWork.Batch().add(out),
                 ProcessWork.Destination.CHUTE);
+        MachineActivity.emit(m,"silo_out",16,only(m,CHUTE),null,out,out.getCount(),-1,store.count());
         MachineRecord.add(m, out.getCount());
         save(m, level, store);
         if (sound) level.playSound(null, m.controllerPos(), SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.8f, 0.9f);
         return out;
     }
 
+    private static BlockPos only(FormedMachine m,String part) {
+        var cells=m.layout().cellsOf(part);
+        return cells.size()==1 ? m.worldPos(cells.getFirst()) : null;
+    }
+
     static void save(FormedMachine m, Level level, SiloStore store) {
+        save(m, level, store, capacity(m));
+    }
+
+    private static void save(FormedMachine m, Level level, SiloStore store, int limit) {
         store.write(m.data(), level.registryAccess());
+        sight(m, limit);
         m.changed();
-        MachinePlates.refresh(m);   // the silo never ticks, so its gauge reads again here
+        MachinePlates.refresh(m);
     }
 
     /** How much the silo holds: its core's blocks times {@link SiloStore#PER_CELL}, times the upgrades' capacity. */
@@ -165,6 +182,30 @@ public final class GrainSilo implements FormedBehaviour, MachinePanelSource {
     @Override
     public void formed(FormedMachine m) {
         new SiloStore().write(m.data(), m.level().registryAccess());
+        sight(m, capacity(m));
+    }
+
+    static boolean sight(FormedMachine m, int limit) {
+        var state = new CompoundTag();
+        state.putString("kind", "silo");
+        state.putInt("capacity", limit);
+        return MachineActivity.sample(m, state);
+    }
+
+    // The existing master refreshes the upgrade search at the end of its beat.
+    // Use that result on the following tick. A refit must never rewrite stock.
+    @Override
+    public boolean ticks() { return true; }
+
+    @Override
+    public void serverTick(FormedMachine m) {
+        if (!(m instanceof FormedMasterBlockEntity master) || !(m.level() instanceof ServerLevel level)) return;
+        if (Math.floorMod(level.getGameTime() + m.controllerPos().asLong(), FormedBody.UPGRADE_TICKS) != 1
+                && MachineActivity.state(m.data()).contains("capacity")) return;
+        var fitted = master.body().upgrades();
+        if (fitted == null) return;
+        int base = m.layout().interior().size() * SiloStore.PER_CELL;
+        if (sight(m, fitted.stats().scaled(base))) m.changed();
     }
 
     @Override

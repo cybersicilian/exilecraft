@@ -100,7 +100,11 @@ public final class Crane {
     }
 
     public static final class CraneEntity extends BlockEntity {
-        private final Rack rack = new Rack(this::setChanged);
+        private boolean rackChanged = true;
+        private final Rack rack = new Rack(() -> {
+            rackChanged = true;
+            setChanged();
+        });
         private double progress;
 
         public CraneEntity(BlockPos pos, BlockState state) { super(RbmkRegistry.CRANE_BE.get(), pos, state); }
@@ -113,6 +117,11 @@ public final class Crane {
             if (reactor.isEmpty()) {
                 progress = 0;
                 return;
+            }
+            long now = level.getGameTime();
+            if (rackChanged || now % 10 == 0) {
+                reactor.get().activity().rack(worldPosition, now, rackChanged);
+                rackChanged = false;
             }
             progress += reactor.get().boost().rodSpeed();
             if (progress < MOVE_TICKS) return;
@@ -127,7 +136,8 @@ public final class Crane {
         private boolean move(ServerLevel level, RbmkReactor reactor) {
             ColumnBlockEntity spentFuel = null, emptyFuel = null, roomy = null, cool = null;
             for (ColumnBlockEntity c : reactor.columns()) {
-                if (c == null) continue;
+                if (c == null || c.isRemoved() || !level.isLoaded(c.getBlockPos())
+                        || level.getBlockEntity(c.getBlockPos()) != c) continue;
                 Rod rod = c.peekRod();
                 if (c.type() == ColumnType.FUEL) {
                     if (rod == null && emptyFuel == null) emptyFuel = c;
@@ -137,19 +147,39 @@ public final class Crane {
                     if (cool == null && rod != null && rod.handSafe()) cool = c;
                 }
             }
-            if (spentFuel != null && roomy != null && roomy.insertRod(spentFuel.takeRod())) {
+            var activity = reactor.activity();
+            long now = level.getGameTime();
+            int period = Math.max(1, (int) Math.ceil(MOVE_TICKS / reactor.boost().rodSpeed()));
+            if (spentFuel != null && roomy != null) {
+                var original = spentFuel.state.rod;
+                ItemStack taken = spentFuel.takeRod();
+                if (taken.isEmpty() || !roomy.insertRod(taken)) {
+                    // A completed breeder can change identity at the hatch. Restore the original rod.
+                    spentFuel.state.rod = original;
+                    spentFuel.setChanged();
+                    return false;
+                }
+                activity.moved(ReactorActivity.Kind.SPENT, now, period, spentFuel.getBlockPos(),
+                        roomy.getBlockPos(), worldPosition, -1, taken, 1);
                 clank(level, spentFuel, roomy);
                 return true;
             }
             int in = firstSlot(0, IN, false);
             if (emptyFuel != null && in >= 0 && emptyFuel.insertRod(rack.getStackInSlot(in))) {
-                rack.setStackInSlot(in, ItemStack.EMPTY);
+                ItemStack loaded = rack.getStackInSlot(in);
+                rack.setStackInSlot(in, loaded.copyWithCount(loaded.getCount() - 1));
+                activity.moved(ReactorActivity.Kind.LOAD, now, period, worldPosition,
+                        emptyFuel.getBlockPos(), worldPosition, in, loaded, 1);
                 clank(level, null, emptyFuel);
                 return true;
             }
             int out = firstSlot(IN, IN + OUT, true);
             if (cool != null && out >= 0) {
-                rack.setStackInSlot(out, cool.takeRod());
+                ItemStack taken = cool.takeRod();
+                if (taken.isEmpty()) return false;
+                rack.setStackInSlot(out, taken);
+                activity.moved(ReactorActivity.Kind.UNLOAD, now, period, cool.getBlockPos(),
+                        worldPosition, worldPosition, out, taken, 1);
                 clank(level, cool, null);
                 return true;
             }

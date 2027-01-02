@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPPPS",
+    "RA  AR",
+    "BDCCDB",
+    "PE  EP",
+    "RD  DR",
+    "SPRRPS"
+  ],
+  "key": {
+    "A": {
+      "item": "exile_core:platinum_wire"
+    },
+    "B": {
+      "item": "oritech:superconductor"
+    },
+    "C": {
+      "item": "exile_core:resonance_coil"
+    },
+    "D": {
+      "item": "exile_core:actuator"
+    },
+    "E": {
+      "item": "exile_core:seal_kit"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_upgrade_connector",
+    "count": 1
+  }
+}

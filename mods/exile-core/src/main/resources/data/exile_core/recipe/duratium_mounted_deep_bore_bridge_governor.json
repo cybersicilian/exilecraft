@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBPPAS",
+    "RA  BR",
+    "P DC P",
+    "P EE P",
+    "RB  AR",
+    "SAPPBS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:steel_gear"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "exile_core:platinum_wire"
+    },
+    "D": {
+      "item": "oritech:superconductor"
+    },
+    "E": {
+      "item": "exile_core:actuator"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_deep_bore_bridge_governor",
+    "count": 1
+  }
+}

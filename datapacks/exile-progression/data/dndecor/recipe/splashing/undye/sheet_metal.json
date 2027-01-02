@@ -1,4 +1,66 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:black_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:blue_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:brown_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:cyan_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:gray_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:green_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_blue_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_gray_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:lime_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:magenta_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:orange_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:pink_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:purple_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:red_sheet_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:yellow_sheet_metal"
+    }
+  ],
   "type": "create:splashing",
   "ingredients": [
     [

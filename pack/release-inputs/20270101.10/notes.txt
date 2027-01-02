@@ -1,0 +1,11 @@
+Before you play — Seattle starts fresh with a new world, new characters and a clean map. Back up local saves before updating. Use the same .10 version as your server.
+First Tools — Whittle two sticks into a Hammer Head and a Tool Handle, then join them at the Crafting Stump to make a Soft Mallet.
+Regional Supplies — Use local stone for early workshop parts, or try cattails for sticks and reeds for paper.
+Crafting — Unlock larger layouts as you progress. Use the Ledger to see which station and grid a recipe needs.
+Recipes — Open Recipes beside your inventory to search for an item, compare crafting methods and return to the same search.
+Machines — Open a fitted operator panel to check current work, available resources, automation and diagnostics.
+Machines — Use Signal Wire to carry a dial setting from 0 to 15 to a compatible control.
+Workshop — Screen tailings on the Sifter for sand. Check the Ledger for the materials and tools a machine needs before you assemble it.
+Town Work — Assign a named worker at the Command Post and check the reserved supplies and wages for the shift.
+Town Work — Use the Survey Desk Council to decide on roads, reserves or trade that affect how supplies reach a workshop.
+Finance — Review the fees, due date and repayment before signing a local financing contract. Prices, wages and balances use gem beads.

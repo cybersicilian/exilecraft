@@ -149,6 +149,7 @@ public final class FormService {
     private static List<Candidate> candidates(Predicate<FormSpec> struckWith, BlockLookup around) {
         List<Candidate> out = new ArrayList<>();
         FormTable.INSTANCE.all().forEach((id, spec) -> {
+            if (com.cybersicilian.exile_core.power.wind.WindMill.ID.equals(id)) return;
             if (struckWith.test(spec)) MultiblockTable.INSTANCE.get(id).ifPresent(def -> {
                 boolean anchored = net.minecraft.util.GsonHelper.getAsBoolean(def.properties(), "strike_controller", false);
                 var pattern = def.pattern();
@@ -156,7 +157,7 @@ public final class FormService {
                 if (anchored && (key == null || !BlockMatcher.anyMatches(key, around.at(0,0,0)))) return;
                 int size = pattern.cells(0).size();
                 out.add(new Candidate(id, def, spec, anchored, size, false));
-                var modular = FramePlans.alternative(def, spec);
+                var modular = FramePlans.construction(def, spec);
                 if (modular != null) out.add(new Candidate(id, modular, spec, anchored, modular.pattern().cells(0).size(), true));
             });
         });
@@ -174,12 +175,15 @@ public final class FormService {
             return false;
         }
         var plan = c.modular() ? FramePlans.get(c.id(), c.spec()) : null;
-        if (c.modular() && plan == null) return false;
+        if (c.modular() && (plan == null || !FrameBenefits.structural(c.id()))) return false;
+        if (!DressingFrames.available(level, c.id(), controller)) return false;
         if (!KeptStores.available(level,controller,layout,plan)) return false;
+        var candidateBehaviour = FormBehaviours.of(c.id()).orElse(null);
+        if (candidateBehaviour != null && !candidateBehaviour.canForm(level, controller, layout, c.modular())) return false;
         // If a modular footing is underway, a failed grade/shape check must
         // never turn the upper machine into its unframed legacy counterpart.
         if (!c.modular()) {
-            var alternative=FramePlans.alternative(c.def(),c.spec());
+            var alternative=FramePlans.construction(c.def(),c.spec());
             var profile=FramePlans.get(c.id(),c.spec());
             if (alternative!=null && profile!=null && (!profile.posts().isEmpty()
                     || alternative.pattern().layers().size()>c.def().pattern().layers().size())) {

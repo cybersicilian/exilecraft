@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.multiblock.form.client;
 
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
+import com.cybersicilian.exile_core.ui.client.machine.ProductionMotion;
+import com.cybersicilian.exile_core.ui.client.machine.CarrierPose;
 import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
 import com.cybersicilian.exile_core.multiblock.form.FrameSocket.Role;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
@@ -10,11 +12,16 @@ import com.cybersicilian.exile_core.multiblock.form.ProcessWork.Passage;
 import com.cybersicilian.exile_core.multiblock.form.client.ProcessRoutes.Action;
 import com.cybersicilian.exile_core.multiblock.form.client.ProcessRoutes.Route;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.ui.client.machine.WorkingParts;
+import com.cybersicilian.exile_core.ui.client.machine.StrokeStock;
+import com.cybersicilian.exile_core.ui.client.machine.PressTransfer;
+import com.cybersicilian.exile_core.ui.client.machine.ActivityMotion;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -25,9 +32,15 @@ import net.minecraft.world.phys.Vec3;
  * The bed cannot turn into a product on an attempted cut. The table owns every
  * unit, even while the drawing shows it in transit from the tool to the bin. */
 final class ProcessDisplay {
-    record View(CompoundTag data, Goods bed, List<Goods> bin, Job job, List<Passage> inlets, List<Passage> outlets) {}
+    record View(CompoundTag data, Goods bed, List<Goods> bin, Job job, List<Passage> inlets,
+                List<Passage> outlets, StrokeStock stock) implements ProductionMotion.Work {
+        View(CompoundTag data, Goods bed,List<Goods> bin,Job job,List<Passage> inlets,List<Passage> outlets) {
+            this(data,bed,bin,job,inlets,outlets,StrokeStock.simple(job));
+        }
+        List<Goods> inputs() { return stock.inputs(); }
+    }
     private static final Map<FormedMasterBlockEntity,View> VIEWS=new WeakHashMap<>();
-    static void reset() { VIEWS.clear(); AREAS.clear(); ProcessRoutes.reset(); }
+    static void reset() { VIEWS.clear(); AREAS.clear(); ProcessRoutes.reset(); ActivityMotion.reset(); }
 
     static View view(FormedMasterBlockEntity m,Route route) {
         var data=m.data();
@@ -43,9 +56,11 @@ final class ProcessDisplay {
         for (var raw:tag.getList(route.table(),Tag.TAG_COMPOUND)) {
             bin.add(ItemStack.parseOptional(registry,(CompoundTag)raw));
         }
-        var current=new View(data,bed,bin.view(),Job.read(data,registry),
+        var job=Job.read(data,registry);
+        var current=new View(data,bed,bin.view(),job,
                 Passage.all(data,registry,ProcessWork.ARRIVAL,ProcessWork.INTAKE),
-                Passage.all(data,registry,ProcessWork.DISPATCH,ProcessWork.OUTFLOW));
+                Passage.all(data,registry,ProcessWork.DISPATCH,ProcessWork.OUTFLOW),
+                StrokeStock.read(data,job,registry));
         VIEWS.put(m,current);
         return current;
     }
@@ -55,23 +70,49 @@ final class ProcessDisplay {
     static net.minecraft.world.phys.AABB bounds(FormedMasterBlockEntity m,net.minecraft.world.phys.AABB base) {
         if (m.getLevel()==null) return base;
         Route route=ProcessRoutes.get(m.model());
-        if (route==null) return base;
+        if (route==null) return ActivityMotion.bounds(m,base);
         var v=view(m,route);
         var prior=AREAS.get(m);
         if (prior==null || prior.view!=v || prior.turn!=m.rotation()) {
             prior=new Bounds(v,m.rotation(),ProcessSpace.bounds(m,route,v));
             AREAS.put(m,prior);
         }
-        return base.minmax(prior.area());
+        return ActivityMotion.bounds(m,base.minmax(prior.area()));
     }
 
-    static void draw(FormedMasterBlockEntity m,float partial,PoseStack pose,MultiBufferSource buffers,int light) {
+    /** Exists for one draw only. A missing carrier, model or site leaves the ordinary
+     * process path intact. Never reuse a seat from an earlier face, pose or refit. */
+    static final class Contact {
+        final View view;
+        WorkingParts.Seat seat;
+        CarrierPose motion;
+        Contact(View view) { this.view=view; }
+    }
+
+    static void draw(FormedMasterBlockEntity m,BlockRenderDispatcher blocks,float partial,PoseStack pose,
+                     MultiBufferSource buffers,int light,float phase) {
         Route route=ProcessRoutes.get(m.model());
-        if (route==null || m.getLevel()==null) return;
-        var view=view(m,route);
-        if (view.bed.empty() && view.bin.isEmpty() && view.job.period()==0
-                && view.inlets.isEmpty() && view.outlets.isEmpty()) return;
-        position(m,route,view,partial,new MaterialDrawing(m,pose,buffers,light));
+        if (m.getLevel()==null) return;
+        float delta=Float.isNaN(phase)?partial:
+                net.minecraft.client.Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        if (route==null) {
+            FormedBodyRenderer.signature(m,blocks,delta,pose,buffers,light,phase);
+            return;
+        }
+        var sink=new MaterialDrawing(m,pose,buffers,light);
+        var stock=arrivals(m,route,view(m,route),delta,sink);
+        var contact=new Contact(stock);
+        contact.motion=ProductionMotion.draw(m,stock,sink,delta,pose,buffers,light,!Float.isNaN(phase));
+        FormedBodyRenderer.signature(m,blocks,delta,pose,buffers,light,phase,contact);
+        if (contact.motion!=null) {
+            for (var event:stock.outlets)
+                passage(m,event,route,false,m.getLevel().getGameTime(),delta,sink,null,null);
+            return;
+        }
+        if (stock.bed.empty() && stock.bin.isEmpty() && stock.job.period()==0 && stock.outlets.isEmpty()
+                && stock.stock.screen().empty() && stock.stock.vessel().empty() && !stock.stock.cooling().occupied()
+                && !stock.data.contains("mechanism",Tag.TAG_COMPOUND)) return;
+        position(m,route,stock,delta,sink,contact.seat);
     }
 
     enum Stage { INLET, QUEUED, FEED, TOOL, RELEASE, BIN, OUTLET }
@@ -80,6 +121,14 @@ final class ProcessDisplay {
                  float twist, float roll, boolean glow);
         default void parcel(Stage stage,net.neoforged.neoforge.fluids.FluidStack fluid,Vec3 p,
                             float width,float height,float depth) {}
+        default void support(PressTransfer shoe,Vec3 top,double width,double depth,double heat) {}
+        default void kerf(Stage stage,Goods goods,Vec3 mid,float w,float h,float d,
+                          double split,double back,double front) {
+            put(stage,goods,mid,w,h,d,0,0,false);
+        }
+        default void seated(Stage stage,Goods goods,Vec3 base,float w,float h,float d,boolean glow) {
+            put(stage,goods,base.add(0,h*.5,0),w,h,d,0,0,glow);
+        }
     }
 
     static float advance(FormedMasterBlockEntity m,long now,float partial) {
@@ -87,21 +136,49 @@ final class ProcessDisplay {
                 m.data(),now,partial,m.body().state()==MachinePanel.Kind.WORKING);
     }
 
-    static void position(FormedMasterBlockEntity m,Route route,View view,float partial,Sink sink) {
+    private static View arrivals(FormedMasterBlockEntity m,Route route,View view,float partial,Sink sink) {
         long now=m.getLevel().getGameTime();
-        boolean moving=m.body().state()==MachinePanel.Kind.WORKING;
         int waiting=view.bed.units();
         for (var event:view.inlets) {
-            if (passage(m,event,route,true,now,partial,sink) && view.bed.matches(event.cargo().sample()))
+            if (passage(m,event,route,true,now,partial,sink,null,null) && view.bed.matches(event.cargo().sample()))
                 waiting=Math.max(0,waiting-event.cargo().units());
         }
         if (waiting!=view.bed.units()) {
             view=new View(view.data,waiting==0?Goods.EMPTY:new Goods(view.bed.sample(),waiting),
-                    view.bin,view.job,view.inlets,view.outlets);
+                    view.bin,view.job,view.inlets,view.outlets,view.stock);
         }
-        for (var event:view.outlets) passage(m,event,route,false,now,partial,sink);
+        return view;
+    }
+
+    static void position(FormedMasterBlockEntity m,Route route,View view,float partial,Sink sink) {
+        position(m,route,arrivals(m,route,view,partial,sink),partial,sink,null);
+    }
+
+    private static void position(FormedMasterBlockEntity m,Route route,View view,float partial,Sink sink,WorkingParts.Seat seat) {
+        long now=m.getLevel().getGameTime();
+        boolean moving=m.body().state()==MachinePanel.Kind.WORKING;
+        var deck=seat instanceof WorkingParts.Platen p && route.action()==Action.PRESS?new PressDeck(p.shoe()):null;
+        for (var event:view.outlets) passage(m,event,route,false,now,partial,sink,seat,deck);
         var job=view.job;
         float age=job.phase(now,partial);
+        if (route.action()==Action.GRIND && BasinCargo.applies(m)) {
+            BasinCargo.draw(m,route,view,partial,age,sink);
+            return;
+        }
+        if (seat instanceof WorkingParts.Screen screen && route.hand() && route.action()==Action.SIFT) {
+            LinkedStock.screen(route,view,screen,now,partial,sink);
+            return;
+        }
+        if (seat instanceof WorkingParts.Platen press && deck!=null) {
+            LinkedStock.press(route,view,press,now,partial,sink,deck);
+            deck.draw(sink);
+            return;
+        }
+        var line=SawLine.sample(m,route,partial);
+        if (line!=null) {
+            line.draw(route,view,sink);
+            return;
+        }
         if (route.hand()) {
             hand(m,route,view,age,moving,sink);
             return;
@@ -130,14 +207,14 @@ final class ProcessDisplay {
                 sink.put(stage,view.bed,at,size,size,size,0,0,false);
             }
         }
-        if (exit<1 && !job.inputs().isEmpty() && action==Action.SAW) {
+        if (exit<1 && !view.inputs().isEmpty() && action==Action.SAW) {
             float tail=1-Math.min(1,exit*1.5f);
             if (tail>.04f) {
-                int lanes = job.inputs().size();
+                int lanes = view.inputs().size();
                 float width = .51f / lanes;
                 for (int i = 0; i < lanes; i++) {
                     double z = (i - .5 * (lanes - 1)) * width;
-                    sink.put(Stage.TOOL, job.inputs().get(i), tool.add(-tail*.49, 0, z),
+                    sink.put(Stage.TOOL, view.inputs().get(i), tool.add(-tail*.49, 0, z),
                             tail*.98f, size, width, 0, 0, false);
                 }
             }
@@ -244,7 +321,7 @@ final class ProcessDisplay {
         sink.put(stage,product,p,length,.125f,.66f,0,0,false);
     }
     private static boolean passage(FormedMasterBlockEntity m,Passage event,Route route,boolean into,
-                                long now,float partial,Sink sink) {
+                                long now,float partial,Sink sink,WorkingParts.Seat seat,PressDeck deck) {
         float t=event.phase(now,partial);
         if (t>=1 || !event.side().getAxis().isHorizontal()) return false;
         var level=m.getLevel();
@@ -258,6 +335,16 @@ final class ProcessDisplay {
         var point=Vec3.atCenterOf(event.offset()).relative(event.side(),.64);
         point=ProcessSpace.drawing(m,point);
         Vec3 dock=into?route.feed().at():route.bin().at();
+        if (!wet) dock=ProductionMotion.dock(m,into,dock,event.cargo());
+        if (!wet && !into && seat!=null && seat.chute()!=null) {
+            if (seat.visible()) {
+                var cell=ProcessSpace.drawing(m,Vec3.atCenterOf(event.offset()));
+                var where=LinkedStock.outlet(seat,seat.chute(),cell,point,dock,curve(t));
+                if (deck!=null) deck.add(Stage.OUTLET,event.cargo(),where,0);
+                else LinkedStock.parcel(sink,Stage.OUTLET,event.cargo(),where,seat.chute().diameter(),false);
+            }
+            return true;
+        }
         if (wet) {
             dock=into?(route.fluidFeed()==null?route.feed().at().add(-route.size(),.29,0):route.fluidFeed().at())
                     :route.fluidBin()==null?route.bin().at():route.fluidBin().at();

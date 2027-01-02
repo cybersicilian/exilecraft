@@ -65,6 +65,12 @@ public final class ServiceBook extends SimpleJsonResourceReloadListener {
     private static volatile Table table = new Table(Set.of(), Map.of(), Set.of(), Map.of());
     static Table current() { return table; }
 
+    /** Re-read the active host allowlist on use, including after datapack reload. */
+    public static Upgrade forFrame(ResourceLocation host, ResourceLocation cap) {
+        var module = table.match(host,cap);
+        return module == null ? null : module.upgrade();
+    }
+
     static Table parse(Map<ResourceLocation,JsonElement> files) {
         var hosts = new HashSet<ResourceLocation>();
         var caps = new HashMap<ResourceLocation,Module>();

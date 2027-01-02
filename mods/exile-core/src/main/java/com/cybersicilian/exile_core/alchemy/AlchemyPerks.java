@@ -198,12 +198,14 @@ public final class AlchemyPerks {
         if (!food && (!BrewItem.coatable(target) || target.getCount() > 1)) return false;
         var brew = BrewItem.brew(pot.bottle(p));
         if (brew == null) return false;
+        var treated = target.copyWithCount(1);
         if (food) {
             var portion = target.copyWithCount(1);
             portion.set(AlchemyRegistry.BREW.get(), brew.withCharges(1));
             if (!p.getAbilities().instabuild) target.shrink(1);
             if (!p.addItem(portion)) p.drop(portion, false);
         } else BrewItem.coat(p, target, brew);
+        CauldronWork.issue(pot, "vat_effect", treated);
         ExileXp.awardFirst(p, Skill.ALCHEMY, 4.0, "infusion:" + brew.map());
         return true;
     }

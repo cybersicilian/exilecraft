@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
 import com.cybersicilian.exile_core.multiblock.panel.MachineRecord;
@@ -92,7 +93,7 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
         @SubscribeEvent
         public static void setup(FMLCommonSetupEvent e) {
             FormBehaviours.register(ID, INSTANCE);
-            FormedFluidFaces.register(INSTANCE, (m, level, part) -> BASIN.equals(part) || SPOUT.equals(part) ? tank(m) : null);
+            FormedFluidFaces.register(INSTANCE, (m, level, part) -> BASIN.equals(part) || SPOUT.equals(part) ? SpringOutlet.face(m,part) : null);
         }
     }
 
@@ -104,7 +105,9 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
     static int held(FormedMachine m) { return FormedFluidFaces.Tank.held(m, WATER).getAmount(); }
 
     /** The seep at {@code pos} now, mB a minute, and whether the basin there is frozen. */
-    record Seep(int mbMinute, boolean frozen) {}
+    record Seep(int mbMinute, boolean frozen, int roof) {
+        Seep(int rate,boolean frozen) { this(rate,frozen,0); }
+    }
 
     static Seep seep(Level level, BlockPos pos) {
         return seep(level, pos, 0);
@@ -141,9 +144,10 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
         int mb = WaterCapture.springMbMinute(out.humidity(), wet, temperature, raining);
         // A dry site has only the guaranteed trickle. A saturated floodplain supports three shafts.
         int ground = WaterCapture.springMbMinute(out.humidity(), wet, temperature, false);
+        int roof = Math.max(0, mb - ground);
         double recharge = Math.clamp(out.humidity(), 0d, 1d) * (wet ? 3 : 1.5);
         mb += (int) Math.round(ground * .5 * Math.min(shafts, recharge));
-        return new Seep(mb, temperature < 0.0);
+        return new Seep(mb, temperature < 0.0, roof);
     }
 
     @Override
@@ -155,16 +159,37 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
         BlockPos at = m.controllerPos();
         if (Math.floorMod(level.getGameTime() + at.asLong(), PASS) != 0) return;
         Seep s = currentSeep(m);
-        int rate = (int) Math.round(s.mbMinute() * ServiceWork.rate(m));
+        double multiplier = ServiceWork.rate(m);
+        int rate = (int) Math.round(s.mbMinute() * multiplier);
+        int fromGround = (int) Math.round((s.mbMinute()-s.roof()) * multiplier);
+        int runoff = Math.clamp(rate - fromGround,0,rate);
         m.data().putInt(RATE, rate);
         m.data().putBoolean(FROZEN, s.frozen());
         int gained = fill(m, rate * (double) PASS / WaterCapture.MINUTE_TICKS);
         if (gained > 0) {
+            // Count is the single actual combined mB transfer; value distinguishes the
+            // measured roof contribution to the rate, never a second deposit.
+            MachineActivity.emit(m,"spring_gain",PASS,null,at,ItemStack.EMPTY,gained,-1,runoff);
             var work = new ProcessWork.Operation();
             work.output().fluid(new FluidStack(Fluids.WATER, gained), gained);
             ProcessWork.commit(m, PASS, work.input(), work.output(), ProcessWork.Destination.EFFECT);
         }
-        if (MachineSettings.running(m)) pour(m, level);
+        boolean enabled = MachineSettings.running(m);
+        int sent = enabled ? pour(m, level) : 0;
+        var q = new net.minecraft.nbt.CompoundTag();
+        q.putString("kind","spring");
+        q.putLong("sampled",level.getGameTime());
+        q.putInt("capacity",WaterCapture.SPRING_TANK_MB);
+        q.putInt("period",PASS);
+        q.putInt("ground",fromGround);
+        q.putInt("roof",runoff);
+        q.putBoolean("frozen",s.frozen());
+        q.putBoolean("held",!enabled);
+        q.putInt("gained",gained);
+        q.putInt("sent",sent);
+        q.putString("status",!enabled ? "held" : sent>0 ? "pouring" : held(m)>=WaterCapture.SPRING_TANK_MB ?
+                "full" : s.frozen() ? "ice" : gained>0 ? "filling" : "waiting");
+        MachineActivity.sample(m,q);
         m.changed();
     }
 
@@ -185,17 +210,38 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
         if (spout.isEmpty() || have <= 0) return 0;
         if (FrameDelivery.routed(m)) {
             int sent = FrameDelivery.liquid(tank(m), POUR_MB);
-            if (sent > 0) MachineRecord.add(m, sent);
+            if (sent > 0) {
+                // Real fitted passages carry each destination. Do not invent a second spout.
+                MachineRecord.add(m, sent);
+                MachineActivity.emit(m,"spring_route",12,null,null,ItemStack.EMPTY,sent,-1,held(m));
+                m.changed();
+            }
             return sent;
         }
         Direction out = front(m, spout.get());
         BlockPos into = spout.get().relative(out);
+        if (!level.hasChunkAt(into)) return 0;
         IFluidHandler target = level.getCapability(Capabilities.FluidHandler.BLOCK, into, out.getOpposite());
         if (target == null) return 0;
-        int poured = target.fill(new FluidStack(Fluids.WATER, Math.min(POUR_MB, have)), IFluidHandler.FluidAction.EXECUTE);
-        if (poured <= 0) return 0;
-        FormedFluidFaces.Tank.use(m, WATER, poured);
-        MachineRecord.add(m, poured);
+        // Reserve before invoking another inventory. A dispatcher can pull back through the
+        // same network during fill. It cannot spend this reservation a second time.
+        int offered = Math.min(POUR_MB,have);
+        var water = new FluidStack(Fluids.WATER,offered);
+        int quoted = Math.clamp(target.fill(water.copy(),IFluidHandler.FluidAction.SIMULATE),0,offered);
+        if (quoted<=0) return 0;
+        var reserved = FormedFluidFaces.Tank.use(m,WATER,quoted);
+        if (reserved.isEmpty()) return 0;
+        int poured=0;
+        try {
+            poured=Math.clamp(target.fill(reserved.copy(),IFluidHandler.FluidAction.EXECUTE),0,reserved.getAmount());
+        } finally {
+            int refund = reserved.getAmount()-poured;
+            if (refund>0) FormedFluidFaces.Tank.put(m,WATER,WaterCapture.SPRING_TANK_MB,reserved.copyWithAmount(refund));
+        }
+        if (poured<=0) return 0;
+        MachineActivity.emit(m,"spring_out",12,spout.get(),into,ItemStack.EMPTY,poured,-1,held(m));
+        MachineRecord.add(m,poured);
+        m.changed();
         return poured;
     }
 
@@ -229,7 +275,9 @@ public final class SpringHouse implements FormedBehaviour, MachinePanelSource {
             }
             return ItemInteractionResult.CONSUME;
         }
-        if (FluidUtil.interactWithFluidHandler(player, hand, tank(m))) {
+        int before = held(m);
+        if (FluidUtil.interactWithFluidHandler(player, hand, new SpringOutlet(tank(m),at,"spring_bucket"))) {
+            if (sp != null && held(m) < before) com.cybersicilian.exile_core.progress.OperatorCredit.award(sp, m.definition().toString());
             level.playSound(null, at, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.8f, 1.0f);
         } else if (sp != null) {
             Cue.no(sp, at, Why.EMPTY, new ItemStack(Items.WATER_BUCKET));

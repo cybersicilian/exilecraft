@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BCB",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "create:propeller"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:filter"
+    },
+    "B": {
+      "item": "exile_core:brass_spring"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_yard_cloning_vat",
+    "count": 1
+  }
+}

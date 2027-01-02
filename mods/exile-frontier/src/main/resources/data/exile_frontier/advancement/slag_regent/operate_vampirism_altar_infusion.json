@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "vampirism:altar_infusion"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/install_altar_infusion",
+  "display": {
+    "icon": {
+      "id": "exile_core:installation_nocturne_chalice"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.operate_vampirism_altar_infusion"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.operate_vampirism_altar_infusion.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:route_station",
+        "match": "vampirism:altar_infusion",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:slag_regent/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

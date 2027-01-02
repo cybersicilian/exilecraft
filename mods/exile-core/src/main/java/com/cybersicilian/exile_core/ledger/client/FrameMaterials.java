@@ -66,6 +66,14 @@ final class FrameMaterials {
         return required;
     }
 
+    /** Fittings go on by hand after the structural course. Never include them in a drone order. */
+    void fitting(ItemStack stack) {
+        handCells++;
+        byItem.merge(stack.getItem(),new Row(stack,1,1),
+                (old, ignored) -> new Row(old.stack,old.required+1,old.hand+1));
+        rows = null;
+    }
+
     void draw(LedgerCtx c, int top, int bottom) {
         if (rows == null) rows = List.copyOf(byItem.values());
         int x = c.rx(), right = x + w();

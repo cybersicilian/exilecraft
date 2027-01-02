@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "BCB",
+    "PAP"
+  ],
+  "key": {
+    "C": {
+      "item": "create:shaft"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:large_cogwheel"
+    },
+    "B": {
+      "item": "exile_tinkers:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_yard_deep_bore",
+    "count": 1
+  }
+}

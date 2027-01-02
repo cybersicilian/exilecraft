@@ -18,7 +18,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
+import com.cybersicilian.exile_core.smelting.ThermalRecipe;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
@@ -26,10 +26,10 @@ import net.minecraft.world.level.Level;
 /**
  * What a kiln fires and what a blast furnace smelts, now that the furnace is cut (docs/progression/vanilla-rework.md,
  * sections 1 and 2). A kiln reads the pottery table ({@code exile/kiln_firing}) first, then any
- * {@code minecraft:smelting} recipe the rules ({@code data/<ns>/exile/kiln/*.json}) don't refuse, so every mod's
+ * {@code exile_core:firing} recipe the rules ({@code data/<ns>/exile/kiln/*.json}) don't refuse, so every mod's
  * glass, brick and dye recipes keep a home. Refused, each to its one route:
  * <ul>
- *   <li>metal work: an input with a {@code minecraft:blasting} recipe, or one matching {@code metal} (ores and raw
+ *   <li>metal work: an input with a {@code exile_core:blast} recipe, or one matching {@code metal} (ores and raw
  *       metals), goes to the blast furnace ({@link #metal});</li>
  *   <li>food, in or out, goes to the campfire and the kitchen;</li>
  *   <li>anything matching {@code refuse} (logs: the charcoal pit).</li>
@@ -81,8 +81,8 @@ public final class KilnRecipes extends SimpleJsonResourceReloadListener {
         PotteryTables.Firing table = PotteryTables.firing(stack);
         if (table != null) return built || !builtOnly(table.result()) ? table : null;
         if (level == null || metalWork(level, stack) || food(stack) || any(stack, refuse)) return null;
-        Optional<RecipeHolder<net.minecraft.world.item.crafting.SmeltingRecipe>> r =
-                level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(stack), level);
+        Optional<RecipeHolder<ThermalRecipe>> r =
+                level.getRecipeManager().getRecipeFor(ThermalRecipe.FIRING.get(), new SingleRecipeInput(stack), level);
         if (r.isEmpty()) return null;
         ItemStack out = r.get().value().getResultItem(level.registryAccess());
         if (out.isEmpty() || out.has(DataComponents.FOOD)) return null;
@@ -114,14 +114,14 @@ public final class KilnRecipes extends SimpleJsonResourceReloadListener {
         if (level == null || stack.isEmpty()) return ItemStack.EMPTY;
         SingleRecipeInput in = new SingleRecipeInput(stack);
         Optional<? extends RecipeHolder<? extends AbstractCookingRecipe>> r =
-                level.getRecipeManager().getRecipeFor(RecipeType.BLASTING, in, level);
-        if (r.isEmpty() && any(stack, metal)) r = level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, in, level);
+                level.getRecipeManager().getRecipeFor(ThermalRecipe.BLAST.get(), in, level);
+        if (r.isEmpty() && any(stack, metal)) r = level.getRecipeManager().getRecipeFor(ThermalRecipe.FIRING.get(), in, level);
         return r.map(h -> h.value().getResultItem(level.registryAccess()).copy()).orElse(ItemStack.EMPTY);
     }
 
     private static boolean metalWork(Level level, ItemStack stack) {
         if (any(stack, metal)) return true;
-        return level.getRecipeManager().getRecipeFor(RecipeType.BLASTING, new SingleRecipeInput(stack), level).isPresent();
+        return level.getRecipeManager().getRecipeFor(ThermalRecipe.BLAST.get(), new SingleRecipeInput(stack), level).isPresent();
     }
 
     private static boolean food(ItemStack stack) {

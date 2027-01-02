@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.reach;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.gametest.Arena;
@@ -54,7 +55,10 @@ public final class RiftStabilizerGameTest {
     private static void refused(GameTestHelper h, FormedMasterBlockEntity master, ServerLevel level,
             ServerPlayer player, BlockPos plate, BlockHitResult hit, String cause) {
         h.assertTrue(RiftStabilizer.rift(master, level).isEmpty(), "selected " + cause);
+        h.assertTrue(MachineActivity.events(master.data(), level.getGameTime()).isEmpty(), "false crossing before " + cause);
         FormService.use(level, plate, player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
+        h.assertTrue(MachineActivity.events(master.data(), level.getGameTime()).isEmpty()
+                && !MachineActivity.state(master.data()).contains("window"), "false crossing for " + cause);
         h.assertTrue(player.level() == level && BeamCharge.get(master) == RiftStabilizer.CROSS_FE,
                 "crossed or spent charge for " + cause);
     }
@@ -411,6 +415,15 @@ public final class RiftStabilizerGameTest {
             h.assertTrue(player.level().dimension().equals(Reach.LONG_NOON.dimension),
                     "using the charged plate sends the player to exile_frontier:long_noon, was " + player.level().dimension().location());
             h.assertTrue(BeamCharge.get(master) == 0L, "one crossing spent CROSS_FE from the port");
+            var results = MachineActivity.events(master.data(), overworld.getGameTime());
+            var sample = MachineActivity.state(master.data());
+            long aperture = MachineActivity.local(master, window).asLong();
+            h.assertTrue(results.size() == 1 && "rift_cross".equals(results.getFirst().getString("type"))
+                    && results.getFirst().getLong("from") == aperture
+                    && results.getFirst().getLong("value") == RiftStabilizer.CROSS_FE
+                    && !results.getFirst().contains("to") && sample.getLong("window") == aperture
+                    && Reach.LONG_NOON.id.equals(sample.getString("reach"))
+                    && "no_beam".equals(sample.getString("status")), "incorrect natural opening or duplicate transit");
             var empty = RiftStabilizer.reading(master, overworld, player);
             h.assertTrue(empty.stream().anyMatch(line -> line.getContents() instanceof TranslatableContents words
                     && words.getKey().equals("exile_frontier.stabilizer.charge")), "missed a depleted port");

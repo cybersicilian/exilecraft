@@ -14,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
  * Expanding a structure selects that drawing's coordinates, never a global machine size. */
 final class ProcessRoutes {
     enum Action { SAW, TURN, DRESS, CRUSH, SIFT, PRESS, PULP, WASH, HEAT, CHILL, CONDENSE, DISCHARGE, FOCUS,
-        SPIN, WEAVE, HAMMER, ASSEMBLE, MIX, SEPARATE, ROLL, TEND, RECLAIM, MINE, DIGEST, CURE, SMELT, FIRE }
+        SPIN, WEAVE, HAMMER, ASSEMBLE, MIX, SEPARATE, ROLL, TEND, RECLAIM, MINE, DIGEST, CURE, SMELT, FIRE, GRIND }
     record Point(double x,double y,double z) {
         Vec3 at() { return new Vec3(x/16,y/16,z/16); }
         boolean valid() { return Math.abs(x)<=1024 && Math.abs(y)<=1024 && Math.abs(z)<=1024; }

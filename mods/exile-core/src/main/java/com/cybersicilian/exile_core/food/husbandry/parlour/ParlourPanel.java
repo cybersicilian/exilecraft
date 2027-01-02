@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.food.husbandry.parlour;
 
+import com.cybersicilian.exile_core.multiblock.form.TransferShelf;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.multiblock.form.HusbandryStations;
 import com.cybersicilian.exile_core.food.husbandry.Livestock;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -36,7 +38,7 @@ final class ParlourPanel {
     private static final Predicate<ItemStack> MILK = s -> s.is(Tags.Items.BUCKETS_MILK) || s.is(Items.MILK_BUCKET);
     private static final Predicate<ItemStack> WOOL = s -> s.is(ItemTags.WOOL);
     private static final Predicate<ItemStack> EGGS = s -> s.is(Tags.Items.EGGS);
-    private static final Predicate<ItemStack> PRODUCE = MILK.or(WOOL).or(EGGS);
+    private static final Predicate<ItemStack> PRODUCE = MILK.or(WOOL).or(EGGS).or(s -> s.is(Items.MUSHROOM_STEW));
 
     private ParlourPanel() {}
 
@@ -54,7 +56,7 @@ final class ParlourPanel {
 
     /** How many of what {@code want} matches the rack holds. */
     static int count(FormedMachine m, Predicate<ItemStack> want) {
-        IItemHandler rack = MilkingParlour.rack(m, m.level());
+        IItemHandler rack = HusbandryStations.combined(m,MilkingParlour.rack(m, m.level()));
         if (rack == null) return 0;
         int n = 0;
         for (int i = 0; i < rack.getSlots(); i++) if (want.test(rack.getStackInSlot(i))) n += rack.getStackInSlot(i).getCount();
@@ -72,15 +74,17 @@ final class ParlourPanel {
 
     static MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
-        IItemHandler rack = MilkingParlour.rack(m, m.level());
+        IItemHandler rack = HusbandryStations.combined(m,MilkingParlour.rack(m, m.level()));
         if (rack == null) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_rack")).pointing(at(m, MilkingParlour.RACK), new ItemStack(Items.BARREL));
+        if (TransferShelf.queued(m))
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("rack_full")).pointing(at(m, MilkingParlour.RACK), ItemStack.EMPTY);
         if (m.data().getInt(MilkingParlour.HERD) == 0)
             return MachinePanel.State.of(MachinePanel.Kind.IDLE, why("empty_stalls")).pointing(at(m, MilkingParlour.GATE), ItemStack.EMPTY);
         if (m.data().getInt(MilkingParlour.FED) == 0)
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("none_fed")).pointing(at(m, MilkingParlour.TROUGH), new ItemStack(Items.WHEAT));
         if (!MilkingParlour.hasRoom(rack))
             return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("rack_full")).pointing(at(m, MilkingParlour.RACK), ItemStack.EMPTY);
-        if (count(m, s -> s.is(Livestock.PAILS) || s.is(Tags.Items.TOOLS_SHEAR)) == 0)
+        if (count(m, s -> s.is(Livestock.PAILS) || s.is(Items.BOWL) || s.is(Tags.Items.TOOLS_SHEAR)) == 0)
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_pails")).pointing(at(m, MilkingParlour.RACK), new ItemStack(Items.BUCKET));
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("milking"));
     }
@@ -104,7 +108,7 @@ final class ParlourPanel {
     /** Put: the main hand goes in the rack. Take: everything the herd gave comes out to the player. */
     static boolean act(FormedMachine m, ServerPlayer player, String action) {
         if (!(m.level() instanceof ServerLevel level)) return false;
-        IItemHandler rack = MilkingParlour.rack(m, level);
+        IItemHandler rack = HusbandryStations.combined(m,MilkingParlour.rack(m, level));
         if (rack == null) return false;
         return switch (action) {
             case MachinePanels.PUT -> {

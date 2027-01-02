@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPPS",
+    "R A R",
+    "PBCBP",
+    "R D R",
+    "SE ES"
+  ],
+  "key": {
+    "C": {
+      "item": "createaddition:servo_motor"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "createaddition:servo_motor"
+    },
+    "B": {
+      "item": "create:depot"
+    },
+    "D": {
+      "item": "exile_core:steel_spring"
+    },
+    "E": {
+      "item": "exile_core:cobalt_rod"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_installation_split_anvil",
+    "count": 1
+  }
+}

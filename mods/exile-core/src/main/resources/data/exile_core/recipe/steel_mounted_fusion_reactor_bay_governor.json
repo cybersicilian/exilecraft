@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABBS",
+    "SCDR",
+    "PA P",
+    "SRRS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:steel_spring"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:screws/steel"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "A": {
+      "item": "createaddition:copper_spool"
+    },
+    "B": {
+      "item": "createaddition:capacitor"
+    },
+    "D": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "exile_core:steel_mounted_fusion_reactor_bay_governor",
+    "count": 1
+  }
+}

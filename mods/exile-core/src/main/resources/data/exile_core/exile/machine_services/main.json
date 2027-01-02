@@ -8,6 +8,8 @@
       "exile_core:ember_chimney",
       "exile_core:escapement_mill",
       "exile_core:glazing_lehr",
+      "exile_core:arrastra",
+      "exile_core:rocker_box",
       "exile_core:gravel_riddle",
       "exile_core:horizon_scope",
       "exile_core:pearl_recovery",
@@ -54,7 +56,8 @@
     ],
     "storage": [
       "exile_core:storehouse",
-      "exile_core:grain_silo"
+      "exile_core:grain_silo",
+      "exile_core:millstone_basin"
     ],
     "condensing": [
       "exile_core:evaporation_tower",
@@ -148,6 +151,8 @@
       "tconstruct:scorched_drain",
       "tconstruct:seared_heater",
       "create:fluid_tank",
+      "exile_core:reinforced_fluid_tank",
+      "exile_core:laminated_fluid_tank",
       "create:item_vault",
       "create:steam_engine",
       "create:mechanical_crafter",

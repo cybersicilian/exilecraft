@@ -35,7 +35,7 @@ final class CauldronBuckets {
         int room = THIRDS - (be.hasLiquid() ? be.waterLevels() : 0);
         int thirds = Measures.pourParts(player, hand, Fluids.WATER, THIRDS, room);
         if (thirds <= 0) return false;
-        for (int i = 0; i < thirds; i++) be.pourWater(water, player);
+        be.pourWater(water, thirds);
         level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
         return true;
     }
@@ -45,7 +45,7 @@ final class CauldronBuckets {
         if (Measure.part(player.getItemInHand(hand)) || !be.plainWater()) return false;
         int thirds = Measures.drawParts(player, hand, Fluids.WATER, THIRDS, be.waterLevels());
         if (thirds <= 0) return false;
-        for (int i = 0; i < thirds; i++) be.drawWater();
+        be.drawWater(thirds);
         level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1f, 1f);
         return true;
     }

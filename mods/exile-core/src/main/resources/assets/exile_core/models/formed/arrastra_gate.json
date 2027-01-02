@@ -1,0 +1,22 @@
+{
+  "__comment": "The formed arrastra's gate: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/hand_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/arrastra_enamel", "t0": "exile_core:formed/hearth/arrastra_enamel", "t1": "exile_core:formed/hearth/stock_t_e3b877"},
+  "elements": [
+    {"from": [3.0821, -7.7372, 31.0156], "to": [3.0975, -4.2947, 31.6058], "faces": {"west": {"uv": [0.0, 6.5, 0.6, 10.0], "texture": "#t0"}}},
+    {"from": [12.9025, -7.7372, 31.0156], "to": [12.9179, -4.2947, 31.6058], "faces": {"east": {"uv": [0.0, 6.5, 0.6, 10.0], "texture": "#t0"}}},
+    {"from": [6.0329, -6.7536, 31.6058], "to": [6.0482, -4.7865, 31.9992], "faces": {"west": {"uv": [0.6, 7.0, 1.0, 9.0], "texture": "#t1"}}},
+    {"from": [9.9518, -6.7536, 31.6058], "to": [9.9671, -4.7865, 31.9992], "faces": {"east": {"uv": [0.6, 7.0, 1.0, 9.0], "texture": "#t1"}}},
+    {"from": [3.0821, -7.7372, 31.0156], "to": [12.9179, -7.7218, 31.6058], "faces": {"down": {"uv": [3.0, 0.0, 13.0, 0.6], "texture": "#t0"}}},
+    {"from": [3.0821, -4.31, 31.0156], "to": [12.9179, -4.2947, 31.6058], "faces": {"up": {"uv": [3.0, 0.0, 13.0, 0.6], "texture": "#t0"}}},
+    {"from": [6.0329, -6.7536, 31.6058], "to": [9.9671, -6.7382, 31.9992], "faces": {"down": {"uv": [6.0, 0.6, 10.0, 1.0], "texture": "#t1"}}},
+    {"from": [6.0329, -4.8018, 31.6058], "to": [9.9671, -4.7865, 31.9992], "faces": {"up": {"uv": [6.0, 0.6, 10.0, 1.0], "texture": "#t1"}}},
+    {"from": [3.0821, -7.7372, 31.0156], "to": [12.9179, -4.2947, 31.031], "faces": {"north": {"uv": [3.0, 6.5, 13.0, 10.0], "texture": "#t0"}}},
+    {"from": [3.0821, -7.7372, 31.5904], "to": [6.0329, -4.2947, 31.6058], "faces": {"south": {"uv": [3.0, 6.5, 6.0, 10.0], "texture": "#t0"}}},
+    {"from": [6.0329, -7.7372, 31.5904], "to": [9.9671, -6.7536, 31.6058], "faces": {"south": {"uv": [6.0, 9.0, 10.0, 10.0], "texture": "#t0"}}},
+    {"from": [6.0329, -4.7865, 31.5904], "to": [9.9671, -4.2947, 31.6058], "faces": {"south": {"uv": [6.0, 6.5, 10.0, 7.0], "texture": "#t0"}}},
+    {"from": [9.9671, -7.7372, 31.5904], "to": [12.9179, -4.2947, 31.6058], "faces": {"south": {"uv": [10.0, 6.5, 13.0, 10.0], "texture": "#t0"}}},
+    {"from": [6.0329, -6.7536, 31.9838], "to": [9.9671, -4.7865, 31.9992], "faces": {"south": {"uv": [6.0, 7.0, 10.0, 9.0], "texture": "#t1"}}}
+  ]
+}

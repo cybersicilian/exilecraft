@@ -30,7 +30,7 @@ public record InterfacePlan(String controller, List<List<String>> layers, String
         }
     }
     public static final List<String> GRADES=List.of("primitive","brass","bronze","steel","cobalt","duratium");
-    private static final Set<String> ROLES=Set.of("input","output","receiver","generator","fluid","drain","crank");
+    private static final Set<String> ROLES=Set.of("input","output","receiver","generator","fluid","drain","crank","optical");
 
     /** A fitting occupies only one exterior face, independently of the frame's other sockets. */
     public record ReservedFace(List<Integer> at, String side) {
@@ -139,8 +139,15 @@ public record InterfacePlan(String controller, List<List<String>> layers, String
             if (!(dx==0 && (dz==1 || dz==-1) || dz==0 && (dx==1 || dx==-1)))
                 throw new IllegalArgumentException("Invalid approach direction");
             int x=side.get(0)+dx, z=side.get(2)+dz;
-            if (x>=0 && z>=0 && z<layers.getFirst().size() && x<layers.getFirst().getFirst().length())
-                throw new IllegalArgumentException("Reserved face must be exterior");
+            // Service posts reserve open approach lanes inside a sparse drawing.
+            // The whole ray must reach open air. A fitting still needs an exterior socket.
+            var layer=layers.get(side.get(1));
+            while (x>=0 && z>=0 && z<layer.size() && x<layer.getFirst().length()) {
+                if (layer.get(z).charAt(x)!=' ')
+                    throw new IllegalArgumentException("Reserved face must be exterior");
+                x+=dx;
+                z+=dz;
+            }
         }
         reservedFaces = reservedFaces == null ? List.of() : List.copyOf(reservedFaces);
         if (Set.copyOf(reservedFaces).size()!=reservedFaces.size())
@@ -244,7 +251,7 @@ public record InterfacePlan(String controller, List<List<String>> layers, String
             var face=new Offset(dx,0,dz).turn(-rotation);
             if (blocked.contains(List.of(cell.x+origin.x,cell.y+origin.y,cell.z+origin.z,face.x,face.z))) return false;
         }
-        return (controls.contains(role) || role.equals("meter")
+        return (role.equals("upgrade") || controls.contains(role) || role.equals("meter")
                 && (ports.containsKey("receiver") || ports.containsKey("generator"))
                 || role.equals("shaft") && ports.containsKey("crank")
                 || role.equals("dynamo") && ports.containsKey("receiver")

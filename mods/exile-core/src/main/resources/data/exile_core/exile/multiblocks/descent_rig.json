@@ -52,7 +52,30 @@
       "cost": 1,
       "recovery": 120,
       "effect": "minecraft:slow_falling",
-      "seconds": 180
+      "seconds": 180,
+      "alternatives": [
+        {
+          "input": "minecraft:feather",
+          "cost": 12,
+          "recovery": 95,
+          "effect": "minecraft:slow_falling",
+          "seconds": 65
+        },
+        {
+          "input": "minecraft:rabbit_foot",
+          "cost": 2,
+          "recovery": 112,
+          "effect": "minecraft:jump_boost",
+          "seconds": 90
+        },
+        {
+          "input": "minecraft:popped_chorus_fruit",
+          "cost": 3,
+          "recovery": 138,
+          "effect": "minecraft:slow_falling",
+          "seconds": 210
+        }
+      ]
     },
     "mechanism": "screen",
     "model": "exile_core:formed/descent_rig",

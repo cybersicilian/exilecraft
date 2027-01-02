@@ -10,7 +10,12 @@ import net.minecraft.world.item.ItemStack;
 public interface QueuedProcessor {
     Line production(FormedMachine machine);
 
-    record Pass(Status status, int units, MachinePanel.Recipe bill) {
+    record Pass(Status status, int units, MachinePanel.Recipe bill,
+                @javax.annotation.Nullable PaidLanes.Debit debit) {
+        public Pass(Status status, int units, MachinePanel.Recipe bill) { this(status, units, bill, null); }
+        static Pass paid(int units, PaidLanes.Debit debit) {
+            return new Pass(Status.READY, units, MachinePanel.Recipe.NONE, debit);
+        }
         public static Pass stop(Status status) { return new Pass(status, 0, MachinePanel.Recipe.NONE); }
         public static Pass ready(int units) { return new Pass(Status.READY, units, MachinePanel.Recipe.NONE); }
     }

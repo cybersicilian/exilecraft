@@ -49,6 +49,7 @@ final class FortPanel extends BlockEntityHost<TurretBlockEntity> implements Mach
         void pulse(TurretBlockEntity be,int ticks) {
             var store=BlockEntityHost.store(be);
             MachineRecord.observe(store,1);
+            if (be.fort().online()) com.cybersicilian.exile_core.progress.OperatorCredit.finish(be, be.fort().plan().definition().id().toString());
             store.changed();
             started=store.level().getGameTime();
             period=ticks;

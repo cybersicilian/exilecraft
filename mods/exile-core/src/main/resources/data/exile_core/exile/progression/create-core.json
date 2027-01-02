@@ -1295,11 +1295,9 @@
     },
     {
       "id": "create:crushed_raw_copper",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "create:crushing_wheel"
+      "station": "exile_core:spalling_stone"
     },
     {
       "id": "create:crushed_raw_gold",
@@ -14358,12 +14356,28 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:laminated_fluid_tank",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "exile_core:lumen_lens",
       "act": 9,
       "change": "recipe",
       "skill": "engineering",
       "level": 65,
       "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:reinforced_fluid_tank",
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:workbench"
     },
     {
       "id": "exile_core:shrine_altar",

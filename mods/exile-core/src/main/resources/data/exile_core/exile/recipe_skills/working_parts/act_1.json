@@ -1,0 +1,7 @@
+{
+  "skill": "construction",
+  "level": 5,
+  "recipes": [
+    "exile_core:working_part/workbench/copper_sifter_mesh"
+  ]
+}

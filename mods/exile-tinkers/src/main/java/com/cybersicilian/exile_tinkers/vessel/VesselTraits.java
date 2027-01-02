@@ -122,8 +122,6 @@ public final class VesselTraits {
      */
     static void answer(ServerPlayer p, LivingEntity hit, DamageSource src, float amount, boolean lightning, boolean holy) {
         if (lightning && !leaping) {
-            if (hit.level() instanceof ServerLevel server)
-                com.cybersicilian.exile_core.matter.Experiments.strike(server,hit.blockPosition().below());
             boolean socket=false;
             for (InteractionHand hand:InteractionHand.values()) {
                 var stack=p.getItemInHand(hand);

@@ -188,6 +188,233 @@
       ]
     ]
   },
+  "exile_core:arrastra": {
+    "controller": "C",
+    "layers": [
+      [
+        "SBS",
+        "BBB",
+        "SBS"
+      ],
+      [
+        "xxx",
+        "xCx",
+        "xxx"
+      ],
+      [
+        "   ",
+        " P ",
+        "   "
+      ]
+    ],
+    "frame": "S",
+    "required": [],
+    "members": [],
+    "structural": {
+      "S": "frame"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        0,
+        0,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "grades": [
+      "primitive",
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "plate",
+      "output": "bed",
+      "crank": "plate"
+    },
+    "choices": {
+      "B": [
+        "minecraft:cobblestone",
+        "minecraft:stone",
+        "#c:cobblestones"
+      ],
+      "C": [
+        "exile_core:spalling_stone"
+      ],
+      "P": [
+        "minecraft:oak_fence",
+        "#minecraft:wooden_fences"
+      ],
+      "x": [
+        "air"
+      ]
+    },
+    "minimum_grade": "primitive",
+    "reservedFaces": [
+      {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "side": "north"
+      }
+    ],
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -1,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -1,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            1,
+            -1,
+            -1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "crank",
+          "offset": [
+            1,
+            -1,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -1,
+            1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            1,
+            -1,
+            1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -1,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            1,
+            -1,
+            -1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            1,
+            -1,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "crank",
+          "offset": [
+            -1,
+            -1,
+            1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -1,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            1,
+            -1,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ]
+    ]
+  },
   "exile_core:ballast_breaker": {
     "controller": "C",
     "layers": [
@@ -3438,7 +3665,8 @@
       "duratium"
     ],
     "ports": {
-      "input": "feed"
+      "input": "feed",
+      "optical": "port"
     },
     "choices": {
       "P": [
@@ -3501,6 +3729,18 @@
           ]
         },
         {
+          "role": "optical",
+          "offset": [
+            0,
+            -2,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
           "role": "input",
           "offset": [
             -1,
@@ -3515,13 +3755,13 @@
         {
           "role": "signal",
           "offset": [
-            0,
+            1,
             -2,
-            -1
+            1
           ],
           "face": [
-            0,
-            -1
+            1,
+            0
           ]
         }
       ],
@@ -3551,6 +3791,18 @@
           ]
         },
         {
+          "role": "optical",
+          "offset": [
+            -1,
+            -2,
+            1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
           "role": "input",
           "offset": [
             1,
@@ -3565,13 +3817,13 @@
         {
           "role": "signal",
           "offset": [
-            -1,
+            1,
             -2,
             1
           ],
           "face": [
-            -1,
-            0
+            0,
+            1
           ]
         }
       ]
@@ -3978,7 +4230,8 @@
     ],
     "ports": {
       "output": "spoil",
-      "drain": "well"
+      "drain": "well",
+      "optical": "port"
     },
     "choices": {
       "P": [
@@ -4054,6 +4307,18 @@
           ]
         },
         {
+          "role": "optical",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
           "role": "drain",
           "offset": [
             1,
@@ -4116,6 +4381,18 @@
           ]
         },
         {
+          "role": "optical",
+          "offset": [
+            1,
+            -3,
+            0
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
           "role": "drain",
           "offset": [
             -1,
@@ -4130,13 +4407,13 @@
         {
           "role": "signal",
           "offset": [
-            1,
-            -3,
-            0
+            -1,
+            0,
+            -1
           ],
           "face": [
-            1,
-            0
+            0,
+            -1
           ]
         }
       ]
@@ -7085,6 +7362,13 @@
     "controller": "L",
     "layers": [
       [
+        "@@@@@",
+        "@   @",
+        "@   @",
+        "@   @",
+        "@@@@@"
+      ],
+      [
         "mgFgm",
         "w   w",
         "T   O",
@@ -7092,7 +7376,7 @@
         "FsLsF"
       ]
     ],
-    "frame": "F",
+    "frame": "@",
     "required": [
       [
         2,
@@ -7101,18 +7385,20 @@
       ]
     ],
     "members": [],
-    "structural": {
-      "F": "frame"
-    },
+    "structural": {},
     "posts": [],
     "blocked": [],
     "grades": [
       "duratium"
     ],
     "ports": {
-      "generator": "power_port"
+      "generator": "power_port",
+      "optical": "laser_port"
     },
     "choices": {
+      "F": [
+        "oritech:reactor_wall"
+      ],
       "L": [
         "exile_core:injection_lens"
       ],
@@ -7141,8 +7427,20 @@
         {
           "role": "panel",
           "offset": [
-            -2,
+            2,
+            -1,
+            0
+          ],
+          "face": [
             0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -1,
             0
           ],
           "face": [
@@ -7154,8 +7452,8 @@
           "role": "generator",
           "offset": [
             2,
-            0,
-            0
+            -1,
+            -2
           ],
           "face": [
             1,
@@ -7163,11 +7461,23 @@
           ]
         },
         {
-          "role": "generator",
+          "role": "signal",
           "offset": [
             -2,
+            -1,
+            -4
+          ],
+          "face": [
             0,
-            0
+            -1
+          ]
+        },
+        {
+          "role": "optical",
+          "offset": [
+            -2,
+            -1,
+            -2
           ],
           "face": [
             -1,
@@ -7180,7 +7490,19 @@
           "role": "panel",
           "offset": [
             2,
+            -1,
+            0
+          ],
+          "face": [
             0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -1,
             0
           ],
           "face": [
@@ -7191,12 +7513,12 @@
         {
           "role": "generator",
           "offset": [
-            -2,
-            0,
-            0
+            2,
+            -1,
+            -2
           ],
           "face": [
-            -1,
+            1,
             0
           ]
         },
@@ -7204,12 +7526,36 @@
           "role": "generator",
           "offset": [
             2,
-            0,
-            0
+            -1,
+            -4
           ],
           "face": [
             1,
             0
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            1,
+            -1,
+            -4
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "optical",
+          "offset": [
+            0,
+            -1,
+            0
+          ],
+          "face": [
+            0,
+            1
           ]
         }
       ]
@@ -8522,7 +8868,9 @@
         "#exile_core:quarried_stone"
       ],
       "C": [
-        "exile_core:riddle_mesh"
+        "exile_core:riddle_mesh",
+        "exile_core:copper_sifter_mesh",
+        "exile_core:iron_sifter_mesh"
       ],
       "a": [
         "minecraft:stripped_oak_log",
@@ -13015,6 +13363,416 @@
       ]
     ]
   },
+  "exile_core:millstone_basin": {
+    "controller": "H",
+    "layers": [
+      [
+        " FFF ",
+        "FSSSF",
+        "FSSSF",
+        "FSSSF",
+        " FFF "
+      ],
+      [
+        " BBB ",
+        "BXXXB",
+        "IRARO",
+        "BXXXB",
+        " BPB "
+      ],
+      [
+        "     ",
+        " XXX ",
+        " XHX ",
+        " XXX ",
+        "     "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "frame"
+    },
+    "posts": [],
+    "blocked": [],
+    "grades": [
+      "primitive",
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "hopper",
+      "output": "sifter"
+    },
+    "choices": {
+      "S": [
+        "minecraft:smooth_stone"
+      ],
+      "B": [
+        "minecraft:stone_bricks"
+      ],
+      "I": [
+        "minecraft:stripped_oak_log"
+      ],
+      "O": [
+        "minecraft:iron_bars"
+      ],
+      "P": [
+        "minecraft:polished_andesite"
+      ],
+      "R": [
+        "exile_core:mill_runner"
+      ],
+      "A": [
+        "create:andesite_casing"
+      ],
+      "H": [
+        "create:gearbox"
+      ],
+      "X": [
+        "air"
+      ]
+    },
+    "minimum_grade": "primitive",
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -2,
+            2
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -2,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            2,
+            -2,
+            -1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -2,
+            0
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            -1,
+            -2,
+            -2
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -2,
+            -2
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -2,
+            2
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            0,
+            -2,
+            -2
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            0,
+            -2,
+            2
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            -2,
+            -2,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:millstone_basin_wide": {
+    "controller": "H",
+    "layers": [
+      [
+        " FFFFF ",
+        "FSSSSSF",
+        "FSSSSSF",
+        "FSSSSSF",
+        "FSSSSSF",
+        "FSSSSSF",
+        " FFFFF "
+      ],
+      [
+        " BBBBB ",
+        "BXXRXXB",
+        "BXXXXXB",
+        "IRXAXRO",
+        "BXXXXXB",
+        "BXXRXXB",
+        " BBPBB "
+      ],
+      [
+        "       ",
+        " XXXXX ",
+        " XXXXX ",
+        " XXHXX ",
+        " XXXXX ",
+        " XXXXX ",
+        "       "
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "frame"
+    },
+    "posts": [],
+    "blocked": [],
+    "grades": [
+      "primitive",
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "hopper",
+      "output": "sifter"
+    },
+    "choices": {
+      "S": [
+        "minecraft:smooth_stone"
+      ],
+      "B": [
+        "minecraft:stone_bricks"
+      ],
+      "I": [
+        "minecraft:stripped_oak_log"
+      ],
+      "O": [
+        "minecraft:iron_bars"
+      ],
+      "P": [
+        "minecraft:polished_andesite"
+      ],
+      "R": [
+        "exile_core:mill_runner"
+      ],
+      "A": [
+        "create:andesite_casing"
+      ],
+      "H": [
+        "create:gearbox"
+      ],
+      "X": [
+        "air"
+      ]
+    },
+    "minimum_grade": "primitive",
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -2,
+            3
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -2,
+            -2
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            3,
+            -2,
+            -2
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -3,
+            -2,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            -2,
+            -2,
+            -3
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -2,
+            -2,
+            -3
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -2,
+            -2,
+            3
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            -1,
+            -2,
+            -3
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -2,
+            3
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            -3,
+            -2,
+            -2
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ]
+    ]
+  },
   "exile_core:observatory": {
     "controller": "C",
     "layers": [
@@ -15492,7 +16250,8 @@
     "ports": {
       "input": "inlet",
       "output": "outlet",
-      "drain": "water"
+      "drain": "water",
+      "optical": "valve"
     },
     "choices": {
       "T": [
@@ -15577,6 +16336,18 @@
           ]
         },
         {
+          "role": "optical",
+          "offset": [
+            -2,
+            -1,
+            -2
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
           "role": "input",
           "offset": [
             -3,
@@ -15591,7 +16362,7 @@
         {
           "role": "signal",
           "offset": [
-            -2,
+            -3,
             -1,
             -2
           ],
@@ -15651,6 +16422,18 @@
           ]
         },
         {
+          "role": "optical",
+          "offset": [
+            -3,
+            -1,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
           "role": "input",
           "offset": [
             -1,
@@ -15665,13 +16448,13 @@
         {
           "role": "signal",
           "offset": [
-            -3,
-            -1,
-            -1
-          ],
-          "face": [
+            0,
             -1,
             0
+          ],
+          "face": [
+            0,
+            1
           ]
         }
       ]
@@ -15883,6 +16666,193 @@
           ],
           "face": [
             -1,
+            0
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:rocker_box": {
+    "controller": "C",
+    "layers": [
+      [
+        "BBB"
+      ],
+      [
+        "SCS"
+      ]
+    ],
+    "frame": "S",
+    "required": [],
+    "members": [],
+    "structural": {
+      "S": "frame"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        0,
+        1,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "grades": [
+      "primitive",
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "plate",
+      "output": "bed",
+      "crank": "plate"
+    },
+    "choices": {
+      "B": [
+        "minecraft:cobblestone",
+        "minecraft:stone",
+        "#c:cobblestones"
+      ],
+      "C": [
+        "exile_core:rocker_box"
+      ]
+    },
+    "minimum_grade": "primitive",
+    "reservedFaces": [
+      {
+        "at": [
+          0,
+          1,
+          0
+        ],
+        "side": "north"
+      }
+    ],
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "crank",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "crank",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            1,
             0
           ]
         }

@@ -1,0 +1,101 @@
+{
+  "controller": "C",
+  "layers": [
+    [
+      "SBS",
+      "BBB",
+      "SBS"
+    ],
+    [
+      "xxx",
+      "xCx",
+      "xxx"
+    ],
+    [
+      "   ",
+      " P ",
+      "   "
+    ]
+  ],
+  "keys": {
+    "B": [
+      "minecraft:cobblestone",
+      "minecraft:stone",
+      "#c:cobblestones"
+    ],
+    "S": [
+      "minecraft:cobblestone",
+      "minecraft:stone",
+      "#c:cobblestones"
+    ],
+    "C": "exile_core:spalling_stone",
+    "P": [
+      "minecraft:oak_fence",
+      "#minecraft:wooden_fences"
+    ],
+    "x": "air"
+  },
+  "form": {
+    "parts": {
+      "B": "bed",
+      "S": "frame",
+      "C": "plate",
+      "P": "pivot"
+    },
+    "control": {
+      "part": "plate",
+      "face": "south"
+    },
+    "process": {
+      "input": "minecraft:raw_copper",
+      "cost": 1,
+      "recovery": 60,
+      "output": "create:crushed_raw_copper",
+      "count": 1
+    },
+    "mechanism": "mill",
+    "model": "exile_core:formed/arrastra",
+    "body": {
+      "scale": 1.0167,
+      "at": [
+        8,
+        6,
+        8.6
+      ]
+    },
+    "signature": {
+      "part": "sweep",
+      "model": "exile_core:formed/arrastra_sweep",
+      "pivot": [
+        8,
+        14,
+        8
+      ],
+      "axis": "y",
+      "motion": "spin",
+      "scale": 1
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/arrastra_gate",
+        "slide": "$pulse",
+        "axis": "y",
+        "step": 1.5
+      },
+      {
+        "model": "exile_core:formed/arrastra_live",
+        "when": [
+          "until:stroke_ready"
+        ],
+        "lit": true
+      }
+    ]
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 0
+  },
+  "properties": {
+    "strike_controller": true
+  }
+}

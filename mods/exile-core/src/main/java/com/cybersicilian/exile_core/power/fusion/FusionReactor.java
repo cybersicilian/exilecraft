@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.multiblock.form.FrameDelivery;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.FormedBeams;
+import com.cybersicilian.exile_core.multiblock.form.FusionServices;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -100,8 +101,18 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
 
     private static final int MAX_RINGS = 3;
     static int rings(FormedMachine m) { return Math.min(MAX_RINGS, 1 + Bays.count(m)); }
+
+    /** An interrupted burn keeps paid tritium on the original ring count. Ignition is separate. */
+    static int remaining(FormedMachine m) {
+        return Math.max(1, m.data().getInt("lit_rings")) == rings(m) ? Math.max(0, m.data().getInt(BURN)) : 0;
+    }
     static long ignition(FormedMachine m) { return ServiceWork.cost(m, igniteFe() * rings(m)); }
     static long capacity(FormedMachine m) { return bufferCap() * rings(m); }
+
+    /** Only the registered beam sink at the actual lens calls this. */
+    public static long beamLimit(FormedMachine m,long rated) {
+        return FusionServices.installed(m)?FusionServices.beamCapacity(m,rated,ignition(m)):rated;
+    }
 
     public static boolean lit(FormedMachine m) { return m.data().getBoolean(LIT); }
 
@@ -135,16 +146,21 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
     /** The fuel at the fuel port: the breeder against it, or none. */
     public static Fuel fuel(FormedMachine m) {
         return breeder(m).<Fuel>map(b -> new Fuel() {
-            @Override public int held() { return DaylightBreeder.tritium(b); }
+            @Override public int held() {
+                if (breeder(m).orElse(null)!=b) return 0;
+                return FusionServices.available(m,DaylightBreeder.tritium(b));
+            }
 
-            @Override public int draw(int n) { return DaylightBreeder.draw(b, n); }
+            @Override public int draw(int n) {
+                return n>0 && held()>=n?DaylightBreeder.draw(b,n):0;
+            }
         }).orElse(Fuel.NONE);
     }
 
     /** Why the plasma can't be lit now, or empty when it can: no beam charge for the ignition, or no tritium at hand. */
     public static Optional<Why> cannotIgnite(FormedMachine m, Fuel fuel) {
         if (beam(m) < ignition(m)) return Optional.of(Why.MISSING);
-        return fuel.held() >= rings(m) ? Optional.empty() : Optional.of(Why.MISSING);
+        return remaining(m) > 0 || fuel.held() >= rings(m) ? Optional.empty() : Optional.of(Why.MISSING);
     }
 
     /** Lights the plasma, spending the ignition's beam charge. True if it lit (or was lit). */
@@ -152,10 +168,18 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
         if (!MachineSettings.running(m)) return false;
         if (lit(m)) return true;
         if (cannotIgnite(m, fuel).isPresent() || !(m instanceof BlockEntity be)) return false;
-        BeamCharge.drain(be, ignition(m));
+        int paid = remaining(m);
+        long cost = ignition(m);
+        long debited = BeamCharge.drain(be, cost);
+        if (debited != cost) {
+            BeamCharge.fill(be, debited, cost);
+            return false;
+        }
         m.data().putInt("lit_rings", rings(m));
         m.data().putBoolean(LIT, true);
-        m.data().putInt(BURN, 0);
+        m.data().putInt(BURN, paid);
+        FusionMotion.local(m, "fusion_ignite", LASER_PORT, rings(m), cost);
+        FusionMotion.observe(m, fuel);
         m.changed();
         m.level().playSound(null, m.controllerPos(), SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 0.6f);
         return true;
@@ -171,6 +195,7 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
         if (rings != Math.max(1, m.data().getInt("lit_rings"))) {
             m.data().putBoolean(LIT, false);
             m.data().putInt(BURN, 0);
+            FusionMotion.stopped(m, "refit");
             m.changed();
             return 0;
         }
@@ -180,11 +205,13 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
         if (burn <= 0) {
             if (fuel.held() < rings || fuel.draw(rings) != rings) {
                 m.data().putBoolean(LIT, false);
+                FusionMotion.stopped(m, "no_tritium");
                 m.changed();
                 m.level().playSound(null, m.controllerPos(), SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 1f, 0.6f);
                 return 0;
             }
             burn += burnTicks();
+            FusionMotion.local(m, "fusion_fuel", FUEL_PORT, rings, burn);
             MachineRecord.add(m, rings);
         }
         long rate = (long) fePerTick() * rings;
@@ -192,6 +219,7 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
         m.data().putInt(BURN, burn - run);
         long made = Math.min(space, run * rate);
         if (made > 0) m.data().putLong(ENERGY, energy(m) + made);
+        FusionMotion.generated(m, run, made);
         m.changed();
         return Math.max(0, made);
     }
@@ -199,7 +227,14 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
     /** Gives the buffer to what touches the power port, face by face; returns what went out. */
     static long push(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level) || energy(m) <= 0) return 0;
-        if (FrameDelivery.routed(m)) return FrameDelivery.energy(m, ENERGY);
+        if (FrameDelivery.routed(m)) {
+            int fed = FrameDelivery.energy(m, ENERGY);
+            if (fed > 0) {
+                FusionMotion.exported(m, fed);
+                m.changed();
+            }
+            return fed;
+        }
         Optional<BlockPos> port = cell(m, POWER_PORT);
         if (port.isEmpty()) return 0;
         long given = 0;
@@ -209,13 +244,23 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
             if (FormedParts.master(level, n).filter(x -> x.controllerPos().equals(m.controllerPos())).isPresent()) continue;   // its own frame
             IEnergyStorage sink = level.getCapability(Capabilities.EnergyStorage.BLOCK, n, d.getOpposite());
             if (sink == null || !sink.canReceive()) continue;
-            int took = sink.receiveEnergy((int) Math.min(Integer.MAX_VALUE, energy(m)), false);
-            if (took <= 0) continue;
-            m.data().putLong(ENERGY, energy(m) - took);
+            // Reserve before invoking an external sink, as for the fitted generator.
+            int offer = (int) Math.min(Integer.MAX_VALUE, energy(m));
+            if (offer < 1) break;
+            int took = 0;
+            m.data().putLong(ENERGY, energy(m) - offer);
+            try {
+                took = Math.clamp(sink.receiveEnergy(offer, false), 0, offer);
+            } finally {
+                if (took < offer) m.data().putLong(ENERGY, energy(m) + offer - took);
+            }
             given += took;
             if (energy(m) <= 0) break;
         }
-        if (given > 0) m.changed();
+        if (given > 0) {
+            FusionMotion.exported(m, given);
+            m.changed();
+        }
         return given;
     }
 
@@ -226,16 +271,18 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         if (Math.floorMod(level.getGameTime() + m.controllerPos().asLong(), CHECK_TICKS) != 0) return;
+        var fuel = fuel(m);
         if (MachineSettings.running(m)) {
-            var fuel = fuel(m);
             if (!lit(m) && MachineSettings.get(m, IGNITION) == 1 && energy(m) < capacity(m)) ignite(m, fuel);
             // Check ring continuity even when the buffer is full.
             burn(m, CHECK_TICKS, fuel);
         } else if (lit(m)) {   // held: the plasma is let go
             m.data().putBoolean(LIT, false);
+            FusionMotion.stopped(m, "held");
             m.changed();
         }
         push(m);
+        if (FusionMotion.observe(m, fuel)) m.changed();
     }
 
     @Override
@@ -289,6 +336,7 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
             int out = (int) Math.max(0, Math.min(toExtract, energy(m)));
             if (!simulate && out > 0) {
                 m.data().putLong(ENERGY, energy(m) - out);
+                FusionMotion.exported(m, out);
                 m.changed();
             }
             return out;
@@ -318,10 +366,14 @@ public final class FusionReactor implements FormedBehaviour, MachinePanelSource 
 
     @Override public MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        var fault=FusionServices.fault(m);
+        if (fault!=null) return fault;
         if (energy(m) >= capacity(m)) return PanelReadings.full(m, POWER_PORT);
+        if (remaining(m) == 0 && fuel(m).held() < rings(m)) return PanelReadings.need(m, FUEL_PORT, Items.AIR, "tritium_low", rings(m));
         if (lit(m)) return PanelReadings.state(MachinePanel.Kind.WORKING, "generating", PhysicalUnits.output(fePerTick() * (long) rings(m)));
-        if (fuel(m).held() < rings(m)) return PanelReadings.need(m, FUEL_PORT, Items.AIR, "tritium_low", rings(m));
-        if (beam(m) < ignition(m)) return PanelReadings.need(m, LASER_PORT, Items.AIR, "charge", PhysicalUnits.stored(ignition(m)));
+        if (beam(m) < ignition(m))
+            return PanelReadings.powerShortage(m,
+                    PanelReadings.need(m, LASER_PORT, Items.AIR, "charge", PhysicalUnits.stored(ignition(m))));
         return PanelReadings.state(MachinePanel.Kind.IDLE, "ignite")
                 .pointing(PanelReadings.at(m, LASER_PORT), ItemStack.EMPTY);
     }

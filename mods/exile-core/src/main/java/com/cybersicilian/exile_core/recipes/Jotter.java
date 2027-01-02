@@ -59,7 +59,7 @@ public final class Jotter {
     private static void project() {
         read();
         if (projected == edition && discoveries == Catalogue.generation()) return;
-        visibleMarks = marks.stream().filter(Known::visible).toList();
+        visibleMarks = marks.stream().filter(t -> !RecipeBook.hidden(t)).toList();
         visibleGoals = goals.stream().filter(g -> Known.visible(g.thing())).toList();
         projected = edition;
         discoveries = Catalogue.generation();
@@ -81,7 +81,7 @@ public final class Jotter {
     }
 
     /** The things last looked up, newest first; forgotten when the game closes. */
-    public static List<Thing> looked() { return looked.stream().filter(Known::visible).toList(); }
+    public static List<Thing> looked() { return looked.stream().filter(t -> !RecipeBook.hidden(t)).toList(); }
 
     public static void look(Thing t) {
         looked.removeIf(m -> m.key().equals(t.key()));

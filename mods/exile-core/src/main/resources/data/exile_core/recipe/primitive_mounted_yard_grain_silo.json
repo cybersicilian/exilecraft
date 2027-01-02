@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "ABA"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:wooden_frame"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:woven_panel"
+    },
+    "B": {
+      "item": "exile_core:wooden_frame"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_grain_silo",
+    "count": 1
+  }
+}

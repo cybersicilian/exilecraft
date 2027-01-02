@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASSA",
+    "BCDB",
+    "PPPP"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:filter"
+    },
+    "B": {
+      "item": "create:fluid_valve"
+    },
+    "D": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yard_gas_wash_plant",
+    "count": 1
+  }
+}

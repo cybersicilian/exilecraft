@@ -62,15 +62,21 @@ final class GantryCrops {
     static final TagKey<Block> AGED =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "gantry_crops"));
 
-    private GantryCrops() {}
+    @Nullable private final GantryLoad load;
+
+    GantryCrops(@Nullable GantryLoad load) { this.load = load; }
 
     /** Reaps whatever is ripe at {@code p} into the bin; false when nothing was. */
     static boolean reap(ServerLevel level, BlockPos p, IItemHandler bin) {
+        return new GantryCrops(null).harvest(level, p, bin);
+    }
+
+    boolean harvest(ServerLevel level, BlockPos p, IItemHandler bin) {
         BlockState state = level.getBlockState(p);
         if (state.is(HarvestEvents.ON_USE)) return ripe(state) && pick(level, p, state, bin);   // first: tomatoes are CropBlocks that are picked
         if (state.getBlock() instanceof CropBlock crop)
             return crop.isMaxAge(state) && replant(level, p, bin, state, crop.getCloneItemStack(level, p, state).getItem(), crop.getStateForAge(0));
-        if (state.getBlock() instanceof AttachedStemBlock) return fruit(level, p.relative(state.getValue(AttachedStemBlock.FACING)), bin);
+        if (state.getBlock() instanceof AttachedStemBlock) return fruit(level, GantryPass.crop(p, state), bin, state);
         if (state.is(AGED) && !(state.getBlock() instanceof StemBlock) && !state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
             Optional<IntegerProperty> age = age(state);
             if (age.isEmpty() || state.getValue(age.get()) < top(age.get())) return false;
@@ -81,15 +87,21 @@ final class GantryCrops {
 
     /** Sows the empty cell at {@code p} with the first plantable item in the bin that will grow there. */
     static boolean sow(ServerLevel level, BlockPos p, IItemHandler bin) {
+        return new GantryCrops(null).plant(level, p, bin);
+    }
+
+    boolean plant(ServerLevel level, BlockPos p, IItemHandler bin) {
         if (!level.getBlockState(p).isAir() || besideStem(level, p)) return false;
         for (int i = 0; i < bin.getSlots(); i++) {
             ItemStack s = bin.getStackInSlot(i);
             if (!(s.getItem() instanceof BlockItem bi) || !sowable(bi.getBlock().defaultBlockState())) continue;
             BlockState plant = bi.getBlock().defaultBlockState();
             if (!plant.canSurvive(level, p)) continue;
+            var expected = s.copyWithCount(1);
             ItemStack one = bin.extractItem(i, 1, false);
             if (one.isEmpty()) continue;
-            if (!level.setBlockAndUpdate(p, plant)) {
+            if (one.getCount() != 1 || !ItemStack.isSameItemSameComponents(expected, one) || !level.getBlockState(p).isAir()
+                    || !level.setBlockAndUpdate(p, plant)) {
                 store(level, p, bin, List.of(one));
                 return false;
             }
@@ -111,7 +123,7 @@ final class GantryCrops {
     }
 
     /** Takes the ripe plant's drops, keeps one seed back to replant it (from the bin if the drops held none). */
-    private static boolean replant(ServerLevel level, BlockPos p, IItemHandler bin, BlockState ripe, Item seed, BlockState young) {
+    private boolean replant(ServerLevel level, BlockPos p, IItemHandler bin, BlockState ripe, Item seed, BlockState young) {
         List<ItemStack> drops = new ArrayList<>(Block.getDrops(ripe, level, p, null));
         var traits = ExileServices.cropTraits();
         if (!(ripe.getBlock() instanceof CropBlock && traits.plantPinned(level, p, young, seed))) {
@@ -124,7 +136,9 @@ final class GantryCrops {
                 int slot = find(bin, seed);
                 if (slot >= 0) one = bin.extractItem(slot, 1, false);
             }
-            if (!level.setBlockAndUpdate(p, one.isEmpty() ? Blocks.AIR.defaultBlockState() : young)) {
+            if ((!one.isEmpty() && (one.getCount() != 1 || !one.is(seed)))
+                    || level.getBlockState(p) != ripe
+                    || !level.setBlockAndUpdate(p, one.isEmpty() ? Blocks.AIR.defaultBlockState() : young)) {
                 if (fromBin && !one.isEmpty()) store(level, p, bin, List.of(one));
                 return false;
             }
@@ -136,9 +150,12 @@ final class GantryCrops {
     }
 
     /** Breaks a stem's fruit into the bin; the stem turns back to a growing stem on its own. */
-    private static boolean fruit(ServerLevel level, BlockPos at, IItemHandler bin) {
+    private boolean fruit(ServerLevel level, BlockPos at, IItemHandler bin, BlockState stem) {
+        if (!level.hasChunkAt(at)) return false;
         BlockState f = level.getBlockState(at);
-        if (f.isAir()) return false;
+        if (f.isAir() || f.hasBlockEntity()
+                || (stem.is(Blocks.ATTACHED_MELON_STEM) && !f.is(Blocks.MELON))
+                || (stem.is(Blocks.ATTACHED_PUMPKIN_STEM) && !f.is(Blocks.PUMPKIN))) return false;
         List<ItemStack> drops = new ArrayList<>(Block.getDrops(f, level, at, null));
         if (!level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState())) return false;
         if (bin instanceof WorkPass.Tray tray) tray.from(at);
@@ -151,7 +168,7 @@ final class GantryCrops {
      * Lets the plant pick itself as a bare hand's click would, then gathers what it dropped: only the items that were not
      * lying within a block of it before the click, so nothing else on the ground is swept into the bin.
      */
-    private static boolean pick(ServerLevel level, BlockPos p, BlockState state, IItemHandler bin) {
+    private boolean pick(ServerLevel level, BlockPos p, BlockState state, IItemHandler bin) {
         AABB near = new AABB(p).inflate(1.0);
         Set<Integer> lying = new HashSet<>();
         for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, near)) lying.add(e.getId());
@@ -164,16 +181,21 @@ final class GantryCrops {
         for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, near, e -> e.isAlive() && !lying.contains(e.getId()))) {
             ItemStack left = ItemHandlerHelper.insertItemStacked(bin, e.getItem().copy(), false);
             if (left.isEmpty()) e.discard();
-            else e.setItem(left);
+            else if (load != null) {
+                load.keep(p, left);
+                e.discard();
+            } else e.setItem(left);
         }
         return true;
     }
 
-    private static void store(ServerLevel level, BlockPos p, IItemHandler bin, List<ItemStack> drops) {
+    private void store(ServerLevel level, BlockPos p, IItemHandler bin, List<ItemStack> drops) {
         for (ItemStack d : drops) {
             if (d.isEmpty()) continue;
             ItemStack left = ItemHandlerHelper.insertItemStacked(bin, d, false);
-            if (!left.isEmpty()) Block.popResource(level, p, left);
+            if (left.isEmpty()) continue;
+            if (load != null) load.keep(p, left);
+            else Block.popResource(level, p, left);
         }
     }
 

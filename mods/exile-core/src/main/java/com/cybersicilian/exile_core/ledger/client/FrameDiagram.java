@@ -6,6 +6,7 @@ import static com.cybersicilian.exile_core.ledger.client.LedgerScreen.*;
 
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile_core.multiblock.FrameGuide;
+import com.cybersicilian.exile_core.multiblock.form.RetrofitPlans;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -37,10 +38,14 @@ final class FrameDiagram {
     }
 
     private final Inlay inlay;
-    FrameDiagram(FrameGuide frame) { this(frame,null); }
+    final FittingRoute fittings;
+    FrameDiagram(FrameGuide frame) { this(frame,null,null); }
+    FrameDiagram(FrameGuide frame, Inlay inlay) { this(frame,inlay,null); }
 
-    FrameDiagram(FrameGuide frame, Inlay inlay) {
+    FrameDiagram(FrameGuide frame, Inlay inlay, FittingRoute fittings) {
         this.inlay = inlay;
+        this.fittings = fittings;
+        if (fittings != null) for (var mark : fittings.marks()) materials.fitting(mark.stack());
         this.frame = frame;
         layout = com.cybersicilian.exile_core.multiblock.ConstructionOrders.layout(frame);
         Map<Character, Integer> total = new HashMap<>();
@@ -63,12 +68,38 @@ final class FrameDiagram {
             tip.add(name);
             int cells = total.getOrDefault(key, 0);
             tip.add(tr("frames.total", cells));
+            if (frame.family().equals("millstone_basin")) {
+                String note=switch (key) {
+                    case 'R' -> "runner";
+                    case 'O' -> "out";
+                    case 'I' -> "input";
+                    case 'X' -> "clear";
+                    case 'H' -> "drive";
+                    default -> "";
+                };
+                if (!note.isEmpty()) tip.add(Component.translatable("exile_core.millstone_basin."+note+"_hint"));
+            }
             var provider = inlay == null ? LedgerClient.blueprints : null;
             var exact = provider == null ? null : provider.state(frame.id(), key);
             var state = exact == null ? block.defaultBlockState() : exact;
-            if (block != Blocks.AIR || !choice.isEmpty() && !"minecraft:air".equals(choice)
+            if (RetrofitPlans.is(frame.id()) && key == RetrofitPlans.ANCHOR) {
+                tip.add(RetrofitPlans.post(frame.id()) ?
+                        Component.translatableWithFallback("exile_core.ledger.frames.post", "Aim at the side to watch") :
+                        Component.translatableWithFallback("exile_core.ledger.frames.anchor","Existing controller • aim here"));
+                if (RetrofitPlans.post(frame.id())) {
+                    tip.add(ServicePostNotes.hint(frame.family()));
+                    tip.add(Component.translatableWithFallback("exile_core.ledger.frames.service_feed",
+                            "Supply the station separately. Keep its approach clear."));
+                    tip.add(Component.translatableWithFallback("exile_core.ledger.frames.post_wire",
+                            "Signal Wire reports readings only."));
+                }
+            } else if (block != Blocks.AIR || !choice.isEmpty() && !"minecraft:air".equals(choice)
                     || choice.isEmpty() && material.options().stream()
                     .noneMatch(m -> m.kind() == BlockMatcher.Kind.ANY || m.kind() == BlockMatcher.Kind.AIR)) {
+                if (block instanceof com.cybersicilian.exile_core.multiblock.form.MachineFrame) {
+                    tip.add(tr("frames.direct"));
+                    tip.add(tr("frames.branch"));
+                }
                 int units = materials.add(state, icon, cells, provider != null && !provider.automatic(state), exact != null);
                 if (block == Blocks.WATER && exact == null) tip.add(tr("frames.current"));
                 else if (units != cells) tip.add(tr("frames.units", units));
@@ -80,6 +111,13 @@ final class FrameDiagram {
             }
             tiles.put(key, new Tile(name, icon, FrameMaterials.withSource(icon, tip)));
         });
+    }
+
+    FrameDiagram refit(FittingRoute route) {
+        var changed = new FrameDiagram(frame,inlay,route);
+        changed.colStart = colStart;
+        changed.rowStart = rowStart;
+        return changed;
     }
 
     static Component nameOf(String id) {
@@ -139,7 +177,8 @@ final class FrameDiagram {
                     c.g().pose().popPose();
                 }
                 if (inlay != null) inlay.mark(c,left,at,cell,rowStart + z,key);
-                c.hot().add(left, at, cell, cell, LedgerRecipes.making(tile.icon()), tile.tip());
+                var tip = fittings == null ? tile.tip() : fittings.mark(c,left,at,cell,colStart+col,layer,rowStart+z,tile.tip());
+                c.hot().add(left, at, cell, cell, LedgerRecipes.making(tile.icon()), tip);
             }
         }
         Component front = inlay == null ? tr("frames.front") : inlay.edge();
@@ -151,7 +190,7 @@ final class FrameDiagram {
             i++;
             Tile tile = tiles.get(entry.getKey());
             if (tile == null) continue;
-            c.text(Component.literal(entry.getKey().toString()), left, at, RED_INK);
+            if (entry.getKey() < 128) c.text(Component.literal(entry.getKey().toString()), left, at, RED_INK);
             icon(c.g(), tile.icon(), left + 8, at - 2, 12);
             String line = entry.getValue() + "× " + tile.label().getString();
             c.g().drawString(c.font(), c.font().plainSubstrByWidth(line, colWidth - 25), left + 22, at, INK, false);

@@ -4,9 +4,11 @@ import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
 import com.cybersicilian.exile_core.compat.KineticSpeed;
+import com.cybersicilian.exile_core.compat.FormedStress;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.CycleRemainder;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
@@ -23,10 +25,12 @@ import com.cybersicilian.exile_tinkers.forge.ForgeTable;
 import com.cybersicilian.exile_tinkers.forge.Heat;
 import com.cybersicilian.exile_tinkers.forge.Smith;
 import com.cybersicilian.exile_tinkers.forge.Work;
+import com.cybersicilian.exile_tinkers.forge.WorkpieceBlock;
 import com.cybersicilian.exile_tinkers.forge.WorkpieceBlockEntity;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,6 +40,10 @@ import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.core.registries.BuiltInRegistries;
+import com.cybersicilian.exile_core.multiblock.form.FormedPartBlockEntity;
+import com.cybersicilian.exile.rules.multiblock.form.FormLayout;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -82,10 +90,13 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
     static final int HEAT_STEP = 4;
     /** One blow per cam turn: ticks per minute over RPM. */
     static final float TICKS_PER_MINUTE = 1200f;
+    /** Drive load in Create stress units per RPM while the cam and bellows run. */
+    static final float STRESS = 8f;
 
     @SubscribeEvent
     static void setup(FMLCommonSetupEvent event) {
         FormBehaviours.register(ID, new TripHammerForge());
+        MachineActivity.serverOnly(ID, SmithyHub.JOBS);
     }
 
     /** Read at rest while a player looks (cue/Tell, #2624): the forge and bellows show how hot the hearth burns, as a click shows. */
@@ -97,12 +108,52 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
         return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.HEAT, hearth(machine).celsius() / HeatLevel.HOT.celsius()));
     }
 
+    private static final String ALIGNED = "trip_aligned_v1";
+    private static final ResourceLocation FAN = ResourceLocation.fromNamespaceAndPath("create", "encased_fan");
+
+    /** New framed installations must put the cam on the front-back axis and point the fan at the hearth. */
+    @Override
+    public boolean canForm(Level level, BlockPos controller, FormLayout layout, boolean framed) {
+        if (!framed) return true;
+        var shaft = level.getBlockState(controller);
+        var fans = layout.cellsOf(BELLOWS);
+        var forges = layout.cellsOf(FORGE);
+        if (fans.size() != 1 || forges.size() != 1) return false;
+        var fanCell = fans.get(0);
+        var forgeCell = forges.get(0);
+        BlockPos fan = controller.offset(fanCell.dx(), fanCell.dy(), fanCell.dz());
+        Direction towardHearth = Direction.fromDelta(forgeCell.dx() - fanCell.dx(),
+                forgeCell.dy() - fanCell.dy(), forgeCell.dz() - fanCell.dz());
+        var fanState = level.getBlockState(fan);
+        var front = layout.cellsOf(SHAFT);
+        if (front.size() != 1 || towardHearth == null) return false;
+        // The controller axis follows the pattern's front/back direction, perpendicular to the fan.
+        Direction.Axis camAxis = towardHearth.getAxis() == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
+        return shaft.hasProperty(BlockStateProperties.AXIS) && shaft.getValue(BlockStateProperties.AXIS) == camAxis
+                && fanState.hasProperty(BlockStateProperties.FACING)
+                && fanState.getValue(BlockStateProperties.FACING) == towardHearth;
+    }
+
     @Override
     public ItemInteractionResult use(FormedMachine machine, String part, Player player, InteractionHand hand,
                                      ItemStack stack, BlockHitResult hit) {
         boolean ours = part.equals(FORGE) || part.equals(BELLOWS);
         if (!(player instanceof ServerPlayer smith)) {
             return ours ? ItemInteractionResult.SUCCESS : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        // Sneak-use a new fan on the formed bellows to exchange the paid component in place.
+        if (part.equals(BELLOWS) && machine.data().getBoolean(ALIGNED) && smith.isShiftKeyDown()
+                && stack.is(BuiltInRegistries.ITEM.get(FAN))
+                && machine.level().getBlockEntity(hit.getBlockPos()) instanceof FormedPartBlockEntity bellows
+                && BuiltInRegistries.BLOCK.getKey(bellows.original().getBlock()).equals(FAN)) {
+            if (bellows.replaceOriginalWithFreshSameBlock()) {
+                if (!smith.getAbilities().instabuild) {
+                    stack.shrink(1);
+                    ItemStack old = new ItemStack(BuiltInRegistries.ITEM.get(FAN));
+                    if (!smith.getInventory().add(old)) smith.drop(old, false);
+                }
+                return ItemInteractionResult.SUCCESS;
+            }
         }
         if (part.equals(FORGE) && heat(machine, smith, hand, hit.getBlockPos())) {
             return ItemInteractionResult.SUCCESS;
@@ -122,6 +173,10 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
     @Override
     public void formed(FormedMachine machine) {
         CompoundTag data = machine.data();
+        // This marker is only written during new formation; old saves keep their original behavior.
+        if (machine instanceof FormedMasterBlockEntity master
+                && master.originals().values().stream().anyMatch(s -> s.getBlock() instanceof
+                    com.cybersicilian.exile_core.multiblock.form.MachineFrame)) data.putBoolean(ALIGNED, true);
         data.putFloat(ARM, 0f);
         data.putInt(PERIOD, 0);
         data.putLong(STRUCK, machine.level().getGameTime());
@@ -130,26 +185,42 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
 
     @Override
     public void unforming(FormedMachine machine) {
+        FormedStress.set(machine.level(), drive(machine), machine.controllerPos(), 0f);
         SmithyHub.unforming(machine);
     }
 
     @Override
+    public void unloaded(FormedMachine machine) {
+        FormedStress.set(machine.level(), drive(machine), machine.controllerPos(), 0f);
+    }
+
+    @Override
     public void serverTick(FormedMachine machine) {
+        BlockPos drivePos = drive(machine);
+        Direction toward = Direction.fromDelta(machine.controllerPos().getX() - drivePos.getX(), 0,
+                machine.controllerPos().getZ() - drivePos.getZ());
+        boolean connected = KineticSpeed.shaft(machine.level(), drivePos, toward, false) != 0f;
+        if (machine.data().getBoolean(ALIGNED)) FormedStress.set(machine.level(), drivePos, machine.controllerPos(),
+                MachineSettings.running(machine) && connected ? STRESS : 0f);
         SmithyHub.tick(machine);
         CompoundTag data = machine.data();
         long now = machine.level().getGameTime();
         if (Math.floorMod(now, UPGRADE_TICKS) == 0) data.putDouble(WORK_TIME, upgrades(machine).stats().workTime());
+        float drive = speed(machine);
         double interval = MachineSettings.running(machine)
-                ? intervalTicks(speed(machine), MachineSettings.get(machine, TripHammerPanel.PACE) + 1, workTime(data)) : 0;
+                ? intervalTicks(drive, MachineSettings.get(machine, TripHammerPanel.PACE) + 1, workTime(data)) : 0;
         int period = CycleRemainder.preview(data, interval);
         if (period != data.getInt(PERIOD)) {   // started, stopped or changed pace: the lift starts over
             data.putInt(PERIOD, period);
             data.putFloat(ARM, period > 0 ? RAISE : 0f);
             data.putLong(STRUCK, now);
+            HammerMotion.sample(machine, drive);
             machine.changed();
             return;
         }
         if (period == 0 || now - data.getLong(STRUCK) < period) {
+            if ((Math.floorMod(now + machine.controllerPos().asLong(), 5) == 0 || MachineActivity.state(data).isEmpty())
+                    && HammerMotion.sample(machine, drive)) machine.changed();
             return;
         }
         data.putLong(STRUCK, now);
@@ -157,6 +228,7 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
         CycleRemainder.take(data, interval);
         data.putInt(PERIOD, CycleRemainder.preview(data, interval));
         strike(machine, now);
+        HammerMotion.sample(machine, drive);
         machine.changed();
     }
 
@@ -193,7 +265,7 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
     static void strike(FormedMachine machine, long now) {
         Level level = machine.level();
         BlockPos at = anvil(machine);
-        if (!(level.getBlockEntity(at) instanceof WorkpieceBlockEntity piece)) {
+        if (!level.isLoaded(at) || !(level.getBlockEntity(at) instanceof WorkpieceBlockEntity piece)) {
             return;
         }
         ItemStack metal = piece.piece();
@@ -205,10 +277,15 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
         int[] pixel = DrawGrid.bestBlow(work.draw());
         Player near = level.getNearestPlayer(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, SMITH_REACH,
                 EntitySelector.NO_SPECTATORS);
-        if (pixel != null && near instanceof ServerPlayer smith
-                && piece.blow(smith, pixel[0], pixel[1], now) != WorkpieceBlockEntity.Strike.NONE) {
+        boolean hubPiece = machine.controllerPos().equals(piece.hub());
+        if (pixel == null || !(near instanceof ServerPlayer smith)) return;
+        var facing = WorkpieceBlock.smithFacing(piece.getBlockState());
+        var before = metal.copy();
+        var struck = piece.blow(smith, pixel[0], pixel[1], now);
+        if (struck != WorkpieceBlockEntity.Strike.NONE) {
+            HammerMotion.impact(machine, before, struck, pixel[0], pixel[1], facing, true);
             MachineRecord.add(machine, 1);
-            SmithyHub.struck(machine);   // a blow off the hub job's anvil stage (#2674)
+            if (hubPiece) SmithyHub.struck(machine);   // only credit the hub that laid this piece
         }
     }
 
@@ -233,13 +310,34 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
         }
         long now = machine.level().getGameTime();
         double temp = ForgeEvents.heat(piece, hearth(machine).celsius(), HEAT_STEP, now, Smith.heatRetention(smith));
+        HammerMotion.heat(machine, at, piece, temp);
         Cue.glance(smith, at, Cue.Gauge.HEAT, temp / Math.max(1.0, metal.get().workTemp()), piece);
         return true;
     }
 
     /** The hearth's rung: Fire, Hot while the drive works the bellows. */
     static HeatLevel hearth(FormedMachine machine) {
-        return speed(machine) > 0f ? HeatLevel.HOT : HeatLevel.FIRE;
+        return speed(machine) > 0f && bellowsEngaged(machine) ? HeatLevel.HOT : HeatLevel.FIRE;
+    }
+
+    /** A framed fan must still be the aligned component belonging to this master. */
+    static boolean bellowsEngaged(FormedMachine machine) {
+        // Legacy installations predate the aligned-component contract.
+        if (!machine.data().getBoolean(ALIGNED)) return true;
+        var fans = machine.layout().cellsOf(BELLOWS);
+        var forges = machine.layout().cellsOf(FORGE);
+        if (fans.size() != 1 || forges.size() != 1) return false;
+        BlockPos fan = machine.worldPos(fans.get(0));
+        BlockPos forge = machine.worldPos(forges.get(0));
+        if (!machine.level().hasChunkAt(fan)) return false;
+        Direction facing = Direction.fromDelta(forge.getX() - fan.getX(), forge.getY() - fan.getY(),
+                forge.getZ() - fan.getZ());
+        if (facing == null || !(machine.level().getBlockEntity(fan) instanceof FormedPartBlockEntity part)
+                || !part.masterPos().equals(machine.controllerPos())) return false;
+        var original = part.original();
+        return BuiltInRegistries.BLOCK.getKey(original.getBlock()).equals(FAN)
+                && original.hasProperty(BlockStateProperties.FACING)
+                && original.getValue(BlockStateProperties.FACING) == facing;
     }
 
     /** Where the anvil stands: in front of the hearth, outside the frame. */
@@ -259,8 +357,12 @@ public final class TripHammerForge implements FormedBehaviour, MachinePanelSourc
 
     /** The drive's speed: at the shaft cell, or at the block feeding it from behind (the frame's shaft may be a part). */
     static float speed(FormedMachine machine) {
-        BlockPos shaft = machine.controllerPos();
-        return KineticSpeed.fastest(machine.level(), shaft, drive(machine));
+        BlockPos drive = drive(machine);
+        Direction toward = Direction.fromDelta(machine.controllerPos().getX() - drive.getX(), 0,
+                machine.controllerPos().getZ() - drive.getZ());
+        return machine.data().getBoolean(ALIGNED)
+                ? Math.abs(KineticSpeed.shaft(machine.level(), drive, toward, true))
+                : KineticSpeed.fastest(machine.level(), machine.controllerPos(), drive);
     }
 
     // ---- Panel and plate (#2552; TripHammerPanel) ----------------------------------------------------------

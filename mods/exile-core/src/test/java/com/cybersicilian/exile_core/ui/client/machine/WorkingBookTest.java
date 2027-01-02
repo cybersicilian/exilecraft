@@ -158,4 +158,33 @@ class WorkingBookTest {
         grid.add("opening",grid.get("pitch"));
         assertThrows(IllegalArgumentException.class,()->parse(file));
     }
+
+    @Test void chargeLandsBeforeCompressionAndTravelsOnlyAfterClearance() throws Exception {
+        var site=parse(assembly("sintering_furnace"));
+        var p=(Press)site.drive();
+        var clock=site.stroke();
+        assertEquals(1,clock.at(1200,600,1199,0),1e-8);
+        assertEquals(1,clock.at(1200,600,1300,0),1e-8);
+        assertEquals(1,clock.at(1200,600,1799,.9),1e-8);
+        var shoe=new PressTransfer(site.metals(),p);
+        var release=new net.minecraft.world.phys.Vec3(18/16.,6/16.,-31/16.);
+        var dock=new net.minecraft.world.phys.Vec3(21/16.,6/16.,-40/16.);
+        var bed=p.bed().add(0,p.pad(),0);
+        double previous=0;
+        for(int i=0;i<=1000;i++) {
+            double t=clock.at(1200,600,1200+i/10,(i%10)/10.);
+            var pose=DrivenPose.of(site,clock.turn(t));
+            if (i<=270 || i>=640) assertEquals(0,pose.slide(),1e-7);
+            if (i>=430 && i<=510) {
+                assertEquals(-.625,pose.slide(),1e-7);
+                assertEquals(.1545,PressRig.thickness(p,pose),1e-7);
+            }
+            double f=clock.transfer(t);
+            assertTrue(f>=previous);
+            previous=f;
+            var top=shoe.at(f,release,dock);
+            if (i<=640) assertEquals(0,bed.distanceTo(top),1e-7);
+            if (i==1000) assertEquals(0,dock.distanceTo(top),1e-7);
+        }
+    }
 }

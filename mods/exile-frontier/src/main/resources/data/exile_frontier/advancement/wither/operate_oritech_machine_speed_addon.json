@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_core"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "oritech:machine_speed_addon"
+    }
+  ],
+  "parent": "exile_frontier:wither/install_machine_speed_addon",
+  "display": {
+    "icon": {
+      "id": "exile_core:installation_governor_rotor"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.operate_oritech_machine_speed_addon"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.operate_oritech_machine_speed_addon.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_core:operated",
+        "match": "oritech:machine_speed_addon",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

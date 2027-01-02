@@ -109,7 +109,17 @@
     "exile_frontier:shards_and_steam/frame_fish_weir",
     "exile_frontier:shards_and_steam/gap",
     "exile_frontier:shards_and_steam/fieldwork_den_map",
-    "exile_frontier:shards_and_steam/fieldwork_winter_watch"
+    "exile_frontier:shards_and_steam/fieldwork_winter_watch",
+    "exile_frontier:shards_and_steam/working_the_line",
+    "exile_frontier:shards_and_steam/operate_grain_silo",
+    "exile_frontier:shards_and_steam/operate_curing_chamber",
+    "exile_frontier:shards_and_steam/operate_fish_weir",
+    "exile_frontier:shards_and_steam/operate_tconstruct_smeltery_controller",
+    "exile_frontier:shards_and_steam/operate_create_steam_engine",
+    "exile_frontier:shards_and_steam/operate_create_mechanical_crafter",
+    "exile_frontier:shards_and_steam/operate_create_fluid_tank",
+    "exile_frontier:shards_and_steam/operate_create_crushing_wheel",
+    "exile_frontier:shards_and_steam/operate_create_windmill_bearing"
   ],
   "required": [
     "exile_frontier:shards_and_steam/steam",

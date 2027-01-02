@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABBS",
+    "SCDR",
+    "PA P"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:bronze_grate"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    },
+    "A": {
+      "item": "createaddition:copper_spool"
+    },
+    "B": {
+      "item": "exile_core:bronze_wire"
+    },
+    "D": {
+      "item": "createaddition:capacitor"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_installation_resistance_bank",
+    "count": 1
+  }
+}

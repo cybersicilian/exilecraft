@@ -8,9 +8,9 @@ import javax.annotation.Nullable;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * What the character at this client has met ({@link Met}), so what the Ledger can show them. Off (everything known) on
+ * What the character at this client has met ({@link Met}), for filters and recipe actions. Off (everything known) on
  * a server without Exile Core, which never says; on one with it, nothing is known from joining until it has said
- * ({@link #await}), so the Catalogue never shows the whole registry for the first moments of a session.
+ * ({@link #await}), so discovery-dependent actions stay unavailable until the first sync.
  */
 public final class Known {
     @Nullable
@@ -101,7 +101,7 @@ public final class Known {
         return split < 0 ? met.contains(key) : hasPath(key.substring(0, split), key.substring(split + 1));
     }
 
-    /** A local bookmark or a saved choice cannot reveal a hidden or undiscovered item. */
+    /** A saved plan or craft action requires a discovered, pack-visible item. */
     public static boolean visible(Thing t) { return knows(t) && !RecipeBook.hidden(t); }
 
     /** Whether any of the options has been met; a place that takes nothing asks for nothing. */

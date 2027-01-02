@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.food.husbandry.abattoir;
 
+import com.cybersicilian.exile_core.food.husbandry.PenWork;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
+import com.cybersicilian.exile_core.multiblock.form.TransferShelf;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
@@ -90,8 +93,21 @@ public final class AbattoirGameTest {
             var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
             h.assertTrue(scene.outputs().stream().noneMatch(g -> g.sample().is(Items.EMERALD))
                     && scene.outputs().stream().mapToInt(ProcessWork.Goods::units).sum() == k.items()
-                    && scene.legs().stream().allMatch(l -> l.outward() && l.offset().equals(cow.blockPosition().subtract(controller))),
+                    && scene.legs().stream().allMatch(l -> l.outward() && l.offset().equals(MachineActivity.local(master, cow.blockPosition()))),
                     "only the collected cuts leave the occupied pen");
+            var actions = PenWork.actions(MachineActivity.state(master.data()));
+            h.assertTrue(actions.size() == 1 && actions.getFirst().tool().equals("dress")
+                    && actions.getFirst().species().equals("minecraft:cow")
+                    && actions.getFirst().at().equals(MachineActivity.local(master, cow.blockPosition())),
+                    "one confirmed animal on the prepared floor");
+            var shelf = new TransferShelf(master);
+            var one = new net.neoforged.neoforge.items.ItemStackHandler(1);
+            one.setStackInSlot(0, new ItemStack(Items.FEATHER, 63));
+            int accepted = shelf.deposit(one, cow.blockPosition(), new ItemStack(Items.FEATHER, 3), true);
+            h.assertTrue(accepted == 1 && TransferShelf.queued(master), "partial bin receipt");
+            var returned = Abattoir.kill(master, level, 2, 0);
+            h.assertTrue(returned.carcasses() == 0 && count(bin, Items.FEATHER) == 2 && !TransferShelf.queued(master)
+                    && named.isAlive() && calf.isAlive(), "retry only moves the carried remainder");
             h.assertTrue(level.getEntitiesOfClass(ExperienceOrb.class, box.inflate(4)).isEmpty(), "no XP");
             // #2605: a species' own cuts ride on every carcass's: a pig's and a goat's hide, a pig's second fat
             List<Abattoir.Cut> cowCuts = Abattoir.cuts(master, EntityType.COW), pigCuts = Abattoir.cuts(master, EntityType.PIG);

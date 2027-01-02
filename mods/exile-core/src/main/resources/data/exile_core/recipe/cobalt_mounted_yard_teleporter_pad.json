@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPAPS",
+    "B R B",
+    "PDCEP",
+    "B R B",
+    "SPAPS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:steel_spring"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "create:electron_tube"
+    },
+    "B": {
+      "item": "exile_core:red_wire"
+    },
+    "D": {
+      "item": "exile_core:red_wire"
+    },
+    "E": {
+      "item": "exile_core:resonance_cell"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_yard_teleporter_pad",
+    "count": 1
+  }
+}

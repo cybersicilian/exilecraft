@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAAS",
+    "BCDB",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:bronze_gear"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:mechanical_bearing"
+    },
+    "B": {
+      "item": "exile_core:gearwork_kit"
+    },
+    "D": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_windmill_tower_governor",
+    "count": 1
+  }
+}

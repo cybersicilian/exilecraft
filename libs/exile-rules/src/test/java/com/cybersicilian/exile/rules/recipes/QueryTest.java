@@ -7,7 +7,9 @@ import com.cybersicilian.exile.rules.text.Search;
 import org.junit.jupiter.api.Test;
 
 class QueryTest {
-    private record Thing(String name, String mod, String tags, String tooltip) implements Query.Words {}
+    private record Thing(String name, String mod, String tags, String tooltip) implements Query.Words {
+        @Override public String identifier() { return "test:" + name.replace(' ', '_'); }
+    }
 
     private static final Thing INGOT = thing("Bronze Ingot", "create Create", "c:ingots c:ingots/bronze", "Bronze Ingot Alloy of copper and tin"),
             PICK = thing("Bronze Pickaxe", "tconstruct Tinkers' Construct", "c:tools", "Bronze Pickaxe Digs stone"),
@@ -34,6 +36,14 @@ class QueryTest {
         assertTrue(finds("#ingots/bronze", INGOT));
         assertTrue(finds("$digs", PICK));
         assertFalse(finds("$pickaxe digs-up", PICK));
+    }
+
+    @Test
+    void resourceIdsWorkAlongsideWordsTagsAndExclusions() {
+        assertTrue(finds("&test:bronze_ingot @create #ingots -$chisel", INGOT));
+        assertFalse(finds("bronze -&test:bronze_ingot", INGOT));
+        assertTrue(finds("&bronze_ingot | &bronze_pickaxe", PICK));
+        assertFalse(finds("&pickaxe", INGOT));
     }
 
     @Test

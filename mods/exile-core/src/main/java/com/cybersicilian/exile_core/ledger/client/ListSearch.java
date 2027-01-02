@@ -120,14 +120,23 @@ public class ListSearch<T> {
             chip(g, f, all, cx, cy, hot);
             cx += CHIP;
         }
+        kept = sift(all, typed, predicate(filters));
+        return y + (chips == 0 || beside ? 14 : 28);
+    }
+
+    /** A second surface can apply the same selection before the book draws its controls. */
+    Predicate<T> predicate(List<Filter<T>> filters) {
         if (compiledAt != edits || compiledFrom != filters) {
             filtering = compile(filters);
             compiledAt = edits;
             compiledFrom = filters;
         }
-        kept = sift(all, typed, filtering);
-        return y + (chips == 0 || beside ? 14 : 28);
+        return filtering;
     }
+
+    boolean selected(Filter<T> filter) { return on.contains(filter.key()); }
+
+    protected int maxLength() { return 40; }
 
     /** The rows the words and the filters keep. */
     protected List<T> sift(List<T> all, String typed, Predicate<T> filters) {
@@ -144,7 +153,7 @@ public class ListSearch<T> {
             box.setBordered(false);
             box.setTextShadow(false);
             box.setTextColor(ink.text());
-            box.setMaxLength(40);
+            box.setMaxLength(maxLength());
             box.setHint(hint.copy().withStyle(s -> s.withColor(ink.faded() & 0xFFFFFF)));
             box.setValue(typed);
             if (focusOnCreate) box.setFocused(true);
@@ -204,7 +213,7 @@ public class ListSearch<T> {
         };
     }
 
-    private void toggle(Filter<T> f) {
+    void toggle(Filter<T> f) {
         if (!on.remove(f.key())) on.add(f.key());
         changed();
     }
@@ -213,22 +222,25 @@ public class ListSearch<T> {
 
     public String typed() { return typed; }
 
-    /** Searches for {@code words}, as if they had been typed. */
-    public void find(String words) {
-        if (box == null) {
+    /** Mirror typing from another widget without losing the selected filters. */
+    void edit(String words) {
+        if (words.equals(typed)) return;
+        if (box != null) box.setValue(words);
+        else {
             typed = words;
-            return;
+            changed();
         }
-        on.clear();
-        box.setValue(words);
-        changed();
     }
 
-    private void clear() {
+    /** Start a fresh search, including when the book has not opened yet. */
+    public void find(String words) {
+        boolean filtered = narrowing();
         on.clear();
-        box.setValue("");
-        changed();
+        if (!words.equals(typed)) edit(words);
+        else if (filtered) changed();
     }
+
+    private void clear() { find(""); }
 
     /** The words or the filters changed. */
     protected void changed() {

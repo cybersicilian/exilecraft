@@ -1,0 +1,23 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "SCS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:clay_cauldron"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_heat_exchanger",
+    "count": 1
+  }
+}

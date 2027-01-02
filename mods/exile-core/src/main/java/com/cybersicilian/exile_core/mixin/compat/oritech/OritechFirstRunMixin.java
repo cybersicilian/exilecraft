@@ -16,6 +16,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "rearth.oritech.block.base.entity.MachineBlockEntity", remap = false)
 abstract class OritechFirstRunMixin {
+    @Inject(method = "craftItem", at = @At("RETURN"), require = 0)
+    private void exile$operator(CallbackInfo ci) {
+        MachineRuns.processed((BlockEntity) (Object) this);
+    }
+
     @Inject(method = "craftItem", at = @At("HEAD"), require = 0)
     private void exile$firstRun(CallbackInfo ci) {
         MachineRuns.ranCurrent((BlockEntity) (Object) this);

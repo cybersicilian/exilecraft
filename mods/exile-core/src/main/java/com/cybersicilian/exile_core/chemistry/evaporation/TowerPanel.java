@@ -54,7 +54,9 @@ final class TowerPanel {
         if (EvaporationTower.brine(m) <= 0) return pointing(MachinePanel.Kind.STARVED, "brine", m, EvaporationTower.INLET, new ItemStack(Brine.BUCKET.get()));
         if (EvaporationTower.rungs(m) <= 0) return pointing(MachinePanel.Kind.STARVED, "cold", m, EvaporationTower.HEARTH, new ItemStack(Items.BLAZE_POWDER));
         FormedStock s = EvaporationTower.stock(m);
-        if (!s.fits(EvaporationTower.crystals(new Evaporation.Boil(0, 1, 1)))) return pointing(MachinePanel.Kind.BLOCKED, "full", m, EvaporationTower.OUTLET, ItemStack.EMPTY);
+        int mb = Math.min(EvaporationTower.rate(m), EvaporationTower.brine(m));
+        Evaporation.Boil next = Evaporation.boil(m.data().getInt(EvaporationTower.BOILED), mb);
+        if (!EvaporationTower.canStore(next, EvaporationTower.crystals(next), s)) return pointing(MachinePanel.Kind.BLOCKED, "full", m, EvaporationTower.OUTLET, ItemStack.EMPTY);
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, Component.translatable(KEY + "why.boiling", EvaporationTower.rate(m), EvaporationTower.stages(m)));
     }
 

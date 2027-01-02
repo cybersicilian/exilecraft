@@ -130,7 +130,14 @@ if (lensFixture.isPresent()) {
     tasks.named('jar') { exclude 'data/**' }
 }
 
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
+
 dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
     if (lensFixture.isPresent()) {
         compileOnly project(':exile-command')
         compileOnly project(':exile-commons')

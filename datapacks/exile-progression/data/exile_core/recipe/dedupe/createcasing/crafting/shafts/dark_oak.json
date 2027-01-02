@@ -14,5 +14,11 @@
   "result": {
     "count": 12,
     "id": "createcasing:dark_oak_shaft"
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "createcasing:dark_oak_shaft"
+    }
+  ]
 }

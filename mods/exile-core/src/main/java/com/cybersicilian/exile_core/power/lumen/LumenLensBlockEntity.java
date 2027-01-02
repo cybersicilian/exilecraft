@@ -132,11 +132,13 @@ public class LumenLensBlockEntity extends BlockEntity {
 
     /** The beam's shot (from Oritech's {@code BeamSinks}): takes the lens's need of it, or none when short. */
     long take(long fe, long now) {
+        if (fe < Lumen.BEAM_FE_PER_TICK) return 0;
         landed = now;
         shot = fe;
-        BlockPos source = BeamCharge.source();
-        if (source != null) from = source;
-        return fe >= Lumen.BEAM_FE_PER_TICK ? Lumen.BEAM_FE_PER_TICK : 0;
+        // A paid shot without an identified emitter must not retain an older source.
+        from = BeamCharge.source();
+        setChanged();
+        return Lumen.BEAM_FE_PER_TICK;
     }
 
     void retrace() {
@@ -428,11 +430,14 @@ public class LumenLensBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        landed = tag.getLong("Landed");
+        // A paid emitter and cargo can persist. Only a fresh server delivery can light a restored lens.
+        boolean clientUpdate = level != null && level.isClientSide;
+        landed = clientUpdate && tag.contains("Landed") ? tag.getLong("Landed") : -1L;
         shot = tag.getLong("Shot");
         lastLit = tag.contains("LastLit") ? tag.getLong("LastLit") : -1;
         Lumen.Phase[] phases = Lumen.Phase.values();
         phase = phases[Math.floorMod(tag.getInt("Phase"), phases.length)];
+        if (!clientUpdate && phase == Lumen.Phase.LIT) phase = Lumen.Phase.FLICKER;
         reversed = tag.getBoolean("Reversed");
         from = tag.contains("From") ? BlockPos.of(tag.getLong("From")) : null;
         cargo.clear();

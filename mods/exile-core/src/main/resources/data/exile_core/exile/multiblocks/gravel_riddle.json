@@ -1,5 +1,5 @@
 {
-  "_comment": "Sifter. The material on the mesh selects one catch per stroke.",
+  "_comment": "Sifter. The woven backing runs dry. Optional wire inserts separate the catch and can hold a rinse vessel.",
   "controller": "C",
   "layers": [
     [
@@ -19,7 +19,11 @@
       "minecraft:oak_log",
       "#minecraft:logs"
     ],
-    "C": "exile_core:riddle_mesh",
+    "C": [
+      "exile_core:riddle_mesh",
+      "exile_core:copper_sifter_mesh",
+      "exile_core:iron_sifter_mesh"
+    ],
     "a": "minecraft:stripped_oak_log"
   },
   "form": {
@@ -64,6 +68,13 @@
           "count": 1
         },
         {
+          "input": "exile_core:tailings",
+          "cost": 1,
+          "recovery": 40,
+          "output": "minecraft:sand",
+          "count": 1
+        },
+        {
           "input": "immersive_weathering:silt",
           "cost": 1,
           "recovery": 40,
@@ -78,6 +89,402 @@
           "output": "minecraft:sand",
           "count": 1,
           "requires_mod": "exile_wilderness"
+        },
+        {
+          "input": "minecraft:dirt",
+          "cost": 4,
+          "recovery": 44,
+          "output": "exile_tinkers:loose_stone",
+          "count": 1,
+          "requires_mod": "exile_tinkers",
+          "coproducts": [
+            {
+              "output": "exile_tinkers:plant_fibre",
+              "count": 1,
+              "requires_mod": "exile_tinkers"
+            }
+          ]
+        },
+        {
+          "input": "minecraft:rooted_dirt",
+          "cost": 2,
+          "recovery": 44,
+          "output": "minecraft:hanging_roots",
+          "count": 1,
+          "coproducts": [
+            {
+              "output": "minecraft:dirt",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "input": "minecraft:packed_mud",
+          "cost": 2,
+          "recovery": 56,
+          "output": "minecraft:clay_ball",
+          "count": 2,
+          "coproducts": [
+            {
+              "output": "minecraft:wheat_seeds",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "input": "minecraft:red_sand",
+          "cost": 4,
+          "recovery": 44,
+          "output": "minecraft:sand",
+          "count": 2
+        }
+      ],
+      "screens": [
+        {
+          "mesh": "exile_core:brass_wire",
+          "count": 4,
+          "time_percent": 85,
+          "dry": [
+            {
+              "input": "minecraft:gravel",
+              "cost": 3,
+              "recovery": 40,
+              "output": "minecraft:flint",
+              "count": 1,
+              "coproducts": [
+                {
+                  "output": "minecraft:sand",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "minecraft:mud",
+              "cost": 2,
+              "recovery": 40,
+              "output": "minecraft:clay_ball",
+              "count": 1,
+              "coproducts": [
+                {
+                  "output": "minecraft:sand",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "minecraft:red_sand",
+              "cost": 3,
+              "recovery": 44,
+              "output": "minecraft:sand",
+              "count": 2
+            },
+            {
+              "input": "supplementaries:ash",
+              "cost": 16,
+              "recovery": 52,
+              "output": "minecraft:charcoal",
+              "count": 1,
+              "requires_mod": "supplementaries"
+            },
+            {
+              "input": "exile_wilderness:black_sand",
+              "cost": 2,
+              "recovery": 44,
+              "output": "minecraft:sand",
+              "count": 1,
+              "requires_mod": "exile_wilderness",
+              "coproducts": [
+                {
+                  "output": "minecraft:iron_nugget",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "wash": [
+            {
+              "input": "minecraft:gravel",
+              "cost": 8,
+              "recovery": 68,
+              "output": "minecraft:flint",
+              "count": 2,
+              "coproducts": [
+                {
+                  "output": "minecraft:sand",
+                  "count": 2
+                },
+                {
+                  "output": "minecraft:iron_nugget",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "minecraft:mud",
+              "cost": 4,
+              "recovery": 56,
+              "output": "minecraft:clay_ball",
+              "count": 3,
+              "coproducts": [
+                {
+                  "output": "minecraft:sand",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "minecraft:red_sand",
+              "cost": 6,
+              "recovery": 68,
+              "output": "minecraft:sand",
+              "count": 4,
+              "coproducts": [
+                {
+                  "output": "minecraft:iron_nugget",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "exile_wilderness:black_sand",
+              "cost": 4,
+              "recovery": 68,
+              "output": "minecraft:sand",
+              "count": 2,
+              "requires_mod": "exile_wilderness",
+              "coproducts": [
+                {
+                  "output": "minecraft:iron_nugget",
+                  "count": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mesh": "exile_core:bronze_wire",
+          "count": 6,
+          "time_percent": 70,
+          "dry": [
+            {
+              "input": "minecraft:gravel",
+              "cost": 3,
+              "recovery": 40,
+              "output": "minecraft:flint",
+              "count": 1,
+              "coproducts": [
+                {
+                  "output": "minecraft:sand",
+                  "count": 1
+                },
+                {
+                  "output": "exile_tinkers:loose_stone",
+                  "count": 1,
+                  "requires_mod": "exile_tinkers"
+                }
+              ]
+            },
+            {
+              "input": "minecraft:sand",
+              "cost": 3,
+              "recovery": 40,
+              "output": "exile_tinkers:loose_stone",
+              "count": 2,
+              "requires_mod": "exile_tinkers"
+            },
+            {
+              "input": "minecraft:mud",
+              "cost": 2,
+              "recovery": 40,
+              "output": "minecraft:clay_ball",
+              "count": 1,
+              "coproducts": [
+                {
+                  "output": "minecraft:sand",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "minecraft:red_sand",
+              "cost": 3,
+              "recovery": 44,
+              "output": "minecraft:sand",
+              "count": 2,
+              "coproducts": [
+                {
+                  "output": "minecraft:iron_nugget",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "supplementaries:ash",
+              "cost": 12,
+              "recovery": 52,
+              "output": "minecraft:charcoal",
+              "count": 1,
+              "requires_mod": "supplementaries"
+            },
+            {
+              "input": "exile_wilderness:black_sand",
+              "cost": 2,
+              "recovery": 44,
+              "output": "minecraft:sand",
+              "count": 1,
+              "requires_mod": "exile_wilderness",
+              "coproducts": [
+                {
+                  "output": "minecraft:iron_nugget",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "create:crushed_raw_iron",
+              "cost": 2,
+              "recovery": 80,
+              "output": "minecraft:iron_nugget",
+              "count": 14,
+              "requires_mod": "create",
+              "coproducts": [
+                {
+                  "output": "minecraft:gravel",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "create:crushed_raw_copper",
+              "cost": 2,
+              "recovery": 80,
+              "output": "create:copper_nugget",
+              "count": 14,
+              "requires_mod": "create",
+              "coproducts": [
+                {
+                  "output": "minecraft:sand",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "wash": [
+            {
+              "input": "minecraft:gravel",
+              "cost": 8,
+              "recovery": 68,
+              "output": "minecraft:flint",
+              "count": 3,
+              "coproducts": [
+                {
+                  "output": "minecraft:sand",
+                  "count": 3
+                },
+                {
+                  "output": "minecraft:iron_nugget",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "input": "minecraft:sand",
+              "cost": 6,
+              "recovery": 64,
+              "output": "exile_tinkers:loose_stone",
+              "count": 4,
+              "requires_mod": "exile_tinkers",
+              "coproducts": [
+                {
+                  "output": "minecraft:clay_ball",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "minecraft:mud",
+              "cost": 4,
+              "recovery": 56,
+              "output": "minecraft:clay_ball",
+              "count": 4,
+              "coproducts": [
+                {
+                  "output": "minecraft:sand",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "minecraft:red_sand",
+              "cost": 6,
+              "recovery": 68,
+              "output": "minecraft:sand",
+              "count": 4,
+              "coproducts": [
+                {
+                  "output": "minecraft:iron_nugget",
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "input": "exile_wilderness:black_sand",
+              "cost": 4,
+              "recovery": 68,
+              "output": "minecraft:sand",
+              "count": 2,
+              "requires_mod": "exile_wilderness",
+              "coproducts": [
+                {
+                  "output": "minecraft:iron_nugget",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "input": "supplementaries:ash",
+              "cost": 16,
+              "recovery": 76,
+              "output": "minecraft:charcoal",
+              "count": 1,
+              "requires_mod": "supplementaries",
+              "coproducts": [
+                {
+                  "output": "chemlib:potassium_carbonate_dust",
+                  "count": 1,
+                  "requires_mod": "chemlib"
+                }
+              ]
+            },
+            {
+              "input": "create:crushed_raw_iron",
+              "cost": 2,
+              "recovery": 82,
+              "output": "minecraft:iron_nugget",
+              "count": 17,
+              "requires_mod": "create",
+              "coproducts": [
+                {
+                  "output": "minecraft:gravel",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "input": "create:crushed_raw_copper",
+              "cost": 2,
+              "recovery": 82,
+              "output": "create:copper_nugget",
+              "count": 17,
+              "requires_mod": "create",
+              "coproducts": [
+                {
+                  "output": "minecraft:sand",
+                  "count": 1
+                }
+              ]
+            }
+          ]
         }
       ]
     },

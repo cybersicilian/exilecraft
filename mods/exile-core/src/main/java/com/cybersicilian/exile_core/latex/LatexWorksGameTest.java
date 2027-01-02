@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
@@ -37,7 +38,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 /**
  * The latex works' done criteria (#2351): the line built from its own file forms when its frame is struck with a
  * forming hammer; with no latex it sets nothing; with latex in the intake but no water it waits for water; with both,
- * the tank hangs one batch a rack cell and each latex's bowl comes back into the output barrel (#2618); they dry; with
+ * the tank hangs one batch a rack cell and bowls return only when sheets are pressed (#2618). They dry; with
  * no charge the press waits, and with FE fed through the power block it puts a plastic sheet a batch into the output
  * barrel, spending its FE; the plate shows the sheets' progress; breaking the frame unforms it and the barrels stand with what they hold.
  * Steps are run directly, as the clock is the master's. Without the definition, a forming hammer, a frame block, the
@@ -92,11 +93,19 @@ public final class LatexWorksGameTest {
                     && water.getFluidInTank(0).getAmount() == 8000 && LatexWorks.count(intake, spec.latex()) == latex,
                     "the intake simulation consumed supplies");
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.HUNG, "the tank sets batches on the racks");
+            var hung = MachineActivity.events(master.data(), level.getGameTime());
+            h.assertTrue(hung.stream().filter(e -> "latex_hang".equals(e.getString("type")))
+                    .anyMatch(e -> e.getInt("count") == spec.perSheet() * racks && e.getLong("value") == spec.waterMb() * racks),
+                    "latex intake must quote exactly the paid water and bowls");
+            h.assertTrue(hung.stream().noneMatch(e -> switch (e.getString("type")) {
+                case "side", "bowl_return", "bowl_drop" -> true;
+                default -> false;
+            }), "hanging released the held bowls");
             h.assertTrue(master.data().getInt(LatexWorks.HANGING) == racks, "one batch a rack cell");
             h.assertTrue(LatexWorks.count(intake, spec.latex()) == 1, "the batches took their latex");
             h.assertTrue(water.getFluidInTank(0).getAmount() == 8000 - spec.waterMb() * racks, "and their water");
             IItemHandler output = LatexWorks.items(master, level, LatexWorks.OUTPUT);
-            h.assertTrue(output != null && LatexWorks.count(output, spec.container()) == spec.perSheet() * racks, "each latex's bowl comes back");
+            h.assertTrue(output != null && LatexWorks.count(output, spec.container()) == 0, "pending inputs also released bowls");
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.DRYING, "wet batches wait");
             h.assertTrue(LatexPanel.gauges(master).get(1).figure().equals(racks + "/" + racks), "wrong rack limit");
             // Read a retained overload as-is. A smaller denominator must never discard paid stock.
@@ -133,6 +142,12 @@ public final class LatexWorksGameTest {
                     "full barrel was not identified");
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.OUTPUT_FULL && LatexWorks.charge(master) == fed,
                     "blocked sheets consumed power");
+            h.assertTrue(MachineActivity.events(master.data(), level.getGameTime()).stream()
+                    .noneMatch(e -> switch (e.getString("type")) {
+                        case "latex_press", "side", "bowl_return", "bowl_drop" -> true;
+                        default -> false;
+                    }) && LatexWorks.count(output, spec.container()) == 0
+                    && master.data().contains("latex_paid_inputs"), "blocked press released held stock");
             output.extractItem(filled, output.getSlotLimit(filled), false);
             h.assertTrue(LatexPanel.state(master).kind() == MachinePanel.Kind.WORKING
                     && LatexWorks.charge(master) == fed && LatexWorks.count(output, spec.sheet()) == 0,
@@ -141,7 +156,20 @@ public final class LatexWorksGameTest {
                 output.extractItem(i, output.getSlotLimit(i), false);
             h.assertTrue(LatexWorks.work(master, level, 1) == LatexWorks.Step.PRESSED, "dry batches are pressed");
             h.assertTrue(LatexWorks.count(output, spec.sheet()) == racks, "a plastic sheet a batch");
+            h.assertTrue(LatexWorks.count(output, spec.container()) == spec.perSheet()*racks, "containers returned once on pressing");
+            var returned = MachineActivity.events(master.data(), level.getGameTime()).stream()
+                    .filter(e -> switch (e.getString("type")) {
+                        case "side", "bowl_return", "bowl_drop" -> true;
+                        default -> false;
+                    }).toList();
+            h.assertTrue(returned.size() == 1 && "side".equals(returned.getFirst().getString("type"))
+                    && returned.getFirst().getInt("count") == spec.perSheet() * racks, "duplicate or misrouted bowl return");
+            h.assertTrue(!master.data().contains("latex_paid_inputs"),"paid ingredients remained redeemable");
             h.assertTrue(LatexWorks.charge(master) == fed - need, "each sheet spent its FE");
+            var released = MachineActivity.events(master.data(), level.getGameTime()).stream()
+                    .filter(e -> "latex_press".equals(e.getString("type"))).toList();
+            h.assertTrue(released.size() == 1 && released.getFirst().getInt("count") == racks
+                    && released.getFirst().getLong("value") == need, "press receipt disagrees with actual energy");
             h.assertTrue(master.data().getInt(LatexWorks.HANGING) == 0, "the racks are bare again");
 
             // An order with a later drying deadline cannot borrow the first batch's dry time.

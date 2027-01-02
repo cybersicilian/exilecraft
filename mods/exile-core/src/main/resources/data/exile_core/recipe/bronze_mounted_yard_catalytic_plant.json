@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASSA",
+    "BCDB",
+    "PPPP"
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_pump"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "item": "create:electron_tube"
+    },
+    "D": {
+      "item": "createaddition:capacitor"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yard_catalytic_plant",
+    "count": 1
+  }
+}

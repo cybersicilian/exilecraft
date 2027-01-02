@@ -41,7 +41,7 @@ final class PlantStores {
     }
 
     static void save(FormedMachine m, FormedStock stock) {
-        stock.write(m.data(), "stock", m.level().registryAccess());
+        stock.write(m, "stock", FEED, OUT);
         m.changed();
     }
 

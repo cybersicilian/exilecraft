@@ -338,6 +338,17 @@ final class AdvancementsPage {
         }
         Line.labelSection(lines, checklistStart, "advancements.checklist");
 
+        String operation = guide.operation(holder.id());
+        if (operation != null) {
+            int start = lines.size();
+            for (String field : List.of("supply", "run", "result", "next")) {
+                if (field.equals("next") && !net.minecraft.client.resources.language.I18n.exists(operation + ".next")) continue;
+                var text = Component.translatable(operation + "." + field);
+                for (var line : c.font().split(text, w() - indent)) lines.add(new Line(line, null, null));
+            }
+            Line.labelSection(lines, start, "advancements.first_run");
+        }
+
         var path = AdvancementTracker.route();
         if (path.size() > 1 && holder.id().equals(path.getFirst().id())) {
             int routeStart = lines.size();

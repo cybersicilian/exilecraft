@@ -198,9 +198,6 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     /** Whether the panel lets a townsperson start a batch (Run/Hold, #2589). */
     private boolean running() { return MachineSettings.running(BlockEntityHost.store(this)); }
 
-    /** Private bench runs respect the same Run/Hold switch and never occupy an active work surface. */
-    public boolean acceptsLabRun() { return held==null && running(); }
-
     /** Remembers a recipe as the one to make again (and for GameTests). */
     void choose(ResourceLocation id) {
         shown = id;

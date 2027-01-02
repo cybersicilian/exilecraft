@@ -40,29 +40,12 @@ public record MaterialResists(Map<ResourceLocation, Resists> materials) {
     private static Resists of(ItemStack stack, HolderLookup.Provider registries) {
         Part part = part(stack);
         if (part == null || !ToolStack.isInitialized(stack)) return Resists.NONE;
-        var tool = ToolStack.from(stack);
-        MaterialNBT parts = tool.getMaterials();
+        MaterialNBT parts = ToolStack.from(stack).getMaterials();
         Set<ResourceLocation> made = new LinkedHashSet<>();
         for (int i = 0; i < parts.size(); i++) made.add(ResourceLocation.parse(parts.get(i).getVariant().getId().toString()));
-        Resists base = registries.lookup(REGISTRY).map(tables -> tables.listElements()
+        return registries.lookup(REGISTRY).map(tables -> tables.listElements()
                 .flatMap(t -> made.stream().map(m -> t.value().materials().getOrDefault(m, Resists.NONE).piece(part)))
                 .reduce(Resists.NONE, Resists::plus)).orElse(Resists.NONE);
-        if (!com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED || tool.isBroken() || part!=Part.CHEST) return base;
-        var actual=slimeknights.tconstruct.library.tools.definition.module.material.ToolPartsHook.parts(tool.getDefinition());
-        for (int i=0;i<actual.size();i++) {
-            if (!(actual.get(i) instanceof net.minecraft.world.item.Item plating)) continue;
-            var key=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(plating);
-            if (!key.toString().equals("tconstruct:chestplate_plating")) continue;
-            var surface=com.cybersicilian.exile_tinkers.forge.ComponentMaterials.at(tool,i);
-            if (surface.isEmpty()) return base;
-            var cold=com.cybersicilian.exile.rules.resist.Resist.COLD;
-            if (registries.lookup(REGISTRY).map(tables->tables.listElements().anyMatch(row->
-                    made.stream().anyMatch(m->row.value().materials().getOrDefault(m,Resists.NONE)
-                            .pips().containsKey(cold)))).orElse(true)) return base;
-            double loss=surface.get().thermalLoss();
-            return base.plus(new Resists(Map.of(cold,loss>.7?-1:loss<.2?1:0)));
-        }
-        return base;
     }
 
     @Nullable

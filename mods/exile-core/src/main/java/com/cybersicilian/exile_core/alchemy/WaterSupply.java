@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
+import net.minecraft.world.item.ItemStack;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces.Tank;
 import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces.Way;
@@ -45,5 +47,9 @@ public final class WaterSupply {
                 : level.setBlockAndUpdate(at, Blocks.WATER_CAULDRON.defaultBlockState()
                         .setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MAX_FILL_LEVEL));
         if (!filled) Tank.put(m, KEY, BUCKET, paid);
+        else {
+            MachineActivity.emit(m, "cistern_fill", 20, null, at, ItemStack.EMPTY, paid.getAmount(), -1, 0);
+            m.changed();
+        }
     }
 }

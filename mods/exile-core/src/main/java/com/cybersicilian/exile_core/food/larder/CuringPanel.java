@@ -137,10 +137,12 @@ final class CuringPanel {
         for (Map.Entry<BlockPos, CuringRack> e : racks.all().entrySet()) {
             CuringRack rack = e.getValue();
             rack.advance(today, CuringChamber.climate(m, e.getKey(), CuringChamber.room(m, level)), speed);
+            int before=HookFlow.occupied(rack);
             ItemStack cut = rack.takeDown(level, player, s -> s.is(kind), cured);
             if (cut.isEmpty()) continue;
             if (cut.has(ExileFood.CURED.get())) MachineRecord.add(m, 1);
             racks.write(m.data(), level.registryAccess());
+            HookFlow.taken(m,m.controllerPos().offset(e.getKey()),rack,before,cut);
             m.changed();
             level.playSound(null, m.controllerPos().offset(e.getKey()), SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 0.6f, 1.1f);
             MachinePanels.give(player, cut);

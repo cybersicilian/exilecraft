@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPS",
+    "ABBA",
+    "RCDR",
+    "SRRS"
+  ],
+  "key": {
+    "A": {
+      "item": "exile_core:bronze_spring"
+    },
+    "B": {
+      "item": "create:mechanical_bearing"
+    },
+    "C": {
+      "item": "exile_core:bronze_gear"
+    },
+    "D": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_upgrade_rack",
+    "count": 1
+  }
+}

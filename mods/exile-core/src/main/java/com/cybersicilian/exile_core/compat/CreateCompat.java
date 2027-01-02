@@ -63,6 +63,7 @@ final class CreateCompat {
         // A contraption's chests and vaults are mobile storage, read wherever it stands (#73).
         ContraptionStores.init();
         // A broken fluid tank block carries its share of the tank's fluid on its item (#2861).
+        com.cybersicilian.exile_core.compat.create.tank.TankTiers.init(modBus);
         TankShares.init();
         // Geothermal vents (#1118): a vent cap on a vent is a boiler heater that needs no fuel.
         BoilerHeater capHeat = (level, pos, state) -> VentCapBlock.heat(level, pos);
@@ -93,6 +94,9 @@ final class CreateCompat {
             e.register(com.cybersicilian.exile_core.compat.drill.CarbideHeadGameTest.class);   // #3295
             e.register(BasinCookingGameTest.class);   // #2924
             e.register(HorseCrankGameTest.class);
+            e.register(com.cybersicilian.exile_core.compat.create.tank.TierTankGameTest.class);
+            e.register(TierTankCapacityReloadGameTest.class);
+            e.register(TierTankJoinedReadoutGameTest.class);
             e.register(TankSharesGameTest.class);   // #2861
         });
         // Build XP needs no registration: MachineBuilding pays any block in machine_xp (#544). First runs are mixins.

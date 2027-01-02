@@ -14,6 +14,8 @@ import com.cybersicilian.exile_core.multiblock.form.FormedFluidFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
+import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
 import com.cybersicilian.exile_core.multiblock.form.FormedStock;
 import com.cybersicilian.exile_core.multiblock.form.SharedSupply;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
@@ -66,7 +68,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * </ul>
  * Unformed, the drum's ore and the chute's metal drop; the gas and the charge are lost with the frame.
  */
-public final class GasWashPlant implements StockMachine {
+public final class GasWashPlant implements StockMachine, QueuedProcessor {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "gas_wash_plant");
     public static final String MANIFOLD = "manifold", DRUM = "drum", CHUTE = "chute", POWER = "power";
     public static final TagKey<Fluid> OXYGEN = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "oxygen"));
@@ -135,11 +137,11 @@ public final class GasWashPlant implements StockMachine {
     }
 
     public static FormedStock stock(FormedMachine m) {
-        return FormedStock.read(m.data(), STOCK, CHUTE_SLOTS, m.level().registryAccess());
+        return FormedStock.read(m.data(), STOCK, CHUTE_SLOTS, m.level().registryAccess()).mixed(OrderBook.enabled(m));
     }
 
     static void save(FormedMachine m, FormedStock s) {
-        s.write(m.data(), STOCK, m.level().registryAccess());
+        s.write(m, STOCK, DRUM, CHUTE);
         m.changed();
     }
 
@@ -193,6 +195,7 @@ public final class GasWashPlant implements StockMachine {
     }
 
     @Override public MachinePanel.State state(FormedMachine m) {
+        if (OrderBook.enabled(m)) return OrderBook.state(m);
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         var g = available(supply(m), acidGrade(m));
         int per = yieldFor(g, acidGrade(m));
@@ -285,6 +288,9 @@ public final class GasWashPlant implements StockMachine {
         return PanelReadings.progress(m, NEXT, BASE_TICKS);
     }
 
+    @Override public QueuedProcessor.Line production(FormedMachine m) { return new GasWashLine(m); }
+    @Override public int maxPanelLanes() { return 8; }
+
     @Override
     public boolean ticks() { return true; }
 
@@ -295,7 +301,8 @@ public final class GasWashPlant implements StockMachine {
         if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
         var ups = MachinePanels.upgrades(m).stats();
         PanelReadings.schedule(m, NEXT, now, ups.ticks(BASE_TICKS));
-        if (MachineSettings.running(m)) wash(m, ups.jobs(), acidGrade(m));
+        if (OrderBook.enabled(m)) OrderBook.run(m);
+        else if (MachineSettings.running(m)) wash(m, ups.jobs(), acidGrade(m));
     }
 
     /**

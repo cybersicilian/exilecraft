@@ -18,7 +18,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** The same paid part in a rack or in the world. No separate item conversion or saved grade. */
-public sealed interface FacadeItem {
+public sealed interface FacadeItem permits FacadeItem.Part, FacadeItem.Operator, FrameTool {
     Role role();
     PanelGrade grade();
     default boolean wooden() { return false; }
@@ -91,7 +91,8 @@ public sealed interface FacadeItem {
     }
 
     static void register(DeferredRegister.Items items,IEventBus bus) {
-        for (var role:Role.values()) if (role!=Role.FRAME) {
+        FrameTool.register(items,bus);
+        for (var role:Role.values()) if (role!=Role.FRAME && role!=Role.UPGRADE) {
             for (var grade:PanelGrade.values())
                 Parts.TYPES.add(items.register(grade.item(role),
                         () -> role==Role.PANEL ? new Operator(grade) : new Part(role,grade,false)));

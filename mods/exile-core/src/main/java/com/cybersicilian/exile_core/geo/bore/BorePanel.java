@@ -1,10 +1,15 @@
 package com.cybersicilian.exile_core.geo.bore;
 
+import com.cybersicilian.exile_core.multiblock.form.MeteredOutlet;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.minecraft.world.item.Item;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -44,6 +49,36 @@ final class BorePanel {
         return new Spoil(used, h.getSlots(), most.copy());
     }
 
+    private record Well(FluidStack display, int mb, int limit) {
+        float share() { return Math.clamp(mb / (float) Math.max(1, limit), 0f, 1f); }
+        Item icon() { return display.isEmpty() || display.getFluid().getBucket() == null || display.getFluid().getBucket() == Items.AIR
+                ? Items.BUCKET : display.getFluid().getBucket(); }
+    }
+
+    private static Well well(FormedMachine m) {
+        var r = BoreWork.receiver(m);
+        var lens = BoreSpec.of(m.definition()).lens(DeepBore.calibration(m)).orElse(null);
+        if (lens != null && !lens.fluidLens()) lens = null;
+        if (r == null || r.tank().getTanks() == 0)
+            return lens == null ? null : new Well(new FluidStack(lens.fluid(), 1), 0, 0);
+        var liquid = r.tank().getFluidInTank(0);
+        if (lens == null && !r.pending() && liquid.isEmpty()) return null;
+        var shown = liquid.isEmpty() ? r.held() : liquid;
+        if (shown.isEmpty() && lens != null) shown = new FluidStack(lens.fluid(), 1);
+        return new Well(shown, liquid.getAmount(), r.tank().getTankCapacity(0));
+    }
+
+    static boolean room(IItemHandler bin, BoreSpec spec, BoreSpec.Lens lens) {
+        if (bin == null) return false;
+        boolean ore = lens != null && lens.spoil() != Items.AIR;
+        if (ore && spec.oreShare() > 0 &&
+                ItemHandlerHelper.insertItemStacked(bin, new ItemStack(lens.spoil()), true).isEmpty()) return true;
+        if (!ore || spec.oreShare() < 1)
+            for (var item : spec.rubble())
+                if (ItemHandlerHelper.insertItemStacked(bin, new ItemStack(item), true).isEmpty()) return true;
+        return false;
+    }
+
     static float progress(FormedMachine m) {
         int period = Math.max(1, m.data().getInt(DeepBore.PERIOD));
         long left = m.data().getLong(DeepBore.NEXT) - m.level().getGameTime();
@@ -54,18 +89,33 @@ final class BorePanel {
 
     static List<MachinePanel.Gauge> gauges(FormedMachine m) {
         Spoil s = spoil(m);
+        Well w = well(m);
+        var display = w != null && (BoreWork.pending(m)
+                || BoreSpec.of(m.definition()).lens(DeepBore.calibration(m)).filter(BoreSpec.Lens::fluidLens).isPresent())
+                ? new MachinePanel.Gauge(Cue.Gauge.FILL, w.icon(), w.share(), w.mb() + "/" + w.limit(),
+                        "exile_core.machine.unit.mb", KEY + "gauge.well")
+                : new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BARREL, s.share(), s.used() + "/" + s.slots(), "", KEY + "gauge.spoil");
         return List.of(
                 new MachinePanel.Gauge(Cue.Gauge.FUEL, Items.REDSTONE, chargeShare(m), Long.toString(DeepBore.charge(m)), "exile_core.machine.unit.fe", KEY + "gauge.charge"),
-                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BARREL, s.share(), s.used() + "/" + s.slots(), "", KEY + "gauge.spoil"),
+                display,
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.CLOCK, progress(m), Math.round(progress(m) * 100) + "%", "", KEY + "gauge.next"));
     }
 
     static MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        if (BoreWork.pending(m))
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("well_wait")).pointing(at(m, DeepBore.WELL), ItemStack.EMPTY);
         if (DeepBore.charge(m) < DeepBore.CUT_FE)
-            return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_beam")).pointing(at(m, DeepBore.PORT), ItemStack.EMPTY);
-        IItemHandler h = DeepBore.items(m, m.level());
-        if (h == null || spoil(m).used() >= spoil(m).slots())
+            return PanelReadings.powerShortage(m,
+                    MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_beam"))
+                            .pointing(at(m, DeepBore.PORT), ItemStack.EMPTY));
+        var spec = BoreSpec.of(m.definition());
+        var lens = spec.lens(DeepBore.calibration(m)).orElse(null);
+        if (lens != null && lens.fluidLens()) {
+            var r = BoreWork.receiver(m);
+            if (r == null || MeteredOutlet.quote(r.tank(), new FluidStack(lens.fluid(), lens.mb()), 1, lens.mb(), 0) <= 0)
+                return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("well_full")).pointing(at(m, DeepBore.WELL), ItemStack.EMPTY);
+        } else if (!room(DeepBore.items(m, m.level()), spec, lens))
             return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("spoil_full")).pointing(at(m, DeepBore.SPOIL), ItemStack.EMPTY);
         if (DeepBore.calibration(m).isEmpty())
             return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("no_lens")).pointing(at(m, DeepBore.LENS), ItemStack.EMPTY);
@@ -79,8 +129,12 @@ final class BorePanel {
                 lens.isEmpty() ? Component.translatable(KEY + "flow.no_lens") : Component.translatable(KEY + "flow.lens", lens.getHoverName()));
         MachinePanel.Buffer out = new MachinePanel.Buffer(s.most(), s.share(), Cue.Gauge.FILL.tint, false,
                 Component.translatable(KEY + "flow.spoil", s.used(), s.slots()));
-        return new MachinePanel.Flow(List.of(in), progress(m), List.of(out))
-                .controls(0, MachinePanel.Buffer.TAKE);
+        var w = well(m);
+        var barrel = out.with(MachinePanel.Buffer.TAKE);
+        if (w == null) return new MachinePanel.Flow(List.of(in), progress(m), List.of(barrel));
+        var well = new MachinePanel.Buffer(new ItemStack(w.icon()), w.share(), Cue.Gauge.FILL.tint, false,
+                Component.translatable(KEY + "flow.well", w.mb(), w.limit()), 0, w.mb() + " mB");
+        return new MachinePanel.Flow(List.of(in), progress(m), List.of(barrel, well));
     }
 
     /** Take: the spoil barrel empties to the player. */

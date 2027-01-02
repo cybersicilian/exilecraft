@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SRPPRS",
+    "BA  AB",
+    " RCDR ",
+    "P DE P",
+    " RBBR ",
+    "SP  PS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:fluid_pipe"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "exile_core:seal_kit"
+    },
+    "B": {
+      "item": "exile_core:nickel_spring"
+    },
+    "D": {
+      "item": "create:fluid_valve"
+    },
+    "E": {
+      "item": "exile_core:sapphire_glass"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_yard_rbmk",
+    "count": 1
+  }
+}

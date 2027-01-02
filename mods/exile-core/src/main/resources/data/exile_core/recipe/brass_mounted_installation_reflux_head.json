@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "SCS",
+    "BPB"
+  ],
+  "key": {
+    "C": {
+      "item": "create:fluid_pipe"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:mechanical_pump"
+    },
+    "B": {
+      "item": "exile_core:clay_cauldron"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_installation_reflux_head",
+    "count": 1
+  }
+}

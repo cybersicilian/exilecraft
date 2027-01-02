@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat.ae2;
 import com.cybersicilian.exile.rules.units.LaserPower;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.CompatAttachments;
+import com.cybersicilian.exile_core.compat.laser.DirectBeams;
 import com.mojang.serialization.Codec;
 import java.lang.reflect.Method;
 import java.util.function.Supplier;
@@ -18,7 +19,8 @@ import org.jetbrains.annotations.Nullable;
  * A beam charge (laser power, #1104): FE an Enderic Laser put into a block that keeps no energy store of its own, held
  * on its block entity until the block's work draws it. Names no other mod's classes, so any laser-powered block (AE2's
  * quantum link and spatial IO port here, the Stellar Cannon next) can use it. The beam reaches it through Oritech's
- * {@code rearth.oritech.api.laser.BeamSinks}, called by reflection because Core has no compile dependency on the fork.
+ * {@code rearth.oritech.api.laser.BeamSinks}. The pinned upstream arm uses {@link DirectBeams} when this
+ * optional API is absent. Both paths accept the same callback and keep payment on the emitter.
  */
 public final class BeamCharge {
     private static final String SINKS = "rearth.oritech.api.laser.BeamSinks";
@@ -77,28 +79,44 @@ public final class BeamCharge {
         try {
             Class.forName(SINKS).getMethod("register", Block.class, ToLongBiFunction.class).invoke(null, block, sink);
             return true;
+        } catch (ClassNotFoundException noFork) {
+            if (DirectBeams.register(block, sink)) return true;
+            ExileCore.LOGGER.warn("Beam charge unavailable for {} on the installed Oritech arm", block);
+            return false;
         } catch (ReflectiveOperationException | LinkageError e) {
             ExileCore.LOGGER.warn("Beam charge: no Oritech laser sink for {} ({})", block, e.toString());
             return false;
         }
     }
 
-    /**
-     * The emitter whose beam a sink is taking now (the fork's {@code BeamSinks.source()}, #2386), or null: called
-     * outside a sink, or Oritech absent. Server thread only.
-     */
-    public static @Nullable BlockPos source() {
+    private static synchronized boolean sources() {
         if (!sourceLooked) {
             sourceLooked = true;
             if (ModList.get().isLoaded("oritech")) {
                 try {
                     source = Class.forName(SINKS).getMethod("source");
+                } catch (ClassNotFoundException upstream) {
+                    // Outside a direct hit there is no current source.
+                    return false;
                 } catch (ReflectiveOperationException | LinkageError e) {
                     ExileCore.LOGGER.warn("Beam charge: no beam source in Oritech's laser sinks ({})", e.toString());
                 }
             }
         }
-        if (source == null) return null;
+        return source != null;
+    }
+
+    /** A directional receiver needs the named-emitter hook as well as the registered sink. */
+    public static boolean hasSource() { return DirectBeams.stockProcessing() || sources(); }
+
+    /**
+     * The emitter whose beam a sink is taking now (the fork's {@code BeamSinks.source()}, #2386), or null: called
+     * outside a sink, or Oritech absent. Server thread only.
+     */
+    public static @Nullable BlockPos source() {
+        var direct = DirectBeams.source();
+        if (direct != null) return direct;
+        if (DirectBeams.stockProcessing() || !sources()) return null;
         try {
             return source.invoke(null) instanceof BlockPos at ? at.immutable() : null;
         } catch (ReflectiveOperationException e) {

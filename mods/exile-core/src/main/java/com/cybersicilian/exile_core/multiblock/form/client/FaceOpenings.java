@@ -39,6 +39,8 @@ final class FaceOpenings {
             case CRANK -> 5.5 / 16;
             case DYNAMO, SHAFT -> 4.125 / 16;
             case RECEIVER, GENERATOR -> 3.125 / 16;
+            // The optical ring starts at 3.1 texels and travels another .288.
+            case OPTICAL -> 3.5 / 16;
             case PANEL -> 2.5 / 16;
             default -> 2.125 / 16;
         };

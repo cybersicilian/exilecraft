@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPPS",
+    "RABAR",
+    "PDCDP",
+    "R E R",
+    "SRRRS"
+  ],
+  "key": {
+    "A": {
+      "item": "exile_core:cobalt_rod"
+    },
+    "B": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "item": "createaddition:servo_motor"
+    },
+    "D": {
+      "item": "exile_core:red_wire"
+    },
+    "E": {
+      "item": "createaddition:capacitor"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_upgrade_rack",
+    "count": 1
+  }
+}

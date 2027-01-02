@@ -53,9 +53,7 @@ public final class Salvage implements PlanSource {
         MaterialNBT materials = tool.getMaterials();
         List<ItemStack> out = new ArrayList<>();
         for (int i = tool.isBroken() ? 1 : 0; i < Math.min(parts.size(), materials.size()); i++) {
-            ItemStack part = parts.get(i).withMaterial(materials.get(i).getVariant());
-            com.cybersicilian.exile_tinkers.forge.PartState.recover(stack, tool, i, part);
-            out.add(part);
+            out.add(parts.get(i).withMaterial(materials.get(i).getVariant()));
         }
         return out;
     }
@@ -122,8 +120,7 @@ public final class Salvage implements PlanSource {
                 var parts = ToolPartsHook.parts(tool.getDefinition());
                 var materials = tool.getMaterials();
                 if (!parts.isEmpty() && materials.size() > 0)
-                    extra.add(com.cybersicilian.exile_tinkers.forge.PartState.recover(piece,tool,0,
-                            parts.getFirst().withMaterial(materials.get(0).getVariant())));
+                    extra.add(parts.getFirst().withMaterial(materials.get(0).getVariant()));
             }
             return extra;
         }

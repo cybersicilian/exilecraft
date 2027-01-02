@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.chemistry.catalysis;
 
 import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
+import com.cybersicilian.exile_core.multiblock.form.QueuedProcessor;
+import com.cybersicilian.exile_core.multiblock.panel.QueueView.Status;
 import com.cybersicilian.exile_core.multiblock.form.SharedSupply;
 import static com.cybersicilian.exile_core.chemistry.catalysis.PlantStores.*;
 
@@ -29,6 +32,8 @@ import com.cybersicilian.exile_core.progress.Acts;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiPredicate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -48,7 +53,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 
 /** A player seats the original once. The powered plant can then work while its operator is away. */
 @EventBusSubscriber(modid = ExileCore.MODID)
-public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource {
+public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource, QueuedProcessor {
     static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "catalytic_plant");
     static final CatalyticPlant INSTANCE = new CatalyticPlant();
     private static final String KEY = "exile_core.catalysis.", NEXT = "next";
@@ -201,6 +206,18 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         return new SharedSupply(Bays.line(m), LIQUID, POWER, true);
     }
 
+    // The bed is a normal, recoverable block in front of the catalyst window, not
+    // controller inventory. Resolve it every time so removal immediately stops work.
+    private static BlockPos bedPos(FormedMachine m) { return Bays.at(m, 1, 1, 1); }
+
+    private static boolean bedPresent(FormedMachine m) {
+        var at = bedPos(m);
+        if (!m.level().isLoaded(at)) return false;
+        var id = BuiltInRegistries.BLOCK.getKey(m.level().getBlockState(at).getBlock());
+        return id.equals(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "catalyst_window"))
+                || id.equals(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "tuned_catalyst_window"));
+    }
+
     private static Catalysis.Stop check(FormedMachine m, Catalysis.Route r, FormedStock s, SharedSupply supply) {
         return r.check(f -> earned(m, f), id(held(m, CATALYST)), accepts(r, s.kind()) ? s.count() : 0,
                 room(m, s, r), supply.fe(), supply.fluid(f -> true).getAmount());
@@ -213,6 +230,16 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         if (!m.data().contains(SAMPLE) || !WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), 5)) return;
         if (!MachineSettings.running(m)) return;
         var r = route(m);
+        if (OrderBook.enabled(m)) {
+            // A blocked order retries on the normal deadline; no manual fallback.
+            if (r != null) {
+                var upgrades = MachinePanels.upgrades(m).stats();
+                OrderBook.run(m, upgrades.jobs());
+                PanelReadings.schedule(m, NEXT, now, upgrades.ticks(r.ticks()));
+                m.changed();
+            }
+            return;
+        }
         if (r == null) return;
         var upgrades = MachinePanels.upgrades(m).stats();
         if (!m.data().contains(NEXT) || produce(m, upgrades.jobs()) > 0) {
@@ -221,10 +248,54 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         }
     }
 
+    @Override public int maxPanelLanes() { return 8; }
+
+    /** Each order must pin the seated original; changing it parks the order. */
+    @Override public QueuedProcessor.Line production(FormedMachine m) {
+        return new QueuedProcessor.Line() {
+            @Override public String unit() { return "catalytic_batches"; }
+            @Override public Component name(int plan) {
+                var sample = held(m, SAMPLE);
+                return sample.isEmpty() ? Component.translatable(KEY + "guide") : sample.getHoverName();
+            }
+            @Override public boolean accepts(ItemStack stack) {
+                return rules().routes().containsKey(id(stack));
+            }
+            @Override public List<ItemStack> inputs() {
+                var sample = held(m, SAMPLE);
+                return sample.isEmpty() ? List.of() : List.of(sample.copyWithCount(1));
+            }
+            @Override public QueuedProcessor.Pass pass(int plan, ItemStack filter, int budget, int target, boolean execute) {
+                var sample = held(m, SAMPLE);
+                var r = route(m);
+                if (plan != 0 || r == null || filter.isEmpty()
+                        || !ItemStack.isSameItemSameComponents(sample, filter))
+                    return QueuedProcessor.Pass.stop(Status.RECIPE);
+                // Fluid and item outputs have different units. Do not guess a stock target.
+                if (target > 0) return QueuedProcessor.Pass.stop(Status.GRADE);
+                if (budget < 1) return QueuedProcessor.Pass.stop(Status.WAITING);
+                if (r.catalyst() != null && !bedPresent(m)) return QueuedProcessor.Pass.stop(Status.CHAMBER);
+                var reason = switch (check(m, r, stock(m), supply(m))) {
+                    case SEALED -> Status.RECIPE;
+                    case CATALYST -> Status.CHAMBER;
+                    case FEED -> Status.INPUT;
+                    case FULL -> Status.FULL;
+                    case POWER -> Status.POWER;
+                    case LIQUID -> Status.FLUID;
+                    case READY -> Status.READY;
+                };
+                if (reason != Status.READY) return QueuedProcessor.Pass.stop(reason);
+                if (!execute) return QueuedProcessor.Pass.ready(1);
+                return produce(m, 1) == 1 ? QueuedProcessor.Pass.ready(1) : QueuedProcessor.Pass.stop(Status.WAITING);
+            }
+        };
+    }
+
     /** No external inventory callbacks during a batch. Backpressure stops before any resource is spent. */
     static int produce(FormedMachine m, int jobs) {
         var r = route(m);
         if (r == null) return 0;
+        if (r.catalyst() != null && !bedPresent(m)) return 0;
         var s = stock(m);
         int done = 0;
         var input=new ProcessWork.Batch();
@@ -299,8 +370,13 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
 
     @Override public MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        if (OrderBook.enabled(m)) return OrderBook.state(m);
         var r = route(m);
         if (r == null) return need(m, SAMPLE, "guide", ItemStack.EMPTY);
+        if (r.catalyst() != null && !bedPresent(m))
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED,
+                    Component.literal("Place a Catalyst Window in front of the catalyst frame as the replaceable bed."))
+                    .pointing(bedPos(m), item("exile_core:catalyst_window"));
         return switch (check(m, r, stock(m), supply(m))) {
             case SEALED -> need(m, SAMPLE, "sealed", ItemStack.EMPTY);
             case CATALYST -> need(m, CATALYST, "needs", item(r.catalyst()), item(r.catalyst()).getHoverName());

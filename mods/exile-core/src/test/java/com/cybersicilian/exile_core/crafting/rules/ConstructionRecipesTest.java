@@ -113,13 +113,59 @@ class ConstructionRecipesTest {
             String product = FittedRecipes.id(source.get("result"));
             var hand = at(metal ? "test:mesh" : "test:wired");
             String fitting = metal ? "#c:screws" : "exile_core:wooden_peg";
-            assertEquals(2, hand.getAsJsonObject("key").entrySet().stream()
-                    .filter(e -> fitting.equals(FittedRecipes.id(e.getValue()))).count());
+            assertEquals(2, slots(hand, fitting));
             var powered = at("exile_core:joinery/assembly/" + product.replace(':', '/'));
             assertEquals(source.get("pattern"), powered.get("pattern"));
             assertEquals(source.get("key"), powered.get("key"));
             assertEquals(hand.get("result"), powered.get("result"));
             assertEquals(metal ? 4 : 3, powered.getAsJsonObject("result").get("count").getAsInt());
+        }
+    }
+
+    private static int slots(JsonObject recipe, String part) {
+        var key = recipe.getAsJsonObject("key");
+        int count = 0;
+        for (var row : recipe.getAsJsonArray("pattern")) {
+            for (char symbol : row.getAsString().toCharArray()) {
+                if (part.equals(FittedRecipes.id(key.get(String.valueOf(symbol))))) count++;
+            }
+        }
+        return count;
+    }
+
+    @Test void metalLeavesPayForBothPivotsAndOneLever() {
+        for (boolean screws : new boolean[]{true, false}) {
+            recipes.clear();
+            var door = add("door", """
+                    {"type":"minecraft:crafting_shaped","pattern":["ii","ii","ii"],
+                     "key":{"i":{"tag":"c:ingots/steel"}},"result":{"id":"test:steel_door","count":3}}
+                    """);
+            recipes.put("door", ShelterUpgrades.upgrade(door, FittedRecipes.metalFastener(screws)));
+            add("hatch", """
+                    {"type":"minecraft:crafting_shaped","pattern":["ii","ii"],
+                     "key":{"i":{"item":"create:iron_sheet"}},"result":{"id":"test:steel_trapdoor"}}
+                    """);
+            add("gate", """
+                    {"type":"minecraft:crafting_shaped","pattern":["rir","rir"],
+                     "key":{"i":{"tag":"c:ingots/aluminum"},"r":{"tag":"c:rods/aluminum"}},
+                     "result":{"id":"test:alu_fence_gate"}}
+                    """);
+            ConstructionRecipes.apply(recipes, s -> s, s -> screws || !s.equals("satiscraftory:screws"), false);
+            String fitting = screws ? "#c:screws" : "minecraft:iron_nugget";
+            for (String name : new String[]{"door", "hatch", "gate"}) {
+                var hand = at(name);
+                var key = hand.getAsJsonObject("key");
+                int joints = 0, controls = 0;
+                for (var row : hand.getAsJsonArray("pattern")) {
+                    for (char c : row.getAsString().toCharArray()) {
+                        String part = FittedRecipes.id(key.get(String.valueOf(c)));
+                        if (part.equals(fitting)) joints++;
+                        if (part.equals("minecraft:lever")) controls++;
+                    }
+                }
+                assertEquals(2, joints, name);
+                assertEquals(1, controls, name);
+            }
         }
     }
 
@@ -131,10 +177,9 @@ class ConstructionRecipesTest {
                 """);
         ConstructionRecipes.apply(recipes, s -> s, s -> !s.equals("satiscraftory:screws"), false);
         assertEquals(1, recipes.size());
-        var keys = at("test:mesh").getAsJsonObject("key");
-        assertEquals(2, keys.entrySet().stream()
-                .filter(e -> FittedRecipes.id(e.getValue()).equals("minecraft:iron_nugget")).count());
-        assertFalse(keys.toString().contains("screws"));
+        var mesh = at("test:mesh");
+        assertEquals(2, slots(mesh, "minecraft:iron_nugget"));
+        assertFalse(mesh.getAsJsonObject("key").toString().contains("screws"));
     }
 
     @Test void paintedAcaciaIsSawnSoTheChiselCanStillCarveBowls() {

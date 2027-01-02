@@ -2,10 +2,9 @@ package com.cybersicilian.exile_core.stoneworks;
 
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.OrderBook;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
-import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,19 +38,16 @@ final class YardPanel {
         return StoneDressing.product(m.level(), StoneYard.ID, y.kind(), form(m));
     }
 
-    static float progress(FormedMachine m) {
-        int period = Math.max(1, m.data().getInt(StoneYard.PERIOD));
-        long left = m.data().getLong(StoneYard.NEXT) - m.level().getGameTime();
-        return Math.max(0f, Math.min(1f, 1f - left / (float) period));
-    }
+    static float progress(FormedMachine m) { return YardDrive.progress(m); }
 
     static List<MachinePanel.Gauge> gauges(FormedMachine m) {
         YardStore y = store(m);
         int cap = StoneYard.bedCap(m);
-        float rpm = StoneYard.speed(m);
+        float speed = StoneYard.speed(m);
+        float rpm = Float.isFinite(speed) ? speed : 0f;
         return List.of(
                 new MachinePanel.Gauge(Cue.Gauge.FILL, y.kind().isEmpty() ? Items.COBBLESTONE : y.kind().getItem(),
-                        y.count() / (float) Math.max(1, cap), y.count() + "/" + cap, "", KEY + "gauge.bed"),
+                        y.total() / (float) Math.max(1, cap), y.total() + "/" + cap, "", KEY + "gauge.bed"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.STONE_BRICKS, y.tables().size() / (float) YardStore.TABLE_SLOTS,
                         Integer.toString(y.dressed()), "", KEY + "gauge.tables"),
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.STONECUTTER, Math.min(1f, rpm / 256f), Integer.toString(Math.round(rpm)),
@@ -61,10 +57,12 @@ final class YardPanel {
     static MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         YardStore y = store(m);
-        if (StoneYard.speed(m) < StoneYard.MIN_RPM) {
+        float rpm = StoneYard.speed(m);
+        if (!Float.isFinite(rpm) || rpm < StoneYard.MIN_RPM) {
             BlockPos drive = m.layout().cellsOf(StoneYard.DRIVE).stream().findFirst().map(m::worldPos).orElse(m.controllerPos());
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("drive")).pointing(drive, new ItemStack(BuiltInRegistries.ITEM.get(SHAFT)));
         }
+        if (OrderBook.enabled(m)) return OrderBook.state(m);
         if (y.count() == 0) return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("empty")).pointing(cell(m, StoneYard.BED), new ItemStack(Items.COBBLESTONE));
         ItemStack product = product(m, y);
         if (product.isEmpty()) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("form"));
@@ -73,16 +71,7 @@ final class YardPanel {
     }
 
     static MachinePanel.Flow flow(FormedMachine m) {
-        YardStore y = store(m);
-        int cap = StoneYard.bedCap(m);
-        List<MachinePanel.Buffer> in = List.of(new MachinePanel.Buffer(y.kind().isEmpty() ? ItemStack.EMPTY : y.kind().copyWithCount(Math.min(99, y.count())),
-                y.count() / (float) Math.max(1, cap), Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "flow.bed", y.count(), cap)));
-        List<MachinePanel.Buffer> out = new ArrayList<>();
-        for (ItemStack s : y.tables())
-            out.add(new MachinePanel.Buffer(s.copy(), s.getCount() / (float) s.getMaxStackSize(), Cue.Gauge.PROGRESS.tint, false,
-                    Component.translatable(KEY + "flow.table", s.getCount(), s.getHoverName())));
-        return new MachinePanel.Flow(in, progress(m), out)
-                .controls(MachinePanel.Buffer.TAKE | MachinePanel.Buffer.PUT, MachinePanel.Buffer.TAKE);
+        return YardItems.ports(m).flow(progress(m));
     }
 
     static MachinePanel.Recipe recipe(FormedMachine m) {
@@ -90,33 +79,8 @@ final class YardPanel {
         return product.isEmpty() ? MachinePanel.Recipe.NONE : new MachinePanel.Recipe(List.of(product), false);
     }
 
-    /** Take a table stack out, take the bed back a stack, or load the main hand on the bed. */
     static boolean act(FormedMachine m, ServerPlayer player, String action, String arg, int value) {
-        if (!(m.level() instanceof ServerLevel level)) return false;
-        YardStore y = store(m);
-        switch (action) {
-            case MachinePanels.PUT -> {
-                return StoneYard.load(m, level, y, player.getMainHandItem()) > 0;
-            }
-            case MachinePanels.TAKE -> {
-                if (MachinePanels.OUT.equals(arg)) {
-                    List<ItemStack> lifted = y.lift(value);
-                    if (lifted.isEmpty()) return false;
-                    lifted.forEach(s -> MachinePanels.give(player, s));
-                } else {
-                    if (y.count() == 0) return false;
-                    int n = Math.min(y.count(), y.kind().getMaxStackSize());
-                    ItemStack back = y.kind().copyWithCount(n);
-                    y.use(n);
-                    MachinePanels.give(player, back);
-                }
-                StoneYard.save(m, level, y);
-                return true;
-            }
-            default -> {
-                return false;
-            }
-        }
+        return m.level() instanceof ServerLevel && YardItems.ports(m).act(player,action,arg,value);
     }
 
     private static BlockPos cell(FormedMachine m, String part) {

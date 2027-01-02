@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BCB"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:woven_panel"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:woven_panel"
+    },
+    "B": {
+      "item": "exile_core:rope_hinge"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_cloning_vat",
+    "count": 1
+  }
+}

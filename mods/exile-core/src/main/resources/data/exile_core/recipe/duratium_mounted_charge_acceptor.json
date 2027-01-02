@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPPPS",
+    "BA  AB",
+    " RCDR ",
+    "P EE P",
+    "BR  RB",
+    "SPRRPS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "exile_core:platinum_wire"
+    },
+    "B": {
+      "item": "oritech:superconductor"
+    },
+    "D": {
+      "item": "exile_core:resonance_coil"
+    },
+    "E": {
+      "item": "oritech:superconductor"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_charge_acceptor",
+    "count": 1
+  }
+}

@@ -41,6 +41,13 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class FormGameTest {
     private FormGameTest() {}
 
+    /** A complete occupied slot under the pack's current stack policy. */
+    public static ItemStack fullStack(net.minecraft.world.level.ItemLike item) {
+        var stack = new ItemStack(item);
+        stack.setCount(stack.getMaxStackSize());
+        return stack;
+    }
+
     /**
      * The machines tried, in order: the trip hammer forge, then the 1x1x1 kiln. The forge needs Create's shaft and fan,
      * which a plain Core run doesn't load, so the kiln (bricks and Core's own hatch) carries the tests there.

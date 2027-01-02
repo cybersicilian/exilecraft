@@ -63,7 +63,30 @@
       "cost": 1,
       "recovery": 180,
       "effect": "minecraft:invisibility",
-      "seconds": 480
+      "seconds": 480,
+      "alternatives": [
+        {
+          "input": "minecraft:amethyst_shard",
+          "cost": 8,
+          "recovery": 155,
+          "effect": "minecraft:night_vision",
+          "seconds": 360
+        },
+        {
+          "input": "minecraft:fermented_spider_eye",
+          "cost": 3,
+          "recovery": 156,
+          "effect": "minecraft:invisibility",
+          "seconds": 115
+        },
+        {
+          "input": "exile_core:resonium_dust",
+          "cost": 3,
+          "recovery": 148,
+          "effect": "minecraft:invisibility",
+          "seconds": 180
+        }
+      ]
     },
     "mechanism": "iris",
     "group": "prism_veil",

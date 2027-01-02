@@ -236,6 +236,15 @@ public final class ProcessWork {
         produced.describe(record,"output","fluid_out",registry);
         ProcessFeed.cleared(machine.data());
         machine.data().put(JOB,record);
+        if ((!consumed.empty() || !produced.empty())
+                && machine.level() instanceof net.minecraft.server.level.ServerLevel server)
+            RackGrid.operated(server,machine.controllerPos());
+    }
+
+    /** The previous stock can still leave while this whole batch is on a separate
+     * cooling tray. The tray is removed only once its contents fit on the table. */
+    static boolean releasedToTable(CompoundTag data) {
+        return !data.contains("sinter_cooling");
     }
 
     /** Physical transfers can accompany or precede work. An in-world item
@@ -271,7 +280,7 @@ public final class ProcessWork {
             long age=now-job.getLong("start");
             if (age>=0 && age<job.getInt("period")) {
                 if (liquid) ProcessTransit.drained(job,level.registryAccess(),fluid,tanks,n);
-                else ProcessTransit.shipped(job,level.registryAccess(),stack,items,n);
+                else if (releasedToTable(data)) ProcessTransit.shipped(job,level.registryAccess(),stack,items,n);
             }
         }
         // Preserve simultaneous paths. Repeated packets on a single face may

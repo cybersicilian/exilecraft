@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.multiblock.service.ServiceWork;
 import com.cybersicilian.exile.rules.GrowRoom;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -52,6 +53,8 @@ public final class HydroponicLoop {
     /** The loop at a glance: trays in the beds, those holding a dose, water (mB) and fertiliser there, what it lacks. */
     record Reading(int trays, int dosed, int waterMb, int fertiliser, Want want) {}
 
+    private record Source<T>(BlockPos at, T handler) {}
+
     private HydroponicLoop() {}
 
     /** From the greenhouse's master tick: feed the trays when the house is sealed in vacuum. */
@@ -70,28 +73,29 @@ public final class HydroponicLoop {
     /** Feeds every tray with room for a feed while the beds hold water and fertiliser; how many were fed. */
     static int feed(FormedMachine m, ServerLevel level, List<BlockPos> trays, boolean sealedInVacuum) {
         if (!sealedInVacuum) return want(m, Want.SEAL, 0);
-        IFluidHandler water = water(m, level);
-        IItemHandler food = nutrients(m, level);
-        if (water == null) return want(m, Want.WATER, 0);
-        if (food == null) return want(m, Want.FERTILISER, 0);
+        if (!MachineSettings.running(m)) return 0;
+        var tank = waterSource(m, level);
+        var box = foodSource(m, level);
         int dose = (int) ServiceWork.cost(m, WATER_PER_FEED);
+        if (tank == null && TrayDose.held(level, m) < dose) return want(m, Want.WATER, 0);
+        if (box == null) return want(m, Want.FERTILISER, 0);
         int fed = 0;
         Want lacks = Want.NONE;
+        var actions = new BedWork(m);
         for (BlockPos t : trays) {
+            if (!level.isLoaded(t)) continue;
             BlockState s = level.getBlockState(t);
             if (!(s.getBlock() instanceof HydroponicTrayBlock) || s.getValue(HydroponicTrayBlock.NUTRIENT) > HydroponicTrayBlock.MAX - DOSES) continue;
-            int slot = slot(food);
-            FluidStack drawn = water.drain(dose, IFluidHandler.FluidAction.SIMULATE);
-            if (slot < 0 || drawn.getAmount() < dose || !drawn.is(FluidTags.WATER)) {
-                lacks = slot < 0 ? Want.FERTILISER : Want.WATER;
-                break;
-            }
-            water.drain(dose, IFluidHandler.FluidAction.EXECUTE);
-            food.extractItem(slot, 1, false);
-            level.setBlock(t, s.setValue(HydroponicTrayBlock.NUTRIENT, s.getValue(HydroponicTrayBlock.NUTRIENT) + DOSES), Block.UPDATE_CLIENTS);
-            fed++;
+            int slot = slot(box.handler());
+            if (slot < 0) { lacks = Want.FERTILISER; break; }
+            var result = TrayDose.tryFeed(m, level, tank == null ? null : tank.handler(), box.handler(),
+                    box.at(), slot, dose, t, s, actions);
+            if (result == null) break;
+            if (result != Want.NONE) { lacks = result; break; }
+            if (fed++ == 0) level.playSound(null, t, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.4f, 1.2f);
         }
-        if (fed > 0) level.playSound(null, trays.get(0), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.4f, 1.2f);
+        actions.fed(box.at(), tank == null ? null : tank.at(), dose);
+        BedWork.climate(m, level);
         return want(m, lacks, fed);
     }
 
@@ -110,7 +114,7 @@ public final class HydroponicLoop {
         if (trays.isEmpty()) return new Reading(0, 0, 0, 0, Want.NONE);
         int dosed = 0;
         for (BlockPos t : trays) if (level.getBlockState(t).getValue(HydroponicTrayBlock.NUTRIENT) > 0) dosed++;
-        int water = 0;
+        int water = TrayDose.held(level, m);
         IFluidHandler w = water(m, level);
         if (w != null) for (int i = 0; i < w.getTanks(); i++) if (w.getFluidInTank(i).is(FluidTags.WATER)) water += w.getFluidInTank(i).getAmount();
         int fertiliser = 0;
@@ -124,7 +128,7 @@ public final class HydroponicLoop {
     /** The trays standing in the beds. */
     static List<BlockPos> trays(FormedMachine m, ServerLevel level) {
         List<BlockPos> out = new ArrayList<>();
-        for (BlockPos p : beds(m)) if (level.getBlockState(p).getBlock() instanceof HydroponicTrayBlock) out.add(p);
+        for (BlockPos p : beds(m)) if (level.isLoaded(p) && level.getBlockState(p).getBlock() instanceof HydroponicTrayBlock) out.add(p);
         return out;
     }
 
@@ -137,10 +141,17 @@ public final class HydroponicLoop {
     /** The first tank in the beds that holds water. */
     @Nullable
     static IFluidHandler water(FormedMachine m, ServerLevel level) {
+        var source = waterSource(m, level);
+        return source == null ? null : source.handler();
+    }
+
+    @Nullable
+    private static Source<IFluidHandler> waterSource(FormedMachine m, ServerLevel level) {
         for (BlockPos p : beds(m)) {
+            if (!level.isLoaded(p)) continue;
             IFluidHandler h = level.getCapability(Capabilities.FluidHandler.BLOCK, p, null);
             if (h == null) continue;
-            for (int i = 0; i < h.getTanks(); i++) if (h.getFluidInTank(i).is(FluidTags.WATER)) return h;
+            for (int i = 0; i < h.getTanks(); i++) if (h.getFluidInTank(i).is(FluidTags.WATER)) return new Source<>(p, h);
         }
         return null;
     }
@@ -148,9 +159,16 @@ public final class HydroponicLoop {
     /** The first container in the beds that holds fertiliser. */
     @Nullable
     static IItemHandler nutrients(FormedMachine m, ServerLevel level) {
+        var source = foodSource(m, level);
+        return source == null ? null : source.handler();
+    }
+
+    @Nullable
+    private static Source<IItemHandler> foodSource(FormedMachine m, ServerLevel level) {
         for (BlockPos p : beds(m)) {
+            if (!level.isLoaded(p)) continue;
             IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, p, null);
-            if (h != null && slot(h) >= 0) return h;
+            if (h != null && slot(h) >= 0) return new Source<>(p, h);
         }
         return null;
     }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.soil.reclaimer;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.continence.ExileContinence;
@@ -77,9 +78,17 @@ public final class ReclaimerGameTest {
             h.assertTrue(dark.pressed() == 0 && dark.step() == Reclaimer.Step.NO_BEAM, "with no laser charge the press waits (got " + dark.step() + ")");
             h.assertTrue(dark.sewage() == 4, "settling needs no power: four night soil settle (got " + dark.sewage() + ")");
             h.assertTrue(ReclaimerPanel.state(master).kind() == MachinePanel.Kind.STARVED, "an uncharged reclaimer shows it starves for a laser");
+            var settling = MachineActivity.state(master.data()).copy();
+            h.assertTrue(settling.getInt("sewage") == 4 && settling.getInt("added_sludge") == 2
+                    && settling.getInt("scraps") == 0 && settling.getLong("charge_used") == 0
+                    && settling.getInt("water_mb") == 4 * spec.waterPerSewage(), "passive settling");
             BeamCharge.fill(master, Reclaimer.CHARGE_FE, Reclaimer.CHARGE_FE);
             Reclaimer.Cycle c = Reclaimer.cycle(master, level, 1);
             h.assertTrue(c.step() == Reclaimer.Step.PRESSED && BeamCharge.get(master) == Reclaimer.CHARGE_FE - Reclaimer.PRESS_FE, "the pressing spends its charge");
+            var pressed = MachineActivity.state(master.data()).copy();
+            h.assertTrue(pressed.getInt("water_mb") == 0 && pressed.getInt("pressed") == 1
+                    && pressed.getInt("spent_sludge") == 1 && pressed.getLong("charge_used") == Reclaimer.PRESS_FE,
+                    "press ran the passive half twice");
             IFluidHandler tank = Reclaimer.water(master, level);
             h.assertTrue(tank != null && tank.getFluidInTank(0).getAmount() == 4 * spec.waterPerSewage(), "their water stands in the tank");
             h.assertTrue(c.pressed() == 1, "the press makes one fertiliser");
@@ -92,15 +101,30 @@ public final class ReclaimerGameTest {
             Reclaimer.Cycle soil = Reclaimer.cycle(master, level, 1);
             h.assertTrue(soil.pressed() == 1 && count(outlet, spec.soil().item()) == 1, "set to soil, eight solids press into rich soil");
 
+            var dry = MachineActivity.state(master.data());
+            h.assertTrue(dry.getInt("scraps") == 6 && dry.getInt("sewage") == 0 && dry.getInt("water_mb") == 0
+                    && dry.getInt("spent_solids") == 8 && dry.getInt("spent_sludge") == 0, "soil used the wet path");
             MachinePlates.refresh(master);
             Optional<MachinePlates.Plate> plate = MachinePlates.of(master.data());
             h.assertTrue(plate.isPresent() && plate.get().gauges().get(1).share() > 0f, "the valve's plate shows the water");
 
+            var marked=new ItemStack(ExileFood.ROT.get(),3);
+            marked.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                    net.minecraft.network.chat.Component.literal("Drum Lot 44"));
+            h.assertTrue(ItemHandlerHelper.insertItemStacked(inlet,marked.copy(),false).isEmpty(),"marked lot admitted");
+            Reclaimer.intake(master,level,spec);
+            h.assertTrue(ReclaimerReserve.balance(master)==3,"unprocessed lot kept in the drum");
             BlockPos tankAt = Reclaimer.cell(master, Reclaimer.WATER).orElseThrow();
             level.destroyBlock(frame, true);
             h.assertFalse(level.getBlockState(controller).is(FormRegistry.MASTER.get()), "breaking the frame unforms the reclaimer");
             IFluidHandler standing = level.getCapability(Capabilities.FluidHandler.BLOCK, tankAt, null);
             h.assertTrue(standing != null && standing.getFluidInTank(0).getAmount() == 4 * spec.waterPerSewage(), "the tank stands with its water");
+            var drops=level.getEntitiesOfClass(ItemEntity.class,new net.minecraft.world.phys.AABB(controller).inflate(3));
+            int returned=drops.stream().map(ItemEntity::getItem).filter(it->ItemStack.isSameItemSameComponents(it,marked))
+                    .mapToInt(ItemStack::getCount).sum();
+            h.assertTrue(returned==3,"all and only untouched marked scraps returned");
+            h.assertTrue(drops.stream().filter(e->e.getItem().getItem() instanceof ReclaimerReserve).count()==1,
+                    "unused beam charge returns in one reserve");
             h.succeed();
         } finally {
             for (BlockPos q : BlockPos.betweenClosed(controller.offset(b.minX() - 1, b.minY(), b.minZ() - 1),

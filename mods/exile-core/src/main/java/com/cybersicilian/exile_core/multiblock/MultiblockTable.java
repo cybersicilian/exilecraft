@@ -19,6 +19,11 @@ public final class MultiblockTable extends SimpleJsonResourceReloadListener {
 
     private volatile Map<ResourceLocation, MultiblockDefinition> definitions = Map.of();
 
+    private volatile long revision;
+
+    /** Discard in-flight construction requests when the authoritative definitions change. */
+    public long revision() { return revision; }
+
     private MultiblockTable() { super(new Gson(), "exile/multiblocks"); }
 
     public Optional<MultiblockDefinition> get(ResourceLocation id) { return Optional.ofNullable(definitions.get(id)); }
@@ -37,7 +42,9 @@ public final class MultiblockTable extends SimpleJsonResourceReloadListener {
             }
         });
         com.cybersicilian.exile_core.multiblock.form.FramePlans.reload(rm, out);
+        com.cybersicilian.exile_core.multiblock.form.RetrofitPlans.reload(rm);
         definitions = Collections.unmodifiableMap(out);
+        revision++;
         ExileCore.LOGGER.info("Exile Core: {} multiblock definitions", out.size());
     }
 }

@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SRARS",
+    "B R B",
+    "PDCAP",
+    "S E S",
+    " PPP "
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_pump"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "item": "create:electron_tube"
+    },
+    "D": {
+      "item": "exile_core:resonance_cell"
+    },
+    "E": {
+      "item": "exile_core:steel_spring"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_yard_catalytic_plant",
+    "count": 1
+  }
+}

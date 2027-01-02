@@ -92,6 +92,23 @@ public final class Bays extends SimpleJsonResourceReloadListener {
         return at(m.controllerPos(), front(m), new BlockPos(x, y, z));
     }
 
+    /** Same origin shifts as count and line. This projection never queries the world. */
+    static void footprint(BlockPos origin,Direction front,ResourceLocation host,String role,
+                          java.util.function.Consumer<BlockPos> add) {
+        var plan=plans.get(new Key(host,role));
+        if (plan==null) return;
+        boolean bridge=role.equals("bridge");
+        for (int sign=1;sign>=(bridge?-1:1);sign-=2) {
+            var here=origin;
+            for (int n=0;n<plan.limit();n++) {
+                var next=at(here,front,plan.step().multiply(sign));
+                for (var cell:plan.cells()) add.accept(at(sign<0?next:here,front,cell.offset()));
+                if (bridge) add.accept(next);
+                here=next;
+            }
+        }
+    }
+
     private static Direction front(FormedMachine m) {
         return Direction.from2DDataValue(m.rotation());
     }

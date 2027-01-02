@@ -1,6 +1,17 @@
 {
   "windows": {"tabs": ["work", "input", "power", "output", "auto", "process", "meters", "checks", "tune", "ports", "jobs", "setup"]},
   "machines": ["exile_core:lumber_factory"],
+  "working_parts": {
+    "body": "exile_core:formed/lumber_factory",
+    "carrier": "exile_core:formed/lumber_factory_blade",
+    "saw": {
+      "pusher": "exile_core:formed/lumber_factory_pushrod",
+      "pivot": [8,22.08,9.28], "radius":10.82,
+      "nose":-21.44, "length":16.64, "width":8.16, "bite":0.48,
+      "landing":[33.6,13.2,8.8], "board":24.32, "stack_step":2, "layers":6,
+      "turns":4, "retract":0.22, "kerf":1.84, "board_track":11.42, "chip_track":13.15
+    }
+  },
   "signatures": ["blade"],
   "material": "era",
   "face": "combined",

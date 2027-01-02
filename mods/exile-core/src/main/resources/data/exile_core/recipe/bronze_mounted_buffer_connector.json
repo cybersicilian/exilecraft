@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "BAAS",
+    "RCDP",
+    " AP "
+  ],
+  "key": {
+    "C": {
+      "item": "createaddition:copper_spool"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    },
+    "A": {
+      "item": "createaddition:capacitor"
+    },
+    "B": {
+      "item": "exile_core:gearwork_kit"
+    },
+    "D": {
+      "item": "exile_core:bronze_wire"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_buffer_connector",
+    "count": 1
+  }
+}

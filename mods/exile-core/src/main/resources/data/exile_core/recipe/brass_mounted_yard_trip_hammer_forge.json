@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BCB",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:copper_spring"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:brass_hand"
+    },
+    "B": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_yard_trip_hammer_forge",
+    "count": 1
+  }
+}

@@ -13,8 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-/** Opt-in extension to the last v4 band, so quantities and actual identities change atomically.
- * A peer lacking this channel continues to receive byte-for-byte v4 field layouts. */
+/** Opt-in extension to the last v5 band, so quantities and actual identities change atomically.
+ * A peer lacking this channel continues to receive the v5 field layouts without resource details. */
 record ResourceFrame(int session, Show view) implements CustomPacketPayload {
     static final Type<ResourceFrame> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID,"panel_contents"));
     static final StreamCodec<RegistryFriendlyByteBuf,ResourceFrame> CODEC=StreamCodec.composite(

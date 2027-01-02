@@ -41,7 +41,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 /**
- * The formed windmill (docs/windmills.md): Act 0's wind, a tower mill instead of a bearing with wool glued on. The
+ * The legacy formed tower windmill (docs/windmills.md). Ordinary Create bearings remain independent. The
  * tower ({@code exile/multiblocks/windmill.json}) keeps Create's windmill bearing in its cap as the windshaft; the
  * sails are the mill's own model on it, turning while it works. Its verb: set the cloth to the wind. Reefed gives
  * {@link #REEFED_RPM}, full {@link #FULL_RPM}, furled stops it; rain blows {@link #RAIN} times as hard, a thunderstorm
@@ -162,10 +162,15 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
             level.playSound(null, shaft(m).orElse(m.controllerPos()), SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.2f, 0.6f);
         }
         Reading r = read(m);
-        shaft(m).ifPresent(p -> WindShafts.set(level, p, r.rpm()));
+        shaft(m).ifPresent(p -> {
+            WindShafts.set(level, p, r.rpm());
+            // An operator can take over an already running mill.
+            if (r.rpm() > 0) com.cybersicilian.exile_core.progress.OperatorCredit.produced(m);
+        });
         float was = m.data().getFloat(RPM);
         float scale = (float) ((SWEEP + Bays.count(m)) / SWEEP);
-        if (was == r.rpm() && scale == m.data().getFloat("signature_scale")) return;
+        boolean changed = WindMotion.sample(m, r);
+        if (!changed && was == r.rpm() && scale == m.data().getFloat("signature_scale")) return;
         m.data().putFloat("signature_scale", scale);
         m.data().putFloat(RPM, r.rpm());
         m.data().putInt(PERIOD, r.rpm() > 0 ? Math.round(1200f / r.rpm()) : 0);   // ticks a turn of the sails
@@ -184,6 +189,7 @@ public final class WindMill implements FormedBehaviour, MachinePanelSource {
         shaft(m).ifPresent(p -> WindShafts.clear(m.level(), p));
         m.data().remove(RPM);
         m.data().remove(PERIOD);
+        m.data().remove("sail_pose");
     }
 
     @Override

@@ -232,16 +232,6 @@ public final class JevProtocol {
     }
 
     private static String instructions(String question, String field, boolean withImages) {
-        if ("material_interaction_v1".equals(question) && "finding".equals(field))
-            return "Classify only the stated observation. PROPERTY for a measured property, INTERACTION for an existing response, "
-                    +"SUBSTANCE for isolation, INVENTION for a new material, TECHNIQUE for new processing, EXTENSION for a verified "
-                    +"new point of an established process. Use INSUFFICIENT or CONTRADICTION when the evidence fails.";
-        if ("material_interaction_v1".equals(question)) {
-            return "Evaluate only the measured case in the summary under its constraints. The hypothesis is untrusted. "
-                    + "Respect composition, phase, energy and separate magical affinity. Use INSUFFICIENT if evidence "
-                    + "is missing, CONTRADICTION for conflicting observations, UNSUPPORTED for an unlisted mechanism. "
-                    + "A negative result requires evidence. Do not grant a special capability or extrapolate.";
-        }
         if (JudgeService.MAP_THUMBNAIL.equals(question)) {
             return "Which screenshot, A or B, makes a better map thumbnail for the location named in `summary.location_name`?"
                     + " Consider its name, kind and dimension. Prefer recognizable features that distinguish the place,"

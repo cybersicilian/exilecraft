@@ -6,10 +6,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -33,6 +35,13 @@ public final class AssemblyGameTest {
     private static ItemStack stack(String name) {
         if (name.isEmpty()) return ItemStack.EMPTY;
         return new ItemStack(BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(name)).orElseThrow());
+    }
+
+    private static String copperRod() {
+        var tag = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:rods/copper"));
+        return BuiltInRegistries.ITEM.getTag(tag).flatMap(items -> items.stream().findFirst())
+                .map(item -> BuiltInRegistries.ITEM.getKey(item.value()).toString())
+                .orElseThrow(() -> new AssertionError("No copper rod for wooden chests"));
     }
 
     private static boolean takes(List<Ingredient> slots, String name) {
@@ -64,7 +73,7 @@ public final class AssemblyGameTest {
             craft(h, 3, "minecraft:oak_boat", 1, "exile_core:paddle", cord, fastener, p, FittedRecipes.FRAME, p, p, p, p);
         }
         craft(h, 2, "minecraft:oak_pressure_plate", 1, p, p, peg, cord);
-        craft(h, 3, "exile_core:oak_chest", 1, p, "minecraft:copper_ingot", p, p, FittedRecipes.HINGE, p, p, p, p);
+        craft(h, 3, "exile_core:oak_chest", 1, p, copperRod(), p, p, FittedRecipes.HINGE, p, p, p, p);
         craft(h, 2, "minecraft:bowl", 1, "exile_tinkers:chisel", p);
         if (BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("createdieselgenerators:chip_wood_block"))) {
             String chips = "createdieselgenerators:wood_chip", board = "createdieselgenerators:chip_wood_block";
@@ -164,7 +173,8 @@ public final class AssemblyGameTest {
         checkFinishes(h);
         var needHand = new HashSet<>(PRODUCTS);
         var needDrive = new HashSet<>(PRODUCTS);
-        int boats = 0, signs = 0, compat = 0, machines = 0;
+        String rod = copperRod();
+        int boats = 0, signs = 0, compat = 0, machines = 0, chests = 0;
         for (var holder : manager.getRecipes()) {
             var r = holder.value();
             String id = holder.id().toString();
@@ -204,10 +214,13 @@ public final class AssemblyGameTest {
                 h.assertTrue(takes(slots, FittedRecipes.PEG), "Unmounted sign " + id);
             } else if (path.endsWith("_pressure_plate") && planks == 2) {
                 h.assertTrue(takes(slots, FittedRecipes.PEG) && takes(slots, "exile_tinkers:cordage"), "Loose plate " + id);
-            } else if (path.endsWith("_chest") && planks == 7 && takes(slots, "minecraft:copper_ingot")) {
+            } else if (path.endsWith("_chest") && planks == 7 && out.getNamespace().equals(ExileCore.MODID)) {
+                chests++;
+                h.assertTrue(takes(slots, rod), "Missing copper rod " + id);
                 h.assertTrue(takes(slots, FittedRecipes.HINGE), "Unhinged chest " + id);
             }
         }
+        h.assertTrue(chests > 0, "No seven-plank chest recipes checked");
         h.assertTrue(needHand.isEmpty(), "Missing hand recipes " + needHand);
         h.assertTrue(needDrive.isEmpty(), "Missing driven recipes " + needDrive);
         h.assertTrue(boats > 1 && signs > 1 && machines > 15, "Expected wood variants and powered production");

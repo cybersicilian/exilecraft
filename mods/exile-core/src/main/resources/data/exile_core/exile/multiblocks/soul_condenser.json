@@ -60,7 +60,30 @@
       "cost": 1,
       "recovery": 110,
       "effect": "minecraft:regeneration",
-      "seconds": 45
+      "seconds": 45,
+      "alternatives": [
+        {
+          "input": "minecraft:glistering_melon_slice",
+          "cost": 3,
+          "recovery": 110,
+          "effect": "minecraft:regeneration",
+          "seconds": 25
+        },
+        {
+          "input": "minecraft:golden_carrot",
+          "cost": 3,
+          "recovery": 143,
+          "effect": "minecraft:absorption",
+          "seconds": 160
+        },
+        {
+          "input": "minecraft:echo_shard",
+          "cost": 1,
+          "recovery": 135,
+          "effect": "minecraft:regeneration",
+          "seconds": 60
+        }
+      ]
     },
     "mechanism": "flue",
     "model": "exile_core:formed/soul_condenser",

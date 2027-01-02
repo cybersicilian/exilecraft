@@ -2,11 +2,6 @@ package com.cybersicilian.exile_core.workshop;
 
 import com.cybersicilian.exile.rules.units.Electrolysis;
 import com.cybersicilian.exile_core.ExileCore;
-import com.cybersicilian.exile_core.matter.SpecimenMachines;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.minecraft.world.level.material.Fluids;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
@@ -112,15 +107,6 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
 
     /** An electric appliance whose buffer covers a tick of work: the lab counts it as powered. */
     public boolean powered() { return electric() && Electrolysis.powered(stored); }
-
-    /** One bench pulse draws the same unit as one tick of electrolysis. Never borrow from a running batch. */
-    public boolean labPulse() {
-        if (!com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED || busy() || !powered()
-                || !(level instanceof ServerLevel)) return false;
-        stored -= Electrolysis.FE_PER_TICK;
-        setChanged();
-        return true;
-    }
 
     /** The FE face a wire fills, on every side but the null one (lasers and wires only); none for a plain appliance. */
     @Nullable IEnergyStorage energyFace(@Nullable Direction side) {
@@ -284,45 +270,14 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
         be.changed();
     }
 
-    private static final int BUCKET=1000;
-    private FluidTank water;
-    FluidTank solvent() {
-        if (!com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED || !getBlockState().is(Workshops.LEACHING_TUB.get()))
-            return null;
-        if (water==null) water=new FluidTank(BUCKET,s->s.is(Fluids.WATER) && s.getComponentsPatch().isEmpty()) {
-            @Override protected void onContentsChanged() { ApplianceBlockEntity.this.setChanged(); }
-        };
-        return water;
-    }
-
-    /** Closed capsules use an idle appliance. A simulated offer cannot start a batch,
-     * dirty a tank or draw a pulse. Products share the ordinary saved tray and spill path. */
-    boolean process(ItemStack stock,boolean bucket,boolean simulate) {
-        boolean filled=water!=null && water.getFluidAmount()>=BUCKET;
-        var quote=SpecimenMachines.appliance(this,stock,bucket || filled);
-        if (quote.isEmpty()) return false;
-        if (simulate) return true;
-        var q=quote.get();
-        if (q.plan().spendsPulse() && !labPulse()) return false;
-        if (q.plan().spendsWater() && !bucket) water.drain(BUCKET,IFluidHandler.FluidAction.EXECUTE);
-        done.add(q.result());
-        changed();
-        return true;
-    }
-
-    /** Native batches stay with the table. Hoppers and funnels may also offer one closed sample. */
+    /** Hoppers and funnels take what is done; nothing goes in this way (the table plans every batch). */
     public IItemHandler output() {
         return new IItemHandler() {
             @Override public int getSlots() { return Math.max(1, done.size()); }
             @Override public ItemStack getStackInSlot(int slot) { return slot < done.size() ? done.get(slot) : ItemStack.EMPTY; }
-            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-                if (slot!=0 || stack.isEmpty() || !process(stack,false,simulate)) return stack;
-                return stack.copyWithCount(stack.getCount()-1);
-            }
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return stack; }
             @Override public int getSlotLimit(int slot) { return 64; }
-            @Override public boolean isItemValid(int slot, ItemStack stack) {
-                return slot==0 && process(stack,false,true);
-            }
+            @Override public boolean isItemValid(int slot, ItemStack stack) { return false; }
 
             @Override
             public ItemStack extractItem(int slot, int amount, boolean simulate) {
@@ -375,7 +330,6 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
         for (ItemStack s : done) list.add(s.save(provider));
         tag.put("done", list);
         if (stored > 0) tag.putInt("fe", stored);
-        if (water!=null && !water.isEmpty()) tag.putInt("lab_water",water.getFluidAmount());
     }
 
     @Override
@@ -384,10 +338,6 @@ public final class ApplianceBlockEntity extends BlockEntity implements Tell, Mov
         batch = tag.contains("batch") ? Batch.load(tag.getCompound("batch")) : null;
         working = tag.contains("working") ? ItemStack.parseOptional(provider, tag.getCompound("working")) : ItemStack.EMPTY;
         stored = tag.getInt("fe");
-        if (water!=null || tag.contains("lab_water")) {
-            var tank=solvent();
-            if (tank!=null) tank.setFluid(new FluidStack(Fluids.WATER,Math.clamp(tag.getInt("lab_water"),0,BUCKET)));
-        }
         done.clear();
         for (Tag t : tag.getList("done", Tag.TAG_COMPOUND)) {
             ItemStack s = ItemStack.parseOptional(provider, (CompoundTag) t);

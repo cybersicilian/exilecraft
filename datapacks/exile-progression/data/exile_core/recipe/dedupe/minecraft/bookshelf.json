@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FPP",
+    "BBB",
+    "PPJ"
+  ],
+  "key": {
+    "F": {
+      "item": "exile_core:wooden_frame"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "minecraft:book"
+    },
+    "J": {
+      "item": "exile_core:wooden_peg"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:bookshelf"
+  }
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.critters.vat;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -112,6 +113,11 @@ public final class CloningVatGameTest {
             h.assertTrue(barrel != null && ItemHandlerHelper.insertItemStacked(barrel, new ItemStack(feed.get(), CloningVat.FEED_PER_CLONE + 2), false).isEmpty(), "feed goes in");
             h.assertTrue(CloningVat.grow(master, level) == CloningVat.Step.GREW, "the first step grows");
             h.assertTrue(CloningVat.feedCount(barrel) == 2, "the first step took the clone's feed");
+            var first = MachineActivity.state(master.data()).copy();
+            h.assertTrue("minecraft:cow".equals(first.getString("species")) && first.getInt("grown") == 1
+                    && first.getInt("feed_used") == CloningVat.FEED_PER_CLONE
+                    && first.getLong("charge_used") == CloningVat.STEP_FE && !first.contains("genome"),
+                    "growth must account for the feed and retain the sample privately");
             var scene = ProcessWork.Job.read(master.data(), level.registryAccess());
             h.assertTrue(scene.inputs().size() == 1 && scene.inputs().getFirst().sample().is(feed.get())
                     && scene.inputs().getFirst().units() == CloningVat.FEED_PER_CLONE && scene.outputs().isEmpty(),
@@ -133,6 +139,12 @@ public final class CloningVatGameTest {
             h.assertTrue(calves.size() == 1 && calves.get(0).isBaby(), "a calf stands in the vat");
             BeamCharge.fill(master, CloningVat.STEP_FE, CloningVat.CHARGE_FE);
             h.assertTrue(CloningVat.grow(master, level) == CloningVat.Step.VAT_FULL, "the vat waits while the calf stands in it");
+            var events = MachineActivity.events(master.data(), level.getGameTime());
+            h.assertTrue(events.stream().filter(t -> "vat_feed".equals(t.getString("type"))).count() == 1
+                    && events.stream().filter(t -> "vat_born".equals(t.getString("type"))).count() == 1
+                    && events.stream().filter(t -> "vat_step".equals(t.getString("type"))).count() == CloningVat.STEPS - 1
+                    && MachineActivity.state(master.data()).getBoolean("occupied")
+                    && MachineActivity.state(master.data()).getLong("charge_used") == 0, "blocked growth repeated payment or birth");
             calves.get(0).discard();
 
             BlockPos barrelAt = CloningVat.cell(master, CloningVat.FEED_PART).orElseThrow();

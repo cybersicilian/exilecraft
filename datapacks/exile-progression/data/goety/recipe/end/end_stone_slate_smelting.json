@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "stoneworks:cobbled_end_stone"
+    }
+  ],
   "cookingtime": 200,
   "experience": 0.1,
   "ingredient": {

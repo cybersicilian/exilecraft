@@ -282,7 +282,31 @@ public final class RbmkGameTest {
         for (int t = 1; t <= Crane.MOVE_TICKS * 6; t++) {
             crane.tick(h.getLevel());
             Rod now = fuel.peekRod();
-            if (now != null && !Crane.spent(now) && store.peekRod() != null) return t;
+            if (now != null && !Crane.spent(now) && store.peekRod() != null) {
+                var log = r.activity().collect(h.getLevel().getGameTime());
+                h.assertTrue(log.size() == 2, "the swap must record exactly two committed moves");
+                var a = log.get(0);
+                var b = log.get(1);
+                h.assertTrue(a.kind() == ReactorActivity.Kind.SPENT && a.from().equals(fuel.getBlockPos())
+                        && a.to().equals(store.getBlockPos()) && a.via().equals(crane.getBlockPos())
+                        && a.count() == 1 && a.slot() == -1, "spent movement has the wrong endpoints");
+                h.assertTrue(b.kind() == ReactorActivity.Kind.LOAD && b.from().equals(crane.getBlockPos())
+                        && b.to().equals(fuel.getBlockPos()) && b.slot() == 0 && b.count() == 1,
+                        "the rack did not supply the recorded slot");
+                h.assertTrue(r.activity().collect(h.getLevel().getGameTime()).isEmpty(), "a swap replayed");
+                h.assertTrue(crane.rack().getStackInSlot(0).isEmpty(), "a fresh rod was doubled");
+                int draws = 0;
+                while (store.peekRod() != null && draws++ < Crane.MOVE_TICKS * 2) crane.tick(h.getLevel());
+                var unload = r.activity().collect(h.getLevel().getGameTime());
+                h.assertTrue(unload.size() == 1 && unload.getFirst().kind() == ReactorActivity.Kind.UNLOAD
+                        && unload.getFirst().from().equals(store.getBlockPos())
+                        && unload.getFirst().to().equals(crane.getBlockPos())
+                        && unload.getFirst().slot() == Crane.IN,
+                        "the cooled rod never reached the first output slot");
+                h.assertTrue(!crane.rack().extractItem(Crane.IN, 1, false).isEmpty()
+                        && crane.rack().extractItem(Crane.IN, 1, false).isEmpty(), "wrong cooled output count");
+                return t;
+            }
         }
         return -1;
     }

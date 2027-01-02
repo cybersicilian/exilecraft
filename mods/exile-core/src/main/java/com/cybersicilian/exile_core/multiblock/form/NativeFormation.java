@@ -29,7 +29,8 @@ final class NativeFormation {
     static boolean ready(NativeFrames.Drawing design,BlockEntity owner,BlockState state) {
         if (design.kind().equals("oritech")) {
             var property=state.getBlock().getStateDefinition().getProperty("machine_assembled");
-            return property instanceof BooleanProperty flag && state.getValue(flag);
+            return property instanceof BooleanProperty flag && state.getValue(flag)
+                    && (!FrameBenefits.external(design.block()) || OritechCores.attached(owner));
         }
         var methods=CELESTECH.get(owner.getClass());
         try {

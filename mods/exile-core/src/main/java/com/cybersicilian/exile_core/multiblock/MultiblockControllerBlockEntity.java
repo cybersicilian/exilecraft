@@ -155,6 +155,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
                 ? pattern.match(lookup, first, installed::allows) : pattern.match(lookup, first);
         var variant=m.isEmpty() ? SiteFrames.variant(definitionId) : null;
         if (variant!=null) m=variant.pattern().match(lookup,first)
+                .filter(hit->SiteFrames.admitted(sl,worldPosition,definitionId,hit.rotation()))
                 .filter(hit->SiteFrames.fits(sl,worldPosition,definitionId,hit.rotation()));
         if (m.isPresent() && installed.active() && (variant!=null || m.get().rotation()!=first)) {
             installed.clear();
@@ -266,6 +267,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
         super.saveAdditional(tag, registries);
         tag.putBoolean("formed", formed);
         installed.save(tag);
+        frameSite.saveCourse(tag);
         tag.putInt("rotation", rotation);
         CompoundTag a = new CompoundTag();
         addons.forEach(a::putInt);
@@ -278,6 +280,7 @@ public abstract class MultiblockControllerBlockEntity extends BlockEntity implem
         formed = tag.getBoolean("formed");
         installed.load(tag, formed);
         rotation = Math.floorMod(tag.getInt("rotation"), 4);
+        frameSite.loadCourse(tag,definitionId,formed,rotation);
         Map<String, Integer> read = new LinkedHashMap<>();
         CompoundTag a = tag.getCompound("addons");
         for (String k : a.getAllKeys()) read.put(k, a.getInt(k));

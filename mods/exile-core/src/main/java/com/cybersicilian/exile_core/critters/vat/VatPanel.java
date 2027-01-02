@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import com.cybersicilian.exile_core.multiblock.panel.PanelReadings;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -46,13 +47,19 @@ final class VatPanel {
 
     static MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
+        if (CloningVat.framed(m) && (!CloningVat.sealed(m) || m.data().getBoolean(CloningVat.SERVICE)))
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED,
+                    Component.literal("Close the door, then sneak-use the reader with an empty hand to service the seal."))
+                    .pointing(at(m, CloningVat.READER), ItemStack.EMPTY);
         if (Genomes.genome(CloningVat.sample(m)).isEmpty())
             return MachinePanel.State.of(MachinePanel.Kind.IDLE, why("no_sample")).pointing(at(m, CloningVat.READER), new ItemStack(Genomes.SWAB.get()));
         Optional<BlockPos> vat = CloningVat.vat(m);
-        if (vat.isEmpty() || CloningVat.occupied(m.level(), vat.get()))
+        if (vat.isEmpty() || !m.level().isLoaded(vat.get()) || CloningVat.occupied(m.level(), vat.get()))
             return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("vat_full")).pointing(at(m, CloningVat.DOOR), ItemStack.EMPTY);
         if (CloningVat.charge(m) < CloningVat.STEP_FE)
-            return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_beam")).pointing(at(m, CloningVat.PORT), ItemStack.EMPTY);
+            return PanelReadings.powerShortage(m,
+                    MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_beam"))
+                            .pointing(at(m, CloningVat.PORT), ItemStack.EMPTY));
         if (m.data().getInt(CloningVat.GROWN) == 0 && feed(m) < CloningVat.FEED_PER_CLONE)
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_feed")).pointing(at(m, CloningVat.FEED_PART), feedGhost());
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("growing"));
@@ -61,7 +68,7 @@ final class VatPanel {
     static MachinePanel.Flow flow(FormedMachine m) {
         ItemStack sample = CloningVat.sample(m);
         Optional<Component> name = Genomes.name(sample);
-        MachinePanel.Buffer in = new MachinePanel.Buffer(sample, chargeShare(m), Cue.Gauge.FUEL.tint, false,
+        MachinePanel.Buffer in = new MachinePanel.Buffer(sample.isEmpty() ? ItemStack.EMPTY : new ItemStack(sample.getItem()), chargeShare(m), Cue.Gauge.FUEL.tint, false,
                 name.map(n -> Component.translatable(KEY + "flow.sample", n)).orElseGet(() -> Component.translatable(KEY + "flow.no_sample")));
         MachinePanel.Buffer out = new MachinePanel.Buffer(ItemStack.EMPTY, growth(m), Cue.Gauge.PROGRESS.tint, false,
                 name.map(n -> Component.translatable(KEY + "flow.creature", n)).orElseGet(() -> Component.translatable(KEY + "flow.empty")));

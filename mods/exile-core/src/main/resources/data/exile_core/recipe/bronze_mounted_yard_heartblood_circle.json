@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SCPS",
+    "ABBA",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "exile_core:bronze_spring"
+    },
+    "B": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yard_heartblood_circle",
+    "count": 1
+  }
+}

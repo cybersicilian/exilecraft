@@ -60,7 +60,7 @@ final class ShopPanel {
                         s.total() / (float) Math.max(1, cap), s.total() + "/" + cap, "", KEY + "gauge.rack"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BARREL, s.table().size() / (float) s.slots(),
                         Integer.toString(s.made()), "", KEY + "gauge.bins"),
-                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, fe / (float) MachineShop.CAPACITY, fe + "/" + MachineShop.CAPACITY,
+                new MachinePanel.Gauge(Cue.Gauge.FILL, Items.REDSTONE, fe / (float) MachineShop.capacity(m), fe + "/" + MachineShop.capacity(m),
                         KEY + "unit.fe", KEY + "gauge.charge"));
     }
 
@@ -70,6 +70,9 @@ final class ShopPanel {
         if (s.count() == 0) return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("empty")).pointing(cell(m, MachineShop.RACK), MetalStock.ingotSample());
         if (!MachineShop.laserGrade(m) && Machining.bar(s.kind(), false) == null && Machining.bar(s.kind(), true) != null)
             return com.cybersicilian.exile_core.multiblock.form.Fittings.required(m, "laser", KEY + "why.laser");
+        if (!MachineShop.toolAllows(m, plan(m)))
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, Component.literal("Installed tool does not match the selected plan"))
+                    .pointing(cell(m, MachineShop.LATHE), MachineShop.tool(m));
         int n = funded(m, s);
         if (n == 0)
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("power")).pointing(cell(m, MachineShop.POWER), new ItemStack(Items.REDSTONE));
@@ -101,7 +104,7 @@ final class ShopPanel {
         // The START/STOP state is independent of this prospective bill.
         int n = Math.max(1, funded(m, stock));
         return PanelReadings.machining(stock.kind().copyWithCount(n), product(m, stock, n),
-                m.data().getInt(MachineShop.PERIOD), 1, Math.multiplyExact(n, MachineShop.feFor(m)));
+                m.data().getInt(MachineShop.PERIOD), 1, Math.multiplyExact(n, MachineShop.toolFeFor(m, plan(m))));
     }
 
     /** Take a bin stack out, take a stack of bar stock back off the rack, or load the main hand on the rack. */

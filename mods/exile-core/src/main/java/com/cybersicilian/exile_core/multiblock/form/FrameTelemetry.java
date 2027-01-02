@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
+import com.cybersicilian.exile_core.multiblock.panel.PanelHost.Input;
+import net.minecraft.server.level.ServerLevel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Link;
 import com.cybersicilian.exile_core.wiring.WireSignals;
 import java.util.ArrayList;
@@ -16,6 +18,22 @@ import net.minecraft.world.level.Level;
  * running state while evaluating its input, even in a feedback loop. */
 public final class FrameTelemetry {
     private FrameTelemetry() {}
+
+    /** An optional native adapter may only add a veto to its original work decision. */
+    public interface SignalConsumer {}
+
+    public static Input nativeInput(Level level,BlockPos root) {
+        return level instanceof ServerLevel server ? NativeSignals.read(server,root) : Input.UNAVAILABLE;
+    }
+    /** Only inhibit an existing work decision. A missing panel preserves native behavior. */
+    public static boolean nativeInhibited(net.minecraft.world.level.block.entity.BlockEntity host) {
+        var level=host.getLevel();
+        if (level==null) return true;
+        if (level.isClientSide) return false;
+        Input input=nativeInput(level,host.getBlockPos());
+        return input!=Input.LEGACY && input!=Input.HIGH;
+    }
+
     public record Reading(BlockPos store, ChargeSignal charge) {}
 
     public static Reading sample(Level level, BlockPos pos, Direction facing) {
@@ -30,10 +48,18 @@ public final class FrameTelemetry {
 
     static Reading local(FormedMasterBlockEntity m) {
         var level=m.level();
-        var plan=FramePlans.get(m.definition(),m.spec());
+        var plan=FramePlans.fitted(m);
         if (plan==null || m.knownLayout().isEmpty()) return null;
         var ports=plan.ports();
         var port=ports.getOrDefault("receiver",ports.get("generator"));
+        // A generator's grid output remains distinct from its laser ignition charge.
+        if (port==null && ports.containsKey("optical")) {
+            long cap=com.cybersicilian.exile_core.compat.FormedBeams.capacity(m.definition());
+            long have=com.cybersicilian.exile_core.compat.ae2.BeamCharge.get(m);
+            if (cap<=0 || have<0 || have>cap) return null;
+            return new Reading(m.controllerPos(),
+                    new ChargeSignal(have*EnergyUnits.JOULES_PER_FE,cap*EnergyUnits.JOULES_PER_FE,1));
+        }
         if (port==null) return null;
         var cells=m.layout().cellsOf(port);
         if (cells.isEmpty()) return null;
@@ -46,22 +72,32 @@ public final class FrameTelemetry {
         return new Reading(m.controllerPos(), new ChargeSignal(have*EnergyUnits.JOULES_PER_FE,max*EnergyUnits.JOULES_PER_FE,1));
     }
 
-    /** Binary Signal Wire input is distinct from relay requests and typed RUN commands. */
-    public static boolean wired(FormedMasterBlockEntity master) {
+    /** Maximum of independent valid inputs. No early success may conceal a fault on a
+     * different face. Relay requests remain separate from the physical 0–15 reading. */
+    public static java.util.OptionalInt strength(FormedMasterBlockEntity master) {
         var level=master.level();
-        if (level==null || level.isClientSide || !level.shouldTickBlocksAt(master.controllerPos())) return false;
+        if (level==null || level.isClientSide || !level.shouldTickBlocksAt(master.controllerPos()))
+            return java.util.OptionalInt.empty();
+        int highest=0;
         for (var offset:master.frameOffsets()) {
             var at=master.controllerPos().offset(offset);
             if (!level.isLoaded(at) || !level.shouldTickBlocksAt(at)
-                    || !(level.getBlockEntity(at) instanceof FormedPartBlockEntity part) || !part.fitted()
-                    || FormedParts.loadedMaster(level,at).orElse(null)!=master) continue;
+                    || !(level.getBlockEntity(at) instanceof FormedPartBlockEntity part)
+                    || FormedParts.loadedMaster(level,at).orElse(null)!=master) return java.util.OptionalInt.empty();
+            if (!part.fitted()) continue;
             for (var side:part.rack().faces()) {
-                if (part.rack().role(side)==FrameSocket.Role.SIGNAL
-                        && FrameSocket.allows(master,at,FrameSocket.Role.SIGNAL,side)
-                        && WireSignals.drives(level,at,side)) return true;
+                if (part.rack().role(side)!=FrameSocket.Role.SIGNAL) continue;
+                if (!FrameSocket.allows(master,at,FrameSocket.Role.SIGNAL,side)) return java.util.OptionalInt.empty();
+                var input=WireSignals.measure(level,at,side);
+                if (input.isEmpty()) return java.util.OptionalInt.empty();
+                highest=Math.max(highest,input.getAsInt());
             }
         }
-        return false;
+        return java.util.OptionalInt.of(highest);
+    }
+
+    public static boolean wired(FormedMasterBlockEntity master) {
+        return strength(master).orElse(0)>0;
     }
 
     /** A cable may draw its socket only on a fitted circuit face. Ownership and
@@ -110,6 +146,7 @@ public final class FrameTelemetry {
                     case FLUID -> Link.FLUID_IN;
                     case DRAIN -> Link.FLUID_OUT;
                     case RECEIVER -> Link.POWER_IN;
+                    case OPTICAL -> Link.BEAM;
                     case GENERATOR -> Link.POWER_OUT;
                     default -> null;
                 };
@@ -119,6 +156,7 @@ public final class FrameTelemetry {
                 boolean bound=switch (role) {
                     case INPUT, OUTPUT -> route.items()!=null;
                     case RECEIVER, GENERATOR -> FormedEnergyFaces.at(level,route.target())!=null;
+                    case OPTICAL -> FrameOptics.routed(route) && route.rates().policy().enabled();
                     case FLUID, DRAIN -> route.fluids()!=null;
                     default -> false;
                 };

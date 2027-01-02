@@ -1,0 +1,1076 @@
+{
+  "grades": {
+    "primitive": {
+      "outlets": 1,
+      "reach": 4,
+      "factor": 0.5,
+      "speed": 0.08,
+      "efficiency": 0.03,
+      "capacity": 0.1,
+      "yield": 0.02
+    },
+    "brass": {
+      "outlets": 2,
+      "reach": 8,
+      "factor": 0.75,
+      "speed": 0.15,
+      "efficiency": 0.05,
+      "capacity": 0.15,
+      "yield": 0.03
+    },
+    "bronze": {
+      "outlets": 4,
+      "reach": 16,
+      "factor": 1.0,
+      "speed": 0.25,
+      "efficiency": 0.1,
+      "capacity": 0.25,
+      "yield": 0.05
+    },
+    "steel": {
+      "outlets": 8,
+      "reach": 32,
+      "factor": 1.25,
+      "speed": 0.3,
+      "efficiency": 0.125,
+      "capacity": 0.3,
+      "yield": 0.065
+    },
+    "cobalt": {
+      "outlets": 16,
+      "reach": 64,
+      "factor": 1.5,
+      "speed": 0.35,
+      "efficiency": 0.15,
+      "capacity": 0.35,
+      "yield": 0.08
+    },
+    "duratium": {
+      "outlets": 32,
+      "reach": 128,
+      "factor": 2.0,
+      "speed": 0.5,
+      "efficiency": 0.2,
+      "capacity": 0.5,
+      "yield": 0.1
+    }
+  },
+  "assemblies": {
+    "air_handler": {
+      "group": "service",
+      "name": "Air Handler",
+      "kind": "speed",
+      "source": "create:encased_fan",
+      "profile": "fan"
+    },
+    "heat_exchanger": {
+      "group": "service",
+      "name": "Heat Exchanger",
+      "kind": "efficiency",
+      "source": "minecraft:copper_grate",
+      "profile": "exchanger"
+    },
+    "auxiliary_chamber": {
+      "group": "service",
+      "name": "Auxiliary Chamber",
+      "kind": "processing",
+      "source": "create:brass_casing",
+      "profile": "chamber"
+    },
+    "recovery_assembly": {
+      "group": "service",
+      "name": "Recovery Assembly",
+      "kind": "yield",
+      "source": "create:millstone",
+      "profile": "recovery"
+    },
+    "condenser": {
+      "group": "service",
+      "name": "Condenser",
+      "kind": "speed",
+      "source": "create:fluid_tank",
+      "profile": "condenser"
+    },
+    "pressure_vessel": {
+      "group": "service",
+      "name": "Pressure Vessel",
+      "kind": "capacity",
+      "source": "create:item_vault",
+      "profile": "vessel"
+    },
+    "installation_indexing_carriage": {
+      "group": "service",
+      "name": "Indexing Carriage",
+      "kind": "speed",
+      "source": "exile_core:installation_indexing_carriage",
+      "profile": "indexer"
+    },
+    "installation_separator_spindle": {
+      "group": "service",
+      "name": "Separator Spindle",
+      "kind": "speed",
+      "source": "exile_core:installation_separator_spindle",
+      "profile": "spindle"
+    },
+    "installation_split_anvil": {
+      "group": "service",
+      "name": "Split Anvil",
+      "kind": "speed",
+      "source": "exile_core:installation_split_anvil",
+      "profile": "anvil"
+    },
+    "installation_brine_manifold": {
+      "group": "service",
+      "name": "Brine Manifold",
+      "kind": "efficiency",
+      "source": "exile_core:installation_brine_manifold",
+      "profile": "manifold"
+    },
+    "installation_induction_cradle": {
+      "group": "service",
+      "name": "Induction Cradle",
+      "kind": "efficiency",
+      "source": "exile_core:installation_induction_cradle",
+      "profile": "induction"
+    },
+    "installation_resistance_bank": {
+      "group": "service",
+      "name": "Resistance Bank",
+      "kind": "efficiency",
+      "source": "exile_core:installation_resistance_bank",
+      "profile": "resistor"
+    },
+    "installation_reflux_head": {
+      "group": "service",
+      "name": "Reflux Head",
+      "kind": "efficiency",
+      "source": "exile_core:installation_reflux_head",
+      "profile": "reflux"
+    },
+    "speed_drive": {
+      "group": "hardware",
+      "name": "Speed Drive",
+      "kind": "speed",
+      "profile": "indexer"
+    },
+    "efficiency_regulator": {
+      "group": "hardware",
+      "name": "Efficiency Regulator",
+      "kind": "efficiency",
+      "profile": "induction"
+    },
+    "capacity_bin": {
+      "group": "hardware",
+      "name": "Capacity Bin",
+      "kind": "capacity",
+      "profile": "vessel"
+    },
+    "processing_head": {
+      "group": "hardware",
+      "name": "Processing Head",
+      "kind": "processing",
+      "profile": "chamber"
+    },
+    "yield_separator": {
+      "group": "hardware",
+      "name": "Yield Separator",
+      "kind": "yield",
+      "profile": "spindle"
+    },
+    "compound_drive": {
+      "group": "hardware",
+      "name": "Compound Drive",
+      "kind": "speed",
+      "profile": "recovery"
+    },
+    "charge_acceptor": {
+      "group": "hardware",
+      "name": "Charge Acceptor",
+      "kind": "capacity",
+      "profile": "resistor"
+    },
+    "upgrade_connector": {
+      "group": "hardware",
+      "name": "Upgrade Connector",
+      "kind": "extender",
+      "profile": "connector"
+    },
+    "buffer_connector": {
+      "group": "hardware",
+      "name": "Buffer Connector",
+      "kind": "extender",
+      "profile": "buffer"
+    },
+    "upgrade_conduit": {
+      "group": "hardware",
+      "name": "Upgrade Conduit",
+      "kind": "conduit",
+      "profile": "span"
+    },
+    "upgrade_distributor": {
+      "group": "hardware",
+      "name": "Upgrade Distributor",
+      "kind": "distributor",
+      "profile": "junction"
+    },
+    "upgrade_rack": {
+      "group": "hardware",
+      "name": "Upgrade Rack",
+      "kind": "rack",
+      "profile": "rack"
+    },
+    "trim_weir_tripline": {
+      "group": "trim",
+      "name": "Weir Tripline Adjuster",
+      "kind": "speed",
+      "host": "exile_core:fish_weir",
+      "source": "exile_core:weir_tripline",
+      "profile": "winch"
+    },
+    "trim_silo_meter": {
+      "group": "trim",
+      "name": "Silo Meter Adjuster",
+      "kind": "capacity",
+      "host": "exile_core:grain_silo",
+      "source": "exile_core:silo_meter",
+      "profile": "gauge"
+    },
+    "trim_lehr_damper": {
+      "group": "trim",
+      "name": "Lehr Damper Adjuster",
+      "kind": "speed",
+      "host": "exile_core:glazing_lehr",
+      "source": "exile_core:lehr_damper",
+      "profile": "louvre"
+    },
+    "trim_milk_manifold": {
+      "group": "trim",
+      "name": "Milk Manifold Adjuster",
+      "kind": "speed",
+      "host": "exile_core:milking_parlour",
+      "source": "exile_core:milk_manifold",
+      "profile": "manifold"
+    },
+    "trim_pulp_cam": {
+      "group": "trim",
+      "name": "Pulp Cam Adjuster",
+      "kind": "speed",
+      "host": "exile_core:pulp_beater",
+      "source": "exile_core:pulp_cam",
+      "profile": "cam"
+    },
+    "trim_carcass_trolley": {
+      "group": "trim",
+      "name": "Carcass Trolley Adjuster",
+      "kind": "speed",
+      "host": "exile_core:abattoir",
+      "source": "exile_core:carcass_trolley",
+      "profile": "winch"
+    },
+    "trim_digester_valve": {
+      "group": "trim",
+      "name": "Digester Valve Adjuster",
+      "kind": "capacity",
+      "host": "exile_core:biogas_digester",
+      "source": "exile_core:digester_valve",
+      "profile": "valve"
+    },
+    "trim_saw_arbor": {
+      "group": "trim",
+      "name": "Saw Arbor Adjuster",
+      "kind": "speed",
+      "host": "exile_core:lumber_factory",
+      "source": "exile_core:saw_arbor",
+      "profile": "chuck"
+    },
+    "trim_lathe_spindle": {
+      "group": "trim",
+      "name": "Lathe Spindle Adjuster",
+      "kind": "speed",
+      "host": "exile_core:machine_shop",
+      "source": "exile_core:lathe_spindle",
+      "profile": "chuck"
+    },
+    "trim_stone_feed_bed": {
+      "group": "trim",
+      "name": "Stone Feed Bed Adjuster",
+      "kind": "capacity",
+      "host": "exile_core:stoneworks_yard",
+      "source": "exile_core:stone_feed_bed",
+      "profile": "guide"
+    },
+    "trim_jaw_bearing": {
+      "group": "trim",
+      "name": "Jaw Bearing Adjuster",
+      "kind": "speed",
+      "host": "exile_core:ballast_breaker",
+      "source": "exile_core:jaw_bearing",
+      "profile": "chuck"
+    },
+    "trim_quench_nozzle": {
+      "group": "trim",
+      "name": "Quench Nozzle Adjuster",
+      "kind": "speed",
+      "host": "exile_core:cinder_bath",
+      "source": "exile_core:quench_nozzle",
+      "profile": "valve"
+    },
+    "trim_vapour_riser": {
+      "group": "trim",
+      "name": "Vapour Riser Adjuster",
+      "kind": "capacity",
+      "host": "exile_core:evaporation_tower",
+      "source": "exile_core:vapour_riser",
+      "profile": "valve"
+    },
+    "trim_cleaving_guide": {
+      "group": "trim",
+      "name": "Cleaving Guide Adjuster",
+      "kind": "speed",
+      "host": "exile_core:quartz_splitter",
+      "source": "exile_core:cleaving_guide",
+      "profile": "guide"
+    },
+    "trim_spirit_baffle": {
+      "group": "trim",
+      "name": "Spirit Baffle Adjuster",
+      "kind": "speed",
+      "host": "exile_core:soul_winnower",
+      "source": "exile_core:spirit_baffle",
+      "profile": "louvre"
+    },
+    "trim_planter_carriage": {
+      "group": "trim",
+      "name": "Planter Carriage Adjuster",
+      "kind": "speed",
+      "host": "exile_core:field_gantry",
+      "source": "exile_core:planter_carriage",
+      "profile": "winch"
+    },
+    "trim_scrubber_packing": {
+      "group": "trim",
+      "name": "Scrubber Packing Adjuster",
+      "kind": "capacity",
+      "host": "exile_core:gas_wash_plant",
+      "source": "exile_core:scrubber_packing",
+      "profile": "screen"
+    },
+    "trim_loom_heddle": {
+      "group": "trim",
+      "name": "Loom Heddle Adjuster",
+      "kind": "capacity",
+      "host": "exile_core:power_loom",
+      "source": "exile_core:loom_heddle",
+      "profile": "screen"
+    },
+    "trim_hammer_trunnion": {
+      "group": "trim",
+      "name": "Hammer Trunnion Adjuster",
+      "kind": "speed",
+      "host": "exile_core:trip_hammer_forge",
+      "source": "exile_core:hammer_trunnion",
+      "profile": "chuck"
+    },
+    "trim_catalyst_window": {
+      "group": "trim",
+      "name": "Catalyst Window Adjuster",
+      "kind": "speed",
+      "host": "exile_core:catalytic_plant",
+      "source": "exile_core:catalyst_window",
+      "profile": "gauge"
+    },
+    "trim_drill_coupling": {
+      "group": "trim",
+      "name": "Drill Coupling Adjuster",
+      "kind": "speed",
+      "host": "exile_core:deep_bore",
+      "source": "exile_core:drill_coupling",
+      "profile": "chuck"
+    },
+    "trim_press_platen": {
+      "group": "trim",
+      "name": "Press Platen Adjuster",
+      "kind": "speed",
+      "host": "exile_core:latex_works",
+      "source": "exile_core:press_platen",
+      "profile": "guide"
+    },
+    "trim_contact_bank": {
+      "group": "trim",
+      "name": "Contact Bank Adjuster",
+      "kind": "speed",
+      "host": "exile_core:relay_stripper",
+      "source": "exile_core:contact_bank",
+      "profile": "contacts"
+    },
+    "trim_spirit_trap": {
+      "group": "trim",
+      "name": "Spirit Trap Adjuster",
+      "kind": "speed",
+      "host": "exile_core:soul_condenser",
+      "source": "exile_core:spirit_trap",
+      "profile": "lens"
+    },
+    "trim_ion_grid": {
+      "group": "trim",
+      "name": "Ion Grid Adjuster",
+      "kind": "speed",
+      "host": "exile_core:charge_retort",
+      "source": "exile_core:ion_grid",
+      "profile": "screen"
+    },
+    "trim_descent_pawl": {
+      "group": "trim",
+      "name": "Descent Pawl Adjuster",
+      "kind": "speed",
+      "host": "exile_core:descent_rig",
+      "source": "exile_core:descent_pawl",
+      "profile": "winch"
+    },
+    "trim_collimator": {
+      "group": "trim",
+      "name": "Collimator Adjuster",
+      "kind": "speed",
+      "host": "exile_core:horizon_scope",
+      "source": "exile_core:collimator",
+      "profile": "lens"
+    },
+    "trim_pearl_separator": {
+      "group": "trim",
+      "name": "Pearl Separator Adjuster",
+      "kind": "speed",
+      "host": "exile_core:pearl_recovery",
+      "source": "exile_core:pearl_separator",
+      "profile": "spindle"
+    },
+    "trim_phase_insulator": {
+      "group": "trim",
+      "name": "Phase Insulator Adjuster",
+      "kind": "speed",
+      "host": "exile_core:void_anchor",
+      "source": "exile_core:phase_insulator",
+      "profile": "contacts"
+    },
+    "trim_flux_shutter": {
+      "group": "trim",
+      "name": "Flux Shutter Adjuster",
+      "kind": "speed",
+      "host": "exile_core:daylight_breeder",
+      "source": "exile_core:flux_shutter",
+      "profile": "louvre"
+    },
+    "trim_acid_sight_glass": {
+      "group": "trim",
+      "name": "Acid Sight Glass Adjuster",
+      "kind": "capacity",
+      "host": "exile_core:dissolving_plant",
+      "source": "exile_core:acid_sight_glass",
+      "profile": "gauge"
+    },
+    "trim_reclamation_auger": {
+      "group": "trim",
+      "name": "Reclamation Auger Adjuster",
+      "kind": "speed",
+      "host": "exile_core:reclaimer",
+      "source": "exile_core:reclamation_auger",
+      "profile": "spindle"
+    },
+    "trim_sintering_element": {
+      "group": "trim",
+      "name": "Sintering Element Adjuster",
+      "kind": "speed",
+      "host": "exile_core:sintering_furnace",
+      "source": "exile_core:sintering_element",
+      "profile": "contacts"
+    },
+    "trim_phase_winding": {
+      "group": "trim",
+      "name": "Phase Winding Adjuster",
+      "kind": "efficiency",
+      "host": "exile_core:teleporter_pad",
+      "source": "exile_core:phase_winding",
+      "profile": "induction"
+    },
+    "trim_transit_resonator": {
+      "group": "trim",
+      "name": "Transit Resonator Adjuster",
+      "kind": "efficiency",
+      "host": "exile_core:teleporter_pad",
+      "source": "exile_core:transit_resonator",
+      "profile": "induction"
+    },
+    "trim_vacuum_header": {
+      "group": "trim",
+      "name": "Vacuum Header Adjuster",
+      "kind": "speed",
+      "host": "exile_core:vacuum_freezer",
+      "source": "exile_core:vacuum_header",
+      "profile": "manifold"
+    },
+    "trim_culture_diffuser": {
+      "group": "trim",
+      "name": "Culture Diffuser Adjuster",
+      "kind": "speed",
+      "host": "exile_core:cloning_vat",
+      "source": "exile_core:culture_diffuser",
+      "profile": "valve"
+    },
+    "trim_ember_register": {
+      "group": "trim",
+      "name": "Ember Register Adjuster",
+      "kind": "speed",
+      "host": "exile_core:ember_chimney",
+      "source": "exile_core:ember_register",
+      "profile": "louvre"
+    },
+    "trim_escapement_tooth": {
+      "group": "trim",
+      "name": "Escapement Tooth Adjuster",
+      "kind": "speed",
+      "host": "exile_core:escapement_mill",
+      "source": "exile_core:escapement_tooth",
+      "profile": "cam"
+    },
+    "trim_governor_axle": {
+      "group": "trim",
+      "name": "Governor Axle Adjuster",
+      "kind": "speed",
+      "host": "exile_core:escapement_mill",
+      "source": "exile_core:governor_axle",
+      "profile": "cam"
+    },
+    "trim_flywheel_counterweight": {
+      "group": "trim",
+      "name": "Flywheel Counterweight Adjuster",
+      "kind": "speed",
+      "host": "exile_core:escapement_mill",
+      "source": "exile_core:flywheel_counterweight",
+      "profile": "cam"
+    },
+    "trim_prism_socket": {
+      "group": "trim",
+      "name": "Prism Socket Adjuster",
+      "kind": "speed",
+      "host": "exile_core:prism_veil",
+      "source": "exile_core:prism_socket",
+      "profile": "lens"
+    },
+    "trim_veil_emitter": {
+      "group": "trim",
+      "name": "Veil Emitter Adjuster",
+      "kind": "speed",
+      "host": "exile_core:prism_veil",
+      "source": "exile_core:veil_emitter",
+      "profile": "lens"
+    },
+    "trim_refraction_cell": {
+      "group": "trim",
+      "name": "Refraction Cell Adjuster",
+      "kind": "speed",
+      "host": "exile_core:prism_veil",
+      "source": "exile_core:refraction_cell",
+      "profile": "lens"
+    },
+    "trim_starfire_injector": {
+      "group": "trim",
+      "name": "Starfire Injector Adjuster",
+      "kind": "speed",
+      "host": "exile_core:starfire_temper",
+      "source": "exile_core:starfire_injector",
+      "profile": "valve"
+    },
+    "trim_temper_baffle": {
+      "group": "trim",
+      "name": "Temper Baffle Adjuster",
+      "kind": "speed",
+      "host": "exile_core:starfire_temper",
+      "source": "exile_core:temper_baffle",
+      "profile": "louvre"
+    },
+    "trim_quench_cam": {
+      "group": "trim",
+      "name": "Quench Cam Adjuster",
+      "kind": "speed",
+      "host": "exile_core:starfire_temper",
+      "source": "exile_core:quench_cam",
+      "profile": "cam"
+    },
+    "trim_grounding_braid": {
+      "group": "trim",
+      "name": "Grounding Braid Adjuster",
+      "kind": "speed",
+      "host": "exile_core:storm_ground",
+      "source": "exile_core:grounding_braid",
+      "profile": "contacts"
+    },
+    "trim_arc_gap": {
+      "group": "trim",
+      "name": "Arc Gap Adjuster",
+      "kind": "speed",
+      "host": "exile_core:storm_ground",
+      "source": "exile_core:arc_gap",
+      "profile": "contacts"
+    },
+    "trim_surge_arrester": {
+      "group": "trim",
+      "name": "Surge Arrester Adjuster",
+      "kind": "speed",
+      "host": "exile_core:storm_ground",
+      "source": "exile_core:surge_arrester",
+      "profile": "contacts"
+    },
+    "yard_abattoir": {
+      "group": "yard",
+      "name": "Hook Return Coupler",
+      "host": "exile_core:abattoir",
+      "kind": "yield",
+      "source": "create:millstone",
+      "rule": "recovery_assembly",
+      "profile": "recovery"
+    },
+    "yard_biogas_digester": {
+      "group": "yard",
+      "name": "Gas Holder Coupler",
+      "host": "exile_core:biogas_digester",
+      "kind": "capacity",
+      "source": "create:item_vault",
+      "rule": "pressure_vessel",
+      "profile": "vessel"
+    },
+    "yard_bloomery": {
+      "group": "yard",
+      "name": "Hot Blast Riser Coupler",
+      "host": "exile_core:bloomery",
+      "kind": "efficiency",
+      "source": "minecraft:copper_grate",
+      "rule": "heat_exchanger",
+      "profile": "exchanger"
+    },
+    "yard_catalytic_plant": {
+      "group": "yard",
+      "name": "Fractionating Train Coupler",
+      "host": "exile_core:catalytic_plant",
+      "kind": "speed",
+      "source": "create:fluid_tank",
+      "rule": "condenser",
+      "profile": "reflux"
+    },
+    "yard_cloning_vat": {
+      "group": "yard",
+      "name": "Sterile Lock Coupler",
+      "host": "exile_core:cloning_vat",
+      "kind": "speed",
+      "source": "create:encased_fan",
+      "rule": "air_handler",
+      "profile": "fan"
+    },
+    "yard_curing_chamber": {
+      "group": "yard",
+      "name": "Slatted Smoke Hood Coupler",
+      "host": "exile_core:curing_chamber",
+      "kind": "speed",
+      "source": "create:encased_fan",
+      "rule": "air_handler",
+      "profile": "fan"
+    },
+    "yard_daylight_breeder": {
+      "group": "yard",
+      "name": "Heliostat Field Coupler",
+      "host": "exile_core:daylight_breeder",
+      "kind": "speed",
+      "source": "create:fluid_tank",
+      "rule": "condenser",
+      "profile": "condenser"
+    },
+    "yard_deep_bore": {
+      "group": "yard",
+      "name": "Headframe Coupler",
+      "host": "exile_core:deep_bore",
+      "kind": "processing",
+      "source": "create:brass_casing",
+      "rule": "auxiliary_chamber",
+      "profile": "chamber"
+    },
+    "yard_dissolving_plant": {
+      "group": "yard",
+      "name": "Leach Battery Coupler",
+      "host": "exile_core:dissolving_plant",
+      "kind": "speed",
+      "source": "create:fluid_tank",
+      "rule": "condenser",
+      "profile": "condenser"
+    },
+    "yard_evaporation_tower": {
+      "group": "yard",
+      "name": "Brine Return Coupler",
+      "host": "exile_core:evaporation_tower",
+      "kind": "speed",
+      "source": "create:fluid_tank",
+      "rule": "condenser",
+      "profile": "manifold"
+    },
+    "yard_factory_hall": {
+      "group": "yard",
+      "name": "Roof Ventilators Coupler",
+      "host": "exile_core:factory_hall",
+      "kind": "speed",
+      "source": "create:encased_fan",
+      "rule": "air_handler",
+      "profile": "fan"
+    },
+    "yard_field_gantry": {
+      "group": "yard",
+      "name": "Cable Tensioner Coupler",
+      "host": "exile_core:field_gantry",
+      "kind": "processing",
+      "source": "create:brass_casing",
+      "rule": "auxiliary_chamber",
+      "profile": "chamber"
+    },
+    "yard_fish_weir": {
+      "group": "yard",
+      "name": "Sorting Sluice Coupler",
+      "host": "exile_core:fish_weir",
+      "kind": "yield",
+      "source": "create:millstone",
+      "rule": "recovery_assembly",
+      "profile": "recovery"
+    },
+    "yard_fusion_reactor": {
+      "group": "yard",
+      "name": "Toroidal Confinement Bank Coupler",
+      "host": "exile_core:fusion_reactor",
+      "kind": "efficiency",
+      "source": "minecraft:copper_grate",
+      "rule": "heat_exchanger",
+      "profile": "induction"
+    },
+    "yard_gas_wash_plant": {
+      "group": "yard",
+      "name": "Counterflow Scrubber Coupler",
+      "host": "exile_core:gas_wash_plant",
+      "kind": "speed",
+      "source": "create:fluid_tank",
+      "rule": "condenser",
+      "profile": "manifold"
+    },
+    "yard_grain_silo": {
+      "group": "yard",
+      "name": "Side Bin Coupler",
+      "host": "exile_core:grain_silo",
+      "kind": "capacity",
+      "source": "create:item_vault",
+      "rule": "pressure_vessel",
+      "profile": "vessel"
+    },
+    "yard_grand_assembly": {
+      "group": "yard",
+      "name": "Parts Carousel Coupler",
+      "host": "exile_core:grand_assembly",
+      "kind": "capacity",
+      "source": "create:item_vault",
+      "rule": "pressure_vessel",
+      "profile": "indexer"
+    },
+    "yard_great_cauldron": {
+      "group": "yard",
+      "name": "Bottling Bench Coupler",
+      "host": "exile_core:great_cauldron",
+      "kind": "processing",
+      "source": "create:brass_casing",
+      "rule": "auxiliary_chamber",
+      "profile": "chamber"
+    },
+    "yard_greenhouse": {
+      "group": "yard",
+      "name": "Thermal Bed Coupler",
+      "host": "exile_core:greenhouse",
+      "kind": "efficiency",
+      "source": "minecraft:copper_grate",
+      "rule": "heat_exchanger",
+      "profile": "exchanger"
+    },
+    "yard_heartblood_circle": {
+      "group": "yard",
+      "name": "Votive Shrine Coupler",
+      "host": "exile_core:heartblood_circle",
+      "kind": "capacity",
+      "source": "create:item_vault",
+      "rule": "pressure_vessel",
+      "profile": "vessel"
+    },
+    "yard_kiln": {
+      "group": "yard",
+      "name": "Recuperator Coupler",
+      "host": "exile_core:kiln",
+      "kind": "efficiency",
+      "source": "minecraft:copper_grate",
+      "rule": "heat_exchanger",
+      "profile": "exchanger"
+    },
+    "yard_latex_works": {
+      "group": "yard",
+      "name": "Drying Harp Coupler",
+      "host": "exile_core:latex_works",
+      "kind": "processing",
+      "source": "create:brass_casing",
+      "rule": "auxiliary_chamber",
+      "profile": "chamber"
+    },
+    "yard_lumber_factory": {
+      "group": "yard",
+      "name": "Log Magazine Coupler",
+      "host": "exile_core:lumber_factory",
+      "kind": "capacity",
+      "source": "create:item_vault",
+      "rule": "pressure_vessel",
+      "profile": "vessel"
+    },
+    "yard_machine_shop": {
+      "group": "yard",
+      "name": "Change Gear Rack Coupler",
+      "host": "exile_core:machine_shop",
+      "kind": "processing",
+      "source": "create:brass_casing",
+      "rule": "auxiliary_chamber",
+      "profile": "indexer"
+    },
+    "yard_milking_parlour": {
+      "group": "yard",
+      "name": "Chilled Header Coupler",
+      "host": "exile_core:milking_parlour",
+      "kind": "processing",
+      "source": "create:brass_casing",
+      "rule": "auxiliary_chamber",
+      "profile": "manifold"
+    },
+    "yard_observatory": {
+      "group": "yard",
+      "name": "Meridian Sight Coupler",
+      "host": "exile_core:observatory",
+      "kind": "processing",
+      "source": "create:brass_casing",
+      "rule": "auxiliary_chamber",
+      "profile": "indexer"
+    },
+    "yard_power_loom": {
+      "group": "yard",
+      "name": "Warp Creel Coupler",
+      "host": "exile_core:power_loom",
+      "kind": "processing",
+      "source": "create:brass_casing",
+      "rule": "auxiliary_chamber",
+      "profile": "spindle"
+    },
+    "yard_reclaimer": {
+      "group": "yard",
+      "name": "Magnetic Separator Coupler",
+      "host": "exile_core:reclaimer",
+      "kind": "speed",
+      "source": "create:fluid_tank",
+      "rule": "condenser",
+      "profile": "induction"
+    },
+    "yard_sintering_furnace": {
+      "group": "yard",
+      "name": "Flue Battery Coupler",
+      "host": "exile_core:sintering_furnace",
+      "kind": "speed",
+      "source": "create:fluid_tank",
+      "rule": "condenser",
+      "profile": "exchanger"
+    },
+    "yard_spring_house": {
+      "group": "yard",
+      "name": "Ice Crib Coupler",
+      "host": "exile_core:spring_house",
+      "kind": "speed",
+      "source": "create:fluid_tank",
+      "rule": "condenser",
+      "profile": "condenser"
+    },
+    "yard_stoneworks_yard": {
+      "group": "yard",
+      "name": "Slab Return Coupler",
+      "host": "exile_core:stoneworks_yard",
+      "kind": "processing",
+      "source": "create:brass_casing",
+      "rule": "auxiliary_chamber",
+      "profile": "chamber"
+    },
+    "yard_storehouse": {
+      "group": "yard",
+      "name": "High Bay Coupler",
+      "host": "exile_core:storehouse",
+      "kind": "capacity",
+      "source": "create:item_vault",
+      "rule": "pressure_vessel",
+      "profile": "vessel"
+    },
+    "yard_teleporter_pad": {
+      "group": "yard",
+      "name": "Phase Arch Coupler",
+      "host": "exile_core:teleporter_pad",
+      "kind": "efficiency",
+      "source": "minecraft:copper_grate",
+      "rule": "heat_exchanger",
+      "profile": "induction"
+    },
+    "yard_trip_hammer_forge": {
+      "group": "yard",
+      "name": "Drop Weight Coupler",
+      "host": "exile_core:trip_hammer_forge",
+      "kind": "speed",
+      "source": "create:encased_fan",
+      "rule": "air_handler",
+      "profile": "anvil"
+    },
+    "yard_windmill": {
+      "group": "yard",
+      "name": "Gear Loft Coupler",
+      "host": "exile_core:windmill",
+      "kind": "speed",
+      "source": "create:encased_fan",
+      "rule": "air_handler",
+      "profile": "fan"
+    },
+    "yard_rift_stabilizer": {
+      "group": "yard",
+      "name": "Reference Crystal Coupler",
+      "host": "exile_frontier:rift_stabilizer",
+      "kind": "efficiency",
+      "source": "minecraft:copper_grate",
+      "rule": "heat_exchanger",
+      "profile": "induction"
+    },
+    "yard_rbmk": {
+      "group": "yard",
+      "name": "Emergency Condenser Bank Coupler",
+      "host": "hbm:rbmk",
+      "kind": "efficiency",
+      "source": "minecraft:copper_grate",
+      "rule": "heat_exchanger",
+      "profile": "exchanger"
+    },
+    "biogas_digester_bay_governor": {
+      "group": "bay",
+      "name": "Biogas Digester Bay Governor",
+      "host": "exile_core:biogas_digester",
+      "kind": "instrument",
+      "rule": "bay",
+      "profile": "vessel"
+    },
+    "catalytic_plant_bridge_governor": {
+      "group": "bay",
+      "name": "Catalytic Plant Bridge Governor",
+      "host": "exile_core:catalytic_plant",
+      "kind": "instrument",
+      "rule": "bridge",
+      "profile": "manifold"
+    },
+    "curing_chamber_bay_governor": {
+      "group": "bay",
+      "name": "Curing Chamber Bay Governor",
+      "host": "exile_core:curing_chamber",
+      "kind": "instrument",
+      "rule": "bay",
+      "profile": "fan"
+    },
+    "daylight_breeder_bay_governor": {
+      "group": "bay",
+      "name": "Daylight Breeder Bay Governor",
+      "host": "exile_core:daylight_breeder",
+      "kind": "instrument",
+      "rule": "bay",
+      "profile": "induction"
+    },
+    "deep_bore_bridge_governor": {
+      "group": "bay",
+      "name": "Deep Bore Bridge Governor",
+      "host": "exile_core:deep_bore",
+      "kind": "instrument",
+      "rule": "bridge",
+      "profile": "indexer"
+    },
+    "fish_weir_bay_governor": {
+      "group": "bay",
+      "name": "Fish Weir Bay Governor",
+      "host": "exile_core:fish_weir",
+      "kind": "instrument",
+      "rule": "bay",
+      "profile": "recovery"
+    },
+    "fusion_reactor_bay_governor": {
+      "group": "bay",
+      "name": "Fusion Reactor Bay Governor",
+      "host": "exile_core:fusion_reactor",
+      "kind": "instrument",
+      "rule": "bay",
+      "profile": "induction"
+    },
+    "gas_wash_plant_bridge_governor": {
+      "group": "bay",
+      "name": "Gas Wash Plant Bridge Governor",
+      "host": "exile_core:gas_wash_plant",
+      "kind": "instrument",
+      "rule": "bridge",
+      "profile": "manifold"
+    },
+    "milking_parlour_bay_governor": {
+      "group": "bay",
+      "name": "Milking Parlour Bay Governor",
+      "host": "exile_core:milking_parlour",
+      "kind": "instrument",
+      "rule": "bay",
+      "profile": "manifold"
+    },
+    "spring_house_bay_governor": {
+      "group": "bay",
+      "name": "Spring House Bay Governor",
+      "host": "exile_core:spring_house",
+      "kind": "instrument",
+      "rule": "bay",
+      "profile": "condenser"
+    },
+    "storehouse_loft_governor": {
+      "group": "bay",
+      "name": "Storehouse Loft Governor",
+      "host": "exile_core:storehouse",
+      "kind": "instrument",
+      "rule": "loft",
+      "profile": "vessel"
+    },
+    "storehouse_wing_governor": {
+      "group": "bay",
+      "name": "Storehouse Wing Governor",
+      "host": "exile_core:storehouse",
+      "kind": "instrument",
+      "rule": "wing",
+      "profile": "vessel"
+    },
+    "teleporter_pad_bay_governor": {
+      "group": "bay",
+      "name": "Teleporter Pad Bay Governor",
+      "host": "exile_core:teleporter_pad",
+      "kind": "instrument",
+      "rule": "bay",
+      "profile": "induction"
+    },
+    "windmill_bay_governor": {
+      "group": "bay",
+      "name": "Windmill Bay Governor",
+      "host": "exile_core:windmill",
+      "kind": "instrument",
+      "rule": "bay",
+      "profile": "fan"
+    },
+    "windmill_tower_governor": {
+      "group": "bay",
+      "name": "Windmill Tower Governor",
+      "host": "exile_core:windmill",
+      "kind": "instrument",
+      "rule": "tower",
+      "profile": "indexer"
+    }
+  }
+}

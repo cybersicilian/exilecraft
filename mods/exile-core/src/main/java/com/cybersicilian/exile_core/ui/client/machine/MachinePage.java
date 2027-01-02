@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 
 /** A tab exists only when the host has something to read or operate there. */
 final class MachinePage {
-    enum PageType { WORK, WALL, PROCESS, METERS, CHECKS, TUNE, PORTS, JOBS, SETUP, SERVICE }
+    enum PageType { WORK, WALL, PROCESS, METERS, CHECKS, TUNE, PORTS, JOBS, SETUP, UPGRADES, SERVICE }
     static final MachinePage
         WORK=new MachinePage(PageType.WORK,HudGlyph.DIAL),
         WALL=new MachinePage(PageType.WALL,HudGlyph.of("##.##","##.##",".###.","##.##","##.##")),
@@ -20,6 +20,7 @@ final class MachinePage {
         CHECKS=new MachinePage(PageType.CHECKS,HudGlyph.of("....#", "...#.", "#.#..", ".#...", ".....")),
         TUNE=new MachinePage(PageType.TUNE,HudGlyph.of("..#..", "#####", "....#", "#####", "....#")),
         PORTS=new MachinePage(PageType.PORTS,HudGlyph.of(".#.#.", ".#.#.", "#####", ".###.", "..#..")),
+        UPGRADES=new MachinePage(PageType.UPGRADES,HudGlyph.of(".#.#.","#####",".###.","#####",".#.#.")),
         JOBS=new MachinePage(PageType.JOBS,HudGlyph.TALLY),
         SETUP=new MachinePage(PageType.SETUP,HudGlyph.of("..#..", "####.", "..#..", ".####", "..#.."));
 
@@ -50,6 +51,7 @@ final class MachinePage {
             case "ports" -> PORTS;
             case "jobs" -> JOBS;
             case "setup" -> SETUP;
+            case "upgrades" -> UPGRADES;
             default -> null;
         };
     }
@@ -61,7 +63,8 @@ final class MachinePage {
     boolean inventory() { return service!=null && service.inventory(); }
 
     static List<MachinePage> pages(MachinePanel p) { return pages(p,null); }
-    static List<MachinePage> pages(MachinePanel p,InstrumentDeck deck) {
+    static List<MachinePage> pages(MachinePanel p,InstrumentDeck deck) { return pages(p,deck,false); }
+    static List<MachinePage> pages(MachinePanel p,InstrumentDeck deck,boolean directory) {
         var pages = new ArrayList<MachinePage>();
         pages.add(WORK);
         if (p.flow().in().size() > 1 || p.flow().out().size() > 1 || p.gauges().size() > 2
@@ -70,6 +73,7 @@ final class MachinePage {
         if (!p.ports().isEmpty()) pages.add(PORTS);
         if (!p.jobs().isEmpty()) pages.add(JOBS);
         if (hasSetup(p)) pages.add(SETUP);
+        if (directory) pages.add(UPGRADES);
         return deck==null?List.copyOf(pages):deck.order(pages);
     }
 
@@ -79,7 +83,7 @@ final class MachinePage {
                 || !u.accepts().isEmpty();
     }
 
-    Component label() { return service!=null?service.label():tr("tab." + name().toLowerCase(Locale.ROOT)); }
+    Component label() { return this==UPGRADES?Component.literal("Upgrades"):service!=null?service.label():tr("tab." + name().toLowerCase(Locale.ROOT)); }
 
     Component compact() { return service!=null?service.compact():label(); }
 
@@ -88,6 +92,7 @@ final class MachinePage {
             case WORK, WALL, PROCESS, METERS, CHECKS, TUNE, SERVICE -> "";
             case PORTS -> Integer.toString(p.ports().size());
             case JOBS -> Long.toString(p.jobs().stream().filter(MachinePanel.Job::stopped).count()) + "/" + p.jobs().size();
+            case UPGRADES -> "";
             case SETUP -> p.upgrades().slots() > 0 ? p.upgrades().fitted().size() + "/" + p.upgrades().slots() : "";
         };
     }
@@ -100,6 +105,7 @@ final class MachinePage {
             case PROCESS -> tr("hardware.inspector");
             case PORTS -> tr("tab.ports.help", p.ports().size(), p.at().toShortString());
             case JOBS -> tr("tab.jobs.help", count(p));
+            case UPGRADES -> Component.literal("Inspect and control fitted upgrades");
             case SETUP -> tr("tab.setup.help", p.upgrades().open(), p.crew().stream().filter(h -> h.on()).count());
         };
     }

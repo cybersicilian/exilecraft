@@ -78,12 +78,15 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
             return true;
         }
 
-        void refund(ServerPlayer p) {
-            if (paid == 0) return;
+        float refund(ServerPlayer p) {
+            if (paid == 0) return 0;
             var body = Spellcraft.body();
-            float credit = Math.min(paid, body.maxMana(p) - body.mana(p));
+            float was = body.mana(p);
+            float credit = Math.min(paid, body.maxMana(p) - was);
             paid = 0;
-            if (credit > 0) body.addMana(p, credit);
+            if (!(credit > 0)) return 0;
+            body.addMana(p, credit);
+            return Math.clamp(body.mana(p) - was, 0f, credit);
         }
     }
     private static final Map<UUID, Channel> channels = new HashMap<>();
@@ -113,10 +116,12 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
     }
 
     static void fill(FormedMachine m, int i, boolean filled) {
+        int was = ChaliceInlet.amount(m);
         if (filled && (cups(m) & 1<<i)==0)
             HeartbloodEffects.poured(m,1<<i,RitualRules.firstCup(cups(m),false),partialCup(m));
         m.data().putBoolean("cup_"+i, filled);
         m.data().putBoolean("awakened", cups(m) != 0);
+        RitualWork.transfer(m, i, ChaliceInlet.amount(m) - was);
         m.changed();
     }
 
@@ -132,6 +137,7 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
             return;
         }
         boolean free = channels.values().stream().noneMatch(c -> c.master == m);
+        RitualWork.restore(m, free);
         CairnWatch.pulse(m,rules,free);
         CairnSpawns.refresh(m);
         CairnConfluence.tick(m,rules,free);
@@ -326,6 +332,7 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
             m.data().putLong("cairn_start",now);
             m.data().putInt("cairn_duration",spell.ticks());
             m.data().putString("cairn_cast",match.key());
+            RitualWork.begin(m, spell, tier, p.isCreative(), now);
             m.changed();
             state = State.CHANNEL;
             if (match==Action.TEMPEST) HeartbloodEffects.channel(p.serverLevel(),pos,match,0,spell.ticks());
@@ -361,14 +368,16 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
         c.master.data().remove("cairn_duration");
         c.master.data().remove("cairn_start");
         c.master.data().remove("cairn_cast");
-        if (!c.master.isRemoved()) c.master.changed();
     }
 
     static boolean channeling(ServerPlayer p) { return channels.containsKey(p.getUUID()); }
 
     static void interrupt(ServerPlayer p) {
         Channel c = channels.remove(p.getUUID());
-        if (c != null) { stopMotion(c); c.draw.refund(p); }
+        if (c == null) return;
+        stopMotion(c);
+        int paid = c.draw.paid;
+        RitualWork.abort(c.master, "interrupted", paid, c.draw.refund(p));
     }
 
     @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent e) {
@@ -403,14 +412,20 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
         if (sound) sound = c.draw.advance(p,c.spell,age);
         if (sound && !finish) {
             if (age>0) HeartbloodEffects.channel(p.serverLevel(),pos,c.action,age,c.spell.ticks());
-            if (age%5 == 0) panel(p,pos,false,null,null);
+            if (age%5 == 0) {
+                RitualWork.progress(c.master, c.draw.paid);
+                panel(p,pos,false,null,null);
+            }
             return;
         }
         channels.remove(p.getUUID());
         stopMotion(c);
         State result = sound ? release(p,c) : State.BROKEN;
-        if (result != State.DONE) c.draw.refund(p);
-        if (result != State.DONE) Cue.no(p,result == State.QUIET ? Why.EMPTY : Why.TURNED);
+        if (result != State.DONE) {
+            int paid = c.draw.paid;
+            RitualWork.abort(c.master, result.name().toLowerCase(java.util.Locale.ROOT), paid, c.draw.refund(p));
+            Cue.no(p,result == State.QUIET ? Why.EMPTY : Why.TURNED);
+        }
         if (c.tray.getLevel() == p.level()) panel(p,pos,false,null,result);
     }
 
@@ -463,11 +478,12 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
             }
             if (count == 0) return State.QUIET;
         } else if (!p.addEffect(new MobEffectInstance(effect(c.action),ticks,amplifier),p)) return State.BROKEN;
+        int paid = 0;
         if (c.spell.count()>0) {
             var held=p.getOffhandItem();
             var offered=held.copy();
             held.consume(c.spell.count(),p);
-            int paid=offered.getCount()-held.getCount();
+            paid=offered.getCount()-held.getCount();
             if (paid>0) ProcessWork.commit(c.master,30,new ProcessWork.Batch().add(offered,paid),
                     new ProcessWork.Batch(),ProcessWork.Destination.EFFECT);
         }
@@ -475,10 +491,12 @@ public final class HeartbloodCircle implements FormedBehaviour, MachinePanelSour
         c.master.data().putBoolean("awakened",after!=0);
         if (c.action==Action.TEMPEST)
             c.master.data().putLong("tempest_until",p.serverLevel().getGameTime()+CairnMotion.FLASH_TICKS);
+        RitualWork.paid(c.master, before, after, c.draw.paid, paid);
         c.master.changed();
         if (c.action.star()) StarAura.pulse(p.serverLevel(),c.master,c.tier);
         Spellcraft.mark(p,List.of(c.spell.school()));
         HeartbloodEffects.release(p,pos,c.action);
+        com.cybersicilian.exile_core.progress.OperatorCredit.award(p, ID.toString());
         Cue.glance(p,pos,Cue.Gauge.PROGRESS,1,new ItemStack(c.spell.pattern().get(0)));
         return State.DONE;
     }

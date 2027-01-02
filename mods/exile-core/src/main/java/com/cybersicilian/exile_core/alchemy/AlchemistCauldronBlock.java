@@ -172,6 +172,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
         if (be.hasLava()) {
             if (com.cybersicilian.exile_core.measure.Measures.drawParts(player, hand, net.minecraft.world.level.material.Fluids.LAVA, 1, 1) > 0) {
                 be.reset();
+                CauldronWork.level(be, "vat_draw", AlchemistCauldronBlockEntity.WATER_FULL);
                 level.playSound(null, pos, SoundEvents.BUCKET_FILL_LAVA, SoundSource.BLOCKS, 1f, 1f);
             }
             return ItemInteractionResult.SUCCESS;
@@ -189,7 +190,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
                 Cue.want(sp, pos, com.cybersicilian.exile_core.measure.Measure.brim(stack));   // a base takes a whole bucket
                 return ItemInteractionResult.SUCCESS;
             }
-            be.fill(base, sp);
+            if (!be.fill(base, sp)) return ItemInteractionResult.SUCCESS;
             if (!player.getAbilities().instabuild) {
                 // the container comes back: an iron bucket, or a milk bucket's or wooden bucket's own remainder
                 ItemStack left = stack.getItem() instanceof BucketItem ? new ItemStack(Items.BUCKET) : stack.getCraftingRemainingItem();
@@ -234,9 +235,12 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
             if (ing == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             msg = be.addEssence(sp, ing);
             if (msg == null) {
-                if (!player.getAbilities().instabuild && !com.cybersicilian.exile_core.skills.Precision.spares(sp)) {
+                boolean paid = !player.getAbilities().instabuild && !com.cybersicilian.exile_core.skills.Precision.spares(sp);
+                var portion = stack.copyWithCount(1);
+                if (paid) {
                     player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
-                }
+                    mixture(be, portion, ItemStack.EMPTY);
+                } else CauldronWork.feed(be, portion, false);
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.8f);
             }
         } else if (RoleMaterials.blankSheet(stack)) {
@@ -267,6 +271,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
                 if (!out.isEmpty()) {
                     var vial = player.getAbilities().instabuild ? ItemStack.EMPTY : stack.split(1);
                     mixture(be, vial, out);
+                    CauldronWork.issue(be, "vat_vial", out);
                     msg = Component.translatable("exile_core.alchemy.bottled", out.getHoverName());
                     com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "craft", out.copy());   // the first brew: how to keep it
                     give(player, out);
@@ -284,6 +289,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
                 // in it goes: the splash, and the chart moves; Measure Twice (Precision) may spare it
                 if (!player.getAbilities().instabuild && !com.cybersicilian.exile_core.skills.Precision.spares(sp))
                     mixture(be, stack.split(1), ItemStack.EMPTY);
+                else CauldronWork.feed(be, stack.copyWithCount(1), false);
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
             }
         }
@@ -336,8 +342,10 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
             stack.shrink(1);
             item.setItem(stack);
             // Measure Twice (Precision): a spared ingredient comes back to the hand that dropped it, not into the pot
-            if (com.cybersicilian.exile_core.skills.Precision.spares(player)) give(player, one);
-            else mixture(be, one, ItemStack.EMPTY);
+            if (com.cybersicilian.exile_core.skills.Precision.spares(player)) {
+                CauldronWork.feed(be, one, false);
+                give(player, one);
+            } else mixture(be, one, ItemStack.EMPTY);
             level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
         } else {
             react(player, pos, msg);
@@ -345,6 +353,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock implements Part.Part
     }
 
     private static void mixture(AlchemistCauldronBlockEntity vat, ItemStack input, ItemStack output) {
+        if (output.isEmpty()) CauldronWork.feed(vat, input, true);
         var work = new ProcessWork.Operation();
         work.input().add(input);
         work.output().add(output);

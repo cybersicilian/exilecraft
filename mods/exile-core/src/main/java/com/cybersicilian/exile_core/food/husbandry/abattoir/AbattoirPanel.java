@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.husbandry.abattoir;
 
+import com.cybersicilian.exile_core.multiblock.form.TransferShelf;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
@@ -12,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import com.cybersicilian.exile_core.multiblock.form.HusbandryStations;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
@@ -33,7 +35,7 @@ final class AbattoirPanel {
     }
 
     private static Bin bin(FormedMachine m) {
-        IItemHandler h = Abattoir.bin(m, m.level());
+        IItemHandler h = HusbandryStations.combined(m,Abattoir.bin(m, m.level()));
         if (h == null) return new Bin(0, 0, ItemStack.EMPTY);
         int used = 0;
         ItemStack most = ItemStack.EMPTY;
@@ -65,7 +67,7 @@ final class AbattoirPanel {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         IItemHandler h = Abattoir.bin(m, m.level());
         if (h == null) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_bin")).pointing(at(m, Abattoir.BIN), new ItemStack(Items.BARREL));
-        if (!Abattoir.hasRoom(h)) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("bin_full")).pointing(at(m, Abattoir.BIN), ItemStack.EMPTY);
+        if (TransferShelf.queued(m) || HusbandryStations.routes(m,h).stream().noneMatch(Abattoir::hasRoom)) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("bin_full")).pointing(at(m, Abattoir.BIN), ItemStack.EMPTY);
         if (m.data().getInt(Abattoir.PENNED) == 0)
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_stock")).pointing(at(m, Abattoir.GATE), new ItemStack(Items.LEAD));
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("butchering"));
@@ -85,7 +87,7 @@ final class AbattoirPanel {
     /** Take: the bin empties to the player. */
     static boolean act(FormedMachine m, ServerPlayer player, String action) {
         if (!MachinePanels.TAKE.equals(action) || !(m.level() instanceof ServerLevel level)) return false;
-        IItemHandler h = Abattoir.bin(m, level);
+        IItemHandler h = HusbandryStations.combined(m,Abattoir.bin(m, level));
         if (h == null) return false;
         boolean took = false;
         for (int i = 0; i < h.getSlots(); i++) {

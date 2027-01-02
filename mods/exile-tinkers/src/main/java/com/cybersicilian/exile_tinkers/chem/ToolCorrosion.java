@@ -71,10 +71,6 @@ public final class ToolCorrosion {
 
     /** What the wet does to a Tinkers material (its id, as {@code tconstruct:iron}); inert when no metal forges into it. */
     public static Corrosion.Kind kind(String material) {
-        if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
-            var sample=com.cybersicilian.exile_tinkers.forge.ComponentMaterials.of(material);
-            if (sample.isPresent()) return Corrosion.of(sample.get().makeup().elements());
-        }
         return KINDS.computeIfAbsent(material, ToolCorrosion::read);
     }
 

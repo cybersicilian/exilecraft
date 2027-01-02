@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_tinkers.forge.trip.HammerMotion;
+
 import com.cybersicilian.exile_tinkers.act0.Act0;
 import com.cybersicilian.exile_tinkers.act0.knapping.HammerWear;
 import com.mojang.serialization.MapCodec;
@@ -122,8 +124,11 @@ public class WorkpieceBlock extends BaseEntityBlock {
         if (stack.is(Forge.HAMMERS)) {
             if (piece.chalk(server, now)) return ItemInteractionResult.SUCCESS;
             int[] at = pixel(state, pos, hit.getLocation());
+            var forge = HammerMotion.owner(level, pos, piece.hub());
+            var metal = forge == null ? ItemStack.EMPTY : piece.piece().copy();
             WorkpieceBlockEntity.Strike result = piece.blow(server, at[0], at[1], now);
             if (result != WorkpieceBlockEntity.Strike.NONE) {
+                HammerMotion.impact(forge, metal, result, at[0], at[1], smithFacing(state), false);
                 wear(server, hand, stack);
             }
             return ItemInteractionResult.SUCCESS;

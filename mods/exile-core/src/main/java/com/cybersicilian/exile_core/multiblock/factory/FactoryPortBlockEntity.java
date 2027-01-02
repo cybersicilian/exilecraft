@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.factory;
 
 import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.multiblock.service.ServicePorts;
 import com.cybersicilian.exile_core.multiblock.factory.FactoryPortBlock.Role;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -28,7 +29,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * (the building broke, a port was moved) passes nothing.
  */
 @KeepsState.Exempt("A port's link is set by its factory each time the building forms; a carried port pairs afresh.")
-public final class FactoryPortBlockEntity extends BlockEntity {
+public final class FactoryPortBlockEntity extends BlockEntity implements ServicePorts.Directional {
     /** How many ports deep a pass-through may chain (a port whose neighbour is another factory's port). */
     private static final int MAX_CHAIN = 8;
     private static final ThreadLocal<int[]> CHAIN = ThreadLocal.withInitial(() -> new int[1]);
@@ -106,6 +107,7 @@ public final class FactoryPortBlockEntity extends BlockEntity {
 
     private void trail(ServerLevel sl) {
         nextPulse = sl.getGameTime() + 10;
+        com.cybersicilian.exile_core.progress.OperatorCredit.finish(this, "exile_core:factory_hall");
         var origin = net.minecraft.world.phys.Vec3.atCenterOf(worldPosition);
         var direction = net.minecraft.world.phys.Vec3.atLowerCornerOf(face.getNormal());
         var tip = origin.add(direction.scale(.55));
@@ -132,9 +134,9 @@ public final class FactoryPortBlockEntity extends BlockEntity {
     }
 
     /** Whether putting into this end is allowed by the role (outside: the role takes in; inside: it gives out). */
-    private boolean puts() { return inside ? role().rule.givesOut() : role().rule.takesIn(); }
+    @Override public boolean puts() { return inside ? role().rule.givesOut() : role().rule.takesIn(); }
 
-    private boolean takes() { return inside ? role().rule.takesIn() : role().rule.givesOut(); }
+    @Override public boolean takes() { return inside ? role().rule.takesIn() : role().rule.givesOut(); }
 
     @Nullable
     IItemHandler items() {

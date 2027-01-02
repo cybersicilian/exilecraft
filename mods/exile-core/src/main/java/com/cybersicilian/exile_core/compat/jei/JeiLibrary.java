@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.compat.jei;
 
 import com.cybersicilian.exile_core.recipes.Catalogue;
-import com.cybersicilian.exile_core.recipes.Known;
 import com.cybersicilian.exile_core.recipes.Leaf;
 import com.cybersicilian.exile_core.recipes.PageKind;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
@@ -18,7 +17,6 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import mezz.jei.api.constants.RecipeTypes;
-import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.ingredients.IIngredientType;
@@ -28,11 +26,9 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.runtime.IJeiRuntime;
-import mezz.jei.common.ingredients.itemStacks.TypedItemStack;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.core.registries.BuiltInRegistries;
 
 /** What other mods have told JEI, as the Ledger reads it. */
 final class JeiLibrary implements RecipeBook.Library, Catalogue.Provider {
@@ -133,17 +129,6 @@ final class JeiLibrary implements RecipeBook.Library, Catalogue.Provider {
     }
 
     private record Pending(JeiLibrary source, ITypedIngredient<?> typed) implements Catalogue.Candidate {
-        @Override public net.minecraft.resources.ResourceLocation discoveryItem() {
-            return typed instanceof TypedItemStack item
-                    ? BuiltInRegistries.ITEM.getKey(item.getBaseIngredient(VanillaTypes.ITEM_STACK)) : null;
-        }
-
-        @Override public boolean discovered() {
-            // The pinned JEI item wrappers read the holder without constructing a stack.
-            return !Known.on() || !(typed instanceof TypedItemStack item)
-                    || Known.knowsItem(BuiltInRegistries.ITEM.getKey(item.getBaseIngredient(VanillaTypes.ITEM_STACK)));
-        }
-
         @Override public Thing visible() {
             return source.jei.getJeiHelpers().getIngredientVisibility().isIngredientVisible(typed)
                     ? source.thing(typed) : null;

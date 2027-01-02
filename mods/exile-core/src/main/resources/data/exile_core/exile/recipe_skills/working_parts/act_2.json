@@ -2,6 +2,7 @@
   "skill": "construction",
   "level": 10,
   "recipes": [
-    "exile_core:working_part/workbench/drying_beam"
+    "exile_core:working_part/workbench/drying_beam",
+    "exile_core:working_part/workbench/iron_sifter_mesh"
   ]
 }

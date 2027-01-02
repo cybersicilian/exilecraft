@@ -222,9 +222,13 @@ final class PlateOperator {
     }
 
     static void play(ClientLevel level,BlockPos at,InstrumentBook.Clip clip) {
+        play(level,Vec3.atCenterOf(at),clip);
+    }
+
+    static void play(ClientLevel level,Vec3 at,InstrumentBook.Clip clip) {
         if (clip.volume()>0)
             BuiltInRegistries.SOUND_EVENT.getOptional(ResourceLocation.parse(clip.sound())).ifPresent(sound ->
-                    level.playLocalSound(at,sound,SoundSource.BLOCKS,clip.volume(),clip.pitch(),false));
+                    level.playLocalSound(at.x,at.y,at.z,sound,SoundSource.BLOCKS,clip.volume(),clip.pitch(),false));
     }
 
     private static void receive(Integer session,MachinePanel panel) {
@@ -235,7 +239,7 @@ final class PlateOperator {
         var book=InstrumentAssets.current();
         if (t.desk==null || t.desk.book()!=book) {
             var motion=new InstrumentMotion(book,InstrumentAssets.resolve(book,mc,panel),panel,
-                    Util.getMillis(),s->play(t.level,t.cell,s));
+                    Util.getMillis(),s->play(t.level,t.plate.soundPosition(t.cell),s));
             t.desk=new PlateDesk(panel,motion,new MachineModel(),Util::getMillis,t::send,t.placement);
             t.desk.approach(t.placement);
             if (t.placement!=null && !t.placement.joined())

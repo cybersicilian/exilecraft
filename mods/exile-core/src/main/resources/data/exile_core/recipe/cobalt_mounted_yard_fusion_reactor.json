@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPAPS",
+    "B R B",
+    "PDCEP",
+    "B R B",
+    "SPAPS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:mechanical_bearing"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "exile_core:steel_spring"
+    },
+    "B": {
+      "item": "exile_core:resonance_cell"
+    },
+    "D": {
+      "item": "exile_core:red_wire"
+    },
+    "E": {
+      "item": "create:mechanical_pump"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_yard_fusion_reactor",
+    "count": 1
+  }
+}

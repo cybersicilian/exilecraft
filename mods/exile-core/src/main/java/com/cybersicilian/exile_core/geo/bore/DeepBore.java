@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.geo.bore;
 
+import com.cybersicilian.exile_core.multiblock.form.MeteredOutlet;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile_core.multiblock.form.Bays;
@@ -146,13 +148,25 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource, Queu
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
-        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
+        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) {
+            if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) == 0) BoreWork.refresh(m);
+            return;
+        }
         UpgradeStats ups = MachinePanels.upgrades(m).stats();
         int period = ups.ticks(CYCLE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
-        if (OrderBook.enabled(m)) OrderBook.run(m);
-        else if (MachineSettings.running(m)) {
+        if (!MachineSettings.running(m)) BoreWork.stopped(m, "held");
+        else if (BoreWork.release(m)) {
+            m.changed();
+            return;
+        } else if (OrderBook.enabled(m)) {
+            OrderBook.run(m);
+            var q = MachineActivity.state(m.data());
+            if ((!q.contains("start") || q.getLong("start") != now)
+                    && (!q.contains("attempt") || q.getLong("attempt") != now))
+                BoreWork.stopped(m, OrderBook.state(m).kind().name().toLowerCase(java.util.Locale.ROOT));
+        } else {
             // A conventional bore spends one beam charge for its upgraded roll count.
             // A modular head spends one charge per cut and never reuses a chamber for extra rolls.
             if (PanelControl.modular(m)) {
@@ -171,21 +185,26 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource, Queu
     }
 
     static Cut cut(FormedMachine m, ServerLevel level, int jobs, ItemStack selectedLens) {
-        if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, CUT_FE)) return new Cut(0, 0, Step.NO_BEAM);
+        if (BoreWork.pending(m)) return BoreWork.refused(m, Step.WELL_FULL);
+        if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, CUT_FE)) return BoreWork.refused(m, Step.NO_BEAM);
         var work = new ProcessWork.Operation();
         BoreSpec spec = BoreSpec.of(m.definition());
         Optional<BoreSpec.Lens> lens = spec.lens(selectedLens);
         if (lens.isPresent() && lens.get().fluidLens()) {
-            IFluidHandler well = well(m, level);
-            FluidStack up = new FluidStack(lens.get().fluid(), lens.get().mb() * Math.max(1, jobs));
-            if (well == null || well.fill(up.copy(), IFluidHandler.FluidAction.SIMULATE) < up.getAmount()) return new Cut(0, 0, Step.WELL_FULL);
-            int filled = well.fill(up.copy(), IFluidHandler.FluidAction.EXECUTE);
-            if (filled <= 0) return new Cut(0, 0, Step.WELL_FULL);
+            var receiver = BoreWork.receiver(m);
+            var selected = lens.get();
+            var unit = new FluidStack(selected.fluid(), selected.mb());
+            int offered = receiver == null ? 0 :
+                    MeteredOutlet.quote(receiver.tank(), unit, Math.max(1, jobs), selected.mb(), 0);
+            if (offered <= 0) return BoreWork.refused(m, Step.WELL_FULL);
+            int filled = receiver.offer(unit.copyWithAmount(offered), true);
+            if (filled == 0) return BoreWork.refused(m, Step.WELL_FULL);
+            var up = unit.copyWithAmount(filled);
             work.output().fluid(up, filled);
-            return done(m, level, be, work, new Cut(0, filled, Step.CUT));
+            return done(m, level, be, selectedLens, up, work, new Cut(0, filled, Step.CUT));
         }
         IItemHandler spoil = items(m, level);
-        if (spoil == null) return new Cut(0, 0, Step.SPOIL_FULL);
+        if (spoil == null) return BoreWork.refused(m, Step.SPOIL_FULL);
         int items = 0;
         for (int i = 0; i < Math.max(1, jobs); i++) {
             ItemStack up = new ItemStack(spec.roll(lens, level.random));
@@ -194,13 +213,14 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource, Queu
             work.output().add(up);
             items++;
         }
-        if (items == 0) return new Cut(0, 0, Step.SPOIL_FULL);
-        return done(m, level, be, work, new Cut(items, 0, Step.CUT));
+        if (items == 0) return BoreWork.refused(m, Step.SPOIL_FULL);
+        return done(m, level, be, selectedLens, FluidStack.EMPTY, work, new Cut(items, 0, Step.CUT));
     }
 
-    private static Cut done(FormedMachine m, ServerLevel level, BlockEntity be, ProcessWork.Operation work, Cut c) {
+    private static Cut done(FormedMachine m, ServerLevel level, BlockEntity be, ItemStack lens, FluidStack fluid,
+                            ProcessWork.Operation work, Cut c) {
         BeamCharge.drain(be, CUT_FE);
-        ProcessWork.chute(m, m.data().getInt(PERIOD), work);
+        BoreWork.paid(m, lens, c, fluid, work);
         MachineRecord.add(m, Math.max(1, c.items()));
         level.playSound(null, m.controllerPos(), SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 0.5f, 1.6f);
         m.changed();
@@ -223,6 +243,7 @@ public final class DeepBore implements FormedBehaviour, MachinePanelSource, Queu
     static void setLens(FormedMachine m, ItemStack stack) {
         if (stack.isEmpty()) m.data().remove(LENS_TAG);
         else m.data().put(LENS_TAG, stack.save(m.level().registryAccess()));
+        if (m.level() instanceof ServerLevel) BoreWork.sample(m);
         m.changed();
     }
 

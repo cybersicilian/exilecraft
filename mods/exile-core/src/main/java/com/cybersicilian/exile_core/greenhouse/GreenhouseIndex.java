@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import net.neoforged.neoforge.fluids.FluidStack;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.ArrayList;
@@ -36,6 +37,43 @@ final class GreenhouseIndex extends SavedData {
 
     private final Map<BlockPos, House> byMaster = new HashMap<>();
     private final Long2ObjectMap<List<House>> byChunk = new Long2ObjectOpenHashMap<>();
+
+    // Only water actually taken, then refused on return. Unlike the house
+    // lookup this balance must survive the stove being dismantled and rebuilt.
+    private final Map<BlockPos, List<FluidStack>> refunds = new HashMap<>();
+
+    List<FluidStack> returns(BlockPos stove) {
+        var rows = refunds.get(stove);
+        return rows == null ? List.of() : rows.stream().map(FluidStack::copy).toList();
+    }
+
+    void keep(BlockPos stove, FluidStack remainder) {
+        if (remainder.isEmpty()) return;
+        var rows = refunds.computeIfAbsent(stove.immutable(), ignored -> new ArrayList<>());
+        for (var existing : rows) if (FluidStack.isSameFluidSameComponents(existing, remainder)) {
+            existing.grow(remainder.getAmount());
+            setDirty();
+            return;
+        }
+        rows.add(remainder.copy());
+        setDirty();
+    }
+
+    boolean debit(BlockPos stove, FluidStack kind, int mb) {
+        if (mb == 0) return true;
+        var rows = refunds.get(stove);
+        if (mb < 0 || rows == null) return false;
+        for (int i = 0; i < rows.size(); i++) {
+            var have = rows.get(i);
+            if (!FluidStack.isSameFluidSameComponents(have, kind) || have.getAmount() < mb) continue;
+            have.shrink(mb);
+            if (have.isEmpty()) rows.remove(i);
+            if (rows.isEmpty()) refunds.remove(stove);
+            setDirty();
+            return true;
+        }
+        return false;
+    }
 
     static GreenhouseIndex get(ServerLevel level) { return level.getDataStorage().computeIfAbsent(FACTORY, NAME); }
 
@@ -96,6 +134,16 @@ final class GreenhouseIndex extends SavedData {
             list.add(e);
         }
         tag.put("houses", list);
+        if (!refunds.isEmpty()) {
+            ListTag saved = new ListTag();
+            refunds.forEach((at, rows) -> rows.forEach(water -> {
+                var entry = new CompoundTag();
+                entry.putLong("at", at.asLong());
+                entry.put("liquid", water.save(registries));
+                saved.add(entry);
+            }));
+            tag.put("tray_returns", saved);
+        }
         return tag;
     }
 
@@ -108,6 +156,12 @@ final class GreenhouseIndex extends SavedData {
             List<BlockPos> vents = Arrays.stream(e.getLongArray("vents")).mapToObj(BlockPos::of).toList();
             index.add(new House(BlockPos.of(e.getLong("master")), new BoundingBox(b[0], b[1], b[2], b[3], b[4], b[5]),
                     e.getLong("burns_until"), vents));
+        }
+        for (Tag raw : tag.getList("tray_returns", Tag.TAG_COMPOUND)) {
+            var entry = (CompoundTag) raw;
+            var water = FluidStack.parseOptional(registries, entry.getCompound("liquid"));
+            if (entry.contains("at", Tag.TAG_LONG) && !water.isEmpty())
+                index.refunds.computeIfAbsent(BlockPos.of(entry.getLong("at")), ignored -> new ArrayList<>()).add(water);
         }
         return index;
     }

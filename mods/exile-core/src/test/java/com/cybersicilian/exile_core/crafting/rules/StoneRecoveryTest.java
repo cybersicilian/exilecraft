@@ -100,6 +100,22 @@ class StoneRecoveryTest {
         assertEquals(4, count(recipes.get("test:clay")));
     }
 
+    @Test void twoSlabsPayForTwoLengthsWithEitherRodTagOrAStick() {
+        for (String rod : List.of("minecraft:stick", "#c:rods/wooden", "#c:rods/wood")) {
+            var recipes = new HashMap<String, JsonElement>();
+            var recipe = JsonParser.parseString("""
+                    {"type":"minecraft:crafting_shaped","pattern":["PP","SS","JJ"],
+                     "key":{"P":{"item":"test:pine_slab"}},"result":{"id":"test:pine_railing","count":4}}
+                    """).getAsJsonObject();
+            var key = recipe.getAsJsonObject("key");
+            key.add("S", FittedRecipes.ingredient(rod));
+            key.add("J", FittedRecipes.ingredient(FittedRecipes.PEG));
+            recipes.put("test:rail", recipe);
+            WorkshopRecipes.apply(recipes, k -> k, ignored -> true, true);
+            assertEquals(2, count(recipes.get("test:rail")), rod);
+        }
+    }
+
     private static int count(JsonElement recipe) {
         return recipe.getAsJsonObject().getAsJsonObject("result").get("count").getAsInt();
     }

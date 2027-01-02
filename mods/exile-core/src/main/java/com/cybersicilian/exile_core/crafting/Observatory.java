@@ -88,6 +88,10 @@ public final class Observatory implements FormedBehaviour, MachinePanelSource {
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         boolean reads = TELESCOPE.equals(part) || ORRERY.equals(part);
+        if (reads && stack.is(Items.PAPER)) {
+            if (player instanceof ServerPlayer reader) SkyPlate.begin(m, reader, hand, part, hit.getBlockPos());
+            return ItemInteractionResult.SUCCESS;
+        }
         if (!reads || !stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(player instanceof ServerPlayer sp)) return ItemInteractionResult.SUCCESS;
         BlockPos at = hit.getBlockPos();
@@ -97,12 +101,20 @@ public final class Observatory implements FormedBehaviour, MachinePanelSource {
         }
         Optional<Why> why = refusal(m);
         if (why.isPresent()) Cue.no(sp, at, why.get());
-        else Cue.glance(sp, at, Cue.Gauge.TIME, 1.0, new ItemStack(Items.SPYGLASS));
+        else {
+            Cue.glance(sp, at, Cue.Gauge.TIME, 1.0, new ItemStack(Items.SPYGLASS));
+            com.cybersicilian.exile_core.progress.OperatorCredit.award(sp, ID.toString());
+        }
         return ItemInteractionResult.CONSUME;
     }
 
     @Override public boolean ticks() { return true; }
-    @Override public void serverTick(FormedMachine m) { ServiceWork.sampleSky(m); }
+    @Override public void serverTick(FormedMachine m) {
+        ServiceWork.sampleSky(m);
+        SkyPlate.tick(m);
+    }
+
+    @Override public void unforming(FormedMachine m) { SkyPlate.clear(m); }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
         long phase = Math.round(100 * moon(m.level().getMoonPhase()));

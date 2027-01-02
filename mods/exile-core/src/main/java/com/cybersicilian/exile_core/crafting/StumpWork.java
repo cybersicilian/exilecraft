@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.crafting;
 
-import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 
 import com.cybersicilian.exile_core.skills.Teaching;
 import com.cybersicilian.exile_core.anim.Beats;
@@ -246,15 +245,16 @@ final class StumpWork {
             // a worker reaching above their skill botches like a player does (ReachRules): the set is spent
             var spent=stump.spend(layout, h, who::receive, false);
             var operation=stump.assembly();
-            if (operation!=null) {
-                operation.input().addAll(spent.consumed());
-                operation.retained(stump,30,ProcessWork.Destination.EFFECT);
+            if (operation != null) {
+                operation.add(h.id(), spent, ItemStack.EMPTY, ItemStack.EMPTY);
+                operation.finish("spent");
             }
             who.cue(p -> Cue.no(p, pos(), Why.UNSKILLED));
             stump.changed();
             return true;
         }
-        List<ItemStack> consumed = stump.spend(layout, h, who::receive, false).consumed();
+        var spent = stump.spend(layout, h, who::receive, false);
+        List<ItemStack> consumed = spent.consumed();
         GrownWhere.carry(out, consumed);   // tainted ingredients taint it, as at a player's craft (#2456, #2811)
         LandContamination.carryFrom(out, consumed);   // hot ones load it (#2797, #2811)
         // a Cooking station's dish is stamped with its batch day (and, by a player, a grade)
@@ -274,12 +274,12 @@ final class StumpWork {
             Teaching.finish(student);
         }
         var operation=stump.assembly();
-        if (operation!=null) {
-            operation.input().addAll(consumed);
-            operation.output().add(out);
-        }
-        Worktop.place(level, pos(), MADE, out, MADE_AT);
-        if (operation!=null) operation.retained(stump,30,ProcessWork.Destination.CHUTE);
+        if (operation != null) {
+            operation.add(h.id(), spent, out, ItemStack.EMPTY);
+            boolean accepted = Worktop.placeIfEmpty(level, pos(), MADE, out, MADE_AT);
+            if (!accepted) who.receive(out.copy());
+            operation.finish(accepted ? "worktop" : "worker");
+        } else Worktop.place(level, pos(), MADE, out, MADE_AT);
         beat(who, stump.kind());   // the body's beat (#2884)
         stump.sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);
         stump.crafted(out);
@@ -300,7 +300,9 @@ final class StumpWork {
 
     ItemStack take() {
         ServerLevel level = level();
-        return level == null ? ItemStack.EMPTY : Worktop.take(level, pos(), MADE);
+        var out = level == null ? ItemStack.EMPTY : Worktop.take(level, pos(), MADE);
+        TableWork.taken(stump, out, false);
+        return out;
     }
 
     /** A player's use on the station's side gathers what a worker left made on it; false when there was none. */
@@ -308,6 +310,7 @@ final class StumpWork {
         if (!(stump.getLevel() instanceof ServerLevel level)) return false;
         ItemStack made = Worktop.take(level, stump.getBlockPos(), MADE, player);
         if (made.isEmpty()) return false;
+        TableWork.taken(stump, made, true);
         player.getInventory().placeItemBackInInventory(made);
         Cue.took(level, stump.getBlockPos());
         return true;

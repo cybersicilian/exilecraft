@@ -1,0 +1,1 @@
+{"type":"exile_core:shaped","category":"misc","pattern":["SAAS","RBCR","R  R","SPPS"],"key":{"C":{"item":"exile_core:steel_power_receiver"},"P":{"tag":"c:plates/steel"},"S":{"tag":"c:screws/steel"},"R":{"tag":"c:rods/steel"},"A":{"item":"exile_core:sapphire_glass_pane"},"B":{"item":"exile_core:ruby_rod"}},"result":{"id":"exile_core:steel_optical_power_receiver","count":1}}

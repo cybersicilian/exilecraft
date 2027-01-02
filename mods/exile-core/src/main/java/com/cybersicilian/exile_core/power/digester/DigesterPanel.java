@@ -62,14 +62,14 @@ final class DigesterPanel {
     static MachinePanel.State state(FormedMachine m) {
         if (!MachineSettings.running(m)) return MachineSettings.stopped(m);
         DigesterFeed.Spec spec = DigesterFeed.Spec.of(BiogasDigester.ID);
-        if (spec.gas(1).isEmpty()) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_gas"));
+        var stop = BiogasDigester.admission(m, spec);
+        if (stop == BiogasDigester.Step.NO_GAS) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_gas"));
+        if (stop == BiogasDigester.Step.OUTLET_FULL)
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("outlet_full")).pointing(at(m, BiogasDigester.OUTLET), ItemStack.EMPTY);
+        if (stop == BiogasDigester.Step.DOME_FULL)
+            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("dome_full")).pointing(at(m, BiogasDigester.DOME), ItemStack.EMPTY);
         if (BiogasDigester.load(m) < 1)
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_feed")).pointing(at(m, BiogasDigester.HATCH), new ItemStack(rot()));
-        Dome d = dome(m);
-        if (d.capacity() == 0 || d.amount() + spec.gasPerUnit() > d.capacity())
-            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("dome_full")).pointing(at(m, BiogasDigester.DOME), ItemStack.EMPTY);
-        if (m.data().getFloat(BiogasDigester.SLUDGE) >= 2 * spec.unitsPerSludge())
-            return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("outlet_full")).pointing(at(m, BiogasDigester.OUTLET), ItemStack.EMPTY);
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("digesting"));
     }
 

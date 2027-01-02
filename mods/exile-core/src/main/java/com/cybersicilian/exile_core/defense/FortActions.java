@@ -14,7 +14,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -75,15 +75,22 @@ final class FortActions {
             boolean open=foes.isEmpty();
             boolean moved=false;
             for (var gate : site.positions('G',pos)) {
+                // The drawing permits the fence-gates palette. Never force an unloaded
+                // cell, a powered gate or a modded substitute with a different control API.
+                if (!level.hasChunkAt(gate)) continue;
                 var state=level.getBlockState(gate);
-                if (!state.is(Blocks.OAK_FENCE_GATE) || state.getValue(FenceGateBlock.POWERED)
+                if (!state.is(BlockTags.FENCE_GATES) || !(state.getBlock() instanceof FenceGateBlock)
+                        || state.getValue(FenceGateBlock.POWERED)
                         || state.getValue(FenceGateBlock.OPEN)==open) continue;
-                level.setBlock(gate,state.setValue(FenceGateBlock.OPEN,open),3);
+                if (!level.setBlock(gate,state.setValue(FenceGateBlock.OPEN,open),3)) continue;
                 level.playSound(null,gate,open?SoundEvents.FENCE_GATE_OPEN:SoundEvents.FENCE_GATE_CLOSE,SoundSource.BLOCKS,1,1);
                 be.parts().pulse(be,TurretBlockEntity.KICK);
                 moved=true;
             }
-            if (moved) site.readings.pulse(be,site.interval());
+            if (moved) {
+                site.readings.pulse(be,site.interval());
+                site.moved(be);
+            }
             return;
         }
         if (foes.isEmpty()) return;
@@ -143,18 +150,37 @@ final class FortActions {
         }
     }
 
+    /** A failed withdrawal must clear on resupply, even if the station is now idle.
+     * Probe only a loaded magazine, with the same face and filters as the debit. */
+    static boolean restocked(ServerLevel level,TurretBlockEntity be,Fortification site) {
+        var fuel=site.plan().fuel();
+        if (fuel==null || site.reserve.left()>0) return true;
+        var below=be.getBlockPos().below();
+        if (!level.hasChunkAt(below)) return false;
+        return restocked(fuel,level.getCapability(Capabilities.ItemHandler.BLOCK,below,net.minecraft.core.Direction.UP));
+    }
+
+    static boolean restocked(com.cybersicilian.exile_core.multiblock.service.BatchFuel fuel,
+                             net.neoforged.neoforge.items.IItemHandler supply) {
+        if (supply==null) return false;
+        for (int slot=0;slot<supply.getSlots();slot++) {
+            if (fuel.accepts(supply.extractItem(slot,1,true))) return true;
+        }
+        return false;
+    }
+
     private static boolean pay(ServerLevel level, TurretBlockEntity be, Fortification site) {
         site.readings.supplyChecked=true;
         var supply=level.getCapability(Capabilities.ItemHandler.BLOCK,be.getBlockPos().below(),net.minecraft.core.Direction.UP);
         boolean paid=site.reserve.pay(site.plan().fuel(),supply);
-        site.shortage(!paid);
+        if (!paid) site.shortage(be,true);
         if (paid) be.setChanged();
         return paid;
     }
 
     private static void pulse(ServerLevel level,TurretBlockEntity be,Fortification site,BlockPos drive) {
-        site.shortage(false);
         site.readings.pulse(be,site.interval());
+        site.moved(be);
         be.parts().pulse(be,TurretBlockEntity.KICK);
         level.sendParticles(ParticleTypes.ENCHANT,drive.getX()+.5,drive.getY()+1,drive.getZ()+.5,10,.4,.3,.4,.1);
     }

@@ -73,12 +73,13 @@ public final class FormedPartBlockEntity extends BlockEntity {
                 world.getServer().tell(new net.minecraft.server.TickTask(world.getServer().getTickCount(),()->{
                     if (isRemoved() || !world.hasChunkAt(worldPosition) || world.getBlockEntity(worldPosition)!=this) return;
                     FormedParts.loadedMaster(world,worldPosition).ifPresent(owner->{
-                        var plan=FramePlans.get(owner.definition(),owner.spec());
+                        var plan=FramePlans.fitted(owner);
                         if (plan!=null) refreshHousing(owner,MachineFrame.integrated(plan,owner.model(),toMaster.multiply(-1),owner.rotation()));
                     });
                 }));
         }
-        if (rack!=null) { FrameSignals.changed(this); FrameDrives.changed(this); NativeWork.changed(this); }
+        if (rack!=null) { FrameSignals.changed(this); FrameDrives.changed(this); NativeWork.changed(this); RackGrid.changed(this); }
+        NativeSignals.refit(this);
         // Demand is ephemeral. A saved relay cannot enable a controller before its circuit is revalidated.
         if (rack!=null && level instanceof net.minecraft.server.level.ServerLevel server &&
                 rack.faces().stream().anyMatch(side->rack.role(side)==FrameSocket.Role.RELAY))
@@ -90,6 +91,7 @@ public final class FormedPartBlockEntity extends BlockEntity {
         FrameSignals.forget(this);
         FrameDrives.forget(this);
         NativeWork.forget(this);
+        RackGrid.forget(this);
         super.onChunkUnloaded();
     }
 
@@ -98,6 +100,7 @@ public final class FormedPartBlockEntity extends BlockEntity {
         FrameSignals.forget(this);
         FrameDrives.forget(this);
         NativeWork.forget(this);
+        RackGrid.forget(this);
         super.setRemoved();
     }
 
@@ -118,6 +121,11 @@ public final class FormedPartBlockEntity extends BlockEntity {
 
     private BlockPos toMaster = BlockPos.ZERO;
     private String nativeDesign="";
+    final StationSupply supply=new StationSupply(this);
+    public String stationFamily() {
+        int end=nativeDesign.indexOf(ServicePosts.SUFFIX+"/");
+        return end<0?"":nativeDesign.substring(0,end);
+    }
     String nativeDesign() { return nativeDesign; }
     void nativeDesign(String key) { nativeDesign=key; }
     private BlockState original = Blocks.AIR.defaultBlockState();
@@ -130,12 +138,20 @@ public final class FormedPartBlockEntity extends BlockEntity {
         toMaster = master.subtract(worldPosition);
         original = was;
         originalData = data;
-        if (rack!=null) { FrameSignals.changed(this); FrameDrives.changed(this); NativeWork.changed(this); }
+        if (rack!=null) { FrameSignals.changed(this); FrameDrives.changed(this); NativeWork.changed(this); RackGrid.changed(this); }
         setChanged();
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
 
     public BlockPos masterPos() { return worldPosition.offset(toMaster); }
+
+    /** Exchange a component for a fresh item of the same block, retaining its orientation. */
+    public boolean replaceOriginalWithFreshSameBlock() {
+        if (level == null || level.isClientSide() || original.isAir()) return false;
+        originalData = null;
+        setChanged();
+        return true;
+    }
 
     public BlockState original() { return original; }
 
@@ -148,6 +164,7 @@ public final class FormedPartBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         writeShared(tag);
         if (rack!=null) rack.write(tag,registries,false);
+        if (!nativeDesign.isEmpty()) supply.save(tag);
         if (originalData != null) tag.put("data", originalData.copy());
     }
 
@@ -157,7 +174,8 @@ public final class FormedPartBlockEntity extends BlockEntity {
         var previousMaster=toMaster;
         long before=faceMask();
         toMaster = BlockPos.of(tag.getLong("master"));
-        nativeDesign=tag.getString("native_drawing");
+        nativeDesign=NativeFrames.savedKey(tag.getString("native_drawing"),toMaster);
+        supply.load(tag);
         original = FormedParts.readState(registries, tag.getCompound("original"));
         originalData = FormedParts.optional(tag, "data");
         if (level!=null && !level.isClientSide && rack!=null) NativeWork.forget(this,previousMaster);
@@ -170,7 +188,7 @@ public final class FormedPartBlockEntity extends BlockEntity {
         if (!previousMaster.equals(toMaster)) refreshAppearance(previousMaster);
         if (!previousMaster.equals(toMaster) || before!=faceMask()) refreshAppearance();
         fitRevision++;
-        if (previous || rack!=null) { FrameSignals.changed(this); FrameDrives.changed(this); NativeWork.changed(this); }
+        if (previous || rack!=null) { FrameSignals.changed(this); FrameDrives.changed(this); NativeWork.changed(this); RackGrid.changed(this); }
         if (previous && level!=null && !level.isClientSide && !isRemoved()) level.invalidateCapabilities(worldPosition);
     }
 

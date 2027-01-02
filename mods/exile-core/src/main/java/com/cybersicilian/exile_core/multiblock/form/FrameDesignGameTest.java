@@ -48,11 +48,14 @@ public final class FrameDesignGameTest {
             for (var service:plan.ports().entrySet())
                 h.assertTrue(!layout.cellsOf(service.getValue()).isEmpty(),"missing "+service+" on "+key);
             h.assertTrue(!pattern.cellsOf(plan.frame().charAt(0),0).isEmpty(),"no frame "+key);
+            h.assertTrue(FrameBenefits.structural(key)==FrameDrawings.alternative(base).isPresent(),
+                    "offer disagrees with structural policy "+key);
+            System.out.println("M3845-DESIGN "+key+" "+(FrameBenefits.structural(key)?"OFFER":"LEGACY"));
             total++;
             if (key.getNamespace().equals("exile_core")) core++;
         }
         // Two Core processes consume Frontier-only resources. FormTable deliberately omits them without Frontier.
-        int expected=net.neoforged.fml.ModList.get().isLoaded("exile_frontier")?72:70;
+        int expected=net.neoforged.fml.ModList.get().isLoaded("exile_frontier")?74:72;
         h.assertTrue(core==expected && bad.isEmpty(),"expected core designs, loaded "+total+" missing "+bad);
         System.out.println("EXILE_FRAME_DESIGNS "+total);
         h.succeed();

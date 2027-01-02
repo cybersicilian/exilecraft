@@ -50,7 +50,9 @@ final class FortRenderer extends PartRenderer<TurretBlockEntity> {
         if (view==null || level==null) return;
         double t=level.getGameTime()+partial;
         float kick=view.running()?be.parts().pulse(TurretBlockEntity.KICK,2,1,9,t):0;
-        float cycle=view.running()?(float)(t%120)/120:0;
+        float action=view.phase(t);
+        float pulse=(float)Math.sin(action*Math.PI);
+        float cycle=view.scanning()?(float)(t%120)/120:action;
         float wave=(float)Math.sin(cycle*2*Math.PI);
         BlockPos at=be.getBlockPos().offset(view.drive());
         if (!level.hasChunkAt(at) || level.getBlockState(at).isAir()) return;
@@ -92,15 +94,28 @@ final class FortRenderer extends PartRenderer<TurretBlockEntity> {
                 switch (view.motion()) {
                     case WINCH -> {
                         pose.translate(0,-.68,0);
-                        pose.mulPose(Axis.XP.rotationDegrees(kick*135));
+                        for (int side:new int[]{-1,1}) pieces.box(iron,side*1.16,0,0,.12,.76,.68);
+                        pose.mulPose(Axis.XP.rotationDegrees(action*360));
                         pieces.box(wood,-.55,0,0,1.1,.32,.32);
                         pieces.box(wood2,.55,0,0,1.1,.32,.32);
-                        for (int i:new int[]{-1,1}) pieces.box(iron,i*.83,0,0,.16,.58,.15);
+                        for (int i:new int[]{-1,1}) {
+                            pieces.box(iron,i*.83,0,0,.16,.58,.15);
+                            pieces.box(iron,i*.83,0,0,.16,.15,.58);
+                        }
+                        pieces.box(wood,0,.17,0,.64,.11,.14);
                     }
                     case SCOPE, NEEDLE -> {
                         boolean scope=view.motion()==com.cybersicilian.exile_core.defense.FortPlan.Motion.SCOPE;
                         pose.translate(0,scope?1.8:.66,0);
-                        pose.mulPose(Axis.YP.rotationDegrees(scope?wave*95:360*cycle+kick*37));
+                        pieces.box(scope?brass:dark,0,-.16,0,.42,.15,.42);
+                        if (!scope) {
+                            // Rest against the left stop. The stylus deflects only on an accepted vibration.
+                            for (int mark=-2;mark<=2;mark++) {
+                                double angle=Math.toRadians(22*mark);
+                                pieces.box(mark==0?brass:dark,Math.sin(angle)*.89,-.11,Math.cos(angle)*.89,.06,.08,.12);
+                            }
+                        }
+                        pose.mulPose(Axis.YP.rotationDegrees(scope?wave*95:-44+88*pulse));
                         pieces.box(brass,0,0,.32,.19,.19,scope?1.9:1.15);
                         pieces.box(scope?glow:dark,0,0,scope?1.3:.85,.32,.32,.13);
                     }
@@ -115,7 +130,9 @@ final class FortRenderer extends PartRenderer<TurretBlockEntity> {
                         pieces.box(source(be,view,"ice"),0,0,0,.77,.77,.77);
                     }
                     case BELL -> {
-                        pose.mulPose(Axis.ZP.rotationDegrees(38*kick));
+                        pieces.box(dark,0,.03,0,1.24,.18,.26);
+                        for (int side:new int[]{-1,1}) pieces.box(brass,side*.55,-.28,0,.14,.55,.22);
+                        pose.mulPose(Axis.ZP.rotationDegrees(38*wave*(1-action)));
                         pieces.box(brass,0,-.85,0,.21,1.32,.21);
                         pieces.box(dark,0,-1.53,0,.54,.54,.54);
                     }
@@ -124,19 +141,22 @@ final class FortRenderer extends PartRenderer<TurretBlockEntity> {
                         pose.mulPose(Axis.YP.rotationDegrees(360*cycle));
                         for (int i=0;i<8;i++) {
                             pose.mulPose(Axis.YP.rotationDegrees(45));
-                            pieces.box(halo?glow:brass,halo?2.7:1.2,Math.sin(i*Math.PI/4)*.6+kick,0,.24,.24,halo?1.45:.55);
+                            pieces.box(halo?glow:brass,halo?2.7:1.2,Math.sin(i*Math.PI/4)*.6+pulse,0,.24,.24,halo?1.45:.55);
                         }
                     }
                     case RADAR, DISH -> {
                         boolean dish=view.motion()==com.cybersicilian.exile_core.defense.FortPlan.Motion.DISH;
                         pose.translate(0,dish?1.7:2.85,0);
+                        pieces.box(iron,0,-.35,0,.54,.44,.54);
                         pose.mulPose(Axis.YP.rotationDegrees(360*cycle));
                         double r=dish?3.0:1.6;
                         pieces.box(iron,-r/2,0,0,r,.15,.24);
                         pieces.box(iron2,r/2,0,0,r,.15,.24);
                         for (int side:new int[]{-1,1}) {
                             pieces.box(dark,r*side,.18,0,.25,.58,.38);
-                            pieces.box(glow,r*side,.55,0,.21,.21,.21);
+                            pieces.box(view.supplied()?glow:dark,r*side,.55,0,.21,.21,.21);
+                            pieces.box(iron2,r*side*.58,.19,0,.09,.41,.42);
+                            if (dish) pieces.box(iron,r*side*.53,.38,-.28,r*.82,.12,.12);
                         }
                     }
                     default -> { }

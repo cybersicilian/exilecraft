@@ -1,4 +1,70 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:black_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:blue_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:brown_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:cyan_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:gray_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:green_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_blue_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:light_gray_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:lime_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:magenta_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:orange_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:pink_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:purple_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:red_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:white_stone_metal"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "dndecor:yellow_stone_metal"
+    }
+  ],
   "type": "create:splashing",
   "ingredients": [
     [

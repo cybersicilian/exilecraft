@@ -1,11 +1,18 @@
 package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile.rules.station.StationLadder;
+import com.cybersicilian.exile.rules.sky.Sky;
+import com.cybersicilian.exile.rules.sky.SkyForecast;
+import com.cybersicilian.exile_core.sky.SkySight;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.tier.StationLadders;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.FormRegistry;
 import com.cybersicilian.exile_core.multiblock.form.FormService;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
@@ -64,6 +71,19 @@ public final class ObservatoryFormGameTest {
             if (!(level.getBlockEntity(h.absolutePos(f.controller())) instanceof FormedMasterBlockEntity m))
                 throw new AssertionError("no master at the plinth");
             master = m;
+            var at = h.absolutePos(scope);
+            var reading = SkyPlate.sight(SkySight.at(level, at), LocalSky.nightAt(level, at), level.getMoonPhase(), SkyPlate.Mode.SIGHT);
+            var sheet = new ItemStack(Items.PAPER);
+            h.assertTrue(SkyPlate.blank(sheet), "blank paper refused");
+            for (var mode : SkyPlate.Mode.values()) {
+                var note = SkyRecord.create(level, at, reading, mode, SkyPlate.rules());
+                h.assertTrue(!SkyPlate.blank(note) && note.is(Items.PAPER) && note.has(DataComponents.LORE)
+                        && note.has(DataComponents.ITEM_NAME) && note.getCount() == 1, "invalid observation for " + mode);
+            }
+            h.assertTrue(MachineActivity.events(master.data(), level.getGameTime()).isEmpty(), "writing a preview took a sheet");
+            h.assertTrue(SkyPlate.sight(Sky.vanillaView(18000), true, 0, SkyPlate.Mode.SIGHT).target().equals("moon"),
+                    "night sight aimed below horizon");
+            h.assertTrue(SkyForecast.compass(Sky.vanillaView(0).pole()) == 0., "bearing reversed");
 
             if (LocalSky.nightAt(level, h.absolutePos(scope))) level.setDayTime(level.getDayTime() + 12000);   // to the bench's day
             if (!LocalSky.nightAt(level, h.absolutePos(scope))) {   // a polar night has no day to test
@@ -85,6 +105,12 @@ public final class ObservatoryFormGameTest {
                 .thenWaitUntil(() -> h.assertTrue(Observatory.refusal(formed).equals(Optional.of(Why.MISSING)), "a stone roof shuts the telescope's sky"))
                 .thenExecute(() -> {
                     try {
+                        SkyPlate.clear(formed);
+                        formed.data().remove("mechanism");
+                        SkyPlate.tick(formed);
+                        var blocked = MachineActivity.state(formed.data());
+                        h.assertTrue("blocked".equals(blocked.getString("status")) && !blocked.contains("target"),
+                                "recording through a stone roof");
                         h.setBlock(scope.above(2), Blocks.AIR);
                         level.destroyBlock(h.absolutePos(f.controller().west()), true);
                         h.assertFalse(level.getBlockState(h.absolutePos(f.controller())).is(FormRegistry.MASTER.get()), "breaking the plinth unforms it");

@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.form.client.FormedDressings;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.smelting.BlastFurnaceBlockEntity;
+import com.cybersicilian.exile_core.ui.client.machine.ThermalMotion;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.List;
@@ -71,6 +72,7 @@ public final class BloomeryShaftDressing implements FormedDressings.Dressing {
         BlockPos origin = be.getBlockPos();
         if (!level.hasChunkAt(origin.offset(cx, low - 1, cz))) return;
         if (!(level.getBlockEntity(origin.offset(cx, low - 1, cz)) instanceof BlastFurnaceBlockEntity hearth)) return;
+        if (ThermalMotion.column(be,hearth)) return;
         List<ItemStack> charge = hearth.chargeView();
         if (charge.isEmpty()) return;
         int count = 0;

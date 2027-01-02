@@ -1,13 +1,16 @@
 package com.cybersicilian.exile_core.compat.ae2;
 
 import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.KeyCounter;
 import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
 import appeng.core.definitions.AEBlocks;
+import appeng.crafting.pattern.AECraftingPattern;
 import com.cybersicilian.exile_core.compat.CompatAttachments;
 import com.cybersicilian.exile_core.crafting.GridShapedRecipe;
 import com.cybersicilian.exile_core.recipes.Patterns;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,11 +29,21 @@ final class AssemblyPatternChecks {
         var level = h.getLevel();
         AssemblyPattern largest = null;
         int area = 0;
+        var overflow = new HashMap<String, Integer>();
         for (var holder : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
             if (!(holder.value() instanceof GridShapedRecipe recipe) || recipe.canCraftInDimensions(3, 3)
                     || recipe.isIncomplete()) continue;
             var encoded = AssemblyEncoder.pattern(level, holder, key -> 0);
-            h.assertFalse(encoded.isEmpty(), "No assembly pattern for " + holder.id());
+            // An expanded hand grid may require more stacks than a molecular assembler can hold.
+            // Count the actual stock selected at equal rank, including unstackable cells.
+            int slots = requiredSlots(recipe);
+            if (slots > AECraftingPattern.CRAFTING_GRID_SLOTS) {
+                h.assertTrue(encoded.isEmpty(), "Overfull assembly accepted " + holder.id());
+                overflow.put(holder.id().toString(), slots);
+                System.out.println("M3849-ASSEMBLY-OVERFLOW " + holder.id() + " " + slots);
+                continue;
+            }
+            h.assertFalse(encoded.isEmpty(), "No assembly pattern for " + holder.id() + " (" + slots + " slots)");
             var restored = ItemStack.parse(level.registryAccess(), encoded.save(level.registryAccess())).orElseThrow();
             if (!(PatternDetailsHelper.decodePattern(restored, level) instanceof AssemblyPattern pattern)) {
                 h.fail("Lost assembly on reload " + holder.id());
@@ -62,11 +75,33 @@ final class AssemblyPatternChecks {
                 largest = pattern;
             }
         }
+        if (Boolean.getBoolean("exile.qa.paid")) {
+            h.assertTrue(overflow.getOrDefault("exile_core:cobalt_mounted_fusion_reactor_bay_governor", 0) == 10,
+                    "The governor needs ten separate input stacks");
+            h.assertTrue(overflow.getOrDefault("exile_core:cobalt_mounted_yard_fusion_reactor", 0) == 11,
+                    "The yard reactor needs eleven separate input stacks");
+        }
         // The small dev profile can lack suppliers for the late-game metal tags.
         if (net.neoforged.fml.ModList.get().isLoaded("oritech"))
             h.assertTrue(area == 36, "No complete 6×6 recipe in the combined pack");
         if (largest == null) h.succeed();
         else push(h, largest);
+    }
+
+    private static int requiredSlots(GridShapedRecipe recipe) {
+        var quantities = new HashMap<AEItemKey, Integer>();
+        for (var part : recipe.getIngredients()) {
+            if (part.isEmpty()) continue;
+            var selected = Arrays.stream(part.getItems())
+                    .filter(stack -> !stack.isEmpty() && part.test(stack))
+                    .findFirst().orElseThrow();
+            quantities.merge(AEItemKey.of(selected), 1, Integer::sum);
+        }
+        int slots = 0;
+        for (var entry : quantities.entrySet()) {
+            slots += Math.ceilDiv(entry.getValue(), entry.getKey().getMaxStackSize());
+        }
+        return slots;
     }
 
     private static KeyCounter[] delivery(AssemblyPattern pattern) {

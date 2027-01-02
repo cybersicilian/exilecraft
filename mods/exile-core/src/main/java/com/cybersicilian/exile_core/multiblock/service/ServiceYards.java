@@ -4,12 +4,15 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.form.BlockChoices;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -52,6 +55,37 @@ public final class ServiceYards extends SimpleJsonResourceReloadListener {
         return yard == null ? Installed.NONE : yard.inspect(level, link);
     }
 
+    /** A frame-mounted coupler leaves the adjacent block clear for its mechanism.
+     * Reuse the authored yard and its orientation one block beyond that clearance. */
+    public static Installed atFace(ServerLevel level,BlockPos host,ResourceLocation family,BlockPos at,
+                                   Direction side,String assembly) {
+        var yard=plans.get(family);
+        if (yard==null || !yard.assembly().equals(assembly) || !side.getAxis().isHorizontal()) return Installed.NONE;
+        return yard.inspect(level,new ServiceLink(at.relative(side),host,side,family));
+    }
+
+    /** Include absent courses in the change index so adding a missing block wakes the rack. */
+    public static void footprint(ServiceLink link,String assembly,java.util.function.Consumer<BlockPos> add) {
+        var yard=plans.get(link.host());
+        if (yard==null || !yard.assembly().equals(assembly) || !link.side().getAxis().isHorizontal()) return;
+        for (var cell:yard.cells()) add.accept(cell.at(link));
+        for (var course:yard.sections().courses()) for (var cell:course) add.accept(cell.at(link));
+    }
+
+    /** Loaded authored base cells of a completely built mounted yard, or no cells. */
+    public static List<Cell> completeAtFace(ServerLevel level, BlockPos host, ResourceLocation family,
+                                            BlockPos at, Direction side, String assembly) {
+        var yard = plans.get(family);
+        if (yard == null || !yard.assembly().equals(assembly) || !side.getAxis().isHorizontal()) return List.of();
+        var link = new ServiceLink(at.relative(side), host, side, family);
+        var built=yard.inspect(level,link);
+        if (!built.built()) return List.of();
+        if (built.sections()==0) return yard.cells();
+        var actual=new java.util.ArrayList<>(yard.cells());
+        for (int i=0;i<built.sections();i++) actual.addAll(yard.sections().courses().get(i));
+        return List.copyOf(actual);
+    }
+
     record Plan(String name, String assembly, List<Cell> cells, List<Cell> crest, YardSections sections) {
         Installed inspect(ServerLevel level, ServiceLink link) {
             return sections.inspect(cells, c -> {
@@ -91,13 +125,41 @@ public final class ServiceYards extends SimpleJsonResourceReloadListener {
         return yard != null && yard.assembly.equals(module.name()) ? yard : null;
     }
 
+    // Only authored Create tank choices gain the two Create-compatible grades.
+    // Copy the palette so reload inputs and other structure parsers remain untouched.
+    static void expandTankPalette(JsonObject keys) {
+        for (var entry : keys.entrySet()) {
+            var value = entry.getValue();
+            var choices = new JsonArray();
+            if (value.isJsonArray()) {
+                for (var choice : value.getAsJsonArray()) choices.add(choice.deepCopy());
+            } else if (value.isJsonPrimitive() && value.getAsJsonPrimitive().isString()) {
+                choices.add(value.deepCopy());
+            } else continue;
+            boolean nativeTank = false, laminated = false, reinforced = false;
+            for (var choice : choices) {
+                if (!choice.isJsonPrimitive() || !choice.getAsJsonPrimitive().isString()) continue;
+                switch (choice.getAsString()) {
+                    case "create:fluid_tank" -> nativeTank = true;
+                    case "exile_core:laminated_fluid_tank" -> laminated = true;
+                    case "exile_core:reinforced_fluid_tank" -> reinforced = true;
+                }
+            }
+            if (!nativeTank) continue;
+            if (!laminated) choices.add("exile_core:laminated_fluid_tank");
+            if (!reinforced) choices.add("exile_core:reinforced_fluid_tank");
+            entry.setValue(choices);
+        }
+    }
+
     static Map<ResourceLocation, Plan> parse(Map<ResourceLocation, JsonElement> files) {
         var out = new HashMap<ResourceLocation, Plan>();
         for (var file : new TreeMap<>(files).values()) {
             for (var entry : file.getAsJsonObject().entrySet()) {
                 var host = ResourceLocation.parse(entry.getKey());
-                var obj = entry.getValue().getAsJsonObject();
+                var obj = entry.getValue().getAsJsonObject().deepCopy();
                 var keys = GsonHelper.getAsJsonObject(obj, "keys");
+                expandTankPalette(keys);
                 var cells = new ArrayList<Cell>();
                 int width = 0, depth = 0, y = 0;
                 for (var layer : GsonHelper.getAsJsonArray(obj, "layers")) {

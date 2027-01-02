@@ -20,7 +20,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 final class Dispatch {
     private Dispatch() {}
 
-    @Nullable private static IItemHandler destination(FormedMachine m, Fittings.Site site) {
+    @Nullable static IItemHandler destination(FormedMachine m, Fittings.Site site) {
         var level = m.level();
         var side = level.getCapability(Capabilities.ItemHandler.BLOCK, site.at(), site.face().getOpposite());
         // A vertical chute can expose just its mouth. Only feed that face when it is clear.
@@ -42,15 +42,7 @@ final class Dispatch {
 
     /** A hand stroke uses the selected end. With no fixture the original hand operation is unchanged. */
     @Nullable static Why deliver(FormedMachine m, HandProcess.Result result, Player operator) {
-        if (result instanceof HandProcess.Product && m.level() instanceof ServerLevel level) {
-            var outlet = chute(m).orElse(null);
-            if (outlet != null) {
-                var to = destination(m, outlet);
-                if (to == null || !room(to, result.display())) return Why.FULL;
-                send(level, outlet, to, result.display());
-                return null;
-            }
-        } else if (result instanceof HandProcess.Treatment && m.level() instanceof ServerLevel level) {
+        if (result instanceof HandProcess.Treatment && m.level() instanceof ServerLevel level) {
             var pad = Fittings.fitted(m, "patient").orElse(null);
             if (pad != null) {
                 operator = patient(level, pad);

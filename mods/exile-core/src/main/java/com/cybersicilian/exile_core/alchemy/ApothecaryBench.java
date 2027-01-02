@@ -158,12 +158,12 @@ public final class ApothecaryBench {
             AlchemyRecipeCard card = pot.resolved(p, r.card());
             AlchemyPlayers.Needs needs = AlchemyPlayers.needs(card);
             if (needs.unknown() != null) continue;
-            boolean ready = Apothecary.carries(p, needs, shelves);
+            var covered = new BrewStock(p, needs, shelves).covered();
+            boolean ready = covered.cardinality() == needs.items().size();
             List<BoardSide.Cell> cells = new ArrayList<>();
-            for (Map.Entry<List<String>, Integer> n : needs.items()) {
-                boolean have = p.getAbilities().instabuild
-                        || AlchemyPlayers.count(p, n.getKey()) + Apothecary.count(shelves, n.getKey()) >= n.getValue();
-                cells.add(BoardSide.cell(stacks(n.getKey()), n.getValue(), present::contains, have));
+            for (int i = 0; i < needs.items().size(); i++) {
+                var n = needs.items().get(i);
+                cells.add(BoardSide.cell(stacks(n.getKey()), n.getValue(), present::contains, covered.get(i)));
             }
             ItemStack shown = RecipeCardItem.stack(r.card());
             options.add(new Option(new RackPayloads.Card(id(BREW + hex(r.key())), shown, ready, Items.AIR,

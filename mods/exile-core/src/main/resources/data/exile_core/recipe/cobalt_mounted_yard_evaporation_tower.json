@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SRARS",
+    "B R B",
+    "PDCAP",
+    "S E S",
+    " PPP "
+  ],
+  "key": {
+    "C": {
+      "item": "create:fluid_valve"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "create:mechanical_pump"
+    },
+    "B": {
+      "item": "create:fluid_pipe"
+    },
+    "D": {
+      "item": "exile_core:steel_spring"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_yard_evaporation_tower",
+    "count": 1
+  }
+}

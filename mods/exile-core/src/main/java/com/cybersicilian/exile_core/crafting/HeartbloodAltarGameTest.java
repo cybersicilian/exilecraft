@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.form.FormGameTest;
@@ -166,6 +167,10 @@ public final class HeartbloodAltarGameTest {
             HeartbloodCircle.cast(player,request);
             h.assertTrue(HeartbloodCircle.casting(master,h.getLevel().getGameTime()).sign==RiteMotion.FEATHERFALL,
                     "ordinary channels show their own sign without a star");
+            var channel = MachineActivity.state(master.data());
+            h.assertTrue(channel.getBoolean("channeling") && channel.getInt("selected") == 8
+                    && channel.getInt("spent_cups") == 0 && !TableWork.live(channel).isEmpty(),
+                    "a visible focus and a selected cup do not imply a debit");
             h.assertFalse(player.hasEffect(MobEffects.SLOW_FALLING),"never instant");
             circle.use(master,"chalice",player,hand,player.getMainHandItem(),hit);
             h.assertTrue(player.getMainHandItem().is(Items.GLASS_BOTTLE) && HeartbloodCircle.cups(master)==8,
@@ -174,6 +179,10 @@ public final class HeartbloodAltarGameTest {
                 try {
                     h.assertTrue(player.hasEffect(MobEffects.SLOW_FALLING) && HeartbloodCircle.cups(master)==0,
                             "release spends the full cup");
+                    var paid = MachineActivity.state(master.data());
+                    h.assertTrue(!paid.getBoolean("channeling") && paid.getInt("spent_cups") == 8
+                            && paid.getInt("mask") == 0 && "done".equals(paid.getString("status"))
+                            && TableWork.live(paid).equals(TableWork.live(channel)), "the altar keeps its focus");
                     h.assertTrue(player.getData(Spellcraft.MASTERY).marks(School.EVOCATION)==1,
                             "one mark per spell");
                     h.getLevel().destroyBlock(h.absolutePos(f.struck()),false);
@@ -219,6 +228,10 @@ public final class HeartbloodAltarGameTest {
             h.assertTrue(StarAura.display(h.getLevel(),pos).main()==StarMotion.GOLD,"cancel restores the previous light");
             h.assertTrue(!HeartbloodCircle.channeling(player) && !StarAura.bound(m,haste)
                     && HeartbloodCircle.cups(m)==1 && !m.data().contains("cairn_duration"),"cancel preserves the cup");
+            var stopped = MachineActivity.state(m.data());
+            h.assertTrue("interrupted".equals(stopped.getString("status")) && stopped.getBoolean("free")
+                    && stopped.getInt("spent_cups") == 0 && stopped.getFloat("refund") == 0,
+                    "no invented refund or cup transfer for a free cancellation");
             HeartbloodCircle.cast(player,cast);
             h.runAfterDelay(focus.spell(1).ticks()+3,()->{
                 try {
@@ -443,9 +456,16 @@ public final class HeartbloodAltarGameTest {
         h.assertTrue(a.fill(blood,simulate)==0 && b.fill(blood,execute)==0 && ChaliceInlet.amount(m)==0,
                 "a stopped inlet refuses simulated and committed transfers at both faces");
         MachineSettings.set(m, MachineSettings.TRANSFER, 0);
+        var prior = MachineActivity.state(m.data()).copy();
         h.assertTrue(a.fill(blood,simulate)==1000 && ChaliceInlet.amount(m)==0,"simulation is inert");
+        h.assertTrue(prior.equals(MachineActivity.state(m.data())), "simulation has no visible arrival");
         h.assertTrue(a.fill(blood.copyWithAmount(249),execute)==249 && HeartbloodCircle.cups(m)==0,"keep partial blood");
+        var partial = MachineActivity.state(m.data());
+        h.assertTrue(partial.getInt("partial") == 249 && partial.getInt("partial_slot") == 0,
+                "partial stock uses the actual first empty corner");
         h.assertTrue(b.fill(blood.copyWithAmount(1),execute)==1 && HeartbloodCircle.cups(m)==1,"both faces feed the same cups");
+        h.assertTrue(MachineActivity.state(m.data()).getInt("partial_slot") == -1
+                && MachineActivity.state(m.data()).getInt("mask") == 1, "the last mB closes just one cup");
         h.assertTrue(a.fill(blood,execute)==750 && b.fill(blood,execute)==0 && HeartbloodCircle.cups(m)==15,"no overflow");
         for (int i=0;i<4;i++) HeartbloodCircle.fill(m,i,false);
     }

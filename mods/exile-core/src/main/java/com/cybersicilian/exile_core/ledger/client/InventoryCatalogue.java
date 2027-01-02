@@ -7,11 +7,12 @@ import com.cybersicilian.exile_core.recipes.Catalogue.Entry;
 import com.cybersicilian.exile_core.recipes.Jotter;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
 import com.cybersicilian.exile_core.recipes.Thing;
-import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
+import com.cybersicilian.exile_core.ui.client.InventoryTab;
 import com.cybersicilian.exile_core.ui.client.BuffTray;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import java.util.List;
+import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -20,7 +21,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ContainerScreenEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
@@ -32,6 +32,7 @@ final class InventoryCatalogue {
     private static boolean marked;
     private static String words = "";
     private static Catalogue.Sift scan;
+    private static Predicate<Entry> filters;
     private static List<Thing> bookmarks;
     private static List<Entry> markedRows;
 
@@ -61,19 +62,17 @@ final class InventoryCatalogue {
         bus.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             open = null;
             scan = null;
+            filters = null;
             bookmarks = null;
             markedRows = null;
             marked = false;
             cursor.reset();
         });
-        bus.addListener((ContainerScreenEvent.Render.Background e) -> {
-            if (on(e.getContainerScreen())) open.draw(e);
+        bus.addListener((ScreenEvent.Render.Pre e) -> {
+            if (on(e.getScreen())) open.place();
         });
         bus.addListener((ScreenEvent.Render.Post e) -> {
-            if (on(e.getScreen()) && open.layout != null && open.emptyHand()) {
-                CatalogueInk.tooltip(e.getGuiGraphics(), open.layout, e.getMouseX(), e.getMouseY(),
-                        open.at(e.getMouseX(), e.getMouseY()), marked);
-            }
+            if (on(e.getScreen()) && open.layout != null) open.draw(e);
         });
         bus.addListener(EventPriority.HIGH, (ScreenEvent.MouseButtonPressed.Pre e) -> {
             if (on(e.getScreen()) && open.click(e.getMouseX(), e.getMouseY(), e.getButton())) e.setCanceled(true);
@@ -102,10 +101,10 @@ final class InventoryCatalogue {
         field.setBordered(false);
         field.setTextColor(0xFF000000 | Dusk.TEXT);
         field.setHint(CataloguePage.tr("sidebar.search").withColor(Dusk.MUTED));
-        field.setMaxLength(40);
+        field.setMaxLength(CataloguePage.MAX_QUERY);
         field.setValue(LedgerRecipes.search());
         field.setResponder(value -> {
-            if (!value.equals(LedgerRecipes.search())) LedgerRecipes.search(value);
+            CataloguePage.search().edit(value);
             if (!value.equals(words)) invalidate();
         });
         place();
@@ -113,18 +112,19 @@ final class InventoryCatalogue {
 
     private static boolean on(Screen s) { return open != null && open.screen == s; }
 
+    static boolean folded(Screen screen) { return on(screen) && !InventoryTab.RECIPES.expanded(); }
+
     private boolean emptyHand() { return screen.getMenu().getCarried().isEmpty(); }
 
     private void place() {
-        int left = PurseClient.edge(screen), right = NearbyPanel.right(screen);
-        var buffs = BuffTray.area(screen);
-        if (buffs != null) {
-            if (buffs.getX() + buffs.getWidth() <= left) left = buffs.getX();
-            if (buffs.getX() >= right) right = buffs.getX() + buffs.getWidth();
+        layout = null;
+        if (InventoryTab.RECIPES.expanded()) {
+            int left = PurseClient.edge(screen);
+            var buffs = BuffTray.area(screen);
+            if (buffs != null && buffs.getX() + buffs.getWidth() <= left) left = buffs.getX();
+            layout = CatalogueLayout.fit(screen.height, left, InventoryViews.top(screen), screen.getGuiTop() + screen.getYSize());
         }
-        layout = CatalogueLayout.fit(screen.width, screen.height, left, right,
-                InventoryViews.top(screen), screen.getGuiTop() + screen.getYSize());
-        field.visible = layout != null && !layout.tab();
+        field.visible = layout != null;
         if (field.visible) {
             field.setX(layout.x() + 8);
             field.setY(layout.y() + 21);
@@ -139,24 +139,29 @@ final class InventoryCatalogue {
         cursor.reset();
     }
 
-    private void draw(ContainerScreenEvent.Render.Background e) {
-        place();
-        if (layout == null) return;
-        if (layout.tab()) {
-            CatalogueInk.tab(e.getGuiGraphics(), layout, e.getMouseX(), e.getMouseY());
-            return;
-        }
+    private void draw(ScreenEvent.Render.Post e) {
         if (!field.getValue().equals(LedgerRecipes.search())) field.setValue(LedgerRecipes.search());
-        if (!words.equals(field.getValue())) invalidate();
+        Predicate<Entry> selected = CataloguePage.filters();
+        if (!words.equals(field.getValue()) || selected != filters) {
+            filters = selected;
+            invalidate();
+        }
         var frame = new CatalogueFrame(Util::getNanos);
         List<Entry> source = marked ? marks() : frame.step(900_000, Catalogue::all);
-        if (scan == null || !scan.over(source)) scan = new Catalogue.Sift(source, Query.of(words));
+        if (scan == null || !scan.over(source)) scan = new Catalogue.Sift(source, Query.of(words), filters);
         results = frame.step(900_000, scan::found);
         generation = Catalogue.generation();
         complete = results == source ? marked || Catalogue.ready() : scan.done();
         first = cursor.start(layout, results.size(), complete);
-        CatalogueInk.draw(e.getGuiGraphics(), layout, results, first, cursor, marked, complete,
-                field, e.getMouseX(), e.getMouseY());
+        var g = e.getGuiGraphics();
+        g.pose().pushPose();
+        // At a large GUI scale the minimum grid can cover the accessory rail.
+        g.pose().translate(0, 0, layout.x() + layout.width() > PurseClient.edge(screen) ? 450 : 100);
+        CatalogueInk.draw(g, layout, results, first, cursor, marked, complete, field, e.getMouseX(), e.getMouseY());
+        field.render(g, e.getMouseX(), e.getMouseY(), e.getPartialTick());
+        if (emptyHand()) CatalogueInk.tooltip(g, layout, e.getMouseX(), e.getMouseY(),
+                at(e.getMouseX(), e.getMouseY()), marked);
+        g.pose().popPose();
     }
 
     private static List<Entry> marks() {
@@ -168,21 +173,26 @@ final class InventoryCatalogue {
         return markedRows;
     }
 
+    static boolean covers(Screen screen, double x, double y) {
+        return on(screen) && open.layout != null && InventoryTab.RECIPES.expanded()
+                && open.layout.hit(x, y) != CatalogueLayout.Part.OUTSIDE;
+    }
+
     @Nullable
     static Thing under(Screen screen, double x, double y) { return on(screen) ? open.at(x, y) : null; }
 
     @Nullable
     private Thing at(double x, double y) {
-        if (layout == null || layout.tab() || generation != Catalogue.generation()) return null;
+        if (layout == null || layout.capacity() == 0 || generation != Catalogue.generation()) return null;
         int cell = layout.cell(x, y);
         return cell < 0 || first + cell >= results.size() ? null : results.get(first + cell).thing;
     }
 
     private boolean click(double x, double y, int button) {
         pressed = -1;
-        if (layout == null) return false;
+        if (layout == null || !InventoryTab.RECIPES.expanded()) return false;
         var part = layout.hit(x, y);
-        if (part != CatalogueLayout.Part.SEARCH && field.isFocused()) screen.setFocused(null);
+        if (part != CatalogueLayout.Part.SEARCH && part != CatalogueLayout.Part.FILTER && field.isFocused()) screen.setFocused(null);
         if (part != CatalogueLayout.Part.OUTSIDE && screen.getFocused() instanceof EditBox other && other != field) {
             screen.setFocused(null);
         }
@@ -196,10 +206,17 @@ final class InventoryCatalogue {
                 marked = !marked;
                 invalidate();
             }
+            case FILTER -> {
+                Minecraft.getInstance().getNarrator().sayNow(InventoryFilters.RECIPES.toggle(layout.filter(x, y)));
+                invalidate();
+            }
             case CLEAR, SEARCH -> {
                 screen.setFocused(field);
-                if (part == CatalogueLayout.Part.CLEAR || button == 1) field.setValue("");
-                else field.mouseClicked(x, y, button);
+                if (part == CatalogueLayout.Part.CLEAR || button == 1) {
+                    CataloguePage.search().find("");
+                    field.setValue("");
+                    invalidate();
+                } else field.mouseClicked(x, y, button);
             }
             case PREVIOUS, NEXT -> cursor.scroll(layout, results.size(),
                     part == CatalogueLayout.Part.PREVIOUS ? -layout.rows() : layout.rows());
@@ -217,6 +234,8 @@ final class InventoryCatalogue {
         int key = e.getKeyCode();
         if (key == GLFW.GLFW_KEY_F && Screen.hasControlDown()) {
             cursor.deselect();
+            InventoryTab.RECIPES.expand();
+            place();
             if (!field.visible) {
                 LedgerRecipes.catalogue();
                 CataloguePage.search().focus(true);

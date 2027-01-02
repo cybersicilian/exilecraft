@@ -87,49 +87,31 @@ public final class FrameComponent extends Block {
                 case CAPACITY -> "capacity";
                 case EFFICIENCY -> "energy efficiency";
             };
-            boolean rated=com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED;
-            lines.add(Component.translatableWithFallback("exile_core.internal." + kind + (rated ? ".rated" : ""),
-                    "All internals tuned give " + (rated ? "up to " : "") + "+25% " + bonus + ".").withStyle(
+            lines.add(Component.translatableWithFallback("exile_core.internal." + kind,
+                    "All internals tuned give +25% " + bonus + ".").withStyle(
                     part.tuned ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY));
         }
     }
 
-    private record Rating(long revision, Function function, double bonus, com.cybersicilian.exile.rules.chemistry.MakeupTable chemistry) {}
+    private record Rating(long revision, Function function, double bonus) {}
     private static final Map<FormedMasterBlockEntity, Rating> RATINGS = new WeakHashMap<>();
 
     private static Rating rate(FormedMasterBlockEntity master) {
-        int total = 0;
-        double tuned = 0;
+        int total = 0, tuned = 0;
         Function kind = null;
         for (var state : master.originals().values()) {
             if (!(state.getBlock() instanceof FrameComponent part)) continue;
             total++;
-            if (part.tuned) {
-                double retained=1;
-                if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
-                    var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(part);
-                    var materials=com.cybersicilian.exile_core.chemistry.MakeupData.assembly(id);
-                    // Only the existing tune can incur losses. No added slot, job, output or grade.
-                    double loss=switch(part.function) {
-                        case EFFICIENCY -> materials.casingLoss();
-                        case CAPACITY -> -materials.shockMargin();
-                        case SPEED -> materials.friction();
-                    };
-                    retained-=Math.clamp(loss,0,.5)*.2;
-                }
-                tuned+=retained;
-            }
+            if (part.tuned) tuned++;
             kind = part.function;
         }
-        return new Rating(master.materialRevision(), kind, total == 0 ? 0 : .25 * tuned / total,
-                com.cybersicilian.exile_core.chemistry.MakeupData.table());
+        return new Rating(master.materialRevision(), kind, total == 0 ? 0 : .25 * tuned / total);
     }
 
     public static UpgradeSearch.Result apply(FormedMachine machine, UpgradeSearch.Result external) {
         if (!(machine instanceof FormedMasterBlockEntity master)) return external;
         Rating rating = RATINGS.get(master);
-        if (rating == null || rating.revision != master.materialRevision()
-                || rating.chemistry != com.cybersicilian.exile_core.chemistry.MakeupData.table()) {
+        if (rating == null || rating.revision != master.materialRevision()) {
             rating = rate(master);
             RATINGS.put(master, rating);
         }

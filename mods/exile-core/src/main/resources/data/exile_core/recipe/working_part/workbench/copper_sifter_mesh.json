@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " N ",
+    "NMN",
+    " N "
+  ],
+  "key": {
+    "M": {
+      "item": "exile_core:riddle_mesh"
+    },
+    "N": {
+      "item": "create:copper_nugget"
+    }
+  },
+  "result": {
+    "id": "exile_core:copper_sifter_mesh",
+    "count": 1
+  }
+}

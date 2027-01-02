@@ -176,7 +176,14 @@ public final class Tells {
         if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) return null;
         Tell tell = tellAt(p.serverLevel(), bh.getBlockPos());
         Show show = read(p.serverLevel(), bh.getBlockPos(), tell);
-        return show != null && tell != null && p.isShiftKeyDown() ? show.withSlip(slip(p, tell.figures(p))) : show;
+        if (!p.isShiftKeyDown()) return show;
+        var lines=show!=null && tell!=null ? slip(p,tell.figures(p)) : List.<Slip>of();
+        var extra=com.cybersicilian.exile_core.multiblock.form.MachineReadout.at(p,bh,SLIP_LINES-lines.size());
+        if (extra.isEmpty()) return show==null || lines.isEmpty() ? show : show.withSlip(lines);
+        if (show==null) show=new Show(bh.getBlockPos(),true,false,0,0,List.of(),(byte)-1,(byte)-1,List.of(),"",List.of());
+        List<Slip> combined=new ArrayList<>(lines);
+        combined.addAll(extra);
+        return show.withSlip(combined);
     }
 
     /**

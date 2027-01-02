@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBS",
+    "RDDR",
+    "ACPA",
+    " SP "
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:screws/steel"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "A": {
+      "item": "create:smart_chute"
+    },
+    "B": {
+      "item": "exile_core:steel_grate"
+    },
+    "D": {
+      "item": "create:belt_connector"
+    }
+  },
+  "result": {
+    "id": "exile_core:steel_mounted_yield_separator",
+    "count": 1
+  }
+}

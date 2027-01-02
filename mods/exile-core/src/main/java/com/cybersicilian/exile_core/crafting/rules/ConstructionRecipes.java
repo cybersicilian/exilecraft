@@ -70,7 +70,7 @@ public final class ConstructionRecipes {
         return item.endsWith("_log") || item.endsWith("_stem");
     }
 
-    private static boolean rods(String item) {
+    static boolean rods(String item) {
         return item.equals("minecraft:stick") || item.equals("#c:rods/wooden") || item.equals("#c:rods/wood");
     }
 
@@ -105,7 +105,7 @@ public final class ConstructionRecipes {
         }
         Predicate<String> has = known::contains;
         // In a reduced set without the screw supplier, rivet the metal panels with iron nuggets.
-        String metalFastener = present.test("satiscraftory:screws") ? SCREWS : "minecraft:iron_nugget";
+        String metalFastener = metalFastener(present.test("satiscraftory:screws"));
         Set<String> made = new HashSet<>();
         Map<String, JsonObject> powered = new TreeMap<>();
         for (var route : routes) {
@@ -223,8 +223,9 @@ public final class ConstructionRecipes {
                 return cut(r, 6, CHISEL, stock, stock, stock, stock, cap, cap, ingredient(MORTAR));
             }
             if (kind.endsWith("_trapdoor") && !material.endsWith("_trapdoor") && rows.matches(".../.../|../../")) {
-                if (material.endsWith("_ingot") || material.contains("ingots/") || material.endsWith("_sheet"))
-                    return fitted(r, stock, 1, "CPP", "LPP");
+                if (metalStock(material)) {
+                    return metalLeaf(r, stock, metalFastener, "CPP", "LPP", "C  ");
+                }
                 return fitted(r, stock, 1, "HP", "FP", "H ");
             }
             if (out.endsWith("_railing") && material.endsWith("_balcony"))

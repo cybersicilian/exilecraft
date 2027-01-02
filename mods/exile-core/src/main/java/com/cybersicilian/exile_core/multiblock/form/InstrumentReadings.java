@@ -74,7 +74,7 @@ final class InstrumentReadings {
     }
 
     private BlockPos target(String role) {
-        var plan=FramePlans.get(master.definition(),master.spec());
+        var plan=FramePlans.fitted(master);
         if (plan==null || !plan.ports().containsKey(role)) return null;
         var cells=master.layout().cellsOf(plan.ports().get(role));
         if (cells.isEmpty()) return null;
@@ -83,8 +83,11 @@ final class InstrumentReadings {
     }
 
     private SignalValue items(BlockPos pos,ResourceLocation id) {
+        return countItems(FormedItemFaces.at(master.level(),pos),id);
+    }
+
+    static SignalValue countItems(net.neoforged.neoforge.items.IItemHandler slots,ResourceLocation id) {
         if (!BuiltInRegistries.ITEM.containsKey(id)) return error(Fault.INVALID);
-        var slots=FormedItemFaces.at(master.level(),pos);
         if (slots==null || slots.getSlots()==0) return MISSING;
         if (slots.getSlots()>PanelResource.MAX) return error(Fault.LIMIT);
         long amount=0;
@@ -96,8 +99,11 @@ final class InstrumentReadings {
     }
 
     private SignalValue fluids(BlockPos pos,ResourceLocation id) {
+        return countFluids(FormedFluidFaces.at(master.level(),pos),id);
+    }
+
+    static SignalValue countFluids(net.neoforged.neoforge.fluids.capability.IFluidHandler tanks,ResourceLocation id) {
         if (!BuiltInRegistries.FLUID.containsKey(id)) return error(Fault.INVALID);
-        var tanks=FormedFluidFaces.at(master.level(),pos);
         if (tanks==null || tanks.getTanks()==0) return MISSING;
         if (tanks.getTanks()>PanelResource.MAX) return error(Fault.LIMIT);
         long amount=0;

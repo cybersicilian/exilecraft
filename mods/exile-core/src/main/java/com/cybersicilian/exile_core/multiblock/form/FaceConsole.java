@@ -111,7 +111,9 @@ public final class FaceConsole {
                     && level.mayInteract(player,pos) && level.mayInteract(player,part.masterPos())
                     && (master!=null ? FormedParts.loadedMaster(level,pos).orElse(null)==master
                             && FrameSocket.allows(master,pos,role,face)
-                        : nativeLink!=null ? role.rated() && nativeLink.open()
+                        : nativeLink!=null ? nativeLink.open() && ControllerRights.permits(player,nativeLink.root(),ControllerRights.Action.OPERATE)
+                            && (role.rated() || role==Role.SIGNAL && nativeLink.design().service())
+                            && (!nativeLink.design().service() || ServicePosts.permitted(player,part.masterPos(),nativeLink.design()))
                         : site!=null && site.revision()==generation && site.origin().equals(part.masterPos())
                             && MachineFrame.staged(part.getBlockState()) && role.rated()
                             && SiteFrames.resolve(level,pos,face,role)==site)
@@ -119,8 +121,9 @@ public final class FaceConsole {
         }
 
         int targets() {
-            if (master==null) return 0;
-            var plan=FramePlans.get(master.definition(),master.spec());
+            if (master==null) return nativeLink!=null && nativeLink.design().service() && role==Role.SIGNAL
+                    ? (1<<Target.CHANNEL.ordinal()) | (1<<Target.RUN.ordinal()):0;
+            var plan=FramePlans.fitted(master);
             int mask=0;
             for (var t:Target.values()) if (t==Target.CHANNEL || t==Target.ALARM || t==Target.RUN
                     || plan.ports().containsKey(t.name().toLowerCase(java.util.Locale.ROOT))) mask|=1<<t.ordinal();

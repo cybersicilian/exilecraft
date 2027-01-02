@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.part.client;
 
+import com.cybersicilian.exile_core.dressing.Arrastra;
 import com.cybersicilian.exile_core.dressing.DressingRegistry;
 import com.cybersicilian.exile_core.dressing.RockerBoxBlock;
 import com.cybersicilian.exile_core.dressing.SpallingStoneBlock;
@@ -21,6 +22,10 @@ import com.cybersicilian.exile_core.stoneworks.CrankStoneSawBlockEntity;
 import com.cybersicilian.exile_core.stoneworks.StoneRegistry;
 import com.cybersicilian.exile_core.workshop.SpinningWheelBlock;
 import com.cybersicilian.exile_core.workshop.Workshops;
+import com.cybersicilian.exile_core.work.HandStationBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.util.Mth;
@@ -108,6 +113,20 @@ final class HandWorks {
     static final List<Moving> SAWHORSE = List.of(part("sawhorse", "kerf", SawhorseBlock.KERF, WORK, Motion.unroll(24.1f).unlessNone()),
             part("sawhorse", "dust", SawhorseBlock.DUST, GATHER, Motion.grow(8, 0, 8).unlessNone()));
 
+    private static final List<Moving> SWEEP = List.of(
+            part("spalling_stone", "sweep", Arrastra.SWEEP, Drive.round(16), Motion.turn(0, 1, 0, 8, 0, 8, 0, -360)));
+
+    private static final class StoneRenderer extends PartRenderer<HandStationBlockEntity> {
+        StoneRenderer() { super(state -> SPALLING_STONE); }
+
+        @Override public void render(HandStationBlockEntity be, float partial, PoseStack pose,
+                                     MultiBufferSource buffers, int light, int overlay) {
+            super.render(be, partial, pose, buffers, light, overlay);
+            if (be.getLevel() != null && Arrastra.built(be.getLevel(), be.getBlockPos()))
+                moving(be, SWEEP, partial, pose, buffers, light);
+        }
+    }
+
     static final List<Moving> SPALLING_STONE = List.of(
             part("spalling_stone", "chips", SpallingStoneBlock.CHIPS, GATHER, Motion.grow(8, 10, 8).unlessNone()));
 
@@ -169,7 +188,10 @@ final class HandWorks {
         PartRenderer.register(modBus, StockRegistry.BENCH_VISE_BE, BENCH_VISE);
         PartRenderer.register(modBus, DressingRegistry.ROCKER_BOX_BE, ROCKER_BOX);
         PartRenderer.register(modBus, LumberRegistry.SAWHORSE_BE, SAWHORSE);
-        PartRenderer.register(modBus, DressingRegistry.SPALLING_STONE_BE, SPALLING_STONE);
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerBlockEntityRenderer(DressingRegistry.SPALLING_STONE_BE.get(), ctx -> new StoneRenderer()));
+        PartRenderer.load(modBus, SPALLING_STONE);
+        PartRenderer.load(modBus, SWEEP);
         PartRenderer.register(modBus, Workshops.SPINNING_WHEEL_BE, SPINNING_WHEEL);
         PartRenderer.register(modBus, Tackle.ROD_HOLDER_BE, ROD_HOLDER);
         PartRenderer.register(modBus, PollutionRegistry.SCRUBBER_BE, SCRUBBER);

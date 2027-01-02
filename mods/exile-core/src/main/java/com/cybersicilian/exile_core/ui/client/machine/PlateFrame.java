@@ -66,18 +66,22 @@ final class PlateFrame {
         if (ink.close) {
             // A fixed, replaceable enamel strip with an inset legend, pilot lamp and scale.
             ink.mould.shoe(12,305,504,66,3,6.1,rim,bright);
-            ink.mould.shoe(66,306.4,444,46.5,6,9.3,0x251b15,face);
-            ink.mould.band(68,308.2,440,43,3.5,9.34,.8,9.43,rim);
+            int extend=ink.extra()>0?14:0;
+            ink.mould.shoe(66,306.4,444,46.5+extend,6,9.3,0x251b15,face);
+            ink.mould.band(68,308.2,440,43+extend,3.5,9.34,.8,9.43,rim);
             if (ink.shell.fasteners()) for(int x:new int[]{75,501}) {
                 ink.plane(9.51);
-                ink.die(InstrumentSprite.SCREW,x-4,325.5,8,8);
+                ink.die(InstrumentSprite.SCREW,x-4,325.5+extend*.5,8,8);
             }
             ink.mould.shoe(15,308,48,59,6,8.5,face,bright);
             ink.mould.band(16,309,46,57,4,8.52,1.5,9.45,rim);
-            ink.mould.band(70,353.6,433,14.1,3.7,6.2,1.5,8,bright);
-            ink.mould.band(71.5,355.1,430,11.1,2.4,8,1.2,6.4,rim);
+            if (extend==0) {
+                ink.mould.band(70,353.6,433,14.1,3.7,6.2,1.5,8,bright);
+                ink.mould.band(71.5,355.1,430,11.1,2.4,8,1.2,6.4,rim);
+            }
         }
         lamp(ink,39,336,state,.93);
+        if (ink.extra()>0) return;
         progress(ink,76,356,421,9,share,state);
         if (era==Era.STAR) projection(ink,state,share);
     }

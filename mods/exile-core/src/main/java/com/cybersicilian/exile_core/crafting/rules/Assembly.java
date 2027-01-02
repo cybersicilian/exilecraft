@@ -64,8 +64,8 @@ final class Assembly {
         if (out.startsWith("mcwdoors:") && out.endsWith("_door") && b.parts.size() == 6
                 && b.has("minecraft:iron_ingot") && b.stock.stream().noneMatch(i -> id(i).endsWith("_door"))) {
             // The machine can form the pivots in place, but the powered panel still needs its control.
-            b.hand = DecorativeJoinery.fasten(b.source, 1, "minecraft:copper_ingot", "minecraft:lever",
-                    "minecraft:copper_ingot");
+            String joint = metalFastener(present.test("satiscraftory:screws"));
+            b.hand = DecorativeJoinery.fasten(b.source, 1, joint, "minecraft:lever", joint);
             b.machine = DecorativeJoinery.fasten(b.source, 1, "minecraft:lever");
             if (b.hand == null || b.machine == null) return false;
             mechanical(b.machine);

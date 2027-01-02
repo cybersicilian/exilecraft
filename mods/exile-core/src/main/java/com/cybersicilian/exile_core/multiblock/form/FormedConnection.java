@@ -28,7 +28,7 @@ record FormedConnection(FormedMasterBlockEntity master, ServerLevel level, Block
         // Alternate native names (for example, both basin and spout)
         // must not become an unmetered back door on a newly fitted build.
         if (master.sealedStores()) return false;
-        var plan=FramePlans.get(master.definition(),master.spec());
+        var plan=FramePlans.fitted(master);
         return plan!=null && !plan.ports().containsValue(link.part());
     }
 

@@ -100,10 +100,7 @@ public final class AlchemyPlayers {
 
     /** Whether the player carries everything the recipe takes (in creative, always). */
     public static boolean carries(ServerPlayer p, Needs needs) {
-        if (needs.unknown() != null) return false;
-        if (p.getAbilities().instabuild) return true;
-        for (Map.Entry<List<String>, Integer> n : needs.items()) if (count(p, n.getKey()) < n.getValue()) return false;
-        return true;
+        return new BrewStock(p, needs, List.of()).ready();
     }
 
     public static boolean carries(ServerPlayer p, AlchemyRecipeCard card) { return carries(p, needs(card)); }

@@ -95,6 +95,23 @@ public final class Worktop {
         return previous;
     }
 
+    /** A paid worker output needs an affirmative placement before custody
+     * changes. Never evict an earlier load, and do not infer failure from
+     * a later poll after automation may already have collected the item. */
+    public static boolean placeIfEmpty(ServerLevel level, BlockPos pos, String slot, ItemStack stack, Vector3f offset) {
+        if (stack.isEmpty() || find(level, pos, slot).isPresent()) return false;
+        var mark = new CompoundTag();
+        mark.putString(SLOT, slot);
+        mark.putInt(ORDER, nextOrder(level, pos));
+        Vec3 at = spot(pos, offset);
+        var rotation = flat();
+        var display = prepare(level, pos, at, from(level, at), stack, rotation, SCALE * Settling.SMALL, "fixed", mark);
+        if (display == null || !ItemStack.matches(stack, stackOf(display))
+                || !level.addFreshEntity(display)) return false;
+        Settling.add(display, rotation, SCALE);
+        return true;
+    }
+
     /** The way to the hand a piece set at {@code at} came from: the nearest player's, or straight up with nobody by. */
     private static Vector3f from(ServerLevel level, Vec3 at) {
         Player by = level.getNearestPlayer(at.x, at.y, at.z, REACH, p -> !p.isSpectator() && !(p instanceof FakePlayer));
@@ -157,6 +174,14 @@ public final class Worktop {
     @Nullable
     private static Display.ItemDisplay spawn(ServerLevel level, BlockPos pos, Vec3 at, Vector3f shift, ItemStack stack, Quaternionf rotation, float scale,
             String billboard, CompoundTag mark) {
+        var display = prepare(level, pos, at, shift, stack, rotation, scale, billboard, mark);
+        if (display != null) level.addFreshEntity(display);
+        return display;
+    }
+
+    @Nullable
+    private static Display.ItemDisplay prepare(ServerLevel level, BlockPos pos, Vec3 at, Vector3f shift,
+            ItemStack stack, Quaternionf rotation, float scale, String billboard, CompoundTag mark) {
         Display.ItemDisplay display = EntityType.ITEM_DISPLAY.create(level);
         if (display == null) {
             return null;
@@ -172,7 +197,6 @@ public final class Worktop {
         mark.putLong(POS, pos.asLong());
         display.getPersistentData().put(TAG, mark);
         display.addTag(TAG);
-        level.addFreshEntity(display);
         return display;
     }
 

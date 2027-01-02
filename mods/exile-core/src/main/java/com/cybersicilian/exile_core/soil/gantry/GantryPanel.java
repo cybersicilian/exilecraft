@@ -60,7 +60,7 @@ final class GantryPanel {
     static List<MachinePanel.Gauge> gauges(FormedMachine m) {
         float rpm = FieldGantry.speed(m);
         Bin b = bin(m);
-        int rows = FieldGantry.rows(m).size(), row = rows == 0 ? 0 : Math.floorMod(m.data().getInt(FieldGantry.ROW), rows) + 1;
+        int rows = FieldGantry.rows(m).size(), row = rows == 0 ? 0 : Math.floorMod(m.data().getInt(FieldGantry.HEAD_ROW), rows) + 1;
         return List.of(
                 new MachinePanel.Gauge(Cue.Gauge.PROGRESS, Items.WHEAT, FieldGantry.rowShare(m), row + "/" + rows, "", KEY + "gauge.row"),
                 new MachinePanel.Gauge(Cue.Gauge.FILL, Items.BARREL, b.share(), b.used() + "/" + b.slots(), "", KEY + "gauge.bin"),
@@ -74,7 +74,7 @@ final class GantryPanel {
             return MachinePanel.State.of(MachinePanel.Kind.STARVED, why("no_drive")).pointing(at(m, FieldGantry.DRIVE), ItemStack.EMPTY);
         IItemHandler h = FieldGantry.bin(m, m.level());
         if (h == null) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("no_bin")).pointing(at(m, FieldGantry.BIN), new ItemStack(Items.BARREL));
-        if (!FieldGantry.hasRoom(h)) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("bin_full")).pointing(at(m, FieldGantry.BIN), ItemStack.EMPTY);
+        if (GantryLoad.pending(m) || !FieldGantry.hasRoom(h)) return MachinePanel.State.of(MachinePanel.Kind.BLOCKED, why("bin_full")).pointing(at(m, FieldGantry.BIN), ItemStack.EMPTY);
         if (bin(m).seeds() == 0)
             return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("reaping_only")).pointing(at(m, FieldGantry.BIN), new ItemStack(Items.WHEAT_SEEDS));
         return MachinePanel.State.of(MachinePanel.Kind.WORKING, why("working"));

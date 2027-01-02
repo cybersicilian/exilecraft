@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBS",
+    "ACDA",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "create:filter"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:filter"
+    },
+    "B": {
+      "item": "exile_tinkers:cordage"
+    },
+    "D": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_fish_weir_bay_governor",
+    "count": 1
+  }
+}

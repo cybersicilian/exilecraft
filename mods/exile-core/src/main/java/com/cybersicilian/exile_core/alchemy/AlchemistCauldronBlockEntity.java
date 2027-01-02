@@ -76,8 +76,10 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
 
     /** Tips the pot out: everything in it is gone, and those near see it go over and come back. */
     public void tip() {
+        int before = CauldronWork.thirds(this);
         reset();
         parts.pulse(this, TIP);
+        CauldronWork.level(this, "vat_tip", before);
     }
 
     public boolean hasLiquid() { return lava || mapId != null; }
@@ -89,6 +91,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (hasLiquid()) return false;
         lava = true;
         changed();
+        CauldronWork.level(this, "vat_fill", 0);
         return true;
     }
 
@@ -120,13 +123,16 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     /** {@code player} is unused since each viewer's fog is their own (#2931); kept for the callers' shape. */
     public boolean fill(AlchemyTables.MapEntry entry, ServerPlayer player) { return fill(entry); }
 
-    boolean fill(AlchemyTables.MapEntry entry) {
-        if (hasLiquid()) return false;
+    boolean fill(AlchemyTables.MapEntry entry) { return fill(entry, WATER_FULL); }
+
+    private boolean fill(AlchemyTables.MapEntry entry, int thirds) {
+        if (entry == null || hasLiquid() || thirds < 1 || thirds > WATER_FULL) return false;
         reset();
         mapId = entry.map().id();
-        waterLevels = WATER_FULL;
+        waterLevels = thirds;
         seed = level == null ? 0 : level.getRandom().nextLong();
         changed();
+        CauldronWork.level(this, "vat_fill", 0);
         return true;
     }
 
@@ -199,31 +205,39 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
     public int waterLevels() { return waterLevels; }
 
     /** Takes a third of the plain water; the last third empties the cauldron. */
-    public void drawWater() {
-        waterLevels--;
-        if (waterLevels <= 0) reset();
+    public void drawWater() { drawWater(1); }
+
+    void drawWater(int amount) {
+        if (amount < 1 || amount > waterLevels || !plainWater()) return;
+        int before = waterLevels;
+        waterLevels -= amount;
+        if (waterLevels == 0) reset();
         else changed();
+        CauldronWork.level(this, "vat_draw", before);
     }
 
     /** Fills plain water back to the brim (a water bucket); false when it is already full. */
     public boolean topUp() {
         if (!plainWater() || waterLevels >= WATER_FULL) return false;
+        int before = waterLevels;
         waterLevels = WATER_FULL;
         changed();
+        CauldronWork.level(this, "vat_fill", before);
         return true;
     }
 
     /** Pours a bottle of water in: fills an empty cauldron a third, or tops plain water up. False when full or brewing. */
     public boolean pourWater(AlchemyTables.MapEntry water, ServerPlayer player) {
-        if (!hasLiquid()) {
-            fill(water, player);
-            waterLevels = 1;
-            changed();
-            return true;
-        }
-        if (!plainWater() || waterLevels >= WATER_FULL) return false;
-        waterLevels++;
+        return pourWater(water, 1);
+    }
+
+    boolean pourWater(AlchemyTables.MapEntry water, int amount) {
+        if (!hasLiquid()) return fill(water, amount);
+        if (!plainWater() || amount < 1 || amount > WATER_FULL - waterLevels) return false;
+        int before = waterLevels;
+        waterLevels += amount;
         changed();
+        CauldronWork.level(this, "vat_fill", before);
         return true;
     }
 
@@ -274,6 +288,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         AlchemyCauldron c = steer(player);
         AlchemyCauldron.StirOutcome out = c.stir();
         changed();
+        CauldronWork.stir(this, "vat_stir", out);
         return switch (out) {
             case NO_PATH -> Component.translatable("exile_core.alchemy.no_path");
             case AT_EDGE -> Component.translatable("exile_core.alchemy.at_edge");
@@ -289,6 +304,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         AlchemyCauldron c = steer(player);
         AlchemyCauldron.StirOutcome out = c.counterStir();
         changed();
+        CauldronWork.stir(this, "vat_reverse", out);
         return switch (out) {
             case NO_PATH -> Component.translatable("exile_core.alchemy.no_path");
             case AT_EDGE -> Component.translatable("exile_core.alchemy.at_edge");
@@ -302,6 +318,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (b != null) return b;
         AlchemyCauldron.StirOutcome out = steer(player).ladle();
         changed();
+        CauldronWork.stir(this, "vat_ladle", out);
         return out == AlchemyCauldron.StirOutcome.SLUDGE ? Component.translatable("exile_core.alchemy.curdled") : null;
     }
 
@@ -319,6 +336,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return Component.translatable("exile_core.alchemy.no_fire");
         AlchemyCauldron.HeatResult r = steer(player).heat();
         changed();
+        CauldronWork.pump(this, false, r);
         return switch (r.outcome()) {
             case NOTHING -> Component.translatable("exile_core.alchemy.heat_nothing");
             case HEATING -> Component.translatable("exile_core.alchemy.heating",
@@ -382,6 +400,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         // the apothecary's tier caps the potency bottled (#2134)
         AlchemyBrew held = level == null ? brew : ApothecaryTier.capped(brew, ApothecaryTier.cap(level, worldPosition, player));
         ItemStack out = vessel(held, c.map().id(), charges, seed + vialsLeft);
+        if (!out.isEmpty() && !brew.sludge() && level != null && GreatCauldron.machineOf(level, worldPosition).isPresent())
+            com.cybersicilian.exile_core.progress.OperatorCredit.award(player, "exile_core:great_cauldron");
         vialsLeft--;
         if (vialsLeft <= 0) reset();
         else changed();
@@ -495,6 +515,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (cauldron() == null) return null;
         AlchemyCauldron.HeatResult r = cauldron().heat();
         changed();
+        CauldronWork.pump(this, true, r);
         return r;
     }
 
@@ -517,16 +538,22 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         AlchemyPlayers.Needs needs = AlchemyPlayers.needs(rc, starter);
         if (needs.unknown() != null) return Component.translatable("exile_core.alchemy.card_unknown", needs.unknown());
         List<IItemHandler> shelves = Apothecary.shelves(level, worldPosition);   // the room's reagent shelves (#1184)
-        if (!Apothecary.carries(player, needs, shelves)) return Component.translatable("exile_core.alchemy.card_missing");
-        if (!player.getAbilities().instabuild) Apothecary.take(player, needs, shelves);
-        brewer = AlchemyPlayers.brewer(player);
+        var actor = AlchemyPlayers.brewer(player);
+        var entry = AlchemyTables.map(mapId);
+        if (entry == null) return Component.translatable("exile_core.alchemy.no_base");
+        // Replay before the first debit. A malformed card must not take any stock.
+        var repeated = rc.repeat(map(entry), AlchemyEffects.CFG, actor, AlchemyTables::ingredient);
+        var payment = new BrewStock(player, needs, shelves).pay(player);
+        if (payment.isEmpty()) return Component.translatable("exile_core.alchemy.card_missing");
+        brewer = actor;
         brewerLocked = true;
         steersman = player.getUUID();
-        AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
-        cauldron = rc.repeat(map(entry), AlchemyEffects.CFG, brewer, AlchemyTables::ingredient);
+        cauldron = repeated;
         fromCard = true;
         changed();
-        return cauldron.result().isPresent() ? null : Component.translatable("exile_core.alchemy.card_failed");
+        boolean brewed = cauldron.result().isPresent();
+        CauldronWork.repeat(this, payment.get(), brewed);
+        return brewed ? null : Component.translatable("exile_core.alchemy.card_failed");
     }
 
     /**

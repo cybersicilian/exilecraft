@@ -1,0 +1,23 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "SCS"
+  ],
+  "key": {
+    "C": {
+      "item": "create:belt_connector"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_tinkers:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_reclaimer",
+    "count": 1
+  }
+}

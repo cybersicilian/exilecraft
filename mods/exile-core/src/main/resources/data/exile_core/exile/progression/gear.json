@@ -4766,6 +4766,24 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:mill_runner",
+      "act": 1,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 1,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "exile_core:millstone_basin",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:millstone_basin_wide",
+      "act": 1,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:mining_barrel",
       "act": 4,
       "change": "keep",
@@ -9463,7 +9481,7 @@
       "id": "exile_tinkers:soft_mallet",
       "act": 0,
       "change": "keep",
-      "station": "tconstruct:tinker_station"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "exile_tinkers:solaris",
@@ -12750,11 +12768,11 @@
     },
     {
       "id": "tconstruct:hammer_head",
-      "act": 1,
+      "act": 0,
       "change": "keep",
       "skill": "smithing",
-      "level": 5,
-      "station": "tconstruct:smeltery_controller"
+      "level": 1,
+      "station": "exile_tinkers:carving"
     },
     {
       "id": "tconstruct:hammer_head_cast",

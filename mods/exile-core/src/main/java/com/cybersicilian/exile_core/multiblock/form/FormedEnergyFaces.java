@@ -92,7 +92,7 @@ public final class FormedEnergyFaces {
         @Override
         public int receiveEnergy(int toReceive, boolean simulate) {
             int have = stored(m, key);
-            int take = Math.max(0, Math.min(Math.min(toReceive, maxIn), capacity - have));
+            int take = Math.max(0, Math.min(Math.min(toReceive, maxIn), capacity() - have));
             if (!simulate && take > 0) {
                 m.data().putInt(key, have + take);
                 m.changed();
@@ -104,7 +104,8 @@ public final class FormedEnergyFaces {
 
         @Override public int getEnergyStored() { return stored(m, key); }
 
-        @Override public int getMaxEnergyStored() { return capacity; }
+        public int capacity() { return RackBanks.energyLimit(m,capacity); }
+        @Override public int getMaxEnergyStored() { return Math.max(stored(m,key),capacity()); }
 
         @Override public boolean canExtract() { return false; }
 

@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "ACA",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "create:chute"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:filter"
+    },
+    "B": {
+      "item": "exile_tinkers:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_fish_weir_bay_governor",
+    "count": 1
+  }
+}

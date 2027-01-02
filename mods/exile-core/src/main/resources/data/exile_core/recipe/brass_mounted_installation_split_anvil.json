@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "BCB",
+    "PAP"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:brass_spring"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "A": {
+      "item": "create:brass_hand"
+    },
+    "B": {
+      "item": "create:depot"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_installation_split_anvil",
+    "count": 1
+  }
+}

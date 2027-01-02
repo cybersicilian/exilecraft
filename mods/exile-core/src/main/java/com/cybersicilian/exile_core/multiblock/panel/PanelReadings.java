@@ -6,6 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
+import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
 import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
@@ -53,6 +54,18 @@ public final class PanelReadings {
 
     public static MachinePanel.State need(FormedMachine m, String part, Item icon, String key, Object... args) {
         return state(MachinePanel.Kind.STARVED, key, args).pointing(at(m, part), new ItemStack(icon));
+    }
+
+    /** Call only at a confirmed shortage. Stored power still works if its supplier goes away. */
+    public static MachinePanel.State powerShortage(FormedMachine m, MachinePanel.State shortage) {
+        return powerShortage(shortage, FormedBeams.receiverUnavailable(m.definition()));
+    }
+
+    static MachinePanel.State powerShortage(MachinePanel.State shortage, boolean unavailable) {
+        if (!unavailable || shortage.kind() != MachinePanel.Kind.STARVED) return shortage;
+        // Keep the same comparator state and physical target. Suppress the unusable item prompt.
+        return new MachinePanel.State(shortage.kind(), Component.translatable(KEY + "laser_unavailable"),
+                shortage.at(), ItemStack.EMPTY);
     }
 
     public static MachinePanel.State full(FormedMachine m, String part) {

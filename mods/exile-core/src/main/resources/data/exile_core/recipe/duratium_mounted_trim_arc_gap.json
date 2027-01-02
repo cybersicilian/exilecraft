@@ -1,0 +1,42 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPAAPS",
+    "RB  BR",
+    " RDDR ",
+    " PEC P",
+    " RPPR ",
+    " S  S "
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:arc_gap"
+    },
+    "P": {
+      "tag": "c:plates/duratium"
+    },
+    "S": {
+      "tag": "c:screws/duratium"
+    },
+    "R": {
+      "tag": "c:rods/duratium"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:mechanical_bearing"
+    },
+    "D": {
+      "item": "exile_core:nickel_spring"
+    },
+    "E": {
+      "item": "oritech:superconductor"
+    }
+  },
+  "result": {
+    "id": "exile_core:duratium_mounted_trim_arc_gap",
+    "count": 1
+  }
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
@@ -95,9 +96,40 @@ public final class HydroponicGameTest {
             List<BlockPos> trays = HydroponicLoop.trays(master, level);
             h.assertTrue(trays.size() == 1, "the loop finds the tray in the beds");
             h.assertTrue(HydroponicLoop.feed(master, level, trays, false) == 0, "no feed unless sealed in vacuum");
+            // Quote a whole measure, deliver only 60 mB and refuse the refund.
+            var shortTank = new net.neoforged.neoforge.fluids.capability.templates.FluidTank(1000) {
+                @Override public FluidStack drain(FluidStack resource, IFluidHandler.FluidAction action) {
+                    return super.drain(resource.copyWithAmount(action.execute() ? 60 : resource.getAmount()), action);
+                }
+                @Override public int fill(FluidStack resource, IFluidHandler.FluidAction action) { return 0; }
+            };
+            shortTank.setFluid(new FluidStack(Fluids.WATER, 1000));
+            var refusal = TrayDose.tryFeed(master, level, shortTank, barrel, barrelAt, 0,
+                    HydroponicLoop.WATER_PER_FEED, trayAt, level.getBlockState(trayAt), new BedWork(master));
+            h.assertTrue(refusal == HydroponicLoop.Want.WATER && shortTank.getFluidAmount() == 940
+                    && TrayDose.held(level, master) == 60 && barrel.getStackInSlot(0).getCount() == 2
+                    && level.getBlockState(trayAt).getValue(HydroponicTrayBlock.NUTRIENT) == 0
+                    && !MachineActivity.state(master.data()).contains("feed"),
+                    "short execution grants nothing and keeps the refused water");
             h.assertTrue(HydroponicLoop.feed(master, level, trays, true) == 1, "sealed in vacuum, the loop feeds the tray");
             h.assertTrue(level.getBlockState(trayAt).getValue(HydroponicTrayBlock.NUTRIENT) == HydroponicLoop.DOSES, "four doses");
-            h.assertTrue(water.getFluidInTank(0).getAmount() == 4000 - HydroponicLoop.WATER_PER_FEED, "the feed drew its water");
+            var work = MachineActivity.state(master.data());
+            h.assertTrue(work.getLongArray("trays").length == 1
+                    && work.getLongArray("trays")[0] == BedWork.cell(master, trayAt)
+                    && work.getLong("tank") == BedWork.cell(master, tankAt)
+                    && work.getLong("food") == BedWork.cell(master, barrelAt)
+                    && work.getIntArray("pumped")[0] == HydroponicLoop.WATER_PER_FEED - 60
+                    && work.getInt("doses") == HydroponicLoop.DOSES
+                    && BedWork.nutrient(work, 0).equals(BuiltInRegistries.ITEM.getKey(fertiliser.get()).toString())
+                    && BedWork.fluid(work, 0).equals("minecraft:water")
+                    && BedWork.fluid(work, -1).isEmpty(), "only the paid tray receives a feed");
+            var index = GreenhouseIndex.get(level);
+            var remainder = new FluidStack(Fluids.WATER, 60);
+            index.keep(controller, remainder);
+            h.assertTrue(TrayDose.held(level, master) == 60 && !index.debit(controller, remainder, 61)
+                    && index.debit(controller, remainder, 60) && !index.debit(controller, remainder, 1),
+                    "a short water return cannot be spent twice");
+            h.assertTrue(water.getFluidInTank(0).getAmount() == 4000 - (HydroponicLoop.WATER_PER_FEED - 60), "the feed drew its water");
 
             for (int i = 0; i < 2000 && level.getBlockState(crop).getValue(CropBlock.AGE) == 0; i++)
                 level.getBlockState(crop).randomTick(level, crop, level.random);

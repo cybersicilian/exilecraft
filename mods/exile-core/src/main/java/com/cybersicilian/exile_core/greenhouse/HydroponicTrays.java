@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
+import net.minecraft.world.item.ItemStack;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -72,7 +75,14 @@ public final class HydroponicTrays {
             BlockState soil = level.getBlockState(below);
             if (!(soil.getBlock() instanceof HydroponicTrayBlock)) return;
             int n = soil.getValue(HydroponicTrayBlock.NUTRIENT);
-            if (n > 0) level.setBlock(below, soil.setValue(HydroponicTrayBlock.NUTRIENT, n - 1), Block.UPDATE_CLIENTS);
+            if (n <= 0 || !level.setBlock(below, soil.setValue(HydroponicTrayBlock.NUTRIENT, n - 1), Block.UPDATE_CLIENTS)) return;
+            var house = GreenhouseIndex.get(level).at(below);
+            if (house != null && level.isLoaded(house.master())
+                    && level.getBlockEntity(house.master()) instanceof FormedMasterBlockEntity master
+                    && Greenhouses.GROUP.equals(master.spec().group())) {
+                MachineActivity.emit(master, "tray_spend", 10, below, e.getPos(), ItemStack.EMPTY, 1, -1, n - 1);
+                master.changed();
+            }
         }
     }
 }

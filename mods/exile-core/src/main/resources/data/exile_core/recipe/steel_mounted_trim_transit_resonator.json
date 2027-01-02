@@ -1,0 +1,37 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABBS",
+    "SCDR",
+    "PA P",
+    "SRRS"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:transit_resonator"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:screws/steel"
+    },
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "A": {
+      "item": "exile_core:steel_spring"
+    },
+    "B": {
+      "item": "exile_core:red_wire"
+    },
+    "D": {
+      "item": "createaddition:copper_spool"
+    }
+  },
+  "result": {
+    "id": "exile_core:steel_mounted_trim_transit_resonator",
+    "count": 1
+  }
+}

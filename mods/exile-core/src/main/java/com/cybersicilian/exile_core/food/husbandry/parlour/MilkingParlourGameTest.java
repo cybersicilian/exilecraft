@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.food.husbandry.parlour;
 
+import com.cybersicilian.exile_core.food.husbandry.PenWork;
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
+import com.cybersicilian.exile_core.multiblock.form.TransferShelf;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
 import com.cybersicilian.exile_core.ExileCore;
@@ -87,6 +90,24 @@ public final class MilkingParlourGameTest {
             Animal hungry = spawn(level, EntityType.COW, stall, false);
             Animal sheep = spawn(level, EntityType.SHEEP, stall, false);
             Animal calf = spawn(level, EntityType.COW, stall, true);
+            var exit=BlockPos.containing(MilkingParlour.beyondGate(master).orElseThrow());
+            var gate = MilkingParlour.cell(master, MilkingParlour.GATE).orElseThrow();
+            var closed = level.getBlockState(gate).setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN, false);
+            level.setBlockAndUpdate(gate, closed);
+            level.setBlockAndUpdate(exit.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            h.assertTrue(MilkingParlour.sortYoung(master, level) == 0 && MilkingParlour.stalls(master).contains(calf.position()),
+                    "a closed creep gate holds the calf even with a safe exit");
+            level.setBlockAndUpdate(gate, closed.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN, true));
+            // Never move a calf onto a hazard, into a blocked space or over a drop.
+            var ground=exit.below();
+            level.setBlockAndUpdate(ground,net.minecraft.world.level.block.Blocks.MAGMA_BLOCK.defaultBlockState());
+            h.assertTrue(MilkingParlour.sortYoung(master,level)==0,"hot exit must remain closed");
+            level.setBlockAndUpdate(ground,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            h.assertTrue(MilkingParlour.sortYoung(master,level)==0,"no footing at exit");
+            level.setBlockAndUpdate(ground,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            level.setBlockAndUpdate(exit,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            h.assertTrue(MilkingParlour.sortYoung(master,level)==0,"blocked exit");
+            level.setBlockAndUpdate(exit,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
             Livestock.ate(cow);
             Livestock.ate(sheep);
 
@@ -102,7 +123,13 @@ public final class MilkingParlourGameTest {
                     && scene.inputs().getFirst().units() == 1 && scene.outputs().stream().filter(g -> g.sample().is(Items.MILK_BUCKET))
                     .mapToInt(ProcessWork.Goods::units).sum() == 1
                     && scene.legs().stream().anyMatch(l -> l.outward() && l.cargo().sample().is(Items.MILK_BUCKET)
-                    && l.offset().equals(cow.blockPosition().subtract(controller))), "one vessel arrives and returns from this stall");
+                    && l.offset().equals(MachineActivity.local(master, cow.blockPosition()))), "one vessel arrives and returns from this stall");
+            var actions = PenWork.actions(MachineActivity.state(master.data()));
+            h.assertTrue(actions.stream().filter(a -> a.tool().equals("milk")).count() == 1
+                    && actions.stream().anyMatch(a -> a.tool().equals("shear") && a.species().equals("minecraft:sheep"))
+                    && actions.stream().anyMatch(a -> a.tool().equals("creep")
+                            && a.toward().equals(MachineActivity.local(master, calf.blockPosition()))),
+                    "real animal actions including confirmed young exit");
             h.assertTrue(countWool(rack) > 0, "the fleece is in the rack");
             h.assertFalse(MilkingParlour.stalls(master).contains(calf.position()), "the calf stands outside the stalls");
             h.assertTrue(MilkingParlour.beyondGate(master).map(v -> v.distanceTo(calf.position()) < 1.0).orElse(false), "past the creep gate");
@@ -117,6 +144,12 @@ public final class MilkingParlourGameTest {
             MilkingParlour.Round stewed = MilkingParlour.round(master, level, 1);
             h.assertTrue(stewed.milk() == 1 && count(rack, Items.MILK_BUCKET) == 2 && count(rack, Items.BUCKET) == 0, "a fed mooshroom fills the second pail");
             h.assertTrue(stewed.stew() == 1 && count(rack, Items.MUSHROOM_STEW) == 1 && count(rack, Items.BOWL) == 1, "the fed mooshroom gives one bowl of stew");
+            var work = new TransferShelf(master);
+            work.keep(cow.blockPosition(), new ItemStack(Items.EGG, 2));
+            var retry = MilkingParlour.round(master, level, 1);
+            h.assertTrue(retry.taken() == 0 && count(rack, Items.EGG) == 2 && !TransferShelf.queued(master)
+                    && PenWork.actions(MachineActivity.state(master.data())).isEmpty(),
+                    "settle an old rack return without an animal interaction");
             h.assertTrue(MilkingParlour.round(master, level, 1).stew() == 0, "a mooshroom gives the parlour one bowl a day");
             mooshroom.discard();
 

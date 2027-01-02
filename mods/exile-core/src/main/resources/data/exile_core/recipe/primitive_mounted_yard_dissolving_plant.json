@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "ACA"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "B": {
+      "item": "create:millstone"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_dissolving_plant",
+    "count": 1
+  }
+}

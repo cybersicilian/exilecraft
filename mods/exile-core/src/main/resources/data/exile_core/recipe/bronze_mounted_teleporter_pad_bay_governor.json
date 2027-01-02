@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ABBS",
+    "SCDR",
+    "PA P"
+  ],
+  "key": {
+    "C": {
+      "item": "createaddition:capacitor"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    },
+    "A": {
+      "item": "exile_core:bronze_spring"
+    },
+    "B": {
+      "item": "exile_core:bronze_wire"
+    },
+    "D": {
+      "item": "createaddition:copper_spool"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_teleporter_pad_bay_governor",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "BCB",
+    "SPS"
+  ],
+  "key": {
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "create:mechanical_bearing"
+    },
+    "C": {
+      "item": "exile_core:brass_spring"
+    },
+    "S": {
+      "tag": "c:screws/brass"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "result": {
+    "id": "exile_core:brass_mounted_upgrade_rack",
+    "count": 1
+  }
+}

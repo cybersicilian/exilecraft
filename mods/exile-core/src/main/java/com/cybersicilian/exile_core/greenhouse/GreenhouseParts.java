@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.greenhouse;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
+import net.minecraft.world.item.ItemStack;
 import com.cybersicilian.exile.rules.CleanRoom;
 import com.cybersicilian.exile.rules.GrowRoom.Test;
 import com.cybersicilian.exile.rules.GrowRoom.Verdict;
@@ -46,6 +49,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  */
 final class GreenhouseParts {
     static final String CISTERN = "cistern";
+    private static final String ORIGIN = "cistern_origin";
     /** How often {@link #tick} runs: the smoke; the cistern every {@link #WATER_EVERY}th time. */
     static final int TICKS = 20, WATER_EVERY = 5;
     /**
@@ -67,7 +71,8 @@ final class GreenhouseParts {
         long now = level.getGameTime();
         if (now < m.data().getLong(GreenhouseBehaviour.BURNS_UNTIL)) smoke(m, level);
         if (WaterSupply.ready(m)) cell(m, CISTERN).ifPresent(pos -> WaterSupply.refill(m, pos));
-        if (Math.floorMod(now / TICKS, WATER_EVERY) == 0) water(m, level);
+        if (Math.floorMod(now / TICKS, WATER_EVERY) == 0 && MachineSettings.running(m)) water(m, level);
+        BedWork.climate(m, level);
     }
 
     /** Smoke at the stove's front face, where the player sees it from outside. */
@@ -84,28 +89,47 @@ final class GreenhouseParts {
      */
     static int water(FormedMachine m, ServerLevel level) {
         Optional<BlockPos> cistern = cell(m, CISTERN);
+        var actual = new BedWork(m);
+        long origin = m.data().getLong(ORIGIN);
+        boolean known = m.data().getInt(OWED) > 0 && m.data().contains(ORIGIN, net.minecraft.nbt.Tag.TAG_LONG);
+        boolean charged = false;
         int perLevel = 0;
         int wetted = 0, owed = m.data().getInt(OWED);
         boolean thirsty = false;
         for (MultiblockPattern.Cell c : m.layout().interior()) {
             BlockPos p = at(m, c);
+            if (!level.isLoaded(p)) continue;
             BlockState s = level.getBlockState(p);
             if (!s.is(Blocks.FARMLAND) || s.getValue(FarmBlock.MOISTURE) >= WET_BELOW) continue;
             if (owed <= 0) {
                 // Draw roof water first. A full cauldron supplies exactly three paid charges.
-                if (!draw(level, Fittings.fitted(m, "gutter").map(Fittings.Site::at)) && !draw(level, cistern)) { thirsty = true; break; }
+                var supplier = Fittings.fitted(m, "gutter").map(Fittings.Site::at);
+                if (!draw(level, supplier)) {
+                    if (!draw(level, cistern)) { thirsty = true; break; }
+                    supplier = cistern;
+                }
+                var inlet = supplier.orElseThrow();
+                known = charged = true;
+                origin = BedWork.cell(m, inlet);
+                MachineActivity.emit(m, "cistern_draw", TICKS, inlet, null, ItemStack.EMPTY, 1, -1, 0);
                 if (perLevel == 0) perLevel = (int) Math.round(WETS_PER_LEVEL / ServiceWork.costFactor(m));
                 owed += perLevel;
             }
-            level.setBlock(p, s.setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE), Block.UPDATE_CLIENTS);
+            if (level.getBlockState(p) != s || !level.setBlock(p,
+                    s.setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE), Block.UPDATE_CLIENTS)) continue;
+            actual.wet(p, origin, known);
             owed--;
             wetted++;
         }
-        if (owed != m.data().getInt(OWED) || thirsty != m.data().getBoolean(THIRSTY)) {
+        if (charged || owed != m.data().getInt(OWED) || thirsty != m.data().getBoolean(THIRSTY)) {
+            if (owed > 0 && known) m.data().putLong(ORIGIN, origin);
+            else m.data().remove(ORIGIN);
             m.data().putInt(OWED, owed);
             m.data().putBoolean(THIRSTY, thirsty);
             m.changed();
         }
+        actual.watered();
+        if (wetted > 0) com.cybersicilian.exile_core.progress.OperatorCredit.produced(m);
         return wetted;
     }
 
@@ -114,13 +138,17 @@ final class GreenhouseParts {
         if (cistern.isEmpty() || !level.isLoaded(cistern.get())) return false;
         if (level.getBlockEntity(cistern.get()) instanceof AlchemistCauldronBlockEntity vat) {
             if (!vat.plainWater() || vat.waterLevels() <= 0) return false;
+            int levels = vat.waterLevels();
             vat.drawWater();
-            return true;
+            return vat.waterLevels() == levels - 1;
         }
         BlockState s = level.getBlockState(cistern.get());
         if (!s.is(Blocks.WATER_CAULDRON)) return false;
         LayeredCauldronBlock.lowerFillLevel(s, level, cistern.get());
-        return true;
+        var after = level.getBlockState(cistern.get());
+        int levels = s.getValue(LayeredCauldronBlock.LEVEL);
+        return levels == 1 ? after.is(Blocks.CAULDRON)
+                : after.is(Blocks.WATER_CAULDRON) && after.getValue(LayeredCauldronBlock.LEVEL) == levels - 1;
     }
 
     /** The cistern's water, 0 to 1 (a full cauldron is 1). */

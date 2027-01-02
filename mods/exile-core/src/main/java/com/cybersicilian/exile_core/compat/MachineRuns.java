@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.progress.OperatorCredit;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.crafting.GridShapedRecipe;
 import com.cybersicilian.exile_core.crafting.rules.LargeGridRecipes;
@@ -76,9 +77,37 @@ public final class MachineRuns {
 
     private MachineRuns() {}
 
+    /** Read the host's actual connected set at completion. Adjacent loose addons don't count. */
+    public static void processed(BlockEntity be) {
+        if (!OperatorCredit.attended(be) || !(be.getLevel() instanceof ServerLevel level)) return;
+        var subjects = new java.util.LinkedHashSet<String>();
+        String host = BuiltInRegistries.BLOCK.getKey(be.getBlockState().getBlock()).toString();
+        subjects.add(host);
+        if (EndgameMachines.call(be, "getConnectedAddons") instanceof List<?> addons) {
+            for (Object entry : addons) {
+                if (!(entry instanceof BlockPos pos) || !level.hasChunkAt(pos)) continue;
+                String id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).toString();
+                switch (id) {
+                    case "oritech:machine_speed_addon", "oritech:machine_efficiency_addon",
+                         "oritech:machine_yield_addon" -> subjects.add(id);
+                }
+            }
+        }
+        if (host.equals("oritech:refinery_block")
+                && EndgameMachines.call(be, "getModuleCount") instanceof Number n && n.intValue() > 0)
+            subjects.add("oritech:refinery_module_block");
+        OperatorCredit.finish(be, subjects.toArray(String[]::new));
+    }
+
     /** Marks {@code be} as the machine ticking on this thread (null when its tick ends). */
     public static void ticking(@Nullable BlockEntity be) {
         TICKING.set(be);
+    }
+
+    /** The crafter matched a recipe and actually assembled a nonempty result. */
+    public static void assembled(ItemStack result) {
+        BlockEntity be = TICKING.get();
+        if (be != null && result != null && !result.isEmpty()) OperatorCredit.completed(be);
     }
 
     /** A recipe rolled its results on this thread: credited to the machine ticking now, if any. */

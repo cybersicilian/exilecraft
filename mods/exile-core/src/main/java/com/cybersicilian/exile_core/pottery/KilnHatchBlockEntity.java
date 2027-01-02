@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.multiblock.form.ThermalFlow;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 
 import com.cybersicilian.exile.rules.SkillGains;
@@ -124,6 +125,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
 
     /** Ticks of firing left (0 unlit). */
     public int burnLeft() { return burnLeft; }
+    int burnTotal() { return burnTotal; }
 
     public boolean damped() { return damped; }
 
@@ -138,7 +140,9 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     /** Fired stack {@code index} out, or empty (unfired, or no such stack). */
     public ItemStack takeFired(int index) {
         if (!fired || index < 0 || index >= pieces.size()) return ItemStack.EMPTY;
+        var seats = ThermalFlow.shelves(pieces,volume());
         ItemStack s = pieces.remove(index);
+        ThermalFlow.out(this,"kiln_out",s,index,seats.difference(pieces));
         if (pieces.isEmpty()) fired = false;
         changed();
         return s;
@@ -229,7 +233,9 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         int room = capacity() - count();
         if (room <= 0) return say(who, "exile_core.kiln.full");
         int n = Math.min(room, stack.getCount()); // one use sets the whole held stack in (fewer clicks)
+        var before = ThermalFlow.shelves(pieces, volume());
         merge(pieces, stack.copyWithCount(n));
+        before.entered(this, pieces);
         if (who.spends()) stack.shrink(n);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 0.7f, 1f);
         changed();
@@ -252,6 +258,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         // and lighting reads them afresh, so packing to a stale need left the kiln short (#2917).
         if (level instanceof net.minecraft.server.level.ServerLevel sl) ups.read(sl, this);
         int need = need(), min = FuelTable.kilnMinKindling();
+        var fuelItem = stack.copyWithCount(1);
         int took = 0;
         // One use packs as much of the held stack as the firing still takes (a big kiln wants a lot of fuel).
         while (!stack.isEmpty()) {
@@ -271,6 +278,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
                     : "exile_core.pottery.kiln.needs_kindling");
             return false;
         }
+        ThermalFlow.in(this,"kiln_fuel",fuelItem,took,energy);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.7f, 1f);
         changed();
         status(who);
@@ -297,6 +305,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
         burnLeft = burnTotal;
         com.cybersicilian.exile_core.food.campfire.Flues.firing(level, worldPosition, who.asPlayer().orElse(null));
         setLit(true);
+        ThermalFlow.action(this,"kiln_light",16,count(),burnTotal);
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
         say(who, "exile_core.pottery.kiln.lit");
         return true;
@@ -325,11 +334,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
 
     /** One stack of fired pieces out, or empty. */
     public ItemStack takeFired() {
-        if (!fired || pieces.isEmpty()) return ItemStack.EMPTY;
-        ItemStack s = pieces.remove(pieces.size() - 1);
-        if (pieces.isEmpty()) fired = false;
-        changed();
-        return s;
+        return takeFired(pieces.size() - 1);
     }
 
     public void handUse(ServerPlayer player) { handUse(Worker.of(player)); }
@@ -446,6 +451,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
 
     /** The heat got out: the fuel is spent and the pieces stay unfired. */
     private void goOut() {
+        ThermalFlow.action(this,"kiln_quench",18,count(),Math.max(0,burnLeft));
         clearFuel();
         burnLeft = 0;
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1f, 1f);
@@ -455,20 +461,32 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
     /** Ends the firing now (the tick does it when the burn runs out; package-private for the GameTest). */
     void fire() {
         var firing=new ProcessWork.Operation();
-        firing.input().addAll(pieces);
+        int made = 0;
         List<ItemStack> out = new ArrayList<>();
         for (ItemStack s : pieces) {
             PotteryTables.Firing f = KilnRecipes.firing(level, s, true);
-            if (f == null) out.add(s);
-            else merge(out, new ItemStack(BuiltInRegistries.ITEM.get(f.result()), f.count() * s.getCount() + extra(s.getCount())));
+            ItemStack product = f == null ? ItemStack.EMPTY :
+                    new ItemStack(BuiltInRegistries.ITEM.get(f.result()), f.count() * s.getCount() + extra(s.getCount()));
+            if (product.isEmpty()) {
+                // A route removed while firing leaves its raw stock available for collection.
+                out.add(s);
+                continue;
+            }
+            firing.input().add(s);
+            firing.output().add(product);
+            made += product.getCount();
+            merge(out, product);
         }
         pieces.clear();
         for (ItemStack s : out) splitInto(pieces, s);
         clearFuel();
         burnLeft = 0;
         fired = true;
-        firing.output().addAll(pieces);
-        firing.retained(this,32,ProcessWork.Destination.CHUTE);
+        if (made > 0) {
+            firing.retained(this,32,ProcessWork.Destination.CHUTE);
+            ThermalFlow.finished(this,made);
+            ThermalFlow.action(this,"kiln_fire",32,made,burnTotal);
+        }
         if (level != null) level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 0.8f);
         setLit(false);
     }
@@ -549,6 +567,7 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
                     energy = FireRules.add(energy, e, need);
                     if (FuelTable.kindling(stack)) kindling++;
                     merge(fuel, stack.copyWithCount(1));
+                    ThermalFlow.in(KilnHatchBlockEntity.this,"kiln_fuel",stack,1,energy);
                     changed();
                 }
                 return stack.copyWithCount(stack.getCount() - 1);
@@ -559,7 +578,9 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             int n = Math.min(room, stack.getCount());
             if (n <= 0) return stack;
             if (!simulate) {
+                var before = ThermalFlow.shelves(pieces, volume());
                 merge(pieces, stack.copyWithCount(n));
+                before.entered(KilnHatchBlockEntity.this, pieces);
                 changed();
             }
             return stack.copyWithCount(stack.getCount() - n);
@@ -570,8 +591,10 @@ public class KilnHatchBlockEntity extends BlockEntity implements Workable.Statio
             ItemStack s = pieces.get(slot - 1);
             ItemStack out = s.copyWithCount(Math.min(amount, s.getCount()));
             if (!simulate) {
+                var seats = ThermalFlow.shelves(pieces,volume());
                 s.shrink(out.getCount());
                 if (s.isEmpty()) pieces.remove(slot - 1);
+                ThermalFlow.out(KilnHatchBlockEntity.this,"kiln_out",out,slot-1,seats.difference(pieces));
                 if (pieces.isEmpty()) fired = false;
                 changed();
             }

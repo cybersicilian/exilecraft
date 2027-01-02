@@ -56,7 +56,30 @@
       "cost": 4,
       "recovery": 120,
       "effect": "minecraft:resistance",
-      "seconds": 120
+      "seconds": 120,
+      "alternatives": [
+        {
+          "input": "minecraft:crying_obsidian",
+          "cost": 2,
+          "recovery": 150,
+          "effect": "minecraft:resistance",
+          "seconds": 180
+        },
+        {
+          "input": "minecraft:end_stone",
+          "cost": 8,
+          "recovery": 130,
+          "effect": "minecraft:resistance",
+          "seconds": 90
+        },
+        {
+          "input": "minecraft:shulker_shell",
+          "cost": 2,
+          "recovery": 170,
+          "effect": "minecraft:resistance",
+          "seconds": 300
+        }
+      ]
     },
     "mechanism": "press",
     "model": "exile_core:formed/void_anchor",

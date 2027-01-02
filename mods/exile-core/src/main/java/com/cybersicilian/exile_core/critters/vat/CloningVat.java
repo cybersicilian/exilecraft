@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.critters.vat;
 
+import com.cybersicilian.exile_core.multiblock.form.MachineActivity;
 import com.cybersicilian.exile_core.multiblock.form.ProcessWork;
 import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile.rules.multiblock.MultiblockPattern;
@@ -12,6 +13,7 @@ import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.form.FormBehaviours;
 import com.cybersicilian.exile_core.multiblock.form.FormedBehaviour;
 import com.cybersicilian.exile_core.multiblock.form.FormedMachine;
+import com.cybersicilian.exile_core.multiblock.form.FormedMasterBlockEntity;
 import com.cybersicilian.exile_core.multiblock.form.WorkDeadline;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanelSource;
@@ -25,6 +27,9 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -84,6 +89,7 @@ public final class CloningVat implements FormedBehaviour, MachinePanelSource {
     static final long STEP_FE = (long) CYCLE_TICKS * LaserPower.LASER_FE_PER_TICK;
     /** The charge the port holds: two steps. */
     static final long CHARGE_FE = 2 * STEP_FE;
+    static final String SERVICE = "vat_service_due";
     static final String NEXT = "next", PERIOD = "period", SAMPLE = "sample", GROWN = "grown";
     static final CloningVat INSTANCE = new CloningVat();
 
@@ -96,17 +102,28 @@ public final class CloningVat implements FormedBehaviour, MachinePanelSource {
 
         @SubscribeEvent
         public static void setup(FMLCommonSetupEvent e) {
+            MachineActivity.serverOnly(ID, SAMPLE);
             FormBehaviours.register(ID, INSTANCE);
             FormedBeams.accept(ID, CHARGE_FE);
         }
     }
 
-    enum Step { GREW, BORN, NO_SAMPLE, NO_FEED, NO_BEAM, VAT_FULL }
+    enum Step { GREW, BORN, NO_SAMPLE, NO_FEED, NO_BEAM, VAT_FULL, NEEDS_SERVICE }
 
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
         if (!READER.equals(part)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
+        if (framed(m) && player.isShiftKeyDown() && stack.isEmpty()) {
+            if (!sealed(m)) {
+                player.displayClientMessage(Component.literal("Close and repair both vat doors before servicing."), true);
+            } else {
+                m.data().putBoolean(SERVICE, false);
+                m.changed();
+                player.displayClientMessage(Component.literal("Vat seal inspected and serviced."), true);
+            }
+            return ItemInteractionResult.CONSUME;
+        }
         ItemStack held = sample(m);
         if (stack.isEmpty()) {
             if (held.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -130,38 +147,46 @@ public final class CloningVat implements FormedBehaviour, MachinePanelSource {
     @Override
     public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
+        // Latch an observed open or missing door even while the machine is held.
+        if (framed(m) && !sealed(m) && !m.data().getBoolean(SERVICE)) {
+            m.data().putBoolean(SERVICE, true);
+            m.changed();
+        }
         long now = level.getGameTime();
-        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) return;
+        if (!WorkDeadline.due(now, m.data().getLong(NEXT), m.controllerPos().asLong(), CHECK_TICKS)) {
+            if (Math.floorMod(now + m.controllerPos().asLong(), CHECK_TICKS) == 0) VatWork.refresh(m);
+            return;
+        }
         int period = MachinePanels.upgrades(m).stats().ticks(CYCLE_TICKS);
         m.data().putLong(NEXT, now + period);
         m.data().putInt(PERIOD, period);
         if (MachineSettings.running(m)) grow(m, level);
+        else VatWork.refresh(m);
         m.changed();
     }
 
     /** One step of growth; the last step bears the creature into the vat. */
     static Step grow(FormedMachine m, ServerLevel level) {
+        if (framed(m) && (!sealed(m) || m.data().getBoolean(SERVICE))) return VatWork.record(m, Step.NEEDS_SERVICE, false);
         Optional<CompoundTag> genome = Genomes.genome(sample(m));
-        if (genome.isEmpty()) return Step.NO_SAMPLE;
+        if (genome.isEmpty()) return VatWork.record(m, Step.NO_SAMPLE, false);
         Optional<BlockPos> vat = vat(m);
-        if (vat.isEmpty() || occupied(level, vat.get())) return Step.VAT_FULL;
-        if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, STEP_FE)) return Step.NO_BEAM;
+        if (vat.isEmpty() || !level.isLoaded(vat.get()) || occupied(level, vat.get())) return VatWork.record(m, Step.VAT_FULL, false);
+        if (!(m instanceof BlockEntity be) || !BeamCharge.covers(be, STEP_FE)) return VatWork.record(m, Step.NO_BEAM, false);
         int grown = m.data().getInt(GROWN);
-        if (grown == 0 && !feed(m, level)) return Step.NO_FEED;
+        if (grown == 0 && !feed(m, level)) return VatWork.record(m, Step.NO_FEED, false);
         if (++grown < STEPS) {
             BeamCharge.drain(be, STEP_FE);
             m.data().putInt(GROWN, grown);
-            m.changed();
-            return Step.GREW;
+            return VatWork.record(m, Step.GREW, grown == 1);
         }
         // A missing species or refused spawn can be retried without paying twice.
-        if (!bear(level, genome.get(), vat.get())) return Step.NO_SAMPLE;
+        if (!bear(level, genome.get(), vat.get())) return VatWork.record(m, Step.NO_SAMPLE, false);
         BeamCharge.drain(be, STEP_FE);
         m.data().putInt(GROWN, 0);
         MachineRecord.add(m, 1);
         level.playSound(null, vat.get(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 1.0f, 0.8f);
-        m.changed();
-        return Step.BORN;
+        return VatWork.record(m, Step.BORN, false);
     }
 
     /** A new creature from the genome, a baby where it can be, standing in the vat. */
@@ -217,6 +242,30 @@ public final class CloningVat implements FormedBehaviour, MachinePanelSource {
         return !level.getEntitiesOfClass(LivingEntity.class, new AABB(vat).expandTowards(0, 1, 0)).isEmpty();
     }
 
+    /** A framed vat has original machine-frame sockets; older unframed vats retain their behavior. */
+    static boolean framed(FormedMachine m) {
+        return m instanceof FormedMasterBlockEntity master && !master.frameOffsets().isEmpty();
+    }
+
+    /** A seal is the intact, closed two-block door, not a pressure rating. Never load chunks to inspect it. */
+    static boolean sealed(FormedMachine m) {
+        var doors = m.layout().cellsOf(DOOR);
+        if (doors.size() != 2) return false;
+        BlockPos a = m.worldPos(doors.get(0)), b = m.worldPos(doors.get(1));
+        if (!m.level().hasChunkAt(a) || !m.level().hasChunkAt(b)) return false;
+        BlockPos lower = a.getY() < b.getY() ? a : b;
+        BlockPos upper = a.getY() < b.getY() ? b : a;
+        if (!upper.equals(lower.above())) return false;
+        var lo = m.level().getBlockState(lower);
+        var hi = m.level().getBlockState(upper);
+        return lo.getBlock() instanceof DoorBlock && hi.getBlock() == lo.getBlock()
+                && lo.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER
+                && hi.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER
+                && !lo.getValue(DoorBlock.OPEN) && !hi.getValue(DoorBlock.OPEN)
+                && lo.getValue(DoorBlock.FACING) == hi.getValue(DoorBlock.FACING)
+                && lo.getValue(DoorBlock.HINGE) == hi.getValue(DoorBlock.HINGE);
+    }
+
     /** The vat's floor: the lowest of its interior cells. */
     static Optional<BlockPos> vat(FormedMachine m) {
         return m.layout().interior().stream().min(Comparator.comparingInt(MultiblockPattern.Cell::dy))
@@ -233,6 +282,7 @@ public final class CloningVat implements FormedBehaviour, MachinePanelSource {
         if (stack.isEmpty()) m.data().remove(SAMPLE);
         else m.data().put(SAMPLE, stack.save(m.level().registryAccess()));
         m.data().putInt(GROWN, 0);
+        if (m.level() instanceof ServerLevel) VatWork.reader(m);
         m.changed();
     }
 

@@ -57,9 +57,6 @@ public final class RoomClimates {
 
     /** Ticks a station's room scan is reused ({@link #nearby}): rooms change slowly, stations ask every second. */
     public static final long REFRESH_TICKS = 1200L;
-
-    /** Wall chemistry can change without a block edit during datapack reload. */
-    public static synchronized void materialsChanged() { SCANNED.clear(); }
     private static final int CACHE_SPOTS = 512;
     private record Spot(ResourceKey<Level> dim, long pos) {}
     private record Scanned(RoomClimate.Effects effects, long at, long stamp, long[] chunks,
@@ -163,7 +160,7 @@ public final class RoomClimates {
         private final Level level;
         private int heat, cold, water, skyGlass, lamps, shellBlocks, topY = Integer.MIN_VALUE;
         private long sumX, sumZ, cells;
-        private double insulation, mass, sorption;
+        private double insulation;
         private RoomClimate.Control control = RoomClimate.Control.NONE;
 
         Tally(Level level) { this.level = level; }
@@ -180,24 +177,8 @@ public final class RoomClimates {
             if (s.isAir()) return;
             block(at, s);
             shellBlocks++;
-            s = com.cybersicilian.exile_core.matter.MaterialBlocks.exposed(level, at, s);
             boolean glass = s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES);
-            var material = com.cybersicilian.exile_core.matter.MaterialBlocks.surface(level,at,s);
-            if (material.isPresent()) {
-                var wall = com.cybersicilian.exile_core.matter.MaterialBlocks.shell(s,material.get());
-                insulation += wall.insulation();
-                mass += wall.mass();
-                sorption += wall.availablePores();
-            } else {
-                double nativeValue = glass ? 0.0 : s.is(INSULATING) ? 1.0 : 0.5;
-                if (com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) {
-                    var shell = com.cybersicilian.exile_core.chemistry.MakeupData.assembly(
-                            net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()));
-                    insulation += shell.insulation() + (1-shell.coverage()) * nativeValue;
-                    mass += shell.mass();
-                    sorption += shell.pores();
-                } else insulation += nativeValue;
-            }
+            insulation += glass ? 0.0 : s.is(INSULATING) ? 1.0 : 0.5;
             if (glass && level.canSeeSky(at.above())) skyGlass++;
         }
 
@@ -227,12 +208,8 @@ public final class RoomClimates {
             // Blocks above the ceiling: the roof itself doesn't count, earth piled on it does.
             int cover = Math.max(0, surface - topY - 2);
             double ins = shellBlocks == 0 ? 0.0 : insulation / shellBlocks;
-            if (mass == 0 && sorption == 0)
-                return new RoomClimate.Effects(room.enclosed(), room.volume(), room.floorArea(), heat, cold, water, crops,
-                        skyGlass, cover, ins, lamps, control);
             return new RoomClimate.Effects(room.enclosed(), room.volume(), room.floorArea(), heat, cold, water, crops,
-                    skyGlass, cover, ins, lamps, control, com.cybersicilian.exile.rules.Ventilation.Mix.STILL,
-                    mass / Math.max(1, shellBlocks), sorption / Math.max(1, shellBlocks));
+                    skyGlass, cover, ins, lamps, control);
         }
     }
 }

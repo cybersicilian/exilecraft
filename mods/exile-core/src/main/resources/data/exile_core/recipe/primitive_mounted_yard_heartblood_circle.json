@@ -1,0 +1,26 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "BCB"
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:clay_cauldron"
+    },
+    "S": {
+      "item": "exile_core:wooden_peg"
+    },
+    "A": {
+      "item": "exile_core:wooden_frame"
+    },
+    "B": {
+      "item": "exile_core:rope_hinge"
+    }
+  },
+  "result": {
+    "id": "exile_core:primitive_mounted_yard_heartblood_circle",
+    "count": 1
+  }
+}

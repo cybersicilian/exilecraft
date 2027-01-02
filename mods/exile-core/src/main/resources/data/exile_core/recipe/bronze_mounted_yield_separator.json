@@ -1,0 +1,33 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBS",
+    "ACDA",
+    " PP "
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "A": {
+      "item": "create:brass_funnel"
+    },
+    "B": {
+      "item": "create:filter"
+    },
+    "D": {
+      "item": "create:belt_connector"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_yield_separator",
+    "count": 1
+  }
+}

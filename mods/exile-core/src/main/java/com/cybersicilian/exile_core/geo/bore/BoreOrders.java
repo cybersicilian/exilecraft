@@ -24,13 +24,26 @@ record BoreOrders(FormedMachine machine) implements QueuedProcessor.Line {
     }
 
     @Override public Pass pass(int plan, ItemStack filter, int budget, int target, boolean execute) {
+        var pass = attempt(filter, target, execute);
+        if (execute && pass.units() == 0) {
+            var prior = com.cybersicilian.exile_core.multiblock.form.MachineActivity.state(machine.data());
+            if (!prior.contains("attempt") || prior.getLong("attempt") != machine.level().getGameTime())
+                BoreWork.stopped(machine, pass.status().name().toLowerCase(java.util.Locale.ROOT));
+        }
+        return pass;
+    }
+
+    private Pass attempt(ItemStack filter, int target, boolean execute) {
+        if (BoreWork.pending(machine)) return Pass.stop(Status.FULL);
         var level = (ServerLevel) machine.level();
         var chosen = filter.isEmpty() ? DeepBore.calibration(machine) : inputs().stream()
                 .filter(s -> ItemStack.isSameItemSameComponents(s, filter)).findFirst().orElse(ItemStack.EMPTY);
-        var lens = BoreSpec.of(machine.definition()).lens(chosen).orElse(null);
+        var spec = BoreSpec.of(machine.definition());
+        var lens = spec.lens(chosen).orElse(null);
         if (!filter.isEmpty() && lens == null) return Pass.stop(Status.INPUT);
         if (lens != null && lens.fluidLens()) {
-            var well = DeepBore.well(machine, level);
+            var receiver = BoreWork.receiver(machine);
+            var well = receiver == null ? null : receiver.tank();
             if (well == null) return Pass.stop(Status.FULL);
             long stored = 0;
             for (int i = 0; i < well.getTanks(); i++) {
@@ -44,14 +57,12 @@ record BoreOrders(FormedMachine machine) implements QueuedProcessor.Line {
             var spoil = DeepBore.items(machine, level);
             if (spoil == null) return Pass.stop(Status.FULL);
             long stored = 0;
-            boolean room = false;
             for (int i = 0; i < spoil.getSlots(); i++) {
                 var stack = spoil.getStackInSlot(i);
                 if (lens == null || stack.is(lens.spoil())) stored += stack.getCount();
-                if (stack.isEmpty() || stack.getCount() < Math.min(stack.getMaxStackSize(), spoil.getSlotLimit(i))) room = true;
             }
             if (target > 0 && stored >= target) return Pass.stop(Status.STOCKED);
-            if (!room) return Pass.stop(Status.FULL);
+            if (!BorePanel.room(spoil, spec, lens)) return Pass.stop(Status.FULL);
         }
         if (DeepBore.charge(machine) < DeepBore.CUT_FE) return Pass.stop(Status.POWER);
         if (execute && DeepBore.cut(machine, level, 1, chosen).step() != DeepBore.Step.CUT)

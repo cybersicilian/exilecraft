@@ -1,0 +1,41 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SBBBS",
+    "R D R",
+    "ACPEA",
+    "P P P",
+    "S R S"
+  ],
+  "key": {
+    "C": {
+      "item": "create:depot"
+    },
+    "P": {
+      "tag": "c:plates/cobalt"
+    },
+    "S": {
+      "tag": "c:screws/cobalt"
+    },
+    "R": {
+      "tag": "c:rods/cobalt"
+    },
+    "A": {
+      "item": "create:smart_chute"
+    },
+    "B": {
+      "item": "exile_core:steel_grate"
+    },
+    "D": {
+      "item": "create:belt_connector"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "id": "exile_core:cobalt_mounted_yield_separator",
+    "count": 1
+  }
+}

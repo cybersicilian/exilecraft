@@ -59,6 +59,7 @@ public final class MultiblockService implements MultiblockAccess {
         var original=def.get().pattern().match(lookup(level, controller), first);
         var variant=original.isPresent() ? null : SiteFrames.variant(definition);
         return variant==null ? original : variant.pattern().match(lookup(level,controller),first)
+                .filter(hit->SiteFrames.admitted(level,controller,definition,hit.rotation()))
                 .filter(hit->SiteFrames.fits(level,controller,definition,hit.rotation()));
     }
 

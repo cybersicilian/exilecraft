@@ -4,6 +4,10 @@ import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.form.FormTable;
+import com.cybersicilian.exile_core.multiblock.form.FrameDrawings;
+import com.cybersicilian.exile_core.multiblock.form.MountBook;
+import com.cybersicilian.exile_core.multiblock.form.RetrofitPlans;
+import com.cybersicilian.exile.rules.multiblock.plan.StockPalette;
 import com.cybersicilian.exile_core.multiblock.service.YardArchive;
 import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.progress.Acts;
@@ -45,18 +49,6 @@ public record FrameGuide(ResourceLocation id, String family, int act, boolean fo
 
     public static FrameGuide of(MultiblockDefinition def, BlockPlan plan) {
         var pattern = def.pattern();
-        var form = FormTable.INSTANCE.get(def.id());
-        String group = form.map(f -> f.group()).filter(g -> !g.isBlank()).orElse(def.id().getPath());
-        Map<Character, String> chosen = new HashMap<>();
-        for (var cell : plan.cells()) chosen.put(cell.key(), cell.block());
-        Map<Character, Material> palette = new HashMap<>();
-        pattern.keys().forEach((key, options) -> {
-            List<BlockMatcher> all = new ArrayList<>(options);
-            if (pattern.addonSlots().contains(key)) pattern.addons().forEach(a -> all.addAll(a.matchers()));
-            palette.put(key, new Material(chosen.getOrDefault(key, ""), List.copyOf(all)));
-        });
-        ConstructionPlans.controllerBlock(def).ifPresent(block ->
-                palette.putIfAbsent(pattern.controller(), new Material(block, List.of(BlockMatcher.parse(block)))));
         // BlockPlan trims unused edges, e.g. the space for the separate anvil at the trip-hammer forge.
         List<List<String>> layers = pattern.layers();
         if (layers.size() != plan.sizeY() || layers.getFirst().size() != plan.sizeZ()
@@ -72,7 +64,23 @@ public record FrameGuide(ResourceLocation id, String family, int act, boolean fo
                 break outer;
             }
         }
-        return new FrameGuide(def.id(), group, def.act(), form.isPresent(), plan.complete(), layers, Map.copyOf(palette));
+        var id = FrameDrawings.original(def.id());
+        var form = FormTable.INSTANCE.get(id);
+        String group = form.map(f -> f.group()).filter(g -> !g.isBlank()).orElse(id.getPath());
+        Map<Character, String> chosen = new HashMap<>();
+        var drawing = StockPalette.draw(layers, pattern.keys().keySet(), plan, chosen);
+        Map<Character, Material> palette = new HashMap<>();
+        pattern.keys().forEach((key, options) -> {
+            List<BlockMatcher> all = new ArrayList<>(options);
+            if (pattern.addonSlots().contains(key)) pattern.addons().forEach(a -> all.addAll(a.matchers()));
+            palette.put(key, new Material(chosen.getOrDefault(key, ""), List.copyOf(all)));
+        });
+        ConstructionPlans.controllerBlock(def).ifPresent(block ->
+                palette.putIfAbsent(pattern.controller(), new Material(block, List.of(BlockMatcher.parse(block)))));
+        drawing.aliases().forEach((glyph, original) ->
+                palette.put(glyph, new Material(chosen.get(glyph), palette.get(original).options())));
+        if (RetrofitPlans.is(id)) group = RetrofitPlans.family(id,palette.get(RetrofitPlans.ANCHOR).chosen());
+        return new FrameGuide(def.id(), group, def.act(), form.isPresent(), plan.complete(), drawing.layers(), Map.copyOf(palette));
     }
 
     public record Ask() implements CustomPacketPayload {
@@ -93,24 +101,38 @@ public record FrameGuide(ResourceLocation id, String family, int act, boolean fo
 
     static void init(IEventBus bus) {
         YardArchive.init(bus);
+        MountBook.init(bus);
         bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(Ask.TYPE, Ask.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer player) {
-                        var designs = listing(player);
-                        if (ToClient.send(player, designs)) YardArchive.offer(player, designs);
+                        var designs = listing(player, ToClient.canReceive(player,MountBook.TYPE));
+                        if (ToClient.send(player, designs)) {
+                            YardArchive.offer(player, designs);
+                            MountBook.offer(player, designs);
+                        }
                     }
                 }))
                 .playToClient(Listing.TYPE, Listing.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onList.accept(msg.rows()))));
     }
 
     public static Listing listing(ServerPlayer player) {
+        return listing(player,true);
+    }
+
+    private static Listing listing(ServerPlayer player, boolean modular) {
         int reached = Acts.of(player);
         var bag = ConstructionPlans.carried(player);
         List<FrameGuide> rows = new ArrayList<>();
         for (ResourceLocation id : MultiblockTable.INSTANCE.ids()) {
+            if (com.cybersicilian.exile_core.power.wind.WindMill.ID.equals(id)) continue;
             var def = MultiblockTable.INSTANCE.get(id).orElseThrow();
-            if (def.act() <= reached) rows.add(of(def, ConstructionPlans.resolve(def, b -> bag.getOrDefault(b, 0))));
+            if (def.act() > reached) continue;
+            rows.add(of(def, ConstructionPlans.resolve(def, b -> bag.getOrDefault(b, 0))));
+            if (modular) FrameDrawings.alternative(def).ifPresent(variant ->
+                    rows.add(of(variant, ConstructionPlans.resolve(variant, b -> bag.getOrDefault(b, 0)))));
         }
+        if (modular) for (var rail : RetrofitPlans.available(reached))
+            rows.add(of(rail, ConstructionPlans.resolve(rail, b -> bag.getOrDefault(b, 0))));
         return new Listing(rows);
     }
 

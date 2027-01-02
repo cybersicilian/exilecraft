@@ -19,6 +19,9 @@ package com.cybersicilian.exile.rules.work;
 public final class Dressing {
     public static final Rung SPALLING = new Rung("spalling", 4, 1, 1, 1, 1);
     public static final Rung ROCKER_BOX = new Rung("rocker_box", 6, 1, 1, 0, 1);
+    /** One lap moves a drag stone through four sides. A banked channel holds the same batch for washing. */
+    public static final Rung ARRASTRA = new Rung("arrastra", 4, 1, 1, 1, 4);
+    public static final Rung BANKED_ROCKER = new Rung("banked_rocker", ROCKER_BOX.strokes(), 1, 1, 0, 4);
     public static final Rung CRANK_STAMP_MILL = new Rung("crank_stamp_mill", 3, 1, 1, 1, 64);
 
     private Dressing() {}

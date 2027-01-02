@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SPPS",
+    "BCDB",
+    "RAAR"
+  ],
+  "key": {
+    "C": {
+      "item": "create:millstone"
+    },
+    "P": {
+      "tag": "c:plates/bronze"
+    },
+    "S": {
+      "tag": "c:screws/bronze"
+    },
+    "R": {
+      "tag": "c:rods/bronze"
+    },
+    "A": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "exile_core:actuator"
+    },
+    "D": {
+      "item": "exile_core:actuator"
+    }
+  },
+  "result": {
+    "id": "exile_core:bronze_mounted_processing_head",
+    "count": 1
+  }
+}

@@ -32,7 +32,11 @@ abstract class AcceleratorFirstRunMixin {
 
     @Inject(method = "tryCraftResult", at = @At("RETURN"), require = 0)
     private void exile$firstRun(long speed, ItemStack a, ItemStack b, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValueZ()) MachineRuns.ranHolder((BlockEntity) (Object) this, exile$matched);
+        if (cir.getReturnValueZ()) {
+            BlockEntity self = (BlockEntity) (Object) this;
+            MachineRuns.ranHolder(self, exile$matched);
+            com.cybersicilian.exile_core.progress.OperatorCredit.completed(self);
+        }
         exile$matched = null;
     }
 }

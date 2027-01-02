@@ -12,6 +12,16 @@ package com.cybersicilian.exile.rules.units;
 public final class LaserPower {
     private LaserPower() {}
 
+    /** Share of the wire input sent as optical work by a stock arm. */
+    public static final int EMITTER_PERCENT = 80;
+
+    /** Price a useful pulse once. Zero declines invalid or unrepresentable arm debits. */
+    public static int pulseCost(int beamFe) {
+        if (beamFe <= 0) return 0;
+        long input = Math.ceilDiv(100L * beamFe, EMITTER_PERCENT);
+        return input > Integer.MAX_VALUE ? 0 : (int) input;
+    }
+
     /** Share of a beam's FE a Laser Receiver puts back onto wires. */
     public static final int RECEIVER_PERCENT = 75;
     /** Mirrors one beam may bounce off before it scatters. */
