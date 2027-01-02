@@ -20,6 +20,9 @@ public final class FaceRack {
     static final int MOVE=61, DIAL=62;
     private final FormedPartBlockEntity part;
     private final Map<Direction,Mount> mounts=new EnumMap<>(Direction.class);
+    // Opaque records never participate in fitting, drops or machine effects.
+    private CompoundTag unknownFaces=new CompoundTag();
+    private CompoundTag legacyRack=new CompoundTag();
 
     private final class Mount {
         ItemStack stack=ItemStack.EMPTY;
@@ -187,7 +190,8 @@ public final class FaceRack {
     }
 
     void write(CompoundTag tag,HolderLookup.Provider registries,boolean client) {
-        var faces=new CompoundTag();
+        var faces=client?new CompoundTag():unknownFaces.copy();
+        var displaced=new CompoundTag();
         var usage=new CompoundTag();
         var programs=new CompoundTag();
         var settings=new CompoundTag();
@@ -209,9 +213,17 @@ public final class FaceRack {
             if (client && e.getValue().dial>=0) pointers.putByte(e.getKey().getName(),(byte)e.getValue().dial);
             if (client && e.getValue().revision!=0) revisions.putLong(e.getKey().getName(),e.getValue().revision);
             var item=e.getValue().stack;
-            if (!item.isEmpty()) faces.put(e.getKey().getName(),(client?new ItemStack(item.getItem()):item).save(registries));
+            if (!item.isEmpty()) {
+                String name=e.getKey().getName();
+                if (faces.contains(name)) displaced.put(name,faces.get(name).copy());
+                faces.put(name,(client?new ItemStack(item.getItem()):item).save(registries));
+            }
         }
         tag.put(KEY,faces);
+        if (!client) {
+            if (!displaced.isEmpty()) tag.put("unknown_facades",displaced);
+            for (String key:legacyRack.getAllKeys()) tag.put(key,legacyRack.get(key).copy());
+        }
         if (!pointers.isEmpty()) tag.put("dials",pointers);
         if (!revisions.isEmpty()) tag.put("mount_serial",revisions);
         if (!settings.isEmpty()) tag.put("hatch_settings",settings);
@@ -223,6 +235,9 @@ public final class FaceRack {
         var state=part.getBlockState();
         if (!tag.contains(KEY) && !state.hasProperty(FrameSocket.ROLE)) return null;
         var rack=new FaceRack(part);
+        for (String key:new String[]{"upgrade_controls","rack_clock","upgrade_rack","rack_owner",
+                "rack_builder","original_paid_faces"})
+            if (tag.contains(key)) rack.legacyRack.put(key,tag.get(key).copy());
         if (!tag.contains(KEY)) {
             // Interpret one existing detent once. An explicitly empty rack must never respawn a stripped part.
             var role=state.getValue(FrameSocket.ROLE);
@@ -233,14 +248,19 @@ public final class FaceRack {
             }
         } else {
             var faces=tag.getCompound(KEY);
+            rack.unknownFaces=faces.copy();
+            var displaced=tag.getCompound("unknown_facades");
+            for (String key:displaced.getAllKeys()) rack.unknownFaces.put(key,displaced.get(key).copy());
             var usage=tag.getCompound("face_usage");
             for (var side:Direction.Plane.HORIZONTAL) {
                 if (usage.contains(side.getName()))
                     rack.mounts.computeIfAbsent(side,rack::newMount).rates.restore(usage.getCompound(side.getName()));
                 if (!faces.contains(side.getName())) continue;
                 var stack=ItemStack.parseOptional(registries,faces.getCompound(side.getName()));
-                if (stack.getItem() instanceof FacadeItem)
+                if (stack.getItem() instanceof FacadeItem) {
                     rack.mounts.computeIfAbsent(side,rack::newMount).stack=stack.copyWithCount(1);
+                    if (!displaced.contains(side.getName())) rack.unknownFaces.remove(side.getName());
+                }
             }
         }
         // The display copy carries only the needle, never a stored filter or a trusted command.
