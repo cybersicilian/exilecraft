@@ -30,12 +30,17 @@ final class BeamRouter {
         time = level.getGameTime();
     }
 
-    record Port(BlockPos pos, Direction face) {}
-    record Route(BlockPos source, List<Port> path) {
+    record Route(BlockPos source, String identity) {
+        static Route start(BlockPos source, BlockPos target, Direction entry) {
+            return new Route(source, RouteIdentity.start(source.asLong())).through(target, entry);
+        }
+
+        static Route combine(BlockPos source, List<Arrival> shots, BlockPos pos, Direction outlet) {
+            var parts = shots.stream().map(shot -> shot.ray.route.identity).toList();
+            return new Route(source, RouteIdentity.combine(parts)).through(pos, outlet);
+        }
         Route through(BlockPos pos, Direction face) {
-            var next = new ArrayList<>(path);
-            next.add(new Port(pos, face));
-            return new Route(source, List.copyOf(next));
+            return new Route(source, RouteIdentity.through(identity, pos.asLong(), face.get3DDataValue()));
         }
     }
     private record Arrival(BlockPos target, Direction entry, Ray ray) {}
@@ -51,7 +56,7 @@ final class BeamRouter {
     }
 
     static void enqueue(ServerLevel level, BlockPos target, Direction entry, long power, BlockPos source, int range, int hops) {
-        var route = new Route(source, List.of(new Port(target, entry)));
+        var route = Route.start(source, target, entry);
         var ray = new Ray(power, power, route, range, hops, null, Map.of(), Set.of());
         PENDING.computeIfAbsent(level, BeamRouter::new).inputs.add(new Arrival(target, entry, ray));
     }
@@ -135,7 +140,7 @@ final class BeamRouter {
             if (shot.entry == device.priority) pattern = ray.pattern;
             if (shots.size() == 1) source = ray.route.source;
         }
-        var route = new Route(source, List.of(new Port(pos, device.outlet)));
+        var route = Route.combine(source, shots, pos, device.outlet);
         forward(pos, device.outlet, new Ray(power, original, route, range, hops, pattern, funds, seen));
     }
 
@@ -206,13 +211,14 @@ final class BeamRouter {
             case END -> !relay && hit instanceof BlockHitResult;
         };
         if (!valid) return;
-        var charge = pattern.lens.charge(ray.route, time);
+        var charge = pattern.lens.charge(ray.route, pattern.exit.getOpposite(), time);
         if (charge == null || charge.ready > time) return;
         int cost = pattern.spell.cost();
         if (cost <= 0) return;
         for (var feed : ray.funds.entrySet()) {
             int take = ChargeDebit.take(cost, charge.units, feed.getValue(), unused.getOrDefault(feed.getKey(), 0));
             charge.units += take;
+            if (take > 0) pattern.lens.setChanged();
             unused.merge(feed.getKey(), -take, Integer::sum);
         }
         if (charge.units < cost) return;
@@ -227,6 +233,7 @@ final class BeamRouter {
         if (pattern.spell.resolve(level, Origin.at(origin, direction, Optional.ofNullable(hit)))) {
             charge.units -= cost;
             charge.ready = time + Math.max(1, pattern.spell.cooldown());
+            pattern.lens.setChanged();
         }
     }
 }

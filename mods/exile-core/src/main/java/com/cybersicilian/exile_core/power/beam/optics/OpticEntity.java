@@ -8,6 +8,8 @@ import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
@@ -26,7 +28,8 @@ final class OpticEntity extends BlockEntity implements KeepsState, ResonanceStor
     private boolean reset, refresh = true;
     private CompoundTag pages = new CompoundTag();
     private final EnumMap<Direction, LensSpell> spells = new EnumMap<>(Direction.class);
-    private final Map<BeamRouter.Route, Charge> charges = new HashMap<>();
+    private record ChargeKey(String route, Direction face, CompoundTag engraving) {}
+    private final Map<ChargeKey, Charge> charges = new HashMap<>();
 
     static final class Charge {
         int units;
@@ -73,7 +76,7 @@ final class OpticEntity extends BlockEntity implements KeepsState, ResonanceStor
         if (last < now - 1) light(false, false);
         if (kind == Optics.Kind.LENS && now % 200 == 0) {
             spells.clear();
-            charges.values().removeIf(c -> now - c.used > 1200);
+            if (charges.values().removeIf(c -> c.units == 0 && c.ready <= now && now - c.used > 1200)) setChanged();
         }
     }
 
@@ -103,9 +106,10 @@ final class OpticEntity extends BlockEntity implements KeepsState, ResonanceStor
         return spells.computeIfAbsent(face, f -> LensSpell.load(server, page));
     }
 
-    Charge charge(BeamRouter.Route route, long now) {
-        if (!charges.containsKey(route) && charges.size() >= 128) return null;
-        var charge = charges.computeIfAbsent(route, r -> new Charge());
+    Charge charge(BeamRouter.Route route, Direction face, long now) {
+        var key = new ChargeKey(route.identity(), face, pages.getCompound(face.getName()).copy());
+        if (!charges.containsKey(key) && charges.size() >= 128) return null;
+        var charge = charges.computeIfAbsent(key, r -> new Charge());
         charge.used = now;
         return charge;
     }
@@ -168,7 +172,21 @@ final class OpticEntity extends BlockEntity implements KeepsState, ResonanceStor
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         switch (kind) {
-            case LENS -> tag.put("Faces", pages.copy());
+            case LENS -> {
+                tag.put("Faces", pages.copy());
+                var list = new ListTag();
+                charges.forEach((key, charge) -> {
+                    var saved = new CompoundTag();
+                    saved.putString("Route", key.route());
+                    saved.putInt("Face", key.face().get3DDataValue());
+                    saved.put("Engraving", key.engraving().copy());
+                    saved.putInt("Units", charge.units);
+                    saved.putLong("Ready", charge.ready);
+                    saved.putLong("Used", charge.used);
+                    list.add(saved);
+                });
+                tag.put("Charges", list);
+            }
             case PULSER -> {
                 tag.putInt("Clear", clear);
                 tag.putInt("Opaque", opaque);
@@ -193,23 +211,36 @@ final class OpticEntity extends BlockEntity implements KeepsState, ResonanceStor
                 pages = tag.getCompound("Faces").copy();
                 spells.clear();
                 charges.clear();
+                var list = tag.getList("Charges", Tag.TAG_COMPOUND);
+                for (int i = 0; i < list.size(); i++) {
+                    var saved = list.getCompound(i);
+                    if (!saved.contains("Route", Tag.TAG_STRING) || !saved.contains("Engraving", Tag.TAG_COMPOUND)) continue;
+                    int face = saved.getInt("Face");
+                    if (face < 0 || face >= Direction.values().length) continue;
+                    var key = new ChargeKey(saved.getString("Route"), Direction.from3DDataValue(face), saved.getCompound("Engraving").copy());
+                    var charge = new Charge();
+                    charge.units = Math.max(0, saved.getInt("Units"));
+                    charge.ready = saved.getLong("Ready");
+                    charge.used = saved.getLong("Used");
+                    charges.put(key, charge);
+                }
             }
             case PULSER -> {
-                clear = OpticalPulse.duration(tag.getInt("Clear"));
-                opaque = OpticalPulse.duration(tag.getInt("Opaque"));
+                if (tag.contains("Clear")) clear = OpticalPulse.duration(tag.getInt("Clear"));
+                if (tag.contains("Opaque")) opaque = OpticalPulse.duration(tag.getInt("Opaque"));
             }
             case COMBINER -> {
-                outlet = Direction.from3DDataValue(tag.getInt("Output"));
-                priority = Direction.from3DDataValue(tag.getInt("Priority"));
+                if (tag.contains("Output")) outlet = Direction.from3DDataValue(tag.getInt("Output"));
+                if (tag.contains("Priority")) priority = Direction.from3DDataValue(tag.getInt("Priority"));
                 if (priority == outlet) priority = outlet.getOpposite();
             }
             case REFRACTOR -> {
                 int mask = tag.getInt("Outputs") & 63;
-                if (Integer.bitCount(mask) <= 3) outputs = mask;
+                if (tag.contains("Outputs") && Integer.bitCount(mask) >= 1 && Integer.bitCount(mask) <= 3) outputs = mask;
             }
             case INJECTOR -> {
                 tank = Math.clamp(tag.getInt("Tank"), 0, (int)capacity());
-                rate = Math.clamp(tag.getInt("Rate"), 1, 100);
+                if (tag.contains("Rate")) rate = Math.clamp(tag.getInt("Rate"), 1, 100);
             }
         }
     }
