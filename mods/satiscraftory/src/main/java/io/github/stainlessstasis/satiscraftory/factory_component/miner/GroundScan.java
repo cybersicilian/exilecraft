@@ -53,6 +53,18 @@ public final class GroundScan {
 
     private GroundScan() {}
 
+    /** Sample the proposed drill head once per survey. A partial column cannot predict the miner's rate. */
+    public static int preview(ServerLevel level, BlockPos drillHead, String kind) {
+        if (MinerBlock.minerReadingNear(level, drillHead) != null) return OreRichness.CLAIMED;
+        for (int x = (drillHead.getX() - RADIUS) >> 4; x <= (drillHead.getX() + RADIUS) >> 4; x++) {
+            for (int z = (drillHead.getZ() - RADIUS) >> 4; z <= (drillHead.getZ() + RADIUS) >> 4; z++) {
+                if (level.getChunkSource().getChunkNow(x, z) == null) return OreRichness.UNLOADED;
+            }
+        }
+        Vein vein = scan(level, drillHead).veins().get(kind);
+        return vein == null ? 0 : vein.ore();
+    }
+
     public static Result scan(LevelReader level, BlockPos drillHead) {
         Map<String, Map<Block, Integer>> blocks = new HashMap<>();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();

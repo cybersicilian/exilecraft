@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 4 factory-sim (#1145): its 7 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
+  "_comment": "Act 4 factory-sim (#1145): its 8 items worked at the bench become patterns every machine may run. Written by gen_research.py from the ledger.",
   "prerequisites": [
     "exile:act3/factory_sim"
   ],
@@ -20,7 +20,8 @@
     "minetorio:display_panel",
     "minetorio:green_wire",
     "minetorio:programmable_speaker",
-    "minetorio:red_wire"
+    "minetorio:red_wire",
+    "satiscraftory:resource_scanner"
   ],
   "order": 410
 }

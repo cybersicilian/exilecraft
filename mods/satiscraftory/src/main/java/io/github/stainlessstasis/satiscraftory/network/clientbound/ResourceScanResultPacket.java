@@ -14,8 +14,9 @@ import java.util.List;
 /**
  * A resource scan's map (#1271): the ore count of one kind in each chunk of a square {@code radius} chunks round
  * {@code (originChunkX, originChunkZ)}, row by row from the north-west, -1 where the chunk was not loaded.
+ * The local sample is the selected ore in the miner's column under the player, or an OreRichness status.
  */
-public record ResourceScanResultPacket(String kind, int originChunkX, int originChunkZ, int radius, List<Integer> counts)
+public record ResourceScanResultPacket(String kind, int originChunkX, int originChunkZ, int radius, List<Integer> counts, int localOre)
         implements CustomPacketPayload {
     public static final Type<ResourceScanResultPacket> TYPE = new Type<>(Satiscraftory.id("resource_scan_result"));
 
@@ -25,6 +26,7 @@ public record ResourceScanResultPacket(String kind, int originChunkX, int origin
             ByteBufCodecs.VAR_INT, ResourceScanResultPacket::originChunkZ,
             ByteBufCodecs.VAR_INT, ResourceScanResultPacket::radius,
             ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), ResourceScanResultPacket::counts,
+            ByteBufCodecs.VAR_INT, ResourceScanResultPacket::localOre,
             ResourceScanResultPacket::new
     );
 

@@ -20,7 +20,7 @@ import java.util.List;
 
 @EventBusSubscriber(modid = Satiscraftory.MODID)
 public final class SCNetworking {
-    public static final int NETWORK_VERSION = 2;
+    public static final int NETWORK_VERSION = 3;
 
     private SCNetworking() {}
 

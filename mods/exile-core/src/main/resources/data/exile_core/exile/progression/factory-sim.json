@@ -100,10 +100,10 @@
     },
     {
       "id": "manifold:grid_interface",
-      "act": 7,
+      "act": 6,
       "change": "recipe",
       "skill": "engineering",
-      "level": 46,
+      "level": 38,
       "station": "exile:engineering_bench"
     },
     {
@@ -1738,8 +1738,11 @@
     },
     {
       "id": "satiscraftory:resource_scanner",
-      "act": 1,
-      "change": "recipe"
+      "act": 4,
+      "change": "recipe",
+      "level": 22,
+      "skill": "engineering",
+      "station": "exile:workbench"
     },
     {
       "id": "satiscraftory:screws",

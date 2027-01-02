@@ -1,6 +1,8 @@
 package io.github.stainlessstasis.satiscraftory.item;
 
 import io.github.stainlessstasis.manifold.util.Cues;
+import io.github.stainlessstasis.satiscraftory.factory_component.miner.GroundScan;
+import io.github.stainlessstasis.satiscraftory.factory_component.miner.OreRichness;
 import io.github.stainlessstasis.satiscraftory.SatiscraftoryConfig;
 import io.github.stainlessstasis.satiscraftory.network.clientbound.ResourceScanResultPacket;
 import io.github.stainlessstasis.satiscraftory.resource_scan.OreKinds;
@@ -47,6 +49,8 @@ public class ResourceScannerItem extends Item {
             }
         }
         if (!any) Cues.no(player); // none in range: the knock in the hands, and a dark grid on the screen
-        PacketDistributor.sendToPlayer(player, new ResourceScanResultPacket(kind.name(), originX, originZ, radius, counts));
+        int localOre = richness ? GroundScan.preview(level, player.blockPosition(), kind.name()) : OreRichness.PRESENCE_ONLY;
+        PacketDistributor.sendToPlayer(player, new ResourceScanResultPacket(
+                kind.name(), originX, originZ, radius, counts, localOre));
     }
 }

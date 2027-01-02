@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · [#3871](https://github.com/cybersicilian/exilecraft/issues/3871) · Factory Survey and Power.** Engineering 22 opens the Act 4 scanner. Mining 45 shows the selected ore’s base yield underfoot. Engineering 38 opens the Act 6 Grid Interface and Deep Prospectus teaches it. Scoped recipe, Ledger and research checks passed. Java and play checks await the integrated build.
+
 **2027-01-01 · [#3865](https://github.com/cybersicilian/exilecraft/issues/3865) · [Shared Variant Data](docs/variant-data.md).** Public IDs and recipes are unchanged. Both profiles retained about 5.6 MiB less heap in the 266,869-file model index replay. All 32 mixed blockstate samples shrank per profile. All 74,903 recipe rule lookups matched. The 59 selected Java unit tests and offline compatibility checks passed. The full build and live save, crafting, reload and memory checks are pending with [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
 
 **2027-01-01 · [#3866](https://github.com/cybersicilian/exilecraft/issues/3866) · Starfall Wiki.** Pages run 53241500292 deployed 87807b8e6. Checked 450 public heat routes against first-tick station behavior, 321 grid links across 237 pages, and 22,127 registered IDs. Another 180 bills come from station and kitchen data. The public snapshot uses previously published items only. Keep the private server capture outside the repository. Refresh the public projection on the next pack change.
@@ -127,6 +129,8 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, S, [#3871](https://github.com/cybersicilian/exilecraft/issues/3871) — Verify both recipes and the scanner against a live Mk. 1 in the shared #3838 build.
 
 - Blocked, M, [#3865](https://github.com/cybersicilian/exilecraft/issues/3865) — Use the next integrated [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) build to verify both profiles on the same pre-change save copy with matching client and server.
 
@@ -213,6 +217,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3871](https://github.com/cybersicilian/exilecraft/issues/3871) — Check Mining 44/45, claimed and unloaded sites, matching client/server protocol 3 and FE in both directions.
 
 - [#3865](https://github.com/cybersicilian/exilecraft/issues/3865) — [Variant checks](docs/variant-data.md#live-checks-and-rollback) on the [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) pair. Compare furniture, saved grids, exact and tagged crafting, XP, drops, rejoin, heap and reload time.
 
@@ -422,6 +428,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Current gotchas and operational cautions](docs/handoff/gotchas-2026-12-29.md).
 
 ## Decisions
+
+- [#3871](https://github.com/cybersicilian/exilecraft/issues/3871) — Use the drill’s actual column for the estimate. An Act 6 transformer and steel components replace the late materials.
 
 - [#3865](https://github.com/cybersicilian/exilecraft/issues/3865) — Pool exact immutable values and repeated path fragments while keeping every registry key. Components can cost more per stack and would require migration for existing worlds.
 - [#3864](https://github.com/cybersicilian/exilecraft/issues/3864) — Reapply the same removal rules after startup and reload. Cut indirect fossil outputs by ID. Preserve heat inputs for the kiln, hearth and beam under pack-owned IDs. The ledger's broad recipe descriptions defer to the pack's precise rule files so specific kept recipes survive.

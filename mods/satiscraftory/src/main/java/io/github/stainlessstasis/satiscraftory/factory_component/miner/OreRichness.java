@@ -10,6 +10,10 @@ import java.util.Map;
  * tell, is a mine. Below {@link #MIN_ORE} blocks the ground is too lean and the miner stands idle.
  */
 public final class OreRichness {
+    // Non-count results for the local survey, independent of the chunk map.
+    public static final int PRESENCE_ONLY = -1;
+    public static final int CLAIMED = -2;
+    public static final int UNLOADED = -3;
     public static final int ORE_PER_ITEM_PER_MINUTE = 3;
     public static final int MAX_ITEMS_PER_MINUTE = 120;
     public static final int MIN_ORE = 6;

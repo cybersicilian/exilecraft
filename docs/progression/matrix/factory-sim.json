@@ -29,16 +29,17 @@
             {"from": "satiscraftory:power", "via": "power", "what": "40 kW from the engine grid"},
             {"from": "create:logistics", "via": "carry", "what": "inputs and outputs on Create belts, funnels and arms at its ports (#2369)"},
             {"from": "manifold:container", "via": "carry", "what": "inputs from a container"},
-            {"from": "chemlib:elements", "via": "material", "what": "nickel plates in the constructor, merger and grid interface"}
+            {"from": "chemlib:elements", "via": "material", "what": "nickel plates in the constructor"}
           ]},
-        "grid_interface": {"name": "Grid interface", "pillar": "power", "act": 7,
-          "role": "The engine grid's FE edge (#35): watts in and out at 2,000 W per FE/t each way, so the engine grid and the Act 7 FE network feed each other, unloaded too.",
+        "grid_interface": {"name": "Grid interface", "pillar": "power", "act": 6,
+          "role": "Transfers power both ways between the Manifold grid and FE at 2 kW per FE/t. Connect a biomass burner to a roboport or laser turret through an FE line.",
           "takes": [
             {"from": "satiscraftory:power", "via": "power", "what": "the engine grid's watts"},
-            {"from": "oritech:power", "via": "power", "what": "FE from the Act 7 network"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"},
+            {"from": "createaddition:power", "via": "power", "what": "FE from the electrical grid"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
-            {"from": "createaddition:power", "via": "part", "what": "a capacitor and copper wire"}
+            {"from": "createaddition:power", "via": "part", "what": "capacitors and copper wire"},
+            {"from": "immersiveengineering:wires", "via": "part", "what": "the transformer and LV relays"}
           ]},
         "research": {"name": "Research: labs, kits and the tech tree", "pillar": "make", "act": 1,
           "role": "A lab is an engine consumer that eats one kit per act (brass, Shardglass, gearwork, foundry, echo, star, seal, orbit) from Create belts or containers, reading technologies in MineTorio's JSON format; progress is world-wide.",
@@ -51,12 +52,14 @@
     "satiscraftory": {
       "name": "Satiscraftory",
       "subsystems": {
-        "scanner": {"name": "Resource scanner", "pillar": "explore", "act": 1,
-          "role": "Counts one kind of ore per loaded chunk round you and draws it as a top-down richness map, marking the chunks that stand out (a deposit under its surface tell) on its bearing bar.",
-          "leaf": "A view: it shows where rich ground is.",
+        "scanner": {"name": "Resource scanner", "pillar": "explore", "act": 4,
+          "role": "Choose an ore to see which loaded chunks contain it. At Mining 45 the map shows richness and the dial previews the base Mk. 1 yield per minute underfoot. The 13×13 sample flags claimed ground or an unloaded edge. Rescan after moving.",
+          "leaf": "A survey for placing a miner.",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "the ores and rich deposits it reads"},
-            {"from": "create:processing", "via": "material", "what": "brass and iron plates"},
+            {"from": "create:processing", "via": "material", "what": "brass and iron plates and polished rose quartz"},
+            {"from": "createaddition:power", "via": "part", "what": "a capacitor and copper wire"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22 to craft, Mining 45 for yield"},
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench"}
           ]},
         "build_gun": {"name": "Build gun", "pillar": "build", "act": 2,
@@ -66,9 +69,10 @@
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench"}
           ]},
         "miner": {"name": "Miner on rich ground", "pillar": "make", "act": 6,
-          "role": "Reads the real ore in the column under it and mines the commonest kind into the engine at a pace set by how much there is, unloaded too, removing nothing: simulated extraction, and rich ground lies far out.",
+          "role": "Choose an ore on the panel. The drill reads the same 13×13 column as the scanner. Six blocks of a kind suffice. Base yield is one item per minute per three blocks, capped at 120. The ore stays in place. Cached production runs unloaded and feeds Create logistics.",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "sits on ore-rich ground, one miner to a patch; deposits from the Frontier ring out"},
+            {"from": "satiscraftory:scanner", "via": "place", "what": "survey the drill position before building", "optional": true},
             {"from": "manifold:engine", "via": "hook", "what": "runs on the measured clock while unloaded"},
             {"from": "satiscraftory:power", "via": "power", "what": "50 kW from the engine grid"},
             {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 6 materials: steel, screws, echo shards"},
@@ -82,7 +86,7 @@
             {"from": "createaddition:rolling", "via": "material", "what": "copper wire in the cable and poles"},
             {"from": "manifold:engine", "via": "hook", "what": "the engine's power grid"},
             {"from": "satiscraftory:build_gun", "via": "gate", "what": "placed with the build gun for Act 6 materials"},
-            {"from": "manifold:grid_interface", "via": "power", "what": "FE from the Act 7 network", "optional": true},
+            {"from": "manifold:grid_interface", "via": "power", "what": "FE from the electrical grid", "optional": true},
             {"from": "tfmg:industry", "via": "material", "what": "TFMG's rebar (#c:rods/steel) in the power pole and the miner"}
           ]}
       }

@@ -15052,7 +15052,7 @@
   "betteradvancements.criterion.exile_core:mining/debris.c0": "Ancient debris or raw cobalt",
   "betteradvancements.criterion.exile_core:mining/debris.after": "After: Heat and Storm",
   "exile_core.adv.mining.prospect": "How much is down there",
-  "exile_core.adv.mining.prospect.desc": "Reach Mining level 45. Obtain a Resource Scanner. Mine ore or prospect for deposits to learn to read the size of a vein.",
+  "exile_core.adv.mining.prospect.desc": "Reach Mining level 45. Obtain a Resource Scanner. Choose an ore on the dial. The map shows richness by chunk and the dial shows the base yield per minute for a Miner Mk. 1 with its drill at your feet.",
   "betteradvancements.criterion.exile_core:mining/prospect.c0": "Hold a resource scanner",
   "betteradvancements.criterion.exile_core:mining/prospect.c1": "Reach Mining level 45",
   "betteradvancements.criterion.exile_core:mining/prospect.after": "After: The Warden",

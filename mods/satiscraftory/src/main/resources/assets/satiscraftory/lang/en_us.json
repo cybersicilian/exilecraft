@@ -63,5 +63,9 @@
   "satiscraftory.configuration.demolitionRefundPercent": "Demolition Refund Percent",
   "satiscraftory.configuration.generateResourceNodes": "Generate Resource Nodes",
   "satiscraftory.configuration.resourceScannerRange": "Resource Scanner Range",
+  "satiscraftory.resource_scanner.rate": "%s/min",
+  "satiscraftory.resource_scanner.claimed": "Claimed",
+  "satiscraftory.resource_scanner.unloaded": "Unread",
+  "satiscraftory.resource_scanner.detail": "Base yield underfoot at the last scan. %s ore blocks in the 13×13 column. A Miner Mk. 1 needs %s.",
   "satiscraftory.resource_scanner.no_ore_found": "No %s in the ground within range"
 }

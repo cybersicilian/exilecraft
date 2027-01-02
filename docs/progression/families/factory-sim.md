@@ -43,12 +43,13 @@ no special node blocks: ore is the world's ore.
   its own depths, and on the ground above a **tell**: a boulder of the host rock (cobblestone and stone, or cobbled
   deepslate and deepslate) with the ore showing through, sunk into the ground, so rich ground is read from the surface.
   `check_datapacks.py` fails a deposit held nearer spawn than the Frontier. The Nether has none.
+- **Yield preview (#3871).** At Mining 45 a pulse also samples the selected ore in the 13×13 column below the player's feet. Stand where the drill head will go and rescan after moving. The dial shows the base rate per minute before speed upgrades. Hover for the block count and six-block minimum. Claimed means a loaded miner overlaps the column. Unread means part of the column is unloaded. The server checks the same ground and overlap rules as placement.
 - **The scanner is a map filter (#1271).** The resource scanner's radial lists the kinds of ore; a scan counts that
   ore in every loaded chunk within 16 chunks from each section's palette (nothing loaded, nothing walked block by block)
   and the HUD draws the counts top-down, north up (`ResourceScanMap`), and marks chunks with at least twice the median
   on its bearing bar (`RichnessMap`). The pack has no world-map mod with an overlay API, so the scanner draws its own;
   a filter on the Wilderness minimap is #1329.
-- **Presence first, richness at Act 6 (#2370).** Seeing the unseen is Act 6's signature (prospecting), so at Act 1 the
+- **Presence first, richness at Act 6 (#2370).** Seeing the unseen is Act 6's signature (prospecting), so at Act 4 the
   scanner says only which chunks hold the kind: every such chunk shades alike and none is marked rich
   (`RichnessMap.presence`). From Mining 45, where Act 6's band starts and the prospector's pick reads a vein's size,
   the same scan reads the counts, beside IE's core sample. The rule is Satiscraftory's `ScanReading` hook, installed by
@@ -70,18 +71,19 @@ by hand works the same. MineTorio's kept pieces were already plain bench recipes
 
 | Piece | Verdict | Act | Lens and verb |
 | --- | --- | --- | --- |
-| Resource scanner | Keep (counts one kind of ore per loaded chunk and draws a richness map; its shader is adapted from Scannable, credited) | 1 | knowledge: read the ground |
-| Build gun | Keep (places a crafted building from your inventory at reach, lays lane belts in a line; demolish refunds the building) | 2 | build: place at range |
+| Resource scanner | Select an ore to see its presence by chunk. Mining 45 adds richness and the base yield underfoot. | 4 | Survey a drill site |
+| Grid interface | Exchange Manifold power and FE in either direction at 2 kW per FE/t, up to 1,000 FE/t. | 6 | Connect a factory to the electrical grid |
+| Build gun | Keep (places a crafted building from your inventory at reach; demolish refunds the building) | 2 | build: place at range |
 | Miner on rich ground | Keep: reads the real ore under it and mines the kind the player picks (sneak-use cycles; the commonest by default) at a pace set by its count (built, #1271) | 6 | tech: simulated extraction |
 | Container (rate-limited bridge) | Keep: the engine's edge to chests, Create funnels and AE2 | 6 | tech |
 | Biomass burner | Keep: the engine grid's first generator, fed from the fuel table's organic fuels | 6 | husbandry: burn the harvest |
 | Power poles and cables | Keep: the engine's grid (W, FE at its edges); IE overhead wire stays Acts 3-6 | 6 | tech: simulated power |
 | Transmission tower (#1351) | Keep: the grid's long span. Steel, 8 blocks tall, 2 connections; a cable between two towers spans 128 blocks, any other span stays 32 (`PowerLinkable.getMaxCableSpan`, the shorter end wins). Poles and towers relay MineTorio's red and green circuit wires as far as their power span (Exile Compat `minetorio.CircuitRelays`, `#exile_core:circuit_relays`); circuits never touch rotation directly | 6 | tech: carry the grid far |
-| Lane belts, splitters, mergers | Keep (Ian: lanes from Act 7). Three marks, 60, 120 and 270 items a minute, at Acts 7, 8 and 9 (Ian, 2026-12-01, by card: belt marks stay as tiers) | 7 | tech: simulated long-haul throughput |
+| Item transport | Create belts, funnels, tunnels and arms serve the factory ports. | 0–9 | Move stock |
 | Machine (constructor) | Keep, recipes from pack data; its recipe menu stays until stations pick recipes by out-crate sample (#693) | 7 | tech |
 | Its resource nodes | Cut: miners read real ore and deposits form far out (#1271). Its worldgen stays off; node blocks kept for old worlds (no items) | - | |
 | Its plates, rods, wire | Merge into `#c:plates/iron`, `#c:rods/iron`, `#c:plates/copper`, `#c:wires/copper` (built; Almost Unified folds and hides them) | - | |
-| Its screws, cable | Keep: screws (no live screw; `tfmg:screw` is cut) pay miner and belt Mk2 costs; the cable is the grid's power link | 6 | tech |
+| Its screws, cable | Keep: screws (no live screw; `tfmg:screw` is cut) pay miner and machine costs; the cable is the grid's power link | 6 | tech |
 | Its tier unlocks | Cut: research does it (below). Built: every building is in reach; the buildings' bench recipes in each act's materials are the gate | - | |
 | Its flat MW power | Cut: W and FE (#35) | - | |
 
@@ -138,13 +140,13 @@ New rows by act. Act 6, the thinnest act per level (#1092), takes the engine's f
 | Act | New |
 | --- | --- |
 | 0 | Unloaded Create lines keep running at measured rates |
-| 1 | The lab and brass kits; resource scanner (which kinds of ore lie where; richness from Mining 45, Act 6, #2370); the planner |
+| 1 | The lab and brass kits; the planner |
 | 2 | Build gun; Shardglass kits |
 | 3 | Small biters and their nests wake where the air is bad; withered leaves; gearwork kits; stone walls, gates, the gun turret and firearm magazines, land mines, repair packs |
-| 4 | Combinators and numeric signals; medium biters and spitters; foundry kits; the radar (Create Things and Misc's, the pack's one) |
+| 4 | Resource scanner at Engineering 22; combinators and numeric signals; medium biters and spitters; foundry kits; the radar (Create Things and Misc's, the pack's one) |
 | 5 | Worms, chargers and burrowers; defender capsules; the flamethrower turret (light oil from biodiesel), piercing magazines |
-| 6 | Bombardiers; miner on rich ground (deposits from the Frontier out), container, biomass burner, power poles (the engine's grid); big biters; distractor capsules; echo kits; echo cores (#1116); the roboport, logistic and construction robots, the five logistic chests, the laser turret |
-| 7 | Lane belts, splitters, mergers, constructor; biter dimension, its flyers and the queen; behemoths and tankers; Smog Night; destroyer capsules; star kits; geothermal vents (#1118); breakers (#1117); the artillery turret, its shells and remote |
+| 6 | Bombardiers; miner on rich ground (deposits from the Frontier out), container, biomass burner, power poles and Grid Interface at Engineering 38; big biters; distractor capsules; echo kits; echo cores (#1116); the roboport, logistic and construction robots, Create depots with filtered requests, the laser turret |
+| 7 | Constructor; biter dimension, its flyers and the queen; behemoths and tankers; Smog Night; destroyer capsules; star kits; geothermal vents (#1118); breakers (#1117); the artillery turret, its shells and remote |
 | 8 | The overmind; seal kits |
 | 9 | Spidertron; orbit kits; factory halls run on the engine |
 

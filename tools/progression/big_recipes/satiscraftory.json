@@ -1,7 +1,27 @@
 {
  "mod": "satiscraftory",
- "about": "Act 6 factory buildings. One paid assembly per placement. Bench and mechanical routes share the component layout and output count. The gun and demolition use building_costs.",
+ "about": "Act 4 surveying and Act 6 factory buildings. One paid assembly per placement. Bench and mechanical routes share the component layout and output count. The gun and demolition use building_costs.",
  "recipes": [
+  {
+   "item": "satiscraftory:resource_scanner",
+   "id": "satiscraftory:resource_scanner",
+   "new": true,
+   "pattern": [
+    " BQ ",
+    "ICPI",
+    " W B"
+   ],
+   "key": {
+    "B": "#c:plates/brass",
+    "Q": "create:polished_rose_quartz",
+    "I": "#c:plates/iron",
+    "C": "exile_core:brass_compass",
+    "P": "createaddition:capacitor",
+    "W": "#c:wires/copper"
+   },
+   "category": "misc",
+   "why": "Set the compass and capacitor between iron cheeks. A polished rose quartz pickup reads the ground through the brass housing."
+  },
   {
    "item": "satiscraftory:miner_mk1",
    "id": "satiscraftory:miner_mk1",

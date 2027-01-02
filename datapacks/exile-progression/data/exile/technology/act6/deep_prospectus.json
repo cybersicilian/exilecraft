@@ -1,5 +1,5 @@
 {
-  "_comment": "Act 6 capstone (deep_prospectus, #3258): Act 6's Space Elevator batch: echo-grade industrial scale \u2014 Manifold containers, roboports and vein excavators. Written by gen_research.py from research.json.",
+  "_comment": "Act 6 capstone (deep_prospectus, #3258): Act 6's Space Elevator batch: echo-grade industrial scale \u2014 Manifold containers, grid interfaces, roboports and vein excavators. Written by gen_research.py from research.json.",
   "prerequisites": [
     "exile:act6/accessories",
     "exile:act6/create_core",
@@ -7,6 +7,7 @@
     "exile:act6/immersive_engineering",
     "exile:act6/machine_internals",
     "exile:act6/twilight",
+    "exile:act6/vehicles",
     "exile:act6/workshop"
   ],
   "ingredients": [
@@ -22,6 +23,7 @@
   "unlocks": [
     "immersiveengineering:excavator",
     "manifold:container",
+    "manifold:grid_interface",
     "minetorio:roboport"
   ],
   "order": 699

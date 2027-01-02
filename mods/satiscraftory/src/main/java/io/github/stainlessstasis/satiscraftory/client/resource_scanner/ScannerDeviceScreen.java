@@ -3,7 +3,9 @@ package io.github.stainlessstasis.satiscraftory.client.resource_scanner;
 import io.github.stainlessstasis.manifold.client.util.GuiRenderUtils;
 import io.github.stainlessstasis.satiscraftory.Satiscraftory;
 import io.github.stainlessstasis.satiscraftory.client.panel.PanelDraw;
+import io.github.stainlessstasis.manifold.client.factory_component_screen.FactoryScreen;
 import io.github.stainlessstasis.satiscraftory.factory_component.miner.OreChoice;
+import io.github.stainlessstasis.satiscraftory.factory_component.miner.OreRichness;
 import io.github.stainlessstasis.satiscraftory.network.clientbound.ResourceScanResultPacket;
 import io.github.stainlessstasis.satiscraftory.network.serverbound.SelectScanTargetPacket;
 import io.github.stainlessstasis.satiscraftory.resource_scan.OreKinds;
@@ -24,7 +26,7 @@ import java.util.List;
  * tube on the left where the last scan's richness map glows ({@link ResourceScanMap}), and on the right a brass dial
  * ringed with every kind of ore (each kind's own ore block) round a knurled selector knob. Click a kind on the ring, or
  * click or scroll the knob to turn it, and the device scans for that kind: a clack, the knob swings to it, the sweep
- * lamp lights and the map comes in as a ring sweeping out across the tube. No words or numbers; a kind's name is its
+ * lamp lights and the map comes in as a ring sweeping out across the tube. The dial shows the local yield. A kind's name is its
  * tooltip.
  */
 public class ScannerDeviceScreen extends Screen {
@@ -67,12 +69,35 @@ public class ScannerDeviceScreen extends Screen {
             ResourceScanMap.draw(g, left + TUBE_X, top + TUBE_Y, TUBE_SIZE, minecraft.player, now);
         }
         drawDial(g);
+        drawYield(g, mouseX, mouseY);
         if (now - ClientResourceScanState.getReceivedAtMillis() < LAMP_MS) {
             g.fill(left + LAMP_X - 2, top + LAMP_Y - 2, left + LAMP_X + 3, top + LAMP_Y + 3, LAMP_LIT);
             g.fill(left + LAMP_X - 1, top + LAMP_Y - 1, left + LAMP_X, top + LAMP_Y, LAMP_HI);
         }
         int hovered = kindAt(mouseX - left, mouseY - top);
         if (hovered >= 0) g.renderTooltip(font, kinds.get(hovered).icon().getHoverName(), mouseX, mouseY);
+    }
+
+    /** The reading belongs to the last pulse, centred on the proposed drill head at the player's feet. */
+    private void drawYield(GuiGraphics g, int mouseX, int mouseY) {
+        ResourceScanResultPacket scan = ClientResourceScanState.getScan();
+        if (scan == null || !scan.kind().equals(selected) || !ClientResourceScanState.isActive()) return;
+        int ore = scan.localOre();
+        if (ore == OreRichness.PRESENCE_ONLY) return;
+        Component reading = switch (ore) {
+            case OreRichness.CLAIMED -> Component.translatable("satiscraftory.resource_scanner.claimed");
+            case OreRichness.UNLOADED -> Component.translatable("satiscraftory.resource_scanner.unloaded");
+            default -> Component.translatable("satiscraftory.resource_scanner.rate",
+                    FactoryScreen.formatRate(OreRichness.itemsPerMinute(ore)));
+        };
+        int x = left + DIAL_X, y = top + 113;
+        g.fill(x - 35, y - 3, x + 35, y + 11, 0xFF231B11);
+        g.drawCenteredString(font, reading, x, y, LAMP_HI);
+        if (Math.abs(mouseX - x) <= 35 && mouseY >= y - 3 && mouseY < y + 11) {
+            Component detail = ore < 0 ? reading : Component.translatable("satiscraftory.resource_scanner.detail",
+                    ore, OreRichness.MIN_ORE);
+            g.renderTooltip(font, detail, mouseX, mouseY);
+        }
     }
 
     /** The ring of kinds (each its ore block, small), the chosen one glowing, and the knob turned to it. */

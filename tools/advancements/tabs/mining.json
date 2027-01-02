@@ -211,7 +211,7 @@
       ],
       "icon": "satiscraftory:resource_scanner",
       "title": "How much is down there",
-      "description": "Reach Mining level 45. Obtain a Resource Scanner. Mine ore or prospect for deposits to learn to read the size of a vein.",
+      "description": "Reach Mining level 45. Obtain a Resource Scanner. Choose an ore on the dial. The map shows richness by chunk and the dial shows the base yield per minute for a Miner Mk. 1 with its drill at your feet.",
       "criteria": [
         {
           "kind": "have",

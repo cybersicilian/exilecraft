@@ -91,7 +91,7 @@ public class MinerBlock extends ProducerBlock implements Multiblock<MinerBlock> 
     }
 
     /** A loaded miner whose column overlaps the one centred on {@code drill}, or null: one miner to a patch of ground. */
-    private static @Nullable BlockPos minerReadingNear(Level level, BlockPos drill) {
+    static @Nullable BlockPos minerReadingNear(Level level, BlockPos drill) {
         int reach = 2 * GroundScan.RADIUS + 1;
         for (int cx = SectionPos.blockToSectionCoord(drill.getX() - reach - 8); cx <= SectionPos.blockToSectionCoord(drill.getX() + reach + 8); cx++) {
             for (int cz = SectionPos.blockToSectionCoord(drill.getZ() - reach - 8); cz <= SectionPos.blockToSectionCoord(drill.getZ() + reach + 8); cz++) {

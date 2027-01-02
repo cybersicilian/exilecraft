@@ -2857,7 +2857,7 @@
     {
      "to": "manifold:machines",
      "via": "material",
-     "what": "nickel plates in the constructor, merger and grid interface"
+     "what": "nickel plates in the constructor"
     },
     {
      "to": "minetorio:dimension",
@@ -6634,7 +6634,12 @@
     {
      "to": "manifold:grid_interface",
      "via": "gate",
-     "what": "Engineering 46"
+     "what": "Engineering 38"
+    },
+    {
+     "to": "satiscraftory:scanner",
+     "via": "gate",
+     "what": "Engineering 22 to craft, Mining 45 for yield"
     },
     {
      "to": "minetorio:dimension",
@@ -16186,7 +16191,7 @@
     {
      "to": "satiscraftory:scanner",
      "via": "material",
-     "what": "brass and iron plates"
+     "what": "brass and iron plates and polished rose quartz"
     },
     {
      "to": "satiscraftory:build_gun",
@@ -19476,41 +19481,6 @@
      "from": "exile_core:food",
      "via": "hook",
      "what": "calories and spoilage",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
-  },
-  {
-   "id": "satiscraftory:scanner",
-   "family": "factory-sim",
-   "mod": "satiscraftory",
-   "modName": "Satiscraftory",
-   "name": "Resource scanner",
-   "pillar": "explore",
-   "act": 1,
-   "role": "Counts one kind of ore per loaded chunk round you and draws it as a top-down richness map, marking the chunks that stand out (a deposit under its surface tell) on its bearing bar.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "minecraft:terrain",
-     "via": "place",
-     "what": "the ores and rich deposits it reads",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:processing",
-     "via": "material",
-     "what": "brass and iron plates",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "the workbench",
      "known": true,
      "optional": false
     }
@@ -23460,6 +23430,16 @@
     },
     {
      "to": "manifold:grid_interface",
+     "via": "power",
+     "what": "FE from the electrical grid"
+    },
+    {
+     "to": "manifold:grid_interface",
+     "via": "part",
+     "what": "capacitors and copper wire"
+    },
+    {
+     "to": "satiscraftory:scanner",
      "via": "part",
      "what": "a capacitor and copper wire"
     },
@@ -24334,6 +24314,11 @@
      "to": "light_bulb_addon_create_crafts_and__addions:high_voltage",
      "via": "part",
      "what": "an IE MV connector in every pylon arm"
+    },
+    {
+     "to": "manifold:grid_interface",
+     "via": "part",
+     "what": "the transformer and LV relays"
     }
    ]
   },
@@ -26100,6 +26085,61 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "satiscraftory:scanner",
+   "family": "factory-sim",
+   "mod": "satiscraftory",
+   "modName": "Satiscraftory",
+   "name": "Resource scanner",
+   "pillar": "explore",
+   "act": 4,
+   "role": "Choose an ore to see which loaded chunks contain it. At Mining 45 the map shows richness and the dial previews the base Mk. 1 yield per minute underfoot. The 13×13 sample flags claimed ground or an unloaded edge. Rescan after moving.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "the ores and rich deposits it reads",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:processing",
+     "via": "material",
+     "what": "brass and iron plates and polished rose quartz",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createaddition:power",
+     "via": "part",
+     "what": "a capacitor and copper wire",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 22 to craft, Mining 45 for yield",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the workbench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "satiscraftory:miner",
+     "via": "place",
+     "what": "survey the drill position before building"
+    }
+   ]
   },
   {
    "id": "simulated:sensors",
@@ -28457,6 +28497,68 @@
    ]
   },
   {
+   "id": "manifold:grid_interface",
+   "family": "factory-sim",
+   "mod": "manifold",
+   "modName": "Manifold",
+   "name": "Grid interface",
+   "pillar": "power",
+   "act": 6,
+   "role": "Transfers power both ways between the Manifold grid and FE at 2 kW per FE/t. Connect a biomass burner to a roboport or laser turret through an FE line.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "satiscraftory:power",
+     "via": "power",
+     "what": "the engine grid's watts",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createaddition:power",
+     "via": "power",
+     "what": "FE from the electrical grid",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 38",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createaddition:power",
+     "via": "part",
+     "what": "capacitors and copper wire",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "immersiveengineering:wires",
+     "via": "part",
+     "what": "the transformer and LV relays",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "satiscraftory:power",
+     "via": "power",
+     "what": "FE from the electrical grid"
+    }
+   ]
+  },
+  {
    "id": "minecraft:bosses",
    "family": "vanilla",
    "mod": "minecraft",
@@ -28568,7 +28670,7 @@
    "name": "Miner on rich ground",
    "pillar": "make",
    "act": 6,
-   "role": "Reads the real ore in the column under it and mines the commonest kind into the engine at a pace set by how much there is, unloaded too, removing nothing: simulated extraction, and rich ground lies far out.",
+   "role": "Choose an ore on the panel. The drill reads the same 13×13 column as the scanner. Six blocks of a kind suffice. Base yield is one item per minute per three blocks, capped at 120. The ore stays in place. Cached production runs unloaded and feeds Create logistics.",
    "gap": "",
    "takes": [
     {
@@ -28577,6 +28679,13 @@
      "what": "sits on ore-rich ground, one miner to a patch; deposits from the Frontier ring out",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "satiscraftory:scanner",
+     "via": "place",
+     "what": "survey the drill position before building",
+     "known": true,
+     "optional": true
     },
     {
      "from": "manifold:engine",
@@ -28664,7 +28773,7 @@
     {
      "from": "manifold:grid_interface",
      "via": "power",
-     "what": "FE from the Act 7 network",
+     "what": "FE from the electrical grid",
      "known": true,
      "optional": true
     },
@@ -29358,61 +29467,6 @@
    ]
   },
   {
-   "id": "manifold:grid_interface",
-   "family": "factory-sim",
-   "mod": "manifold",
-   "modName": "Manifold",
-   "name": "Grid interface",
-   "pillar": "power",
-   "act": 7,
-   "role": "The engine grid's FE edge (#35): watts in and out at 2,000 W per FE/t each way, so the engine grid and the Act 7 FE network feed each other, unloaded too.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "satiscraftory:power",
-     "via": "power",
-     "what": "the engine grid's watts",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "oritech:power",
-     "via": "power",
-     "what": "FE from the Act 7 network",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "the engineering bench",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "createaddition:power",
-     "via": "part",
-     "what": "a capacitor and copper wire",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "satiscraftory:power",
-     "via": "power",
-     "what": "FE from the Act 7 network"
-    }
-   ]
-  },
-  {
    "id": "manifold:machines",
    "family": "factory-sim",
    "mod": "manifold",
@@ -29461,7 +29515,7 @@
     {
      "from": "chemlib:elements",
      "via": "material",
-     "what": "nickel plates in the constructor, merger and grid interface",
+     "what": "nickel plates in the constructor",
      "known": true,
      "optional": false
     }
@@ -30119,11 +30173,6 @@
      "to": "exile_core:daylight_breeder",
      "via": "material",
      "what": "lithium, from the advanced battery's road"
-    },
-    {
-     "to": "manifold:grid_interface",
-     "via": "power",
-     "what": "FE from the Act 7 network"
     },
     {
      "to": "oritech:machines",
@@ -34261,7 +34310,7 @@
  "stats": {
   "matrix": {
    "subsystems": 541,
-   "links": 1858,
+   "links": 1862,
    "mods": 267
   },
   "ledger": {
@@ -34283,7 +34332,7 @@
     "1": {
      "keep": 2865,
      "merge": 238,
-     "recipe": 443,
+     "recipe": 442,
      "hide": 466,
      "loot": 49,
      "cut": 20,
@@ -34310,7 +34359,7 @@
      "loot": 140,
      "merge": 101,
      "keep": 1225,
-     "recipe": 232,
+     "recipe": 233,
      "hide": 112,
      "worldgen": 17,
      "cut": 5,
@@ -34378,7 +34427,7 @@
      "keep": 488,
      "retag": 1,
      "loot": 30,
-     "recipe": 66,
+     "recipe": 67,
      "gate": 26,
      "worldgen": 7,
      "hook": 5,
@@ -34390,7 +34439,7 @@
      "keep": 517,
      "loot": 36,
      "hide": 137,
-     "recipe": 142,
+     "recipe": 141,
      "worldgen": 5,
      "hook": 3,
      "gate": 45,
@@ -34573,10 +34622,10 @@
      "4": 1
     },
     "factory-sim": {
-     "7": 50,
-     "4": 19,
-     "1": 24,
-     "6": 30,
+     "7": 49,
+     "4": 20,
+     "1": 23,
+     "6": 31,
      "3": 25,
      "5": 15,
      "8": 5,

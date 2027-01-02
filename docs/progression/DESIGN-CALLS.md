@@ -18910,3 +18910,9 @@ A traveller can find their party from the first atlas. The compass supplies head
   and a spouted template. The bookshelf and lapis make the Enchanter, the press and iron make the Forger.
 - Research teaches the parts a player crafts. Placed bevel arrangements, old coaxial blocks and internal
   gear footprints are excluded. The usual kit formula counts 161 unlocks in Act 1 and 73 in Act 2.
+
+## Resource Survey and Grid Interface (#3871)
+
+The Resource Scanner uses Act 4 polished rose quartz, a brass compass and a capacitor at Engineering 22. The first reading shows ore presence. Mining 45 adds a map of richness and the base yield for a drill head at the survey position. The server samples the actual column once per pulse.
+
+The Grid Interface uses an Immersive Engineering transformer, LV relays, capacitors and steel components at Engineering 38 in Act 6. The first biomass grid can now supply the outpost's FE devices. Deep Prospectus teaches the pattern alongside the roboport.

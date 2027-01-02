@@ -3489,7 +3489,7 @@
   "exile_frontier.adv.warden.core_sample.desc": "Use a Core Sample Drill to pull up a core sample. It says which mineral vein lies under the chunk before you dig.",
   "betteradvancements.criterion.exile_frontier:warden/core_sample.c0": "A core sample",
   "exile_frontier.adv.warden.rich_ground": "How much is down there",
-  "exile_frontier.adv.warden.rich_ground.desc": "Reach Mining level 45. Obtain a Resource Scanner. Mine ore or prospect for deposits to train Mining. The scanner shows the size and location of a deposit.",
+  "exile_frontier.adv.warden.rich_ground.desc": "Reach Mining level 45. Obtain a Resource Scanner. Choose an ore on the dial. The map shows richness by chunk and the dial shows the base yield per minute for a Miner Mk. 1 with its drill at your feet.",
   "betteradvancements.criterion.exile_frontier:warden/rich_ground.c0": "A resource scanner",
   "betteradvancements.criterion.exile_frontier:warden/rich_ground.c1": "Reach Mining level 45",
   "exile_frontier.adv.warden.excavator": "Strike a Seam",
