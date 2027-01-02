@@ -2,6 +2,7 @@ package com.cybersicilian.exile_legends.realm;
 
 import com.cybersicilian.exile_core.world.prep.WorldPrep;
 import com.cybersicilian.exile_legends.realm.client.RealmMapLayer;
+import net.minecraft.world.level.GameRules;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -15,6 +16,9 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * on the atlas (R1, {@link RealmMap}).
  */
 public final class RealmInit {
+    static final GameRules.Key<GameRules.BooleanValue> SKIP_HISTORY = GameRules.register("exileSkipHistory",
+            GameRules.Category.MISC, GameRules.BooleanValue.create(false));
+
     private RealmInit() {}
 
     public static void init(IEventBus modBus) {

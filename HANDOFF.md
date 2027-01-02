@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · Skip History.** New worlds can skip the pre-Wake survey and simulation via More → Game Rules → Miscellaneous. The default keeps history enabled. Source checks passed for the creation and retry guards. Uncompiled under the shared build policy.
+
 **2027-01-02 · Nightly .10 Loot · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The private .10 server went from 82 loot parse errors to 20 after restoring 52 block drops and 10 flint entries, then to zero after guarding the 20 optional Seamless Ores drops. F01-16 passed the provider guard. Seattle still has the published .10 package. Continue the private gameplay checks under the single release queue and keep .11 separate.
 
 **2027-01-02 · Open Production** through 460cbe4092. Offline rules passed 2,924 with four skipped. All 10,155 Java sources type-checked. Playtest pending.

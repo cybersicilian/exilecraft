@@ -235,6 +235,10 @@ pack's own roster, live beasts at their lairs and on-screen raids are #1694.
 
 ## At world creation
 
+Choose **More → Game Rules → Miscellaneous → Skip History** when creating a world to skip the land survey
+and the centuries before the Wake. The rule (`exileSkipHistory`) defaults to off. It applies only before the first
+history attempt. Changing it later preserves both completed histories and pending retries.
+
 1. **World plan** (pure, from the seed): rings, regions on the ball, drainage, ore table, cave plan, potential
    structure starts. Already computed by Exile Wilderness; nothing generates chunks.
 2. **Features** per Land from that plan (adapter in Exile Wilderness, records in `libs/exile-rules`).

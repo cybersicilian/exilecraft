@@ -62,7 +62,9 @@ final class RealmHistory {
         RealmData data = RealmData.get(server);
         if (data.made().isPresent() || ExileServices.sim().status().state() == SimService.State.OFF) return;
         if (!data.owed()) {
-            if (server.overworld().getGameTime() > 0) return;   // began without one
+            // The creation choice only applies before the first attempt. An interrupted survey still resumes.
+            var level = server.overworld();
+            if (level.getGameTime() > 0 || level.getGameRules().getBoolean(RealmInit.SKIP_HISTORY)) return;
             data.owe();
         }
         STAGE.begin();
