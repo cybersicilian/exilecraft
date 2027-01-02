@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat.client;
 import com.cybersicilian.exile.rules.spellcraft.Weave;
 import com.cybersicilian.exile.rules.spellcraft.Weave.Supply;
 import com.cybersicilian.exile_core.compat.ars.ForgeStock;
+import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
 import java.util.*;
 import java.util.stream.Collectors;
 import net.minecraft.client.gui.Font;
@@ -21,7 +22,7 @@ record ForgeBill(List<ItemStack> stacks, String hint, boolean ready, List<Resour
     static ForgeBill read(Player player, Weave draft, String original) {
         var due = ForgeStock.due(player, draft, original);
         if (due.isEmpty()) return new ForgeBill(List.of(), "No new materials.", true, List.of());
-        int[] plan = ForgeStock.plan(player, due);
+        var plan = ForgeStock.plan(player, due, NearbyPanel.supplies());
         var stacks = new ArrayList<ItemStack>();
         var lines = new ArrayList<String>();
         for (var supply : Supply.values()) {
@@ -32,10 +33,10 @@ record ForgeBill(List<ItemStack> stacks, String hint, boolean ready, List<Resour
             lines.add(count + " × " + (names.isEmpty() ? "Unavailable" : names));
             if (plan == null) stacks.add(example(supply).copyWithCount(count));
         }
-        String summary = "Bring plain supplies in your inventory.";
+        String summary = "Use plain supplies from your inventory or nearby storage.";
         if (plan != null) {
-            for (int slot : plan) {
-                var part = player.getInventory().items.get(slot);
+            for (var pick : plan) {
+                var part = pick.item();
                 var same = stacks.stream().filter(s -> s.is(part.getItem())).findFirst();
                 if (same.isPresent()) same.get().grow(1);
                 else stacks.add(part.copyWithCount(1));
@@ -46,7 +47,7 @@ record ForgeBill(List<ItemStack> stacks, String hint, boolean ready, List<Resour
         if (due.contains(Supply.THREAD))
             lines.add("Spout 13 mB of Liquid Resonance onto Magebloom Fiber, infuse string in a Mana Pool or press canvas with 8 Arcane Essence.");
         return new ForgeBill(List.copyOf(stacks), summary + "\n" + String.join("\n", lines), plan != null,
-                plan == null ? List.of() : ForgeStock.identities(player, plan));
+                plan == null ? List.of() : plan.stream().map(ForgeStock.Pick::id).toList());
     }
 
     void draw(GuiGraphics g, Font font, int left, int top, int width) {

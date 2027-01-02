@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile_core.storage.nearby.NearbySupplies;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -101,11 +102,14 @@ public final class Ropes {
         Item used = player.getItemInHand(hand).getItem();
         if (!player.getAbilities().instabuild) {
             int have = cordageIn(player.getInventory());
-            if (have < cost) {
-                Cue.want(player, pos, Cue.of(StockpileRegistry.CORDAGE));
-                return;
+            try (var nearby = new NearbySupplies(player)) {
+                if (!nearby.reserve(s -> s.is(StockpileRegistry.CORDAGE) && s.getComponentsPatch().isEmpty(), cost - have)) {
+                    Cue.want(player, pos, Cue.of(StockpileRegistry.CORDAGE));
+                    return;
+                }
+                used = consume(player, hand, Math.min(cost, have));
+                nearby.commit();
             }
-            used = consume(player, hand, cost);
         }
         from.addRope(new StickPostBlockEntity.Rope(pos.immutable(), cost, used));
         here.addRope(new StickPostBlockEntity.Rope(a, cost, used));

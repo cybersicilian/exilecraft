@@ -171,6 +171,9 @@ public final class NearbyStorage {
                         publish(p, radius, contents(p, radius), !m.refresh());
                     }
                 }))
+                .playToServer(GridTopUp.TYPE, GridTopUp.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p) m.fill(p);
+                }))
                 .playToServer(Take.TYPE, Take.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) take(p, m);
                 }))
@@ -212,7 +215,7 @@ public final class NearbyStorage {
         }
     }
 
-    private static void refresh(ServerPlayer p, int radius) {
+    static void refresh(ServerPlayer p, int radius) {
         publish(p, radius, contents(p, radius), false);
     }
 

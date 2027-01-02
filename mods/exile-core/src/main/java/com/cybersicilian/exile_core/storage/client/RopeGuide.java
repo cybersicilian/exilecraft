@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage.client;
 
+import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.storage.Ropes;
@@ -153,6 +154,11 @@ public final class RopeGuide {
         BlockPos a = h.post(), b = to.getBlockPos();
         RopeSpan plan = RopeSpan.between(level, from, to, h.maxSide());
         int have = Ropes.cordageIn(me.getInventory());
+        for (var entry : NearbyPanel.supplies().entrySet()) {
+            var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(entry.getKey());
+            if (item.getDefaultInstance().is(StockpileRegistry.CORDAGE))
+                have += (int) Math.min(Integer.MAX_VALUE - have, entry.getValue());
+        }
         boolean enough = me.getAbilities().instabuild || have >= plan.cost();
         boolean straight = (a.getX() == b.getX() || a.getZ() == b.getZ()) && a.distManhattan(b) >= 2;
         boolean rectangle = plan.loop() == null || plan.floor() != null;

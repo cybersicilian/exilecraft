@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.storage.nearby.NearbySupplies;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -93,7 +94,7 @@ public final class BuilderPerks {
         return p.level().getBlockState(feet).is(Blocks.SCAFFOLDING) || p.level().getBlockState(feet.below()).is(Blocks.SCAFFOLDING);
     }
 
-    /** Course by Course: the row the block is used on, along its longer run, gets its next course from the pack. */
+    /** Course by Course: the row the block is used on, along its longer run, uses carried blocks first, then nearby matches. */
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
                 || !p.isSecondaryUseActive()) return;
@@ -110,12 +111,20 @@ public final class BuilderPerks {
         if (row.size() < 2 || course.isEmpty()) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
-        if (!p.getAbilities().instabuild && count(p, held) < course.size()) {
-            Cue.want(p, pos, held.copyWithCount(1));
-            return;
+        int local = p.getAbilities().instabuild ? course.size() : count(p, held);
+        try (var nearby = new NearbySupplies(p)) {
+            if (!nearby.reserve(s -> ItemStack.isSameItemSameComponents(s, held), course.size() - local)) {
+                Cue.want(p, pos, held.copyWithCount(1));
+                return;
+            }
+            int placed = 0;
+            for (BlockPos b : course) {
+                if (level.setBlock(b, level.getBlockState(b.below()), Block.UPDATE_ALL)) placed++;
+            }
+            if (placed == 0) return;
+            if (!p.getAbilities().instabuild) take(p, held, Math.min(local, placed));
+            nearby.commitUsed(Math.max(0, placed - local));
         }
-        for (BlockPos b : course) level.setBlock(b, level.getBlockState(b.below()), Block.UPDATE_ALL);
-        if (!p.getAbilities().instabuild) take(p, held, course.size());
         level.playSound(null, pos, state.getSoundType(level, pos, p).getPlaceSound(), SoundSource.BLOCKS, 1.0f, 0.9f);
         ExileXp.awardFirst(p, Skill.named("architect"), 5.0, "course_by_course");
     }

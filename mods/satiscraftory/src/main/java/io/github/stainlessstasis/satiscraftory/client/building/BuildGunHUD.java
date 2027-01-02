@@ -214,6 +214,20 @@ public final class BuildGunHUD implements LayeredDraw.Layer {
         GuiRenderUtils.centeredText(graphics, font, name, centerX, boxTop + TITLE_PADDING_Y + labelHeight, HudColors.PRIMARY_TEXT_COLOR);
     }
 
+    private static final class Nearby {
+        static int count(CostInput input) {
+            var stock = com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel.supplies();
+            if (!input.tag()) return (int) Math.min(Integer.MAX_VALUE, stock.getOrDefault(input.id(), 0L));
+            var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, input.id());
+            var items = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+            long total = 0;
+            for (var item : items.getTagOrEmpty(tag)) {
+                total = Math.min(Integer.MAX_VALUE, total + stock.getOrDefault(items.getKey(item.value()), 0L));
+            }
+            return (int) total;
+        }
+    }
+
     private List<ItemBox> buildItemBoxes(Font font, LocalPlayer player, List<CostInput> inputs) {
         List<ItemBox> boxes = new ArrayList<>(inputs.size());
         for (CostInput ingredient : inputs) {
@@ -221,6 +235,8 @@ public final class BuildGunHUD implements LayeredDraw.Layer {
             ItemStack iconStack = new ItemStack(shown == Items.AIR ? Items.BARRIER : shown);
 
             int held = BuildGunItem.countHeld(player.getInventory(), ingredient);
+            if (net.neoforged.fml.ModList.get().isLoaded("exile_core"))
+                held += Math.min(Integer.MAX_VALUE - held, Nearby.count(ingredient));
             boolean sufficient = held >= ingredient.amount();
             Component amountText = Component.literal(held + "/" + ingredient.amount());
             int color = sufficient ? HudColors.POSITIVE_COLOR : HudColors.NEGATIVE_COLOR;

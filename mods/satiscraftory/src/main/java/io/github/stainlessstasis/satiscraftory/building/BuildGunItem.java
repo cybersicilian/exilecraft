@@ -118,13 +118,13 @@ public class BuildGunItem extends Item {
         if (buildingCostsEnabled && baseCost != null) {
             laneCost = LaneCosts.computeLaneCost(baseCost, route.length());
 
-            if (!player.isCreative() && !hasRequiredItems(player, laneCost)) {
-                Cues.want(player, clickedPos, missing(player, laneCost));
-                return InteractionResult.FAIL;
-            }
-
-            if (!player.isCreative()) {
-                consumeRequiredItems(player, laneCost);
+            try (var payment = new BuildPayment(player)) {
+                var missing = payment.missing(laneCost);
+                if (missing != null) {
+                    Cues.want(player, clickedPos, new ItemStack[]{new ItemStack(missing.displayItem(), missing.amount())});
+                    return InteractionResult.FAIL;
+                }
+                payment.commit();
             }
 
             refundShares = LaneCosts.apportionRefundShares(CostInput.refunds(laneCost), route.length());
@@ -183,11 +183,6 @@ public class BuildGunItem extends Item {
                 ? (isLaneable ? LaneCosts.perBlockFallbackCost(cost) : cost.inputs())
                 : List.of();
 
-        if (!inputs.isEmpty() && !hasRequiredItems(player, inputs)) {
-            Cues.want(player, context.getClickedPos(), missing(player, inputs));
-            return InteractionResult.FAIL;
-        }
-
         ItemStack dummyStack = new ItemStack(selected);
         BlockPlaceContext placeContext = new BlockPlaceContext(
                 context.getLevel(),
@@ -197,9 +192,15 @@ public class BuildGunItem extends Item {
                 context.getHitResult()
         );
 
-        InteractionResult result = selected.place(placeContext);
-        if (!inputs.isEmpty() && result.consumesAction() && !player.isCreative()) {
-            consumeRequiredItems(player, inputs);
+        InteractionResult result;
+        try (var payment = new BuildPayment(player)) {
+            var missing = payment.missing(inputs);
+            if (missing != null) {
+                Cues.want(player, context.getClickedPos(), new ItemStack[]{new ItemStack(missing.displayItem(), missing.amount())});
+                return InteractionResult.FAIL;
+            }
+            result = selected.place(placeContext);
+            if (result.consumesAction()) payment.commit();
         }
 
         if (result.consumesAction()) {

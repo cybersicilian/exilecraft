@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock;
 
+import com.cybersicilian.exile_core.storage.nearby.NearbySupplies;
 import com.cybersicilian.exile.rules.multiblock.BlockMatcher;
 import com.cybersicilian.exile.rules.multiblock.plan.BlockPlan;
 import com.cybersicilian.exile_core.ExileCore;
@@ -106,6 +107,14 @@ public record FrameGuide(ResourceLocation id, String family, int act, boolean fo
     public static Listing listing(ServerPlayer player) {
         int reached = Acts.of(player);
         var bag = ConstructionPlans.carried(player);
+        NearbySupplies.contents(player).forEach((id, count) -> {
+            var registries = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+            if (registries.get(id) instanceof net.minecraft.world.item.BlockItem item) {
+                String block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(item.getBlock()).toString();
+                bag.compute(block, (key, old) -> (int) Math.min(Integer.MAX_VALUE,
+                        (old == null ? 0L : old) + Math.min(Integer.MAX_VALUE, count)));
+            }
+        });
         List<FrameGuide> rows = new ArrayList<>();
         for (ResourceLocation id : MultiblockTable.INSTANCE.ids()) {
             var def = MultiblockTable.INSTANCE.get(id).orElseThrow();

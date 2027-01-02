@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.service;
 
+import com.cybersicilian.exile_core.storage.nearby.NearbySupplies;
 import com.cybersicilian.exile.rules.units.PhysicalUnits;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
@@ -171,7 +172,7 @@ final class RouteWork {
             saved(p).put(ROOT, root);
             Cue.mark(p, core);
             if (index + 1 < n) hint(p, r.name() + " · " + (index + 1) + "/" + n + " → " + step(r,index+1));
-            else p.sendSystemMessage(Component.literal(bill(r) + "\nUse again to run. The second ingredient comes from your inventory."));
+            else p.sendSystemMessage(Component.literal(bill(r) + "\nUse again to run. The second ingredient can come from nearby storage."));
             return;
         }
         long now = p.serverLevel().getGameTime();
@@ -196,22 +197,25 @@ final class RouteWork {
         }
         var extra = r.extra();
         var inventory = p.getInventory().items;
-        var feedPayment = payment(r.feed(), held, inventory);
-        var extraPayment = payment(extra, null, inventory);
-        if (feedPayment.isEmpty() || extraPayment.isEmpty()) {
-            hint(p, "Need unmodified stock · " + stack(r.feed()) + " + " + stack(extra));
-            return;
-        }
-        if (!deliver(p, core, r, points)) {
-            hint(p, r.kind() == ProductionRoutes.Kind.SERVICE
-                    ? "Fit an unused speed or efficiency cap on a compatible core"
-                    : "No eligible recipient · " + bill(r));
-            return;
-        }
-        if (!p.isCreative()) {
-            feedPayment.forEach(Debit::take);
-            extraPayment.forEach(Debit::take);
-            p.getInventory().setChanged();
+        try (var nearby = new NearbySupplies(p)) {
+            var debits = new ArrayList<Debit>();
+            var stores = p.isCreative() ? null : nearby;
+            // The route loader requires distinct feed and extra items.
+            if (!price(r.feed(), held, inventory, stores, debits) || !price(extra, null, inventory, stores, debits)) {
+                hint(p, "Need unmodified stock · " + stack(r.feed()) + " + " + stack(extra));
+                return;
+            }
+            if (!deliver(p, core, r, points)) {
+                hint(p, r.kind() == ProductionRoutes.Kind.SERVICE
+                        ? "Fit an unused speed or efficiency cap on a compatible core"
+                        : "No eligible recipient · " + bill(r));
+                return;
+            }
+            if (!p.isCreative()) {
+                debits.forEach(Debit::take);
+                p.getInventory().setChanged();
+            }
+            nearby.commit();
         }
         entry.putLong("ready", now + r.ticks());
         com.cybersicilian.exile_core.hints.ExileHints.fire(p, "exile_core:production_route", r.id());
@@ -226,11 +230,16 @@ final class RouteWork {
 
     /** Price the full order before delivery. Hold the first stack of feed and carry any overflow. */
     static List<Debit> payment(Stock cost, @Nullable ItemStack held, List<ItemStack> inventory) {
-        int remaining = cost.count();
         var bill = new ArrayList<Debit>();
+        return price(cost, held, inventory, null, bill) ? bill : List.of();
+    }
+
+    private static boolean price(Stock cost, @Nullable ItemStack held, List<ItemStack> inventory,
+                                 @Nullable NearbySupplies nearby, List<Debit> bill) {
+        int remaining = cost.count();
         if (held != null) {
             int first = Math.min(remaining, held.getMaxStackSize());
-            if (!plain(held, cost) || held.getCount() < first) return List.of();
+            if (!plain(held, cost) || held.getCount() < first) return false;
             bill.add(new Debit(held, first));
             remaining -= first;
         }
@@ -241,7 +250,7 @@ final class RouteWork {
             bill.add(new Debit(stack, used));
             remaining -= used;
         }
-        return remaining == 0 ? bill : List.of();
+        return remaining == 0 || nearby != null && nearby.reserve(stack -> plain(stack, cost), remaining);
     }
 
     static List<ItemStack> products(Stock product) {

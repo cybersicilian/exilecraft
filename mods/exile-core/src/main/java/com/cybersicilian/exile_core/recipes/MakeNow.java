@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.recipes;
 
+import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
 import com.cybersicilian.exile_core.recipes.page.Page;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,14 +22,14 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 
 /**
- * What can be made at once of what is carried: with bare hands, or on the screen the Ledger was opened over. Worked out a
+ * What can be made with supplies in reach: with bare hands, or on the screen the Ledger was opened over. Worked out a
  * little each frame, revisiting recipes affected by inventory changes. Client side.
  */
 public final class MakeNow {
     private static final long SLICE_NS = 2_000_000;
     private static final long HELD_MS = 1000;
 
-    /** Something to try: whether what is carried makes it, and what it makes. */
+    /** Something to try: whether available supplies make it, and what it makes. */
     private record Try(List<Things> in, Things out, Predicate<Screen> here, boolean dynamicFill) {}
 
     private static List<Try> tries = new ArrayList<>();
@@ -39,6 +40,7 @@ public final class MakeNow {
     private static List<Thing> held;
     private static long heldAt;
     private static Map<String, Integer> carried = Map.of();
+    private static Map<String, Integer> local = Map.of();
     private static final Map<Integer, Thing> found = new TreeMap<>();
     private static RecipeInputs inputs = new RecipeInputs();
     private static DiscoveryIndex waiting = new DiscoveryIndex();
@@ -75,7 +77,7 @@ public final class MakeNow {
         asked = null;
         crafts = false;
         held = null;
-        carried = Map.of();
+        carried = local = Map.of();
         resetMatches();
         shown = List.of();
     }
@@ -96,13 +98,20 @@ public final class MakeNow {
             reload();
             level = mc.level;
         }
-        Map<String, Integer> now = carried(screen);
+        var before = local;
+        local = carried(screen);
+        Map<String, Integer> now = new HashMap<>(local);
+        NearbyPanel.supplies().forEach((id, count) -> now.merge(id.toString(),
+                (int) Math.min(Integer.MAX_VALUE / 4, count), Integer::sum));
         if (screen != over) {
             shown = List.of();
             over = screen;
             resetMatches();
             at = 0;
-        } else if (!now.equals(carried)) inputs.changed(carried, now);
+        } else {
+            if (!now.equals(carried)) inputs.changed(carried, now);
+            if (!before.equals(local)) inputs.changed(before, local);
+        }
         carried = now;
         if (first || waiting.pending() || inputs.pending() || at < tries.size() || preparing != null) {
             boolean changed = false;
@@ -141,17 +150,26 @@ public final class MakeNow {
             else for (Things ingredient : t.in)
                 for (Thing option : ingredient.options()) inputs.uses(index, option.key());
         }
-        if (!enough(t.in) || !Known.visible(out) || !t.here.test(over)) return found.remove(index) != null;
+        if (!enough(t.in, t.dynamicFill ? local : carried) || !Known.visible(out) || !t.here.test(over)) return found.remove(index) != null;
         return found.putIfAbsent(index, out.times(1)) == null;
     }
 
-    private static boolean enough(List<Things> in) {
-        if (in.stream().anyMatch(i -> i.options().stream().noneMatch(o -> carried.getOrDefault(o.key(), 0) >= i.amount()))) return false;
-        Map<String, Integer> left = new HashMap<>(carried);
+    private static boolean enough(List<Things> in, Map<String, Integer> available) {
+        if (in.stream().anyMatch(i -> i.options().stream().noneMatch(o -> available.getOrDefault(o.key(), 0) >= i.amount()))) return false;
+        // Flexible hand ingredients must leave enough stock for exact cells.
+        if (in.size() > 1 && in.stream().allMatch(i -> i.amount() == 1)
+                && in.stream().anyMatch(i -> i.options().size() > 1)) {
+            var keys = in.stream().flatMap(i -> i.options().stream()).map(Thing::key)
+                    .filter(available::containsKey).distinct().toList();
+            int[] counts = keys.stream().mapToInt(available::get).toArray();
+            return com.cybersicilian.exile.rules.station.Bill.pick(in.size(), counts, (unit, item) ->
+                    in.get(unit).options().stream().anyMatch(o -> o.key().equals(keys.get(item)))) != null;
+        }
+        Map<String, Integer> left = new HashMap<>();
         for (Things i : in) {
-            Thing use = i.options().stream().filter(o -> left.getOrDefault(o.key(), 0) >= i.amount()).findFirst().orElse(null);
+            Thing use = i.options().stream().filter(o -> left.getOrDefault(o.key(), available.getOrDefault(o.key(), 0)) >= i.amount()).findFirst().orElse(null);
             if (use == null) return false;
-            left.merge(use.key(), (int) -i.amount(), Integer::sum);
+            left.put(use.key(), left.getOrDefault(use.key(), available.getOrDefault(use.key(), 0)) - (int) i.amount());
         }
         return true;
     }

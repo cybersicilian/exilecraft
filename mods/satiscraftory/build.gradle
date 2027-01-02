@@ -57,6 +57,7 @@ dependencies {
     // The engine: a separate mod (mods/manifold), a project in the root build. Not jar-in-jar'd: the pack
     // installs manifold.jar beside satiscraftory.jar.
     implementation project(':manifold')
+    compileOnly project(':exile-core') // Optional nearby supplies in the pack.
 
     // Plain JUnit for the rules with no Minecraft types (ore richness, the scanner's map filter, #1271).
     testImplementation platform('org.junit:junit-bom:5.11.3')

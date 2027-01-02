@@ -82,6 +82,18 @@ public final class NearbyPanel {
 
     private NearbyPanel() {}
 
+    private static long nextSupplyLook;
+
+    /** One refresh cadence shared by open recipes, plans and world previews. */
+    public static Map<ResourceLocation, Long> supplies() {
+        long now = Util.getMillis();
+        if (now >= nextSupplyLook && Minecraft.getInstance().getConnection() != null) {
+            PacketDistributor.sendToServer(new NearbyStorage.Look(true));
+            nextSupplyLook = now + 2000;
+        }
+        return contents;
+    }
+
     /** What the stockpiles and containers within reach held when last asked. */
     public static Map<ResourceLocation, Long> contents() { return contents; }
 
@@ -89,12 +101,14 @@ public final class NearbyPanel {
     public static void prefetch() {
         PacketDistributor.sendToServer(new NearbyStorage.Look());
         requests.prefetched(Util.getMillis());
+        nextSupplyLook = Util.getMillis() + 2000;
     }
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             snapshot = NearbySnapshot.EMPTY;
             requests = new NearbyRequests();
+            nextSupplyLook = 0;
             contents = Map.of();
             shown = stock = List.of();
             scan = null;

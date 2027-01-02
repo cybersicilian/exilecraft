@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
 import com.cybersicilian.exile.rules.multiblock.form.FormSearch;
+import com.cybersicilian.exile_core.storage.nearby.NearbySupplies;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.multiblock.MultiblockDefinition;
@@ -55,11 +56,6 @@ final class Deployment {
             if (key == null || count <= 0 || count > 4096) return false;
             Item item = BuiltInRegistries.ITEM.getOptional(key).orElse(null);
             if (item == null || bill.put(item, count) != null) return false;
-            int have = player.getInventory().items.stream().filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
-            if (!player.isCreative() && have < count) {
-                Cue.want(player, center, new ItemStack(item, count - have));
-                return false;
-            }
         }
         if (!level.getBlockState(center.below()).isFaceSturdy(level, center.below(), net.minecraft.core.Direction.UP)) {
             Cue.no(player, center, Why.PLACE);
@@ -71,33 +67,48 @@ final class Deployment {
         var box = vehicle.getBoundingBox();
         if (!level.getWorldBorder().isWithinBounds(box) || !level.hasChunksAt(BlockPos.containing(box.minX, box.minY, box.minZ),
                 BlockPos.containing(box.maxX, box.maxY, box.maxZ))) return false;
-        for (var entry : frame.entrySet()) {
-            if (level.getBlockState(entry.getKey()) != entry.getValue()) return false;
-        }
-        // Suppress neighbour updates until the site is committed. Restore every cell on a failed spawn.
-        for (BlockPos pos : frame.keySet()) {
-            if (!level.setBlock(pos, Blocks.AIR.defaultBlockState(), FormService.QUIET)) {
+        try (var nearby = new NearbySupplies(player)) {
+            if (!player.isCreative()) {
+                for (var part : bill.entrySet()) {
+                    Item item = part.getKey();
+                    int have = player.getInventory().items.stream().filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
+                    int missing = Math.max(0, part.getValue() - have);
+                    if (!nearby.reserve(s -> s.is(item) && s.getComponentsPatch().isEmpty(), missing)) {
+                        Cue.want(player, center, new ItemStack(item, missing));
+                        return false;
+                    }
+                    part.setValue(part.getValue() - missing);
+                }
+            }
+            for (var entry : frame.entrySet()) {
+                if (level.getBlockState(entry.getKey()) != entry.getValue()) return false;
+            }
+            // Suppress neighbour updates until the site is committed. Restore every cell on a failed spawn.
+            for (BlockPos pos : frame.keySet()) {
+                if (!level.setBlock(pos, Blocks.AIR.defaultBlockState(), FormService.QUIET)) {
+                    restore(level, frame);
+                    return false;
+                }
+            }
+            if (!level.noCollision(vehicle) || !level.addFreshEntity(vehicle)) {
                 restore(level, frame);
+                Cue.no(player, center, Why.PLACE);
                 return false;
             }
-        }
-        if (!level.noCollision(vehicle) || !level.addFreshEntity(vehicle)) {
-            restore(level, frame);
-            Cue.no(player, center, Why.PLACE);
-            return false;
-        }
-        if (!player.isCreative()) {
-            bill.forEach((item, count) -> {
-                int left = count;
-                for (ItemStack stack : player.getInventory().items) {
-                    if (!stack.is(item)) continue;
-                    int take = Math.min(left, stack.getCount());
-                    stack.shrink(take);
-                    left -= take;
-                    if (left == 0) break;
-                }
-            });
-            player.getInventory().setChanged();
+            if (!player.isCreative()) {
+                bill.forEach((item, count) -> {
+                    int left = count;
+                    for (ItemStack stack : player.getInventory().items) {
+                        if (!stack.is(item)) continue;
+                        int take = Math.min(left, stack.getCount());
+                        stack.shrink(take);
+                        left -= take;
+                        if (left == 0) break;
+                    }
+                });
+                player.getInventory().setChanged();
+            }
+            nearby.commit();
         }
         frame.forEach((pos, state) -> level.updateNeighborsAt(pos, state.getBlock()));
         return true;

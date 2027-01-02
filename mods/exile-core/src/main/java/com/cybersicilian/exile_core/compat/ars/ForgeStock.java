@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat.ars;
 import com.cybersicilian.exile.rules.spellcraft.Weave;
 import com.cybersicilian.exile.rules.spellcraft.Weave.Supply;
 import com.cybersicilian.exile.rules.station.Bill;
+import com.cybersicilian.exile_core.storage.nearby.NearbySupplies;
 import java.util.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -35,32 +36,47 @@ public final class ForgeStock {
         return player.isCreative() ? List.of() : draft.needed(Weave.decode(original));
     }
 
-    /** Main inventory and hotbar only. Never touch worn, offhand, nested or annotated stock. */
-    public static int[] plan(Player player, List<Supply> bill) {
-        if (bill.isEmpty()) return new int[0];
-        var items = player.getInventory().items;
-        var tags = bill.stream().map(ForgeStock::role).toList();
-        int[] counts = new int[items.size()];
-        for (int i = 0; i < items.size(); i++) {
-            var stack = items.get(i);
-            if (i != player.getInventory().selected && plain(stack)) counts[i] = stack.getCount();
-        }
-        return Bill.pick(bill.size(), counts, (u, slot) -> items.get(slot).is(tags.get(u)));
+    /** One selected plain item per unit, in the order the player reviews. */
+    public record Pick(ItemStack item, int slot) {
+        public ResourceLocation id() { return BuiltInRegistries.ITEM.getKey(item.getItem()); }
     }
 
-    /** Identify each unit shown, in bill order. A reshuffled stack of the same plain item still works. */
-    public static List<ResourceLocation> identities(Player player, int[] slots) {
-        return Arrays.stream(slots).mapToObj(slot -> BuiltInRegistries.ITEM.getKey(
-                player.getInventory().items.get(slot).getItem())).toList();
+    public static List<Pick> plan(Player player, List<Supply> bill, Map<ResourceLocation, Long> nearby) {
+        if (bill.isEmpty()) return List.of();
+        var items = player.getInventory().items;
+        var tags = bill.stream().map(ForgeStock::role).toList();
+        var pool = new ArrayList<Pick>();
+        for (int i = 0; i < items.size(); i++) {
+            var stack = items.get(i);
+            if (i != player.getInventory().selected && plain(stack)) pool.add(new Pick(stack, i));
+        }
+        var seen = new HashSet<Item>();
+        for (var supply : new LinkedHashSet<>(bill)) {
+            for (var stack : choices(supply)) {
+                var pick = new Pick(stack, -1);
+                if (seen.add(stack.getItem()) && nearby.getOrDefault(pick.id(), 0L) > 0) pool.add(pick);
+            }
+        }
+        int[] counts = pool.stream().mapToInt(pick -> pick.slot >= 0 ? pick.item.getCount()
+                : (int) Math.min(bill.size(), nearby.get(pick.id()))).toArray();
+        int[] slots = Bill.pick(bill.size(), counts, (u, slot) -> pool.get(slot).item.is(tags.get(u)));
+        return slots == null ? null : Arrays.stream(slots).mapToObj(pool::get).toList();
     }
 
     static boolean pay(ServerPlayer player, Weave draft, ItemStack book, List<ResourceLocation> shown) {
         var bill = due(player, draft, Spellforge.data(book).getString("pattern"));
-        int[] slots = plan(player, bill);
-        if (slots == null || !identities(player, slots).equals(shown)) return false;
-        // Selection and debit run together on the server thread, after the quote and glyph checks.
-        for (int slot : slots) player.getInventory().items.get(slot).shrink(1);
-        if (slots.length != 0) player.getInventory().setChanged();
-        return true;
+        if (bill.size() != shown.size()) return false;
+        if (bill.isEmpty()) return true;
+        var picks = plan(player, bill, NearbySupplies.contents(player));
+        if (picks == null || !picks.stream().map(Pick::id).toList().equals(shown)) return false;
+        try (var nearby = new NearbySupplies(player)) {
+            for (var pick : picks) {
+                if (pick.slot < 0 && !nearby.reserve(s -> plain(s) && s.is(pick.item.getItem()), 1)) return false;
+            }
+            for (var pick : picks) if (pick.slot >= 0) pick.item.shrink(1);
+            nearby.commit();
+            player.getInventory().setChanged();
+            return true;
+        }
     }
 }

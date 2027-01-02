@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.storage.nearby.NearbySupplies;
 import com.cybersicilian.exile_core.lockpick.Locks;
 import com.cybersicilian.exile_core.lumber.Joinery;
 import com.cybersicilian.exile_core.world.decor.WoodPieces;
@@ -66,33 +67,40 @@ public final class BuilderPlans {
             break;
         }
         if(width<3)return false;
-        for(int row=0;row<8;row++) {
-            var start=left.relative(along,row);
-            if(!level.hasChunkAt(start) || !level.hasChunkAt(start.relative(direction,width+1))
-                    || !stone(level.getBlockState(start)) || !stone(level.getBlockState(start.relative(direction,width+1))))break;
-            var span=new LinkedHashMap<BlockPos,BlockState>();
-            for(int x=0;x<width;x++){
-                int y=rise(width,x);
-                int next=rise(width,x<width/2?x+1:x-1);
-                for(int j=y;j<=Math.max(y,next);j++){
-                    var b=start.relative(direction,x+1).above(j);
-                    if(level.isOutsideBuildHeight(b) || !mayEdit(p,b) || !level.isEmptyBlock(b)
-                            || !level.isUnobstructed(material,b,CollisionContext.empty()))return false;
-                    span.put(b,material);
+        int local = p.getAbilities().instabuild ? Integer.MAX_VALUE : blocks.getCount();
+        try (var nearby = new NearbySupplies(p)) {
+            int reserved = 0;
+            for(int row=0;row<8;row++) {
+                var start=left.relative(along,row);
+                if(!level.hasChunkAt(start) || !level.hasChunkAt(start.relative(direction,width+1))
+                        || !stone(level.getBlockState(start)) || !stone(level.getBlockState(start.relative(direction,width+1))))break;
+                var span=new LinkedHashMap<BlockPos,BlockState>();
+                for(int x=0;x<width;x++){
+                    int y=rise(width,x);
+                    int next=rise(width,x<width/2?x+1:x-1);
+                    for(int j=y;j<=Math.max(y,next);j++){
+                        var b=start.relative(direction,x+1).above(j);
+                        if(level.isOutsideBuildHeight(b) || !mayEdit(p,b) || !level.isEmptyBlock(b)
+                                || !level.isUnobstructed(material,b,CollisionContext.empty()))return false;
+                        span.put(b,material);
+                    }
                 }
+                int overflow = Math.max(0, plan.size() + span.size() - local);
+                if (!nearby.reserve(s -> ItemStack.isSameItemSameComponents(s, blocks), overflow - reserved)) break;
+                reserved = overflow;
+                plan.putAll(span);
             }
-            if(plan.size()+span.size()>blocks.getCount() && !p.getAbilities().instabuild)break;
-            plan.putAll(span);
+            if(plan.isEmpty())return false;
+            int made=0;
+            for(var entry:plan.entrySet()){
+                var b=entry.getKey();
+                if(!level.isEmptyBlock(b) || !level.setBlockAndUpdate(b,entry.getValue()))break;
+                BuiltWork.record(p,b);
+                made++;
+            }
+            if (!p.getAbilities().instabuild) blocks.shrink(Math.min(made, local));
+            nearby.commitUsed(Math.max(0, made - local));
+            return made>0;
         }
-        if(plan.isEmpty())return false;
-        int made=0;
-        for(var entry:plan.entrySet()){
-            var b=entry.getKey();
-            if(!level.isEmptyBlock(b) || !level.setBlockAndUpdate(b,entry.getValue()))break;
-            BuiltWork.record(p,b);
-            made++;
-        }
-        if(!p.getAbilities().instabuild)blocks.shrink(made);
-        return made>0;
     }
 }

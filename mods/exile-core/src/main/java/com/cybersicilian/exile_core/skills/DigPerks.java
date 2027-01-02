@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.storage.nearby.NearbySupplies;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.api.OffhandUse;
@@ -135,8 +136,12 @@ public final class DigPerks {
             ItemStack wanted = new ItemStack(fill.getBlock());
             ItemStack supply = p.getInventory().items.stream().filter(i -> ItemStack.isSameItemSameComponents(i,wanted))
                     .findFirst().orElse(ItemStack.EMPTY);
-            if (supply.isEmpty() || !level.setBlockAndUpdate(pos,fill)) continue;
-            supply.shrink(1);
+            try (var nearby = new NearbySupplies(p)) {
+                if (supply.isEmpty() && !nearby.reserve(s -> ItemStack.isSameItemSameComponents(s, wanted), 1)) continue;
+                if (!level.setBlockAndUpdate(pos, fill)) continue;
+                if (!supply.isEmpty()) supply.shrink(1);
+                nearby.commit();
+            }
             dug.remove(d);
             filled++;
         }
