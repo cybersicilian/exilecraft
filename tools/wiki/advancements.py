@@ -72,14 +72,10 @@ class Atlas:
                 if rid in self.nodes:
                     raise ValueError(f"Duplicate advancement {rid}")
                 node = read(data / "advancement" / (rid.split(":")[1] + ".json"))
-                # The pack pins upstream Oritech. Fork recipes are conditional too,
-                # so an item in the design ledger need not be in the shipped game.
-                # Reference builds retain the full design tree.
+                # The reference tree also includes routes awaiting a provider.
                 if not self.reference and any(
                     c["type"] == "neoforge:item_exists"
-                    and ((c["item"].startswith("exile_core:route_") and c["item"].endswith("_pending"))
-                         or (c["item"].startswith("oritech:") and (mods.parent / "pack/mods/oritech.pw.toml").is_file()
-                             and c["item"] in {"oritech:laser_mirror", "oritech:laser_receiver"}))
+                    and c["item"].startswith("exile_core:route_") and c["item"].endswith("_pending")
                     for c in node.get("neoforge:conditions", [])
                 ):
                     self.pending.add(rid)

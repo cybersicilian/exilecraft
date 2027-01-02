@@ -43,7 +43,17 @@ def pinned(extra):
                          + "\n".join(missing))
     if not jars:
         raise SystemExit("No pack pins found")
-    return jars
+    return [*jars, oritech_fork()]
+
+
+def oritech_fork():
+    """Select the fork by its build properties, using the same artifact as the exporter."""
+    import runpy
+    artifacts = runpy.run_path(str(ROOT / "pack/tools/pack-artifacts.py"))
+    jar = next(p for p in artifacts["packaged_jars"](ROOT, "shared") if p.name.startswith("oritech-neoforge-"))
+    if not artifacts["usable_jar"](jar):
+        raise SystemExit("Build the private Oritech fork before checking the pack.")
+    return jar
 
 
 def version():
@@ -53,6 +63,7 @@ def version():
                  *sorted((ROOT / "pack/mods").glob("*.pw.toml"))]:
         digest.update(path.name.encode())
         digest.update(path.read_bytes())
+    digest.update(oritech_fork().read_bytes())
     return digest.hexdigest()
 
 

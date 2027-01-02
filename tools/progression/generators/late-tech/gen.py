@@ -319,9 +319,8 @@ row(O, "mechanic:oritech:units_and_screens", 7, "none", "hook", "FE, RF/t and ma
     replaced_by="J and W (#35) on in-world screens (#38)", notes="Fork work from #8.")
 row(O, "mechanic:oritech:pollution", 7, "none", "hook", "Generators and processors pollute", "mechanic", mechanism="core-hook",
     replaced_by="Exile Core pollution and garbage", notes="Design change 6 of the fork.")
-row(O, "mechanic:oritech:netherite_foundry", 7, "none", "hook", "Netherite in the foundry", "mechanic", mechanism="fork",
-    replaced_by="the one netherite recipe (4 scrap + 4 gold) in Tinkers' foundry",
-    notes="Oritech's foundry made netherite from 1 gold + 1 scrap; removed. The fork adds ingredient counts so the foundry can run 4 + 4.")
+row(O, "mechanic:oritech:netherite_foundry", 7, "none", "recipe", "Netherite in the foundry", "mechanic", mechanism="fork",
+    notes="The foundry uses 4 scrap and 4 gold for one Netherite Ingot. #267")
 for _rid, _nm, _ch, _rb, _nt in [
     ("recipe:oritech:grinder/biobasic", "Biomatter to biomass (grinder)", "cut", "createbiomass:milling/biomass_from_sources", "Wave 3: one biomass route (Create: Biomass, Act 1)."),
     ("recipe:oritech:pulverizer/biobasic", "Biomatter to biomass (pulverizer)", "cut", "createbiomass:milling/biomass_from_sources", "Wave 3."),
@@ -366,7 +365,7 @@ ORI_OFF_IDS = [
     # Create compat: second recipes on Create machines
     *[k.split(":", 1)[1] for k in ORI["recipes"] if k.startswith(("oritech:mixing/compat/create/", "oritech:crushing/compat/create/", "oritech:splashing/compat/create/"))],
     "compat/ae2/charger/fluxite", "laser/compat/ae2/chargedquartz", "laser/fluxite",
-    "foundry/alloy/netherite", "foundry/alloy/compat/ironsspellbooks/mithrilscrap",
+    "foundry/alloy/compat/ironsspellbooks/mithrilscrap",
     # particle collisions that conjure act materials or gear
     "particle/diamond", "particle/echo_shard", "particle/elytra", "particle/heavy_core", "particle/nether_star",
     "particle/netherite", "particle/platinum_dust", "particle/plutonium", "particle/fluxite",

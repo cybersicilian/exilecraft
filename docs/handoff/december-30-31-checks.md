@@ -71,3 +71,17 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 **2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Day Hires and Dated Shifts](../finance/implementation-3820.md#day-hires-and-dated-shifts). Payroll checks both hires. Letter purchases require NPC surplus at payment. 156 rule groups and 56 station cases passed. Hosted transfers off. Paired play and migration pending #3838.
 
 **2026-12-30 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). Unpinned. Required Three Scales With Finance on N10-3838-P01 / W3838-01. See night10/PLAN.md and Checks rows 127–147. Both P01 attempts stopped. Do not resubmit. Include verifyLocalAnnal for the matching local adapter. Keep the historic checks intact. When cleared, retry seed 35173 first, then the solo founder loan. Sign the named shift at the Charter before increasing the minimum. Capture next-day output before exiting. Pair dacd8f05b9 and ead0fcb4f finance. Hosted writes off. Pair 85a280282 and 0bddbb3ee for city visits. Retest 6004a40026 sigils, fc06a07c7 Chalk Sign and 1c9c2c2ce Light Fingers. Retest 3b54819cd willow and paper after packaging. 613a15d4b8 adds map targets. 55b1cd3e5d adds fittings. Pair panel v4 through aa2f3be04. #3751 h-719bde and h-1e6357 own .9 trials. Control-b 136/150, fixture 23/29. Client 96 local pass, 42 partial. Reopen stock first. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. No removals.
+
+## December 31 Follow-Up
+
+**2026-12-31 · [Focus Textures #3857](https://github.com/cybersicilian/exilecraft/issues/3857).** Pinned 1.5.0 and upstream 1.5.4 archives match published SHA-512 hashes; 1.5.4 contains both missing PNGs. Modrinth lists LGPL-2.1-only; asset-specific permission and owner choice remain open. Core’s always-on `mod_look` is a candidate delivery path. The pinned original rituals and pack Love and Fertility override specify Mystic Core; effective in-game behavior is unverified. Keep 1.5.0 pinned; do not ship copied assets until permission and owner approval. No client, normal-pack log or wiki stock render check has run.
+
+**2026-12-31 · [Shared Lua Orders](../programmable-units.md) · #3858.** Native fleet work selection, powered golem duties and Clay Soldier goals added. 35 simulated role/verb pairs and 60 pinned methods passed. No build or game run.
+
+**2026-12-31 · [Nightly .10 Memory and Seattle](../memory-budget.md#nightly-10-client-and-seattle-checks) · #3838.** Hold remains. Launcher 108 and server flags checked. Seattle .9 active, updates paused. Require tools/perf/check_release.py on the matched Compact 4096 MiB and dedicated 8192 MiB pair after clearance. Refresh supervisor for five packs. No .10 runtime proof.
+
+## December 31 Release Notes
+
+**2026-12-31 · [Nightly .10 Source Integration](../handoff/nightly-10-source-integration-2026-12-31.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The combined candidate remains on hold; preserve the recorded test evidence, release constraints and pending checks.
+
+**2026-12-31 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All 19 omissions ran. Ten of 135 copied-world failures matched control. Use fresh worlds. Check 46 on the HUD and verify 416 pins. Both sides remove 71, 75, 86, 87, 102, 133, 184, 185 and 186. Retain both 186 receipts.

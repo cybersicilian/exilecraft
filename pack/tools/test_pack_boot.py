@@ -1,6 +1,7 @@
 """Pack staging and boot regression tests with temporary artifacts and stub processes."""
 import contextlib
 import io
+import hashlib
 import os
 import shutil
 import runpy
@@ -33,6 +34,12 @@ class ArtifactsTest(unittest.TestCase):
             mod_id = project.replace("-", "_")
             jar(mod / "dist" / f"{mod_id}.jar")
             (mod / "gradle.properties").write_text(f"mod_id={mod_id}\n")
+        oritech = self.root / "mods/oritech"
+        (oritech / "gradle.properties").write_text("mod_id=oritech\nversion=1.2.15\nminecraft_version=1.21.1\n")
+        self.fork = oritech / "neoforge/build/libs/oritech-neoforge-1.21.1-1.2.15.jar"
+        jar(self.fork)
+        with ZipFile(self.fork, "a") as output:
+            output.writestr("rearth/oritech/api/laser/BeamOutlet.class", b"outlet")
         self.tide = self.root / "mods/tide"
         self.tide.mkdir()
         (self.tide / "build.gradle.kts").write_text('        modVersion = "2.1.1"\n')
@@ -48,12 +55,27 @@ class ArtifactsTest(unittest.TestCase):
         (installed / ".exile-ours").write_text("old.jar\n")
         names = ARTIFACTS["stage"](self.root, installed, "full", True)
         self.assertEqual(names, ARTIFACTS["stage"](self.root, release, "full", False))
-        self.assertEqual(set(names), {"exile_core.jar", "exile_earlywindow.jar", self.tide_jar.name})
+        self.assertEqual(set(names), {"exile_core.jar", "exile_earlywindow.jar", self.tide_jar.name, self.fork.name})
         self.assertFalse((release / ".exile-ours").exists())
         self.assertFalse((installed / "old.jar").exists())
         self.assertTrue((installed / "user.jar").exists())
         for name in names:
             self.assertEqual((installed / name).read_bytes(), (release / name).read_bytes())
+
+    def test_only_the_previous_pack_pin_is_replaced(self):
+        installed = self.root / "instance"
+        old = installed / ARTIFACTS["OLD_ORITECH"]
+        jar(old)
+        with self.assertRaisesRegex(ValueError, "Unrecognized Oritech jar"):
+            ARTIFACTS["stage"](self.root, installed, "full", True)
+        self.assertTrue(old.exists())
+        self.assertFalse((installed / self.fork.name).exists())
+        from unittest.mock import patch
+        with patch.dict(ARTIFACTS["stage"].__globals__, OLD_ORITECH_SHA512=hashlib.sha512(old.read_bytes()).hexdigest()):
+            ARTIFACTS["stage"](self.root, installed, "full", True)
+        self.assertEqual(list(installed.glob("oritech-*.jar")), [installed / self.fork.name])
+        self.assertEqual((installed / self.fork.name).read_bytes(), self.fork.read_bytes())
+        ARTIFACTS["stage"](self.root, installed, "full", True)
 
     def test_invalid_tide_leaves_existing_install_until_diagnostic_selected(self):
         self.tide_jar.write_bytes(b"bad jar")
@@ -65,7 +87,7 @@ class ArtifactsTest(unittest.TestCase):
         self.assertTrue((installed / "old.jar").exists())
         with contextlib.redirect_stderr(io.StringIO()):
             names = ARTIFACTS["stage"](self.root, installed, "partial", True)
-        self.assertEqual(names, ["exile_core.jar", "exile_earlywindow.jar"])
+        self.assertEqual(names, ["exile_core.jar", "exile_earlywindow.jar", self.fork.name])
         self.assertEqual(ARTIFACTS["stage"](self.root, installed, "none", True), [])
         self.assertEqual(list(installed.glob("*.jar")), [])
 
@@ -88,7 +110,7 @@ class ArtifactsTest(unittest.TestCase):
         shared = {jar.name for jar in ARTIFACTS["packaged_jars"](self.root, "shared")}
         host = [jar.name for jar in ARTIFACTS["packaged_jars"](self.root, "host")]
         every = {jar.name for jar in ARTIFACTS["packaged_jars"](self.root)}
-        self.assertEqual(shared, {"exile_core.jar", self.tide_jar.name})
+        self.assertEqual(shared, {"exile_core.jar", self.tide_jar.name, self.fork.name})
         self.assertEqual(host, ["exile_writer.jar"])
         self.assertEqual(every, shared | set(host))
         installed = self.root / "instance/mods"

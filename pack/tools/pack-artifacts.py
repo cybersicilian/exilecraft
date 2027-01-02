@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import os
 import re
 import shutil
@@ -12,9 +13,15 @@ import sys
 import tempfile
 from pathlib import Path
 from collections.abc import Iterable
-from zipfile import is_zipfile
+from zipfile import ZipFile, is_zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
+# The last Packwiz-managed copy. Never remove an unrecognized local build.
+OLD_ORITECH = "oritech-neoforge-1.21.1-1.2.14.jar"
+OLD_ORITECH_SHA512 = (
+    "e7ec278db2954c9a89300b3b4f1c0f96f45102c2b40ef9633a9bdaa1084c5abf"
+    "5cbb6c42c606f2a69fbd2eb9d3f30eab3a08bdbd93167ac526de0a48aa00110a"
+)
 TIDE_TARGET = "1.21.1-neoforge"
 TIDE_DEFAULT = "1.21.1-fabric"
 OWNED = ".exile-ours"
@@ -51,14 +58,35 @@ def packaged_jars(root: Path, jars: str = "all") -> list[Path]:
     tide = root / "mods/tide"
     version = one_value(tide / "build.gradle.kts", r'^\s*modVersion = "([a-zA-Z0-9_.+-]+)"\s*$')
     paths.append(tide / "versions" / TIDE_TARGET / "build/libs" / f"tide-neoforge-1.21.1-{version}.jar")
+    oritech = root / "mods/oritech"
+    properties = oritech / "gradle.properties"
+    version = one_value(properties, r"^version\s*=\s*([a-zA-Z0-9_.+-]+)\s*$")
+    minecraft = one_value(properties, r"^minecraft_version\s*=\s*([0-9.]+)\s*$")
+    paths.append(oritech / "neoforge/build/libs" / f"oritech-neoforge-{minecraft}-{version}.jar")
     if len({jar.name for jar in paths}) != len(paths):
         raise ValueError("multiple projects provide the same packaged JAR name")
     return sorted(paths, key=lambda jar: jar.name)
 
 
 def usable_jar(path: Path) -> bool:
-    minimum = 100_000 if path.name.startswith("tide-neoforge-") else 1_000
-    return path.is_file() and path.stat().st_size > minimum and is_zipfile(path)
+    minimum = 100_000 if path.name.startswith(("tide-neoforge-", "oritech-neoforge-")) else 1_000
+    if not path.is_file() or path.stat().st_size <= minimum or not is_zipfile(path):
+        return False
+    if not path.name.startswith("oritech-neoforge-"):
+        return True
+    with ZipFile(path) as archive:
+        return "rearth/oritech/api/laser/BeamOutlet.class" in archive.namelist()
+
+
+def retire_upstream(destination: Path, names: list[str], previous: set[str]) -> None:
+    if not any(name.startswith("oritech-neoforge-") for name in names):
+        return
+    for jar in destination.glob("oritech-*.jar"):
+        if jar.name in names or jar.name in previous:
+            continue
+        if jar.name != OLD_ORITECH or hashlib.sha512(jar.read_bytes()).hexdigest() != OLD_ORITECH_SHA512:
+            raise ValueError(f"Unrecognized Oritech jar in {destination}: {jar.name}")
+        previous.add(jar.name)
 
 
 def stage(root: Path, destination: Path, profile: str, track: bool, jars: str = "all") -> list[str]:
@@ -78,6 +106,8 @@ def stage(root: Path, destination: Path, profile: str, track: bool, jars: str = 
     previous = set(receipt.read_text().splitlines()) if track and receipt.exists() else set()
     if any(not JAR_NAME.fullmatch(name) for name in previous):
         raise ValueError(f"invalid JAR name in {receipt}")
+    if track:
+        retire_upstream(destination, names, previous)
     with tempfile.TemporaryDirectory(prefix=".exile-stage-", dir=destination) as tmp:
         incoming = Path(tmp)
         for jar in jars:
@@ -155,7 +185,7 @@ def sync_datapacks(root: Path, destination: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("build", help="build the root pack mods and standalone Tide")
+    commands.add_parser("build", help="build the root pack mods and private forks")
     staging = commands.add_parser("stage", help="stage the selected set of built JARs")
     staging.add_argument("destination", type=Path)
     staging.add_argument("--profile", choices=("full", "partial", "none", "boot"), default="full")
@@ -168,7 +198,10 @@ def main() -> int:
         if args.command == "build":
             queue = ROOT / "tools/game-slot/build.py"
             result = subprocess.run([sys.executable, queue, "buildMods"], cwd=ROOT, check=False)
-            return result.returncode or build_tide(ROOT / "mods/tide")
+            if result.returncode:
+                return result.returncode
+            fork = subprocess.run(["./gradlew", ":neoforge:build"], cwd=ROOT / "mods/oritech", check=False)
+            return fork.returncode or build_tide(ROOT / "mods/tide")
         profile = boot_profile() if args.profile == "boot" else args.profile
         names = stage(ROOT, args.destination, profile, args.track, args.jars)
         if args.datapacks is not None:

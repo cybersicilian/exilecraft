@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-02 · #3878 · [Biotic Gear](docs/genomics.md#biotic-weapons-and-armor).** Greenhouse spear and coat growth and repair. 19 genome tests and cached compilation passed.
 
-**2027-01-02 · [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) · [Quantum Illuminator](docs/progression/design-calls-laser-power.md#calls).** Act 9, Engineering 65. Named paper links 7 × 4 × 9 prisms. Sneak-use empty-handed to switch ends. Live insertions pool power across dimensions and divide it between loaded outputs. Three BeamPool tests and all four orientations with 572 missing-cell checks passed. The private Oritech outlet and Exile Core still need the combined build and a live test. The progression map passed. Broader checks reported unrelated warfare rows and generated-file drift.
+**2027-01-02 · [#267](https://github.com/cybersicilian/exilecraft/issues/267) · [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) · Quantum Illuminator.** The pack now stages the private Oritech 1.2.15 fork in shared overrides. The verified upstream pin is retired. Both builds and 19 staging tests passed. Two stock beams crossed the Overworld, Nether and End. Each receiver stored 96 FE. Readdressing, breakage and obstruction passed.
 
 **2027-01-02 · [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) · Fixed Multiblock Transport.** Direct Create belt input and output use fixed item faces. Source checks passed. Run three GameTests in the next combined build.
 
@@ -118,17 +118,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [.11 Lab Bench](docs/materials/lab-bench.md) · [#3859][3859].** Machines, Veil Series and voluntary research agreements. Off on .10.
 
-**2026-12-31 · [Focus Textures #3857](https://github.com/cybersicilian/exilecraft/issues/3857).** Pinned 1.5.0 and upstream 1.5.4 archives match published SHA-512 hashes; 1.5.4 contains both missing PNGs. Modrinth lists LGPL-2.1-only; asset-specific permission and owner choice remain open. Core’s always-on `mod_look` is a candidate delivery path. The pinned original rituals and pack Love and Fertility override specify Mystic Core; effective in-game behavior is unverified. Keep 1.5.0 pinned; do not ship copied assets until permission and owner approval. No client, normal-pack log or wiki stock render check has run.
-
-**2026-12-31 · [Shared Lua Orders](docs/programmable-units.md) · #3858.** Native fleet work selection, powered golem duties and Clay Soldier goals added. 35 simulated role/verb pairs and 60 pinned methods passed. No build or game run.
-
-**2026-12-31 · [Nightly .10 Memory and Seattle](docs/memory-budget.md#nightly-10-client-and-seattle-checks) · #3838.** Hold remains. Launcher 108 and server flags checked. Seattle .9 active, updates paused. Require tools/perf/check_release.py on the matched Compact 4096 MiB and dedicated 8192 MiB pair after clearance. Refresh supervisor for five packs. No .10 runtime proof.
+[December 31 Follow-Up](docs/handoff/december-30-31-checks.md#december-31-follow-up)
 
 [December 30–31 Industry, Signals, Materials, Filters, Crafting and Orders](docs/handoff/december-30-31-checks.md#feature-checks)
 
-**2026-12-31 · [Nightly .10 Source Integration](docs/handoff/nightly-10-source-integration-2026-12-31.md) · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The combined candidate remains on hold; preserve the recorded test evidence, release constraints and pending checks.
-
-**2026-12-31 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All ten .9 client and nine server omissions ran. Across 135 copied-world checks, ten failures matched the control. Ian explicitly accepted loss of Freeze materials, placed fluid and Extended Wrenches in existing saves. Use fresh worlds and leave original saves untouched. Check 46 on the client HUD. Both sides remove 71, 75, 86, 87, 102, 133, 184, 185 and 186. Verify 416 Packwiz pins and fresh terrain, map and automation routes. The first 186 crashed in game-rule setup. A single background worker let it finish. Preserve both receipts. All 63 groups have findings. Thirteen had related failures.
+[December 31 Release Notes](docs/handoff/december-30-31-checks.md#december-31-release-notes)
 
 [December 30–31 Release Checks](docs/handoff/december-30-31-checks.md#release-checks)
 
@@ -142,7 +136,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Blocked, M, [#3878](https://github.com/cybersicilian/exilecraft/issues/3878) — Verify the biotic greenhouse loop and combat in the combined pack.
 
-- Blocked, M, [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) — Run IlluminatorGameTest with the private Oritech fork and verify a multi-input, multi-output link between dimensions on the next authorized build.
+- Human, M, [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) — Verify paper controls and unload/reload in a full pack world.
 
 - Blocked, M, [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Run the fixed transport GameTests on the next authorized combined build and check a live belt line.
 
@@ -200,7 +194,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 - Agents, L, #3798 — Complete the paired gameplay, visual and performance checks on Nightly .9.
 
-- Blocked, M, #267 — Keep the pack pin. On an approved fork build verify LaserGridGameTest and one receiver driving a 256 RPM motor.
+- Human, M, [#267](https://github.com/cybersicilian/exilecraft/issues/267) — Verify the 4+4 foundry recipe in EMI and craft one ingot. Check the motor and conversion tooltips.
 
 - Human, M, #3759 — Check remaining layouts, motion, reload and independent remote rendering on a dedicated server.
 
@@ -240,7 +234,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3878](https://github.com/cybersicilian/exilecraft/issues/3878) — Run greenhouse_breeding with Tinkers and verify both forms in play.
 
-- [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) — Quantum Illuminator needs the fork (#267), compilation and in-world acceptance. Check readdressing, unload, breakage, mirrors and power conservation.
+- [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) — Full pack acceptance for the Quantum Illuminator. See the three-dimension fixture in tools/multiblocks/gametest/quantum.
 
 - [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Run BeltBodyGameTest.fixedMachineTransfers, fixedOutputFeedsBeltWithoutFunnel and retainedKilnHatchUsesNativeAdmission. Check both directions, blocked belts, tunnels, Hold and Eject, sealed ports and dismantling on the next build.
 
@@ -386,7 +380,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3769](https://github.com/cybersicilian/exilecraft/issues/3769) — Check thirteen expanded machines in play, including partial loads and dismantling.
 
-- [#267](https://github.com/cybersicilian/exilecraft/issues/267) — At fork adoption refresh the power_words guide overlay and verify all four conversion tooltips and the 60% optical return.
+- [#267](https://github.com/cybersicilian/exilecraft/issues/267) — The fork is bundled. Confirm foundry crafting and the converter tooltips in the private client.
 
 - [#3756](https://github.com/cybersicilian/exilecraft/issues/3756) — Prove laser and pump behavior with stock loaded through removal and reload.
 - [#3759](https://github.com/cybersicilian/exilecraft/issues/3759) — Live inspection, chutes, treatment, graphics and structure placement.
@@ -461,7 +455,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - #3878. Grow in the house and repair the original with matching tissue pairs and names.
 
-- #3876. Pool only one tick of paid beams per address. Rotate the remainder to avoid favoring the first output. Each prism uses the existing controller pattern and the fork’s laser target rules.
+- #267. Build and stage Oritech like Tide. Migrate only the hash-verified upstream jar. #3876 shares live laser power equally across loaded outlets.
 
 - [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Use public sided inventory. Create handles tunnel routing and spacing. Each moving segment takes one product per second from a touching fixed outlet. Fitted ports retain their paid routes.
 
@@ -495,6 +489,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 23:12 MST** · codex-mcp-client · `h-10f920` — Oritech 1.2.15 is a shared private fork in the pack. **Next:** Full client, foundry and reload checks under #267 and #3876.
 - **2027-01-01 23:03 MST** · codex-mcp-client · `h-cb6ecb` — Added biotic spear and coat cultivation and repair. **Next:** Run greenhouse_breeding with Tinkers and check combat, grade and reload in play under #3878. **Issues:** opened #3878.
 - **2027-01-01 22:05 MST** · codex-mcp-client · `h-7b6dcd` — Added the Act 9 Quantum Illuminator and optical outlet, controller art, recipe, Ledger blueprint and progression. **Next:** Verify #3876 on the next authorized build with the Oritech fork #267 and a cross-dimensional multi-end link. **Issues:** opened #3876.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_

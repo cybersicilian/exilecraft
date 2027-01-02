@@ -27,8 +27,7 @@ before transmission losses. The optical round trip keeps 60%. All four conversio
 
 The fork measures output first to preserve existing beam work rates. Charge the wire cost rounded up once per
 pulse and round receiver output down. A full receiver draws nothing. A partial hit spends the pulse and discards
-the excess. Tune `emitterPercent` and `receiverPercent` in `machineSettings.laserArmConfig`. Release depends on
-the private fork switch in [#267](https://github.com/cybersicilian/exilecraft/issues/267).
+the excess. Tune `emitterPercent` and `receiverPercent` in `machineSettings.laserArmConfig`. The private fork supplies both converters [#267](https://github.com/cybersicilian/exilecraft/issues/267).
 
 ## The ladder
 

@@ -6,7 +6,7 @@ mod (pinned version and hash), config overrides, and the pack's own jars and dat
 - Add a mod: `cd pack && packwiz modrinth add <slug>` (or `packwiz curseforge add <slug>`). Check the roster in the
   plan first: every mod has to fit the pack's rules (no vanilla gear, magic rooted in tech, and so on).
 - Refresh the index after a hand edit: `packwiz refresh`.
-- Export for the launcher: `packwiz modrinth export` (a .mrpack for Prism Launcher or the Modrinth app).
+- Export for the launcher: run `pack/tools/export.sh` from the repository root. It builds the private Oritech and Tide forks and adds them to the shared overrides of the .mrpack for Prism Launcher or the Modrinth app.
 
 The whole roster is in: 163 Modrinth mods pinned to NeoForge 1.21.1 builds, dependencies resolved (`ROSTER.md` lists
 each with its version, license and notes). The CurseForge-only mods (Neo Tinkers', Twilight Forest, ChemLib, ExtendedAE,

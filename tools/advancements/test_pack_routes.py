@@ -1,4 +1,4 @@
-"""Availability across the actual upstream pack, the design reference and legacy worlds."""
+"""Availability across the actual pack, the design reference and legacy worlds."""
 import json
 import sys
 import unittest
@@ -23,16 +23,15 @@ class PackRoutes(unittest.TestCase):
         cls.public = atlas(False)
         cls.reference = atlas(True)
 
-    def test_optics_are_optional(self):
+    def test_fork_optics_are_available(self):
         for path, item in (("wither/mirror", "oritech:laser_mirror"),
                            ("ender_dragon/receiver", "oritech:laser_receiver")):
             rid = FRONTIER + path
             step = self.reference.nodes[rid]
             self.assertIn({"type": "neoforge:item_exists", "item": item}, step["neoforge:conditions"])
-            if (ROOT / "pack/mods/oritech.pw.toml").exists():
-                self.assertNotIn(rid, self.public.nodes)
-                self.assertNotIn(rid, self.public.tabs[self.reference.roots[rid]]["nodes"])
-                self.assertNotIn(rid, self.public.next[step["parent"]])
+            self.assertIn(rid, self.public.nodes)
+            self.assertIn(rid, self.public.tabs[self.reference.roots[rid]]["nodes"])
+            self.assertIn(rid, self.public.next[step["parent"]])
         aimed = self.public.nodes[FRONTIER + "wither/designator"]
         arm = FRONTIER + "wither/laser"
         self.assertEqual(aimed["parent"], arm)

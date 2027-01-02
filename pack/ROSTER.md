@@ -132,7 +132,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Oritech | `oritech` | 1.2.14 | CC-BY-4.0 | Upstream 1.2.15 for compat; our fork in mods/oritech replaces it (#8) |
+| Oritech | `oritech` | 1.2.15 | CC-BY-4.0 | Private fork in `mods/oritech`, bundled in the shared overrides (#267) |
 | Nuclear Science | `nuclear-science` | 1.21.1-0.9.4 | LicenseRef-AURILISDEV-LICENSE-1.0.2 (pack use allowed with credit to Sebastian Siljuholtet Johansen and a link to https://modrinth.com/mod/nuclear-science) | Both sides (Ian, 2026-12-08: "one extension of the chemistry system"; by card the radiochemistry branch). Kept: heavy-water extractor, radioactive processor, iodine tablets, decontamination foam, fallout scrubber, irradiated ground, lead-lined blocks; reactors, accelerator, hazmat and its radiation cut or merged (HBM port, Oritech, Exile Core). docs/progression/nuclear-science.md, #2889 |
 | Electrodynamics | `electrodynamics` | 1.21.1-1.1.1 | LicenseRef-AURILISDEV-LICENSE-1.0.2 (credit as above; https://modrinth.com/mod/electrodynamics) | Library for Nuclear Science, every item hidden and cut; its 19 ores off in `config/electrodynamics-common.toml` (the globe's ore table owns ore; #2889) |
 | Voltaic | `voltaic` | 1.21.1-1.2.2 | LicenseRef-AURILISDEV-LICENSE-1.0.2 (credit as above; https://modrinth.com/mod/voltaic) | API under Electrodynamics and Nuclear Science |

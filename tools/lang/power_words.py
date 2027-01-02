@@ -70,6 +70,20 @@ def language_overlay(ns, shipped, local):
 
 
 def book_text(path, text):
+    if path == "assets/oracle_index/books/oritech/docs/getting_started/lasers.mdx":
+        return """---
+title: Laser Power
+icon: oritech:item/laser_arm_block
+---
+
+Use a [Target Designator](@oritech:target_designator) to aim the [Enderic Laser](@oritech:laser_arm_block).
+A stock laser draws 320 kW from a wire and sends 256 kW along the beam. Keep clear of the beam. It burns living things and cuts ordinary glass. Sapphire Glass lets it through.
+
+A [Laser Mirror](@oritech:laser_mirror) turns the beam. A [Laser Receiver](@oritech:laser_receiver) gives 192 kW to wires. Aim straight at an [Atomic Forge](@oritech:atomic_forge_block) to run it on light.
+
+At Act 9, build a Quantum Illuminator at each end of a long link. Use the same named paper on both prisms. Sneak-use one empty-handed to make it an output. All loaded outputs at that address share the incoming light across any distance or dimension.
+"""
+
     import power_books
     import unit_books
     return power_terms.book(path, unit_books.adapt(path, power_books.adapt(path, text)), rewrite)

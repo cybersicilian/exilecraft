@@ -7,9 +7,9 @@
 #     host-only ones (Exile Writer, which turns the writer on, #3465) go in server-overrides/mods, so a launcher's player
 #     install skips them and a dedicated server gets them (an e4mc host adds them: install-instance.sh EXILE_HOST=1);
 #   - the Tide fork (mods/tide, FORK.md): it is never published, so it has no URL to pin.
-# The Oritech fork is not shipped yet: the pack pins upstream Oritech (pack/mods/oritech.pw.toml).
+#   - the private Oritech fork (mods/oritech, FORK.md), including the optical outlet.
 #
-#   SKIP_BUILD=1   reuse the jars already in mods/*/dist and mods/tide's build (no Gradle)
+#   SKIP_BUILD=1   reuse the jars already in mods/*/dist and both private forks (no Gradle)
 #   EVERYCOMP_CLIENT_SNAPSHOT / EVERYCOMP_SERVER_SNAPSHOT seed a matching offline cache for that side.
 #   SKIP_SHADERS=1 keep pack/shaderpacks/ExileLantern.zip as committed (else shaders/build.py build rewrites it)
 set -euo pipefail

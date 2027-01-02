@@ -3,11 +3,11 @@
 #
 # What export.sh puts in a .mrpack, installed in place instead: packwiz-installer syncs the pinned mods, configs and
 # shader zip from pack/pack.toml (and removes what the pack dropped since the last sync), then our own jars
-# (mods/*/dist, minus Exile Lens; ones we cut are removed), the Tide fork and our data packs are copied over. options.txt, saves and keybinds are left alone.
+# (mods/*/dist, minus Exile Lens; ones we cut are removed), the Tide and Oritech forks and our data packs are copied over. options.txt, saves and keybinds are left alone.
 # Used for the "Exilecraft · everything (test)" profile (fg27-build/instances/fg27-test-all).
 #
 #   EVERYCOMP_CLIENT_SNAPSHOT seeds a matching offline Every Compat cache.
-#   SKIP_BUILD=1   reuse the jars already in mods/*/dist and mods/tide's build (no Gradle)
+#   SKIP_BUILD=1   reuse the jars already in mods/*/dist and both private forks (no Gradle)
 #   EXILE_HOST=1   this instance hosts the world (e4mc): add the host-only jars too: Exile Writer, which turns the
 #                  writer on (#3465). Without it they are left out, and removed if an earlier install put them in.
 #

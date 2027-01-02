@@ -278,6 +278,7 @@
     "guidebook.nuclearscience.chapter.reactorlogistics.thermometermodule": "The Thermometer Module monitors its linked reactor. Read the dial with Wet Finger. In Constant mode it shows 15 at or above the target temperature and 0 below it. Build-up mode rises steadily from 0 to 15 as the temperature approaches the target. Invert either reading to count down from 15 instead. A reactor can have several linked modules."
   },
   "oritech": {
+    "tooltip.oritech.laser_mirror": "A beam leaves through the silvered face. A signal switches to the second face. Turn the active face with a wrench.",
     "tooltip.oritech.accelerator_sensor": "Read the dial with Wet Finger or set the wire socket to Extract. Faster particles give a higher reading.",
     "tooltip.oritech.addon_redstone_desc": "Choose a control input or a dial reading. Set the wire socket to Extract to carry the reading.",
     "tooltip.oritech.reactor_redstone_port": "Send a signal to control the reactor. Set a separate wire socket to Extract to read the dial.",

@@ -48,7 +48,7 @@ public final class QuantumIlluminator extends MultiblockControllerBlock {
         QuantumGrid.init();
         bus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(QuantumGrid::hook));
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(ITEM);
+            if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(ITEM.get());
         });
         bus.addListener((RegisterGameTestsEvent event) -> event.register(IlluminatorGameTest.class));
     }

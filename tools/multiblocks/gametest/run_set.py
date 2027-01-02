@@ -54,7 +54,7 @@ def prepare(args, directory, libraries):
     for grade in ('brass','bronze','steel'):
         recipe = Path(f'data/exile_core/recipe/stock/hand/rod/{grade}.json')
         clone(STOCK/recipe, classes/recipe)
-    if not (args.wet or args.atlas or args.heat or args.sites or args.vessels or args.drawings or args.registry):
+    if not (args.quantum or args.wet or args.atlas or args.heat or args.sites or args.vessels or args.drawings or args.registry):
         # The supplied CelesTech recipe still uses its mod's gases. Include
         # the actual higher-priority Exilecraft recipe alongside the tank mixin.
         pack=directory/'stock/testpacks/progression'
@@ -76,7 +76,10 @@ def prepare(args, directory, libraries):
             raise SystemExit('Provide --descriptor with a resolved Exile Core neoforge.mods.toml.')
         clone(args.descriptor,classes/'META-INF/neoforge.mods.toml')
     src = sorted((HERE/'src').glob('*.java'))
-    if not (args.wet or args.atlas or args.heat or args.sites or args.vessels or args.drawings or args.registry):
+    if args.quantum:
+        src = [HERE/'quantum/QuantumLinkTest.java']
+        clone(data/'data/exile_core/structure/empty.nbt', classes/'data/exile_quantum/structure/empty.nbt')
+    if not (args.quantum or args.wet or args.atlas or args.heat or args.sites or args.vessels or args.drawings or args.registry):
         src.extend([TESTS/'TestEnd.java', TESTS/'TestPlayers.java'])
     if args.portable:
         src.extend(sorted((HERE/'portable').glob('*.java')))
@@ -97,8 +100,9 @@ def main():
     p.add_argument('--mods',type=Path,required=True,help='Directory of selected mod jars only')
     p.add_argument('--mixinextras',type=Path,required=True)
     p.add_argument('--java',type=Path,default=Path(shutil.which('javac') or '/usr/bin/javac').parent,help='Java 21 bin')
-    p.add_argument('--simulation',type=Path,required=True,help='Built machine_trace example')
+    p.add_argument('--simulation',type=Path,help='Built machine_trace example, except for --quantum')
     pair=p.add_mutually_exclusive_group()
+    pair.add_argument('--quantum',action='store_true',help='Test real Enderic Lasers and four prisms in three dimensions')
     pair.add_argument('--migrate',type=Path,help='Reopen an isolated 1.2.14 fixture using this Oritech 1.2.15 candidate jar')
     pair.add_argument('--mixed',action='store_true',help='Two reloads of a mixed 1.2.15 fixture')
     pair.add_argument('--vessels',action='store_true',help='Trace latex press and digester inputs, tanks and blocked stores')
@@ -111,7 +115,9 @@ def main():
     pair.add_argument('--restart',action='store_true',help='Save a paused line and resume a verified world copy in a second JVM')
     p.add_argument('--portable',action='store_true',help='Also load the programmed filter check with Exile Compat and Create')
     opts = p.parse_args()
-    if opts.portable and (opts.migrate or opts.restart or opts.mixed or opts.wet or opts.atlas or opts.heat or opts.sites or opts.vessels or opts.drawings or opts.registry):
+    if not opts.quantum and opts.simulation is None:
+        p.error('--simulation is required for the machine comparisons')
+    if opts.portable and (opts.quantum or opts.migrate or opts.restart or opts.mixed or opts.wet or opts.atlas or opts.heat or opts.sites or opts.vessels or opts.drawings or opts.registry):
         p.error('--portable belongs to the standard line suite')
     for k,v in vars(opts).items():
         if isinstance(v,Path):
@@ -122,7 +128,11 @@ def main():
     animation = single(CACHE,'maven.modrinth/gedNE4y2/HJZB6bmA/*/*.jar')
     legacy = [Path(p) for p in (MD/'gameTestServerLegacyClasspath.txt').read_text().splitlines() if p]
     libs = [launcher, nf, animation, opts.mixinextras, *legacy]
-    for file in [*libs,opts.simulation,opts.java/'java']:
+    if opts.simulation is not None:
+        libs_to_check = [*libs, opts.simulation]
+    else:
+        libs_to_check = libs
+    for file in [*libs_to_check, opts.java/'java']:
         if not file.is_file():
             raise SystemExit(f'Unavailable input {file}')
     classes, mods, sources = prepare(opts,d,libs)
@@ -130,6 +140,8 @@ def main():
           if not a.startswith(('-Dneoforge.enabledGameTestNamespaces','-Dfml.modFolders='))]
     folders = os.pathsep.join('exile_core%%'+str(p)for p in [classes,opts.classes,opts.resources,d/'stock'] if p.exists())
     namespace='exile_mixed' if opts.mixed else 'exile_migration' if opts.migrate else 'exile_reboot' if opts.restart else 'exile_qa'
+    if opts.quantum:
+        namespace='exile_quantum'
     if opts.vessels:
         namespace='exile_vessel'
     if opts.drawings:
@@ -152,6 +164,9 @@ def main():
     manifest=dict(overrides=overrides,revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                   jars={j.name:sha(j) for j in [*libs,*mods]},harness={f.name:sha(f) for f in sources})
     env={k:v for k,v in os.environ.items() if k in ('HOME','USER','LOGNAME','PATH','LANG','TMPDIR','XDG_CACHE_HOME','JAVA_HOME','LC_ALL')}
+
+    if opts.quantum:
+        env['EXILE_GAMETEST_BATCHES']='quantum_link'
 
     def launch(folder,phase):
         artifacts={p.name:sha(p) for p in [*libs,*sorted((folder/'mods').glob('*.jar'))]}
@@ -180,6 +195,12 @@ def main():
                 hashes[str(name)]=sha(destination/name)
         (destination/'resume.json').write_text(json.dumps(hashes,indent=2)+'\n')
 
+    if opts.quantum:
+        single(d/'mods','oritech-neoforge-*1.2.15.jar')
+        log=launch(d,'quantum')
+        if 'All 1 required tests passed' not in log or 'QUANTUM #3876 reroute 192/96' not in log:
+            raise SystemExit('Missing three-dimension power and isolation checks')
+        return
     if opts.vessels:
         launch(d,'vessels')
         from vessel_compare import compare

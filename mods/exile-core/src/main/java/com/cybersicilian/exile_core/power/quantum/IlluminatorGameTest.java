@@ -30,7 +30,7 @@ public final class IlluminatorGameTest {
         return end;
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "quantum")
     public static void prismLosesItsLinkWhenBroken(GameTestHelper h) {
         var origin = new BlockPos(7, 2, 9);
         var end = build(h, origin, 0);
@@ -42,7 +42,7 @@ public final class IlluminatorGameTest {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "quantum")
     public static void addressedLightReachesALens(GameTestHelper h) {
         if (!QuantumGrid.available()) {
             ExileCore.LOGGER.info("Skipping optical outlet test without the private Oritech fork");

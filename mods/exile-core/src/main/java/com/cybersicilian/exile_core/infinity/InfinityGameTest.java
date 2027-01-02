@@ -25,7 +25,7 @@ public final class InfinityGameTest {
     private static final ResourceLocation WINTER = ResourceLocation.parse("exile_core:winterheart");
     private static final ResourceLocation INGOT = ResourceLocation.parse("avaritia:infinity_ingot");
     private static final ResourceLocation FROST = ResourceLocation.parse("exile_frontier:frostmaw_core");
-    private static final ResourceLocation SINGULARITY = ResourceLocation.parse("avaritia:singularity");
+    private static final ResourceLocation SINGULARITY = EnginePart.ARTIFICIAL_SINGULARITY.id;
 
     private InfinityGameTest() {}
 
@@ -148,6 +148,19 @@ public final class InfinityGameTest {
             data.put("weather", item(INGOT).save(level.registryAccess()));
             data.put("daylight", item(INGOT).save(level.registryAccess()));
             data.putInt("power", 40_000);
+            var assembly = new EngineAssembly(master);
+            h.assertTrue(assembly.missing() != null, "empty sockets prevent commissioning");
+            var bill = new EnginePart[]{EnginePart.REINFORCED_STARSTEEL_GIRDER, EnginePart.GRAVITATIONAL_BEARING,
+                    EnginePart.PRISMIUM_FIELD_COIL, EnginePart.CRYOGENIC_CONDUIT, EnginePart.RESONANCE_CAPACITOR,
+                    EnginePart.QUANTUM_REGULATOR, EnginePart.CONTAINMENT_LENS};
+            int[] quantities = {32, 8, 8, 16, 12, 4, 6};
+            for (int i = 0; i < bill.length; i++) {
+                var input = bill[i].stack().copyWithCount(quantities[i] + 1);
+                h.assertTrue(assembly.insertItem(i, input, true).getCount() == 1, "simulation respects the bill");
+                h.assertTrue(assembly.getStackInSlot(i).isEmpty(), "simulation installs nothing");
+                h.assertTrue(assembly.insertItem(i, input, false).getCount() == 1, "surplus stays in the feeder");
+            }
+            h.assertTrue(assembly.missing() == null, "every component is present");
             var prism = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("exile_frontier:prismium_block"));
             for (int direction : new int[]{-1, 1}) {
                 for (int x = 5; x <= 7; x++) {

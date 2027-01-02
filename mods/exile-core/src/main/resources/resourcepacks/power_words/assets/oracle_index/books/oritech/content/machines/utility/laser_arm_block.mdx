@@ -3,16 +3,20 @@ title: Enderic Laser
 id: oritech:laser_arm_block
 type: block
 custom:
-    Energy Capacity: "2 MJ"
-    Power: "256 kW"
+    Capacity: "2 MJ"
+    Electrical input: "320 kW"
+    Beam output: "256 kW"
     Range: "128 blocks"
     Cores required: "1"
     Addon slots: "1"
 ---
-The enderic laser uses large amounts of energy to fire a high-power 
-beam in a specific direction.
-It is primarily used for rapid long-range mining or as an 
-long-range power transmission system.
+The Enderic Laser turns 80% of its electrical input into a beam. Aim it at a laser machine to do work
+or at a Laser Receiver to power a distant workshop. A receiver turns 75% of the light back into electricity.
+A stock laser delivers 192 kW at the far end, enough for one Electric Motor at 256 RPM.
+
+To power the beam from a shaft, connect an Alternator to the shaft and wire its output to the laser.
+One full-speed Alternator supplies 144 kW. Use three for continuous fire or let the laser charge between shots.
+Use a Laser Mirror to bend the beam. Power the mirror to switch between two destinations.
 
 <center>
 <ModAsset location="oritech:area/fluxite_mining" width={512} />
@@ -35,17 +39,16 @@ inventory.
     Ensure you use [item pipes](@oritech:item_pipe) to extract resources 
     continuously.
     Be careful: the laser will destroy almost anything in its path, 
-    though it passes through glass.
+    though it passes through sapphire glass. Keep the beam clear of people and animals.
 </Callout>
 
 ---
 
 **Advanced Interactions**
 
-- **Energy Transfer**: When aimed at machines or power storage, the 
-laser will charge them, ignoring normal input limits. This is required 
-for the [Atomic Forge](@oritech:atomic_forge_block) and 
-[Bedrock Extractor](@oritech:deep_drill_block).
+- **Energy Transfer**. Aim directly at the [Atomic Forge](@oritech:atomic_forge_block) or
+[Bedrock Extractor](@oritech:deep_drill_block). To charge a battery, wire it to a Laser Receiver.
+A direct beam can destroy the battery.
 - **Fluxite Harvesting**: Directing the laser at amethyst clusters 
 will transform them into [fluxite](@oritech:fluxite) when mined.
 - **Growth Acceleration**: Aiming at a **Budding Amethyst** will 
