@@ -29,7 +29,7 @@
       ],
       "icon": "oritech:laser_arm_block",
       "title": "Optical Reservoir",
-      "description": "Aim an Enderic Laser at the front. Switch to Release to send light from the rear. Build two banks with Cobalt frames or three with Duratium frames.",
+      "description": "Aim an Enderic Laser at the front. Release light from the rear. Build six side banks around the Cobalt bank for eight in total. Duratium adds a ninth.",
       "criteria": [
         {
           "kind": "hint",

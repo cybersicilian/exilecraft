@@ -1,7 +1,7 @@
 {
   "cobalt": {
     "name": "Cobalt Lens Bank",
-    "effect": "Bank 2 of 3. Use Cobalt or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "effect": "Bank 2 of 9. Use Cobalt or stronger frames on the whole base. Fit this layer above all lower central banks. Each complete bank adds one base capacity.",
     "act": 7,
     "start": [
       -2,
@@ -30,9 +30,205 @@
       ]
     ]
   },
+  "cobalt_2": {
+    "name": "Left Collimator Bank",
+    "effect": "Fit the Left Collimator Bank after the Cobalt central bank. It adds one base capacity. Keep the central stack and both side banks at each lower level complete.",
+    "act": 7,
+    "start": [
+      -5,
+      2,
+      -4
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:cobalt_machine_frame",
+      "B": "exile_core:sapphire_glass",
+      "D": "exile_core:lead_glass",
+      "R": "exile_core:resonance_coil",
+      "S": "oritech:laser_arm_block"
+    },
+    "layers": [
+      [
+        "FBF",
+        "BDB",
+        "RSR",
+        "BDB",
+        "FBF"
+      ]
+    ]
+  },
+  "cobalt_3": {
+    "name": "Right Collimator Bank",
+    "effect": "Fit the Right Collimator Bank after the Left Collimator Bank. It adds one base capacity. Keep the central stack and both side banks at each lower level complete.",
+    "act": 7,
+    "start": [
+      3,
+      2,
+      -4
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:cobalt_machine_frame",
+      "B": "exile_core:sapphire_glass",
+      "D": "exile_core:lead_glass",
+      "R": "exile_core:resonance_coil",
+      "S": "oritech:laser_arm_block"
+    },
+    "layers": [
+      [
+        "FBF",
+        "BDB",
+        "RSR",
+        "BDB",
+        "FBF"
+      ]
+    ]
+  },
+  "cobalt_4": {
+    "name": "Left Prism Bank",
+    "effect": "Fit the Left Prism Bank after the Right Collimator Bank. It adds one base capacity. Keep the central stack and both side banks at each lower level complete.",
+    "act": 7,
+    "start": [
+      -7,
+      3,
+      -4
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:cobalt_machine_frame",
+      "B": "exile_core:sapphire_glass",
+      "D": "exile_core:lead_glass",
+      "R": "exile_core:resonance_coil",
+      "S": "oritech:laser_arm_block"
+    },
+    "layers": [
+      [
+        "F B F",
+        "BDSDB",
+        "RBSBR",
+        "BDSDB",
+        "F B F"
+      ]
+    ]
+  },
+  "cobalt_5": {
+    "name": "Right Prism Bank",
+    "effect": "Fit the Right Prism Bank after the Left Prism Bank. It adds one base capacity. Keep the central stack and both side banks at each lower level complete.",
+    "act": 7,
+    "start": [
+      3,
+      3,
+      -4
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:cobalt_machine_frame",
+      "B": "exile_core:sapphire_glass",
+      "D": "exile_core:lead_glass",
+      "R": "exile_core:resonance_coil",
+      "S": "oritech:laser_arm_block"
+    },
+    "layers": [
+      [
+        "F B F",
+        "BDSDB",
+        "RBSBR",
+        "BDSDB",
+        "F B F"
+      ]
+    ]
+  },
+  "cobalt_6": {
+    "name": "Left Resonator Bank",
+    "effect": "Fit the Left Resonator Bank after the Right Prism Bank. It adds one base capacity. Keep the central stack and both side banks at each lower level complete.",
+    "act": 7,
+    "start": [
+      -7,
+      4,
+      -6
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:cobalt_machine_frame",
+      "B": "exile_core:sapphire_glass",
+      "D": "exile_core:lead_glass",
+      "R": "exile_core:resonance_coil",
+      "S": "oritech:laser_arm_block"
+    },
+    "layers": [
+      [
+        "F B F",
+        "BDSDB",
+        "RBRBR",
+        "BSDSB",
+        "RBRBR",
+        "BDSDB",
+        "F B F"
+      ]
+    ]
+  },
+  "cobalt_7": {
+    "name": "Right Resonator Bank",
+    "effect": "Fit the Right Resonator Bank after the Left Resonator Bank. It adds one base capacity. Keep the central stack and both side banks at each lower level complete.",
+    "act": 7,
+    "start": [
+      3,
+      4,
+      -6
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:cobalt_machine_frame",
+      "B": "exile_core:sapphire_glass",
+      "D": "exile_core:lead_glass",
+      "R": "exile_core:resonance_coil",
+      "S": "oritech:laser_arm_block"
+    },
+    "layers": [
+      [
+        "F B F",
+        "BDSDB",
+        "RBRBR",
+        "BSDSB",
+        "RBRBR",
+        "BDSDB",
+        "F B F"
+      ]
+    ]
+  },
   "duratium": {
     "name": "Duratium Lens Bank",
-    "effect": "Bank 3 of 3. Use Duratium or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "effect": "Bank 3 of 9. Use Duratium or stronger frames on the whole base. Fit this layer above all lower central banks. Each complete bank adds one base capacity.",
     "act": 8,
     "start": [
       -2,

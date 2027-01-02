@@ -87,7 +87,22 @@ def check():
                 placed = {(dx*z-dz*x,y,dz*z+dx*x) for x,y,z in cells}
                 assert len(placed) == plan['total'] and (dx,0,dz) in placed
                 assert all(x*dx+z*dz > 0 for x,_,z in placed)
-    assert sum(bool(p['bays']) for p in plans) == 16 and bays == 26
+    assert sum(bool(p['bays']) for p in plans) == 16 and bays == 34
+    # A higher energy tier must exceed the previous tier at every shared grade.
+    grades = ('brass', 'bronze', 'steel', 'cobalt', 'duratium')
+    previous = {}
+    blocks = 0
+    for name in ('flywheel_bank', 'accumulator_bank', 'optical_reservoir'):
+        stack = next(p['bays'] for p in plans if p['id'] == name)
+        roles = [bank['role'] for bank in stack]
+        central = [grade for grade in grades if grade in roles]
+        sides = [role for role in roles if role not in central]
+        assert sides == [f'{central[0]}_{i}' for i in range(2, 2 + len(sides))]
+        limits = {g: 2 + len(sides) + i for i, g in enumerate(central)}
+        assert all(limit > previous.get(grade, 0) for grade, limit in limits.items()), name
+        total = sum(b['total'] for b in stack)
+        assert total > blocks, name
+        previous, blocks = limits, total
     print(f'{bays} repeatable modules, progression and fit checked')
     assert len(set(optional.values())) == len(optional)
     for block in ingredients:

@@ -26,7 +26,7 @@
       ],
       "icon": "exile_core:bronze_machine_frame",
       "title": "Accumulator Bank",
-      "description": "Wire a Power Receiver to the supply and a Generator Module to the load. Bronze supports two banks. Each higher frame grade adds one, up to five.",
+      "description": "Wire a Power Receiver to the supply and a Generator Module to the load. Build four banks with Bronze frames, including the two side coils. Each higher grade adds one, up to seven.",
       "criteria": [
         {
           "kind": "hint",

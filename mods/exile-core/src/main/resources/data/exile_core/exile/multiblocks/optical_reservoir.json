@@ -1,5 +1,5 @@
 {
-  "_comment": "Aim an Enderic Laser at the front controller. Switch from Charge to Release to send light from the rear to a beam sink within 32 blocks. Mirrors can turn the beam. Start with Cobalt frames for two banks. Each higher grade supports one more, up to 3.",
+  "_comment": "Aim an Enderic Laser at the front controller. Switch from Charge to Release to send light from the rear to a beam sink within 32 blocks. Mirrors can turn the beam. Cobalt frames support eight banks. Build the six side banks in pairs from the bottom up. Duratium adds a ninth central bank.",
   "controller": "C",
   "layers": [
     [

@@ -63,7 +63,7 @@ None of these get a laser form: a beam doesn't hold, place or carry things.
 | **Move fluids** | Mechanical pump | Electric pump (Act 3; step 1) | The quantum link (Act 9) | built |
 | **Move blocks** | Bearings, pistons, gantries, pulleys | The servo motor turns a set angle (Act 5); the portable energy interface powers contraptions | Spatial IO moves a whole volume (Act 9) | built |
 | **Switch and route power** | Clutch, gearshift, sequenced gearshift | Fuses, breakers, switches, wiring gates, computers | **Switched mirror**: a wiring signal flips a mirror between two faces (Act 7) | built (call 4; #1346) |
-| **Store energy** | Flywheel Bank (2) | Accumulator Bank (3) | Optical Reservoir (7) | Build up to six flywheel, five electrical or three optical banks |
+| **Store energy** | Flywheel Bank (2) | Accumulator Bank (3) | Optical Reservoir (7) | Build up to six flywheel, seven electrical or nine optical banks |
 | **Defend** | Big Cannons | Electric fence (Act 3) | A beam across a doorway burns whatever crosses (laser call 5) | built |
 
 ## Calls

@@ -147,12 +147,12 @@
   "exile_core:accumulator_bank": {
     "supply": "Fit a Power Receiver on the supply side and a Generator Module on the load side. Connect separate cables.",
     "run": "Leave the bank running to charge and supply the load together. Hold it to close both sides.",
-    "result": "Build the Bronze, Steel, Cobalt and Duratium banks in order. Each adds 1,200,000 FE. The module rating limits current through its face."
+    "result": "Build the Bronze central bank, then the left and right coil banks. Steel, Cobalt and Duratium each add a central layer. Each bank adds 1,200,000 FE."
   },
   "exile_core:optical_reservoir": {
     "supply": "Aim an Enderic Laser at the front controller. Point the rear toward a beam-powered machine within 32 blocks.",
     "run": "Charge the reservoir, then switch Bank Mode to Release. Use mirrors to turn the beam around corners.",
-    "result": "Only light accepted by the target leaves the store. Build the Cobalt and Duratium banks in order. Each adds 2,400,000 FE of beam charge."
+    "result": "Build the Cobalt central bank. Fit the collimators, prisms and resonators in pairs, left first. Duratium adds a central layer. Each bank adds 2,400,000 FE of light."
   },
   "exile_core:daylight_breeder": {
     "supply": "Load lithium from the Evaporation Tower on the blanket. Place the breeder against the Fusion Reactor’s fuel port.",

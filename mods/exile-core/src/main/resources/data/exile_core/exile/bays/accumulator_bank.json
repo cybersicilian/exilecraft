@@ -1,7 +1,7 @@
 {
   "bronze": {
     "name": "Bronze Cell Bank",
-    "effect": "Bank 2 of 5. Use Bronze or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "effect": "Bank 2 of 7. Use Bronze or stronger frames on the whole base. Fit this layer above all lower central banks. Each complete bank adds one base capacity.",
     "act": 3,
     "start": [
       -1,
@@ -27,9 +27,69 @@
       ]
     ]
   },
+  "bronze_2": {
+    "name": "Left Coil Bank",
+    "effect": "Fit the Left Coil Bank after the Bronze central bank. It adds one base capacity. Keep the central stack and both side banks at each lower level complete.",
+    "act": 3,
+    "start": [
+      -5,
+      2,
+      -3
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:bronze_machine_frame",
+      "B": "createaddition:modular_accumulator",
+      "D": "create:copper_casing",
+      "R": "createaddition:electric_motor"
+    },
+    "layers": [
+      [
+        "FBF",
+        "BDB",
+        "BRB",
+        "FBF"
+      ]
+    ]
+  },
+  "bronze_3": {
+    "name": "Right Coil Bank",
+    "effect": "Fit the Right Coil Bank after the Left Coil Bank. It adds one base capacity. Keep the central stack and both side banks at each lower level complete.",
+    "act": 3,
+    "start": [
+      3,
+      2,
+      -3
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:bronze_machine_frame",
+      "B": "createaddition:modular_accumulator",
+      "D": "create:copper_casing",
+      "R": "createaddition:electric_motor"
+    },
+    "layers": [
+      [
+        "FBF",
+        "BDB",
+        "BRB",
+        "FBF"
+      ]
+    ]
+  },
   "steel": {
     "name": "Steel Cell Bank",
-    "effect": "Bank 3 of 5. Use Steel or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "effect": "Bank 3 of 7. Use Steel or stronger frames on the whole base. Fit this layer above all lower central banks. Each complete bank adds one base capacity.",
     "act": 4,
     "start": [
       -2,
@@ -58,7 +118,7 @@
   },
   "cobalt": {
     "name": "Cobalt Cell Bank",
-    "effect": "Bank 4 of 5. Use Cobalt or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "effect": "Bank 4 of 7. Use Cobalt or stronger frames on the whole base. Fit this layer above all lower central banks. Each complete bank adds one base capacity.",
     "act": 5,
     "start": [
       -2,
@@ -89,7 +149,7 @@
   },
   "duratium": {
     "name": "Duratium Cell Bank",
-    "effect": "Bank 5 of 5. Use Duratium or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "effect": "Bank 5 of 7. Use Duratium or stronger frames on the whole base. Fit this layer above all lower central banks. Each complete bank adds one base capacity.",
     "act": 8,
     "start": [
       -2,

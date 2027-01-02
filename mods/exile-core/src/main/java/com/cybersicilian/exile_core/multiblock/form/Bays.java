@@ -113,10 +113,12 @@ public final class Bays extends SimpleJsonResourceReloadListener {
         return true;
     }
 
-    /** A bank stack grows from the first allowed grade. A gap, a weaker frame or
-     * a missing course ends the run. Only the load-bearing members set the limit. */
+    /** Central layers follow the frame grades. The first layer also supports a
+     * separate numbered run of side banks. A gap stops only its own run. */
     public static int bankLimit(FormedMasterBlockEntity master) {
-        return 1 + bankGrades(master).size();
+        var grades = bankGrades(master);
+        if (grades.isEmpty()) return 1;
+        return 1 + grades.size() + sideBanks(master, grades.getFirst(), false);
     }
 
     private static List<String> bankGrades(FormedMasterBlockEntity master) {
@@ -132,9 +134,23 @@ public final class Bays extends SimpleJsonResourceReloadListener {
     }
 
     public static int banks(FormedMasterBlockEntity master) {
+        var grades = bankGrades(master);
         int count = 1;
-        for (String grade : bankGrades(master)) {
+        for (String grade : grades) {
             if (count(master, grade) != 1) break;
+            count++;
+        }
+        return count == 1 ? count : count + sideBanks(master, grades.getFirst(), true);
+    }
+
+    /** The first bank uses the grade name. Its extensions use the same grade
+     * followed by their ordinal, starting at two. */
+    private static int sideBanks(FormedMasterBlockEntity master, String grade, boolean builtOnly) {
+        int count = 0;
+        for (int ordinal = 2; ; ordinal++) {
+            var role = grade + "_" + ordinal;
+            if (!plans.containsKey(new Key(master.definition(), role))) break;
+            if (builtOnly && count(master, role) != 1) break;
             count++;
         }
         return count;
