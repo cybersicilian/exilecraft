@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "iron": "exile_core:formed/mill/stock_g_414651",
+    "black": "exile_core:formed/mill/stock_d_232634",
+    "bronze": "exile_core:formed/mill/stock_j_af6134",
+    "particle": "exile_core:formed/mill/stock_g_414651",
+    "copper": "exile_core:formed/foundry/stock_a_e87239"
+  },
+  "elements": [
+    {"from":[5.0,5.0,12.85],"to":[11.0,11.0,13.5],"faces":{"east":{"texture":"#iron","uv":[7.675,5.0,8.325,11.0]},"west":{"texture":"#iron","uv":[7.675,5.0,8.325,11.0]},"up":{"texture":"#iron","uv":[5.0,7.675,11.0,8.325]},"down":{"texture":"#iron","uv":[5.0,7.675,11.0,8.325]},"north":{"texture":"#iron","uv":[5.0,5.0,11.0,11.0]},"south":{"texture":"#iron","uv":[5.0,5.0,11.0,11.0]}}},
+    {"from":[5.5,5.5,13.5],"to":[10.5,10.5,14.25],"faces":{"east":{"texture":"#bronze","uv":[7.625,5.5,8.375,10.5]},"west":{"texture":"#bronze","uv":[7.625,5.5,8.375,10.5]},"up":{"texture":"#bronze","uv":[5.5,7.625,10.5,8.375]},"down":{"texture":"#bronze","uv":[5.5,7.625,10.5,8.375]}}},
+    {"from":[5.0,5.0,14.25],"to":[11.0,11.0,15.5],"faces":{"east":{"texture":"#black","uv":[7.375,5.0,8.625,11.0]},"west":{"texture":"#black","uv":[7.375,5.0,8.625,11.0]},"up":{"texture":"#black","uv":[5.0,7.375,11.0,8.625]},"down":{"texture":"#black","uv":[5.0,7.375,11.0,8.625]},"north":{"texture":"#black","uv":[5.0,5.0,11.0,11.0]},"south":{"texture":"#black","uv":[5.0,5.0,11.0,11.0]}}},
+    {"from":[5.5,6,15.5],"to":[7.0,10,16],"faces":{"east":{"texture":"#copper","uv":[7.75,6.0,8.25,10.0]},"west":{"texture":"#copper","uv":[7.75,6.0,8.25,10.0]},"up":{"texture":"#copper","uv":[7.25,7.75,8.75,8.25]},"down":{"texture":"#copper","uv":[7.25,7.75,8.75,8.25]},"south":{"texture":"#copper","uv":[7.25,6.0,8.75,10.0]}}},
+    {"from":[9,6,15.5],"to":[10.5,10,16],"faces":{"east":{"texture":"#copper","uv":[7.75,6.0,8.25,10.0]},"west":{"texture":"#copper","uv":[7.75,6.0,8.25,10.0]},"up":{"texture":"#copper","uv":[7.25,7.75,8.75,8.25]},"down":{"texture":"#copper","uv":[7.25,7.75,8.75,8.25]},"south":{"texture":"#copper","uv":[7.25,6.0,8.75,10.0]}}}
+  ]
+}

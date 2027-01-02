@@ -20,6 +20,7 @@ import com.simibubi.create.content.kinetics.belt.BeltHelper;
 import com.simibubi.create.content.kinetics.belt.BeltPart;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import com.cybersicilian.exile_core.multiblock.form.DriveAttachments;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -83,9 +84,9 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class BeltDrives {
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
-    public static final DeferredItem<Item> DRIVE_PULLEY = ITEMS.registerSimpleItem("drive_pulley");
+    public static final DeferredItem<Item> DRIVE_PULLEY = ITEMS.register("drive_pulley", DriveAttachments::pulley);
     /** Belt Mk2 (#2386): fitted to a drive pulley, it runs the belt from a laser beam. */
-    public static final DeferredItem<Item> BEAM_FACE = ITEMS.registerSimpleItem("beam_face");
+    public static final DeferredItem<Item> BEAM_FACE = ITEMS.register("beam_face", DriveAttachments::lens);
     /** The hint a fitted pulley fires, as {@code place} of the item (Act 3 tab node). */
     public static final String FITTED = "exile_core:drive_pulley";
     /** The hint a fitted beam face fires, as {@code place} of the item (Act 7 tab node). */
@@ -102,6 +103,7 @@ public final class BeltDrives {
     private BeltDrives() {}
 
     public static void init(IEventBus modBus, IEventBus game) {
+        DriveAttachments.init(modBus);
         ITEMS.register(modBus);
         BeamCharge.register();
         modBus.addListener((RegisterCapabilitiesEvent e) ->

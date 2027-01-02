@@ -1,0 +1,16 @@
+{
+  "multipart": [
+    {"when":{"facing":"north"},"apply":{"model":"exile_core:block/beam_face"}},
+    {"when":{"facing":"north","coupled":"true"},"apply":{"model":"exile_core:block/beam_face_coupling"}},
+    {"when":{"facing":"north","coupled":"false"},"apply":{"model":"exile_core:block/beam_face_feet"}},
+    {"when":{"facing":"east"},"apply":{"model":"exile_core:block/beam_face","y":90}},
+    {"when":{"facing":"east","coupled":"true"},"apply":{"model":"exile_core:block/beam_face_coupling","y":90}},
+    {"when":{"facing":"east","coupled":"false"},"apply":{"model":"exile_core:block/beam_face_feet","y":90}},
+    {"when":{"facing":"south"},"apply":{"model":"exile_core:block/beam_face","y":180}},
+    {"when":{"facing":"south","coupled":"true"},"apply":{"model":"exile_core:block/beam_face_coupling","y":180}},
+    {"when":{"facing":"south","coupled":"false"},"apply":{"model":"exile_core:block/beam_face_feet","y":180}},
+    {"when":{"facing":"west"},"apply":{"model":"exile_core:block/beam_face","y":270}},
+    {"when":{"facing":"west","coupled":"true"},"apply":{"model":"exile_core:block/beam_face_coupling","y":270}},
+    {"when":{"facing":"west","coupled":"false"},"apply":{"model":"exile_core:block/beam_face_feet","y":270}}
+  ]
+}
