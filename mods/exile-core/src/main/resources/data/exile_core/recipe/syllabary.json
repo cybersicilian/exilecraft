@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:syllabary"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AGA",
+    "BRB",
+    "BBB"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "minecraft:polished_blackstone"
+    },
+    "R": {
+      "item": "exile_core:resonance_rune"
+    }
+  },
+  "result": {
+    "id": "exile_core:syllabary",
+    "count": 1
+  }
+}

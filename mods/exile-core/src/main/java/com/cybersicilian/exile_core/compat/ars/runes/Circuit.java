@@ -20,7 +20,8 @@ final class Circuit {
     private final BlockPos pos;
     private static final int PERIOD=240;
     private static final class Budget {int left=96; final Set<UUID> drops=new LinkedHashSet<>();}
-    private record Frame(BlockPos caller,long version,Frame parent,int depth){}
+    private record Frame(BlockPos caller, long version, Frame parent, int depth,
+                         Syllabary desk, int epoch, BlockPos exit, Set<BlockPos> path) {}
     private record Signal(Budget run,Set<BlockPos> path,UUID entity,BlockPos block,Frame frame) {
         static Signal start(){return new Signal(new Budget(),Set.of(),null,null,null);}
         Signal focus(UUID e,BlockPos b){return new Signal(run,path,e,b,frame);}
@@ -41,7 +42,7 @@ final class Circuit {
     Mark mark(){return node.parchment.isEmpty()?BLANK:node.parchment.getItem() instanceof
         com.hollingsworth.arsnouveau.common.items.SpellParchment?BOLT:Mark.installed(node.parchment);}
     void reset(){
-        gather.clear();version++;queue.clear();waiting=null;count=0;sleeping=clock=stored=high=false;enabled=true;next=0;fade=1;
+        checkedAt=Long.MIN_VALUE;gather.clear();version++;queue.clear();waiting=null;count=0;sleeping=clock=stored=high=false;enabled=true;next=0;fade=1;
     }
     void save(CompoundTag t){
         gather.save(t);t.putBoolean("Asleep",sleeping);
@@ -52,10 +53,11 @@ final class Circuit {
         reset();gather.load(t);sleeping=t.getBoolean("Asleep");high=t.getBoolean("Input");count=Math.max(0,t.getInt("Count"));enabled=!t.getBoolean("Disabled");
         stored=t.getBoolean("Stored");clock=t.getBoolean("Timer");next=t.getLong("Scan");
     }
-    void bind(){high=node.getLevel().hasNeighborSignal(pos);}
+    void bind(){checkedAt=Long.MIN_VALUE;high=node.getLevel().hasNeighborSignal(pos);}
     String use(ServerPlayer p,ItemStack stack){
         if(stack.is(Items.COMPASS)){
             node.face=p.getDirection();version++;waiting=null;queue.clear();
+            if (mark()==SYLLABLE) node.syncDrawing();
         }
         if(stack.is(Items.CLOCK) && mark()!=RETURN && mark()!=JOIN && mark()!=GATHER && mark()!=FEED){
             clock=!clock;next=p.serverLevel().getGameTime()+PERIOD;
@@ -88,6 +90,42 @@ final class Circuit {
         };
     }
     static int bit(Direction d){return 1<<d.get2DDataValue();}
+    private long checkedAt = Long.MIN_VALUE;
+    private boolean ready;
+
+    boolean bindingReady(ServerLevel world) {
+        if (checkedAt == Long.MIN_VALUE || world.getGameTime() - checkedAt >= 10) {
+            var desk = Syllabary.source(world, node);
+            ready = desk != null && desk.route(world, true).problem() == null;
+            checkedAt = world.getGameTime();
+        }
+        return ready;
+    }
+
+    private boolean validFrames(ServerLevel world, Frame frame) {
+        for (Frame f = frame; f != null; f = f.parent) {
+            if (f.desk == null) continue;
+            var caller = at(world, f.caller);
+            if (caller == null || caller.version != f.version || !caller.node.live()
+                || f.desk.isRemoved() || !f.desk.running() || f.epoch != f.desk.epoch()
+                || Syllabary.source(world, caller.node) != f.desk) return false;
+        }
+        return true;
+    }
+
+    private void invoke(ServerLevel world, Signal signal, long now) {
+        var desk = Syllabary.source(world, node);
+        if (desk == null) return;
+        var route = desk.route(world, true);
+        if (route.problem() != null) return;
+        int depth = signal.frame == null ? 1 : signal.frame.depth + 1;
+        var frame = new Frame(pos, version, signal.frame, depth, desk, desk.epoch(),
+            route.exit().getBlockPos(), signal.path);
+        var inner = new Signal(signal.run, Set.of(), signal.entity, signal.block, frame);
+        route.entry().circuit.add(new Event(now + node.floor().delay(-1), null, inner, 0, false));
+        glow(world);
+    }
+
     private void sync(ServerLevel l){
         int links=0,ports=ports(mark(),node.face);
         for(Direction d:Direction.Plane.HORIZONTAL)
@@ -229,12 +267,18 @@ final class Circuit {
         Signal s=e.signal;
         Direction d=node.face;
         var card=node.parchment.get(DeckItems.LOGIC.get());
-        if(s.path.contains(pos)&&!e.returning)return;
+        if(!validFrames(l, s.frame) || s.path.contains(pos)&&!e.returning)return;
         if(!e.returning)s=s.enter(pos);
         Mark m=mark();
 
         switch(m){
             case BLANK -> {return;}
+            case SYLLABLE -> {
+                if (!e.returning) {
+                    invoke(l, s, now);
+                    return;
+                }
+            }
             case FORK -> {send(l,d.getCounterClockWise(),s);d=d.getClockWise();}
             case JOIN -> {
                 if(e.from!=d.getClockWise()&&e.from!=d.getCounterClockWise())return;
@@ -275,12 +319,12 @@ final class Circuit {
                 if(!e.returning){
                     int depth=s.frame==null?1:s.frame.depth+1;
                     if(depth>4)return;
-                    s=new Signal(s.run,s.path,s.entity,s.block,new Frame(pos,version,s.frame,depth));
+                    s=new Signal(s.run,s.path,s.entity,s.block,new Frame(pos,version,s.frame,depth,null,0,null,null));
                     d=d.getClockWise();
                 }
             }
             case RETURN -> {
-                Frame f=s.frame;if(f==null)return;
+                Frame f=s.frame;if(f==null || f.desk!=null)return;
                 Circuit caller=at(l,f.caller);
                 if(caller==null||caller.mark()!=CALL||caller.version!=f.version)return;
                 caller.add(new Event(now+node.floor().delay(-1),null,new Signal(s.run,s.path,s.entity,s.block,f.parent),0,true));
@@ -296,6 +340,15 @@ final class Circuit {
                 return;
             }
             case RELAY -> {}
+        }
+        if (s.frame != null && pos.equals(s.frame.exit)) {
+            Frame f = s.frame;
+            Circuit caller = at(l, f.caller);
+            if (caller == null || caller.version != f.version) return;
+            var output = new Signal(s.run, f.path, s.entity, s.block, f.parent);
+            caller.add(new Event(now + node.floor().delay(-1), null, output, 0, true));
+            glow(l);
+            return;
         }
         glow(l);send(l,d,s);
     }

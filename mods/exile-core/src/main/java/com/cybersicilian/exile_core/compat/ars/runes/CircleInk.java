@@ -121,7 +121,7 @@ public final class CircleInk implements BlockEntityRenderer<RuneEntity> {
         var role=Mark.values()[state.getValue(RuneBlock.MARK)];
         boolean hot=state.getValue(RuneBlock.ACTIVE);
         boolean crossing=role==Mark.RELAY && RuneGround.shown(node.getLevel(),node.getBlockPos()).kind()==RuneFootprint.Kind.SPAN;
-        if(!crossing)RuneGlow.draw(state, pose.last(), buffers);
+        if(!crossing && role!=Mark.SYLLABLE)RuneGlow.draw(state, pose.last(), buffers);
         int mask=state.getValue(RuneBlock.LINKS);
         var strokes=buffers.getBuffer(STROKES);
         var pen=new Pen(strokes,pose.last(),1.010f);
@@ -130,6 +130,25 @@ public final class CircleInk implements BlockEntityRenderer<RuneEntity> {
         Base base=RuneGround.material(level,start,false);
         if(crossing)trace(pen,mask,hot,color(base,INK));
         else if(base!=Base.STONE && base!=Base.BLACKSTONE && role!=Mark.BLANK)pen.inlay(color(base,INK),hot);
+        if (role == Mark.SYLLABLE && node.drawing != null && node.drawing.length == Syllabary.BYTES) {
+            boolean lit = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT);
+            int tint = hot ? LIGHT : lit ? INK : 0x536074;
+            int turns = (node.face.get2DDataValue() + 2) % 4;
+            for (int i = 0; i < 1024; i++) {
+                if (!Syllabary.pixel(node.drawing, i)) continue;
+                int x = i % 32, z = i / 32;
+                for (int j = 0; j < turns; j++) {
+                    int u = 31 - z;
+                    z = x;
+                    x = u;
+                }
+                double u = (x - 16) / 32., v = (z - 16) / 32.;
+                pen.point(u, v, tint, 1);
+                pen.point(u, v + 1./32, tint, 1);
+                pen.point(u + 1./32, v + 1./32, tint, 1);
+                pen.point(u + 1./32, v, tint, 1);
+            }
+        }
         if(role.survey()){
             int dots=role.ordinal()-Mark.MATCH.ordinal()+1;
             for(int i=0;i<dots;i++){

@@ -112,6 +112,7 @@ public final class RuneEntity extends BlockEntity {
         ItemStack previous=parchment;
         parchment=ItemStack.EMPTY;
         circuit.reset();
+        if (Runes.SYLLABARY && previous.is(Runes.SIGN.get())) syncDrawing();
         sites.clear();plotWaiting=gatherWaiting=false;feeder.clear();works.clear();spent=casts=0;meters=new RuneMeters();
         owner=null;
         price(null);
@@ -203,6 +204,11 @@ public final class RuneEntity extends BlockEntity {
                 return expanded?details(wait,label("wait_gather"),label("charge",logic.power(),RuneLogic.CAPACITY))
                         :List.of(wait,label("wait_gather"));
             }
+            if (circuit.mark() == Mark.SYLLABLE && level instanceof ServerLevel world) {
+                var desk = Syllabary.source(world, this);
+                String status = desk == null ? "Check binding or range" : desk.status(world);
+                return details(Component.literal("Syllabary · " + status), label("charge",logic.power(),RuneLogic.CAPACITY));
+            }
             var info=Component.literal((live()?"◆ ":"◇ ")+circuit.summary());
             var state=live()?label("listening"):label("low",1);
             return expanded?details(info,state,label("charge",logic.power(),RuneLogic.CAPACITY),upkeep())
@@ -284,9 +290,16 @@ public final class RuneEntity extends BlockEntity {
             owner=p.getUUID();
             face=p.getDirection();
             parchment=stack.copyWithCount(1);
+            if (circuit.mark()==Mark.SYLLABLE && Syllabary.source(p.serverLevel(), this)==null) {
+                parchment=ItemStack.EMPTY;
+                owner=null;
+                Cue.read(p, List.of(Component.literal("Check the writer, binding and range.")));
+                return;
+            }
             if(!p.isCreative())stack.shrink(1);
             validated=true;
             circuit.bind();
+            if (circuit.mark() == Mark.SYLLABLE) syncDrawing();
             clearSite();
             light(live());
             setChanged();
@@ -356,6 +369,34 @@ public final class RuneEntity extends BlockEntity {
             level.setBlock(worldPosition,getBlockState().setValue(BlockStateProperties.LIT,on),Block.UPDATE_CLIENTS);
     }
     final SourceConduit inlet=new SourceConduit(this);
+    byte[] drawing;
+    void syncDrawing() {
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
+        var data = new CompoundTag();
+        if (circuit.mark() == Mark.SYLLABLE) {
+            data.putByteArray("Drawing", Syllabary.sign(parchment).getByteArray("Drawing"));
+            data.putString("Face", face.getName());
+        }
+        return data;
+    }
+
+    @Override public void onDataPacket(net.minecraft.network.Connection connection,
+            net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet, HolderLookup.Provider lookup) {
+        handleUpdateTag(packet.getTag(), lookup);
+    }
+
+    @Override public void handleUpdateTag(CompoundTag data, HolderLookup.Provider lookup) {
+        drawing = data.getByteArray("Drawing");
+        face = Optional.ofNullable(Direction.byName(data.getString("Face"))).orElse(Direction.NORTH);
+    }
+
     private int minimum() {
         if(!validated || parchment.isEmpty() || owner==null || isRemoved())return 0;
         return switch(circuit.mark()){case BLANK -> 0;case BOLT -> permitted?cost:0;default -> 1;};
@@ -405,7 +446,7 @@ public final class RuneEntity extends BlockEntity {
             // Persist partial upkeep without causing a neighbour update every tick.
             if(before>=minimum){meters.listen(before-logic.power());l.blockEntityChanged(worldPosition);}
             if(before!=logic.power())setChanged();
-            light(active);
+            light(active && (circuit.mark()!=Mark.SYLLABLE || circuit.bindingReady(l)));
         }else {
             if(!waiting && !parchment.isEmpty() && !logic.save().sleeping()){
                 logic.listen(0);

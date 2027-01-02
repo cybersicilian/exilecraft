@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) · Nightly .11 Syllabary.** [Platform, ink and editor](docs/syllabary.md) use `-Dexile.syllabary11=true` on both sides. A charged lever advanced the inner and exit counters to 1 in the isolated client. The `syllabary` GameTest passed with power interruption, recovery, range and frame checks.
+
 [January 1 Checks](docs/handoff/january-1-checks.md)
 
 **2027-01-02 · [#3883](https://github.com/cybersicilian/exilecraft/issues/3883) · Nightly .11 Atom Machines.** [Chemvault, Atomizer and Fabricator](docs/materials/atom-machines.md) use the materials switch. Targeted Java compilation and isolated checks of 44 bills, 1,331 chamber sizes and all rotations passed. The two GameTests and the combined pack remain to be run.
@@ -141,6 +143,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) — Exercise the two-desk circuit and the ink recipe on the next combined .11 build.
 
 - Blocked, M, [#3883](https://github.com/cybersicilian/exilecraft/issues/3883) — On the combined .11 build verify the three structures, atom conservation, study, shared withdrawals and the disabled path.
 
@@ -250,6 +254,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) — Verify crafting, upgrades, re-encoding and nested operation in the [combined .11 world](docs/handoff/nightly-11-agenda.md#syllabary).
 
 - [#3883](https://github.com/cybersicilian/exilecraft/issues/3883) — Run the [Atom Machines sequence](docs/handoff/nightly-11-agenda.md#atom-machines) with the .11 release owner. Check study, stock recovery, automation and reloads.
 
@@ -482,6 +488,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Current gotchas and operational cautions](docs/handoff/gotchas-2026-12-29.md).
 
 ## Decisions
+
+- [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) — A binding owns the drawing and pays upkeep at its desk. The physical Runes run the signal so their targets and memory persist. The first platform accepts one Fork and a common Join.
 
 - **Atom Machines (#3883).** Reuse MakeupData for identities and explicit game units for quantities. A complete bill settles in one tick, so no partial reservation survives a restart. Revalidate the connected route before each payment.
 

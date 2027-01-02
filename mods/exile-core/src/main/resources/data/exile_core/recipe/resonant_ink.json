@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "exile_core:resonant_ink"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "irons_spellbooks:rare_ink"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "RIR",
+    " G "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "R": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "I": {
+      "item": "irons_spellbooks:rare_ink"
+    },
+    "G": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "id": "exile_core:resonant_ink",
+    "count": 8
+  }
+}

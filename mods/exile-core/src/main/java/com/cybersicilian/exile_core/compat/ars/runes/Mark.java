@@ -12,7 +12,7 @@ enum Mark {
     FORK(Items.PRISMARINE_SHARD), JOIN(Items.QUARTZ), COUNT,
     SWITCH(Items.LEVER), CALL(Items.ENDER_PEARL), RETURN(Items.ECHO_SHARD),
     STORE(Items.PAPER), READ(Items.BOOK), GATHER(Items.WHEAT_SEEDS),
-    MATCH(Items.FLINT), PLACE(Items.FLOWER_POT), NURSERY(Items.BOWL), FEED(Items.CARROT);
+    MATCH(Items.FLINT), PLACE(Items.FLOWER_POT), NURSERY(Items.BOWL), FEED(Items.CARROT), SYLLABLE;
     boolean survey(){return this==MATCH || this==PLACE || this==NURSERY || this==FEED;}
     // Retain the original fifteen textures and their save indices. The corners distinguish site controls.
     int sigil(){return switch(this){
@@ -29,6 +29,7 @@ enum Mark {
 
     static Mark of(ItemStack stack) {
         if(stack.isEmpty())return BLANK;
+        if(Runes.SYLLABARY && stack.is(Runes.SIGN.get())) return SYLLABLE;
         if(stack.is(Wiring.TIMER_1S_ITEM.get()))return COUNT;
         if(stack.is(DeckItems.LOGIC_CARD.get())){
             LogicCard c=stack.get(DeckItems.LOGIC.get());

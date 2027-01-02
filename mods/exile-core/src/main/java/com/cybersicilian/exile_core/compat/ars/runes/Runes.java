@@ -20,8 +20,24 @@ public final class Runes {
     static final Supplier<BlockEntityType<RuneEntity>> TYPE=ENTITIES.register("resonance_rune",
         ()-> BlockEntityType.Builder.of(RuneEntity::new,RUNE.get()).build(null));
 
+    static final boolean SYLLABARY = Boolean.getBoolean("exile.syllabary11");
+    static final DeferredBlock<SyllabaryBlock> DESK = SYLLABARY ? BLOCKS.register("syllabary", SyllabaryBlock::new) : null;
+    static final DeferredItem<net.minecraft.world.item.Item> INK = SYLLABARY ? ITEMS.registerSimpleItem("resonant_ink") : null;
+    static final DeferredItem<net.minecraft.world.item.Item> SIGN = SYLLABARY ? ITEMS.registerSimpleItem("encoded_rune") : null;
+    static final Supplier<BlockEntityType<Syllabary>> DESK_TYPE = SYLLABARY ? ENTITIES.register("syllabary",
+        () -> BlockEntityType.Builder.of(Syllabary::new, DESK.get()).build(null)) : null;
+
     public static void init(IEventBus bus) {
         ITEMS.registerSimpleBlockItem("resonance_rune",RUNE);
+        if (SYLLABARY) {
+            ITEMS.registerSimpleBlockItem("syllabary", DESK);
+            SyllabaryPacket.init(bus);
+            if (ModList.get().isLoaded(LiquidResonance.MOD)) {
+                bus.addListener((RegisterCapabilitiesEvent event) ->
+                    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, DESK_TYPE.get(),
+                        (desk, side) -> new ResonanceFluidHandler(desk)));
+            }
+        }
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
