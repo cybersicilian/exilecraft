@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · [Nightly .11 Agenda](docs/handoff/nightly-11-agenda.md).** Laser power, shared genetics and the Act 7 Gene Lab join material discovery. Verify the staged laser grid in the full pack. Build the Gene Lab and connect bee and tree breeding to the shared genome.
+
 **2027-01-02 · [#3859][3859] · Lab Bench.** Removed trial surveillance. Hand and crate reports require an agreement active at both ends. 33 material rule tests and three lab checks passed. Verify delivery and revocation in the combined pack.
 
 **2027-01-02 · #3878 · [Biotic Gear](docs/genomics.md#biotic-weapons-and-armor).** Greenhouse spear and coat growth and repair. 19 genome tests and cached compilation passed.
@@ -135,6 +137,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Agents, XL, [#810](https://github.com/cybersicilian/exilecraft/issues/810) and [#54](https://github.com/cybersicilian/exilecraft/issues/54) — Implement shared breeding and the Act 7 Gene Lab. Prove an earned allele survives imprinting, breeding and reload.
 
 - Blocked, M, [#3878](https://github.com/cybersicilian/exilecraft/issues/3878) — Verify the biotic greenhouse loop and combat in the combined pack.
 
