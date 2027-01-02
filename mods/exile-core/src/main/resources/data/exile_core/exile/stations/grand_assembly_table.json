@@ -1,5 +1,5 @@
 {
-  "_note": "Grand Assembly Table: a grid station of cap 6x6 (design: Crafting, The grid; #700). It takes every recipe too big for the station it was assigned to, up to its cap (StationKind.forRing), and makes the smaller stations' recipes too (\"also\"). Its own recipe is ring 5, made at the station below it. Skill-level and part gates on rings 4-6 are #723.",
+  "_note": "Grand Assembly Table: a grid station of cap 6x6 (design: Crafting, The grid; #700). It takes every recipe too big for the station it was assigned to, up to its cap (StationKind.forRing), and makes the smaller stations' recipes too (\"also\"). Its own recipe is ring 5, made at the station below it. Fitting an outer cell costs beads and requires the matching station tier.",
   "station": "exile_core:grand_assembly_table",
   "skill": "engineering",
   "xp_per_ingredient": 1.25,

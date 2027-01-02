@@ -158,12 +158,10 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
             raise ValueError(f"{name}: missing {block} in {symbol}")
         socket_items.extend((block, working_parts.identifier("tuned_" + spec["id"])))
         bench = engineering.station(spec["id"], working_parts.station(act)).replace("_", " ")
-        skill = working_parts.skill(act).title()
-        level = internals.PRICES[str(act)]["rating"]
         label = internals.title(spec["id"])
         benefit = internals.EFFECT[spec["effect"]]
         beats.append({"item": block, "focus": list(places[0]),
-                      "say": f"{label} × {len(places)}. Make at the {bench} with {skill} {level}. "
+                      "say": f"{label} × {len(places)}. Make at the {bench}. "
                              f"Tune for more {benefit}."})
     if name in ("arrastra", "rocker_box"):
         strike.update(item="exile_tinkers:loose_stone", say="Strike the empty centre with a Loose Stone to form the machine.")

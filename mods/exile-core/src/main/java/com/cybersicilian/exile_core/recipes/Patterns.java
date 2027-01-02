@@ -56,8 +56,8 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * only once its owner has hand-crafted that recipe enough times to know its pattern, fewer with skill. Counted per
  * character ({@link Characters#id}) in the server's saved data, so a crafter whose owner is asleep or offline still
  * knows what it may make. Hand crafts are your own grid ({@code PlayerEvent.ItemCraftedEvent}, the recipe found again
- * from the grid) and the crafting stump and its stations ({@code CraftingStumpBlockEntity.craft}); a botched craft
- * teaches nothing. Only {@link RecipeType#CRAFTING} recipes need a pattern: a machine's own recipe types (Create's
+ * from the grid) and the crafting stump and its stations ({@code CraftingStumpBlockEntity.craft}); each completed set
+ * counts toward learning its pattern. Only {@link RecipeType#CRAFTING} recipes need a pattern: a machine's own recipe types (Create's
  * mechanical crafting, a press, a mill) are not made by hand and run as before. The gated machines (#2575): Create's
  * mechanical crafter, AE2's molecular assembler (fed by a pattern provider or holding its own pattern), and, by
  * {@link #machineMayMake}, Oritech's assembler where its recipe makes what a hand recipe makes. Callers go through

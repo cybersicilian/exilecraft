@@ -47,6 +47,19 @@ public record AlchemyRecipeCard(String mapId, List<AlchemyStep> steps, BrewKind 
     public AlchemyCauldron repeat(AlchemyMap map, AlchemyConfig cfg, AlchemySkill.Brewer brewer,
                                   Function<String, AlchemyIngredient> ingredients) {
         if (!map.id().equals(mapId)) throw new IllegalArgumentException("card is for " + mapId + ", not " + map.id());
-        return AlchemyCauldron.replay(map, cfg, brewer, steps, ingredients);
+        AlchemyCauldron normal = AlchemyCauldron.replay(map, cfg, brewer, steps, ingredients);
+        if (matches(normal) || effectIds.isEmpty() || effectIds.size() > brewer.maxEffects(cfg)
+                || effectIds.stream().anyMatch(id -> map.node(id).filter(n -> n.kind() == kind).isEmpty())) return normal;
+        return CardReplay.recover(this, map, cfg, brewer, ingredients).orElse(normal);
+    }
+
+    /** Exact ordered identity, not just any non-empty result. Check this before taking supplies. */
+    public boolean matches(AlchemyCauldron pot) {
+        if (effectIds.isEmpty() || !mapId.equals(pot.map().id()) || pot.isSludge()
+                || pot.kind().orElse(null) != kind || pot.landings().size() != effectIds.size()) return false;
+        for (int i = 0; i < effectIds.size(); i++) {
+            if (!effectIds.get(i).equals(pot.landings().get(i).nodeId())) return false;
+        }
+        return true;
     }
 }

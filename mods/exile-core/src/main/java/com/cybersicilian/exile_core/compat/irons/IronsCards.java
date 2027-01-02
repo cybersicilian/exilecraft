@@ -38,7 +38,7 @@ import net.neoforged.neoforge.common.NeoForge;
  *   cast ({@code castSpell}) and draws on the one bar.</li>
  *   <li><b>Casting.</b> A spellbook or imbued cast beyond the caster's Channeling circle is refused at Iron's pre-cast.
  *   Scrolls are exempt: anyone can read one, which is how a mage hands a spell to a friend.</li>
- *   <li><b>Writing.</b> Inscribing a spell into a spellbook beyond the caster's Arcana circle is refused.</li>
+ *   <li><b>Writing.</b> Binding a spell to a spellbook respects its school’s Act.</li>
  *   <li><b>Card pages.</b> A spellbook page holding another mod's card (an Ars sentence) is a {@link PageSpell}; its
  *   cast is gated by the card's own circle ({@link IronsTomes}, #735).</li>
  * </ul>
@@ -195,8 +195,7 @@ public final class IronsCards implements CardSource {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         SpellData d = e.getSpellData();
         if (d == null || d.getSpell() == SpellRegistry.none()) return;
-        if (!CircleGate.mayWrite(p, circle(d.getSpell(), d.getLevel()))
-                || !IronsSpellcraft.school(d.getSpell().getSchoolType()).map(s -> CircleGate.mayBind(p, s)).orElse(true)) {
+        if (!IronsSpellcraft.school(d.getSpell().getSchoolType()).map(s -> CircleGate.mayBind(p, s)).orElse(true)) {
             e.setCanceled(true);
         }
     }

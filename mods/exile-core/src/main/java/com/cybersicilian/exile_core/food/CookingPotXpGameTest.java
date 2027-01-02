@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.food;
 
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.crafting.RecipeSkills;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
@@ -68,33 +67,16 @@ public final class CookingPotXpGameTest {
         return stack;
     }
 
-    /**
-     * #1085: a fine-dining meal (a pacing key, Cooking 15) cooked in a vessel by a Cooking 1 cook can botch, and by a
-     * Cooking 15 cook never does. Reads the shipped key file, so it also checks pacing.py wrote the pot's recipes in.
-     */
+    /** This rating is used in the skill guide, independently of what the vessel will accept. */
     @GameTest(template = "empty")
-    public static void fineDiningBotchesBelowItsCookingLevel(GameTestHelper helper) {
-        ResourceLocation potroast = ResourceLocation.parse("farm_and_charm:exile/pot_cooking/potroast");
-        RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(potroast);
-        if (rule == null || rule.skill() != Skill.COOKING) { helper.fail("no Cooking rule names " + potroast); return; }
-        BlockPos at = new BlockPos(1, 2, 1);
-        helper.setBlock(at, Blocks.CHEST); // any block entity stands in for the pot: the gate reads only its brewer
-        BlockEntity pot = helper.getBlockEntity(at);
-        ServerPlayer novice = MockPlayers.join(helper, "novice_cook");
-        ServerPlayer chef = MockPlayers.join(helper, "chef_cook");
-        try {
-            ExileXp.of(chef).progress().addXp(Skill.COOKING, XpCurve.xpForLevel(rule.level()));
-            int novices = batches(pot, novice, potroast), chefs = batches(pot, chef, potroast);
-            if (novices == 0) helper.fail("a Cooking " + ExileXp.of(novice).level(Skill.COOKING) + " cook never botched in 100 meals");
-            else if (chefs > 0) helper.fail("a Cooking " + rule.level() + " cook botched " + chefs + " of 100 meals");
-            else helper.succeed();
-        } finally {
-            MockPlayers.leave(novice);
-            MockPlayers.leave(chef);
-        }
+    public static void fineDiningTeachesCooking(GameTestHelper helper) {
+        var id = ResourceLocation.parse("farm_and_charm:exile/pot_cooking/potroast");
+        RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(id);
+        helper.assertTrue(rule != null && rule.skill() == Skill.COOKING && rule.rating() > 1, "missing rating");
+        helper.succeed();
     }
 
-    /** #1085: the stove's fine-dining dishes and the stockpot's broths are keyed, so their hooks have a rule to pay. */
+    /** #1085: the stove's fine-dining dishes and the stockpot's broths are keyed, so their ratings appear in the Ledger. */
     @GameTest(template = "empty")
     public static void stoveAndStockpotDishesAreKeyed(GameTestHelper helper) {
         for (String id : new String[] {"farm_and_charm:stove/chicken_alfredo", "farm_and_charm:stove/chicken_with_vegetables",
@@ -106,10 +88,4 @@ public final class CookingPotXpGameTest {
         helper.succeed();
     }
 
-    private static int batches(BlockEntity pot, ServerPlayer cook, ResourceLocation recipe) {
-        pot.setData(ExileFood.VESSEL_COOK, cook.getUUID());
-        int botched = 0;
-        for (int i = 0; i < 100; i++) if (Vessels.botches(pot, recipe)) botched++;
-        return botched;
-    }
 }

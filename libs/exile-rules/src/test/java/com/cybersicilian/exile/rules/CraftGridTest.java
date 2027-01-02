@@ -109,10 +109,17 @@ class CraftGridTest {
     }
 
     @Test
-    void outerRingsAskForTheStationSkill() {
-        assertEquals(0, CraftGrid.ringSkill(3));
-        assertEquals(20, CraftGrid.ringSkill(4));
-        assertEquals(45, CraftGrid.ringSkill(5));
-        assertEquals(70, CraftGrid.ringSkill(6));
+    void eachBuiltRingCanBeInlaidFromThePreviousOne() {
+        for (int cap = 3; cap <= CraftGrid.MAX; cap++) {
+            CraftGrid grid = new CraftGrid(cap);
+            for (int row = 0; row < cap; row++) {
+                for (int col = 0; col < cap; col++) {
+                    if (!grid.owns(row, col)) assertTrue(grid.buy(row, col));
+                }
+            }
+            assertEquals(cap * cap, grid.size());
+            assertFalse(grid.buy(cap, 0));
+            assertTrue(grid.fits(new String[] {"x".repeat(cap)}));
+        }
     }
 }

@@ -1909,7 +1909,7 @@
   "modifier.exile_tinkers.cured_binding.flavor": "Cured in a sounding pool",
   "modifier.exile_tinkers.cured_binding.description": "One more upgrade slot.",
   "exile_tinkers.hint.process.quench": "Quench hot steel in water, brine, plant oil or forge oil. A water cauldron also works. Scorchsteel needs lava. A hotter quench gives hardness and a cooler one gives toughness. Below 727 °C the steel stays soft. Hold Use towards a fire to reheat it.",
-  "exile_tinkers.hint.process.socket": "Use a hammer on a Sigil of Socketing at the vise to add a socket, up to two. A Sigil of Withdrawal returns all gems intact. To remove just the last gem, use the piece between the jaws empty-handed. Below Gemcutting level 20, confirming turns it to dust.",
+  "exile_tinkers.hint.process.socket": "Use a hammer on a Sigil of Socketing at the vise to add a socket, up to two. A Sigil of Withdrawal returns all gems intact. To remove just the last gem, use the piece between the jaws empty-handed. The gem comes back intact.",
   "exile_tinkers.forging.blank": "%1$s Blank",
   "modifier.exile_tinkers.fold_mokume_gane": "Mokume-gane",
   "modifier.exile_tinkers.fold_mokume_gane.flavor": "Wood-grain metal",

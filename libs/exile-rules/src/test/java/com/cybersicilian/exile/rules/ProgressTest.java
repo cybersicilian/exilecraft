@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class ProgressTest {
@@ -166,10 +165,6 @@ class ProgressTest {
         assertFalse(p.buyOffFlaw(), "no offer to spend at character level 1");
         assertEquals(5.0, p.first("make:minecraft:bread"));
         assertEquals(1.0, p.first("make:minecraft:bread"));
-        assertEquals(3, SkillRules.ringCap(19));
-        assertEquals(4, SkillRules.ringCap(20));
-        assertEquals(5, SkillRules.ringCap(45));
-        assertEquals(6, SkillRules.ringCap(70));
         assertEquals(0.0, FlatBonus.scale(1));
         assertEquals(0.5, FlatBonus.scale(50), 1e-9);
         assertEquals(1.0, FlatBonus.scale(99), 1e-9);

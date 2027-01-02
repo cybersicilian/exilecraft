@@ -518,17 +518,30 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return Component.translatable("exile_core.alchemy.no_fire");
         AlchemyPlayers.Needs needs = AlchemyPlayers.needs(rc, starter);
         if (needs.unknown() != null) return Component.translatable("exile_core.alchemy.card_unknown", needs.unknown());
+        AlchemyCauldron trial = trial(player, rc);
+        if (trial == null) return Component.translatable("exile_core.alchemy.card_failed");
         List<IItemHandler> shelves = Apothecary.shelves(level, worldPosition);   // the room's reagent shelves (#1184)
         if (!Apothecary.carries(player, needs, shelves)) return Component.translatable("exile_core.alchemy.card_missing");
         if (!player.getAbilities().instabuild) Apothecary.take(player, needs, shelves);
-        brewer = AlchemyPlayers.brewer(player);
+        brewer = trial.brewer();
         brewerLocked = true;
         steersman = player.getUUID();
-        AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
-        cauldron = rc.repeat(map(entry), AlchemyEffects.CFG, brewer, AlchemyTables::ingredient);
+        cauldron = trial;
         fromCard = true;
         changed();
-        return cauldron.result().isPresent() ? null : Component.translatable("exile_core.alchemy.card_failed");
+        return null;
+    }
+
+    private AlchemyCauldron trial(ServerPlayer player, AlchemyRecipeCard card) {
+        AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
+        if (entry == null || !card.mapId().equals(mapId)) return null;
+        var result = card.repeat(map(entry), AlchemyEffects.CFG, AlchemyPlayers.brewer(player), AlchemyTables::ingredient);
+        return card.matches(result) ? result : null;
+    }
+
+    boolean canRepeat(ServerPlayer player, AlchemyRecipeCard card) {
+        return level != null && fresh() && AlchemistCauldronBlock.heated(level, worldPosition)
+                && trial(player, card) != null;
     }
 
     /**
@@ -572,6 +585,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         b.putInt("level", brewer.level());
         b.putBoolean("steady", brewer.steadyPaddle());
         b.putBoolean("lore", brewer.compoundLore());
+        b.putInt("limit", brewer.recordedLimit());
         b.putDouble("catch", brewer.catchBonus());
         b.putDouble("strength", brewer.strength());
         b.putBoolean("ward", brewer.curdleWard());
@@ -610,7 +624,9 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         CompoundTag b = tag.getCompound("brewer");
         brewer = new AlchemySkill.Brewer(Math.max(1, b.getInt("level")), b.getBoolean("steady"), b.getBoolean("lore"),
                 b.getDouble("catch"), b.getDouble("strength"),   // absent before #744: 0, no bonus
-                b.getBoolean("ward"), b.getBoolean("centre"));     // Curdle Ward, Dead Centre (#2421)
+                b.getBoolean("ward"), b.getBoolean("centre"),
+                b.contains("limit") ? b.getInt("limit") : !savedSteps.isEmpty() && !b.getBoolean("lore")
+                        ? AlchemyEffects.CFG.maxEffects() : 0);   // preserve the exact legacy brew in progress
         brewerLocked = b.getBoolean("locked");
         steersman = tag.hasUUID("steersman") ? tag.getUUID("steersman") : null;
         fromCard = tag.getBoolean("card");

@@ -57,13 +57,13 @@ To [[guide-mining|crush ore]], build a wall of 21 powered [[adv:exile_frontier:s
 
 ## Supply a Laser Workshop
 
-**Act 7 · Engineering 46.** Keep one Drawsteel Ingot from the Hundredcar as a sample. The Catalytic Plant turns four Steel Ingots into four Drawsteel Ingots per batch. Supply 500 mB of Liquid Resonance and 48,000 FE. Extract from the outlet and leave the sample in its socket. One batch braces two Enderic Lasers.
+**Act 7.** Keep one Drawsteel Ingot from the Hundredcar as a sample. The Catalytic Plant turns four Steel Ingots into four Drawsteel Ingots per batch. Supply 500 mB of Liquid Resonance and 48,000 FE. Extract from the outlet and leave the sample in its socket. One batch braces two Enderic Lasers.
 
 Make a Beam Collimator for each laser. Cut a Ruby Rod from red corundum or use the Hundredcar’s Ruby Lens. In Act 8, make another collimator for the SILEX Laser Separator. Leave room for the beam and for pipes at the separator.
 
 ## Build a Bedrock Extractor
 
-**Act 9 · Engineering 65.** Set up two feeds for the Sintering Furnace. Press tungsten dust with iron and coal dust in a compactor. Take the raw carbide powder to the press. Pipe argon from the Gas Centrifuge to the gas valve. Keep the power port clear for a separate connection.
+**Act 9.** Set up two feeds for the Sintering Furnace. Press tungsten dust with iron and coal dust in a compactor. Take the raw carbide powder to the press. Pipe argon from the Gas Centrifuge to the gas valve. Keep the power port clear for a separate connection.
 
 The furnace fires two ingots per stroke. Each stroke takes 100 mB of argon and 48,000 FE. Run three strokes for two heads. Draw the ingots out through the chute. If the line stalls, check the outlet before adding powder.
 
@@ -71,7 +71,7 @@ At the Grand Assembly Table, set three ingots into each Carbide Drill Head. Use 
 
 ## Run a Torch Workshop
 
-**Act 4 · Arcana 22.** Keep torches ready for a mining trip. A Wixie makes them and a Starbuncle puts them away. Take the batch to order another. Supply coal, sticks and a charged Source Jar. Keep the workshop in an active chunk.
+**Act 4.** Keep torches ready for a mining trip. A Wixie makes them and a Starbuncle puts them away. Take the batch to order another. Supply coal, sticks and a charged Source Jar. Keep the workshop in an active chunk.
 
 ### What to Bring
 

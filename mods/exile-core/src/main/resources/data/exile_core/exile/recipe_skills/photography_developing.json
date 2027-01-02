@@ -1,5 +1,5 @@
 {
-  "_note": "Developing Exposure film (#859): the grid recipe at the workbench (it carries the exposed frames over) is darkroom chemistry, so it pays Chemistry, not the workbench's Construction. Soft: below the level a roll may botch.",
+  "_note": "Developing Exposure film (#859): the grid recipe at the workbench (it carries the exposed frames over) is darkroom chemistry, so it pays Chemistry, not the workbench's Construction. Training improves grade or bonus yield. Every skill level can craft.",
   "skill": "chemistry",
   "level": 10,
   "xp": 3,

@@ -32,10 +32,10 @@ The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsV
 | `name` | no | English name |
 | `kind` | no | item, block, mob, boss, structure, loot, recipe, mechanic, fluid, dimension, config |
 | `act` | yes | 0 to 10 (the act it first becomes reachable), or `-` for a row that is cut |
-| `gate` | yes | Plain words: what stands between the player and it (`Smithing 20 at the Forge, brass from Act 1`) |
+| `gate` | yes | What the player needs, e.g. `Forge, brass from Act 1` |
 | `station` | no | Where it is made (`create:mechanical_press`, `exile:forge`, `exile:workbench`...); see Stations |
-| `skill` | no | The skill whose level gates it (one of the 21 below) |
-| `level` | no | That skill's level (default from the act table below) |
+| `skill` | no | The relevant trade or skill. Use the current IDs in `exile/skills` |
+| `level` | no | For production this is a practice rating. It never determines eligibility |
 | `change` | yes | One of the change words below |
 | `mechanism` | no | How the change is made: `datapack`, `config`, `core-hook`, `fork`, `none` |
 | `replaced_by` | for cut/merge | What does the job instead (an id or a system) |
@@ -48,7 +48,7 @@ single rows wherever an item has its own place on the ladder.
 ## Change words
 
 - `keep`: fits as is (its act and gate are recorded).
-- `gate`: unchanged, but its recipe now needs an act material, a station or a skill level.
+- `gate`: unchanged, but its recipe now needs an Act material, a physical station or a discovery.
 - `recipe`: recipe rewritten to pack materials (tags, never another mod's specific item) and pack units.
 - `retag`: tags added or fixed so it works with its siblings (fuel, compost, food, ore, tool tags...).
 - `config`: changed by the mod's own config.
@@ -65,7 +65,7 @@ single rows wherever an item has its own place on the ladder.
 An act ends on its boss (Ian, 2026-11-30): the kill is the act tab's last required node, and the boss's drop opens
 the next act, so "Opens with" is the previous act's boss drop. Each boss's summoner takes its own act's materials.
 
-| Act | Name | Age | Opens with | Materials | Default skill level |
+| Act | Name | Age | Opens with | Materials | Practice Rating |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Landfall | Copper Age | start | stone, flint, wood, copper, clay, andesite alloy | 1 |
 | 1 | The Tolling Ring | Brass Age | The wheel turns (Act 0's capstone: the first water wheel and millstone) | iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop) | 5 |
@@ -117,6 +117,33 @@ Stations (Exile Core, #20; not all built yet, so the ledger records them for Cor
 anvil and the Tinkers stations), `exile:engineering_bench` (Engineering), `exile:arcana_bench` (Arcana),
 `exile:alchemy_bench` (Alchemy, with the cauldron), `exile:survey_desk` (Exploration). A machine that is already a
 physical station (a Create press, a Tinkers smeltery) is its own station: use its block id.
+
+## Production and Practice
+
+A new character who knows how to make something can make it. The same rule covers a machine's first
+fitting, formation, upgrades, repair, operation and credit for the result. It follows the work from a
+recipe search and preview through the server check to delivery, whether the operator is a player, an
+assigned worker or a powered machine. A visitor can use a finished bench. A builder can fit the next
+cell as soon as the bench supports it and they can pay in gem beads.
+
+- **Show the obstacle.** A missing tool, a cold hearth, the wrong fluid, an unlearned pattern, a locked
+  school, an absent drive or a gap in the frame is something a player can fix. Keep the genuine world,
+  research and ownership requirements. Avoid introducing a level check on the only way to learn a pattern.
+- **Let the player's hands matter.** Low Archery can demand steadier aim. A new gem cutter can follow
+  the same chalk line as an expert. Practice gives leeway at the edge. Grinding into the heart still
+  shatters the gem. Keep faults tied to observable actions and conditions. A hidden level roll must
+  never eat an otherwise successful craft.
+- **Reward practice.** Use XP, speed, precision, yield, material savings, information or quality.
+  Preserve the stated result and quantity. Do not make a minimum grade an indirect skill requirement
+  for a later step. A perk can provide a shortcut while the ordinary route remains available.
+- **Author once.** Put real prerequisites in `gate`. Production `skill` and `level` describe training.
+  A `recipe_skills` match sets the XP source and can scale a bonus. Omit `hard`. For workshop batches
+  `ring` scales time savings. For shaped recipes it describes the physical footprint. List actual
+  tools, costs, space and conditions in the Ledger and guides. Keep level goals in optional mastery
+  challenges separate from progression through machines.
+- **Check both sides.** Try the largest valid recipe with a new and a trained character, then after a
+  reset, on the same station. Remove a real prerequisite and verify refusal without spending stock.
+  Test formation and operation separately. Award progress for the actual act of building or producing.
 
 ## Rules every family follows
 
@@ -211,15 +238,10 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
     gate. If B could replace A everywhere and only the numbers changed, merge one into the other or give it a verb. The role table
     and the open collisions are in [material-roles.md](material-roles.md); a family that adds or cuts a material
     updates it.
-12. **Smooth the climb; flex by default** (Ian, 2026-11-30: "I'd like there to be tangible flexibility", then "hard
-    locks are ok, but we need to smooth it out"). The goal is a smooth curve: every act holds a fair share of new
-    things to make and do, no act is a valley, and Acts 0-1 aren't a wall of everything. Bosses progress things (an
-    act's opening, a dimension, a boss drop). A hard lock is fine where it fits, but the default between boss rungs is
-    a cost, not a wall: a skill level asked by a recipe is soft (Exile Core `ReachRules`: below it a grid craft may
-    botch, losing the set but keeping the XP, at most 60%), a weapon above your skill swings slower (`WieldRules`),
-    and later content sits further out in the rings, rarer early, or needs a material that is easier later. A
-    `recipe_skills` rule is `"hard": true` where a lock is the point. Content is spread over the acts by the pacing
-    overlay (`pacing.json`, below), which also moves rows the ledger placed before their own materials.
+12. **Keep production open to skilled play.** A player who brings the right equipment, ingredients and
+    knowledge can succeed at level 1. Pace the journey with materials, exploration, discoveries, workshop
+    space and the processes that each Act introduces. A complex task can be harder to perform well.
+    Practice gives the player more room for error. See [Production and Practice](#production-and-practice).
 13. **Automation can increase output, save materials, cut steps or save time.** Apply this across
     the pack. A machine can turn the same stock into more finished goods, process larger batches,
     run faster, replace fittings or combine these benefits. Compare both output per unit of stock
@@ -229,7 +251,7 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 14. **Use the space players earn.** Keep simple crafts compact. For a family's later assemblies, use
     [larger grids](design-calls-big-grids.md#designing-later-assemblies) up to 6×6 to show how familiar
     parts fit together. Give each extra row or column a job, such as making room for a moving arm or a
-    second drive. Check the player's act, station, skill and inlaid cells. Build each new bench on the
+    second drive. Check the player's Act, station and inlaid cells. Build each new bench on the
     previous tier.
 
 ## Principles
@@ -313,8 +335,8 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   `tools/progression/consolidate.py` lists look-alikes, dead ends and single-use chains per family.
 - **Pacing** (`pacing.json`, `tools/progression/pacing.py`): `report` prints the live rows per act and per level and
   marks valleys and crowds; `pacing.json` holds the moves that spread early content later (each with its reason and
-  soft keys), and `apply` (run by `regen.sh` before `build.py`, since family generators may write rows back) moves
-  the ledger rows and matrix subsystems and writes the keys to `exile_core/exile/recipe_skills/pacing/`. `check`
+  practice ratings), and `apply` (run by `regen.sh` before `build.py`, since family generators may write rows back) moves
+  the ledger rows and matrix subsystems and writes the ratings to `exile_core/exile/recipe_skills/pacing/`. `check`
   fails when apply would change anything. Move content by adding a move, never by editing a generated row's act. An
   `audit` move sends rows to their material act (`tools/progression/act_audit.py`: the ledger placed them before their
   own ingredients); `recipe_edits` swap a move's recipe ingredients as data-pack overrides (tier I implants).

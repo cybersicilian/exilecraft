@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
  * The dishes a Cook's Table can make (food tab: What a complex dish asks of the kitchen), from
  * {@code data/<ns>/exile/kitchen_recipes/*.json}, keyed by the dish item. The format is the workshops' one
  * ({@link WorkshopRecipes}): {@code needs} are the {@code exile_core:kitchen/<kind>} appliance kinds, {@code ring}
- * comes with Cooking level, and optional {@code pattern} gates tiered dishes behind world research or character-learned
+ * scales the time saved by practice, and optional {@code pattern} gates tiered dishes behind world research or character-learned
  * patterns (#3326).
  */
 public final class KitchenRecipes {

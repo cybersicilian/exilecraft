@@ -83,7 +83,7 @@
         {"show": [{"id": "exile_tinkers:gunsmith_vise[facing=south]", "at": [2, 1, 2]}], "item": "tconstruct:sword", "focus": [2, 1, 2]},
         {"item": "apotheosis:sigil_of_socketing", "focus": [2, 1, 2]},
         {"item": "exile_tinkers:loose_granite", "focus": [2, 1, 2]},
-        {"why": {"mark": "unskilled", "at": [2, 1, 2], "say": "below Gemcutting level 20, confirming destroys the gem."}, "focus": [2, 1, 2]}
+        {"focus": [2, 1, 2]}
       ]
     },
     "assembly": {

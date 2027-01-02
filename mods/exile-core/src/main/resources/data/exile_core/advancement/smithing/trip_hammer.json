@@ -30,11 +30,12 @@
         "count": 1
       }
     },
-    "c1": {
-      "trigger": "exile_core:skill",
+    "operated": {
+      "trigger": "exile_core:hint",
       "conditions": {
-        "skill": "smithing",
-        "level": 70
+        "trigger": "exile_core:operated",
+        "match": "exile_core:trip_hammer_forge",
+        "count": 1
       }
     },
     "after": {
@@ -49,10 +50,8 @@
   },
   "requirements": [
     [
-      "c0"
-    ],
-    [
-      "c1"
+      "c0",
+      "operated"
     ],
     [
       "after"

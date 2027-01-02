@@ -1,15 +1,15 @@
 package com.cybersicilian.exile.rules.alchemy;
 
 /**
- * How the Alchemy skill shows up at the cauldron (Skills and perks tab, Alchemy unlocks; Alchemy tab, "The Alchemy
- * skill"): fog rings clear at 1, 20, 45 and 70; the cauldron previews a ground ingredient's path at 10; finishing
- * slots at 1, 45 and 85; one grade stronger and a fourth draught at
- * 60; a dead-centre landing makes a masterwork at 99.
+ * Open the entire vial to a prepared brewer. Experience changes handling, quality,
+ * yield and tolerance. A remembered path is portable between characters.
  */
 public final class AlchemySkill {
     public static final int[] FOG_RING_LEVELS = {1, 20, 45, 70};
     public static final int PATH_PREVIEW_LEVEL = 10;
-    public static final int[] FINISH_SLOT_LEVELS = {1, 45, 85};
+    public static final int FINISH_SLOTS = 4;
+    /** Highest natural catch bonus available when a path was recorded. */
+    static final double CARD_CATCH = 0.5;
     public static final int GRADE_BONUS_LEVEL = 60;
     public static final int MASTERWORK_LEVEL = 99;
     public static final int BASE_TOLERANCE = 3;
@@ -26,11 +26,11 @@ public final class AlchemySkill {
 
     public static boolean previewsPath(int level) { return level >= PATH_PREVIEW_LEVEL; }
 
-    /** Finishing slots on a vial; the Finisher capstone adds a fourth. */
-    public static int finishingSlots(int level, boolean finisherCapstone) {
-        int n = 0;
-        for (int l : FINISH_SLOT_LEVELS) if (level >= l) n++;
-        return Math.max(1, n) + (finisherCapstone ? 1 : 0);
+    /** A real matching reagent must be in reach even when careful work saves it. */
+    public static double finishSaving(int level, boolean fourthFinish, int ordinal) {
+        double trained = 0.25 * Math.clamp(level - 1, 0, 98) / 98.0;
+        if (!fourthFinish) return trained;
+        return ordinal == FINISH_SLOTS ? 1.0 : trained + 0.25;
     }
 
     public static int gradeBonus(int level) { return level >= GRADE_BONUS_LEVEL ? 1 : 0; }
@@ -55,7 +55,12 @@ public final class AlchemySkill {
      * dead-centre ring as perfect. Fixed for a brew so a replay of its steps gives the same result.
      */
     public record Brewer(int level, boolean steadyPaddle, boolean compoundLore, double catchBonus,
-                         double strength, boolean curdleWard, boolean wideCentre) {
+                         double strength, boolean curdleWard, boolean wideCentre, int recordedLimit) {
+        public Brewer(int level, boolean steadyPaddle, boolean compoundLore, double catchBonus,
+                      double strength, boolean curdleWard, boolean wideCentre) {
+            this(level, steadyPaddle, compoundLore, catchBonus, strength, curdleWard, wideCentre, 0);
+        }
+
         public Brewer {
             catchBonus = Math.max(0, catchBonus);
             strength = Math.max(0, Math.min(1, strength));
@@ -84,6 +89,19 @@ public final class AlchemySkill {
 
         public double stirStep(AlchemyConfig cfg) { return steadyPaddle ? cfg.fineStirStep() : cfg.stirStep(); }
 
-        public int maxEffects(AlchemyConfig cfg) { return compoundLore ? cfg.compoundLoreEffects() : cfg.maxEffects(); }
+        public int maxEffects(AlchemyConfig cfg) {
+            int full = Math.max(cfg.maxEffects(), cfg.compoundLoreEffects());
+            return recordedLimit > 0 ? Math.min(recordedLimit, full) : full;
+        }
+
+        /** Replay the route, retaining the current maker's grade, yield, strength and duration. */
+        Brewer trace(double catchAt, int limit) {
+            return new Brewer(level, steadyPaddle, compoundLore, catchAt, strength, true, wideCentre, limit);
+        }
+
+        /** Each extra effect adds ten percent to duration with Compound Lore. */
+        double lasting(int effects) {
+            return lasting() * (1 + (compoundLore ? Math.max(0, effects - 1) * 0.10 : 0));
+        }
     }
 }

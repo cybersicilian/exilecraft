@@ -21,7 +21,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * <pre>{ "skill": "chemistry", "skills": ["chemistry"], "heat": true, "max_blocks": 48,
  *   "speed_per_kind": 0.08, "min_time_factor": 0.5, "yield_stat": "chemistry.recovery", "stroke": 0.05,
  *   "boosts": [ { "condition": "@water", "on": "tub", "time": 0.5 }, { "condition": "vent", "smoke": 0.5 } ] }</pre>
- * {@code skill} sets the grid ring (its level's ring cap); {@code skills} are trained by every recipe that names none
+ * {@code skill} improves the speed of a batch; {@code skills} are trained by every recipe that names none
  * of its own (default: {@code skill}). {@code heat} adds the {@code heat} kind for a burning appliance.
  * {@code yield_stat} is a flat skill bonus read as the chance of one more result. {@code stroke} is the share of a
  * batch's time one stroke of hand work takes off (twice that with an item in {@code exile_core:workshop/<domain>/tools},

@@ -1,66 +1,66 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
-exile_core,exile_core:installation_sail_boss,Sail Boss,block,0,Engineering 1 at the Crafting Stump,exile:crafting_stump,engineering,1,recipe,datapack,,Build the Windmill.
-exile_core,exile_core:installation_grinding_hub,Grinding Hub,block,1,Engineering 5 at the Crafting Stump,exile:crafting_stump,engineering,5,recipe,datapack,,Build the Crushing Wheels.
-exile_core,exile_core:installation_tank_hoop,Tank Hoop,block,1,Engineering 5 at the Crafting Stump,exile:crafting_stump,engineering,5,recipe,datapack,,Build the Fluid Tank.
-exile_core,exile_core:installation_transfer_pawl,Transfer Pawl,block,2,Engineering 10 at the Workbench,exile:workbench,engineering,10,recipe,datapack,,Build the Mechanical Crafter Wall.
-exile_core,exile_core:installation_steam_eccentric,Steam Eccentric,block,2,Engineering 10 at the Workbench,exile:workbench,engineering,10,recipe,datapack,,Build the Steam Boiler and Engines.
-exile_core,exile_core:installation_rifling_chuck,Rifling Chuck,block,3,Engineering 15 at the Workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Cannon Drill.
-exile_core,exile_core:installation_vault_runner,Vault Runner,block,3,Engineering 15 at the Workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Item Vault.
-exile_core,exile_core:installation_brood_tray,Brood Tray,block,3,Farming 15 at the Workbench,exile:workbench,farming,15,recipe,datapack,,Build the Mellarium.
-exile_core,exile_core:installation_source_prism,Source Prism,block,4,Arcana 22 at the Workbench,exile:workbench,arcana,22,recipe,datapack,,Build the Arcane Core.
-exile_core,exile_core:installation_barrel_clamp,Barrel Clamp,block,4,Engineering 22 at the Workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Cannon Builder.
-exile_core,exile_core:installation_coke_flue,Coke Flue,block,4,Construction 22 at the Workbench,exile:workbench,construction,22,recipe,datapack,,Build the Coke Oven.
-exile_core,exile_core:installation_tuyere_liner,Tuyere Liner,block,4,Construction 22 at the Workbench,exile:workbench,construction,22,recipe,datapack,,Build the Crude Blast Furnace.
-exile_core,exile_core:installation_spell_matrix,Spell Matrix,block,4,Arcana 22 at the Workbench,exile:workbench,arcana,22,recipe,datapack,,Build the Enchanting Apparatus.
-exile_core,exile_core:installation_nocturne_chalice,Nocturne Chalice,block,5,Arcana 30 at the Workbench,exile:workbench,arcana,30,recipe,datapack,,Build the Altar of Infusion.
-exile_core,exile_core:installation_hot_blast_winding,Hot Blast Winding,block,5,Construction 30 at the Workbench,exile:workbench,construction,30,recipe,datapack,,Build the Blast Furnace Preheater.
-exile_core,exile_core:installation_vitae_siphon,Vitae Siphon,block,5,Arcana 30 at the Workbench,exile:workbench,arcana,30,recipe,datapack,,Build the Blood Altar.
-exile_core,exile_core:installation_shade_reliquary,Shade Reliquary,block,5,Summoning 30 at the Workbench,exile:workbench,summoning,30,recipe,datapack,,Build the Dark Altar.
-exile_core,exile_core:installation_injector_bell,Injector Bell,block,5,Engineering 30 at the Engineering Bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Large Thruster.
-exile_core,exile_core:installation_dredge_gearbox,Dredge Gearbox,block,6,Engineering 38 at the Engineering Bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Excavator and Bucket Wheel.
-exile_core,exile_core:installation_indexing_carriage,Indexing Carriage,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Assembler.
-exile_core,exile_core:installation_separator_spindle,Separator Spindle,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Centrifuge.
-exile_core,exile_core:installation_scheduler_array,Scheduler Array,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Crafting CPU.
-exile_core,exile_core:installation_loss_recovery_coil,Loss Recovery Coil,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Efficiency Addon.
-exile_core,exile_core:installation_beam_collimator,Beam Collimator,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Enderic Laser.
-exile_core,exile_core:installation_split_anvil,Split Anvil,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Fragment Forge.
-exile_core,exile_core:installation_brine_manifold,Brine Manifold,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Industrial Chiller.
-exile_core,exile_core:installation_germination_focus,Germination Focus,block,7,Farming 46 at the Workbench,exile:workbench,farming,46,recipe,datapack,,Build the Infusion Altar.
-exile_core,exile_core:installation_essence_cup,Essence Cup,block,7,Farming 46 at the Workbench,exile:workbench,farming,46,recipe,datapack,,Build the Infusion Pedestal.
-exile_core,exile_core:installation_channel_backplane,Channel Backplane,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the ME Controller.
-exile_core,exile_core:installation_crank_web,Crank Web,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Modular Diesel Engine.
-exile_core,exile_core:installation_induction_cradle,Induction Cradle,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Oritech Foundry.
-exile_core,exile_core:installation_resistance_bank,Resistance Bank,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Powered Furnace.
-exile_core,exile_core:installation_reflux_head,Reflux Head,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Refinery.
-exile_core,exile_core:installation_governor_rotor,Governor Rotor,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Speed Addon.
-exile_core,exile_core:installation_virtual_bus,Virtual Bus,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Virtual Machine.
-exile_core,exile_core:installation_sorting_optic,Sorting Optic,block,7,Engineering 46 at the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Yield Addon.
-exile_core,exile_core:installation_splice_die,Splice Die,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Addon Splicer.
-exile_core,exile_core:installation_pattern_bus,Pattern Bus,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Assembler Matrix.
-exile_core,exile_core:installation_flux_yoke,Flux Yoke,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Atomic Forge.
-exile_core,exile_core:installation_tracking_inverter,Tracking Inverter,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Big Solar Panel.
-exile_core,exile_core:installation_field_vane,Field Vane,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Core Stabilizer.
-exile_core,exile_core:installation_containment_gyre,Containment Gyre,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Energy Core.
-exile_core,exile_core:installation_ember_throat,Ember Throat,block,8,Smithing 55 at the Workbench,exile:workbench,smithing,55,recipe,datapack,,Build the Fire Dragonforge.
-exile_core,exile_core:installation_fusion_pedestal,Fusion Pedestal,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Fusion Crafting.
-exile_core,exile_core:installation_guardian_crown,Guardian Crown,block,8,Arcana 55 at the Workbench,exile:workbench,arcana,55,recipe,datapack,,Build the Gaia Guardian Arena.
-exile_core,exile_core:installation_frost_throat,Frost Throat,block,8,Smithing 55 at the Workbench,exile:workbench,smithing,55,recipe,datapack,,Build the Ice Dragonforge.
-exile_core,exile_core:installation_ignition_tower,Ignition Tower,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Launch Platform.
-exile_core,exile_core:installation_storm_throat,Storm Throat,block,8,Smithing 55 at the Workbench,exile:workbench,smithing,55,recipe,datapack,,Build the Lightning Dragonforge.
-exile_core,exile_core:installation_neutron_monitor,Neutron Monitor,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Nuclear Reactor.
-exile_core,exile_core:installation_phase_clock,Phase Clock,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Particle Accelerator.
-exile_core,exile_core:installation_launch_gantry,Launch Gantry,block,8,Engineering 55 at the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Rocket Shipyard.
-exile_core,exile_core:installation_bedrock_crown,Bedrock Crown,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Bedrock Extractor.
-exile_core,exile_core:installation_shadow_aperture,Shadow Aperture,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Dark Matter Collector.
-exile_core,exile_core:installation_sortie_rack,Sortie Rack,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Drone Hangar.
-exile_core,exile_core:installation_stellar_bottle,Stellar Bottle,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Dwarf Reactor.
-exile_core,exile_core:installation_plasma_tuyere,Plasma Tuyere,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Giant Crucible.
-exile_core,exile_core:installation_tidal_lock,Tidal Lock,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Gravitational Collapser.
-exile_core,exile_core:installation_density_ram,Density Ram,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Matter Compactor.
-exile_core,exile_core:installation_dewpoint_tube,Dewpoint Tube,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Nebula Condenser.
-exile_core,exile_core:installation_ergosphere_coupler,Ergosphere Coupler,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Penrose Engine.
-exile_core,exile_core:installation_entanglement_frame,Entanglement Frame,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Quantum Network Bridge.
-exile_core,exile_core:installation_parallax_array,Parallax Array,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Star Radar.
-exile_core,exile_core:installation_stellar_spindle,Stellar Spindle,block,9,Engineering 65 at the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Stellar Fabricator.
-exile_core,exile_core:installation_shock_baffle,Shock Baffle,block,9,Engineering 65 at the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Supernova Chamber.
-exile_core,exile_core:installation_chaos_cage,Chaos Cage,block,10,Engineering 75 at the Engineering Bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Draconic Reactor.
+exile_core,exile_core:installation_sail_boss,Sail Boss,block,0,At the Crafting Stump,exile:crafting_stump,engineering,1,recipe,datapack,,Build the Windmill.
+exile_core,exile_core:installation_grinding_hub,Grinding Hub,block,1,At the Crafting Stump,exile:crafting_stump,engineering,5,recipe,datapack,,Build the Crushing Wheels.
+exile_core,exile_core:installation_tank_hoop,Tank Hoop,block,1,At the Crafting Stump,exile:crafting_stump,engineering,5,recipe,datapack,,Build the Fluid Tank.
+exile_core,exile_core:installation_transfer_pawl,Transfer Pawl,block,2,At the Workbench,exile:workbench,engineering,10,recipe,datapack,,Build the Mechanical Crafter Wall.
+exile_core,exile_core:installation_steam_eccentric,Steam Eccentric,block,2,At the Workbench,exile:workbench,engineering,10,recipe,datapack,,Build the Steam Boiler and Engines.
+exile_core,exile_core:installation_rifling_chuck,Rifling Chuck,block,3,At the Workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Cannon Drill.
+exile_core,exile_core:installation_vault_runner,Vault Runner,block,3,At the Workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Item Vault.
+exile_core,exile_core:installation_brood_tray,Brood Tray,block,3,At the Workbench,exile:workbench,farming,15,recipe,datapack,,Build the Mellarium.
+exile_core,exile_core:installation_source_prism,Source Prism,block,4,At the Workbench,exile:workbench,arcana,22,recipe,datapack,,Build the Arcane Core.
+exile_core,exile_core:installation_barrel_clamp,Barrel Clamp,block,4,At the Workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Cannon Builder.
+exile_core,exile_core:installation_coke_flue,Coke Flue,block,4,At the Workbench,exile:workbench,construction,22,recipe,datapack,,Build the Coke Oven.
+exile_core,exile_core:installation_tuyere_liner,Tuyere Liner,block,4,At the Workbench,exile:workbench,construction,22,recipe,datapack,,Build the Crude Blast Furnace.
+exile_core,exile_core:installation_spell_matrix,Spell Matrix,block,4,At the Workbench,exile:workbench,arcana,22,recipe,datapack,,Build the Enchanting Apparatus.
+exile_core,exile_core:installation_nocturne_chalice,Nocturne Chalice,block,5,At the Workbench,exile:workbench,arcana,30,recipe,datapack,,Build the Altar of Infusion.
+exile_core,exile_core:installation_hot_blast_winding,Hot Blast Winding,block,5,At the Workbench,exile:workbench,construction,30,recipe,datapack,,Build the Blast Furnace Preheater.
+exile_core,exile_core:installation_vitae_siphon,Vitae Siphon,block,5,At the Workbench,exile:workbench,arcana,30,recipe,datapack,,Build the Blood Altar.
+exile_core,exile_core:installation_shade_reliquary,Shade Reliquary,block,5,At the Workbench,exile:workbench,summoning,30,recipe,datapack,,Build the Dark Altar.
+exile_core,exile_core:installation_injector_bell,Injector Bell,block,5,At the Engineering Bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Large Thruster.
+exile_core,exile_core:installation_dredge_gearbox,Dredge Gearbox,block,6,At the Engineering Bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Excavator and Bucket Wheel.
+exile_core,exile_core:installation_indexing_carriage,Indexing Carriage,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Assembler.
+exile_core,exile_core:installation_separator_spindle,Separator Spindle,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Centrifuge.
+exile_core,exile_core:installation_scheduler_array,Scheduler Array,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Crafting CPU.
+exile_core,exile_core:installation_loss_recovery_coil,Loss Recovery Coil,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Efficiency Addon.
+exile_core,exile_core:installation_beam_collimator,Beam Collimator,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Enderic Laser.
+exile_core,exile_core:installation_split_anvil,Split Anvil,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Fragment Forge.
+exile_core,exile_core:installation_brine_manifold,Brine Manifold,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Industrial Chiller.
+exile_core,exile_core:installation_germination_focus,Germination Focus,block,7,At the Workbench,exile:workbench,farming,46,recipe,datapack,,Build the Infusion Altar.
+exile_core,exile_core:installation_essence_cup,Essence Cup,block,7,At the Workbench,exile:workbench,farming,46,recipe,datapack,,Build the Infusion Pedestal.
+exile_core,exile_core:installation_channel_backplane,Channel Backplane,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the ME Controller.
+exile_core,exile_core:installation_crank_web,Crank Web,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Modular Diesel Engine.
+exile_core,exile_core:installation_induction_cradle,Induction Cradle,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Oritech Foundry.
+exile_core,exile_core:installation_resistance_bank,Resistance Bank,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Powered Furnace.
+exile_core,exile_core:installation_reflux_head,Reflux Head,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Refinery.
+exile_core,exile_core:installation_governor_rotor,Governor Rotor,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Speed Addon.
+exile_core,exile_core:installation_virtual_bus,Virtual Bus,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Virtual Machine.
+exile_core,exile_core:installation_sorting_optic,Sorting Optic,block,7,At the Engineering Bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Yield Addon.
+exile_core,exile_core:installation_splice_die,Splice Die,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Addon Splicer.
+exile_core,exile_core:installation_pattern_bus,Pattern Bus,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Assembler Matrix.
+exile_core,exile_core:installation_flux_yoke,Flux Yoke,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Atomic Forge.
+exile_core,exile_core:installation_tracking_inverter,Tracking Inverter,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Big Solar Panel.
+exile_core,exile_core:installation_field_vane,Field Vane,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Core Stabilizer.
+exile_core,exile_core:installation_containment_gyre,Containment Gyre,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Energy Core.
+exile_core,exile_core:installation_ember_throat,Ember Throat,block,8,At the Workbench,exile:workbench,smithing,55,recipe,datapack,,Build the Fire Dragonforge.
+exile_core,exile_core:installation_fusion_pedestal,Fusion Pedestal,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Fusion Crafting.
+exile_core,exile_core:installation_guardian_crown,Guardian Crown,block,8,At the Workbench,exile:workbench,arcana,55,recipe,datapack,,Build the Gaia Guardian Arena.
+exile_core,exile_core:installation_frost_throat,Frost Throat,block,8,At the Workbench,exile:workbench,smithing,55,recipe,datapack,,Build the Ice Dragonforge.
+exile_core,exile_core:installation_ignition_tower,Ignition Tower,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Launch Platform.
+exile_core,exile_core:installation_storm_throat,Storm Throat,block,8,At the Workbench,exile:workbench,smithing,55,recipe,datapack,,Build the Lightning Dragonforge.
+exile_core,exile_core:installation_neutron_monitor,Neutron Monitor,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Nuclear Reactor.
+exile_core,exile_core:installation_phase_clock,Phase Clock,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Particle Accelerator.
+exile_core,exile_core:installation_launch_gantry,Launch Gantry,block,8,At the Engineering Bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Rocket Shipyard.
+exile_core,exile_core:installation_bedrock_crown,Bedrock Crown,block,9,At the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Bedrock Extractor.
+exile_core,exile_core:installation_shadow_aperture,Shadow Aperture,block,9,At the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Dark Matter Collector.
+exile_core,exile_core:installation_sortie_rack,Sortie Rack,block,9,At the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Drone Hangar.
+exile_core,exile_core:installation_stellar_bottle,Stellar Bottle,block,9,At the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Dwarf Reactor.
+exile_core,exile_core:installation_plasma_tuyere,Plasma Tuyere,block,9,At the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Giant Crucible.
+exile_core,exile_core:installation_tidal_lock,Tidal Lock,block,9,At the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Gravitational Collapser.
+exile_core,exile_core:installation_density_ram,Density Ram,block,9,At the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Matter Compactor.
+exile_core,exile_core:installation_dewpoint_tube,Dewpoint Tube,block,9,At the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Nebula Condenser.
+exile_core,exile_core:installation_ergosphere_coupler,Ergosphere Coupler,block,9,At the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Penrose Engine.
+exile_core,exile_core:installation_entanglement_frame,Entanglement Frame,block,9,At the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Quantum Network Bridge.
+exile_core,exile_core:installation_parallax_array,Parallax Array,block,9,At the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Star Radar.
+exile_core,exile_core:installation_stellar_spindle,Stellar Spindle,block,9,At the Engineering Bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Stellar Fabricator.
+exile_core,exile_core:installation_shock_baffle,Shock Baffle,block,9,At the Grand Assembly Table,exile:grand_assembly_table,engineering,65,recipe,datapack,,Build the Supernova Chamber.
+exile_core,exile_core:installation_chaos_cage,Chaos Cage,block,10,At the Engineering Bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Draconic Reactor.

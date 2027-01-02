@@ -141,8 +141,8 @@ record LabApparatus(int tier,int skill,int air,int humidity,int heat,String atmo
             case PULSE -> tier<3 || cell==null || !electrode?"Use a tier 3 lab with a powered idle cell beside it and a lightning rod on the shelf.":"";
             case INFUSE -> tier<2 || school.equals("none") || !(Spellcraft.body().mana(p)>=5)
                     ?"Use a tier 2 lab, a tuned crystal on the shelf and 5 Resonance.":"";
-            case SEPARATE -> tier<3 || cell==null || !electrode || pressure<2 || !lens || skill<45
-                    ?"Use a tier 3 lab, Chemistry 45, a lens, a sealed vessel, an electrode and a powered cell.":"";
+            case SEPARATE -> tier<3 || cell==null || !electrode || pressure<2 || !lens
+                    ?"Use a tier 3 lab, a lens, a sealed vessel, an electrode and a powered cell.":"";
         };
     }
     Setup setup(Method method,int seconds) {

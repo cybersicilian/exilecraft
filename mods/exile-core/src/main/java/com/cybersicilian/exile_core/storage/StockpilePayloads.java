@@ -31,7 +31,7 @@ public final class StockpilePayloads {
                     buf.writeVarInt(d.depth());
                     buf.writeVarInt(d.height());
                     buf.writeVarInt(d.cap());
-                    buf.writeVarInt(d.construction());
+                    buf.writeVarInt(0); // Preserve the packet layout for older clients.
                     buf.writeBoolean(d.own());
                     buf.writeVarInt(m.entries.size());
                     for (Entry e : m.entries) {
@@ -43,8 +43,9 @@ public final class StockpilePayloads {
                 buf -> {
                     BlockPos pos = buf.readBlockPos();
                     int used = buf.readVarInt(), capacity = buf.readVarInt();
-                    var dimensions = new StockpileDimensions(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
-                            buf.readVarInt(), buf.readVarInt(), buf.readBoolean());
+                    int width = buf.readVarInt(), depth = buf.readVarInt(), height = buf.readVarInt(), cap = buf.readVarInt();
+                    buf.readVarInt(); // Former viewer level.
+                    var dimensions = new StockpileDimensions(width, depth, height, cap, buf.readBoolean());
                     int n = buf.readVarInt();
                     List<Entry> entries = new ArrayList<>(n);
                     for (int i = 0; i < n; i++) {

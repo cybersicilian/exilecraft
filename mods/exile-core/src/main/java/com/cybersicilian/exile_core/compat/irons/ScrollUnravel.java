@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.crafting.CraftingRegistry;
 import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.data.ExileXp;
-import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.SpellData;
@@ -22,8 +21,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /**
  * Unravelling a found card (docs/progression/spellcraft.md § 5, Skyrim's disenchanting; #1028): use an Iron's scroll on
  * the Arcana bench and it comes apart, and its spell goes on the player's Iron's learned-spell list. The scroll is gone;
- * the spell is known. A scroll beyond the player's Arcana circle won't come apart ({@link CircleGate#mayWrite} says
- * why). The first time a player unravels each spell, Arcana trains (a first, as writing a logic card does).
+ * the spell is known. The first time a player unravels each spell, Arcana trains (a first, as writing a logic card does).
  */
 final class ScrollUnravel {
     private ScrollUnravel() {}
@@ -49,7 +47,6 @@ final class ScrollUnravel {
         Optional<SpellData> d = IronsCards.scrollSpell(scroll);
         if (d.isEmpty()) return false;
         AbstractSpell spell = d.get().getSpell();
-        if (!CircleGate.mayWrite(p, IronsCards.circle(spell, d.get().getLevel()))) return false;
         MagicData.getPlayerMagicData(p).getSyncedData().learnSpell(spell);
         scroll.shrink(1);
         p.serverLevel().playSound(null, at, SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.8f);

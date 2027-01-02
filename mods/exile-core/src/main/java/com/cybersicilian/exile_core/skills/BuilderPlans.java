@@ -15,10 +15,10 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
-final class BuilderPlans {
+public final class BuilderPlans {
     private BuilderPlans() {}
 
-    static boolean mayEdit(ServerPlayer p,BlockPos b) {
+    public static boolean mayEdit(ServerPlayer p,BlockPos b) {
         return PerkAction.allowed(p,b) && !Locks.keepsOut(p.serverLevel(),b,p);
     }
 

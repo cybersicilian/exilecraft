@@ -28,8 +28,7 @@ import net.minecraft.world.item.Items;
 
 /**
  * The Ledger's skill pages, discovery first (Ian, 2026-11-29): only the skills you have trained, under their superskills
- * (docs/progression/superskills.md) group by group, each with its unlocks by level (passive gains always shown, recipe
- * sets as silhouettes of what they make until reached) and a page of its perks, a row per branch: the ones you took or
+ * (docs/progression/superskills.md) group by group, each with its passive gains, practice examples and a page of its perks, a row per branch: the ones you took or
  * glimpsed by their icons, the locked ones as silhouettes over the level they need (Ian, 2026-12-04). No list of the
  * skills still to find.
  */
@@ -298,11 +297,7 @@ final class SkillPages {
         return bonuses.isEmpty() ? y : y + 18;
     }
 
-    /**
-     * The skill's unlocks as cells in level order, as the perks are, each with its level under it (Ian, 2026-12-04): a
-     * passive gain always in full colour, a set of recipes as the first thing it makes, a silhouette until the skill
-     * reaches its level. Words on hover. What does not fit above the page's foot is counted at the row's end.
-     */
+    /** Passive milestones and visible practice examples in order of complexity. */
     private static void unlocks(LedgerCtx c, LedgerView.SkillPage p, int x, int y, int foot) {
         int perRow = Math.max(1, (w() + CELL - 16) / CELL);
         List<LedgerView.Unlock> all = p.unlocks();
@@ -322,27 +317,23 @@ final class SkillPages {
         List<Component> tip = new ArrayList<>();
         if (u.recipes()) {
             ItemStack icon = new ItemStack(BuiltInRegistries.ITEM.get(u.items().get(0)));
-            if (reached) {
-                c.g().renderItem(icon, x, y);
-                tip.add(icon.getHoverName().copy().withStyle(ChatFormatting.GOLD));
-                for (ResourceLocation id : u.items().subList(1, u.items().size())) {
-                    tip.add(BuiltInRegistries.ITEM.get(id).getDescription().copy().withStyle(ChatFormatting.GRAY));
-                }
-                if (u.count() > u.items().size()) tip.add(tr("unlock.more", u.count() - u.items().size()).copy().withStyle(ChatFormatting.GRAY));
-                tip.add(tr("unlock.steady"));
-            } else {
-                LedgerInk.silhouette(c.g(), icon, x, y);
-                tip.add(tr("unlock.recipes", u.count()).copy().withStyle(ChatFormatting.GRAY));
-                tip.add(tr(u.hard() ? "perk.level" : "unlock.botch", u.level()));
+            c.g().renderItem(icon, x, y);
+            tip.add(icon.getHoverName().copy().withStyle(ChatFormatting.GOLD));
+            for (ResourceLocation id : u.items().subList(1, u.items().size())) {
+                tip.add(BuiltInRegistries.ITEM.get(id).getDescription().copy().withStyle(ChatFormatting.GRAY));
             }
+            if (u.count() > u.items().size()) tip.add(tr("unlock.more", u.count() - u.items().size()).copy().withStyle(ChatFormatting.GRAY));
+            tip.add(tr("unlock.practice", skillName(p.skill())));
         } else {
             LedgerInk.unlock(c.g(), p.skill(), u.level(), x, y);
             String text = u.text().isEmpty() ? u.text() : Character.toUpperCase(u.text().charAt(0)) + u.text().substring(1);
             tip.add(Component.literal(text).withStyle(reached ? ChatFormatting.GOLD : ChatFormatting.GRAY));
             tip.add(reached ? tr("unlock.reached") : tr("perk.level", u.level()));
         }
-        String figure = String.valueOf(u.level());
-        LedgerInk.text(c.g(), c.font(), Component.literal(figure), x + 8 - c.font().width(figure) / 2, y + 18, reached ? INK : FADED);
+        if (!u.recipes()) {
+            String figure = String.valueOf(u.level());
+            LedgerInk.text(c.g(), c.font(), Component.literal(figure), x + 8 - c.font().width(figure) / 2, y + 18, reached ? INK : FADED);
+        }
         c.hot().add(x, y, 16, 27, null, tip);
     }
 

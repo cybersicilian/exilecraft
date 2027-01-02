@@ -1,11 +1,8 @@
 package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.HeatLevel;
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.FoldPattern;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
-import com.cybersicilian.exile_core.data.ExileXp;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
 import java.util.List;
@@ -190,9 +187,6 @@ public final class CastAndFoldGameTest {
                 ResourceLocation.parse("c:ingots/silver"))).flatMap(set -> set.stream().findFirst())
                 .map(h -> h.value()).orElse(Items.GOLD_INGOT);
         ItemStack silver = new ItemStack(partner, 2);
-        while (ExileSkills.level(smith, Skill.SMITHING) < Smith.FOLDING_LEVEL) {
-            ExileXp.grantLevel(smith, Skill.SMITHING);
-        }
         if (!piece.fold(smith, silver, now) || silver.getCount() != 1) {
             helper.fail("the fold should take one ingot of " + partner);
             return;

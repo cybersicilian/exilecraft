@@ -7,16 +7,13 @@ public final class RuneAccess {
     private RuneAccess(){}
     public static final List<String> PLOT=List.of("ars_nouveau:glyph_touch","ars_nouveau:glyph_harvest",
             "ars_nouveau:glyph_aoe","ars_nouveau:glyph_aoe");
-    public record Training(int act,int writing,int casting,boolean learned,boolean creative){}
-    /** Same book tiers and one-circle reach as the writing and casting gates. */
-    public static boolean allows(int circle,int tier,int lastSchool,Training owner){
+    public record Knowledge(int act,boolean learned,boolean creative){}
+    /** A known, enabled page in an available school and book tier. */
+    public static boolean allows(int circle,int tier,int lastSchool,Knowledge owner){
         if(circle<1 || circle>Circles.MAX || tier<1 || tier>3 || owner==null)return false;
         if(owner.creative)return true;
         int act=tier==1?3:tier==2?5:8;
-        int level=tier==1?15:tier==2?30:55;
-        return owner.learned && owner.act>=Math.max(act,lastSchool) && owner.writing>=level
-                && Circles.reach(circle,Circles.capAt(owner.writing))!=Circles.Reach.BEYOND
-                && Circles.reach(circle,Circles.capAt(owner.casting))!=Circles.Reach.BEYOND;
+        return owner.learned && owner.act>=Math.max(act,lastSchool);
     }
 
     /** Ordered centres with a rotating start. Inspect every cell again at execution time. */

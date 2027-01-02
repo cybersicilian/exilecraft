@@ -30,11 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * A cooking pot meal trains Cooking (#497), as the keg's batches do ({@link KegFermentingMixin}). Farmer's Delight's
  * {@code processCooking} returns true when a meal finishes. Read its recipe argument directly. Farmer's Delight
  * records counts by recipe ID but its {@code getRecipeUsed()} returns null. Credit the last player who
- * used the pot. The pot also pays the soft Cooking gate (#1085): a meal whose recipe a recipe_skills rule names (the
- * pacing keys: fine dining, the stockpot) may botch for a cook below its level ({@link Vessels#botches}); the meal just
- * made is taken back, its ingredients spent. Only vanilla types are named, so Exile Core needs no compile dependency.
- * The meal also carries its ingredients' toxin load (#2456), read from the ingredient slots as cooking starts.
- * Pseudo: skipped without Farmer's Delight; {@code require = 0} so a renamed method only loses the XP and the gate.
+ * used the pot. Preserve ingredients, toxin and contamination shares for the finished servings.
  */
 @Pseudo
 @Mixin(targets = "vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity")
@@ -50,7 +46,6 @@ abstract class CookingPotMealMixin extends BlockEntity {
     private double exile$load;
     @Unique
     private int exile$mealBefore;
-    @Unique private boolean exile$lost;
     @Unique private net.minecraft.nbt.ListTag exile$ingredients;
 
     /**
@@ -75,14 +70,9 @@ abstract class CookingPotMealMixin extends BlockEntity {
 
     // cookTime has reset, but the new meal, its container and the ingredients have not moved.
     @Inject(method = "processCooking", at = @At(value = "INVOKE",
-            target = "Lvectorwing/farmersdelight/common/crafting/CookingPotRecipe;getOutputContainer()Lnet/minecraft/world/item/ItemStack;"),
-            cancellable = true)
-    private void exile$readTaint(CallbackInfoReturnable<Boolean> cir,
-            @com.llamalad7.mixinextras.sugar.Local(argsOnly = true) RecipeHolder<?> recipe) {
+            target = "Lvectorwing/farmersdelight/common/crafting/CookingPotRecipe;getOutputContainer()Lnet/minecraft/world/item/ItemStack;"))
+    private void exile$readTaint(CallbackInfoReturnable<Boolean> cir) {
         if (level == null || level.isClientSide()) return;
-        var outcome = Vessels.outcome(this,recipe.id());
-        exile$lost = outcome == Vessels.Outcome.LOST;
-        if (outcome == Vessels.Outcome.SAVED) { cir.setReturnValue(false); return; }
         List<ItemStack> one = new ArrayList<>();
         IItemHandler inv = getInventory();
         for (int i = 0; i < INGREDIENT_SLOTS && i < inv.getSlots(); i++) {
@@ -99,11 +89,6 @@ abstract class CookingPotMealMixin extends BlockEntity {
     private void exile$mealCooked(CallbackInfoReturnable<Boolean> cir, @Local(argsOnly = true) RecipeHolder<?> recipe) {
         if (!cir.getReturnValueZ() || level == null || level.isClientSide()) return;
         ItemStack meal = recipe.value().getResultItem(level.registryAccess());
-        if (exile$lost) {
-            int loss = Math.min(meal.getCount(), getMeal().getCount()-exile$mealBefore);
-            if (loss > 0) getMeal().shrink(loss);
-            return;
-        }
         int made = getMeal().getCount() - exile$mealBefore;
         if (made > 0 && exile$ingredients != null) DishIngredients.pool(getMeal(),exile$ingredients);
         GrownWhere.carryBatch(getMeal(), exile$taint, made);   // tainted ingredients taint the meal, pooled (#2456, #2811)

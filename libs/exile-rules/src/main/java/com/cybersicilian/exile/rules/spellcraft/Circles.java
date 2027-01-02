@@ -2,8 +2,7 @@ package com.cybersicilian.exile.rules.spellcraft;
 
 /**
  * Circles, 1 to 9: how big a spell is, D&D's spell levels worked out from what's in it (docs/progression/spellcraft.md,
- * Circles). The act gates which words exist; Channeling gates the circle you can cast and Arcana the circle you can
- * write.
+ * Circles). The act gates which words exist; Channeling governs casting. Writing a known spell trains Arcana.
  */
 public final class Circles {
     private Circles() {}

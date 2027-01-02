@@ -19,29 +19,15 @@ final class DimensionPanel {
 
     DimensionPanel(StockpileDimensions d) {
         var sizes = StockpileSizeTable.INSTANCE;
-        var limit = sizes.sizeFor(d.construction());
+        var limit = sizes.limit();
         row(label("inside", "X × Z × H"), dimensions(d.width(), d.depth(), d.height()), 5, CHALK);
-        row(label("construction", "Construction"), Component.literal(String.valueOf(d.construction())), 15, CHALK);
-        row(label("maximum", "Your Max"), maximum(limit), 22, GOLD);
-
-        int y = 30;
-        boolean next = true;
-        for (var step : d.steps(sizes.sizes(), 4)) {
-            boolean active = step.equals(limit);
-            Component name;
-            if (step.minLevel() == 0) name = active ? label("base_active", "> Base") : label("base", "Base");
-            else if (active) name = label("current", "> Level %s", step.minLevel());
-            else if (next && step.minLevel() > limit.minLevel()) {
-                name = label("next", "Next %s", step.minLevel());
-                next = false;
-            } else name = label("level", "Level %s", step.minLevel());
-            row(name, maximum(step), y, active ? GOLD : CHALK);
-            y += 6;
-        }
+        row(label("maximum", "Maximum"), maximum(limit), 15, GOLD);
+        row(label("density", "Blocks per Cell"), Component.literal(String.valueOf(sizes.perCell())), 27, CHALK);
+        row(label("cordage", "Rope per Cord"), Component.literal(sizes.ropeBlocksPerCordage() + " m"), 37, CHALK);
 
         if (d.lowCeiling()) note(label("ceiling", "! Ceiling limits height to %s", d.height()), 55, WARNING);
         switch (d.advice(limit)) {
-            case ABOVE_LIMIT -> note(label("larger", "! Above your building limit"), 61, WARNING);
+            case ABOVE_LIMIT -> note(label("larger", "! Above the current limit"), 61, WARNING);
             case RAISE -> note(label("raise", "Re-rope for up to %s high", limit.maxHeight()), 61, GOLD);
             case EXPAND -> note(label("expand", "Expand by moving posts"), 61, CHALK);
             case NONE -> { }

@@ -21,8 +21,9 @@ appliances (docs/workshops-in-the-world.md).
 - **Storage is a kind.** Chests and shelves in `.../storage` lend their items, as does the worker's inventory.
 - **A recipe lists the kinds it needs.** A room missing one cannot make it. Each kind beyond the first makes the work
   faster (`speed_per_kind`, floored at `min_time_factor`).
-- **Bigger grids need skill.** A recipe's `ring` is the grid ring it needs; the worker's ring cap grows with the
-  domain's skill (`SkillRules.ringCap`).
+- **Batch Time.** Every worker can use a stocked and equipped room. The recipe’s `ring` describes
+  complexity. At level 99, practice saves 20% of the work on simple recipes and 40% at complexity 8.
+  A physical crafting grid still needs its full footprint, tier and inlaid cells.
 - **Use the table.** Right-click to stand up the recipe rack: lit cards can be made now, dimmed ones are one ingredient
   short; a pick starts the batch, a sneaking pick one batch per idle appliance (#1157). Use the retort standing on the
   top with an empty hand to make the last recipe again (#1842). The retort hops on its stand as a batch starts (a moving part). The work takes calories and time, and the worker earns XP in the recipe's skills

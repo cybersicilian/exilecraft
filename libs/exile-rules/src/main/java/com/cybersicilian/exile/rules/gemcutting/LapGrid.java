@@ -1,5 +1,6 @@
 package com.cybersicilian.exile.rules.gemcutting;
 
+import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.knapping.KnapGrid;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
@@ -23,8 +24,6 @@ import java.util.Optional;
 public final class LapGrid {
     /** Lost cells that cut the stone a purity smaller. */
     public static final int DROP_AT = 3;
-    /** The Gemcutting level the step, rose and brilliant patterns need: the skill's fixed unlock. */
-    public static final int SKILLED_LEVEL = 45;
     /** The rough stone's radius in cells, from the face's centre. */
     static final double STONE_RADIUS = 7.5;
 
@@ -93,11 +92,6 @@ public final class LapGrid {
                 };
             };
         }
-
-        /** The Gemcutting level needed to cut it; below that the wheel refuses the stone with a cue. */
-        public int level() {
-            return this == STEP || this == ROSE || this == BRILLIANT ? SKILLED_LEVEL : 0;
-        }
     }
 
     /**
@@ -138,6 +132,16 @@ public final class LapGrid {
     }
 
     private LapGrid() {
+    }
+
+    /**
+     * A novice can follow every chalk line exactly. Practice gives a little leeway at its edge, up to a
+     * third of a cell. Never redirect a hit through the heart, off the stone or onto an already cut cell.
+     */
+    public static PixelMask.Hit aim(Work w, PixelMask.Hit hit, int level) {
+        if (!w.stone().has(hit.x(), hit.y()) || w.heart().has(hit.x(), hit.y())) return hit;
+        double practice = Math.clamp(level - 1, 0, XpCurve.MAX_LEVEL - 1) / (XpCurve.MAX_LEVEL - 1.0);
+        return hit.near(w.left(), practice / 3);
     }
 
     /** Grinds the cell at (x, y), sprite column and row. */

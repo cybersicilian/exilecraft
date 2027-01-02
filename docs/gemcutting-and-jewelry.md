@@ -38,7 +38,7 @@ joined.
 
 ## The lapidary wheel
 
-A flat wheel on a bench, turned by a crank (Act 1, Gemcutting 1; it takes over from the Gem Cutting Table at
+A flat wheel on a bench, turned by a crank (Act 1, it takes over from the Gem Cutting Table at
 the Arcana bench).
 
 - **Set a stone.** Use a rough stone on the wheel and it lies on the lap, shown through the Worktop.
@@ -57,8 +57,9 @@ the Arcana bench).
   powders of its colour, each staining eight glass (`lapidary/GemPowder`, `gem_powder_gen.py`).
 - **Sneak-use with an empty hand** lifts the stone back off, with its work kept on it.
 
-Cutting the step and rose patterns (normal and flawless stones) needs Gemcutting 45, which is the skill's fixed
-unlock. Below that level the wheel won't take the stone, and a cue says why.
+A first-time cutter can follow the step or rose pattern. Aim for the waste outside the chalk line.
+Gemcutting steadily widens the margin for a near miss, up to a third of a cell at 99. An exact hit
+still wins, the heart always shatters, and the wheel ignores empty space.
 
 **Upgrading purity** (the Gem Cutting Table's job) also happens on the wheel. Set a cut gem on the wheel, then use
 the upgrade's materials on it: a second gem of the same kind and purity, the gem dust and the rarity material, read
@@ -126,8 +127,7 @@ Socketing (Apotheosis's smithing-table route) moves to the gunsmith's vise, as o
 Apotheosis sockets: Tinkers gear, guns, accessories and jewels.
 
 - **Clamp** the item, use a cut gem on it to lay the gem in an open socket, and strike it with a hammer to set it.
-- **Pry**: sneak-use with an empty hand to lift the last gem out. Below Gemcutting 20 the gem cracks into gem dust.
-  At 20, the skill's fixed unlock, it comes out whole.
+- **Pry.** Sneak-use the gap with an empty hand to lift the last gem out whole.
 - **Sigils are fittings.** The Sigil of Socketing (and the Socketwright perk, Setter 15) adds a socket. The Sigil of
   Withdrawal lifts every gem whole at any skill level, so prying stays free and the sigil is the paid route.
 - The smithing table refuses gems. The Vials of Extraction and Expulsion are cut: prying does both jobs, and the skill

@@ -3,7 +3,6 @@
   "skill": "engineering",
   "level": 65,
   "xp": 40,
-  "hard": true,
   "recipes": [
     "avaritia:blaze_cube",
     "avaritia:compressor_matter_cluster",

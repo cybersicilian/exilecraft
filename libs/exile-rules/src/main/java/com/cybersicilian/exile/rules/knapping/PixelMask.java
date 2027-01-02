@@ -48,6 +48,22 @@ public final class PixelMask {
         return x >= 0 && x < SIZE && y >= 0 && y < SIZE;
     }
 
+    /** A hit on a sprite, including the offset from the centre of its cell in cell widths. */
+    public record Hit(int x, int y, double dx, double dy) {
+        /** Stay on target, or catch the nearest marked edge within the worker's tolerance. */
+        public Hit near(PixelMask targets, double tolerance) {
+            if (targets.has(x, y) || tolerance <= 0) return this;
+            double margin = Math.min(tolerance, 0.49);
+            int nx = x + (dx > 0 ? 1 : -1);
+            int ny = y + (dy > 0 ? 1 : -1);
+            boolean horizontal = 0.5 - Math.abs(dx) <= margin && targets.has(nx, y);
+            boolean vertical = 0.5 - Math.abs(dy) <= margin && targets.has(x, ny);
+            if (horizontal && (!vertical || Math.abs(dx) >= Math.abs(dy))) return new Hit(nx, y, 0, 0);
+            if (vertical) return new Hit(x, ny, 0, 0);
+            return this;
+        }
+    }
+
     public boolean has(int x, int y) {
         if (!inGrid(x, y)) {
             return false;

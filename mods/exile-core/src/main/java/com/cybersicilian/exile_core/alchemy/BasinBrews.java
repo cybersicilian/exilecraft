@@ -118,7 +118,7 @@ public final class BasinBrews {
         if (needs.unknown() != null) return Optional.empty();
         AlchemyCauldron result = solved.result();
         Optional<AlchemyBrew> brew = result.result();
-        if (brew.isEmpty() || brew.get().sludge()) return Optional.empty();
+        if (brew.isEmpty() || !rc.matches(result)) return Optional.empty();
         Optional<FluidStack> base = baseFluid(entry);
         if (base.isEmpty()) return Optional.empty();
         IFluidHandler tank = basin.inputTank.getCapability();

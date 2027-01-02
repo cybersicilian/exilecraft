@@ -42,8 +42,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * ({@link LandContamination}) (#2811, #2820): the furnace pools the toxin load over its output slot as it does the
  * contamination load ({@code FurnaceLoadMixin}); a potato roasted on a campfire comes off as tainted and hot as it went
  * on ({@code CampfireLoadMixin}); Twilight Forest's drying rack keeps the raw item's loads ({@code DryingRackKeepsMixin},
- * {@code -PwithTwilight}); Kaleidoscope's stockpot shares its inputs' loads over its servings, botched or not
- * ({@code StockpotBotchMixin}, {@code -PwithKaleidoscope}), and a skewer dipped in its syrup carries a dip's share and the
+ * {@code -PwithTwilight}); Kaleidoscope's stockpot shares its inputs' loads over its servings
+ * ({@code StockpotMealMixin}, {@code -PwithKaleidoscope}), and a skewer dipped in its syrup carries a dip's share and the
  * fruit's own loads (#2825). The mod cases pass (skip) without their mod. The keg's cases
  * are {@code KegLoadsGameTest}. No station rounds a hot input's load away ({@code Contamination.batchShare}, #2822).
  */

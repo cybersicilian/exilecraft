@@ -1,8 +1,5 @@
 package com.cybersicilian.exile_core.power.thaumic;
 
-import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.spellcraft.Circles;
-import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.cybersicilian.exile_core.spellcraft.deck.Origin;
 import com.cybersicilian.exile_core.spellcraft.deck.Sentries;
@@ -25,8 +22,7 @@ public record LensSpell(ItemStack template, String name, int cost, int circle, i
     public static CompoundTag copy(ServerPlayer player, ItemStack held) {
         if (!player.mayBuild() || player.isSpectator()) return null;
         var spell = selected(player, held);
-        if (spell == null || !CircleGate.mayWrite(player, spell.circle) || !CircleGate.mayCast(player, spell.circle))
-            return null;
+        if (spell == null) return null;
         var data = new CompoundTag();
         data.put("template", spell.template.save(player.registryAccess()));
         data.putString("Title", spell.name);
@@ -43,13 +39,8 @@ public record LensSpell(ItemStack template, String name, int cost, int circle, i
     static LensSpell restore(ServerPlayer author, CompoundTag data) {
         if (!author.mayBuild() || author.isSpectator() || !data.hasUUID("Author")
                 || !author.getUUID().equals(data.getUUID("Author"))) return null;
-        var spell = read(ItemStack.parseOptional(author.registryAccess(), data.getCompound("template")), author);
-        if (spell == null) return null;
-        if (!author.isCreative() && (CircleGate.reach(author, spell.circle, Skill.ARCANA)
-                == Circles.Reach.BEYOND
-                || CircleGate.reach(author, spell.circle, Skill.CHANNELING)
-                == Circles.Reach.BEYOND)) return null;
-        return spell;
+        // Recheck author, template, school and discovery using the same adapter as the original copy.
+        return read(ItemStack.parseOptional(author.registryAccess(), data.getCompound("template")), author);
     }
 
     public static LensSpell selected(ServerPlayer player, ItemStack stack) {

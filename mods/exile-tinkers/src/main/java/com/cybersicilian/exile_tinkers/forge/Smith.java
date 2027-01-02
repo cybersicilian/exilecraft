@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.forging.Profile;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,9 +15,9 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  * reads temper colours, Smithing 99 has a chance of a masterwork. Forging, quenching and casting train it.
  */
 public final class Smith {
-    /** The level at which the temper colours can be read and chosen (unlocks: "ring 5; tempering steels"). */
+    /** Reading the colours widens the safe window for a straw-hard quench. */
     public static final int TEMPERING_LEVEL = 45;
-    /** The level at which a second metal can be folded into a piece (unlocks: "folding", #302). */
+    /** Skilled folding earns one additional grade within the smithy's cap. */
     public static final int FOLDING_LEVEL = 30;
     /** Damascus (Smithing 40): a part this smith folds carries its fold's trait onto the tool (#302). */
     public static final String DAMASCUS = "smithing.damascus";
@@ -61,7 +60,7 @@ public final class Smith {
         return ExileSkills.bonus(player, "smithing.heat_retention");
     }
 
-    public static boolean canFold(ServerPlayer player) {
+    public static boolean trainedFolder(ServerPlayer player) {
         return ExileSkills.level(player, Skill.SMITHING) >= FOLDING_LEVEL;
     }
 
@@ -69,12 +68,7 @@ public final class Smith {
         return ExileSkills.has(player, DAMASCUS);
     }
 
-    /** Whether this smith can draw a part out to {@code profile} (#2912): the basic profiles from Smithing 1. */
-    public static boolean canProfile(ServerPlayer player, Profile profile) {
-        return profile.open(ExileSkills.level(player, Skill.SMITHING));
-    }
-
-    public static boolean canTemper(ServerPlayer player) {
+    public static boolean readsTemper(ServerPlayer player) {
         return ExileSkills.level(player, Skill.SMITHING) >= TEMPERING_LEVEL;
     }
 

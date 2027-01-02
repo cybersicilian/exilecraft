@@ -156,10 +156,9 @@ final class FittingPlans implements PlanSource {
         @Override public boolean maySeat(ServerPlayer maker) {
             if (seat!=null && !maker.isCreative()) {
                 if (Acts.of(maker)<seat.act) {
-                    Cue.no(maker,Why.UNSKILLED);
+                    Cue.no(maker,Why.MISSING);
                     return false;
                 }
-                if (seat.rank!=null && !CircleGate.mayWrite(maker,seat.rank.circle)) return false;
             }
             if (!vessel(result)) return true;
             // Returning parts from an emptied wand must stay possible after a change of owner or progression.

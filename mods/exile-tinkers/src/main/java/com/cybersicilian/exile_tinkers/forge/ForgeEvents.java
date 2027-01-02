@@ -21,7 +21,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -243,12 +242,10 @@ public final class ForgeEvents {
             return true;
         }
         Temper temper = Temper.at(temp, metal.workTemp());
-        if (temper != Temper.SOFT && !Smith.canTemper(player)) {
-            temper = Temper.BRONZE;
-        }
         ForgeQuality quality = forged.quality();
         boolean differential = temper == Temper.STRAW && !Smith.canCrack(player);
-        if (temper == Temper.STRAW && !differential && player.getRandom().nextDouble() < bath.crackChance()
+        boolean shock = Temper.shockRisk(temp, metal.workTemp(), Smith.readsTemper(player));
+        if (temper == Temper.STRAW && shock && !differential && player.getRandom().nextDouble() < bath.crackChance()
                 && quality != ForgeQuality.ROUGH) {
             quality = ForgeQuality.values()[quality.ordinal() - 1];
             level.playSound(null, at, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.7F, 0.8F);

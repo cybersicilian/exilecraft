@@ -514,9 +514,7 @@ def main() -> None:
                   {"replace": False, "values": [f"#c:{kind}s/wooden"]})
 
     write(os.path.join(D, NS, "exile/recipe_skills/pack_storage.json"), {
-        "_note": "The pack's chest and barrel ask Construction 5 (Act 1, docs/plans/graded-storage-and-hearths.md): "
-                 "soft, so below it a craft may botch, and one that comes out is a grade rougher (StorageGrade.made, "
-                 "#3436). Their grade otherwise comes from the bench's ladder (exile/station_ladders/joinery.json). "
+        "_note": "Chests and barrels train Construction. Below the practice rating the container comes out one grade rougher, down to Rough (StorageGrade.made, #3436). Their grade otherwise comes from the bench's ladder (exile/station_ladders/joinery.json). "
                  "Written by mods/exile-core/tools/gen_pack_chests.py.",
         "skill": "construction", "level": 5, "recipes": sorted(skilled)})
 

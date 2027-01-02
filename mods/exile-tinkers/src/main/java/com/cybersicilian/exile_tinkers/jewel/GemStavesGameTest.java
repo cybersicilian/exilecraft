@@ -78,9 +78,7 @@ public final class GemStavesGameTest {
             return;
         }
         ServerPlayer smith = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "[StaffSmith]"));
-        while (!GemSetting.whole(smith)) {
-            ExileXp.of(smith).progress().grantLevel(GemSetting.GEMCUTTING);   // pried gems come out whole
-        }
+        h.assertTrue(ExileXp.of(smith).level(GemSetting.GEMCUTTING) == 1, "start with a novice gemcutter");
         BlockPos at = new BlockPos(1, 1, 1);
         h.setBlock(at, Vise.VISE.get());
         ViseBlockEntity vise = (ViseBlockEntity) h.getBlockEntity(at);
@@ -94,7 +92,7 @@ public final class GemStavesGameTest {
         expect(h, vise.clamped(), "firebolt", 4);
 
         h.assertTrue(ItemStack.isSameItemSameComponents(vise.takeLast(smith), gem(h, "citrine", Purity.NORMAL)),
-                "the citrine is pried whole");
+                "even a novice recovers the whole citrine");
         h.assertTrue(GemStaves.bolt(vise.clamped()).isEmpty() && GemStaffCasting.carried(vise.clamped()).isEmpty(),
                 "an empty setting casts nothing");
         set(h, vise, smith, gem(h, "snow_quartz", Purity.FLAWLESS));

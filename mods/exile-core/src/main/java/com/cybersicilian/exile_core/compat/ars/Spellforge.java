@@ -237,7 +237,6 @@ public final class Spellforge {
             if (row.seal() >= caster.getMaxSlots() || row.impossible() || weave.shadowed(i)
                     || !allowed(p, stack, caster.getSpell(row.seal()), false)) { fail(p, m); return; }
         }
-        if (!CircleGate.mayWrite(p, circle(bolt, caster, weave))) { fail(p, m); return; }
         var offer = offers.get(p);
         if (offer != null && tick <= offer.expires && offer.pattern.equals(m.pattern)
                 && sameBook(stack, offer.book)) {

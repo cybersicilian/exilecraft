@@ -41,8 +41,8 @@ public final class AlchemyPlayers {
     /** A new flask's charges. */
     public static int flaskCharges(ServerPlayer p, int base) { return Math.max(1, base); }
 
-    public static int finishingSlots(ServerPlayer p) {
-        return AlchemySkill.finishingSlots(level(p), hasPerk(p, "alchemy.fourth_finish"));
+    public static double finishSaving(ServerPlayer p, int ordinal) {
+        return AlchemySkill.finishSaving(level(p), hasPerk(p, "alchemy.fourth_finish"), ordinal);
     }
 
     /** Volatile Mastery (Finisher, 70): splash and lingering forms this alchemist finishes keep full strength. */

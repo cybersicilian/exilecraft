@@ -226,7 +226,7 @@ public final class FlightEditor extends Screen {
             }
             tip+="\nBind recalled strands in the Forge.";
         }
-        return tip+wand.writeAdvice();
+        return tip+wand.circleHint();
     }
     private String writeHint() {
         String overwrite=caster.getSpell(slot).size()>0 ? "Replace page "+(slot+1) : "Write page "+(slot+1);

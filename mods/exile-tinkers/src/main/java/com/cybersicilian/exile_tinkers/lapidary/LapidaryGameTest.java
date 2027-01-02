@@ -52,6 +52,18 @@ public final class LapidaryGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void aNewCutterCanFollowTheBrilliantPattern(GameTestHelper helper) {
+        Setup s = setup(helper, LapGrid.Purity.PERFECT);
+        helper.assertTrue(com.cybersicilian.exile_core.skills.ExileSkills.level(s.cutter,
+                com.cybersicilian.exile.rules.Skill.GEMCUTTING) == 1, "fresh cutter");
+        grindAll(s, s.wheel.work().left());
+        GemCut cut = cutGem(helper, s).get(Lapidary.CUT.get());
+        helper.assertTrue(cut.cut() == LapGrid.Cut.BRILLIANT && cut.grade() == ForgeQuality.SUPERIOR,
+                "a clean brilliant at Gemcutting 1");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void anOverGroundStoneDropsAPurity(GameTestHelper helper) {
         Setup s = setup(helper, LapGrid.Purity.CHIPPED);
         LapGrid.Work laid = s.wheel.work();

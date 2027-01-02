@@ -8,7 +8,7 @@ import java.util.Set;
  * The built kitchen (food tab: Building a kitchen): the {@link Workshop} around the Cook's Table. Touching appliances,
  * counters and cupboards join into one kitchen, which the table reads. A dish lists the appliance kinds it needs; a
  * kitchen missing one cannot make it at the table (you make that step by hand at its own station), and a kitchen with
- * more kinds cooks faster. Bigger dishes need a bigger grid ring, which comes with Cooking level.
+ * more kinds cooks faster.
  */
 public final class Kitchen {
     private Kitchen() {}
@@ -17,9 +17,8 @@ public final class Kitchen {
         return Workshop.scan(table, kindsAt, maxBlocks);
     }
 
-    /** Whether the table can make a dish needing {@code needs} at grid ring {@code ring}, for a cook at this base level. */
-    public static Workshop.Verdict check(Workshop.Layout kitchen, Collection<String> needs, int ring, int baseCookingLevel) {
-        return Workshop.check(kitchen, needs, ring, Cuisine.kitchenRing(baseCookingLevel));
+    public static Workshop.Verdict check(Workshop.Layout kitchen, Collection<String> needs) {
+        return Workshop.check(kitchen, needs);
     }
 
     /** The kinds a dish needs that the kitchen lacks. */

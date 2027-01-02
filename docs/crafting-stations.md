@@ -1,15 +1,11 @@
-# Crafting stations: tiers, trays and workrooms
+# Crafting Stations, Tiers, Trays and Workrooms
 
-Ian, 2026-12-03: knapping and clay forming are fine as they are; the more advanced crafting systems should improve.
-"I don't want any system at that level to use a bland crafting grid; and I want every component to have a handful of
-tiers to create a clear progression of improvement (that require a higher world tier and skill level to use properly,
-and craft superior goods and have perhaps more slots to craft more advanced things). At sufficiently high tiers, we can
-even start having multiblocks." Later the same day: "all diegetic processes need their own dedicated workroom." And
-then, of which systems: "the crafting grid can still be used, it's just for these artisinal processes, I want something
-else."
+[Production and Practice](progression/README.md#production-and-practice) applies to every station.
+Build and equip the workshop to change what it can do. Practice improves the work. Every capable
+station accepts the same recipes from a newcomer and an expert.
 
-So general crafting keeps its grid, tiered: the joinery benches of [#700](https://github.com/cybersicilian/exilecraft/issues/700)
-and [#723](https://github.com/cybersicilian/exilecraft/issues/723) (4x4, 5x5, 6x6, coin-bought cells) stand on a ladder,
+The tiered joinery benches of [#700](https://github.com/cybersicilian/exilecraft/issues/700)
+and [#723](https://github.com/cybersicilian/exilecraft/issues/723) (4x4, 5x5, 6x6, cells bought with gem beads) stand on a ladder,
 and the tier sets the ring each bench works to. The artisan processes (kitchen, Arcana, smithy, lab, apothecary, textile,
 and real carpentry under the carpenter's shop, #1187) get no grid: a parts tray and their own hands-on steps.
 
@@ -29,9 +25,9 @@ and real carpentry under the carpenter's shop, #1187) get no grid: a parts tray 
    the Cook's Table already use.
 5. **Every process has its own dedicated workroom** (Ian). From tier 2 (Ian's card) a station must stand in an
    enclosed room that holds no other family's stations. Storage, light and furniture belong to no family.
-6. **Every gate is soft** (README rule 12). A missing part or workroom drops the station to the best tier that stands; a
-   crafter below a tier's act works it as the highest tier their act allows; a crafter below its skill level turns out
-   rougher work and may botch that tier's recipes, by the reach rule every skill-gated recipe uses. Nothing refuses.
+6. **The station sets capacity.** A missing part or workroom drops the station to the best tier that stands.
+   The crafter’s Act also limits the usable tier. A completed recipe that fits the resulting station always returns
+   its base output. A higher trade level improves the grade and the chance of a spare piece.
 
 ## Placing stacks on a grid
 
@@ -57,7 +53,7 @@ A nearly full stack only takes what fits. The rest stays in hand. To buy a cell,
 | Parts | `WorkshopScanner.room` over the ladder's `domain`; kinds from `exile_core:workshop/<domain>/<kind>` tags | A tier whose `parts` don't all touch the station doesn't stand |
 | Workroom | `crafting/tier/Workrooms`: the house scanner's enclosed room, families from `exile_core:workroom/<family>` tags | A tier with `"workroom": true` needs it |
 | The crafter's act | `progress/Acts.of` | Works no higher than the tier their act allows |
-| The crafter's skill | `ExileXp` level in the tier's skill | Grade: one lower per 10 levels short. Reach: the recipe's tier level (plus 10 per tier past their act) through `ReachRules` |
+| The crafter's skill | `ExileXp` level in the tier's skill | Grade drops one step per ten levels short, rounded up. The recipe rating scales the chance of an extra item. |
 
 What a tier buys:
 
@@ -66,6 +62,8 @@ What a tier buys:
   kinds needs more places.
 - **Patterns.** A recipe's pattern size (its ring, as in #700) sets the lowest tier that takes it: ring 3 at tier 1,
   ring 4 at tier 2, ring 5 at tier 3, ring 6 at tier 4 for the joinery.
+  Fit each cell with its listed gem beads, extending the surface from an adjacent fitted cell. The
+  payment stays with the station. A new builder can fit it, and a visitor can use it without paying again.
 - **Grade.** Plain, Fine, Superior, Masterwork (the forge's `ForgeQuality`). Finer work wastes less: a stackable
   result has a 10, 20 or 30% chance of one more. Items that carry a grade (Tinkers parts, dishes) are a follow-up.
 - **Strokes (trays).** A set takes one stroke per `units_per_stroke` ingredient units, so a big bill is more work at a
@@ -91,26 +89,26 @@ written for the benches:
 - **Townsfolk** work the tray as they worked the grid (docs/station-work.md): they lay a unit at a time on its place,
   then stroke until the set is done. An upgrade in place is left to a player.
 
-Code: `crafting/TrayWork` (tray only), `crafting/TierWork` (a tier's botch, grade and spare piece, grid or tray),
+Code: `crafting/TrayWork` (tray only), `crafting/TierWork` (a tier’s grade and extra output, grid or tray),
 `CraftingStumpBlockEntity` (`StationKind.tray`, `tierRing`), `RecipeRack.layout(recipe, stump)`, `StumpWork`; rules in
 `libs/exile-rules` `rules/station/` (`StationTier`, `StationLadder`, `Bill`, `Workroom`), tested by `StationLadderTest`;
 the joinery's grid tiers by `crafting/BenchTierGameTest`.
 
 ## The ladders
 
-Acts and levels are defaults (rule 10), set to the acts the ledger already gives each station.
+The Act column describes progression. Each trade number is a grade reference. A novice can work at every tier.
 
 ### Joinery: benches, tiered grids (built, [#2136](https://github.com/cybersicilian/exilecraft/issues/2136))
 
 Skill: Construction, then Engineering. Workroom: the **joinery** (`exile_core:workroom/joinery`). Domain `joinery`.
 General crafting, so a grid (Ian, 2026-12-03): the tier sets the ring the bench works to, and its cells are still
-inlaid with coins, rings 4 to 6 also asking the skill (#723). The tray's art and the grand table striking its own
+inlaid with gem beads (#723). The tray's art and the grand table striking its own
 strokes fell away with the tray. The climb is taught by the `joinery` process (`exile_processes/hand.json`): the
 bench's how-to card shows its four steps, and the Ledger's Processes page lists them; the slate panel names what the
 next tier lacks. The ledger row is `mechanic:station_tiers` (gear.csv). Still to see in a client: a ring that goes idle
 and wakes again, and the room scan (`BenchTierGameTest` written, not run).
 
-| Tier | Station | Act | Skill | Grid it works to | Grade | Parts | Interaction |
+| Tier | Station | Act | Practice Rating | Grid it works to | Grade | Parts | Interaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Workbench | 0 | Construction 0 | 3x3 | Plain | none, anywhere | The grid on its top, the card rack at its side |
 | 2 | Workbench in its joinery | 2 | Construction 20 | 4x4 | Fine | a carpenter's table touching it, the workroom | The same block: build the room, set Chipped's carpenter's table at its side (the vanilla grindstone is cut, #2415) |
@@ -132,7 +130,7 @@ the tier the cook works it at: grade 1 at tier 1, 2 at tier 2, 3 at tier 3, no c
 (`StationTiers.Standing.gradeCap`). Tier 1 holds six places, not four, so every Act 0 grid dish (the stuffed cod has
 six kinds) stays at tier 1. Tested by `crafting/PrepTableGameTest`.
 
-| Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
+| Tier | Station | Act | Practice Rating | Places | Grade | Parts | Interaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Prep table | 0 | Cooking 0 | 6 | Plain | none | Tray; the hand tools (rolling pin, mortar, knife) work a place as they work a cell now |
 | 2 | Prep table in its kitchen | 1 | Cooking 15 | 9 | Fine | a fire or stove touching it, the workroom | The same block |
@@ -159,7 +157,7 @@ night workings can come off now, a time mark by day and a missing mark under a s
 `crafting/ObservatoryFormGameTest`; written, not compiled; formed model from `tools/multiblocks/formed_models.py`, not seen in a client). Not read
 yet: a wand's deck laid along the tray (#1518). Tested by `crafting/ArcanaStudyGameTest`. It is also where enchanting happens (#2416): use the bench with lapis and it opens Apothic Enchanting's screen, reading the bookshelves around the bench as a table would. The vanilla and Apothic enchanting tables are cut.
 
-| Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
+| Tier | Station | Act | Practice Rating | Places | Grade | Parts | Interaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Arcana bench | 1 | Arcana 0 | 4 | Plain | none | Tray; a wand laid along it takes cards in slot order (#1518) |
 | 2 | Bench in its study | 3 | Arcana 15 | 6 | Fine | a lectern and candles, the workroom | The same block |
@@ -424,7 +422,7 @@ The vanilla anvils and smithing table are retired (#2410, Ian's cards 2026-12-06
 Skill: Smithing. Workroom: the **smithy**, a room of its own (Ian's card, #1186). No grid: the forge's anvil, grindstone, vise and assembly bench are worked
 by hand already (Exile Tinkers). The ladder sets what each tier adds.
 
-| Tier | Station | Act | Skill | Places | Grade | Parts | Interaction |
+| Tier | Station | Act | Practice Rating | Places | Grade | Parts | Interaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Stone anvil at a fire, or an iron or bronze Anvil | 1 | Smithing 0 | n/a | Plain | a fire | Strike the workpiece (forge/) |
 | 2 | A steel (or harder) Anvil in its smithy | 3 | Smithing 25 | n/a | Fine | bellows at the forge, the workroom | The same strikes, a finer cap |
@@ -444,7 +442,7 @@ the old Iron and Steel Anvil blocks are off the ladder and keep only their own c
 Skill: Chemistry. Workroom: the **lab**. Already appliance-based (docs/workshops.md); the tiers give the room a grade
 and the appliances an order of arrival.
 
-| Tier | Station | Act | Skill | Grade | Parts |
+| Tier | Station | Act | Practice Rating | Grade | Parts |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Chemist's bench | 0 | Chemistry 0 | Plain | none (its first recipes ask for a leaching tub or roasting hearth) |
 | 2 | Bench in its lab | 2 | Chemistry 20 | Fine | a retort and a cupel hearth, the workroom |
@@ -462,7 +460,7 @@ block to stand in for it. Tested by `workshop/LabTierGameTest`.
 
 Skill: Alchemy. Workroom: the **apothecary**. Already a room (#1184), hub the Alchemy bench. No still (#762, #1082).
 
-| Tier | Station | Act | Skill | Grade (potency cap) | Parts |
+| Tier | Station | Act | Practice Rating | Grade (potency cap) | Parts |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Alchemy bench and a cauldron | 0 | Alchemy 0 | Plain (II) | none (a cauldron to brew in) |
 | 2 | Bench in its apothecary | 1 | Alchemy 15 | Fine (III) | a drying rack and shelves, the workroom |
@@ -489,7 +487,7 @@ where possible"). The vanilla loom is cut (#2413): Chipped's loom table is the r
 the loom's own menu (rule 4, `world/TableSides`), and its picks send a courier to dry, dye and shelve hides
 (`workshop/TextileHub`, #2676).
 
-| Tier | Station | Act | Skill | Grade | Parts |
+| Tier | Station | Act | Practice Rating | Grade | Parts |
 | --- | --- | --- | --- | --- | --- |
 | 1 | The loom table (Chipped's; weaves the banners) | 0 | Tailoring 0 | Plain | none |
 | 2 | Loom table in its room | 2 | Tailoring 20 | Fine | a dye vat, the workroom |
@@ -514,7 +512,7 @@ plain wool stay on the stump so the first night needs no textile room. It pays T
 `exile/station_ladders/sewing.json`, by what joins it through the room's tags, with no workroom of its own (it counts
 as the loom room's bench, beside Let's Do's sewing kit):
 
-| Tier | Station | Act | Skill | Places | Grade cap | Needs |
+| Tier | Station | Act | Practice Rating | Places | Grade cap | Needs |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Sewing table | 0 | Tailoring 0 | 4 | Plain | none |
 | 2 | With the loom table | 2 | Tailoring 20 | 6 | Fine | the loom table |
@@ -619,9 +617,9 @@ schema. The npc-economy lane writes both readers: Rust `econ::steps`, and Java i
   - `tool` is an item, a tag or null.
   - Item ids become commodities through the game's `CommodityRegistry`.
 - **Tier deltas** live in the step file, keyed by tier: changed `ticks` by step id, `drop`ped ids, and `add`ed steps placed `after` an id.
-- **Grade and botch** come from the ladder (`exile/station_ladders`), which both sides read:
-  - the grade is the tier's grade, one lower per 10 skill levels short;
-  - the botch chance is `ReachRules`: 6% per level short, capped at 60%.
+- **Grade and Spare Output** use the station ladder (`exile/station_ladders`). A shortfall reduces grade by one
+  step for each ten levels or part thereof. When the recipe has a rating, training toward it improves the
+  chance of an extra stackable item. The base yield stays intact.
 - **No branching.** Several stations are `part`s of one workroom.
 
 ## Content rules held

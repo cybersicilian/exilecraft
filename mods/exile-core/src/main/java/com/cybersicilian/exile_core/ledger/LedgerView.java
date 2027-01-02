@@ -63,17 +63,12 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     /** stat is {@code <skill>.<stat>}, its icon's name. */
     public record Bonus(String stat, String text, String value) {}
 
-    /**
-     * Something a skill gives at a level that is neither perk nor feat. A plain one (items empty) is a passive gain,
-     * always shown; a recipe one is a set of recipes that craft cleanly from that level (hard: not at all below it),
-     * items the first few things they make by id, count how many in all. Its icon is items' first, a silhouette until
-     * reached (Ian, 2026-12-04).
-     */
-    public record Unlock(int level, String text, List<ResourceLocation> items, int count, boolean hard) {
+    /** Passive milestones have text. Practice examples show the products and sort by mastery rating. */
+    public record Unlock(int level, String text, List<ResourceLocation> items, int count) {
         public boolean recipes() { return !items.isEmpty(); }
     }
 
-    /** How many of a recipe unlock's items travel, for its icon and the names on hover. */
+    /** How many of a recipe group's items travel, for its icon and the names on hover. */
     private static final int ITEMS_SHOWN = 8;
 
     // Server-owned recipe descriptions only. Never reuse a player's levels, visibility or perks.
@@ -94,12 +89,11 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         }
         for (RecipeSkills.Shown r : recipes) {
             CompoundTag ut = new CompoundTag();
-            ut.putInt("level", r.level());
+            ut.putInt("level", r.rating());
             ListTag items = new ListTag();
             r.items().stream().limit(ITEMS_SHOWN).forEach(i -> items.add(StringTag.valueOf(i.toString())));
             ut.put("items", items);
             ut.putInt("count", r.items().size());
-            ut.putBoolean("hard", r.hard());
             unlocks.add(ut);
         }
         unlocks.sort((a, b) -> Integer.compare(a.getInt("level"), b.getInt("level")));
@@ -610,7 +604,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                     ResourceLocation id = ResourceLocation.tryParse(il.getString(m));
                     if (id != null) items.add(id);
                 }
-                unlocks.add(new Unlock(ut.getInt("level"), ut.getString("text"), List.copyOf(items), ut.getInt("count"), ut.getBoolean("hard")));
+                unlocks.add(new Unlock(ut.getInt("level"), ut.getString("text"), List.copyOf(items), ut.getInt("count")));
             }
             List<PerkLine> perks = new ArrayList<>();
             ListTag pl = k.getList("perks", Tag.TAG_COMPOUND);

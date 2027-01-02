@@ -1,6 +1,9 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
 import com.cybersicilian.exile_core.gametest.Arena;
@@ -29,7 +32,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * The joinery's ladder (docs/crafting-stations.md, exile/station_ladders/joinery.json) from tier 1 to its multiblock:
  * general crafting keeps its grid, and the tier sets the ring the bench works to. Its workroom and carpenter's table raise the
- * workbench, a ring-4 cell waits for that tier and for the skill, and the grand assembly table stands a tier lower
+ * workbench, a ring-4 cell waits for that tier and payment, and the grand assembly table stands a tier lower
  * until it is formed with its press and arm (#2301). A speed upgrade touching the station cuts the strokes a set takes (#2406).
  */
 @GameTestHolder(ExileCore.MODID)
@@ -67,10 +70,7 @@ public final class BenchTierGameTest {
         });
     }
 
-    /**
-     * A ring 4 cell waits for the workbench's tier 2, then asks for Construction 20 (#723): refused at tier 1 even in
-     * creative, refused below the skill at tier 2, inlaid by a creative player there; and it lies idle when the tier falls.
-     */
+    /** A novice pays once for the new cell. It lies idle if the workroom is dismantled. */
     @GameTest(template = "empty", setupTicks = 1)
     public static void aRingFourCellWaitsForItsTier(GameTestHelper h) {
         Block table = carpentersTable();
@@ -89,10 +89,13 @@ public final class BenchTierGameTest {
                 expectRing(h, bench, 4, "a workbench with a carpenter's table in its workroom");
                 p.setGameMode(GameType.SURVIVAL);
                 bench.buy(p, 3, 0);
-                if (bench.owns(3, 0)) throw new GameTestAssertException("a ring 4 cell must refuse a player below Construction 20");
-                p.setGameMode(GameType.CREATIVE);
+                h.assertTrue(!bench.owns(3, 0), "unpaid inlay");
+                var cost = StationAssignments.INSTANCE.station(bench.station()).cellCost(4);
+                long price = Purse.value(cost.tag()) * cost.count();
+                h.assertTrue(price > 0 && ExileXp.of(p).level(Skill.CONSTRUCTION) == 1, "start as a novice");
+                Purse.add(p, price);
                 bench.buy(p, 3, 0);
-                if (!bench.owns(3, 0)) throw new GameTestAssertException("a creative player inlays a ring 4 cell at tier 2");
+                h.assertTrue(bench.owns(3, 0) && Purse.balance(p) == 0, "paid inlay at Construction 1");
                 h.setBlock(BENCH.east(), Blocks.AIR);
                 expectRing(h, bench, 3, "the workbench without its carpenter's table");
                 if (bench.owns(3, 0) || !bench.grid().owns(3, 0)) {
@@ -150,14 +153,7 @@ public final class BenchTierGameTest {
                 throw new GameTestAssertException("a formed grand table stands at tier " + built + "; a 6x6 needs tier "
                         + TierWork.rank(table, square(h, 6)));
             }
-            ServerPlayer p = MockPlayers.join(h, "assembler");
-            try {
-                p.setGameMode(GameType.CREATIVE);
-                for (int row = 2; row <= 5; row++) table.buy(p, row, 0);   // rings 3 to 6, each touching the last
-                if (!table.owns(5, 0)) throw new GameTestAssertException("a creative player inlays a ring 6 cell on the formed table");
-            } finally {
-                MockPlayers.leave(p);
-            }
+            AssemblyPracticeChecks.onFormedTable(h, table);
             h.getLevel().destroyBlock(h.absolutePos(BENCH.east()), true);
             h.assertBlockNotPresent(FormRegistry.MASTER.get(), BENCH.west());
             expectRing(h, table, 5, "the grand table unformed");

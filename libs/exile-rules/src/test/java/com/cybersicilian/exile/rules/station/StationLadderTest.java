@@ -9,7 +9,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
-import com.cybersicilian.exile.rules.recipes.ReachRules;
 import java.util.List;
 import java.util.OptionalInt;
 import java.util.Set;
@@ -77,18 +76,28 @@ class StationLadderTest {
     }
 
     @Test
-    void reachingAboveTheTiersLevelMayBotchButIsNeverRefused() {
-        ReachRules.Reach r = BENCH.reach(3, 40, ReachRules.Config.DEFAULTS);
-        assertEquals(5, r.gap());
-        assertEquals(0.3, r.botchChance(), 1e-9);
-        assertFalse(BENCH.reach(3, 45, ReachRules.Config.DEFAULTS).reaching());
+    void trainingImprovesQualityWithinTheActAndEquipmentCap() {
+        int grade = -1;
+        for (int level : new int[]{1, 20, 45, 70, 99}) {
+            int made = BENCH.grade(4,4,level).ordinal();
+            assertTrue(made>=grade);
+            grade=made;
+        }
+        assertTrue(BENCH.grade(4,4,1).ordinal()<grade);
+        assertEquals(ForgeQuality.FINE, BENCH.grade(4, 2, 99), "an Act 2 crafter at a finished grand table works at tier two");
     }
 
     @Test
-    void aTierPastTheCraftersActCountsAsTenLevelsShort() {
-        assertEquals(10, BENCH.reach(3, 2, 45, ReachRules.Config.DEFAULTS).gap());
-        assertFalse(BENCH.reach(3, 3, 45, ReachRules.Config.DEFAULTS).reaching());
-        assertEquals(ForgeQuality.FINE, BENCH.grade(4, 2, 99), "an Act 2 crafter at a finished grand table works at tier two");
+    void experienceImprovesTheExtraPieceWithoutReducingTheRecipe() {
+        for (int rating : new int[]{1, 20, 45, 70, 99}) {
+            double chance = 0;
+            for (int level : new int[]{1, 20, 45, 70, 99}) {
+                double factor=StationLadder.yieldFactor(rating,level);
+                assertTrue(factor>=chance && factor<=1);
+                assertEquals(level>=rating,factor==1);
+                chance=factor;
+            }
+        }
     }
 
     @Test

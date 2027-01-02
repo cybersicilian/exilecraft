@@ -84,8 +84,7 @@ public class LapidaryWheelBlock extends BaseEntityBlock {
         if (!level.isClientSide && player instanceof ServerPlayer server
                 && level.getBlockEntity(pos) instanceof LapidaryWheelBlockEntity wheel
                 && !wheel.set(server, stack)) {
-            int[] px = PixelFace.pixel(state.getValue(FACING), pos, hit.getLocation());
-            wheel.grind(server, px[0], px[1]);
+            wheel.grind(server, PixelFace.aim(state.getValue(FACING), pos, hit.getLocation()));
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -98,8 +97,7 @@ public class LapidaryWheelBlock extends BaseEntityBlock {
             if (player.isShiftKeyDown()) {
                 wheel.lift(server);
             } else {
-                int[] px = PixelFace.pixel(state.getValue(FACING), pos, hit.getLocation());
-                wheel.grind(server, px[0], px[1]);
+                wheel.grind(server, PixelFace.aim(state.getValue(FACING), pos, hit.getLocation()));
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

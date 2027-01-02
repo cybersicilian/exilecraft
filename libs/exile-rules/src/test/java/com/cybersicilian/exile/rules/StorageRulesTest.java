@@ -45,16 +45,18 @@ class StorageRulesTest {
     }
 
     @Test
-    void stockpileSizeFollowsConstruction() {
-        assertEquals(new Stockpiles.Size(0, 5, 2), Stockpiles.sizeFor(Stockpiles.DEFAULT_SIZES, 0));
-        assertEquals(3, Stockpiles.sizeFor(Stockpiles.DEFAULT_SIZES, 7).maxHeight());
-        assertEquals(5, Stockpiles.sizeFor(List.of(), 0).maxSide());
-        assertEquals(5, Stockpiles.sizeFor(List.of(new Stockpiles.Size(10, 9, 9), new Stockpiles.Size(3, 5, 2)), 1).maxSide());
+    void theWidestConfiguredStockpileIsAvailableToEveryone() {
+        var large = new Stockpiles.Size(24, 3);
+        var small = new Stockpiles.Size(8, 2);
+        var tall = new Stockpiles.Size(16, 4);
+        assertEquals(large, Stockpiles.maximum(List.of(small, large, tall)));
+        assertEquals(large, Stockpiles.maximum(List.of(large, new Stockpiles.Size(24, 2))));
+        assertEquals(Stockpiles.DEFAULT_SIZE, Stockpiles.maximum(List.of()));
     }
 
     @Test
     void stakesMustShareAHeightAndFit() {
-        Stockpiles.Size s = Stockpiles.sizeFor(Stockpiles.DEFAULT_SIZES, 0);
+        Stockpiles.Size s = new Stockpiles.Size(5, 2);
         assertTrue(Stockpiles.fits(new Pos(0, 64, 0), new Pos(4, 64, 4), s));
         assertTrue(Stockpiles.fits(new Pos(0, 64, 0), new Pos(0, 64, 3), s));
         assertFalse(Stockpiles.fits(new Pos(0, 64, 0), new Pos(5, 64, 0), s));
@@ -87,7 +89,7 @@ class StorageRulesTest {
 
     @Test
     void stakesStandOutsideTheGroundTheyMark() {
-        Stockpiles.Size s = new Stockpiles.Size(0, 3, 2);
+        Stockpiles.Size s = new Stockpiles.Size(3, 2);
         assertTrue(Stockpiles.fitsOutside(new Pos(0, 64, 0), new Pos(4, 64, 4), s));
         assertTrue(Stockpiles.fitsOutside(new Pos(0, 64, 0), new Pos(2, 64, 2), s));
         assertFalse(Stockpiles.fitsOutside(new Pos(0, 64, 0), new Pos(5, 64, 2), s));

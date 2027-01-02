@@ -77,7 +77,7 @@ public final class SkillCommands {
             return 0;
         }
         say(c, "exile_core.cmd.skill_header", SkillTable.name(s.id()), pr.level(s), pr.xp(s),
-                pr.ringCap(s), pr.legendary(s));
+                pr.legendary(s));
         SkillTable.def(s).ifPresent(def -> {
             c.getSource().sendSuccess(() -> SkillTable.blurb(s.id(), def.trainedBy()), false);
             def.forEachActiveBonus((stat, at99) -> say(c, "exile_core.cmd.bonus",

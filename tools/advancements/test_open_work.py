@@ -19,6 +19,38 @@ class OpenWorkTests(unittest.TestCase):
             self.assertEqual([], [key for key in tab['required'] if not player.has(key)], tab['id'])
         self.assertFalse(any(player.has(key) for key in skipped))
 
+    def test_every_required_act_can_be_earned_without_a_single_skill_criterion(self):
+        for method in ('exile_core:formed', 'exile_core:operated'):
+            player = Player(self.advs, self.tabs)
+            for key, adv in self.advs.items():
+                for name, c in adv['criteria'].items():
+                    if c['trigger'] in ('exile_core:skill', 'exile_core:earned'):
+                        continue
+                    if 'operated' in adv['criteria'] and c['conditions']['trigger'] != method:
+                        continue
+                    player.done[key].add(name)
+            player.settle()
+            for tab in self.tabs:
+                self.assertEqual([], [k for k in tab['required'] if not player.has(k)], (tab['id'], method))
+
+    def test_formation_or_operation_and_the_act(self):
+        for trade, machine in [('smithing/trip_hammer', 'trip_hammer_forge'),
+                               ('engineering/grand_assembly', 'grand_assembly'),
+                               ('alchemy/great_cauldron', 'great_cauldron')]:
+            key = 'exile_core:' + trade
+            adv = self.advs[key]
+            self.assertNotIn('c1', adv['criteria'])  # previously the level criterion on existing saves
+            player = Player(self.advs, self.tabs)
+            player.done[key].add('after')
+            self.assertFalse(player.has(key))
+            for name, trigger in [('c0', 'formed'), ('operated', 'operated')]:
+                self.assertEqual({'trigger': 'exile_core:' + trigger, 'match': 'exile_core:' + machine,
+                                  'count': 1}, adv['criteria'][name]['conditions'])
+                player.done[key] = {name}
+                self.assertFalse(player.has(key))
+                player.done[key].add('after')
+                self.assertTrue(player.has(key))
+
     def test_unscripted_route(self):
         skip = {'exile_frontier:' + tab + '/' + node for tab, names in {
             'tolling_ring': 'pipes',

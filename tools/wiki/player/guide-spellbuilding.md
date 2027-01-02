@@ -12,7 +12,7 @@ A spell book lets you change what a spell does. A wand or staff lets you decide 
 
 ## Prepare Your First Book
 
-Plan for **Act 3 and Arcana 15**. Start with the [[guide-magic|Resonance Pool and Arcana Bench]]. If you also want a wand, keep one [[exile_core:starglass_shard|Starglass Shard]] aside before milling the rest into Resonium dust.
+Plan for **Act 3**. Start with the [[guide-magic|Resonance Pool and Arcana Bench]]. If you also want a wand, keep one [[exile_core:starglass_shard|Starglass Shard]] aside before milling the rest into Resonium dust.
 
 | Make | What to Gather | Where to Put It |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ An empty slot shows **Build a Spell**. Pick a glyph on the left and watch the ri
 | Add **Amplify** | The indented step says **Boost Harm**. It strengthens the hit and brings the base cost to 45. |
 | Add a second **Amplify** | The spell reaches circle 2 and costs 65 before discounts. Check your Channeling before you cast it. |
 
-The gem shows the cost of one cast. An **ish** ending means you see an estimate. At **Precision 45**, you see the exact cost. The circle tells you how advanced the spell is. You still need enough Arcana to copy it and enough Channeling to cast it.
+The gem shows the cost of one cast. An **ish** ending means you see an estimate. At **Precision 45**, you see the exact cost. The circle tells you how advanced the spell is. You can copy a spell for another player even when it exceeds your casting range. Check Channeling before you cast it yourself.
 
 If the page says **Move Amplify after Harm**, click Amplify and Harm in the bottom row to take them out. Pick Harm first, then Amplify. The next glyph fills the first open space, even if the gap is in the middle. Check the order before choosing **Create**.
 
@@ -65,7 +65,7 @@ For a long spell, point at a glyph in the bottom row to read what it does. When 
 
 Save **Projectile → Harm** and **Touch → Conjure Magelight** in separate slots. Choose **Forge**. Click the title to choose the bolt. Drag the Magelight seal onto the gold thread, then choose **On Ground**. Use **Preview** to test the spell against a monster and a block. Select **Appraise**, review the cost and choose **Bind Spell**. Cast the original bolt against a wall to light it.
 
-The **Novice Spell Book** opens at Act 3 and Arcana 15. Start with the book’s **Projectile**, **Touch** and **Harm** glyphs. A **Projectile → Harm** bolt costs 25 R. Give it one **Touch → Harm** seal with **Against Monsters** and one **Sun Amber** echo. At the standard appraisal, a monster hit costs 25 + 20 + 4 = **49 R**. A miss costs only the bolt’s 25 R. Skills, equipment and appraisal can change the price.
+The **Novice Spell Book** opens at Act 3. Start with the book’s **Projectile**, **Touch** and **Harm** glyphs. A **Projectile → Harm** bolt costs 25 R. Give it one **Touch → Harm** seal with **Against Monsters** and one **Sun Amber** echo. At the standard appraisal, a monster hit costs 25 + 20 + 4 = **49 R**. A miss costs only the bolt’s 25 R. Skills, equipment and appraisal can change the price.
 
 A saved Flight changes the bolt. For example, **Dragonfly** on that same Projectile → Harm page raises the carrier to **Circle 3** and **74 R**. The same single monster echo brings the total to **98 R**. A miss costs 74 R. The Flight surcharge applies once to the bolt. Each echo still pays its own seal and weaving fee.
 
@@ -121,7 +121,7 @@ Hover over the ingredient row for exact counts. Each new non-default finish sett
 1. Choose **Inscription** or press **I**. Read the runes on the left page. Switch to **Latin** for plain text. Both versions carry the same spell.
 2. Choose **Copy** to take the whole inscription, including any parts on later pages. Copying, recalling and practicing cost nothing.
 3. Hold the receiving spell book, choose a spare page and press **Recall** with the inscription on your clipboard. A damaged inscription or missing glyph leaves your draft alone.
-4. Check the spell and ingredients before writing. You need the glyphs, an appropriate book tier, access to the schools and enough Arcana to write. Channeling governs casting.
+4. Check the spell and ingredients before writing. You need the glyphs, an appropriate book tier and access to the schools. Channeling governs casting.
 
 Try recalling Dragonfly from this text.
 
@@ -156,9 +156,9 @@ Use your book on the Scribe’s Table **while standing upright**. Select a glyph
 
 | Book | Glyph Tier | Progression | Resonance to Scribe One Glyph |
 | --- | --- | --- | --- |
-| Novice | I | Act 3, Arcana 15 | 3 |
-| Mage’s (Apprentice) | II | Act 5, Arcana 30 | 5 |
-| Archmage | III | Act 8, Arcana 55 | 10 |
+| Novice | I | Act 3 | 3 |
+| Mage’s (Apprentice) | II | Act 5 | 5 |
+| Archmage | III | Act 8 | 10 |
 
 The table takes the glyph fee when you select the recipe. Casting the finished spell draws its own cost each time. A school can open later than the book tier. Projectile, Touch, Self, Break and Harm are starter glyphs. Try **Conjure Magelight** next. Bring a lantern, a [[exile_core:sunwort_bloom|Sunwort Bloom]] and 3 Resonance. Pick the bloom when the flower opens in full sunlight. Wait for the table to finish writing, then use the glyph. The town Scribe also offers a rotating selection of glyphs.
 
@@ -198,7 +198,7 @@ A **Resonance Rune** holds one written spell or one circuit instruction. For a g
 
 Every active Rune on stone spends **1 Resonance per 10 s** of loaded listening time, including sensors, Relays and controls. Greater Bolt with exactly 45 can fire once now. If it listens long enough to spend 1 first, it goes dormant at 44. Partial upkeep carries over. A dormant Rune keeps its spell, settings and direction. Restore the supply and wait for the next fresh trigger.
 
-**Higher circles.** The spell must have a positive price within the Rune’s capacity. The Rune checks Arcana for writing and Channeling for casting. Above Circle 1, stay in the dimension and learn every glyph. Tier I, II and III require Act 3, 5 and 8 and Arcana 15, 30 and 55 respectively. Check the school’s act as well. A Circle 4 spell with a tier II word can reach the limit at Act 5, Arcana 30 and Channeling 25. Level 37 in both puts it in normal reach.
+**Higher circles.** The spell must have a positive price within the Rune’s capacity. Above Circle 1, stay in the dimension and learn every glyph. Tier I, II and III require Acts 3, 5 and 8 respectively. Check the school’s act too.
 
 | Trigger | What Happens |
 | --- | --- |
@@ -290,7 +290,7 @@ A tome holds individual spells. Put [[exile_core:deck_card|Twin Cast]], Timer an
 
 ## Check Your Circle
 
-[[skill:arcana|Arcana]] governs writing spells. [[skill:channeling|Channeling]] governs casting. Hover over a written parchment or scroll to check its circle. Read each skill separately. You can reach **one circle above** its usual limit. Two or more above it is refused. A loose scroll read by hand bypasses the casting limit. Once it goes into a deck or onto a page, the limit applies.
+Writing spell pages trains [[skill:arcana|Arcana]]. [[skill:channeling|Channeling]] governs personal casting. Hover over a written parchment or scroll to check its circle. You can reach **one circle above** your usual Channeling limit. Two or more above it is refused. A loose scroll read by hand bypasses the casting limit. Once it goes into a deck or onto a page, the limit applies.
 
 | Usual Circle | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -325,7 +325,7 @@ Use an empty hand on your working Rune or machine to register a commissioning. A
 | The table opens a glyph list instead of writing | Put blank parchment down first. Select your spell, then sneak while using the book. |
 | Touch does nothing | Aim directly at a nearby block or creature. For a distant wall, try Projectile instead. |
 | A glyph is missing | Check the selected book tier, the glyph’s school and whether you used the finished glyph. |
-| A spell works in the book but will not copy | Compare its circle with Arcana. Remove a pair of augments or try a lower-tier effect. |
+| A spell works in the book but will not copy | Check the blank parchment, book tier, glyphs and school. |
 | A scroll works by hand but its page does not | Check Channeling, stored charges and Resonance. Make sure you have the right tome in hand. |
 | One bolt works but the second does not | Budget enough Resonance for both. Check each scroll’s charges and the circle of the whole cast. |
 

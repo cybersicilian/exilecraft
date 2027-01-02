@@ -1273,6 +1273,6 @@
   },
   "molten_metals:ingot_mold": {
     "recipe": "molten_metals:ingot_mold",
-    "hint": "At Engineering 5, set iron ingots over the ends of a row of three iron sheets. Fill with 90 mB at a spout, then splash to release the ingot or drain to recover the metal."
+    "hint": "Set iron ingots over the ends of a row of three iron sheets. Fill with 90 mB at a spout, then splash to release the ingot or drain to recover the metal."
   }
 }

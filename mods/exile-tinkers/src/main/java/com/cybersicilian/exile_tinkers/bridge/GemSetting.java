@@ -18,8 +18,6 @@ import net.minecraft.network.chat.Component;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -34,22 +32,19 @@ import net.minecraft.world.item.ItemStack;
  *       more past that cap, once per item;</li>
  *   <li>a Sigil of Withdrawal lifts every gem out whole, at any skill level, into the smith's inventory.</li>
  * </ul>
- * Prying (sneak-use with an empty hand) lifts the last gem: whole from Gemcutting {@link #WHOLE_PRY_LEVEL}, otherwise
- * it cracks into gem dust. Setting and prying train Gemcutting.
+ * Prying with an empty hand returns the actual gem. The withdrawal sigil empties all sockets at once.
  */
 public final class GemSetting implements ItemFitter, GemSockets {
     public static final GemSetting INSTANCE = new GemSetting();
     /** The skill setting and prying train and read (Socketwright moved to Gemcutting, #548). */
     public static final Skill GEMCUTTING = Skill.GEMCUTTING;
-    /** The Gemcutting level from which a pried gem comes out whole: the skill's fixed unlock. */
-    public static final int WHOLE_PRY_LEVEL = 20;
     /** Sockets a Sigil of Socketing can bring an item to: Apotheosis's own cap (its {@code sigil_add_sockets}). */
     public static final int SIGIL_SOCKETS = 2;
     /** Gemcutting's Socketwright: one socket past {@link #SIGIL_SOCKETS}. */
     public static final String SOCKETWRIGHT = "gemcutting.socketwright";
     /** Gemcutting's Swap Setting: a gem struck onto a full item takes the last gem's place, the old one out whole. */
     public static final String SWAP_SETTING = "gemcutting.swap_setting";
-    /** Gemcutting XP for a gem pried, whole or cracked. */
+    /** Practice credit for recovering a stone. */
     static final double XP_PER_PRY = 3.0;
 
     private GemSetting() {
@@ -230,13 +225,8 @@ public final class GemSetting implements ItemFitter, GemSockets {
         gems.set(last, GemInstance.EMPTY);
         SocketHelper.setGems(held, new SocketedGems(gems));
         com.cybersicilian.exile_tinkers.jewel.GemStaves.refresh(held);
-        ExileXp.award(smith, GEMCUTTING, XP_PER_PRY);
-        if (whole(smith)) {
-            return gem;
-        }
-        smith.level().playSound(null, smith.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS,
-                0.8F, 1.3F);
-        return new ItemStack(Apoth.Items.GEM_DUST);
+        trainPry(smith);
+        return gem;
     }
 
     @Override
@@ -244,14 +234,10 @@ public final class GemSetting implements ItemFitter, GemSockets {
         return GEMCUTTING;
     }
 
-    /** Whether prying {@code held} now would crack a gem to dust: it has one, and the smith is below {@link #WHOLE_PRY_LEVEL}. */
-    public static boolean wouldCrack(ItemStack held, ServerPlayer smith) {
-        return INSTANCE.handles(held) && lastGem(held) >= 0 && !whole(smith);
-    }
-
-    /** Whether this smith pries gems out whole. */
-    public static boolean whole(ServerPlayer smith) {
-        return ExileXp.of(smith).level(GEMCUTTING) >= WHOLE_PRY_LEVEL;
+    public static void trainPry(ServerPlayer smith) {
+        if (com.cybersicilian.exile_core.event.NicheActs.rationed(smith, "gem_pry", 200)) {
+            ExileXp.award(smith, GEMCUTTING, XP_PER_PRY);
+        }
     }
 
     private static void give(ServerPlayer smith, ItemStack stack) {

@@ -81,7 +81,7 @@ public final class RuneEntity extends BlockEntity {
     }
     private List<Component> details(Component... lines){
         var rows=new ArrayList<>(RuneBenefits.details(floor,RuneGround.substrate(this),List.of(lines),restorative,nativeCost));
-        if(circle>1)rows.add(Component.literal("◈ "+circle+(permitted?"":" · Check owner and skills")));
+        if(circle>1)rows.add(Component.literal("◈ "+circle+(permitted?"":" · Check owner, Act and glyphs")));
         if(circuit.mark()==Mark.FEED)rows.add(Component.literal(feeder.reading()));
         if(canSurvey())rows.add(Component.literal("⌖ "+sites.entries.size()+" · "+casts+" actions · "+spent+" R"));
         return List.copyOf(rows);
@@ -90,7 +90,7 @@ public final class RuneEntity extends BlockEntity {
         nativeCost=s==null?0:s.getCost();
         circle=s==null?0:ArsCards.circle(s);
         batch=RunePermit.plot(s);
-        permitted=circle<=1 || RunePermit.trained(operator(),s);
+        permitted=circle<=1 || RunePermit.authorized(operator(),s);
         restorative=RuneBenefits.restorative(s);
         cost=floor.charge(nativeCost,restorative);
     }
@@ -209,7 +209,7 @@ public final class RuneEntity extends BlockEntity {
                     :List.of(info,state);
         }
         if(parchment.isEmpty() || !validated || cost<=0)return List.of();
-        if(!permitted)return List.of(Component.literal("◇ Circle "+circle+" · Check owner and skills"),
+        if(!permitted)return List.of(Component.literal("◇ Circle "+circle+" · Check owner, Act and glyphs"),
                 label("reserve",logic.power(),RuneLogic.CAPACITY,cost));
         if(onRipening() && resting()){
             var state=label(sites.of(RuneSites.Type.PLOT).isEmpty()?"mark_plots":"wait_plots");
@@ -315,8 +315,7 @@ public final class RuneEntity extends BlockEntity {
         if(parchment.isEmpty()) {
             Spell s=spell(stack);
             if(s==null) {status(p,"help");return;}
-            if(!CircleGate.mayWrite(p,ArsCards.circle(s)) || !CircleGate.mayCast(p,ArsCards.circle(s)))return;
-            if(ArsCards.circle(s)>1 && !RunePermit.trained(p,s)){Cue.no(p,worldPosition,Why.UNSKILLED);return;}
+            if(ArsCards.circle(s)>1 && !RunePermit.authorized(p,s)){Cue.no(p,worldPosition,Why.MISSING);return;}
             if(s.getCost()>Spellcraft.body().maxMana(Sentries.caster(p.serverLevel()))) {
                 status(p,"expensive");
                 return;
@@ -461,7 +460,7 @@ public final class RuneEntity extends BlockEntity {
         if(!clearSite() || !live())return 0;
         Spell page=spell(parchment);
         if(page==null || page.getCost()!=nativeCost || ArsCards.circle(page)!=circle
-                || circle>1 && !RunePermit.trained(operator(),page))return 0;
+                || circle>1 && !RunePermit.authorized(operator(),page))return 0;
         RunePlots.Target plot=null;
         if(batch){
             if(target!=null || (plot=RunePlots.select(l,this,operator(),focus))==null || plot.eye()==null)return 0;

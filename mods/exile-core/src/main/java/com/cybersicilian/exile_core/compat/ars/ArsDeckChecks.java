@@ -53,7 +53,7 @@ public final class ArsDeckChecks {
         });
     }
 
-    /** Use the same table interactions as a player. The expensive spell must leave the blank intact. */
+    /** Use the same table interactions as a player. The writer can copy a spell above their casting range. */
     public static void copyFromBook(GameTestHelper h) {
         var defaults = GlyphRegistry.getDefaultStartingSpells();
         expectTrue(defaults.contains(MethodProjectile.INSTANCE) && defaults.contains(EffectHarm.INSTANCE),
@@ -64,10 +64,15 @@ public final class ArsDeckChecks {
         var blank = BuiltInRegistries.ITEM.get(ResourceLocation.parse("ars_nouveau:blank_parchment"));
         useTable(p, table.getBlockPos(), new ItemStack(blank), false);
         expectTrue(table.getStack().is(blank), "blank on the table");
-        var book = new ItemStack(ItemsRegistry.NOVICE_SPELLBOOK.get());
+        var book = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("ars_nouveau:archmage_spell_book")));
         SpellCasterRegistry.from(book).setSpell(new Spell(MethodProjectile.INSTANCE, EffectLightning.INSTANCE)).saveToStack(book);
         useTable(p, table.getBlockPos(), book, true);
-        expectTrue(table.getStack().is(blank), "circle five refused at Arcana one");
+        expectTrue(table.getStack().is(ItemsRegistry.SPELL_PARCHMENT.get())
+                && DeckRuntime.card(table.getStack()).orElse(null) instanceof Card.Sentence lightning
+                && lightning.circle() == 5, "a new scribe can copy a circle-five spell");
+
+        table.setStack(new ItemStack(blank));
+        book = new ItemStack(ItemsRegistry.NOVICE_SPELLBOOK.get());
 
         SpellCasterRegistry.from(book).setSpell(new Spell(MethodProjectile.INSTANCE, EffectHarm.INSTANCE)).saveToStack(book);
         useTable(p, table.getBlockPos(), book, true);

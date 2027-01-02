@@ -160,7 +160,7 @@ public final class AlchemyPerks {
     /** Cask Ageing: right-click a draught or flask onto a barrel or cask to age it and pick its minor side effect. */
     private static void onCaskAge(PlayerInteractEvent.RightClickBlock e) {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
-                || !NicheActs.real(p) || !ExileSkills.has(p, CASK_AGEING)) return;
+                || !NicheActs.real(p) || !com.cybersicilian.exile_core.skills.BuilderPlans.mayEdit(p, e.getPos())) return;
         Block block = e.getLevel().getBlockState(e.getPos()).getBlock();
         String path = BuiltInRegistries.BLOCK.getKey(block).getPath();
         if (!block.defaultBlockState().is(net.neoforged.neoforge.common.Tags.Blocks.BARRELS_WOODEN) && !path.contains("cask") && !path.contains("keg")) return;
@@ -173,10 +173,7 @@ public final class AlchemyPerks {
         boolean first = !held.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CASK_AGED_KEY);
         String next = nextCaskSide(caskSide(held));
         if (first) {
-            held.set(AlchemyRegistry.BREW.get(), new AlchemyComponents.Brew(
-                    brew.kind(), brew.map(), brew.effects(), brew.sludge(), brew.masterwork(),
-                    brew.finishes(), brew.charges(), brew.maxCharges(), brew.seed(),
-                    brew.lasting() * 1.25f, brew.keepsStrength()));
+            held.set(AlchemyRegistry.BREW.get(), brew.lastingBy(ExileSkills.has(p, CASK_AGEING) ? 1.25f : 1.1f));
             ExileXp.awardFirst(p, Skill.ALCHEMY, 5.0, "cask:" + brew.map());
         }
         CustomData.update(DataComponents.CUSTOM_DATA, held, tag -> {
@@ -188,9 +185,14 @@ public final class AlchemyPerks {
                 0.7f, first ? 0.9f : 1.3f, ParticleTypes.WAX_ON, 5);
     }
 
+    private static AlchemyComponents.Brew infusion(ServerPlayer p, AlchemyComponents.Brew brew) {
+        var dose = brew.withCharges(1);
+        return ExileSkills.has(p, INFUSION) ? dose.lastingBy(1.25f) : dose;
+    }
+
     /** Finish a single dose directly from the same ledger, tier and quantity path used by bottles. */
     static boolean finishInto(ServerPlayer p, AlchemistCauldronBlockEntity pot, ItemStack target) {
-        if (target.isEmpty() || !ExileSkills.has(p, INFUSION) || pot.brewKind() == null
+        if (target.isEmpty() || pot.brewKind() == null
                 || pot.brewKind() == BrewKind.FLASK || pot.cauldron() == null) return false;
         var result = pot.cauldron().result().orElse(null);
         if (result == null || result.sludge() || result.effects().isEmpty()) return false;
@@ -200,7 +202,7 @@ public final class AlchemyPerks {
         if (brew == null) return false;
         if (food) {
             var portion = target.copyWithCount(1);
-            portion.set(AlchemyRegistry.BREW.get(), brew.withCharges(1));
+            portion.set(AlchemyRegistry.BREW.get(), infusion(p, brew));
             if (!p.getAbilities().instabuild) target.shrink(1);
             if (!p.addItem(portion)) p.drop(portion, false);
         } else BrewItem.coat(p, target, brew);
@@ -217,7 +219,7 @@ public final class AlchemyPerks {
         if (target.isEmpty() || carried.isEmpty()) return;
 
         // 1. Infusion: filled brew vial/flask onto a food item -> infuse the meal
-        if (carried.getItem() instanceof BrewItem && FoodStacks.food(target) != null && ExileSkills.has(p, INFUSION)) {
+        if (carried.getItem() instanceof BrewItem && FoodStacks.food(target) != null) {
             AlchemyComponents.Brew brew = BrewItem.brew(carried);
             if (brew == null || brew.sludge() || brew.effects().isEmpty()
                     || carried.getItem() instanceof BrewItem item && item.kind() == BrewKind.FLASK && brew.charges() <= 0)
@@ -228,7 +230,7 @@ public final class AlchemyPerks {
                 return;
             }
             var meal = target.getCount() > 1 ? target.split(1) : target;
-            meal.set(AlchemyRegistry.BREW.get(), brew.withCharges(1));
+            meal.set(AlchemyRegistry.BREW.get(), infusion(p, brew));
             String side = caskSide(carried);
             if (!side.isEmpty()) {
                 CustomData.update(DataComponents.CUSTOM_DATA, meal, tag -> {
@@ -252,13 +254,13 @@ public final class AlchemyPerks {
 
         // 2. Essences: plain glass bottle onto an alchemical ingredient -> distil a straight-line Pure Essence
         if (carried.is(Items.GLASS_BOTTLE) && !isEssence(carried) && !isMotherLiquor(carried)
-                && FoodStacks.food(target) == null && ExileSkills.has(p, ESSENCES)) {
+                && FoodStacks.food(target) == null) {
             AlchemyTables.Ingredient ing = AlchemyTables.ingredientFor(target);
             if (ing == null) return;
             e.setCanceled(true);
             ItemStack essence = makeEssence(ing.rules().id());
             if (!p.getAbilities().instabuild) {
-                target.shrink(1);
+                if (!ExileSkills.has(p, ESSENCES) || p.getRandom().nextInt(4) != 0) target.shrink(1);
                 carried.shrink(1);
             }
             if (!p.getInventory().add(essence)) p.drop(essence, false);

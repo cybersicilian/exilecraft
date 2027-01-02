@@ -10,8 +10,8 @@ package com.cybersicilian.exile.rules.alchemy;
  * @param fineStirStep      the same with the Steady Paddle perk
  * @param ladleStep         map units one ladle of water pulls the marker toward the centre
  * @param heatPumps         bellows pumps on one node that brew its effect
- * @param maxEffects        effects one brew can hold
- * @param compoundLoreEffects effects with the Compound Lore perk
+ * @param maxEffects        traditional limit for old brews
+ * @param compoundLoreEffects full capacity for new brews
  * @param gradeStrong       landing accuracy (1 at the node centre, 0 at its edge) for grade III
  * @param gradeGood         landing accuracy for grade II
  * @param deadCentre        share of the node's catch radius that counts as dead centre (masterwork at 99)

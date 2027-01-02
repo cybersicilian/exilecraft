@@ -326,7 +326,6 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             Cue.no(player, worldPosition, Why.PLACE);   // a new cell must touch an inlaid one
             return;
         }
-        if (!skilled(player, ring)) return;
         StationAssignments.Cost cost = StationAssignments.INSTANCE.station(station()).cellCost(ring);
         if (cost != null && !player.getAbilities().instabuild && !pay(player, cost)) {
             Cue.sneakPrice(player, worldPosition, cost.tag(), cost.count(), true);
@@ -338,22 +337,6 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         changed();
         // the step Landfall's Inlay node waits on: the bed, the paraglider and the water wheel need the outer ring
         com.cybersicilian.exile_core.hints.ExileHints.fire(player, "exile_core:stump_inlaid", (String) null);
-    }
-
-    /**
-     * Rings 4 to 6 also ask for the station's skill (CraftGrid.ringSkill: 20, 45, 70): below it the cell refuses,
-     * with a dial over the station showing how near the player is.
-     */
-    private boolean skilled(ServerPlayer player, int ring) {
-        int need = CraftGrid.ringSkill(ring);
-        if (need == 0 || player.getAbilities().instabuild) return true;
-        com.cybersicilian.exile.rules.Skill skill = StationAssignments.INSTANCE.station(station()).skill();
-        if (skill == null) return true;
-        int have = ExileXp.of(player).level(skill);
-        if (have >= need) return true;
-        Cue.no(player, worldPosition, Why.UNSKILLED);
-        Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, have / (double) need, new ItemStack(getBlockState().getBlock()));
-        return false;
     }
 
     /** What a bare cell costs: show the full price and the sneak-use binding without charging. */
@@ -486,7 +469,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             }
             if (!TrayWork.stroke(player, this, first.fit())) return;
         }
-        int made = 0, botched = 0;
+        int made = 0;
         var operation=assembly();
         ItemStack shown = ItemStack.EMPTY;
         for (int n = 0; n < (all ? BATCH_CAP : 1); n++) {
@@ -500,13 +483,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             if (m == null) break;
             Layout layout = m.layout();
             RecipeHolder<CraftingRecipe> h = m.holder();
-            RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());   // a skill's recipe (grafting): its level, its XP
-            if (rule != null && !rule.allows(player)) {
-                Teaching.failed(player,rule.skill(),rule.level(),"level");
-                Teaching.finish(player);
-                if (made == 0) RecipeSkills.refuse(player, worldPosition, rule);
-                break;
-            }
+            RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());
             if (!underItsSky(h)) {   // the observatory's night and moon workings (#2904)
                 if (made == 0) Cue.no(player, worldPosition, skyWhy(h) == Why.PLACE ? Why.PLACE : Why.TIME);
                 break;
@@ -514,27 +491,6 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             last = h.id();
             ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
             if (out.isEmpty()) break;
-            boolean reaching = rule != null && rule.reach(player).botches(level.random.nextDouble())
-                    || TierWork.botches(player, this, m.fit() != null ? m.fit().rank() : TierWork.rank(this, h.value()),
-                            level.random.nextDouble());
-            if (reaching) {
-                Teaching.failed(player, rule != null ? rule.skill() : station.skill(),
-                        rule != null ? rule.level() : 0, rule != null ? "level" : "tier");
-                Teaching.finish(player);
-                // Stop this batch. Retrying immediately would turn a saved set into unlimited rolls or XP.
-                if (Teaching.patient(player)) break;
-                // reaching above your skill (ReachRules): the set is spent, the lesson is kept
-                Spent lost = spend(layout, h, back -> give(player, back), true);
-                if (operation!=null) operation.input().addAll(lost.consumed());
-                int spentSet = lost.used();
-                com.cybersicilian.exile.rules.Skill learns = rule != null ? rule.skill() : station.skill();
-                if (learns != null) ExileXp.award(player, learns, rule != null && rule.xp() > 0 ? rule.xp() : spentSet * station.xpPerIngredient());
-                if (botched++ == 0) {
-                    if (rule != null) RecipeSkills.botched(player, worldPosition, rule);
-                    else Cue.no(player, worldPosition, Why.UNSKILLED);
-                }
-                continue;
-            }
             Spent spent = spend(layout, h, back -> give(player, back), true);
             if (m.fit() != null && TrayWork.upgrades(this, m.fit(), out)) {
                 // the next tier's station, made on this one: it becomes it where it stands
@@ -556,8 +512,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             com.cybersicilian.exile_core.contamination.LandContamination.carryFrom(out, consumed);   // hot ones load it (#2797)
             com.cybersicilian.exile_core.explosive.BlackPowder.carry(out, consumed);   // a charge keeps its powder's grade (#986)
             com.cybersicilian.exile_core.storage.StorageGrade.stamp(out, rule == null ? TierWork.grade(player, this)   // a store comes out at the bench's grade (#3436),
-                    : com.cybersicilian.exile_core.storage.StorageGrade.made(TierWork.grade(player, this),   // rougher below its recipe's level
-                            ExileXp.of(player).level(rule.skill()), rule.level()));
+                    : com.cybersicilian.exile_core.storage.StorageGrade.made(TierWork.grade(player, this),   // recipe mastery affects grade
+                            rule.effective(player), rule.rating()));
             String saving = SkillPassives.materialStat(station.skill());   // Construction: less material per piece
             if (!com.cybersicilian.exile_core.skills.HatTricks.spare(player,out,consumed)
                     && saving != null && !SkillPassives.craftsBack(level, out, consumed)) SkillPassives.spareOne(player, consumed, saving);
@@ -571,13 +527,14 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             com.cybersicilian.exile_core.skills.TextileWork.sew(player,out,consumed);
             com.cybersicilian.exile_core.skills.Workshop.crafted(player, out);
             if (shown.isEmpty()) shown = out.copy();
-            var extra=TierWork.extra(player, this, out, level.random.nextDouble());
+            var extra=TierWork.extra(player, this, rule, out, consumed, level.random.nextDouble());
             if (operation!=null) {
                 operation.input().addAll(consumed);
                 operation.output().add(out).add(extra);
             }
             give(player, extra);   // finer work wastes less
             give(player, out);
+            if (rule != null && n == 0) Teaching.review(player, rule.skill(), rule.rating());
             Teaching.finish(player);
             if (dish) { /* Cooking.dishCooked trained it */ }
             else if (n == 0) ExileXp.awardFirst(player, trains, xp, key);
@@ -587,8 +544,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         }
         if (operation!=null) operation.retained(this,30,ProcessWork.Destination.PLAYER);
         if (made == 0) {
-            if (botched > 0) changed();
-            else if (all && last != null) Cue.no(player, worldPosition, Why.MISSING);
+            if (all && last != null) Cue.no(player, worldPosition, Why.MISSING);
             return;
         }
         sound(kind == StationKind.HEARTBLOOD_ALTAR ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.WOOD_HIT, 0.9f, 0.8f);

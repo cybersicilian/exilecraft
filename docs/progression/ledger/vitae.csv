@@ -48,7 +48,7 @@ neovitae,neovitae:*,Neo Vitae content not listed below,item,-,removed,,,,cut,dat
 neovitae,neovitae:variant/*,Item model variants,item,0,model id,,,,hide,datapack,,model id
 neovitae,neovitae:lex_vitae/*,Lex Vitae models,item,0,model id,,,,hide,datapack,,model id of a cut item
 neovitae,neovitae:*_spawn_egg,Spawn eggs,item,0,creative only,,,,hide,datapack,,
-neovitae,neovitae:ara_vitae,Ara Vitae,block,5,cobalt and Resonium; Arcana 30,exile:arcana_bench,arcana,30,recipe,datapack,,Gold swapped for cobalt and a Resonium dust: the first piece that holds charge takes Resonium (rule 2)
+neovitae,neovitae:ara_vitae,Ara Vitae,block,5,Cobalt and Resonium,exile:arcana_bench,arcana,30,recipe,datapack,,Gold swapped for cobalt and a Resonium dust: the first piece that holds charge takes Resonium (rule 2)
 neovitae,neovitae:rune_blank,Blank Rune,block,5,Sands of Vitae + slate; useful once the altar stands,exile:arcana_bench,arcana,30,keep,datapack,,The only rune: each one in an upgrade slot adds capacity and sacrifice yield (altar_rune_stats)
 neovitae,neovitae:rune_*,Specialised altar runes,block,-,removed,,,,cut,datapack,Blank runes (the altar's size),Rune maths (magic-roots.md)
 neovitae,neovitae:rune_blank,Blank Rune,block,5,Sands of Vitae + slate,exile:arcana_bench,arcana,30,keep,datapack,,Re-stated after the rune_* cut

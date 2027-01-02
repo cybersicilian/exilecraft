@@ -1159,7 +1159,7 @@
       "icon": "tconstruct:sledge_hammer",
       "title": "Trip hammer",
       "frame": "task",
-      "description": "Reach Smithing level 70. Form a Trip-Hammer Forge beside the anvil. Connect a rotating shaft to power the hammer. Forging parts and casting metal train Smithing.",
+      "description": "Form a Trip-Hammer Forge or use one. Drive the cam shaft, put a hot workpiece on the anvil and choose a part. Stay nearby for a strike.",
       "criteria": [
         {
           "kind": "advancement",
@@ -1177,7 +1177,7 @@
       "icon": "exile_core:grand_assembly_table",
       "title": "Grand assembly",
       "frame": "task",
-      "description": "Reach Engineering level 70. Build and repair machines to train Engineering. Assemble the Grand Assembly Table with its press and arm, then use a hammer to form it.",
+      "description": "Form a Grand Assembly with a hammer or finish a batch on one. Lay out the ingredients on the table and work the press or deployer.",
       "criteria": [
         {
           "kind": "advancement",

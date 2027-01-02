@@ -1254,7 +1254,7 @@
       "required": false,
       "frame": "challenge",
       "title": "Three Matched Gears",
-      "description": "Reach Engineering level 10. Make a lead gear, a silver gear and a gold gear. At the Workbench, surround each rod with four sheets of the same metal. Build machines to train Engineering.",
+      "description": "Make a lead gear, a silver gear and a gold gear. At the Workbench, surround each rod with four sheets of the same metal. Build machines to train Engineering.",
       "icon": "exile_core:lead_gear",
       "criteria": [
         {
@@ -1271,12 +1271,6 @@
           "kind": "have",
           "say": "A gold gear",
           "match": "exile_core:gold_gear"
-        },
-        {
-          "kind": "skill",
-          "skill": "engineering",
-          "level": 10,
-          "say": "Reach Engineering level 10"
         }
       ]
     },
@@ -2039,7 +2033,7 @@
       "required": false,
       "frame": "goal",
       "title": "The Field Apothecary",
-      "description": "Reach Alchemy level 10. Brew at a cauldron to discover three effects and train Alchemy. Collect a filled flask and a mortar and pestle.",
+      "description": "Brew at a cauldron to discover three effects and train Alchemy. Collect a filled flask and a mortar and pestle.",
       "icon": "exile_core:flask",
       "criteria": [
         {
@@ -2057,12 +2051,6 @@
           "say": "Discover 3 effects",
           "trigger": "exile_core:brew",
           "count": 3
-        },
-        {
-          "kind": "skill",
-          "skill": "alchemy",
-          "level": 10,
-          "say": "Reach Alchemy level 10"
         }
       ]
     },

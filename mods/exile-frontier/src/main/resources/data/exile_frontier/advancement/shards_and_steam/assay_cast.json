@@ -43,13 +43,6 @@
         "count": 1
       }
     },
-    "c3": {
-      "trigger": "exile_core:skill",
-      "conditions": {
-        "skill": "engineering",
-        "level": 10
-      }
-    },
     "after": {
       "trigger": "exile_core:earned",
       "conditions": {
@@ -69,9 +62,6 @@
     ],
     [
       "c2"
-    ],
-    [
-      "c3"
     ],
     [
       "after"

@@ -145,9 +145,6 @@ public class LapidaryWheelBlockEntity extends BlockEntity {
                 Cue.no(player, worldPosition, Why.DONE);   // perfect: nothing above it
                 return true;
             }
-            if (unskilled(player, LapGrid.Cut.of(purity.get().higher(), style))) {
-                return true;
-            }
             stone = held.split(1);
             raising = true;
             work = null;
@@ -158,9 +155,6 @@ public class LapidaryWheelBlockEntity extends BlockEntity {
         LapGrid.Work laid = held.get(Lapidary.WORK.get());
         if (laid == null) {
             laid = LapGrid.Work.lay(purity.get(), style);
-        }
-        if (unskilled(player, laid.cut())) {
-            return true;
         }
         stone = held.split(1);
         stone.remove(Lapidary.WORK.get());
@@ -181,9 +175,6 @@ public class LapidaryWheelBlockEntity extends BlockEntity {
             return true;
         }
         LapGrid.Style style = LapTable.style(p.gem());
-        if (unskilled(player, LapGrid.Cut.of(p.purity(), style))) {
-            return true;
-        }
         ItemStack rough = Lapidary.rough(p.gem(), p.purity());
         if (rough.isEmpty()) {
             Cue.no(player, worldPosition, Why.WRONG_TOOL);   // no such gem in this game
@@ -261,13 +252,9 @@ public class LapidaryWheelBlockEntity extends BlockEntity {
         });
     }
 
-    /** The step, rose and brilliant patterns need Gemcutting {@link LapGrid#SKILLED_LEVEL}; says so and refuses. */
-    private boolean unskilled(ServerPlayer player, LapGrid.Cut cut) {
-        if (ExileSkills.level(player, Skill.GEMCUTTING) >= cut.level()) {
-            return false;
-        }
-        Cue.no(player, worldPosition, Why.UNSKILLED);
-        return true;
+    boolean grind(ServerPlayer player, PixelMask.Hit hit) {
+        var aim = work == null ? hit : LapGrid.aim(work, hit, ExileSkills.level(player, Skill.GEMCUTTING));
+        return grind(player, aim.x(), aim.y());
     }
 
     /** One grind at sprite pixel (x, y); true when a cell came off. */
@@ -356,6 +343,7 @@ public class LapidaryWheelBlockEntity extends BlockEntity {
         // Refund only dust actually laid for a successful raise, never on lift or shatter.
         if (dust > 0) {
             double saved = ExileSkills.bonus(player, "gemcutting.dust");
+            if (ExileSkills.level(player, Skill.GEMCUTTING) >= 20) saved += 0.1;
             int back = saved <= 0 ? 0 : Math.min(dust, SkillGains.whole(dust * saved, player.getRandom().nextDouble()));
             if (back > 0) {
                 ItemStack refund = Lapidary.dust(back);

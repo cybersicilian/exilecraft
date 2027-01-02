@@ -108,7 +108,8 @@ const Views = {
         { label: "Act", cls: "act", html: r => (r[4] === null ? "–" : r[4]) },
         { label: "Item", html: r => `<code>${escV(r[1])}</code>${r[2] ? `<br>${escV(r[2])}` : ""}` },
         { label: "Kind", key: 3 }, { label: "Family", key: 0 },
-        { label: "Gate", html: r => escV(r[5]) + (r[7] ? ` <span class="tag">${escV(r[7])}${r[8] ? " " + escV(r[8]) : ""}</span>` : "") },
+        { label: "Requirements", key: 5 },
+        { label: "Skill", html: r => r[7] ? escV(r[7]) + (r[8] ? " · " + escV(r[8]) : "") : "" },
         { label: "Change", html: r => `<span class="status ${statusClass(r[6])}">${escV(r[6])}</span>${r[10] ? `<br><span class="note">→ ${escV(r[10])}</span>` : ""}` },
       ], hits, { wide: true });
     };

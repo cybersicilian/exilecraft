@@ -255,7 +255,7 @@
       "frame": "goal",
       "icon": "exile_core:grand_assembly_table",
       "title": "The grand assembly",
-      "description": "Reach Engineering level 70. Build and repair machines to train Engineering. Assemble the Grand Assembly Table with its press and arm, then use a hammer to form it.",
+      "description": "Form a Grand Assembly with a hammer or finish a batch on one. Lay out the ingredients on the table and work the press or deployer.",
       "criteria": [
         {
           "kind": "hint",
@@ -264,12 +264,14 @@
           "say": "Form the grand assembly"
         },
         {
-          "kind": "skill",
-          "skill": "engineering",
-          "level": 70,
-          "say": "Reach Engineering level 70"
+          "key": "operated",
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:grand_assembly",
+          "say": "Finish a batch on a Grand Assembly"
         }
-      ]
+      ],
+      "any": true
     },
     "factory_mind": {
       "parent": "grand_assembly",

@@ -11,7 +11,6 @@ import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
 import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.FoodStacks;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.EnumMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -107,10 +106,6 @@ final class HerbalMedicine {
         if (!(p instanceof ServerPlayer server)) return;
         if (FoodStacks.stage(main, FoodStacks.today(p.level())) == Spoilage.Stage.ROTTEN) {
             p.displayClientMessage(Component.translatable("exile_core.medicine.rot"), true);
-            return;
-        }
-        if (h.hazardous() && f.concentrated() && ExileSkills.level(server, Skill.ALCHEMY) < 10) {
-            p.displayClientMessage(Component.translatable("exile_core.medicine.specialist"), true);
             return;
         }
         ItemStack result = stack(h, f);

@@ -1,13 +1,12 @@
 package com.cybersicilian.exile_core.crafting;
 
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
-import com.cybersicilian.exile.rules.recipes.ReachRules;
 import com.cybersicilian.exile.rules.station.StationLadder;
-import com.cybersicilian.exile.rules.station.StationTier;
 import com.cybersicilian.exile_core.crafting.tier.StationTiers;
-import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.ExileFood;
+import com.cybersicilian.exile_core.skills.SkillPassives;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -17,8 +16,8 @@ import net.minecraft.world.level.Level;
 
 /**
  * What a station's tier does to the work done on it, grid or tray alike (docs/crafting-stations.md): the tier a recipe
- * needs, the soft botch of reaching past your skill or act, the grade the work comes out at, and the spare piece finer
- * work leaves. A station with no ladder ({@code exile/station_ladders}) is untouched: no botch, plain grade.
+ * needs, the grade the work comes out at, and the spare piece finer
+ * work leaves. A station with no ladder ({@code exile/station_ladders}) gives a plain grade.
  */
 final class TierWork {
     private TierWork() {}
@@ -35,16 +34,6 @@ final class TierWork {
         return standing(be).map(s -> s.ladder().needs(ring(r), 0).orElse(s.ladder().top())).orElse(1);
     }
 
-    /** Whether reaching for tier {@code rank} botches for {@code player} (soft: skill and act, never a refusal). */
-    static boolean botches(ServerPlayer player, CraftingStumpBlockEntity be, int rank, double roll) {
-        if (player.getAbilities().instabuild) return false;
-        return standing(be).map(s -> {
-            StationTier needs = s.ladder().tier(rank);
-            int level = com.cybersicilian.exile_core.skills.Teaching.level(player,needs.skill());
-            return s.ladder().reach(rank, s.usable(player), level, ReachRules.Config.DEFAULTS).botches(roll);
-        }).orElse(false);
-    }
-
     /** The grade {@code player}'s work at this station comes out at. */
     static ForgeQuality grade(ServerPlayer player, CraftingStumpBlockEntity be) {
         return standing(be).map(s -> s.ladder().grade(s.built(), s.usable(player), s.skillLevel(player)))
@@ -52,9 +41,13 @@ final class TierWork {
     }
 
     /** One more of a stackable result, by the grade's chance: finer work wastes less. */
-    static ItemStack extra(ServerPlayer player, CraftingStumpBlockEntity be, ItemStack out, double roll) {
+    static ItemStack extra(ServerPlayer player, CraftingStumpBlockEntity be, RecipeSkills.Rule rule,
+                           ItemStack out, List<ItemStack> consumed, double roll) {
         if (out.getMaxStackSize() <= 1) return ItemStack.EMPTY;
-        return roll < StationLadder.extraChance(grade(player, be)) ? out.copyWithCount(1) : ItemStack.EMPTY;
+        double chance = StationLadder.extraChance(grade(player, be));
+        if (rule != null) chance *= StationLadder.yieldFactor(rule.rating(), rule.effective(player));
+        if (roll >= chance || SkillPassives.craftsBack(player.level(), out, consumed)) return ItemStack.EMPTY;
+        return out.copyWithCount(1);
     }
 
     /**

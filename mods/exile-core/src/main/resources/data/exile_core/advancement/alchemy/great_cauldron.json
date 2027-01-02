@@ -24,11 +24,12 @@
         "count": 1
       }
     },
-    "c1": {
-      "trigger": "exile_core:skill",
+    "operated": {
+      "trigger": "exile_core:hint",
       "conditions": {
-        "skill": "alchemy",
-        "level": 65
+        "trigger": "exile_core:operated",
+        "match": "exile_core:great_cauldron",
+        "count": 1
       }
     },
     "after": {
@@ -43,10 +44,8 @@
   },
   "requirements": [
     [
-      "c0"
-    ],
-    [
-      "c1"
+      "c0",
+      "operated"
     ],
     [
       "after"

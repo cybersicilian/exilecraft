@@ -9,10 +9,8 @@ import com.cybersicilian.exile_core.spellcraft.deck.CardSource;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import com.cybersicilian.exile_core.spellcraft.deck.Follows;
 import com.cybersicilian.exile_core.spellcraft.deck.Origin;
-import com.hollingsworth.arsnouveau.api.event.ScribesTableInteractEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellCastEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellProjectileHitEvent;
-import com.hollingsworth.arsnouveau.api.item.IScribeable;
 import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
 import com.hollingsworth.arsnouveau.api.spell.AbstractAugment;
 import com.hollingsworth.arsnouveau.api.spell.AbstractCaster;
@@ -35,7 +33,6 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -52,7 +49,6 @@ import net.neoforged.neoforge.common.NeoForge;
  *   writer's own, so it has no charges. From the caster it is cast as Ars casts it; from another point (a Trigger's
  *   hit) a projectile sentence flies on from there and any other resolves on what was struck.</li>
  *   <li><b>Casting.</b> A player's sentence beyond their Channeling circle is refused (Ars' cast event).</li>
- *   <li><b>Writing.</b> Copying a sentence at the scribe's table beyond the writer's Arcana circle is refused.</li>
  *   <li>Ars' own projectile hits reach {@link Follows}, for Triggers riding on a sentence.</li>
  * </ul>
  */
@@ -61,7 +57,6 @@ public final class ArsCards implements CardSource {
     static void init() {
         DeckRuntime.source(new ArsCards());
         NeoForge.EVENT_BUS.addListener(ArsCards::onCast);
-        NeoForge.EVENT_BUS.addListener(ArsCards::onScribe);
         NeoForge.EVENT_BUS.addListener((SpellProjectileHitEvent e) -> Follows.impact(e.getProjectile(), e.getHitResult()));
     }
 
@@ -242,15 +237,5 @@ public final class ArsCards implements CardSource {
         if (e.getEntity() instanceof ServerPlayer p && e.spell != null && !CircleGate.mayCast(p, circle(e.spell))) {
             e.setCanceled(true);
         }
-    }
-
-    /** A spell book (or written parchment) used on a table holding something to write onto. */
-    private static void onScribe(ScribesTableInteractEvent e) {
-        if (!(e.player instanceof ServerPlayer p) || e.tile == null) return;
-        if (!(e.tile.getStack().getItem() instanceof IScribeable) || !SpellCasterRegistry.hasCaster(e.stack)) return;
-        Spell spell = SpellCasterRegistry.from(e.stack).getSpell();
-        if (spell == null || spell.size() == 0 || CircleGate.mayWrite(p, circle(spell))) return;
-        e.result = ItemInteractionResult.FAIL;
-        e.setCanceled(true);
     }
 }

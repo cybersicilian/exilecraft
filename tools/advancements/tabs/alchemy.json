@@ -240,7 +240,7 @@
       "frame": "goal",
       "icon": "exile_core:cauldron",
       "title": "The great cauldron",
-      "description": "Reach Alchemy level 65. Brew potions to train Alchemy. Form a Great Cauldron with a hammer. Surround an iron cauldron with bricks over a campfire and hang a chain ladle from iron bars above it.",
+      "description": "Form a Great Cauldron or finish a brew in one. Surround an iron cauldron with bricks over a campfire and hang a chain ladle from the bars above it.",
       "criteria": [
         {
           "kind": "hint",
@@ -249,12 +249,14 @@
           "say": "Form the great cauldron"
         },
         {
-          "kind": "skill",
-          "skill": "alchemy",
-          "level": 65,
-          "say": "Reach Alchemy level 65"
+          "key": "operated",
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:great_cauldron",
+          "say": "Finish a Great Cauldron brew"
         }
-      ]
+      ],
+      "any": true
     }
   }
 }

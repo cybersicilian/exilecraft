@@ -5,18 +5,15 @@ import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import java.util.Set;
 
 /**
- * One rung of a crafting station's ladder (docs/crafting-stations.md; Ian, 2026-12-03: "every component to have a
- * handful of tiers ... that require a higher world tier and skill level to use properly, and craft superior goods and
- * have perhaps more slots"). Pure data; {@link StationLadder} reads it.
+ * One rung of a station's ladder. The room and its parts set capacity. Practice improves the work.
  *
  * @param rank           1 for the first tier, counting up
  * @param station        the station block this tier stands on (several tiers may share one: a workbench, then a
  *                       workbench in its workroom); an upgrade in place swaps the block for the next tier's
  * @param act            the act (world tier) a crafter must have reached to work at this tier; below it the station
  *                       works as the highest tier their act allows
- * @param skill          the skill the tier trains and asks for
- * @param level          the skill level it asks for: below it the work is rougher and the tier's own recipes may
- *                       botch (soft, {@link com.cybersicilian.exile.rules.recipes.ReachRules}); never a lock
+ * @param skill          the skill that improves quality at this station
+ * @param level          the skill level for full grade at this tier
  * @param places         how many kinds of ingredient the work surface holds at once (its "slots")
  * @param ring           the largest recipe pattern it takes, as a grid ring (3 for 3x3 patterns, up to 6)
  * @param grade          the best grade its work comes out at, for a crafter at its level

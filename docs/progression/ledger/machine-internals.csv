@@ -1,101 +1,101 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
-exile_core,exile_core:acid_sight_glass,Acid Sight Glass,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Dissolving Plant. Tune for capacity.
-exile_core,exile_core:tuned_acid_sight_glass,Tuned Acid Sight Glass,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Dissolving Plant. Tune for capacity.
-exile_core,exile_core:arc_gap,Arc Gap,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
-exile_core,exile_core:tuned_arc_gap,Tuned Arc Gap,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
-exile_core,exile_core:carcass_trolley,Carcass Trolley,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Abattoir. Tune for work rate.
-exile_core,exile_core:tuned_carcass_trolley,Tuned Carcass Trolley,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Abattoir. Tune for work rate.
-exile_core,exile_core:catalyst_window,Catalyst Window,block,7,Engineering 46 at the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Catalytic Plant. Tune for work rate.
-exile_core,exile_core:tuned_catalyst_window,Tuned Catalyst Window,block,7,Engineering 46 at the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Catalytic Plant. Tune for work rate.
-exile_core,exile_core:cleaving_guide,Cleaving Guide,block,5,Engineering 30 at the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Quartz Splitter. Tune for work rate.
-exile_core,exile_core:tuned_cleaving_guide,Tuned Cleaving Guide,block,5,Engineering 30 at the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Quartz Splitter. Tune for work rate.
-exile_core,exile_core:collimator,Collimator,block,8,Engineering 55 at the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Horizon Scope. Tune for work rate.
-exile_core,exile_core:tuned_collimator,Tuned Collimator,block,8,Engineering 55 at the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Horizon Scope. Tune for work rate.
-exile_core,exile_core:contact_bank,Contact Bank,block,7,Engineering 46 at the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Relay Stripper. Tune for work rate.
-exile_core,exile_core:tuned_contact_bank,Tuned Contact Bank,block,7,Engineering 46 at the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Relay Stripper. Tune for work rate.
-exile_core,exile_core:culture_diffuser,Culture Diffuser,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Cloning Vat. Tune for work rate.
-exile_core,exile_core:tuned_culture_diffuser,Tuned Culture Diffuser,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Cloning Vat. Tune for work rate.
-exile_core,exile_core:descent_pawl,Descent Pawl,block,8,Engineering 55 at the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Descent Rig. Tune for work rate.
-exile_core,exile_core:tuned_descent_pawl,Tuned Descent Pawl,block,8,Engineering 55 at the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Descent Rig. Tune for work rate.
-exile_core,exile_core:digester_valve,Digester Valve,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Biogas Digester. Tune for capacity.
-exile_core,exile_core:tuned_digester_valve,Tuned Digester Valve,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Biogas Digester. Tune for capacity.
-exile_core,exile_core:drill_coupling,Drill Coupling,block,7,Engineering 46 at the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Deep Bore. Tune for work rate.
-exile_core,exile_core:tuned_drill_coupling,Tuned Drill Coupling,block,7,Engineering 46 at the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Deep Bore. Tune for work rate.
-exile_core,exile_core:ember_register,Ember Register,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Ember Chimney. Tune for work rate.
-exile_core,exile_core:tuned_ember_register,Tuned Ember Register,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Ember Chimney. Tune for work rate.
-exile_core,exile_core:escapement_tooth,Escapement Tooth,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
-exile_core,exile_core:tuned_escapement_tooth,Tuned Escapement Tooth,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
-exile_core,exile_core:flux_shutter,Flux Shutter,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Daylight Breeder. Tune for work rate.
-exile_core,exile_core:tuned_flux_shutter,Tuned Flux Shutter,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Daylight Breeder. Tune for work rate.
-exile_core,exile_core:flywheel_counterweight,Flywheel Counterweight,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
-exile_core,exile_core:tuned_flywheel_counterweight,Tuned Flywheel Counterweight,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
-exile_core,exile_core:governor_axle,Governor Axle,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
-exile_core,exile_core:tuned_governor_axle,Tuned Governor Axle,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
-exile_core,exile_core:grounding_braid,Grounding Braid,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
-exile_core,exile_core:tuned_grounding_braid,Tuned Grounding Braid,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
-exile_core,exile_core:hammer_trunnion,Hammer Trunnion,block,6,Engineering 38 at the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Trip Hammer Forge. Tune for work rate.
-exile_core,exile_core:tuned_hammer_trunnion,Tuned Hammer Trunnion,block,6,Engineering 38 at the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Trip Hammer Forge. Tune for work rate.
-exile_core,exile_core:ion_grid,Ion Grid,block,8,Engineering 55 at the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Charge Retort. Tune for work rate.
-exile_core,exile_core:tuned_ion_grid,Tuned Ion Grid,block,8,Engineering 55 at the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Charge Retort. Tune for work rate.
-exile_core,exile_core:jaw_bearing,Jaw Bearing,block,5,Engineering 30 at the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Ballast Breaker. Tune for work rate.
-exile_core,exile_core:tuned_jaw_bearing,Tuned Jaw Bearing,block,5,Engineering 30 at the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Ballast Breaker. Tune for work rate.
-exile_core,exile_core:lathe_spindle,Lathe Spindle,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Machine Shop. Tune for work rate.
-exile_core,exile_core:tuned_lathe_spindle,Tuned Lathe Spindle,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Machine Shop. Tune for work rate.
-exile_core,exile_core:lehr_damper,Lehr Damper,block,3,Engineering 15 at the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Glazing Lehr. Tune for work rate.
-exile_core,exile_core:tuned_lehr_damper,Tuned Lehr Damper,block,3,Engineering 15 at the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Glazing Lehr. Tune for work rate.
-exile_core,exile_core:loom_heddle,Loom Heddle,block,6,Engineering 38 at the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Power Loom. Tune for capacity.
-exile_core,exile_core:tuned_loom_heddle,Tuned Loom Heddle,block,6,Engineering 38 at the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Power Loom. Tune for capacity.
-exile_core,exile_core:milk_manifold,Milk Manifold,block,3,Engineering 15 at the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Milking Parlour. Tune for work rate.
-exile_core,exile_core:tuned_milk_manifold,Tuned Milk Manifold,block,3,Engineering 15 at the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Milking Parlour. Tune for work rate.
-exile_core,exile_core:pearl_separator,Pearl Separator,block,8,Engineering 55 at the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Pearl Recovery. Tune for work rate.
-exile_core,exile_core:tuned_pearl_separator,Tuned Pearl Separator,block,8,Engineering 55 at the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Pearl Recovery. Tune for work rate.
-exile_core,exile_core:phase_insulator,Phase Insulator,block,8,Engineering 55 at the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Void Anchor. Tune for work rate.
-exile_core,exile_core:tuned_phase_insulator,Tuned Phase Insulator,block,8,Engineering 55 at the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Void Anchor. Tune for work rate.
-exile_core,exile_core:phase_winding,Phase Winding,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Teleporter Pad. Tune for energy efficiency.
-exile_core,exile_core:tuned_phase_winding,Tuned Phase Winding,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Teleporter Pad. Tune for energy efficiency.
-exile_core,exile_core:planter_carriage,Planter Carriage,block,6,Engineering 38 at the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Field Gantry. Tune for work rate.
-exile_core,exile_core:tuned_planter_carriage,Tuned Planter Carriage,block,6,Engineering 38 at the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Field Gantry. Tune for work rate.
-exile_core,exile_core:press_platen,Press Platen,block,7,Engineering 46 at the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Latex Works. Tune for work rate.
-exile_core,exile_core:tuned_press_platen,Tuned Press Platen,block,7,Engineering 46 at the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Latex Works. Tune for work rate.
-exile_core,exile_core:prism_socket,Prism Socket,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
-exile_core,exile_core:tuned_prism_socket,Tuned Prism Socket,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
-exile_core,exile_core:pulp_cam,Pulp Cam,block,3,Engineering 15 at the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Pulp Beater. Tune for work rate.
-exile_core,exile_core:tuned_pulp_cam,Tuned Pulp Cam,block,3,Engineering 15 at the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Pulp Beater. Tune for work rate.
-exile_core,exile_core:quench_cam,Quench Cam,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
-exile_core,exile_core:tuned_quench_cam,Tuned Quench Cam,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
-exile_core,exile_core:quench_nozzle,Quench Nozzle,block,5,Engineering 30 at the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Cinder Bath. Tune for work rate.
-exile_core,exile_core:tuned_quench_nozzle,Tuned Quench Nozzle,block,5,Engineering 30 at the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Cinder Bath. Tune for work rate.
-exile_core,exile_core:reclamation_auger,Reclamation Auger,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Reclaimer. Tune for work rate.
-exile_core,exile_core:tuned_reclamation_auger,Tuned Reclamation Auger,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Reclaimer. Tune for work rate.
-exile_core,exile_core:refraction_cell,Refraction Cell,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
-exile_core,exile_core:tuned_refraction_cell,Tuned Refraction Cell,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
-exile_core,exile_core:saw_arbor,Saw Arbor,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Lumber Factory. Tune for work rate.
-exile_core,exile_core:tuned_saw_arbor,Tuned Saw Arbor,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Lumber Factory. Tune for work rate.
-exile_core,exile_core:scrubber_packing,Scrubber Packing,block,6,Engineering 38 at the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Gas Wash Plant. Tune for capacity.
-exile_core,exile_core:tuned_scrubber_packing,Tuned Scrubber Packing,block,6,Engineering 38 at the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Gas Wash Plant. Tune for capacity.
-exile_core,exile_core:silo_meter,Silo Meter,block,2,Construction 10 at the workbench,exile:workbench,construction,10,recipe,datapack,,Build the Grain Silo. Tune for capacity.
-exile_core,exile_core:tuned_silo_meter,Tuned Silo Meter,block,2,Construction 10 at the workbench,exile:workbench,construction,10,recipe,datapack,,Build the Grain Silo. Tune for capacity.
-exile_core,exile_core:sintering_element,Sintering Element,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Sintering Furnace. Tune for work rate.
-exile_core,exile_core:tuned_sintering_element,Tuned Sintering Element,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Sintering Furnace. Tune for work rate.
-exile_core,exile_core:spirit_baffle,Spirit Baffle,block,5,Engineering 30 at the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Soul Winnower. Tune for work rate.
-exile_core,exile_core:tuned_spirit_baffle,Tuned Spirit Baffle,block,5,Engineering 30 at the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Soul Winnower. Tune for work rate.
-exile_core,exile_core:spirit_trap,Spirit Trap,block,7,Engineering 46 at the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Soul Condenser. Tune for work rate.
-exile_core,exile_core:tuned_spirit_trap,Tuned Spirit Trap,block,7,Engineering 46 at the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Soul Condenser. Tune for work rate.
-exile_core,exile_core:starfire_injector,Starfire Injector,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
-exile_core,exile_core:tuned_starfire_injector,Tuned Starfire Injector,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
-exile_core,exile_core:stone_feed_bed,Stone Feed Bed,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Stoneworks Yard. Tune for capacity.
-exile_core,exile_core:tuned_stone_feed_bed,Tuned Stone Feed Bed,block,4,Engineering 22 at the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Stoneworks Yard. Tune for capacity.
-exile_core,exile_core:surge_arrester,Surge Arrester,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
-exile_core,exile_core:tuned_surge_arrester,Tuned Surge Arrester,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
-exile_core,exile_core:temper_baffle,Temper Baffle,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
-exile_core,exile_core:tuned_temper_baffle,Tuned Temper Baffle,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
-exile_core,exile_core:transit_resonator,Transit Resonator,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Teleporter Pad. Tune for energy efficiency.
-exile_core,exile_core:tuned_transit_resonator,Tuned Transit Resonator,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Teleporter Pad. Tune for energy efficiency.
-exile_core,exile_core:vacuum_header,Vacuum Header,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Vacuum Freezer. Tune for work rate.
-exile_core,exile_core:tuned_vacuum_header,Tuned Vacuum Header,block,9,Engineering 65 at the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Vacuum Freezer. Tune for work rate.
-exile_core,exile_core:vapour_riser,Vapour Riser,block,5,Engineering 30 at the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Evaporation Tower. Tune for capacity.
-exile_core,exile_core:tuned_vapour_riser,Tuned Vapour Riser,block,5,Engineering 30 at the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Evaporation Tower. Tune for capacity.
-exile_core,exile_core:veil_emitter,Veil Emitter,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
-exile_core,exile_core:tuned_veil_emitter,Tuned Veil Emitter,block,10,Engineering 75 at the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
-exile_core,exile_core:weir_tripline,Weir Tripline,block,2,Construction 10 at the workbench,exile:workbench,construction,10,recipe,datapack,,Build the Fish Weir. Tune for work rate.
-exile_core,exile_core:tuned_weir_tripline,Tuned Weir Tripline,block,2,Construction 10 at the workbench,exile:workbench,construction,10,recipe,datapack,,Build the Fish Weir. Tune for work rate.
+exile_core,exile_core:acid_sight_glass,Acid Sight Glass,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Dissolving Plant. Tune for capacity.
+exile_core,exile_core:tuned_acid_sight_glass,Tuned Acid Sight Glass,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Dissolving Plant. Tune for capacity.
+exile_core,exile_core:arc_gap,Arc Gap,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
+exile_core,exile_core:tuned_arc_gap,Tuned Arc Gap,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
+exile_core,exile_core:carcass_trolley,Carcass Trolley,block,4,At the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Abattoir. Tune for work rate.
+exile_core,exile_core:tuned_carcass_trolley,Tuned Carcass Trolley,block,4,At the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Abattoir. Tune for work rate.
+exile_core,exile_core:catalyst_window,Catalyst Window,block,7,At the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Catalytic Plant. Tune for work rate.
+exile_core,exile_core:tuned_catalyst_window,Tuned Catalyst Window,block,7,At the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Catalytic Plant. Tune for work rate.
+exile_core,exile_core:cleaving_guide,Cleaving Guide,block,5,At the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Quartz Splitter. Tune for work rate.
+exile_core,exile_core:tuned_cleaving_guide,Tuned Cleaving Guide,block,5,At the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Quartz Splitter. Tune for work rate.
+exile_core,exile_core:collimator,Collimator,block,8,At the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Horizon Scope. Tune for work rate.
+exile_core,exile_core:tuned_collimator,Tuned Collimator,block,8,At the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Horizon Scope. Tune for work rate.
+exile_core,exile_core:contact_bank,Contact Bank,block,7,At the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Relay Stripper. Tune for work rate.
+exile_core,exile_core:tuned_contact_bank,Tuned Contact Bank,block,7,At the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Relay Stripper. Tune for work rate.
+exile_core,exile_core:culture_diffuser,Culture Diffuser,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Cloning Vat. Tune for work rate.
+exile_core,exile_core:tuned_culture_diffuser,Tuned Culture Diffuser,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Cloning Vat. Tune for work rate.
+exile_core,exile_core:descent_pawl,Descent Pawl,block,8,At the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Descent Rig. Tune for work rate.
+exile_core,exile_core:tuned_descent_pawl,Tuned Descent Pawl,block,8,At the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Descent Rig. Tune for work rate.
+exile_core,exile_core:digester_valve,Digester Valve,block,4,At the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Biogas Digester. Tune for capacity.
+exile_core,exile_core:tuned_digester_valve,Tuned Digester Valve,block,4,At the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Biogas Digester. Tune for capacity.
+exile_core,exile_core:drill_coupling,Drill Coupling,block,7,At the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Deep Bore. Tune for work rate.
+exile_core,exile_core:tuned_drill_coupling,Tuned Drill Coupling,block,7,At the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Deep Bore. Tune for work rate.
+exile_core,exile_core:ember_register,Ember Register,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Ember Chimney. Tune for work rate.
+exile_core,exile_core:tuned_ember_register,Tuned Ember Register,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Ember Chimney. Tune for work rate.
+exile_core,exile_core:escapement_tooth,Escapement Tooth,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
+exile_core,exile_core:tuned_escapement_tooth,Tuned Escapement Tooth,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
+exile_core,exile_core:flux_shutter,Flux Shutter,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Daylight Breeder. Tune for work rate.
+exile_core,exile_core:tuned_flux_shutter,Tuned Flux Shutter,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Daylight Breeder. Tune for work rate.
+exile_core,exile_core:flywheel_counterweight,Flywheel Counterweight,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
+exile_core,exile_core:tuned_flywheel_counterweight,Tuned Flywheel Counterweight,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
+exile_core,exile_core:governor_axle,Governor Axle,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
+exile_core,exile_core:tuned_governor_axle,Tuned Governor Axle,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Escapement Mill. Tune for work rate.
+exile_core,exile_core:grounding_braid,Grounding Braid,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
+exile_core,exile_core:tuned_grounding_braid,Tuned Grounding Braid,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
+exile_core,exile_core:hammer_trunnion,Hammer Trunnion,block,6,At the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Trip Hammer Forge. Tune for work rate.
+exile_core,exile_core:tuned_hammer_trunnion,Tuned Hammer Trunnion,block,6,At the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Trip Hammer Forge. Tune for work rate.
+exile_core,exile_core:ion_grid,Ion Grid,block,8,At the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Charge Retort. Tune for work rate.
+exile_core,exile_core:tuned_ion_grid,Tuned Ion Grid,block,8,At the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Charge Retort. Tune for work rate.
+exile_core,exile_core:jaw_bearing,Jaw Bearing,block,5,At the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Ballast Breaker. Tune for work rate.
+exile_core,exile_core:tuned_jaw_bearing,Tuned Jaw Bearing,block,5,At the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Ballast Breaker. Tune for work rate.
+exile_core,exile_core:lathe_spindle,Lathe Spindle,block,4,At the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Machine Shop. Tune for work rate.
+exile_core,exile_core:tuned_lathe_spindle,Tuned Lathe Spindle,block,4,At the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Machine Shop. Tune for work rate.
+exile_core,exile_core:lehr_damper,Lehr Damper,block,3,At the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Glazing Lehr. Tune for work rate.
+exile_core,exile_core:tuned_lehr_damper,Tuned Lehr Damper,block,3,At the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Glazing Lehr. Tune for work rate.
+exile_core,exile_core:loom_heddle,Loom Heddle,block,6,At the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Power Loom. Tune for capacity.
+exile_core,exile_core:tuned_loom_heddle,Tuned Loom Heddle,block,6,At the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Power Loom. Tune for capacity.
+exile_core,exile_core:milk_manifold,Milk Manifold,block,3,At the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Milking Parlour. Tune for work rate.
+exile_core,exile_core:tuned_milk_manifold,Tuned Milk Manifold,block,3,At the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Milking Parlour. Tune for work rate.
+exile_core,exile_core:pearl_separator,Pearl Separator,block,8,At the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Pearl Recovery. Tune for work rate.
+exile_core,exile_core:tuned_pearl_separator,Tuned Pearl Separator,block,8,At the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Pearl Recovery. Tune for work rate.
+exile_core,exile_core:phase_insulator,Phase Insulator,block,8,At the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Void Anchor. Tune for work rate.
+exile_core,exile_core:tuned_phase_insulator,Tuned Phase Insulator,block,8,At the engineering bench,exile:engineering_bench,engineering,55,recipe,datapack,,Build the Void Anchor. Tune for work rate.
+exile_core,exile_core:phase_winding,Phase Winding,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Teleporter Pad. Tune for energy efficiency.
+exile_core,exile_core:tuned_phase_winding,Tuned Phase Winding,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Teleporter Pad. Tune for energy efficiency.
+exile_core,exile_core:planter_carriage,Planter Carriage,block,6,At the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Field Gantry. Tune for work rate.
+exile_core,exile_core:tuned_planter_carriage,Tuned Planter Carriage,block,6,At the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Field Gantry. Tune for work rate.
+exile_core,exile_core:press_platen,Press Platen,block,7,At the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Latex Works. Tune for work rate.
+exile_core,exile_core:tuned_press_platen,Tuned Press Platen,block,7,At the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Latex Works. Tune for work rate.
+exile_core,exile_core:prism_socket,Prism Socket,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
+exile_core,exile_core:tuned_prism_socket,Tuned Prism Socket,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
+exile_core,exile_core:pulp_cam,Pulp Cam,block,3,At the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Pulp Beater. Tune for work rate.
+exile_core,exile_core:tuned_pulp_cam,Tuned Pulp Cam,block,3,At the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the Pulp Beater. Tune for work rate.
+exile_core,exile_core:quench_cam,Quench Cam,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
+exile_core,exile_core:tuned_quench_cam,Tuned Quench Cam,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
+exile_core,exile_core:quench_nozzle,Quench Nozzle,block,5,At the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Cinder Bath. Tune for work rate.
+exile_core,exile_core:tuned_quench_nozzle,Tuned Quench Nozzle,block,5,At the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Cinder Bath. Tune for work rate.
+exile_core,exile_core:reclamation_auger,Reclamation Auger,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Reclaimer. Tune for work rate.
+exile_core,exile_core:tuned_reclamation_auger,Tuned Reclamation Auger,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Reclaimer. Tune for work rate.
+exile_core,exile_core:refraction_cell,Refraction Cell,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
+exile_core,exile_core:tuned_refraction_cell,Tuned Refraction Cell,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
+exile_core,exile_core:saw_arbor,Saw Arbor,block,4,At the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Lumber Factory. Tune for work rate.
+exile_core,exile_core:tuned_saw_arbor,Tuned Saw Arbor,block,4,At the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Lumber Factory. Tune for work rate.
+exile_core,exile_core:scrubber_packing,Scrubber Packing,block,6,At the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Gas Wash Plant. Tune for capacity.
+exile_core,exile_core:tuned_scrubber_packing,Tuned Scrubber Packing,block,6,At the engineering bench,exile:engineering_bench,engineering,38,recipe,datapack,,Build the Gas Wash Plant. Tune for capacity.
+exile_core,exile_core:silo_meter,Silo Meter,block,2,At the workbench,exile:workbench,construction,10,recipe,datapack,,Build the Grain Silo. Tune for capacity.
+exile_core,exile_core:tuned_silo_meter,Tuned Silo Meter,block,2,At the workbench,exile:workbench,construction,10,recipe,datapack,,Build the Grain Silo. Tune for capacity.
+exile_core,exile_core:sintering_element,Sintering Element,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Sintering Furnace. Tune for work rate.
+exile_core,exile_core:tuned_sintering_element,Tuned Sintering Element,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Sintering Furnace. Tune for work rate.
+exile_core,exile_core:spirit_baffle,Spirit Baffle,block,5,At the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Soul Winnower. Tune for work rate.
+exile_core,exile_core:tuned_spirit_baffle,Tuned Spirit Baffle,block,5,At the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Soul Winnower. Tune for work rate.
+exile_core,exile_core:spirit_trap,Spirit Trap,block,7,At the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Soul Condenser. Tune for work rate.
+exile_core,exile_core:tuned_spirit_trap,Tuned Spirit Trap,block,7,At the engineering bench,exile:engineering_bench,engineering,46,recipe,datapack,,Build the Soul Condenser. Tune for work rate.
+exile_core,exile_core:starfire_injector,Starfire Injector,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
+exile_core,exile_core:tuned_starfire_injector,Tuned Starfire Injector,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
+exile_core,exile_core:stone_feed_bed,Stone Feed Bed,block,4,At the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Stoneworks Yard. Tune for capacity.
+exile_core,exile_core:tuned_stone_feed_bed,Tuned Stone Feed Bed,block,4,At the workbench,exile:workbench,engineering,22,recipe,datapack,,Build the Stoneworks Yard. Tune for capacity.
+exile_core,exile_core:surge_arrester,Surge Arrester,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
+exile_core,exile_core:tuned_surge_arrester,Tuned Surge Arrester,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Storm Ground. Tune for work rate.
+exile_core,exile_core:temper_baffle,Temper Baffle,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
+exile_core,exile_core:tuned_temper_baffle,Tuned Temper Baffle,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Starfire Temper. Tune for work rate.
+exile_core,exile_core:transit_resonator,Transit Resonator,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Teleporter Pad. Tune for energy efficiency.
+exile_core,exile_core:tuned_transit_resonator,Tuned Transit Resonator,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Teleporter Pad. Tune for energy efficiency.
+exile_core,exile_core:vacuum_header,Vacuum Header,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Vacuum Freezer. Tune for work rate.
+exile_core,exile_core:tuned_vacuum_header,Tuned Vacuum Header,block,9,At the engineering bench,exile:engineering_bench,engineering,65,recipe,datapack,,Build the Vacuum Freezer. Tune for work rate.
+exile_core,exile_core:vapour_riser,Vapour Riser,block,5,At the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Evaporation Tower. Tune for capacity.
+exile_core,exile_core:tuned_vapour_riser,Tuned Vapour Riser,block,5,At the engineering bench,exile:engineering_bench,engineering,30,recipe,datapack,,Build the Evaporation Tower. Tune for capacity.
+exile_core,exile_core:veil_emitter,Veil Emitter,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
+exile_core,exile_core:tuned_veil_emitter,Tuned Veil Emitter,block,10,At the engineering bench,exile:engineering_bench,engineering,75,recipe,datapack,,Build the Prism Veil. Tune for work rate.
+exile_core,exile_core:weir_tripline,Weir Tripline,block,2,At the workbench,exile:workbench,construction,10,recipe,datapack,,Build the Fish Weir. Tune for work rate.
+exile_core,exile_core:tuned_weir_tripline,Tuned Weir Tripline,block,2,At the workbench,exile:workbench,construction,10,recipe,datapack,,Build the Fish Weir. Tune for work rate.

@@ -24,7 +24,7 @@
     },
     {
       "level": 45,
-      "text": "Correct the Grip: point out a friend's mistake as they make it (a misfire, a wasted ingredient), and they don't make it again that hour"
+      "text": "Correct the Grip: help a friend improve their technique"
     },
     {
       "level": 70,
@@ -43,10 +43,10 @@
         {
           "id": "show_me",
           "name": "Show Me",
-          "text": "watch a friend work and see what they did wrong",
+          "text": "see how a friend’s latest craft compares to their training",
           "level": 5,
           "needs": "a friend at work",
-          "how": "Alt + Use · Review a friend's latest failed recipe."
+          "how": "Alt + Use · Review a friend’s last rated craft within 30 seconds."
         },
         {
           "id": "chalkboard",
@@ -59,10 +59,10 @@
         {
           "id": "patience",
           "name": "Patience",
-          "text": "a friend who fails near you keeps the ingredients",
+          "text": "help a nearby friend earn extra practice XP",
           "level": 15,
           "needs": "a friend",
-          "how": "Stand near a party member to save ingredients when a recipe fails. Lift the stockpot lid to retry."
+          "how": "Stand within 12 blocks of a party member. Their first bench craft above their current training earns 8 bonus XP every 30 seconds."
         },
         {
           "id": "pop_quiz",

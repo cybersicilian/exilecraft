@@ -156,7 +156,15 @@ def validate(tabs, problems):
                     problems.append(f"{where}: unknown after {qual(t, a)}")
             if not n.get("criteria") and not n.get("after"):
                 problems.append(f"{where}: no criteria")
-            for c in n.get("criteria", []):
+            ids = set()
+            for i, c in enumerate(n.get("criteria", [])):
+                name = c.get("key", f"c{i}")
+                if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", name) or name.startswith("after"):
+                    problems.append(f"{where}: invalid criterion key {name!r}")
+                elif name in ids:
+                    problems.append(f"{where}: repeated criterion key {name!r}")
+                else:
+                    ids.add(name)
                 check_criterion(where, c, problems)
                 check_tally(where, c, tallies, problems)
             for e in n.get("exists", []):
@@ -300,8 +308,10 @@ def earned(ids):
 
 def build_criteria(sources, after, any_of, titles):
     """The criteria, their requirements, and each criterion's checklist line (labels.py)."""
-    crit = {f"c{i}": criterion(c) for i, c in enumerate(sources)}
-    says = {f"c{i}": labels.label(c) for i, c in enumerate(sources)}
+    # Criterion names are saved. A replacement objective must not inherit credit for the old one.
+    keyed = {c.get("key", f"c{i}"): c for i, c in enumerate(sources)}
+    crit = {key: criterion(c) for key, c in keyed.items()}
+    says = {key: labels.label(c) for key, c in keyed.items()}
     names = list(crit)
     reqs = ([names] if names else []) if any_of else [[n] for n in names]
     if len(after) > labels.SPLIT_AFTER:  # one line per step, so the player sees which are missing

@@ -20,13 +20,9 @@ class ProfileTest {
     }
 
     @Test
-    void theBasicProfilesOpenAtSmithingOne() {
-        for (Profile p : Profile.values()) {
-            assertEquals(Profile.BASIC_LEVEL, p.level());
-            assertTrue(p.open(Profile.BASIC_LEVEL));
-        }
-        assertTrue(Profile.STRAIGHT.open(0), "the straight part needs no skill");
-        assertFalse(Profile.CURVED.open(0));
+    void existingPartsKeepTheirProfileOrder() {
+        assertEquals(java.util.List.of("straight", "curved", "leaf", "broad"),
+                java.util.Arrays.stream(Profile.values()).map(Profile::id).toList());
     }
 
     @Test

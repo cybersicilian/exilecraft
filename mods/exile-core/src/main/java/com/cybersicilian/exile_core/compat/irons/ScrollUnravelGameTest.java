@@ -56,7 +56,7 @@ public final class ScrollUnravelGameTest {
                 .findFirst().orElse(null);
         if (spell == null) { h.succeed(); return; } // no spell to learn in this run's config
         ServerPlayer p = SpellcraftTestKit.caster(h, "exile_unravel");
-        p.gameMode.changeGameModeForPlayer(GameType.CREATIVE); // the circle gate is CircleGate's own test
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         MagicData.getPlayerMagicData(p).getSyncedData().forgetAllSpells();
 
         h.setBlock(BENCH, Blocks.OAK_PLANKS);
@@ -80,7 +80,7 @@ public final class ScrollUnravelGameTest {
                 .findFirst().orElse(null);
         if (spell == null) { h.succeed(); return; } // no spell to learn in this run's config
         ServerPlayer p = SpellcraftTestKit.caster(h, "exile_unravel_wand");
-        p.gameMode.changeGameModeForPlayer(GameType.CREATIVE); // the circle gate is CircleGate's own test
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         MagicData.getPlayerMagicData(p).getSyncedData().forgetAllSpells();
         h.setBlock(BENCH, CraftingRegistry.STATIONS.get(StationKind.ARCANA_BENCH).get());
 

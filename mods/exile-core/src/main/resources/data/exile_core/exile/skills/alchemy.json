@@ -3,8 +3,8 @@
   "area": "make",
   "importance": 2,
   "foundation": "chemistry",
-  "trained_by": "steering new brews at the cauldron, repeating recipe cards by hand, and finishing brews",
-  "stations": "Alchemy bench",
+  "trained_by": "steering a brew, steeping herbs, finishing draughts and repeating cards by hand",
+  "stations": "Cauldron, Apothecary Bench",
   "root": {
     "name": "Alchemy",
     "text": "Free: names Alchemy as a skill you're working at and opens its three branches"
@@ -26,39 +26,31 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "the water map, its first ring clear of fog; one finishing slot"
+      "text": "steep any known mixture with its ingredients and tools. A fresh brew holds four effects and four finishes"
     },
     {
       "level": 10,
-      "text": "the cauldron previews a ground ingredient's path"
+      "text": "preview a ground ingredient’s path"
     },
     {
       "level": 20,
-      "text": "ring 4 of the station grid; the map's second ring clears"
-    },
-    {
-      "level": 30,
-      "text": "feel a node's pull as the marker nears it"
+      "text": "see through the second ring of fog"
     },
     {
       "level": 45,
-      "text": "ring 5 of the station grid; the map's third ring clears; a second finishing slot"
+      "text": "see through the third ring of fog"
     },
     {
       "level": 60,
-      "text": "the cauldron previews side drift; draught tolerance rises to 4"
+      "text": "gain a grade on brews and carry four active draughts"
     },
     {
       "level": 70,
-      "text": "ring 6 of the station grid; the whole inner map clears"
-    },
-    {
-      "level": 85,
-      "text": "a third finishing slot"
+      "text": "see the whole inner map"
     },
     {
       "level": 99,
-      "text": "a dead-centre landing makes a masterwork brew"
+      "text": "a centred brew can become a masterwork. Save a finishing reagent one time in four"
     }
   ],
   "branches": [
@@ -155,26 +147,26 @@
         {
           "id": "compound_lore",
           "name": "Compound Lore",
-          "text": "four effects per brew instead of three",
+          "text": "each effect after the first adds 10% to the brew’s duration",
           "level": 25,
           "needs": "a cauldron",
-          "how": "Works by itself: each brew you steer can carry four effects instead of three."
+          "how": "Catch up to four effects in a fresh brew. Compound Lore rewards every additional one."
         },
         {
           "id": "cask_ageing",
           "name": "Cask Ageing",
-          "text": "age a draught or flask for longer effects and a choice of warmth, steadiness or briskness",
+          "text": "age a brew in a barrel for 25% longer effects instead of 10%",
           "level": 40,
           "needs": "a draught or flask and a wooden barrel",
-          "how": "Use the brew on a wooden barrel, cask or keg. Use it again to cycle the extra effect. Only the first ageing extends the duration."
+          "how": "Use a draught or flask on a wooden barrel, cask or keg. Use it again to cycle the side effect. Only the first ageing extends the duration."
         },
         {
           "id": "essences",
           "name": "Essences",
-          "text": "distil one ingredient into an essence that moves the marker without side drift",
+          "text": "a one-in-four chance to keep the ingredient when distilling an essence",
           "level": 65,
           "needs": "a glass bottle and a non-food brewing ingredient",
-          "how": "In your pack, right-click a non-food ingredient with a glass bottle. Use the essence in a cauldron for a straight path."
+          "how": "Distil a non-food ingredient with an empty bottle. The essence moves the marker without side drift."
         },
         {
           "id": "grand_alchemist",
@@ -209,10 +201,10 @@
         {
           "id": "infusion",
           "name": "Infusion",
-          "text": "finish a brew into a dish or a coating instead of a vial",
+          "text": "infused meals carry effects that last 25% longer",
           "level": 15,
           "needs": "a finished brew and food or a weapon",
-          "how": "Sneak and use a dish or a single weapon on a finished cauldron to infuse one portion or coat the weapon."
+          "how": "Use food or a single weapon on a finished cauldron to infuse one portion or coat the weapon."
         },
         {
           "id": "bottle_traps",
@@ -241,10 +233,10 @@
         {
           "id": "fourth_finish",
           "name": "Fourth Finish",
-          "text": "one more finishing slot",
+          "text": "keep the fourth finishing reagent and save earlier ones more often",
           "level": 90,
           "needs": "an alchemy bench",
-          "how": "Use the alchemy bench to add a fourth finish to a brew with three compatible finishes."
+          "how": "Bring the matching reagent for each finish. A fresh brew has four slots. The fourth returns its reagent and each earlier finish gains 25 percentage points of savings."
         }
       ]
     }

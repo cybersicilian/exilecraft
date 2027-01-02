@@ -7,21 +7,21 @@ public final class ResonanceSources {
     private ResonanceSources(){}
     public static final int CAPACITY=450;
     public enum Kind {
-        DISTRIBUTOR("Resonance Distributor",3,15,0,0,"Compass · Change Port"),
-        SOLAR("Resonance Solar Collector",4,20,40,300,"Glass · Clear Direct Sun"),
-        LUNAR("Lunar Well",4,20,80,240,"Amethyst Shard · Open Night Sky"),
-        LIGHTNING("Resonance Lightning Rod",5,25,0,240,"Copper Ingot · Lightning Rod Above"),
-        SOUL("Soul Furnace",5,25,20,40,"Soul Phial · Soul Stitch"),
-        RECLAIMER("Resonance Reclaimer",5,30,0,0,"Enchanted Gear · Confirm to Reclaim"),
-        GEOTHERMAL("Geothermal Crucible",6,35,20,100,"Water Bucket · Natural Geothermal Vent"),
-        LEYLINE("Leyline Tap",6,35,40,120,"Amethyst Shard · Budding Amethyst Below");
+        DISTRIBUTOR("Resonance Distributor",3,0,0,"Compass · Change Port"),
+        SOLAR("Resonance Solar Collector",4,40,300,"Glass · Clear Direct Sun"),
+        LUNAR("Lunar Well",4,80,240,"Amethyst Shard · Open Night Sky"),
+        LIGHTNING("Resonance Lightning Rod",5,0,240,"Copper Ingot · Lightning Rod Above"),
+        SOUL("Soul Furnace",5,20,40,"Soul Phial · Soul Stitch"),
+        RECLAIMER("Resonance Reclaimer",5,0,0,"Enchanted Gear · Confirm to Reclaim"),
+        GEOTHERMAL("Geothermal Crucible",6,20,100,"Water Bucket · Natural Geothermal Vent"),
+        LEYLINE("Leyline Tap",6,40,120,"Amethyst Shard · Budding Amethyst Below");
         public final String label,hint;
-        public final int act,arcana,period,allowance;
-        Kind(String label,int act,int arcana,int period,int allowance,String hint){
-            this.label=label;this.act=act;this.arcana=arcana;this.period=period;this.allowance=allowance;this.hint=hint;
+        public final int act,period,allowance;
+        Kind(String label,int act,int period,int allowance,String hint){
+            this.label=label;this.act=act;this.period=period;this.allowance=allowance;this.hint=hint;
         }
         public String id(){return label.toLowerCase(Locale.ROOT).replace(' ','_');}
-        public boolean unlocked(int chapter,int skill){return chapter>=act && skill>=arcana;}
+        public boolean unlocked(int chapter){return chapter>=act;}
     }
     public record Conditions(boolean open,boolean day,boolean night,boolean dry,int moon,
                              boolean vent,boolean deposit){}

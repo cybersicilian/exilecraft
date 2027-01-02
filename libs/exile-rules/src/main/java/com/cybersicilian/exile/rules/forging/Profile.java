@@ -13,23 +13,11 @@ import java.util.Optional;
  *   <li>{@link #LEAF}: the weight carried forward to the point. Hits harder, swings slower.</li>
  *   <li>{@link #BROAD}: more metal behind the edge. Lasts longer, swings slower.</li>
  * </ul>
- * The four are Smithing's "basic profiles", open from level {@value #BASIC_LEVEL}; a later profile names its own level.
+ * Metal and part determine the available outlines. Preserve the order for existing parts.
  * Pure rule, no Minecraft.
  */
 public enum Profile {
-    STRAIGHT(1),
-    CURVED(1),
-    LEAF(1),
-    BROAD(1);
-
-    /** The Smithing level the basic profiles open at (skills/smithing.json: "basic profiles"). */
-    public static final int BASIC_LEVEL = 1;
-
-    private final int level;
-
-    Profile(int level) {
-        this.level = level;
-    }
+    STRAIGHT, CURVED, LEAF, BROAD;
 
     public String id() {
         return name().toLowerCase(Locale.ROOT);
@@ -42,16 +30,6 @@ public enum Profile {
             }
         }
         return Optional.empty();
-    }
-
-    /** The Smithing level a smith needs to draw this profile. */
-    public int level() {
-        return level;
-    }
-
-    /** Whether a smith of {@code smithing} levels can draw it: the straight part always, the rest from their level. */
-    public boolean open(int smithing) {
-        return this == STRAIGHT || smithing >= level;
     }
 
     /** Whether the tool leans by it: every profile but the straight one. */

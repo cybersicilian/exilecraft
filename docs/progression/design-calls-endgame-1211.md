@@ -210,7 +210,7 @@ is invented where a system exists.
 | Machine hum (sculk) | Fusing core, lit Energy Core, running reactor | Working collectors | `MachineHum` |
 | Clean rooms | The Starseed and the chaotic core fuse only in a clean room (`#exile_core:clean_room_products`), as AE2's processors are pressed | | `CleanRooms` |
 | Process cards and the Diary | Fusion core, injectors, Energy Core, pylon, crystals, reactor | Compressor, collectors, the tables | `exile_core/exile/hints/endgame.json`, Exile Compat lang |
-| Skills and acts | `recipe_skills` gates (Engineering), the ledger's acts | `recipe_skills/avaritia*.json` (65 and 75, hard) | § 3 |
+| Practice and Acts | Engineering practice, the ledger’s Acts | `recipe_skills/avaritia*.json` (ratings 65 and 75) | § 3 |
 | Advancements | Our tabs only; DE's HUD elements belong to its cut modular gear and never show | Avaritia's own tab is dropped by `AdvancementFilter` like every foreign tab | `tools/advancements/tabs` |
 | Panels and plates | Brass plate on the fusion core (catalyst in, product out, energy, injectors), Energy Core (stored, tier, flow) and reactor (temperature, saturation, shield, fuel); an empty hand on the plate opens the Dusk panel | Plates on the compressor (metal, fill) and collectors (progress, pile to take) | `compat/EndgamePanels` (`MachinePanels.addHost`) |
 | Bestiary | The Chaos Guardian (boss, Act 9) and its guardian withers; the Guardian is the Act 9 rung of the boss ladder (`boss/chaos_guardian`) | | `data/draconicevolution/exile/bestiary`, `boss_ladder/frontier.json` |

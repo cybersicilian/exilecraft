@@ -255,7 +255,7 @@ class AlchemyCauldronTest {
     }
 
     @Test
-    void effectCapIsThreeOrFourWithCompoundLore() {
+    void fourEffectsWithLongerDurationFromCompoundLore() {
         AlchemyMap dense = new AlchemyMap("d", "water", 10, 10,
                 List.of(node("a", 0, 1), node("b", 0, 2), node("c", 0, 3), node("d", 0, 4)), List.of(), List.of());
         AlchemyIngredient up1 = new AlchemyIngredient("up1", List.of(new Vec3(0, 1, 0)), null);
@@ -266,8 +266,64 @@ class AlchemyCauldronTest {
                 stirAll(c);
                 heatFull(c);
             }
-            assertEquals(lore ? 4 : 3, c.landings().size());
+            assertEquals(4, c.landings().size());
+            assertEquals(lore ? 1.3 : 1, c.result().orElseThrow().lasting(), 1e-9);
+            var card = AlchemyRecipeCard.of(c).orElseThrow();
+            for (int level : List.of(1, 20, 45, 70, 99, 1)) {
+                var brewer = new AlchemySkill.Brewer(level, false, false, 0.5 * level / 99, 0.4 * level / 99);
+                var replay = card.repeat(dense, CFG, brewer, ignored -> up1);
+                assertTrue(card.matches(replay));
+                assertEquals(brewer.lasting(), replay.result().orElseThrow().lasting(), 1e-9);
+                assertEquals(AlchemyFinish.Check.OK, AlchemyFinish.canAdd(List.of(AlchemyFinish.SPLASH),
+                        AlchemyFinish.RESONANT, BrewKind.DRAUGHT, false, AlchemySkill.FINISH_SLOTS));
+            }
         }
+    }
+
+    @Test
+    void recoverAnIntermediateCatchWithoutGainingTheAuthorsQualityOrExtraEffects() {
+        // The first field is just out of novice reach. Maximum reach would mix in the second.
+        var map = new AlchemyMap("dense", "water", 10, 10, List.of(
+                new AlchemyMap.Node("one", BrewKind.DRAUGHT, new Vec2(0, 6.05), 1, null, 5),
+                new AlchemyMap.Node("two", BrewKind.DRAUGHT, new Vec2(0, 6.11), 1, null, 5)), List.of(), List.of());
+        var maker = new AlchemySkill.Brewer(99, false, true, 0.2, 0.4);
+        var master = new AlchemyCauldron(map, CFG, maker);
+        master.add(NORTH5, 1);
+        stirAll(master);
+        heatFull(master);
+        var card = AlchemyRecipeCard.of(master).orElseThrow();
+        assertEquals(List.of("one"), card.effectIds());
+        for (double reach : new double[]{0.0, 0.5}) {
+            var hand = new AlchemySkill.Brewer(1, false, false, reach, 0);
+            var saved = card.repeat(map, CFG, hand, ALL::get);
+            assertTrue(card.matches(saved));
+            assertEquals(1, saved.brewer().level());
+            assertEquals(1, saved.result().orElseThrow().lasting(), 1e-9);
+            assertTrue(card.matches(AlchemyCauldron.replay(map, CFG, saved.brewer(), saved.steps(), ALL::get)));
+            var absent = new AlchemyRecipeCard(card.mapId(), card.steps(), card.kind(), List.of("missing"));
+            assertFalse(absent.matches(absent.repeat(map, CFG, hand, ALL::get)));
+            var wrong = new AlchemyRecipeCard(card.mapId(), card.steps(), BrewKind.FLASK, card.effectIds());
+            assertFalse(wrong.matches(saved));
+            assertFalse(AlchemySolver.makes(card, map, CFG, hand, Map.of()));
+        }
+    }
+
+    @Test
+    void legacyThreeEffectCardAndSavedBrewKeepTheirExactOrder() {
+        var dense = new AlchemyMap("d", "water", 10, 10,
+                List.of(node("a", 0, 5), node("b", 0, 5), node("c", 0, 5), node("d", 0, 5)), List.of(), List.of());
+        var old = new AlchemySkill.Brewer(1, false, false, 0, 0, false, false, 3);
+        var c = new AlchemyCauldron(dense, CFG, old);
+        c.add(NORTH5, 1);
+        stirAll(c);
+        heatFull(c);
+        var card = AlchemyRecipeCard.of(c).orElseThrow();
+        assertEquals(List.of("a", "b", "c"), card.effectIds());
+        var replay = card.repeat(dense, CFG, AlchemySkill.Brewer.of(1), ALL::get);
+        assertTrue(card.matches(replay));
+        assertEquals(3, replay.brewer().recordedLimit());
+        assertEquals(c.result(), AlchemyCauldron.replay(dense, CFG, replay.brewer(), replay.steps(), ALL::get).result());
+        assertFalse(new AlchemyRecipeCard("d", card.steps(), card.kind(), List.of("c", "b", "a")).matches(replay));
     }
 
     static AlchemyMap.Node node(String id, double x, double y) {

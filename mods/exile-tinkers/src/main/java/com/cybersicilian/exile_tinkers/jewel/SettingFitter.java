@@ -1,14 +1,9 @@
 package com.cybersicilian.exile_tinkers.jewel;
 
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile_core.data.ExileXp;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_tinkers.bridge.GemSetting;
 import com.cybersicilian.exile_tinkers.vise.ItemFitter;
-import dev.shadowsoffire.apotheosis.Apoth;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -53,13 +48,8 @@ public final class SettingFitter implements ItemFitter {
             return ItemStack.EMPTY;
         }
         held.remove(Jewelry.SET_GEM.get());
-        ExileXp.award(smith, Skill.GEMCUTTING, 3.0);
-        if (ExileSkills.level(smith, Skill.GEMCUTTING) >= GemSetting.WHOLE_PRY_LEVEL) {
-            return existing;
-        }
-        smith.level().playSound(null, smith.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS,
-                0.8F, 1.3F);
-        return new ItemStack(Apoth.Items.GEM_DUST);
+        GemSetting.trainPry(smith);
+        return existing;
     }
 
     @Override

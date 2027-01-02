@@ -1,19 +1,19 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 superbwarfare,superbwarfare:aa_12,AA-12,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:aa_12_blueprint,AA-12 Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:aircraft_catapult,Aircraft Catapult,block,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:aircraft_catapult,Aircraft Catapult,block,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:ak_12,AK-12,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:ak_12_blueprint,AK-12 Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:ak_47,AK-47,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:ak_47_blueprint,AK-47 Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:ammo_box,Ammo Box,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:ammo_box,Ammo Box,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:ammo_perk_data_chip,Ammo Perk Data Chip,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perks go to the vise
 superbwarfare,superbwarfare:ancient_cpu,Ancient CPU,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:annihilator_blueprint,Annihilator Energy Cannon Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:ap_bullet,AP Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:ap_head,Armor Piercing Warhead,item,4,steel,superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,tungsten rod swapped for steel
 superbwarfare,superbwarfare:aqua_bullet,Aqua Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
-superbwarfare,superbwarfare:armor_plate,Armor Plate,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: used while wearing chest armour: loads a bulletproof insert into the chestpiece (15 points at the default armour level, shown on the HUD), which soaks incoming damage until it is spent; vehicles are Act 9 and 10"
+superbwarfare,superbwarfare:armor_plate,Armor Plate,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: used while wearing chest armour: loads a bulletproof insert into the chestpiece (15 points at the default armour level, shown on the HUD), which soaks incoming damage until it is spent; vehicles are Act 9 and 10"
 superbwarfare,superbwarfare:artillery_indicator,Artillery Indicator,item,4,a spyglass and a monitor,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,marks where the mortars fall
 superbwarfare,superbwarfare:awm,AWM,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:awm_blueprint,AWM Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
@@ -37,7 +37,7 @@ superbwarfare,superbwarfare:c4_bomb,C4,item,3,explosives and a clock,,engineerin
 superbwarfare,superbwarfare:cannon_core,Cannon Core,item,5,steel and a precision mechanism,superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,gun action swapped for Create's precision mechanism
 superbwarfare,superbwarfare:cast_no_shadows,Cast No Shadows,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:catapult_controller,Catapult Controller,block,9,A wired stockpile switch inside an iron plate frame,exile:grand_assembly_table,engineering,,keep,none,,vehicles are Act 9 and 10; ring 6 recipe (#700)
-superbwarfare,superbwarfare:catapult_shuttle,Catapult Shuttle,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:catapult_shuttle,Catapult Shuttle,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:cell,Cell,item,3,"Cinnabar Dust, gold and iron",,engineering,,keep,none,,
 superbwarfare,superbwarfare:cemented_carbide_action,Cemented Carbide Action,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
 superbwarfare,superbwarfare:cemented_carbide_axe,Cemented Carbide Axe,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
@@ -97,12 +97,12 @@ superbwarfare,superbwarfare:engineering_plastic,Engineering Plastic,item,-,cut,,
 superbwarfare,superbwarfare:enlargement_research_module,Enlargement Research Module,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:epic_blueprint_data_chip,Epic Blueprint Data Chip,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:epic_material_pack,Epic Material Pack,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:extra_large_anti_ground_missile,Extra Large Anti Ground Missile,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:extra_large_anti_ground_missile,Extra Large Anti Ground Missile,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:fair_means,Fair Means,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:field_doctor,Field Doctor,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:firefly,Firefly,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:firing_parameters,Firing Parameters,item,4,a target block and paper,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
-superbwarfare,superbwarfare:flying_flare_ammo,Aircraft Flare Ammo,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,verb: an aircraft's decoy flares: the ammo its flare launcher spends (VehicleEntity); vehicles are Act 9 and 10
+superbwarfare,superbwarfare:flying_flare_ammo,Aircraft Flare Ammo,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,verb: an aircraft's decoy flares: the ammo its flare launcher spends (VehicleEntity); vehicles are Act 9 and 10
 superbwarfare,superbwarfare:fourth_times_charm,Fourth Time's The Charm,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:fumo_25,FuMO25 Fire Control Radar,block,-,cut,,,,cut,datapack,Exile fire control (CBC) and the artillery indicator,a second fire-control system
 superbwarfare,superbwarfare:functional_perk_data_chip,Functional Perk Data Chip,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perks go to the vise
@@ -128,8 +128,8 @@ superbwarfare,superbwarfare:he_bullet,Explosive Bullet,item,-,cut,,,,cut,datapac
 superbwarfare,superbwarfare:he_head,High Explosive Warhead,item,4,steel and explosives,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
 superbwarfare,superbwarfare:head_seeker,Head Seeker,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:heal_clip,Heal Clip,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
-superbwarfare,superbwarfare:heavy_ammo,Heavy Ammo,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: heavy machine-gun rounds for the speedboat, tanks and the HMG pickup (#1134); vehicles are Act 9 and 10"
-superbwarfare,superbwarfare:heavy_armament_module,Heavy Armament Module,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: a part of the heavy vehicles at the assembling table (A-10, AC-130H, the main battle tanks, the Mi-28 and the self-propelled guns); vehicles are Act 9 and 10"
+superbwarfare,superbwarfare:heavy_ammo,Heavy Ammo,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: heavy machine-gun rounds for the speedboat, tanks and the HMG pickup (#1134); vehicles are Act 9 and 10"
+superbwarfare,superbwarfare:heavy_armament_module,Heavy Armament Module,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: a part of the heavy vehicles at the assembling table (A-10, AC-130H, the main battle tanks, the Mi-28 and the self-propelled guns); vehicles are Act 9 and 10"
 superbwarfare,superbwarfare:high_energy_explosives,High Energy Explosives,item,3,"gunpowder (chemistry), sugar, sand",,engineering,,keep,none,,the traps' charge
 superbwarfare,superbwarfare:high_impact_reserves,High Impact Reserves,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:hk_416,HK-416,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
@@ -160,23 +160,23 @@ superbwarfare,superbwarfare:k_98_blueprint,KAR-98K Blueprint,item,-,cut,,,,cut,d
 superbwarfare,superbwarfare:kill_clip,Kill Clip,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:killing_tally,Killing Tally,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:knife,Knife,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
-superbwarfare,superbwarfare:large_aerial_bomb,Large Aerial Bomb,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:large_anti_air_missile,Large Anti Air Missile,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:large_anti_ground_missile,Large Anti Ground Missile,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:large_aerial_bomb,Large Aerial Bomb,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:large_anti_air_missile,Large Anti Air Missile,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:large_anti_ground_missile,Large Anti Ground Missile,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:large_battery_pack,Large Battery Pack,item,-,cut,,,,cut,datapack,superbwarfare:small_battery_pack (9 and 36),a bigger number of the same pack
 superbwarfare,superbwarfare:large_motor,Large Motor,item,7,one item: oritech:motor,superbwarfare:vehicle_assembling_table,,,merge,datapack,oritech:motor,one item per material (Almost Unified)
-superbwarfare,superbwarfare:large_propeller,Large Propeller,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: a part of the AH-6, Ju-87, Mi-28 and speedboat at the assembling table; vehicles are Act 9 and 10"
-superbwarfare,superbwarfare:large_shell_ap,Large Caliber Armor Piercing Shell,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:large_shell_cm,Large Caliber Cluster Munitions Shell,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:large_shell_gs,Large Caliber Grapeshot Shell,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:large_shell_he,Large Caliber High Explosive Shell,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:large_shell_wp,Large Caliber White Phosphorus Shell,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:large_propeller,Large Propeller,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: a part of the AH-6, Ju-87, Mi-28 and speedboat at the assembling table; vehicles are Act 9 and 10"
+superbwarfare,superbwarfare:large_shell_ap,Large Caliber Armor Piercing Shell,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:large_shell_cm,Large Caliber Cluster Munitions Shell,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:large_shell_gs,Large Caliber Grapeshot Shell,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:large_shell_he,Large Caliber High Explosive Shell,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:large_shell_wp,Large Caliber White Phosphorus Shell,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:laser_unit,Laser Unit,item,9,"diamond, steel, amethyst",exile:grand_assembly_table,engineering,,keep,none,,verb: the emitter: nine build the Wave-Force Tower and thirty-two the Annihilator at the assembling table; the Wave-Force tower's and Annihilator's emitter; ring 6 recipe (#700)
 superbwarfare,superbwarfare:lead_block,Lead Block,block,2,one item: chemlib:lead_metal_block,,,,merge,datapack,chemlib:lead_metal_block,one item per material (Almost Unified)
 superbwarfare,superbwarfare:lead_ingot,Lead Ingot,item,2,one item: chemlib:lead_ingot,,,,merge,datapack,chemlib:lead_ingot,one item per material (Almost Unified)
 superbwarfare,superbwarfare:legendary_blueprint_data_chip,Legendary Blueprint Data Chip,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:legendary_material_pack,Legendary Material Pack,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:light_armament_module,Light Armament Module,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:light_armament_module,Light Armament Module,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:longer_wire,Longer Wire,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:lucky_container,Lucky Container,block,-,cut,,,,cut,datapack,"nothing (test, joke or creative items)",
 superbwarfare,superbwarfare:lunge_mine,Lunge Mine,item,-,cut,,,,cut,datapack,exile_core:clay_grenade,"one grenade (Exile Core's clay grenade, Act 1)"
@@ -199,18 +199,18 @@ superbwarfare,superbwarfare:magnificent_howl,Magnificent Howl,item,-,cut,,,,cut,
 superbwarfare,superbwarfare:marlin,Marlin-1894,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:marlin_blueprint,Marlin-1894 Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:medical_kit,Medical Kit,item,-,cut,,,,cut,datapack,First Aid and the medic role,healing is First Aid's
-superbwarfare,superbwarfare:medium_aerial_bomb,Medium Aerial Bomb,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:medium_anti_air_missile,Medium Anti Air Missile,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:medium_aerial_bomb,Medium Aerial Bomb,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:medium_anti_air_missile,Medium Anti Air Missile,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:medium_anti_ground_missile,Medium Anti Ground Missile,item,5,"a warhead, seeker and missile engine",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,TOW round; recipe was a Javelin missile
-superbwarfare,superbwarfare:medium_armament_module,Medium Armament Module,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:medium_armament_module,Medium Armament Module,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:medium_battery_pack,Medium Battery Pack,item,-,cut,,,,cut,datapack,superbwarfare:small_battery_pack (9 and 36),a bigger number of the same pack
 superbwarfare,superbwarfare:medium_rocket_ap,Medium Caliber Armor Piercing Rocket,item,4,its recipe,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
 superbwarfare,superbwarfare:medium_rocket_cm,Medium Caliber Cluster Munitions Rocket,item,4,its recipe,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
 superbwarfare,superbwarfare:medium_rocket_he,Medium Caliber High Explosive Rocket,item,4,its recipe,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
-superbwarfare,superbwarfare:medium_shell_aa,Medium Caliber Anti Air Shells,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:medium_shell_ap,Medium Caliber Armor Piercing Shells,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:medium_shell_gs,Medium Caliber Grapeshot Shells,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:medium_shell_he,Medium Caliber High Explosive Shells,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:medium_shell_aa,Medium Caliber Anti Air Shells,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:medium_shell_ap,Medium Caliber Armor Piercing Shells,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:medium_shell_gs,Medium Caliber Grapeshot Shells,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:medium_shell_he,Medium Caliber High Explosive Shells,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:micro_missile,Micro Missile,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:military_shovel,Military Shovel,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:minigun,M134 Minigun,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
@@ -272,7 +272,7 @@ superbwarfare,superbwarfare:reforging_table,Gun Reforge Table,block,-,cut,,,,cut
 superbwarfare,superbwarfare:regeneration,Regeneration,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:repair_tool,Repair Tool,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:rgo_grenade,RGO Grenade,item,-,cut,,,,cut,datapack,exile_core:clay_grenade,"one grenade (Exile Core's clay grenade, Act 1)"
-superbwarfare,superbwarfare:rifle_ammo,Rifle Ammo,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: rifle-calibre rounds for the vehicles' machine guns (LAV-25, Bradley, BMP-2, T-90A and others; #1134); vehicles are Act 9 and 10"
+superbwarfare,superbwarfare:rifle_ammo,Rifle Ammo,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: rifle-calibre rounds for the vehicles' machine guns (LAV-25, Bradley, BMP-2, T-90A and others; #1134); vehicles are Act 9 and 10"
 superbwarfare,superbwarfare:rifle_ammo_box,Rifle Ammo Box,item,9,30 rifle rounds and two iron plates,superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,Assembled at the vehicle table
 superbwarfare,superbwarfare:riot_bullet,Riot Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:rpg,RPG-7,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
@@ -299,11 +299,11 @@ superbwarfare,superbwarfare:silver_block,Silver Block,block,2,one item: chemlib:
 superbwarfare,superbwarfare:silver_bullet,Silver Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:silver_ingot,Silver Ingot,item,2,one item: chemlib:silver_ingot,,,,merge,datapack,chemlib:silver_ingot,one item per material (Almost Unified)
 superbwarfare,superbwarfare:silver_ore,Silver Ore,block,-,cut,,,,cut,datapack,the pack's ores (datapacks/exile-ores),biome modifier off
-superbwarfare,superbwarfare:skin_spray,Skin Spray,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:skin_spray,Skin Spray,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:sks,SKS,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:sks_blueprint,SKS Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:slime_covered_leather,Slime Covered Leather,item,-,cut,,,,cut,datapack,the pack's plastic (Act 7),one plastic
-superbwarfare,superbwarfare:small_aerial_bomb,Small Aerial Bomb,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:small_aerial_bomb,Small Aerial Bomb,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:small_battery_pack,Small Battery Pack,item,5,"copper, lithium, glass and Cinnabar Dust",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,verb: the one battery pack: a part of the vehicles and powered emplacements at the assembling table; lithium cell (material-roles C15); the four-battery recipe is removed; the one battery pack
 superbwarfare,superbwarfare:small_container,Small Container,block,4,made by the assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
 superbwarfare,superbwarfare:small_rocket,Small Caliber Rocket,item,4,"copper, explosives, grain",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,Type-63 rounds
@@ -331,7 +331,7 @@ superbwarfare,superbwarfare:superb_item_interface,Superb Item Interface,block,4,
 superbwarfare,superbwarfare:superb_material_pack,Superb Material Pack,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:svd,SVD,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:svd_blueprint,SVD Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:swarm_drone,Swarm Drone,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:swarm_drone,Swarm Drone,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:t_baton,T-Baton,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:tactical_terminal,Personal Tactical Terminal,item,9,monitor and IFF with a cell and a precision mechanism,superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,Assembled at the vehicle table
 superbwarfare,superbwarfare:target_deployer,Target,item,-,cut,,,,cut,datapack,"nothing (test, joke or creative items)",
@@ -341,11 +341,11 @@ superbwarfare,superbwarfare:taser_blueprint,TASER Blueprint,item,-,cut,,,,cut,da
 superbwarfare,superbwarfare:taser_electrode,Taser Electrode,item,-,cut,,,,cut,datapack,Iron's Arms and CGS rounds,ammunition for cut guns
 superbwarfare,superbwarfare:thermal_imaging_goggles,Thermal Imaging Goggles,item,-,cut,,,,cut,datapack,Tinkers armor and the accessory pool,gear rule
 superbwarfare,superbwarfare:tm_62,TM-62 Anti-tank Mine,item,-,cut,,,,cut,datapack,superbwarfare:claymore_mine,anti-tank mines: no raider drives a vehicle
-superbwarfare,superbwarfare:tow_bar,Tow Bar,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,verb: right-click a catapult shuttle: hooks an aircraft to it for the launch; vehicles are Act 9 and 10
-superbwarfare,superbwarfare:towline,Towline,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:tow_bar,Tow Bar,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,verb: right-click a catapult shuttle: hooks an aircraft to it for the launch; vehicles are Act 9 and 10
+superbwarfare,superbwarfare:towline,Towline,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:trachelium,"""Trachelium-Caeruleum""",item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:trachelium_blueprint,TRACHELIUM Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:track,Track,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:track,Track,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:transcript,Transcript,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:tungsten_block,Tungsten Block,block,9,one item: #c:storage_blocks/tungsten,superbwarfare:vehicle_assembling_table,,,merge,datapack,#c:storage_blocks/tungsten,one item per material (Almost Unified)
 superbwarfare,superbwarfare:tungsten_ingot,Tungsten Ingot,item,9,one item: chemlib:tungsten_ingot,superbwarfare:vehicle_assembling_table,,,merge,datapack,chemlib:tungsten_ingot,one item per material (Almost Unified)
@@ -357,11 +357,11 @@ superbwarfare,superbwarfare:us_helmet_pasgt,US PASGT Helmet,item,-,cut,,,,cut,da
 superbwarfare,superbwarfare:vector,Vector,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:vector_blueprint,Vector Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:vehicle_assembling_table,Vehicle Assembling Table,block,4,steel and a crafting stump,exile:workbench,engineering,,recipe,datapack,,"verb: the bench that assembles emplacements, vehicles and their parts (recipe type superbwarfare:vehicle_assembling); the emplacement and vehicle bench"
-superbwarfare,superbwarfare:vehicle_damage_analyzer,Vehicle Damage Analyzer,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:vehicle_damage_analyzer,Vehicle Damage Analyzer,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:vehicle_deployer,Vehicle Deployer,block,9,deployer and item interface with an Oritech motor and steel,superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,Assembled at the vehicle table
 superbwarfare,superbwarfare:vehicle_gun,Vehicle Gun,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
-superbwarfare,superbwarfare:vehicle_key,Vehicle Key,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:vehicle_reset_kit,Vehicle Reset Kit,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:vehicle_key,Vehicle Key,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:vehicle_reset_kit,Vehicle Reset Kit,item,9,The assembling table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:vehicle_smoke_ammo,Vehicle Smoke Ammo,item,9,an M18,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: the tanks' smoke decoy launchers (T-90A, M1A2, ZTZ-99A and others); also folds back from an M18 (#1134)"
 superbwarfare,superbwarfare:virtual_blueprint_data_chip,Virtual Blueprint Data Chip,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:virtual_material_pack,Virtual Material Pack,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"

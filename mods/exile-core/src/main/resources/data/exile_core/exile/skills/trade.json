@@ -29,7 +29,7 @@
     },
     {
       "level": 20,
-      "text": "ring 4; see each townsperson's mood toward you"
+      "text": "see each townsperson's mood toward you"
     },
     {
       "level": 30,
@@ -37,15 +37,11 @@
     },
     {
       "level": 45,
-      "text": "ring 5; place standing orders with a merchant"
+      "text": "place standing orders with a merchant"
     },
     {
       "level": 60,
       "text": "open a market stall that sells for you while you're away"
-    },
-    {
-      "level": 70,
-      "text": "ring 6"
     },
     {
       "level": 99,

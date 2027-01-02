@@ -37,7 +37,7 @@ final class WandPanel {
     private List<ItemStack> cuts=List.of();
     private boolean saved, confirming;
     private Part part=Part.APPRENTICE_FOCUS;
-    private String name="",position="",writing="",casting="";
+    private String name="",position="",circleHint="",casting="";
 
     private static List<Integer> choices(Player player) {
         var order=new ArrayList<Integer>();
@@ -75,7 +75,7 @@ final class WandPanel {
         frame=VesselHolder.inspect(wand.copy());
         result=null;
         var ink=FlightPages.spell(draft.page());
-        writing="";
+        circleHint="";
         if(ink.isPresent()){
             int highest=draft.flight().circle(ArsCards.circle(ink.get()));
             for(var pageToBind:draft.seals().values()){
@@ -83,7 +83,7 @@ final class WandPanel {
                 if(seal.isEmpty()){highest=0;break;}
                 highest=Math.max(highest,ArsCards.circle(seal.get()));
             }
-            if(highest>0)writing=advice("Arcana",highest);
+            if(highest>0)circleHint="\nHighest Circle · "+highest;
         }
         casting="";
         catalogue=List.of(); cuts=List.of();
@@ -94,7 +94,7 @@ final class WandPanel {
             int price=saved?Spellforge.data(book).getInt("price"):0;
             result=WandBook.preview(player,wand.copy(),draft,price);
             if(result.report()!=null && result.report().load().power()>0)
-                casting=advice("Channeling",result.report().load().power());
+                casting=castingAdvice(result.report().load().power());
             if(!player.isCreative() && result.fits() && (frame.build().act()>inputs.act
                     || result.report()!=null && result.report().load().schools().stream().anyMatch(s -> s.openAct()>inputs.act)))
                 result=new WandCheck.Result(result.report(),Problem.LOCKED);
@@ -104,12 +104,12 @@ final class WandPanel {
         }
         return true;
     }
-    private static String advice(String skill,int circle){
-        return WandLoad.training(circle).map(t->"\n"+skill+" "+t.first()+
+    private static String castingAdvice(int circle){
+        return WandLoad.training(circle).map(t->"\nChanneling "+t.first()+
                 (t.first()==t.normal()?"":" with overreach · "+t.normal()+" normally"))
                 .orElse("\nAbove Circle "+Circles.MAX+" · Split this draw");
     }
-    String writeAdvice(){return writing;}
+    String circleHint(){return circleHint;}
     int selected(){return selected;}
     private String choice(){return position.isEmpty()?name:position+" · "+name;}
     void badge(Gilt button){badge=button;}
@@ -145,7 +145,7 @@ final class WandPanel {
             case COMPLEXITY -> "Fit a better conduit";
             case PARALLEL -> "Stagger casts or fit a conduit";
             case SCHOOLS -> "Change focus crystal";
-            case LOCKED -> "Check act and skills";
+            case LOCKED -> "Check act and schools";
             default -> result.problem().remedy;
         };
         if(confirming)return "Move whole book? Enter";
@@ -163,7 +163,7 @@ final class WandPanel {
                     +"\nSockets · "+r.sockets()+"/"+r.limits().sockets();
             if(!result.fits())tip+="\n"+result.problem().remedy;
         }
-        return tip+writing+casting+"\nK · Check Wand   [ ] · Select   U · Upgrades\nFree preview · Server checks skills and glyphs.";
+        return tip+circleHint+casting+"\nK · Check Wand   [ ] · Select   U · Upgrades\nFree preview · Check the book, glyphs and schools.";
     }
     private Row amount(String name,int need,int limit,String hint){
         return new Row(name,need+" / "+limit,need<=limit,hint);
@@ -175,7 +175,7 @@ final class WandPanel {
         String required=schools(use.schools(),"None");
         return List.of(
             amount("Slots",report.slots(),cap.slots(),"One slot for this book plus the existing cards."),
-            amount("Power",use.power(),cap.power(),"Combined circles per draw / focus limit."+writing+casting+"\nBook, glyph and school gates still apply."),
+            amount("Power",use.power(),cap.power(),"Combined circles per draw / focus limit."+circleHint+casting+"\nBook, glyph and school gates still apply."),
             amount("Complexity",use.complexity(),cap.complexity(),"Glyphs, modifiers and logic / conduit limit."),
             amount("Parallel",use.parallel(),cap.parallel(),"Simultaneous casts / conduit channels."),
             new Row("Resonance",use.resonance()+" / "+(inputs.creative?"∞":available),!shortOnMana(),

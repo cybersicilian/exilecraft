@@ -9,11 +9,10 @@ final class ResonanceSourcesTest {
     static Conditions sky(int phase){return new Conditions(true,false,true,true,phase,false,false);}
     static final Conditions SUN=new Conditions(true,true,false,true,0,false,false);
     static final Conditions AIR=new Conditions(false,false,false,false,0,false,false);
-    @Test void gatedByBothRequirements(){
+    @Test void placementFollowsTheAct(){
         for(var k:Kind.values()){
-            assertTrue(k.unlocked(k.act,k.arcana));
-            assertFalse(k.unlocked(k.act-1,k.arcana+60));
-            assertFalse(k.unlocked(9,k.arcana-1));
+            assertTrue(k.unlocked(k.act));
+            assertFalse(k.unlocked(k.act-1));
         }
     }
     @Test void moonAndSunHaveDifferentClocks(){

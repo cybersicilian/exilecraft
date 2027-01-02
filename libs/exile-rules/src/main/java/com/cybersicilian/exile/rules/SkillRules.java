@@ -1,12 +1,10 @@
 package com.cybersicilian.exile.rules;
 
 /**
- * Small skill rules from the Skills and perks tab: grid rings by tier level, firsts and combat level gaps. Nothing
+ * Small skill rules from the Skills and perks tab: firsts and combat level gaps. Nothing
  * temporarily boosts a skill level (third draft).
  */
 public final class SkillRules {
-    /** Tier levels 20, 45 and 70 open grid rings 4, 5 and 6 at the skill's stations; below 20 the ring cap is 3. */
-    public static final int[] TIER_LEVELS = {20, 45, 70};
     /** The first time you make an item, cook a dish, fill a bestiary stage or catch a species pays five times. */
     public static final double FIRST_MULTIPLIER = 5.0;
     /** Legendary: a skill at 99 drops back to this level. */
@@ -32,13 +30,6 @@ public final class SkillRules {
         if (logs <= 0 || xpPerLog <= 0) return 0;
         int counted = Math.min(logs, FELLING_XP_LOG_CAP);
         return xpPerLog * (counted <= 16 ? counted : 16 + 4 * (Math.sqrt(counted) - 4));
-    }
-
-    /** The grid ring cap a skill's base level gives at its stations (3 to 6). */
-    public static int ringCap(int baseLevel) {
-        int ring = 3;
-        for (int tier : TIER_LEVELS) if (baseLevel >= tier) ring++;
-        return ring;
     }
 
     /**

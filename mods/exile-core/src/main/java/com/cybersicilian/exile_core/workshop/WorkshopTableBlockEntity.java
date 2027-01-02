@@ -8,7 +8,6 @@ import com.cybersicilian.exile_core.storage.Shelf;
 import com.cybersicilian.exile_core.storage.TableShelf;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.api.MachineUpgradeHost;
@@ -54,7 +53,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 
 /**
  * A workshop's table (docs/workshops.md, docs/workshops-in-the-world.md). It plans every batch: a recipe needs its
- * appliance kinds in the room and a grid ring the worker's skill reaches; making it takes the ingredients from the
+ * appliance kinds in the room; making it takes the ingredients from the
  * worker, the <i>in</i> crates touching the table and the room's storage, spends calories, and hands the batch to an
  * idle Core appliance it needs (#1156), which works it, takes strokes and shows when it is done. A batch whose
  * appliances are all other mods' stays on the table and pops out on top, as before. Right-click opens the recipe rack
@@ -78,8 +77,6 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     }
 
     private final com.cybersicilian.exile_core.part.PartState parts = new com.cybersicilian.exile_core.part.PartState(1);
-    /** A worker's ring cap when no worker is known yet (a townsperson's next step); {@link #start} checks the real one. */
-    static final int ANY_RING = 6;
     /** How often the bench's plate is read again (#2589): it scans the room, so slower than a machine's. */
     private static final int PLATE_TICKS = 2 * MachinePlates.REFRESH_TICKS;
 
@@ -144,15 +141,11 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
                 s -> s.getBlock() instanceof WorkshopTableBlock t && t.domain().equals(d.id()), d.maxBlocks(), d.heat());
     }
 
-    static int ringCap(Worker who, WorkshopDomains.Domain d) {
-        return SkillRules.ringCap(who.level(Skill.named(d.skill())));
-    }
-
-    /** What this workshop can make for a worker with this ring cap, in id order. */
-    List<WorkshopRecipes.Recipe> makeable(Workshop.Layout workshop, int ringCap) {
+    /** Every recipe supported by this room, in id order. */
+    List<WorkshopRecipes.Recipe> makeable(Workshop.Layout workshop) {
         List<WorkshopRecipes.Recipe> out = new ArrayList<>();
         for (WorkshopRecipes.Recipe r : WorkshopRecipes.WORKSHOPS.all(domain().id())) {
-            if (Workshop.check(workshop, r.needs(), r.ring(), ringCap) == Workshop.Verdict.OK) out.add(r);
+            if (Workshop.check(workshop, r.needs()) == Workshop.Verdict.OK) out.add(r);
         }
         return out;
     }
@@ -161,7 +154,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
 
     void openRack(ServerPlayer player) {
         Workshop.Layout w = scan();
-        WorkshopRack.open(player, worldPosition, makeable(w, ringCap(Worker.of(player), domain())),
+        WorkshopRack.open(player, worldPosition, makeable(w),
                 WorkshopScanner.sources(level, w, player, worldPosition));
     }
 
@@ -221,8 +214,8 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         if (!(level instanceof ServerLevel sl)) return false;
         WorkshopDomains.Domain d = domain();
         Workshop.Layout w = scan();
-        if (Workshop.check(w, r.needs(), r.ring(), ringCap(who, d)) != Workshop.Verdict.OK) {
-            if (loud) who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));   // an appliance is missing, or the grid is too big
+        if (Workshop.check(w, r.needs()) != Workshop.Verdict.OK) {
+            if (loud) who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));   // an appliance is missing
             return false;
         }
         Optional<ServerPlayer> player = who.asPlayer();
@@ -244,7 +237,8 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
         WorkshopCraft.take(r, sources, false, who::receive, taken::add);
         player.ifPresent(p -> com.cybersicilian.exile_core.skills.Precision.spareBatch(p, d.id(), taken, who::receive));   // Measure Twice
         double seconds = Workshop.workSeconds(r.seconds(), w, d.speedPerKind(), d.minTimeFactor())
-                * Workshop.timeFactor(w, r.needs(), d.boosts());
+                * Workshop.timeFactor(w, r.needs(), d.boosts())
+                * Workshop.workFactor(r.ring(), who.level(Skill.named(d.skill())));
         if (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_TIME, id -> ExileSkills.has(player.get(), id))) seconds /= 2;
         UpgradeStats ups = upgrades.read(sl, this);   // standing against the table (#2406)
         seconds *= ups.workTime();
@@ -310,7 +304,7 @@ public final class WorkshopTableBlockEntity extends BlockEntity implements RackH
     @Nullable
     private WorkshopRecipes.Recipe order(Workshop.Layout w) {
         if (!(level instanceof ServerLevel sl)) return null;
-        return WorkshopCraft.ordered(sl, worldPosition, makeable(w, ANY_RING)).orElse(null);
+        return WorkshopCraft.ordered(sl, worldPosition, makeable(w)).orElse(null);
     }
 
     private boolean startable(WorkshopRecipes.Recipe r, Workshop.Layout w) {

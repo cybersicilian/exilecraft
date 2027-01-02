@@ -2,8 +2,8 @@ package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
 import com.cybersicilian.exile.rules.alchemy.AlchemyCauldron;
-import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.cue.Why;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
@@ -35,7 +35,7 @@ import net.neoforged.neoforge.registries.DataPackRegistryEvent;
  * @param result   the item id each steeped item becomes
  * @param count    how many of {@code result} each steeped item gives
  * @param most     how many items one pot steeps: a brew is spent by it; plain water loses a third
- * @param level    the Alchemy level it needs
+ * @param level    training rating for a half-sized extra batch in the same pot
  */
 public record Steeping(String input, String pot, int minGrade, String result, int count, int most, int level) {
     public static final ResourceKey<Registry<Steeping>> REGISTRY =
@@ -78,9 +78,9 @@ public record Steeping(String input, String pot, int minGrade, String result, in
     }
 
     /**
-     * Steeps what {@code stack} holds in the cauldron, if a recipe takes it and fits the pot: up to {@code most} items go
+     * Steeps what {@code stack} holds in the cauldron, if a recipe takes it and fits the pot: up to the batch capacity in items go
      * in and their results come out to the player; a brew is spent, plain water loses a third. Returns whether the use
-     * was a steeping one (a refusal for want of Alchemy included), so the cauldron's other uses are skipped.
+     * was a steeping one, so the cauldron's other uses are skipped.
      */
     static boolean steep(ServerPlayer player, AlchemistCauldronBlockEntity be, ItemStack stack, BlockPos pos) {
         if (stack.isEmpty()) return false;
@@ -90,11 +90,9 @@ public record Steeping(String input, String pot, int minGrade, String result, in
             if (!s.takes(stack) || !s.fits(be)) continue;
             Item out = BuiltInRegistries.ITEM.getOptional(ResourceLocation.tryParse(s.result())).orElse(null);
             if (out == null) continue;
-            if (AlchemyPlayers.level(player) < s.level()) {
-                Cue.no(player, pos, Why.UNSKILLED);
-                return true;
-            }
-            int n = Math.min(stack.getCount(), s.most());
+            int capacity = s.most();
+            if (s.level() > 0 && AlchemyPlayers.level(player) >= s.level()) capacity += (capacity + 1) / 2;
+            int n = Math.min(stack.getCount(), capacity);
             if (!player.getAbilities().instabuild) stack.shrink(n);
             ItemStack made = new ItemStack(out, n * s.count());
             while (!made.isEmpty()) {
@@ -105,6 +103,10 @@ public record Steeping(String input, String pot, int minGrade, String result, in
             else be.reset();
             player.level().playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.5f, 0.8f);
             player.level().playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.4f, 0.7f);
+            if (!player.getAbilities().instabuild) {
+                ExileXp.awardFirst(player, Skill.ALCHEMY, n * (WATER.equals(s.pot()) ? 2 : 5 * s.minGrade()),
+                        "steep:" + s.pot() + ":" + s.result());
+            }
             return true;
         }
         return false;

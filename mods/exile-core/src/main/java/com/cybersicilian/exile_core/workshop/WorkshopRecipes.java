@@ -35,7 +35,7 @@ import net.minecraft.world.item.ItemStack;
  * {@code smoke} (air pollution put into the chunk per batch, as a lit furnace adds about 2 a minute) and {@code perks}
  * (a skill node id to what it does to this recipe: {@code half_time}, {@code one_more} result, {@code half_smoke}).
  * An ingredient is an {@code item} or a {@code tag}; {@code needs} are the workshop's appliance kinds; {@code ring} is
- * the grid ring (3 to 6), which comes with the workshop's skill. A recipe whose result or an ingredient item isn't
+ * a complexity rating used for time savings. A recipe whose result or an ingredient item isn't
  * installed is skipped.
  */
 public final class WorkshopRecipes extends SimpleJsonResourceReloadListener {

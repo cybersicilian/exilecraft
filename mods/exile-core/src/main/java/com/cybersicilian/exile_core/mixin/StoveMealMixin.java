@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.mixin;
 
 import com.cybersicilian.exile_core.contamination.LandContamination;
 import com.cybersicilian.exile_core.food.GrownWhere;
-import com.cybersicilian.exile_core.food.Vessels;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Share;
@@ -11,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -25,11 +23,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * The soft Cooking gate on Farm & Charm's stove (#1085), as on the Farmer's Delight pot: a dish the pacing keys name
- * (Candlelight's stove dishes, fine dining) may botch for a cook below its level as it leaves the stove; the dish is
- * taken back from the output slot, its ingredients spent. The stove's {@code craft} takes the mod's own recipe class,
- * so the dish is read from the output slot (before and after) and its recipe found by result
- * ({@link Vessels#machineRecipe}). Only vanilla types are named; Pseudo, {@code require = 0}: skipped without the mod.
  * The dish carries what its ingredients carried, the toxin load (#2456) and the contamination load (#2797), pooled over
  * the output stack, whose match check ignores both so a loaded and a clean dish of a kind never stall the stove; a grill
  * slot's cooked item keeps its raw item's loads (#2811).
@@ -37,11 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "net.satisfy.farm_and_charm.core.block.entity.StoveBlockEntity")
 abstract class StoveMealMixin extends BlockEntity {
-    private static final ResourceLocation STOVE = ResourceLocation.fromNamespaceAndPath("farm_and_charm", "stove");
-
     private StoveMealMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
-
-    @Unique private boolean exile$lost;
 
     @Inject(method = "craft", at = @At("HEAD"))
     private void exile$reset(CallbackInfo ci, @Share("before") LocalRef<ItemStack> before) {
@@ -49,16 +38,10 @@ abstract class StoveMealMixin extends BlockEntity {
     }
 
     @Inject(method = "craft", at = @At(value = "INVOKE_ASSIGN",
-            target = "Lnet/satisfy/farm_and_charm/core/block/entity/StoveBlockEntity;generateOutputItem(Lnet/satisfy/farm_and_charm/core/recipe/StoveRecipe;Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack;"),
-            cancellable = true)
+            target = "Lnet/satisfy/farm_and_charm/core/block/entity/StoveBlockEntity;generateOutputItem(Lnet/satisfy/farm_and_charm/core/recipe/StoveRecipe;Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack;"))
     private void exile$outputBefore(CallbackInfo ci, @Share("before") LocalRef<ItemStack> before,
-                                    @Share("slots") LocalRef<ItemStack[]> slots,
-                                    @com.llamalad7.mixinextras.sugar.Local(ordinal=0) ItemStack dish) {
+                                    @Share("slots") LocalRef<ItemStack[]> slots) {
         if (level == null || level.isClientSide() || !((Object) this instanceof Container c)) return;
-        var recipe = Vessels.machineRecipe(level, STOVE, dish);
-        var outcome = recipe == null ? Vessels.Outcome.MADE : Vessels.outcome(this,recipe);
-        exile$lost = outcome == Vessels.Outcome.LOST;
-        if (outcome == Vessels.Outcome.SAVED) { ci.cancel(); return; }
         before.set(c.getItem(0).copy());
         ItemStack[] all = new ItemStack[c.getContainerSize()];   // what the craft takes is read off the slots after it
         for (int i = 0; i < all.length; i++) all[i] = c.getItem(i).copy();
@@ -93,10 +76,6 @@ abstract class StoveMealMixin extends BlockEntity {
         ItemStack was = before.get();
         int made = out.getCount() - (ItemStack.isSameItem(out, was) ? was.getCount() : 0);
         if (made <= 0) return;
-        if (exile$lost) {
-            out.shrink(made);
-            return;
-        }
         List<ItemStack> taken = taken(c, slots.get());
         GrownWhere.carryBatch(out, GrownWhere.total(taken), made);   // tainted ingredients taint the dish, pooled (#2811)
         LandContamination.carryBatch(out, LandContamination.total(taken), made);   // hot ones load it (#2811)

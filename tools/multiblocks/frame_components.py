@@ -169,7 +169,7 @@ def ledger(records):
         station = 'workbench' if act < 5 else 'engineering_bench'
         station = engineering.station(name, station)
         rows.writerow(['exile_core', 'exile_core:'+name, title(name), 'block', act,
-                       f"{skill.title()} {level} at the {station.replace('_', ' ')}", 'exile:'+station,
+                       f"At the {station.replace('_', ' ')}", 'exile:'+station,
                        skill, level, 'recipe', 'datapack', '', f"Build the {title(family)}. Tune for {EFFECT[part['effect']]}."])
     return buf.getvalue()
 

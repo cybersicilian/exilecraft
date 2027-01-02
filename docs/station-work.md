@@ -100,7 +100,7 @@ Built in #693:
   - This differs from the plan above, which had the planner lay a whole set per stroke. One at a time, a short supply
     shows exactly which ingredients are missing.
   - Anything else on the grid (a player's things) blocks the station until it is cleared.
-- **Crafting:** one stroke is one craft, and a skill-gated recipe (`RecipeSkills`) needs the worker at its level.
+- **Crafting** takes one stroke per craft. A valid layout works for every worker. The recipe sets the trade it trains.
   - Remainders, such as an emptied bucket, go to the out crate.
   - A Cooking station's dish gets its batch-day stamp.
   - The result lies on the station (worktop slot `made`) until a `Take` moves it into the out crate. A player's

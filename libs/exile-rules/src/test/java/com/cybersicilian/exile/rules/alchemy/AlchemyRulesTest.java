@@ -32,10 +32,10 @@ class AlchemyRulesTest {
         assertFalse(AlchemySkill.previewsPath(9));
         assertTrue(AlchemySkill.previewsPath(10));
         assertEquals(1.0, AlchemySkill.Brewer.of(30).catchMultiplier(), 1e-9, "no step at 30; the flat bonus widens");
-        assertEquals(1, AlchemySkill.finishingSlots(1, false));
-        assertEquals(2, AlchemySkill.finishingSlots(45, false));
-        assertEquals(3, AlchemySkill.finishingSlots(85, false));
-        assertEquals(4, AlchemySkill.finishingSlots(90, true));
+        assertEquals(4, AlchemySkill.FINISH_SLOTS);
+        assertEquals(0.0, AlchemySkill.finishSaving(1, false, 2));
+        assertEquals(0.25, AlchemySkill.finishSaving(99, false, 2));
+        assertEquals(1.0, AlchemySkill.finishSaving(99, true, 4));
         assertEquals(0, AlchemySkill.gradeBonus(59));
         assertEquals(1, AlchemySkill.gradeBonus(60));
         assertFalse(AlchemySkill.canMasterwork(98));

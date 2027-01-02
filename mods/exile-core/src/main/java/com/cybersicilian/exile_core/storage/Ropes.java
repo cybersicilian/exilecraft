@@ -4,9 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile.rules.Pos;
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stockpiles;
-import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
@@ -42,7 +40,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * corner post to string the rope across, and so on around the loop; each rope costs one cordage per
  * {@code rope_blocks_per_cordage} blocks of its length, rounded up. A post holds at most two ropes. When the ropes
  * close a loop of four posts standing at the corners of a rectangle on one level, the ground strictly inside the
- * posts becomes a stockpile, within the size the closing player's Construction allows. Other closed shapes are
+ * posts becomes a stockpile, within the configured limits. Other closed shapes are
  * refused with a reason; general quadrilaterals are not supported (the stockpile volume is a box).
  *
  * <p>Cutting a rope (shears or a blade on a post) or breaking a post drops the rope's cordage and dissolves any
@@ -64,10 +62,6 @@ public final class Ropes {
                 || s.is(Tags.Items.TOOLS_SHEAR) || s.is(ItemTags.SWORDS));
     }
 
-    static Stockpiles.Size sizeFor(ServerPlayer player) {
-        return StockpileSizeTable.INSTANCE.sizeFor(ExileXp.of(player).level(Skill.CONSTRUCTION));
-    }
-
     @Nullable
     private static StickPostBlockEntity post(Level level, BlockPos pos) {
         return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof StickPostBlockEntity p ? p : null;
@@ -78,7 +72,7 @@ public final class Ropes {
     static void tie(ServerPlayer player, ServerLevel level, BlockPos pos, InteractionHand hand) {
         StickPostBlockEntity here = post(level, pos);
         if (here == null) return;
-        Stockpiles.Size size = sizeFor(player);
+        Stockpiles.Size size = StockpileSizeTable.INSTANCE.limit();
         GlobalPos held = player.getExistingDataOrNull(HOLDING);
         StickPostBlockEntity from = held != null && held.dimension().equals(level.dimension()) ? post(level, held.pos()) : null;
 
@@ -99,7 +93,7 @@ public final class Ropes {
         RopeSpan span = RopeSpan.between(level, from, here, size.maxSide());
         if (span.refusal() != null) {
             Cue.no(player, pos, span.refusal());
-            // Keep the loose end and refresh the figures beside the post if Construction changed mid-tie.
+            // Keep the loose end and refresh the figures beside the post if limits changed mid-tie.
             ToClient.send(player, heldRope(player));
             return;
         }
@@ -159,7 +153,7 @@ public final class Ropes {
     private static StockpilePayloads.HeldRope heldRope(ServerPlayer player) {
         GlobalPos held = player.getExistingDataOrNull(HOLDING);
         BlockPos post = held != null && held.dimension().equals(player.level().dimension()) ? held.pos() : null;
-        return new StockpilePayloads.HeldRope(player.getId(), post, sizeFor(player).maxSide());
+        return new StockpilePayloads.HeldRope(player.getId(), post, StockpileSizeTable.INSTANCE.limit().maxSide());
     }
 
     /** Tells the holder and the players near them, so the rope is drawn from its post into the holder's hand. */

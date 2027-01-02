@@ -47,7 +47,7 @@ station file (`data/exile_core/exile/stations/prep_table.json`):
   (`"output_food_tiers"`, a new station-file selector), plus a short list of raw prep recipes (stuffed cod, turducken,
   bratwurst, Create's dough). Crate and sack unpacking stays at the stump. A new food mod needs no station line.
 - What it makes goes through `Cooking.dishCooked` (skill `cooking`), so the dish trains Cooking and carries the cook's
-  grade. Cells of ring 3 cost copper, as on the stump. The recipe-card rack works as on the stump.
+  grade. Fit ring 3 with gem beads as on the stump. The recipe-card rack works as on the stump.
 - It is the kitchen's `prep` appliance, so a Cook's Table beside it counts it.
 - Recipe: two planks over a wooden frame and a log, at the stump. Its art is a placeholder (stripped oak) until the block-art pass.
 
@@ -145,8 +145,7 @@ Defaults applied under the wire-in pass; each names its option.
 3. **Grinding uses Core's mortar and pestle**, the one alchemy already grinds herbs with (bowl, stone, stick). The
    Prep Table's handwork grinds wheat into Create's wheat flour with it (the Act 0 flour, #169). Garnished's legacy
    mortar stays hidden (rule 1: one mortar).
-4. **Ring 3 at the Prep Table costs copper, as on the stump**, not a Cooking-level gate like the Cook's Table's ring. One
-   grid rule for every grid station. Option: tie the ring to Cooking level.
+4. **Fit the Prep Table like the stump.** Pay for adjacent cells with gem beads. Anyone can use the fitted surface.
 5. **Stations, mods first.** Stir and butter: Farm & Charm's crafting bowl. Cheese: Expanded Delight's cheese cask (the `dairy`
    kitchen kind; Meadow's cheese form is cut, #1384). Smoking: the Smoker mod's smoking station. Drying: Twilight Forest's drying rack. Cutting: Farmer's
    Delight's board. Core builds only the larder for salt curing (#706) and the ice box and cold room (#84). A separate

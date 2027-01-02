@@ -9,8 +9,7 @@ import java.util.Set;
 /**
  * Finishing at the rack beside the cauldron (Alchemy tab, "Finishing: splash, lingering, longer, stronger"). Each
  * finish changes a bottled brew's form or strength, most with a trade-off. Finishes stack in the order added; the
- * same finish can't be added twice; a vial has one slot at first, two at Alchemy 45, three at 85 (four with the
- * Finisher capstone). The numbers below are the tab's table.
+ * same finish cannot be added twice. Every vial takes up to four compatible finishes.
  */
 public enum AlchemyFinish {
     /** Beeswax: lasts 50% longer (Clean Seal: 100%), slightly weaker. */

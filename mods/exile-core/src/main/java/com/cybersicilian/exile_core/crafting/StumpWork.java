@@ -50,8 +50,8 @@ import org.joml.Vector3f;
  * the station makes it only by a recipe its own assignment allows and its owned cells can hold, else it refuses
  * ({@link Step.Blocked}). The worker lays the ingredients one at a time on the cells the rack would use
  * ({@link RecipeRack#layout}), so a short supply shows exactly what is missing; one stroke is one craft. What it makes
- * lies on the station ({@link #MADE}) until it is taken into the out crate. A recipe gated by a skill
- * ({@link RecipeSkills}) needs the worker at that level, as it needs a player.
+ * lies on the station ({@link #MADE}) until it is taken into the out crate. The recipe's trade ({@link RecipeSkills})
+ * determines practice credit. Every worker can follow the same layout.
  */
 final class StumpWork {
     /** The worktop slot a worker's finished craft lies in. */
@@ -226,34 +226,8 @@ final class StumpWork {
         }
         RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());
         ServerPlayer student = who.asPlayer().orElse(null);
-        int skillLevel = rule == null ? 0 : student == null ? who.level(rule.skill()) : Teaching.level(student,rule.skill());
-        if (rule != null && !rule.allows(skillLevel)) {
-            if (student != null) {
-                Teaching.failed(student,rule.skill(),rule.level(),"level");
-                Teaching.finish(student);
-            }
-            who.cue(p -> Cue.no(p, pos(), Why.UNSKILLED));
-            return false;
-        }
         ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
         if (out.isEmpty()) return false;
-        if (rule != null && rule.reach(skillLevel).botches(level.random.nextDouble())) {
-            if (student != null) {
-                Teaching.failed(student,rule.skill(),rule.level(),"level");
-                Teaching.finish(student);
-                if (Teaching.patient(student)) return false;
-            }
-            // a worker reaching above their skill botches like a player does (ReachRules): the set is spent
-            var spent=stump.spend(layout, h, who::receive, false);
-            var operation=stump.assembly();
-            if (operation!=null) {
-                operation.input().addAll(spent.consumed());
-                operation.retained(stump,30,ProcessWork.Destination.EFFECT);
-            }
-            who.cue(p -> Cue.no(p, pos(), Why.UNSKILLED));
-            stump.changed();
-            return true;
-        }
         List<ItemStack> consumed = stump.spend(layout, h, who::receive, false).consumed();
         GrownWhere.carry(out, consumed);   // tainted ingredients taint it, as at a player's craft (#2456, #2811)
         LandContamination.carryFrom(out, consumed);   // hot ones load it (#2797, #2811)
@@ -271,6 +245,7 @@ final class StumpWork {
             com.cybersicilian.exile_core.skills.Overachiever.made(student,out,rule == null ? trains : rule.skill());
             com.cybersicilian.exile_core.skills.TextileWork.sew(student,out,consumed);
             com.cybersicilian.exile_core.skills.Workshop.crafted(student,out);
+            if (rule != null) Teaching.review(student, rule.skill(), rule.rating());
             Teaching.finish(student);
         }
         var operation=stump.assembly();

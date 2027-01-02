@@ -111,7 +111,7 @@
     "VineryStompMixin",
     "CookingPotMealMixin",
     "StoveMealMixin",
-    "StockpotBotchMixin",
+    "StockpotMealMixin",
     "PotOilBottleMixin",
     "FluidStackBatchMixin",
     "FluidTankBatchMixin",

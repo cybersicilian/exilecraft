@@ -1,10 +1,8 @@
 package com.cybersicilian.exile_core.compat.resonance.grid;
 
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.ResonanceSources.Kind;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.progress.Acts;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.EnumMap;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
@@ -52,8 +50,8 @@ public final class ResonanceWorks {
     }
     static boolean allowed(ServerPlayer player,Kind kind){
         if(player instanceof FakePlayer || !player.mayBuild() || player.isSpectator())return false;
-        if(player.isCreative() || kind.unlocked(Acts.of(player),ExileSkills.level(player,Skill.ARCANA)))return true;
-        Cue.no(player,Why.UNSKILLED);
+        if(player.isCreative() || kind.unlocked(Acts.of(player)))return true;
+        Cue.no(player, Why.MISSING);
         return false;
     }
     private static void strike(EntityJoinLevelEvent event){

@@ -199,7 +199,7 @@ final class GridEntity extends BlockEntity implements KeepsState,Tell {
             }else if(held.isEmpty()){
                 Cue.read(p,List.of(Component.literal((paused()?"Ⅱ ":"◆ ")+kind.label),
                         Component.translatable("exile_core.grid.level",tank.liquid(),ResonanceSources.CAPACITY,tank.fuel()),
-                        Component.literal(kind.hint),Component.translatable("exile_core.grid.gate",kind.act,kind.arcana)));
+                        Component.literal(kind.hint),Component.translatable("exile_core.grid.gate",kind.act)));
             }else Cue.no(p,worldPosition,tank.fuel()>0?Why.FULL:Why.WRONG_TOOL);
         }
     }

@@ -1,7 +1,6 @@
 package com.cybersicilian.exile.rules.station;
 
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
-import com.cybersicilian.exile.rules.recipes.ReachRules;
 import java.util.List;
 import java.util.OptionalInt;
 import java.util.Set;
@@ -15,8 +14,8 @@ import java.util.Set;
  *   dedicated workroom. A tier whose parts are missing falls back to the best tier that stands.</li>
  *   <li><b>The crafter's act</b> ({@link #usable}): a tier past the act the crafter has reached works as the highest
  *   tier their act allows.</li>
- *   <li><b>The crafter's skill</b> ({@link #grade}, {@link #reach}): below a tier's level the work comes out rougher
- *   and the tier's own recipes may botch, by the same reach rule as every skill-gated recipe. Nothing is refused.</li>
+ *   <li><b>The crafter's skill</b> ({@link #grade}) affects the quality and extra yield of the result.
+ *   Every complete set worked on that surface still makes the specified result.</li>
  * </ol>
  * A recipe needs the lowest tier whose surface holds its kinds and whose ring fits its pattern ({@link #needs}).
  * Pure: the game supplies the scan, the act and the levels. Nothing here knows a block, a mod or a family.
@@ -96,23 +95,6 @@ public record StationLadder(String family, String domain, List<StationTier> tier
         return ForgeQuality.values()[Math.max(0, t.grade().ordinal() - drop)];
     }
 
-    /** What reaching for a recipe that needs tier {@code recipeRank} costs a crafter of {@code skillLevel}. */
-    public ReachRules.Reach reach(int recipeRank, int skillLevel, ReachRules.Config cfg) {
-        return ReachRules.assess(tier(recipeRank).level(), skillLevel, cfg);
-    }
-
-    /**
-     * As {@link #reach(int, int, ReachRules.Config)} for a crafter whose act allows tier {@code usable} only: each
-     * tier the recipe needs past it counts as ten more levels short. Soft, as the skill gate is: never a refusal.
-     */
-    public ReachRules.Reach reach(int recipeRank, int usable, int skillLevel, ReachRules.Config cfg) {
-        int past = Math.max(0, recipeRank - Math.max(1, usable));
-        return ReachRules.assess(tier(recipeRank).level() + ACT_LEVELS * past, skillLevel, cfg);
-    }
-
-    /** Levels short that each tier past a crafter's act counts as ({@link #reach(int, int, int, ReachRules.Config)}). */
-    public static final int ACT_LEVELS = 10;
-
     /** The grade a crafter whose act allows tier {@code usable} gets at a station built to {@code built}. */
     public ForgeQuality grade(int built, int usable, int skillLevel) {
         return grade(Math.min(built, Math.max(1, usable)), skillLevel);
@@ -124,10 +106,13 @@ public record StationLadder(String family, String domain, List<StationTier> tier
         return Math.max(1, (units + per - 1) / per);
     }
 
-    /**
-     * The chance a craft of this grade gives one more of its result (a stackable result only): finer work wastes less.
-     * Rough and Plain give none; Fine 10%, Superior 20%, Masterwork 30%.
-     */
+    /** A rating changes only the extra-piece chance. Never remove a piece from the specified output. */
+    public static double yieldFactor(int rating, int level) {
+        if (rating <= 1 || level >= rating) return 1;
+        return .5 + .5 * (Math.max(1, level) - 1) / (rating - 1);
+    }
+
+    /** The chance of one extra piece on stackable crafts. */
     public static double extraChance(ForgeQuality grade) {
         return switch (grade) {
             case ROUGH, PLAIN -> 0;

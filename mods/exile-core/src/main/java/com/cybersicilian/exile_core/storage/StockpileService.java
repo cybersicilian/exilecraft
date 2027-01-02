@@ -1,11 +1,9 @@
 package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile.rules.Pos;
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.api.StockpileAccess;
 import com.cybersicilian.exile_core.character.Characters;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
 import java.util.HashSet;
 import com.cybersicilian.exile_core.world.LoadedBlockGrid;
@@ -151,7 +149,7 @@ public final class StockpileService implements StockpileAccess {
         seen.forEach((item, e) -> out.add(new StockpilePayloads.Entry(item, e[0], e[1] == 1)));
         out.sort((a, b) -> b.count() != a.count() ? Integer.compare(b.count(), a.count())
                 : BuiltInRegistries.ITEM.getKey(a.item().getItem()).compareTo(BuiltInRegistries.ITEM.getKey(b.item().getItem())));
-        var dimensions = StockpileDimensions.of(area, data.cap(area), ExileSkills.level(viewer, Skill.CONSTRUCTION),
+        var dimensions = StockpileDimensions.of(area, data.cap(area),
                 !data.isFixed(area) && Characters.id(viewer).equals(data.owner(area)));
         return new StockpilePayloads.View(post, used, capacity, dimensions, out);
     }

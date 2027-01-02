@@ -261,11 +261,6 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
 
     /** An empty hand on the work between the jaws: the laid fitting back, else the last one seated taken out. */
     public ItemStack takeLast(ServerPlayer player) {
-        if (laid.isEmpty() && com.cybersicilian.exile_tinkers.bridge.GemSetting.wouldCrack(clamped, player) && !confirmed(player)) {
-            // below Gemcutting 20 a pried gem cracks to dust: the first pry warns, a second within 3 s goes ahead (#2677)
-            Cue.no(player, worldPosition, Why.UNSKILLED);
-            return ItemStack.EMPTY;
-        }
         ItemStack out = laid;
         laid = ItemStack.EMPTY;
         List<ItemFitter> fitters = Vise.fitters(clamped);
@@ -279,23 +274,6 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
         }
         sync();
         return out;
-    }
-
-    /** Who was last warned that a pry would crack the gem, and when (not saved: a warning lasts {@link #CONFIRM_TICKS}). */
-    private java.util.UUID warned;
-    private long warnedAt;
-    static final int CONFIRM_TICKS = 60;
-
-    /** True on the second pry within {@link #CONFIRM_TICKS} of a warning to the same player; else warns now. */
-    private boolean confirmed(ServerPlayer player) {
-        long now = player.serverLevel().getGameTime();
-        if (player.getUUID().equals(warned) && now - warnedAt <= CONFIRM_TICKS) {
-            warned = null;
-            return true;
-        }
-        warned = player.getUUID();
-        warnedAt = now;
-        return false;
     }
 
     /** An empty hand on the jaws: the clamped item back (any laid fitting goes with it, into the inventory). */

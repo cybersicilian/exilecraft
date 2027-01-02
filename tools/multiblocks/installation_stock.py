@@ -33,10 +33,8 @@ def part_rows():
         if engineering.station(spec["part"], "") == "grand_assembly_table":
             station = "the Grand Assembly Table"
         name = spec["name"]
-        skill = installations.title(spec["skill"])
-        level = installations.LEVEL[spec["act"]]
         unit = "first build" if spec.get("host") else "batch"
-        hint = f"Make one at {station} with {skill} {level}. Allow {spec['count']} per {unit} for the {name}."
+        hint = f"Make one at {station}. Allow {spec['count']} per {unit} for the {name}."
         row = {"recipe": "exile_core:" + path, "hint": hint}
         example = {"grinding_hub": "minecraft:stone", "coke_flue": "minecraft:sandstone",
                    "vault_runner": "exile_core:oak_barrel", "tank_hoop": "exile_core:oak_barrel"}.get(spec["part"])

@@ -114,12 +114,6 @@ public final class ProfileGameTest {
             helper.fail("swapping in a leaf blade did not lean the sword by it: " + tool.getUpgrades());
             return;
         }
-        for (Profile p : Profile.values()) {
-            if (!Smith.canProfile(smith, p)) {
-                helper.fail("the basic profiles are open from Smithing 1: " + p);
-                return;
-            }
-        }
         helper.succeed();
     }
 

@@ -27,27 +27,15 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "first Resonance machines"
-    },
-    {
-      "level": 20,
-      "text": "ring 4 of the station grid"
+      "text": "write known spells and run Resonance machines as their schools and Acts open"
     },
     {
       "level": 30,
       "text": "Resonance shielding halves Resonance sickness"
     },
     {
-      "level": 45,
-      "text": "ring 5 of the station grid"
-    },
-    {
       "level": 60,
       "text": "read a found wand's deck without unravelling it"
-    },
-    {
-      "level": 70,
-      "text": "ring 6 of the station grid"
     },
     {
       "level": 99,

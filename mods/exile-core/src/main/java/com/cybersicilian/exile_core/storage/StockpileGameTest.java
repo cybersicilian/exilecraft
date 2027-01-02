@@ -60,7 +60,7 @@ public final class StockpileGameTest {
         for (BlockPos c : CORNERS) use(h, p, c);
         StickPostBlockEntity a = post(h, CORNERS.get(3)), b = post(h, CORNERS.get(0));
         RopeSpan shortSide = RopeSpan.between(h.getLevel(), a, b, 3);
-        h.assertTrue(shortSide.refusal() == com.cybersicilian.exile_core.cue.Why.UNSKILLED
+        h.assertTrue(shortSide.refusal() == com.cybersicilian.exile_core.cue.Why.PLACE
                 && shortSide.measure().equals(new RopeSpan.Measure(4, 3, 3)), "missed the longer side on closure");
         h.assertTrue(RopeSpan.between(h.getLevel(), a, b, 4).refusal() == null, "exact limit should fit");
         h.assertTrue(a.ropeTo(b.getBlockPos()) == null && p.getMainHandItem().getCount() == 1, "preview spent cordage");
@@ -113,8 +113,8 @@ public final class StockpileGameTest {
         use(h, p, CORNERS.get(0));
         Stockpiles.Area a = area(h);
         if (a == null) throw new GameTestAssertException("closing the loop made no stockpile");
-        if (a.maxX() - a.minX() + 1 != 4 || a.maxZ() - a.minZ() + 1 != 3 || a.height() != 2) {
-            throw new GameTestAssertException("expected a 4x3 stockpile 2 high, got " + a);
+        if (a.maxX() - a.minX() + 1 != 4 || a.maxZ() - a.minZ() + 1 != 3 || a.height() != StockpileSizeTable.INSTANCE.limit().maxHeight()) {
+            throw new GameTestAssertException("expected a 4x3 stockpile at full height, got " + a);
         }
         BlockPos cell = new BlockPos(a.minX(), a.y(), a.minZ());
         var stores = StockpileService.INSTANCE;
@@ -205,9 +205,9 @@ public final class StockpileGameTest {
         } finally {
             buf.release();
         }
-        h.assertTrue(mine.construction() < 15 && theirs.construction() == 15, "the tally used the builder's skill for a visitor");
         h.assertTrue(mine.own() && !theirs.own(), "the tally shared its owner's rebuilding advice");
-        h.assertTrue(mine.width() == 4 && mine.depth() == 3 && mine.height() == 2 && mine.cap() == 2,
+        h.assertTrue(mine.width() == 4 && mine.depth() == 3 && mine.height() == mine.cap()
+                && mine.cap() == StockpileSizeTable.INSTANCE.limit().maxHeight(),
                 "the tally counted posts or lost height");
         h.assertTrue(theirs.width() == mine.width() && theirs.depth() == mine.depth()
                 && theirs.height() == mine.height() && theirs.cap() == mine.cap(), "different measurements at opposite posts");
@@ -325,7 +325,7 @@ public final class StockpileGameTest {
                 h.setBlock(roof, Blocks.AIR);
                 h.runAfterDelay(2, () -> {
                     Stockpiles.Area high = area(h);
-                    if (high == null || high.height() != 2) throw new GameTestAssertException("height should return to its cap 2, got " + high);
+                    if (high == null || high.height() != StockpileSizeTable.INSTANCE.limit().maxHeight()) throw new GameTestAssertException("height should return to its cap, got " + high);
                     assertTally(h, 3, 2);
                     h.succeed();
                 });

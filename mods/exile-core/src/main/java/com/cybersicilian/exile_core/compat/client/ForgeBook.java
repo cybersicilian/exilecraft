@@ -324,7 +324,7 @@ public final class ForgeBook extends Screen {
         boolean shortfall = reply.action()==Spellforge.MISSING;
         screen.quoted=reply.action()==Spellforge.QUOTE || shortfall;
         screen.price=reply.price();
-        screen.note=shortfall ? "Check changed stock." : screen.quoted ? "" : "Check book, glyphs and Arcana.";
+        screen.note=shortfall ? "Check changed stock." : screen.quoted ? "" : "Check book, glyphs and schools.";
         screen.rebuildWidgets();
     }
     private String quoteHint() { return (quoted?"Bind Spell":"Appraise · Free")+"\n" + bill.hint(); }

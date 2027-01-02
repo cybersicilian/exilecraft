@@ -5,29 +5,20 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Stockpiles (design bible: Storage): a floor area marked by two stakes at opposite corners, where placeable blocks
- * are stored as real blocks, a few high. How big a stockpile may be comes from a table keyed by Construction level
- * (Exile Core loads it from {@code data/<ns>/exile/stockpiles/*.json}; {@link #DEFAULT_SIZES} is the fallback).
+ * A stockpile occupies the clear ground inside four posts. Its physical limits are shared.
+ * The pack sets them in {@code data/<ns>/exile/stockpiles/*.json}.
  */
 public final class Stockpiles {
     private Stockpiles() {}
 
-    /** From Construction level {@code minLevel} on, a stockpile may be up to {@code maxSide} by {@code maxSide} and {@code maxHeight} high. */
-    public record Size(int minLevel, int maxSide, int maxHeight) {
+    /** Largest interior footprint and vertical clearance. */
+    public record Size(int maxSide, int maxHeight) {
         public Size {
             if (maxSide < 1 || maxHeight < 1) throw new IllegalArgumentException("stockpile size must be at least 1");
         }
     }
 
-    /**
-     * Fallback rows (staked sizes, from before roping), used only when no {@code stockpiles/sizes.json} loads. The roped
-     * sizes the game uses are that file's: max side 8 at Construction 0, 12 at 5, 16 at 15 and on (#2258).
-     */
-    public static final List<Size> DEFAULT_SIZES = List.of(
-            new Size(0, 5, 2),
-            new Size(5, 7, 3),
-            new Size(15, 9, 3),
-            new Size(30, 11, 4));
+    public static final Size DEFAULT_SIZE = new Size(11, 4);
 
     /** One crate per cell. Keep only whole items, with room for a single unstackable item. */
     public static int crateCapacity(int maxStackSize) {
@@ -37,13 +28,10 @@ public final class Stockpiles {
     /** Craft-from-nearby reach by act (design bible: Storage). Acts between rows keep the last one. */
     private static final int[][] CRAFT_RADIUS = {{0, 4}, {1, 6}, {3, 10}};
 
-    /** The largest size the table allows at {@code level}; the smallest row if the level is below every row. */
-    public static Size sizeFor(List<Size> table, int level) {
-        List<Size> sorted = new ArrayList<>(table.isEmpty() ? DEFAULT_SIZES : table);
-        sorted.sort(Comparator.comparingInt(Size::minLevel));
-        Size best = sorted.get(0);
-        for (Size s : sorted) if (s.minLevel() <= level) best = s;
-        return best;
+    /** Old packs supply several rows. Use the widest actual envelope, then the tallest at that width. */
+    public static Size maximum(List<Size> table) {
+        return table.stream().max(Comparator.comparingInt(Size::maxSide).thenComparingInt(Size::maxHeight))
+                .orElse(DEFAULT_SIZE);
     }
 
     /** Whether stakes at these two corners make a stockpile of this size: same height, footprint within the limit. */

@@ -34,8 +34,8 @@ public final class AlchemySolver {
     public static boolean makes(AlchemyRecipeCard card, AlchemyMap map, AlchemyConfig cfg, AlchemySkill.Brewer brewer,
                                 Map<String, AlchemyIngredient> ingredients) {
         if (!map.id().equals(card.mapId())) return false;
-        AlchemyCauldron c = AlchemyCauldron.replay(map, cfg, brewer, card.steps(), ingredients::get);
-        return !c.isSludge() && landed(c).equals(card.effectIds());
+        if (!ingredients.keySet().containsAll(card.ingredients().keySet())) return false;
+        return card.matches(card.repeat(map, cfg, brewer, ingredients::get));
     }
 
     /**
@@ -47,6 +47,7 @@ public final class AlchemySolver {
         if (makes(card, map, cfg, brewer, ingredients)) return card;
         return solve(map, cfg, brewer, card.effectIds(), ingredients, card.ingredients().keySet())
                 .map(steps -> new AlchemyRecipeCard(card.mapId(), steps, card.kind(), card.effectIds()))
+                .filter(replacement -> makes(replacement, map, cfg, brewer, ingredients))
                 .orElse(card);
     }
 

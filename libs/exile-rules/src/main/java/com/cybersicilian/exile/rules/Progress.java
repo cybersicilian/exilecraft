@@ -113,9 +113,6 @@ public final class Progress {
     /** The level a skill began at, 1 for most. */
     public int start(Skill s) { return starts.getOrDefault(s, 1); }
 
-    /** The grid ring cap at this skill's stations, from the base level. */
-    public int ringCap(Skill s) { return SkillRules.ringCap(level(s)); }
-
     // --- character level, drafts, attributes and feats ---
 
     /**

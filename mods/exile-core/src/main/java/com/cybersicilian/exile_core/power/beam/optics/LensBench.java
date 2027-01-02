@@ -52,7 +52,7 @@ final class LensBench {
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!(e.getEntity() instanceof ServerPlayer player) || !player.canInteractWithBlock(e.getPos(), 0)
                 || lens.getCount() != 1) return;
-        if (!OpticBlock.allowed(player) || !player.isCreative() && com.cybersicilian.exile_core.skills.ExileSkills.level(player, com.cybersicilian.exile.rules.Skill.ARCANA) < 46) {
+        if (!OpticBlock.allowed(player)) {
             player.displayClientMessage(Component.translatable("exile_core.optics.engraving_locked"), true);
             return;
         }

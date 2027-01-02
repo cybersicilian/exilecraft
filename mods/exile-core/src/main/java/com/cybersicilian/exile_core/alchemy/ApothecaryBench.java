@@ -153,19 +153,28 @@ public final class ApothecaryBench {
         Set<Item> present = present(p, shelves);
         List<Option> options = new ArrayList<>();
         for (AlchemyMemory.Recipe r : RememberedBrews.of(p).all()) {
-            AlchemistCauldronBlockEntity pot = pots.stream().filter(be -> r.mapId().equals(be.mapId())).findFirst().orElse(null);
-            if (pot == null) continue;
-            AlchemyRecipeCard card = pot.resolved(p, r.card());
+            AlchemyRecipeCard card = null;
+            boolean ready = false;
+            for (var pot : pots) {
+                if (!r.mapId().equals(pot.mapId())) continue;
+                var candidate = pot.resolved(p, r.card());
+                if (card == null) card = candidate;
+                if (pot.canRepeat(p, candidate) && Apothecary.carries(p, AlchemyPlayers.needs(candidate), shelves)) {
+                    card = candidate;
+                    ready = true;
+                    break;
+                }
+            }
+            if (card == null) continue;
             AlchemyPlayers.Needs needs = AlchemyPlayers.needs(card);
             if (needs.unknown() != null) continue;
-            boolean ready = Apothecary.carries(p, needs, shelves);
             List<BoardSide.Cell> cells = new ArrayList<>();
             for (Map.Entry<List<String>, Integer> n : needs.items()) {
                 boolean have = p.getAbilities().instabuild
                         || AlchemyPlayers.count(p, n.getKey()) + Apothecary.count(shelves, n.getKey()) >= n.getValue();
                 cells.add(BoardSide.cell(stacks(n.getKey()), n.getValue(), present::contains, have));
             }
-            ItemStack shown = RecipeCardItem.stack(r.card());
+            ItemStack shown = RecipeCardItem.stack(card);
             options.add(new Option(new RackPayloads.Card(id(BREW + hex(r.key())), shown, ready, Items.AIR,
                     BoardSide.listed(cells, List.of(shown))), r.bookmarked()));
         }
@@ -218,7 +227,8 @@ public final class ApothecaryBench {
             return false;
         }
         stack.shrink(1);
-        spend.run();
+        int ordinal = BrewItem.brew(one).finishList().size();
+        if (p.getRandom().nextDouble() >= AlchemyPlayers.finishSaving(p, ordinal)) spend.run();
         if (!p.getInventory().add(one)) p.drop(one, false);
         ExileXp.award(p, Skill.ALCHEMY, AlchemyXp.finish(AlchemyEffects.CFG));
         p.level().playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.8f, 1.2f);
@@ -230,7 +240,7 @@ public final class ApothecaryBench {
     static ItemStack finished(ServerPlayer p, ItemStack stack, AlchemyFinish finish) {
         AlchemyComponents.Brew brew = BrewItem.brew(stack);
         if (brew == null || finish == null) return ItemStack.EMPTY;
-        if (AlchemyFinish.canAdd(brew.finishList(), finish, brew.brewKind(), brew.sludge(), AlchemyPlayers.finishingSlots(p))
+        if (AlchemyFinish.canAdd(brew.finishList(), finish, brew.brewKind(), brew.sludge(), com.cybersicilian.exile.rules.alchemy.AlchemySkill.FINISH_SLOTS)
                 != AlchemyFinish.Check.OK) return ItemStack.EMPTY;
         List<AlchemyComponents.BrewEffect> effects = new ArrayList<>(brew.effects());
         if (finish == AlchemyFinish.CONCENTRATED) {
@@ -267,16 +277,18 @@ public final class ApothecaryBench {
             return;
         }
         int brewed = 0;
+        Component firstProblem = null;
         for (AlchemistCauldronBlockEntity pot : pots) {
             Component why = pot.repeat(p, r.card());
             if (why != null) {
-                if (brewed == 0) AlchemistCauldronBlock.react(p, pot.getBlockPos(), why);
-                return;
+                if (firstProblem == null) firstProblem = why;
+                continue;
             }
             brewed++;
             AlchemistCauldronBlock.react(p, pot.getBlockPos(), Component.translatable("exile_core.alchemy.card_repeated"));
             if (!max) return;
         }
+        if (brewed == 0 && firstProblem != null) AlchemistCauldronBlock.react(p, pots.getFirst().getBlockPos(), firstProblem);
     }
 
     static void pickFinish(ServerPlayer p, BlockPos bench, String name) {

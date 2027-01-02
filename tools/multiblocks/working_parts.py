@@ -182,7 +182,7 @@ def ledger_rows():
     for machine, row, act in records():
         bench = engineering.station(row["id"], station(act))
         yield dict(mod="exile_core", item=identifier(row["id"]), name=row["name"], kind="block", act=act,
-                   gate=f'{skill(act).title()} {LEVELS[act]} at the {bench.replace("_", " ")}',
+                   gate=f'At the {bench.replace("_", " ")}',
                    station="exile:" + bench, skill=skill(act), level=LEVELS[act], change="recipe",
                    mechanism="datapack", notes=f'Build the {row.get("machine_name", machine.replace("_", " "))}. {row["role"]}')
 

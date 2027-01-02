@@ -3,7 +3,6 @@
   "skill": "engineering",
   "level": 75,
   "xp": 60,
-  "hard": true,
   "recipes": [
     "avaritia:cosmic_meatballs",
     "avaritia:endless_cake",

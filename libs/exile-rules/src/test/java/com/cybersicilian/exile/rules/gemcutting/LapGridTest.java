@@ -36,9 +36,6 @@ class LapGridTest {
         assertEquals(Cut.BRILLIANT, Cut.of(Purity.PERFECT, Style.FACET));
         assertEquals(Cut.CABOCHON, Cut.of(Purity.PERFECT, Style.CABOCHON));
         assertEquals(Cut.DRILLED, Cut.of(Purity.NORMAL, Style.WHOLE));
-        assertEquals(0, Cut.TABLE.level());
-        assertEquals(LapGrid.SKILLED_LEVEL, Cut.STEP.level());
-        assertEquals(LapGrid.SKILLED_LEVEL, Cut.BRILLIANT.level());
     }
 
     @Test
@@ -52,6 +49,50 @@ class LapGridTest {
                 assertTrue(w.heart().andNot(w.body()).isEmpty(), s + " " + p + " heart outside the gem");
             }
         }
+    }
+
+    @Test
+    void preciseHitsWorkAtEveryLevelOnEveryCut() {
+        for (var style : Style.values()) for (var purity : Purity.values()) {
+            for (int level : new int[]{1, 20, 44, 45, 99}) {
+                Work w = Work.lay(purity, style);
+                for (int y = 0; y < PixelMask.SIZE; y++) for (int x = 0; x < PixelMask.SIZE; x++) {
+                    if (!w.left().has(x, y)) continue;
+                    var hit = new PixelMask.Hit(x, y, 0.49, 0.49);
+                    assertEquals(hit, LapGrid.aim(w, hit, level));
+                    w = LapGrid.grind(w, x, y).work();
+                }
+                assertTrue(w.done());
+                assertEquals(new LapGrid.Finish(purity, ForgeQuality.SUPERIOR, false),
+                        LapGrid.finish(w, false).orElseThrow());
+            }
+        }
+    }
+
+    @Test
+    void aSteadyHandCatchesNearMissesButCannotSaveADirectMissOrHitThroughTheHeart() {
+        Work w = Work.lay(Purity.PERFECT, Style.FACET);
+        int checked = 0;
+        for (int y = 0; y < PixelMask.SIZE; y++) for (int x = 0; x < PixelMask.SIZE; x++) {
+            for (int sign : new int[]{-1, 1}) {
+                var edge = new PixelMask.Hit(x, y, sign * 0.30, 0);
+                assertEquals(edge, LapGrid.aim(w, edge, 1));
+                if (w.heart().has(x, y) || !w.stone().has(x, y)) {
+                    assertEquals(edge, LapGrid.aim(w, edge, 99));
+                    continue;
+                }
+                if (!w.body().has(x, y) || !w.left().has(x + sign, y)) continue;
+                checked++;
+                var centre = new PixelMask.Hit(x, y, 0, 0);
+                assertEquals(centre, LapGrid.aim(w, centre, 99));
+                assertEquals(edge, LapGrid.aim(w, edge, 45));
+                var aimed = LapGrid.aim(w, edge, 99);
+                assertEquals(x + sign, aimed.x());
+                assertEquals(y, aimed.y());
+                assertEquals(edge, LapGrid.aim(LapGrid.grind(w, aimed.x(), y).work(), edge, 99));
+            }
+        }
+        assertTrue(checked > 0);
     }
 
     @Test

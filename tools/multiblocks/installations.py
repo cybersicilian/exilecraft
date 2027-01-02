@@ -65,10 +65,10 @@ def outputs():
     ledger = io.StringIO()
     rows = csv.writer(ledger,lineterminator='\n')
     rows.writerow('mod item name kind act gate station skill level change mechanism replaced_by notes'.split())
-    doc = ['# Building modded installations','',
+    doc = ['# Building Modded Installations','',
            'Hold Shift over a part or its construction block for setup advice. The table lists the stock for one crafting batch or one hologram build. Ordinary ingredients outside the fitted slot, machine walls, power, tier upgrades and operating supplies are additional. Each fitting recipe makes one block. A # marks interchangeable tagged materials.','',
            'For a service bonus, craft a spare of the listed part and fit it above a brass machine core. Point a Smart Observer into the controller between the core and machine. External caps leave the controller’s native addon faces free. The figures below are for brass. See [Machine services](machine-services.md) for higher grades.','',
-           '| Act | Installation | Station and skill for stock | Fittings | Total stock in fittings | Setup |',
+           '| Act | Installation | Fitting Station | Fittings | Total Stock in Fittings | Setup |',
            '| ---: | --- | --- | --- | --- | --- |']
     for style in STYLES:
         yield ART/f'models/block/installation/{style}.json',model(style)
@@ -123,9 +123,9 @@ def outputs():
         item_id = 'exile_core:'+name
         mining['axe' if style=='timber' else 'pickaxe'].append(item_id)
         rows.writerow(['exile_core',item_id,title(part),'block',act,
-                       f"{title(skill)} {LEVEL[act]} at the {station}",'exile:'+station_id,
+                       f"At the {station}",'exile:'+station_id,
                        skill,LEVEL[act],'recipe','datapack','',f"Build the {p['name']}."])
-        doc.append(f"| {act} | {p['name']} | {station} · {title(p['skill'])} {LEVEL[act]} | "
+        doc.append(f"| {act} | {p['name']} | {station} | "
                    f"{amount} × {title(part)} | {stock} | {note} |")
     yield ROOT/'docs/progression/ledger/installation-parts.csv',ledger.getvalue()
     for tool,items in mining.items():

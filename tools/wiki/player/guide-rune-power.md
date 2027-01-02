@@ -31,18 +31,18 @@ For a **Blood Magic** backup, use the **Neo Vitae Ara Vitae** Blood Altar in Act
 
 In Act 3, try **Hydroangeas** with water, **Endoflame** with fuel, **Munchdew** with leaves or **Gourmaryllis** with food. Other sources include Resonance Berries in a heated mixer, refined Resonium and the Experience Lantern. **Thermalily** uses lava in Act 4. Keep food, leaves, heat, fuel and water in the budget. A water wheel supplies rotation. A fan still needs the right processing block.
 
-For the following machines, check the act and Arcana together. Use the input on the machine and drain its tank with a pipe or distributor. Each generator stores up to **450 R**. Unused processing allowance waits in the machine. A full tank stops production.
+For the following machines, check the act and the conditions at the site. Use the input on the machine and drain its tank with a pipe or distributor. Each generator stores up to **450 R**. Unused processing allowance waits in the machine. A full tank stops production.
 
-| Machine | Act · Arcana | Input and Conditions | Output |
+| Machine | Act | Input and Conditions | Output |
 | --- | --- | --- | --- |
-| Resonance Distributor | 3 · 15 | Compass on a face | Routes existing liquid |
-| Resonance Solar Collector | 4 · 20 | Glass, clear daylight and unobstructed sky | 1 R per 2 s, up to 300 per glass |
-| Lunar Well | 4 · 20 | Amethyst shard and open night sky | 0 at new moon to 4 R per 4 s at full moon, up to 240 |
-| Resonance Lightning Rod | 5 · 25 | Copper ingot, a lightning rod directly above and an actual storm strike | 240 R in one burst with room for all 240 |
-| Soul Furnace | 5 · 25 | Soul Phial with a captured soul from Soul Stitch | 4 R per second up to 40, keeps the phial |
-| Resonance Reclaimer | 5 · 30 | One piece of enchanted equipment | 12 R per non-curse level, up to 96 |
-| Geothermal Crucible | 6 · 35 | Use the forged Cauldron in the recipe. Supply a water bucket over a natural geothermal vent. | 1 R per second up to 100, returns the bucket |
-| Leyline Tap | 6 · 35 | Amethyst shard, with budding amethyst directly beneath | 1 R per 2 s up to 120 |
+| Resonance Distributor | 3 | Compass on a face | Routes existing liquid |
+| Resonance Solar Collector | 4 | Glass, clear daylight and unobstructed sky | 1 R per 2 s, up to 300 per glass |
+| Lunar Well | 4 | Amethyst shard and open night sky | 0 at new moon to 4 R per 4 s at full moon, up to 240 |
+| Resonance Lightning Rod | 5 | Copper ingot, a lightning rod directly above and an actual storm strike | 240 R in one burst with room for all 240 |
+| Soul Furnace | 5 | Soul Phial with a captured soul from Soul Stitch | 4 R per second up to 40, keeps the phial |
+| Resonance Reclaimer | 5 | One piece of enchanted equipment | 12 R per non-curse level, up to 96 |
+| Geothermal Crucible | 6 | Use the forged Cauldron in the recipe. Supply a water bucket over a natural geothermal vent. | 1 R per second up to 100, returns the bucket |
+| Leyline Tap | 6 | Amethyst shard, with budding amethyst directly beneath | 1 R per 2 s up to 120 |
 
 **Reclaiming destroys the item.** Read the offer first. To accept, use the same unchanged piece on a **different face** of that machine after 0.25 s and within 6 s. Walk away to keep it. Equipment with an inventory or loaded ammunition cannot be reclaimed.
 

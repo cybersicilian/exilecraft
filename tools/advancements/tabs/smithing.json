@@ -151,18 +151,12 @@
       ],
       "icon": "alloyed:steel_ingot",
       "title": "Steel",
-      "description": "Reach Smithing level 20. Get a steel ingot from a blast furnace. Forge parts or cast metal at a smeltery to train Smithing.",
+      "description": "Get a steel ingot from a blast furnace. Forge parts or cast metal at a smeltery to train Smithing.",
       "criteria": [
         {
           "kind": "have",
           "match": "alloyed:steel_ingot",
           "say": "A steel ingot"
-        },
-        {
-          "kind": "skill",
-          "skill": "smithing",
-          "level": 20,
-          "say": "Reach Smithing level 20"
         }
       ]
     },
@@ -222,7 +216,7 @@
       "frame": "goal",
       "icon": "tconstruct:sledge_hammer",
       "title": "The trip hammer",
-      "description": "Reach Smithing level 70. Form a Trip-Hammer Forge beside the anvil. Connect a rotating shaft to power the hammer. Forging parts and casting metal train Smithing.",
+      "description": "Form a Trip-Hammer Forge or use one. Drive the cam shaft, put a hot workpiece on the anvil and choose a part. Stay nearby for a strike.",
       "criteria": [
         {
           "kind": "hint",
@@ -231,12 +225,14 @@
           "say": "Form a trip-hammer forge"
         },
         {
-          "kind": "skill",
-          "skill": "smithing",
-          "level": 70,
-          "say": "Reach Smithing level 70"
+          "key": "operated",
+          "kind": "hint",
+          "trigger": "exile_core:operated",
+          "match": "exile_core:trip_hammer_forge",
+          "say": "Guide a powered hammer blow"
         }
-      ]
+      ],
+      "any": true
     },
     "starsteel": {
       "parent": "nether_alloys",

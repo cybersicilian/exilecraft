@@ -35,7 +35,7 @@ Hold the book, carry a wand or staff and press **F6**, then **K**. The off hand 
 
 **Preview** replays even a spell that is too large. **Modify Spell** returns to the draft. **Upgrade Wand** or **U** shows your parts and the materials for replacements. None of these spends ingredients. To equip a flight, **write** the spell first. Stand within 4 m of the Arcana Bench. Choose **Equip** or press **E**, then confirm with **Enter**. This moves the **whole book** into the selected vessel. Lift that card at the bench to get the book back.
 
-**Try Dragonfly.** Recall it on an empty deck. It takes one slot, 3 power, 9 complexity and 3 parallel channels. Try the preview on a plain Starglass wand, then compare an Adept Focus and a Mage Conduit on the same cut. An Adept Conduit alone tops out at 8 complexity. You can also keep both Adept parts and add a Starglass Socket for 4 more complexity. Hover over Power to check the Arcana for writing and Channeling for the heaviest draw. Dragonfly reaches Circle 3, which starts at level 13 with overreach and level 25 normally. You still need the right school, glyphs, skill and ingredients to use the spell. Appearance changes leave the limits alone.
+**Try Dragonfly.** Recall it on an empty deck. It takes one slot, 3 power, 9 complexity and 3 parallel channels. Try the preview on a plain Starglass wand, then compare an Adept Focus and a Mage Conduit on the same cut. An Adept Conduit alone tops out at 8 complexity. You can also keep both Adept parts and add a Starglass Socket for 4 more complexity. Hover over Power to check Channeling for the heaviest draw. Dragonfly reaches Circle 3, which starts at level 13 with overreach and level 25 normally. You still need the right school, glyphs, skill and ingredients to use the spell. Appearance changes leave the limits alone.
 
 ## Fit a Better Wand
 
@@ -45,7 +45,7 @@ To change the underlying cut, lay the vessel and a newly cut Focus Crystal, Wand
 
 ### Choose Two Ranks
 
-Increase capacity with the **focus** and room for logic with the **conduit**. Pick the ranks independently. Check the act and the Arcana needed to write at the rank’s power. A bare focus uses its cut’s slot count to set the rank. Without a conduit you have 4 complexity and 2 parallel channels. A staff doubles the focus slots. Obsidian adds two slots after that.
+Increase capacity with the **focus** and room for logic with the **conduit**. Pick the ranks independently. Check the act and choose a focus with room for the full draw. A bare focus uses its cut’s slot count to set the rank. Without a conduit you have 4 complexity and 2 parallel channels. A staff doubles the focus slots. Obsidian adds two slots after that.
 
 | Rank | Earliest Act | Wand Slots | Power | Sockets | Complexity | Parallel |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -40,6 +40,17 @@ public final class LabGameTest {
 
     private LabGameTest() {}
 
+    @GameTest(template = "empty")
+    public static void chemistryBeyondASixCellGrid(GameTestHelper helper) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("chemlib")) {
+            ExileCore.LOGGER.info("SKIP chemistryBeyondASixCellGrid requires ChemLib");
+            helper.succeed();
+            return;
+        }
+        LabAccessChecks.verify(helper);
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 1400)
     public static void tubMakesABatch(GameTestHelper helper) { batch(helper, Workshops.LEACHING_TUB.get().defaultBlockState(), "tub"); }
 
@@ -101,11 +112,11 @@ public final class LabGameTest {
         helper.setBlock(APPLIANCE, Workshops.ELECTROLYSIS_CELL.get().defaultBlockState());
         WorkshopTableBlockEntity lab = table(helper);
         List<String> needs = List.of("electrolysis", WorkshopScanner.POWER);
-        helper.assertTrue(Workshop.check(lab.scan(), needs, 3, 3) == Workshop.Verdict.MISSING_APPLIANCE, "an unwired cell has no power");
+        helper.assertTrue(Workshop.check(lab.scan(), needs) == Workshop.Verdict.MISSING_APPLIANCE, "an unwired cell has no power");
         helper.assertTrue(helper.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, helper.absolutePos(APPLIANCE), null) == null,
                 "the cell takes no FE from the null side");
         wire(helper);
-        helper.assertTrue(Workshop.check(lab.scan(), needs, 3, 3) == Workshop.Verdict.OK, "a wired cell is the lab's power");
+        helper.assertTrue(Workshop.check(lab.scan(), needs) == Workshop.Verdict.OK, "a wired cell is the lab's power");
         helper.assertTrue(helper.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, helper.absolutePos(TABLE), Direction.UP) == null,
                 "the bench takes no FE");
         helper.succeed();
@@ -124,9 +135,9 @@ public final class LabGameTest {
         helper.setBlock(FIRE, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, false));
         WorkshopTableBlockEntity lab = table(helper);
         List<String> needs = List.of("hearth", WorkshopScanner.HEAT);
-        helper.assertTrue(Workshop.check(lab.scan(), needs, 3, 3) == Workshop.Verdict.MISSING_APPLIANCE, "an unlit campfire gives no heat");
+        helper.assertTrue(Workshop.check(lab.scan(), needs) == Workshop.Verdict.MISSING_APPLIANCE, "an unlit campfire gives no heat");
         helper.setBlock(FIRE, Blocks.CAMPFIRE.defaultBlockState());
-        helper.assertTrue(Workshop.check(lab.scan(), needs, 3, 3) == Workshop.Verdict.OK, "a lit campfire touching the lab is its heat");
+        helper.assertTrue(Workshop.check(lab.scan(), needs) == Workshop.Verdict.OK, "a lit campfire touching the lab is its heat");
         helper.succeed();
     }
 

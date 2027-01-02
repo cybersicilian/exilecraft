@@ -866,7 +866,7 @@
       {"at": [0, 0, 0], "block": "brewinandchewin:keg"}
     ],
     "items": ["minecraft:water_bucket", "minecraft:wheat 4", "minecraft:wheat_seeds 4", "minecraft:brown_mushroom 2", "brewinandchewin:tankard 4"],
-    "note": "pour water in, then wheat, seeds and a brown mushroom one by one (beer, Cooking 5), close it and wait, pour with a tankard"
+    "note": "pour water in, then wheat, seeds and a brown mushroom one by one (beer), close it and wait, pour with a tankard"
   },
   "exile_core:process_fermentation_barrel": {
     "blocks": [

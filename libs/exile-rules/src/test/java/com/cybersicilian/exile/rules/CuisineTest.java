@@ -195,14 +195,6 @@ class CuisineTest {
     }
 
     @Test
-    void kitchenRingsComeWithCookingLevel() {
-        assertEquals(3, Cuisine.kitchenRing(1));
-        assertEquals(4, Cuisine.kitchenRing(20));
-        assertEquals(5, Cuisine.kitchenRing(45));
-        assertEquals(6, Cuisine.kitchenRing(70));
-    }
-
-    @Test
     void dishesCarryTableEffectsNotSkillBoosts() {
         Cuisine.TableEffectSpec hands = new Cuisine.TableEffectSpec("steady_hands", 10);
         Cuisine.TableEffect e = Cuisine.tableEffect(hands, FoodTier.COMPLEX, 1, 100, food).orElseThrow();
@@ -252,11 +244,9 @@ class CuisineTest {
         assertEquals(Set.of("oven", "heat", "storage", "prep"), k.kinds());
         assertFalse(k.has("pot"));
 
-        assertEquals(Workshop.Verdict.OK, Kitchen.check(k, List.of("oven", "prep"), 3, 1));
-        assertEquals(Workshop.Verdict.MISSING_APPLIANCE, Kitchen.check(k, List.of("pot"), 3, 1));
+        assertEquals(Workshop.Verdict.OK, Kitchen.check(k, List.of("oven", "prep")));
+        assertEquals(Workshop.Verdict.MISSING_APPLIANCE, Kitchen.check(k, List.of("pot")));
         assertEquals(Set.of("pot"), Kitchen.missing(k, List.of("pot", "oven")));
-        assertEquals(Workshop.Verdict.RING_TOO_SMALL, Kitchen.check(k, List.of("oven"), 4, 19));
-        assertEquals(Workshop.Verdict.OK, Kitchen.check(k, List.of("oven"), 4, 20));
 
         Workshop.Layout bare = Kitchen.scan(table, world::get, 1);
         assertTrue(Kitchen.cookSeconds(10, k, food) < Kitchen.cookSeconds(10, bare, food), "a fuller kitchen is faster");

@@ -193,7 +193,7 @@ final class WorkshopPanel extends BlockEntityHost<WorkshopTableBlockEntity> {
     /** What the room makes after the last recipe, for a worker of any grid, in the recipes' order. */
     private List<WorkshopRecipes.Recipe> listed() {
         List<WorkshopRecipes.Recipe> out = new ArrayList<>(LISTED);
-        for (WorkshopRecipes.Recipe r : be.makeable(room(), WorkshopTableBlockEntity.ANY_RING)) {
+        for (WorkshopRecipes.Recipe r : be.makeable(room())) {
             if (out.size() >= LISTED) break;
             if (!r.id().equals(be.showing())) out.add(r);
         }

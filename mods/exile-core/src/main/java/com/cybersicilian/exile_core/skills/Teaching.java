@@ -5,7 +5,6 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.*;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -74,7 +73,8 @@ public final class Teaching {
 
     public static int level(ServerPlayer student, Skill skill) {
         var guide = teacher(student);
-        return ExileXp.of(guide == null ? student : guide).level(skill);
+        int own = ExileXp.of(student).level(skill);
+        return guide == null ? own : Math.max(own, ExileXp.of(guide).level(skill));
     }
 
     /** Consume guidance per attempt, including the first attempt of a multi-set batch. */
@@ -84,30 +84,30 @@ public final class Teaching {
         if (p != null) ExileXp.awardFirst(p,Skill.named("teaching"),5,"hands_on");
     }
 
-    public static void failed(ServerPlayer student, Skill skill, int required, String key) {
-        if (skill == null) return;
-        Component message = Component.translatable("exile_core.teaching."+key, SkillTable.name(skill.id()),
-                level(student,skill), required);
-        REVIEW.put(student,new Attempt(Characters.id(student),message,student.level().getGameTime()+600));
+    /** A finished set gives the mentor something to review. Only one nearby teacher can help. */
+    public static void review(ServerPlayer student, Skill skill, int rating) {
+        if (skill == null || rating < 1) return;
+        var lesson = Component.translatable("exile_core.teaching.level", SkillTable.name(skill.id()),
+                level(student, skill), rating);
+        REVIEW.put(student, new Attempt(Characters.id(student), lesson, student.level().getGameTime() + 600));
+        if (ExileXp.of(student).level(skill) >= rating) return;
+        for (var teacher : Fellows.partyNear(student, student.position(), 12)) {
+            if (!close(student, teacher) || !ExileSkills.has(teacher, PATIENCE)) continue;
+            if (com.cybersicilian.exile_core.event.NicheActs.rationed(student, "patience", 600)) {
+                ExileXp.awardFirst(teacher, Skill.named("teaching"), 4, "patience");
+                ExileXp.award(student, skill, 8);
+            }
+            return;
+        }
     }
 
     static boolean show(PerkAction c) {
         var student = (ServerPlayer)c.target;
         var attempt = REVIEW.get(student);
         if (!close(c.p,student) || attempt == null || attempt.end < c.now || !Characters.is(student,attempt.student))
-            return c.say("No recent mistake");
+            return c.say("No recent rated craft");
         c.p.displayClientMessage(attempt.lesson,true);
         return true;
-    }
-
-    public static boolean patient(ServerPlayer q) {
-        for (var p : Fellows.partyNear(q,q.position(),12))
-            if (close(q,p) && ExileSkills.has(p,PATIENCE)) {
-                ExileXp.awardFirst(p, Skill.named("teaching"),4,"patience");
-                q.displayClientMessage(Component.translatable("exile_core.teaching.saved", p.getDisplayName()),true);
-                return true;
-            }
-        return false;
     }
 
     static boolean board(PerkAction c) {

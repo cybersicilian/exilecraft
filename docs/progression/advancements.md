@@ -10,8 +10,8 @@ entire progression system." His calls (question cards, same day):
   (Husbandry, Foraging, Hunting, Smithing, Gunsmithing, Gemcutting, Mining, Engineering, Construction; #1411): its
   verbs by act, with a node at its skill's fixed unlocks and a challenge at its top level.
 - **Record only.** Advancements track and guide. The player's act now comes from them, and what already read the act
-  (title card, fog, Tinkers world tiers, spell circles, dimension locks) reads it from them. No new gate reads an
-  advancement: soft gates stay skill-based (README rule 12).
+  (title card, fog, Tinkers world tiers, spell circles, dimension locks) reads it from them. Each required production goal must be achievable at skill level 1 through the work itself.
+  Formation and operation can give alternate routes through the same milestone (README rule 12).
 - **A bespoke toast**, top right, with thematic sounds (not vanilla's toast).
 - **The tree lives in the Ledger, and only there** (J, Diary chapter; Ian 2026-12-11: "make sure that advancements are
   also in the journal", then 2026-12-12: "the advancement view should be reconfigured to be in the journal

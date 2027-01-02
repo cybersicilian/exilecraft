@@ -23,6 +23,20 @@ public final class PixelFace {
         return toSprite(facing, cx, cz);
     }
 
+    /** Keep fractions within the pixel for tools that give a little leeway at a marked edge. */
+    public static PixelMask.Hit aim(Direction facing, BlockPos pos, Vec3 hit) {
+        int[] xy = pixel(facing, pos, hit);
+        int[] block = toBlock(facing, xy[0], xy[1]);
+        double dx = (hit.x - pos.getX()) * PixelMask.SIZE - block[0] - 0.5;
+        double dz = (hit.z - pos.getZ()) * PixelMask.SIZE - block[1] - 0.5;
+        return switch (facing) {
+            case SOUTH -> new PixelMask.Hit(xy[0], xy[1], -dx, -dz);
+            case EAST -> new PixelMask.Hit(xy[0], xy[1], dz, -dx);
+            case WEST -> new PixelMask.Hit(xy[0], xy[1], -dz, dx);
+            default -> new PixelMask.Hit(xy[0], xy[1], dx, dz);
+        };
+    }
+
     /** The block cell (x, z) to the sprite pixel (column, row). */
     public static int[] toSprite(Direction facing, int cx, int cz) {
         int m = PixelMask.SIZE - 1;

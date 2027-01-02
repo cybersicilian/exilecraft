@@ -33,7 +33,7 @@ import slimeknights.tconstruct.library.tools.nbt.MaterialNBT;
 
 /**
  * Gem setting at the vise (#685, {@link GemSetting}): a socketed Tinkers sword is clamped, a gem is set and pried out
- * (gem dust below Gemcutting 20, the gem itself at 20), the Sigil of Socketing adds a socket up to Apotheosis's cap,
+ * at any level, the Sigil of Socketing adds a socket up to Apotheosis's cap,
  * the Sigil of Withdrawal lifts every gem whole, and the smithing table no longer sockets.
  */
 @GameTestHolder(ExileTinkers.MODID)
@@ -71,7 +71,6 @@ public final class GemSettingGameTest {
     @GameTest(template = "empty")
     public static void viseSetsAndPriesGems(GameTestHelper helper) {
         ServerPlayer smith = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "[GemSetter]"));
-        helper.assertTrue(!GemSetting.whole(smith), "a new smith is below Gemcutting " + GemSetting.WHOLE_PRY_LEVEL);
         BlockPos at = new BlockPos(1, 1, 1);
         helper.setBlock(at, Vise.VISE.get());
         ViseBlockEntity vise = (ViseBlockEntity) helper.getBlockEntity(at);
@@ -81,15 +80,10 @@ public final class GemSettingGameTest {
         ItemStack gem = gemFor(helper, vise.clamped());
 
         set(helper, vise, smith, gem);
-        // Below Gemcutting 20 the first pry only warns that the gem would crack and takes nothing; the second, within
-        // three seconds, goes ahead (#2677).
-        ItemStack warned = vise.takeLast(smith);
-        helper.assertTrue(warned.isEmpty() && gems(vise) == 1, "the first pry below 20 warns and leaves the gem, got " + warned);
-        ItemStack cracked = vise.takeLast(smith);
-        helper.assertTrue(cracked.is(Apoth.Items.GEM_DUST), "below 20 a pried gem cracks to gem dust, got " + cracked);
+        ItemStack recovered = vise.takeLast(smith);
+        helper.assertTrue(ItemStack.isSameItemSameComponents(recovered, gem), "a novice recovers the original gem");
         helper.assertTrue(gems(vise) == 0, "the pried socket is open again");
-
-        while (!GemSetting.whole(smith)) {
+        while (ExileXp.of(smith).progress().level(GemSetting.GEMCUTTING) < 20) {
             ExileXp.of(smith).progress().grantLevel(GemSetting.GEMCUTTING);
         }
         set(helper, vise, smith, gem);

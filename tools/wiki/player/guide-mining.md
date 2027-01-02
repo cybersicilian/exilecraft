@@ -59,9 +59,9 @@ The mesh sets the speed of a formed Sifter and the share of metal you keep when 
 
 | Mesh | Craft | Base Interval | Hand Pan |
 | --- | --- | --- | --- |
-| [[exile_core:riddle_mesh|Fibre]] | Crafting Stump · Construction 1 · Two sticks above two lengths of cordage | 2 seconds | 6 of 9 nuggets |
-| [[exile_core:copper_sifter_mesh|Copper]] | Workbench · Construction 5 · Place copper nuggets above, below and on both sides of a fibre mesh | 1.5 seconds | 7 of 9 nuggets |
-| [[exile_core:iron_sifter_mesh|Iron]] | Workbench · Construction 10 · Surround a fibre mesh with eight iron nuggets | 1 second | 8 of 9 nuggets |
+| [[exile_core:riddle_mesh|Fibre]] | Crafting Stump · Two sticks above two lengths of cordage | 2 seconds | 6 of 9 nuggets |
+| [[exile_core:copper_sifter_mesh|Copper]] | Workbench · Place copper nuggets above, below and on both sides of a fibre mesh | 1.5 seconds | 7 of 9 nuggets |
+| [[exile_core:iron_sifter_mesh|Iron]] | Workbench · Surround a fibre mesh with eight iron nuggets | 1 second | 8 of 9 nuggets |
 
 ## Separate the Metal
 

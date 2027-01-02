@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.food.kitchen;
 
 import com.cybersicilian.exile.rules.Workshop;
-import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Tell;
 import com.cybersicilian.exile_core.multiblock.panel.BlockEntityHost;
@@ -55,7 +54,7 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
     }
 
     /** Every dish this kitchen makes for a cook of any level, in the recipes' order. */
-    private List<WorkshopRecipes.Recipe> dishes() { return CooksTableBlockEntity.makeable(be.getLevel(), kitchen(), XpCurve.MAX_LEVEL); }
+    private List<WorkshopRecipes.Recipe> dishes() { return CooksTableBlockEntity.makeable(be.getLevel(), kitchen(), null); }
 
     @Override
     public Component name() { return Component.translatable(KEY + "name"); }
@@ -183,7 +182,7 @@ final class KitchenPanel extends BlockEntityHost<CooksTableBlockEntity> {
                 if (!r.id().equals(be.boardDish()) && WorkshopCraft.has(r, stores)) out.add(r);
             }
         }
-        for (WorkshopRecipes.Recipe r : CooksTableBlockEntity.makeable(be.getLevel(), kitchen(), XpCurve.MAX_LEVEL)) {
+        for (WorkshopRecipes.Recipe r : CooksTableBlockEntity.makeable(be.getLevel(), kitchen(), null)) {
             if (out.size() >= LISTED) break;
             if (!r.id().equals(be.boardDish())) out.add(r);
         }

@@ -33,16 +33,12 @@
       "text": "compass and survey chain"
     },
     {
-      "level": 20,
-      "text": "ring 4 of the station grid"
-    },
-    {
       "level": 30,
       "text": "sextant: structures and dungeons"
     },
     {
       "level": 45,
-      "text": "ring 5 of the station grid; higher map device tiers"
+      "text": "higher map device tiers"
     },
     {
       "level": 50,
@@ -50,7 +46,7 @@
     },
     {
       "level": 70,
-      "text": "ring 6 of the station grid; the star chart"
+      "text": "the star chart"
     },
     {
       "level": 99,

@@ -90,13 +90,15 @@ def load() -> dict:
 def criterion(r: dict) -> str:
     """What a test must show for this row, from its change word."""
     at = f" at {r['station']}" if r["station"] else ""
-    lv = f" with {r['skill'].title()} {r['level'] or 0}" if r["skill"] else ""
+    making = bool(r["station"]) or r["change"] == "recipe"
+    lv = " at any skill level" if making else (f" with {r['skill'].title()} {r['level'] or 0}" if r["skill"] else "")
     act = f"Act {r['act']}" if _act(r["act"]) is not None else "its act"
     mech = _cell(r["mechanism"], 90)
     return {
         "keep": f"Obtainable from {act}{at}{lv}; made of pack materials, no vanilla gear.",
-        "gate": f"Cannot be had before {_cell(r['gate'], 80) or act}{at}{lv}.",
-        "recipe": f"Old recipe gone; the new one ({mech or 'see row'}) works{at}{lv}, not before {act}.",
+        "gate": (f"Works{at} at level 1 with the listed requirements." if making else
+                 f"Cannot be had before {_cell(r['gate'], 80) or act}{at}{lv}."),
+        "recipe": f"Check the replacement ({mech or 'see row'}){at} at levels 1 and 99 with {act} stock.",
         "retag": f"Tags read as stated ({mech or 'see notes'}).",
         "config": f"Config holds {mech or 'the stated value'} after a boot.",
         "loot": f"Drops only as stated ({mech or 'see notes'}), not before {act}.",
@@ -180,7 +182,8 @@ def page(mod: str, rows: list[dict], d: dict) -> tuple[str, dict]:
             r = g[0]
             parts = ", ".join(f"`{x['item']}`" + (f" {_cell(x['name'], 40)}" if x["name"] and len(g) <= 12 else "") for x in g)
             kinds = ", ".join(sorted({x["kind"] for x in g if x["kind"]}))
-            sk = ", ".join(x for x in (r["station"], f"{r['skill']} {r['level']}".strip()) if x)
+            rating = " rating " if r["level"] and (r["station"] or r["change"] == "recipe") else " "
+            sk = ", ".join(x for x in (r["station"], f"{r['skill']}{rating}{r['level']}".strip()) if x)
             notes = sorted({x["notes"] for x in g if x["notes"]})
             mech = "; ".join(x for x in (r["mechanism"], f"→ {r['replaced_by']}" if r["replaced_by"] else "",
                                          notes[0] if len(notes) == 1 else "") if x)

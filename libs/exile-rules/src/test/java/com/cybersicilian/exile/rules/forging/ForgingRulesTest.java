@@ -74,6 +74,16 @@ class ForgingRulesTest {
     }
 
     @Test
+    void aNoviceCanTimeASafeStrawTemperAndPracticeWidensTheWindow() {
+        double work = 950;
+        assertEquals(Temper.STRAW, Temper.at(895, work));
+        assertTrue(!Temper.shockRisk(895, work, false));
+        assertTrue(Temper.shockRisk(940, work, false));
+        assertTrue(!Temper.shockRisk(940, work, true));
+        assertTrue(Temper.shockRisk(980, work, true));
+    }
+
+    @Test
     void heatLevelsOrderAndParse() {
         assertTrue(HeatLevel.HOT.reaches(HeatLevel.FIRE));
         assertTrue(!HeatLevel.FIRE.reaches(HeatLevel.BLAZING));

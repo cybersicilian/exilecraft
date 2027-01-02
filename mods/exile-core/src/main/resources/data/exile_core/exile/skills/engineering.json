@@ -28,24 +28,16 @@
       "text": "Create's andesite parts"
     },
     {
-      "level": 20,
-      "text": "ring 4 of the station grid"
-    },
-    {
       "level": 30,
       "text": "wiring logic gates"
     },
     {
       "level": 45,
-      "text": "ring 5 of the station grid; assembler patterns"
+      "text": "assembler patterns"
     },
     {
       "level": 60,
       "text": "diagnose: a wrench in hand reads a machine's speed and stress, as goggles do"
-    },
-    {
-      "level": 70,
-      "text": "ring 6 of the station grid"
     },
     {
       "level": 99,

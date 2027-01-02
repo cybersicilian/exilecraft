@@ -25,31 +25,23 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "basic profiles"
-    },
-    {
-      "level": 20,
-      "text": "ring 4"
+      "text": "work any profile with its stock and tools. Fold billets and quench hot steel in a suitable bath"
     },
     {
       "level": 30,
-      "text": "folding"
+      "text": "a trained fold raises the grade"
     },
     {
       "level": 45,
-      "text": "ring 5; tempering steels"
+      "text": "quench at working heat or cooler without losing a grade to thermal shock"
     },
     {
       "level": 60,
       "text": "read a flaw in a part and work it out"
     },
     {
-      "level": 70,
-      "text": "ring 6"
-    },
-    {
       "level": 99,
-      "text": "a chance of a masterwork"
+      "text": "a chance to make a masterwork part"
     }
   ],
   "branches": [

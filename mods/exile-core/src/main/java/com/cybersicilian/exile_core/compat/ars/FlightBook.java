@@ -84,10 +84,9 @@ public final class FlightBook {
         PacketDistributor.sendToPlayer(p,new Message(result,m.request,m.hand,m.slot,m.stamp,"",""));
     }
 
-    private static boolean allowed(ServerPlayer p,ItemStack book,Spell spell,Flight flight) {
+    private static boolean allowed(ServerPlayer p,ItemStack book,Spell spell) {
         return Spellforge.learned(p,book,spell)
-                && ArsSpellcraft.schools(spell).stream().allMatch(s -> CircleGate.mayBind(p,s))
-                && CircleGate.mayWrite(p,flight.circle(ArsCards.circle(spell)));
+                && ArsSpellcraft.schools(spell).stream().allMatch(s -> CircleGate.mayBind(p,s));
     }
 
     static Status write(ServerPlayer p,Message m) {
@@ -103,13 +102,13 @@ public final class FlightBook {
         if (!FlightPages.fits(caster,m.slot,draft)) return Status.FULL;
         var spell=FlightPages.spell(draft.page()).orElse(null);
         if (spell==null || !FlightPages.compatible(draft,spell)) return Status.INVALID;
-        if (!allowed(p,book,spell,draft.flight())) return Status.LOCKED;
+        if (!allowed(p,book,spell)) return Status.LOCKED;
         Map<Integer,Spell> pages=new TreeMap<>();
         pages.put(m.slot,spell);
         for (var row:draft.seals().entrySet()) {
             var seal=FlightPages.spell(row.getValue()).orElse(null);
             if (seal==null || !Spellforge.fits(seal,false)) return Status.INVALID;
-            if (!allowed(p,book,seal,Flight.DEFAULT)) return Status.LOCKED;
+            if (!allowed(p,book,seal)) return Status.LOCKED;
             pages.put(row.getKey(),seal);
         }
 

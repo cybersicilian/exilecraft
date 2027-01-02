@@ -26,23 +26,15 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "cut common gems"
+      "text": "follow the chalk on any stone. Practice steadies near misses at the edge. Lift gems intact from sockets"
     },
     {
       "level": 20,
-      "text": "lift a gem from its socket without breaking it"
-    },
-    {
-      "level": 45,
-      "text": "cut rare and epic gems"
-    },
-    {
-      "level": 70,
-      "text": "combine three accessories at once"
+      "text": "an extra 10% chance to recover dust from a successful upgrade"
     },
     {
       "level": 99,
-      "text": "a twinned cut carries two gem effects"
+      "text": "up to two extra grades on cut gems and a chance of a masterwork"
     }
   ],
   "branches": [

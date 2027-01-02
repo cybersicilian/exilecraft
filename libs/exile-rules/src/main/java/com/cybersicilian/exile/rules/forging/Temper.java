@@ -38,6 +38,15 @@ public enum Temper {
     }
 
     /**
+     * Straw steel can shock in a harsh bath. Let the hottest half of its band cool for a safe quench.
+     * Reading the colours extends that safe window up to working heat. Hotter steel can still crack.
+     */
+    public static boolean shockRisk(double temp, double workTemp, boolean readsColours) {
+        double span = Math.max(1.0, workTemp - HARDENING);
+        return temp > HARDENING + span * (readsColours ? 1.0 : 5.0 / 6.0);
+    }
+
+    /**
      * The temper of steel quenched at {@code temp}, for a metal worked from {@code workTemp}: the span from
      * {@link #HARDENING} up to the working heat is split in thirds, hottest third straw.
      */

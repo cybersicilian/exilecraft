@@ -1,14 +1,11 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.spellcraft.Card;
-import com.cybersicilian.exile.rules.spellcraft.Circles;
 import com.cybersicilian.exile_core.crafting.CraftingRegistry;
 import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
-import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -27,10 +24,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /**
  * Unravelling a found wand (docs/progression/spellcraft.md § 5, Skyrim's disenchanting; #3042), as a scroll unravels
  * (#1028): sneak-use a vessel (a wand, a staff, any {@link VesselHolder}) on the Arcana bench and it comes apart. Each
- * card on it holding words the player doesn't know yet, within their Arcana circle, is unravelled: its words go on their
+ * card on it holding words the player doesn't know yet is unravelled: its words go on their
  * known lists through its mod's {@link CardSource#teach} (Iron's learned spells, Ars' known glyphs) and the card is
- * gone. Every other card (deck and logic cards, words already known, a card beyond the circle) comes back to the
- * player. A vessel with nothing new to teach stays whole, and the refusal says why (known, or beyond the circle), so a
+ * gone. Every other card (deck and logic cards, words already known) comes back to the
+ * player. A vessel with nothing new to teach stays whole, so a
  * player's own wand of their own words can't be broken by mistake. Sneaking keeps a plain use of the bench, and the
  * wand's own cast away from it, as they were. Arcana trains on each word's first unravelling, with a scroll's key.
  */
@@ -62,13 +59,9 @@ final class WandUnravel {
         }
         List<ItemStack> taught = new ArrayList<>(), back = new ArrayList<>();
         Set<String> words = new LinkedHashSet<>();
-        boolean beyond = false;
         for (ItemStack card : DeckRuntime.cards(vessel)) {
             List<String> unknown = DeckRuntime.unknown(p, card);
             if (unknown.isEmpty()) {
-                back.add(card);
-            } else if (beyondArcana(p, card)) {
-                beyond = true;
                 back.add(card);
             } else {
                 taught.add(card);
@@ -76,7 +69,7 @@ final class WandUnravel {
             }
         }
         if (taught.isEmpty()) {
-            Cue.no(p, at, beyond ? Why.UNSKILLED : Why.DONE);
+            Cue.no(p, at, Why.DONE);
             return false;
         }
         for (ItemStack card : taught) DeckRuntime.teach(p, card);
@@ -91,12 +84,5 @@ final class WandUnravel {
             if (!ExileXp.of(p).progress().seen(first)) ExileXp.awardFirst(p, Skill.ARCANA, FIRST_XP, first);
         }
         return true;
-    }
-
-    /** Whether {@code card}'s circle is beyond {@code p}'s Arcana reach (creative players reach every circle). */
-    private static boolean beyondArcana(ServerPlayer p, ItemStack card) {
-        if (p.isCreative()) return false;
-        return DeckRuntime.card(card).filter(c -> c instanceof Card.Payload pay
-                && CircleGate.reach(p, pay.circle(), Skill.ARCANA) == Circles.Reach.BEYOND).isPresent();
     }
 }

@@ -10,13 +10,17 @@ For your first recipe, use a bare knife blade on top of a log while standing upr
 | Craft several batches | Sneak and use the side with an empty hand. |
 | See recipes | Empty the top, then use the side. A lit card can fill the grid. A shaded card is missing an ingredient. |
 
-## Unlock the Outer Cells
+## Fit the Outer Cells
 
 To expand the **stump**, earn Garnet Beads by trading or fighting hostile mobs. Sneak and use a locked cell beside an open one. Each costs **10 beads**. The stump takes them from your purse first, then from your pack. Buy just the cells your recipe needs, or spend 50 for all five and a full 3×3 grid. Break the stump to move it with the cells you bought.
 
 To craft in your **inventory**, train [[skill:construction|Construction]] to level 5 and pick **Joinery** when it appears on Growth. It gives you a 2×2 grid. Follow the Carpenter branch through **Heirloom**. At level 65, **Fine Work** can appear and expand the grid to 3×3.
 
-Keep your [[workbench]] inside a joinery. Use its side to browse recipes.
+A fitted cell belongs to the bench. Anyone can use it, even on their first day. A [[workbench]] fits a **4×4** pattern, an Engineering Bench **5×5** and a Grand Assembly Table **6×6**. Use the side to browse recipes. Check the shape, the available cells and the room’s fittings if a pattern won’t fit.
+
+## Form a Machine
+
+Match each layer of the plan, check the controller’s facing and use the forming hammer. A new builder can form and run the whole machine. If it stands idle, check the input, power and room for the output. Practice can improve the work you get from the same setup.
 
 {{recipes:exile_core:workbench}}
 

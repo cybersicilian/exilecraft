@@ -37,7 +37,7 @@
     },
     {
       "level": 20,
-      "text": "ring 4 of the station grid; lift a full chest or a skill station"
+      "text": "lift a full chest or a skill station"
     },
     {
       "level": 30,
@@ -46,14 +46,6 @@
     {
       "level": 40,
       "text": "lift a machine"
-    },
-    {
-      "level": 45,
-      "text": "ring 5 of the station grid"
-    },
-    {
-      "level": 70,
-      "text": "ring 6 of the station grid"
     },
     {
       "level": 99,

@@ -10,7 +10,7 @@ Bring a lever, an iron door, a [[minecraft:redstone_block|Cinnabar Block]] and a
 
 If the door stays open, check the first strand. Touching the charged block directly can keep the wire on even with the lever off.
 
-At **Act 1, Engineering 5**, combine a copper wire, two [[minecraft:redstone|Cinnabar Dust]] and red dye at a Workbench for eight strands. Loose dust is a crafting ingredient. Lay the strands to make a circuit. To make a cell, press nine dust with 100 mB of water in a basin. A cell loses charge over time and keeps its remaining charge when mined. Keep a charged cell at least three blocks from a spot where you work or sleep to avoid Hunger and Weakness.
+At **Act 1**, combine a copper wire, two [[minecraft:redstone|Cinnabar Dust]] and red dye at a Workbench for eight strands. Loose dust is a crafting ingredient. Lay the strands to make a circuit. To make a cell, press nine dust with 100 mB of water in a basin. A cell loses charge over time and keeps its remaining charge when mined. Keep a charged cell at least three blocks from a spot where you work or sleep to avoid Hunger and Weakness.
 
 **Spent cell?** Use the side of a Mason Table to cut it into decorative bricks. Change their finish at the Tinkering Table. Cutting a cell spends any charge it has left. At the same Tinkering Table, put in Glowstone to make a Signal Lamp.
 
@@ -25,7 +25,7 @@ A Framed Signal Source, a framed lever and a decorated Signal Torch all need a c
 | Set a belt’s speed | [[create:analog_lever|Analog Lever]] | Put a charged cell or an energy store beside the lever. Run Signal Wire from the lever to the drive. Each setting reaches the far end at the same strength. |
 | Stop a shaft | [[create:clutch|Clutch]] | A signal disconnects the shaft. When the signal stops, the drive engages again. |
 
-At **Act 3, Engineering 15**, you can run all four colours. Different colours in one bundle stay separate. A switch touching that bundle can still trigger several colours at once. Give each input its own approach or close an unwanted connection with a wrench. Keep Energy Wire and Signal Wire in separate spaces.
+At **Act 3**, you can run all four colours. Different colours in one bundle stay separate. A switch touching that bundle can still trigger several colours at once. Give each input its own approach or close an unwanted connection with a wrench. Keep Energy Wire and Signal Wire in separate spaces.
 
 ## Send a Signal Level
 

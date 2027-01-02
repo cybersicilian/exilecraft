@@ -152,7 +152,7 @@ public final class PressedParts {
     }
 
     /**
-     * A pressed part quenched with nobody's hand on it, in {@code bath}: a steel takes a novice's temper (bronze when it
+     * A pressed part quenched with nobody's hand on it, in {@code bath}: a steel takes the press’s fixed temper (bronze when it
      * hardens at all, so never straw and never cracked), soft in a bath its metal does not harden in; a bath's quality
      * bonus (forge oil) lifts a hardened part up to {@link #CEILING}. The heat is taken off by the caller.
      */

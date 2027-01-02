@@ -103,9 +103,6 @@ public final class Cuisine {
         return 1.0 + cfg.nutrientsPerGrade() * Math.max(0, Math.min(cfg.maxGrade(), grade));
     }
 
-    /** The kitchen grid ring a cook's Cooking level reaches. */
-    public static int kitchenRing(int baseCookingLevel) { return SkillRules.ringCap(baseCookingLevel); }
-
     // ---- Table effects -------------------------------------------------------------------------------------
 
     /**

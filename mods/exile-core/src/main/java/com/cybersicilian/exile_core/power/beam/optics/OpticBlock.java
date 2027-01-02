@@ -1,8 +1,6 @@
 package com.cybersicilian.exile_core.power.beam.optics;
 
 import com.cybersicilian.exile_core.progress.Acts;
-import com.cybersicilian.exile_core.skills.ExileSkills;
-import com.cybersicilian.exile.rules.Skill;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -50,7 +48,7 @@ final class OpticBlock extends Block implements EntityBlock {
 
     static boolean allowed(ServerPlayer player) {
         return !(player instanceof FakePlayer) && player.mayBuild() && !player.isSpectator()
-                && (player.isCreative() || Acts.of(player) >= 7 && ExileSkills.level(player, Skill.ENGINEERING) >= 46);
+                && (player.isCreative() || Acts.of(player) >= 7);
     }
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {

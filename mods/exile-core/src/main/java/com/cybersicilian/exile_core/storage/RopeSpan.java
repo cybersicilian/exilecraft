@@ -20,11 +20,11 @@ public record RopeSpan(Measure measure, int cost, @Nullable Why refusal,
         else if (from.ropes().size() >= StickPostBlockEntity.MAX_ROPES
                 || to.ropes().size() >= StickPostBlockEntity.MAX_ROPES) reason = Why.FULL;
 
-        // The other three sides may have been tied by a more experienced player.
+        // Check the other sides too, including ropes tied before a reload.
         List<BlockPos> loop = reason == null ? Ropes.loop(level, a, b) : null;
         Ropes.Corners floor = loop == null ? null : Ropes.rectangle(loop);
         Measure measure = floor == null ? Measure.between(a, b, limit) : new Measure(floor.width(), floor.depth(), limit);
-        if (!measure.fits()) reason = Why.UNSKILLED;
+        if (!measure.fits()) reason = Why.PLACE;
         return new RopeSpan(measure, cost, reason, loop, floor);
     }
 

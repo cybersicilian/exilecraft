@@ -64,5 +64,4 @@ public final class ExileSkills {
     /** Whether the player has taken a feat, e.g. "night_eyes". */
     public static boolean hasFeat(ServerPlayer p, String featId) { return progress(p).hasFeat(featId); }
 
-    public static int ringCap(ServerPlayer p, Skill s) { return progress(p).ringCap(s); }
 }

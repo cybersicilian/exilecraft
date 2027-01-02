@@ -325,7 +325,7 @@
   },
   "animal_feeding_trough:feeding_trough": {
     "recipe": "animal_feeding_trough:feeding_trough",
-    "hint": "At Husbandry 10, set a chute above a wooden frame and a peg below it. Put iron ingots in the top corners and four wooden slabs down the sides."
+    "hint": "Set a chute above a wooden frame and a peg below it. Put iron ingots in the top corners and four wooden slabs down the sides."
   },
   "ars_nouveau:arcane_core": {
     "recipe": "ars_nouveau:arcane_core",
@@ -1959,7 +1959,7 @@
   },
   "exile_commons:diamond_bead": {
     "action": "earn",
-    "hint": "Each sixth-ring cell costs one diamond bead. Earn beads from bounties or trade. Form the Grand Assembly in a joinery at Engineering 70."
+    "hint": "Each sixth-ring cell costs one diamond bead. Earn beads from bounties or trade. Form the Grand Assembly in a joinery."
   },
   "exile_commons:garnet_bead": {
     "action": "earn",
@@ -1967,11 +1967,11 @@
   },
   "exile_commons:sapphire_bead": {
     "action": "earn",
-    "hint": "Trade or collect bounties. Each fifth-ring cell costs 2 sapphire beads. Use an Engineering Bench at Engineering 45 in a joinery."
+    "hint": "Trade or collect bounties. Each fifth-ring cell costs 2 sapphire beads. Use an Engineering Bench in a joinery."
   },
   "exile_commons:topaz_bead": {
     "action": "earn",
-    "hint": "Earn beads through trade or bounties. Each fourth-ring cell costs 2 topaz beads. The Workbench requires Construction 20 and a joinery."
+    "hint": "Earn beads through trade or bounties. Each fourth-ring cell costs 2 topaz beads. Set the Workbench in a joinery."
   },
   "exile_core:arcana_bench": {
     "recipe": "exile_core:station/arcana_bench",
@@ -2918,7 +2918,7 @@
   },
   "immersiveengineering:sheetmetal_steel": {
     "action": "finish",
-    "hint": "Use a Tinkering Table to change Steel Sheet Metal to Steel Sheetmetal with Construction 22. Check for the Immersive Engineering block before filling the corners.",
+    "hint": "Use a Tinkering Table to change Steel Sheet Metal to Steel Sheetmetal. Check for the Immersive Engineering block before filling the corners.",
     "requires": [
       "chipped:tinkering_table",
       "alloyed:steel_sheet_metal"

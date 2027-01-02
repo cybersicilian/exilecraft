@@ -8,7 +8,6 @@ import com.cybersicilian.exile_core.storage.TableShelf;
 import com.cybersicilian.exile_core.part.PartState;
 import com.cybersicilian.exile_core.part.Moves;
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Handed;
@@ -37,7 +36,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -62,7 +60,7 @@ import com.cybersicilian.exile_core.workshop.WorkshopRack;
 
 /**
  * The Cook's Table's state: the dish shown, and the dish cooking (food tab: What a complex dish asks of the kitchen).
- * A dish needs its appliance kinds in the kitchen and a grid ring the cook's base Cooking level reaches; missing
+ * A dish needs its appliance kinds in the kitchen; missing
  * pieces mean fewer dishes, and fewer kinds mean slower cooking. Cooking takes the ingredients from the cook's
  * inventory, the <i>in</i> crates touching the table and the kitchen's cupboards, spends calories, and when done pops
  * the dish out on top, stamped with the cook's grade, and trains Cooking. A townsperson works it as a station (#1233),
@@ -218,7 +216,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     void openRack(ServerPlayer player) {
         if (busy(player)) return;
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
-        WorkshopRack.open(player, worldPosition, makeable(level, kitchen, Cooking.baseLevel(player), Characters.id(player)),
+        WorkshopRack.open(player, worldPosition, makeable(level, kitchen, Characters.id(player)),
                 KitchenScanner.sources(level, kitchen, player, worldPosition));
     }
 
@@ -227,7 +225,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         WorkshopRecipes.Recipe r = recipe(recipe);
         if (r == null) return;
         if (!knows(Worker.of(player), r)) {
-            Cue.no(player, worldPosition, Why.UNSKILLED);
+            Cue.no(player, worldPosition, Why.MISSING);
             return;
         }
         shown = recipe;
@@ -280,7 +278,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     boolean start(Worker who, WorkshopRecipes.Recipe r) {
         if (!ready.isEmpty()) return false;
         if (!knows(who, r)) {
-            who.cue(p -> Cue.no(p, worldPosition, Why.UNSKILLED));
+            who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));
             return false;
         }
         int cookingLevel = cookingLevel(who);
@@ -288,8 +286,8 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         Optional<FarmersPot.PotRecipe> fd = KitchenRecipes.INSTANCE.get(r.id()) == null
                 ? FarmersPot.lookup(level, r.id()) : Optional.empty();
         if (fd.isPresent()) return startFdPot(who, fd.get(), kitchen, cookingLevel);
-        if (Kitchen.check(kitchen, r.needs(), r.ring(), cookingLevel) != Workshop.Verdict.OK) {
-            who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));   // a station the dish needs is missing, or the grid is too big
+        if (Kitchen.check(kitchen, r.needs()) != Workshop.Verdict.OK) {
+            who.cue(p -> Cue.no(p, worldPosition, Why.MISSING));   // a station the dish needs is missing
             return false;
         }
         List<Dish.Station> route = Dish.pick(r, kitchen, worldPosition, dishes);
@@ -312,7 +310,8 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         take(r, sources, false, who::receive, used::add);
         player.ifPresent(p -> SkillPassives.spareOne(p, used, "cooking.waste"));   // Cooking: less waste
         // the whole cooking time, as the table kept it alone: the hub adds the courier's walk and takes nothing off
-        int cookTicks = (int) Math.ceil(Kitchen.cookSeconds(r.seconds(), kitchen, ExileFood.CFG) * 20);
+        int cookTicks = (int) Math.ceil(Kitchen.cookSeconds(r.seconds(), kitchen, ExileFood.CFG)
+                * Workshop.workFactor(r.ring(), cookingLevel) * 20);
         dishes.add(new Dish(r.id(), route, Dish.job(worldPosition, route, cookTicks),   // prep, then the pot (#2856)
                 Cooking.withFlavor(player.map(Cooking::rollGrade).orElseGet(() -> Cooking.gradeAt(cookingLevel, level.getRandom())), used),   // savoury crops (#1014)
                 cookingLevel,
@@ -431,7 +430,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     /** The dish an <i>out</i> crate touching the table orders, among those this kitchen makes for any cook. */
     private Optional<WorkshopRecipes.Recipe> order(Workshop.Layout kitchen) {
         if (!(level instanceof ServerLevel sl)) return Optional.empty();
-        return WorkshopCraft.ordered(sl, worldPosition, makeable(level, kitchen, XpCurve.MAX_LEVEL));
+        return WorkshopCraft.ordered(sl, worldPosition, makeable(level, kitchen, null));
     }
 
     private boolean hasStationFor(WorkshopRecipes.Recipe r, Workshop.Layout kitchen) {
@@ -496,20 +495,11 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
 
     // ---- Recipes and ingredients ---------------------------------------------------------------------------
 
-    static List<WorkshopRecipes.Recipe> makeable(Workshop.Layout kitchen, int baseCookingLevel) {
-        return makeable(null, kitchen, baseCookingLevel, null);
-    }
-
-    static List<WorkshopRecipes.Recipe> makeable(@Nullable Level level, Workshop.Layout kitchen, int baseCookingLevel) {
-        return makeable(level, kitchen, baseCookingLevel, null);
-    }
-
-    static List<WorkshopRecipes.Recipe> makeable(@Nullable Level level, Workshop.Layout kitchen, int baseCookingLevel,
-                                                 @Nullable UUID cook) {
+    static List<WorkshopRecipes.Recipe> makeable(@Nullable Level level, Workshop.Layout kitchen, @Nullable UUID cook) {
         List<WorkshopRecipes.Recipe> out = new ArrayList<>();
         for (WorkshopRecipes.Recipe r : KitchenRecipes.INSTANCE.all()) {
             if (KitchenRecipes.knows(level, cook, r)
-                    && Kitchen.check(kitchen, r.needs(), r.ring(), baseCookingLevel) == Workshop.Verdict.OK) out.add(r);
+                    && Kitchen.check(kitchen, r.needs()) == Workshop.Verdict.OK) out.add(r);
         }
         if (FarmersPot.hasPot(level, kitchen)) out.addAll(FarmersPot.recipes(level));
         return out;

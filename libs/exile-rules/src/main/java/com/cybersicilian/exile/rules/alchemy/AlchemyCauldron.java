@@ -15,7 +15,7 @@ import java.util.function.Function;
  * centre. Adding an ingredient appends its (ground) path to the end of the path queued from the marker; stirring
  * moves the marker along that path; a ladle of water pulls the marker (and the queued path) straight toward the
  * centre; a salt turns both around the centre; the bellows, pumped while the marker sits on a node, brew that node's
- * effect into the liquid, up to three effects reached in turn. Crossing a curdle patch spoils the brew to sludge.
+ * effect into the liquid, up to four effects reached in turn. Crossing a curdle patch spoils the brew to sludge.
  * The marker cannot leave the map: a stir that would carry it over the edge stops there until a ladle pulls it in.
  *
  * <p>The cauldron has depth (#1219): reagents move the marker up into the steam or down into the sediment, and nodes
@@ -75,7 +75,15 @@ public final class AlchemyCauldron {
     /** Rebuilds a cauldron from its steps. Unknown ingredients are skipped (a data pack may have dropped them). */
     public static AlchemyCauldron replay(AlchemyMap map, AlchemyConfig cfg, AlchemySkill.Brewer brewer,
                                          List<AlchemyStep> steps, Function<String, AlchemyIngredient> ingredients) {
+        return replay(map, cfg, brewer, steps, ingredients, null);
+    }
+
+    /** During recovery of an old card, observe the physical path once to find catch boundaries. */
+    static AlchemyCauldron replay(AlchemyMap map, AlchemyConfig cfg, AlchemySkill.Brewer brewer,
+                                  List<AlchemyStep> steps, Function<String, AlchemyIngredient> ingredients,
+                                  java.util.function.Consumer<Vec3> observe) {
         AlchemyCauldron c = new AlchemyCauldron(map, cfg, brewer);
+        c.observe = observe;
         for (AlchemyStep s : steps) {
             switch (s) {
                 case AlchemyStep.Add a -> {
@@ -90,11 +98,17 @@ public final class AlchemyCauldron {
                 case AlchemyStep.CounterStir cs -> c.counterStir(cs.distance());
                 case AlchemyStep.Ladle l -> c.ladle();
                 case AlchemyStep.Salt sa -> c.salt(sa.salt(), sa.degrees());
-                case AlchemyStep.Heat h -> c.heat();
+                case AlchemyStep.Heat h -> {
+                    if (observe != null) observe.accept(c.marker);
+                    c.heat();
+                }
             }
         }
+        c.observe = null;
         return c;
     }
+
+    private java.util.function.Consumer<Vec3> observe;
 
     public AlchemyMap map() { return map; }
 
@@ -334,7 +348,7 @@ public final class AlchemyCauldron {
                     l.accuracy()));
             masterwork |= l.deadCentre() && AlchemySkill.canMasterwork(brewer.level());
         }
-        return Optional.of(new AlchemyBrew(map.id(), landings.get(0).kind(), effects, false, masterwork, brewer.lasting()));
+        return Optional.of(new AlchemyBrew(map.id(), landings.get(0).kind(), effects, false, masterwork, brewer.lasting(effects.size())));
     }
 
     // --- movement ------------------------------------------------------------------------------------------
@@ -386,6 +400,7 @@ public final class AlchemyCauldron {
     }
 
     private void resetHeatOutside(Vec3 position) {
+        if (observe != null) observe.accept(position);
         if (heatingNode != null && map.node(heatingNode)
                 .filter(n -> n.pos().distance(position) <= n.catchRadius() * brewer.catchMultiplier()).isEmpty()) {
             heatingNode = null;

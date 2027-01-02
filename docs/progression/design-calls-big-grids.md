@@ -4,20 +4,20 @@ Kept apart from [DESIGN-CALLS.md](DESIGN-CALLS.md), which is over the 60 KB file
 
 ## Designing Later Assemblies
 
-Start with parts players already know how to make. As their skills and benches improve, combine those
+Start with parts players already know how to make. As their workshops grow, combine those
 parts into a working assembly. A player should be able to point to the joint, feed path or housing and
 explain why it sits there. Keep hands-on artisan processes at their own stations.
 
-| Recipe Act | First Suitable Bench | Skill to Inlay the Outer Cells | Example Layout |
+| Recipe Act | First Suitable Bench | Price per New Cell | Example Layout |
 | --- | --- | --- | --- |
-| 2–4 | Workbench in a Joinery, 4×4 | Construction 20 | The [Mechanical Arm](../../tools/progression/big_recipes/create.json) uses a corner cogwheel to join horizontal and vertical runs of brass plate. |
-| 5–7 | Engineering Bench, 5×5 | Engineering 45 | The [Inscriber](../../tools/progression/big_recipes/ae2.json) uses a 5×3 frame with a press above an open feed slot and a steel bed below. |
-| 8+ | Formed Grand Assembly Table, 6×6 | Engineering 70 | The [ME Quantum Link Chamber](../../tools/progression/big_recipes/ae2.json) surrounds a 2×2 core of processors and prometheum with a glass and fluix pearl frame. |
+| 2–4 | Workbench in a Joinery, 4×4 | 2 topaz beads | The [Mechanical Arm](../../tools/progression/big_recipes/create.json) uses a corner cogwheel to join horizontal and vertical runs of brass plate. |
+| 5–7 | Engineering Bench, 5×5 | 2 sapphire beads | The [Inscriber](../../tools/progression/big_recipes/ae2.json) uses a 5×3 frame with a press above an open feed slot and a steel bed below. |
+| 8+ | Formed Grand Assembly Table, 6×6 | 1 diamond bead | The [ME Quantum Link Chamber](../../tools/progression/big_recipes/ae2.json) surrounds a 2×2 core of processors and prometheum with a glass and fluix pearl frame. |
 
 The [Joinery ladder](../../mods/exile-core/src/main/resources/data/exile_core/exile/station_ladders/joinery.json)
 places the Grand Assembly Table in Act 7. The first recipes that span six cells arrive in
-Act 8 in this recipe set. The listed skills govern buying cells at each bench. A recipe may have its own
-skill target.
+Act 8 in this recipe set. A novice can fit the entire surface and craft any pattern it holds.
+Buy only the cells the pattern needs. The station keeps them for everyone who uses it.
 
 - **Sketch the mechanism.** The longer side of the trimmed pattern sets the ring. A 6×3 beam and a 6×6
   housing both use ring 6. Leave useful openings for jaws, bays or moving parts. Only occupied positions

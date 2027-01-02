@@ -403,7 +403,7 @@ class Site:
                 row(cap(k) + " XP", esc(v))
         if led.get("station") or (led and self.w["meta"].get("reference")):
             grp("Progression" if not self.w["meta"].get("reference") else "Progression ledger")
-            lab = {"change": "Change", "mechanism": "How", "station": "Made At", "skill": "Skill", "level": "Skill level",
+            lab = {"change": "Change", "mechanism": "How", "station": "Made At", "skill": "Skill", "level": "Practice Rating" if led.get("station") or led.get("change") == "recipe" else "Skill Level",
                    "replaced_by": "Replaced by", "notes": "Notes", "family": "Ledger family"}
             for k, label in lab.items():
                 if not led.get(k):

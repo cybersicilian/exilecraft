@@ -28,6 +28,19 @@
 1. **Wire it all in.** Finish the integration you're on: configs, tags, recipes, gating, hiding, and the progression matrix and ledger rows. Then land it.
 2. **Apply the content design rules aggressively.** Hold every piece of content to `docs/progression/README.md` § "Rules every family follows". In short: one mod per job; verbs, not numbers; logical completion; skeuomorphic first; finite early; no vanilla gear; pack materials; no XP or emeralds; never leave a hole; don't block on balance; every material has its own role. Also keep proposals lean: small additions that plug into systems we already have. Settle each piece as keep (name its one verb), merge, gate, hide or cut. Use sensible defaults, and record real choices in `docs/progression/DESIGN-CALLS.md`. Ask Ian only the choices that are truly his, batched as question cards.
 
+## Crafting and Multiblocks
+
+**Design for skilled play at level 1.** With the right materials, tools, workspace and knowledge, a new
+character can perform every recipe and build, fit, maintain and operate every multiblock. This applies
+to the first cell as well as the last, to shared stations, assigned workers and automated paths. Never
+use skill or a level-locked perk to deny the action, hide the recipe, discard a valid batch or withhold
+production credit. Put real requirements on the plan and show the player what is missing.
+
+Practice may steady a hand, widen a timing window, shorten work, conserve stock or improve quality.
+An accurate player can compensate for inexperience. A missed cut can damage a gem. A perfect cut
+must work at every level. Retain the actual Act, physical setup and discovery path. See
+[Production and Practice](docs/progression/README.md#production-and-practice) for authoring and verification.
+
 ## Player changelogs
 
 For Nightly .9 onward, follow the [player changelog guide](launcher/delivery/README.md#player-changelog-style) for every pack and launcher release, including explicit `--note` overrides. Use the reviewed Nightly .8 and .9 entries in `launcher/changes.json` as examples. Check the final build against the last published release, lead with required player actions, and group longer lists by topic. Run `python3 -B launcher/delivery/release_notes.py` and `node launcher/delivery/test_releases.mjs` before publishing.

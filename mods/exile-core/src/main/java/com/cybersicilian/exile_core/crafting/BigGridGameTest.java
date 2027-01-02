@@ -45,7 +45,7 @@ public final class BigGridGameTest {
         h.succeed();
     }
 
-    // A ring 4 cell's tier and skill: BenchTierGameTest.aRingFourCellWaitsForItsTier (it needs the workroom).
+    // A ring 4 cell's tier and price: BenchTierGameTest.aRingFourCellWaitsForItsTier (it needs the workroom).
 
     /** An n x n recipe of sticks around a plank: the shape is what's tested, not the items. */
     private static GridShapedRecipe parse(GameTestHelper h, int n) {

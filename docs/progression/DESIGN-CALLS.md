@@ -1,11 +1,17 @@
-# Design calls from the progression ledger
+# Design Calls From the Progression Ledger
+
+## Production and Practice · January 2027
+
+[Rule 12](README.md#production-and-practice) supersedes older decisions here about skill minimums,
+cell purchases and random failures on recipes, vessels and multiblocks. Keep historical entries for
+context. A well-aimed cut, correctly timed quench or fully supplied machine can succeed at level 1.
+The game can ask for precision and reward practice. Character level never substitutes for the work.
 
 ## Act 0 Soft Mallet
 
 The Hammer Head shares the Tool Handle's starting requirement because both
 can be whittled from sticks. The Crafting Stump offers the Soft Mallet with
-those two parts. The Sledge Hammer still takes two Large Plates and Smithing 5
-in Act 1. Metal casting keeps its own progression.
+those two parts. The Sledge Hammer takes two Large Plates in Act 1. Metal casting keeps its own progression.
 
 ## Inventory Recipes (#3862)
 

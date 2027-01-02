@@ -43,12 +43,22 @@ class WorkshopTest {
     }
 
     @Test
-    void aRecipeNeedsEveryKindAndARingTheSkillReaches() {
+    void aRecipeNeedsEveryKindAndPracticeSavesTime() {
         Workshop.Layout lab = lab();
-        assertEquals(Workshop.Verdict.OK, Workshop.check(lab, List.of("hearth", "heat"), 3, 3));
-        assertEquals(Workshop.Verdict.MISSING_APPLIANCE, Workshop.check(lab, List.of("retort", "heat"), 3, 3));
+        assertEquals(Workshop.Verdict.OK, Workshop.check(lab, List.of("hearth", "heat")));
+        assertEquals(Workshop.Verdict.MISSING_APPLIANCE, Workshop.check(lab, List.of("retort", "heat")));
         assertEquals(Set.of("retort"), Workshop.missing(lab, List.of("retort", "heat")));
-        assertEquals(Workshop.Verdict.RING_TOO_SMALL, Workshop.check(lab, List.of("tub"), 4, 3));
+        assertEquals(Workshop.Verdict.OK, Workshop.check(lab, List.of("tub")));
+        for (int rating : new int[]{2,3,4,5,6,7,8}) {
+            double prior = 1.01;
+            for (int level : new int[]{1,20,45,70,99}) {
+                double now = Workshop.workFactor(rating,level);
+                assertTrue(now < prior && now >= .60);
+                prior = now;
+            }
+        }
+        assertEquals(1, Workshop.workFactor(8,1));
+        assertEquals(.6, Workshop.workFactor(8,99), 1e-8);
     }
 
     @Test

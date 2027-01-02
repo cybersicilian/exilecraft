@@ -120,7 +120,6 @@ public final class ArcanaStudyGameTest {
         for (RecipeHolder<CraftingRecipe> r : h.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
             if (r.value().isSpecial() || !(r.value() instanceof ShapedRecipe || r.value() instanceof ShapelessRecipe)) continue;
             if (!StationAssignments.INSTANCE.owns(STATION, r, registries) || TierWork.ring(r.value()) > 3) continue;
-            if (RecipeSkills.INSTANCE.rule(r.id()) != null) continue;   // a skill-gated recipe would refuse a new mage
             List<int[]> lay = RecipeRack.layout(r.value(), bench);
             if (lay == null || RecipeRack.ingredients(r.value()).stream()
                     .anyMatch(i -> i.getItems().length == 0 || i.getItems()[0].getMaxStackSize() < 16)) continue;

@@ -84,6 +84,11 @@ public final class AlchemyComponents {
             return out;
         }
 
+        public Brew lastingBy(float factor) {
+            return new Brew(kind, map, effects, sludge, masterwork, finishes, charges, maxCharges, seed,
+                    lasting * factor, keepsStrength);
+        }
+
         public Brew withCharges(int c) {
             return new Brew(kind, map, effects, sludge, masterwork, finishes, Math.max(0, Math.min(maxCharges, c)), maxCharges, seed,
                     lasting, keepsStrength);

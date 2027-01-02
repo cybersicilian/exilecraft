@@ -95,7 +95,7 @@ public final class WorkingPartsGameTest {
             String bench = act == 0 ? "crafting_stump" : act < 5 ? "workbench" : "engineering_bench";
             var key = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "working_part/" + bench + "/" + name);
             var rule = RecipeSkills.INSTANCE.rule(key);
-            h.assertTrue(rule != null && !rule.hard() && rule.level() > 0, key + " should train a skill with soft reach");
+            h.assertTrue(rule != null && rule.rating() > 0, key + " should have a training rating");
             if (pack) {
                 var recipe = level.getRecipeManager().byKey(key).orElseThrow(() -> new AssertionError("missing " + key));
                 var result = recipe.value().getResultItem(level.registryAccess());

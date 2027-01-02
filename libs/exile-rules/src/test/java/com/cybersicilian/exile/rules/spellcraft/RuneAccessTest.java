@@ -6,19 +6,20 @@ import static org.junit.jupiter.api.Assertions.*;
 import static com.cybersicilian.exile.rules.spellcraft.RuneAccess.*;
 
 final class RuneAccessTest {
-    @Test void tierTwoDoubleAreaNeedsActKnowledgeWritingAndCasting(){
-        int c=Circles.ofSentence(2,2);
-        assertEquals(4,c);
-        assertTrue(allows(c,2,2,new Training(5,30,25,true,false)));
-        assertFalse(allows(c,2,2,new Training(4,99,99,true,false)));
-        assertFalse(allows(c,2,2,new Training(5,29,99,true,false)));
-        assertFalse(allows(c,2,2,new Training(5,30,24,true,false)));
-        assertFalse(allows(c,2,2,new Training(5,30,25,false,false)));
-        assertFalse(allows(c,2,6,new Training(5,99,99,true,false)));
-        assertFalse(allows(c,2,2,null));
-        assertTrue(allows(9,3,8,new Training(8,97,97,true,false)));
-        assertFalse(allows(10,3,8,new Training(9,99,99,true,true)));
-        assertFalse(allows(9,3,8,new Training(8,84,99,true,false)));
+    @Test void theOperatorNeedsKnowledgeAndAnOpenSchoolAtTheCorrectAct(){
+        int harvest=Circles.ofSentence(2,2);
+        assertEquals(4,harvest);
+        assertTrue(allows(harvest,2,2,new Knowledge(5,true,false)));
+        assertFalse(allows(harvest,2,2,new Knowledge(4,true,false)));
+        assertFalse(allows(harvest,2,2,new Knowledge(5,false,false)));
+        assertFalse(allows(harvest,2,6,new Knowledge(5,true,false)));
+        assertFalse(allows(harvest,2,2,null));
+        assertFalse(allows(10,3,8,new Knowledge(9,true,true)));
+        for(int c=1;c<=9;c++) for(int tier=1;tier<=3;tier++){
+            int act=switch(tier){case 1->3;case 2->5;default->8;};
+            assertTrue(allows(c,tier,act,new Knowledge(act,true,false)));
+            assertFalse(allows(c,tier,0,new Knowledge(act-1,true,false)));
+        }
         assertEquals(4,PLOT.size());
     }
     @Test void noPrematureOrCrossPlotHarvest(){

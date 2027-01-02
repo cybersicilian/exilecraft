@@ -144,10 +144,6 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
             Cue.no(player, worldPosition, Why.BUSY);
             return true;
         }
-        if (!Smith.canFold(player)) {
-            Cue.no(player, worldPosition, Why.UNSKILLED);
-            return true;
-        }
         if (work == null) {
             Optional<ForgeTable.Part> first = ForgeTable.partsFor(metal.get()).stream().findFirst();
             if (first.isEmpty()) {
@@ -190,9 +186,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
             Cue.no(player, worldPosition, Why.BUSY);   // under way, or a blank whose part the cast set (#301)
             return;
         }
-        // the wheel shows the profiles this smith can draw (#2912); the straight part is always on it
-        List<ForgeTable.Part> parts = ForgeTable.partsFor(metal.get()).stream()
-                .filter(p -> Smith.canProfile(player, p.profile())).toList();
+        List<ForgeTable.Part> parts = ForgeTable.partsFor(metal.get());
         if (parts.isEmpty()) {
             Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return;
@@ -388,7 +382,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
     }
 
     private Optional<ForgeTable.Part> firstFitting(ServerPlayer player, ForgeTable.Metal metal) {
-        return ForgeTable.partsFor(metal).stream().filter(p -> Smith.canProfile(player, p.profile()))
+        return ForgeTable.partsFor(metal).stream()
                 .filter(p -> Smith.ingots(player, p) <= piece.getCount()).findFirst();
     }
 
@@ -401,7 +395,9 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
             return;
         }
         GunForms.stamp(made, "forging", part.id());
-        ForgeQuality grade = work.flaws().grade(work.draw(), Smith.qualityGrades(player) + GunForms.grades(player, made),
+        double grades = Smith.qualityGrades(player) + GunForms.grades(player, made);
+        if (work.fold().isPresent() && Smith.trainedFolder(player)) grades++;
+        ForgeQuality grade = work.flaws().grade(work.draw(), grades,
                 SmithyTier.cap(level, worldPosition.below(), anvil, player), Smith.masterworkRoll(player));
         Optional<Temper> temper = metal.treatment() == ForgeTable.Treatment.QUENCH ? Optional.of(Temper.SOFT)
                 : Optional.empty();

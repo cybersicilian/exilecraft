@@ -15,7 +15,7 @@ import java.util.function.Function;
  * A built workshop (docs/workshops.md): the pack's Cooking-for-Blockheads rule for every craft. Appliances, counters
  * and storage that touch a workshop's table, or touch one that does, or stand in the same room, join into one
  * workshop, which the table reads as a whole. A recipe lists the appliance kinds it needs; a workshop missing one cannot make it, and a workshop with more
- * kinds works faster. Bigger recipes need a bigger grid ring, which comes with the workshop's skill.
+ * kinds works faster. A batch uses the appliances directly. Skill improves throughput.
  *
  * <p>The kitchen ({@link Kitchen}) is one workshop; the Chemist's lab, the Arcana study, the smithy, the carpenter's
  * shop and the textile room are others. Nothing here knows which.
@@ -29,7 +29,7 @@ public final class Workshop {
     }
 
     /** Why the table can or cannot make a recipe. */
-    public enum Verdict { OK, MISSING_APPLIANCE, RING_TOO_SMALL }
+    public enum Verdict { OK, MISSING_APPLIANCE }
 
     private Workshop() {}
 
@@ -73,11 +73,17 @@ public final class Workshop {
         return new Layout(Collections.unmodifiableMap(found), Collections.unmodifiableSet(all));
     }
 
-    /** Whether the table can make a recipe needing {@code needs} at grid ring {@code ring}, for a worker whose ring cap is {@code ringCap}. */
-    public static Verdict check(Layout workshop, Collection<String> needs, int ring, int ringCap) {
-        for (String n : needs) if (!workshop.has(n)) return Verdict.MISSING_APPLIANCE;
-        if (ring > ringCap) return Verdict.RING_TOO_SMALL;
-        return Verdict.OK;
+    /** The panel, rack, hired hand and player all ask the same question about the room. */
+    public static Verdict check(Layout workshop, Collection<String> needs) {
+        return workshop.kinds().containsAll(needs) ? Verdict.OK : Verdict.MISSING_APPLIANCE;
+    }
+
+    /** Appliance recipes historically call their complexity "ring". They have no physical grid.
+     * A trained operator saves up to 20% on simple batches and 40% on the most involved ones.
+     * Hauling time, external machines and actual crafting-grid sizes are independent. */
+    public static double workFactor(int complexity, int level) {
+        double saving = .20 + .04 * Math.clamp(complexity - 3, 0, 5);
+        return 1.0 - FlatBonus.at(saving,level);
     }
 
     /** The kinds a recipe needs that the workshop lacks. */
