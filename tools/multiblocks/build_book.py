@@ -119,7 +119,7 @@ def book():
         bays = []
         if file.exists():
             for role, bay in read(file).items():
-                bays.append(dict(pattern(bay), role=role, name=bay.get('name',role.title()), start=bay['start'],
+                bays.append(dict(pattern(bay), role=role, act=bay.get('act', act), name=bay.get('name',role.title()), start=bay['start'],
                                  step=bay['step'], limit=bay['limit'], effect=bay['effect']))
         machines.append(dict(pattern(data),bays=bays,id=path.stem,host=host,act=act,caps=caps,yard=yard,
                              slots=data.get('upgrades',{}).get('slots'), formed=bool(form), mounts=mounts,

@@ -1,26 +1,65 @@
 {
-  "bay": {
-    "name": "Lens Deck",
-    "effect": "Each complete deck directly above the bank adds one base store. Stack up to four. Removing a deck preserves charge and closes intake above capacity.",
+  "cobalt": {
+    "name": "Cobalt Lens Bank",
+    "effect": "Bank 2 of 3. Use Cobalt or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "act": 7,
     "start": [
-      -1,
+      -2,
       2,
-      -1
+      -3
     ],
     "step": [
       0,
       1,
       0
     ],
-    "limit": 4,
+    "limit": 1,
     "keys": {
       "F": "exile_core:cobalt_machine_frame",
-      "B": "exile_core:sapphire_glass"
+      "B": "exile_core:sapphire_glass",
+      "D": "exile_core:lead_glass",
+      "S": "exile_core:resonance_coil",
+      "R": "exile_core:lead_glass"
     },
     "layers": [
       [
-        "FBF",
-        "BBB"
+        "F B F",
+        "BDRDB",
+        "BSBSB",
+        "F B F"
+      ]
+    ]
+  },
+  "duratium": {
+    "name": "Duratium Lens Bank",
+    "effect": "Bank 3 of 3. Use Duratium or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "act": 8,
+    "start": [
+      -2,
+      3,
+      -4
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:duratium_machine_frame",
+      "B": "exile_core:sapphire_glass",
+      "D": "exile_core:lead_glass",
+      "S": "exile_core:resonance_coil",
+      "R": "exile_core:lead_glass",
+      "X": "oritech:accelerator_ring"
+    },
+    "layers": [
+      [
+        "F B F",
+        "BDRDB",
+        "BSXSB",
+        "BDRDB",
+        "F B F"
       ]
     ]
   }

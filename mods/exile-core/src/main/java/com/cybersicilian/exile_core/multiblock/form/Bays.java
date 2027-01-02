@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile.rules.multiblock.form.InterfacePlan;
 import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -110,6 +111,33 @@ public final class Bays extends SimpleJsonResourceReloadListener {
             if (!cell.choices().accepts(grid.block(at(origin, front, cell.offset())))) return false;
         }
         return true;
+    }
+
+    /** A bank stack grows from the first allowed grade. A gap, a weaker frame or
+     * a missing course ends the run. Only the load-bearing members set the limit. */
+    public static int bankLimit(FormedMasterBlockEntity master) {
+        return 1 + bankGrades(master).size();
+    }
+
+    private static List<String> bankGrades(FormedMasterBlockEntity master) {
+        var plan = FramePlans.get(master.definition(), master.spec());
+        if (plan == null || master.frameOffsets().isEmpty()) return List.of();
+        int ceiling = master.frameOffsets().stream()
+                .map(master::originalAt)
+                .mapToInt(state -> ((MachineFrame) state.getBlock()).grade)
+                .min().orElse(0);
+        return plan.grades().stream()
+                .filter(grade -> InterfacePlan.GRADES.indexOf(grade) <= ceiling)
+                .toList();
+    }
+
+    public static int banks(FormedMasterBlockEntity master) {
+        int count = 1;
+        for (String grade : bankGrades(master)) {
+            if (count(master, grade) != 1) break;
+            count++;
+        }
+        return count;
     }
 
     public static int count(FormedMachine m) { return count(m, "bay"); }

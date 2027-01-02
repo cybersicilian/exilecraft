@@ -114,7 +114,7 @@ function choose(p,extra){
  mode?'Look away from the machine along the observer and core. The <b>bottom edge</b> of the slice touches the core. Centre the first row behind it at core height.':
  '<strong>Controller</strong> · '+anchor+'. Count from the upper left of the slice, starting on the ground.'+(p.formed?' Strike the controller with a forming hammer.':' Build around the controller. Keep the door clear.')
  let job=p.job
- el('instructions').innerHTML=bay?esc(plan.effect)+'<p>'+(plan.role==='bridge'?
+ el('instructions').innerHTML=bay?esc(plan.effect)+'<p>'+(plan.limit===1?'Act '+plan.act+' · One layer at this position.':plan.role==='bridge'?
  'Place the next full controller '+shift(plan.step)+', facing the same way. Repeat for up to '+plan.limit+' links in either direction. Shared end blocks count once.':
  'Repeat '+shift(plan.step)+' from the previous start. Up to '+plan.limit+' additions, with no gaps.')+'</p>':
  mode?'Place a Smart Observer horizontally with its sensor against the machine, then one machine core behind it. Put <b>'+label(p.caps[plan.assembly])+'</b> on the core. These three blocks are extra. A complete structure boosts this arm within the machine’s limits.':

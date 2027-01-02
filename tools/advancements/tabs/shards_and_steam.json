@@ -24,7 +24,7 @@
       ],
       "icon": "create:brass_casing",
       "title": "Flywheel Bank",
-      "description": "Fit a Mechanical Power Receiver and connect a turning shaft. Face the Flywheel Output away from the rear of the bank. Switch from Charge to Release for 32 RPM. Stack up to four flywheel decks to expand storage.",
+      "description": "Drive the Mechanical Power Receiver. Point the outlet away from the rear. Switch to Release for 32 RPM. Brass supports two banks. Each higher frame grade adds one, up to six.",
       "criteria": [
         {
           "kind": "hint",

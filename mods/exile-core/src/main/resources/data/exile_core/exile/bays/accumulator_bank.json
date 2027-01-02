@@ -1,26 +1,122 @@
 {
-  "bay": {
-    "name": "Cell Deck",
-    "effect": "Each complete deck directly above the bank adds one base store. Stack up to four. Removing a deck preserves charge and closes intake above capacity.",
+  "bronze": {
+    "name": "Bronze Cell Bank",
+    "effect": "Bank 2 of 5. Use Bronze or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "act": 3,
     "start": [
       -1,
       2,
-      -1
+      -2
     ],
     "step": [
       0,
       1,
       0
     ],
-    "limit": 4,
+    "limit": 1,
     "keys": {
       "F": "exile_core:bronze_machine_frame",
-      "B": "createaddition:modular_accumulator"
+      "B": "createaddition:modular_accumulator",
+      "D": "create:copper_casing"
     },
     "layers": [
       [
         "FBF",
-        "BBB"
+        "BDB",
+        "FBF"
+      ]
+    ]
+  },
+  "steel": {
+    "name": "Steel Cell Bank",
+    "effect": "Bank 3 of 5. Use Steel or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "act": 4,
+    "start": [
+      -2,
+      3,
+      -2
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:steel_machine_frame",
+      "B": "createaddition:modular_accumulator",
+      "D": "create:copper_casing",
+      "S": "exile_core:steel_pillar"
+    },
+    "layers": [
+      [
+        "F B F",
+        "BDSDB",
+        "F B F"
+      ]
+    ]
+  },
+  "cobalt": {
+    "name": "Cobalt Cell Bank",
+    "effect": "Bank 4 of 5. Use Cobalt or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "act": 5,
+    "start": [
+      -2,
+      4,
+      -3
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:cobalt_machine_frame",
+      "B": "createaddition:modular_accumulator",
+      "D": "create:copper_casing",
+      "S": "exile_core:steel_pillar",
+      "R": "createaddition:electric_motor"
+    },
+    "layers": [
+      [
+        "F B F",
+        "BDRDB",
+        "BSBSB",
+        "F B F"
+      ]
+    ]
+  },
+  "duratium": {
+    "name": "Duratium Cell Bank",
+    "effect": "Bank 5 of 5. Use Duratium or stronger frames on the whole base. Fit this layer above all lower banks. Each complete bank adds one base capacity.",
+    "act": 8,
+    "start": [
+      -2,
+      5,
+      -4
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 1,
+    "keys": {
+      "F": "exile_core:duratium_machine_frame",
+      "B": "createaddition:modular_accumulator",
+      "D": "create:copper_casing",
+      "S": "exile_core:steel_pillar",
+      "R": "createaddition:electric_motor",
+      "X": "oritech:superconductor"
+    },
+    "layers": [
+      [
+        "F B F",
+        "BDRDB",
+        "BSXSB",
+        "BDRDB",
+        "F B F"
       ]
     ]
   }

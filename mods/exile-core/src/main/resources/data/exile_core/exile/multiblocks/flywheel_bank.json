@@ -1,5 +1,5 @@
 {
-  "_comment": "Fit a Mechanical Power Receiver and connect a turning shaft. Face the Flywheel Output away from the rear of the bank. Switch from Charge to Release for 32 RPM.",
+  "_comment": "Fit a Mechanical Power Receiver and connect a turning shaft. Face the Flywheel Output away from the rear of the bank. Switch from Charge to Release for 32 RPM. Start with Brass frames for two banks. Each higher grade supports one more, up to 6.",
   "controller": "C",
   "layers": [
     [

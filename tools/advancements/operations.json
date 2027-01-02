@@ -142,17 +142,17 @@
   "exile_core:flywheel_bank": {
     "supply": "Face the Flywheel Output away from the rear. Fit a Mechanical Power Receiver and drive it at 1 to 128 RPM.",
     "run": "Leave Bank Mode on Charge to wind the flywheels. Switch to Release to drive a separate line at 32 RPM with 64 SU.",
-    "result": "Stack up to four decks above the wheels. Each adds 153,600 SU-ticks. Hold the bank to save the remaining motion."
+    "result": "Build the Brass, Bronze, Steel, Cobalt and Duratium banks in order. Each adds 153,600 SU-ticks. Hold the bank to save the remaining motion."
   },
   "exile_core:accumulator_bank": {
     "supply": "Fit a Power Receiver on the supply side and a Generator Module on the load side. Connect separate cables.",
     "run": "Leave the bank running to charge and supply the load together. Hold it to close both sides.",
-    "result": "Each of four extra decks adds 1,200,000 FE. The module rating limits the current through its face."
+    "result": "Build the Bronze, Steel, Cobalt and Duratium banks in order. Each adds 1,200,000 FE. The module rating limits current through its face."
   },
   "exile_core:optical_reservoir": {
     "supply": "Aim an Enderic Laser at the front controller. Point the rear toward a beam-powered machine within 32 blocks.",
     "run": "Charge the reservoir, then switch Bank Mode to Release. Use mirrors to turn the beam around corners.",
-    "result": "Only light accepted by the target leaves the store. Each of four extra decks adds 2,400,000 FE of beam charge."
+    "result": "Only light accepted by the target leaves the store. Build the Cobalt and Duratium banks in order. Each adds 2,400,000 FE of beam charge."
   },
   "exile_core:daylight_breeder": {
     "supply": "Load lithium from the Evaporation Tower on the blanket. Place the breeder against the Fusion Reactor’s fuel port.",

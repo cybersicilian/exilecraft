@@ -64,7 +64,8 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
     private Reserve limit(FormedMachine m) {
         var data = MultiblockTable.INSTANCE.get(id).orElseThrow().properties().getAsJsonObject("bank");
         int capacity = data.get("capacity").getAsInt();
-        return new Reserve(PanelReadings.stats(m).scaled(Math.multiplyExact(capacity, 1 + Bays.count(m))), data.get("rate").getAsInt());
+        int banks = m instanceof FormedMasterBlockEntity master ? Bays.banks(master) : 1;
+        return new Reserve(PanelReadings.stats(m).scaled(Math.multiplyExact(capacity, banks)), data.get("rate").getAsInt());
     }
 
     public static long stored(FormedMachine m) {
@@ -156,8 +157,10 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
         int capacity = limit(m).capacity();
-        if (this == FLYWHEEL) return List.of(PanelReadings.count(icon, (int) stored(m), capacity, reading));
-        return List.of(PanelReadings.gauge(Cue.Gauge.FUEL, icon, stored(m), capacity, "fe", reading));
+        var energy = this == FLYWHEEL ? PanelReadings.count(icon, (int) stored(m), capacity, reading)
+                : PanelReadings.gauge(Cue.Gauge.FUEL, icon, stored(m), capacity, "fe", reading);
+        if (!(m instanceof FormedMasterBlockEntity master)) return List.of(energy);
+        return List.of(energy, PanelReadings.count(Items.IRON_BLOCK, Bays.banks(master), Bays.bankLimit(master), "banks"));
     }
 
     @Override public MachinePanel.State state(FormedMachine m) {

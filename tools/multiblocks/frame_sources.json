@@ -1626,6 +1626,10 @@
     "recipe": "create:crafting/kinetics/propeller",
     "hint": "Fit 4 iron sheets around one andesite alloy."
   },
+  "create:railway_casing": {
+    "recipe": "create:item_application/railway_casing",
+    "hint": "Apply a steel ingot to a Brass Casing to make a Train Casing."
+  },
   "create:raw_zinc": {
     "action": "mine",
     "hint": "Mine zinc ore in the Overworld. Keep the raw ore separate from tin."
@@ -1743,6 +1747,10 @@
   "createaddition:iron_rod": {
     "recipe": "exile_core:stock/hand/rod/iron",
     "hint": "File an iron ingot for one rod. For 2 rods, clamp the ingot in the Bench Vise and pull 5 times, or feed it into a rolling mill."
+  },
+  "createaddition:modular_accumulator": {
+    "recipe": "createaddition:crafting/modular_accumulator",
+    "hint": "Set two capacitors around a Brass Casing and copper spool. Fit copper rods above and lead plates around copper wire below."
   },
   "createaddition:rolling_mill": {
     "recipe": "createaddition:crafting/rolling_mill",
@@ -2014,6 +2022,10 @@
     "recipe": "exile_core:brass_machine_core",
     "hint": "Place a Brass Casing between screws above and a Cogwheel below. Fill both side columns with brass sheets. Set the core behind the Smart Observer."
   },
+  "exile_core:brass_machine_frame": {
+    "recipe": "exile_core:brass_machine_frame",
+    "hint": "Fit brass rods, plates and screws in this pattern. RPR / S S / RPR (R rod, P plate, S screw)."
+  },
   "exile_core:brass_wire": {
     "recipe": "exile_core:metal_family/wire/brass",
     "hint": "Snip a brass sheet with wire cutters for one wire, or roll it for 2. Mix copper and zinc under heat for brass."
@@ -2043,6 +2055,10 @@
     "recipe": "exile_core:bronze_machine_core",
     "hint": "Set a Brass Machine Core between screws and an Electron Tube. Line both side columns with bronze sheets."
   },
+  "exile_core:bronze_machine_frame": {
+    "recipe": "exile_core:bronze_machine_frame",
+    "hint": "Fit bronze rods, plates and screws in this pattern. SRRS / P  P / SRRS (R rod, P plate, S screw)."
+  },
   "exile_core:bronze_rod": {
     "recipe": "exile_core:metal_family/rod/bronze",
     "hint": "File a bronze ingot for one rod. A vise or rolling mill draws 2 from the same ingot."
@@ -2066,6 +2082,10 @@
   "exile_core:cobalt_machine_core": {
     "recipe": "exile_core:cobalt_machine_core",
     "hint": "Set a Bronze Machine Core between screws above and a capacitor below. Use 6 cobalt plates for the side columns."
+  },
+  "exile_core:cobalt_machine_frame": {
+    "recipe": "exile_core:cobalt_machine_frame",
+    "hint": "Fit cobalt rods, plates and screws in this pattern. SRPRS / RR RR / P   P / RR RR / SRPRS (R rod, P plate, S screw)."
   },
   "exile_core:conduit_binder": {
     "recipe": "exile_core:wiring/conduit_binder_from_smelting",
@@ -2099,6 +2119,10 @@
     "recipe": "exile_core:drive_pulley",
     "hint": "Set 2 brass plates and 2 copper spools around an andesite casing. This supports the Descent Brake."
   },
+  "exile_core:duratium_machine_frame": {
+    "recipe": "exile_core:duratium_machine_frame",
+    "hint": "Fit duratium rods, plates and screws in this pattern. SRPPRS / RSRRSR / PR  RP / PR  RP / RSRRSR / SRPPRS (R rod, P plate, S screw)."
+  },
   "exile_core:electric_heater": {
     "recipe": "exile_core:electric_heater",
     "hint": "At a Workbench, set 2 copper spools and 6 fireproof bricks under 4 copper plates. Feed the finished heater power."
@@ -2118,6 +2142,10 @@
   "exile_core:flickerroot_bloom": {
     "action": "pick",
     "hint": "Look for Flickerroot on moss in lush caves. Pick an open plant for its bloom. Each plant opens for three minutes, then rests for three."
+  },
+  "exile_core:flywheel_output": {
+    "recipe": "exile_core:flywheel_output",
+    "hint": "Place a Precision Mechanism between brass casings and fit a shaft above and below. Face the outlet away from the bank."
   },
   "exile_core:gold_bricks": {
     "recipe": "exile_core:metal_family/bricks/gold",
@@ -2316,6 +2344,10 @@
   "exile_core:steel_grate": {
     "recipe": "exile_core:metal_family/grate/steel",
     "hint": "Feed a steel block into the side of a Mason Table. Pick the open grate for 4 sections."
+  },
+  "exile_core:steel_machine_frame": {
+    "recipe": "exile_core:steel_machine_frame",
+    "hint": "Fit steel rods, plates and screws in this pattern. SRRS / RP R / R PR / SRRS (R rod, P plate, S screw)."
   },
   "exile_core:steel_pillar": {
     "recipe": "exile_core:metal_family/pillar/steel",
