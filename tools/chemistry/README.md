@@ -78,3 +78,11 @@ The registry probe crafts each loaded pot ingredient in each of the four positio
 The wheat mill can recover three flour and a seed together. Dough and bread retain flour solids because splashing supplies no measured water debit. Carving leaves half the pumpkin in its shell and four one-eighth seed portions. Milk models water, lactose, protein and calcium phosphate. Each milk bucket includes one shell. Each honey bottle carries 250 mB and a glass bottle. Cane and one honey portion can each supply three sugar portions.
 
 The registry exports fluid tags under `fluid/<namespace>:<path>` separately from item tags. Audit every member at the consumed mB amount. A Create drain recipe must explicitly guarantee any known returned shell. Grid crafting accounts for the registered remainder instead. Spent tint is discarded from dough-based slime so it cannot introduce a new element into assemblies.
+
+## Ordinary Recipes and Ore Processing
+
+Run `python3 -B tools/chemistry/capture_ordinary.py SERVER-UNPACKED.jar CREATE.jar` with the 1.21.1 server and Create 6.0.10. It checks the 107 reviewed recipes in `ordinary.json` against provider data, then audits 1,290 vanilla recipes, the optional bundle recipe and 27 Create ore routes. Raw replay intentionally exits nonzero for missing live samples and unhandled recipes. Vanilla bucket and bottle returns are explicit. The ore tag checks use only vanilla members. Runtime overrides and expanded tags require separate registry evidence.
+
+A fixed product retains at most the least amount of each element supplied across every slot substitution and alternate route. Only reviewed recipes with no returns, catalysts or secondary outputs belong in this graph. Additions need an updated provider comparison and stock regeneration. The default rocket is the one-charge recipe. Other charges and stars still need stack-specific validation.
+
+Ore quantities include rock and the maximum mineral yield. The modeled raw concentrates retain inclusions needed to pay washing byproducts. Crushing separates experience before washing. One experience nugget carries one Rs. Weathering preserves copper. These are game quantities and the vanilla checks do not certify modded recovery paths.

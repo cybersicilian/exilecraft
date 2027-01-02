@@ -1,0 +1,2232 @@
+{
+ "recipes": {
+  "activator_rail": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:redstone_torch"
+    },
+    "S": {
+     "item": "minecraft:stick"
+    },
+    "X": {
+     "item": "minecraft:iron_ingot"
+    }
+   },
+   "pattern": [
+    "XSX",
+    "X#X",
+    "XSX"
+   ],
+   "result": {
+    "count": 6,
+    "id": "minecraft:activator_rail"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "armor_stand": {
+   "category": "misc",
+   "key": {
+    "/": {
+     "item": "minecraft:stick"
+    },
+    "_": {
+     "item": "minecraft:smooth_stone_slab"
+    }
+   },
+   "pattern": [
+    "///",
+    " / ",
+    "/_/"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:armor_stand"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "arrow": {
+   "category": "equipment",
+   "key": {
+    "#": {
+     "item": "minecraft:stick"
+    },
+    "X": {
+     "item": "minecraft:flint"
+    },
+    "Y": {
+     "item": "minecraft:feather"
+    }
+   },
+   "pattern": [
+    "X",
+    "#",
+    "Y"
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:arrow"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "beacon": {
+   "category": "misc",
+   "key": {
+    "G": {
+     "item": "minecraft:glass"
+    },
+    "O": {
+     "item": "minecraft:obsidian"
+    },
+    "S": {
+     "item": "minecraft:nether_star"
+    }
+   },
+   "pattern": [
+    "GGG",
+    "GSG",
+    "OOO"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:beacon"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "beehive": {
+   "category": "misc",
+   "key": {
+    "H": {
+     "item": "minecraft:honeycomb"
+    },
+    "P": {
+     "tag": "minecraft:planks"
+    }
+   },
+   "pattern": [
+    "PPP",
+    "HHH",
+    "PPP"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:beehive"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "book": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:paper"
+    },
+    {
+     "item": "minecraft:paper"
+    },
+    {
+     "item": "minecraft:paper"
+    },
+    {
+     "item": "minecraft:leather"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:book"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "bookshelf": {
+   "category": "building",
+   "key": {
+    "#": {
+     "tag": "minecraft:planks"
+    },
+    "X": {
+     "item": "minecraft:book"
+    }
+   },
+   "pattern": [
+    "###",
+    "XXX",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:bookshelf"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "brush": {
+   "category": "equipment",
+   "key": {
+    "#": {
+     "item": "minecraft:copper_ingot"
+    },
+    "I": {
+     "item": "minecraft:stick"
+    },
+    "X": {
+     "item": "minecraft:feather"
+    }
+   },
+   "pattern": [
+    "X",
+    "#",
+    "I"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:brush"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "bundle": {
+   "category": "equipment",
+   "key": {
+    "#": {
+     "item": "minecraft:rabbit_hide"
+    },
+    "-": {
+     "item": "minecraft:string"
+    }
+   },
+   "pattern": [
+    "-#-",
+    "# #",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:bundle"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "calibrated_sculk_sensor": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:amethyst_shard"
+    },
+    "X": {
+     "item": "minecraft:sculk_sensor"
+    }
+   },
+   "pattern": [
+    " # ",
+    "#X#"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:calibrated_sculk_sensor"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "campfire": {
+   "category": "misc",
+   "key": {
+    "C": {
+     "tag": "minecraft:coals"
+    },
+    "L": {
+     "tag": "minecraft:logs"
+    },
+    "S": {
+     "item": "minecraft:stick"
+    }
+   },
+   "pattern": [
+    " S ",
+    "SCS",
+    "LLL"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:campfire"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "cartography_table": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "tag": "minecraft:planks"
+    },
+    "@": {
+     "item": "minecraft:paper"
+    }
+   },
+   "pattern": [
+    "@@",
+    "##",
+    "##"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:cartography_table"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "chest_minecart": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:chest"
+    },
+    {
+     "item": "minecraft:minecart"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:chest_minecart"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "chiseled_bookshelf": {
+   "category": "building",
+   "key": {
+    "#": {
+     "tag": "minecraft:planks"
+    },
+    "X": {
+     "tag": "minecraft:wooden_slabs"
+    }
+   },
+   "pattern": [
+    "###",
+    "XXX",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:chiseled_bookshelf"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "clock": {
+   "category": "equipment",
+   "key": {
+    "#": {
+     "item": "minecraft:gold_ingot"
+    },
+    "X": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " # ",
+    "#X#",
+    " # "
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:clock"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "coarse_dirt": {
+   "category": "building",
+   "key": {
+    "D": {
+     "item": "minecraft:dirt"
+    },
+    "G": {
+     "item": "minecraft:gravel"
+    }
+   },
+   "pattern": [
+    "DG",
+    "GD"
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:coarse_dirt"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "comparator": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:redstone_torch"
+    },
+    "I": {
+     "item": "minecraft:stone"
+    },
+    "X": {
+     "item": "minecraft:quartz"
+    }
+   },
+   "pattern": [
+    " # ",
+    "#X#",
+    "III"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:comparator"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "compass": {
+   "category": "equipment",
+   "key": {
+    "#": {
+     "item": "minecraft:iron_ingot"
+    },
+    "X": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " # ",
+    "#X#",
+    " # "
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:compass"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "conduit": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:nautilus_shell"
+    },
+    "X": {
+     "item": "minecraft:heart_of_the_sea"
+    }
+   },
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:conduit"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "copper_bulb": {
+   "category": "redstone",
+   "key": {
+    "B": {
+     "item": "minecraft:blaze_rod"
+    },
+    "C": {
+     "item": "minecraft:copper_block"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:copper_bulb"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "cracked_deepslate_bricks": {
+   "category": "blocks",
+   "cookingtime": 200,
+   "experience": 0.1,
+   "ingredient": {
+    "item": "minecraft:deepslate_bricks"
+   },
+   "result": {
+    "id": "minecraft:cracked_deepslate_bricks"
+   },
+   "type": "minecraft:smelting"
+  },
+  "cracked_deepslate_tiles": {
+   "category": "blocks",
+   "cookingtime": 200,
+   "experience": 0.1,
+   "ingredient": {
+    "item": "minecraft:deepslate_tiles"
+   },
+   "result": {
+    "id": "minecraft:cracked_deepslate_tiles"
+   },
+   "type": "minecraft:smelting"
+  },
+  "cracked_nether_bricks": {
+   "category": "blocks",
+   "cookingtime": 200,
+   "experience": 0.1,
+   "ingredient": {
+    "item": "minecraft:nether_bricks"
+   },
+   "result": {
+    "id": "minecraft:cracked_nether_bricks"
+   },
+   "type": "minecraft:smelting"
+  },
+  "cracked_polished_blackstone_bricks": {
+   "category": "blocks",
+   "cookingtime": 200,
+   "experience": 0.1,
+   "ingredient": {
+    "item": "minecraft:polished_blackstone_bricks"
+   },
+   "result": {
+    "id": "minecraft:cracked_polished_blackstone_bricks"
+   },
+   "type": "minecraft:smelting"
+  },
+  "cracked_stone_bricks": {
+   "category": "blocks",
+   "cookingtime": 200,
+   "experience": 0.1,
+   "ingredient": {
+    "item": "minecraft:stone_bricks"
+   },
+   "result": {
+    "id": "minecraft:cracked_stone_bricks"
+   },
+   "type": "minecraft:smelting"
+  },
+  "crafter": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:iron_ingot"
+    },
+    "C": {
+     "item": "minecraft:crafting_table"
+    },
+    "D": {
+     "item": "minecraft:dropper"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    "###",
+    "#C#",
+    "RDR"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:crafter"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "creeper_banner_pattern": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:paper"
+    },
+    {
+     "item": "minecraft:creeper_head"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:creeper_banner_pattern"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "daylight_detector": {
+   "category": "redstone",
+   "key": {
+    "G": {
+     "item": "minecraft:glass"
+    },
+    "Q": {
+     "item": "minecraft:quartz"
+    },
+    "W": {
+     "tag": "minecraft:wooden_slabs"
+    }
+   },
+   "pattern": [
+    "GGG",
+    "QQQ",
+    "WWW"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:daylight_detector"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "detector_rail": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:stone_pressure_plate"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    },
+    "X": {
+     "item": "minecraft:iron_ingot"
+    }
+   },
+   "pattern": [
+    "X X",
+    "X#X",
+    "XRX"
+   ],
+   "result": {
+    "count": 6,
+    "id": "minecraft:detector_rail"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "dispenser": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:cobblestone"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    },
+    "X": {
+     "item": "minecraft:bow"
+    }
+   },
+   "pattern": [
+    "###",
+    "#X#",
+    "#R#"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:dispenser"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "dropper": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:cobblestone"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    "###",
+    "# #",
+    "#R#"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:dropper"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "enchanting_table": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:obsidian"
+    },
+    "B": {
+     "item": "minecraft:book"
+    },
+    "D": {
+     "item": "minecraft:diamond"
+    }
+   },
+   "pattern": [
+    " B ",
+    "D#D",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:enchanting_table"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "end_crystal": {
+   "category": "misc",
+   "key": {
+    "E": {
+     "item": "minecraft:ender_eye"
+    },
+    "G": {
+     "item": "minecraft:glass"
+    },
+    "T": {
+     "item": "minecraft:ghast_tear"
+    }
+   },
+   "pattern": [
+    "GGG",
+    "GEG",
+    "GTG"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:end_crystal"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "end_rod": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:popped_chorus_fruit"
+    },
+    "/": {
+     "item": "minecraft:blaze_rod"
+    }
+   },
+   "pattern": [
+    "/",
+    "#"
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:end_rod"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "ender_chest": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:obsidian"
+    },
+    "E": {
+     "item": "minecraft:ender_eye"
+    }
+   },
+   "pattern": [
+    "###",
+    "#E#",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:ender_chest"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "ender_eye": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:ender_pearl"
+    },
+    {
+     "item": "minecraft:blaze_powder"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:ender_eye"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "exposed_copper_bulb": {
+   "category": "redstone",
+   "key": {
+    "B": {
+     "item": "minecraft:blaze_rod"
+    },
+    "C": {
+     "item": "minecraft:exposed_copper"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:exposed_copper_bulb"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "fermented_spider_eye": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:spider_eye"
+    },
+    {
+     "item": "minecraft:brown_mushroom"
+    },
+    {
+     "item": "minecraft:sugar"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:fermented_spider_eye"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "fire_charge": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:gunpowder"
+    },
+    {
+     "item": "minecraft:blaze_powder"
+    },
+    [
+     {
+      "item": "minecraft:coal"
+     },
+     {
+      "item": "minecraft:charcoal"
+     }
+    ]
+   ],
+   "result": {
+    "count": 3,
+    "id": "minecraft:fire_charge"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "fletching_table": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "tag": "minecraft:planks"
+    },
+    "@": {
+     "item": "minecraft:flint"
+    }
+   },
+   "pattern": [
+    "@@",
+    "##",
+    "##"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:fletching_table"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "flint_and_steel": {
+   "category": "equipment",
+   "ingredients": [
+    {
+     "item": "minecraft:iron_ingot"
+    },
+    {
+     "item": "minecraft:flint"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:flint_and_steel"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "flower_banner_pattern": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:paper"
+    },
+    {
+     "item": "minecraft:oxeye_daisy"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:flower_banner_pattern"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "furnace_minecart": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:furnace"
+    },
+    {
+     "item": "minecraft:minecart"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:furnace_minecart"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "glow_item_frame": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:item_frame"
+    },
+    {
+     "item": "minecraft:glow_ink_sac"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:glow_item_frame"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "heavy_weighted_pressure_plate": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:iron_ingot"
+    }
+   },
+   "pattern": [
+    "##"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:heavy_weighted_pressure_plate"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "hopper_minecart": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:hopper"
+    },
+    {
+     "item": "minecraft:minecart"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:hopper_minecart"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "jukebox": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "tag": "minecraft:planks"
+    },
+    "X": {
+     "item": "minecraft:diamond"
+    }
+   },
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:jukebox"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "lectern": {
+   "category": "redstone",
+   "key": {
+    "B": {
+     "item": "minecraft:bookshelf"
+    },
+    "S": {
+     "tag": "minecraft:wooden_slabs"
+    }
+   },
+   "pattern": [
+    "SSS",
+    " B ",
+    " S "
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:lectern"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "lever": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:cobblestone"
+    },
+    "X": {
+     "item": "minecraft:stick"
+    }
+   },
+   "pattern": [
+    "X",
+    "#"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:lever"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "light_weighted_pressure_plate": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:gold_ingot"
+    }
+   },
+   "pattern": [
+    "##"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:light_weighted_pressure_plate"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "lightning_rod": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:copper_ingot"
+    }
+   },
+   "pattern": [
+    "#",
+    "#",
+    "#"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:lightning_rod"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "lodestone": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:netherite_ingot"
+    },
+    "S": {
+     "item": "minecraft:chiseled_stone_bricks"
+    }
+   },
+   "pattern": [
+    "SSS",
+    "S#S",
+    "SSS"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:lodestone"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "map": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:paper"
+    },
+    "X": {
+     "item": "minecraft:compass"
+    }
+   },
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:map"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "mojang_banner_pattern": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:paper"
+    },
+    {
+     "item": "minecraft:enchanted_golden_apple"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:mojang_banner_pattern"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "moss_carpet": {
+   "category": "misc",
+   "group": "carpet",
+   "key": {
+    "#": {
+     "item": "minecraft:moss_block"
+    }
+   },
+   "pattern": [
+    "##"
+   ],
+   "result": {
+    "count": 3,
+    "id": "minecraft:moss_carpet"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "muddy_mangrove_roots": {
+   "category": "building",
+   "ingredients": [
+    {
+     "item": "minecraft:mud"
+    },
+    {
+     "item": "minecraft:mangrove_roots"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:muddy_mangrove_roots"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "music_disc_5": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:disc_fragment_5"
+    },
+    {
+     "item": "minecraft:disc_fragment_5"
+    },
+    {
+     "item": "minecraft:disc_fragment_5"
+    },
+    {
+     "item": "minecraft:disc_fragment_5"
+    },
+    {
+     "item": "minecraft:disc_fragment_5"
+    },
+    {
+     "item": "minecraft:disc_fragment_5"
+    },
+    {
+     "item": "minecraft:disc_fragment_5"
+    },
+    {
+     "item": "minecraft:disc_fragment_5"
+    },
+    {
+     "item": "minecraft:disc_fragment_5"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:music_disc_5"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "nether_brick_fence": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:nether_brick"
+    },
+    "W": {
+     "item": "minecraft:nether_bricks"
+    }
+   },
+   "pattern": [
+    "W#W",
+    "W#W"
+   ],
+   "result": {
+    "count": 6,
+    "id": "minecraft:nether_brick_fence"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "nether_wart_block": {
+   "category": "building",
+   "ingredients": [
+    {
+     "item": "minecraft:nether_wart"
+    },
+    {
+     "item": "minecraft:nether_wart"
+    },
+    {
+     "item": "minecraft:nether_wart"
+    },
+    {
+     "item": "minecraft:nether_wart"
+    },
+    {
+     "item": "minecraft:nether_wart"
+    },
+    {
+     "item": "minecraft:nether_wart"
+    },
+    {
+     "item": "minecraft:nether_wart"
+    },
+    {
+     "item": "minecraft:nether_wart"
+    },
+    {
+     "item": "minecraft:nether_wart"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:nether_wart_block"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "note_block": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "tag": "minecraft:planks"
+    },
+    "X": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:note_block"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "observer": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:cobblestone"
+    },
+    "Q": {
+     "item": "minecraft:quartz"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    "###",
+    "RRQ",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:observer"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "oxidized_copper_bulb": {
+   "category": "redstone",
+   "key": {
+    "B": {
+     "item": "minecraft:blaze_rod"
+    },
+    "C": {
+     "item": "minecraft:oxidized_copper"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:oxidized_copper_bulb"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "polished_blackstone_button": {
+   "category": "redstone",
+   "ingredients": [
+    {
+     "item": "minecraft:polished_blackstone"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:polished_blackstone_button"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "polished_blackstone_pressure_plate": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:polished_blackstone"
+    }
+   },
+   "pattern": [
+    "##"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:polished_blackstone_pressure_plate"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "powered_rail": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:stick"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    },
+    "X": {
+     "item": "minecraft:gold_ingot"
+    }
+   },
+   "pattern": [
+    "X X",
+    "X#X",
+    "XRX"
+   ],
+   "result": {
+    "count": 6,
+    "id": "minecraft:powered_rail"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "rail": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:stick"
+    },
+    "X": {
+     "item": "minecraft:iron_ingot"
+    }
+   },
+   "pattern": [
+    "X X",
+    "X#X",
+    "X X"
+   ],
+   "result": {
+    "count": 16,
+    "id": "minecraft:rail"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "recovery_compass": {
+   "category": "equipment",
+   "key": {
+    "C": {
+     "item": "minecraft:compass"
+    },
+    "S": {
+     "item": "minecraft:echo_shard"
+    }
+   },
+   "pattern": [
+    "SSS",
+    "SCS",
+    "SSS"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:recovery_compass"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "repeater": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:redstone_torch"
+    },
+    "I": {
+     "item": "minecraft:stone"
+    },
+    "X": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    "#X#",
+    "III"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:repeater"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "respawn_anchor": {
+   "category": "misc",
+   "key": {
+    "G": {
+     "item": "minecraft:glowstone"
+    },
+    "O": {
+     "item": "minecraft:crying_obsidian"
+    }
+   },
+   "pattern": [
+    "OOO",
+    "GGG",
+    "OOO"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:respawn_anchor"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "sea_lantern": {
+   "category": "building",
+   "key": {
+    "C": {
+     "item": "minecraft:prismarine_crystals"
+    },
+    "S": {
+     "item": "minecraft:prismarine_shard"
+    }
+   },
+   "pattern": [
+    "SCS",
+    "CCC",
+    "SCS"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:sea_lantern"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "shulker_box": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:chest"
+    },
+    "-": {
+     "item": "minecraft:shulker_shell"
+    }
+   },
+   "pattern": [
+    "-",
+    "#",
+    "-"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:shulker_box"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "skull_banner_pattern": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:paper"
+    },
+    {
+     "item": "minecraft:wither_skeleton_skull"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:skull_banner_pattern"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "smoker": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "tag": "minecraft:logs"
+    },
+    "X": {
+     "item": "minecraft:furnace"
+    }
+   },
+   "pattern": [
+    " # ",
+    "#X#",
+    " # "
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:smoker"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "snow": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:snow_block"
+    }
+   },
+   "pattern": [
+    "###"
+   ],
+   "result": {
+    "count": 6,
+    "id": "minecraft:snow"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "soul_campfire": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "tag": "minecraft:soul_fire_base_blocks"
+    },
+    "L": {
+     "tag": "minecraft:logs"
+    },
+    "S": {
+     "item": "minecraft:stick"
+    }
+   },
+   "pattern": [
+    " S ",
+    "S#S",
+    "LLL"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:soul_campfire"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "soul_lantern": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:soul_torch"
+    },
+    "X": {
+     "item": "minecraft:iron_nugget"
+    }
+   },
+   "pattern": [
+    "XXX",
+    "X#X",
+    "XXX"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:soul_lantern"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "soul_torch": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:stick"
+    },
+    "S": {
+     "tag": "minecraft:soul_fire_base_blocks"
+    },
+    "X": [
+     {
+      "item": "minecraft:coal"
+     },
+     {
+      "item": "minecraft:charcoal"
+     }
+    ]
+   },
+   "pattern": [
+    "X",
+    "#",
+    "S"
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:soul_torch"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "spectral_arrow": {
+   "category": "equipment",
+   "key": {
+    "#": {
+     "item": "minecraft:glowstone_dust"
+    },
+    "X": {
+     "item": "minecraft:arrow"
+    }
+   },
+   "pattern": [
+    " # ",
+    "#X#",
+    " # "
+   ],
+   "result": {
+    "count": 2,
+    "id": "minecraft:spectral_arrow"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "spyglass": {
+   "category": "equipment",
+   "key": {
+    "#": {
+     "item": "minecraft:amethyst_shard"
+    },
+    "X": {
+     "item": "minecraft:copper_ingot"
+    }
+   },
+   "pattern": [
+    " # ",
+    " X ",
+    " X "
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:spyglass"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "stone_button": {
+   "category": "redstone",
+   "ingredients": [
+    {
+     "item": "minecraft:stone"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:stone_button"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "stone_pressure_plate": {
+   "category": "redstone",
+   "key": {
+    "#": {
+     "item": "minecraft:stone"
+    }
+   },
+   "pattern": [
+    "##"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:stone_pressure_plate"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "stonecutter": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:stone"
+    },
+    "I": {
+     "item": "minecraft:iron_ingot"
+    }
+   },
+   "pattern": [
+    " I ",
+    "###"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:stonecutter"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "target": {
+   "category": "redstone",
+   "key": {
+    "H": {
+     "item": "minecraft:hay_block"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " R ",
+    "RHR",
+    " R "
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:target"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "tinted_glass": {
+   "category": "building",
+   "key": {
+    "G": {
+     "item": "minecraft:glass"
+    },
+    "S": {
+     "item": "minecraft:amethyst_shard"
+    }
+   },
+   "pattern": [
+    " S ",
+    "SGS",
+    " S "
+   ],
+   "result": {
+    "count": 2,
+    "id": "minecraft:tinted_glass"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "tnt": {
+   "category": "redstone",
+   "key": {
+    "#": [
+     {
+      "item": "minecraft:sand"
+     },
+     {
+      "item": "minecraft:red_sand"
+     }
+    ],
+    "X": {
+     "item": "minecraft:gunpowder"
+    }
+   },
+   "pattern": [
+    "X#X",
+    "#X#",
+    "X#X"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:tnt"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "tnt_minecart": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:tnt"
+    },
+    {
+     "item": "minecraft:minecart"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:tnt_minecart"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "trapped_chest": {
+   "category": "redstone",
+   "ingredients": [
+    {
+     "item": "minecraft:chest"
+    },
+    {
+     "item": "minecraft:tripwire_hook"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:trapped_chest"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "warped_fungus_on_a_stick": {
+   "category": "misc",
+   "key": {
+    "#": {
+     "item": "minecraft:fishing_rod"
+    },
+    "X": {
+     "item": "minecraft:warped_fungus"
+    }
+   },
+   "pattern": [
+    "# ",
+    " X"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:warped_fungus_on_a_stick"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "waxed_copper_bulb": {
+   "category": "redstone",
+   "key": {
+    "B": {
+     "item": "minecraft:blaze_rod"
+    },
+    "C": {
+     "item": "minecraft:waxed_copper_block"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:waxed_copper_bulb"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "waxed_copper_bulb_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_copper_bulb",
+   "ingredients": [
+    {
+     "item": "minecraft:copper_bulb"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_copper_bulb"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_copper_door_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_copper_door",
+   "ingredients": [
+    {
+     "item": "minecraft:copper_door"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_copper_door"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_copper_trapdoor_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_copper_trapdoor",
+   "ingredients": [
+    {
+     "item": "minecraft:copper_trapdoor"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_copper_trapdoor"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_exposed_copper_bulb": {
+   "category": "redstone",
+   "key": {
+    "B": {
+     "item": "minecraft:blaze_rod"
+    },
+    "C": {
+     "item": "minecraft:waxed_exposed_copper"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:waxed_exposed_copper_bulb"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "waxed_exposed_copper_bulb_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_exposed_copper_bulb",
+   "ingredients": [
+    {
+     "item": "minecraft:exposed_copper_bulb"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_exposed_copper_bulb"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_exposed_copper_door_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_exposed_copper_door",
+   "ingredients": [
+    {
+     "item": "minecraft:exposed_copper_door"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_exposed_copper_door"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_exposed_copper_trapdoor_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_exposed_copper_trapdoor",
+   "ingredients": [
+    {
+     "item": "minecraft:exposed_copper_trapdoor"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_exposed_copper_trapdoor"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_oxidized_copper_bulb": {
+   "category": "redstone",
+   "key": {
+    "B": {
+     "item": "minecraft:blaze_rod"
+    },
+    "C": {
+     "item": "minecraft:waxed_oxidized_copper"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:waxed_oxidized_copper_bulb"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "waxed_oxidized_copper_bulb_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_oxidized_copper_bulb",
+   "ingredients": [
+    {
+     "item": "minecraft:oxidized_copper_bulb"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_oxidized_copper_bulb"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_oxidized_copper_door_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_oxidized_copper_door",
+   "ingredients": [
+    {
+     "item": "minecraft:oxidized_copper_door"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_oxidized_copper_door"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_oxidized_copper_trapdoor_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_oxidized_copper_trapdoor",
+   "ingredients": [
+    {
+     "item": "minecraft:oxidized_copper_trapdoor"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_oxidized_copper_trapdoor"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_weathered_copper_bulb": {
+   "category": "redstone",
+   "key": {
+    "B": {
+     "item": "minecraft:blaze_rod"
+    },
+    "C": {
+     "item": "minecraft:waxed_weathered_copper"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:waxed_weathered_copper_bulb"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "waxed_weathered_copper_bulb_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_weathered_copper_bulb",
+   "ingredients": [
+    {
+     "item": "minecraft:weathered_copper_bulb"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_weathered_copper_bulb"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_weathered_copper_door_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_weathered_copper_door",
+   "ingredients": [
+    {
+     "item": "minecraft:weathered_copper_door"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_weathered_copper_door"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "waxed_weathered_copper_trapdoor_from_honeycomb": {
+   "category": "building",
+   "group": "waxed_weathered_copper_trapdoor",
+   "ingredients": [
+    {
+     "item": "minecraft:weathered_copper_trapdoor"
+    },
+    {
+     "item": "minecraft:honeycomb"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:waxed_weathered_copper_trapdoor"
+   },
+   "type": "minecraft:crafting_shapeless"
+  },
+  "weathered_copper_bulb": {
+   "category": "redstone",
+   "key": {
+    "B": {
+     "item": "minecraft:blaze_rod"
+    },
+    "C": {
+     "item": "minecraft:weathered_copper"
+    },
+    "R": {
+     "item": "minecraft:redstone"
+    }
+   },
+   "pattern": [
+    " C ",
+    "CBC",
+    " R "
+   ],
+   "result": {
+    "count": 4,
+    "id": "minecraft:weathered_copper_bulb"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "wolf_armor": {
+   "category": "equipment",
+   "key": {
+    "X": {
+     "item": "minecraft:armadillo_scute"
+    }
+   },
+   "pattern": [
+    "X  ",
+    "XXX",
+    "X X"
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:wolf_armor"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "writable_book": {
+   "category": "misc",
+   "ingredients": [
+    {
+     "item": "minecraft:book"
+    },
+    {
+     "item": "minecraft:ink_sac"
+    },
+    {
+     "item": "minecraft:feather"
+    }
+   ],
+   "result": {
+    "count": 1,
+    "id": "minecraft:writable_book"
+   },
+   "type": "minecraft:crafting_shapeless"
+  }
+ },
+ "tags": {
+  "minecraft:coals": [
+   "minecraft:charcoal",
+   "minecraft:coal"
+  ],
+  "minecraft:logs": [
+   "minecraft:acacia_log",
+   "minecraft:acacia_wood",
+   "minecraft:birch_log",
+   "minecraft:birch_wood",
+   "minecraft:cherry_log",
+   "minecraft:cherry_wood",
+   "minecraft:crimson_hyphae",
+   "minecraft:crimson_stem",
+   "minecraft:dark_oak_log",
+   "minecraft:dark_oak_wood",
+   "minecraft:jungle_log",
+   "minecraft:jungle_wood",
+   "minecraft:mangrove_log",
+   "minecraft:mangrove_wood",
+   "minecraft:oak_log",
+   "minecraft:oak_wood",
+   "minecraft:spruce_log",
+   "minecraft:spruce_wood",
+   "minecraft:stripped_acacia_log",
+   "minecraft:stripped_acacia_wood",
+   "minecraft:stripped_birch_log",
+   "minecraft:stripped_birch_wood",
+   "minecraft:stripped_cherry_log",
+   "minecraft:stripped_cherry_wood",
+   "minecraft:stripped_crimson_hyphae",
+   "minecraft:stripped_crimson_stem",
+   "minecraft:stripped_dark_oak_log",
+   "minecraft:stripped_dark_oak_wood",
+   "minecraft:stripped_jungle_log",
+   "minecraft:stripped_jungle_wood",
+   "minecraft:stripped_mangrove_log",
+   "minecraft:stripped_mangrove_wood",
+   "minecraft:stripped_oak_log",
+   "minecraft:stripped_oak_wood",
+   "minecraft:stripped_spruce_log",
+   "minecraft:stripped_spruce_wood",
+   "minecraft:stripped_warped_hyphae",
+   "minecraft:stripped_warped_stem",
+   "minecraft:warped_hyphae",
+   "minecraft:warped_stem"
+  ],
+  "minecraft:planks": [
+   "minecraft:acacia_planks",
+   "minecraft:bamboo_planks",
+   "minecraft:birch_planks",
+   "minecraft:cherry_planks",
+   "minecraft:crimson_planks",
+   "minecraft:dark_oak_planks",
+   "minecraft:jungle_planks",
+   "minecraft:mangrove_planks",
+   "minecraft:oak_planks",
+   "minecraft:spruce_planks",
+   "minecraft:warped_planks"
+  ],
+  "minecraft:soul_fire_base_blocks": [
+   "minecraft:soul_sand",
+   "minecraft:soul_soil"
+  ],
+  "minecraft:wooden_slabs": [
+   "minecraft:acacia_slab",
+   "minecraft:bamboo_slab",
+   "minecraft:birch_slab",
+   "minecraft:cherry_slab",
+   "minecraft:crimson_slab",
+   "minecraft:dark_oak_slab",
+   "minecraft:jungle_slab",
+   "minecraft:mangrove_slab",
+   "minecraft:oak_slab",
+   "minecraft:spruce_slab",
+   "minecraft:warped_slab"
+  ]
+ }
+}
