@@ -96,7 +96,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
 
-2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 14,731 item and 63 fluid bills in .10.2. Raw vanilla replay flags 32 special recipes including missing live samples. All 27 selected Create ore routes pass with vanilla members. All 250 vanilla stonecutting routes checked offline. Copper and red nether brick retain substrate-first profiles. Unfired mud retains paid dirt stock. Large independent ingredient sets checked per element. Source checks cover 82 woods and 167 hardware and frame routes with reference inputs. Require live storage and fluid tags, trim combinations and actual pot face samples. Pending Java compilation and live capture. Recheck other components and unsupported providers before approval.
+2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 14,766 item and 63 fluid bills in .10.2. Raw vanilla replay flags 32 special recipes including missing live samples. All 27 selected Create ore routes pass with vanilla members. All 250 vanilla stonecutting routes checked offline. Copper and red nether brick retain substrate-first profiles. Unfired mud retains paid dirt stock. Large independent ingredient sets checked per element. Source checks cover 82 woods, 49 Create routes and 167 hardware and frame routes with reference inputs. Require live storage and fluid tags, trim combinations and actual pot face samples. Pending Java compilation and live capture. Recheck other components and unsupported providers before approval.
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -367,6 +367,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 13:42 MST** · me · `main` `7ee2de0`→`4dba284` (1 commit) · `h-a546d0` — 0.10.2 28c1dd26f adds 35 Create quantities. Both branches pass 47 chemistry tests covering 49 Create reference routes. **Next:** #3889 and #3838 held. Resolve 73 remaining direct mounted inputs, working parts, dynamic stacks, 32 vanilla specials and the live candidate audit. **Decided:** Preserve gold Act 2 and brass Act 3. Check the first installed cog and each weighted outcome independently. Replace clock, crushed gold and ingot failures with paid salvage.
 
 - **2027-01-02 13:36 MST** · me · `main` `1d0d2c8`→`7ee2de0` (11 commits) · `h-c0df50` — Checked the 3D Tinkers fishing rod in both hand views with Tide (#3838) **Next:** Include in the next .10.2 package and check live fish fights. **Decided:** Use hook ticks for tension so the rod bends even with the bobber behind the camera.
 

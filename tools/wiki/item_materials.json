@@ -711,6 +711,7 @@
    "chipped:sheet_gold_block",
    "chipped:shuttered_gold_block",
    "chipped:stacked_gold_block",
+   "create:golden_sheet",
    "exile_core:cut_gold",
    "exile_core:gold_bricks",
    "exile_core:gold_chain",
@@ -2844,6 +2845,7 @@
    "exile_tinkers:molten_cinderite_fluid"
   ],
   "Cu": [
+   "create:fluid_pipe",
    "exile_core:copper_bricks",
    "exile_core:copper_foil",
    "exile_core:copper_gear",
@@ -2939,6 +2941,7 @@
    "chipped:vined_iron_bars",
    "chipped:woven_iron_bars",
    "chipped:zippered_iron_bars",
+   "create:chute",
    "createbigcannons:molten_nethersteel",
    "exile_core:iron_bricks",
    "exile_core:iron_foil",
@@ -4180,6 +4183,7 @@
    "chipped:vertical_disordered_red_sandstone_bricks",
    "chipped:weathered_amethyst_block",
    "chipped:weathered_red_sandstone",
+   "create:electron_tube",
    "minecraft:chiseled_red_sandstone",
    "minecraft:cut_red_sandstone",
    "minecraft:cut_red_sandstone_slab",
@@ -5131,6 +5135,9 @@
    "chipped:yellow_concrete_panel",
    "chipped:yellow_concrete_pillar",
    "chipped:yellow_concrete_tiles",
+   "create:andesite_alloy",
+   "create:andesite_alloy_block",
+   "create:shaft",
    "minecraft:andesite",
    "minecraft:andesite_slab",
    "minecraft:andesite_stairs",
@@ -5993,6 +6000,7 @@
    "chipped:stacked_waxed_exposed_copper",
    "chipped:stacked_waxed_oxidized_copper",
    "chipped:stacked_waxed_weathered_copper",
+   "create:copper_casing",
    "exile_core:acacia_barrel",
    "exile_core:acacia_chest",
    "exile_core:aether_skyroot_barrel",
@@ -7852,6 +7860,7 @@
    "minecraft:redstone_lamp"
   ],
   "Cu C H O": [
+   "create:fluid_tank",
    "minecraft:waxed_chiseled_copper",
    "minecraft:waxed_copper_block",
    "minecraft:waxed_copper_door",
@@ -7896,10 +7905,16 @@
    "minecraft:cherry_hanging_sign"
   ],
   "Fe C H O N S": [
+   "create:filter",
    "minecraft:crimson_hanging_sign",
    "minecraft:warped_hanging_sign"
   ],
   "C H O Si Al Ca": [
+   "create:andesite_casing",
+   "create:hand_crank",
+   "create:mechanical_bearing",
+   "create:mechanical_piston",
+   "create:piston_extension_pole",
    "minecraft:armor_stand",
    "minecraft:grindstone",
    "minecraft:lever",
@@ -7984,6 +7999,7 @@
    "chipped:soft_sponge",
    "chipped:sugarcane_dried_kelp_block",
    "chipped:wart_dried_kelp_block",
+   "create:belt_connector",
    "minecraft:dried_kelp",
    "minecraft:dried_kelp_block",
    "minecraft:green_dye",
@@ -8085,6 +8101,8 @@
    "minecraft:netherite_scrap"
   ],
   "Fe Si O Al Ca": [
+   "create:metal_girder",
+   "create:propeller",
    "minecraft:blast_furnace",
    "minecraft:stonecutter"
   ],
@@ -8169,6 +8187,13 @@
    "minecraft:spire_armor_trim_smithing_template"
   ],
   "Si O Al Ca C H": [
+   "create:cogwheel",
+   "create:crushing_wheel",
+   "create:depot",
+   "create:incomplete_precision_mechanism",
+   "create:large_cogwheel",
+   "create:millstone",
+   "create:precision_mechanism",
    "minecraft:stone_axe",
    "minecraft:stone_hoe",
    "minecraft:stone_pickaxe",
@@ -9095,6 +9120,32 @@
    "oritech:adamant_block",
    "oritech:adamant_dust",
    "oritech:adamant_ingot"
+  ],
+  "C H O Cu Zn": [
+   "create:brass_casing"
+  ],
+  "Si O Fe Cu Zn C H N Mg": [
+   "create:brass_funnel"
+  ],
+  "Si O Al Ca Cu Zn": [
+   "create:brass_hand"
+  ],
+  "Si O Al Ca C H Fe": [
+   "create:encased_fan",
+   "create:mechanical_press"
+  ],
+  "Fe Cu": [
+   "create:fluid_valve"
+  ],
+  "Si O Al Ca C H Cu": [
+   "create:mechanical_pump"
+  ],
+  "Si O Hg S Fg": [
+   "create:polished_rose_quartz",
+   "create:rose_quartz"
+  ],
+  "Cu Zn Fe Si O": [
+   "create:smart_chute"
   ]
  },
  "estimates": {

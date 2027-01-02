@@ -98,3 +98,9 @@ A log can supply one stump and a bark strip. Source calculations reserve a strip
 Alloy inputs follow the progression brass and bronze mixes, cast iron with a consumed coal or charcoal, and the Oritech foundry for adamant and duratium. Check alternate provider routes and live recipe removals before approval. A wire or spring costs half an ingot, a foil one quarter and a screw one eighth. A gear retains four ingots. Smaller hand yields discard the excess.
 
 The 167 source recipes in the metal family and frame stock test exercise conditional routes with reference tags and a synthetic tool. The live audit requires actual tool membership and quantities. A worn tool can return intact in material terms and cannot supply metal to the product. Breakage may discard the tool. Recheck component-specific tools and all live tag alternatives in the candidate.
+
+## Create Mechanisms
+
+Run `python3 -B tools/chemistry/capture_mechanisms.py CREATE.jar` against the server provider. Review changes before adding `--write`. The source check overlays progression recipes, exercises 49 routes with reference tags and takes the common retained quantities across alternatives. The saw cuts six shafts from one alloy. Copper, iron and zinc are alternatives in the alloy and no single metal is guaranteed. Live tags and final recipes remain mandatory.
+
+The standard line starts with gold in Act 2 and the screwed line with brass in Act 3. The screwed route yields two mechanisms from one sheet and one cog plus a variable screw. Standard assembly retains its five loops and 120 of 150 success weight. Salvage is one exclusive outcome, including a large cog or up to five iron nuggets. The interrupted workpiece retains the first installed cog common to both routes. Each finished mechanism retains half a cog. Only unit workpieces with ordinary deployment and pressing steps are supported.

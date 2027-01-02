@@ -43425,9 +43425,62 @@
   "chipped:zippered_iron_bars": {
     "Fe": "1024/3"
   },
+  "create:andesite_alloy": {
+    "Si": "1792",
+    "O": "4608",
+    "Al": "256",
+    "Ca": "256"
+  },
+  "create:andesite_alloy_block": {
+    "Si": "16128",
+    "O": "41472",
+    "Al": "2304",
+    "Ca": "2304"
+  },
+  "create:andesite_casing": {
+    "C": "2352",
+    "H": "3920",
+    "O": "6568",
+    "Si": "1792",
+    "Al": "256",
+    "Ca": "256"
+  },
+  "create:belt_connector": {
+    "C": "576",
+    "H": "960",
+    "O": "480",
+    "N": "48",
+    "Mg": "12"
+  },
   "create:brass_block": {
     "Cu": "6144",
     "Zn": "3072"
+  },
+  "create:brass_casing": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "Cu": "2048/3",
+    "Zn": "1024/3"
+  },
+  "create:brass_funnel": {
+    "Si": "128",
+    "O": "296",
+    "Fe": "512",
+    "Cu": "1024/3",
+    "Zn": "512/3",
+    "C": "48",
+    "H": "80",
+    "N": "4",
+    "Mg": "1"
+  },
+  "create:brass_hand": {
+    "Si": "1792",
+    "O": "4608",
+    "Al": "256",
+    "Ca": "256",
+    "Cu": "8192/3",
+    "Zn": "4096/3"
   },
   "create:brass_ingot": {
     "Cu": "2048/3",
@@ -43440,6 +43493,23 @@
   "create:brass_sheet": {
     "Cu": "2048/3",
     "Zn": "1024/3"
+  },
+  "create:chute": {
+    "Fe": "512"
+  },
+  "create:cogwheel": {
+    "Si": "896/3",
+    "O": "1088",
+    "Al": "128/3",
+    "Ca": "128/3",
+    "C": "384",
+    "H": "640"
+  },
+  "create:copper_casing": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "Cu": "1024"
   },
   "create:copper_nugget": {
     "Cu": "1024/9"
@@ -43469,6 +43539,22 @@
     "S": "128",
     "Fg": "32"
   },
+  "create:crushing_wheel": {
+    "Si": "14976",
+    "O": "39296",
+    "Al": "2176",
+    "Ca": "2176",
+    "C": "768",
+    "H": "1280"
+  },
+  "create:depot": {
+    "Si": "3584",
+    "O": "11176",
+    "Al": "512",
+    "Ca": "512",
+    "C": "2352",
+    "H": "3920"
+  },
   "create:dough": {
     "C": "156",
     "H": "268",
@@ -43476,11 +43562,57 @@
     "N": "4",
     "S": "4"
   },
+  "create:electron_tube": {
+    "Si": "256",
+    "O": "512",
+    "Fe": "1024"
+  },
+  "create:encased_fan": {
+    "Si": "11648/3",
+    "O": "11944",
+    "Al": "1664/3",
+    "Ca": "1664/3",
+    "C": "2352",
+    "H": "3920",
+    "Fe": "4096"
+  },
   "create:experience_block": {
     "Rs": "9"
   },
   "create:experience_nugget": {
     "Rs": "1"
+  },
+  "create:filter": {
+    "Fe": "2048/9",
+    "N": "64",
+    "H": "1728",
+    "C": "960",
+    "O": "1088",
+    "S": "224"
+  },
+  "create:fluid_pipe": {
+    "Cu": "768"
+  },
+  "create:fluid_tank": {
+    "Cu": "2048",
+    "C": "2688",
+    "H": "4480",
+    "O": "2240"
+  },
+  "create:fluid_valve": {
+    "Fe": "1024",
+    "Cu": "768"
+  },
+  "create:golden_sheet": {
+    "Au": "8192"
+  },
+  "create:hand_crank": {
+    "C": "1152",
+    "H": "1920",
+    "O": "5568",
+    "Si": "1792",
+    "Al": "256",
+    "Ca": "256"
   },
   "create:honey_bucket": {
     "Fe": "3072",
@@ -43494,8 +43626,123 @@
     "O": "552",
     "N": "8"
   },
+  "create:incomplete_precision_mechanism": {
+    "Si": "896/3",
+    "O": "1088",
+    "Al": "128/3",
+    "Ca": "128/3",
+    "C": "384",
+    "H": "640"
+  },
   "create:iron_sheet": {
     "Fe": "1024"
+  },
+  "create:large_cogwheel": {
+    "Si": "896/3",
+    "O": "1408",
+    "Al": "128/3",
+    "Ca": "128/3",
+    "C": "768",
+    "H": "1280"
+  },
+  "create:mechanical_bearing": {
+    "C": "2544",
+    "H": "4240",
+    "O": "7496",
+    "Si": "6272/3",
+    "Al": "896/3",
+    "Ca": "896/3"
+  },
+  "create:mechanical_piston": {
+    "C": "2640",
+    "H": "4400",
+    "O": "7384",
+    "Si": "2016",
+    "Al": "288",
+    "Ca": "288"
+  },
+  "create:mechanical_press": {
+    "Si": "6272/3",
+    "O": "7336",
+    "Al": "896/3",
+    "Ca": "896/3",
+    "C": "2352",
+    "H": "3920",
+    "Fe": "3072"
+  },
+  "create:mechanical_pump": {
+    "Si": "896/3",
+    "O": "1088",
+    "Al": "128/3",
+    "Ca": "128/3",
+    "C": "384",
+    "H": "640",
+    "Cu": "768"
+  },
+  "create:metal_girder": {
+    "Fe": "384",
+    "Si": "672",
+    "O": "1728",
+    "Al": "96",
+    "Ca": "96"
+  },
+  "create:millstone": {
+    "Si": "10112/3",
+    "O": "11240",
+    "Al": "1664/3",
+    "Ca": "1664/3",
+    "C": "2736",
+    "H": "4560"
+  },
+  "create:piston_extension_pole": {
+    "C": "96",
+    "H": "160",
+    "O": "656",
+    "Si": "224",
+    "Al": "32",
+    "Ca": "32"
+  },
+  "create:polished_rose_quartz": {
+    "Si": "1024",
+    "O": "2048",
+    "Hg": "1024",
+    "S": "1024",
+    "Fg": "256"
+  },
+  "create:precision_mechanism": {
+    "Si": "448/3",
+    "O": "544",
+    "Al": "64/3",
+    "Ca": "64/3",
+    "C": "192",
+    "H": "320"
+  },
+  "create:propeller": {
+    "Fe": "4096",
+    "Si": "1792",
+    "O": "4608",
+    "Al": "256",
+    "Ca": "256"
+  },
+  "create:rose_quartz": {
+    "Si": "1024",
+    "O": "2048",
+    "Hg": "1024",
+    "S": "1024",
+    "Fg": "256"
+  },
+  "create:shaft": {
+    "Si": "896/3",
+    "O": "768",
+    "Al": "128/3",
+    "Ca": "128/3"
+  },
+  "create:smart_chute": {
+    "Cu": "2048/3",
+    "Zn": "1024/3",
+    "Fe": "1536",
+    "Si": "256",
+    "O": "512"
   },
   "create:wheat_flour": {
     "C": "156",

@@ -133,7 +133,7 @@ GRID = {"minecraft:crafting_shaped", "minecraft:crafting_shapeless", "exile_core
 COOK = {"minecraft:smelting", "minecraft:blasting", "minecraft:smoking",
         "minecraft:campfire_cooking", "minecraft:stonecutting"}
 CREATE = {"create:" + k for k in ("crushing", "mixing", "compacting", "splashing",
-          "milling", "pressing", "cutting", "filling", "emptying", "haunting", "deploying")}
+          "milling", "pressing", "cutting", "filling", "emptying", "haunting", "deploying", "sandpaper_polishing", "item_application")}
 
 
 def returned(consumed, kind, remainders):
@@ -197,10 +197,58 @@ class MissingStock(ValueError):
     pass
 
 
+def assembly(row, tags, remainders, bills):
+    """A completed loop consumes each deployment. Weighted results are exclusive."""
+    fields(row, "type ingredient transitional_item loops sequence results")
+    base = row["ingredient"]
+    fields(row["transitional_item"], "id count")
+    middle = stack(row["transitional_item"])
+    if not isinstance(row["sequence"], list) or not isinstance(row["results"], list):
+        raise Unsupported("invalid assembly lists")
+    if sum(middle.values()) != 1 or not row["sequence"] or not row["results"]:
+        raise Unsupported("invalid assembly")
+    # Interruption may expose the workpiece after the first operation.
+    for choice in options(base, tags):
+        if sum(choice.values()) != 1:
+            raise Unsupported("non-unit assembly base")
+    # Each workpiece is exposed only after the first operation consumes
+    # its materials. Audit that prefix independently of the final payout.
+    parts = []
+    for index, step in enumerate(row["sequence"]):
+        fields(step, "type ingredients results")
+        kind = step["type"]
+        raw = step["ingredients"]
+        if kind not in ("create:deploying", "create:pressing") or len(raw) != (2 if kind == "create:deploying" else 1):
+            raise Unsupported("unsupported assembly step")
+        if options(raw[0], tags) != [middle] or list(outputs(step["results"])) != [[middle]]:
+            raise Unsupported("changed workpiece")
+        if any(sum(choice.values()) != 1 for slot in raw[1:] for choice in options(slot, tags)):
+            raise Unsupported("non-unit deployment")
+        parts.extend(raw[1:])
+        if index == 0:
+            prefix = {"type": "create:mixing", "ingredients": [base] + parts,
+                      "results": [row["transitional_item"]]}
+            yield from expand(prefix, tags, remainders, audit_bills=bills)
+    loops = positive(row["loops"])
+    if loops > 256 or loops * len(parts) > 1024:
+        raise Unsupported("assembly too large")
+    for result in row["results"]:
+        fields(result, "id count chance")
+        result = result.copy()
+        weight = result.pop("chance", 1)
+        if type(weight) not in (float, int) or not 0 < weight < float("inf"):
+            raise Unsupported("invalid assembly weight")
+        route = {"type": "create:mixing", "ingredients": [base] + parts * loops, "results": [result]}
+        yield from expand(route, tags, remainders, audit_bills=bills)
+
+
 def expand(row, tags, remainders, *, audit_bills=None):
     kind = row["type"]
     common = "type category group show_notification "
     catalysts = Counter()
+    if kind == "create:sequenced_assembly":
+        yield from assembly(row, tags, remainders, audit_bills)
+        return
     if kind == "chipped:workbench":
         # Only entries of a matching ingredient are interchangeable. Check both
         # directions against one member to prove equality without a quadratic scan.
