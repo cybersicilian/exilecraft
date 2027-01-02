@@ -35,6 +35,11 @@ final class AssemblyPracticeChecks {
         } finally {
             MockPlayers.leave(builder);
         }
+        var machine = com.cybersicilian.exile_core.multiblock.form.KeptUse.owner(table).orElseThrow();
+        var press = com.cybersicilian.exile_core.multiblock.panel.PanelReadings.at(machine, GrandAssemblyForm.PRESS);
+        var power = h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK,
+                press, net.minecraft.core.Direction.UP);
+        h.assertTrue(power != null && power.getMaxEnergyStored() == 100_000, "missing press power input");
         var op = MockPlayers.join(h, "fit_operator");
         try {
             op.moveTo(table.getBlockPos().above().getCenter());
@@ -56,7 +61,14 @@ final class AssemblyPracticeChecks {
                 h.assertTrue(RecipeRack.layOut(op, table, FRAME, 1) == 1, "frame layout at " + rank);
                 h.assertTrue(table.items().stream().filter(s -> !s.isEmpty()).count() == parts.size(),
                         "a full frame must use all its parts");
+                h.assertTrue(power.receiveEnergy(1_999, false) == 1_999, "press did not charge");
+                table.craft(op, true);
+                h.assertTrue(power.getEnergyStored() == 1_999 && stock.countItem(output.getItem()) == before
+                        && table.items().stream().filter(s -> !s.isEmpty()).count() == parts.size(),
+                        "underpowered batch spent ingredients or energy");
+                power.receiveEnergy(1, false);
                 table.craft(op, false);
+                h.assertTrue(power.getEnergyStored() == 0, "expected 2,000 FE per recipe, independent of output count");
                 h.assertTrue(stock.countItem(output.getItem()) >= before + output.getCount() && table.gridEmpty(),
                         "lost a frame batch at " + rank);
                 h.assertTrue(fittings == table.grid().bits() && funds == Purse.balance(op),

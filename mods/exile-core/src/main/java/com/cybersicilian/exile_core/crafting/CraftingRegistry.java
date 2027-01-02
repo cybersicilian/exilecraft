@@ -55,6 +55,14 @@ public final class CraftingRegistry {
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
+
+    static {
+        for (String name : java.util.List.of("hydraulic_press", "robotic_arm")) {
+            var head = BLOCKS.registerSimpleBlock(name, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(5.0f).sound(SoundType.NETHERITE_BLOCK).noOcclusion());
+            ITEMS.registerSimpleBlockItem(head);
+        }
+    }
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
     public static final DeferredRegister.DataComponents COMPONENTS =

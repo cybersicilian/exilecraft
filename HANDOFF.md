@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 — Grand Assembly uses native Hydraulic Press and Robotic Arm blocks. Supply FE to the press or frame receiver. Manual Tier 3 remains. Run BenchTierGameTest.theGrandTableIsAMultiblock at the next build.
+
 Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify tooltips next build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
 2027-01-02 — [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Native output diagrams now precede ingredient and station indexing. Isolated Java index probe passed. Verify Storehouse Controller with JEI held and check complete methods after warmup in the shared build.

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    " SM  ",
+    "  S  ",
+    "  MS ",
+    "   C ",
+    "  S S"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "M": {
+      "item": "oritech:motor"
+    },
+    "C": {
+      "item": "oritech:processing_unit"
+    }
+  },
+  "result": {
+    "id": "exile_core:robotic_arm",
+    "count": 1
+  }
+}

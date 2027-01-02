@@ -131,7 +131,7 @@
   },
   "exile_core:grand_assembly": {
     "supply": "Lay out a large joinery recipe on the central table. Check each ingredient against the 6 × 6 pattern.",
-    "run": "Use either the press or deployer empty-handed to work the whole batch. You can also sneak and use the table.",
+    "run": "Use either the powered Hydraulic Press or Robotic Arm empty-handed to work the whole batch. You can also sneak and use the table.",
     "result": "Take the assembled parts at the table. Use the larger grid for advanced frames and equipment."
   },
   "hbm:rbmk": {

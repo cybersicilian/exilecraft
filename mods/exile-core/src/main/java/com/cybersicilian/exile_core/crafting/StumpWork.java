@@ -228,6 +228,10 @@ final class StumpWork {
         ServerPlayer student = who.asPlayer().orElse(null);
         ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
         if (out.isEmpty()) return false;
+        if (!GrandAssemblyForm.pay(stump, h.value())) {
+            who.cue(p -> Cue.no(p, pos(), Why.EMPTY));
+            return false;
+        }
         List<ItemStack> consumed = stump.spend(layout, h, who::receive, false).consumed();
         GrownWhere.carry(out, consumed);   // tainted ingredients taint it, as at a player's craft (#2456, #2811)
         LandContamination.carryFrom(out, consumed);   // hot ones load it (#2797, #2811)

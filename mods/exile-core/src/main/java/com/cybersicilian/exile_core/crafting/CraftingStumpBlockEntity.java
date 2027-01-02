@@ -493,6 +493,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             last = h.id();
             ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
             if (out.isEmpty()) break;
+            if (!GrandAssemblyForm.pay(this, h.value())) {
+                Cue.no(player, worldPosition, Why.EMPTY);
+                if (made == 0) return;
+                break;
+            }
             Spent spent = spend(layout, h, back -> give(player, back), true);
             if (m.fit() != null && TrayWork.upgrades(this, m.fit(), out)) {
                 // the next tier's station, made on this one: it becomes it where it stands

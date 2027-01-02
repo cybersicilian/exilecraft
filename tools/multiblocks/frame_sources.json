@@ -2159,6 +2159,10 @@
     "recipe": "exile_core:station/heartblood_altar",
     "hint": "Set amethyst into 5 stone bricks. Put a Flickerroot Bloom or Cinnabar Root between 2 copper ingots. The finished Cairn sits above the centre."
   },
+  "exile_core:hydraulic_press": {
+    "recipe": "exile_core:station/hydraulic_press",
+    "hint": "At the Engineering Bench, fit a motor and a basic machine core into 10 steel ingots."
+  },
   "exile_core:ingot_mould": {
     "action": "fire",
     "hint": "Select the ingot mould when forming clay, finish the pattern and fire the piece. Make one mould per casting.",
@@ -2276,6 +2280,10 @@
   "exile_core:roasting_hearth": {
     "recipe": "exile_core:roasting_hearth",
     "hint": "Set 3 bricks across 2 cobblestone. Add a lit fire at the lab and roast raw lead to make the oxide."
+  },
+  "exile_core:robotic_arm": {
+    "recipe": "exile_core:station/robotic_arm",
+    "hint": "At the Engineering Bench, fit two motors and a processing unit into 5 steel ingots."
   },
   "exile_core:rocker_box": {
     "recipe": "exile_core:rocker_box",

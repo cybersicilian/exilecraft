@@ -255,7 +255,7 @@
       "frame": "goal",
       "icon": "exile_core:grand_assembly_table",
       "title": "The grand assembly",
-      "description": "Form a Grand Assembly with a hammer or finish a batch on one. Lay out the ingredients on the table and work the press or deployer.",
+      "description": "Form a Grand Assembly with a hammer or finish a batch on one. Lay out the ingredients on the table and power the Hydraulic Press and work either head.",
       "criteria": [
         {
           "kind": "hint",

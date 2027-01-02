@@ -1,5 +1,5 @@
 {
-  "_comment": "The grand assembly table formed (#2301; docs/crafting-stations.md § Joinery tier 4, docs/multiblocks.md): Act 7, the joinery's top tier. A long table: the grand assembly table (T, kept, so its 6x6 grid, shelf and card rack work exactly as before) between two steel table ends (C, the controller, and E), with a Create mechanical press (P) over the west end and a deployer (A, the arm) over the east end. The cell over the table is left out so the grid stays open to the hand. Formed, the table stands at tier 4 (joinery.json's \"formed\" tier: it touches the formed machine); unformed, or with a loose press and deployer beside it, it works as tier 3 (#723's one ring lower). An empty hand on the press or the arm works the grid's whole batch at once (crafting/GrandAssemblyForm). Every key's first matcher is an exact block id, so a GameTest can build it from the file; no model yet, so it is drawn as its own blocks.",
+  "_comment": "Tier 4 powered joinery. The kept table stays manual at tier 3 until formed. The receiver feeds the press for both heads.",
   "controller": "C",
   "layers": [
     [
@@ -13,15 +13,51 @@
     "C": "alloyed:steel_block",
     "E": "immersiveengineering:heavy_engineering",
     "T": "exile_core:grand_assembly_table",
-    "P": "create:mechanical_press",
-    "A": "create:deployer"
+    "P": "exile_core:hydraulic_press",
+    "A": "exile_core:robotic_arm"
   },
   "form": {
     "model": "exile_core:formed/grand_assembly",
-    "body": {"scale": 1, "at": [24, 17.72, 8.5422]},
-    "signature": {"part": "press", "model": "exile_core:formed/grand_assembly_press", "pivot": [8, 24, 8], "axis": "y", "motion": "slide", "swing": -5, "scale": 1},
-    "dress": [{"model": "exile_core:formed/grand_assembly_lamp", "when": ["working"], "lit": true}, {"model": "exile_core:formed/grand_assembly_claw", "slide": "$cycle", "axis": "y", "step": -5}],
-    "control": {"part": "table", "face": "south"},
+    "body": {
+      "scale": 1,
+      "at": [
+        24,
+        17.72,
+        8.5422
+      ]
+    },
+    "signature": {
+      "part": "press",
+      "model": "exile_core:formed/grand_assembly_press",
+      "pivot": [
+        8,
+        24,
+        8
+      ],
+      "axis": "y",
+      "motion": "slide",
+      "swing": -5,
+      "scale": 1
+    },
+    "dress": [
+      {
+        "model": "exile_core:formed/grand_assembly_lamp",
+        "when": [
+          "working"
+        ],
+        "lit": true
+      },
+      {
+        "model": "exile_core:formed/grand_assembly_claw",
+        "slide": "$cycle",
+        "axis": "y",
+        "step": -5
+      }
+    ],
+    "control": {
+      "part": "table",
+      "face": "south"
+    },
     "keep": [
       "T"
     ],

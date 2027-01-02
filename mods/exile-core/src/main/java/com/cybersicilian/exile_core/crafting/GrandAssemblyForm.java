@@ -22,20 +22,41 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
-/**
- * The formed grand assembly table (#2301, {@code exile/multiblocks/grand_assembly.json}): the joinery's tier 4. The
- * table is a kept cell, so its grid, shelf and card rack work as before; formed, it stands at tier 4 (a 6x6 grid,
- * joinery.json's {@code "formed"} tier), and unformed it falls back to tier 3. The press and the arm (the deployer) are
- * its verb: an empty hand on either works the grid's whole batch at once, as a sneaking hand on the table does, so a
- * big bill is struck in one go. The table ends are frame.
- */
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+
+/** Both heads run the kept grid's batch. The grid pays once per successful recipe, including worker orders. */
 @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class GrandAssemblyForm implements FormedBehaviour, MachinePanelSource {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "grand_assembly");
     public static final String TABLE = "table", PRESS = "press", ARM = "arm";
 
+    private static final String CHARGE = "charge";
+    static final int CAPACITY = 100_000, STANDARD = 500, TIER_FOUR = 2_000;
+
+    static FormedEnergyFaces.Charge battery(FormedMachine machine) {
+        return new FormedEnergyFaces.Charge(machine, CHARGE, CAPACITY, CAPACITY);
+    }
+
+    static boolean pay(CraftingStumpBlockEntity table, CraftingRecipe recipe) {
+        if (table.kind() != StationKind.GRAND_ASSEMBLY_TABLE) return true;
+        var owner = KeptUse.owner(table).filter(m -> ID.equals(m.definition()));
+        if (owner.isEmpty()) return table.tierRing() < 6;
+        return FormedEnergyFaces.Charge.spend(owner.get(), CHARGE, cost(table, recipe));
+    }
+
+    private static int cost(CraftingStumpBlockEntity table, CraftingRecipe recipe) {
+        return TierWork.rank(table, recipe) >= 4 ? TIER_FOUR : STANDARD;
+    }
+
     @SubscribeEvent
-    public static void setup(FMLCommonSetupEvent e) { FormBehaviours.register(ID, new GrandAssemblyForm()); }
+    public static void setup(FMLCommonSetupEvent e) {
+        var form = new GrandAssemblyForm();
+        FormBehaviours.register(ID, form);
+        FormedEnergyFaces.register(form, (machine, level, part) -> PRESS.equals(part) ? battery(machine) : null);
+    }
 
     @Override
     public ItemInteractionResult use(FormedMachine machine, String part, Player player, InteractionHand hand, ItemStack stack,
@@ -56,17 +77,29 @@ public final class GrandAssemblyForm implements FormedBehaviour, MachinePanelSou
 
     @Override public boolean ticks() { return true; }
 
-    private static Optional<MachineHost> bench(FormedMachine m) {
+    private static Optional<CraftingStumpBlockEntity> grid(FormedMachine m) {
         return KeptUse.pos(m, TABLE).filter(m.level()::isLoaded).map(m.level()::getBlockEntity)
-                .filter(CraftingStumpBlockEntity.class::isInstance).map(CraftingStumpBlockEntity.class::cast)
-                .flatMap(CraftingStumpBlockEntity::machineHost);
+                .filter(CraftingStumpBlockEntity.class::isInstance).map(CraftingStumpBlockEntity.class::cast);
+    }
+
+    private static Optional<MachineHost> bench(FormedMachine m) {
+        return grid(m).flatMap(CraftingStumpBlockEntity::machineHost);
     }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
-        return bench(m).map(MachineHost::gauges).orElse(List.of());
+        var gauges = new java.util.ArrayList<MachinePanel.Gauge>();
+        gauges.add(PanelReadings.gauge(Cue.Gauge.FUEL, Items.REDSTONE, battery(m).getEnergyStored(), CAPACITY, "fe", "power"));
+        gauges.addAll(bench(m).map(MachineHost::gauges).orElse(List.of()));
+        return gauges;
     }
 
     @Override public MachinePanel.State state(FormedMachine m) {
+        int required = grid(m).map(table -> {
+            var match = table.matchNow();
+            return match == null ? STANDARD : cost(table, match.holder().value());
+        }).orElse(STANDARD);
+        if (battery(m).getEnergyStored() < required)
+            return PanelReadings.need(m, PRESS, Items.REDSTONE, "power");
         return bench(m).map(MachineHost::state).orElseGet(() ->
                 PanelReadings.state(MachinePanel.Kind.BLOCKED, "bench"));
     }

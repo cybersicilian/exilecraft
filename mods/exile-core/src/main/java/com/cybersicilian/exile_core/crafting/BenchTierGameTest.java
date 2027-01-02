@@ -32,7 +32,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -149,8 +148,8 @@ public final class BenchTierGameTest {
 
     /**
      * The grand assembly table is a formed machine (#2301): in its workroom it works as tier 3 (a 5x5), and a loose press
-     * and deployer beside it don't change that. Formed into {@code exile_core:grand_assembly} (iron table ends either
-     * side, the press over one, the deployer over the other) it stands at tier 4: a 6x6, so a creative player inlays a
+     * and robotic arm beside it don't change that. Formed into {@code exile_core:grand_assembly} (metal table ends either
+     * side, the press over one, the robotic arm over the other) it stands at tier 4: a 6x6, so a creative player inlays a
      * ring 6 cell and a 6x6 recipe's tier is the one it stands at. Breaking a table end unforms it: tier 3 again, the ring
      * 6 cell inlaid but idle.
      */
@@ -160,7 +159,8 @@ public final class BenchTierGameTest {
             room(h);
             CraftingStumpBlockEntity table = station(h, StationKind.GRAND_ASSEMBLY_TABLE);
             expectRing(h, table, 5, "a grand table without its press and arm");
-            if (!ModList.get().isLoaded("create") || !FormGameTest.placeable(GrandAssemblyForm.ID)) { h.succeed(); return; }
+            h.assertTrue(GrandAssemblyForm.pay(table, square(h, 5)), "manual table required power");
+            if (!FormGameTest.placeable(GrandAssemblyForm.ID)) { h.succeed(); return; }
             var pattern = MultiblockTable.INSTANCE.get(GrandAssemblyForm.ID).orElseThrow().pattern();
             // Keep the player's actual table, including the inlaid rings and shelf.
             var controller = BENCH.west();
@@ -169,7 +169,7 @@ public final class BenchTierGameTest {
                 var at = controller.offset(cell.dx(),cell.dy(),cell.dz());
                 if (!at.equals(BENCH)) FormGameTest.place(h,at,pattern.keys().get(cell.key()));
             }
-            expectRing(h, table, 5, "a grand table with a loose press and deployer");
+            expectRing(h, table, 5, "a grand table with a loose press and robotic arm");
             if (FormGameTest.strikeAt(h, BENCH.west(), FormGameTest.hammer()) != FormService.Outcome.FORMED)
                 throw new GameTestAssertException("the grand table with its ends, press and arm did not form");
             expectRing(h, table, 6, "a formed grand table");
@@ -178,6 +178,15 @@ public final class BenchTierGameTest {
                 throw new GameTestAssertException("a formed grand table stands at tier " + built + "; a 6x6 needs tier "
                         + TierWork.rank(table, square(h, 6)));
             }
+            var standard = square(h, 5);
+            var master = com.cybersicilian.exile_core.multiblock.form.KeptUse.owner(table).orElseThrow();
+            var power = GrandAssemblyForm.battery(master);
+            h.assertTrue(!GrandAssemblyForm.pay(table, standard), "formed table crafted without power");
+            power.receiveEnergy(999, false);
+            h.assertTrue(GrandAssemblyForm.pay(table, standard) && !GrandAssemblyForm.pay(table, standard)
+                    && power.getEnergyStored() == 499, "standard crafts must stop below 500 FE");
+            power.receiveEnergy(1, false);
+            h.assertTrue(GrandAssemblyForm.pay(table, standard), "exact standard charge rejected");
             AssemblyPracticeChecks.onFormedTable(h, table);
             h.getLevel().destroyBlock(h.absolutePos(BENCH.east()), true);
             h.assertBlockNotPresent(FormRegistry.MASTER.get(), BENCH.west());

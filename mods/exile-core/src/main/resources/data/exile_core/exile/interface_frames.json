@@ -8895,7 +8895,9 @@
       "cobalt",
       "duratium"
     ],
-    "ports": {},
+    "ports": {
+      "receiver": "press"
+    },
     "choices": {
       "C": [
         "alloyed:steel_block"
@@ -8907,10 +8909,10 @@
         "exile_core:grand_assembly_table"
       ],
       "P": [
-        "create:mechanical_press"
+        "exile_core:hydraulic_press"
       ],
       "A": [
-        "create:deployer"
+        "exile_core:robotic_arm"
       ]
     },
     "minimum_grade": "cobalt",
@@ -8929,7 +8931,19 @@
           ]
         },
         {
-          "role": "panel",
+          "role": "receiver",
+          "offset": [
+            0,
+            -1,
+            0
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "receiver",
           "offset": [
             2,
             -1,
@@ -8937,19 +8951,7 @@
           ],
           "face": [
             0,
-            1
-          ]
-        },
-        {
-          "role": "signal",
-          "offset": [
-            0,
-            -1,
-            0
-          ],
-          "face": [
-            -1,
-            0
+            -1
           ]
         }
       ],
@@ -8967,19 +8969,7 @@
           ]
         },
         {
-          "role": "panel",
-          "offset": [
-            0,
-            -1,
-            0
-          ],
-          "face": [
-            0,
-            -1
-          ]
-        },
-        {
-          "role": "signal",
+          "role": "receiver",
           "offset": [
             0,
             -1,
@@ -8988,6 +8978,18 @@
           "face": [
             0,
             1
+          ]
+        },
+        {
+          "role": "receiver",
+          "offset": [
+            2,
+            -1,
+            0
+          ],
+          "face": [
+            1,
+            0
           ]
         }
       ]

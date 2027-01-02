@@ -35,6 +35,7 @@ BASE = {family: grade for grade, families in LOADS.items() for family in familie
 # These names bind to real native working cells. Retained blocks such as a drive
 # shaft or a reactor column retain their own capabilities and never become sockets.
 PORTS = {
+    'grand_assembly': dict(receiver='press'),
     'flywheel_bank': dict(crank='intake'),
     'accumulator_bank': dict(receiver='intake', generator='outlet'),
     'machine_shop': dict(input='rack', output='bins', receiver='power'),
