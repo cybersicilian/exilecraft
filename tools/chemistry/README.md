@@ -48,3 +48,9 @@ Only use this reduction for independent choices with fixed results. Correlated i
 Each vanilla plank retains the same cellulose budget. Cherry and bamboo retain four units of nitrogen per board. Crimson and warped tissue retain eight nitrogen and two sulfur. These are modeled game quantities. Species-specific products keep these additions in proportion to their wood content. Generic sticks, tools and workstations retain only the common fibre from the plank input. Other components contribute separately.
 
 Two bamboo stalks can supply one stick. Nine stalks form a block, which can supply two planks after stripping and trimming. The full registry still needs to verify modded cuts, recycling and plank alternatives.
+
+## Pigments and Milling
+
+Check `python3 -B tools/chemistry/capture_pigments.py SERVER-UNPACKED.jar CREATE.jar` against Minecraft 1.21.1 and Create 6.0.10. Use `--write` to refresh reviewed recipes. The fixture covers vanilla dyes and Create dye milling from vanilla items. Live tag, override and other provider routes still require audit.
+
+Game pigments model carbon black, calcite, mineral blue and organic colors. Flowers yielding mineral tints carry the corresponding minerals. Mixtures retain the amounts shared by every route. Recoloring can discard spent pigment. One bone holds seven meal equivalents to cover six meal and white pigment together. Vanilla crafting recovers three meal and loses the rest.

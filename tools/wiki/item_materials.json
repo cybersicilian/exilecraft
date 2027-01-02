@@ -1614,6 +1614,7 @@
    "minecraft:birch_sign",
    "minecraft:birch_trapdoor",
    "minecraft:bowl",
+   "minecraft:brown_dye",
    "minecraft:composter",
    "minecraft:crafting_table",
    "minecraft:dark_oak_boat",
@@ -1655,6 +1656,8 @@
    "minecraft:oak_pressure_plate",
    "minecraft:oak_sign",
    "minecraft:oak_trapdoor",
+   "minecraft:orange_dye",
+   "minecraft:red_dye",
    "minecraft:spruce_boat",
    "minecraft:spruce_button",
    "minecraft:spruce_chest_boat",
@@ -1668,7 +1671,8 @@
    "minecraft:wooden_hoe",
    "minecraft:wooden_pickaxe",
    "minecraft:wooden_shovel",
-   "minecraft:wooden_sword"
+   "minecraft:wooden_sword",
+   "minecraft:yellow_dye"
   ],
   "C H O Fe": [
    "exile_scp:composer_organ",
@@ -1881,8 +1885,6 @@
    "minecraft:bamboo_slab",
    "minecraft:bamboo_stairs",
    "minecraft:bamboo_trapdoor",
-   "minecraft:black_dye",
-   "minecraft:brown_dye",
    "minecraft:cherry_boat",
    "minecraft:cherry_button",
    "minecraft:cherry_chest_boat",
@@ -1897,16 +1899,10 @@
    "minecraft:cherry_stairs",
    "minecraft:cherry_trapdoor",
    "minecraft:cherry_wood",
-   "minecraft:cyan_dye",
-   "minecraft:lime_dye",
-   "minecraft:magenta_dye",
-   "minecraft:pink_dye",
-   "minecraft:purple_dye",
-   "minecraft:red_dye",
+   "minecraft:ink_sac",
    "minecraft:stripped_bamboo_block",
    "minecraft:stripped_cherry_log",
-   "minecraft:stripped_cherry_wood",
-   "minecraft:yellow_dye"
+   "minecraft:stripped_cherry_wood"
   ],
   "C H O N S": [
    "alexscaves:extinction_spear_inventory",
@@ -2252,12 +2248,23 @@
    "exile_core:clothes/wrap_robe",
    "exile_core:clothes/wrap_skirt",
    "goety:philosophers_mace_inventory",
+   "minecraft:beetroot_seeds",
+   "minecraft:black_banner",
+   "minecraft:black_bed",
+   "minecraft:black_candle",
+   "minecraft:blue_banner",
+   "minecraft:blue_bed",
+   "minecraft:blue_candle",
    "minecraft:bow",
    "minecraft:bow_pulling_0",
    "minecraft:bow_pulling_1",
    "minecraft:bow_pulling_2",
+   "minecraft:brown_banner",
+   "minecraft:brown_bed",
+   "minecraft:brown_candle",
    "minecraft:bundle",
    "minecraft:bundle_filled",
+   "minecraft:candle",
    "minecraft:crimson_button",
    "minecraft:crimson_door",
    "minecraft:crimson_fence",
@@ -2270,10 +2277,43 @@
    "minecraft:crimson_stairs",
    "minecraft:crimson_stem",
    "minecraft:crimson_trapdoor",
+   "minecraft:cyan_banner",
+   "minecraft:cyan_bed",
+   "minecraft:cyan_candle",
    "minecraft:fishing_rod",
+   "minecraft:gray_banner",
+   "minecraft:gray_bed",
+   "minecraft:gray_candle",
+   "minecraft:green_banner",
+   "minecraft:green_bed",
+   "minecraft:green_candle",
    "minecraft:hay_block",
+   "minecraft:light_blue_banner",
+   "minecraft:light_blue_bed",
+   "minecraft:light_blue_candle",
+   "minecraft:light_gray_banner",
+   "minecraft:light_gray_bed",
+   "minecraft:light_gray_candle",
+   "minecraft:lime_banner",
+   "minecraft:lime_bed",
+   "minecraft:lime_candle",
    "minecraft:loom",
+   "minecraft:magenta_banner",
+   "minecraft:magenta_bed",
+   "minecraft:magenta_candle",
    "minecraft:nether_wart",
+   "minecraft:orange_banner",
+   "minecraft:orange_bed",
+   "minecraft:orange_candle",
+   "minecraft:pink_banner",
+   "minecraft:pink_bed",
+   "minecraft:pink_candle",
+   "minecraft:purple_banner",
+   "minecraft:purple_bed",
+   "minecraft:purple_candle",
+   "minecraft:red_banner",
+   "minecraft:red_bed",
+   "minecraft:red_candle",
    "minecraft:scaffolding",
    "minecraft:stripped_crimson_hyphae",
    "minecraft:stripped_crimson_stem",
@@ -2290,7 +2330,14 @@
    "minecraft:warped_slab",
    "minecraft:warped_stairs",
    "minecraft:warped_stem",
-   "minecraft:warped_trapdoor"
+   "minecraft:warped_trapdoor",
+   "minecraft:wheat_seeds",
+   "minecraft:white_banner",
+   "minecraft:white_bed",
+   "minecraft:white_candle",
+   "minecraft:yellow_banner",
+   "minecraft:yellow_bed",
+   "minecraft:yellow_candle"
   ],
   "C H O N S Cu": [
    "minecraft:brush_brushing_0",
@@ -2392,13 +2439,6 @@
   "Ca P O C H N": [
    "exile_core:clothes/skull_mask",
    "exile_core:clothes/tooth_necklace"
-  ],
-  "Ca P O H": [
-   "minecraft:white_dye"
-  ],
-  "Ca P O H C": [
-   "minecraft:gray_dye",
-   "minecraft:light_gray_dye"
   ],
   "Ca S O H": [
    "exile_wilderness:gypsum"
@@ -2754,8 +2794,7 @@
    "chipped:weathered_lapis_block",
    "minecraft:blue_dye",
    "minecraft:lapis_block",
-   "minecraft:lapis_lazuli",
-   "minecraft:light_blue_dye"
+   "minecraft:lapis_lazuli"
   ],
   "Na Cl": [
    "exile_core:salt_line"
@@ -3705,7 +3744,9 @@
    "chipped:reinforced_diamond_block",
    "chipped:sheet_diamond_block",
    "chipped:shuttered_diamond_block",
-   "chipped:stacked_diamond_block"
+   "chipped:stacked_diamond_block",
+   "minecraft:black_dye",
+   "minecraft:gray_dye"
   ],
   "Si O Al Ca": [
    "chipped:andesite_bricks",
@@ -5630,7 +5671,8 @@
    "chipped:weathered_dripstone_block",
    "minecraft:calcite",
    "minecraft:dripstone_block",
-   "minecraft:pointed_dripstone"
+   "minecraft:pointed_dripstone",
+   "minecraft:white_dye"
   ],
   "Si O Al Ca Fe Mg": [
    "chipped:angry_basalt",
@@ -7359,6 +7401,66 @@
   ],
   "C H O Si Al Ca": [
    "minecraft:grindstone"
+  ],
+  "C H O N Mg Ca Na Al Si S": [
+   "minecraft:allium",
+   "minecraft:blue_orchid",
+   "minecraft:cornflower",
+   "minecraft:lilac",
+   "minecraft:peony",
+   "minecraft:pitcher_plant"
+  ],
+  "C H O N Mg Ca": [
+   "minecraft:azure_bluet",
+   "minecraft:cactus",
+   "minecraft:cocoa_beans",
+   "minecraft:dandelion",
+   "minecraft:lily_of_the_valley",
+   "minecraft:lime_dye",
+   "minecraft:orange_tulip",
+   "minecraft:oxeye_daisy",
+   "minecraft:pink_petals",
+   "minecraft:pink_tulip",
+   "minecraft:poppy",
+   "minecraft:red_tulip",
+   "minecraft:rose_bush",
+   "minecraft:sunflower",
+   "minecraft:white_tulip"
+  ],
+  "C H O N Mg Ca S": [
+   "minecraft:beetroot",
+   "minecraft:fern",
+   "minecraft:large_fern"
+  ],
+  "Na Ca Al Si O S C H N Mg": [
+   "minecraft:cyan_dye"
+  ],
+  "C H O N Mg": [
+   "minecraft:green_dye"
+  ],
+  "Na Ca Al Si O S C": [
+   "minecraft:light_blue_dye"
+  ],
+  "C Ca O": [
+   "minecraft:light_gray_dye"
+  ],
+  "Na Ca Al Si O S C H": [
+   "minecraft:magenta_dye"
+  ],
+  "C H O Ca": [
+   "minecraft:pink_dye"
+  ],
+  "C H O Na Ca Al Si S": [
+   "minecraft:purple_dye"
+  ],
+  "C H O N Mg Ca P": [
+   "minecraft:sea_pickle"
+  ],
+  "C H O N Mg Ca P S": [
+   "minecraft:torchflower"
+  ],
+  "C H O N Mg Ca Rs": [
+   "minecraft:wither_rose"
   ]
  },
  "estimates": {

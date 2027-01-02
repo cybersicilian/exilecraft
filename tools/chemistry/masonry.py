@@ -91,7 +91,8 @@ def extend(bills):
     mix("cauldron", iron_ingot=7)
     # 32 hydroxyapatite units and eight glycine residues in the collagen.
     put("bone_meal", dict(Ca=160, P=96, O=424, H=56, C=16, N=8))
-    units("bone", "bone_meal", 3)
+    # Milling can recover six meal plus white pigment in one operation.
+    units("bone", "bone_meal", 7)
     units("bone_block", "bone_meal", 9)
     for color in COLORS:
         units(color + "_wool", "string", 4)

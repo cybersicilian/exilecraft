@@ -1,0 +1,1233 @@
+{
+  "data/create/recipe/milling/allium.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:allium"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:magenta_dye"
+      },
+      {
+        "chance": 0.1,
+        "count": 2,
+        "id": "minecraft:purple_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:pink_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/azure_bluet.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:azure_bluet"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:light_gray_dye"
+      },
+      {
+        "chance": 0.1,
+        "count": 2,
+        "id": "minecraft:white_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/beetroot.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:beetroot"
+      }
+    ],
+    "processing_time": 70,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:red_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:beetroot_seeds"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/blue_orchid.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:blue_orchid"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:light_blue_dye"
+      },
+      {
+        "chance": 0.05,
+        "id": "minecraft:light_gray_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/bone.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:bone"
+      }
+    ],
+    "processing_time": 100,
+    "results": [
+      {
+        "count": 3,
+        "id": "minecraft:bone_meal"
+      },
+      {
+        "chance": 0.25,
+        "id": "minecraft:white_dye"
+      },
+      {
+        "chance": 0.25,
+        "count": 3,
+        "id": "minecraft:bone_meal"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/bone_meal.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:bone_meal"
+      }
+    ],
+    "processing_time": 70,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:white_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:light_gray_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/cactus.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:cactus"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:green_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:green_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/charcoal.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:charcoal"
+      }
+    ],
+    "processing_time": 100,
+    "results": [
+      {
+        "id": "minecraft:black_dye"
+      },
+      {
+        "chance": 0.1,
+        "count": 2,
+        "id": "minecraft:gray_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/coal.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:coal"
+      }
+    ],
+    "processing_time": 100,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:black_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:gray_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/cocoa_beans.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:cocoa_beans"
+      }
+    ],
+    "processing_time": 70,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:brown_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:brown_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/cornflower.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:cornflower"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:blue_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/dandelion.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:dandelion"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:yellow_dye"
+      },
+      {
+        "chance": 0.05,
+        "id": "minecraft:yellow_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/fern.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:fern"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "id": "minecraft:green_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:wheat_seeds"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/ink_sac.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:ink_sac"
+      }
+    ],
+    "processing_time": 100,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:black_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:gray_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/lapis_lazuli.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:lapis_lazuli"
+      }
+    ],
+    "processing_time": 100,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:blue_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:blue_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/large_fern.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:large_fern"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:green_dye"
+      },
+      {
+        "chance": 0.5,
+        "id": "minecraft:green_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:wheat_seeds"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/lilac.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:lilac"
+      }
+    ],
+    "processing_time": 100,
+    "results": [
+      {
+        "count": 3,
+        "id": "minecraft:magenta_dye"
+      },
+      {
+        "chance": 0.25,
+        "id": "minecraft:magenta_dye"
+      },
+      {
+        "chance": 0.25,
+        "id": "minecraft:purple_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/lily_of_the_valley.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:lily_of_the_valley"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:white_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:lime_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:white_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/orange_tulip.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:orange_tulip"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:orange_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:lime_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/oxeye_daisy.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:oxeye_daisy"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:light_gray_dye"
+      },
+      {
+        "chance": 0.2,
+        "id": "minecraft:white_dye"
+      },
+      {
+        "chance": 0.05,
+        "id": "minecraft:yellow_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/peony.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:peony"
+      }
+    ],
+    "processing_time": 100,
+    "results": [
+      {
+        "count": 3,
+        "id": "minecraft:pink_dye"
+      },
+      {
+        "chance": 0.25,
+        "id": "minecraft:magenta_dye"
+      },
+      {
+        "chance": 0.25,
+        "id": "minecraft:pink_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/pink_petals.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:pink_petals"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:pink_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:lime_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/pink_tulip.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:pink_tulip"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:pink_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:lime_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/pitcher_plant.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:pitcher_plant"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 4,
+        "id": "minecraft:cyan_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:purple_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/poppy.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:poppy"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:red_dye"
+      },
+      {
+        "chance": 0.05,
+        "id": "minecraft:green_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/red_tulip.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:red_tulip"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:red_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:lime_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/rose_bush.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:rose_bush"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 3,
+        "id": "minecraft:red_dye"
+      },
+      {
+        "chance": 0.05,
+        "count": 2,
+        "id": "minecraft:green_dye"
+      },
+      {
+        "chance": 0.25,
+        "count": 2,
+        "id": "minecraft:red_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/sea_pickle.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:sea_pickle"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:lime_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:green_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/sunflower.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:sunflower"
+      }
+    ],
+    "processing_time": 100,
+    "results": [
+      {
+        "count": 3,
+        "id": "minecraft:yellow_dye"
+      },
+      {
+        "chance": 0.25,
+        "id": "minecraft:orange_dye"
+      },
+      {
+        "chance": 0.25,
+        "id": "minecraft:yellow_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/torchflower.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:torchflower"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:orange_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:green_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/white_tulip.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:white_tulip"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:white_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:lime_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/create/recipe/milling/wither_rose.json": {
+    "ingredients": [
+      {
+        "item": "minecraft:wither_rose"
+      }
+    ],
+    "processing_time": 50,
+    "results": [
+      {
+        "count": 2,
+        "id": "minecraft:black_dye"
+      },
+      {
+        "chance": 0.1,
+        "id": "minecraft:black_dye"
+      }
+    ],
+    "type": "create:milling"
+  },
+  "data/minecraft/recipe/black_dye.json": {
+    "category": "misc",
+    "group": "black_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:ink_sac"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:black_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/black_dye_from_wither_rose.json": {
+    "category": "misc",
+    "group": "black_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:wither_rose"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:black_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/blue_dye.json": {
+    "category": "misc",
+    "group": "blue_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:lapis_lazuli"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:blue_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/blue_dye_from_cornflower.json": {
+    "category": "misc",
+    "group": "blue_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:cornflower"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:blue_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/brown_dye.json": {
+    "category": "misc",
+    "group": "brown_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:cocoa_beans"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:brown_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/cyan_dye.json": {
+    "category": "misc",
+    "group": "cyan_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:blue_dye"
+      },
+      {
+        "item": "minecraft:green_dye"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:cyan_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/cyan_dye_from_pitcher_plant.json": {
+    "category": "misc",
+    "group": "cyan_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:pitcher_plant"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:cyan_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/gray_dye.json": {
+    "category": "misc",
+    "ingredients": [
+      {
+        "item": "minecraft:black_dye"
+      },
+      {
+        "item": "minecraft:white_dye"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:gray_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/green_dye.json": {
+    "category": "misc",
+    "cookingtime": 200,
+    "experience": 1.0,
+    "ingredient": {
+      "item": "minecraft:cactus"
+    },
+    "result": {
+      "id": "minecraft:green_dye"
+    },
+    "type": "minecraft:smelting"
+  },
+  "data/minecraft/recipe/light_blue_dye_from_blue_orchid.json": {
+    "category": "misc",
+    "group": "light_blue_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:blue_orchid"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:light_blue_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/light_blue_dye_from_blue_white_dye.json": {
+    "category": "misc",
+    "group": "light_blue_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:blue_dye"
+      },
+      {
+        "item": "minecraft:white_dye"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:light_blue_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/light_gray_dye_from_azure_bluet.json": {
+    "category": "misc",
+    "group": "light_gray_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:azure_bluet"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:light_gray_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/light_gray_dye_from_black_white_dye.json": {
+    "category": "misc",
+    "group": "light_gray_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:black_dye"
+      },
+      {
+        "item": "minecraft:white_dye"
+      },
+      {
+        "item": "minecraft:white_dye"
+      }
+    ],
+    "result": {
+      "count": 3,
+      "id": "minecraft:light_gray_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/light_gray_dye_from_gray_white_dye.json": {
+    "category": "misc",
+    "group": "light_gray_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:gray_dye"
+      },
+      {
+        "item": "minecraft:white_dye"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:light_gray_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/light_gray_dye_from_oxeye_daisy.json": {
+    "category": "misc",
+    "group": "light_gray_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:oxeye_daisy"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:light_gray_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/light_gray_dye_from_white_tulip.json": {
+    "category": "misc",
+    "group": "light_gray_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:white_tulip"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:light_gray_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/lime_dye.json": {
+    "category": "misc",
+    "ingredients": [
+      {
+        "item": "minecraft:green_dye"
+      },
+      {
+        "item": "minecraft:white_dye"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:lime_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/lime_dye_from_smelting.json": {
+    "category": "misc",
+    "cookingtime": 200,
+    "experience": 0.1,
+    "ingredient": {
+      "item": "minecraft:sea_pickle"
+    },
+    "result": {
+      "id": "minecraft:lime_dye"
+    },
+    "type": "minecraft:smelting"
+  },
+  "data/minecraft/recipe/magenta_dye_from_allium.json": {
+    "category": "misc",
+    "group": "magenta_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:allium"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:magenta_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/magenta_dye_from_blue_red_pink.json": {
+    "category": "misc",
+    "group": "magenta_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:blue_dye"
+      },
+      {
+        "item": "minecraft:red_dye"
+      },
+      {
+        "item": "minecraft:pink_dye"
+      }
+    ],
+    "result": {
+      "count": 3,
+      "id": "minecraft:magenta_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/magenta_dye_from_blue_red_white_dye.json": {
+    "category": "misc",
+    "group": "magenta_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:blue_dye"
+      },
+      {
+        "item": "minecraft:red_dye"
+      },
+      {
+        "item": "minecraft:red_dye"
+      },
+      {
+        "item": "minecraft:white_dye"
+      }
+    ],
+    "result": {
+      "count": 4,
+      "id": "minecraft:magenta_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/magenta_dye_from_lilac.json": {
+    "category": "misc",
+    "group": "magenta_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:lilac"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:magenta_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/magenta_dye_from_purple_and_pink.json": {
+    "category": "misc",
+    "group": "magenta_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:purple_dye"
+      },
+      {
+        "item": "minecraft:pink_dye"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:magenta_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/orange_dye_from_orange_tulip.json": {
+    "category": "misc",
+    "group": "orange_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:orange_tulip"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:orange_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/orange_dye_from_red_yellow.json": {
+    "category": "misc",
+    "group": "orange_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:red_dye"
+      },
+      {
+        "item": "minecraft:yellow_dye"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:orange_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/orange_dye_from_torchflower.json": {
+    "category": "misc",
+    "group": "orange_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:torchflower"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:orange_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/pink_dye_from_peony.json": {
+    "category": "misc",
+    "group": "pink_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:peony"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:pink_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/pink_dye_from_pink_petals.json": {
+    "category": "misc",
+    "group": "pink_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:pink_petals"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:pink_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/pink_dye_from_pink_tulip.json": {
+    "category": "misc",
+    "group": "pink_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:pink_tulip"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:pink_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/pink_dye_from_red_white_dye.json": {
+    "category": "misc",
+    "group": "pink_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:red_dye"
+      },
+      {
+        "item": "minecraft:white_dye"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:pink_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/purple_dye.json": {
+    "category": "misc",
+    "ingredients": [
+      {
+        "item": "minecraft:blue_dye"
+      },
+      {
+        "item": "minecraft:red_dye"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:purple_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/red_dye_from_beetroot.json": {
+    "category": "misc",
+    "group": "red_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:beetroot"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:red_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/red_dye_from_poppy.json": {
+    "category": "misc",
+    "group": "red_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:poppy"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:red_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/red_dye_from_rose_bush.json": {
+    "category": "misc",
+    "group": "red_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:rose_bush"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:red_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/red_dye_from_tulip.json": {
+    "category": "misc",
+    "group": "red_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:red_tulip"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:red_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/white_dye.json": {
+    "category": "misc",
+    "group": "white_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:bone_meal"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:white_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/white_dye_from_lily_of_the_valley.json": {
+    "category": "misc",
+    "group": "white_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:lily_of_the_valley"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:white_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/yellow_dye_from_dandelion.json": {
+    "category": "misc",
+    "group": "yellow_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:dandelion"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "minecraft:yellow_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  },
+  "data/minecraft/recipe/yellow_dye_from_sunflower.json": {
+    "category": "misc",
+    "group": "yellow_dye",
+    "ingredients": [
+      {
+        "item": "minecraft:sunflower"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:yellow_dye"
+    },
+    "type": "minecraft:crafting_shapeless"
+  }
+}
