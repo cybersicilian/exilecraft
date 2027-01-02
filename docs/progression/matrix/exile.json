@@ -265,6 +265,13 @@
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"}
           ]},
+        "sintering_furnace": {"name": "Sintering Furnace", "pillar": "make", "act": 9,
+          "role": "Fire two raw carbide powder under argon per stroke. Three strokes supply two geared drill heads.",
+          "takes": [
+            {"from": "exile_core:dissolving_plant", "via": "material", "what": "tungsten dust compacted with iron and coal dust"},
+            {"from": "celestech:refining", "via": "fluid", "what": "argon from the Gas Centrifuge"},
+            {"from": "oritech:power", "via": "power", "what": "48,000 FE per stroke"}
+          ]},
         "fusion_reactor": {"name": "Fusion reactor", "pillar": "power", "act": 9,
           "role": "Holds a plasma once a laser lights it and burns tritium for FE (#2342); the second Act 9 power road beside CelesTech's star power. Default placement, Ian may overrule (DESIGN-CALLS, #3390).",
           "takes": [

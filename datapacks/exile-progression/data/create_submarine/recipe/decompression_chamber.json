@@ -9,7 +9,7 @@
       "tag": "c:glass_blocks"
     },
     "P": {
-      "item": "create:mechanical_pump"
+      "item": "create_submarine:pump_controller"
     },
     "S": {
       "item": "create:copper_sheet"

@@ -92,7 +92,7 @@
    "item": "hbm:silex",
    "id": "hbm:laser/silex",
    "pattern": [
-    " G ",
+    " L ",
     " G ",
     "PAP",
     "C C",
@@ -100,13 +100,14 @@
     "SSS"
    ],
    "key": {
+    "L": "exile_core:installation_beam_collimator",
     "A": "#c:gems/amethyst",
     "C": "#c:ingots/copper",
     "G": "#c:glass_blocks",
     "S": "#c:ingots/steel",
     "P": "#c:plates/silver"
    },
-   "why": "Align two windows over an amethyst crystal between silver reflectors. Fit paired copper contacts above the steel bed."
+   "why": "Aim the Beam Collimator through the window at the amethyst between silver reflectors. Fit paired copper contacts above the steel bed."
   },
   {
    "item": "hbm:icf",

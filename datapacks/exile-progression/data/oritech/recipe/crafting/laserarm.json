@@ -14,6 +14,9 @@
     "c": {
       "tag": "c:ingots/copper"
     },
+    "d": {
+      "item": "exile_frontier:drawsteel_ingot"
+    },
     "f": {
       "tag": "c:carbon_fibre"
     },
@@ -30,7 +33,7 @@
   "pattern": [
     "fcscf",
     "mLrLm",
-    "bbPbb"
+    "bdPdb"
   ],
   "result": {
     "count": 1,

@@ -30170,6 +30170,11 @@
      "what": "FE for each batch"
     },
     {
+     "to": "exile_core:sintering_furnace",
+     "via": "power",
+     "what": "48,000 FE per stroke"
+    },
+    {
      "to": "exile_core:daylight_breeder",
      "via": "material",
      "what": "lithium, from the advanced battery's road"
@@ -30653,6 +30658,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "exile_core:sintering_furnace",
+     "via": "fluid",
+     "what": "argon from the Gas Centrifuge"
+    },
     {
      "to": "celestech:space",
      "via": "part",
@@ -31555,9 +31565,9 @@
    ],
    "feeds": [
     {
-     "to": "oritech:deep_drill",
+     "to": "exile_core:sintering_furnace",
      "via": "material",
-     "what": "the bit is tungsten carbide, sintered from the Moon's tungsten"
+     "what": "tungsten dust compacted with iron and coal dust"
     }
    ]
   },
@@ -31722,6 +31732,47 @@
    "feeds": []
   },
   {
+   "id": "exile_core:sintering_furnace",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Sintering Furnace",
+   "pillar": "make",
+   "act": 9,
+   "role": "Fire two raw carbide powder under argon per stroke. Three strokes supply two geared drill heads.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:dissolving_plant",
+     "via": "material",
+     "what": "tungsten dust compacted with iron and coal dust",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "celestech:refining",
+     "via": "fluid",
+     "what": "argon from the Gas Centrifuge",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:power",
+     "via": "power",
+     "what": "48,000 FE per stroke",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "oritech:deep_drill",
+     "via": "material",
+     "what": "three carbide teeth on the head inside the Bedrock Crown, with a Starborn Plate bracing the derrick"
+    }
+   ]
+  },
+  {
    "id": "oritech:deep_drill",
    "family": "late-tech",
    "mod": "oritech",
@@ -31740,9 +31791,9 @@
      "optional": false
     },
     {
-     "from": "exile_core:dissolving_plant",
+     "from": "exile_core:sintering_furnace",
      "via": "material",
-     "what": "the bit is tungsten carbide, sintered from the Moon's tungsten",
+     "what": "three carbide teeth on the head inside the Bedrock Crown, with a Starborn Plate bracing the derrick",
      "known": true,
      "optional": false
     },
@@ -33112,7 +33163,7 @@
     ]
    },
    "9": {
-    "verb": "Sinter carbide: tungsten from the Moon's wolframite, pressed with carbon and fired in the arc furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet.",
+    "verb": "Sinter carbide: tungsten from the Moon's wolframite, pressed with iron and coal and fired in the Sintering Furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet.",
     "materials": [
      "tungsten",
      "aluminium"
@@ -33127,7 +33178,7 @@
        "tungsten",
        "osmium"
       ],
-      "gate": "Act 9: a cemented carbide ingot for the bit (Ian, 2026-12-13, #1386); Engineering 65",
+      "gate": "Act 9: a Starborn Plate and a Bedrock Crown with a Carbide Drill Head, Engineering 65",
       "by": [
        "oritech:deep_drill"
       ],
@@ -34325,8 +34376,8 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 541,
-   "links": 1862,
+   "subsystems": 542,
+   "links": 1865,
    "mods": 267
   },
   "ledger": {

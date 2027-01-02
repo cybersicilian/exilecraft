@@ -6,7 +6,10 @@
       "tag": "c:plates/steel"
     },
     "G": {
-      "item": "superbwarfare:cemented_carbide_ingot"
+      "item": "exile_core:carbide_drill_head"
+    },
+    "T": {
+      "item": "exile_frontier:starborn_plate"
     },
     "W": {
       "item": "oritech:magnetic_coil"
@@ -33,7 +36,7 @@
   "pattern": [
     "fsf",
     "mcm",
-    "bbb",
+    "bTb",
     "WoW",
     " D ",
     " G "
@@ -46,10 +49,6 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "oritech"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "superbwarfare"
     }
   ]
 }

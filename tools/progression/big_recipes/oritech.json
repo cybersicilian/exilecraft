@@ -102,7 +102,7 @@
    "pattern": [
     "fcscf",
     "mLrLm",
-    "bbPbb"
+    "bdPdb"
    ],
    "key": {
     "f": "#c:carbon_fibre",
@@ -112,9 +112,10 @@
     "r": "exile_core:ruby_rod",
     "c": "#c:ingots/copper",
     "b": "#oritech:plating",
+    "d": "exile_frontier:drawsteel_ingot",
     "P": "oritech:processing_unit"
    },
-   "why": "A ruby rod (ruby's role: the gain medium, #1516) between silver mirrors (silver's role: optics) is the laser's cavity; copper feeds it and a processing unit aims it (5x3)."
+   "why": "Seat the ruby cavity between silver mirrors. Drawsteel from the Hundredcar braces the motor mounts on either side of the aiming circuit."
   },
   {
    "item": "oritech:powered_furnace_block",
@@ -218,7 +219,7 @@
    "pattern": [
     "fsf",
     "mcm",
-    "bbb",
+    "bTb",
     "WoW",
     " D ",
     " G "
@@ -232,9 +233,10 @@
     "W": "oritech:magnetic_coil",
     "o": "#c:ingots/osmium",
     "D": "#c:plates/steel",
-    "G": "superbwarfare:cemented_carbide_ingot"
+    "T": "exile_frontier:starborn_plate",
+    "G": "exile_core:carbide_drill_head"
    },
-   "why": "A tall drill string in a steel derrick (duratium is late machine frames only, and was only its gate): steel stem turning on an osmium pivot that never wears (osmium's role, #1507), ending in a tungsten carbide bit (tungsten's role: every bit that bites rock; Ian 2026-12-13, #1386) (3x6, Act 9)."
+   "why": "Mount the geared Carbide Drill Head in a Bedrock Crown below the osmium pivot. Brace the derrick with a Starborn Plate from a returned boss."
   },
   {
    "item": "oritech:particle_collector_block",

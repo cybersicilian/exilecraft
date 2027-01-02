@@ -69,7 +69,7 @@
           "role": "Drills endless ore from bedrock resource nodes (iron, copper, gold, nickel, uranium and more); its nodes carry no surface ore. Act 9: its bit is tungsten carbide (Ian, 2026-12-13, #1386).",
           "takes": [
             {"from": "oritech:atomic", "via": "part", "what": "an overcharged crystal in the drill"},
-            {"from": "exile_core:dissolving_plant", "via": "material", "what": "the bit is tungsten carbide, sintered from the Moon's tungsten"},
+            {"from": "exile_core:sintering_furnace", "via": "material", "what": "three carbide teeth on the head inside the Bedrock Crown, with a Starborn Plate bracing the derrick"},
             {"from": "oritech:power", "via": "power", "what": "FE"},
             {"from": "exile_core:finite", "via": "gate", "what": "endless ore from the bedrock waits for Act 9"}
           ]}

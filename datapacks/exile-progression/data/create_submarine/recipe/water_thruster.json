@@ -9,7 +9,7 @@
       "item": "minecraft:copper_block"
     },
     "P": {
-      "item": "create:mechanical_pump"
+      "item": "create_submarine:pump_controller"
     },
     "S": {
       "item": "create:shaft"

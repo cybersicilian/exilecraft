@@ -14,12 +14,12 @@
    ],
    "key": {
     "G": "#c:glass_blocks",
-    "P": "create:mechanical_pump",
+    "P": "create_submarine:pump_controller",
     "S": "create:copper_sheet",
     "V": "create:fluid_valve",
     "B": "#c:plates/bronze"
    },
-   "why": "Build a glazed chamber with a central pump and equalising valves. Protect the wet side with bronze plates below the valves."
+   "why": "Set a pump controller between the two equalising valves. Bronze plates protect the wet side of the glazed chamber."
   },
   {
    "item": "create_submarine:electrolyzer",
@@ -64,12 +64,12 @@
    ],
    "key": {
     "C": "minecraft:copper_block",
-    "P": "create:mechanical_pump",
+    "P": "create_submarine:pump_controller",
     "W": "create:propeller",
     "S": "create:shaft",
     "B": "create:mechanical_bearing"
    },
-   "why": "Couple a pump to the propeller through a shaft and bearing inside a split copper shroud."
+   "why": "Couple a pump controller to the propeller through a shaft and bearing inside a split copper shroud."
   },
   {
    "item": "create_submarine:ballast_tank",

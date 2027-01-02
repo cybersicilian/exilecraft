@@ -11,6 +11,9 @@
     "G": {
       "tag": "c:glass_blocks"
     },
+    "L": {
+      "item": "exile_core:installation_beam_collimator"
+    },
     "P": {
       "tag": "c:plates/silver"
     },
@@ -19,7 +22,7 @@
     }
   },
   "pattern": [
-    " G ",
+    " L ",
     " G ",
     "PAP",
     "C C",

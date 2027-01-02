@@ -93,6 +93,30 @@ class LargeRecipes(unittest.TestCase):
                 for part, count in required.items():
                     self.assertEqual(parts[part], count, part)
 
+    def test_production_chains_after_installation_fitting(self):
+        plans = {rid: plan for plan in installation_stock.fittings() for rid in plan.get("recipes", {})}
+        for rid, required in {
+            "create_submarine:water_thruster": {"create_submarine:pump_controller": 1},
+            "create_submarine:decompression_chamber": {"create_submarine:pump_controller": 1},
+            "oritech:crafting/laserarm": {"exile_frontier:drawsteel_ingot": 2, "exile_core:installation_beam_collimator": 1},
+            "hbm:laser/silex": {"exile_core:installation_beam_collimator": 1},
+            "oritech:crafting/deepdrill": {"exile_frontier:starborn_plate": 1, "exile_core:installation_bedrock_crown": 1},
+            "exile_core:carbide_drill_head": {"superbwarfare:cemented_carbide_ingot": 3},
+        }.items():
+            spec = self.specs[rid]
+            for path in (grids.override_path(rid), grids.mech_path(spec)):
+                with self.subTest(path=path):
+                    recipe = read(path)
+                    if rid in plans:
+                        recipe = installation_stock.adjusted(recipe, plans[rid], spec["item"])
+                    parts = Counter(recipe["key"][c].get("item") for row in recipe["pattern"] for c in row if c != " ")
+                    for part, count in required.items():
+                        self.assertEqual(parts[part], count, part)
+        crown = read(ROOT / "mods/exile-core/src/main/resources/data/exile_core/recipe/working_part"
+                     / "engineering_bench/installation_bedrock_crown.json")
+        self.assertEqual(crown["key"]["C"]["item"], "exile_core:carbide_drill_head")
+        self.assertEqual("".join(crown["pattern"]).count("C"), 1)
+
     def test_material_swaps_survive_regeneration(self):
         parts = read(gtnh.CONF)["parts"]
         for rid in parts.keys() & self.specs.keys():
