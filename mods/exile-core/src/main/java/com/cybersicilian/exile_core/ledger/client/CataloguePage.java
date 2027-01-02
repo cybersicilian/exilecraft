@@ -140,7 +140,9 @@ final class CataloguePage extends ThingPage {
             filter("gear", Items.IRON_PICKAXE, t -> !t.stack().isEmpty() && (t.stack().has(DataComponents.MAX_DAMAGE) || t.stack().has(DataComponents.TOOL))),
             filter("food", Items.BREAD, t -> t.stack().has(DataComponents.FOOD)),
             filter("blocks", Items.BRICKS, t -> t.stack().getItem() instanceof BlockItem),
-            filter("fluids", Items.WATER_BUCKET, t -> !t.fluid().isEmpty()),
+            filter("fluids", Items.WATER_BUCKET, t -> !t.fluid().isEmpty()
+                    || t.stack().getItem() instanceof net.minecraft.world.item.BucketItem bucket
+                    && bucket.content != net.minecraft.world.level.material.Fluids.EMPTY),
             new ListSearch.Filter<>("discovery", "known", Items.BOOK, tr("filter.known"), e -> Known.knows(e.thing)),
             new ListSearch.Filter<>("discovery", "unseen", Items.SPYGLASS, tr("filter.unseen"), e -> !Known.knows(e.thing)));
 

@@ -11,6 +11,8 @@ class CatalogueLayoutTest {
         assertEquals(8, wide.columns());
         assertEquals(7, wide.rows());
         assertTrue(wide.x() + wide.width() < 162);
+        var nested = CatalogueLayout.fit(640, 360, 140, 471, 89, 271);
+        assertTrue(nested.x() + nested.width() < 140);
         var right = CatalogueLayout.fit(427, 240, 55, 344, 29, 211);
         assertEquals(3, right.columns());
         assertTrue(right.x() > 344);
@@ -37,6 +39,25 @@ class CatalogueLayoutTest {
                 }
             }
         }
+    }
+
+    @Test void foldLeavesOnlyAReopenableHeaderAndKeepsTheSameTarget() {
+        for (int cols = 3; cols <= 9; cols++) {
+            var b = new CatalogueLayout(12, 36, cols, 5);
+            int x = b.x() + b.width() - 28, y = b.y() + 10;
+            assertEquals(FOLD, b.hit(x, y));
+            var folded = b.fold();
+            assertTrue(folded.collapsed());
+            assertFalse(folded.tab());
+            assertEquals(0, folded.capacity());
+            assertEquals(FOLD, folded.hit(x, y));
+            assertEquals(FOLD, folded.hit(b.x() + 8, y));
+            assertEquals(OUTSIDE, folded.hit(b.cellX(0), b.cellY(0)));
+            assertEquals(-1, folded.cell(b.cellX(0), b.cellY(0)));
+            assertEquals(-1, folded.filter(b.filterX(0), b.filterY(0)));
+        }
+        var tab = new CatalogueLayout(10, 12, 0, 0);
+        assertEquals(BOOK, tab.fold().hit(12, 14));
     }
 
     @Test void searchButtonsAndGuttersNeverCountAsItems() {

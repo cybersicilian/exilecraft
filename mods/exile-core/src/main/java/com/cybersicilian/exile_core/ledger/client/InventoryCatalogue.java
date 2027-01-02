@@ -30,7 +30,7 @@ import org.lwjgl.glfw.GLFW;
 final class InventoryCatalogue {
     private static InventoryCatalogue open;
     private static final CatalogueCursor cursor = new CatalogueCursor();
-    private static boolean marked;
+    private static boolean marked, collapsed;
     private static String words = "";
     private static Catalogue.Sift scan;
     private static Predicate<Entry> filters;
@@ -66,7 +66,7 @@ final class InventoryCatalogue {
             filters = null;
             bookmarks = null;
             markedRows = null;
-            marked = false;
+            marked = collapsed = false;
             cursor.reset();
         });
         bus.addListener((ContainerScreenEvent.Render.Background e) -> {
@@ -116,6 +116,8 @@ final class InventoryCatalogue {
 
     private static boolean on(Screen s) { return open != null && open.screen == s; }
 
+    static boolean folded(Screen screen) { return on(screen) && collapsed; }
+
     private boolean emptyHand() { return screen.getMenu().getCarried().isEmpty(); }
 
     private void place() {
@@ -127,7 +129,8 @@ final class InventoryCatalogue {
         }
         layout = CatalogueLayout.fit(screen.width, screen.height, left, right,
                 InventoryViews.top(screen), screen.getGuiTop() + screen.getYSize());
-        field.visible = layout != null && !layout.tab();
+        if (collapsed && layout != null) layout = layout.fold();
+        field.visible = layout != null && layout.capacity() > 0;
         if (field.visible) {
             field.setX(layout.x() + 8);
             field.setY(layout.y() + 21);
@@ -147,6 +150,10 @@ final class InventoryCatalogue {
         if (layout == null) return;
         if (layout.tab()) {
             CatalogueInk.tab(e.getGuiGraphics(), layout, e.getMouseX(), e.getMouseY());
+            return;
+        }
+        if (layout.collapsed()) {
+            CatalogueInk.header(e.getGuiGraphics(), layout, marked, e.getMouseX(), e.getMouseY());
             return;
         }
         if (!field.getValue().equals(LedgerRecipes.search())) field.setValue(LedgerRecipes.search());
@@ -180,7 +187,7 @@ final class InventoryCatalogue {
 
     @Nullable
     private Thing at(double x, double y) {
-        if (layout == null || layout.tab() || generation != Catalogue.generation()) return null;
+        if (layout == null || layout.capacity() == 0 || generation != Catalogue.generation()) return null;
         int cell = layout.cell(x, y);
         return cell < 0 || first + cell >= results.size() ? null : results.get(first + cell).thing;
     }
@@ -198,16 +205,18 @@ final class InventoryCatalogue {
         pressed = button;
         if (!emptyHand()) return true;
         switch (part) {
+            case FOLD -> {
+                collapsed = !collapsed;
+                place();
+                Minecraft.getInstance().getNarrator().sayNow(CataloguePage.tr(collapsed ? "sidebar.closed" : "sidebar.restored"));
+            }
             case BOOK -> LedgerRecipes.catalogue();
             case MARKS -> {
                 marked = !marked;
                 invalidate();
             }
             case FILTER -> {
-                var filter = CataloguePage.FILTERS.get(layout.filter(x, y));
-                CataloguePage.search().toggle(filter);
-                Minecraft.getInstance().getNarrator().sayNow(CataloguePage.tr(
-                        CataloguePage.search().selected(filter) ? "sidebar.applied" : "sidebar.removed", filter.name()));
+                Minecraft.getInstance().getNarrator().sayNow(InventoryFilters.RECIPES.toggle(layout.filter(x, y)));
                 invalidate();
             }
             case CLEAR, SEARCH -> {
@@ -234,6 +243,10 @@ final class InventoryCatalogue {
         int key = e.getKeyCode();
         if (key == GLFW.GLFW_KEY_F && Screen.hasControlDown()) {
             cursor.deselect();
+            if (collapsed) {
+                collapsed = false;
+                place();
+            }
             if (!field.visible) {
                 LedgerRecipes.catalogue();
                 CataloguePage.search().focus(true);

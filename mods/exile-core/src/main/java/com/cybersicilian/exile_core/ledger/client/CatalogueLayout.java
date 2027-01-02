@@ -13,7 +13,8 @@ record CatalogueLayout(int x, int y, int columns, int rows) {
 
     static CatalogueLayout fit(int width, int height, int left, int right, int top, int bottom) {
         int before = left - GAP * 2, after = width - right - GAP * 2;
-        int room = Math.max(before, after);
+        // Keep the catalogue opposite Nearby whenever a usable grid fits there.
+        int room = before >= PAD * 2 + 3 * CELL ? before : Math.max(before, after);
         int cols = Math.min(9, (room - PAD * 2) / CELL);
         int grid = grid(cols);
         // Preserve the old seven-row inventory where there is room for the filter strip.
@@ -31,8 +32,10 @@ record CatalogueLayout(int x, int y, int columns, int rows) {
     }
 
     boolean tab() { return columns == 0; }
+    boolean collapsed() { return !tab() && rows == 0; }
+    CatalogueLayout fold() { return tab() ? this : new CatalogueLayout(x, y, columns, 0); }
     int width() { return tab() ? TAB : columns * CELL + PAD * 2; }
-    int height() { return tab() ? TAB : grid(columns) + rows * CELL + FOOT; }
+    int height() { return rows == 0 ? TAB : grid(columns) + rows * CELL + FOOT; }
     int capacity() { return columns * rows; }
     int cellX(int i) { return x + PAD + i % columns * CELL; }
     int cellY(int i) { return gridY() + i / columns * CELL; }
@@ -45,20 +48,24 @@ record CatalogueLayout(int x, int y, int columns, int rows) {
     int filterY(int i) { return y + FILTER_Y + i / across(columns) * CELL; }
 
     int filter(double px, double py) {
-        if (tab() || py < y + FILTER_Y || py >= gridY() - 2) return -1;
+        if (rows == 0 || py < y + FILTER_Y || py >= gridY() - 2) return -1;
         for (int i = 0; i < FILTERS; i++) {
             if (px >= filterX(i) && px < filterX(i) + CELL && py >= filterY(i) && py < filterY(i) + CELL) return i;
         }
         return -1;
     }
 
-    enum Part { OUTSIDE, BOOK, MARKS, SEARCH, CLEAR, FILTER, CELL, PREVIOUS, NEXT, PANEL }
+    enum Part { OUTSIDE, BOOK, FOLD, MARKS, SEARCH, CLEAR, FILTER, CELL, PREVIOUS, NEXT, PANEL }
 
     Part hit(double px, double py) {
         double dx = px - x, dy = py - y;
         if (dx < 0 || dx >= width() || dy < 0 || dy >= height()) return Part.OUTSIDE;
         if (tab()) return Part.BOOK;
-        if (dy < 18) return dx < width() - 20 ? Part.BOOK : Part.MARKS;
+        if (collapsed() || dy < 18) {
+            if (collapsed()) return Part.FOLD;
+            if (dx >= width() - 20) return Part.MARKS;
+            return dx >= width() - 36 ? Part.FOLD : Part.BOOK;
+        }
         if (dy < FILTER_Y - 1) return dx < width() - 18 ? Part.SEARCH : Part.CLEAR;
         if (filter(px, py) >= 0) return Part.FILTER;
         if (dy >= height() - FOOT) {

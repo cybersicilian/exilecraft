@@ -2,11 +2,13 @@ package com.cybersicilian.exile_core.ui.client;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.renderer.Rect2i;
 
 /**
  * Which screens are the player's own inventory: vanilla's, and any screen that stands in for it (Exile's inventory, a
@@ -18,9 +20,17 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
  * show/hide eye stands ({@link #eyeInset}): outside the column's frame, or in a gutter inside it.
  */
 public final class InventoryViews {
-    private record View(Predicate<Screen> test, int rightInset, int eyeInset, int topInset, ToIntFunction<Screen> left) {}
+    private record View(Predicate<Screen> test, int rightInset, int eyeInset, int topInset, ToIntFunction<Screen> left,
+                        Function<Screen, Shelf> shelf) {}
 
-    private static final List<View> VIEWS = new CopyOnWriteArrayList<>(List.of(new View(s -> s instanceof InventoryScreen, 0, 0, 0, InventoryViews::guiLeft)));
+    /** The first free pixel under the cosmetics strip, after any controls alongside the lower inventory. */
+    public record Shelf(int x, int y) {
+        public static Shelf below(Rect2i strip, int reserved) {
+            return new Shelf(strip.getX() + reserved, strip.getY() + strip.getHeight());
+        }
+    }
+
+    private static final List<View> VIEWS = new CopyOnWriteArrayList<>(List.of(new View(s -> s instanceof InventoryScreen, 0, 0, 0, InventoryViews::guiLeft, s -> null)));
 
     private InventoryViews() {}
 
@@ -33,7 +43,17 @@ public final class InventoryViews {
      * {@code getGuiTop}, and its own column reaching left to {@code left}, in screen pixels.
      */
     public static void register(Predicate<Screen> view, int rightInset, int eyeInset, int topInset, ToIntFunction<Screen> left) {
-        VIEWS.add(new View(view, rightInset, eyeInset, topInset, left));
+        register(view, rightInset, eyeInset, topInset, left, s -> null);
+    }
+
+    public static void register(Predicate<Screen> view, int rightInset, int eyeInset, int topInset,
+            ToIntFunction<Screen> left, Function<Screen, Shelf> shelf) {
+        VIEWS.add(new View(view, rightInset, eyeInset, topInset, left, shelf));
+    }
+
+    public static Shelf shelf(Screen screen) {
+        View v = view(screen);
+        return v == null ? null : v.shelf().apply(screen);
     }
 
     /** The screen as an inventory view, or null when it isn't one. */

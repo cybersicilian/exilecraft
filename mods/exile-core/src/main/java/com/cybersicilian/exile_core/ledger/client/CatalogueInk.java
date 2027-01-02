@@ -19,15 +19,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 
 /** The same wells and lettering as Nearby. The native search widget renders above this background. */
 final class CatalogueInk {
     private static final ResourceLocation SHEET = dusk("sheet"), SLOT = dusk("slot"), HOVER = dusk("slot_hover");
     private static final ResourceLocation BOOK = LedgerScreen.sprite("book");
     private static final int TEXT = opaque(Dusk.TEXT), GOLD = opaque(Dusk.GILT_HI), MUTED = opaque(Dusk.MUTED);
-
-    private static final List<ItemStack> ICONS = CataloguePage.FILTERS.stream().map(f -> new ItemStack(f.icon())).toList();
 
     private CatalogueInk() {}
 
@@ -40,35 +37,39 @@ final class CatalogueInk {
         g.blitSprite(BOOK, b.x() + 3, b.y() + 3, 16, 16);
     }
 
+    static void header(GuiGraphics g, CatalogueLayout b, boolean marked, int mx, int my) {
+        Font font = Minecraft.getInstance().font;
+        int x = b.x(), y = b.y(), w = b.width();
+        Part over = b.hit(mx, my);
+        g.blitSprite(SHEET, x, y, w, b.height());
+        Component title = tr(marked ? "marked" : "recipes");
+        int label = x + PAD;
+        if (font.width(title) + 61 <= w || font.width(title) > w - 43) {
+            g.blitSprite(BOOK, label, y + 2, 16, 16);
+            label += 18;
+        }
+        if (font.width(title) <= x + w - 37 - label) {
+            g.drawString(font, title, label, y + 6, over == Part.BOOK ? GOLD : opaque(Dusk.HEADING), false);
+        }
+        int cx = x + w - 28, color = over == Part.FOLD ? GOLD : TEXT;
+        g.fill(cx - 4, y + 9, cx + 5, y + 11, color);
+        if (b.collapsed()) g.fill(cx, y + 6, cx + 2, y + 14, color);
+        else centered(g, font, marked ? "★" : "☆", x + w - 12, y + 6, marked || over == Part.MARKS ? GOLD : TEXT);
+    }
+
     static void draw(GuiGraphics g, CatalogueLayout b, List<Entry> items, int first, CatalogueCursor cursor,
             boolean marked, boolean complete, EditBox field, int mx, int my) {
         Font font = Minecraft.getInstance().font;
         int x = b.x(), y = b.y(), w = b.width(), h = b.height();
         Part over = b.hit(mx, my);
-        g.blitSprite(SHEET, x, y, w, h);
-        Component title = tr(marked ? "marked" : "recipes");
-        int label = x + PAD;
-        if (font.width(title) + 43 <= w) {
-            g.blitSprite(BOOK, label, y + 2, 16, 16);
-            label += 18;
-        }
-        String heading = font.plainSubstrByWidth(title.getString(), x + w - 19 - label);
-        g.drawString(font, heading, label, y + 6, over == Part.BOOK ? GOLD : opaque(Dusk.HEADING), false);
-        centered(g, font, marked ? "★" : "☆", x + w - 12, y + 6, marked || over == Part.MARKS ? GOLD : TEXT);
+        header(g, b, marked, mx, my);
         g.fill(x + 5, y + 18, x + w - 5, y + 32, opaque(Dusk.SLOT));
         g.fill(x + 5, y + 31, x + w - 5, y + 32, field.isFocused() ? GOLD : opaque(Dusk.SLOT_EDGE));
         if (CataloguePage.search().active()) centered(g, font, "×", x + w - 11, y + 21, over == Part.CLEAR ? GOLD : TEXT);
 
         int hover = b.filter(mx, my);
-        for (int i = 0; i < ICONS.size(); i++) {
-            int left = b.filterX(i), top = b.filterY(i);
-            boolean on = CataloguePage.search().selected(CataloguePage.FILTERS.get(i));
-            if (on || hover == i) g.blitSprite(HOVER, left, top, CELL, CELL);
-            g.renderItem(ICONS.get(i), left + 1, top + 1);
-            if (on) {
-                g.renderOutline(left, top, CELL, CELL, GOLD);
-                g.fill(left + 5, top + CELL - 2, left + CELL - 5, top + CELL, GOLD);
-            }
+        for (int i = 0; i < FILTERS; i++) {
+            InventoryFilters.RECIPES.draw(g, i, b.filterX(i), b.filterY(i), CELL, hover == i);
         }
 
         for (int i = 0; i < b.capacity() && first + i < items.size(); i++) {
@@ -127,12 +128,10 @@ final class CatalogueInk {
             return;
         }
         Component hint = switch (part) {
+            case FOLD -> tr(b.collapsed() ? "sidebar.expand" : "sidebar.collapse");
             case BOOK -> tr("sidebar.open", LedgerClient.OPEN.getTranslatedKeyMessage());
             case MARKS -> tr(marked ? "sidebar.all" : "sidebar.marked");
-            case FILTER -> {
-                var filter = CataloguePage.FILTERS.get(b.filter(x, y));
-                yield CataloguePage.search().selected(filter) ? tr("sidebar.remove", filter.name()) : filter.name();
-            }
+            case FILTER -> InventoryFilters.RECIPES.hint(b.filter(x, y));
             case CLEAR -> tr("sidebar.clear");
             case PREVIOUS -> tr("sidebar.previous");
             case NEXT -> tr("sidebar.next");

@@ -72,7 +72,7 @@ final class SlotDimmer {
     private static void draw(ContainerScreenEvent.Render.Foreground e) {
         Query q = query();
         boolean junk=FightSync.clientHas(OddJobsWaveNinePerks.JUNK_SENSE);
-        boolean searching = !q.empty() || filters != null;
+        boolean searching = !InventoryCatalogue.folded(e.getContainerScreen()) && (!q.empty() || filters != null);
         if (!searching && !junk) return;
         GuiGraphics g = e.getGuiGraphics();
         g.pose().pushPose();
@@ -99,7 +99,8 @@ final class SlotDimmer {
     }
 
     private static void onKey(ScreenEvent.KeyPressed.Pre e) {
-        if (!(e.getScreen() instanceof AbstractContainerScreen<?> screen) || !CataloguePage.search().active()) return;
+        if (!(e.getScreen() instanceof AbstractContainerScreen<?> screen) || InventoryCatalogue.folded(screen)
+                || !CataloguePage.search().active()) return;
         if (screen.getFocused() instanceof EditBox box && box.isFocused()) return;   // typing
         if (!CLEAR.isActiveAndMatches(InputConstants.getKey(e.getKeyCode(), e.getScanCode()))) return;
         CataloguePage.search().find("");
