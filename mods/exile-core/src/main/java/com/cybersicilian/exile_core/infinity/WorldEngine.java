@@ -127,16 +127,16 @@ public final class WorldEngine implements FormedBehaviour {
         long now = m.level().getGameTime();
         int demand = load(m);
         if (demand == 0 || !ready(m) || !com.cybersicilian.exile_core.multiblock.panel.MachineSettings.running(m)) {
-            InfinityField.remove(m);
+            stop(m);
             return;
         }
         boolean pay = m.data().getLong("paidUntil") <= now;
         if (pay && Charge.stored(m, POWER) < 4_000 * demand) {
-            InfinityField.remove(m);
+            stop(m);
             return;
         }
         if (!SupplyNetwork.serve(m, SupplyNetwork.enabled(m), pay)) {
-            InfinityField.remove(m);
+            stop(m);
             if (m.level() instanceof net.minecraft.server.level.ServerLevel level && now % 20 == 0)
                 EngineDisplay.fault(m, level);
             return;
@@ -147,8 +147,13 @@ public final class WorldEngine implements FormedBehaviour {
             m.changed();
         }
         InfinityField.index(m);
-        if (m.level() instanceof net.minecraft.server.level.ServerLevel level && now % 4 == 0)
+        if (m.level() instanceof net.minecraft.server.level.ServerLevel level && now % 4 == 0) {
+            if (!m.data().getBoolean("displaying")) {
+                m.data().putBoolean("displaying", true);
+                m.changed();
+            }
             EngineDisplay.pulse(m, level, demand, now);
+        }
         if (fitted(m, "seam")) WorldSeam.travel(m);
         if (fitted(m, "restoration") && now % 10 == 0) Restoration.restore(m, OWNER);
         if (m.level() instanceof net.minecraft.server.level.ServerLevel level && m.data().hasUUID(OWNER)
@@ -248,7 +253,7 @@ public final class WorldEngine implements FormedBehaviour {
                 return ItemInteractionResult.FAIL;
             }
             data.remove("paidUntil");
-            InfinityField.remove(m);
+            stop(m);
         } else if (!part.equals(POWER) && !part.equals("service"))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         m.changed();
@@ -263,8 +268,17 @@ public final class WorldEngine implements FormedBehaviour {
         return ItemInteractionResult.CONSUME;
     }
 
-    @Override public void unforming(FormedMachine m) {
+    private static void stop(FormedMachine m) {
         InfinityField.remove(m);
+        if (m.data().getBoolean("displaying")) {
+            EngineDisplay.remove(m);
+            m.data().remove("displaying");
+            m.changed();
+        }
+    }
+
+    @Override public void unforming(FormedMachine m) {
+        stop(m);
         SupplyNetwork.invalidate(m);
         new EngineAssembly(m).release();
         new TerrainFeed(m).release();

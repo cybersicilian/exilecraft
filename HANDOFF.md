@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-02 · [#3883](https://github.com/cybersicilian/exilecraft/issues/3883) · Nightly .11 Atom Machines.** [Chemvault, Atomizer and Fabricator](docs/materials/atom-machines.md) use the materials switch. Targeted Java compilation and isolated checks of 44 bills, 1,331 chamber sizes and all rotations passed. The two GameTests and the combined pack remain to be run.
 
-**2027-01-02 · [#3869](https://github.com/cybersicilian/exilecraft/issues/3869) · [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) · [#3877](https://github.com/cybersicilian/exilecraft/issues/3877) · Infinity and Production.** Act 6–9 fittings, the seven boss machines, eight World Engine wings, physical service routes, 86-part assembly, Recurrence challenges, five industrial builds and five Endless abilities are in source. See exile-core/infinity, exile-frontier/boss, exile-tinkers/infinity, libs/exile-rules/infinity and guide-automation.md. Seven recipe tests, 395 installation outputs, 13 frame layouts in four rotations, 256 service combinations and eight reward masks passed. The mod changes await compilation and gameplay verification. [#3873](https://github.com/cybersicilian/exilecraft/issues/3873) tracks matrix drift.
+**2027-01-02 · [#3869](https://github.com/cybersicilian/exilecraft/issues/3869) · [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) · [#3877](https://github.com/cybersicilian/exilecraft/issues/3877) · Infinity and Production.** Act 6–9 fittings, the seven boss machines, eight World Engine wings, physical service routes, 86-part assembly, Recurrence challenges, six industrial builds and five Endless abilities are in source. See exile-core/infinity, exile-frontier/boss, exile-tinkers/infinity, libs/exile-rules/infinity and guide-automation.md. Seven recipe tests, 395 installation outputs, 14 frame layouts in four rotations, 256 service combinations, 15 catalytic routes and eight reward masks passed. The endgame map matches all 302 source rows. The seven supply contacts take separate operating stock and the ore line requires a retained die. The Manifold has a 3+2 socket pair and a Create rail throat. The mod changes await compilation and gameplay verification. [#3873](https://github.com/cybersicilian/exilecraft/issues/3873) tracks matrix drift.
 
 **2027-01-02 · [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) · Nightly .11 Laser Optics.** Silvered Glass, Runeglass, five devices, per-face spell snapshots and arrival redstone are in source. Focused Java checks, pulse arithmetic and recipe checks passed. The combined pack still needs the [optics checks](docs/handoff/nightly-11-agenda.md#laser-power).
 
@@ -145,7 +145,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - Blocked, M, [#3883](https://github.com/cybersicilian/exilecraft/issues/3883) — On the combined .11 build verify the three structures, atom conservation, study, shared withdrawals and the disabled path.
 
 - Agents, XL, [#3877](https://github.com/cybersicilian/exilecraft/issues/3877) — Exercise the seven service lines, bearing railway, commissioning and moon outpost. Verify the supply and recovery path for each stage.
-- Agents, XL, [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) — Complete the Dimensional Manifold and paired boss stages. Verify the five abilities and multiplayer rewards in the combined pack.
+- Agents, XL, [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) — Verify the Dimensional Manifold, paired Cold Room fight, five abilities and multiplayer rewards in the combined pack.
 
 - Blocked, M, [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) — Verify the .11 optical route, six-face lens and full-receiver clock on the next combined build.
 
@@ -255,7 +255,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3869](https://github.com/cybersicilian/exilecraft/issues/3869) — Verify the post–Act 3 production chains in survival, including the Enderic Laser and Bedrock Extractor.
 - [#3873](https://github.com/cybersicilian/exilecraft/issues/3873) — Check the missing iron pouring entry and reconcile the generated progression reports.
-- [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) — Complete the remaining industrial links, boss combinations and the full playthrough. Test save/reload, ingot recovery, Starseed refunds and multiplayer ownership.
+- [#3874](https://github.com/cybersicilian/exilecraft/issues/3874) — Verify real industrial transfer, rail passage, boss combinations and the full playthrough. Test save/reload, ingot recovery, Starseed refunds and multiplayer ownership.
 - [#3877](https://github.com/cybersicilian/exilecraft/issues/3877) — Validate active service loss and restart, manufacturing, real train routing, staged stability, region effects and moon terraforming.
 
 - [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) — Run the full-receiver GameTest and verify the [optics sequence](docs/handoff/nightly-11-agenda.md#laser-power) in a disposable .11 world.

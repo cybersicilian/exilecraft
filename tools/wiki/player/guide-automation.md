@@ -167,7 +167,7 @@ Load the Unfinished Bearing into train storage one per slot. Run the train aroun
 
 ## Run the World Engine
 
-Build the nine-wide ring. Fit an Artificial Singularity in the lodestone and supply FE to the copper coil. Feed the assembly chute 32 Reinforced Starsteel Girders, eight Gravitational Bearings, eight Prismium Field Coils, 16 Cryogenic Conduits, 12 Resonance Capacitors, four Quantum Regulators and six Containment Lenses. Touch the chute to see the next missing part.
+Build the 125-block ring, nine wide and five high. Leave the three blocks above the lodestone open for the singularity. Fit an Artificial Singularity in the lodestone and supply FE to the copper coil. Feed the assembly chute 32 Reinforced Starsteel Girders, eight Gravitational Bearings, eight Prismium Field Coils, 16 Cryogenic Conduits, 12 Resonance Capacitors, four Quantum Regulators and six Containment Lenses. Touch the chute to see the next missing part.
 
 Connect the Prismium contacts with horizontal Fulgurium Wire. Feed working supplies into the same contacts from above. The separate production chutes keep their own stock.
 
@@ -183,7 +183,7 @@ Connect the Prismium contacts with horizontal Fulgurium Wire. Feed working suppl
 
 Each item supplies 20 units. Containment draws one unit per second. Each wing draws two units from its first service, with one more for a second wing on that service. Thermal and dimensional interference increase the draw. Touch a contact to see its reserve.
 
- Power every source at its FE inlet. Deep Silence supplies containment for every wing. Run the Atmospheric Engine for Weather and Ecology, Eternal Hearth for Daylight and Minerals, Infinite Coupling for Gravity, Winterheart and Iteration Engine for Time, a surveyed Iteration Engine for Restoration and a linked World Seam for Seam. Combine Weather with Daylight and you also need Winterheart. If smoke rises from the core, touch a service contact to find the stalled machine.
+Power every source at its FE inlet. Deep Silence supplies containment for every wing. Run the Atmospheric Engine for Weather and Ecology, Eternal Hearth for Daylight and Minerals, Infinite Coupling for Gravity, Winterheart and Iteration Engine for Time, a surveyed Iteration Engine for Restoration and a linked World Seam for Seam. Combine Weather with Daylight and you also need Winterheart. If smoke rises from the core, touch a service contact to find the stalled machine.
 
 Each wing runs outward from its socket. Use a three-by-three bed at socket height, with three Sea Lanterns along its middle, one block above the bed. At the corners extend the beds sideways, parallel to the weather and daylight wings.
 
