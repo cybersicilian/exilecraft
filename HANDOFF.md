@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2027-01-02 — [Gunnery](https://github.com/cybersicilian/exilecraft/issues/3838). All 11 gun plans match the firearm tags. Shooter-only NTGL damage and delayed rounds train Gunnery. Verified against pinned jars, uncompiled. Run gunDamageAfterSwappingToBow in the next approved combined GameTest pass.
 
-2027-01-02 · Held tools now follow 25 work verbs in both hand views. Bellows compress at 0.45 s. Work clips, motion samples, Java syntax and render targets checked. No build or client run. See docs/animation.md and [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) for the client pass.
+2027-01-02 · Held tools follow 25 verbs. Tongs, shears, cutters and bellows articulate by section. See docs/animation.md. Client pass pending [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
 
 2027-01-02 · Item Chemistry [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) targets 0.10.2 at e04fe99f5. Check the full registry and tabs with #3838. Main retains .11 integrations for #3883.
 

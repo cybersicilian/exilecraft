@@ -99,21 +99,21 @@ public record HeldTool(Item item, boolean offhand) {
                 || id.endsWith("tankard") || id.endsWith("vial") || id.endsWith("flask");
     }
 
-    public static void apply(LivingEntity owner, ItemStack stack, ItemDisplayContext view, PoseStack pose) {
+    public static ToolParts apply(LivingEntity owner, ItemStack stack, ItemDisplayContext view, PoseStack pose) {
         boolean left;
         switch (view) {
             case FIRST_PERSON_LEFT_HAND, THIRD_PERSON_LEFT_HAND -> left = true;
             case FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_RIGHT_HAND -> left = false;
-            default -> { return; }
+            default -> { return null; }
         }
         BeatsClient.Seen beat = BeatsClient.recent(owner);
-        if (beat == null || beat.tool() == null) return;
+        if (beat == null || beat.tool() == null) return null;
         HeldTool tool = beat.tool();
-        if (tool.offhand != (left != (owner.getMainArm() == HumanoidArm.LEFT)) || !stack.is(tool.item)) return;
+        if (tool.offhand != (left != (owner.getMainArm() == HumanoidArm.LEFT)) || !stack.is(tool.item)) return null;
         ItemStack current = tool.offhand ? owner.getOffhandItem() : owner.getMainHandItem();
-        if (!current.is(tool.item)) return;
+        if (!current.is(tool.item)) return null;
         Clips.Clip clip = Clips.get(beat.verb().clip());
-        if (clip == null || clip.length() <= 0) return;
+        if (clip == null || clip.length() <= 0) return null;
         float age = owner.tickCount - beat.at() + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
         float t = age / (20 * clip.length());
         if (t > 0 && t < 1) {
@@ -121,15 +121,16 @@ public record HeldTool(Item item, boolean offhand) {
             if (motion == WorkBeat.CLAMP && !stack.is(TONGS))
                 motion = stack.is(Tags.Items.TOOLS_WRENCH) ? WorkBeat.CRANK
                         : stack.getItem() instanceof CrucibleItem ? WorkBeat.POUR : WorkBeat.TAP;
+            ToolJoint joint = switch (motion) {
+                case PUMP -> ToolJoint.BELLOWS;
+                case CLAMP, QUENCH -> ToolJoint.TONGS;
+                case SHEAR -> stack.is(WireCutters.CUTTERS) ? ToolJoint.CUTTERS : ToolJoint.SHEARS;
+                default -> null;
+            };
+            if (joint != null) return new ToolParts(joint, joint.angle(motion, t));
             stroke(pose, motion, t);
         }
-    }
-
-    // Model coordinates, after the display transform. The bellows nozzle and tong pivot lie on the +45° axis.
-    private static void squeeze(PoseStack pose, float amount) {
-        pose.mulPose(Axis.ZP.rotationDegrees(45));
-        pose.scale(1, 1 - amount, 1);
-        pose.mulPose(Axis.ZP.rotationDegrees(-45));
+        return null;
     }
 
     private static float ease(float x) {
@@ -146,14 +147,6 @@ public record HeldTool(Item item, boolean offhand) {
         float scrub = (float) Math.sin(4 * Math.PI * t) * press;
         switch (verb) {
             case CRANK -> pose.mulPose(Axis.ZP.rotationDegrees(-48 * pulse(t, .6f)));
-            case PUMP -> {
-                // Hands meet at 0.45 s of the 0.80 s pump. Open slightly on the intake.
-                float close = t < .25f ? -.08f * ease(4 * t)
-                        : t < .5625f ? -.08f + .55f * ease((t - .25f) / .3125f)
-                        : .47f * ease((1 - t) / .4375f);
-                squeeze(pose, close);
-            }
-            case CLAMP, SHEAR, QUENCH -> squeeze(pose, .32f * pulse(t, .38f));
             case STIR, GRIND -> {
                 pose.translate(.09f * sweep, -.055f * press, .055f * scrub);
                 pose.mulPose(Axis.ZP.rotationDegrees(17 * sweep));

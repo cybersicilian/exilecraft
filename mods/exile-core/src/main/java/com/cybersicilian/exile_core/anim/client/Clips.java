@@ -91,6 +91,7 @@ public final class Clips extends SimplePreparableReloadListener<Map<String, Clip
 
     @Override
     protected void apply(Map<String, Clip> prepared, ResourceManager manager, ProfilerFiller profiler) {
+        ToolParts.clear();
         clips = Map.copyOf(prepared);
     }
 

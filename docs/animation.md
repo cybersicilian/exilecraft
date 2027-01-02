@@ -102,11 +102,15 @@ an artisan at work strikes, stirs and cranks with the player's own clips, and wa
 and townsfolk call one line, `Beats.beat(worker, verb, family)`, where the station already plays its stroke's sound.
 
 Held tools share the body's beat. `HeldTool.capture` matches the tool in either hand when the beat arrives.
-`HeldToolMixin` supplies the holder during the item draw, after the display transform and before centring the model.
 Only first- and third-person hand views move. The clip duration sets the clock, and combat interrupts both poses.
-For a new tool, match its tag in `HeldTool.matches` and check its motion in `stroke` against the clip's contact frame.
-The diagonal squeeze assumes a sprite whose long axis runs from lower left to upper right. Check that axis if the
-art changes. Test both hands, a repeated stroke, switching away mid-stroke, and an inventory view.
+For a rigid tool, match its tag in `HeldTool.matches` and check `stroke` against the clip's contact frame.
+
+For hinged tools, `HeldToolMixin` passes the active item's render layers to `ToolParts`. It extrudes the visible
+pixels of each 16×16 sprite into sections and reuses them until resource reload or cache eviction. `ToolJoint`
+assigns sections in sprite coordinates with the origin at top left. Tongs and cutters cross at the pivot.
+The shears flex around the heel on both snips. The bellows nozzle stays fixed while the boards rotate and
+the five leather bands overlap. Recheck the hinge and leather boundaries when changing the art. Other
+resolutions use the original item draw. Test both hands, a repeated stroke, switching away and the inventory.
 
 The verbs are motions, not stations (`anim/WorkBeat`), so a new station picks one and needs no clip of its own. A step
 file's `action` maps to a verb (`WorkBeat.of(StepProcess.Action)`), and a workshop appliance's verb comes from its

@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_core.mixin.anim;
 
 import com.cybersicilian.exile_core.anim.client.HeldTool;
+import com.cybersicilian.exile_core.anim.client.ToolParts;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
@@ -14,8 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** ItemRenderer drops the holder between model lookup and drawing. Scope it to that draw, including nested renders. */
 @Mixin(ItemRenderer.class)
@@ -41,11 +41,26 @@ abstract class HeldToolMixin {
         }
     }
 
-    // The renderer has pushed its pose and applied the item display transform, but has yet to offset the unit cube.
-    @Inject(method = EXILE_DRAW, at = @At(value = "INVOKE",
-            target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V"))
-    private void exile$toolStroke(ItemStack stack, ItemDisplayContext view, boolean left, PoseStack pose,
-            MultiBufferSource buffers, int light, int overlay, BakedModel model, CallbackInfo ci) {
-        if (exile$holder != null) HeldTool.apply(exile$holder, stack, view, pose);
+    @WrapOperation(method = EXILE_DRAW, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/renderer/entity/ItemRenderer;renderModelLists("
+                    + "Lnet/minecraft/client/resources/model/BakedModel;Lnet/minecraft/world/item/ItemStack;"
+                    + "IILcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;)V"))
+    private void exile$toolStroke(ItemRenderer renderer, BakedModel model, ItemStack stack, int light, int overlay,
+            PoseStack pose, VertexConsumer buffer, Operation<Void> draw, @Local(argsOnly = true) ItemDisplayContext view) {
+        if (exile$holder == null) {
+            draw.call(renderer, model, stack, light, overlay, pose, buffer);
+            return;
+        }
+        pose.pushPose();
+        try {
+            // Rigid gestures turn about the item centre. Joint coordinates start at the model's corner.
+            pose.translate(.5f, .5f, .5f);
+            ToolParts parts = HeldTool.apply(exile$holder, stack, view, pose);
+            pose.translate(-.5f, -.5f, -.5f);
+            if (parts == null || !parts.draw(renderer, model, stack, light, overlay, pose, buffer))
+                draw.call(renderer, model, stack, light, overlay, pose, buffer);
+        } finally {
+            pose.popPose();
+        }
     }
 }
