@@ -149,6 +149,9 @@ public final class DeckRuntime {
     /** What a use of the wand did. */
     public enum Outcome { CAST, EMPTY, BEYOND }
 
+    /** Ordinary casts preserve the open-practice contract; overcast is deliberately requested. */
+    public enum Intent { NORMAL, OVERCAST }
+
     /** The outcome, how many payloads went off now (follow-ups go off later), and whether the wand now recharges. */
     public record Played(Outcome outcome, int fired, boolean recharge) {}
 
@@ -165,13 +168,19 @@ public final class DeckRuntime {
      * of the cast: a staff let go after charging (#2399, {@link Vessel#chargeLevels}).
      */
     public static InteractionResultHolder<ItemStack> use(Player player, InteractionHand hand, Vessel.Stats stats, int empowered) {
+        return use(player, hand, stats, empowered, Intent.NORMAL);
+    }
+
+    /** Explicit opt-in; the server validates the actual draw against the caster’s Channeling. */
+    public static InteractionResultHolder<ItemStack> use(Player player, InteractionHand hand, Vessel.Stats stats, int empowered, Intent intent) {
+        java.util.Objects.requireNonNull(intent);
         ItemStack vessel = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(vessel.getItem())) return InteractionResultHolder.fail(vessel);
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.success(vessel);
         if (sp.isShiftKeyDown() && !sp.isUsingItem()) return cutTheDeck(sp, vessel);
         var live=VesselHolder.of(vessel);
         if (live!=null) stats=live;
-        Played r = play(sp, vessel, stats, empowered);
+        Played r = play(sp, vessel, stats, empowered, intent);
         if (r.outcome() == Outcome.BEYOND) return InteractionResultHolder.fail(vessel);
         player.getCooldowns().addCooldown(vessel.getItem(),
                 CastHandling.delay(sp,r.recharge() ? stats.binding().recharge() : stats.shaft().castDelay()));
@@ -185,17 +194,21 @@ public final class DeckRuntime {
 
     /** One use, its cards {@code empowered} levels up for free (a charged staff). */
     public static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats, int empowered) {
-        return play(p, wand, stats, empowered, Optional.empty());
+        return play(p, wand, stats, empowered, Intent.NORMAL);
+    }
+
+    public static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats, int empowered, Intent intent) {
+        return play(p, wand, stats, empowered, Optional.empty(), java.util.Objects.requireNonNull(intent));
     }
 
     private static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats, int empowered,
-                               Optional<Assists> fixed) {
+                               Optional<Assists> fixed, Intent intent) {
         CastCards laid = CastCards.deck(wand);
         if (laid.frame()!=null) stats=laid.frame().stats();
         DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
         int deferred = CastHandling.deferred(wand,st);
         Deck deck = Vessel.deck(stats, laid.cards(), Optional.empty(), st.seed()).at(st.cursor(), st.cycle());
-        var mode = WandCheck.admit(p, laid, deck, deferred, false, fixed);
+        var mode = WandCheck.admit(p, laid, deck, deferred, false, fixed, intent);
         if (mode.isEmpty()) return new Played(Outcome.BEYOND, 0, false);
         Deck.Cast cast = deck.cast(deferred, mode.get().draw());
         Deck after = cast.after();
@@ -264,12 +277,12 @@ public final class DeckRuntime {
         if (all.modern()) {
             stats=all.frame().stats();
             var deck = Vessel.deck(stats, all.cards(), Optional.empty(), previous.seed()).at(0, previous.cycle());
-            mode = WandCheck.admit(p, all, deck, CastHandling.deferred(vessel, previous), true, Optional.empty());
+            mode = WandCheck.admit(p, all, deck, CastHandling.deferred(vessel, previous), true, Optional.empty(), Intent.NORMAL);
             if (mode.isEmpty()) return;
         }
         vessel.set(DeckItems.STATE.get(),new DeckItems.State(0,previous.cycle(),previous.seed()));
         for (int i = 0; i < Math.max(MOST_CASTS,stats.crystal().capacity()); i++) {
-            Played r = play(p, vessel, stats, empowered, mode);
+            Played r = play(p, vessel, stats, empowered, mode, Intent.NORMAL);
             if (r.outcome() == Outcome.BEYOND) {
                 if (i==0) {
                     if (hadState) vessel.set(DeckItems.STATE.get(),previous);

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
 import com.cybersicilian.exile.rules.spellcraft.*;
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.WandLoad.*;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -104,13 +105,20 @@ public final class WandCheck {
     /** Test entire draws before arming. A perk cannot invalidate an otherwise usable deck.
      * Grand Deck fixes its choice for the whole cycle so each charge and bill matches its preview. */
     static Optional<Assists> admit(ServerPlayer p, CastCards cards, Deck deck, int deferred,
-                                    boolean grand, Optional<Assists> fixed) {
-        if (!cards.modern()) return Optional.of(fixed.orElseGet(() -> assists(p)));
+                                    boolean grand, Optional<Assists> fixed, DeckRuntime.Intent intent) {
+        if (!cards.modern()) {
+            var mode = fixed.orElseGet(() -> assists(p));
+            if (intent == DeckRuntime.Intent.NORMAL || allowed(p, deck.cast(deferred, mode.draw()), intent))
+                return Optional.of(mode);
+            new Result(null, Problem.LOCKED).accept(p);
+            return Optional.empty();
+        }
         var problem = equipment(p, cards);
         if (problem == Problem.NONE) {
             var modes = fixed.map(List::of).orElseGet(() -> assists(p).choices());
             for (var mode : modes) {
-                problem = check(p, cards, deck.cast(deferred, mode.draw()), deferred, mode, grand);
+                var cast = deck.cast(deferred, mode.draw());
+                problem = allowed(p, cast, intent) ? check(p, cards, cast, deferred, mode, grand) : Problem.LOCKED;
                 if (problem != Problem.NONE) continue;
                 if (cards.arm(p)) return Optional.of(mode);
                 problem = Problem.INVALID;
@@ -119,6 +127,11 @@ public final class WandCheck {
         }
         new Result(null, problem).accept(p);
         return Optional.empty();
+    }
+
+    private static boolean allowed(ServerPlayer player, Deck.Cast cast, DeckRuntime.Intent intent) {
+        return intent == DeckRuntime.Intent.NORMAL || cast.shot()
+                .filter(shot -> Overcast.admits(ExileSkills.level(player, Skill.CHANNELING), shot)).isPresent();
     }
 
     private static Problem check(ServerPlayer p, CastCards cards, Deck.Cast cast,
