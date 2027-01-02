@@ -515,7 +515,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2027-01-01 17:33 MST** · codex-mcp-client · `h-75c087` — Fence joinery #3819 landed locally in 279f6c656c. **Next:** Under #3819 rerun ~/.local/bin/agent-check -- python3 -B /Users/iancaltabiano/Documents/Codex/2027-01-01/ap/work/test_fences.py when capacity opens.
 - **2027-01-01 17:28 MST** · codex-mcp-client · `h-3c1c42` — Storage cleanup verified 2318005521d935d8fd55396f5e5b6345bb8b1f8c on local and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 - **2027-01-01 17:27 MST** · codex-mcp-client · `h-254634` — Storage cleanup verified 7134a131ce4bfe51faecef064ee075f42dd4f52e on local and upstream main. **Next:** The original checkpoint notes and relay history are retained.
