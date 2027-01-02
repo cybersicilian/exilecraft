@@ -1,0 +1,86 @@
+{
+  "skill": "piloting",
+  "area": "odd",
+  "importance": 3,
+  "discovered": "New skill: Piloting. You have the controls.",
+  "trained_by": "distance flown at the controls of an aircraft",
+  "stations": "None",
+  "root": {
+    "name": "Piloting",
+    "text": "Take the pilot seat of a plane, helicopter or airship. Every 50 m flown earns Piloting experience."
+  },
+  "bonuses": [
+    {
+      "stat": "piloting.economy",
+      "at99": 0.2,
+      "text": "less energy spent in flight",
+      "kind": "custom"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Altimeter: hold a compass in flight to see your altitude."
+    },
+    {
+      "level": 45,
+      "text": "Heading: your compass also shows your bearing."
+    },
+    {
+      "level": 70,
+      "text": "Airspeed: your compass shows horizontal speed."
+    },
+    {
+      "level": 99,
+      "text": "Vertical Speed: see your rate of climb or descent."
+    }
+  ],
+  "branches": [
+    {
+      "id": "flight",
+      "name": "Flight",
+      "nodes": [
+        {
+          "id": "trim",
+          "name": "Trim",
+          "level": 5,
+          "text": "Use 5% less energy in level flight.",
+          "needs": "the pilot seat of a powered aircraft",
+          "how": "Hold a steady altitude."
+        },
+        {
+          "id": "climb",
+          "name": "Climb Power",
+          "level": 15,
+          "text": "Use 5% less energy on ascent.",
+          "needs": "the pilot seat of a powered aircraft",
+          "how": "Climb under power."
+        },
+        {
+          "id": "descent",
+          "name": "Glide Path",
+          "level": 30,
+          "text": "Use 5% less energy on descent.",
+          "needs": "the pilot seat of a powered aircraft",
+          "how": "Descend under power."
+        },
+        {
+          "id": "reserve",
+          "name": "Reserve Power",
+          "level": 50,
+          "text": "Use 5% less energy below a quarter charge.",
+          "needs": "the pilot seat of a powered aircraft",
+          "how": "Fly with less than 25% charge."
+        },
+        {
+          "id": "long_haul",
+          "name": "Long Haul",
+          "level": 90,
+          "text": "Use 5% less energy throughout a flight.",
+          "needs": "the pilot seat of a powered aircraft",
+          "how": "Fly under power."
+        }
+      ]
+    }
+  ]
+}

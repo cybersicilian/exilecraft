@@ -35,6 +35,7 @@
   "exile_core:swim": { "skill": "swimming", "xp": 4 },
   "exile_core:ride": { "skill": "riding", "xp": 4 },
   "exile_core:helm": { "skill": "helm", "xp": 4 },
+  "exile_core:pilot": { "skill": "piloting", "xp": 4 },
   "exile_core:glide": { "skill": "gliding", "xp": 4 },
   "exile_core:hitchhike": { "skill": "hitchhiking", "xp": 3 },
   "exile_core:skate": { "skill": "skating", "xp": 4 },

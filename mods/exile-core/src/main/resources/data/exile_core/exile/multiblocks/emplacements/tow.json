@@ -1,0 +1,37 @@
+{
+  "act": 5,
+  "controller": "C",
+  "layers": [
+    [
+      "I I",
+      " C ",
+      "I I"
+    ],
+    [
+      " G ",
+      "BBB",
+      "   "
+    ]
+  ],
+  "keys": {
+    "C": "alloyed:steel_block",
+    "I": "minecraft:iron_block",
+    "B": "minecraft:iron_bars",
+    "G": "minecraft:glass"
+  },
+  "form": {
+    "tool": "#exile_core:forming_hammers"
+  },
+  "properties": {
+    "strike_controller": true,
+    "deployment": {
+      "entity": "superbwarfare:tow",
+      "parts": {
+        "create:deployer": 1,
+        "superbwarfare:mortar_barrel": 1,
+        "superbwarfare:artillery_indicator": 1,
+        "superbwarfare:mortar_bipod": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "act": 4,
+  "controller": "C",
+  "layers": [
+    [
+      "S S",
+      " C ",
+      "S S"
+    ],
+    [
+      "BBB",
+      "B B",
+      "BBB"
+    ],
+    [
+      "BBB",
+      "BBB",
+      "   "
+    ]
+  ],
+  "keys": {
+    "C": "alloyed:steel_block",
+    "S": "alloyed:steel_block",
+    "B": "minecraft:iron_bars"
+  },
+  "form": {
+    "tool": "#exile_core:forming_hammers"
+  },
+  "properties": {
+    "strike_controller": true,
+    "deployment": {
+      "entity": "superbwarfare:type_63",
+      "parts": {
+        "superbwarfare:mortar_barrel": 12,
+        "superbwarfare:wheel": 2
+      }
+    }
+  }
+}

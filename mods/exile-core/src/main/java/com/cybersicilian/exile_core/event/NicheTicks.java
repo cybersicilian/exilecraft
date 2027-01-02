@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.Footing;
+import com.cybersicilian.exile_core.skills.Piloting;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import java.util.HashMap;
 import java.util.Map;
@@ -36,6 +37,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * The tally lives in memory and starts over at login, so nothing is saved.
  */
 public final class NicheTicks {
+    public static final ResourceLocation PILOT = act("pilot");
     public static final ResourceLocation SWIM = act("swim"), RIDE = act("ride"), HELM = act("helm"), GLIDE = act("glide"),
             HITCHHIKE = act("hitchhike"), SKATE = act("skate"), SPELUNK = act("spelunk"), STORM = act("storm"),
             STILL = act("stand_still"), FAST = act("fast"), SHIVER = act("shiver"),
@@ -63,6 +65,7 @@ public final class NicheTicks {
         Tally(UUID character) { this.character = character; }
 
         Vec3 pos;
+        UUID aircraft;
         ResourceKey<Level> dim;
         float yRot, xRot;
         int stillFor;
@@ -106,7 +109,19 @@ public final class NicheTicks {
         if (!p.isAlive()) return;
 
         Entity vehicle = p.getVehicle();
-        if (vehicle != null) {
+        UUID previousAircraft = t.aircraft;
+        t.aircraft = null;
+        if (vehicle != null && Piloting.aircraft(vehicle)) {
+            if (Piloting.atControls(p, vehicle)) {
+                t.aircraft = vehicle.getUUID();
+                if (!vehicle.onGround()) {
+                    if (t.aircraft.equals(previousAircraft)) t.add(p, PILOT, moved, METRES);
+                    Piloting.instruments(p, vehicle);
+                }
+            } else {
+                t.add(p, HITCHHIKE, moved, METRES);
+            }
+        } else if (vehicle != null) {
             Entity driver = vehicle.getControllingPassenger();
             boolean machine = !(vehicle instanceof Boat || vehicle instanceof LivingEntity);
             if (driver == p || machine && driver == null)

@@ -1,0 +1,48 @@
+{
+  "act": 9,
+  "controller": "C",
+  "layers": [
+    [
+      "SSS",
+      "SCS",
+      "SSS"
+    ],
+    [
+      " K ",
+      "SRS",
+      " K "
+    ],
+    [
+      " L ",
+      "GRG",
+      " L "
+    ],
+    [
+      "   ",
+      " G ",
+      "   "
+    ]
+  ],
+  "keys": {
+    "C": "alloyed:steel_block",
+    "S": "alloyed:steel_block",
+    "G": "minecraft:glass",
+    "K": "superbwarfare:cemented_carbide_block",
+    "L": "minecraft:lightning_rod",
+    "R": "minecraft:redstone_block"
+  },
+  "form": {
+    "tool": "#exile_core:forming_hammers"
+  },
+  "properties": {
+    "strike_controller": true,
+    "deployment": {
+      "entity": "superbwarfare:waveforce_tower",
+      "parts": {
+        "superbwarfare:laser_unit": 9,
+        "superbwarfare:small_battery_pack": 18,
+        "oritech:motor": 1
+      }
+    }
+  }
+}

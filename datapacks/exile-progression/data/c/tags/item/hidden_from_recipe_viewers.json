@@ -60742,6 +60742,10 @@
       "required": false
     },
     {
+      "id": "superbwarfare:mortar_deployer",
+      "required": false
+    },
+    {
       "id": "superbwarfare:mosin_nagant",
       "required": false
     },

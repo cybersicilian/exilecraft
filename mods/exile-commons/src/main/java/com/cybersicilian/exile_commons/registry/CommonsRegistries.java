@@ -40,6 +40,10 @@ public final class CommonsRegistries {
             ENTITIES.register("coin_shot", () -> EntityType.Builder.<com.cybersicilian.exile_commons.world.CoinShot>of(
                     com.cybersicilian.exile_commons.world.CoinShot::new, MobCategory.MISC).sized(0.25F, 0.25F)
                     .clientTrackingRange(4).updateInterval(10).build(ExileCommons.MOD_ID + ":coin_shot"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.cybersicilian.exile_commons.world.AsphaltPaver>> PAVER =
+            ENTITIES.register("asphalt_paver", () -> EntityType.Builder.of(
+                    com.cybersicilian.exile_commons.world.AsphaltPaver::new, MobCategory.MISC)
+                    .sized(2.6f, 1.55f).clientTrackingRange(10).updateInterval(1).build(ExileCommons.MOD_ID + ":asphalt_paver"));
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCommons.MOD_ID);
     public static final DeferredRegister.DataComponents COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ExileCommons.MOD_ID);
@@ -148,8 +152,8 @@ public final class CommonsRegistries {
     public static final DeferredItem<com.cybersicilian.exile_commons.world.RoadTamperItem> ROAD_TAMPER = ITEMS.register("road_tamper",
             () -> new com.cybersicilian.exile_commons.world.RoadTamperItem(new Item.Properties().stacksTo(1).durability(250)));
 
-    public static final DeferredItem<com.cybersicilian.exile_commons.world.RoadTamperItem> ASPHALT_PAVER = ITEMS.register("asphalt_paver",
-            () -> new com.cybersicilian.exile_commons.world.RoadTamperItem(new Item.Properties().durability(750), true));
+    public static final DeferredItem<com.cybersicilian.exile_commons.world.PaverItem> ASPHALT_PAVER = ITEMS.register("asphalt_paver",
+            () -> new com.cybersicilian.exile_commons.world.PaverItem(new Item.Properties().stacksTo(1)));
 
     private CommonsRegistries() {
     }

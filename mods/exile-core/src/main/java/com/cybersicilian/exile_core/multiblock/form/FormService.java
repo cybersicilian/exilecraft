@@ -116,6 +116,11 @@ public final class FormService {
             if (result.isEmpty()) continue;
             switch (result.get()) {
                 case FormSearch.Found f -> {
+                    if (c.def().properties().has("deployment")) {
+                        if (!(player instanceof ServerPlayer sp)) return Outcome.SHOWN;
+                        return Deployment.launch(level, struck, sp, c.def(), f.placement())
+                                ? Outcome.FORMED : Outcome.SHOWN;
+                    }
                     if (form(level, struck, c, f.placement(), player)) return Outcome.FORMED;
                 }
                 case FormSearch.Missing m -> {

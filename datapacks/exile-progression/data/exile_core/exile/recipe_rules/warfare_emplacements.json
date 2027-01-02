@@ -1,0 +1,11 @@
+{
+  "_comment": "The hammer completes each emplacement in the world. Retain the old deployer item for existing saves.",
+  "remove": [
+    "superbwarfare:annihilator",
+    "superbwarfare:hpj_11",
+    "superbwarfare:mortar_deployer",
+    "superbwarfare:tow",
+    "superbwarfare:type_63",
+    "superbwarfare:waveforce_tower"
+  ]
+}

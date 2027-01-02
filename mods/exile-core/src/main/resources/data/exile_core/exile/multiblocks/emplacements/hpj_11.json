@@ -1,0 +1,43 @@
+{
+  "act": 7,
+  "controller": "C",
+  "layers": [
+    [
+      " S ",
+      "SCS",
+      " S "
+    ],
+    [
+      " G ",
+      "BSB",
+      " B "
+    ],
+    [
+      " L ",
+      " G ",
+      "   "
+    ]
+  ],
+  "keys": {
+    "C": "alloyed:steel_block",
+    "S": "alloyed:steel_block",
+    "B": "minecraft:iron_bars",
+    "G": "minecraft:glass",
+    "L": "minecraft:lightning_rod"
+  },
+  "form": {
+    "tool": "#exile_core:forming_hammers"
+  },
+  "properties": {
+    "strike_controller": true,
+    "deployment": {
+      "entity": "superbwarfare:hpj_11",
+      "parts": {
+        "superbwarfare:cannon_core": 1,
+        "superbwarfare:small_battery_pack": 9,
+        "oritech:motor": 1,
+        "create:content_observer": 1
+      }
+    }
+  }
+}

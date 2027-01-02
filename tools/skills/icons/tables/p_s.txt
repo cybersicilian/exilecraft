@@ -3,6 +3,10 @@
 b:grudge_caught=purse_hand+down b:lifted_items_sell=purse_hand+coin
 20=purse_hand+eye 45=purse_hand+right 70=footprints+mask 99=purse_hand+crown
 bump=purse_hand+people clean_hands=hand+check pocket_a_mob=purse_hand+arrow innocent_face=purse_hand+heart reverse_pickpocket=purse_hand+bomb
+[piloting] flying_wing
+b:economy=flying_wing+gear
+20=flying_wing+up 45=compass+wing 70=flying_wing+haste 99=flying_wing+star
+trim=flying_wing+right climb=flying_wing+flame descent=flying_wing+down reserve=battery+wing long_haul=flying_wing+crown
 [plundering] crossbones_flag
 b:plunder_store=crossbones_flag+plus
 20=scales+skull 45=bundle+skull 70=strongbox+up 99=crossbones_flag+crown

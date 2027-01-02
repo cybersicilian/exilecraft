@@ -9,7 +9,7 @@
     "inventory.RefillSlotMixin",
     "createaddition.MotorEnergyAccess",
     "createaddition.MotorDebitMixin",
-    "superbwarfare.VehicleAssemblyMixin",
+    "superbwarfare.PilotEnergyMixin",
     "superbwarfare.RelayAutomationMixin",
     "superbwarfare.RelayMenuMixin",
     "superbwarfare.RelayTickMixin",

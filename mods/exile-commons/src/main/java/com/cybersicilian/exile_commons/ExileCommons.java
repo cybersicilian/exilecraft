@@ -112,6 +112,7 @@ public final class ExileCommons {
         com.cybersicilian.exile_core.defense.CoinLauncher.install((level, muzzle, coin) ->
                 new com.cybersicilian.exile_commons.world.CoinShot(level, muzzle.x, muzzle.y, muzzle.z, coin));
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
+            e.register(com.cybersicilian.exile_commons.world.PaverGameTest.class);
             e.register(com.cybersicilian.exile_commons.world.TrophyWardGameTest.class);
             e.register(com.cybersicilian.exile_commons.world.TownTonguesGameTest.class);
             e.register(com.cybersicilian.exile_commons.world.TownVoicesGameTest.class);

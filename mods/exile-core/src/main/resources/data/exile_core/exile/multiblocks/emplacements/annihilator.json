@@ -1,0 +1,53 @@
+{
+  "act": 10,
+  "controller": "C",
+  "layers": [
+    [
+      "S S S",
+      "SSSSS",
+      "SSCSS",
+      "SSSSS",
+      "S S S"
+    ],
+    [
+      "  K  ",
+      " SSS ",
+      " KSK ",
+      " SSS ",
+      "     "
+    ],
+    [
+      "  G  ",
+      "  S  ",
+      "  S  ",
+      "  S  ",
+      "     "
+    ],
+    [
+      "     ",
+      "  G  ",
+      "  G  ",
+      "     ",
+      "     "
+    ]
+  ],
+  "keys": {
+    "C": "alloyed:steel_block",
+    "S": "alloyed:steel_block",
+    "G": "minecraft:glass",
+    "K": "superbwarfare:cemented_carbide_block"
+  },
+  "form": {
+    "tool": "#exile_core:forming_hammers"
+  },
+  "properties": {
+    "strike_controller": true,
+    "deployment": {
+      "entity": "superbwarfare:annihilator",
+      "parts": {
+        "superbwarfare:laser_unit": 32,
+        "superbwarfare:small_battery_pack": 36
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ pack); bundles Simple Bedrock Model, Rhino, and its own copies of GeckoLib, Curi
 
 The [production ledger](progression/ledger/warfare.csv) lists the retained roster. Recipe overrides live in
 `datapacks/exile-progression/data/superbwarfare/recipe/`. Run `python3 tools/progression/check_warfare.py SBW_JAR`
-against the pinned jar to check the roster, ingredients, ammunition and skill rules.
+against the pinned jar to check the roster, ingredients, aircraft and emplacement frames.
 
 ## Where it sits
 
@@ -38,31 +38,94 @@ power instead of ammunition. Each piece answers a threat from [invasions-and-def
 | 9-10 | Every vehicle | Armed sorties, the war engines' tier | Starfall Muster and later |
 | 10 | Annihilator | Crewed energy cannon | The Last Muster |
 
-## Building Vehicles and Emplacements
+## Building Vehicles
 
 Fit a crafting stump between an iron block and a glass pane. Set three iron ingots above them and three steel ingots
-below to make the Vehicle Assembling Table at Engineering 22. Carry the parts when you open the table. It draws from
-your inventory and drops the packed build at the table. The mortar has its own deployer.
+below to make the Vehicle Assembling Table. Carry the parts when you open the table. It draws from your inventory
+and drops the packed vehicle at the table. Make small battery packs with four lithium ingots, four copper plates,
+eight glass panes and four Cinnabar Dust. The Sintering Furnace supplies carbide for large propellers and heavy
+armament modules. Use one wooden chest for the pickup and four for the truck.
 
-| Engineering | Build | Supply |
+## Emplacement Frames
+
+Lay each layer from the bottom up, facing south as drawn. Each diagram shows layers left to right, with north at the top. Dots mark open cells. Rotate the whole plan to face another direction.
+Build on solid ground. Carry the listed parts and strike the center steel block with a forming hammer. The frame becomes the emplacement
+in place. Leave space around it for the crew and gun. A missing part or blocked site leaves the frame intact.
+
+| Frame | Parts to Carry | Supply |
 | --- | --- | --- |
-| 22 | Mortar and Type-63 | Fit a barrel, bipod and base plate for the mortar. Mount twelve barrels on two wheels for the Type-63. |
-| 30 | TOW and scout drone | Use the artillery indicator and a deployer for the TOW. Its round is the Medium Anti Ground Missile. |
-| 46 | H/PJ-11 CIWS | Fit a content observer to the cannon core. Load Small Caliber Armor Piercing Shells. |
-| 65 | Wave-Force Tower and light vehicles | Fire carbide in the Sintering Furnace. Fit nine laser units from the Grand Assembly Table to the tower. |
-| 75 | Annihilator, tanks, heavy artillery and attack aircraft | The Annihilator takes 32 laser units. The J-16 uses rolled aluminium sheet, two motors and two armament modules. |
+| Mortar | Barrel, bipod and base plate | Mortar shells |
+| Type-63 | Twelve mortar barrels and two wheels | Medium rockets |
+| TOW | Deployer, mortar barrel, artillery indicator and bipod | Medium Anti Ground Missiles |
+| H/PJ-11 CIWS | Cannon core, nine small battery packs, motor and content observer | Small Caliber Armor Piercing Shells |
+| Wave-Force Tower | Nine laser units, 18 small battery packs and a motor | FE |
+| Annihilator | 32 laser units and 36 small battery packs | FE |
 
-The Happiest Ghast takes wool, rolled aluminium sheet, two large propellers, two motors, medium and heavy armament
-modules and 36 small battery packs. For the pickup and truck, use one or four wooden chests respectively. For the
-small battery pack, combine four lithium ingots, four copper plates, eight glass panes and four Cinnabar Dust at
-the table. The Sintering Furnace supplies the carbide for large propellers and heavy armament modules.
+Press the carbide blocks from Sintering Furnace ingots. Make the laser units at the Grand Assembly Table.
+
+### Mortar
+
+C = Steel Block (strike here) · I = Iron Block · B = Iron Bars
+
+    I.I    .B.
+    .C.    .B.
+    I.I    ...
+
+### Type-63
+
+C = Steel Block (strike here) · S = Steel Block · B = Iron Bars
+
+    S.S    BBB    BBB
+    .C.    B.B    BBB
+    S.S    BBB    ...
+
+### TOW
+
+C = Steel Block (strike here) · I = Iron Block · B = Iron Bars · G = Glass
+
+    I.I    .G.
+    .C.    BBB
+    I.I    ...
+
+### H/PJ-11 CIWS
+
+C = Steel Block (strike here) · S = Steel Block · B = Iron Bars · G = Glass · L = Lightning Rod
+
+    .S.    .G.    .L.
+    SCS    BSB    .G.
+    .S.    .B.    ...
+
+### Wave-Force Tower
+
+C = Steel Block (strike here) · S = Steel Block · G = Glass · K = Cemented Carbide Block · L = Lightning Rod · R = Redstone Block
+
+    SSS    .K.    .L.    ...
+    SCS    SRS    GRG    .G.
+    SSS    .K.    .L.    ...
+
+### Annihilator
+
+C = Steel Block (strike here) · S = Steel Block · G = Glass · K = Cemented Carbide Block
+
+    S.S.S    ..K..    ..G..    .....
+    SSSSS    .SSS.    ..S..    ..G..
+    SSCSS    .KSK.    ..S..    ..G..
+    SSSSS    .SSS.    ..S..    .....
+    S.S.S    .....    .....    .....
+
+## Piloting
+
+Fly from the pilot seat of a plane, helicopter or airship to earn Piloting experience every 50 m. Passengers train
+Hitchhiking. Higher Piloting reduces engine draw. Hold a compass in flight for altitude at level 20, heading at 45,
+horizontal speed at 70 and vertical speed at 99.
 
 ## Asphalt Paver
 
-At Construction 46, fit a Road Tamper above a chute with steel plates on either side and a Mechanical Roller below.
-Mix gravel, sand and heavy oil in a heated basin for asphalt. Aim at the center of the lane. The paver lays a strip
-three tiles across your facing direction. Sneak to lay one tile. Each tile uses one asphalt block and one durability.
-A blocked shoulder stays clear. Walk the finished road with a Via Romana charting map to chart it.
+Fit a chute between steel plates, a Road Tamper between wheels, and an Oritech motor between Mechanical Rollers.
+Place the paver on clear ground. Mix gravel, sand and heavy oil in a heated basin for asphalt. Use asphalt blocks on
+the parked paver to fill its 256-block hopper. Mount with an empty hand. Drive forward to lay three tiles across
+the lane, one block per tile. Reverse to reposition. Sneak-use the parked vehicle with an empty hand to recover
+the paver and remaining asphalt. Walk the road with a Via Romana charting map to chart it.
 
 ## Cut, and what does the job
 

@@ -148,7 +148,7 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
     static final String HINT = "exile_core:recipe_skill";
 
     /** A craft beyond the player's skill: the station knocks, and the first time the Notes say why. */
-    public static void refuse(ServerPlayer player, BlockPos at, Rule rule) {
+    static void refuse(ServerPlayer player, BlockPos at, Rule rule) {
         Cue.no(player, at, Why.UNSKILLED);
         ExileHints.fire(player, HINT, rule.skill().id());
     }

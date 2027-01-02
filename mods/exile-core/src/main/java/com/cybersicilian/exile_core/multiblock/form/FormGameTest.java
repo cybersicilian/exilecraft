@@ -58,6 +58,46 @@ public final class FormGameTest {
                          MultiblockPattern.Bounds bounds) {}
 
     @GameTest(template = "empty", batch = "exile_form_strike")
+    public static void aMortarFrameSpendsItsPartsOnce(GameTestHelper h) {
+        ResourceLocation id = ResourceLocation.parse("exile_core:emplacements/mortar");
+        ResourceLocation mortar = ResourceLocation.parse("superbwarfare:mortar");
+        if (!FormGameTest.placeable(id) || !BuiltInRegistries.ENTITY_TYPE.containsKey(mortar)) {
+            h.succeed();
+            return;
+        }
+        var frame = build(h, id, hammer());
+        var player = com.cybersicilian.exile_core.api.MockPlayers.join(h, "mortar_builder");
+        var level = h.getLevel();
+        h.setBlock(frame.controller().below(), Blocks.STONE);
+        var center = h.absolutePos(frame.controller());
+        player.moveTo(center.getX() + .5, center.getY(), center.getZ() - 3.5);
+        try {
+            h.assertTrue(FormService.strike(level, center, player, spec -> true) == FormService.Outcome.SHOWN,
+                    "A frame without its parts must refuse the strike");
+            h.assertTrue(frame.placed().entrySet().stream().allMatch(e -> h.getBlockState(e.getKey()) == e.getValue()),
+                    "Refusal changed the frame");
+            for (String part : List.of("mortar_barrel", "mortar_bipod", "mortar_base_plate")) {
+                var item = BuiltInRegistries.ITEM.get(ResourceLocation.parse("superbwarfare:" + part));
+                player.getInventory().add(new ItemStack(item));
+            }
+            h.assertTrue(FormService.strike(level, center, player, spec -> true) == FormService.Outcome.FORMED,
+                    "A paid frame must deploy");
+            h.assertTrue(frame.placed().keySet().stream().allMatch(pos -> h.getBlockState(pos).isAir()),
+                    "Deployment left a block behind");
+            h.assertTrue(player.getInventory().items.stream().noneMatch(stack ->
+                    BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().startsWith("mortar_")),
+                    "Deployment did not consume the parts");
+            var entities = level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new AABB(center).inflate(2),
+                    e -> BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).equals(mortar));
+            h.assertTrue(entities.size() == 1, "Expected one live mortar");
+            entities.forEach(net.minecraft.world.entity.Entity::discard);
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(player);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "exile_form_strike")
     public static void aStruckFrameForms(GameTestHelper h) {
         forEachMachine(h, f -> {
             h.assertTrue(strike(h, f) == FormService.Outcome.FORMED, f.id() + ": a complete frame did not form");

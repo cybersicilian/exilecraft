@@ -63,7 +63,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Niche skills (#836, #894, #903, #904, #905): all 76 load as Odd jobs with a full table, every act in
+ * Niche skills (#836, #894, #903, #904, #905): the niche skills load as Odd jobs with a full table, every act in
  * {@code act_xp/niche.json} trains one of them, and each act NicheActs and NicheTicks fire trains its skill from one
  * staged action. Sleep, Vandalism, Trapfinding, Spelunking and Storm Chasing need a world state the empty template
  * doesn't give (every player asleep, a structure, darkness underground, a thunderstorm).
@@ -73,9 +73,41 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NicheSkillsGameTest {
     private NicheSkillsGameTest() {}
 
-    static final int NICHE = 117, NODES = 6, UNLOCKS = 4, HURTABLE = 80;
+    static final int NICHE = 118, NODES = 6, UNLOCKS = 4, HURTABLE = 80;
 
     private static Skill skill(String id) { return Skill.require(id); }
+
+    @GameTest(template = "empty", batch = "flight")
+    public static void onlyThePilotTrainsInFlight(GameTestHelper h) {
+        var id = ResourceLocation.parse("superbwarfare:ah_6");
+        var type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getOptional(id);
+        if (type.isEmpty()) { h.succeed(); return; }
+        var pilot = com.cybersicilian.exile_core.api.MockPlayers.join(h, "air_pilot");
+        var crew = com.cybersicilian.exile_core.api.MockPlayers.join(h, "air_crew");
+        var helicopter = type.get().create(h.getLevel());
+        try {
+            h.assertTrue(helicopter != null && Piloting.aircraft(helicopter), "Aircraft tag");
+            h.assertTrue(pilot.startRiding(helicopter, true) && crew.startRiding(helicopter, true), "Two seats");
+            h.assertTrue(Piloting.atControls(pilot, helicopter) && !Piloting.atControls(crew, helicopter), "Pilot seat");
+            var flight = skill("piloting");
+            long before = com.cybersicilian.exile_core.data.ExileXp.of(pilot).xp(flight);
+            long passenger = com.cybersicilian.exile_core.data.ExileXp.of(crew).xp(flight);
+            helicopter.setOnGround(false);
+            NicheTicks.second(pilot);
+            NicheTicks.second(crew);
+            pilot.setPos(pilot.position().add(51, 0, 0));
+            crew.setPos(crew.position().add(51, 0, 0));
+            NicheTicks.second(pilot);
+            NicheTicks.second(crew);
+            h.assertTrue(com.cybersicilian.exile_core.data.ExileXp.of(pilot).xp(flight) > before, "Flight XP");
+            h.assertTrue(com.cybersicilian.exile_core.data.ExileXp.of(crew).xp(flight) == passenger, "Passenger gained Piloting");
+        } finally {
+            if (helicopter != null) helicopter.discard();
+            com.cybersicilian.exile_core.api.MockPlayers.leave(pilot);
+            com.cybersicilian.exile_core.api.MockPlayers.leave(crew);
+        }
+        h.succeed();
+    }
 
     @GameTest(template = "empty")
     public static void nicheSkillsHaveTables(GameTestHelper helper) {
@@ -89,7 +121,7 @@ public final class NicheSkillsGameTest {
             if (def.unlocks().size() != UNLOCKS) { helper.fail(s.id() + ": " + def.unlocks().size() + " unlocks"); return; }
             if (def.discovered().isEmpty() || def.bonuses().isEmpty()) { helper.fail(s.id() + ": no line or bonus"); return; }
         }
-        for (ResourceLocation act : List.of(NicheActs.FALL, NicheActs.EAT, NicheActs.TEACH, NicheTicks.SWIM, NicheTicks.SHIVER)) {
+        for (ResourceLocation act : List.of(NicheActs.FALL, NicheActs.EAT, NicheActs.TEACH, NicheTicks.SWIM, NicheTicks.PILOT, NicheTicks.SHIVER)) {
             var row = ActXpTable.of(act, null);
             if (row == null || row.skill().area() != Skill.Area.ODD) { helper.fail(act + " trains no niche skill"); return; }
         }

@@ -1,16 +1,50 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
-  "pattern": [" T ", "SHS", " R "],
+  "pattern": [
+    "THT",
+    "SCS",
+    "RMR"
+  ],
   "key": {
-    "T": {"item": "exile_commons:road_tamper"},
-    "S": {"tag": "c:plates/steel"},
-    "H": {"item": "create:chute"},
-    "R": {"item": "create:mechanical_roller"}
+    "T": {
+      "tag": "c:plates/steel"
+    },
+    "H": {
+      "item": "create:chute"
+    },
+    "S": {
+      "item": "superbwarfare:wheel"
+    },
+    "C": {
+      "item": "exile_commons:road_tamper"
+    },
+    "R": {
+      "item": "create:mechanical_roller"
+    },
+    "M": {
+      "item": "oritech:motor"
+    }
   },
-  "result": {"id": "exile_commons:asphalt_paver"},
+  "result": {
+    "id": "exile_commons:asphalt_paver"
+  },
   "neoforge:conditions": [
-    {"type": "neoforge:mod_loaded", "modid": "createdieselgenerators"},
-    {"type": "neoforge:mod_loaded", "modid": "create"}
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdieselgenerators"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "superbwarfare"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
   ]
 }
