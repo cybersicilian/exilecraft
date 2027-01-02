@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Latest private candidate with 30 carved welcome titles (85 px), replacing the 72 px version. ~/Documents/Codex/2027-01-02/ever-2/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 e6e47829c5246332f9daaa67b7f807409be5959fecd2e6032acd8d6cab06be42. Java 21 incremental repack, only DimensionWelcome.class and 30 sheets changed. Client check pending. Seattle .10.1 held [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
+
 2027-01-02 · Nightly .11.1 only · [Regional Kitchens](docs/economy.md#regional-kitchens--nightly-111) [#3895](https://github.com/cybersicilian/exilecraft/issues/3895). Four kitchen orders share cooks and seats. Market audits and 24 focused tests passed against cached classes. No Gradle or pack launch.
 
 2027-01-02 · Station Progression (#3838). Wooden Frames lead into benches and graded machine frames. All working parts and installation fittings use earlier Exilecraft ingredients. Layout and supply checks passed for 112 active plans and three optional plans modeled locally. Unbuilt. Existing structures may need replacement parts.
