@@ -841,7 +841,7 @@
  },
  "construction.fine_work": {
   "needs": "",
-  "how": "Works by itself: your own crafting grid in the inventory grows to 3x3."
+  "how": "After the same six ticks of setup, a full nine-ingredient pattern takes nine more ticks. You can take the result when the arrow fills."
  },
  "construction.good_draw": {
   "needs": "a fireplace",
@@ -857,7 +857,7 @@
  },
  "construction.joinery": {
   "needs": "",
-  "how": "Works by itself: your own 2x2 crafting grid opens in the inventory."
+  "how": "Your 3×3 grid works from the start. After setup, each ingredient takes two ticks instead of four."
  },
  "construction.lamplighter": {
   "needs": "a clock and a powered Industrial Lamp or Ceiling Lamp",

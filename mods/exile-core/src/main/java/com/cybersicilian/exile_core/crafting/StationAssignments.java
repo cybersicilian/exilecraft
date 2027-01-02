@@ -12,7 +12,6 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -50,7 +49,7 @@ import net.minecraft.world.level.Level;
  */
 public final class StationAssignments extends SimpleJsonResourceReloadListener {
     public static final StationAssignments INSTANCE = new StationAssignments();
-    /** Your own grid: the inventory's, once a perk opens it (and any vanilla crafting menu, which counts as no station). */
+    /** The 3x3 hand grid in either inventory. Vanilla crafting menus share its station assignment. */
     public static final ResourceLocation HAND = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "hand");
     public static final ResourceLocation STUMP = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crafting_stump");
     /** The kitchen's prep table: dishes, by food tier (its station file). */

@@ -12,7 +12,6 @@ import com.cybersicilian.exile_core.inventory.BodySlots;
 import com.cybersicilian.exile_core.mixin.SlotPositionAccess;
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
-import com.cybersicilian.exile_core.ui.client.KitButton;
 import com.cybersicilian.exile_core.vanity.VanityLayout;
 import com.cybersicilian.exile_core.vanity.client.VanityClient;
 import java.util.ArrayList;
@@ -31,8 +30,8 @@ import net.minecraft.world.inventory.Slot;
 /**
  * The inventory ({@link ExileInventoryMenu}): armour, the player and your own 3x3 grid on top, then every slot you can
  * carry, the worn pack's rows above your own; the accessory column on the left. The panel is as tall as the rows you have
- * ({@link InventoryRows}) and grows with pockets and packs; pointing at the head line says how more open. Grid cells and
- * accessory places you don't have yet, and the rest of a pack's part-filled row, stay in place, blocked out ({@link
+ * ({@link InventoryRows}) and grows with pockets and packs; pointing at the head line says how more open. Accessory places
+ * you don't have yet, and the rest of a pack's part-filled row, stay in place, blocked out ({@link
  * BlockedSlot}), and say how they open when you point at them. The inventory's controls ({@link InventoryControls}):
  * sort at the head of your rows, return the grid under the arrow, and the work on the result (the arrow fills, the result waits faded); each accessory's eye stands in the column's gutter.
  * The Ledger's button ({@link LedgerButton}) stands over the result. Right of the panel, the vanity strip ({@link VanityClient#strip}): each look beside its armour row with its dye, the cape's pair below.
@@ -51,7 +50,6 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     private static final int PACK_V = PACK_Y - 1, HEAD_V = PACK_V + PACK_ROWS * SLOT, OWN_V = OWN_Y - 1, FOOT_V = OWN_V + OWN_ROWS * SLOT;
     private InventoryRows rows = InventoryRows.FULL;
 
-    private KitButton clearGrid;
 
     public ExileInventoryScreen(ExileInventoryMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -77,7 +75,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         leftPos = (width - imageWidth - extra - VanityLayout.STRIP_WIDTH) / 2 + extra;   // the column, panel and strip, centred together
         addRenderableWidget(InventoryControls.sort(leftPos + LEFT, topPos + rows.headY()));
         addRenderableWidget(new LedgerButton(leftPos + LEDGER_X, topPos + LEDGER_Y));
-        clearGrid = addRenderableWidget(InventoryControls.clearGrid(leftPos + ARROW_X + InventoryControls.UNDER_ARROW,
+        addRenderableWidget(InventoryControls.clearGrid(leftPos + ARROW_X + InventoryControls.UNDER_ARROW,
                 topPos + CRAFT_Y + (CRAFT_SIZE - 1) * SLOT + 3, menu, menu));
     }
 
@@ -109,14 +107,13 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
     private record Blocked(int x, int y, String why) {}
     private final List<Blocked> layout = new ArrayList<>();
     private InventoryRows layoutRows;
-    private int layoutPack, layoutRing;
+    private int layoutPack;
 
     private void blocked(Place each) {
-        if (layoutRows != rows || layoutPack != menu.packSize() || layoutRing != menu.handRing()) {
+        if (layoutRows != rows || layoutPack != menu.packSize()) {
             layout.clear();
             layoutRows = rows;
             layoutPack = menu.packSize();
-            layoutRing = menu.handRing();
             arrange((x, y, why) -> layout.add(new Blocked(x, y, why)));
         }
         for (Blocked b : layout) each.at(b.x, b.y, b.why);
@@ -130,11 +127,6 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
 
     private void arrange(Place each) {
         for (int i = menu.packSize(); i < rows.pack() * 9; i++) each.at(packX(i), rows.packY(i), "exile_core.inventory.pack_more");
-        if (menu.handResult().isActive()) {
-            for (Slot cell : menu.handCells()) {
-                if (!cell.isActive()) each.at(cell.x, cell.y, "exile_core.recipes.fill.ring");
-            }
-        }
         List<AccessorySlots.Place> column = menu.column();
         for (int n = 0; n < column.size(); n++) {
             if (!column.get(n).open()) each.at(rows.columnX(n), rows.columnY(n), "exile_core.inventory.accessory_closed");
@@ -161,8 +153,7 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 26, y + 8, x + 75, y + 78, 30, 0.0625F, mouseX, mouseY,
                 minecraft.player);
         blocked((bx, by, why) -> BlockedSlot.draw(g, x + bx, y + by));
-        if (menu.handResult().isActive()) InventoryControls.workArrow(g, x + ARROW_X, y + ARROW_Y, menu);
-        else InventoryControls.lockedGrid(g, font, x, y, menu);
+        InventoryControls.workArrow(g, x + ARROW_X, y + ARROW_Y, menu);
     }
 
     /** The panel from the texture's pieces: the body, the open pack rows, the head line, your open rows, the hotbar and foot. */
@@ -195,15 +186,10 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        clearGrid.visible = menu.handResult().isActive();
         super.render(g, mouseX, mouseY, partial);
         blocked((x, y, why) -> {
             if (BlockedSlot.bare(why)) BlockedSlot.strike(g, leftPos + x, topPos + y);
         });
-        if (menu.getCarried().isEmpty() && InventoryControls.overLockedGrid(menu, mouseX - leftPos, mouseY - topPos)) {
-            g.renderComponentTooltip(font, InventoryControls.gridHint(), mouseX, mouseY);
-            return;
-        }
         List<Component> why = menu.getCarried().isEmpty() ? blockedAt(mouseX - leftPos, mouseY - topPos) : List.of();
         if (!why.isEmpty()) g.renderComponentTooltip(font, why, mouseX, mouseY);
         else renderTooltip(g, mouseX, mouseY);

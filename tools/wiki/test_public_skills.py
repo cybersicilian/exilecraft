@@ -160,9 +160,10 @@ class SkillPages(unittest.TestCase):
         self.assertIn('data-key="fine-work" data-parent="heirloom"', perks)
         self.assertIn('<a href="#perk-heirloom">Heirloom</a>', perks)
         self.assertIn(mark("perk/construction/fine_work"), perks)
-        for key, size in [("joinery", "2x2"), ("fine-work", "3x3")]:
+        for key, time in [("joinery", "two ticks"), ("fine-work", "one tick")]:
             description = perks.split(f'id="perk-{key}"')[1].split("</article>")[0]
-            self.assertEqual(description.count(size), 1)
+            self.assertIn(time, description)
+            self.assertNotIn("opens in the inventory", description)
             self.assertIn("inventory", description)
             self.assertIn("Passive", description)
         self.assertIn("#minecraft:logs", section("logging", "XP Examples"))

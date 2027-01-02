@@ -33,8 +33,7 @@ class HandDiagramTest {
             assertEquals(Collections.nCopies(n, INPUT), hand.inputs());
             assertEquals(java.util.List.of(INPUT), hand.outputs());
             assertArrayEquals(grid.ownCells(), hand.ownCells());
-            assertEquals(n <= 4, HandFill.fits(hand.ownCells(), 2));
-            assertTrue(HandFill.fits(hand.ownCells(), 3));
+            assertTrue(HandFill.fits(hand.ownCells()));
             assertTrue(hand.byHand());
         }
     }

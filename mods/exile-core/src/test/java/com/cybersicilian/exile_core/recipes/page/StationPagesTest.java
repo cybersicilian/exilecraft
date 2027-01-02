@@ -13,7 +13,7 @@ class StationPagesTest {
     // Only occupancy matters. Avoid booting the item registry in a layout test.
     private static final Things INPUT = Things.of(new EffectThing(null));
 
-    @Test void shapelessPreviewAndFillUseTheSmallestUnlockedSquare() {
+    @Test void shapelessPreviewAndFillKeepSmallPatternsCompact() {
         var cells = new ArrayList<>(Collections.nCopies(9, Things.EMPTY));
         for (int n = 1; n <= 9; n++) {
             cells.set(n - 1, INPUT);
@@ -23,8 +23,7 @@ class StationPagesTest {
             assertEquals(9, IntStream.range(0, 9).map(grid::slot).distinct().count());
             assertArrayEquals(shown, grid.ownCells());
             assertEquals(Math.max(0, n - 4), grid.outerCells());
-            for (int ring = 0; ring <= 3; ring++)
-                assertEquals(n <= ring * ring, HandFill.fits(shown, ring), n + " inputs, ring " + ring);
+            assertTrue(HandFill.fits(shown), n + " inputs");
         }
     }
 
@@ -42,13 +41,21 @@ class StationPagesTest {
         assertTrue(StationPages.Grid.shapelessSide(37) > 6);
     }
 
-    @Test void shapedRecipesKeepGapsAndStillRequireTheirFullWidth() {
+    @Test void shapedRecipesKeepGapsAndUseTheFullWidth() {
         var cells = new ArrayList<>(Collections.nCopies(9, Things.EMPTY));
         cells.set(0, INPUT);
         cells.set(2, INPUT);
         var grid = new StationPages.Grid(cells, 3, 1, false, Things.EMPTY);
         assertArrayEquals(new int[]{0, 2}, grid.ownCells());
         assertEquals(1, grid.outerCells());
-        assertFalse(HandFill.fits(grid.ownCells(), 2));
+        assertTrue(HandFill.fits(grid.ownCells()));
+    }
+
+    @Test void fillRequiresDistinctPlacesOnTheActualGrid() {
+        assertTrue(HandFill.fits(new int[]{0, 8}));
+        assertFalse(HandFill.fits(new int[]{}));
+        assertFalse(HandFill.fits(new int[]{-1}));
+        assertFalse(HandFill.fits(new int[]{9}));
+        assertFalse(HandFill.fits(new int[]{0, 0}));
     }
 }

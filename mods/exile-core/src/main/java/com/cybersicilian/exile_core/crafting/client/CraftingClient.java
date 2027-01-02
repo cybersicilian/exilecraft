@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** Client side of crafting: the stump's grid renderer, your own grid's locked cells blocked out, and the card rack. */
+/** Client side of crafting: the stump renderer, the duplicate vanilla slots and the card rack. */
 public final class CraftingClient {
     private CraftingClient() {}
 

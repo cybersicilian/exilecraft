@@ -126,8 +126,6 @@ public final class PackInventoryMenu extends BackpackContainer implements HandGr
     /** The vanity places, then their dyes (the screen places them). */
     public List<Slot> vanity() { return vanity; }
 
-    public int handRing() { return grid.ringNow(); }
-
     @Override
     public HandGrid handGrid() { return grid; }
 

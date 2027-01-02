@@ -25,19 +25,15 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 /**
- * Your own crafting grid, for whichever menu hosts the inventory: 3x3 at most ({@link CraftGrid#HAND_MAX}), its
- * top-left {@code ring x ring} cells usable. It starts shut (ring 0, Ian 2026-12-02): Construction's carpentry perks
- * open and grow it ({@link #GRANT}), and until then the crafting stump is the only bench. It
- * makes what vanilla's grids make, by the same station rule ({@link StationAssignments#forOwnGrid}), and takes time
- * to: the work starts by itself once a recipe lies in the grid, and the result can be taken when it is done
- * ({@link CraftGrid#handTicks}; a shift-click makes one, not a stack's worth at once). The host adds
+ * The inventory and the worn pack share a full 3x3 hand grid. Station assignments still apply
+ * ({@link StationAssignments#forOwnGrid}). The timer starts with a valid pattern and runs once per craft
+ * ({@link CraftGrid#handTicks(int, int)} with one craft per shift-click). The host adds
  * {@link #dataSlots()}, calls {@link #tick()} on the server each tick (from {@code broadcastChanges}), {@link #update}
  * from {@code slotsChanged} and {@link #removed} when it closes.
  */
 public final class HandGrid {
-    public static final int SIZE = 3;
-    /** The perk grant that opens and grows your own grid (skills table, Construction's carpentry). */
-    public static final String GRANT = "hand_grid.ring";
+    public static final int SIZE = CraftGrid.HAND_MAX;
+    private static final String TICKS_SAVED = "hand_grid.ticks_saved";
 
     private final AbstractContainerMenu menu;
     private final Player player;
@@ -45,7 +41,6 @@ public final class HandGrid {
     private int pendingResult = -1;
     private final CraftingContainer craft;
     private final ResultContainer result = new ResultContainer();
-    private final DataSlot ring = DataSlot.standalone();
     /** Ticks worked on the current result, and the ticks it needs (0 when there is no result). */
     private final DataSlot worked = DataSlot.standalone(), needed = DataSlot.standalone();
 
@@ -53,13 +48,10 @@ public final class HandGrid {
         this.menu = menu;
         this.player = player;
         this.craft = new TransientCraftingContainer(menu, SIZE, SIZE);
-        ring.set(CraftGrid.HAND_START);
     }
 
-    /** The ring and the work, computed on the server and synced to the client's screen. */
-    public List<DataSlot> dataSlots() { return List.of(ring, worked, needed); }
-
-    public int ringNow() { return ring.get(); }
+    /** The server measures the work. Both menus show its progress. */
+    public List<DataSlot> dataSlots() { return List.of(worked, needed); }
 
     /** How far the work on the result is, 0 to 1 (1 with nothing to make). */
     public float progress() {
@@ -84,19 +76,13 @@ public final class HandGrid {
         List<Slot> handCells();
     }
 
-    /** Each server tick: the ring from the perks taken, and a tick more of work on the result. */
     public void tick() {
-        if (!(player instanceof ServerPlayer sp)) return;
-        ring.set(CraftGrid.handRing(ExileSkills.granted(sp, GRANT)));
-        if (worked.get() < needed.get()) worked.set(worked.get() + 1);
+        if (player instanceof ServerPlayer && worked.get() < needed.get()) worked.set(worked.get() + 1);
     }
 
-    /** The result: taken only when the work is done; shut with the grid. */
+    /** The result can be taken once the work is done. */
     public ResultSlot resultSlot(int x, int y) {
         return new ResultSlot(player, craft, result, 0, x, y) {
-            @Override
-            public boolean isActive() { return ring.get() > 0; }
-
             @Override
             public boolean mayPickup(Player p) { return ready() && super.mayPickup(p); }
 
@@ -117,15 +103,11 @@ public final class HandGrid {
         };
     }
 
-    /** Cell (r, c), usable inside the ring and while {@code shut} is false. */
+    /** Keep automatic bulk transfers out of crafting slots. */
     public Slot cell(int r, int c, int x, int y, BooleanSupplier shut) {
-        int cellRing = CraftGrid.ringOf(r, c);
         return new Slot(craft, r * SIZE + c, x, y) {
             @Override
-            public boolean isActive() { return cellRing <= ring.get(); }
-
-            @Override
-            public boolean mayPlace(ItemStack stack) { return isActive() && !shut.getAsBoolean(); }
+            public boolean mayPlace(ItemStack stack) { return !shut.getAsBoolean(); }
         };
     }
 
@@ -168,7 +150,8 @@ public final class HandGrid {
         boolean changed = !ItemStack.matches(out, result.getItem(0));
         if (changed || out.isEmpty()) {
             worked.set(0);
-            needed.set(out.isEmpty() ? 0 : CraftGrid.handTicks(StationAssignments.ingredients(found.orElseThrow())));
+            needed.set(out.isEmpty() ? 0 : CraftGrid.handTicks(StationAssignments.ingredients(found.orElseThrow()),
+                    ExileSkills.granted(sp, TICKS_SAVED)));
         }
         if (!changed) return;   // the normal menu sync still corrects any mispredicted click
         result.setItem(0, out);

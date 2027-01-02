@@ -13,10 +13,9 @@ import java.util.Set;
  * over the level it needs (Ian, 2026-12-04); its name stays hidden until it is dealt. Each skill has a root (the skill
  * itself, never dealt) and three branches of five nodes at skill 15, 30, 50, 70 and 90 (the 90s are capstones). A
  * node is eligible once the skill reaches its level and the node before it in its branch is taken; a branch's first
- * node needs only the level. Every perk is a verb: something new you can do. Perks never unlock a recipe or a station's grid ring. One exception (Ian, 2026-11-29): a few nodes grant room,
- * listed as {@code "grants"} in the skills table: Tailoring's pockets open your own inventory rows
- * ({@link Inventory#openRows}) and Construction's carpentry opens rings of your own crafting grid
- * ({@link CraftGrid#handRing}). The node list comes from Exile Core's skills table; these are the rules over it.
+ * node needs only the level. Perks improve technique, give a shortcut or grant a personal ability.
+ * Every hand recipe fits the same cells at all skill levels. The skills table's {@code grants} can save
+ * time per ingredient ({@link CraftGrid#handTicks(int, int)}) or add inventory rows ({@link Inventory#openRows}).
  */
 public final class Perks {
     /** The perk ladder (Ian, 2026-12-04): the skill level each of a branch's seven nodes needs, in order. */

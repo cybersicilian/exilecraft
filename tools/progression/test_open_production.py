@@ -34,6 +34,15 @@ class ProductionTests(unittest.TestCase):
                 self.assertIn("skill", rule)
                 self.assertIn("recipes", rule)
 
+    def test_carpentry_saves_time_on_the_same_hand_grid(self):
+        path, = ROOT.glob(PACKS + "/skills/construction.json")
+        branches = json.loads(path.read_text(encoding="utf-8"))["branches"]
+        grants = {node["id"]: node.get("grants", {}) for branch in branches for node in branch["nodes"]}
+        for node in grants.values():
+            self.assertNotIn("hand_grid.ring", node)
+        for perk, saved in (("joinery", 2), ("fine_work", 1)):
+            self.assertEqual(saved, grants[perk]["hand_grid.ticks_saved"])
+
     def test_production_gates_name_actual_requirements(self):
         self.assertIn("engineering", SKILLS)
         self.assertRegex("Requires Engineering 70", LEVEL)

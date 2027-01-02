@@ -147,8 +147,8 @@ public final class CraftingEvents {
 
     /**
      * Locks every cell of each 2x2 crafting grid in {@code menu}: the hand grid, wherever a menu shows it. Your own
-     * grid is {@link com.cybersicilian.exile_core.inventory.HandGrid}, which a perk opens. Bigger grids (tables,
-     * stations) are left alone.
+     * grid is {@link com.cybersicilian.exile_core.inventory.HandGrid}, which handles station assignments and work time.
+     * Leave that grid and any station grids alone.
      */
     static void lockHandGrid(AbstractContainerMenu menu) {
         for (int i = 0; i < menu.slots.size(); i++) {

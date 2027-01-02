@@ -6,7 +6,7 @@ Press **J** after doing something new. Fell a tree, reel in a fish or cook a mea
 
 Hover over a discovered skill for two clues. The first explains how to train it. The second tells you what improves with practice. Open the skill page to see the bonus you have now. It applies automatically.
 
-For example, to improve [[skill:construction|Construction]], build and furnish rooms. A [[guide-shelter|bedroom]] gives you a place to return to and a chance to improve your home score. If you want a portable crafting grid, look for Joinery in the Carpenter branch.
+For example, to improve [[skill:construction|Construction]], build and furnish rooms. A [[guide-shelter|bedroom]] gives you a place to return to and a chance to improve your home score. You can already craft on a 3×3 grid in your inventory. Choose Joinery on the Carpenter branch to spend half as long on each ingredient.
 
 ## Get More from Practice
 

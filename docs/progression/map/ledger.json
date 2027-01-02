@@ -26230,7 +26230,7 @@
 ["vanilla","mechanic:infinite_water","Infinite water","mechanic",null,"Water source conversion off","cut","","","","finite fluids, wells and pumps"],
 ["vanilla","mechanic:infinite_lava","Infinite lava","mechanic",null,"Lava source conversion off","cut","","","","finite fluids"],
 ["vanilla","mechanic:chest_blocks","Chest blocks","mechanic",0,"Chests, barrels, shulker boxes and ender chests refuse placeable blocks","keep","","","",""],
-["vanilla","mechanic:crafting_grid","Crafting grid","mechanic",0,"No grid of your own until Construction's Joinery opens 2x2 (3x3 with Fine Work); stations own the grids","keep","","","",""],
+["vanilla","mechanic:crafting_grid","Crafting grid","mechanic",0,"3×3 hand grid from the start. The stump makes instant batches. Specialist stations keep their recipes.","keep","","","",""],
 ["vanilla","mechanic:redstone","Redstone","mechanic",null,"Not offered: see replaced_by","cut","","","","exile_core:red_signal_wire"],
 ["vanilla","mechanic:hoppers","Hoppers","mechanic",null,"Hopper item transfer off","cut","","","","Create funnels and chutes"],
 ["vanilla","mechanic:bed_respawn","Bed respawn","mechanic",0,"Beds set a respawn point; the world spawn is your cryopod","keep","","","",""],

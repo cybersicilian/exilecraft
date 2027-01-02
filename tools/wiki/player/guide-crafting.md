@@ -1,4 +1,4 @@
-For your first recipe, use a bare knife blade on top of a log while standing upright. The [[crafting stump]] has four open cells. A log gives four planks. Two planks give four sticks.
+Open your **inventory** and place a log anywhere in the **3×3** grid. Take four planks when the arrow fills. Two planks give four sticks. For instant batches, stand upright and use a bare knife blade on top of a log to make a [[crafting stump]]. It starts with four open cells.
 
 ## Work the Grid
 
@@ -14,7 +14,7 @@ For your first recipe, use a bare knife blade on top of a log while standing upr
 
 To expand the **stump**, earn Garnet Beads by trading or fighting hostile mobs. Sneak and use a locked cell beside an open one. Each costs **10 beads**. The stump takes them from your purse first, then from your pack. Buy just the cells your recipe needs, or spend 50 for all five and a full 3×3 grid. Break the stump to move it with the cells you bought.
 
-To craft in your **inventory**, train [[skill:construction|Construction]] to level 5 and pick **Joinery** when it appears on Growth. It gives you a 2×2 grid. Follow the Carpenter branch through **Heirloom**. At level 65, **Fine Work** can appear and expand the grid to 3×3.
+Your inventory makes one batch at a time. To work faster, choose **Joinery** on the Carpenter branch of [[skill:construction|Construction]]. Follow the branch through **Heirloom** to **Fine Work**. A nine-ingredient recipe takes 2.1 seconds at first, 1.2 with Joinery and 0.75 with both perks.
 
 A fitted cell belongs to the bench. Anyone can use it, even on their first day. Set a [[workbench]] inside a joinery with a Carpenter’s Table touching it for **4×4** patterns. An Engineering Bench in its workroom fits **5×5**. Form the Grand Assembly around its table to fit **6×6**. Use the side to browse recipes. Check the shape, the available cells and the room’s fittings if a pattern won’t fit.
 

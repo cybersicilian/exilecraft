@@ -23,8 +23,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * The player's inventory as the pack has it: every slot you can carry, at once (design bible: Inventory). Your own
  * 3x3 grid, armour, offhand, your own three rows and the hotbar, the worn pack's rows (up to 36 more, {@link
  * PackRows}), the accessory column ({@link AccessorySlots}), and last the vanity places and their dyes ({@link
- * Vanity#slots}, in the strip right of the panel). Slots the player doesn't have yet are inactive: grid cells past
- * your ring ({@link HandGrid}), which the screen draws blocked, and own rows not open yet ({@link BodySlots}) and pack
+ * Vanity#slots}, in the strip right of the panel). Inactive slots include own rows not open yet ({@link BodySlots}) and pack
  * rows past the worn pack, which it closes up over ({@link InventoryRows}: the screen places the rows and the column);
  * blocked accessory places have no slot. Opened in place of
  * vanilla's inventory ({@link ExileInventory#open}), unless the worn pack hosts the inventory in its own menu (a
@@ -93,9 +92,6 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
     /** Pack slots open now. */
     public int packSize() { return packSize.get(); }
 
-    /** Your own grid's ring: the top-left {@code ring x ring} cells are yours, the rest show blocked. */
-    public int handRing() { return grid.ringNow(); }
-
     @Override
     public HandGrid handGrid() { return grid; }
 
@@ -108,7 +104,7 @@ public final class ExileInventoryMenu extends AbstractContainerMenu implements H
     @Override
     public List<Slot> carriedSlots() { return slots.subList(OWN, Math.min(slots.size(), ACCESSORIES)); }
 
-    /** Each server tick: the worn pack's slots, your own grid's ring and its work. */
+    /** Each server tick updates the worn pack's slots and the hand grid's progress. */
     private void measure() {
         if (worn == null || !(player instanceof ServerPlayer)) return;
         packSize.set(worn.size());

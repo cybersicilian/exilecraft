@@ -60,13 +60,13 @@
         {
           "id": "joinery",
           "name": "Joinery",
-          "text": "opens your own crafting grid, 2x2",
+          "text": "halve the time spent on each ingredient in your inventory",
           "level": 5,
           "grants": {
-            "hand_grid.ring": 2
+            "hand_grid.ticks_saved": 2
           },
           "needs": "",
-          "how": "Works by itself: your own 2x2 crafting grid opens in the inventory."
+          "how": "Your 3×3 grid works from the start. After setup, each ingredient takes two ticks instead of four."
         },
         {
           "id": "creaky_boards",
@@ -103,13 +103,13 @@
         {
           "id": "fine_work",
           "name": "Fine Work",
-          "text": "your own crafting grid grows to 3x3",
+          "text": "spend one tick per ingredient when crafting in your inventory",
           "level": 65,
           "grants": {
-            "hand_grid.ring": 1
+            "hand_grid.ticks_saved": 1
           },
           "needs": "",
-          "how": "Works by itself: your own crafting grid in the inventory grows to 3x3."
+          "how": "After the same six ticks of setup, a full nine-ingredient pattern takes nine more ticks. You can take the result when the arrow fills."
         },
         {
           "id": "master_builder",

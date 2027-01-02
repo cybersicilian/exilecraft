@@ -465,7 +465,7 @@ Shape and position matter. Slide or mirror the pattern so each ingredient lands 
 
 Each station sets its own prices. The stump charges ten garnet beads per outer cell. The joinery’s larger rings cost two topaz beads per fourth-ring cell, two sapphire beads per fifth-ring cell and one diamond bead per sixth-ring cell. A missing part can leave outer cells idle. Restore the part to use those cells again.
 
-Joinery and Fine Work add the convenience of an inventory grid. Every recipe has a station route.
+Your inventory has a 3×3 grid from the start. Joinery and Fine Work speed up each batch. Use the stump for instant batches and specialist stations for their own patterns.
 
 **Recipes grow with the rings.** A recipe's size marks its tier:
 

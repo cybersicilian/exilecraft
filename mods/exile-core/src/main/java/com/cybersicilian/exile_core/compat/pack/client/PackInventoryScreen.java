@@ -10,7 +10,6 @@ import com.cybersicilian.exile_core.inventory.client.InventoryControls;
 import com.cybersicilian.exile_core.ledger.client.LedgerButton;
 import com.cybersicilian.exile_core.mixin.SlotPositionAccess;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
-import com.cybersicilian.exile_core.ui.client.KitButton;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
 import com.cybersicilian.exile_core.vanity.VanityLayout;
 import com.cybersicilian.exile_core.vanity.client.VanityClient;
@@ -69,7 +68,6 @@ public final class PackInventoryScreen extends BackpackScreen {
     /** The cut the screen was last laid out with. */
     private int laidCut;
 
-    private KitButton clearGrid;
 
     public PackInventoryScreen(PackInventoryMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -89,7 +87,7 @@ public final class PackInventoryScreen extends BackpackScreen {
         addRenderableWidget(InventoryControls.sort(leftPos + inventoryLabelX, topPos + inventoryLabelY - 2));
         addRenderableWidget(new LedgerButton(leftPos + bandX() + LEDGER_X, topPos + bandY() - CRAFT_Y + LEDGER_Y));
         PackInventoryMenu m = pack();
-        clearGrid = addRenderableWidget(InventoryControls.clearGrid(leftPos + bandX() + CRAFT_X + HandGrid.SIZE * SLOT + 1 + InventoryControls.UNDER_ARROW,
+        addRenderableWidget(InventoryControls.clearGrid(leftPos + bandX() + CRAFT_X + HandGrid.SIZE * SLOT + 1 + InventoryControls.UNDER_ARROW,
                 topPos + bandY() + (HandGrid.SIZE - 1) * SLOT + 3, m, m));
     }
 
@@ -202,13 +200,11 @@ public final class PackInventoryScreen extends BackpackScreen {
         DuskArt.rule(g, x + 7, y - 2, imageWidth - 14);   // over the backpack
         GuiHelper.renderSlotsBackground(g, bx + ARMOR_X - 1, band - 1, 1, BodySlots.ARMOUR_SLOTS);
         GuiHelper.renderSlotsBackground(g, bx + OFFHAND_X - 1, band + 3 * SLOT - 1, 1, 1);
-        if (pack().handResult().isActive()) {
-            GuiHelper.renderSlotsBackground(g, bx + CRAFT_X - 1, band - 1, HandGrid.SIZE, HandGrid.SIZE);
-            GuiHelper.renderSlotsBackground(g, bx + RESULT_X - 1, band + SLOT - 1, 1, 1);
-            int arrowX = bx + CRAFT_X + HandGrid.SIZE * SLOT + 1;
-            g.blit(ARROW, arrowX, band + SLOT + 2, 135, 29, 16, 13);
-            InventoryControls.workArrow(g, arrowX, band + SLOT + 2, pack());
-        } else InventoryControls.lockedGrid(g, font, x, y, pack());
+        GuiHelper.renderSlotsBackground(g, bx + CRAFT_X - 1, band - 1, HandGrid.SIZE, HandGrid.SIZE);
+        GuiHelper.renderSlotsBackground(g, bx + RESULT_X - 1, band + SLOT - 1, 1, 1);
+        int arrowX = bx + CRAFT_X + HandGrid.SIZE * SLOT + 1;
+        g.blit(ARROW, arrowX, band + SLOT + 2, 135, 29, 16, 13);
+        InventoryControls.workArrow(g, arrowX, band + SLOT + 2, pack());
         g.blit(VanityClient.KIT, bx + 25, band - 1, 25, 7, 51, 72);   // the alcove the player stands in
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, bx + 26, band - 1, bx + 75, band + 4 * SLOT - 1, 30,
                 0.0625F, mouseX, mouseY, minecraft.player);
@@ -287,14 +283,9 @@ public final class PackInventoryScreen extends BackpackScreen {
         else super.renderTooltip(g, mouseX, mouseY);
     }
 
-    /** What's blocked now, and why: grid cells past your ring, the closed accessory places. */
+    /** Closed accessory places and armour slots unavailable to this body. */
     private void blocked(Place each) {
         PackInventoryMenu m = pack();
-        if (m.handResult().isActive()) {
-            for (Slot cell : m.handCells()) {
-                if (!cell.isActive()) each.at(cell.x, cell.y, "exile_core.recipes.fill.ring");
-            }
-        }
         List<AccessorySlots.Place> column = m.column();
         for (int n = 0; n < column.size(); n++) {
             if (!column.get(n).open()) each.at(railX(n), railY(n), "exile_core.inventory.accessory_closed");
@@ -312,15 +303,10 @@ public final class PackInventoryScreen extends BackpackScreen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        clearGrid.visible = pack().handResult().isActive();
         super.render(g, mouseX, mouseY, partial);
         blocked((x, y, why) -> {
             if (BlockedSlot.bare(why)) BlockedSlot.strike(g, leftPos + x, topPos + y);
         });
-        if (menu.getCarried().isEmpty() && InventoryControls.overLockedGrid(pack(), mouseX - leftPos, mouseY - topPos)) {
-            g.renderComponentTooltip(font, InventoryControls.gridHint(), mouseX, mouseY);
-            return;
-        }
         Component why = menu.getCarried().isEmpty() ? blockedAt(mouseX - leftPos, mouseY - topPos) : null;
         if (why != null) g.renderTooltip(font, why, mouseX, mouseY);
     }

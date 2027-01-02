@@ -4,7 +4,7 @@ Aim at the block you’re using and tap **H**. If a hint is already open, the fi
 
 | Problem | Try This |
 | --- | --- |
-| My inventory has no crafting grid | Use a blade on a log to [[guide-getting-started|make a stump]]. [[guide-crafting|Joinery]] unlocks the inventory grid. |
+| My inventory takes time to craft | Use a blade on top of a log to [[guide-getting-started|make a stump]] for instant batches. [[guide-crafting|Joinery]] speeds up your 3×3 inventory grid. |
 | A cell on my stump is locked | Sneak and use it beside an open cell with 10 Garnet Beads in your purse or pack. |
 | I can’t finish a tool | Sneak and place a part to [[guide-knapping|begin assembly]]. Change the tool empty-handed and strike the joint when it hangs straight. |
 | My fire keeps going out | Keep rain off the [[guide-fire|campfire]]. Add fuel and light it again. |

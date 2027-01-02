@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-/** The room perks grant (2026-11-29): own rows from pockets, own-grid rings from carpentry, the accessory pool shown. */
+/** Personal inventory space, handwork timing and the accessory pool. */
 class CarryRoomTest {
     @Test
     void pocketsOpenOwnRowsUpToThree() {
@@ -18,12 +18,18 @@ class CarryRoomTest {
     }
 
     @Test
-    void carpentryOpensYourOwnGridAndGrowsItToThreeByThree() {
-        assertEquals(0, CraftGrid.handRing(0), "no grid of your own until a perk opens it");
-        assertEquals(2, CraftGrid.handRing(2), "Joinery");
-        assertEquals(3, CraftGrid.handRing(3), "and Fine Work");
-        assertEquals(CraftGrid.HAND_MAX, CraftGrid.handRing(9));
-        assertEquals(3, CraftGrid.ringOf(2, 0), "the 3x3's bottom row is ring 3");
+    void practiceChangesTimeForEveryShapeAndNeverRemovesTheLastTick() {
+        assertEquals(3, CraftGrid.HAND_MAX);
+        for (int n = 1; n <= CraftGrid.HAND_MAX * CraftGrid.HAND_MAX; n++) {
+            int start = CraftGrid.handTicks(n);
+            int joinery = CraftGrid.handTicks(n, 2);
+            int fine = CraftGrid.handTicks(n, 3);
+            assertEquals(start, CraftGrid.handTicks(n, Integer.MIN_VALUE));
+            assertEquals(start - 2 * n, joinery);
+            assertEquals(joinery - n, fine);
+            assertEquals(CraftGrid.HAND_BASE_TICKS + n, fine);
+            assertEquals(fine, CraftGrid.handTicks(n, Integer.MAX_VALUE));
+        }
     }
 
     @Test

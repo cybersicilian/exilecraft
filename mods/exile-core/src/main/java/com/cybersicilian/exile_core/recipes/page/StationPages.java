@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * The crafting grid's recipes, sorted by the station that makes them ({@code exile/stations}): your own hands (the
- * inventory's unlocked grid) and the crafting stump. There is no crafting table in the pack, so vanilla's Crafting
+ * inventory's 3x3 grid) and the crafting stump. There is no crafting table in the pack, so vanilla's Crafting
  * category gives way to these: each recipe is drawn on the station's own surface, and a stump recipe that reaches into
  * the outer ring says so, with what an inlaid cell costs.
  */
@@ -53,7 +53,7 @@ final class StationPages {
             return n;
         }
 
-        // The hand grid grows from the top left. Finish each square before using the next ring.
+        // Keep small patterns compact and consistent with a stump’s first four cells.
         private static final int[] SHAPELESS_ORDER = {0, 1, 3, 4, 2, 5, 6, 7, 8};
 
         /** The same physical slot for the diagram and autofill, preserving ingredient order. */
@@ -147,7 +147,7 @@ final class StationPages {
         protected void draw(PageSheet w) {
             int mid = height / 2;
             w.addDrawable(6, mid - 8, 16, 16, (g, mx, my, d) -> HAND_ICON.draw(g, 0, 0));
-            w.addTooltipText(List.of(tr(side == 3 ? "fill.ring" : "hand.tip")), 6, mid - 8, 16, 16);
+            w.addTooltipText(List.of(tr("hand.tip")), 6, mid - 8, 16, 16);
             if (side == 1) w.addSlot(inputs.getFirst(), 26, 6);
             else {
                 for (int i = 0; i < grid.cells().size(); i++) {

@@ -87,10 +87,7 @@ public final class Ae2BeamGameTest {
         if (!skipped(helper)) Ae2TunnelChecks.bucketsNoLongerAttuneTunnels(helper);
     }
 
-    /**
-     * Not a beam case, and runs without AE2 ({@link Ae2Grid} names none of its classes): the crafting terminal makes
-     * nothing for a player whose own grid is still shut (#953), not even a one-cell recipe vanilla finds.
-     */
+    /** A new operator gets the same valid hand recipes at a crafting terminal. */
     @GameTest(template = "empty")
     public static void craftingTerminalFollowsYourOwnGrid(GameTestHelper helper) {
         ServerPlayer p = MockPlayers.join(helper, "ae2_terminal");
@@ -99,7 +96,12 @@ public final class Ae2BeamGameTest {
             CraftingInput input = CraftingInput.of(1, 1, List.of(new ItemStack(Items.OAK_LOG)));
             Optional<RecipeHolder<CraftingRecipe>> found = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
             helper.assertTrue(found.isPresent(), "no crafting recipe takes one oak log");
-            helper.assertTrue(Ae2Grid.own(p, input, level, found).isEmpty(), "a shut grid made " + found.get().id());
+            var own = com.cybersicilian.exile_core.crafting.StationAssignments.INSTANCE.forOwnGrid(level, input);
+            helper.assertTrue(own.isPresent() && Ae2Grid.own(p, input, level, found).equals(own),
+                    "a new operator can use the terminal for a valid hand recipe");
+            helper.assertTrue(Ae2Grid.own(p, input, level, Optional.empty()).isEmpty(), "a missing match stays missing");
+            var tooWide = CraftingInput.of(4, 1, java.util.Collections.nCopies(4, new ItemStack(Items.OAK_LOG)));
+            helper.assertTrue(Ae2Grid.own(p, tooWide, level, found).isEmpty(), "a four-wide pattern needs a bench");
         } finally {
             MockPlayers.leave(p);
         }

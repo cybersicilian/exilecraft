@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.recipes.page;
 
-import com.cybersicilian.exile.rules.CraftGrid;
 import com.cybersicilian.exile_core.inventory.CarriedSlots;
 import com.cybersicilian.exile_core.inventory.HandGrid;
 import com.cybersicilian.exile_core.recipes.ItemThing;
@@ -19,8 +18,8 @@ import net.minecraft.world.inventory.Slot;
 
 /**
  * Lays a recipe's things out on your own 3x3 grid, in whichever menu hosts it ({@link HandGrid.Host}), by the clicks a
- * hand would make. Only a page your own grid can make ({@link StationPages.OwnGrid}) has one, and it is ready only while
- * its cells lie inside your ring, so the Ledger never offers what the grid would refuse.
+ * hand would make. Only recipes assigned to the hand grid get a fill action. Check the diagram against
+ * the same physical dimensions before indexing slots.
  */
 final class HandFill implements Leaf.Fill {
     /** A stack's worth at the most: the grid makes one at a time. */
@@ -31,7 +30,6 @@ final class HandFill implements Leaf.Fill {
     private final List<Slot> carried;
     private final int[] cells;
     private final List<Things> inputs;
-    private final boolean reach;
     private final int makes;
 
     private HandFill(AbstractContainerMenu menu, HandGrid.Host host, List<Slot> carried, int[] cells, List<Things> inputs) {
@@ -40,19 +38,22 @@ final class HandFill implements Leaf.Fill {
         this.carried = carried;
         this.cells = cells;
         this.inputs = inputs;
-        this.reach = fits(cells, host.handGrid().ringNow());
-        this.makes = reach ? makes() : 0;
+        this.makes = makes();
     }
 
     static Leaf.Fill of(AbstractContainerScreen<?> screen, int[] cells, List<Things> inputs) {
         return screen.getMenu() instanceof HandGrid.Host host && host instanceof CarriedSlots from
+                && cells.length == inputs.size() && fits(cells)
                 ? new HandFill(screen.getMenu(), host, from.carriedSlots(), cells, inputs) : null;
     }
 
-    /** Whether every cell lies inside ring {@code ring}. */
-    static boolean fits(int[] cells, int ring) {
-        for (int i : cells) if (CraftGrid.ringOf(i / HandGrid.SIZE, i % HandGrid.SIZE) > ring) return false;
-        return true;
+    static boolean fits(int[] cells) {
+        int occupied = 0;
+        for (int cell : cells) {
+            if (cell < 0 || cell >= HandGrid.SIZE * HandGrid.SIZE || (occupied & (1 << cell)) != 0) return false;
+            occupied |= 1 << cell;
+        }
+        return occupied != 0;
     }
 
     @Override
@@ -60,7 +61,6 @@ final class HandFill implements Leaf.Fill {
 
     @Override
     public List<Component> why() {
-        if (!reach) return List.of(Paper.tr(host.handResult().isActive() ? "fill.ring" : "hand.tip"));
         return makes > 0 ? List.of() : List.of(Paper.tr("fill.missing"));
     }
 

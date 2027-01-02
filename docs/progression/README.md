@@ -124,7 +124,9 @@ A new character who knows how to make something can make it. The same rule cover
 fitting, formation, upgrades, repair, operation and credit for the result. It follows the work from a
 recipe search and preview through the server check to delivery, whether the operator is a player, an
 assigned worker or a powered machine. A visitor can use a finished bench. A builder can fit the next
-cell as soon as the bench supports it and they can pay in gem beads.
+cell as soon as the bench supports it and they can pay in gem beads. Both inventories and the ME
+Crafting Terminal accept 3×3 hand patterns from the start. Joinery and Fine Work save time in the
+inventory. The stump makes instant batches and specialist stations keep their own recipes.
 
 - **Show the obstacle.** A missing tool, a cold hearth, the wrong fluid, an unlearned pattern, a locked
   school, an absent drive or a gap in the frame is something a player can fix. Keep the genuine world,

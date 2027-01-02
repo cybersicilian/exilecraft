@@ -346,19 +346,21 @@ in #37. Items without an `isValidRepairItem` material need a data-driven repair 
 
 ## Crafting at Act 0 (issue #20)
 
-`crafting/` (registered by `CraftingRegistry.init`). You start with no grid of your own (Ian, 2026-12-02): vanilla's 2x2
-is shut, and `inventory/HandGrid` starts at ring 0, drawn blocked, until Construction's Joinery opens it 2x2 and Fine
-Work 3x3 (`hand_grid.ring` grants). The first bench is a knife used on the top of a log, which turns it into that
+`crafting/` (registered by `CraftingRegistry.init`).
+Both inventories provide a 3×3 hand grid through `inventory/HandGrid` from the start. The duplicate
+vanilla 2×2 stays shut. Setup takes six ticks, plus four per ingredient. Joinery cuts that to two per
+ingredient and Fine Work to one (`hand_grid.ticks_saved`). AE2 uses the same hand recipe assignments.
+Use a knife on the top of a log to turn it into that
 wood's crafting stump (`LogStumps`; the knife's side is Exile Tinkers' `act0/StumpCut`; the stump has no recipe and
 drops itself). One stump block
 per wood (`CraftingRegistry.WOODS`; assets and data from `tools/gen_crafting_stumps.py`). The stump is worked in the
 world, not in a menu: its 3x3 grid is inlaid on its top (`StumpRenderer`), starting with the 2x2.
 
 - Use an owned cell with an item to lay one on it (sneak: the whole stack); with an empty hand to take it back.
-- Sneak-use a bare cell to inlay it with coins (ring 3: 3 of `#exile_core:coins/garnet`); it must touch an owned
+- Sneak-use a bare cell to inlay it with 10 Garnet Beads (ring 3, `#exile_core:coins/garnet`); it must touch an owned
   cell (`CraftGrid` in `libs/exile-rules`). The cells stay on the item when the stump is broken (`exile_core:craft_cells`).
 - Use a side to work the recipe on the grid (sneak with an empty hand: as many as the grid allows); the result floats
-  over the grid while it matches. Every craft trains the station's skill (Construction) through `ExileXp`.
+  over the grid while it matches. Each stump craft trains Construction through `ExileXp`.
 - With nothing laid out, using a side stands the recipe-card rack up on the stump (`CardRack`, a `WorldBoard`: no
   screen opens): cards lit when everything is in your inventory or containers within 4 blocks, in shade when one
   ingredient short. Point at a card and it ghosts on the grid; use it to lay a set out on the owned cells

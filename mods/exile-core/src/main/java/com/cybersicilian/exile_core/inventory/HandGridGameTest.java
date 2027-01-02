@@ -24,7 +24,9 @@ public final class HandGridGameTest {
         var player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "split_grid"));
         var menu = new ExileInventoryMenu(1, player.getInventory(), List.of());
         HandGrid grid = menu.handGrid();
-        grid.dataSlots().getFirst().set(2); // simulate the unlocked ring without granting perks
+        h.assertTrue(menu.handCells().size() == 9 && menu.handResult().isActive()
+                && menu.handCells().stream().allMatch(slot -> slot.isActive() && slot.mayPlace(new ItemStack(Items.OAK_PLANKS))),
+                "all nine cells work without a perk");
         int top = ExileInventoryMenu.CRAFT, bottom = top + HandGrid.SIZE;
         int before = menu.getStateId();
         menu.setCarried(new ItemStack(Items.OAK_PLANKS, 5));
@@ -40,7 +42,11 @@ public final class HandGridGameTest {
         h.assertTrue(!menu.handResult().mayPickup(player), "the split must not bypass the work timer");
         menu.clicked(top, 1, ClickType.PICKUP, player);
         h.assertTrue(menu.getStateId() == before + 1 && menu.getCarried().isEmpty(), "same output needs no packet");
-        grid.dataSlots().get(1).set(grid.ticksNeeded());
+        int ticks = grid.ticksNeeded();
+        for (int i = 1; i < ticks; i++) grid.tick();
+        h.assertTrue(!grid.ready(), "wait for the last tick");
+        grid.tick();
+        h.assertTrue(grid.ready(), "work complete without training");
         menu.clicked(ExileInventoryMenu.RESULT, 0, ClickType.PICKUP, player);
         h.assertTrue(menu.getCarried().is(Items.STICK) && menu.getSlot(top).getItem().getCount() == 2
                 && menu.getSlot(bottom).getItem().getCount() == 1, "take exactly one craft");

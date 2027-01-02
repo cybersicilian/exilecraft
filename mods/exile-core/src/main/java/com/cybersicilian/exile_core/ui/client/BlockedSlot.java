@@ -11,7 +11,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 /**
  * A slot you don't have yet, shown in its place and blocked out: the well filled level with the panel and a
  * dot left in it, so every slot you can grow into is visible and none reads as usable. One look for the inventory's pack
- * rows, its accessory places, your own grid's other cells, and locked rows in any screen. An armour place your body
+ * rows, its accessory places, and locked rows in any screen. An armour place your body
  * takes nothing in is blocked the same way and struck out over its outline ({@link #strike}). The sprite is drawn by
  * {@code tools/gui/dusk_textures.py}.
  */

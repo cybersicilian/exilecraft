@@ -33,9 +33,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Crafting by grid (design: Crafting, The grid; issues #20, #700): you start with no grid of your own; a knife on the
- * top of a log makes it a crafting stump ({@link LogStumps}), and the stump's 2x2 grows to 3x3 a coin-bought cell at a time; the workbench, engineering bench
- * and grand assembly table grow on to 4x4, 5x5 and 6x6, and recipes up to 6x6 ({@code exile_core:shaped}) need them. Recipes are assigned to stations by
+ * The inventory handles one 3x3 hand craft at a time. A knife on a log makes a crafting stump
+ * ({@link LogStumps}) for instant batches. Its 2x2 grows to 3x3 one inlaid cell at a time. The workbench,
+ * engineering bench and grand assembly table support 4x4, 5x5 and 6x6. Recipes are assigned to stations by
  * data ({@link StationAssignments}), and the recipe-card rack crafts from storage in reach ({@link RecipeRack}).
  * Registered from ExileCore's constructor with one call.
  */

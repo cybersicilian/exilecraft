@@ -11,8 +11,8 @@ import java.util.List;
  */
 public final class CraftGrid {
     public static final int MAX = 6;
-    /** Your own grid (the inventory's): none at the start (Ian 2026-12-02); perks open whole rings up to {@link #HAND_MAX}. */
-    public static final int HAND_START = 0, HAND_MAX = 3;
+    /** Full hand-sized patterns fit the inventory from the first day. Stations still own their recipes. */
+    public static final int HAND_MAX = 3;
     /**
      * The Sophisticated Backpacks crafting upgrade (Ian 2026-11-28, #96): a whole square, 2x2 as made and 4x4 once
      * upgraded. It buys no cells; {@link #square} is its grid.
@@ -45,7 +45,13 @@ public final class CraftGrid {
 
     /** How long your own grid takes to make a recipe of {@code ingredients} items, in ticks (10 for one, 42 for nine). */
     public static int handTicks(int ingredients) {
-        return HAND_BASE_TICKS + HAND_TICKS_PER_INGREDIENT * Math.max(1, ingredients);
+        return handTicks(ingredients, 0);
+    }
+
+    /** Practice saves time on each ingredient while preserving the base setup and at least one tick per piece. */
+    public static int handTicks(int ingredients, int ticksSaved) {
+        int perItem = HAND_TICKS_PER_INGREDIENT - Math.clamp(ticksSaved, 0, HAND_TICKS_PER_INGREDIENT - 1);
+        return HAND_BASE_TICKS + perItem * Math.max(1, ingredients);
     }
 
     /** The ring a cell belongs to: ring n is the cells of the n x n square that are not in the (n-1) x (n-1). */
@@ -131,11 +137,6 @@ public final class CraftGrid {
         List<int[]> out = new ArrayList<>();
         for (int r = 0; r < MAX; r++) for (int c = 0; c < MAX; c++) if (owns(r, c)) out.add(new int[]{r, c});
         return out;
-    }
-
-    /** Your own grid's ring with {@code granted} rings from perks (Construction's carpentry): 0 until one opens it. */
-    public static int handRing(int granted) {
-        return Math.min(HAND_MAX, HAND_START + Math.max(0, granted));
     }
 
     /** The backpack crafting upgrade's side: {@link #BACKPACK_START}, or {@link #BACKPACK_MAX} once upgraded. */
