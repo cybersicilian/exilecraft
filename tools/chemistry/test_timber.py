@@ -30,6 +30,19 @@ class Timber(unittest.TestCase):
             for s in paid:
                 self.assertEqual(paid[s] * count, sum(n*self.bills[i].get(s, 0) for i,n in inputs.items()), product)
 
+    def test_hardware(self):
+        b = self.bills
+        window = b["mcwwindows:window_base"]
+        for style in ("centre_bar", "half_bar"):
+            self.assertEqual(b["mcwwindows:window_" + style + "_base"], window)
+        for symbol, amount in window.items():
+            self.assertEqual(amount * 4, b["minecraft:glass"].get(symbol, 0)
+                             + 8 * b["minecraft:stick"].get(symbol, 0))
+        for kind, sticks in (("door", 7), ("drawer", 4)):
+            bill = b["mcwfurnitures:cabinet_" + kind]
+            self.assertEqual(bill["Fe"], b["minecraft:iron_nugget"]["Fe"])
+            self.assertEqual(bill["C"], b["minecraft:chest"]["C"] + sticks * b["minecraft:stick"]["C"])
+
     def test_live_swap(self):
         key = "everycomp:hc/aether/skyroot_bench"
         def swap(form):

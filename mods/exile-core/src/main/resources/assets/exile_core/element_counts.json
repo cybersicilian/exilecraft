@@ -8891,180 +8891,822 @@
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/aether/skyroot_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/aether/skyroot_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/aether/skyroot_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/aether/stripped_skyroot_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/aether/stripped_skyroot_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/aether/stripped_skyroot_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/aether/stripped_skyroot_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/alexscaves/pewen_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/alexscaves/pewen_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/alexscaves/pewen_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/alexscaves/pewen_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/alexscaves/stripped_pewen_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/alexscaves/stripped_pewen_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/alexscaves/stripped_pewen_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/alexscaves/stripped_pewen_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/alexscaves/stripped_thornwood_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/alexscaves/stripped_thornwood_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/alexscaves/stripped_thornwood_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/alexscaves/stripped_thornwood_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/alexscaves/thornwood_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/alexscaves/thornwood_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/alexscaves/thornwood_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/alexscaves/thornwood_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/alpinewhispers/arolla_pine_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/alpinewhispers/arolla_pine_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/alpinewhispers/arolla_pine_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/alpinewhispers/stripped_arolla_pine_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/alpinewhispers/stripped_arolla_pine_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/alpinewhispers/stripped_arolla_pine_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/alpinewhispers/stripped_arolla_pine_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/autumnity/maple_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/autumnity/maple_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/autumnity/maple_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/autumnity/maple_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/autumnity/stripped_maple_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/autumnity/stripped_maple_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/autumnity/stripped_maple_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/autumnity/stripped_maple_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/beachparty/palm_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/beachparty/palm_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/beachparty/palm_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/beachparty/palm_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/beachparty/stripped_palm_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/beachparty/stripped_palm_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/beachparty/stripped_palm_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/beachparty/stripped_palm_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/bloomingnature/aspen_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/bloomingnature/aspen_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/aspen_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/aspen_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/bloomingnature/baobab_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/bloomingnature/baobab_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/baobab_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/baobab_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/bloomingnature/chestnut_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/bloomingnature/chestnut_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/chestnut_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/chestnut_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/bloomingnature/cypress_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/bloomingnature/cypress_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/cypress_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/cypress_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/bloomingnature/ebony_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/bloomingnature/ebony_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/ebony_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/ebony_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/bloomingnature/fan_palm_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/bloomingnature/fan_palm_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/fan_palm_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/fan_palm_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/bloomingnature/fir_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/bloomingnature/fir_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/fir_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/fir_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/bloomingnature/larch_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/bloomingnature/larch_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/larch_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/larch_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/bloomingnature/stripped_aspen_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/bloomingnature/stripped_aspen_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_aspen_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_aspen_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/bloomingnature/stripped_baobab_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_baobab_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_baobab_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_baobab_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/bloomingnature/stripped_chestnut_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/bloomingnature/stripped_chestnut_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_chestnut_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_chestnut_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/bloomingnature/stripped_cypress_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_cypress_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_cypress_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_cypress_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/bloomingnature/stripped_ebony_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/bloomingnature/stripped_ebony_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_ebony_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_ebony_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/bloomingnature/stripped_fan_palm_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_fan_palm_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_fan_palm_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_fan_palm_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/bloomingnature/stripped_fir_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/bloomingnature/stripped_fir_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_fir_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_fir_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/bloomingnature/stripped_larch_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_larch_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_larch_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_larch_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/bloomingnature/stripped_swamp_cypress_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/bloomingnature/stripped_swamp_cypress_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_swamp_cypress_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_swamp_cypress_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/bloomingnature/stripped_swamp_oak_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_swamp_oak_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_swamp_oak_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/stripped_swamp_oak_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/bloomingnature/swamp_cypress_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/bloomingnature/swamp_cypress_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/swamp_cypress_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/swamp_cypress_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/bloomingnature/swamp_oak_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/bloomingnature/swamp_oak_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/bloomingnature/swamp_oak_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/bloomingnature/swamp_oak_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/botania/dreamwood_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/botania/dreamwood_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/botania/dreamwood_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/botania/dreamwood_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/botania/livingwood_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/botania/livingwood_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/botania/livingwood_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/botania/livingwood_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/botania/stripped_dreamwood_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/botania/stripped_dreamwood_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/botania/stripped_dreamwood_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/botania/stripped_dreamwood_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/botania/stripped_livingwood_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/botania/stripped_livingwood_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/botania/stripped_livingwood_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/botania/stripped_livingwood_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_core/cured_coffee_table": {
     "C": "2784",
@@ -9076,460 +9718,2110 @@
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/exile_wilderness/bayberry_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/bayberry_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/bayberry_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/durian_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/exile_wilderness/durian_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/durian_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/durian_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_wilderness/fig_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/exile_wilderness/fig_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/fig_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/fig_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/guava_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/exile_wilderness/guava_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/guava_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/guava_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_wilderness/hawthorn_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/exile_wilderness/hawthorn_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/hawthorn_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/hawthorn_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/lychee_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/exile_wilderness/lychee_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/lychee_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/lychee_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_wilderness/olive_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/exile_wilderness/olive_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/olive_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/olive_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/pawpaw_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/exile_wilderness/pawpaw_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/pawpaw_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/pawpaw_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_wilderness/redwood_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/exile_wilderness/redwood_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/redwood_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/redwood_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/starfruit_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/exile_wilderness/starfruit_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/starfruit_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/starfruit_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_wilderness/stripped_bayberry_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/exile_wilderness/stripped_bayberry_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_bayberry_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_bayberry_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/stripped_durian_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_durian_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_durian_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_durian_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_wilderness/stripped_fig_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/exile_wilderness/stripped_fig_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_fig_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_fig_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/stripped_guava_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_guava_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_guava_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_guava_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_wilderness/stripped_hawthorn_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/exile_wilderness/stripped_hawthorn_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_hawthorn_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_hawthorn_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/stripped_lychee_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_lychee_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_lychee_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_lychee_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_wilderness/stripped_olive_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/exile_wilderness/stripped_olive_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_olive_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_olive_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/stripped_pawpaw_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_pawpaw_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_pawpaw_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_pawpaw_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_wilderness/stripped_redwood_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/exile_wilderness/stripped_redwood_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_redwood_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_redwood_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/stripped_starfruit_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_starfruit_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_starfruit_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_starfruit_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/exile_wilderness/stripped_windspar_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/exile_wilderness/stripped_windspar_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_windspar_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/stripped_windspar_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/exile_wilderness/windspar_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/exile_wilderness/windspar_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/exile_wilderness/windspar_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/exile_wilderness/windspar_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/expandeddelight/cinnamon_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/expandeddelight/cinnamon_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/expandeddelight/cinnamon_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/expandeddelight/cinnamon_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/expandeddelight/stripped_cinnamon_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/expandeddelight/stripped_cinnamon_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/expandeddelight/stripped_cinnamon_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/expandeddelight/stripped_cinnamon_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/fishofthieves/coconut_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/fishofthieves/coconut_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/fishofthieves/coconut_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/fishofthieves/coconut_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/fishofthieves/stripped_coconut_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/fishofthieves/stripped_coconut_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/fishofthieves/stripped_coconut_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/fishofthieves/stripped_coconut_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/fossilslegacy/calamites_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/fossilslegacy/calamites_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/fossilslegacy/calamites_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/fossilslegacy/calamites_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/fossilslegacy/lepidodendron_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/fossilslegacy/lepidodendron_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/fossilslegacy/lepidodendron_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/fossilslegacy/lepidodendron_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/fossilslegacy/sigillaria_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/fossilslegacy/sigillaria_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/fossilslegacy/sigillaria_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/fossilslegacy/sigillaria_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/fossilslegacy/stripped_calamites_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/fossilslegacy/stripped_calamites_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/fossilslegacy/stripped_calamites_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/fossilslegacy/stripped_calamites_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/fossilslegacy/stripped_lepidodendron_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/fossilslegacy/stripped_lepidodendron_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/fossilslegacy/stripped_lepidodendron_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/fossilslegacy/stripped_lepidodendron_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/fossilslegacy/stripped_sigillaria_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/fossilslegacy/stripped_sigillaria_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/fossilslegacy/stripped_sigillaria_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/fossilslegacy/stripped_sigillaria_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/goety/haunted_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/goety/haunted_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/goety/haunted_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/goety/haunted_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/goety/marsh_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/goety/marsh_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/goety/marsh_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/goety/marsh_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/goety/rotten_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/goety/rotten_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/goety/rotten_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/goety/rotten_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/goety/stripped_haunted_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/goety/stripped_haunted_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/goety/stripped_haunted_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/goety/stripped_haunted_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/goety/stripped_marsh_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/goety/stripped_marsh_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/goety/stripped_marsh_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/goety/stripped_marsh_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/goety/stripped_rotten_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/goety/stripped_rotten_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/goety/stripped_rotten_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/goety/stripped_rotten_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/goety/stripped_windswept_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/goety/stripped_windswept_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/goety/stripped_windswept_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/goety/stripped_windswept_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/goety/windswept_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/goety/windswept_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/goety/windswept_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/goety/windswept_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/hexalia/cottonwood_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/hexalia/cottonwood_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/hexalia/cottonwood_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/hexalia/cottonwood_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/hexalia/stripped_cottonwood_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/hexalia/stripped_cottonwood_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/hexalia/stripped_cottonwood_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/hexalia/stripped_cottonwood_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/hexalia/stripped_willow_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/hexalia/stripped_willow_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/hexalia/stripped_willow_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/hexalia/stripped_willow_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/hexalia/willow_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/hexalia/willow_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/hexalia/willow_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/hexalia/willow_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/meadow/pine_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/meadow/pine_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/meadow/pine_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/meadow/stripped_pine_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/meadow/stripped_pine_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/meadow/stripped_pine_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/meadow/stripped_pine_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/quark/ancient_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/quark/ancient_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/quark/ancient_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/quark/ancient_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/quark/azalea_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/quark/azalea_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/quark/azalea_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/quark/azalea_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/quark/stripped_ancient_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/quark/stripped_ancient_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/quark/stripped_ancient_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/quark/stripped_ancient_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/quark/stripped_azalea_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/quark/stripped_azalea_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/quark/stripped_azalea_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/quark/stripped_azalea_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/spawn/date_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/spawn/date_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/spawn/date_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/spawn/date_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/spawn/rotten_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/spawn/rotten_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/spawn/rotten_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/spawn/rotten_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/spawn/stripped_date_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/spawn/stripped_date_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/spawn/stripped_date_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/spawn/stripped_date_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/spawn/stripped_rotten_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/spawn/stripped_rotten_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/spawn/stripped_rotten_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/spawn/stripped_rotten_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/tconstruct/bloodshroom_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/tconstruct/bloodshroom_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/tconstruct/bloodshroom_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/tconstruct/bloodshroom_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/tconstruct/greenheart_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/tconstruct/greenheart_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/tconstruct/greenheart_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/tconstruct/greenheart_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/tconstruct/skyroot_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/tconstruct/skyroot_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/tconstruct/skyroot_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/tconstruct/skyroot_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/tconstruct/stripped_bloodshroom_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/tconstruct/stripped_bloodshroom_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/tconstruct/stripped_bloodshroom_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/tconstruct/stripped_bloodshroom_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/tconstruct/stripped_greenheart_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/tconstruct/stripped_greenheart_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/tconstruct/stripped_greenheart_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/tconstruct/stripped_greenheart_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/tconstruct/stripped_skyroot_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/tconstruct/stripped_skyroot_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/tconstruct/stripped_skyroot_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/tconstruct/stripped_skyroot_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/the_sift/ash_willow_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/the_sift/ash_willow_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/the_sift/ash_willow_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/the_sift/ash_willow_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/the_sift/overgrown_willow_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/the_sift/overgrown_willow_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/the_sift/overgrown_willow_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/the_sift/overgrown_willow_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/the_sift/stripped_ash_willow_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/the_sift/stripped_ash_willow_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/the_sift/stripped_ash_willow_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/the_sift/stripped_ash_willow_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/the_sift/stripped_overgrown_willow_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/the_sift/stripped_overgrown_willow_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/the_sift/stripped_overgrown_willow_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/the_sift/stripped_overgrown_willow_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/trailandtales_delight/crystal_wood_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/trailandtales_delight/crystal_wood_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/trailandtales_delight/crystal_wood_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/trailandtales_delight/crystal_wood_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/trailandtales_delight/stripped_crystal_wood_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/trailandtales_delight/stripped_crystal_wood_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/trailandtales_delight/stripped_crystal_wood_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/trailandtales_delight/stripped_crystal_wood_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/twilightforest/canopy_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/twilightforest/canopy_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/canopy_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/canopy_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/twilightforest/dark_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/twilightforest/dark_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/dark_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/dark_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/twilightforest/mining_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/twilightforest/mining_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/mining_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/mining_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/twilightforest/sorting_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/twilightforest/sorting_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/sorting_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/sorting_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/twilightforest/stripped_canopy_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/twilightforest/stripped_canopy_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_canopy_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_canopy_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/twilightforest/stripped_dark_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/twilightforest/stripped_dark_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_dark_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_dark_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/twilightforest/stripped_mining_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/twilightforest/stripped_mining_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_mining_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_mining_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/twilightforest/stripped_sorting_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/twilightforest/stripped_sorting_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_sorting_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_sorting_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/twilightforest/stripped_time_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/twilightforest/stripped_time_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_time_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_time_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/twilightforest/stripped_transformation_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/twilightforest/stripped_transformation_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_transformation_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_transformation_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/twilightforest/stripped_twilight_oak_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/twilightforest/stripped_twilight_oak_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_twilight_oak_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/stripped_twilight_oak_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/twilightforest/time_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/twilightforest/time_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/time_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/time_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/twilightforest/transformation_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/twilightforest/transformation_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/transformation_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/transformation_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/twilightforest/twilight_oak_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/twilightforest/twilight_oak_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/twilightforest/twilight_oak_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/twilightforest/twilight_oak_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/undergarden/grongle_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/undergarden/grongle_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/undergarden/grongle_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/undergarden/grongle_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/undergarden/smogstem_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/undergarden/smogstem_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/undergarden/smogstem_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/undergarden/smogstem_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/undergarden/stripped_grongle_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/undergarden/stripped_grongle_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/undergarden/stripped_grongle_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/undergarden/stripped_grongle_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/undergarden/stripped_smogstem_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/undergarden/stripped_smogstem_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/undergarden/stripped_smogstem_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/undergarden/stripped_smogstem_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/undergarden/stripped_wigglewood_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/undergarden/stripped_wigglewood_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/undergarden/stripped_wigglewood_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/undergarden/stripped_wigglewood_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/undergarden/wigglewood_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/undergarden/wigglewood_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/undergarden/wigglewood_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/undergarden/wigglewood_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/vampirism/cursed_spruce_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/vampirism/cursed_spruce_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/vampirism/cursed_spruce_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/vampirism/cursed_spruce_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/vampirism/dark_spruce_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
+  },
+  "everycomp:mcfur/vampirism/dark_spruce_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/vampirism/dark_spruce_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/vampirism/dark_spruce_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/vampirism/stripped_cursed_spruce_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
   },
+  "everycomp:mcfur/vampirism/stripped_cursed_spruce_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/vampirism/stripped_cursed_spruce_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/vampirism/stripped_cursed_spruce_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/vampirism/stripped_dark_spruce_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/vampirism/stripped_dark_spruce_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/vampirism/stripped_dark_spruce_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/vampirism/stripped_dark_spruce_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcfur/werewolves/jacaranda_coffee_table": {
     "C": "2784",
     "H": "4640",
     "O": "2320"
   },
+  "everycomp:mcfur/werewolves/jacaranda_double_wardrobe": {
+    "C": "6408",
+    "H": "10680",
+    "O": "5340",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/werewolves/jacaranda_modern_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/werewolves/jacaranda_wardrobe": {
+    "C": "5904",
+    "H": "9840",
+    "O": "4920",
+    "Fe": "256/9"
+  },
   "everycomp:mcfur/werewolves/stripped_jacaranda_coffee_table": {
     "C": "2736",
     "H": "4560",
     "O": "2280"
+  },
+  "everycomp:mcfur/werewolves/stripped_jacaranda_double_wardrobe": {
+    "C": "6324",
+    "H": "10540",
+    "O": "5270",
+    "Fe": "512/9"
+  },
+  "everycomp:mcfur/werewolves/stripped_jacaranda_modern_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
+  },
+  "everycomp:mcfur/werewolves/stripped_jacaranda_wardrobe": {
+    "C": "5808",
+    "H": "9680",
+    "O": "4840",
+    "Fe": "256/9"
   },
   "everycomp:mcr/aether/skyroot_attic_roof": {
     "C": "2400",
@@ -15945,6 +18237,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/aether/skyroot_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/aether/skyroot_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -15955,10 +18253,70 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/aether/skyroot_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/aether/skyroot_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/aether/skyroot_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/aether/skyroot_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/aether/skyroot_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/aether/skyroot_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/aether/skyroot_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/aether/stripped_skyroot_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/aether/stripped_skyroot_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/aether/stripped_skyroot_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/aether/stripped_skyroot_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/alexscaves/pewen_blinds": {
     "C": "576",
@@ -15970,6 +18328,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/alexscaves/pewen_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/alexscaves/pewen_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -15980,10 +18344,94 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/alexscaves/pewen_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/pewen_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/alexscaves/pewen_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/alexscaves/pewen_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/pewen_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/pewen_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/pewen_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/stripped_pewen_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/stripped_pewen_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/stripped_pewen_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/stripped_pewen_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/stripped_thornwood_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/stripped_thornwood_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/stripped_thornwood_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/stripped_thornwood_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/alexscaves/thornwood_blinds": {
     "C": "576",
@@ -15995,6 +18443,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/alexscaves/thornwood_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/alexscaves/thornwood_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16005,10 +18459,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/alexscaves/thornwood_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/thornwood_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/alexscaves/thornwood_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/alexscaves/thornwood_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/thornwood_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/thornwood_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/alexscaves/thornwood_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/alpinewhispers/arolla_pine_blinds": {
     "C": "576",
@@ -16020,6 +18510,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/alpinewhispers/arolla_pine_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/alpinewhispers/arolla_pine_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16030,10 +18526,64 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/alpinewhispers/arolla_pine_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/alpinewhispers/arolla_pine_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/alpinewhispers/arolla_pine_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/alpinewhispers/arolla_pine_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/alpinewhispers/arolla_pine_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/alpinewhispers/arolla_pine_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/alpinewhispers/stripped_arolla_pine_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/alpinewhispers/stripped_arolla_pine_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/alpinewhispers/stripped_arolla_pine_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/alpinewhispers/stripped_arolla_pine_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/ars_nouveau/archwood_blinds": {
     "C": "576",
@@ -16045,10 +18595,34 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/ars_nouveau/archwood_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/ars_nouveau/archwood_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/ars_nouveau/archwood_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/ars_nouveau/archwood_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/ars_nouveau/archwood_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
   },
   "everycomp:mcw/autumnity/maple_blinds": {
     "C": "576",
@@ -16060,6 +18634,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/autumnity/maple_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/autumnity/maple_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16070,10 +18650,70 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/autumnity/maple_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/autumnity/maple_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/autumnity/maple_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/autumnity/maple_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/autumnity/maple_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/autumnity/maple_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/autumnity/maple_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/autumnity/stripped_maple_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/autumnity/stripped_maple_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/autumnity/stripped_maple_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/autumnity/stripped_maple_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/beachparty/palm_blinds": {
     "C": "576",
@@ -16085,6 +18725,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/beachparty/palm_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/beachparty/palm_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16095,10 +18741,70 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/beachparty/palm_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/beachparty/palm_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/beachparty/palm_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/beachparty/palm_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/beachparty/palm_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/beachparty/palm_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/beachparty/palm_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/beachparty/stripped_palm_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/beachparty/stripped_palm_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/beachparty/stripped_palm_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/beachparty/stripped_palm_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/bloomingnature/aspen_blinds": {
     "C": "576",
@@ -16110,6 +18816,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/bloomingnature/aspen_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/aspen_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16120,10 +18832,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/bloomingnature/aspen_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/aspen_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/aspen_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/bloomingnature/aspen_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/aspen_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/aspen_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/aspen_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/bloomingnature/baobab_blinds": {
     "C": "576",
@@ -16135,6 +18883,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/bloomingnature/baobab_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/baobab_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16145,10 +18899,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/bloomingnature/baobab_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/baobab_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/baobab_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/bloomingnature/baobab_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/baobab_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/baobab_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/baobab_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/bloomingnature/chestnut_blinds": {
     "C": "576",
@@ -16160,6 +18950,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/bloomingnature/chestnut_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/chestnut_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16170,10 +18966,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/bloomingnature/chestnut_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/chestnut_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/chestnut_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/bloomingnature/chestnut_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/chestnut_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/chestnut_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/chestnut_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/bloomingnature/cypress_blinds": {
     "C": "576",
@@ -16185,6 +19017,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/bloomingnature/cypress_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/cypress_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16195,10 +19033,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/bloomingnature/cypress_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/cypress_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/cypress_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/bloomingnature/cypress_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/cypress_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/cypress_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/cypress_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/bloomingnature/ebony_blinds": {
     "C": "576",
@@ -16210,6 +19084,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/bloomingnature/ebony_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/ebony_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16220,10 +19100,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/bloomingnature/ebony_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/ebony_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/ebony_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/bloomingnature/ebony_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/ebony_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/ebony_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/ebony_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/bloomingnature/fan_palm_blinds": {
     "C": "576",
@@ -16235,6 +19151,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/bloomingnature/fan_palm_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/fan_palm_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16245,10 +19167,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/bloomingnature/fan_palm_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/fan_palm_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/fan_palm_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/bloomingnature/fan_palm_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/fan_palm_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/fan_palm_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/fan_palm_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/bloomingnature/fir_blinds": {
     "C": "576",
@@ -16260,6 +19218,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/bloomingnature/fir_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/fir_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16270,10 +19234,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/bloomingnature/fir_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/fir_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/fir_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/bloomingnature/fir_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/fir_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/fir_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/fir_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/bloomingnature/larch_blinds": {
     "C": "576",
@@ -16285,6 +19285,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/bloomingnature/larch_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/larch_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16295,10 +19301,286 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/bloomingnature/larch_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/larch_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/larch_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/bloomingnature/larch_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/larch_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/larch_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/larch_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_aspen_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_aspen_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_aspen_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_aspen_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_baobab_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_baobab_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_baobab_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_baobab_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_chestnut_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_chestnut_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_chestnut_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_chestnut_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_cypress_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_cypress_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_cypress_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_cypress_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_ebony_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_ebony_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_ebony_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_ebony_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_fan_palm_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_fan_palm_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_fan_palm_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_fan_palm_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_fir_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_fir_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_fir_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_fir_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_larch_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_larch_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_larch_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_larch_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_swamp_cypress_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_swamp_cypress_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_swamp_cypress_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_swamp_cypress_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_swamp_oak_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_swamp_oak_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_swamp_oak_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/stripped_swamp_oak_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/bloomingnature/swamp_cypress_blinds": {
     "C": "576",
@@ -16310,6 +19592,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/bloomingnature/swamp_cypress_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/swamp_cypress_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16320,10 +19608,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/bloomingnature/swamp_cypress_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/swamp_cypress_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/swamp_cypress_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/bloomingnature/swamp_cypress_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/swamp_cypress_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/swamp_cypress_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/swamp_cypress_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/bloomingnature/swamp_oak_blinds": {
     "C": "576",
@@ -16335,6 +19659,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/bloomingnature/swamp_oak_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/swamp_oak_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16345,10 +19675,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/bloomingnature/swamp_oak_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/swamp_oak_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/bloomingnature/swamp_oak_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/bloomingnature/swamp_oak_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/swamp_oak_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/swamp_oak_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/bloomingnature/swamp_oak_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/botania/dreamwood_blinds": {
     "C": "576",
@@ -16360,6 +19726,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/botania/dreamwood_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/botania/dreamwood_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16370,10 +19742,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/botania/dreamwood_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/dreamwood_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/botania/dreamwood_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/botania/dreamwood_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/dreamwood_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/dreamwood_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/dreamwood_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/botania/livingwood_blinds": {
     "C": "576",
@@ -16385,6 +19793,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/botania/livingwood_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/botania/livingwood_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16395,20 +19809,134 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/botania/livingwood_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/livingwood_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/botania/livingwood_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/botania/livingwood_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/livingwood_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/livingwood_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/livingwood_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/stripped_dreamwood_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/stripped_dreamwood_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/stripped_dreamwood_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/stripped_dreamwood_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/stripped_livingwood_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/stripped_livingwood_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/stripped_livingwood_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/botania/stripped_livingwood_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/deeperdarker/bloom_louvered_shutter": {
     "C": "192",
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/deeperdarker/bloom_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/deeperdarker/bloom_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/deeperdarker/bloom_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/deeperdarker/bloom_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/deeperdarker/bloom_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_core/cured_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_core/cured_log_parapet": {
     "C": "672",
@@ -16420,10 +19948,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_core/cured_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_core/cured_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_core/cured_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_core/cured_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_core/cured_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_core/cured_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_core/cured_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/bayberry_blinds": {
     "C": "576",
@@ -16435,6 +19999,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/bayberry_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/bayberry_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16445,10 +20015,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/bayberry_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/bayberry_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/bayberry_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/bayberry_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/bayberry_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/bayberry_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/bayberry_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/durian_blinds": {
     "C": "576",
@@ -16460,6 +20066,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/durian_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/durian_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16470,10 +20082,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/durian_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/durian_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/durian_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/durian_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/durian_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/durian_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/durian_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/fig_blinds": {
     "C": "576",
@@ -16485,6 +20133,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/fig_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/fig_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16495,10 +20149,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/fig_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/fig_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/fig_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/fig_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/fig_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/fig_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/fig_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/guava_blinds": {
     "C": "576",
@@ -16510,6 +20200,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/guava_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/guava_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16520,10 +20216,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/guava_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/guava_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/guava_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/guava_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/guava_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/guava_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/guava_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/hawthorn_blinds": {
     "C": "576",
@@ -16535,6 +20267,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/hawthorn_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/hawthorn_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16545,10 +20283,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/hawthorn_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/hawthorn_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/hawthorn_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/hawthorn_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/hawthorn_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/hawthorn_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/hawthorn_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/lychee_blinds": {
     "C": "576",
@@ -16560,6 +20334,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/lychee_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/lychee_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16570,10 +20350,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/lychee_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/lychee_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/lychee_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/lychee_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/lychee_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/lychee_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/lychee_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/olive_blinds": {
     "C": "576",
@@ -16585,6 +20401,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/olive_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/olive_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16595,10 +20417,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/olive_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/olive_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/olive_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/olive_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/olive_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/olive_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/olive_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/pawpaw_blinds": {
     "C": "576",
@@ -16610,6 +20468,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/pawpaw_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/pawpaw_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16620,10 +20484,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/pawpaw_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/pawpaw_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/pawpaw_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/pawpaw_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/pawpaw_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/pawpaw_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/pawpaw_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/redwood_blinds": {
     "C": "576",
@@ -16635,6 +20535,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/redwood_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/redwood_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16645,10 +20551,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/redwood_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/redwood_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/redwood_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/redwood_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/redwood_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/redwood_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/redwood_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/starfruit_blinds": {
     "C": "576",
@@ -16660,6 +20602,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/starfruit_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/starfruit_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16670,10 +20618,310 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/starfruit_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/starfruit_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/starfruit_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/starfruit_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/starfruit_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/starfruit_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/starfruit_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_bayberry_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_bayberry_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_bayberry_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_bayberry_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_durian_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_durian_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_durian_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_durian_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_fig_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_fig_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_fig_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_fig_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_guava_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_guava_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_guava_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_guava_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_hawthorn_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_hawthorn_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_hawthorn_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_hawthorn_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_lychee_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_lychee_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_lychee_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_lychee_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_olive_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_olive_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_olive_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_olive_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_pawpaw_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_pawpaw_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_pawpaw_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_pawpaw_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_redwood_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_redwood_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_redwood_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_redwood_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_starfruit_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_starfruit_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_starfruit_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_starfruit_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_windspar_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_windspar_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_windspar_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/stripped_windspar_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/exile_wilderness/windspar_blinds": {
     "C": "576",
@@ -16685,6 +20933,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/exile_wilderness/windspar_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/windspar_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16695,10 +20949,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/exile_wilderness/windspar_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/windspar_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/exile_wilderness/windspar_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/exile_wilderness/windspar_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/windspar_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/windspar_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/exile_wilderness/windspar_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/expandeddelight/cinnamon_blinds": {
     "C": "576",
@@ -16710,6 +21000,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/expandeddelight/cinnamon_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/expandeddelight/cinnamon_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16720,10 +21016,70 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/expandeddelight/cinnamon_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/expandeddelight/cinnamon_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/expandeddelight/cinnamon_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/expandeddelight/cinnamon_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/expandeddelight/cinnamon_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/expandeddelight/cinnamon_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/expandeddelight/cinnamon_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/expandeddelight/stripped_cinnamon_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/expandeddelight/stripped_cinnamon_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/expandeddelight/stripped_cinnamon_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/expandeddelight/stripped_cinnamon_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/fishofthieves/coconut_blinds": {
     "C": "576",
@@ -16735,6 +21091,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/fishofthieves/coconut_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/fishofthieves/coconut_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16745,10 +21107,70 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/fishofthieves/coconut_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/fishofthieves/coconut_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/fishofthieves/coconut_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/fishofthieves/coconut_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/fishofthieves/coconut_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/fishofthieves/coconut_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/fishofthieves/coconut_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/fishofthieves/stripped_coconut_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/fishofthieves/stripped_coconut_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/fishofthieves/stripped_coconut_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/fishofthieves/stripped_coconut_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/fossilslegacy/calamites_blinds": {
     "C": "576",
@@ -16760,6 +21182,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/fossilslegacy/calamites_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/fossilslegacy/calamites_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16770,10 +21198,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/fossilslegacy/calamites_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/calamites_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/fossilslegacy/calamites_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/fossilslegacy/calamites_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/calamites_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/calamites_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/calamites_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/fossilslegacy/lepidodendron_blinds": {
     "C": "576",
@@ -16785,6 +21249,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/fossilslegacy/lepidodendron_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/fossilslegacy/lepidodendron_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16795,10 +21265,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/fossilslegacy/lepidodendron_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/lepidodendron_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/fossilslegacy/lepidodendron_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/fossilslegacy/lepidodendron_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/lepidodendron_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/lepidodendron_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/lepidodendron_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/fossilslegacy/sigillaria_blinds": {
     "C": "576",
@@ -16810,6 +21316,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/fossilslegacy/sigillaria_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/fossilslegacy/sigillaria_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16820,10 +21332,118 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/fossilslegacy/sigillaria_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/sigillaria_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/fossilslegacy/sigillaria_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/fossilslegacy/sigillaria_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/sigillaria_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/sigillaria_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/sigillaria_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_calamites_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_calamites_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_calamites_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_calamites_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_lepidodendron_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_lepidodendron_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_lepidodendron_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_lepidodendron_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_sigillaria_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_sigillaria_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_sigillaria_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/fossilslegacy/stripped_sigillaria_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/garnished/sepia_blinds": {
     "C": "576",
@@ -16835,10 +21455,34 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/garnished/sepia_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/garnished/sepia_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/garnished/sepia_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/garnished/sepia_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/garnished/sepia_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
   },
   "everycomp:mcw/goety/haunted_blinds": {
     "C": "576",
@@ -16850,6 +21494,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/goety/haunted_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/goety/haunted_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16860,10 +21510,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/goety/haunted_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/haunted_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/goety/haunted_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/goety/haunted_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/haunted_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/haunted_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/haunted_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/goety/marsh_blinds": {
     "C": "576",
@@ -16875,6 +21561,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/goety/marsh_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/goety/marsh_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16885,10 +21577,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/goety/marsh_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/marsh_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/goety/marsh_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/goety/marsh_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/marsh_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/marsh_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/marsh_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/goety/rotten_blinds": {
     "C": "576",
@@ -16900,6 +21628,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/goety/rotten_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/goety/rotten_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16910,10 +21644,142 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/goety/rotten_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/rotten_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/goety/rotten_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/goety/rotten_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/rotten_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/rotten_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/rotten_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_haunted_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_haunted_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_haunted_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_haunted_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_marsh_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_marsh_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_marsh_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_marsh_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_rotten_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_rotten_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_rotten_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_rotten_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_windswept_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_windswept_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_windswept_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/stripped_windswept_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/goety/windswept_blinds": {
     "C": "576",
@@ -16925,6 +21791,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/goety/windswept_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/goety/windswept_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16935,10 +21807,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/goety/windswept_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/windswept_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/goety/windswept_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/goety/windswept_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/windswept_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/windswept_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/goety/windswept_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/hexalia/cottonwood_blinds": {
     "C": "576",
@@ -16950,6 +21858,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/hexalia/cottonwood_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/hexalia/cottonwood_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16960,10 +21874,94 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/hexalia/cottonwood_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/cottonwood_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/hexalia/cottonwood_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/hexalia/cottonwood_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/cottonwood_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/cottonwood_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/cottonwood_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/stripped_cottonwood_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/stripped_cottonwood_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/stripped_cottonwood_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/stripped_cottonwood_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/stripped_willow_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/stripped_willow_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/stripped_willow_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/stripped_willow_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/hexalia/willow_blinds": {
     "C": "576",
@@ -16975,6 +21973,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/hexalia/willow_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/hexalia/willow_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -16985,20 +21989,98 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/hexalia/willow_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/willow_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/hexalia/willow_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/hexalia/willow_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/willow_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/willow_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/hexalia/willow_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/iceandfire/dreadwood_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/iceandfire/dreadwood_log_parapet": {
     "C": "672",
     "H": "1120",
     "O": "560"
   },
+  "everycomp:mcw/iceandfire/dreadwood_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/iceandfire/dreadwood_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/iceandfire/dreadwood_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/iceandfire/dreadwood_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/iceandfire/dreadwood_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/iceandfire/dreadwood_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/iceandfire/dreadwood_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/meadow/pine_blinds": {
     "C": "576",
@@ -17010,6 +22092,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/meadow/pine_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/meadow/pine_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17020,40 +22108,232 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/meadow/pine_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/meadow/pine_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/meadow/pine_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/meadow/pine_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/meadow/pine_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/meadow/pine_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/meadow/pine_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/meadow/stripped_pine_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/meadow/stripped_pine_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/meadow/stripped_pine_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/meadow/stripped_pine_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/quark/ancient_curtain_rod": {
     "C": "2784/5",
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/quark/ancient_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/quark/ancient_log_parapet": {
     "C": "672",
     "H": "1120",
     "O": "560"
+  },
+  "everycomp:mcw/quark/ancient_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/ancient_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
   },
   "everycomp:mcw/quark/ancient_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
   },
+  "everycomp:mcw/quark/ancient_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/ancient_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/ancient_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/ancient_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/quark/azalea_curtain_rod": {
     "C": "2784/5",
     "H": "928",
     "O": "464"
+  },
+  "everycomp:mcw/quark/azalea_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/quark/azalea_log_parapet": {
     "C": "672",
     "H": "1120",
     "O": "560"
   },
+  "everycomp:mcw/quark/azalea_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/azalea_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/quark/azalea_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/quark/azalea_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/azalea_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/azalea_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/azalea_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/stripped_ancient_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/stripped_ancient_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/stripped_ancient_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/stripped_ancient_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/stripped_azalea_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/stripped_azalea_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/stripped_azalea_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/quark/stripped_azalea_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/spawn/date_blinds": {
     "C": "576",
@@ -17065,6 +22345,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/spawn/date_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/spawn/date_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17075,10 +22361,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/spawn/date_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/date_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/spawn/date_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/spawn/date_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/date_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/date_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/date_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/spawn/rotten_blinds": {
     "C": "576",
@@ -17090,6 +22412,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/spawn/rotten_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/spawn/rotten_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17100,55 +22428,337 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/spawn/rotten_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/rotten_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/spawn/rotten_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/spawn/rotten_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/rotten_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/rotten_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/rotten_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/stripped_date_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/stripped_date_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/stripped_date_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/stripped_date_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/stripped_rotten_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/stripped_rotten_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/stripped_rotten_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/spawn/stripped_rotten_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/tconstruct/bloodshroom_curtain_rod": {
     "C": "2784/5",
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/tconstruct/bloodshroom_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/tconstruct/bloodshroom_log_parapet": {
     "C": "672",
     "H": "1120",
     "O": "560"
+  },
+  "everycomp:mcw/tconstruct/bloodshroom_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/bloodshroom_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
   },
   "everycomp:mcw/tconstruct/bloodshroom_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
   },
+  "everycomp:mcw/tconstruct/bloodshroom_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/bloodshroom_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/bloodshroom_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/bloodshroom_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/tconstruct/greenheart_curtain_rod": {
     "C": "2784/5",
     "H": "928",
     "O": "464"
+  },
+  "everycomp:mcw/tconstruct/greenheart_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/tconstruct/greenheart_log_parapet": {
     "C": "672",
     "H": "1120",
     "O": "560"
   },
+  "everycomp:mcw/tconstruct/greenheart_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/greenheart_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/tconstruct/greenheart_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/tconstruct/greenheart_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/greenheart_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/greenheart_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/greenheart_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/tconstruct/skyroot_curtain_rod": {
     "C": "2784/5",
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/tconstruct/skyroot_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/tconstruct/skyroot_log_parapet": {
     "C": "672",
     "H": "1120",
     "O": "560"
   },
+  "everycomp:mcw/tconstruct/skyroot_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/skyroot_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/tconstruct/skyroot_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/tconstruct/skyroot_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/skyroot_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/skyroot_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/skyroot_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_bloodshroom_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_bloodshroom_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_bloodshroom_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_bloodshroom_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_greenheart_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_greenheart_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_greenheart_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_greenheart_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_skyroot_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_skyroot_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_skyroot_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/tconstruct/stripped_skyroot_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/the_sift/ash_willow_blinds": {
     "C": "576",
@@ -17160,6 +22770,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/the_sift/ash_willow_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/the_sift/ash_willow_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17170,10 +22786,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/the_sift/ash_willow_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/ash_willow_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/the_sift/ash_willow_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/the_sift/ash_willow_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/ash_willow_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/ash_willow_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/ash_willow_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/the_sift/overgrown_willow_blinds": {
     "C": "576",
@@ -17185,6 +22837,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/the_sift/overgrown_willow_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/the_sift/overgrown_willow_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17195,10 +22853,94 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/the_sift/overgrown_willow_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/overgrown_willow_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/the_sift/overgrown_willow_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/the_sift/overgrown_willow_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/overgrown_willow_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/overgrown_willow_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/overgrown_willow_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/stripped_ash_willow_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/stripped_ash_willow_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/stripped_ash_willow_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/stripped_ash_willow_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/stripped_overgrown_willow_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/stripped_overgrown_willow_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/stripped_overgrown_willow_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/the_sift/stripped_overgrown_willow_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/trailandtales_delight/crystal_wood_blinds": {
     "C": "576",
@@ -17210,6 +22952,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/trailandtales_delight/crystal_wood_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/trailandtales_delight/crystal_wood_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17220,10 +22968,70 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/trailandtales_delight/crystal_wood_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/trailandtales_delight/crystal_wood_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/trailandtales_delight/crystal_wood_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/trailandtales_delight/crystal_wood_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/trailandtales_delight/crystal_wood_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/trailandtales_delight/crystal_wood_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/trailandtales_delight/crystal_wood_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/trailandtales_delight/stripped_crystal_wood_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/trailandtales_delight/stripped_crystal_wood_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/trailandtales_delight/stripped_crystal_wood_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/trailandtales_delight/stripped_crystal_wood_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/twilightforest/canopy_blinds": {
     "C": "576",
@@ -17235,6 +23043,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/twilightforest/canopy_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/canopy_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17245,10 +23059,40 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/twilightforest/canopy_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/canopy_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/canopy_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/twilightforest/canopy_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/canopy_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/canopy_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/twilightforest/dark_blinds": {
     "C": "576",
@@ -17260,6 +23104,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/twilightforest/dark_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/dark_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17270,10 +23120,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/twilightforest/dark_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/dark_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/dark_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/twilightforest/dark_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/dark_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/dark_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/dark_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/twilightforest/mining_blinds": {
     "C": "576",
@@ -17285,6 +23171,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/twilightforest/mining_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/mining_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17295,10 +23187,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/twilightforest/mining_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/mining_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/mining_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/twilightforest/mining_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/mining_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/mining_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/mining_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/twilightforest/sorting_blinds": {
     "C": "576",
@@ -17310,6 +23238,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/twilightforest/sorting_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/sorting_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17320,10 +23254,214 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/twilightforest/sorting_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/sorting_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/sorting_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/twilightforest/sorting_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/sorting_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/sorting_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/sorting_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_canopy_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_canopy_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_canopy_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_canopy_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_dark_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_dark_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_dark_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_dark_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_mining_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_mining_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_mining_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_mining_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_sorting_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_sorting_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_sorting_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_sorting_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_time_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_time_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_time_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_time_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_transformation_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_transformation_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_transformation_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_transformation_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_twilight_oak_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_twilight_oak_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_twilight_oak_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/stripped_twilight_oak_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/twilightforest/time_blinds": {
     "C": "576",
@@ -17335,6 +23473,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/twilightforest/time_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/time_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17345,10 +23489,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/twilightforest/time_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/time_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/time_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/twilightforest/time_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/time_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/time_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/time_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/twilightforest/transformation_blinds": {
     "C": "576",
@@ -17360,6 +23540,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/twilightforest/transformation_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/transformation_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17370,10 +23556,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/twilightforest/transformation_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/transformation_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/transformation_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/twilightforest/transformation_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/transformation_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/transformation_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/transformation_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/twilightforest/twilight_oak_blinds": {
     "C": "576",
@@ -17385,6 +23607,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/twilightforest/twilight_oak_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/twilight_oak_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17395,10 +23623,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/twilightforest/twilight_oak_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/twilight_oak_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/twilightforest/twilight_oak_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/twilightforest/twilight_oak_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/twilight_oak_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/twilight_oak_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/twilightforest/twilight_oak_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/undergarden/grongle_blinds": {
     "C": "576",
@@ -17410,6 +23674,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/undergarden/grongle_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/undergarden/grongle_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17420,10 +23690,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/undergarden/grongle_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/grongle_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/undergarden/grongle_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/undergarden/grongle_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/grongle_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/grongle_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/grongle_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/undergarden/smogstem_blinds": {
     "C": "576",
@@ -17435,6 +23741,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/undergarden/smogstem_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/undergarden/smogstem_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17445,10 +23757,118 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/undergarden/smogstem_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/smogstem_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/undergarden/smogstem_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/undergarden/smogstem_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/smogstem_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/smogstem_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/smogstem_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_grongle_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_grongle_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_grongle_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_grongle_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_smogstem_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_smogstem_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_smogstem_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_smogstem_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_wigglewood_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_wigglewood_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_wigglewood_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/stripped_wigglewood_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/undergarden/wigglewood_blinds": {
     "C": "576",
@@ -17460,6 +23880,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/undergarden/wigglewood_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/undergarden/wigglewood_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17470,10 +23896,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/undergarden/wigglewood_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/wigglewood_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/undergarden/wigglewood_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/undergarden/wigglewood_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/wigglewood_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/wigglewood_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/undergarden/wigglewood_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/vampirism/cursed_spruce_blinds": {
     "C": "576",
@@ -17485,6 +23947,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/vampirism/cursed_spruce_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/vampirism/cursed_spruce_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17495,10 +23963,46 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/vampirism/cursed_spruce_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/cursed_spruce_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/vampirism/cursed_spruce_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/vampirism/cursed_spruce_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/cursed_spruce_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/cursed_spruce_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/cursed_spruce_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
   },
   "everycomp:mcw/vampirism/dark_spruce_blinds": {
     "C": "576",
@@ -17510,6 +24014,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/vampirism/dark_spruce_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/vampirism/dark_spruce_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17520,10 +24030,94 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/vampirism/dark_spruce_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/dark_spruce_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/vampirism/dark_spruce_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/vampirism/dark_spruce_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/dark_spruce_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/dark_spruce_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/dark_spruce_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/stripped_cursed_spruce_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/stripped_cursed_spruce_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/stripped_cursed_spruce_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/stripped_cursed_spruce_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/stripped_dark_spruce_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/stripped_dark_spruce_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/stripped_dark_spruce_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/vampirism/stripped_dark_spruce_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mcw/werewolves/jacaranda_blinds": {
     "C": "576",
@@ -17535,6 +24129,12 @@
     "H": "928",
     "O": "464"
   },
+  "everycomp:mcw/werewolves/jacaranda_four_window": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
   "everycomp:mcw/werewolves/jacaranda_log_parapet": {
     "C": "672",
     "H": "1120",
@@ -17545,10 +24145,70 @@
     "H": "320",
     "O": "160"
   },
+  "everycomp:mcw/werewolves/jacaranda_plank_four_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/werewolves/jacaranda_plank_pane_window": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
   "everycomp:mcw/werewolves/jacaranda_plank_parapet": {
     "C": "1344/5",
     "H": "448",
     "O": "224"
+  },
+  "everycomp:mcw/werewolves/jacaranda_plank_window": {
+    "C": "480",
+    "H": "800",
+    "O": "912",
+    "Si": "256"
+  },
+  "everycomp:mcw/werewolves/jacaranda_plank_window2": {
+    "C": "432",
+    "H": "720",
+    "O": "872",
+    "Si": "256"
+  },
+  "everycomp:mcw/werewolves/jacaranda_window": {
+    "C": "984",
+    "H": "1640",
+    "O": "1332",
+    "Si": "256"
+  },
+  "everycomp:mcw/werewolves/jacaranda_window2": {
+    "C": "684",
+    "H": "1140",
+    "O": "1082",
+    "Si": "256"
+  },
+  "everycomp:mcw/werewolves/stripped_jacaranda_log_four_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/werewolves/stripped_jacaranda_log_window": {
+    "C": "972",
+    "H": "1620",
+    "O": "1322",
+    "Si": "256"
+  },
+  "everycomp:mcw/werewolves/stripped_jacaranda_log_window2": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
+  },
+  "everycomp:mcw/werewolves/stripped_jacaranda_pane_window": {
+    "C": "678",
+    "H": "1130",
+    "O": "1077",
+    "Si": "256"
   },
   "everycomp:mws/aether/skyroot_balcony": {
     "C": "320",
@@ -21582,6 +28242,36 @@
     "H": "80",
     "O": "40"
   },
+  "mcwfurnitures:cabinet_door": {
+    "C": "4416",
+    "H": "7360",
+    "O": "3680",
+    "Fe": "1024/9"
+  },
+  "mcwfurnitures:cabinet_drawer": {
+    "C": "3840",
+    "H": "6400",
+    "O": "3200",
+    "Fe": "1024/9"
+  },
+  "mcwwindows:window_base": {
+    "C": "384",
+    "H": "640",
+    "O": "832",
+    "Si": "256"
+  },
+  "mcwwindows:window_centre_bar_base": {
+    "C": "384",
+    "H": "640",
+    "O": "832",
+    "Si": "256"
+  },
+  "mcwwindows:window_half_bar_base": {
+    "C": "384",
+    "H": "640",
+    "O": "832",
+    "Si": "256"
+  },
   "meadow:pine_beam": {
     "C": "768",
     "H": "1280",
@@ -21710,6 +28400,11 @@
   },
   "minecraft:charcoal": {
     "C": "1024"
+  },
+  "minecraft:chest": {
+    "C": "3072",
+    "H": "5120",
+    "O": "2560"
   },
   "minecraft:clay": {
     "Al": "1024",

@@ -57,6 +57,22 @@ def add_timber(bills, items):
     if rows.keys() & bills.keys():
         raise ValueError("overlap in timber anchors")
     bills.update(rows)
+    # Macaw's four window blanks from eight sticks and a glass block. The two
+    # bar patterns convert both ways at 1:1, so inherit the exact same bill.
+    window = batch({"minecraft:stick": 8, "minecraft:glass": 1}, 4, bills)
+    if not window:
+        raise ValueError("missing window stock")
+    for style in ("base", "centre_bar_base", "half_bar_base"):
+        bills["mcwwindows:window_" + style] = window
+    # Reference chest is eight boards. The live tag still has to pass every
+    # alternative in the audit, including modded chests and crafting returns.
+    bills["minecraft:chest"] = fibre(8 * BOARD)
+    for part, sticks in (("door", 7), ("drawer", 4)):
+        cabinet = batch({"minecraft:stick": sticks, "minecraft:iron_nugget": 1,
+                         "minecraft:chest": 1}, 1, bills)
+        if not cabinet:
+            raise ValueError("missing cabinet stock")
+        bills["mcwfurnitures:cabinet_" + part] = cabinet
     pending = dict(data["recipes"])
     while pending:
         resolved = {}
