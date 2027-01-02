@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile_core.anim.HeldCondition;
 import com.cybersicilian.exile_core.anim.Moves;
 import com.cybersicilian.exile_core.compat.guns.IronsArmsAmmo;
+import com.cybersicilian.exile_core.compat.guns.PackAmmo;
 import com.cybersicilian.exile_core.gear.AmmoSlots;
 import com.cybersicilian.exile_core.gear.ChargeCells;
 import com.nukateam.ntgl.client.util.handler.ClientReloadHandler;
@@ -36,7 +37,7 @@ public final class GunReadout {
     private static int before;
     private static boolean gained;
     private record Reading(InteractionHand hand, int slot, ItemStack gun, int loaded, int capacity,
-                           int reserve, boolean cells, boolean loading) {
+                           int reserve, int packed, boolean cells, boolean loading) {
         boolean same(Reading other) {
             return other != null && hand == other.hand && slot == other.slot && gun.is(other.gun.getItem());
         }
@@ -83,7 +84,8 @@ public final class GunReadout {
                 || mc.player.getItemInHand(current.hand) != current.gun) return;
         var gui = event.getGuiGraphics();
         String text = (current.loading ? "↻ " : "") + current.loaded + "/" + current.capacity
-                + (current.cells ? "  ⚡ " : "  + ") + current.reserve;
+                + (current.cells ? "  ⚡ " : "  + ") + current.reserve
+                + (current.packed > 0 ? "  Pack " + current.packed : "");
         int x = gui.guiWidth() - mc.font.width(text) - 8;
         int y = gui.guiHeight() - 42;
         gui.fill(x - 23, y - 4, gui.guiWidth() - 4, y + 12, 0x99000000);
@@ -106,7 +108,7 @@ public final class GunReadout {
                 else if (stack.is(IronsArtificeTags.AMMO)) reserve += stack.getCount();
             }
             return new Reading(hand, slot, gun, MagazineContents.has(gun) ? MagazineContents.get(gun).count() : 0,
-                    capacity, reserve, cells, GunItem.isReloading(gun));
+                    capacity, reserve, PackAmmo.stored(p, cells ? PackAmmo.CELLS : PackAmmo.BULLETS), cells, GunItem.isReloading(gun));
         }
     }
 
@@ -128,7 +130,7 @@ public final class GunReadout {
                 }
             }
             return new Reading(hand, slot, gun, WeaponStateHelper.getAmmoCount(data), capacity,
-                    reserve, false, ClientReloadHandler.get().isReloading(p, hand));
+                    reserve, PackAmmo.stored(p, ammo.getId()), false, ClientReloadHandler.get().isReloading(p, hand));
         }
     }
 }

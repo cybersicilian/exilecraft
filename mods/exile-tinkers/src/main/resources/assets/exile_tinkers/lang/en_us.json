@@ -1,7 +1,8 @@
 {
-  "exile_tinkers.fit.align": "Finish straight. Strike the leaning side as the joint crosses center.",
-  "exile_tinkers.fit.right": "→ Strike right at center · %s off",
-  "exile_tinkers.fit.left": "← Strike left at center · %s off",
+  "exile_tinkers.fit.tolerance": "Bench finishing tolerance: ±%s",
+  "exile_tinkers.fit.align": "Finish %s · ±%s · Strike at center",
+  "exile_tinkers.fit.right": "%s · ±%s · → Strike right at center",
+  "exile_tinkers.fit.left": "%s · ±%s · ← Strike left at center",
   "exile_tinkers.infinity.returning": "Returning",
   "exile_tinkers.infinity.afterimage": "Afterimage",
   "exile_tinkers.infinity.continuity": "Continuity",

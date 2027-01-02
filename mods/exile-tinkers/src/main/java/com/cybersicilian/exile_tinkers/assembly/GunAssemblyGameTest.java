@@ -86,24 +86,25 @@ public final class GunAssemblyGameTest {
             return;
         }
         long t = level.getGameTime() + 1;
-        for (int i = 0; i <= bench.joint().drives() && helper.getBlockEntity(top) instanceof AssemblyBlockEntity; i++) {
+        // Seat, finish the Fine barrel one step off, then miss the ungraded lock by one.
+        for (double offset : new double[]{0, -0.35, -0.35}) {
             t = straight(t + 1, bench.phase());
-            boolean last = i == bench.joint().drives();
-            bench.strike(smith, last ? -0.35 : 0.0, t);
+            bench.strike(smith, offset, t);
         }
-        if (bench.joint().locked() || bench.joint().tilt() != 1 || !bench.preview().is(item("irons_artifice:musket"))) {
-            helper.fail("A crooked gun must stay on the bench for correction");
+        if (bench.joint().driven() != 1 || bench.joint().tilt() != 2 || !bench.preview().is(item("irons_artifice:musket"))) {
+            helper.fail("The lock needs another trim without losing the barrel");
             return;
         }
-        if (!bench.strike(smith, 0.35, straight(t + 1, bench.phase()))) {
-            helper.fail("A corrective blow should finish the musket");
-            return;
+        int drives = bench.joint().drives();
+        for (int i = 1; i < drives; i++) {
+            t = straight(t + 1, bench.phase());
+            bench.strike(smith, i == 1 ? 0.35 : 0.0, t);
         }
         ItemStack musket = popped(helper, top, item("irons_artifice:musket"));
         GunBuild build = musket.isEmpty() ? null : musket.get(Gunsmith.GUN_BUILD.get());
         if (build == null || !build.barrel().material().equals("tconstruct:iron")
-                || build.barrel().grade() != ForgeQuality.FINE || build.fit() != ForgeQuality.MASTERWORK) {
-            helper.fail("expected a musket with an iron Fine barrel and a straight fit, got " + musket + " " + build);
+                || build.barrel().grade() != ForgeQuality.FINE || build.fit() != ForgeQuality.SUPERIOR) {
+            helper.fail("expected a musket with an iron Fine barrel and a one-step fit, got " + musket + " " + build);
             return;
         }
         helper.succeed();

@@ -128,7 +128,21 @@ public final class GunPlans extends SimpleJsonResourceReloadListener implements 
         public com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.GUNSMITHING; }
 
         @Override
-        public boolean requiresAlignment() { return true; }
+        public int tolerance(int drive) {
+            // Finish barrel, lock and stock in plan order. Cast blanks need the same trimming as Rough work.
+            if (drive >= ordered.size()) return 2;
+            return finishingTolerance(ordered.get(drive));
+        }
+
+        public static int finishingTolerance(ItemStack part) {
+            var made = part.get(com.cybersicilian.exile_tinkers.forge.Forge.FORGED.get());
+            if (made == null) return 1;
+            return switch (made.quality()) {
+                case ROUGH -> 1;
+                case PLAIN -> 2;
+                case FINE, SUPERIOR, MASTERWORK -> 3;
+            };
+        }
 
         @Override
         public ResourceLocation id() {

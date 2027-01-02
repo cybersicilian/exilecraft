@@ -30,7 +30,7 @@ import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
 import slimeknights.tconstruct.library.tools.part.ToolPartItem;
 
-/** Cut a joined silhouette from the three real material sprites. Keep native first-person sights and animations. */
+/** Cut a joined silhouette from the three real material sprites. Use the same material layers in both hands and on display. */
 @EventBusSubscriber(modid = ExileTinkers.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class AssembledGunModels {
     @SubscribeEvent
@@ -65,9 +65,14 @@ public final class AssembledGunModels {
                     if (joined == null) return nativeView;
                     return new BakedModelWrapper<BakedModel>(nativeView) {
                         @Override public BakedModel applyTransform(ItemDisplayContext context, PoseStack pose, boolean left) {
-                            if (context.firstPerson() || context == ItemDisplayContext.NONE)
+                            if (context == ItemDisplayContext.NONE)
                                 return nativeView.applyTransform(context, pose, left);
-                            joined.getTransforms().getTransform(context).apply(left, pose);
+                            if (context.firstPerson()) {
+                                // Keep the gun's hand offsets while drawing the assembled geometry.
+                                nativeView.applyTransform(context, pose, left);
+                            } else {
+                                joined.getTransforms().getTransform(context).apply(left, pose);
+                            }
                             return joined;
                         }
                     };

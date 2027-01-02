@@ -54,9 +54,10 @@ public final class Fitting {
             return new Joint(false, 0, 0, drivesFor(parts));
         }
 
-        /** Keep the last drive open on a precision joint until a blow leaves it straight. */
-        public Joint requireAlignment() {
-            return locked() && tilt != 0 ? new Joint(true, tilt, drives - 1, drives) : this;
+        /** Each drive finishes one piece. Keep its correction but retry that drive if outside tolerance. */
+        public Joint checkDrive(int tolerance) {
+            if (driven == 0 || Math.abs(tilt) <= tolerance) return this;
+            return new Joint(true, tilt, driven - 1, drives);
         }
 
         public boolean locked() {

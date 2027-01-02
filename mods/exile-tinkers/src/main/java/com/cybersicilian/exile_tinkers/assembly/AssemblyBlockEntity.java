@@ -145,10 +145,18 @@ public class AssemblyBlockEntity extends BlockEntity {
         boolean steady = TableEffects.has(player, TableEffects.STEADY_HANDS);
         double sway = Fitting.sway(now, phase());
         boolean seating = !joint.seated();
-        if (seating && chosen.get().requiresAlignment()) {
-            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("exile_tinkers.fit.align"), true);
-        }
+        Plan active = chosen.get();
+        int drive = joint.driven();
         joint = Fitting.strike(joint, Fitting.Side.of(offset), sway, steady);
+        if (!seating) joint = joint.checkDrive(active.tolerance(drive));
+        if (!joint.locked() && active.tolerance(joint.driven()) != Integer.MAX_VALUE) {
+            int next = joint.driven();
+            int limit = active.tolerance(next);
+            var part = next < active.ordered().size() ? active.ordered().get(next).getHoverName() : preview.getHoverName();
+            String cue = Math.abs(joint.tilt()) <= limit ? "align" : joint.tilt() > 0 ? "right" : "left";
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                    "exile_tinkers.fit." + cue, part, limit), true);
+        }
         Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
         ServerLevel server = (ServerLevel) level;
         Vec3 at = Vec3.atCenterOf(worldPosition).add(0, -0.4, 0);
@@ -161,13 +169,6 @@ public class AssemblyBlockEntity extends BlockEntity {
         }
         server.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, preview), at.x, at.y, at.z, 4,
                 0.12, 0.02, 0.12, 0.04);
-        if (joint.locked() && chosen.get().requiresAlignment() && joint.tilt() != 0) {
-            // Keep the actual lean. The next corrective blow can lock without paying for a second set of parts.
-            joint = joint.requireAlignment();
-            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                    joint.tilt() > 0 ? "exile_tinkers.fit.right" : "exile_tinkers.fit.left",
-                    Math.abs(joint.tilt())), true);
-        }
         if (joint.locked()) {
             finish(player, chosen.get());
         } else {
