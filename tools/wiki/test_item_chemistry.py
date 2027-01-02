@@ -94,6 +94,29 @@ class ItemChemistry(unittest.TestCase):
         chemistry.assemblies(items, {"gear": {"slots": 1, "fixed": {"bar": 1}}})
         self.assertEqual(items["gear"], ["Cu"])
 
+    def test_generated_materials(self):
+        definitions = read(ASSETS / "material_families.json")
+        for rule in definitions["families"]:
+            self.assertLessEqual(set(rule["stock"]), self.items.keys())
+        rows = dict(self.items)
+        rows["example:dark_planks"] = ["C", "H", "O"]
+        rows["example:dark_oak_planks"] = ["C", "H", "O", "Rs"]
+        window = "everycomp:mcw/example/stripped_dark_oak_log_window2"
+        drawer = "everycomp:sd/example/dark_full_drawers_2"
+        trim = "everycomp:sd/example/dark_trim"
+        unknown = "everycomp:other/example/unknown"
+        boat = "supplementaries:example/cannon_raft_dark"
+        chair = "kaleidoscope_cookery:kalc/example/chair_dark"
+        chemistry.generated(rows, [window, drawer, trim, unknown, boat, chair], definitions)
+        self.assertEqual(rows[window], ["C", "H", "O", "Rs", "Si"])
+        self.assertEqual(rows[drawer], ["C", "H", "O", "Rs"])
+        self.assertNotIn(unknown, rows)
+        self.assertIn("Fe", rows[boat])
+        self.assertEqual(rows[chair], ["C", "H", "O"])
+        chemistry.generated(rows, [drawer, trim], definitions, fitted=True)
+        self.assertEqual(rows[drawer], ["C", "H", "O", "Rs", "Cu", "Sn"])
+        self.assertEqual(rows[trim], ["C", "H", "O"])
+
     def test_registered_clothes(self):
         clothes = read(RES / "exile_core/clothes.json")["clothes"]
         for piece in clothes:

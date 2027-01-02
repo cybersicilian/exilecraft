@@ -3894,6 +3894,8 @@ def chemistry(pages: list[dict], *, authoring: bool) -> Chemistry:
     parts = read(CORE / "makeup/compounds.json")
     compounds = {key: c["elements"] for key, c in parts["compounds"].items()}
     items = MK.merge_compounds(table["items"], compounds, parts["items"])
+    IC.generated(items, (p["id"] for p in pages if p.get("id")),
+                 read(resources("exile_core") / "assets/exile_core/material_families.json"))
     return Chemistry(items, table["minerals"], table["formulas"])
 
 

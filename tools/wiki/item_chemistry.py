@@ -108,3 +108,36 @@ def author(items: dict[str, list[str]], materials: dict, minerals: dict[str, str
 def estimated_keys(items: dict[str, str], materials: dict) -> list[str]:
     return sorted(key for key, row in profiles(materials["estimates"]).items()
                   if items.get(key) == " ".join(row))
+
+
+def generated(items: dict[str, list[str]], ids, definitions: dict, *, fitted: bool = False) -> None:
+    """Project the requested registry IDs using the same stock as GeneratedMaterials.expand."""
+    rules = [(re.compile(r["pattern"]), r["stock"], r.get("fitting")) for r in definitions["families"]]
+    woods: dict[str, list[str]] = {}
+    for key in items:
+        if key.endswith("_planks"):
+            mod, species = key.removesuffix("_planks").split(":", 1)
+            woods.setdefault(mod, []).append(species)
+    for names in woods.values():
+        names.sort(key=len, reverse=True)
+    for key in ids:
+        mod, _, path = key.partition(":")
+        if mod not in definitions["namespaces"]:
+            continue
+        stock = []
+        for pattern, parts, fitting in rules:
+            if pattern.fullmatch(key):
+                stock.extend(parts)
+                if fitted and fitting:
+                    stock.append(fitting)
+        if not stock:
+            continue
+        segments = path.split("/")
+        if len(segments) >= 2:
+            family, name = segments[-2:]
+            wood = next((w for w in woods.get(family, ()) if f"_{w}_" in f"_{name}_"), None)
+            if wood:
+                stock = [f"{family}:{wood}_planks" if s == "minecraft:oak_planks" else s for s in stock]
+        symbols = merge(items.get(key, []), *(items.get(part, []) for part in stock))
+        if symbols:
+            items[key] = symbols

@@ -30,6 +30,25 @@ public final class MakeupGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void generatedStock(GameTestHelper helper) {
+        boolean fitted = com.cybersicilian.exile_core.storage.StorageConfig.STORAGE_11
+                && BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.parse("exile_core:bronze_screw"));
+        int drawers = 0;
+        for (var id : BuiltInRegistries.ITEM.keySet()) {
+            if (!id.getNamespace().equals("everycomp") && !id.getNamespace().equals("storagedrawers")) continue;
+            if (!id.getPath().matches(".*_(full|half)_drawers_[124]")) continue;
+            var row = MakeupData.of(id);
+            helper.assertTrue(row.hasElement("Rs") && row.hasElement("C"), "Missing drawer stock " + id);
+            if (fitted) helper.assertTrue(row.hasElement("Cu") && row.hasElement("Sn"), "Missing bronze screw " + id);
+            drawers++;
+        }
+        if (net.neoforged.fml.ModList.get().isLoaded("storagedrawers")) {
+            helper.assertTrue(drawers > 0, "Storage Drawers is present but no wooden drawers were checked");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void boneGunpowderBread(GameTestHelper helper) {
         Makeup bone = MakeupData.of(Items.BONE);
         helper.assertTrue(bone.parts("calcium_phosphate") > bone.parts("collagen") && bone.parts("collagen") > 0,

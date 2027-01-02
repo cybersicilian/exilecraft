@@ -1,0 +1,19 @@
+{
+  "_about": "Add the listed stock to matching item IDs. Patterns match the whole ID. Wood is the base for generated timber families. The storage fitting is present only in the fitted recipe.",
+  "namespaces": ["everycomp", "kaleidoscope_cookery", "supplementaries", "storagedrawers"],
+  "families": [
+    {"pattern": "everycomp:(c|faf|fd|hc|mcb|mcd|mcf|mcfur|mcl|mcp|mcr|mct|mcw|mws|q|sd|tf)/[^/]+/[^/]+", "stock": ["minecraft:oak_planks"]},
+    {"pattern": "kaleidoscope_cookery:kalc/[^/]+/(chair|cook_stool|table)_.+", "stock": ["minecraft:oak_planks"]},
+    {"pattern": "supplementaries:[^/]+/way_sign_.+", "stock": ["minecraft:oak_planks"]},
+    {"pattern": "supplementaries:[^/]+/cannon_(boat|raft)_.+", "stock": ["supplementaries:cannon_boat"]},
+    {"pattern": "everycomp:q/.+_hedge", "stock": ["minecraft:oak_leaves"]},
+    {"pattern": "everycomp:(c|mcw)/.+_window([2]|_pane)?", "stock": ["minecraft:glass_pane"]},
+    {"pattern": "everycomp:.+_(glass_(door|trapdoor|table)|modern_door|attic_roof|bark_trapdoor|barn_trapdoor)", "stock": ["minecraft:glass"]},
+    {"pattern": "everycomp:(mcf|mcd|mcfur)/.+_(wired_fence|stable(_head)?_door|kitchen_sink)", "stock": ["minecraft:iron_ingot"]},
+    {"pattern": "everycomp:mcl/.+_ceiling_fan_light", "stock": ["minecraft:iron_ingot", "minecraft:glowstone_dust"]},
+    {"pattern": "everycomp:hc/.+_(fancy_bed|couch)", "stock": ["minecraft:white_wool"]},
+    {"pattern": "everycomp:hc/.+_counter", "stock": ["minecraft:calcite"]},
+    {"pattern": "everycomp:mcb/.+rope_.+", "stock": ["minecraft:string"]},
+    {"pattern": "(everycomp:sd/.+|storagedrawers:[^/]+)_(full|half)_drawers_[124]", "stock": ["exile_core:resonium_dust"], "fitting": "exile_core:bronze_screw"}
+  ]
+}

@@ -148,6 +148,11 @@ public final class MakeupTooltips {
     /** The id whose row an item reads: its own, or a Seamless Ores variant's base ore (#3066). */
     private static String id(ItemStack stack) { return Assay.id(stack); }
 
+    private static boolean estimated(ItemStack stack) {
+        String key = id(stack);
+        return estimates.contains(key) || MakeupData.generated(key);
+    }
+
     static int parseColor(String hex) {
         try {
             return Integer.parseInt(hex, 16) & 0xFFFFFF;
@@ -171,7 +176,7 @@ public final class MakeupTooltips {
         List<String> makeup = MakeupData.of(stack).elements();
         if (makeup.isEmpty()) return null;
         boolean names = Screen.hasShiftDown();
-        MutableComponent line = estimates.contains(id(stack)) ? Component.literal("≈ ") : Component.empty();
+        MutableComponent line = estimated(stack) ? Component.literal("≈ ") : Component.empty();
         for (int i = 0; i < makeup.size(); i++) {
             if (i > 0) line.append(Component.literal(names ? ", " : " ").withStyle(ChatFormatting.DARK_GRAY));
             Element el = elements.get(makeup.get(i));
@@ -205,7 +210,7 @@ public final class MakeupTooltips {
 
     private static void drawChips(RenderTooltipEvent.GatherComponents e, ItemStack stack, Component words) {
         List<IconLine.Piece> pieces = new ArrayList<>();
-        if (estimates.contains(id(stack))) pieces.add(IconLine.Piece.text("≈ ", 0xAAAAAA));
+        if (estimated(stack)) pieces.add(IconLine.Piece.text("≈ ", 0xAAAAAA));
         for (String symbol : MakeupData.of(stack).elements()) {
             Element el = elements.get(symbol);
             pieces.add(IconLine.Piece.chip(symbol, el != null ? el.color() : 0xAAAAAA));

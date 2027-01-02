@@ -46,6 +46,9 @@ public final class MakeupData extends SimpleJsonResourceReloadListener {
 
     private static volatile MakeupTable table = MakeupTable.EMPTY;
     private static volatile Map<String, List<String>> base;
+    private static volatile java.util.Set<String> generated = java.util.Set.of();
+
+    public static boolean generated(String id) { return generated.contains(id); }
     private static volatile MaterialCatalog catalog=new MaterialCatalog();
 
     public static java.util.Optional<Material> material(ResourceLocation id) {
@@ -121,7 +124,13 @@ public final class MakeupData extends SimpleJsonResourceReloadListener {
 
     private static MakeupTable build(Map<String, Makeup.Compound> compounds, Map<String, Map<String, Integer>> rows) {
         List<String> problems = new ArrayList<>();
-        MakeupTable t = MakeupTable.of(compounds, rows, base(), problems);
+        var ids = BuiltInRegistries.ITEM.keySet();
+        var expanded = GeneratedMaterials.expand(base(), () -> ids.stream().map(ResourceLocation::toString).iterator(),
+                jar(BASE.replace("makeup.json", "material_families.json")),
+                com.cybersicilian.exile_core.storage.StorageConfig.STORAGE_11
+                        && ids.contains(ResourceLocation.parse("exile_core:bronze_screw")));
+        generated = expanded.inferred();
+        MakeupTable t = MakeupTable.of(compounds, rows, expanded.rows(), problems);
         for (String p : problems) ExileCore.LOGGER.warn("Makeup: {}", p);
         return t;
     }
