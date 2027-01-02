@@ -2,6 +2,14 @@
 
 January 2, 2027. Ian added laser power, genetics and the Act 7 Gene Lab to the .11 agenda alongside [Material Discovery](../materials/README.md) ([#3859](https://github.com/cybersicilian/exilecraft/issues/3859)). Verify the combined client and server on a disposable .11 world.
 
+## Shared Variant Data
+
+[#3865](https://github.com/cybersicilian/exilecraft/issues/3865) · Include [shared variant data](../variant-data.md) on client and server. Keep the exact item and block IDs used by saves, recipes and drops.
+
+- [ ] In the combined build, open a disposable furnished save in Standard and Compact. Check the occupied stump, a seat, a waterlogged chair and filled storage after breaking, replacing and rejoining.
+- [ ] Craft with matching wood and alternate cordage. Check invalid inputs and expanded recipes. Check mastery ratings, visible outputs and the first and second Ledger opens. Track Compact first-use memory under [#3881](https://github.com/cybersicilian/exilecraft/issues/3881).
+- [ ] Compare the matching multiplayer profiles separately from the integrated-server measurements. Keep the same view distance, world and route within each comparison.
+
 ## Material Discovery
 
 Use the [Lab Bench](../materials/lab-bench.md) for experiments, Veil Series discovery and private observations. Verify specimen processing, crate batches, material properties, spell contacts and Tinkers facings under [#3859](https://github.com/cybersicilian/exilecraft/issues/3859). Check that each character sees only their own notes after reload.

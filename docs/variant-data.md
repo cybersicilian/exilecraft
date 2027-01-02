@@ -1,6 +1,6 @@
 # Shared Variant Data
 
-[#3865](https://github.com/cybersicilian/exilecraft/issues/3865) · [Memory Budget](memory-budget.md) · [Nightly .10](https://github.com/cybersicilian/exilecraft/issues/3838)
+[#3865](https://github.com/cybersicilian/exilecraft/issues/3865) · [Memory Budget](memory-budget.md) · [Nightly .11](handoff/nightly-11-agenda.md#shared-variant-data)
 
 ## Compatibility Boundary
 

@@ -54,11 +54,28 @@ public final class CheckRecipeVariants {
             assert (a == null) == (b == null) : name;
             if (a == null) continue;
             hits++;
-            assert before.get(a).equals(after.get(b)) && a.skill() == b.skill() && a.level() == b.level()
-                    && a.xp() == b.xp() && a.hard() == b.hard() && a.recipes().size() == b.recipes().size() : name;
+            assert before.get(a).equals(after.get(b)) && a.skill() == b.skill() && a.level() == b.rating()
+                    && a.xp() == b.xp() && a.recipes().size() == b.recipes().size() : name;
         }
         System.out.printf("recipe parity rules=%d names=%d hits=%d%n", before.size(), names.size(), hits);
         if (before.isEmpty()) assert hits == 0;
+    }
+
+    /** The old level drives the current mastery rating. Legacy hard flags no longer affect a match (#3856). */
+    private static void mastery() throws Exception {
+        var recipe = ResourceLocation.parse("test:crop");
+        var keys = List.of(recipe, ResourceLocation.parse("other:crop"));
+        for (String flag : List.of(",\"hard\":true", ",\"hard\":false", "")) {
+            String input = """
+                    {"test:practice":{"skill":"farming","level":5,"xp":2.5,"recipes":["test:crop"]%s}}
+                    """.formatted(flag);
+            parity(input, keys);
+            assert OLD.rule(recipe).hard() == flag.endsWith("true");
+            var rule = NOW.rule(recipe);
+            assert rule.rating() == 5 && rule.xp() == 2.5;
+            assert NOW.rule(keys.get(1)) == null;
+        }
+        parity("{}", keys);
     }
 
     private static long run(boolean index, List<ResourceLocation> names) {
@@ -67,7 +84,7 @@ public final class CheckRecipeVariants {
         if (index) {
             for (var name : names) {
                 var rule = NOW.rule(name);
-                if (rule != null) value += 1 + rule.level();
+                if (rule != null) value += 1 + rule.rating();
             }
         } else {
             for (var name : names) {
@@ -179,6 +196,7 @@ public final class CheckRecipeVariants {
     public static void main(String[] args) throws Exception {
         if (!CheckRecipeVariants.class.desiredAssertionStatus()) throw new AssertionError("require -ea");
         overlaps();
+        mastery();
         Path base = Path.of(args[0]);
         var names = new LinkedHashSet<String>();
         for (String scope : List.of("release", "source", "extra")) {
