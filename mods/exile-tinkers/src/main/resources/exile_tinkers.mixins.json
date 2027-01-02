@@ -4,6 +4,7 @@
   "package": "com.cybersicilian.exile_tinkers.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "InfinityReturnMixin",
     "LootCategoryMixin",
     "AffixLootBuildMixin",
     "ToolBuildingRecipeMixin",

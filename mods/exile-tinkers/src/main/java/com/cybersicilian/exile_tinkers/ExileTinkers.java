@@ -148,6 +148,7 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.modifier.Respirator.register();   // a filter in the helmet (#935)
         com.cybersicilian.exile_tinkers.modifier.BreathingTank.register();   // worn air against thin air (#1608)
         com.cybersicilian.exile_tinkers.modifier.Conduction.register();
+        com.cybersicilian.exile_tinkers.infinity.InfinityTools.register();
         com.cybersicilian.exile_tinkers.forge.HeadFacings.init();
         com.cybersicilian.exile_tinkers.bridge.RangedTools.register();
         com.cybersicilian.exile_tinkers.modifier.GoggleLens.register();   // goggles set in a helmet (#2503)

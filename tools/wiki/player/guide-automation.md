@@ -192,6 +192,18 @@ Fit one Infinity Ingot into the Prismium socket of an Infinity Flywheel. Point t
 
 At a Perpetual Crucible, fit one Infinity Ingot and fire the blast furnace normally. The furnace holds the hottest temperature it reaches while the ingot is in place. Feed ore through the open top. Withdraw the ingot to release the heat.
 
+## Choose an Infinity Ability
+
+Hold an Endless tool in your main hand and one catalyst in your off hand. Crouch and use the tool on a lodestone. The catalyst is consumed and the tool keeps one permanent ability.
+
+| Ability | Catalyst | Use |
+| --- | --- | --- |
+| Returning | Folded Space | Throw the weapon. It retraces its flight and can strike enemies along the return path. |
+| Afterimage | Recorded Matter Pattern | Land a melee hit. Three seconds later the strike repeats at the original spot. |
+| Continuity | Gravitational Bearing | Crouch and touch a barrel with the tool to bind it. Mine ore within 32 blocks to cut the vein and send drops to the barrel. Excess drops fall on the ground. |
+| Reversal | Quantum Regulator | Crouch and use the tool in the air with an empty off hand. Return to your position and health ten seconds ago. Wait one minute before reversing again. |
+| Omniform | Prismium Field Coil | Hold another unbound Endless tool in your off hand and crouch-use the lodestone to store it. Carry up to three spare forms. Crouch-use in the air with an empty off hand to cycle. Use the lodestone with an empty off hand to recover a spare. |
+
 ## When the Line Stops
 
 | Symptom | Check |

@@ -217,6 +217,12 @@ public final class MiningVeins {
         return result;
     }
 
+    /** Use the same ore families, protected breaks and recursion guard as Vein Chaser. */
+    public static void continueVein(ServerPlayer player, BlockPos start, BlockState state) {
+        if (!working && NicheActs.real(player) && isOre(state) && player.hasCorrectToolForDrops(state))
+            breakAll(player, neighbours(player.serverLevel(), start, state.getBlock(), MAX_VEIN));
+    }
+
     private static boolean isOre(BlockState state) {
         if (state.is(Tags.Blocks.ORES)) return true;
         Block base = SeamlessOres.base(state.getBlock());
