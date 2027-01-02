@@ -24,3 +24,9 @@ Run `python3 -B tools/chemistry/capture_timber.py INSTANCE/dynamic-data-pack-cac
 ## Chemical Forms
 
 Run `python3 -B tools/chemistry/capture_substances.py PACK` against the private archive. The check compares the embedded provider with substances.json and replays its recipes with plain glass. Resolve other tag members in the live inventory. Use `--write` on a reviewed provider update and regenerate stock. The compiler expands nested formula counts exactly. A sample or compound powder is one formula unit, a fluid one per mB. A smeltable metal powder pays for one ingot. Without an existing Atomizer anchor the in-game reference ingot carries 1,024 units. Plates use 90 mB, wires and rods 45. These are game conventions. Buckets include their shells. The chemistry table does not change machine eligibility.
+
+## Reversible Finishes
+
+Run `python3 -B tools/chemistry/capture_finishes.py PACK MODS` to verify the source digest and extracted Chipped groups. Add `--write` to refresh reviewed groups. Regenerate stock after changes. Workbenches allow either direction inside each matching ingredient. Checking every member against a pivot in both directions tests every equivalence without combining separate ingredients. The registry audit uses live tags. Raw groups without quantified stock remain unresolved.
+
+One ice block represents one bucket of water. Packing uses nine blocks per step. Dye is discarded during finishing and stained glass, terracotta and glazed terracotta retain the substrate counts. These conventions still require verification against the complete loaded provider set.

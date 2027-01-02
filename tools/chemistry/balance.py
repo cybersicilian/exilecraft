@@ -118,6 +118,22 @@ def expand(row, tags, remainders):
     kind = row["type"]
     common = "type category group show_notification "
     catalysts = Counter()
+    if kind == "chipped:workbench":
+        # Only entries of a matching ingredient are interchangeable. Check both
+        # directions against one member to prove equality without a quadratic scan.
+        fields(row, "type ingredients")
+        if not isinstance(row["ingredients"], list) or not row["ingredients"]:
+            raise Unsupported("missing finish groups")
+        for group in row["ingredients"]:
+            members = options(group, tags)
+            if any(sum(member.values()) != 1 for member in members):
+                raise Unsupported("non-unit finish")
+            pivot = members[0]
+            for member in members:
+                yield Outcome(pivot, member, Counter(), Counter(), Counter())
+                if member != pivot:
+                    yield Outcome(member, pivot, Counter(), Counter(), Counter())
+        return
     if kind in GRID or kind == "create:mechanical_crafting":
         if kind.endswith("shapeless"):
             fields(row, common + "ingredients result")
