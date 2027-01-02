@@ -143,11 +143,11 @@ Daylight and Weather together also need Winterheart. Each supplier draws 2,000 F
 
 Supply 32 Reinforced Starsteel Girders, 8 Gravitational Bearings, 8 Prismium Field Coils, 16 Cryogenic Conduits, 12 Resonance Capacitors, 4 Quantum Regulators and 6 Containment Lenses at the assembly chute. A feeder can insert each part up to its limit. Touch the chute with an empty hand to see the first shortage.
 
-Roll Starsteel into plate and rivet it to metal girders. Press Drawsteel and roll the plate into races. Roll sintered carbide into rollers. Assemble the races and rollers around magnetic coils. Carry each unfinished bearing through three crossings of the same occupied junction by the same train. Keep the Infinite Coupling active and the train moving at a quarter block per tick or faster.
+Roll Starsteel into plate and rivet it to metal girders. Use a Carbide Drill Head with Drawsteel in the Catalytic Plant and roll the plates into races. Roll sintered carbide into rollers. Assemble the races and rollers around magnetic coils. Carry each unfinished bearing through three crossings of the same occupied junction by the same train. Keep the Infinite Coupling active and the train moving at a quarter block per tick or faster.
 
 Feed Blue Ice to Winterheart, bottles to the Atmospheric Engine, Starsteel to the Eternal Hearth, Crystal Matrix to Deep Silence, Ender Pearls to a linked World Seam and paper to an Iteration Engine after a survey. Each operation uses 16,000 FE. Extract the output from the second chute.
 
-Wind Fulgurium Wire around Prismium. Insulate the pipes with coolant and resonance insulators before running them through a Vacuum Freezer. Infuse Crystal Matrix with Liquid Resonance at a spout. Grow synthetic blanks under superheat and cut them with a laser. Use the finished parts to build the regulators and lenses.
+Wind Fulgurium Wire around Prismium. Insulate the pipes with lead and a Resonance Insulator. Feed the insulated pipe and Cryogenic Coolant into the Vacuum Freezer. Infuse Crystal Matrix with Liquid Resonance at a spout. Grow synthetic blanks under superheat, cut them with a laser and polish the cut lenses with sandpaper. Use the finished parts to build the regulators and lenses.
 
 Fuse Starsteel, Adamant, Prometheum and Duratium singularities with Starfire-Tempered Alloy, a Resonance Insulator, Folded Space and a Recorded Matter Pattern. Seat the Artificial Singularity in the lodestone.
 
@@ -181,7 +181,7 @@ Connect the Prismium contacts with horizontal Fulgurium Wire. Feed working suppl
 | World Seam | Ender Pearls |
 | Iteration Engine | Paper |
 
-Each item supplies 20 units. Containment draws one unit per second. Each wing draws two units from its first service, with one more for a second wing on that service. Thermal and dimensional interference increase the draw. Touch a contact to see its reserve.
+Each item supplies 20 units. Containment draws one unit per second. Every other service draws one unit per second plus one per wing it supplies. Thermal and dimensional interference increase the draw. Touch a contact to see its reserve.
 
 Power every source at its FE inlet. Deep Silence supplies containment for every wing. Run the Atmospheric Engine for Weather and Ecology, Eternal Hearth for Daylight and Minerals, Infinite Coupling for Gravity, Winterheart and Iteration Engine for Time, a surveyed Iteration Engine for Restoration and a linked World Seam for Seam. Combine Weather with Daylight and you also need Winterheart. If smoke rises from the core, touch a service contact to find the stalled machine.
 
@@ -201,6 +201,21 @@ Each wing runs outward from its socket. Use a three-by-three bed at socket heigh
 Each wing takes one Infinity Ingot and draws 4 stability. Running both wings of a pair adds 2. The pairs are Weather and Daylight, Gravity and Time, Minerals and Ecology, Restoration and Seam. The engine draws 4,000 FE per second for each point of load.
 
 Start with 6 stability. Add 2 per Beacon above a diamond corner and another 2 per Diamond Block stacked above that Beacon, up to four additional blocks per corner. The ring holds 30 stability until you put an Infinity Ingot in each emerald coil. Each coil raises the limit by 5. Running all eight wings takes ten ring ingots, 40 stability and 160,000 FE per second. Budget another eight ingots for the seven suppliers and the second World Seam. Withdraw an ingot with an empty hand. If a wing loses a block or the load exceeds stability, the engine stops.
+
+## Expand the Outpost
+
+Recover the workshop ingots between batches. Keep two for the linked World Seam arches. The assembly bill is required before the first wing runs. The following counts include the ingots in the ring and the machines supplying it.
+
+| Installed Ingots | Add to the Previous Stage | Stability Load |
+| ---: | --- | ---: |
+| 1 | Run a standalone boss machine. | — |
+| 3 | Weather, Deep Silence and the Atmospheric Engine. | 4 |
+| 5 | Gravity and Infinite Coupling. | 8 |
+| 8 | Ecology, Minerals and the Eternal Hearth. | 18 |
+| 12 | Daylight, Time, Winterheart and the Iteration Engine. | 30 |
+| 18 | Restoration, Seam, two World Seam arches and both stabilizer coils. | 40 |
+
+With Weather running you can breathe in the region on the Moon. Use standard Gravity, then supply the Ecology port. Feed the mineral bed and stock the restoration barrel before connecting the outpost to the home factory.
 
 ## Join Factory Floors
 
