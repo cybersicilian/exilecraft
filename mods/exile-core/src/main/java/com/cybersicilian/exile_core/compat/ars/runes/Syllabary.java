@@ -175,14 +175,18 @@ final class Syllabary extends BlockEntity implements ResonanceStore {
         return result;
     }
 
-    String status(ServerLevel world) {
+    record Binding(boolean canBind, boolean changed, String status) {}
+
+    Binding binding(ServerLevel world) {
         var route = route(world, false);
-        if (route.problem != null) return route.problem;
-        if (revision == null) return "Ready to encode";
-        if (!layout.equals(route.layout)) return "Circle changed";
+        if (route.problem != null) return new Binding(false, false, route.problem);
+        if (revision == null) return new Binding(true, false, "Ready to encode");
+        if (!layout.equals(route.layout)) return new Binding(true, true, "Circle changed");
         var live = route(world, true);
-        return live.problem == null ? "Active" : live.problem;
+        return new Binding(true, false, live.problem == null ? "Active" : live.problem);
     }
+
+    String status(ServerLevel world) { return binding(world).status(); }
 
     boolean encode(ServerLevel world, byte[] image) {
         if (image.length != BYTES || owner == null) return false;

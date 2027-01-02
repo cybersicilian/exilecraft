@@ -70,7 +70,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-02 · Open Production** through 460cbe4092. Offline rules passed 2,924 with four skipped. All 10,155 Java sources type-checked. Playtest pending.
 
-**2027-01-02 · [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) · Nightly .11 Syllabary.** [Platform, ink and editor](docs/syllabary.md) use `-Dexile.syllabary11=true` on both sides. A charged lever advanced the inner and exit counters to 1 in the isolated client. The `syllabary` GameTest passed with power interruption, recovery, range and frame checks.
+**2027-01-02 · [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) · Nightly .11 Syllabary.** [Platform, ink and editor](docs/syllabary.md) use `-Dexile.syllabary11=true` on both sides. A charged lever advanced the inner and exit counters to 1 in the isolated client. The `syllabary` GameTest passed with power interruption, recovery, range and frame checks. The Dusk editor compares Bound and Draft, gives ink and circle feedback, and supports keyboard editing. Focused Java and layout checks passed.
 
 [January 1 Checks](docs/handoff/january-1-checks.md)
 

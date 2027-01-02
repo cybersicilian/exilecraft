@@ -17,7 +17,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 final class SyllabaryPacket {
     private static UUID revision(Syllabary desk) { return desk.editVersion(); }
 
-    record Open(BlockPos pos, UUID revision, byte[] pixels, int ink, int charge, int tier, String status)
+    record Open(BlockPos pos, UUID revision, byte[] pixels, int ink, int charge, int tier, boolean canBind, boolean changed, String status)
             implements CustomPacketPayload {
         static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Runes.ID, "syllabary_open"));
         static final StreamCodec<FriendlyByteBuf, Open> CODEC = StreamCodec.of((buf, open) -> {
@@ -27,9 +27,11 @@ final class SyllabaryPacket {
             buf.writeVarInt(open.ink);
             buf.writeVarInt(open.charge);
             buf.writeByte(open.tier);
+            buf.writeBoolean(open.canBind);
+            buf.writeBoolean(open.changed);
             buf.writeUtf(open.status, 160);
         }, buf -> new Open(buf.readBlockPos(), buf.readUUID(), SyllabaryPacket.pixels(buf), buf.readVarInt(),
-                buf.readVarInt(), buf.readUnsignedByte(), buf.readUtf(160)));
+                buf.readVarInt(), buf.readUnsignedByte(), buf.readBoolean(), buf.readBoolean(), buf.readUtf(160)));
         @Override public Type<Open> type() { return TYPE; }
     }
 
@@ -65,12 +67,13 @@ final class SyllabaryPacket {
     }
 
     static void open(ServerPlayer player, Syllabary desk) {
+        var binding = desk.binding(player.serverLevel());
         PacketDistributor.sendToPlayer(player, new Open(desk.getBlockPos(), revision(desk), desk.pixels.clone(),
-                desk.ink, desk.charge, desk.tier, desk.status(player.serverLevel())));
+                desk.ink, desk.charge, desk.tier, binding.canBind(), binding.changed(), binding.status()));
     }
 
     static void init(IEventBus bus) {
-        bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
+        bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("2")
             .playToClient(Open.TYPE, Open.CODEC, (data, ctx) -> ctx.enqueueWork(() -> SyllabaryScreen.open(data)))
             .playToServer(Encode.TYPE, Encode.CODEC, (data, ctx) -> ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer player) data.apply(player);

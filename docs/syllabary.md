@@ -22,7 +22,18 @@ Use a prismarine shard for Fork, gold nuggets for Relay, a 1 Second Timer for Co
 
 ## Draw and Encode
 
-Make eight doses of Resonant Ink with Rare Ink, an amethyst shard, two glowstone dust and a glass bottle. Use them on the desk to fill the well. Use the desk with an empty hand. Drag with the left button to draw and the right button to erase. Use Undo or the platform undo shortcut to reverse a stroke. The arrow keys move the cursor, Space draws and Backspace erases. Enter encodes.
+Make eight doses of Resonant Ink with Rare Ink, an amethyst shard, two glowstone dust and a glass bottle. Use them on the desk to fill the well. Use the desk with an empty hand. Drag with the left button to draw or the right button to erase. Follow the gold edge marks to line up a stroke. Compare **Bound** with **Draft** to see which pixels will change.
+
+| Action | Keyboard |
+| --- | --- |
+| Move the cursor | Arrow keys |
+| Draw or erase a pixel | Space or Backspace |
+| Undo a stroke or recover a cleared drawing | Ctrl+Z or ⌘Z |
+| Redo | Ctrl+Shift+Z or ⇧⌘Z |
+| Encode | Enter |
+| Cancel a replacement | Esc |
+
+The button shows the total ink cost. If the well runs short, the line under the drawing gives the amount to add. Choose **Re-encode** to review a change and **Replace** to retire the old copies.
 
 Encoding uses one dose plus one dose per 64 filled pixels, rounded up. You receive an Encoded Rune. Use paper on the desk for another copy. Install a copy on a blank Resonance Rune within the sphere, pointing at the next step. Replacing a binding requires a second confirmation and retires copies of the previous revision.
 
