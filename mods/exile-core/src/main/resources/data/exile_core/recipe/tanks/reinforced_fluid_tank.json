@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ],
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "pattern": [
+    "SVBS",
+    "PGTP",
+    "SHRS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:screws/steel"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "item": "create:fluid_valve"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "G": {
+      "item": "create:framed_glass_pane"
+    },
+    "T": {
+      "type": "neoforge:components",
+      "items": "create:fluid_tank",
+      "components": {},
+      "strict": true
+    },
+    "H": {
+      "item": "exile_core:installation_tank_hoop"
+    },
+    "R": {
+      "item": "tfmg:rubber_sheet"
+    }
+  },
+  "result": {
+    "id": "exile_core:reinforced_fluid_tank",
+    "count": 1
+  }
+}
