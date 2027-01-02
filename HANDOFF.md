@@ -72,7 +72,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-02 · [Nightly .11 Agenda](docs/handoff/nightly-11-agenda.md).** Laser power, shared genetics and the Act 7 Gene Lab join material discovery. Verify the staged laser grid in the full pack. Build the Gene Lab and connect bee and tree breeding to the shared genome.
 
-**2027-01-02 · [#3859][3859] · Lab Bench.** Removed trial surveillance. Hand and crate reports require an agreement active at both ends. 33 material rule tests and three lab checks passed. Verify delivery and revocation in the combined pack.
+**2027-01-02 · [#3859][3859] · Lab Bench.** Private notebooks for hand trials and crate batches. Legacy sharing records round-trip as inactive data. 30 material rule tests, three lab checks and four catalog checks passed. Verify character isolation and save reload in the combined pack.
 
 **2027-01-02 · #3878 · [Biotic Gear](docs/genomics.md#biotic-weapons-and-armor).** Greenhouse spear and coat growth and repair. 19 genome tests and cached compilation passed.
 
@@ -122,7 +122,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Chemistry #3852](https://github.com/cybersicilian/exilecraft/issues/3852).** The animal tether has an ID-specific C H O N S makeup; lead metal rows retain Pb. Solver and 69 wiki tests passed. Full table regeneration and rendered wiki verification remain open: the worktree lacks fetched pack jars and the generator reported missing chart elements. Regenerate with the verified pack inputs, compare all rows, and check the tether and metal pages before closing #3852.
 
-**2027-01-01 · [.11 Lab Bench](docs/materials/lab-bench.md) · [#3859][3859].** Machines, Veil Series and voluntary research agreements. Off on .10.
+**2027-01-01 · [.11 Lab Bench](docs/materials/lab-bench.md) · [#3859][3859].** Machines, Veil Series and private observations. Off on .10.
 
 [December 31 Follow-Up](docs/handoff/december-30-31-checks.md#december-31-follow-up)
 
@@ -498,7 +498,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - #3860 — Keep forging primary and Tinkers in charge of piped pours. The vise and shop share cuts so material, temper and GTNH yields agree.
 
-- [#3859][3859] — Keep native costs and identities. Share future reports with continuous consent.
+- [#3859][3859] — Keep native costs and identities. Keep observations private to each character.
 
 [3859]: https://github.com/cybersicilian/exilecraft/issues/3859
 
