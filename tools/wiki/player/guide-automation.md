@@ -153,22 +153,30 @@ Fuse Starsteel, Adamant, Prometheum and Duratium singularities with Starfire-Tem
 
 ## Run the World Engine
 
-Build the nine-wide ring. Fit an Artificial Singularity in the lodestone and supply FE to the copper coil. Each wing runs outward from its socket. Use a three-by-three bed at socket height, with three Sea Lanterns along its middle, one block above the bed. At the corners extend the beds sideways, parallel to the weather and daylight wings.
+Build the nine-wide ring. Fit an Artificial Singularity in the lodestone and supply FE to the copper coil. Feed the assembly chute 32 Reinforced Starsteel Girders, eight Gravitational Bearings, eight Prismium Field Coils, 16 Cryogenic Conduits, 12 Resonance Capacitors, four Quantum Regulators and six Containment Lenses. Touch the chute to see the next missing part.
+
+Connect the Prismium contacts with horizontal Fulgurium Wire. Power every source at its FE inlet. Deep Silence supplies containment for every wing. Run the Atmospheric Engine for Weather and Ecology, Eternal Hearth for Daylight and Minerals, Infinite Coupling for Gravity, Winterheart and Iteration Engine for Time, a surveyed Iteration Engine for Restoration and a linked World Seam for Seam. Combine Weather with Daylight and you also need Winterheart. If smoke rises from the core, touch a service contact to find the stalled machine.
+
+Each wing runs outward from its socket. Use a three-by-three bed at socket height, with three Sea Lanterns along its middle, one block above the bed. At the corners extend the beds sideways, parallel to the weather and daylight wings.
 
 | Wing | Bed | Control |
 | --- | --- | --- |
 | Weather | Blue Ice | Touch amethyst inside the ring to switch between rain and clear weather. |
 | Daylight | Prismium | Hold the local sky at daylight for day checks. |
-| Gravity | Obsidian | Crouch and touch the socket to switch between half and one-and-a-half gravity. |
-| Time | Gold | Double local random block ticks, including crops. |
-| Minerals | Iron | Place an ore on a solid floor five blocks diagonally beyond the socket. Crouch and touch the socket to register it. A vacant bed refills once a minute. |
-| Ecology | Grass | Reclaim exposed dirt within 32 blocks of the engine, one column per second. |
+| Gravity | Obsidian | Crouch and touch the socket to cycle through half, one-and-a-half and standard gravity. |
+| Time | Gold | Double local random block ticks and shorten automated production strokes. |
+| Minerals | Iron | Place an ore on a solid floor five blocks diagonally beyond the socket. Crouch and touch the socket to register it. A vacant bed takes one Gravel per refill, up to once a minute. |
+| Ecology | Grass | Feed Wheat Seeds, Bone Meal, Water Buckets and Oak Saplings into the terrain port. Reclaim dirt and lunar regolith within 32 blocks. Collect empty buckets at the same port. |
 | Restoration | Crying Obsidian | Put a barrel above the gold input. Crouch and touch the socket to record the cube ten blocks behind the lodestone. |
 | Seam | Amethyst | Crouch and touch the socket, then pair with a loaded arch in another dimension. Walk through the opening above the socket. |
 
 Each wing takes one Infinity Ingot and draws 4 stability. Running both wings of a pair adds 2. The pairs are Weather and Daylight, Gravity and Time, Minerals and Ecology, Restoration and Seam. The engine draws 4,000 FE per second for each point of load.
 
-Start with 6 stability. Add 2 per Beacon above a diamond corner and another 2 per Diamond Block stacked above that Beacon, up to four additional blocks per corner. The ring holds 30 stability until you put an Infinity Ingot in each emerald coil. Each coil raises the limit by 5. Running all eight wings takes ten ingots, 40 stability and 160,000 FE per second. Withdraw an ingot with an empty hand. If a wing loses a block or the load exceeds stability, the engine stops.
+Start with 6 stability. Add 2 per Beacon above a diamond corner and another 2 per Diamond Block stacked above that Beacon, up to four additional blocks per corner. The ring holds 30 stability until you put an Infinity Ingot in each emerald coil. Each coil raises the limit by 5. Running all eight wings takes ten ring ingots, 40 stability and 160,000 FE per second. Budget another eight ingots for the seven suppliers and the second World Seam. Withdraw an ingot with an empty hand. If a wing loses a block or the load exceeds stability, the engine stops.
+
+## Bank Idle Time
+
+Place a Temporal Foundry with its lodestone touching the controller of an automatic processing line. Install three Infinity Ingots and feed FE to its coil. While the line is empty the foundry stores one tick per 100 FE, up to 6,000 ticks. Touch the lodestone to read the reserve. Power it with redstone to spend one stored tick per tick of active work.
 
 ## Hold Rotation and Heat
 

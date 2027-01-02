@@ -2,7 +2,7 @@
   "controller": "C",
   "layers": [
     [
-      "SSSSSSSSS",
+      "SSSSSSJSS",
       "S       S",
       "S SSSSS S",
       "S S   S S",
@@ -79,7 +79,8 @@
     "X": "minecraft:emerald_block",
     "Y": "minecraft:emerald_block",
     "U": "exile_frontier:prismium_block",
-    "F": "create:chute"
+    "F": "create:chute",
+    "J": "exile_core:starsteel_block"
   },
   "form": {
     "parts": {
@@ -99,7 +100,8 @@
       "X": "northCoil",
       "Y": "southCoil",
       "U": "service",
-      "F": "assembly"
+      "F": "assembly",
+      "J": "terrain"
     }
   },
   "properties": {

@@ -86,11 +86,15 @@ public final class InfinityGameTest {
         }
         var ring = FormGameTest.buildAt(h, WorldEngine.ID, FormGameTest.hammer(), new BlockPos(2, 0, 1));
         var field = FormGameTest.buildAt(h, silence, FormGameTest.hammer(), new BlockPos(14, 0, 0));
+        var airId = ResourceLocation.parse("exile_core:atmospheric_engine");
+        var gimbal = item(ResourceLocation.parse("exile_frontier:orrery_gimbal"));
+        var air = FormGameTest.buildAt(h, airId, FormGameTest.hammer(), new BlockPos(14, 0, 6));
         var level = h.getLevel();
         var route = new java.util.ArrayList<BlockPos>();
         try {
             var engine = form(h, ring);
             var source = form(h, field);
+            var atmosphere = form(h, air);
             source.data().put("infinity", item(INGOT).save(level.registryAccess()));
             source.data().put("relic", carapace.save(level.registryAccess()));
             source.data().putInt(SupplyNetwork.POWER, 2_000);
@@ -117,6 +121,25 @@ public final class InfinityGameTest {
             h.assertTrue(!SupplyNetwork.connected(engine, services), "a severed wire stops the service");
             level.setBlockAndUpdate(gap, wire.defaultBlockState());
             h.assertTrue(SupplyNetwork.connected(engine, services), "reconnection restores the service");
+            atmosphere.data().put("infinity", item(INGOT).save(level.registryAccess()));
+            atmosphere.data().put("relic", gimbal.save(level.registryAccess()));
+            atmosphere.data().putInt(SupplyNetwork.POWER, 3_000);
+            var inlet = port(atmosphere, "service");
+            for (int x = to.getX() + 1; x < inlet.getX(); x++) {
+                var pos = new BlockPos(x, inlet.getY(), inlet.getZ());
+                level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+                level.setBlockAndUpdate(pos, wire.defaultBlockState());
+                route.add(pos);
+            }
+            SupplyNetwork.invalidate(engine);
+            h.assertTrue(SupplyNetwork.serve(engine, required, true), "both services paid");
+            h.assertTrue(Charge.stored(source, SupplyNetwork.POWER) == 0
+                    && Charge.stored(atmosphere, SupplyNetwork.POWER) == 0, "exactly one pulse paid");
+            h.assertTrue(!SupplyNetwork.serve(engine, required, true), "depletion interrupts operation");
+            source.data().putInt(SupplyNetwork.POWER, 2_000);
+            atmosphere.data().putInt(SupplyNetwork.POWER, 3_000);
+            h.assertTrue(SupplyNetwork.serve(engine, required, true), "supply resumes on refill");
+            h.assertTrue(!engine.data().contains("serviceFault"), "recovery clears the fault");
             source.data().remove("infinity");
             h.assertTrue(!SupplyNetwork.connected(engine, services), "recovering the ingot stops the service");
         } finally {
@@ -124,6 +147,7 @@ public final class InfinityGameTest {
                 level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
                 level.setBlockAndUpdate(pos.below(), Blocks.AIR.defaultBlockState());
             }
+            FormGameTest.clear(h, air);
             FormGameTest.clear(h, field);
             FormGameTest.clear(h, ring);
         }
@@ -148,6 +172,19 @@ public final class InfinityGameTest {
             data.put("weather", item(INGOT).save(level.registryAccess()));
             data.put("daylight", item(INGOT).save(level.registryAccess()));
             data.putInt("power", 40_000);
+            var terrain = new TerrainFeed(master);
+            for (int slot = 0; slot < 4; slot++) {
+                var input = new ItemStack(java.util.List.of(net.minecraft.world.item.Items.WHEAT_SEEDS,
+                        net.minecraft.world.item.Items.BONE_MEAL, net.minecraft.world.item.Items.WATER_BUCKET,
+                        net.minecraft.world.item.Items.OAK_SAPLING).get(slot));
+                h.assertTrue(terrain.insertItem(slot, input, true).isEmpty(), "valid simulated delivery");
+                h.assertTrue(terrain.getStackInSlot(slot).isEmpty(), "simulation leaves no stock");
+                h.assertTrue(terrain.insertItem(slot, input, false).isEmpty(), "terrain feed accepted");
+            }
+            h.assertTrue(terrain.ready(true), "soil and forest supplies are ready");
+            terrain.consume(true);
+            h.assertTrue(!terrain.ready(true), "spent materials interrupt planting");
+            h.assertTrue(terrain.extractItem(4, 1, false).is(net.minecraft.world.item.Items.BUCKET), "water returns a bucket");
             var assembly = new EngineAssembly(master);
             h.assertTrue(assembly.missing() != null, "empty sockets prevent commissioning");
             var bill = new EnginePart[]{EnginePart.REINFORCED_STARSTEEL_GIRDER, EnginePart.GRAVITATIONAL_BEARING,

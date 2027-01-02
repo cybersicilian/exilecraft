@@ -35,6 +35,8 @@ final class SupplyNetwork {
 
     private SupplyNetwork() {}
 
+    static void invalidate(FormedMachine engine) { NETWORKS.remove(engine); }
+
     private static boolean wire(ServerLevel level, BlockPos pos) {
         var block = BuiltInRegistries.BLOCK.get(WIRE);
         return block != Blocks.AIR && level.hasChunkAt(pos) && level.getBlockState(pos).is(block);
@@ -92,7 +94,9 @@ final class SupplyNetwork {
         if (path == null) return null;
         for (var pos : path.wire()) if (!wire(level, pos)) return null;
         var source = supplier(level, path.outlet());
-        return source != null && source.definition().equals(InfinityField.id(service.machine)) ? source : null;
+        if (source == null || !source.definition().equals(InfinityField.id(service.machine))) return null;
+        if (service == Service.SEAM && !WorldSeam.connected(source)) return null;
+        return source;
     }
 
     static boolean connected(FormedMachine engine, Set<Service> services) {
@@ -115,14 +119,22 @@ final class SupplyNetwork {
         var payments = new EnumMap<Service, FormedMasterBlockEntity>(Service.class);
         for (var service : SupplyPlan.required(wings)) {
             var source = lookup(level, routes.paths().get(service), service);
-            if (source == null || pay && Charge.stored(source, POWER) < SupplyPlan.cost(service, wings)) {
-                engine.data().putString("serviceFault", service.machine);
+            if (source == null || pay && Charge.stored(source, POWER) < SupplyPlan.cost(service, wings)
+                    || service == Service.RECORD && wings.contains(Wing.RESTORATION)
+                    && !source.data().contains("Structure")) {
+                if (!engine.data().getString("serviceFault").equals(service.machine)) {
+                    engine.data().putString("serviceFault", service.machine);
+                    engine.changed();
+                }
                 return false;
             }
             payments.put(service, source);
         }
         if (pay) payments.forEach((service, source) -> Charge.spend(source, POWER, SupplyPlan.cost(service, wings)));
-        engine.data().remove("serviceFault");
+        if (engine.data().contains("serviceFault")) {
+            engine.data().remove("serviceFault");
+            engine.changed();
+        }
         return true;
     }
 

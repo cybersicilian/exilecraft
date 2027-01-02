@@ -24,6 +24,11 @@ public final class WorldEngineEffects {
     private static final ResourceLocation GRAVITY = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "engine_gravity");
     private WorldEngineEffects() {}
 
+    public static boolean breathable(ServerPlayer player) {
+        return !player.isEyeInFluid(net.minecraft.tags.FluidTags.WATER)
+                && InfinityField.contains(player.serverLevel(), player.blockPosition(), "weather");
+    }
+
     @SubscribeEvent
     public static void gravity(EntityTickEvent.Pre event) {
         if (!(event.getEntity() instanceof LivingEntity living) || !(living.level() instanceof ServerLevel level)) return;
@@ -35,6 +40,8 @@ public final class WorldEngineEffects {
             return;
         }
         double change = machine.data().getBoolean("heavy") ? 0.5 : -0.5;
+        if (machine.data().getBoolean("normalGravity"))
+            change = 0.08 / Math.max(0.001, attribute.getBaseValue()) - 1.0;
         var old = attribute.getModifier(GRAVITY);
         if (old != null && old.amount() == change) return;
         attribute.removeModifier(GRAVITY);
@@ -75,7 +82,9 @@ public final class WorldEngineEffects {
                 || !level.getBlockState(pos).isAir() || !level.mayInteract(owner, pos)
                 || !level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)
                 || !level.isUnobstructed(state, pos, net.minecraft.world.phys.shapes.CollisionContext.empty())) return;
-        Blasts.place(level, owner, pos, state);
+        var stock = new TerrainFeed(machine);
+        if (stock.getStackInSlot(5).isEmpty()) return;
+        if (Blasts.place(level, owner, pos, state)) stock.consumeRock();
     }
 
     /** Reclaim bare dirt in successive rings. One column per pulse keeps the work bounded and persistent. */
@@ -86,8 +95,23 @@ public final class WorldEngineEffects {
         if (!level.hasChunkAt(column)) return;
         BlockPos ground = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 column).below();
-        if (!level.getBlockState(ground).is(Blocks.DIRT) || !level.getBlockState(ground.above()).isAir()
-                || !level.mayInteract(owner, ground)) return;
-        Blasts.place(level, owner, ground, Blocks.GRASS_BLOCK.defaultBlockState());
+        var soil = level.getBlockState(ground);
+        if (!soil.is(Blocks.DIRT) && !soil.is(Blocks.GRASS_BLOCK)
+                && !BuiltInRegistries.BLOCK.getKey(soil.getBlock()).equals(ResourceLocation.parse("rocketnautics:lunar_regolith")))
+            return;
+        BlockPos above = ground.above();
+        if (!level.getBlockState(above).isAir() || !level.mayInteract(owner, ground)
+                || !level.mayInteract(owner, above)) return;
+        boolean tree = Math.floorMod(column.getX(), 5) == 0 && Math.floorMod(column.getZ(), 5) == 0;
+        if (soil.is(Blocks.GRASS_BLOCK) && !tree) return;
+        var stock = new TerrainFeed(machine);
+        if (!stock.ready(tree)) return;
+        var grass = Blocks.GRASS_BLOCK.defaultBlockState();
+        if (!soil.is(Blocks.GRASS_BLOCK) && !Blasts.place(level, owner, ground, grass)) return;
+        if (tree && !Blasts.place(level, owner, above, Blocks.OAK_SAPLING.defaultBlockState())) {
+            if (!soil.is(Blocks.GRASS_BLOCK)) level.setBlockAndUpdate(ground, soil);
+            return;
+        }
+        stock.consume(tree);
     }
 }

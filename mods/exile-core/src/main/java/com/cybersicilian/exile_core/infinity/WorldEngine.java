@@ -45,7 +45,11 @@ public final class WorldEngine implements FormedBehaviour {
     @SubscribeEvent public static void setup(FMLCommonSetupEvent event) {
         FormBehaviours.register(ID, ENGINE);
         com.cybersicilian.exile_core.multiblock.form.FormedItemFaces.register(ENGINE,
-                (m, level, part) -> part.equals("assembly") ? new EngineAssembly(m) : null);
+                (m, level, part) -> switch (part) {
+                    case "assembly" -> new EngineAssembly(m);
+                    case "terrain" -> new TerrainFeed(m);
+                    default -> null;
+                });
         FormedEnergyFaces.register(ENGINE, (m, level, part) -> POWER.equals(part)
                 ? new Charge(m, POWER, CAPACITY, 32_000) : null);
     }
@@ -133,6 +137,8 @@ public final class WorldEngine implements FormedBehaviour {
         }
         if (!SupplyNetwork.serve(m, SupplyNetwork.enabled(m), pay)) {
             InfinityField.remove(m);
+            if (m.level() instanceof net.minecraft.server.level.ServerLevel level && now % 20 == 0)
+                EngineDisplay.fault(m, level);
             return;
         }
         if (pay) {
@@ -141,6 +147,8 @@ public final class WorldEngine implements FormedBehaviour {
             m.changed();
         }
         InfinityField.index(m);
+        if (m.level() instanceof net.minecraft.server.level.ServerLevel level && now % 4 == 0)
+            EngineDisplay.pulse(m, level, demand, now);
         if (fitted(m, "seam")) WorldSeam.travel(m);
         if (fitted(m, "restoration") && now % 10 == 0) Restoration.restore(m, OWNER);
         if (m.level() instanceof net.minecraft.server.level.ServerLevel level && m.data().hasUUID(OWNER)
@@ -165,6 +173,18 @@ public final class WorldEngine implements FormedBehaviour {
             player.displayClientMessage(Component.translatable("exile_core.infinity.owner"), true);
             return ItemInteractionResult.FAIL;
         }
+        if (part.equals("terrain")) {
+            var feed = new TerrainFeed(m);
+            for (int slot = 0; slot < feed.getSlots(); slot++) {
+                if (!feed.isItemValid(slot, stack)) continue;
+                stack.setCount(feed.insertItem(slot, stack, false).getCount());
+                return ItemInteractionResult.CONSUME;
+            }
+            if (!stack.isEmpty()) return ItemInteractionResult.FAIL;
+            var buckets = feed.extractItem(4, 16, false);
+            if (!buckets.isEmpty()) operator.getInventory().placeItemBackInInventory(buckets);
+            return ItemInteractionResult.CONSUME;
+        }
         if (part.equals("assembly")) {
             var assembly = new EngineAssembly(m);
             for (int i = 0; i < assembly.getSlots(); i++) {
@@ -180,7 +200,12 @@ public final class WorldEngine implements FormedBehaviour {
         }
         if (player.isShiftKeyDown() && stack.isEmpty() && fitted(m, part)) {
             switch (part) {
-                case "gravity" -> data.putBoolean("heavy", !data.getBoolean("heavy"));
+                case "gravity" -> {
+                    boolean normal = data.getBoolean("normalGravity");
+                    boolean heavy = data.getBoolean("heavy");
+                    data.putBoolean("normalGravity", heavy && !normal);
+                    data.putBoolean("heavy", !heavy && !normal);
+                }
                 case "minerals" -> {
                     if (!WorldEngineEffects.registerDeposit(m, operator)) return ItemInteractionResult.FAIL;
                 }
@@ -240,7 +265,9 @@ public final class WorldEngine implements FormedBehaviour {
 
     @Override public void unforming(FormedMachine m) {
         InfinityField.remove(m);
+        SupplyNetwork.invalidate(m);
         new EngineAssembly(m).release();
+        new TerrainFeed(m).release();
         var sockets = new java.util.ArrayList<>(WINGS.keySet());
         sockets.add(CORE);
         sockets.add("northCoil");

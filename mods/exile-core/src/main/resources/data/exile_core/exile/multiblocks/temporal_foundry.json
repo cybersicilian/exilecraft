@@ -1,0 +1,56 @@
+{
+  "controller": "C",
+  "layers": [
+    [
+      "SSSSS",
+      "A   S",
+      "P   S",
+      "B   S",
+      "SSCSS"
+    ],
+    [
+      "S   S",
+      " T T ",
+      "  T  ",
+      " T T ",
+      "S   S"
+    ],
+    [
+      "S   S",
+      " T T ",
+      "  T  ",
+      " T T ",
+      "S   S"
+    ],
+    [
+      "SSSSS",
+      "S D S",
+      "S T S",
+      "S T S",
+      "SSSSS"
+    ]
+  ],
+  "keys": {
+    "S": "exile_core:starsteel_block",
+    "A": "exile_frontier:prismium_block",
+    "B": "exile_frontier:prismium_block",
+    "D": "exile_frontier:prismium_block",
+    "C": "minecraft:lodestone",
+    "P": "immersiveengineering:coil_lv",
+    "T": "minecraft:amethyst_block"
+  },
+  "form": {
+    "parts": {
+      "C": "line",
+      "P": "power",
+      "A": "first",
+      "B": "second",
+      "D": "third"
+    }
+  },
+  "properties": {
+    "plan": {
+      "act": 10
+    }
+  }
+}

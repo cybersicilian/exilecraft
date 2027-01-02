@@ -327,6 +327,14 @@ record HandProcess(Item input, int cost, Result result, int recovery, List<HandP
     @Override public void serverTick(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
+        long due = m.data().getLong(READY);
+        if (due > now + 1 && !manual(m)) {
+            boolean accelerated = com.cybersicilian.exile_core.infinity.InfinityField.contains(level, m.controllerPos(), "time");
+            if (accelerated || com.cybersicilian.exile_core.infinity.TemporalFoundry.spend(m)) {
+                m.data().putLong(READY, due - 1);
+                m.changed();
+            }
+        }
         if (m.data().contains(PAID) && now >= m.data().getLong(READY)) {
             m.data().remove(PAID);
             m.data().remove(MADE);
@@ -351,6 +359,11 @@ record HandProcess(Item input, int cost, Result result, int recovery, List<HandP
     }
     // A reload must never promote a manual unit to an automatic one. Saves from before the
     // marker use the current plan. A missing plan or an existing paid partial stroke closes the drive.
+    static boolean idleLine(FormedMachine m) {
+        return FormBehaviours.of(m.definition()).orElse(null) instanceof HandProcess line && !line.manual(m)
+                && m.data().getLong(READY) <= m.level().getGameTime() && !m.data().contains(STOCK);
+    }
+
     private boolean manual(FormedMachine m) {
         if (m.data().getBoolean(DRIVE) || m.data().contains(ROTATION)) return true;
         if (!framed(m)) return false;

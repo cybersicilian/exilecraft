@@ -1,4 +1,5 @@
 {
+  "exile_core.infinity.time_bank": "Temporal Foundry · %s / %s ticks",
   "exile_core.infinity.service": "Service · %s FE · %s",
   "exile_core.infinity.connected": "Ready",
   "exile_core.infinity.stopped": "Missing parts",

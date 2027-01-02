@@ -51,9 +51,10 @@ public final class VacuumAir {
     private static void onBreathe(LivingBreatheEvent event) {
         if (!(event.getEntity() instanceof Player player) || player.getAbilities().invulnerable || !inVacuum(player)) return;
         if (player instanceof ServerPlayer sp) {
-            boolean air = sp.tickCount % 20 == 0
+            boolean air = com.cybersicilian.exile_core.infinity.WorldEngineEffects.breathable(sp)
+                    || (sp.tickCount % 20 == 0
                     ? SicknessSources.shield(sp, SicknessSources.AIR_SUPPLIES)
-                    : SicknessSources.shielded(sp, SicknessSources.AIR_SUPPLIES);
+                    : SicknessSources.shielded(sp, SicknessSources.AIR_SUPPLIES));
             event.setCanBreathe(air);
             if (air && sp.tickCount % 20 == 0
                     && sp.level().dimension().location().toString().equals("rocketnautics:deep_space"))

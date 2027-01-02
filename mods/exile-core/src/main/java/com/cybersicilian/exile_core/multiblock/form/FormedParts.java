@@ -49,6 +49,10 @@ public final class FormedParts {
     @Nullable
     static CompoundTag optional(CompoundTag tag, String key) { return tag.contains(key) ? tag.getCompound(key) : null; }
 
+    public static boolean idleProductionLine(FormedMachine machine) {
+        return HandProcess.idleLine(machine);
+    }
+
     /** Queries from storage and cables may not pull an unloaded controller chunk into memory. */
     public static Optional<FormedMasterBlockEntity> loadedMaster(Level level, BlockPos pos) {
         if (!level.isLoaded(pos)) return Optional.empty();
