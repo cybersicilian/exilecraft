@@ -165,6 +165,7 @@ public final class WorldEngine implements FormedBehaviour {
 
     static boolean operating(FormedMachine m, String port, BlockPos pos) {
         return WINGS.containsKey(port) && m.definition().equals(ID) && m.data().getLong("paidUntil") > m.level().getGameTime()
+                && SupplyNetwork.connected(m, com.cybersicilian.exile.rules.infinity.SupplyPlan.required(SupplyNetwork.enabled(m)))
                 && com.cybersicilian.exile.rules.infinity.FieldRadius.contains(RANGE,
                         pos.getX() - m.controllerPos().getX(), 0, pos.getZ() - m.controllerPos().getZ())
                 && fitted(m, port);

@@ -95,6 +95,12 @@ public final class InfinityGameTest {
             var engine = form(h, ring);
             var source = form(h, field);
             var atmosphere = form(h, air);
+            // A pre-service save has neither of the stock keys. Reload it twice before wiring.
+            source.data().putString("legacyMarker", "preserve");
+            for (int i = 0; i < 2; i++)
+                source.loadWithComponents(source.saveWithoutMetadata(level.registryAccess()), level.registryAccess());
+            h.assertTrue(ServiceMedia.of(source).units() == 0 && source.data().getString("legacyMarker").equals("preserve"),
+                    "legacy data and empty service stock survive reload");
             source.data().put("infinity", item(INGOT).save(level.registryAccess()));
             source.data().put("relic", carapace.save(level.registryAccess()));
             source.data().putInt(SupplyNetwork.POWER, 2_000);
@@ -146,10 +152,32 @@ public final class InfinityGameTest {
             h.assertTrue(silenceStock.units() == 19 && airStock.units() == 18, "each service pays its own flow");
             h.assertTrue(Charge.stored(source, SupplyNetwork.POWER) == 0
                     && Charge.stored(atmosphere, SupplyNetwork.POWER) == 0, "exactly one pulse paid");
+            engine.data().put("weather", item(INGOT).save(level.registryAccess()));
+            engine.data().putLong("paidUntil", level.getGameTime() + 20);
+            for (int i = 0; i < 2; i++) {
+                source.loadWithComponents(source.saveWithoutMetadata(level.registryAccess()), level.registryAccess());
+                atmosphere.loadWithComponents(atmosphere.saveWithoutMetadata(level.registryAccess()), level.registryAccess());
+                engine.loadWithComponents(engine.saveWithoutMetadata(level.registryAccess()), level.registryAccess());
+            }
+            SupplyNetwork.invalidate(engine);
+            h.assertTrue(silenceStock.units() == 19 && airStock.units() == 18, "partial cartridges survive two reloads");
+            h.assertTrue(SupplyNetwork.serve(engine, required, false), "paid service resumes after reload without debit");
+            h.assertTrue(WorldEngine.operating(engine, "weather", engine.controllerPos()), "paid field is active");
+            level.setBlockAndUpdate(gap, Blocks.AIR.defaultBlockState());
+            h.assertTrue(!WorldEngine.operating(engine, "weather", engine.controllerPos()), "broken wire stops field immediately");
+            h.assertTrue(!SupplyNetwork.serve(engine, required, false), "interruption stops the paid service");
+            level.setBlockAndUpdate(gap, wire.defaultBlockState());
+            h.assertTrue(SupplyNetwork.serve(engine, required, false), "reconnection resumes the paid service");
+            h.assertTrue(silenceStock.units() == 19 && airStock.units() == 18
+                    && Charge.stored(source, SupplyNetwork.POWER) == 0
+                    && Charge.stored(atmosphere, SupplyNetwork.POWER) == 0, "resume takes no extra stock or charge");
             h.assertTrue(!SupplyNetwork.serve(engine, required, true), "depletion interrupts operation");
             source.data().putInt(SupplyNetwork.POWER, 2_000);
             atmosphere.data().putInt(SupplyNetwork.POWER, 3_000);
             h.assertTrue(SupplyNetwork.serve(engine, required, true), "supply resumes on refill");
+            h.assertTrue(silenceStock.units() == 18 && airStock.units() == 16
+                    && Charge.stored(source, SupplyNetwork.POWER) == 0
+                    && Charge.stored(atmosphere, SupplyNetwork.POWER) == 0, "refill pays exactly one new pulse");
             h.assertTrue(!engine.data().contains("serviceFault"), "recovery clears the fault");
             source.data().remove("infinity");
             h.assertTrue(!SupplyNetwork.connected(engine, services), "recovering the ingot stops the service");
