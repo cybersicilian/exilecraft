@@ -95,17 +95,22 @@ public final class GunPlans extends SimpleJsonResourceReloadListener implements 
                 damage));
     }
 
+    /** Shared by exact assembly and the bench's missing-ingredient cue. */
+    public static List<Predicate<ItemStack>> inputs(Spec spec) {
+        List<Predicate<ItemStack>> wanted = new ArrayList<>();
+        for (Item part : GunBuild.parts()) {
+            wanted.add(stack -> stack.is(part) && part instanceof IMaterialItem m
+                    && m.canUseMaterial(IMaterialItem.getMaterialFromStack(stack).getId()));
+        }
+        wanted.addAll(spec.fittings());
+        return wanted;
+    }
+
     @Override
     public List<Plan> plans(Level level, List<ItemStack> laid) {
         List<Plan> out = new ArrayList<>();
         for (Spec spec : specs) {
-            List<Predicate<ItemStack>> wanted = new ArrayList<>();
-            for (Item part : GunBuild.parts()) {
-                wanted.add(stack -> stack.is(part) && part instanceof IMaterialItem m
-                        && m.canUseMaterial(IMaterialItem.getMaterialFromStack(stack).getId()));
-            }
-            wanted.addAll(spec.fittings());
-            ToolPlans.match(wanted, laid).ifPresent(ordered ->
+            ToolPlans.match(inputs(spec), laid).ifPresent(ordered ->
                     out.add(new GunPlan(spec, ordered.subList(0, GunBuild.parts().size()), level.registryAccess())));
         }
         return out;

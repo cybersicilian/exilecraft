@@ -18,7 +18,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -52,12 +55,26 @@ public final class GunAssemblyGameTest {
         helper.setBlock(top, Assembly.ASSEMBLY.get().defaultBlockState().setValue(AssemblyBlock.FACING, Direction.EAST));
         AssemblyBlockEntity bench = (AssemblyBlockEntity) helper.getBlockEntity(top);
         for (ItemStack laid : List.of(fine(part(Gunsmith.BARREL.get(), "tconstruct:iron")),
-                part(Gunsmith.LOCK.get(), "tconstruct:iron"), part(Gunsmith.STOCK.get(), "tconstruct:wood"),
-                new ItemStack(Items.FLINT))) {
+                part(Gunsmith.LOCK.get(), "tconstruct:iron"), part(Gunsmith.STOCK.get(), "tconstruct:wood"))) {
             if (!bench.add(smith, laid)) {
                 helper.fail("the bench refused " + laid);
                 return;
             }
+        }
+        ItemStack flint = new ItemStack(Items.FLINT, 2);
+        if (!AssemblyNeeds.next(level, bench.parts()).is(Items.FLINT)) {
+            helper.fail("the missing fitting should show flint");
+            return;
+        }
+        // Exercise the real use handler: add() alone bypasses the hammerstone conflict.
+        BlockPos pos = bench.getBlockPos();
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        Assembly.ASSEMBLY.get().useItemOn(flint, bench.getBlockState(), level, pos, smith, InteractionHand.MAIN_HAND, hit);
+        if (bench.parts().size() != 4 || bench.joint().seated() || !bench.parts().getLast().is(Items.FLINT)
+                || flint.getCount() != (smith.getAbilities().instabuild ? 2 : 1)
+                || AssemblyNeeds.fitting(level, bench.parts(), flint)) {
+            helper.fail("flint must fill exactly one slot without striking or accepting a duplicate");
+            return;
         }
         if (!bench.preview().is(item("irons_artifice:flintlock"))) {
             helper.fail("expected the flintlock first, got " + bench.preview());

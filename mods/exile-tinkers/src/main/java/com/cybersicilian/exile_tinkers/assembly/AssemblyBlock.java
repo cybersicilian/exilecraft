@@ -95,7 +95,9 @@ public class AssemblyBlock extends BaseEntityBlock {
         }
         if (player instanceof ServerPlayer server && level.getBlockEntity(pos) instanceof AssemblyBlockEntity bench) {
             // A modifiable hammer can itself be the heir. Once the pair is laid the next blow seats it.
-            if (com.cybersicilian.exile_tinkers.artefact.HeirloomPlans.accepts(stack, bench.parts())) {
+            if (com.cybersicilian.exile_tinkers.artefact.HeirloomPlans.accepts(stack, bench.parts())
+                    || (mallet || stack.is(Forge.HAMMERS)) && !bench.joint().seated() && bench.preview().isEmpty()
+                    && AssemblyNeeds.fitting(level, bench.parts(), stack)) {
                 bench.add(server, stack);
             } else if (mallet) {
                 if (bench.tap(server)) {

@@ -116,7 +116,7 @@ public class AssemblyBlockEntity extends BlockEntity {
             if (!preview.isEmpty()) {
                 Cue.show(player, worldPosition, preview);
             } else {
-                Cue.no(player, worldPosition, Why.MISSING);
+                AssemblyNeeds.show(player, worldPosition, parts);
             }
             return;
         }
@@ -138,7 +138,7 @@ public class AssemblyBlockEntity extends BlockEntity {
     public boolean strike(ServerPlayer player, double offset, long now) {
         Optional<Plan> chosen = plan == null ? Optional.empty() : ToolPlans.plan(level, parts, plan);
         if (chosen.isEmpty()) {
-            Cue.no(player, worldPosition, Why.MISSING);   // these parts don't make a tool yet
+            AssemblyNeeds.show(player, worldPosition, parts);
             return false;
         }
         if (!chosen.get().maySeat(player)) return false;
@@ -172,7 +172,9 @@ public class AssemblyBlockEntity extends BlockEntity {
      */
     boolean tap(ServerPlayer player) {
         if (!Fitting.trues(joint)) {
-            Cue.no(player, worldPosition, joint.seated() && joint.driven() > 0 ? Why.DONE : Why.MISSING);
+            if (joint.seated() && joint.driven() > 0) Cue.no(player, worldPosition, Why.DONE);
+            else if (preview.isEmpty()) AssemblyNeeds.show(player, worldPosition, parts);
+            else Cue.no(player, worldPosition, Why.WRONG_TOOL);
             return false;
         }
         joint = Fitting.tap(joint);
