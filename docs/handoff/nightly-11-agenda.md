@@ -12,6 +12,38 @@ Before release, test disposable copies of populated .10.2 and later saves on int
 - [ ] Verify a populated .10.2 world on .11 with existing players, settlements, research, genetics, spells, loaded storage and active machinery. Record counts, ownership and working interactions across two loads.
 - [ ] Carry these fixtures forward. Require .11.1 and every successor to pass upgrades from .10.2 and all later prior builds. Track failures here until resolved.
 
+## Round Two and Save Review
+
+January 2, 2027 · All nine initial sessions ended. Only Variants landed a commit, `0c7d11edb`, adding two test cases and no runtime changes. Both passed on rerun. Eight sessions made no implementation changes. No agenda area has combined acceptance from round one. Recheck all remaining scope in the tables below after these targeted tasks.
+
+| Areas | First Round Evidence and Remaining Gap | Second Round Assignment | Exo Run |
+| --- | --- | --- | --- |
+| 1–2 · Discovery | Inspected archive and specimen paths. World learning, notes and atom recovery remain unproved. | Test legacy evidence, rejected trials and a second load. | `20270102-115345-8961bc` |
+| 3 · Optics | BeamRouter debits partial charges. OpticEntity expires them after 1,200 ticks and clears them on load. This concerns new .11 state. | Protect paid charge through interruption and re-engraving. | `20270102-115341-acf544` |
+| 4 · Genomics | GeneSet supplies wild pairs for missing genes. BioticLine compares raw entries, so equivalent legacy stock can fail repair. | Normalize absent tissue safely and test both directions and genuine mismatches. | `20270102-115339-cafe33` |
+| 5–6 · Spellcraft | Ordinary supplied high-circle casting already works at low skill. Nested circuits predate round one. | Test explicit overcasting without changing legacy casts. | `20270102-115350-5f319a` |
+| 7, 9 · Logistics | Direct AE2 withdrawal lacks reservation state. Map freight is not authoritative stock. | Protect reserved stock, including old saves with no reservation data. | `20270102-115348-5f7cfb` |
+| 8, 11 · Machinery | Reproduced the accumulator_bank signature failure and 18 missing service hosts under #3892. These are catalog failures. | Fix mappings and pass both instrument and service audits. | `20270102-115343-ab2c45` |
+| 10 · Infinity | Existing assembly and interruption tests were read only. | Test old World Engine stock and repeated reload without duplicate payment. | `20270102-115352-0176b9` |
+| 12 · Variants | Identity audit tests passed. No memory optimization landed. | Bound retained Ledger anvil data while preserving output and order. | `20270102-115354-388ec5` |
+| 13 · Everyday | Prior kiln and crucible checklist located. No new coverage. | Add and run first-days progression checks. | `20270102-115357-d73424` |
+| Cross-cutting · [#3897](https://github.com/cybersicilian/exilecraft/issues/3897) | Machinery IDs and saved types need reconciliation before release. | Compare .10.2 and main registry evidence with negative fixtures. | `20270102-115337-4c0cfd` |
+
+**Save gate remains open.** Compared private .10.2 core jars from packs `278bbbf53b5b` and `346ddeda98a0` with current main sources using `tools/perf/variants/identity.py`. All 409 wood-family block names, 81 stump component-copy definitions and 328 recipe outputs matched. Both packs had 17 blockstate and 773 item model paths absent from core sources. These counts flag resource differences, not confirmed lost IDs. Patch registrations for placed beam faces, drive pulleys, mill runners and tiered tanks require explicit checks even where item IDs remain. Verify installed mappings, block entities, contents and recovery with the final .10.2 pack and the combined .11 build.
+
+A read-only scan of a temporary copy of the qa2 Frontier fixture found 3,776 terrain chunks, two player files, 533 distinct block IDs and 31 item IDs. Only 21 block IDs and one item ID belonged to exile_core. All had matching source resource paths. Its core jar differed from both candidates. This establishes limited fixture coverage only. No live upgrade was performed.
+
+### Second Round Checkpoint
+
+- **Genomics** · `5466fc700` uses the existing wild defaults during lookup and repair. The worker reported three passing focused tests. Existing stored genomes remain unchanged.
+- **Optics** · `d3bc10ebd` prevents a negative debit. Partial payments still need protection against expiry and reload (#3879).
+- **Machinery** · `165e06f2d` filled profile gaps. The service audit now passes. The instrument audit now stops at a missing Folded Factory control plate (#3892).
+- **Infinity** · `d12178ddd` guards interrupted service and adds GameTest assertions. Execute the tests and prove older saves retain stock (#3877).
+- **Registry and Everyday** · `4213f7dc3` adds the resource comparator and `979d1abfa` checks first-days guidance. Both offline suites passed on rerun. Check the Keeper’s Crucible requirement against the alloy advancement.
+- **Logistics and Spellcraft** · No change landed in these two runs. Resolve physical staging-bay protection and trace optional overcasting separately from ordinary supplied casts. The ten sessions finished with seven commits.
+- **Discovery** · `79e30f846` adds a passing synthetic second-load test for accepted and rejected evidence, legacy fields and private notebooks. Live upgrades remain open.
+- **Variants** · No optimization landed. Trace JEI anvil registration before Ledger indexing and preserve linked input and output examples (#3881).
+
 ## Release Scope
 
 January 2, 2027 · All thirteen areas below are in .11, including the late-cycle musings. The [release tracker](https://github.com/cybersicilian/exilecraft/issues/3896) owns cross-system checks and any remaining work without a narrower issue. Keep the [January 2 checks](january-2-nightly-11-checks.md) as evidence of individual tests. Each row closes when its outcome works on the combined client and server in a disposable world.
