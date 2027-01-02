@@ -1,13 +1,11 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile.rules.spellcraft.Circles;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.spellcraft.SpellBody;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.mojang.authlib.GameProfile;
@@ -54,8 +52,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  *
  * <p>The cast is made by a fake player stood at the mouth, its bar full; what the cast took off the bar is the sentry's
  * bill, paid in Source from the jars in reach ({@link Bank}, compat/ars). A sentry that could not pay its last cast
- * stays silent, with the dispenser's empty click, until the jars can. Its circle is the Channeling of whoever laid its
- * last card: a deck beyond that is refused as it would be in their hand. A found card's charges run down in a sentry
+ * stays silent, with the dispenser's empty click, until the jars can. A found card's charges run down in a sentry
  * as they do on a wand. Breaking the turret drops its cards.
  *
  * <p>The deck lives on the turret's block entity as a data attachment, on a test wand stack that is never seen: the
@@ -75,10 +72,7 @@ public final class Sentries {
             ResourceLocation.fromNamespaceAndPath("ars_nouveau", "timer_spell_turret"),
             ResourceLocation.fromNamespaceAndPath("ars_nouveau", "spell_turret"));
 
-    /**
-     * What a sentry holds: the stack its deck is laid on, the Resonance it still owes, the circle cap of whoever laid
-     * its last card, and the game time it can next cast at.
-     */
+    /** Keep the old cap field for saved decks. Payment, cooldown and actual vessel limits still apply. */
     public record Held(ItemStack vessel, int debt, int cap, long ready) {
         static final Codec<Held> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ItemStack.OPTIONAL_CODEC.fieldOf("vessel").forGetter(Held::vessel),
@@ -121,9 +115,6 @@ public final class Sentries {
 
     private static final GameProfile WHO = new GameProfile(
             UUID.nameUUIDFromBytes("exile-sentry".getBytes(StandardCharsets.UTF_8)), "[Sentry]");
-    /** The circle cap of the sentry casting now; the circle gate asks {@link #within}. */
-    private static int casting;
-
     /** The fake player every sentry casts as. */
     public static ServerPlayer caster(ServerLevel level) {
         return FakePlayerFactory.get(level, WHO);
@@ -134,19 +125,10 @@ public final class Sentries {
         return WHO.getId().equals(p.getUUID());
     }
 
-    /** Whether a cast of {@code circle} is within the sentry now casting: its layer's reach, one over allowed. */
-    public static boolean within(int circle) {
-        return Circles.reach(circle, casting) != Circles.Reach.BEYOND;
-    }
-
-    /** A Rune has checked its own live owner and page. Scope its authorized circle to this
-     * synchronous resolver only. Neither a second Rune nor a nested turret inherits the cap. */
+    /** Only an authorized server-side sentry may resolve a valid Rune or lens page. */
     public static boolean castPage(ServerPlayer sentry,int circle,java.util.function.BooleanSupplier resolve) {
         if (!is(sentry) || !sentry.serverLevel().getServer().isSameThread() || circle<1 || circle>Circles.MAX) return false;
-        int outer=casting;
-        casting=circle-1; // within() includes the single permitted overreach
-        try {return resolve.getAsBoolean();}
-        finally {casting=outer;}
+        return resolve.getAsBoolean();
     }
 
     // ------------------------------------------------------------------ the deck on a turret
@@ -163,7 +145,7 @@ public final class Sentries {
     }
 
     /**
-     * Lays one of {@code card} at the end of the sentry's deck, for a layer whose circle cap is {@code cap}. False when
+     * Lays one of {@code card} at the end of the sentry's deck, retaining the old save field. False when
      * the block is no sentry, the stack no card, or the deck won't take it (full). The caller takes it from the hand.
      */
     public static boolean lay(ServerLevel level, BlockPos pos, ItemStack card, int cap) {
@@ -218,8 +200,7 @@ public final class Sentries {
             }
             p.setItemInHand(InteractionHand.MAIN_HAND, card);
         } else {
-            int cap = p.isCreative() ? Integer.MAX_VALUE / 2 : Circles.capAt(ExileSkills.level(p, Skill.CHANNELING));
-            if (!lay(level, pos, held, cap, com.cybersicilian.exile_core.progress.Acts.of(p))) {
+            if (!lay(level, pos, held, Circles.MAX, com.cybersicilian.exile_core.progress.Acts.of(p))) {
                 Cue.no(p, pos, Why.FULL);   // the deck is full; the card stays in hand
                 return;
             }
@@ -256,7 +237,7 @@ public final class Sentries {
         return aim==null || fireDeck(level,pos,be,mouth,aim);
     }
 
-    /** The same payment, circle, deck cursor and cooldown follow a sentry onto a carrier. */
+    /** The same payment, deck cursor and cooldown follow a sentry onto a carrier. */
     public static boolean fireDeck(ServerLevel level,BlockPos pos,BlockEntity be,Vec3 mouth,Vec3 aim) {
         if (!be.hasData(HELD.get())) return false;
         Held held=be.getData(HELD.get());
@@ -280,14 +261,7 @@ public final class Sentries {
         body.addMana(p, body.maxMana(p));
         if (b != null) b.settle(p);
         float before = body.mana(p);
-        int outer = casting;
-        casting = held.cap();
-        DeckRuntime.Played played;
-        try {
-            played = DeckRuntime.play(p, deck, SENTRY, 0);
-        } finally {
-            casting = outer;
-        }
+        DeckRuntime.Played played = DeckRuntime.play(p, deck, SENTRY, 0);
         if (b != null) b.settle(p);
         int spent = (int) Math.ceil(Math.max(0, before - body.mana(p)) - 1e-4);
         if (spent > 0 && (b == null || !b.pay(level, pos, spent))) debt = spent;

@@ -5,7 +5,6 @@ import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ArcanaPerks;
 import com.cybersicilian.exile_core.skills.ExileSkills;
-import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
@@ -29,7 +28,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 /**
  * Arcana's Living Tome (#2421): struck while holding an Iron's spellbook in either hand, the book casts its next page at
  * whoever struck you, paid from your mana as any cast is, then rests {@link #REST} ticks. Pages go round in order (the
- * book keeps its place). A page beyond your Channeling circle, or one you lack the mana for, stays shut; a Runehand's
+ * book keeps its place). A page you lack the mana for stays shut; a Runehand's
  * book never answers. Loaded only with Iron's Spells ({@link ArcanaPerks#init}).
  */
 public final class LivingTome {
@@ -66,7 +65,7 @@ public final class LivingTome {
         int level = pages.get(at).getLevel();
         CustomData.update(DataComponents.CUSTOM_DATA, book, t -> t.putInt(PAGE, at + 1));
         RESTING.put(p.getUUID(), now + REST);   // a page that stays shut rests the book too, so a refusal is told once
-        if (spell == null || spell == SpellRegistry.none() || !CircleGate.mayCast(p, IronsCards.circle(spell, level))
+        if (spell == null || spell == SpellRegistry.none()
                 || (Spellcraft.body().mana(p) < spell.getManaCost(level) && !p.isCreative())) return;
         cast(p, foe, spell, level);
     }

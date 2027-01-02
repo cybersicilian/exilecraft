@@ -2,7 +2,6 @@ package com.cybersicilian.exile_core.compat.ars;
 
 import com.cybersicilian.exile.rules.scene.V3;
 import com.cybersicilian.exile.rules.spellcraft.*;
-import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.cybersicilian.exile_core.compat.client.FlightVisuals;
 import com.hollingsworth.arsnouveau.api.event.*;
 import com.hollingsworth.arsnouveau.api.spell.SpellContext;
@@ -13,7 +12,6 @@ import java.util.*;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -88,8 +86,8 @@ final class FlightCast {
         if (flight.equals(Flight.DEFAULT)) return;
         var book=BoundSpell.tool(p,e.context);
         var caster=FlightPages.open(book).orElse(null);
-        if (caster==null || flight.mechanical() && (!ArsLens.launching(p, e.context) && !Spellforge.allowed(p,book,caster.getSpell(),true)
-                || !CircleGate.mayCast(p,Spellforge.carrier(caster.getSpell(),flight).circle()))) {
+        if (caster == null || flight.mechanical() && !ArsLens.launching(p, e.context)
+                && !Spellforge.allowed(p, book, caster.getSpell(), true)) {
             e.setCanceled(true);
             return;
         }

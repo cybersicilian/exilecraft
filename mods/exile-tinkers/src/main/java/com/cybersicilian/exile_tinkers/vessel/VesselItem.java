@@ -1,10 +1,8 @@
 package com.cybersicilian.exile_tinkers.vessel;
 
 import com.cybersicilian.exile_core.cue.Why;
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.spellcraft.deck.CastHandling;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckLaying;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import java.util.List;
@@ -61,11 +59,7 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
     /** How long a staff may be held drawn: as a bow, longer than anyone holds it. */
     static final int HOLD = 72000;
 
-    /**
-     * A wand casts on use. A staff is drawn on use and casts when let go (#2399): each whole second held is a free
-     * Empowered on the cast, up to the cap Channeling gives ({@link Vessel#chargeCap}); a tap casts plain. Sneak-use
-     * (Cut the Deck) stays at once.
-     */
+    /** Draw a two-handed staff and listen for each charge. Crouch-use cuts the deck immediately. */
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
@@ -88,6 +82,13 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
     @Override
     public UseAnim getUseAnimation(ItemStack stack) {
         return staff ? UseAnim.BOW : super.getUseAnimation(stack);
+    }
+
+    @Override
+    public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int left) {
+        super.onUseTick(level, entity, stack, left);
+        if (staff && entity instanceof ServerPlayer p && bothHandsFree(p, p.getUsedItemHand())
+                && !Vessels.readTool(stack).isBroken()) CastHandling.pulse(p, HOLD - left);
     }
 
     @Override
@@ -126,6 +127,10 @@ public final class VesselItem extends ModifiableItem implements com.cybersicilia
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
         Vessel.Stats s = stats(stack);
         DeckLaying.tooltip(stack, s, lines);
+        if (staff) lines.add(Component.literal("Hold for three chimes. Release after the low tone for a beam.")
+                .withStyle(ChatFormatting.GRAY));
+        if (staff) lines.add(Component.literal("Crouch during the draw and release on the fourth beat to play the deck.")
+                .withStyle(ChatFormatting.GRAY));
         var fittings=frame(stack);
         var cap=fittings.limits();
         lines.add(Component.literal("◇ Circle "+cap.power()+" · Complexity "+cap.complexity()+" · Parallel "+cap.parallel())

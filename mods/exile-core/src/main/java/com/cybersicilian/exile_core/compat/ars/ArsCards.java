@@ -4,12 +4,10 @@ import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile.rules.spellcraft.WandLoad;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.hollingsworth.arsnouveau.common.items.SpellBook;
-import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.cybersicilian.exile_core.spellcraft.deck.CardSource;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import com.cybersicilian.exile_core.spellcraft.deck.Follows;
 import com.cybersicilian.exile_core.spellcraft.deck.Origin;
-import com.hollingsworth.arsnouveau.api.event.SpellCastEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellProjectileHitEvent;
 import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
 import com.hollingsworth.arsnouveau.api.spell.AbstractAugment;
@@ -48,7 +46,6 @@ import net.neoforged.neoforge.common.NeoForge;
  *   <li><b>Sentence cards.</b> A written spell parchment laid on a wand is a sentence card. Its words are the
  *   writer's own, so it has no charges. From the caster it is cast as Ars casts it; from another point (a Trigger's
  *   hit) a projectile sentence flies on from there and any other resolves on what was struck.</li>
- *   <li><b>Casting.</b> A player's sentence beyond their Channeling circle is refused (Ars' cast event).</li>
  *   <li>Ars' own projectile hits reach {@link Follows}, for Triggers riding on a sentence.</li>
  * </ul>
  */
@@ -56,7 +53,6 @@ public final class ArsCards implements CardSource {
 
     static void init() {
         DeckRuntime.source(new ArsCards());
-        NeoForge.EVENT_BUS.addListener(ArsCards::onCast);
         NeoForge.EVENT_BUS.addListener((SpellProjectileHitEvent e) -> Follows.impact(e.getProjectile(), e.getHitResult()));
     }
 
@@ -231,11 +227,5 @@ public final class ArsCards implements CardSource {
         Spell spell = new Spell(MethodProjectile.INSTANCE, effects.get(random.nextInt(effects.size())));
         SpellCasterRegistry.from(s).setSpell(spell).saveToStack(s);
         return Optional.of(s);
-    }
-
-    private static void onCast(SpellCastEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && e.spell != null && !CircleGate.mayCast(p, circle(e.spell))) {
-            e.setCanceled(true);
-        }
     }
 }

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.Technique;
 import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -8,6 +10,8 @@ import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckItems;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import com.cybersicilian.exile_core.spellcraft.deck.VesselHolder;
+import com.cybersicilian.exile_core.spellcraft.deck.WandCheck;
+import com.cybersicilian.exile_core.progress.Acts;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -79,7 +83,13 @@ public final class ChannelingPerks {
         if (held == null || !held.staff() || from == null || src.is(DamageTypeTags.BYPASSES_SHIELD)) return;
         Vec3 to = from.subtract(p.position()).multiply(1, 0, 1);
         if (to.lengthSqr() < 1e-4 || to.normalize().dot(p.getLookAngle().multiply(1, 0, 1).normalize()) <= PARRY_DOT) return;
-        if (!ExileSkills.has(p, STAFF_PARRY) || com.cybersicilian.exile_core.skills.superskill.MomentPerks.unguardable(src)) return;
+        if (com.cybersicilian.exile_core.skills.superskill.MomentPerks.unguardable(src)) return;
+        if (!ExileSkills.has(p, STAFF_PARRY)) {
+            int level = ExileSkills.level(p, Skill.CHANNELING);
+            if (p.getTicksUsingItem() > Technique.ticks(level, 4, 9)
+                    || to.normalize().dot(p.getLookAngle().multiply(1, 0, 1).normalize())
+                    < Technique.facing(level, 18, 45)) return;
+        }
         com.cybersicilian.exile_core.skills.superskill.MomentPerks.defended(p);
         WarriorPerks.parried(p);
         e.setCanceled(true);
@@ -93,7 +103,9 @@ public final class ChannelingPerks {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND
                 || !(e.getTarget() instanceof ServerPlayer friend) || !NicheActs.real(p)) return;
         ItemStack mine = p.getMainHandItem();
-        if (VesselHolder.of(mine) == null || !ExileSkills.has(p, TRADE_CARDS) || !SentinelPerks.ally(p, friend)) return;
+        if (VesselHolder.of(mine) == null || !SentinelPerks.ally(p, friend) || friend == p
+                || !friend.isAlive() || friend.isSpectator()) return;
+        if (!ExileSkills.has(p, TRADE_CARDS) && !p.isShiftKeyDown()) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         ItemStack theirs = VesselHolder.of(friend.getMainHandItem()) != null ? friend.getMainHandItem() : friend.getOffhandItem();
@@ -108,7 +120,9 @@ public final class ChannelingPerks {
         List<Card> laid = new ArrayList<>();
         have.forEach(s -> DeckRuntime.card(s).ifPresent(laid::add));
         Optional<Card> c = DeckRuntime.card(card);
-        if (c.isEmpty() || Vessel.accepts(to, laid, c.get(), Integer.MAX_VALUE, false).isPresent()) {
+        if (c.isEmpty() || card.getCount() != 1
+                || Vessel.accepts(to, laid, c.get(), friend.isCreative() ? Integer.MAX_VALUE : Acts.of(friend), false).isPresent()
+                || !WandCheck.adding(friend, theirs, card).fits()) {
             Cue.no(p, friend, Why.FULL);
             return;
         }
@@ -145,12 +159,13 @@ public final class ChannelingPerks {
 
     // ------------------------------------------------------------------ Field Shuffle
 
-    /** Whether {@code player} holds Field Shuffle and stands by a campfire or a bed. Server side only; false on the client. */
+    /** Work beside a campfire or bed. Field Shuffle extends working distance to four blocks. */
     public static boolean fieldShuffle(Player player) {
-        if (!(player instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, FIELD_SHUFFLE)) return false;
+        if (!(player instanceof ServerPlayer p) || !NicheActs.real(p)) return false;
+        int reach = ExileSkills.has(p, FIELD_SHUFFLE) ? REST_REACH : 1;
         BlockPos at = p.blockPosition();
-        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-REST_REACH, -REST_REACH, -REST_REACH), at.offset(REST_REACH, REST_REACH, REST_REACH))) {
-            if (!p.level().hasChunkAt(pos) || at.distSqr(pos)>REST_REACH*REST_REACH) continue;
+        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-reach, -reach, -reach), at.offset(reach, reach, reach))) {
+            if (!p.level().hasChunkAt(pos) || at.distSqr(pos)>reach*reach) continue;
             BlockState st = p.level().getBlockState(pos);
             if (st.is(BlockTags.CAMPFIRES) || st.is(BlockTags.BEDS)) return true;
         }

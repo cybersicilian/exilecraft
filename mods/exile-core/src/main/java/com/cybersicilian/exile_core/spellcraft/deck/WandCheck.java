@@ -1,12 +1,10 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.*;
 import com.cybersicilian.exile.rules.spellcraft.WandLoad.*;
 import com.cybersicilian.exile_core.progress.Acts;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.FightSync;
-import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import java.util.*;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -35,11 +33,10 @@ public final class WandCheck {
     private static boolean perk(Player p,String name) {
         return p instanceof ServerPlayer sp?ExileSkills.has(sp,name):FightSync.clientHas(name);
     }
-    private static int draw(Player p) { return perk(p,"channeling.spell_fusion")?2:1; }
-    private static boolean within(ServerPlayer p,int circle) {
-        if (Sentries.is(p)) return Sentries.within(circle);
-        return p.isCreative() || CircleGate.reach(p,circle,Skill.CHANNELING)!=Circles.Reach.BEYOND;
+    private static Assists assists(Player p) {
+        return new Assists(perk(p,"channeling.spell_fusion"), perk(p,DeckRuntime.REPRISE));
     }
+
     private static Problem equipment(Player player,CastCards cards) {
         var frame=cards.frame();
         if (frame==null || !frame.valid() || cards.size()!=cards.cards().size()) return Problem.INVALID;
@@ -94,31 +91,48 @@ public final class WandCheck {
         var layout=new ArrayList<>(cards.cards());
         if (extra!=null) layout.add(extra);
         var deck=Vessel.deck(cards.frame().stats(),layout,Optional.empty(),st.seed()).at(st.cursor(),st.cycle());
-        var need=WandLoad.cycle(deck,deferred,draw(player),perk(player,DeckRuntime.REPRISE),
-                p -> p==extra?load:cards.demand(p));
-        var answer=result(cards,slots,need,problem);
-        if (answer.fits() && player instanceof ServerPlayer sp && !within(sp,need.power()))
-            return new Result(answer.report,Problem.LOCKED);
-        return answer;
+        Result attempt = null;
+        for (var mode : assists(player).choices()) {
+            var need = WandLoad.cycle(deck, deferred, mode.draw(), mode.reprise(),
+                    p -> p == extra ? load : cards.demand(p));
+            attempt = result(cards, slots, need, problem);
+            if (attempt.fits() || problem != Problem.NONE) break;
+        }
+        return Objects.requireNonNull(attempt);
     }
 
-    /** Do all checks on the server before touching state, cooldown, mana, scroll charges or the first payload. */
-    static boolean admit(ServerPlayer p,CastCards cards,Deck.Cast cast,boolean grand) {
-        if (!cards.modern()) return true;
-        var bad=equipment(p,cards);
-        if (bad!=Problem.NONE) return new Result(null,bad).accept(p);
+    /** Test entire draws before arming. A perk cannot invalidate an otherwise usable deck.
+     * Grand Deck fixes its choice for the whole cycle so each charge and bill matches its preview. */
+    static Optional<Assists> admit(ServerPlayer p, CastCards cards, Deck deck, int deferred,
+                                    boolean grand, Optional<Assists> fixed) {
+        if (!cards.modern()) return Optional.of(fixed.orElseGet(() -> assists(p)));
+        var problem = equipment(p, cards);
+        if (problem == Problem.NONE) {
+            var modes = fixed.map(List::of).orElseGet(() -> assists(p).choices());
+            for (var mode : modes) {
+                problem = check(p, cards, deck.cast(deferred, mode.draw()), deferred, mode, grand);
+                if (problem != Problem.NONE) continue;
+                if (cards.arm(p)) return Optional.of(mode);
+                problem = Problem.INVALID;
+                break;
+            }
+        }
+        new Result(null, problem).accept(p);
+        return Optional.empty();
+    }
+
+    private static Problem check(ServerPlayer p, CastCards cards, Deck.Cast cast,
+                                 int deferred, Assists mode, boolean grand) {
         long total=0;
-        boolean reprise=perk(p,DeckRuntime.REPRISE);
         var charges=new IdentityHashMap<Card.Payload,Integer>();
         var current=cast;
-        int deferred=CastHandling.deferred(cards.vessel(),cards.vessel().getOrDefault(DeckItems.STATE.get(),DeckItems.State.TOP));
         for (int i=0;i<=cards.size();i++) {
             if (current.shot().isPresent()) {
                 var shot=current.shot().get();
                 var need=WandLoad.measure(shot,cards::demand);
-                if (reprise && current.recharge()) need=need.reprise();
-                if (!result(cards,cards.size(),need,Problem.NONE).accept(p)) return false;
-                if (!within(p,need.power())) return new Result(null,Problem.LOCKED).accept(p);
+                if (mode.reprise() && current.recharge()) need=need.reprise();
+                var problem = result(cards, cards.size(), need, Problem.NONE).problem();
+                if (problem != Problem.NONE) return problem;
                 total+=need.resonance();
                 // Echo, Divide and Repeat reuse a charge by identity only within this one draw.
                 Set<Card.Payload> drawn=Collections.newSetFromMap(new IdentityHashMap<>());
@@ -126,15 +140,15 @@ public final class WandCheck {
                     var item=cards.stack(payload);
                     if (!drawn.add(payload) || !cards.source(payload).found(p,item)) continue;
                     int left=item.getOrDefault(DeckItems.CHARGES.get(),Casting.foundCharges(payload.circle())).left();
-                    if (charges.merge(payload,1,Integer::sum)>left) return new Result(null,Problem.CHARGES).accept(p);
+                    if (charges.merge(payload,1,Integer::sum)>left) return Problem.CHARGES;
                 }
             }
             if (!grand || current.recharge()) {
-                if (!p.isCreative() && total>Spellcraft.body().mana(p)) return new Result(null,Problem.RESONANCE).accept(p);
-                return cards.arm(p) || new Result(null,Problem.INVALID).accept(p);
+                if (!p.isCreative() && total>Spellcraft.body().mana(p)) return Problem.RESONANCE;
+                return Problem.NONE;
             }
-            current=current.after().cast(deferred,draw(p));
+            current=current.after().cast(deferred,mode.draw());
         }
-        return new Result(null,Problem.INVALID).accept(p);
+        return Problem.INVALID;
     }
 }

@@ -50,7 +50,7 @@ public final class WandParts {
         COPPER_SOCKET(Place.SOCKET,1,"Conductive · Lightning leaps to another nearby target"),
         ENDER_PEARL_SOCKET(Place.SOCKET,8,"Spatial · 25% more reach, 25% less Resonance for Ender"),
         STARGLASS_SOCKET(Place.SOCKET,1,"Celestial · +4 complexity"),
-        NETHER_STAR_SOCKET(Place.SOCKET,9,"Transcendent · +1 circle, up to 9, within your skill"),
+        NETHER_STAR_SOCKET(Place.SOCKET,9,"Transcendent · +1 circle, up to 9"),
         QUARTZ_SOCKET(Place.SOCKET,4,"Prism · halve spread for a steadier shot"),
         HIVE_SOCKET(Place.SOCKET,3,"Hive · +1 parallel cast and longer summons"),
         SWIFT_INSCRIPTION(Place.INSCRIPTION,2,"Quick Verse · 15% less delay and recharge"),

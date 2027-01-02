@@ -98,24 +98,22 @@ public final class WandLoad {
         return load.power>=nativePower?load:new Demand(nativePower,load.complexity,load.parallel,load.resonance,load.schools);
     }
 
-    /** Display advice only. Read the actual circle curve and never truncate an oversized draw. */
-    public record Training(int first,int normal) {}
-    public static Optional<Training> training(int circle) {
-        if(circle<1 || circle>Circles.MAX)return Optional.empty();
-        int first=0;
-        for(int level=1;level<=100;level++){
-            var reach=Circles.reach(circle,Circles.capAt(level));
-            if(first==0 && reach!=Circles.Reach.BEYOND)first=level;
-            if(reach==Circles.Reach.WITHIN)return Optional.of(new Training(first,level));
+    /** Only optional draws and duplicate casts can fall back. Never simplify an authored Shot. */
+    public record Assists(boolean fusion, boolean reprise) {
+        public static final Assists PLAIN = new Assists(false, false);
+        public int draw() { return fusion ? 2 : 1; }
+
+        public List<Assists> choices() {
+            if (fusion && reprise) return List.of(this, new Assists(true, false), new Assists(false, true), PLAIN);
+            return fusion || reprise ? List.of(this, PLAIN) : List.of(PLAIN);
         }
-        return Optional.empty();
     }
 
     public enum Problem {
         NONE("Ready"), INVALID("Check the parts and spells"), SLOTS("Remove a card or fit a larger focus"),
         SCHOOLS("Use a matching focus crystal"), POWER("Fit a stronger focus"),
         COMPLEXITY("Fit a better conduit or a Starglass Socket"), PARALLEL("Fit a wider conduit or stagger the casts"),
-        SOCKETS("Lift a socket or fit a larger focus"), LOCKED("Check your act, glyphs and skills"),
+        SOCKETS("Lift a socket or fit a larger focus"), LOCKED("Check your Act, book and glyphs"),
         CHARGES("Recharge the scroll first"), RESONANCE("Restore Resonance"), BROKEN("Repair the vessel first");
         public final String remedy;
         Problem(String remedy) { this.remedy=remedy; }

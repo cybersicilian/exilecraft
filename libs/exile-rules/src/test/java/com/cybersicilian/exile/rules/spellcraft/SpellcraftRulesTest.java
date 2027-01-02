@@ -43,20 +43,6 @@ class SpellcraftRulesTest {
     }
 
     @Test
-    void skillCaps() {
-        assertEquals(1, Circles.capAt(1));
-        assertEquals(1, Circles.capAt(12));
-        assertEquals(2, Circles.capAt(13));
-        assertEquals(5, Circles.capAt(49));
-        assertEquals(8, Circles.capAt(96));
-        assertEquals(9, Circles.capAt(97));
-        assertEquals(9, Circles.capAt(120));
-        assertEquals(Circles.Reach.WITHIN, Circles.reach(3, 3));
-        assertEquals(Circles.Reach.OVERREACH, Circles.reach(4, 3));
-        assertEquals(Circles.Reach.BEYOND, Circles.reach(5, 3));
-    }
-
-    @Test
     void schoolsAndTheirStains() {
         assertEquals(Optional.of(School.FIRE), School.byId("irons_spellbooks:fire"));
         assertEquals(Optional.of(School.ENDER), School.byId("ender"));
@@ -162,14 +148,13 @@ class SpellcraftRulesTest {
     void traditionHalvesThresholdsAndSwearingAgainCostsTheTopRanks() {
         Mastery m = Mastery.of(Map.of(School.FIRE, 1500), Optional.empty());
         assertEquals(Mastery.Rank.EXPERT, m.rank(School.FIRE));
-        m = m.swear(School.FIRE, 50);
+        m = m.swear(School.FIRE);
         assertEquals(Mastery.Rank.MASTER, m.rank(School.FIRE));
         assertEquals(2, m.masterUses(School.FIRE));
-        m = m.swear(School.ICE, 60);
+        m = m.swear(School.ICE);
         assertEquals(400, m.marks(School.FIRE));
         assertEquals(Mastery.Rank.ADEPT, m.rank(School.FIRE));
-        Mastery early = Mastery.none();
-        assertThrows(IllegalStateException.class, () -> early.swear(School.FIRE, 49));
+        assertEquals(Optional.of(School.FIRE), Mastery.none().swear(School.FIRE).tradition());
     }
 
     // ------------------------------------------------------------------ concentration
@@ -216,25 +201,33 @@ class SpellcraftRulesTest {
     void costsAndCharge() {
         assertEquals(8, Vessel.cost(FIRE_WAND, 10));
         assertEquals(1, Vessel.cost(FIRE_WAND, 1));
-        assertEquals(0, Vessel.chargeLevels(FIRE_WAND, 100, 3));
+        assertEquals(0, Vessel.chargeLevels(FIRE_WAND, 100, 20));
         Vessel.Stats staff = new Vessel.Stats(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), true, false);
-        assertEquals(2, Vessel.chargeLevels(staff, 45, 3));
-        assertEquals(3, Vessel.chargeLevels(staff, 400, 3));
+        assertEquals(2, Vessel.chargeLevels(staff, 45, 20));
+        assertEquals(3, Vessel.chargeLevels(staff, 400, 20));
         assertThrows(IllegalArgumentException.class, () -> new Vessel.Crystal(2, 3, java.util.Set.of()));
     }
 
     @Test
-    void chargeCapOpensAtChannelingFortyFive() {
-        assertEquals(0, Vessel.chargeCap(44));
-        assertEquals(1, Vessel.chargeCap(45));
-        assertEquals(1, Vessel.chargeCap(64));
-        assertEquals(2, Vessel.chargeCap(65));
-        assertEquals(3, Vessel.chargeCap(85));
-        assertEquals(3, Vessel.chargeCap(99));
-        Vessel.Stats staff = new Vessel.Stats(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), true, false);
-        assertEquals(0, Vessel.chargeLevels(staff, 200, Vessel.chargeCap(30)));   // held long, but not yet able
-        assertEquals(0, Vessel.chargeLevels(staff, 19, Vessel.chargeCap(99)));    // a tap casts plain
-        assertEquals(2, Vessel.chargeLevels(staff, 40, Vessel.chargeCap(70)));
+    void steadyHandsCanReachEveryChargeWithAnyAmountOfPractice() {
+        var staff = new Vessel.Stats(FIRE_WAND.crystal(), FIRE_WAND.shaft(), FIRE_WAND.binding(), true, false);
+        int last = Integer.MAX_VALUE;
+        for (int level = 1; level <= 99; level++) {
+            int beat = Vessel.handling(20, .30 * (level - 1) / 98);
+            assertTrue(beat <= last && beat >= 15);
+            for (int n = 1; n <= Vessel.PULSES; n++) {
+                assertEquals(n - 1, Vessel.chargeLevels(staff, n * beat - 1, beat));
+                assertEquals(n, Vessel.chargeLevels(staff, n * beat, beat));
+            }
+            assertEquals(0, Vessel.chargeLevels(FIRE_WAND, 999, beat));
+            assertEquals(3, Vessel.chargeLevels(staff, 999, beat));
+            assertTrue(Vessel.beamAt(beat, true) > beat * Vessel.PULSES);
+            assertTrue(Vessel.beamAt(beat, false) > Vessel.beamAt(beat, true));
+            last = beat;
+        }
+        assertEquals(15, last);
+        assertEquals(0, Vessel.handling(0, .3));
+        assertEquals(0, Vessel.chargeLevels(staff, -1, 20));
     }
 
     @Test
@@ -273,14 +266,6 @@ class SpellcraftRulesTest {
         assertTrue(Casting.dual(Set.of(School.ICE), Set.of(School.FIRE)).isEmpty());
         assertTrue(Casting.dual(Set.of(), Set.of()).isEmpty());
         assertTrue(Casting.dual(Set.of(School.ICE, School.FIRE), Set.of(School.ICE, School.FIRE)).isEmpty());
-    }
-
-    @Test
-    void overreachSurgesAThirdOfTheTime() {
-        assertEquals(Casting.Surge.NONE, Casting.surge(0.34, 0.0));
-        assertEquals(Casting.Surge.FIZZLE, Casting.surge(0.1, 0.0));
-        assertEquals(Casting.Surge.SHEEP, Casting.surge(0.1, 0.6));
-        assertEquals(Casting.Surge.TWICE, Casting.surge(0.1, 0.999));
     }
 
     @Test

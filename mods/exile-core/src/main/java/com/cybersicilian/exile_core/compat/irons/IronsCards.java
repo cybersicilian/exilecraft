@@ -36,11 +36,9 @@ import net.neoforged.neoforge.common.NeoForge;
  *   spell its holder hasn't learned is a found card, so it has charges; one of a spell they know has none (#3041), and
  *   read by hand it isn't used up ({@code mixin/compat/irons/KnownScrollKeptMixin}). It goes off through Iron's own
  *   cast ({@code castSpell}) and draws on the one bar.</li>
- *   <li><b>Casting.</b> A spellbook or imbued cast beyond the caster's Channeling circle is refused at Iron's pre-cast.
- *   Scrolls are exempt: anyone can read one, which is how a mage hands a spell to a friend.</li>
  *   <li><b>Writing.</b> Binding a spell to a spellbook respects its school’s Act.</li>
- *   <li><b>Card pages.</b> A spellbook page holding another mod's card (an Ars sentence) is a {@link PageSpell}; its
- *   cast is gated by the card's own circle ({@link IronsTomes}, #735).</li>
+ *   <li><b>Card pages.</b> A spellbook page holding another mod's card (an Ars sentence) is a {@link PageSpell}; it
+ *   needs its actual card ({@link IronsTomes}, #735).</li>
  * </ul>
  */
 public final class IronsCards implements CardSource {
@@ -184,11 +182,9 @@ public final class IronsCards implements CardSource {
         }
         if (src == CastSource.SCROLL || src == CastSource.COMMAND || src == CastSource.MOB) return;
         AbstractSpell s = SpellRegistry.getSpell(ResourceLocation.parse(e.getSpellId()));
-        if (s instanceof PageSpell page) {   // a card page of a tome (#735): gated by the card on it, not by the stand-in
+        if (s instanceof PageSpell page) {   // a page needs its actual payload
             if (!IronsTomes.mayCast(p, page)) e.setCanceled(true);
-            return;
         }
-        if (s != null && s != SpellRegistry.none() && !CircleGate.mayCast(p, circle(s, e.getSpellLevel()))) e.setCanceled(true);
     }
 
     private static void inscribe(InscribeSpellEvent e) {

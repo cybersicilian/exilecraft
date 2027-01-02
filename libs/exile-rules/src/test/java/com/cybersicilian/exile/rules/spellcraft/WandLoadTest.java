@@ -86,7 +86,6 @@ class WandLoadTest {
         assertEquals(8,build(STARGLASS_SOCKET).limits(cut).complexity());
         assertEquals(3,build(NETHER_STAR_SOCKET).limits(cut).power());
         assertEquals(9,build(MYTHIC_FOCUS,NETHER_STAR_SOCKET).limits(cut).power());
-        assertEquals(1,Circles.capAt(1));
         assertEquals(1.75f,build(HIVE_SOCKET,FAMILIAR_INSCRIPTION).duration());
         assertEquals(4,build(HIVE_SOCKET,FAMILIAR_INSCRIPTION).limits(cut).parallel());
         assertEquals(.8f,build(ARTIFICER_INSCRIPTION).burn(1,Set.of(School.NATURE)));
@@ -123,17 +122,36 @@ class WandLoadTest {
         var total=woven(plain.apply(bolt),weave,n -> n==0?new Demand(2,1,1,10,Set.of(School.ICE)):plain.apply(bolt));
         assertEquals(new Demand(5,9,1,90,Set.of(School.ICE,School.FIRE)),total);
     }
-    @Test void powerAdviceUsesTheRealTrainingCurveAndHasNoTenthCircle() {
-        assertTrue(training(0).isEmpty());
-        assertTrue(training(10).isEmpty());
-        for(int circle=1;circle<=Circles.MAX;circle++){
-            var range=training(circle).orElseThrow();
-            assertEquals(Math.max(1,12*circle-23),range.first());
-            assertEquals(12*circle-11,range.normal());
-            for(int rank=1;rank<=100;rank++){
-                var reach=Circles.reach(circle,Circles.capAt(rank));
-                assertEquals(reach!=Circles.Reach.BEYOND,rank>=range.first());
-                assertEquals(reach==Circles.Reach.WITHIN,rank>=range.normal());
+    @Test void aCircleRatesTheFocusAndNeverThePersonHoldingIt() {
+        for (int circle = 1; circle <= Circles.MAX; circle++) {
+            var demand = new Demand(circle, 1, 1, 23, fire);
+            var fit = new Limits(1, circle, 1, 0, 1, fire);
+            assertEquals(Problem.NONE, new Report(fit, 1, 0, demand).problem());
+            assertEquals(Problem.POWER, new Report(fit, 1, 0, demand.plus(1, 0)).problem());
+            assertEquals(Problem.SLOTS, new Report(fit, 2, 0, demand).problem());
+            assertEquals(Problem.SOCKETS, new Report(fit, 1, 1, demand).problem());
+        }
+    }
+    @Test void optionalDrawsYieldToThePaidLayoutWithoutDroppingAnAuthoredBranch() {
+        var deck = Deck.of(List.of(bolt, bolt), 1, Optional.empty(), false, 0);
+        var pocket = new Limits(2, 1, 1, 0, 1, fire);
+        for (boolean fusion : List.of(true, false)) for (boolean reprise : List.of(true, false)) {
+            var assists = new Assists(fusion, reprise);
+            var options = assists.choices();
+            assertEquals(assists, options.getFirst());
+            assertEquals(Assists.PLAIN, options.getLast());
+            var chosen = options.stream().filter(a -> {
+                var demand = cycle(deck, -1, a.draw(), a.reprise(), plain);
+                return new Report(pocket, 2, 0, demand).problem() == Problem.NONE;
+            }).findFirst().orElseThrow();
+            assertEquals(Assists.PLAIN, chosen);
+            assertEquals(1, deck.cast(-1, chosen.draw()).after().cursor());
+            assertEquals(0, deck.cursor());
+            var pair = Deck.of(List.of(DeckCard.TWIN, bolt, bolt), 1, Optional.empty(), false, 0);
+            for (var a : options) {
+                var required = cycle(pair, -1, a.draw(), a.reprise(), plain);
+                assertTrue(required.power() > pocket.power());
+                assertTrue(required.resonance() >= 90);
             }
         }
     }

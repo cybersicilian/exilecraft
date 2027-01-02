@@ -37,7 +37,7 @@ final class WandPanel {
     private List<ItemStack> cuts=List.of();
     private boolean saved, confirming;
     private Part part=Part.APPRENTICE_FOCUS;
-    private String name="",position="",circleHint="",casting="";
+    private String name="",position="",circleHint="";
 
     private static List<Integer> choices(Player player) {
         var order=new ArrayList<Integer>();
@@ -85,7 +85,6 @@ final class WandPanel {
             }
             if(highest>0)circleHint="\nHighest Circle · "+highest;
         }
-        casting="";
         catalogue=List.of(); cuts=List.of();
         name=selected<0?"No Wand":wand.getHoverName().getString();
         position=selected<0?"":selected==WandBook.OFF_HAND?"Off Hand":
@@ -93,8 +92,6 @@ final class WandPanel {
         if(frame!=null) {
             int price=saved?Spellforge.data(book).getInt("price"):0;
             result=WandBook.preview(player,wand.copy(),draft,price);
-            if(result.report()!=null && result.report().load().power()>0)
-                casting=castingAdvice(result.report().load().power());
             if(!player.isCreative() && result.fits() && (frame.build().act()>inputs.act
                     || result.report()!=null && result.report().load().schools().stream().anyMatch(s -> s.openAct()>inputs.act)))
                 result=new WandCheck.Result(result.report(),Problem.LOCKED);
@@ -103,11 +100,6 @@ final class WandPanel {
             cuts=holder.cuts(wand.copy());
         }
         return true;
-    }
-    private static String castingAdvice(int circle){
-        return WandLoad.training(circle).map(t->"\nChanneling "+t.first()+
-                (t.first()==t.normal()?"":" with overreach · "+t.normal()+" normally"))
-                .orElse("\nAbove Circle "+Circles.MAX+" · Split this draw");
     }
     String circleHint(){return circleHint;}
     int selected(){return selected;}
@@ -163,7 +155,7 @@ final class WandPanel {
                     +"\nSockets · "+r.sockets()+"/"+r.limits().sockets();
             if(!result.fits())tip+="\n"+result.problem().remedy;
         }
-        return tip+circleHint+casting+"\nK · Check Wand   [ ] · Select   U · Upgrades\nFree preview · Check the book, glyphs and schools.";
+        return tip+circleHint+"\nK · Check Wand   [ ] · Select   U · Upgrades\nFree preview · Check the book, glyphs and schools.";
     }
     private Row amount(String name,int need,int limit,String hint){
         return new Row(name,need+" / "+limit,need<=limit,hint);
@@ -175,7 +167,7 @@ final class WandPanel {
         String required=schools(use.schools(),"None");
         return List.of(
             amount("Slots",report.slots(),cap.slots(),"One slot for this book plus the existing cards."),
-            amount("Power",use.power(),cap.power(),"Combined circles per draw / focus limit."+circleHint+casting+"\nBook, glyph and school gates still apply."),
+            amount("Power",use.power(),cap.power(),"Combined circles per draw / focus limit."+circleHint+"\nBook, glyph and school gates still apply."),
             amount("Complexity",use.complexity(),cap.complexity(),"Glyphs, modifiers and logic / conduit limit."),
             amount("Parallel",use.parallel(),cap.parallel(),"Simultaneous casts / conduit channels."),
             new Row("Resonance",use.resonance()+" / "+(inputs.creative?"∞":available),!shortOnMana(),

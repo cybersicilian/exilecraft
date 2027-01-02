@@ -114,8 +114,8 @@ public final class SpellcraftGameTest {
     }
 
     @GameTest(template = "empty")
-    public static void aCircleFiveCastIsRefusedAtChannelingOne(GameTestHelper helper) {
-        if (!skipped(helper, IRONS)) IronsDeckChecks.aCircleFiveCastIsRefusedAtChannelingOne(helper);
+    public static void aBoundHighCircleCastIsAdmittedAtChannelingOne(GameTestHelper helper) {
+        if (!skipped(helper, IRONS)) IronsDeckChecks.aBoundHighCircleCastIsAdmittedAtChannelingOne(helper);
     }
 
     @GameTest(template = "empty")

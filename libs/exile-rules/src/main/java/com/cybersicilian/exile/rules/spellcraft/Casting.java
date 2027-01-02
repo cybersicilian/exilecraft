@@ -5,7 +5,7 @@ import java.util.Set;
 
 /**
  * The small casting rules (docs/progression/spellcraft.md, Casting feel, and Learning and charges): dual-casting,
- * overreach surges, fallen stars, mana sickness and found cards' charges.
+ * fallen stars, mana sickness and found cards' charges.
  */
 public final class Casting {
     private Casting() {}
@@ -21,21 +21,6 @@ public final class Casting {
     public static Optional<Dual> dual(Set<School> main, Set<School> off) {
         if (main.size() != 1 || !main.equals(off)) return Optional.empty();
         return Optional.of(DUAL);
-    }
-
-    // ------------------------------------------------------------------ overreach (D&D wild magic)
-
-    /** What an overreaching cast does. */
-    public enum Surge { NONE, FIZZLE, WRONG_TARGET, SHEEP, TWICE }
-
-    /** The chance an overreach surges. */
-    public static final double SURGE_CHANCE = 1 / 3.0;
-
-    /** An overreaching cast's surge, from two uniform rolls in [0, 1): whether it surges, and which. */
-    public static Surge surge(double surgeRoll, double whichRoll) {
-        if (surgeRoll >= SURGE_CHANCE) return Surge.NONE;
-        Surge[] table = {Surge.FIZZLE, Surge.WRONG_TARGET, Surge.SHEEP, Surge.TWICE};
-        return table[Math.min(table.length - 1, (int) (whichRoll * table.length))];
     }
 
     // ------------------------------------------------------------------ fallen stars and the mana flask (Terraria)

@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.compat.ars;
 
 import com.cybersicilian.exile.rules.spellcraft.Weave;
-import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.hollingsworth.arsnouveau.api.event.SpellCostCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellProjectileHitEvent;
 import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
@@ -174,8 +173,7 @@ final class ForgeImpact {
         boolean rain = strand.vessel() == Weave.Vessel.RAIN;
         if (rain && tag.getInt("drops") < 1) return false;
         var spell = caster.getSpell(strand.seal());
-        if ((!shot.prepaid && !Spellforge.allowed(p, book, spell, false)) ||
-                !CircleGate.mayCast(p, ArsCards.circle(spell) + strand.limit() - 1)) return false;
+        if (!shot.prepaid && !Spellforge.allowed(p, book, spell, false)) return false;
         ArsSpellcraft.mirror(p);
         var context = new SpellContext(echo.level, spell, p, new PlayerCaster(p), book);
         ArsPractice.echo(shot.study,context,strand,echo.row,echo.iteration);

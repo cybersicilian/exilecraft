@@ -23,9 +23,6 @@ public final class Mastery {
         public int marks() { return marks; }
     }
 
-    /** The Channeling level at which a tradition can be sworn. */
-    public static final int TRADITION_LEVEL = 50;
-
     private final Map<School, Integer> marks;
     private final Optional<School> tradition;
 
@@ -79,11 +76,10 @@ public final class Mastery {
     }
 
     /**
-     * Swear to a school's tradition (at Channeling {@value #TRADITION_LEVEL} or more). Swearing again trims the old
+     * Swear to a school's tradition. Swearing again trims the old
      * school's marks to its Adept threshold, so its Expert and Master ranks are lost.
      */
-    public Mastery swear(School s, int channeling) {
-        if (channeling < TRADITION_LEVEL) throw new IllegalStateException("a tradition is sworn at Channeling " + TRADITION_LEVEL);
+    public Mastery swear(School s) {
         EnumMap<School, Integer> m = new EnumMap<>(School.class);
         m.putAll(marks);
         tradition.filter(old -> old != s).ifPresent(old -> m.computeIfPresent(old, (k, v) -> Math.min(v, Rank.ADEPT.marks())));

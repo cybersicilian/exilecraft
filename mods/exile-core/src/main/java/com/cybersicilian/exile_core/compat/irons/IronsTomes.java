@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
-import com.cybersicilian.exile_core.spellcraft.CircleGate;
 import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import com.cybersicilian.exile_core.spellcraft.deck.Tomes;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
@@ -106,17 +105,14 @@ public final class IronsTomes implements Tomes.Book {
         return stack != null && stack.getItem() instanceof SpellBook && !Tomes.page(stack, page.place()).isEmpty();
     }
 
-    /**
-     * Whether {@code p} may cast {@code page}: there is a card at its place, and the card's own circle is within their
-     * Channeling ({@link CircleGate#mayCast}, which gives the refusal's cue). An empty page gets the empty knock.
-     */
+    /** Reject a stand-in with no actual card on a held or worn book. */
     static boolean mayCast(ServerPlayer p, PageSpell page) {
         ItemStack card = Tomes.page(tome(p, page), page.place());
-        if (!(DeckRuntime.card(card).orElse(null) instanceof Card.Payload payload)) {
+        if (!(DeckRuntime.card(card).orElse(null) instanceof Card.Payload)) {
             Cue.no(p, Why.EMPTY);
             return false;
         }
-        return CircleGate.mayCast(p, payload.circle());
+        return true;
     }
 
     /** The stand-in went off: plays the card at its place in the caster's tome. */

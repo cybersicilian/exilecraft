@@ -135,7 +135,7 @@ public final class ArsDeckChecks {
         return s;
     }
 
-    /** A tier III sentence (circle 5) is refused at Channeling 1; a Twin wand of two Harm bolts casts both. */
+    /** A tier III sentence (circle 5) works at Channeling 1; a Twin wand of two Harm bolts casts both. */
     public static void arsCirclesAndATwinWand(GameTestHelper h) {
         ServerPlayer p = caster(h, "spellcraft-ars-deck");
         Spell bolt = new Spell(MethodProjectile.INSTANCE, EffectHarm.INSTANCE);
@@ -145,7 +145,7 @@ public final class ArsDeckChecks {
 
         SpellCastEvent big = new SpellCastEvent(storm, new SpellContext(h.getLevel(), storm, p, new PlayerCaster(p)));
         NeoForge.EVENT_BUS.post(big);
-        expectTrue(big.isCanceled(), "a circle-5 sentence at Channeling 1 is refused");
+        expectTrue(!big.isCanceled(), "a Circle V sentence at Channeling 1");
 
         Spellcraft.body().addMana(p, Spellcraft.body().maxMana(p));
         ArsSpellcraft.mirror(p);
@@ -161,7 +161,7 @@ public final class ArsDeckChecks {
     /**
      * Tomes hold cards as pages (#735): a Harm parchment set on a page of an Iron's spellbook becomes a page of the
      * book; casting that page sends the sentence off and spends Resonance on the one bar; a tier III sentence on a
-     * page (circle 5) is refused at Channeling 1, at Iron's pre-cast and at the page itself; and the last card page
+     * page (circle 5) works at Channeling 1, at Iron's pre-cast and at the page itself; and the last card page
      * comes back off the tome whole.
      */
     public static void aParchmentOnATomePageCasts(GameTestHelper h) {
@@ -199,14 +199,16 @@ public final class ArsDeckChecks {
                 + Spellcraft.body().mana(p) + " of " + before);
 
         expect(1, Tomes.add(tome, parchment(storm)), "the Lightning parchment's page place");
-        var beyond = IronsTomes.page(1);
-        var refused = new io.redspace.ironsspellbooks.api.events.SpellPreCastEvent(p, beyond.getSpellId(), 1,
-                beyond.getSchoolType(), io.redspace.ironsspellbooks.api.spells.CastSource.SPELLBOOK);
-        NeoForge.EVENT_BUS.post(refused);
-        expectTrue(refused.isCanceled(), "a circle-5 page at Channeling 1 is refused at Iron's pre-cast");
+        var high = IronsTomes.page(1);
+        var ready = new io.redspace.ironsspellbooks.api.events.SpellPreCastEvent(p, high.getSpellId(), 1,
+                high.getSchoolType(), io.redspace.ironsspellbooks.api.spells.CastSource.SPELLBOOK);
+        NeoForge.EVENT_BUS.post(ready);
+        expectTrue(!ready.isCanceled(), "Circle V tome page admitted at Channeling 1");
+        Spellcraft.body().addMana(p, Spellcraft.body().maxMana(p));
+        ArsSpellcraft.mirror(p);
         casts = 0;
-        expectTrue(!Tomes.cast(p, tome, 1), "and the page itself does not go off");
-        expect(0, casts, "Ars casts from the refused page");
+        expectTrue(Tomes.cast(p, tome, 1), "the lightning page resolves");
+        expect(1, casts, "one native cast from the page");
 
         ItemStack back = Tomes.takeLast(tome);
         expectTrue(ItemStack.isSameItemSameComponents(back, parchment(storm)), "the last card page comes back whole");

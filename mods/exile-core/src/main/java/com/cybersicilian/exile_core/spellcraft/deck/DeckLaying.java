@@ -154,6 +154,8 @@ public final class DeckLaying {
         lines.add(Component.translatable("item.exile_core.test_wand.slots", cards.size(), crystal.capacity())
                 .append(" · ").append(Component.translatable("exile_core.spellcraft.draw", crystal.draw()))
                 .withStyle(ChatFormatting.GRAY));
+        if (!stats.staff() && cards.size() > 1) lines.add(Component.literal("Tap to save a card. Hold to cast.")
+                .withStyle(ChatFormatting.GRAY));
         if (!crystal.schools().isEmpty()) {
             var schools = Component.empty();
             for (School school : School.values()) {

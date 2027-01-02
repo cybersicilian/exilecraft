@@ -5,7 +5,6 @@ import static com.cybersicilian.exile_core.spellcraft.SpellcraftTestKit.expect;
 import static com.cybersicilian.exile_core.spellcraft.SpellcraftTestKit.expectTrue;
 
 import com.cybersicilian.exile.rules.spellcraft.Casting;
-import com.cybersicilian.exile.rules.spellcraft.Circles;
 import com.cybersicilian.exile.rules.spellcraft.DeckCard;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
@@ -71,18 +70,11 @@ public final class IronsDeckChecks {
     private static final Vessel.Stats ROOMY = new Vessel.Stats(new Vessel.Crystal(12, 1, java.util.Set.of()),
             DeckRuntime.TEST_WAND.shaft(), DeckRuntime.TEST_WAND.binding(), false, false);
 
-    /**
-     * At Channeling 1 (cap circle 1): a Triple of three Twins of circle-1 scrolls is circle 5 and refused, with nothing
-     * cast and the deck not moved on; one Twin (circle 2, one over) still goes off. Iron's book casts are gated at
-     * pre-cast by their rarity's circle, and scrolls never are. The rarity config isn't loaded on the GameTest server
-     * (every level reads as common, #663), so the book check takes Firebolt's highest circle and expects refusal only
-     * if that is beyond.
-     */
-    public static void aCircleFiveCastIsRefusedAtChannelingOne(GameTestHelper h) {
+    public static void aBoundHighCircleCastIsAdmittedAtChannelingOne(GameTestHelper h) {
         ServerPlayer p = caster(h, "spellcraft-circles");
         AbstractSpell bolt = SpellRegistry.FIREBOLT_SPELL.get();
         int low = IronsCards.circle(bolt, 1);
-        expectTrue(low <= 2, "Firebolt at level 1 is within one over circle 1: " + low);
+        expectTrue(low <= 2, "Firebolt at level 1 is common: " + low);
 
         int top = 1, topCircle = low;
         for (int l = 1; l <= bolt.getMaxLevel(); l++) {
@@ -91,8 +83,7 @@ public final class IronsDeckChecks {
         }
         SpellPreCastEvent big = new SpellPreCastEvent(p, bolt.getSpellId(), top, bolt.getSchoolType(), CastSource.SPELLBOOK);
         NeoForge.EVENT_BUS.post(big);
-        boolean beyond = Circles.reach(topCircle, 1) == Circles.Reach.BEYOND;
-        expectTrue(big.isCanceled() == beyond, "a circle-" + topCircle + " book cast at Channeling 1 refused: " + beyond);
+        expectTrue(!big.isCanceled(), "a bound Circle " + topCircle + " spell can be cast at Channeling 1");
         SpellPreCastEvent small = new SpellPreCastEvent(p, bolt.getSpellId(), 1, bolt.getSchoolType(), CastSource.SPELLBOOK);
         NeoForge.EVENT_BUS.post(small);
         expectTrue(!small.isCanceled(), "a level-1 book cast at Channeling 1 goes through");
@@ -109,14 +100,15 @@ public final class IronsDeckChecks {
                 twin.copy(), scroll(bolt, 1), scroll(bolt, 1));
         DeckRuntime.Played r = DeckRuntime.play(p, w, ROOMY);
         expectTrue(low + 4 >= 5, "the nested deck reaches circle 5: " + (low + 4));
-        expectTrue(r.outcome() == DeckRuntime.Outcome.BEYOND, "a wand's circle-" + (low + 4) + " cast is refused: " + r);
-        expectTrue(cast(p).isEmpty(), "nothing went off: " + cast(p));
-        expect(0, w.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP).cursor(), "the deck didn't move on");
+        expectTrue(r.outcome() == DeckRuntime.Outcome.CAST && r.recharge(), "the complete deck advances: " + r);
+        expect(6, r.fired(), "all six payloads fired");
+        expect(6, cast(p).size(), "six native casts");
 
         if (low == 1) {
+            fill(p);
             ItemStack one = wand(twin.copy(), scroll(bolt, 1), scroll(bolt, 1));
             DeckRuntime.Played o = DeckRuntime.play(p, one, DeckRuntime.TEST_WAND);
-            expectTrue(o.outcome() == DeckRuntime.Outcome.CAST, "a circle-2 Twin, one over, still casts: " + o);
+            expectTrue(o.outcome() == DeckRuntime.Outcome.CAST, "a Circle II Twin casts: " + o);
         }
         h.succeed();
     }
@@ -184,7 +176,7 @@ public final class IronsDeckChecks {
     }
 
     /**
-     * A charged staff (#2399, #2460): two free Empowered levels (two seconds held at Channeling 70, where the cap is 2)
+     * A charged staff (#2399, #2460): two free Empowered levels (two seconds at the base rate)
      * cast a level-1 Firebolt at level 3, for what level 1 costs.
      */
     public static void aChargedStaffCastsLevelsHigherForFree(GameTestHelper h) {
@@ -193,8 +185,8 @@ public final class IronsDeckChecks {
         // Only a staff charges (Vessel.chargeLevels: "Wands don't charge"), and TEST_WAND is a wand: charge a staff of its parts.
         Vessel.Stats staff = new Vessel.Stats(DeckRuntime.TEST_WAND.crystal(), DeckRuntime.TEST_WAND.shaft(),
                 DeckRuntime.TEST_WAND.binding(), true, false);
-        int empowered = Vessel.chargeLevels(staff, 40, Vessel.chargeCap(70));
-        expect(2, empowered, "two seconds held at Channeling 70");
+        int empowered = Vessel.chargeLevels(staff, 40, Vessel.handling(20, 0));
+        expect(2, empowered, "two seconds held at the base rate");
         fill(p);
         float before = Spellcraft.body().mana(p);
         DeckRuntime.Played r = DeckRuntime.play(p, wand(scroll(bolt, 1)), DeckRuntime.TEST_WAND, empowered);
@@ -248,8 +240,8 @@ public final class IronsDeckChecks {
         expectTrue(Sentries.is(level.getBlockState(pos)), "Ars' basic spell turret is a sentry");
         AbstractSpell heal = SpellRegistry.HEAL_SPELL.get();
         expectTrue(heal.getSchoolType() == io.redspace.ironsspellbooks.api.registry.SchoolRegistry.HOLY.get(), "Heal is a holy spell");
-        for (int i = 0; i < 4; i++) expectTrue(Sentries.lay(level, pos, scroll(heal, 1), 9), "the sentry takes card " + (i + 1));
-        expectTrue(!Sentries.lay(level, pos, scroll(heal, 1), 9), "a fifth card is refused: four slots");
+        for (int i = 0; i < 4; i++) expectTrue(Sentries.lay(level, pos, scroll(heal, 1), 1), "the sentry takes card " + (i + 1));
+        expectTrue(!Sentries.lay(level, pos, scroll(heal, 1), 1), "a fifth card is refused: four slots");
         for (int i = 0; i < 3; i++) expectTrue(!Sentries.takeLast(level, pos).isEmpty(), "a card comes back off");
         expect(1, Sentries.cards(level, pos).size(), "cards left on the sentry");
 

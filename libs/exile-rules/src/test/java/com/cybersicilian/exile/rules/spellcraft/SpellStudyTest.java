@@ -83,7 +83,6 @@ final class SpellStudyTest {
         int logics=0,commissioned=0,word=0;
         for(int phase=0;phase<3;phase++){
             int circle=phase+1;
-            assertEquals(circle,Circles.capAt(XpCurve.levelForXp(learner.casting)));
             learner.writing+=100*(2<<phase);
             for(int n=0;n<runs[phase];n++){
                 if(n<newFunctions[phase])word++;

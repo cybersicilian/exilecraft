@@ -107,7 +107,7 @@ class SchoolTreeTest {
     }
 
     @Test void traditionThresholdsAndChoiceAreIndependent() {
-        var m = Mastery.none().swear(ARTIFICE, 50).add(ARTIFICE, 200).add(ICE, 200);
+        var m = Mastery.none().swear(ARTIFICE).add(ARTIFICE, 200).add(ICE, 200);
         var tags = new SpellTags(Set.of(ARTIFICE, ICE), "utility");
         assertEquals(Set.of(HASTE, GLIDE, THAW), SchoolTree.active(m, tags, Set.of(ARTIFICE)));
         assertEquals(Set.of(HASTE, SIGHT, THAW), SchoolTree.active(m, tags, Set.of(ICE)));

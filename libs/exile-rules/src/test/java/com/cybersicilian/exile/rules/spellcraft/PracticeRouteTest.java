@@ -76,8 +76,6 @@ final class PracticeRouteTest {
         for(int circle=1;circle<=3;circle++){
             var rows=functions(circle);
             for(int n=0;n<(80<<(circle-1));n++){
-                assertTrue(Circles.capAt(XpCurve.levelForXp(channeling))>=circle);
-                assertTrue(Circles.capAt(XpCurve.levelForXp(arcana))>=circle);
                 if(circle==1 && n==4){
                     assertEquals(10,XpCurve.levelForXp(arcana));
                     arcana+=81*15;

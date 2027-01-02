@@ -91,7 +91,6 @@ public final class Vessel {
         return Deck.of(laid, wand.crystal().draw(), fused, wand.shuffle(), seed);
     }
 
-    /** Charged casts open at this Channeling level (docs/progression/spellcraft.md § 4). */
     /**
      * A found wand's cards (#2403): the highest Iron's rarity a card rolled into it may have in an act, banded as
      * Apotheosis' world tiers (Haven 0-1 common, Frontier 2-3 uncommon, Ascent 4-5 rare, Summit 6-8 epic, then legendary).
@@ -109,21 +108,21 @@ public final class Vessel {
         return 1 + Math.floorMod(roll, cap);
     }
 
-    public static final int CHARGE_FROM = 45;
-    /** Channeling levels per further second of charge a staff can hold, and the most it ever holds. */
-    public static final int CHARGE_STEP = 20, CHARGE_MOST = 3;
+    /** Each staff can store three pulses. A more practiced caster draws each one faster. */
+    public static final int PULSES = 3;
 
-    /**
-     * A staff's charge cap at a Channeling level (#2399): none before {@link #CHARGE_FROM}, one there, one more every
-     * {@link #CHARGE_STEP} levels, at most {@link #CHARGE_MOST} (45: 1, 65: 2, 85 and up: 3).
-     */
-    public static int chargeCap(int channeling) {
-        return channeling < CHARGE_FROM ? 0 : Math.min(CHARGE_MOST, 1 + (channeling - CHARGE_FROM) / CHARGE_STEP);
+    public static int handling(int ticks, double speed) {
+        if (ticks <= 0) return 0;
+        return Math.max(1, (int) Math.round(ticks / (1 + Math.max(0, speed))));
     }
 
-    /** Seconds of charge a staff can store; each one is a free Empowered on the next card. Wands don't charge. */
-    public static int chargeLevels(Stats wand, int ticksHeld, int chargeCap) {
-        if (!wand.staff()) return 0;
-        return Math.max(0, Math.min(chargeCap, ticksHeld / 20));
+    /** Another beat for a beam, half a beat with practice. Leave time to release a regular full cast. */
+    public static int beamAt(int interval, boolean trained) {
+        int beat = Math.max(1, interval);
+        return beat * PULSES + (trained ? (beat + 1) / 2 : beat);
+    }
+
+    public static int chargeLevels(Stats wand, int ticksHeld, int interval) {
+        return wand.staff() ? Math.clamp(ticksHeld / Math.max(1, interval), 0, PULSES) : 0;
     }
 }

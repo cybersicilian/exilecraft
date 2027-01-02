@@ -1,10 +1,9 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
-import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.Deck;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.skills.ExileSkills;
-import com.cybersicilian.exile_core.skills.FightSync;
+
 import com.cybersicilian.exile_core.skills.SentinelPerks;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
@@ -21,6 +20,7 @@ import net.minecraft.world.item.component.CustomData;
 public final class CastHandling {
     private CastHandling() {}
     public static final int TAP = 5;
+    private static final int BASE_BEAT = 20;
     private static final String PALM = "channeling.palm", KEY = "exile_palmed_slot";
     private static ServerPlayer beaming;
 
@@ -29,8 +29,9 @@ public final class CastHandling {
     }
 
     public static int delay(ServerPlayer player, int ticks) {
-        return SentinelPerks.plated(player) && !ExileSkills.has(player,"channeling.plated_casting")
+        int base = SentinelPerks.plated(player) && !ExileSkills.has(player,"channeling.plated_casting")
                 ? ticks + (ticks + 3)/4 : ticks;
+        return Vessel.handling(base, ExileSkills.bonus(player, "channeling.cast_speed"));
     }
 
     public static int deferred(ItemStack wand, DeckItems.State state) {
@@ -53,8 +54,7 @@ public final class CastHandling {
 
     public static InteractionResultHolder<ItemStack> wand(Player player, InteractionHand hand, Vessel.Stats stats) {
         ItemStack wand = player.getItemInHand(hand);
-        boolean palm = player instanceof ServerPlayer p ? ExileSkills.has(p,PALM) : FightSync.clientHas(PALM);
-        if (!palm || player.isShiftKeyDown() || stats.staff()) return DeckRuntime.use(player,hand,stats);
+        if (player.isShiftKeyDown() || stats.staff()) return DeckRuntime.use(player,hand,stats);
         if (player.getCooldowns().isOnCooldown(wand.getItem())) return InteractionResultHolder.fail(wand);
         var st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
         if (deferred(wand,st)>=0 || st.cursor()+1>=DeckRuntime.cards(wand).size())
@@ -65,7 +65,12 @@ public final class CastHandling {
 
     /** Release before the cast starts. The slot remains in the physical deck and cannot be duplicated. */
     public static void tap(ItemStack wand, LivingEntity entity, int remaining) {
-        if (!(entity instanceof ServerPlayer p) || remaining<=0 || !ExileSkills.has(p,PALM)) return;
+        if (!(entity instanceof ServerPlayer p) || remaining <= 0) return;
+        // A late tap becomes an ordinary cast. Palm keeps the entire tap interval open.
+        if (TAP - remaining > 2 && !ExileSkills.has(p, PALM)) {
+            DeckRuntime.use(p, p.getUsedItemHand(), VesselHolder.of(wand));
+            return;
+        }
         var st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
         var cards = DeckRuntime.cards(wand);
         if (deferred(wand,st)>=0 || st.cursor()<0 || st.cursor()+1>=cards.size()) return;
@@ -80,15 +85,37 @@ public final class CastHandling {
 
     static boolean beam(ServerPlayer player) { return beaming == player; }
 
+    private static int interval(ServerPlayer p) {
+        return Math.max(BASE_BEAT / 2, delay(p, BASE_BEAT));
+    }
+
+    /** One private chime and a matching dial per pulse. The release uses the same clock. */
+    public static void pulse(ServerPlayer p, int ticks) {
+        if (ticks <= 0 || ticks > (Vessel.PULSES + 1) * (BASE_BEAT + BASE_BEAT / 4)) return;
+        int interval = interval(p);
+        int beam = Vessel.beamAt(interval, ExileSkills.has(p, "channeling.beam"));
+        if (ticks == beam) {
+            p.playNotifySound(net.minecraft.sounds.SoundEvents.BEACON_POWER_SELECT,
+                    net.minecraft.sounds.SoundSource.PLAYERS, .45f, .75f);
+            Cue.glance(p, Cue.hands(p), Cue.Gauge.FILL, 1);
+        } else if (ticks <= interval * Vessel.PULSES && ticks % interval == 0) {
+            int steps = ticks / interval;
+            p.playNotifySound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
+                    net.minecraft.sounds.SoundSource.PLAYERS, .55f, .7f + steps * .25f);
+            Cue.glance(p, Cue.hands(p), Cue.Gauge.PROGRESS, steps / (double) Vessel.PULSES);
+        }
+    }
+
     public static void release(ServerPlayer p, Vessel.Stats stats, int ticks) {
-        int cap = Vessel.chargeCap(ExileSkills.level(p,Skill.CHANNELING));
-        int interval = delay(p,20);
-        int levels = Vessel.chargeLevels(stats,ticks*20/interval,cap);
-        boolean full = cap>0 && levels>=cap;
+        int interval = interval(p);
+        int levels = Vessel.chargeLevels(stats, ticks, interval);
+        boolean full = levels == Vessel.PULSES;
         var outer = beaming;
-        beaming = full && ticks>cap*interval && ExileSkills.has(p,"channeling.beam") ? p : null;
+        beaming = full && ticks >= Vessel.beamAt(interval, ExileSkills.has(p, "channeling.beam")) ? p : null;
         try {
-            if (full && ExileSkills.has(p,DeckRuntime.GRAND_DECK))
+            // Crouch after starting the draw to commit the whole deck. A normal release always plays one draw.
+            if (full && p.isShiftKeyDown() && (ticks >= (Vessel.PULSES + 1) * interval
+                    || ExileSkills.has(p, DeckRuntime.GRAND_DECK)))
                 DeckRuntime.playAll(p,p.getUsedItemHand(),stats,levels);
             else DeckRuntime.use(p,p.getUsedItemHand(),stats,levels);
         } finally {

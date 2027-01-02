@@ -1,13 +1,12 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
 import com.cybersicilian.exile.rules.spellcraft.Card;
-import com.cybersicilian.exile.rules.spellcraft.Circles;
 import com.cybersicilian.exile.rules.spellcraft.Deck;
 import com.cybersicilian.exile.rules.spellcraft.DeckCard;
 import com.cybersicilian.exile.rules.spellcraft.LogicCard;
 import com.cybersicilian.exile.rules.spellcraft.Shot;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
-import com.cybersicilian.exile_core.spellcraft.CircleGate;
+import com.cybersicilian.exile.rules.spellcraft.WandLoad.Assists;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -33,7 +32,7 @@ import org.joml.Vector3f;
 
 /**
  * The deck runtime (docs/progression/spellcraft.md, Cards and decks; #552): reads the cards laid along a wand, lets
- * {@link Deck} decide what one cast sends out, checks its circle against Channeling, spends found cards' charges, and
+ * {@link Deck} decide what one cast sends out, spends found cards' charges, and
  * walks the {@link Shot} tree, handing each payload to its mod's {@link CardSource} with the right {@link Origin}.
  * Projectiles a payload spawns are caught as they join the level, moved to the origin, and followed by {@link Follows}
  * for Trigger, Timer and Expiry, and by {@link Logic} for Branch, Seek and Repeat. Mod-agnostic: Iron's and Ars plug in through {@link #source}.
@@ -169,7 +168,7 @@ public final class DeckRuntime {
         ItemStack vessel = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(vessel.getItem())) return InteractionResultHolder.fail(vessel);
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.success(vessel);
-        if (sp.isShiftKeyDown() && com.cybersicilian.exile_core.skills.ExileSkills.has(sp, CUT_THE_DECK)) return cutTheDeck(sp, vessel);
+        if (sp.isShiftKeyDown() && !sp.isUsingItem()) return cutTheDeck(sp, vessel);
         var live=VesselHolder.of(vessel);
         if (live!=null) stats=live;
         Played r = play(sp, vessel, stats, empowered);
@@ -186,16 +185,19 @@ public final class DeckRuntime {
 
     /** One use, its cards {@code empowered} levels up for free (a charged staff). */
     public static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats, int empowered) {
+        return play(p, wand, stats, empowered, Optional.empty());
+    }
+
+    private static Played play(ServerPlayer p, ItemStack wand, Vessel.Stats stats, int empowered,
+                               Optional<Assists> fixed) {
         CastCards laid = CastCards.deck(wand);
         if (laid.frame()!=null) stats=laid.frame().stats();
         DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
         int deferred = CastHandling.deferred(wand,st);
-        boolean fusion = com.cybersicilian.exile_core.skills.ExileSkills.has(p,"channeling.spell_fusion");
-        Deck.Cast cast = Vessel.deck(stats, laid.cards(), Optional.empty(), st.seed())
-                .at(st.cursor(), st.cycle()).cast(deferred, fusion ? 2 : 1);
-        if (!WandCheck.admit(p,laid,cast,false)
-                || cast.shot().isPresent() && !CircleGate.mayCast(p,Circles.ofShot(cast.shot().get())))
-            return new Played(Outcome.BEYOND,0,false);
+        Deck deck = Vessel.deck(stats, laid.cards(), Optional.empty(), st.seed()).at(st.cursor(), st.cycle());
+        var mode = WandCheck.admit(p, laid, deck, deferred, false, fixed);
+        if (mode.isEmpty()) return new Played(Outcome.BEYOND, 0, false);
+        Deck.Cast cast = deck.cast(deferred, mode.get().draw());
         Deck after = cast.after();
         var next=new DeckItems.State(after.cursor(),after.cycle(),st.seed());
         boolean staged=laid.modern() && cast.shot().isPresent();
@@ -210,7 +212,7 @@ public final class DeckRuntime {
         Cast c = new Cast(p, laid, stats.binding().burn(), stats.shaft().spread(), Math.max(0, empowered));
         walk(c, shot, Origin.caster(p), 1f);
         // Reprise plays the last draw again without spending a second card charge.
-        if (cast.recharge() && com.cybersicilian.exile_core.skills.ExileSkills.has(p, REPRISE)) {
+        if (cast.recharge() && mode.get().reprise()) {
             walk(c, shot, Origin.caster(p), 1f);
         }
         if (staged) {
@@ -223,21 +225,20 @@ public final class DeckRuntime {
     }
 
     /**
-     * One card cast on its own from the caster's eyes, in full: a tome's page (#735, {@link Tomes}). The circle gate
-     * and a found card's charges hold as they do on a wand; there is no deck, so no deck or logic card can be a page.
-     * Returns whether it went off (false: not a payload card, beyond the caster's circle, spent, or it fizzled).
+     * One card cast on its own from the caster's eyes, in full: a tome's page (#735, {@link Tomes}). A found
+     * card's charges hold as on a wand. Only payloads can be pages.
+     * Returns whether it went off (false: not a payload card, spent, or it fizzled).
      */
     public static boolean page(ServerPlayer p, ItemStack card) {
         return page(p, card, 1, 0);
     }
 
-    /** The same charge and circle checks as a tome page, spread over a bounded arc. */
+    /** The same charge checks as a tome page, spread over a bounded arc. */
     public static boolean page(ServerPlayer p, ItemStack card, int rays, int degrees) {
         if (rays < 1 || rays > 8 || degrees < 0 || degrees > 360) return false;
         CastCards laid = CastCards.page(card);
         if (laid.cards().isEmpty() || !(laid.cards().getFirst() instanceof Card.Payload payload)) return false;
         Shot shot = new Shot.Leaf(payload);
-        if (!CircleGate.mayCast(p, Circles.ofShot(shot))) return false;
         Cast cast = new Cast(p, laid, 1f, 0f, 0);
         Origin eye = Origin.caster(p);
         for (int i = 0; i < rays; i++) {
@@ -252,23 +253,23 @@ public final class DeckRuntime {
     public static final String GRAND_DECK = "channeling.grand_deck";
     static final int MOST_CASTS = 32;
 
-    /** Grand Deck: plays cast after cast until the deck runs out (or a cast is beyond the caster), then recharges. */
+    /** Grand Deck: plays cast after cast until the deck runs out (or a draw fails validation), then recharges. */
     public static void playAll(ServerPlayer p, InteractionHand hand, Vessel.Stats stats, int empowered) {
         ItemStack vessel = p.getItemInHand(hand);
         if (p.getCooldowns().isOnCooldown(vessel.getItem())) return;
         var hadState=vessel.has(DeckItems.STATE.get());
         var previous = vessel.getOrDefault(DeckItems.STATE.get(),DeckItems.State.TOP);
         var all=CastCards.deck(vessel);
+        Optional<Assists> mode = Optional.empty();
         if (all.modern()) {
             stats=all.frame().stats();
-            int minimum=com.cybersicilian.exile_core.skills.ExileSkills.has(p,"channeling.spell_fusion")?2:1;
-            var first=Vessel.deck(stats,all.cards(),Optional.empty(),previous.seed())
-                    .at(0,previous.cycle()).cast(CastHandling.deferred(vessel,previous),minimum);
-            if (!WandCheck.admit(p,all,first,true)) return;
+            var deck = Vessel.deck(stats, all.cards(), Optional.empty(), previous.seed()).at(0, previous.cycle());
+            mode = WandCheck.admit(p, all, deck, CastHandling.deferred(vessel, previous), true, Optional.empty());
+            if (mode.isEmpty()) return;
         }
         vessel.set(DeckItems.STATE.get(),new DeckItems.State(0,previous.cycle(),previous.seed()));
         for (int i = 0; i < Math.max(MOST_CASTS,stats.crystal().capacity()); i++) {
-            Played r = play(p, vessel, stats, empowered);
+            Played r = play(p, vessel, stats, empowered, mode);
             if (r.outcome() == Outcome.BEYOND) {
                 if (i==0) {
                     if (hadState) vessel.set(DeckItems.STATE.get(),previous);
@@ -290,7 +291,7 @@ public final class DeckRuntime {
         DeckItems.State st = wand.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP);
         CastHandling.clear(wand);
         wand.set(DeckItems.STATE.get(), new DeckItems.State(0, st.cycle(), st.seed()));
-        p.getCooldowns().addCooldown(wand.getItem(), 10);
+        p.getCooldowns().addCooldown(wand.getItem(), com.cybersicilian.exile_core.skills.ExileSkills.has(p, CUT_THE_DECK) ? 10 : 20);
         p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN,
                 net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 1.2F);
         return InteractionResultHolder.consume(wand);

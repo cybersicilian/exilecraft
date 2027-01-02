@@ -2,7 +2,7 @@ package com.cybersicilian.exile.rules.spellcraft;
 
 /**
  * Circles, 1 to 9: how big a spell is, D&D's spell levels worked out from what's in it (docs/progression/spellcraft.md,
- * Circles). The act gates which words exist; Channeling governs casting. Writing a known spell trains Arcana.
+ * Circles). An Act opens schools. A spell’s circles describe its load on the vessel.
  */
 public final class Circles {
     private Circles() {}
@@ -36,20 +36,6 @@ public final class Circles {
         int top = shot.payloads().stream().mapToInt(Card.Payload::circle).max().orElse(1);
         return clamp(top + shot.raisers());
     }
-
-    /** The highest circle a skill level reaches: circle n at level 12n - 11 (1, 13, 25, ... 97). */
-    public static int capAt(int skillLevel) {
-        return clamp((Math.max(skillLevel, 1) + 11) / 12);
-    }
-
-    /** What happens when someone with this cap casts a spell of this circle. */
-    public static Reach reach(int circle, int cap) {
-        if (circle <= cap) return Reach.WITHIN;
-        return circle == cap + 1 ? Reach.OVERREACH : Reach.BEYOND;
-    }
-
-    /** Within your cap; one above it (allowed, and it may surge); or out of reach (refused). */
-    public enum Reach { WITHIN, OVERREACH, BEYOND }
 
     static int clamp(int c) {
         return Math.max(1, Math.min(MAX, c));
