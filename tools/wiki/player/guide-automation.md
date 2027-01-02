@@ -151,6 +151,14 @@ Wind Fulgurium Wire around Prismium. Insulate the pipes with coolant and resonan
 
 Fuse Starsteel, Adamant, Prometheum and Duratium singularities with Starfire-Tempered Alloy, a Resonance Insulator, Folded Space and a Recorded Matter Pattern. Seat the Artificial Singularity in the lodestone.
 
+## Stabilize the Bearings
+
+Seat a Hundredcar Drawsteel Ingot and a Carbide Drill Head in the Catalytic Plant. Feed four Steel Ingots, 500 mB of Liquid Resonance and 48,000 FE per batch. Recover both tools when you change over. Roll the plates into races.
+
+Dissolve Tungsten Ore, compact the carbide powder and fire it under argon. Roll the sintered carbide into rollers. Use copper wire from the Wire Mill for the magnetic coils. Bring two races, two rollers and a coil together in the Mechanical Crafters.
+
+Load the Unfinished Bearing into train storage one per slot. Run the train around a closed loop through its own occupied crossing inside an Infinite Coupling field. Maintain at least a quarter block per tick and keep other trains clear. After three passes through the same crossing, unload Gravitational Bearings.
+
 ## Run the World Engine
 
 Build the nine-wide ring. Fit an Artificial Singularity in the lodestone and supply FE to the copper coil. Feed the assembly chute 32 Reinforced Starsteel Girders, eight Gravitational Bearings, eight Prismium Field Coils, 16 Cryogenic Conduits, 12 Resonance Capacitors, four Quantum Regulators and six Containment Lenses. Touch the chute to see the next missing part.

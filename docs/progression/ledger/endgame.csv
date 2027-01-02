@@ -279,7 +279,7 @@ exile_core,exile_core:temporal_foundry,Temporal Foundry,multiblock,10,Three reco
 exile_core,exile_core:infinity_flywheel,Infinity Flywheel,multiblock,10,One recoverable Infinity Ingot and a 32 RPM input,,,,keep,core-hook,,Sustain a turning shaft after the first spin. #3874
 exile_core,exile_core:perpetual_crucible,Perpetual Crucible,multiblock,10,One recoverable Infinity Ingot and a working blast furnace,,,,keep,core-hook,,Retain the highest temperature reached in the furnace. #3874
 exile_core,exile_core:starsteel_plate,Starsteel Plate,item,10,Roll Starsteel Ingots into plate,createaddition:rolling_mill,engineering,75,recipe,datapack,,World Engine production #3877
-exile_core,exile_core:drawsteel_plate,Drawsteel Plate,item,10,Press Drawsteel at the Mechanical Press,create:mechanical_press,engineering,75,recipe,datapack,,World Engine production #3877
+exile_core,exile_core:drawsteel_plate,Drawsteel Plate,item,10,Fit Hundredcar Drawsteel and a Carbide Drill Head into the Catalytic Plant. Feed steel and Liquid Resonance,exile_core:catalytic_plant,engineering,75,keep,core-hook,,World Engine production #3877
 exile_core,exile_core:bearing_race,Bearing Race,item,10,Roll Drawsteel Plate into a race,createaddition:rolling_mill,engineering,75,recipe,datapack,,World Engine production #3877
 exile_core,exile_core:carbide_roller,Carbide Roller,item,10,Roll sintered carbide into a roller,createaddition:rolling_mill,engineering,75,recipe,datapack,,World Engine production #3877
 exile_core,exile_core:unfinished_bearing,Unfinished Bearing,item,10,Fit a race and two carbide rollers around a magnetic coil,create:mechanical_crafter,engineering,75,recipe,datapack,,World Engine production #3877
@@ -298,5 +298,6 @@ exile_core,exile_core:resonance_capacitor,Resonance Capacitor,item,10,Infuse Cry
 exile_core,exile_core:quantum_regulator,Quantum Regulator,item,10,Pair a quantum circuit and processors with a folded space cell,create:mechanical_crafter,engineering,75,recipe,datapack,,World Engine production #3877
 exile_core,exile_core:synthetic_blank,Synthetic Blank,item,10,Grow a large corundum blank under superheat,create:mechanical_mixer,engineering,75,recipe,datapack,,World Engine production #3877
 exile_core,exile_core:cut_lens,Cut Lens,item,10,Cut the blank with an Enderic Laser,oritech:laser_arm_block,engineering,75,recipe,datapack,,World Engine production #3877
-exile_core,exile_core:containment_lens,Containment Lens,item,10,Polish the cut lens,create:mechanical_crafter,engineering,75,recipe,datapack,,World Engine production #3877
+exile_core,exile_core:polished_lens,Polished Lens,item,10,Polish the laser-cut lens with sandpaper,create:deployer,engineering,75,recipe,datapack,,World Engine production #3877
+exile_core,exile_core:containment_lens,Containment Lens,item,10,Fit the polished lens with silver wire and Condensed Atmosphere,create:mechanical_crafter,engineering,75,recipe,datapack,,World Engine production #3877
 exile_core,exile_core:artificial_singularity,Artificial Singularity,item,10,Fuse four specialized singularities on a chaotic core,draconicevolution:crafting_core,engineering,75,recipe,datapack,,World Engine production #3877

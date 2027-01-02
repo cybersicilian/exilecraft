@@ -1,0 +1,14 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "exile_core:cut_lens"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:polished_lens",
+      "count": 1
+    }
+  ]
+}

@@ -14,11 +14,17 @@ record Catalysis(int act, Map<String, Route> routes) {
     enum Stop { SEALED, CATALYST, FEED, FULL, POWER, LIQUID, READY }
 
     record Route(String sample, String catalyst, String flag, String feed, int units,
-                 int mb, int fe, int ticks, String fluid, int amount) {
+                 int mb, int fe, int ticks, String fluid, int amount, String die, String formed) {
         Route {
+            if ((die == null) != (formed == null) || die != null && (catalyst != null || fluid != null))
+                throw new IllegalArgumentException("Invalid forming die for " + sample);
             if (sample == null || feed == null || units < 1 || units > 64 || mb < 1 || mb > TANK
                     || fe < 1 || fe > POWER || ticks < 1 || amount < 1 || amount > (fluid == null ? 64 : TANK))
                 throw new IllegalArgumentException("Invalid catalytic batch for " + sample);
+        }
+
+        String output(String installed) {
+            return die != null && die.equals(installed) ? formed : sample;
         }
 
         boolean unlocked(Predicate<String> hasFlag) {

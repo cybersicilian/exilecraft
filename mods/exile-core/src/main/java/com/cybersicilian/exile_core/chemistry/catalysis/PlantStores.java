@@ -95,7 +95,7 @@ final class PlantStores {
 
     static boolean room(FormedMachine m, FormedStock s, Catalysis.Route r) {
         if (r.fluid() == null) {
-            ItemStack output = item(r.sample()).copyWithCount(r.amount());
+            ItemStack output = item(r.output(id(held(m, CATALYST)))).copyWithCount(r.amount());
             return !output.isEmpty() && s.fits(List.of(output));
         }
         var made = fluid(r);

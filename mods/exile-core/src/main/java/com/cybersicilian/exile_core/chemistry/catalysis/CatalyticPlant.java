@@ -69,7 +69,7 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
             case OUT -> product(m);
             default -> null;
         });
-        FormedItemFaces.register(INSTANCE, (m, level, part) -> face(m, part));
+        FormedItemFaces.register(INSTANCE, (m, level, part) -> face(m, part), OUT);
     }
 
     /** Re-read on a datapack change. A removed or invalid recipe leaves its original retrievable. */
@@ -139,7 +139,7 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         int reached = Acts.of(p);
         if (reached < book.act()) { hint(p, "act", book.act()); return; }
         if (!book.mayInstall(reached, r.sample(), f -> earned(m, f))) { hint(p, "sealed"); return; }
-        if (!first && !id(stack).equals(r.catalyst())) {
+        if (!first && !id(stack).equals(r.catalyst()) && !id(stack).equals(r.die())) {
             if (r.catalyst() == null) hint(p, "single");
             else hint(p, "needs", item(r.catalyst()).getHoverName());
             return;
@@ -240,7 +240,7 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
                 int stored=Tank.put(m, PRODUCT, Catalysis.TANK, product);
                 output.fluid(product,stored);
             } else {
-                var product=item(r.sample()).copyWithCount(r.amount());
+                var product = item(r.output(id(held(m, CATALYST)))).copyWithCount(r.amount());
                 s.lay(product);
                 output.add(product);
             }
@@ -286,7 +286,7 @@ public final class CatalyticPlant implements FormedBehaviour, MachinePanelSource
         var feed = feedIcon(r);
         inputs.add(new MachinePanel.Buffer(feed.copyWithCount(r.units()), Math.min(1f, s.count() / (float) r.units()),
                 Cue.Gauge.FILL.tint, false, Component.translatable(KEY + "cost", r.units(), feed.getHoverName(), r.mb(), PhysicalUnits.stored(r.fe()))));
-        var output = item(r.sample()).copyWithCount(r.fluid() == null ? r.amount() : 1);
+        var output = item(r.output(id(held(m, CATALYST)))).copyWithCount(r.fluid() == null ? r.amount() : 1);
         float fill = r.fluid() == null ? (float) s.table().stream().mapToDouble(i -> (double) i.getCount() / i.getMaxStackSize()).sum() / s.slots()
                 : Tank.held(m, PRODUCT).getAmount() / (float) Catalysis.TANK;
         long left = m.data().getLong(NEXT) - m.level().getGameTime();

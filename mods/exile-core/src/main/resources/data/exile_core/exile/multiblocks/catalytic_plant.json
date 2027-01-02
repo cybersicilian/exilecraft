@@ -32,7 +32,7 @@
         {"sample": "exile_core:starglass_shard", "feed": "minecraft:glass", "units": 4, "mb": 500, "fe": 16000, "ticks": 100, "amount": 4},
         {"sample": "exile_frontier:scorchsteel_ingot", "flag": "boss/foundry_keeper", "feed": "#c:ingots/steel", "units": 4, "mb": 500, "fe": 48000, "ticks": 160, "amount": 4},
         {"sample": "exile_frontier:cinderite_ingot", "flag": "boss/slag_regent", "catalyst": "exile_frontier:regents_ember", "feed": "tconstruct:cobalt_ingot", "units": 4, "mb": 500, "fe": 48000, "ticks": 160, "amount": 4},
-        {"sample": "exile_frontier:drawsteel_ingot", "flag": "boss/hundredcar", "feed": "#c:ingots/steel", "units": 4, "mb": 500, "fe": 48000, "ticks": 160, "amount": 4},
+        {"sample": "exile_frontier:drawsteel_ingot", "flag": "boss/hundredcar", "die": "exile_core:carbide_drill_head", "formed": "exile_core:drawsteel_plate", "feed": "#c:ingots/steel", "units": 4, "mb": 500, "fe": 48000, "ticks": 160, "amount": 4},
         {"sample": "exile_frontier:bell_shard", "flag": "boss/tolling_ring", "feed": "minecraft:glass", "units": 2, "mb": 500, "fe": 24000, "ticks": 120, "amount": 2},
         {"sample": "tconstruct:cobalt_ingot", "feed": "tconstruct:raw_cobalt", "units": 1, "mb": 1000, "fe": 80000, "ticks": 200, "amount": 4},
         {"sample": "chemlib:nickel_ingot", "feed": "oritech:nickel_gem", "units": 1, "mb": 500, "fe": 40000, "ticks": 160, "amount": 4},
