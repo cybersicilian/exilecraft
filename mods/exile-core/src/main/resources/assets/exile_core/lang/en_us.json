@@ -1,4 +1,6 @@
 {
+  "exile_core.infinity.rock_bank": "Gravel %s / %s · Power %s / %s FE",
+  "exile_core.infinity.factory_off": "Check power, both sockets and the two loaded Cyberspace barrels.",
   "exile_core.infinity.time_bank": "Temporal Foundry · %s / %s ticks",
   "exile_core.infinity.service": "Service · %s FE · %s",
   "exile_core.infinity.connected": "Ready",

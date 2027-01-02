@@ -174,6 +174,14 @@ Each wing takes one Infinity Ingot and draws 4 stability. Running both wings of 
 
 Start with 6 stability. Add 2 per Beacon above a diamond corner and another 2 per Diamond Block stacked above that Beacon, up to four additional blocks per corner. The ring holds 30 stability until you put an Infinity Ingot in each emerald coil. Each coil raises the limit by 5. Running all eight wings takes ten ring ingots, 40 stability and 160,000 FE per second. Budget another eight ingots for the seven suppliers and the second World Seam. Withdraw an ingot with an empty hand. If a wing loses a block or the load exceeds stability, the engine stops.
 
+## Fold a Factory
+
+Build the Folded Factory outside Cyberspace. Fit two Infinity Ingots and feed 4,000 FE per second into the coil. On your Cyberspace floor, place barrels four and six blocks east of your arrival point at the same height. Build your production line between them. Feed the lodestone from outside to fill the first barrel. Extract from the same lodestone to collect products from the second. Keep the factory loaded.
+
+## Renew a Vein
+
+Point the Infinite Seam lodestone at a block of the existing Immersive Engineering Excavator. Fit three Infinity Ingots. Feed Gravel into the chute and FE into the coil. Once the vein under the wheel runs out, 32 Gravel and 128,000 FE renew a twentieth of it. Touch the lodestone to check the supplies.
+
 ## Bank Idle Time
 
 Place a Temporal Foundry with its lodestone touching the controller of an automatic processing line. Install three Infinity Ingots and feed FE to its coil. While the line is empty the foundry stores one tick per 100 FE, up to 6,000 ticks. Touch the lodestone to read the reserve. Power it with redstone to spend one stored tick per tick of active work.

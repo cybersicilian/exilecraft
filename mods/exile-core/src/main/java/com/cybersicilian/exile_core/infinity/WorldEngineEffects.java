@@ -84,7 +84,7 @@ public final class WorldEngineEffects {
                 || !level.isUnobstructed(state, pos, net.minecraft.world.phys.shapes.CollisionContext.empty())) return;
         var stock = new TerrainFeed(machine);
         if (stock.getStackInSlot(5).isEmpty()) return;
-        if (Blasts.place(level, owner, pos, state)) stock.consumeRock();
+        if (Blasts.place(level, owner, pos, state)) stock.consumeRock(1);
     }
 
     /** Reclaim bare dirt in successive rings. One column per pulse keeps the work bounded and persistent. */

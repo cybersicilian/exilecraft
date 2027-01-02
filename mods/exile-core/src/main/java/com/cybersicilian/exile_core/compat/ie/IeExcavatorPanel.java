@@ -124,8 +124,10 @@ final class IeExcavatorPanel extends BlockEntityHost<MultiblockBlockEntityMaster
         return Optional.empty();
     }
 
+    boolean wheelPresent() { return wheel().isPresent(); }
+
     /** The heaviest vein under the wheel (IE draws among them by weight each bucket); none off every vein. */
-    private Optional<MineralVein> vein() {
+    Optional<MineralVein> vein() {
         Level level = be.getLevel();
         if (level == null) return Optional.empty();
         MineralWorldInfo info = ExcavatorHandler.getMineralWorldInfo(level, mb.toAbsolute(ExcavatorLogic.WHEEL_CENTER));

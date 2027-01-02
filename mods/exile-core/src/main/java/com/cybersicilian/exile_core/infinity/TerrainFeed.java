@@ -19,6 +19,7 @@ record TerrainFeed(FormedMachine machine) implements IItemHandler {
     @Override public int getSlots() { return ITEMS.size(); }
     @Override public int getSlotLimit(int slot) { return ITEMS.get(slot).getDefaultMaxStackSize(); }
     @Override public boolean isItemValid(int slot, ItemStack stack) {
+        if (machine.definition().equals(InfiniteSeam.ID) && slot != 5) return false;
         return slot != RETURN && stack.is(ITEMS.get(slot)) && stack.getComponentsPatch().isEmpty();
     }
 
@@ -58,7 +59,7 @@ record TerrainFeed(FormedMachine machine) implements IItemHandler {
         set(RETURN, getStackInSlot(RETURN).getCount() + 1);
     }
 
-    void consumeRock() { set(5, getStackInSlot(5).getCount() - 1); }
+    void consumeRock(int amount) { set(5, getStackInSlot(5).getCount() - amount); }
 
     void release() {
         for (int slot = 0; slot < getSlots(); slot++) {

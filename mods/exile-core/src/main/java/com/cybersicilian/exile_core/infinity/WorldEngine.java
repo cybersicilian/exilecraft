@@ -49,7 +49,7 @@ public final class WorldEngine implements FormedBehaviour {
                     case "assembly" -> new EngineAssembly(m);
                     case "terrain" -> new TerrainFeed(m);
                     default -> null;
-                });
+                }, "terrain");
         FormedEnergyFaces.register(ENGINE, (m, level, part) -> POWER.equals(part)
                 ? new Charge(m, POWER, CAPACITY, 32_000) : null);
     }
@@ -126,7 +126,7 @@ public final class WorldEngine implements FormedBehaviour {
     @Override public void serverTick(FormedMachine m) {
         long now = m.level().getGameTime();
         int demand = load(m);
-        if (demand == 0 || !ready(m)) {
+        if (demand == 0 || !ready(m) || !com.cybersicilian.exile_core.multiblock.panel.MachineSettings.running(m)) {
             InfinityField.remove(m);
             return;
         }

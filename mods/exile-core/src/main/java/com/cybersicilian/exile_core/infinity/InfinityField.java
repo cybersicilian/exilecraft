@@ -54,7 +54,7 @@ public final class InfinityField implements FormedBehaviour {
         for (var service : com.cybersicilian.exile.rules.infinity.SupplyPlan.Service.values()) {
             var field = FormBehaviours.of(id(service.machine)).orElseThrow();
             com.cybersicilian.exile_core.multiblock.form.FormedItemFaces.register(field,
-                    (m, level, part) -> EngineProduction.face(m, part));
+                    (m, level, part) -> EngineProduction.face(m, part), "delivery");
             com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces.register(field, (m, level, part) ->
                     part.equals("power") ? new com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces.Charge(
                             m, SupplyNetwork.POWER, 128_000, 8_000) : null);
@@ -78,14 +78,15 @@ public final class InfinityField implements FormedBehaviour {
     }
 
     private boolean powered(FormedMachine machine) {
-        return BuiltInRegistries.ITEM.getKey(held(machine, RELIC).getItem()).equals(relic)
+        return com.cybersicilian.exile_core.multiblock.panel.MachineSettings.running(machine)
+                && BuiltInRegistries.ITEM.getKey(held(machine, RELIC).getItem()).equals(relic)
                 && BuiltInRegistries.ITEM.getKey(held(machine, INGOT).getItem()).equals(INFINITY);
     }
 
     @Override public boolean ticks() { return true; }
 
     @Override public void serverTick(FormedMachine machine) {
-        if (machine.data().contains(INGOT) && machine.data().contains(RELIC)) {
+        if (machine.data().contains(INGOT) && machine.data().contains(RELIC) && powered(machine)) {
             if (machine.level().getGameTime() % 20 == 0) EngineProduction.run(machine);
             if (machine.definition().equals(id("world_seam"))) {
                 if (powered(machine)) WorldSeam.travel(machine);

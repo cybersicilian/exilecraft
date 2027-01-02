@@ -32,13 +32,19 @@ public final class FormedItemFaces {
         @Nullable IItemHandler at(FormedMasterBlockEntity m, ServerLevel level, String part);
     }
 
-    private static final Map<FormedBehaviour, Face> FACES = new ConcurrentHashMap<>();
+    private record Ports(Face face, String outlet) {}
+    private static final Map<FormedBehaviour, Ports> FACES = new ConcurrentHashMap<>();
 
     private FormedItemFaces() {}
 
     /** Gives {@code behaviour}'s machines item faces; call at common setup. */
     public static void register(FormedBehaviour behaviour, Face face) {
-        FACES.put(behaviour, face);
+        register(behaviour, face, "");
+    }
+
+    /** Opt in a specific product face for fixed belts. The underlying handler still decides what can leave. */
+    public static void register(FormedBehaviour behaviour, Face face, String outlet) {
+        FACES.put(behaviour, new Ports(face, outlet));
     }
 
     /** A belt end may use a fixed working face, including a retained station. Resolve the
@@ -71,6 +77,8 @@ public final class FormedItemFaces {
         if (!output) return handler;
         if (!MachineSettings.running(master) || !MachineSettings.ejects(master)) return null;
         var behaviour = FormBehaviours.of(master.definition()).orElse(null);
+        var ports = behaviour == null ? null : FACES.get(behaviour);
+        if (ports != null && atPart(master, pos, ports.outlet())) return handler;
         if (behaviour instanceof StockMachine machine && atPart(master, pos, machine.ports(master).outlet()))
             return handler;
         for (var port : Fittings.of(master).ports()) {
@@ -119,8 +127,8 @@ public final class FormedItemFaces {
     static IItemHandler at(@Nullable Level level, BlockPos pos) {
         var link = FormedConnection.at(level, pos);
         if (link == null) return null;
-        Face face = FACES.get(link.behaviour());
-        var handler = face == null ? null : face.at(link.master(), link.level(), link.part());
+        Ports ports = FACES.get(link.behaviour());
+        var handler = ports == null ? null : ports.face().at(link.master(), link.level(), link.part());
         if (handler == null && link.behaviour() instanceof StockMachine processor)
             handler = processor.ports(link.master()).face(link.part());
         return handler == null ? null : new LivePorts.Items(new LivePorts.Bound<>(handler, link::open),
