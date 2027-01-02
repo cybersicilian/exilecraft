@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 23:24 MST, by codex-mcp-client: Landed 2472bb3fa9 for Nightly .11 laser optics, paired with 70a96fd943 spell adapters. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 04:38 MST, by codex-mcp-client: Open Production #3856 through 460cbe4092. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-02 · Open Production** through 460cbe4092. Offline rules passed 2,924 with four skipped. All 10,155 Java sources type-checked. Playtest pending.
 
 **2027-01-02 · [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) · Nightly .11 Syllabary.** [Platform, ink and editor](docs/syllabary.md) use `-Dexile.syllabary11=true` on both sides. A charged lever advanced the inner and exit counters to 1 in the isolated client. The `syllabary` GameTest passed with power interruption, recovery, range and frame checks.
 
@@ -143,6 +145,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, [#3856](https://github.com/cybersicilian/exilecraft/issues/3856) — Integration owner to check novice, veteran and reset on the same equipment.
 
 - Blocked, M, [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) — Exercise the two-desk circuit and the ink recipe on the next combined .11 build.
 
@@ -254,6 +258,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3856](https://github.com/cybersicilian/exilecraft/issues/3856) — Run GameTests and paired checks on disposable copies with #3838 and #3883. Compare hand, pack, terminal, Alt + Use, shared 6×6, powered work, precision cuts, quench, lab and atom bills. Check costs, credit and missing inputs.
 
 - [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) — Verify crafting, upgrades, re-encoding and nested operation in the [combined .11 world](docs/handoff/nightly-11-agenda.md#syllabary).
 
@@ -485,9 +491,13 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Known issues and gotchas
 
+- #3856 — Run `python3 -B tools/progression/test_open_production.py`. Compare shared baselines.
+
 [Current gotchas and operational cautions](docs/handoff/gotchas-2026-12-29.md).
 
 ## Decisions
+
+- [Production and Practice](docs/progression/README.md#production-and-practice) — Player skill can compensate at level 1. Training improves handling, speed or yield. Hands start at 3×3. Larger stations keep physical costs.
 
 - [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) — A binding owns the drawing and pays upkeep at its desk. The physical Runes run the signal so their targets and memory persist. The first platform accepts one Fork and a common Join.
 
@@ -541,6 +551,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-02 04:38 MST** · codex-mcp-client · `h-36b3bb` — Open Production #3856 through 460cbe4092. **Next:** Check the same setups with novice, expert and reset operators on the next authorized build.
 - **2027-01-01 23:12 MST** · codex-mcp-client · `h-10f920` — Oritech 1.2.15 is a shared private fork in the pack. **Next:** Full client, foundry and reload checks under #267 and #3876.
 - **2027-01-01 23:03 MST** · codex-mcp-client · `h-cb6ecb` — Added biotic spear and coat cultivation and repair. **Next:** Run greenhouse_breeding with Tinkers and check combat, grade and reload in play under #3878. **Issues:** opened #3878.
 - **2027-01-01 22:05 MST** · codex-mcp-client · `h-7b6dcd` — Added the Act 9 Quantum Illuminator and optical outlet, controller art, recipe, Ledger blueprint and progression. **Next:** Verify #3876 on the next authorized build with the Oritech fork #267 and a cross-dimensional multi-end link. **Issues:** opened #3876.
