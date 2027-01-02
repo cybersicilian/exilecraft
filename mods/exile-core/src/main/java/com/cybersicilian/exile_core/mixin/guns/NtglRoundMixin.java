@@ -14,6 +14,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.nukateam.ntgl.common.foundation.entity.ProjectileEntity", remap = false)
 abstract class NtglRoundMixin {
+    @Inject(method = "setWeapon", at = @At("TAIL"), remap = false)
+    private void exile$rememberGun(net.minecraft.world.item.ItemStack gun,
+            org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        com.cybersicilian.exile_core.compat.guns.NtglPerks.remember((ProjectileEntity)(Object)this, gun);
+    }
+
     @Inject(method = "getDamageSource", at = @At("RETURN"), cancellable = true, remap = false)
     private void exile$keepRound(CallbackInfoReturnable<DamageSource> result) {
         var source = result.getReturnValue();

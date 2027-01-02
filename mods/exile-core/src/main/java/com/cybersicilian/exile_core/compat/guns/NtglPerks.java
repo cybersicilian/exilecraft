@@ -65,6 +65,18 @@ public final class NtglPerks {
     static final int KNOCKED_DOWN = 40;
 
     /** Fan the Hammer's own rounds are joining: leave them be. */
+    // NTGL snapshots the stack in setWeapon. A snapshot is right for ballistic stats, but
+    // only the original can spend a treatment, remember a range or receive a returned round.
+    private static final java.util.Map<ProjectileEntity,ItemStack> SOURCES = new java.util.WeakHashMap<>();
+
+    public static void remember(ProjectileEntity shot, ItemStack gun) {
+        if (!shot.level().isClientSide() && shot.getShooter() instanceof ServerPlayer) SOURCES.put(shot,gun);
+    }
+
+    private static ItemStack source(ProjectileEntity shot) {
+        return SOURCES.getOrDefault(shot,shot.getWeapon());
+    }
+
     private static boolean fanning;
 
     private NtglPerks() {}
@@ -110,9 +122,9 @@ public final class NtglPerks {
     /** Fan the Hammer: a revolver's round joining the world brings the rest of the cylinder a tick behind it. */
     private static void onRound(EntityJoinLevelEvent e) {
         if (fanning || e.loadedFromDisk() || !(e.getEntity() instanceof ProjectileEntity shot) || !(e.getLevel() instanceof ServerLevel level)
-                || !(shot.getShooter() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !p.getOffhandItem().isEmpty()
-                || shot.getWeapon() != p.getMainHandItem() || !shot.getWeapon().is(REVOLVERS) || !fanReady(p, shot.getWeapon())) return;
-        ItemStack original = shot.getWeapon();
+                || !(shot.getShooter() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !p.getOffhandItem().isEmpty()) return;
+        ItemStack original = source(shot);
+        if (original != p.getMainHandItem() || !original.is(REVOLVERS) || !fanReady(p, original)) return;
         EntityType<? extends Entity> type = shot.getType();
         MinecraftServer server = level.getServer();
         server.tell(new TickTask(server.getTickCount() + 1, () -> fan(level, p, type, original)));
@@ -177,7 +189,7 @@ public final class NtglPerks {
         if (e.isCanceled() || !(e.getSource().getEntity() instanceof ServerPlayer p)
                 || !(e.getSource().getDirectEntity() instanceof ProjectileEntity shot) || shot.getShooter() != p
                 || e.getEntity() == p || !has(p, LAST_ROUND)) return;
-        ItemStack gun = shot.getWeapon();
+        ItemStack gun = source(shot);
         if (gun == null || !gun.is(SIDEARMS) || !carried(p,gun)) return;
         WeaponData data = data(gun, p);
         if (WeaponStateHelper.isWeaponFull(data)) return;
@@ -231,7 +243,7 @@ public final class NtglPerks {
         if (event.isCanceled() || !(shot.getShooter() instanceof ServerPlayer p) || !NicheActs.real(p)
                 || !(event.getRayTrace() instanceof net.minecraft.world.phys.BlockHitResult hit)
                 || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return;
-        ItemStack gun = shot.getWeapon();
+        ItemStack gun = source(shot);
         if (gun == null || gun.isEmpty()) return;
         if (!gun.is(LAUNCHERS) && com.cybersicilian.exile_core.skills.ArmsPerks.through(p,p.level().getBlockState(hit.getBlockPos()))) {
             event.setCanceled(true);
@@ -245,7 +257,7 @@ public final class NtglPerks {
     private static void onHeavyRound(EntityJoinLevelEvent e) {
         if (e.loadedFromDisk() || e.getLevel().isClientSide() || !(e.getEntity() instanceof ProjectileEntity shot)
                 || !(shot.getShooter() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
-        ItemStack gun = shot.getWeapon();
+        ItemStack gun = source(shot);
         if (gun == null || !Firearms.supported(gun)) return;
         com.cybersicilian.exile_core.skills.passive.PassiveWork.launch(p,shot);
         com.cybersicilian.exile_core.skills.WarningShots.launch(p,shot);

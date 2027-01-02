@@ -20,6 +20,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "io.redspace.irons_artifice.item.GunplayManager")
 abstract class IronsArmsBulletSlotMixin {
+    @com.llamalad7.mixinextras.injector.ModifyExpressionValue(method = "tryFire", remap = false,
+            at = @At(value = "INVOKE", target = "Lio/redspace/irons_artifice/item/FireDelayState;isActive(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;)Z"))
+    private static boolean exile$burstDelay(boolean active, @Local(argsOnly = true) LivingEntity shooter) {
+        return active && !com.cybersicilian.exile_core.compat.guns.IronsPerks.sharesTrigger(shooter);
+    }
+
     /** Iron's normally selects the main hand unconditionally. Keep inventory slots untouched. */
     @ModifyVariable(method = "tryFire", at = @At("STORE"), ordinal = 0, remap = false)
     private static InteractionHand exile$pairedHand(InteractionHand hand, @Local(argsOnly = true) LivingEntity shooter) {

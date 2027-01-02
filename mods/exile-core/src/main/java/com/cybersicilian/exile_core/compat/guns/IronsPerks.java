@@ -203,6 +203,11 @@ public final class IronsPerks {
         return OFF_HAND.get()==shooter;
     }
 
+    /** Paired and volley shots share one trigger pull. The next independent pull still observes the delay. */
+    public static boolean sharesTrigger(net.minecraft.world.entity.LivingEntity shooter) {
+        return VOLLEY.get()==shooter || offHand(shooter);
+    }
+
     static void secondGun(ServerPlayer p) {
         var gun = p.getOffhandItem();
         if (!weapon(gun) || count(gun)==0 || OFF_HAND.get()!=null || gun==p.getMainHandItem()) return;

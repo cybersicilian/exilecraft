@@ -68,7 +68,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 [Prior .10.2 Builds](docs/handoff/january-2-nightly-10-2-builds.md)
 
-2027-01-02 — [Gunnery and Gunsmithing](https://github.com/cybersicilian/exilecraft/issues/3838). Both gun families use shared perk and chamber checks. NTGL retains the round on player damage. Forge, carving, gun recipes and repairs train Gunsmithing. Seven focused checks and 27-source type analysis passed. Unbuilt. Next approved combined run should exercise gunTradeAndChambers, gunDamageAfterSwappingToBow, paired fire, fan, launcher splash and paid rounds on both adapters.
+2027-01-02 · [Gunnery and Gunsmithing](https://github.com/cybersicilian/exilecraft/issues/3838) passed 434 server checks. Run `python3 tools/progression/gun_matrix/run.py NEW_DIR`. Jars assembled. RouteIdentityTest blocked the wider suite (#3879).
 
 2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Combined private candidate ~/Documents/Codex/2027-01-02/goal-exilecraft-guns-should-be-harder/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 346ddeda98a08efd687389b43a3f7356a652b50c26c16401d5089e8436d9cf2b. All 16 changed Java sources from 05db29f73 to ff01c849f compiled together on Java 21. Source snapshot e2d293ad3 includes a12f6fe66 resolved-count export and sand and gravel fixes. Gun workshop, material models, backpack counts, reloads, 85 px welcomes and quantitative Chemistry included. Verified 176 stock entries, ten offline tests and 378 external mod hashes. [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) still holds release. Pre-fix raw audit flagged four Create outcomes. Targeted sediment checks now pass. Unresolved inputs and three malformed resources still require review. Raw recipes are incomplete evidence. Run quantifiedRegistry and check.py, check both tooltip modes and paired play before signoff. Seattle .10.1 remains held under [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
 
@@ -613,6 +613,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 12:27 MST** · me · `h-490c2f` — Gun matrix passed 434 cases (#3838). **Next:** Wider suite awaits optics (#3879).
 - **2027-01-02 12:28 MST** · me · `h-f66a98` — Patch a5d021643 adds 3,404 item bills and checks all 250 vanilla stonecutting routes. **Next:** Keep #3889 and #3838 held for missing quantities, unsupported recipes, live registry replay and deployment checks.
 
 - **2027-01-02 12:16 MST** · me · `h-9c14f0` — 0dfe37565 verifies both directions for 122 quantified Chipped groups, 2669 variants (#3889). **Next:** Complete other base stock and check actual live tags and integrations.

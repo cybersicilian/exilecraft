@@ -10,6 +10,7 @@ import com.nukateam.ntgl.common.data.holders.AmmoHolder;
 import com.nukateam.ntgl.common.data.holders.FireMode;
 import com.nukateam.ntgl.common.data.holders.WeaponMode;
 import com.nukateam.ntgl.common.event.GunFireEvent;
+import com.cybersicilian.exile_core.skills.HandCosts;
 import com.nukateam.ntgl.common.util.managers.ProjectileManager;
 import com.nukateam.ntgl.common.util.util.WeaponModifierHelper;
 import com.nukateam.ntgl.common.util.util.WeaponStateHelper;
@@ -138,11 +139,23 @@ public final class NtglChamber {
         if (turns<=0 || !settings.getBoolean(GunsmithingPerks.CLOCKWORK_KEY)
                 || !room(d)) return;
         var ammo = WeaponStateHelper.getCurrentAmmo(d);
-        var reserve = AmmoSlots.projectile(p,Ammo.Kind.BULLETS,s -> single(ammo,s));
+        if (ammo == null) return;
+        int space = WeaponModifierHelper.getMaxAmmo(d) - WeaponStateHelper.getAmmoCount(d);
+        java.util.function.Predicate<ItemStack> fits = s -> {
+            if (!HandCosts.stock(s)) return false;
+            if (single(ammo,s)) return true;
+            // A Blazegun burns a whole fuel item. Never turn leftover fuel into a loose round.
+            if (!ammo.getId().toString().equals("cgs:burnable") || !ammo.isAcceptable(s)
+                    || s.hasCraftingRemainingItem()) return false;
+            int value = ammo.getValue(s);
+            return value > 0 && value <= space;
+        };
+        var reserve = AmmoSlots.projectile(p,Ammo.Kind.BULLETS,fits);
         if (reserve.isEmpty())
-            reserve = p.getInventory().items.stream().filter(s -> single(ammo,s)).findFirst().orElse(ItemStack.EMPTY);
+            reserve = p.getInventory().items.stream().filter(fits).findFirst().orElse(ItemStack.EMPTY);
         if (reserve.isEmpty()) return;
-        chamber(p,d,reserve);
+        WeaponStateHelper.setAmmoCount(d,WeaponStateHelper.getAmmoCount(d)+ammo.getValue(reserve));
+        reserve.consume(1,p);
         CustomData.update(DataComponents.CUSTOM_DATA,gun,t -> t.putInt(GunsmithingPerks.WIND,turns-1));
     }
 

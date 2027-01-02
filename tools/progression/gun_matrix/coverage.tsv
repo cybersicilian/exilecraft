@@ -1,0 +1,16 @@
+gun	backblast	choke_bore	clockwork_feed	coated_rounds	crippling_shot	dig_in	dry_fire	fan_the_hammer	field_strip	half_cock	hand_cannon	hip_brace	lap_the_bore	last_round	loads	many_lock	metal_rounds	one_shot	paper_cartridges	percussion_lock	pistol_whip	point_blank	pull_the_ball	resonant_rounds	rest	safety_catch	shell_shock	sight_in	sight_the_bore	sling	snap_shot	spin_up	suppress	suppressor	swivel_mount	tap_and_rack	through_and_through	tracers	training	twin_barrel	two_guns	wadding	windage
+cgs:blazegun	-	-	x	x	x	x	x	-	x	x	-	x	x	-	x	-	x	x	-	-	-	x	-	x	x	x	-	x	x	x	-	-	x	x	x	x	x	x	x	-	x	x	x
+cgs:flintlock	-	-	x	x	x	-	x	-	x	x	-	-	x	x	x	-	x	x	x	x	x	x	x	x	x	x	-	-	x	-	x	-	x	x	-	x	x	x	x	-	x	x	x
+cgs:gatling	-	-	x	x	x	x	x	-	x	x	-	x	x	-	x	x	x	x	x	-	-	x	x	x	x	x	-	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x
+cgs:launcher	x	-	x	x	x	x	x	-	x	x	-	x	x	-	x	-	x	x	x	-	-	x	x	x	x	x	x	x	x	x	-	-	x	x	x	x	-	x	x	x	x	x	x
+cgs:nailgun	-	-	x	x	x	-	x	-	x	x	-	-	x	-	x	x	x	x	x	-	-	x	x	x	x	x	-	x	x	x	-	-	x	x	x	x	x	x	x	x	x	x	x
+cgs:revolver	-	-	x	x	x	-	x	x	x	x	-	-	x	x	x	x	x	x	x	-	x	x	x	x	x	x	-	-	x	-	x	-	x	x	-	x	x	x	x	x	x	x	x
+cgs:shotgun	-	x	x	x	x	-	x	-	x	x	-	-	x	-	x	x	x	x	x	-	-	x	x	x	x	x	-	x	x	x	-	-	x	x	x	x	x	x	x	x	x	x	x
+hand_cannon	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+irons_artifice:arquebus	-	-	x	x	x	-	x	-	x	x	-	-	x	-	x	-	x	x	x	-	-	x	x	x	x	x	-	x	x	x	-	-	x	x	x	x	x	x	x	x	x	x	x
+irons_artifice:blackpowder_revolver	-	-	x	x	x	-	x	x	x	x	-	-	x	x	x	-	x	x	x	-	x	x	x	x	x	x	-	-	x	-	x	-	x	x	-	x	x	x	x	x	x	x	x
+irons_artifice:blunderbuss	-	x	x	x	x	-	x	-	x	x	-	-	x	-	x	-	x	x	x	-	-	x	x	x	x	x	-	x	x	x	-	-	x	x	x	x	x	x	x	x	x	x	x
+irons_artifice:clockwork_rifle	-	-	x	x	x	-	x	-	x	x	-	-	x	-	x	-	x	x	x	-	-	x	x	x	x	x	-	x	x	x	-	-	x	x	x	x	x	x	x	x	x	x	x
+irons_artifice:flintlock	-	-	x	x	x	-	x	-	x	x	-	-	x	x	x	-	x	x	x	x	x	x	x	x	x	x	-	-	x	-	x	-	x	x	-	x	x	x	x	-	x	x	x
+irons_artifice:musket	-	-	x	x	x	-	x	-	x	x	-	-	x	-	x	-	x	x	x	-	-	x	x	x	x	x	-	x	x	x	-	-	x	x	x	x	x	x	x	-	x	x	x
+irons_artifice:six_shooter	-	-	x	x	x	-	x	x	x	x	-	-	x	x	x	-	x	x	x	-	x	x	x	x	x	x	-	-	x	-	x	-	x	x	-	x	x	x	x	x	x	x	x

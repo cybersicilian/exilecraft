@@ -8,8 +8,6 @@
     { "id": "cgs:nailgun", "required": false },
     { "id": "cgs:blazegun", "required": false },
     { "id": "cgs:launcher", "required": false },
-    { "id": "cgs:launcher_auto", "required": false },
-    { "id": "cgs:item_launcher", "required": false },
-    { "id": "cgs:ballistazooka", "required": false }
+    { "id": "cgs:item_launcher", "required": false }
   ]
 }
