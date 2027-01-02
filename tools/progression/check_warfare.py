@@ -62,6 +62,16 @@ def ingredients(recipe):
                 yield "#" + value["tag"]
 
 
+def rotations(frame):
+    cells = {(x, y, z): k for y, layer in enumerate(frame["layers"])
+             for z, row in enumerate(layer) for x, k in enumerate(row) if k != " "}
+    x0, y0, z0 = next(pos for pos, k in cells.items() if k == frame["controller"])
+    blocks = {(x - x0, y - y0, z - z0): frame["keys"][key] for (x, y, z), key in cells.items()}
+    for _ in range(4):
+        yield blocks
+        blocks = {(-z, y, x): block for (x, y, z), block in blocks.items()}
+
+
 def main(path_to_jar):
     pin = tomllib.loads((ROOT / "pack/mods/superb-warfare.pw.toml").read_text())["download"]
     with path_to_jar.open("rb") as source:
@@ -88,6 +98,12 @@ def main(path_to_jar):
             errors.append(f"{path}: missing hammer strike or parts")
         if any(not isinstance(n, int) or not 0 < n <= 4096 for n in job["parts"].values()):
             errors.append(f"{path}: invalid material count")
+    # The matcher leaves blanks unconstrained. No complete frame should also fit a second plan.
+    shapes = {key: list(rotations(frame)) for key, frame in frames.items()}
+    for key, variants in shapes.items():
+        for other, choices in shapes.items():
+            if other != key and any(part.items() <= full.items() for full in variants for part in choices):
+                errors.append(f"{key}: also matches {other}")
     aircraft = {v["id"] for v in read(CORE.parent / "tags/entity_type/aircraft.json")["values"]}
     expected_aircraft = set()
     for path in (CORE / "recipe_skills").rglob("*.json"):

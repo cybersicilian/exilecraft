@@ -83,9 +83,9 @@ C = Steel Block (strike here) · S = Steel Block · B = Iron Bars
 
 C = Steel Block (strike here) · I = Iron Block · B = Iron Bars · G = Glass
 
-    I.I    .G.
-    .C.    BBB
-    I.I    ...
+    .I.    .G.
+    ICI    BBB
+    .I.    ...
 
 ### H/PJ-11 CIWS
 
