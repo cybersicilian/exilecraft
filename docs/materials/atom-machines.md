@@ -1,6 +1,6 @@
 # Chemvault, Atomizer and Fabricator
 
-Nightly .11 · [#3883](https://github.com/cybersicilian/exilecraft/issues/3883). Use the Material Discovery switch `-Dexile.materials11=true` on both sides of a disposable .11 world. Build the controllers and Atom Conduits at the Engineering Bench in Act 7 with Engineering 46. Operating a separator or learning a template also requires Chemistry 46.
+Nightly .11 · [#3883](https://github.com/cybersicilian/exilecraft/issues/3883). Use the Material Discovery switch `-Dexile.materials11=true` on both sides of a disposable .11 world. Build the controllers and Atom Conduits at the Engineering Bench in Act 7. Anyone in the listed Act can feed the Atomizer and study templates at the Fabricator. Completing a new study teaches Chemistry.
 
 ## Building the Line
 
@@ -32,13 +32,13 @@ The controller shows the bill and shortages when you use a material. The machine
 
 ## Template Grades
 
-| Grade | Act | Chemistry | Samples | Materials |
-| --- | ---: | ---: | ---: | --- |
-| 1 | 7 | 46 | 4 | Stone, dirt, gravel, clay balls |
-| 2 | 7 | 46 | 8 | Sand, glass, quartz, silicon, coal, coal blocks, charcoal, amethyst shards |
-| 3 | 7 | 46 | 16 | Copper, iron, lead, tin, silver and zinc ingots and blocks, obsidian |
-| 4 | 8 | 55 | 32 | Gold, nickel and steel ingots and blocks, cobalt ingots |
-| 5 | 9 | 65 | 64 | Diamonds, diamond blocks, aluminum, platinum and osmium ingots and blocks |
-| 6 | 10 | 75 | 128 | Titanium and tungsten ingots and blocks |
+| Grade | Act | Samples | Materials |
+| --- | ---: | ---: | --- |
+| 1 | 7 | 4 | Stone, dirt, gravel, clay balls |
+| 2 | 7 | 8 | Sand, glass, quartz, silicon, coal, coal blocks, charcoal, amethyst shards |
+| 3 | 7 | 16 | Copper, iron, lead, tin, silver and zinc ingots and blocks, obsidian |
+| 4 | 8 | 32 | Gold, nickel and steel ingots and blocks, cobalt ingots |
+| 5 | 9 | 64 | Diamonds, diamond blocks, aluminum, platinum and osmium ingots and blocks |
+| 6 | 10 | 128 | Titanium and tungsten ingots and blocks |
 
 The Chemist's Chart supplies the element identities. The atom bills set the quantity per material. A block of iron accounts for nine ingots. A diamond takes 65,536 C, the carbon in 64 coal. A study costs its own samples once. The controller refuses altered stacks and recipes whose composition disagrees with the current chemistry table.

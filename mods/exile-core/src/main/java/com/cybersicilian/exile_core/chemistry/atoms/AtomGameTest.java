@@ -1,8 +1,12 @@
 package com.cybersicilian.exile_core.chemistry.atoms;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.chemistry.atoms.AtomBlocks.Kind;
+import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.progress.ProgressTabs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -46,6 +50,48 @@ public final class AtomGameTest {
         h.setBlock(pos.north(), Blocks.AIR);
         vault.recheck();
         h.assertTrue(vault.online(), "did not recover");
+        h.succeed();
+    }
+
+    @GameTest(template = "atom_machines", batch = "atom_machines")
+    public static void newChemistCanCommissionBothMachines(GameTestHelper h) {
+        int[] grades = {0, 3, 4, 5, 6};
+        for (int i = 0; i < grades.length; ++i) {
+            h.assertTrue(AtomRecipe.highestGrade(6 + i) == grades[i], "template grade at Act " + (6 + i));
+        }
+        var seventh = ProgressTabs.INSTANCE.tabs().stream().filter(t -> t.isAct() && t.act() == 7).findFirst();
+        if (seventh.isEmpty()) {
+            h.succeed(); // A standalone core test world has no Act 7 tab.
+            return;
+        }
+        var vault = build(h, Kind.VAULT, new BlockPos(7, 2, 8), null);
+        var atomizer = build(h, Kind.ATOMIZER, new BlockPos(3, 2, 11), null);
+        var fabricator = build(h, Kind.FABRICATOR, new BlockPos(11, 2, 11), null);
+        var player = MockPlayers.join(h, "first_glass");
+        try {
+            var act = h.getLevel().getServer().getAdvancements().get(seventh.orElseThrow().root());
+            act.value().criteria().keySet().forEach(k -> player.getAdvancements().award(act, k));
+            var chemistry = Skill.named("chemistry");
+            MockPlayers.trained(player, atomizer.getBlockPos().north(), chemistry, 1);
+            var sand = new ItemStack(Items.SAND);
+            atomizer.use(player, sand);
+            h.assertTrue(sand.isEmpty() && atomizer.items.getStackInSlot(0).is(Items.SAND), "first sand refused");
+            MockPlayers.trained(player, fabricator.getBlockPos().north(), chemistry, 1);
+            var gold = new ItemStack(Items.GOLD_INGOT);
+            fabricator.use(player, gold);
+            h.assertTrue(gold.getCount() == 1, "spent a sample from a later Act");
+            var glass = new ItemStack(Items.GLASS, 9);
+            fabricator.use(player, glass);
+            h.assertTrue(glass.getCount() == 1, "first study should take eight glass");
+            h.assertTrue(ExileXp.of(player).progress().xp(chemistry) > 0, "study should teach Chemistry");
+            MockPlayers.trained(player, fabricator.getBlockPos().north(), chemistry, 1);
+            player.setShiftKeyDown(true);
+            fabricator.use(player, glass);
+            h.assertTrue(glass.getCount() == 1 && fabricator.cycle(vault).equals("power"),
+                    "a novice can order a learned template and still needs power");
+        } finally {
+            MockPlayers.leave(player);
+        }
         h.succeed();
     }
 

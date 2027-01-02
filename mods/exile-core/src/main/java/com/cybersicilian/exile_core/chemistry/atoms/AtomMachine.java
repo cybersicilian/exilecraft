@@ -13,7 +13,6 @@ import com.cybersicilian.exile_core.multiblock.panel.MachinePanel;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.progress.Acts;
-import com.cybersicilian.exile_core.skills.Teaching;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -140,15 +139,6 @@ final class AtomMachine extends MultiblockControllerBlockEntity implements Keeps
 
     private int studied(AtomRecipe recipe) { return studies.getOrDefault(recipe.key(), 0); }
 
-    private static int permit(ServerPlayer p) {
-        int act = Acts.of(p);
-        int skill = Teaching.level(p, CHEMISTRY);
-        if (act >= 10 && skill >= 75) return 6;
-        if (act >= 9 && skill >= 65) return 5;
-        if (act >= 8 && skill >= 55) return 4;
-        return act >= 7 && skill >= 46 ? 3 : 0;
-    }
-
     private void study(ServerPlayer p, AtomRecipe recipe, ItemStack held) {
         int count = studied(recipe);
         if (count >= recipe.samples()) return;
@@ -174,9 +164,9 @@ final class AtomMachine extends MultiblockControllerBlockEntity implements Keeps
             if (held.isEmpty()) MachinePanels.open(player, worldPosition);
             return;
         }
-        int allowed = permit(player);
+        int allowed = AtomRecipe.highestGrade(Acts.of(player));
         if (allowed == 0) {
-            tell(player, "gate", 7, 46);
+            tell(player, "gate", AtomRecipe.FIRST_ACT);
             return;
         }
         if (held.isEmpty()) {
@@ -186,7 +176,11 @@ final class AtomMachine extends MultiblockControllerBlockEntity implements Keeps
                     running = true;
                 } else {
                     var recipe = target();
-                    if (recipe == null || recipe.grade() > allowed || studied(recipe) < recipe.samples()) {
+                    if (recipe != null && recipe.grade() > allowed) {
+                        tell(player, "gate", recipe.act());
+                        return;
+                    }
+                    if (recipe == null || studied(recipe) < recipe.samples()) {
                         tell(player, "study_needed");
                         return;
                     }
@@ -220,7 +214,7 @@ final class AtomMachine extends MultiblockControllerBlockEntity implements Keeps
             return;
         }
         if (recipe.grade() > allowed) {
-            tell(player, "gate", recipe.act(), recipe.chemistry());
+            tell(player, "gate", recipe.act());
             return;
         }
         if (player.isShiftKeyDown()) {
@@ -440,7 +434,7 @@ final class AtomMachine extends MultiblockControllerBlockEntity implements Keeps
             for (var key : progress.getAllKeys()) studies.put(key, progress.getInt(key));
             items.deserializeNBT(registries, tag.getCompound("Inventory"));
             selected = tag.getString("Selected");
-            grade = Math.clamp(tag.getInt("Grade"), 0, 6);
+            grade = Math.clamp(tag.getInt("Grade"), 0, AtomRecipe.MAX_GRADE);
             charge = Math.clamp(tag.getInt("Charge"), 0, BUFFER);
             remaining = tag.getInt("Remaining");
             running = tag.getBoolean("Running");

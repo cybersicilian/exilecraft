@@ -11370,7 +11370,7 @@
   "item_text.exile_core.atom_conduit.does": "Run a separate line from each Chemvault port. Link several machines of the same kind to one line.",
   "exile_core.atoms.idle": "Idle",
   "exile_core.atoms.structure": "Complete the structure first.",
-  "exile_core.atoms.gate": "Requires Act %s and Chemistry %s.",
+  "exile_core.atoms.gate": "Requires Act %s.",
   "exile_core.atoms.unsupported": "No atom recipe for this item.",
   "exile_core.atoms.link": "Connect one loaded Chemvault to this port.",
   "exile_core.atoms.template": "%s · %s/%s samples",
