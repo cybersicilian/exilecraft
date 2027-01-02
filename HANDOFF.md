@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 17:10 MST, by codex-mcp-client: Nearby now fits under cosmetics and shares Recipes search and filters. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 17:33 MST, by codex-mcp-client: Fence joinery #3819 landed locally in 279f6c656c. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -515,15 +515,10 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2027-01-01 17:10 MST** · codex-mcp-client · `h-a336fa` — Nearby now fits under cosmetics and shares Recipes search and filters. **Next:** Verify normal and backpack inventories with the #3838 release owner under #3862, including filters, transfers, highlights, small windows and fold/focus.
-- **2027-01-01 16:38 MST** · codex-mcp-client · `h-7b4594` — Added 140 optional operator goals, giving all 161 First Run guides a success condition (#3793). **Next:** Run the operator and broken-route GameTests in the next authorised #3838 pass and playtest shared stations under #3793.
-- **2027-01-01 16:21 MST** · codex-mcp-client · `h-645698` — Moved tailings screening to the formed Sifter. **Next:** Use the private #3838 release queue for #3861.
-- **2027-01-01 16:18 MST** · codex-mcp-client · `h-3e29b4` — Published d364aa677 and verified 1,356 links across 528 live wiki pages. **Next:** Keep the Ledger inputs together in future wiki builds.
-- **2027-01-01 16:14 MST** · codex-mcp-client · `h-ed8f83` — Undiscovered recipes, ingredients and stations now appear in inventory lookups. **Next:** With the #3838 release owner, check #3862 on a fresh character, including filter persistence, late JEI results, inventory timing and hand autofill.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2027-01-01 16:11 MST** · codex-mcp-client · `h-7cbc67` — Starfall Wiki redesign cd904aa53 published via combined Pages run 53211807959 (1051c1969, user/Ian). **Next:** Published and verified.
-- **2027-01-01 15:48 MST** · codex-mcp-client · `h-4373e8` — Pinned the active product, count, progress and timed countdown to fitted operators (#3821). **Next:** Broader combined client and server acceptance remains with #3821 and #3838.
-- **2027-01-01 15:46 MST** · codex-mcp-client · `h-496408` — First Run on 205 Ledger steps covers 70 plan families, 90 installations and Working the Line. **Next:** Check inspection and route credit in #3793 during the next authorised build.
+- **2027-01-01 17:33 MST** · codex-mcp-client · `h-75c087` — Fence joinery #3819 landed locally in 279f6c656c. **Next:** Under #3819 rerun ~/.local/bin/agent-check -- python3 -B /Users/iancaltabiano/Documents/Codex/2027-01-01/ap/work/test_fences.py when capacity opens.
+- **2027-01-01 17:28 MST** · codex-mcp-client · `h-3c1c42` — Storage cleanup verified 2318005521d935d8fd55396f5e5b6345bb8b1f8c on local and upstream main. **Next:** The original checkpoint notes and relay history are retained.
+- **2027-01-01 17:27 MST** · codex-mcp-client · `h-254634` — Storage cleanup verified 7134a131ce4bfe51faecef064ee075f42dd4f52e on local and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 <!-- /composite:deltas -->
 
 ## Updating this document
