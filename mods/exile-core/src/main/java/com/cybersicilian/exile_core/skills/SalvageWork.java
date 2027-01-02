@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import static com.cybersicilian.exile_core.skills.FieldLab.item;
 
-final class SalvageWork {
+public final class SalvageWork {
     private static final String NAILS="salvage.pull_nails", PAIR="salvagePair", SOURCE="salvageHost";
     private SalvageWork() {}
 
@@ -61,7 +61,7 @@ final class SalvageWork {
                 c -> OddmentPerks.canRig(c.h), c -> OddmentPerks.rig(c.p,c.h));
     }
 
-    private static boolean hammer(ItemStack h) {
+    public static boolean hammer(ItemStack h) {
         return (h.is(FormRegistry.FORMING_HAMMERS) || is(h,".*hammer")) && !BrokenGear.isBroken(h);
     }
 

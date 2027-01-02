@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 09:15 MST, by me: Replaced XP burst ceilings with continuous diminishing returns. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 09:59 MST, by me: Added offhand instructions to shared item Field Notes for seven tool categories (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+2027-01-02 — Field Notes explain offhand tool uses alongside sourcing instructions. Check tongs, Slab Split and an ordinary stick in the next combined client build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -569,6 +571,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 09:59 MST** · me · `h-6e19dc` — Added offhand instructions to shared item Field Notes for seven tool categories (#3838). **Next:** Verify tool notes in the next combined client build (#3838).
 - **2027-01-02 09:56 MST** · me · `main` `496c3fe`→`ecb5c2e` (3 commits) · `h-eaebb6` — Flint fills an outstanding fitting before it strikes. Valid gun and tool layouts show next ingredient with the plus. Focused javac and 23,437 matcher cases passed (#3838). **Next:** Run gunPlanBuildsAMusket with Iron’s Arms on the next requested integrated build. Check ghost at the stump. **Decided:** Use the loaded recipe predicates, shortest completion then earliest act. Leave finished layouts hammerable.
 
 - **2027-01-02 09:36 MST** · me · `h-a5ffcc` — Added two-handed work beats, consumable visuals, anvil and assembly base loading, station hints and supported steel kits (#3838). **Next:** On next requested build run StationGameTest.loadPartsThroughBenchSide and tools/diegetics/README.md Offhand checks in both views. Check the final additive and bucket return. **Decided:** Reuse server work beats and real stock acceptance. Keep ambiguous assembly starts on sneak. The client retains only a short-lived picture of a spent item.

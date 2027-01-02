@@ -81,7 +81,7 @@ public final class HearthPerks {
         e.getDrops().add(new ItemEntity(e.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(slab.get(), 2)));
     }
 
-    static boolean chisel(ItemStack s) {
+    public static boolean chisel(ItemStack s) {
         return !s.isEmpty() && BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("chisel");
     }
 

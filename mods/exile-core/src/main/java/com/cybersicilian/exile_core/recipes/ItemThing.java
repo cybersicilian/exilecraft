@@ -1,5 +1,11 @@
 package com.cybersicilian.exile_core.recipes;
 
+import com.cybersicilian.exile_core.body.GeigerCounterItem;
+import com.cybersicilian.exile_core.lockpick.LockItems;
+import com.cybersicilian.exile_core.rockhound.AssayKitItem;
+import com.cybersicilian.exile_core.skills.HearthPerks;
+import com.cybersicilian.exile_core.skills.SalvageWork;
+import com.cybersicilian.exile_core.wiring.Wiring;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -57,8 +63,27 @@ public final class ItemThing implements Thing {
         if (stack.isEmpty()) return null;
         var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String key = "exile_core.ledger.source." + id.getNamespace() + "." + id.getPath();
-        return I18n.exists(key) ? Component.translatable(key) : null;
+        String use = offhand(stack);
+        if (use == null) return I18n.exists(key) ? Component.translatable(key) : null;
+        var note = Component.translatable("exile_core.ledger.offhand." + use);
+        return I18n.exists(key) ? note.append(" ").append(Component.translatable(key)) : note;
     }
+
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> TONGS =
+            net.minecraft.tags.ItemTags.create(ResourceLocation.fromNamespaceAndPath("exile_tinkers", "forging/tongs"));
+
+    @Nullable
+    private static String offhand(ItemStack stack) {
+        if (stack.is(TONGS)) return "tongs";
+        if (stack.is(Wiring.WRENCHES)) return "wrench";
+        if (LockItems.isPick(stack)) return "pick";
+        if (stack.getItem() instanceof AssayKitItem) return "assay";
+        if (stack.getItem() instanceof GeigerCounterItem) return "geiger";
+        if (HearthPerks.chisel(stack)) return "chisel";
+        if (SalvageWork.hammer(stack)) return "hammer";
+        return null;
+    }
+
 
     @Override
     public Stream<ResourceLocation> tags() { return stack.getTags().map(TagKey::location); }
