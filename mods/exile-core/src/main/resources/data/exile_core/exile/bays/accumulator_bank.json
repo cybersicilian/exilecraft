@@ -32,7 +32,7 @@
     "effect": "Fit the Left Coil Bank after the Bronze central bank. It adds one base capacity. Keep the central stack and both side banks at each lower level complete.",
     "act": 3,
     "start": [
-      -5,
+      -4,
       2,
       -3
     ],
@@ -62,7 +62,7 @@
     "effect": "Fit the Right Coil Bank after the Left Coil Bank. It adds one base capacity. Keep the central stack and both side banks at each lower level complete.",
     "act": 3,
     "start": [
-      3,
+      2,
       2,
       -3
     ],

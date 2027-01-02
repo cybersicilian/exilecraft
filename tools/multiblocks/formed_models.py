@@ -839,38 +839,7 @@ def gas_wash_plant(p: Pattern) -> Look:
     return k
 
 
-def bank(p: Pattern) -> Look:
-    era = era_of(p.data["upgrades"]["act"])
-    k = Look(p, era)
-    shell, trim, core = {
-        "hearth": ("hb_iron", "hb_bronze", "hb_basalt"),
-        "mill": ("iron_strap_grid", "brass_fitting", "riveted_copper_panel"),
-        "foundry": ("steel_plate", "bolted_flange", "glass_gauge"),
-    }[era]
-    for c in p.cells("F"):
-        k.body.post(c, shell, 10)
-        for y in (0, 13):
-            k.body.px(c, 1, y, 1, 15, y+3, 15, trim)
-    cubes(k, "C", shell, up=trim)
-    if era != "hearth":
-        cubes(k, "O", shell, north=core, up=trim)
-    for c in p.cells("B"):
-        k.body.px(c, 1, 1, 1, 15, 15, 15, core)
-        for y in (0, 13):
-            k.body.px(c, 0, y, 0, 16, y+3, 16, trim)
-    if era == "hearth":
-        wheel = k.signature("wheel", (1.5, 1.5, 1.5), "z", "spin")
-        for i in range(8):
-            angle = math.pi*i/4
-            for r in (.32, .64, .96):
-                x, y = 1.5+r*math.cos(angle), 1.5+r*math.sin(angle)
-                wheel.box(x-.16, y-.16, 1.94, x+.16, y+.16, 2.08, trim)
-    else:
-        light = k.dressing("charge", when=["key:bank.work"], lit=True)
-        for c in p.cells("B"):
-            light.px(c, 3, 5, 15, 13, 11, 15.2, "brass_gauge" if era=="mill" else "glass_gauge")
-    return k
-
+from bank_models import bank
 
 
 def fusion_reactor(p: Pattern) -> Look:

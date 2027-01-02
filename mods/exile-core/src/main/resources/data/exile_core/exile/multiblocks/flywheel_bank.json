@@ -19,8 +19,9 @@
   },
   "form": {
     "model": "exile_core:formed/flywheel_bank",
-    "body": {"scale": 1, "at": [8, 16, 0]},
-    "signature": {"part": "wheel", "model": "exile_core:formed/flywheel_bank_wheel", "pivot": [8, 24, 8], "axis": "z", "motion": "spin", "scale": 1},
+    "body": {"scale": 1, "at": [8, 16, 1.175]},
+    "signature": {"part": "wheel", "model": "exile_core:formed/flywheel_bank_wheel", "pivot": [8, 17, 12], "axis": "z", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/flywheel_bank_level", "level": "bank_fill", "of": 1000, "base": 8, "lit": true}, {"model": "exile_core:formed/flywheel_bank_banks", "level": "bank_count", "of": 6, "base": 7, "lit": true}],
     "parts": {
       "F": "frame",
       "B": "store",

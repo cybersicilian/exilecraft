@@ -102,6 +102,15 @@ def check():
         assert all(limit > previous.get(grade, 0) for grade, limit in limits.items()), name
         total = sum(b['total'] for b in stack)
         assert total > blocks, name
+        # Every extension must touch the base or an earlier extension.
+        footprint = {(x-1, y, z-1) for x in range(3) for y in range(2) for z in range(2)}
+        for bank in stack:
+            a, b, c = bank['start']
+            cells = {(a+x,b+y,c+z) for y,layer in enumerate(bank['layers'])
+                     for z,row in enumerate(layer) for x,key in enumerate(row) if key != ' '}
+            assert any((x+dx,y+dy,z+dz) in footprint for x,y,z in cells
+                       for dx,dy,dz in ((1,0,0),(-1,0,0),(0,-1,0),(0,0,1),(0,0,-1))), (name,bank['role'])
+            footprint.update(cells)
         previous, blocks = limits, total
     print(f'{bays} repeatable modules, progression and fit checked')
     assert len(set(optional.values())) == len(optional)

@@ -19,8 +19,9 @@
   },
   "form": {
     "model": "exile_core:formed/optical_reservoir",
-    "body": {"scale": 1, "at": [8, 16, 0]},
-    "dress": [{"model": "exile_core:formed/optical_reservoir_charge", "when": ["key:bank.work"], "lit": true}],
+    "body": {"scale": 1, "at": [8, 16, -0.325]},
+    "signature": {"part": "iris", "model": "exile_core:formed/optical_reservoir_iris", "pivot": [8, 17, 13], "axis": "z", "motion": "spin", "scale": 1},
+    "dress": [{"model": "exile_core:formed/optical_reservoir_focus", "when": ["working"], "lit": true}, {"model": "exile_core:formed/optical_reservoir_level", "level": "bank_fill", "of": 1000, "base": 7, "lit": true}, {"model": "exile_core:formed/optical_reservoir_banks", "level": "bank_count", "of": 9, "base": 7, "lit": true}],
     "parts": {
       "F": "frame",
       "B": "store",

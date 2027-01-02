@@ -1,0 +1,10 @@
+{
+  "__comment": "The formed flywheel bank's banks: state on its body, in the body's space (FormLook.Dress). Written by tools/multiblocks/formed_models.py. Do not edit by hand.",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {"particle": "exile_core:formed/hearth/stock_l_a1f7ee", "t0": "exile_core:formed/hearth/stock_l_a1f7ee"},
+  "elements": [
+    {"from": [25.0, -1.0, 19.825], "to": [28.0, 8.0, 20.325], "faces": {"north": {"uv": [9.0, 0, 12.0, 9.0], "texture": "#t0"}, "south": {"uv": [9.0, 0, 12.0, 9.0], "texture": "#t0"}, "west": {"uv": [13.0, 0, 13.5, 9.0], "texture": "#t0"}, "east": {"uv": [13.0, 0, 13.5, 9.0], "texture": "#t0"}, "down": {"uv": [9.0, 13.0, 12.0, 13.5], "texture": "#t0"}}},
+    {"from": [25.0, 8.0, 19.825], "to": [28.0, 17.0, 20.325], "faces": {"north": {"uv": [9.0, 7.0, 12.0, 16], "texture": "#t0"}, "south": {"uv": [9.0, 7.0, 12.0, 16], "texture": "#t0"}, "west": {"uv": [13.0, 7.0, 13.5, 16], "texture": "#t0"}, "east": {"uv": [13.0, 7.0, 13.5, 16], "texture": "#t0"}, "up": {"uv": [9.0, 13.0, 12.0, 13.5], "texture": "#t0"}}}
+  ]
+}

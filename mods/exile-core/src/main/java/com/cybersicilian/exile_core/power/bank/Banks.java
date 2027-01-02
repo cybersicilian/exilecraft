@@ -169,6 +169,9 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
     @Override public boolean ticks() { return true; }
 
     @Override public void serverTick(FormedMachine m) {
+        if (m instanceof FormedMasterBlockEntity master && m.level().getGameTime() % 5 == 0) {
+            updateDisplay(master);
+        }
         if (this == FLYWHEEL) return;
         if (!releasing(m) || stored(m) == 0) return;
         int offer = limit(m).outlet(stored(m), Long.MAX_VALUE, spent(m, OUT));
@@ -180,6 +183,19 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
             int used = BeamOutlet.fire(level, m, offer);
             if (used > 0) change(m, -used);
         }
+    }
+
+    /** The renderer reads plain keys. Recheck even when idle because players
+     * can change the stack or a capacity fitting without moving any work. */
+    private void updateDisplay(FormedMasterBlockEntity master) {
+        var stack = Bays.banks(master);
+        int capacity = limit(master, stack).capacity();
+        int fill = (int) Math.clamp(Math.round(1000.0 * stored(master) / capacity), 0L, 1000L);
+        var data = master.data();
+        if (data.getInt("bank_fill") == fill && data.getInt("bank_count") == stack.built()) return;
+        data.putInt("bank_fill", fill);
+        data.putInt("bank_count", stack.built());
+        master.changed();
     }
 
     @Override public List<MachineSettings.Def> settings() {
