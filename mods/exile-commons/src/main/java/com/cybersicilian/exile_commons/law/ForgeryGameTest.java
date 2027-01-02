@@ -54,10 +54,18 @@ public final class ForgeryGameTest {
                 h.fail("a lectern is a writing desk");
                 return;
             }
-            if (Forgery.forge(p, desk).isPresent() || p.getMainHandItem().getCount() != 2) {
-                h.fail("with no town after you there is nothing to forge, and nothing is spent");
-                return;
-            }
+            var writ = Forgery.forge(p, desk);
+            h.assertTrue(writ.isPresent() && Forgery.writHeld(p).isPresent() && p.getMainHandItem().getCount() == 1
+                    && p.getOffhandItem().getCount() == 1, "a new hand can make a toll writ");
+            var wax = new ItemStack(Items.HONEYCOMB, 2);
+            p.getInventory().clearContent();
+            p.setItemInHand(InteractionHand.MAIN_HAND, writ.orElseThrow());
+            p.setItemInHand(InteractionHand.OFF_HAND, wax);
+            h.assertTrue(Forgery.seal(p) && Forgery.marks(p.getMainHandItem()).sealed()
+                    && !Forgery.seal(p) && wax.getCount() == 1, "press one seal and pay once");
+            xp = ExileXp.of(p).xp(forgery);
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PAPER, 2));
+            p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.INK_SAC, 2));
             Law.addHeat(level, town.settlement.id, Characters.id(p), 5, Optional.empty());
             Optional<ItemStack> paper = Forgery.forge(p, desk);
             if (paper.isEmpty() || p.getMainHandItem().getCount() != 1 || p.getOffhandItem().getCount() != 1) {

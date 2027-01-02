@@ -131,7 +131,7 @@
         {
           "id": "decant",
           "name": "Decant",
-          "text": "pour one draught into an empty vial to make two half doses",
+          "text": "split a timed draught into two half doses with less effort",
           "level": 10,
           "needs": "a timed draught and off-hand glass bottle",
           "how": "Alt + Use · Split it into two half-duration doses."

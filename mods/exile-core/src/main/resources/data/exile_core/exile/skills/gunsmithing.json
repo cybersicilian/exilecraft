@@ -55,7 +55,7 @@
         {
           "id": "lap_the_bore",
           "name": "Lap the Bore",
-          "text": "lap a worn bore at a bench to restore five shots and clear fouling",
+          "text": "clear fouling and restore up to five shots with less effort",
           "level": 10,
           "needs": "a worn or fouled gun, off-hand sand and oil or dripping in your pack",
           "how": "Alt + Use · At a gun bench, vise or anvil, spend one sand and one oil or dripping to clear fouling, restore up to five shots and guard the next shot against damp."
@@ -79,7 +79,7 @@
         {
           "id": "twin_barrel",
           "name": "Twin Barrel",
-          "text": "switch a fitted gun between firing one round and firing a pair",
+          "text": "switch a fitted gun between singles and pairs with less effort",
           "level": 40,
           "needs": "a repeating gun and an iron ingot or spare barrel",
           "how": "Alt + Use · Right-click the gun with the fitting in your pack. Switch between singles and pairs. A pair spends two rounds."
@@ -87,18 +87,18 @@
         {
           "id": "suppressor",
           "name": "Suppressor",
-          "text": "baffle a gun to quiet its report and avoid alerting nearby mobs",
+          "text": "sometimes save wool when fitting a baffle to quiet a gun",
           "level": 65,
           "needs": "wool and a gun other than a launcher",
-          "how": "Right-click a gun with wool in your pack. The baffle stays on the gun and keeps its shots from drawing nearby mobs by sound."
+          "how": "Right-click a gun with wool in your pack. The baffle keeps shots from drawing nearby mobs by sound. This perk saves the wool one time in four."
         },
         {
           "id": "hand_cannon",
           "name": "Hand Cannon",
-          "text": "fire a single-use hand cannon that bursts against the first obstacle",
+          "text": "brace for less recoil when firing a single-use Hand Cannon",
           "level": 90,
           "needs": "a fire charge, an iron block and an anvil or gun bench",
-          "how": "Crouch-use a fire charge on an anvil or gun bench with an iron block in your pack. Fire once to knock back enemies within 3 m of impact. Solid cover stops the blast."
+          "how": "Crouch and use a fire charge on an anvil, a gun bench or the side of an Engineering Bench with an iron block in your pack. Fire once to knock back enemies within 3 m of impact. Solid cover stops the blast."
         }
       ]
     },
@@ -133,10 +133,10 @@
         {
           "id": "clockwork_feed",
           "name": "Clockwork Feed",
-          "text": "wind a clockwork feed for three automatic reloads",
+          "text": "wind a clockwork feed for three automatic reloads in one turn",
           "level": 25,
           "needs": "a gun fitted with a clock and matching ammunition",
-          "how": "Alt + Use · Right-click the gun with a clock in your pack. Wind it for three automatic top-ups from ammunition slots or your pack."
+          "how": "Alt + Use · Right-click the gun with a clock in your pack. Each turn stores one top-up, up to three. With practice one turn fills the spring."
         },
         {
           "id": "safety_catch",
@@ -157,7 +157,7 @@
         {
           "id": "many_lock",
           "name": "Many-Lock",
-          "text": "swap ammunition types without discarding the last round",
+          "text": "spend less effort swapping the last round for a different type",
           "level": 90,
           "needs": "a two-ammo gun, flint and steel and a different round off hand",
           "how": "Alt + Use · Right-click the gun with flint and steel in your pack. With at most one round loaded, exchange it for the other type in your off hand."
@@ -179,7 +179,7 @@
         {
           "id": "wadding",
           "name": "Wadding",
-          "text": "pack cloth around a load to resist damp and steady a downhill shot",
+          "text": "pack a load against damp with less effort for a steadier downhill shot",
           "level": 10,
           "needs": "a loaded gun and off-hand cloth or wool",
           "how": "Alt + Use · Spend cloth or wool on a loaded gun. The next shot resists damp and has less spread when aimed at least fifteen degrees down."
@@ -187,7 +187,7 @@
         {
           "id": "paper_cartridges",
           "name": "Paper Cartridges",
-          "text": "spend paper to chamber a matching round immediately",
+          "text": "spend less effort wrapping and chambering a matching round",
           "level": 15,
           "needs": "a gun, a matching round off hand and paper in your pack",
           "how": "Alt + Use · Spend one paper to chamber the round immediately. A wrapped cartridge needs no extra paper."
@@ -195,7 +195,7 @@
         {
           "id": "metal_rounds",
           "name": "Metal Rounds",
-          "text": "choose a metal tip for the next shot to counter a particular foe",
+          "text": "tip a round with metal for less effort",
           "level": 25,
           "needs": "a loaded gun and an iron, copper, gold, silver, lead or steel ingot",
           "how": "Alt + Use · Tip the next shot with the off-hand ingot. Iron slows, copper adds damage, gold reveals, silver hurts undead, lead pushes and steel weakens."
@@ -203,15 +203,15 @@
         {
           "id": "loads",
           "name": "Loads",
-          "text": "trade range and barrel life for a harder hit",
+          "text": "sometimes save powder when adjusting a load",
           "level": 40,
           "needs": "gunpowder and a gun that fires ordinary rounds",
-          "how": "Right-click a gun with gunpowder to cycle light, heavy and standard loads. Light shots travel slower and hit softer. Heavy shots travel faster, hit harder and add wear to a fitted barrel."
+          "how": "Right-click the gun with gunpowder to cycle light, heavy and standard loads. Light shots travel slower and hit softer. Heavy shots hit harder and add barrel wear. This perk saves powder one time in four."
         },
         {
           "id": "coated_rounds",
           "name": "Coated Rounds",
-          "text": "coat the next projectile with a potion for the first enemy it wounds",
+          "text": "coat a round with a potion for less effort",
           "level": 65,
           "needs": "a loaded gun and a potion off hand",
           "how": "Alt + Use · Dose your next projectile with one potion. The first enemy hit receives its effects. You keep the empty bottle."
@@ -219,7 +219,7 @@
         {
           "id": "resonant_rounds",
           "name": "Resonant Rounds",
-          "text": "bind a crystal chip’s shard spell to your next projectile",
+          "text": "bind a crystal chip’s spell to the next round with less effort",
           "level": 90,
           "needs": "a loaded gun, a crystal chip off hand and a resonance bench",
           "how": "Alt + Use · At an amethyst block or arcane bench, bind the chip to the next projectile. Its first hit releases the school’s shard spell."

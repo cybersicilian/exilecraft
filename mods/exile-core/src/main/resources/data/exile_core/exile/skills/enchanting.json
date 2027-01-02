@@ -185,7 +185,7 @@
         {
           "id": "dog_ear",
           "name": "Dog-Ear",
-          "text": "choose one page from a book and transfer it at full strength while keeping the other pages",
+          "text": "bookmark and transfer a single page at full strength with less effort",
           "level": 10,
           "needs": "an enchanted book and compatible off-hand gear",
           "how": "Alt + Use · Cycle pages away from the bench. At the Arcana bench, apply the marked page or the first compatible one to off-hand gear."

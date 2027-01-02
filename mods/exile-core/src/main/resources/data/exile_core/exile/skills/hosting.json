@@ -83,7 +83,7 @@
         {
           "id": "next_day_stew",
           "name": "Next-Day Stew",
-          "text": "food left after a meal at your table becomes a pot of stew by morning",
+          "text": "set aside supper for a morning stew with less effort",
           "level": 65,
           "needs": "a spare root vegetable or leftover and a plain bowl off hand",
           "how": "Alt + Use · After eating a dish, set aside food at a home table. Return empty-handed after sunrise."

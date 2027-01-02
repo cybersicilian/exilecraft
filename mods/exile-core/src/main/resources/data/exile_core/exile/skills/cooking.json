@@ -57,7 +57,7 @@
         {
           "id": "render",
           "name": "Render",
-          "text": "melt fat trimmings in a pan into dripping, which fries a dish with no oil",
+          "text": "render dripping and fry a portion with less effort",
           "level": 10,
           "needs": "fat or raw pork and a heat source",
           "how": "Alt + Use · Render fat or pork at a hot fire, stove or pan. Hold the dripping with raw meat off hand and use the heat again to fry one portion."
@@ -111,7 +111,7 @@
         {
           "id": "wax_seal",
           "name": "Wax Seal",
-          "text": "seal a crock or jar with wax and what is in it stops ageing until someone breaks the seal",
+          "text": "cap a filled jar or crock against spoilage with less effort",
           "level": 5,
           "needs": "wax and a filled jar or crock",
           "how": "Alt + Use · Cap the vessel. Use an empty hand to break the seal."
@@ -119,7 +119,7 @@
         {
           "id": "salt_down",
           "name": "Salt Down",
-          "text": "salt a fresh raw cut or fish by hand to triple its ordinary shelf life",
+          "text": "salt a fresh cut or fish with less effort to triple its shelf life",
           "level": 10,
           "needs": "raw meat or fish and off-hand salt",
           "how": "Alt + Use · Salt one Fresh or Good portion. Keep it cool and cook it before it turns."
@@ -181,7 +181,7 @@
         {
           "id": "stock_pot",
           "name": "Stock Pot",
-          "text": "boil bones and scraps into stock, and a soup begun on stock starts with one ingredient already in",
+          "text": "spend less effort making stock or starting soup with it",
           "level": 10,
           "needs": "bone and off-hand meat scraps, or bone broth",
           "how": "Alt + Use · Load a hot empty pot. Serve the broth, then use it to start soup with one ingredient covered."

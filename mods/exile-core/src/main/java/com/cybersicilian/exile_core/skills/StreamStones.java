@@ -32,7 +32,7 @@ final class StreamStones {
 
     static boolean pan(PerkAction c) {
         if (!canPan(c)) return false;
-        c.h.consume(PAN,c.p);
+        c.h.consume(has(c.p, "gemcutting.pan_for_chips") ? PAN - 3 : PAN, c.p);
         give(c.p,new ItemStack(Items.AMETHYST_SHARD));
         return true;
     }
@@ -53,7 +53,7 @@ final class StreamStones {
             data.putString("tumbleWorld",c.l.dimension().location().toString());
             data.putLong("tumble",c.b.asLong());
             c.h.consume(1,c.p);
-            return c.buff("smooth",12000);
+            return c.buff("smooth", has(c.p, "gemcutting.tumble") ? 6000 : 12000);
         }
         // The bank can dry up or wash away. Collect within reach of the original site in its own dimension.
         var site = BlockPos.of(data.getLong("tumble"));

@@ -52,7 +52,7 @@
         {
           "id": "top_up",
           "name": "Top Up",
-          "text": "pour fresh must into a working keg and the batch carries on from where it was",
+          "text": "add fresh must to a running keg with less effort",
           "level": 10,
           "needs": "matching fresh must",
           "how": "Alt + Use · Top up the running keg."
@@ -76,7 +76,7 @@
         {
           "id": "blend",
           "name": "Blend",
-          "text": "blend two wines or two keg drinks into one carrying both benefits",
+          "text": "blend two drinks for both benefits with less effort",
           "level": 40,
           "needs": "two different wines or two keg drinks with distinct benefits",
           "how": "Alt + Use · Hold one in each hand at a keg or fermentation barrel. Spend both for one drink with both benefits."

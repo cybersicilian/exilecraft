@@ -1735,8 +1735,8 @@
   "how": "A guard who accepts your confession blames a stranger. At Forgery 99, Letters Patent take precedence."
  },
  "forgery.trade_writ": {
-  "needs": "a forged toll writ",
-  "how": "With no town after you, forge at a desk. A staffed post takes one writ for a toll. If exposed, you still owe the toll and face fraud."
+  "needs": "paper or parchment and ink, or a tracing",
+  "how": "With no town after you, crouch and use a desk with the sheet and ink off hand, or use a tracing alone. This perk saves loose ink one time in four. To press a seal, use the writ at the desk with honeycomb off hand. A failed writ risks fraud."
  },
  "freeloading.dine_and_dash": {
   "needs": "a tavern merchant",
@@ -2044,7 +2044,7 @@
  },
  "gunsmithing.clockwork_feed": {
   "needs": "a gun fitted with a clock and matching ammunition",
-  "how": "Alt + Use · Right-click the gun with a clock in your pack. Wind it for three automatic top-ups from ammunition slots or your pack."
+  "how": "Alt + Use · Right-click the gun with a clock in your pack. Each turn stores one top-up, up to three. With practice one turn fills the spring."
  },
  "gunsmithing.coated_rounds": {
   "needs": "a loaded gun and a potion off hand",
@@ -2056,11 +2056,11 @@
  },
  "gunsmithing.hand_cannon": {
   "needs": "a fire charge, an iron block and an anvil or gun bench",
-  "how": "Crouch-use a fire charge on an anvil or gun bench with an iron block in your pack. Fire once to knock back enemies within 3 m of impact. Solid cover stops the blast."
+  "how": "Crouch and use a fire charge on an anvil, a gun bench or the side of an Engineering Bench with an iron block in your pack. Fire once to knock back enemies within 3 m of impact. Solid cover stops the blast."
  },
  "gunsmithing.loads": {
   "needs": "gunpowder and a gun that fires ordinary rounds",
-  "how": "Right-click a gun with gunpowder to cycle light, heavy and standard loads. Light shots travel slower and hit softer. Heavy shots travel faster, hit harder and add wear to a fitted barrel."
+  "how": "Right-click the gun with gunpowder to cycle light, heavy and standard loads. Light shots travel slower and hit softer. Heavy shots hit harder and add barrel wear. This perk saves powder one time in four."
  },
  "gunsmithing.many_lock": {
   "needs": "a two-ammo gun, flint and steel and a different round off hand",
@@ -2088,7 +2088,7 @@
  },
  "gunsmithing.suppressor": {
   "needs": "wool and a gun other than a launcher",
-  "how": "Right-click a gun with wool in your pack. The baffle stays on the gun and keeps its shots from drawing nearby mobs by sound."
+  "how": "Right-click a gun with wool in your pack. The baffle keeps shots from drawing nearby mobs by sound. This perk saves the wool one time in four."
  },
  "gunsmithing.swivel_mount": {
   "needs": "a long gun and a wall, fence, boat or cart",
@@ -3839,7 +3839,7 @@
  },
  "smithing.hand_crucible": {
   "needs": "a fired crucible and an off-hand nugget",
-  "how": "Alt + Use · Hold the crucible over a lit campfire or furnace to melt one compatible nugget. Placed crucibles also melt your charges twice as fast."
+  "how": "Alt + Use · Hold the crucible over a lit campfire or furnace to melt one compatible nugget. With practice, a placed crucible melts your charges twice as fast."
  },
  "smithing.layering": {
   "needs": "armour and a chain",
@@ -5402,7 +5402,7 @@
  },
  "gemcutting.tumble": {
   "needs": "stone or cobblestone and a bank beside flowing water",
-  "how": "Alt + Use · Start with stone or cobblestone beside a current. Return in ten minutes to collect it. Crouch-use the pebble on furniture for decor."
+  "how": "Alt + Use · Start with stone or cobblestone beside a current. Collect after ten minutes, or five with practice. Crouch-use the pebble on furniture for decor."
  },
  "gemcutting.pry": {
   "needs": "a gem in a gold setting and an off-hand knife",
@@ -5418,7 +5418,7 @@
  },
  "gemcutting.pan_for_chips": {
   "needs": "twelve gravel, an off-hand bowl and flowing water",
-  "how": "Alt + Use · Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine."
+  "how": "Alt + Use · Aim at the bank next to flowing water. Bring twelve gravel and wash it in your bowl for one shard. Keep three gravel with practice. Smelt the shard for rough citrine."
  },
  "helm.heave_to": {
   "needs": "at the helm of a boat",

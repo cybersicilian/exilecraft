@@ -13,6 +13,8 @@ import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.crafting.RoleMaterials;
+import com.cybersicilian.exile_core.skills.HandCosts;
+import com.cybersicilian.exile_core.skills.BuilderPlans;
 import com.cybersicilian.exile_core.skills.DocumentWork;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -52,7 +54,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Forgery (#1501, docs/progression/skills-niche-6.md § Forgery): a forged paper, made at a writing desk and shown to a
  * guard. Sneak-use blank parchment or paper on a lectern or one of the study's desks ({@code #exile_core:workshop/arcana/desk}) with ink
  * in the other hand. The sheet and ink become a forged paper made out to the town where the
- * forger's heat is hottest (no heat anywhere, nothing to forge). Making it trains Forgery
+ * forger's heat is hottest, or a toll writ if no town wants them. Making it trains Forgery
  * ({@code exile_commons:forge_paper}, a level for the heat's severity). The paper carries what it copies: the town,
  * the hand that made it (the forger's level and chance bonus then) and whether it is a Masterwork.
  *
@@ -61,11 +63,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * against light heat clears the heat as a pardon does. Seen through, the paper is kept and the try is
  * {@link CrimeKind#FRAUD} on top. Never coins (#1359); only ever against a town's law, never a player's.
  *
- * <p>The other papers are the same sheet with more on it ({@link ForgeryRules.Marks}): from Seal Copy (45) a honeycomb
- * in the pack is spent to press a wax seal on it, Aged Ink ages it (both make it likelier to be taken), and with Pin It
+ * <p>The other papers are the same sheet with more on it ({@link ForgeryRules.Marks}): press a honeycomb onto the paper at a desk.
+ * Seal Copy automates this step from the pack. Aged Ink ages the paper (both make it likelier to be taken), and with Pin It
  * on Them it is a confession in a stranger's name, which clears heat however grave. A hand of Letters Patent (99)
- * makes a title's writ: taken, it clears any heat and the town's watch looks away for a season. With Trade Writ and no
- * town after them, a forger makes a toll writ instead ({@link #writ}), shown at a toll post in place of beads
+ * makes a title's writ: taken, it clears any heat and the town's watch looks away for a season. When no town wants
+ * the forger, the same materials make a toll writ ({@link #writ}), shown at a toll post in place of beads
  * ({@link #showWrit}). A deed and a letter of introduction are not forged: the pack has no letter, and an outpost
  * deed's worth is the town's standing, which no paper carries (DESIGN-CALLS, "Forgery's other papers").
  *
@@ -114,16 +116,30 @@ public final class Forgery {
 
     private static void onUse(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || e.getHand() != InteractionHand.MAIN_HAND) return;
-        if (!p.isShiftKeyDown() || !materials(p)) return;
-        if (!desk(e.getLevel().getBlockState(e.getPos()))) return;
-        forge(p, e.getPos());
+        if (!p.isShiftKeyDown() || !desk(e.getLevel().getBlockState(e.getPos()))
+                || !BuilderPlans.mayEdit(p, e.getPos())) return;
+        if (!seal(p)) {
+            if (!materials(p)) return;
+            forge(p, e.getPos());
+        }
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
     }
 
+    /** A hand-pressed seal works before Seal Copy can do it while writing. */
+    static boolean seal(ServerPlayer p) {
+        ItemStack sheet = p.getMainHandItem(), wax = p.getOffhandItem();
+        if (!sheet.is(CommonsRegistries.FORGED_PAPER.get()) || sheet.getCount() != 1 || !wax.is(Items.HONEYCOMB)
+                || !HandCosts.stock(sheet) || !HandCosts.stock(wax) || data(sheet).isEmpty() || marks(sheet).sealed()) return false;
+        CustomData.update(DataComponents.CUSTOM_DATA, sheet, tag -> tag.getCompound(KEY).putBoolean(SEALED, true));
+        wax.consume(1, p);
+        return true;
+    }
+
     private static boolean materials(ServerPlayer p) {
         return p.getOffhandItem().isEmpty() ? DocumentWork.traced(p.getMainHandItem())
-                : RoleMaterials.blankSheet(p.getMainHandItem()) && ink(p.getOffhandItem());
+                : HandCosts.stock(p.getMainHandItem()) && RoleMaterials.blankSheet(p.getMainHandItem())
+                && HandCosts.stock(p.getOffhandItem()) && ink(p.getOffhandItem());
     }
 
     private static void spend(ServerPlayer p) {
@@ -141,7 +157,7 @@ public final class Forgery {
 
     /**
      * {@code p} forges at {@code desk}: a traced signature or a blank sheet and an ink sac become a forged
-     * paper for the town where their heat is hottest. Empty, with a no at the desk, when no town wants them.
+     * paper for the town where their heat is hottest or a toll writ if no town is after them.
      */
     static Optional<ItemStack> forge(ServerPlayer p, BlockPos desk) {
         ServerLevel level = p.serverLevel();
@@ -161,9 +177,9 @@ public final class Forgery {
             Cue.show(p, desk.above(), paper);
             return Optional.of(paper);
         }
-        // Nobody after them: a forger of Trade Writ makes a toll writ, good at any toll post.
-        if (ExileSkills.has(p, TRADE_WRIT) && materials(p)) {
-            spend(p);
+        if (materials(p)) {
+            p.getMainHandItem().consume(1, p);
+            if (!p.getOffhandItem().isEmpty()) HandCosts.reagent(p, p.getOffhandItem(), TRADE_WRIT);
             int hand = level(p);
             ItemStack paper = writ(hand, ExileSkills.bonus(p, PASSES), marks(p, hand, false));
             if (!p.getInventory().add(paper.copy())) p.drop(paper.copy(), false);
@@ -172,7 +188,7 @@ public final class Forgery {
             Cue.show(p, desk.above(), paper);
             return Optional.of(paper);
         }
-        Cue.no(p, desk, Why.MISSING);   // no town's law to fool, or the paper or ink is gone
+        Cue.no(p, desk, Why.MISSING);
         return Optional.empty();
     }
 
@@ -185,7 +201,7 @@ public final class Forgery {
         if (hand >= ForgeryRules.SEAL_COPY) {
             Inventory inv = p.getInventory();
             for (int i = 0; i < inv.getContainerSize() && !sealed; i++) {
-                if (inv.getItem(i).is(Items.HONEYCOMB)) {
+                if (inv.getItem(i).is(Items.HONEYCOMB) && HandCosts.stock(inv.getItem(i))) {
                     inv.getItem(i).shrink(1);
                     sealed = true;
                 }

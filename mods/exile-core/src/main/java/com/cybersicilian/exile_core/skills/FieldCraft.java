@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
-import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.pottery.ClaySeams;
 import com.cybersicilian.exile_core.pottery.PotteryStorageBlock;
 import com.cybersicilian.exile_core.pottery.PotteryStorageBlockEntity;
@@ -13,24 +12,19 @@ import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -68,7 +62,7 @@ public final class FieldCraft {
         Workshop.init();
         NeoForge.EVENT_BUS.addListener(FieldCraft::fire);
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
-        add("arson.tinder_bundle", "grass, straw or wheat and string, then optionally three logs", "Tie grass, straw or wheat with off-hand string. Use the bundle to light a campfire, or combine it with three off-hand logs to make a campfire.",
+        recipe("arson.tinder_bundle", "grass, straw or wheat and string, then optionally three logs", "Tie grass, straw or wheat with off-hand string. Use the bundle to light a campfire, or combine it with three off-hand logs to make a campfire.",
                 c -> marked(c.h,"dry_bundle") ? c.o.is(ItemTags.LOGS) && c.o.getCount()>=3
                         : c.hand(".*grass|.*straw|wheat") && c.o.is(Items.STRING), c -> {
             if (marked(c.h,"dry_bundle")) {
@@ -83,8 +77,8 @@ public final class FieldCraft {
         });
         add("cooking.laid_ready", "ingredients on the ground beside a cooking pot", "Stir in the next item in drop order.",
                 c -> c.edit() && c.at(".*cooking_pot"), FieldCraft::load);
-        add("cooking.render", "fat or raw pork and a heat source", "Render fat or pork at a hot fire, stove or pan. Hold the dripping with raw meat off hand and use the heat again to fry one portion.",
-                c -> heat(c) && (c.hand(".*fat|porkchop") || marked(c.h,"fat") && c.off(MEAT)), c -> {
+        recipe("cooking.render", "fat or raw pork and a heat source", "Render fat or pork at a hot fire, stove or pan. Hold the dripping with raw meat off hand and use the heat again to fry one portion.",
+                c -> c.edit() && heat(c) && (c.hand(".*fat|porkchop") || marked(c.h,"fat") && c.off(MEAT)), c -> {
             if(!marked(c.h,"fat")) return product(c,Items.HONEYCOMB,"Dripping","fat");
             var id=BuiltInRegistries.ITEM.getKey(c.o.getItem());
             var meal=item(id.getNamespace()+":cooked_"+id.getPath());
@@ -94,38 +88,39 @@ public final class FieldCraft {
             com.cybersicilian.exile_core.contamination.LandContamination.carryFrom(meal,portion);
             c.o.shrink(1); return c.make(Cooking.dishCooked(c.p,meal,c.l,null));
         });
-        add("cooking.wax_seal", "wax and a filled jar or crock", "Cap the vessel. Use an empty hand to break the seal.",
+        recipe("cooking.wax_seal", "wax and a filled jar or crock", "Cap the vessel. Use an empty hand to break the seal.",
                 c -> marked(c.h,"sealed") && FoodStacks.food(c.h)!=null || c.edit()
                         && (c.h.is(PotteryStorageBlock.WAX) || c.h.is(Items.HONEYCOMB))
                         && c.l.getBlockEntity(c.b) instanceof PotteryStorageBlockEntity jar && !jar.sealed() && jar.holdsFood(),
                 FieldCraft::seal);
-        add("cooking.salt_down", "raw meat or fish and off-hand salt", "Salt one Fresh or Good portion. Keep it cool and cook it before it turns.",
+        recipe("cooking.salt_down", "raw meat or fish and off-hand salt", "Salt one Fresh or Good portion. Keep it cool and cook it before it turns.",
                 c -> (c.hand(MEAT) || c.h.is(SaltRecipe.RAW_MEAT) || c.h.is(SaltRecipe.RAW_FISH))
                         && SaltRecipe.isSalt(c.o) && !c.h.has(Pelts.SALTED.get()), c -> cure(c,false));
         add("cooking.dinner_bell", "a bell beside your table", "Call the party to the meal.",
                 c -> c.edit() && c.s.getBlock() instanceof BellBlock && laidTable(c)!=null, FieldCraft::ring);
-        add("cooking.stock_pot", "bone and off-hand meat scraps, or bone broth",
+        recipe("cooking.stock_pot", "bone and off-hand meat scraps, or bone broth",
                 "Load a hot empty pot. Serve the broth, then use it to start soup with one ingredient covered.",
                 c -> c.edit() && (c.h.is(Items.BONE) && isItem(c.o,"garnished:meat_scraps") || isItem(c.h,"farmersdelight:bone_broth") || marked(c.h,"stock"))
                         && FarmersPot.heated(c.l,c.b) && FarmersPot.isEmpty(c.l,c.b), FieldCraft::stock);
-        add("digging.sift", "gravel and off-hand iron bars, mesh, net or sieve", "Sift one gravel into flint.",
+        recipe("digging.sift", "gravel and off-hand iron bars, mesh, net or sieve", "Sift one gravel into flint.",
                 c -> c.h.is(Items.GRAVEL) && (c.o.is(Items.IRON_BARS) || c.off("(?:.*_)?(?:mesh|net|sieve)")), c -> c.make(new ItemStack(Items.FLINT)));
         add("dyeing.swatch", "a dye and off-hand paper or dyeable gear", "Preview the dye on paper or its blend with the gear’s colour. Check whether the shade suits local camouflage.",
                 c -> c.h.getItem() instanceof DyeItem && (c.o.is(Items.PAPER) || c.o.is(ItemTags.DYEABLE)), DyePerks::swatch);
-        add("dyeing.tie_dye", "dyeable gear and off-hand dye", "Apply one dye. If the cloth is already coloured, mix the old and new shades in equal parts.",
+        recipe("dyeing.tie_dye", "dyeable gear and off-hand dye", "Apply one dye. If the cloth is already coloured, mix the old and new shades in equal parts.",
                 c -> c.h.is(ItemTags.DYEABLE) && c.h.getCount()==1 && c.o.getItem() instanceof DyeItem, DyePerks::dyeCloth);
         add("dyeing.colourfast", "gear dyed twice with Tie Dye and an empty off hand", "Turn the garment inside out to switch between the last two shades without spending dye. The active shade survives repairs.",
                 c -> c.h.is(ItemTags.DYEABLE) && c.o.isEmpty() && tag(c.h).contains(DyePerks.LINING_RGB), c -> DyePerks.reverse(c.h));
         add("eating.clean_plate", "bread and a used bowl in the other hand", "Wipe the bowl with bread. Eat the bread and crumbs and keep the clean bowl.",
                 c -> c.h.is(Items.BREAD) && c.o.is(Items.BOWL) && marked(c.o,"crumbs")
                         && !c.o.has(DataComponents.FOOD) && c.p.canEat(false) && !c.p.isUsingItem(), FieldCraft::wipe);
-        add("firemaking.feather_stick", "stick and off-hand knife or axe", "Shave instant tinder. Use on a campfire.",
-                c -> c.h.is(Items.STICK) && (c.off(".*knife") || c.o.is(ItemTags.AXES)), c -> tinder(c,"Feather stick"));
+        recipe("firemaking.feather_stick", "stick and off-hand knife or axe", "Shave instant tinder. Use on a campfire.",
+                c -> c.h.is(Items.STICK) && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(c.o)
+                        && (c.off(".*knife") || c.o.is(ItemTags.AXES)), c -> tinder(c,"Feather stick"));
         add("foraging.nibble_test", "food, flower, mushroom or herb", "Test the plant or food without consuming it.",
                 WildSurvey::sample, WildSurvey::taste);
         add("foraging.season_sense", "empty main hand", "Find harvestable wild plants nearby and follow the nearest one.",
                 c -> c.h.isEmpty(), WildSurvey::survey);
-        add("foraging.bark_cup", "bark or stripped wood", "Fold a single-use cup and fill at water.",
+        recipe("foraging.bark_cup", "bark or stripped wood", "Fold a single-use cup and fill at water.",
                 c -> (c.hand(".*bark|stripped_.*") || marked(c.h,"cup")) && byWater(c), c -> {
             var out=PotionContents.createItemStack(Items.POTION,Potions.WATER);
             sign(out,"Bark cup"); mark(out,"cup_water","1"); return c.make(out);
@@ -133,10 +128,11 @@ public final class FieldCraft {
         add("gemcutting.loupe", "rough gem and off-hand spyglass", "Inspect the stone’s flaws and purity before cutting.",
                 c -> c.o.is(Items.SPYGLASS) && com.cybersicilian.exile_core.bestiary.GemStacks.gem(c.h).isPresent()
                         && !GemcuttingPerks.cut(c.h), GemcuttingPerks::inspect);
-        add("gemcutting.tumble", "stone or cobblestone and a bank beside flowing water", "Start with stone or cobblestone beside a current. Return in ten minutes to collect it. Crouch-use the pebble on furniture for decor.",
+        recipe("gemcutting.tumble", "stone or cobblestone and a bank beside flowing water", "Start with stone or cobblestone beside a current. Collect after ten minutes, or five with practice. Crouch-use the pebble on furniture for decor.",
                 StreamStones::canTumble, StreamStones::tumble);
-        add("gemcutting.pry", "a gem in a gold setting and an off-hand knife", "Use a knife to free the cut gem from its luck setting. The gold is lost.",
-                c -> marked(c.h,"setting") && (c.o.is(HuntingPerks.KNIVES) || HandlerPerks.knife(c.o)), c -> {
+        recipe("gemcutting.pry", "a gem in a gold setting and an off-hand knife", "Use a knife to free the cut gem from its luck setting. The gold is lost.",
+                c -> marked(c.h,"setting") && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(c.o)
+                        && (c.o.is(HuntingPerks.KNIVES) || HandlerPerks.knife(c.o)), c -> {
                     var data = tag(c.h);
                     return c.make(data.contains("stone") ? ItemStack.parseOptional(c.p.registryAccess(), data.getCompound("stone"))
                             : item(read(c.h, "setting")));
@@ -145,22 +141,22 @@ public final class FieldCraft {
                 c -> GemcuttingPerks.cut(c.h) && !c.o.isEmpty(), GemcuttingPerks::testFit);
         add("gemcutting.streak_test", "a vein or gem-bearing rock and off-hand clay or unfired pottery", "Look at exposed ore with clay or unfired pottery off hand. Compare touching faces with the Heartstone threshold. Other gem-bearing rock shows a possible find.",
                 c -> c.block && (c.off("unfired_.*") || c.o.is(PotteryRegistry.CLAY)) && StreamStones.sample(c)!=null, StreamStones::streak);
-        add("gemcutting.pan_for_chips", "twelve gravel, an off-hand bowl and flowing water", "Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine.",
+        recipe("gemcutting.pan_for_chips", "twelve gravel, an off-hand bowl and flowing water", "Aim at the bank next to flowing water. Bring twelve gravel and wash it in your bowl for one shard. Keep three gravel with practice. Smelt the shard for rough citrine.",
                 StreamStones::canPan, StreamStones::pan);
-        add("improvised_weapons.chair_leg", "a wooden chair", "Break a held chair into a club with extra knockback.",
+        recipe("improvised_weapons.chair_leg", "a wooden chair", "Break a held chair into a club with extra knockback.",
                 c -> Makeshift.chair(c.h), c -> c.make(Makeshift.club()));
         add("improvised_weapons.fling_a_drink", "a potion or honey bottle and a foe", "Splash a visible foe to break its pursuit for three seconds. Keep the bottle.",
                 Makeshift::canSplash, Makeshift::splash);
         add("licking.salt_lick", "stone", "Taste the rock for salt.",
                 c -> c.block && c.s.isSolid(), c -> c.say(name(c.s).contains("salt")?"Salty":"Plain"));
-        add("pottery.wedge_the_clay", "three clay balls on a board", "Knead a flowerpot blank. Join two wedged blanks to fire immediately.",
+        recipe("pottery.wedge_the_clay", "three clay balls on a board", "Knead a flowerpot blank. Join two wedged blanks to fire immediately.",
                 c -> c.h.is(PotteryRegistry.CLAY) && c.h.getCount()>=3 && c.edit() && (c.s.is(BlockTags.PLANKS) || c.at(".*board")), c -> {
             var blank=item("exile_core:unfired_flower_pot");
             if(blank.isEmpty()) return false;
             ClaySeams.wedge(blank);
             c.h.shrink(2); return c.make(blank);
         });
-        add("pottery.slip", "an unfired flowerpot in each hand", "Join with slip. Let the seam dry for 30 seconds unless both pots were wedged.",
+        recipe("pottery.slip", "an unfired flowerpot in each hand", "Join with slip. Let the seam dry for 30 seconds unless both pots were wedged.",
                 c -> c.hand("unfired_flower_pot") && c.off("unfired_flower_pot") && byWater(c), c -> {
                     var pot=item("exile_core:unfired_cooking_pot");
                     if(pot.isEmpty())return false;
@@ -177,14 +173,14 @@ public final class FieldCraft {
                 if(station.stroke(com.cybersicilian.exile_core.work.Worker.of(c.p),new ItemStack(i))) { c.h.shrink(1); return true; }
             return false;
         });
-        add("tailoring.darn", "a bone and shears, then a damaged garment and string",
+        recipe("tailoring.darn", "a bone and shears, then a damaged garment and string",
                 "Shape a bone needle with off-hand shears. Keep it in your pack and darn with off-hand string.",
                 TextileWork::canDarn,TextileWork::darn);
-        add("tailoring.flesh_the_hide", "fresh hide on a log", "Scrape the hide clean to keep until tanning.",
+        recipe("tailoring.flesh_the_hide", "fresh hide on a log", "Scrape the hide clean to keep until tanning.",
                 c -> c.edit() && ForagePerks.isRawHide(c.h) && !marked(c.h,"fleshed") && c.s.is(BlockTags.LOGS),
                 TextileWork::flesh);
-        add("tailoring.waxed_cloth", "coat and off-hand honeycomb", "Wax your coat against rain.",
-                c -> TextileWork.clothGear(c.h) && c.o.is(Items.HONEYCOMB) && !marked(c.h,"waxed"), c -> { mark(c.h,"waxed","1"); c.o.shrink(1); return true; });
+        recipe("tailoring.waxed_cloth", "coat and off-hand honeycomb", "Wax your coat against rain.",
+                c -> c.h.getCount() == 1 && TextileWork.clothGear(c.h) && c.o.is(Items.HONEYCOMB) && !marked(c.h,"waxed"), c -> { mark(c.h,"waxed","1"); c.o.shrink(1); return true; });
         add("tailoring.take_it_in", "a garment cut for another body", "Refit the garment to restore its warmth on your body.",
                 c -> TextileWork.clothing(c.h) && (!marked(c.h,"fitted") || !TextileWork.fits(c.p,c.h)),
                 c -> { mark(c.h,"fitted",TextileWork.cut(c.p)); return true; });

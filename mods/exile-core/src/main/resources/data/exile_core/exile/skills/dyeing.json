@@ -52,7 +52,7 @@
         {
           "id": "tie_dye",
           "name": "Tie-Dye",
-          "text": "blend dyes on your gear to make a repeatable camouflage shade",
+          "text": "apply and blend dyes on your gear with less effort",
           "level": 10,
           "needs": "dyeable gear and off-hand dye",
           "how": "Alt + Use · Apply one dye. If the cloth is already coloured, mix the old and new shades in equal parts."

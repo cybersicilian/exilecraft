@@ -171,7 +171,7 @@ public final class GunsmithingPerks {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
         ItemStack held = p.getMainHandItem();
-        if (held.isEmpty()) return;
+        if (!HandCosts.stock(held)) return;
         ServerLevel level = p.serverLevel();
         BlockPos pos = e.getPos();
         BlockState state = level.getBlockState(pos);
@@ -189,7 +189,8 @@ public final class GunsmithingPerks {
         }
 
         // 2. Hand Cannon: sneak-use a fire charge on an anvil while carrying an iron block/cannon blank to forge a Hand Cannon
-        if (held.is(Items.FIRE_CHARGE) && isGunBench(state) && ExileSkills.has(p, HAND_CANNON)) {
+        if (held.is(Items.FIRE_CHARGE) && !held.has(DataComponents.CUSTOM_DATA)
+                && (isGunBench(state) || HandStations.side(state, e.getFace(), StationKind.ENGINEERING_BENCH))) {
             int blankSlot = findCannonBlank(p);
             if (blankSlot >= 0) {
                 e.setCanceled(true);
@@ -211,7 +212,7 @@ public final class GunsmithingPerks {
 
     private static void onItemUse(PlayerInteractEvent.RightClickItem e) {
         if (e.getHand()!=InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
-                || !NicheActs.real(p) || !isHandCannon(e.getItemStack()) || !has(p,HAND_CANNON)) return;
+                || !NicheActs.real(p) || !isHandCannon(e.getItemStack())) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         GunsmithShots.fireCannon(p,e.getItemStack());
@@ -220,7 +221,8 @@ public final class GunsmithingPerks {
     private static int findCannonBlank(ServerPlayer p) {
         for (int i = 0; i < p.getInventory().items.size(); i++) {
             ItemStack s = p.getInventory().items.get(i);
-            if (s.is(Items.IRON_BLOCK) || name(s).equals("cannon_blank")) return i;
+            if (HandCosts.stock(s) && !s.has(DataComponents.BLOCK_ENTITY_DATA) && !s.has(DataComponents.CONTAINER)
+                    && (s.is(Items.IRON_BLOCK) || name(s).equals("cannon_blank"))) return i;
         }
         return -1;
     }
@@ -230,18 +232,19 @@ public final class GunsmithingPerks {
                 || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
         var gun = e.getStackedOnItem();
         var mat = e.getCarriedItem();
-        if (mat.isEmpty() || !ordinary(gun) || gun.getCount()!=1) return;
+        if (!HandCosts.stock(mat) || !HandCosts.stock(gun) || !ordinary(gun) || gun.getCount() != 1
+                || com.cybersicilian.exile_core.gear.BrokenGear.isBroken(gun)) return;
         var settings = tag(gun);
         String key;
         if ((mat.is(Tags.Items.INGOTS_IRON) || name(mat).equals("gun_barrel"))
-                && has(p,TWIN_BARREL) && !settings.contains(TWIN_KEY) && NtglChamber.canTwin(p,gun)) {
+                && !settings.contains(TWIN_KEY) && NtglChamber.canTwin(p,gun)) {
             key = TWIN_KEY;
-        } else if (isClockworkPart(mat) && has(p,CLOCKWORK_FEED) && !settings.contains(CLOCKWORK_KEY)) {
+        } else if (isClockworkPart(mat) && !settings.contains(CLOCKWORK_KEY)) {
             key = CLOCKWORK_KEY;
-        } else if (mat.is(Items.FLINT_AND_STEEL) && has(p,MANY_LOCK)
+        } else if (mat.is(Items.FLINT_AND_STEEL) && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(mat)
                 && !settings.contains(MANY_LOCK_KEY) && NtglChamber.multiple(p,gun)) {
             key = MANY_LOCK_KEY;
-        } else if (mat.is(Items.GUNPOWDER) && !marked(mat,"corned") && has(p,LOADS)) {
+        } else if (mat.is(Items.GUNPOWDER) && !marked(mat,"corned")) {
             var load = cycleLoad(gun);
             p.displayClientMessage(Component.literal("Load · "+load),true);
             key = LOAD_KEY;
@@ -249,35 +252,44 @@ public final class GunsmithingPerks {
         e.setCanceled(true);
         if (!LOAD_KEY.equals(key)) CustomData.update(DataComponents.CUSTOM_DATA,gun,t -> {
             t.putBoolean(key,true);
-            if (key.equals(CLOCKWORK_KEY)) t.putInt(WIND,3);
+            if (key.equals(CLOCKWORK_KEY)) t.putInt(WIND, turns(0, has(p, CLOCKWORK_FEED)));
         });
-        mat.consume(1,p);
+        if (LOAD_KEY.equals(key)) HandCosts.reagent(p, mat, LOADS);
+        else mat.consume(1, p);
         e.getSlot().setChanged();
         sound(p,SoundEvents.ANVIL_USE,1.1f);
+    }
+
+    /** Anyone can wind the spring fully. A practiced hand gets there in one turn. */
+    static int turns(int current, boolean practiced) {
+        return practiced ? 3 : Math.clamp((long) current + 1, 1, 3);
     }
 
     static void actions() {
         add("gunsmithing.swivel_mount", "a long gun and a wall, fence, boat or cart", "Brace the gun on the support. Stay within three blocks or ride the same vehicle for steadier shots. Repeat to release.",
                 GunsmithShots::canBrace,GunsmithShots::brace);
-        add("gunsmithing.twin_barrel", "a repeating gun and an iron ingot or spare barrel", "Right-click the gun with the fitting in your pack. Switch between singles and pairs. A pair spends two rounds.",
+        recipe("gunsmithing.twin_barrel", "a repeating gun and an iron ingot or spare barrel", "Right-click the gun with the fitting in your pack. Switch between singles and pairs. A pair spends two rounds.",
                 c -> ordinary(c.h) && tag(c.h).contains(TWIN_KEY), c -> {
                     boolean paired = !tag(c.h).getBoolean(TWIN_KEY);
                     CustomData.update(DataComponents.CUSTOM_DATA,c.h,t -> t.putBoolean(TWIN_KEY,paired));
                     return c.say(paired ? "Volley" : "Single");
                 });
-        add("gunsmithing.clockwork_feed", "a gun fitted with a clock and matching ammunition", "Right-click the gun with a clock in your pack. Wind it for three automatic top-ups from ammunition slots or your pack.",
-                c -> ordinary(c.h) && tag(c.h).getBoolean(CLOCKWORK_KEY) && tag(c.h).getInt(WIND)<=0,
-                c -> { CustomData.update(DataComponents.CUSTOM_DATA,c.h,t -> t.putInt(WIND,3)); return c.say("Wound · 3"); });
-        add("gunsmithing.many_lock", "a two-ammo gun, flint and steel and a different round off hand", "Right-click the gun with flint and steel in your pack. With at most one round loaded, exchange it for the other type in your off hand.",
+        recipe("gunsmithing.clockwork_feed", "a gun fitted with a clock and matching ammunition", "Right-click the gun with a clock in your pack. Each turn stores one top-up, up to three. With practice one turn fills the spring.",
+                c -> ordinary(c.h) && tag(c.h).getBoolean(CLOCKWORK_KEY) && tag(c.h).getInt(WIND) < 3, c -> {
+                    int turns = turns(tag(c.h).getInt(WIND), has(c.p, CLOCKWORK_FEED));
+                    CustomData.update(DataComponents.CUSTOM_DATA, c.h, t -> t.putInt(WIND, turns));
+                    return c.say("Wound · " + turns);
+                });
+        recipe("gunsmithing.many_lock", "a two-ammo gun, flint and steel and a different round off hand", "Right-click the gun with flint and steel in your pack. With at most one round loaded, exchange it for the other type in your off hand.",
                 c -> ordinary(c.h) && tag(c.h).getBoolean(MANY_LOCK_KEY) && NtglChamber.canSwap(c.p,c.h,c.o),
                 c -> NtglChamber.swap(c.p,c.h,c.o));
-        add("gunsmithing.paper_cartridges", "a gun, a matching round off hand and paper in your pack", "Spend one paper to chamber the round immediately. A wrapped cartridge needs no extra paper.",
+        recipe("gunsmithing.paper_cartridges", "a gun, a matching round off hand and paper in your pack", "Spend one paper to chamber the round immediately. A wrapped cartridge needs no extra paper.",
                 c -> ordinary(c.h) && NtglChamber.canWrap(c.p,c.h,c.o), c -> NtglChamber.wrap(c.p,c.h,c.o));
-        add("gunsmithing.metal_rounds", "a loaded gun and an iron, copper, gold, silver, lead or steel ingot", "Tip the next shot with the off-hand ingot. Iron slows, copper adds damage, gold reveals, silver hurts undead, lead pushes and steel weakens.",
+        recipe("gunsmithing.metal_rounds", "a loaded gun and an iron, copper, gold, silver, lead or steel ingot", "Tip the next shot with the off-hand ingot. Iron slows, copper adds damage, gold reveals, silver hurts undead, lead pushes and steel weakens.",
                 GunsmithShots::canTip,GunsmithShots::tip);
-        add("gunsmithing.coated_rounds", "a loaded gun and a potion off hand", "Dose your next projectile with one potion. The first enemy hit receives its effects. You keep the empty bottle.",
+        recipe("gunsmithing.coated_rounds", "a loaded gun and a potion off hand", "Dose your next projectile with one potion. The first enemy hit receives its effects. You keep the empty bottle.",
                 GunsmithShots::canCoat,GunsmithShots::coat);
-        add("gunsmithing.resonant_rounds", "a loaded gun, a crystal chip off hand and a resonance bench", "At an amethyst block or arcane bench, bind the chip to the next projectile. Its first hit releases the school’s shard spell.",
+        recipe("gunsmithing.resonant_rounds", "a loaded gun, a crystal chip off hand and a resonance bench", "At an amethyst block or arcane bench, bind the chip to the next projectile. Its first hit releases the school’s shard spell.",
                 GunsmithShots::canTune,GunsmithShots::tune);
     }
 
@@ -288,7 +300,7 @@ public final class GunsmithingPerks {
     }
 
     static boolean isGunBench(BlockState s) {
-        if (s.is(Blocks.ANVIL) || s.is(Blocks.CHIPPED_ANVIL) || s.is(Blocks.DAMAGED_ANVIL) || s.is(Blocks.SMITHING_TABLE)) return true;
+        if (HandStations.anvil(s) || s.is(Blocks.SMITHING_TABLE)) return true;
         String path = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
         return path.contains("assembly") || path.contains("gun_bench") || path.contains("workbench");
     }

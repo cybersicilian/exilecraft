@@ -88,7 +88,7 @@
         {
           "id": "second_wash",
           "name": "Second Wash",
-          "text": "recover bone meal from spent leaching ash",
+          "text": "recover bone meal from spent leaching ash with less effort",
           "level": 65,
           "needs": "spent ash from a leaching tub",
           "how": "Alt + Use · Wash spent ash in a different leaching tub to recover bone meal."
@@ -110,7 +110,7 @@
         {
           "id": "skim_the_dross",
           "name": "Skim the Dross",
-          "text": "draw a rod across a melt to take its slag off the top before you pour",
+          "text": "sometimes recover extra slag when skimming a hot crucible",
           "level": 5,
           "needs": "a rod and a hot crucible",
           "how": "Alt + Use · Skim the slag before pouring."
@@ -118,7 +118,7 @@
         {
           "id": "seed_crystal",
           "name": "Seed Crystal",
-          "text": "drop a crystal into a cooling solution and a larger one grows on it",
+          "text": "seed a cooling tub with less effort to grow a larger crystal",
           "level": 10,
           "needs": "an amethyst shard",
           "how": "Alt + Use · Seed a cooling tub after the halfway point."
@@ -134,7 +134,7 @@
         {
           "id": "banked_fire",
           "name": "Banked Fire",
-          "text": "bank a retort's fire with ash and it holds its heat long enough to finish the batch after the fuel is gone",
+          "text": "bank a hot retort with less effort to finish after the fire goes out",
           "level": 25,
           "needs": "ash",
           "how": "Alt + Use · Bank a hot retort to finish its batch after the fire goes out."
@@ -150,7 +150,7 @@
         {
           "id": "reclaim_the_lead",
           "name": "Reclaim the Lead",
-          "text": "break up a spent cupel and wash it to get back the lead it drank",
+          "text": "wash a spent cupel for lead with less effort",
           "level": 65,
           "needs": "a spent cupel and off-hand water bucket",
           "how": "Alt + Use · Wash the cupel to reclaim lead."
@@ -172,7 +172,7 @@
         {
           "id": "slow_match",
           "name": "Slow Match",
-          "text": "soak cord in saltpetre for a match that smoulders in your hand and lights fuses, fires and guns without flint",
+          "text": "spend less effort making a slow-burning match from cord and saltpetre",
           "level": 5,
           "needs": "string and off-hand saltpetre",
           "how": "Alt + Use · Light a fire or TNT with the cord. Hold it off hand to ignite a flintlock."
@@ -196,7 +196,7 @@
         {
           "id": "corned_powder",
           "name": "Corned Powder",
-          "text": "wet your powder and press it through a sieve into grains, and it no longer spoils when it gets damp",
+          "text": "press damp-resistant grains with less effort",
           "level": 25,
           "needs": "gunpowder and off-hand sieve or mesh",
           "how": "Alt + Use · Stand in water to press grains. In your pack, right-click a loaded flintlock with the grains to prime it against damp."

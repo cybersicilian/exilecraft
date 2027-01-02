@@ -3,7 +3,7 @@
   "area": "odd",
   "importance": 4,
   "discovered": "New skill: Forgery. Signed, sealed, made up.",
-  "trained_by": "forging a paper at a writing desk (sneak-use paper on a lectern or study desk, ink in the other hand) for a town that wants you",
+  "trained_by": "writing papers and toll writs at a lectern or study desk with a sheet and ink",
   "stations": "None",
   "root": {
     "name": "Forgery",
@@ -24,7 +24,7 @@
     },
     {
       "level": 45,
-      "text": "Seal Copy: with honeycomb in your pack, a wax seal is pressed on each paper you forge, and it is taken more readily"
+      "text": "Seal Copy presses a seal automatically with honeycomb from your pack. You can also press one by hand at a desk."
     },
     {
       "level": 70,
@@ -43,7 +43,7 @@
         {
           "id": "trace",
           "name": "Trace",
-          "text": "trace an author’s signature to forge without an ink sac",
+          "text": "trace a signature with less effort and use it in place of ink",
           "level": 5,
           "needs": "blank paper or parchment and an unmarked signed book in the off hand",
           "how": "Alt + Use · Trace the signature. Crouch and use the tracing at a desk with your other hand empty."
@@ -67,7 +67,7 @@
         {
           "id": "copyist",
           "name": "Copyist",
-          "text": "copy an unmarked map or signed book for one blank sheet",
+          "text": "copy an unmarked map or signed book with less effort",
           "level": 25,
           "needs": "a lawful filled map or signed book and off-hand blank paper or parchment",
           "how": "Alt + Use · Spend one sheet to copy it. A second-generation book cannot be copied."
@@ -75,10 +75,10 @@
         {
           "id": "trade_writ",
           "name": "Trade Writ",
-          "text": "a forged toll writ passes a toll post in place of beads",
+          "text": "sometimes save the ink when writing a toll writ",
           "level": 40,
-          "needs": "a forged toll writ",
-          "how": "With no town after you, forge at a desk. A staffed post takes one writ for a toll. If exposed, you still owe the toll and face fraud."
+          "needs": "paper or parchment and ink, or a tracing",
+          "how": "With no town after you, crouch and use a desk with the sheet and ink off hand, or use a tracing alone. This perk saves loose ink one time in four. To press a seal, use the writ at the desk with honeycomb off hand. A failed writ risks fraud."
         },
         {
           "id": "pin_it_on_them",

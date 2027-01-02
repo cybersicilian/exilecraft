@@ -44,7 +44,7 @@
         {
           "id": "feather_in_your_cap",
           "name": "Feather in Your Cap",
-          "text": "stick a feather in your hat and your group picks you out in a crowd",
+          "text": "spend less effort fitting a feather that helps your party spot you",
           "level": 5,
           "needs": "a feather and one off-hand hat",
           "how": "Alt + Use · Spend one feather on your hat. Wear it to show a plume to party members within 24 m."

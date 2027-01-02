@@ -141,6 +141,11 @@ cell as soon as the bench supports it and they can pay in gem beads.
   `ring` scales time savings. For shaped recipes it describes the physical footprint. List actual
   tools, costs, space and conditions in the Ledger and guides. Keep level goals in optional mastery
   challenges separate from progression through machines.
+- **Check the hands first.** In the Alt + Use menu, register paid recipes and their controls with
+  `PerkAction.recipe`. Reserve `add` for personal abilities. Validate the materials, tools, ownership
+  and target on offer and again on selection. The finished item carries its fittings when passed to
+  another player. For handwork, crouching for a second before opening the menu saves the same effort
+  as practice. Preserve the stance at the moment of the offer, since opening the menu can release it.
 - **Check both sides.** Try the largest valid recipe with a new and a trained character, then after a
   reset, on the same station. Remove a real prerequisite and verify refusal without spending stock.
   Test formation and operation separately. Award progress for the actual act of building or producing.

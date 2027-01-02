@@ -139,13 +139,13 @@ public final class NtglChamber {
         var settings = gun.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
         var d = data(p,gun);
         if (settings.getString(GunsmithingPerks.LOAD_KEY).equals("heavy")) GunsmithingPerks.wear(gun);
-        if (settings.getBoolean(GunsmithingPerks.TWIN_KEY) && ExileSkills.has(p,GunsmithingPerks.TWIN_BARREL)
+        if (settings.getBoolean(GunsmithingPerks.TWIN_KEY)
                 && WeaponStateHelper.getAmmoCount(d)>0 && WeaponStateHelper.getFireMode(d)!=FireMode.MULTI
                 && canTwin(p,gun) && !(p.isShiftKeyDown() && p.getOffhandItem().isEmpty() && gun.is(NtglPerks.REVOLVERS)
                 && ExileSkills.has(p,NtglPerks.FAN))) twin(p,gun,d);
         int turns = settings.getInt(GunsmithingPerks.WIND);
         if (turns<=0 || !settings.getBoolean(GunsmithingPerks.CLOCKWORK_KEY)
-                || !ExileSkills.has(p,GunsmithingPerks.CLOCKWORK_FEED) || !room(d)) return;
+                || !room(d)) return;
         var ammo = WeaponStateHelper.getCurrentAmmo(d);
         var reserve = AmmoSlots.projectile(p,Ammo.Kind.BULLETS,s -> single(ammo,s));
         if (reserve.isEmpty())

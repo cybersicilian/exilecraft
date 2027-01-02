@@ -88,7 +88,7 @@ WORKSHOP = {
         "Run Signal Wire from the switch to a Clutch so the infeed pauses while you clear the batch."),
     "charging_station": (
         "Checking a Supply", "Test Lamp",
-        "<&recipe>Choose Test Lamp at Engineering 5. Sneak and use a Light Bulb on an Energy Wire. "
+        "<&recipe>Sneak and touch a Light Bulb to one strand on an Energy Wire. Test Lamp steadies a near miss. "
         "A chime and sparks mean the line is live. Smoke means a cut or empty feed. "
         "The gauge reports the share of charge in the stores feeding the line. Check a tool’s own charge on the tool."),
     "silo": (

@@ -90,4 +90,4 @@ To connect two placed links, put the same two items in the same order on both. S
 
 **For a relay**, fit four Signal Wires around a Wired Modem with an iron plate in each corner for a Computer Signal Relay. For the magical Signal Relay, put a Signal Wire above and below a Resonance Gem Block and fill the remaining slots with gold ingots. You can mix wire colours.
 
-**For an energy supply**, take Test Lamp at Engineering 5. Once you have a [[light_bulb_addon_create_crafts_and__addions:light_bulb|Light Bulb]], sneak and use it on the Energy Wire. Sparks and a chime mean the line is live. Smoke means the feed is cut or empty. The gauge shows the share of stored charge in the connected supplies.
+**For an energy supply**, sneak and touch a [[light_bulb_addon_create_crafts_and__addions:light_bulb|Light Bulb]] to the strand you want to test on an Energy Wire. **Test Lamp** gives you a little leeway on a near miss. Sparks and a chime mean the line is live. Smoke means the feed is cut or empty. The gauge shows the share of stored charge in the connected supplies.

@@ -30,7 +30,7 @@ final class CellarActions {
                 c -> c.h.isEmpty() && com.cybersicilian.exile_core.house.Houses.inHome(c.p,c.p.blockPosition())
                         || c.block && c.l.getBlockEntity(c.b) instanceof LastFerment,
                 c -> c.h.isEmpty() && FermentCare.rooms(c.p) || c.say(FermentCare.survey(c.p,c.b,c.h)));
-        add("fermentation.blend", "two different wines or two keg drinks with distinct benefits", "Hold one in each hand at a keg or fermentation barrel. Spend both for one drink with both benefits.",
+        recipe("fermentation.blend", "two different wines or two keg drinks with distinct benefits", "Hold one in each hand at a keg or fermentation barrel. Spend both for one drink with both benefits.",
                 c -> c.edit() && FermentCare.vessel(c.l,c.b) && CellarDrink.canBlend(c.h,c.o), CellarActions::blend);
         add("fermentation.house_style", "a tavern merchant and a drink you bottled", "Sell your own drink to start a daily order. Return empty-handed to ask which drink the keeper wants.",
                 c -> TavernPerks.counter(c) && (CellarDrink.own(c.p,c.h) || c.h.isEmpty() && !order(c).isBlank()),

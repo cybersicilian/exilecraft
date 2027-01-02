@@ -14,7 +14,7 @@ final class PerkPicker extends Screen {
     private final List<String> rows;
     private int page;
     private PerkPicker(List<String> rows) {
-        super(Component.literal("Perks and Feats"));
+        super(Component.literal("Handwork, Perks and Feats"));
         this.rows=rows;
     }
     private static final java.util.Map<String,net.minecraft.core.BlockPos> pins=new java.util.LinkedHashMap<>();

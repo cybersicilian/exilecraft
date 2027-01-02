@@ -14,7 +14,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
@@ -28,7 +27,6 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import java.util.function.Predicate;
@@ -41,13 +39,26 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** A deliberate action, separate from ordinary Use. The client supplies only an id.
- * Rebuild the target from server sight lines and check the hands, permission and perk again on selection. */
+ * Rebuild the target from server sight lines and check both hands, permission and any required ability again on selection. */
 final class PerkAction {
     record Action(int order, String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {}
     static final Map<String, Action> actions = new LinkedHashMap<>();
     static void add(String id, String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {
         if (actions.putIfAbsent(id, new Action(actions.size(), needs, how, matches, run)) != null)
             throw new IllegalArgumentException(id);
+    }
+
+    /** A paid recipe has an authored action and a practice bonus. Its own match defines what the hands can do. */
+    static final Set<String> recipes = new LinkedHashSet<>();
+    static void recipe(String id, String needs, String how, Predicate<PerkAction> matches, Predicate<PerkAction> run) {
+        if (id.startsWith("feat.")) throw new IllegalArgumentException(id);
+        add(id, needs, how, matches, run);
+        recipes.add(id);
+    }
+
+    private boolean available(String id) {
+        if (!recipes.contains(id)) return has(p, id);
+        return (h.isEmpty() || HandCosts.stock(h)) && (o.isEmpty() || HandCosts.stock(o));
     }
 
     record Request(String id) implements CustomPacketPayload {
@@ -102,7 +113,7 @@ final class PerkAction {
     // A menu is a short-lived offer, never authority to run an action on another target.
     record Offer(long expires, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> world,
             UUID owner, UUID target, UUID vehicle, Hitchhiking.Target ride, BlockPos block, BlockPos fluid, ItemStack main, ItemStack off, Set<String> ids,
-            boolean crouched, ItemStack selected, Map<String,ItemStack> hats, CounterCredit.Quote loan) {
+            boolean crouched, long bracedTicks, ItemStack selected, Map<String,ItemStack> hats, CounterCredit.Quote loan) {
         boolean valid(PerkAction c,String id) {
             if (!world.equals(c.l.dimension()) || expires < c.now || !ids.contains(id)
                     || !owner.equals(Characters.id(c.p)) || !ItemStack.matches(main,c.h) || !ItemStack.matches(off,c.o))
@@ -121,10 +132,11 @@ final class PerkAction {
     }
     static final Map<ServerPlayer,Offer> offers=new WeakHashMap<>();
 
-    /** Read only owned keys, retaining the authored action order for the picker. */
+    /** Consider hand recipes alongside owned abilities in the original picker order. */
     static List<String> candidates(Set<String> perks, Set<String> verbs) {
-        List<String> result = new ArrayList<>();
-        for (String key : perks) if (!key.startsWith("feat.") && actions.containsKey(key)) result.add(key);
+        List<String> result = new ArrayList<>(recipes);
+        for (String key : perks)
+            if (!key.startsWith("feat.") && !recipes.contains(key) && actions.containsKey(key)) result.add(key);
         for (String verb : verbs) {
             String key = "feat." + verb;
             if (actions.containsKey(key)) result.add(key);
@@ -167,8 +179,12 @@ final class PerkAction {
             var verbs = Characters.verbs(p);
             for (String key : candidates(ExileSkills.progress(p).perks(), verbs)) {
                 Action a = actions.get(key);
-                if (has(p,key) && a.matches.test(c) && ids.add(key))
-                    rows.add(key+"\n"+displayName(key).replace('\n', ' ')+"\n"+a.needs+"\n"+a.how);
+                if (c.available(key) && a.matches.test(c) && ids.add(key)) {
+                    String tip = a.how;
+                    if (recipes.contains(key) && !has(p, key)) tip += Stance.crouchingFor(p) >= HandCosts.BRACE_TICKS
+                            ? " · Braced" : " · Crouch for 1 s before Alt + Use to save effort.";
+                    rows.add(key+"\n"+displayName(key).replace('\n', ' ')+"\n"+a.needs+"\n"+tip);
+                }
             }
             var hats = HatTricks.options(c,rows,ids);
             RescueLine.options(c,rows,ids);
@@ -181,7 +197,7 @@ final class PerkAction {
             else {
                 offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
                         c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.ride,c.block?c.b:null,c.fluid,
-                        c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats,loan));
+                        c.h.copy(),c.o.copy(),ids,c.crouched,Stance.crouchingFor(p),c.selected().copy(),hats,loan));
                 ToClient.send(p,new Choices(rows));
             }
             return;
@@ -197,7 +213,7 @@ final class PerkAction {
             if (hats.isEmpty()) { Cue.no(p); return; }
             offers.put(p,new Offer(c.now+1200,c.l.dimension(),Characters.id(p),
                     c.target==null?null:Characters.idOf(c.target),vehicleOf(p),c.ride,c.block?c.b:null,c.fluid,
-                    c.h.copy(),c.o.copy(),ids,c.crouched,c.selected().copy(),hats,null));
+                    c.h.copy(),c.o.copy(),ids,c.crouched,Stance.crouchingFor(p),c.selected().copy(),hats,null));
             ToClient.send(p,new Choices(rows));
             return;
         }
@@ -235,8 +251,15 @@ final class PerkAction {
             return;
         }
         Action a = actions.get(id);
-        if (a == null || !has(p,id) || !a.matches.test(c) || !a.run.test(c)) Cue.no(p);
-        else p.swing(InteractionHand.MAIN_HAND,true);
+        if (a == null || !c.available(id) || !a.matches.test(c) || !a.run.test(c)) {
+            Cue.no(p);
+            return;
+        }
+        // Only charge for actual handwork. Rechecking a timer or a failed attempt costs nothing.
+        if (recipes.contains(id) && (!ItemStack.matches(offer.main(), p.getMainHandItem())
+                || !ItemStack.matches(offer.off(), p.getOffhandItem())))
+            HandCosts.work(p, id, offer.bracedTicks());
+        p.swing(InteractionHand.MAIN_HAND, true);
     }
 
     boolean crouched;

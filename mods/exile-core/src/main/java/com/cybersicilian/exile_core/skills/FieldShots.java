@@ -8,25 +8,16 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -69,9 +60,9 @@ public final class FieldShots {
                 });
         add("archery.pull_arrows", "empty hand", "Gather your spent arrows here.",
                 c -> c.h.isEmpty(), c -> gather(c));
-        add("archery.whistler", "arrow and off-hand sugar cane", "Tie a reed to one arrow.",
+        recipe("archery.whistler", "arrow and off-hand sugar cane", "Tie a reed to one arrow.",
                 c -> c.h.is(ItemTags.ARROWS) && c.o.is(Items.SUGAR_CANE), c -> tie(c,"whistle"));
-        add("archery.line_arrow", "arrow and off-hand string, then bow", "Tie the arrow or pull a struck creature or item.",
+        recipe("archery.line_arrow", "arrow and off-hand string, then bow", "Tie the arrow or pull a struck creature or item.",
                 c -> c.h.is(ItemTags.ARROWS) && c.o.is(Items.STRING) || c.h.getItem() instanceof BowItem && active(c.p,"hook"), c -> c.h.is(ItemTags.ARROWS)?tie(c,"line"):pull(c));
         add("gunnery.tap_and_rack", "misfired gun and empty off hand", "Clear the lock for the next shot.",
                 c -> gun(c.h) && c.o.isEmpty() && marked(c.h,"jam"), c -> clean(c));
@@ -80,10 +71,10 @@ public final class FieldShots {
         GunsmithingPerks.actions();
         add("gunsmithing.sight_the_bore", "a gun", "Inspect wear, ammunition, half cock, fouling, wind and the treatments waiting on this gun.",
                 c -> GunsmithingPerks.supported(c.h), GunsmithingPerks::inspect);
-        add("gunsmithing.lap_the_bore", "a worn or fouled gun, off-hand sand and oil or dripping in your pack", "At a gun bench, vise or anvil, spend one sand and one oil or dripping to clear fouling, restore up to five shots and guard the next shot against damp.",
+        recipe("gunsmithing.lap_the_bore", "a worn or fouled gun, off-hand sand and oil or dripping in your pack", "At a gun bench, vise or anvil, spend one sand and one oil or dripping to clear fouling, restore up to five shots and guard the next shot against damp.",
                 c -> c.edit() && GunsmithingPerks.supported(c.h) && (c.h.isDamaged() || marked(c.h,"jam"))
                         && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(c.h) && c.o.is(Items.SAND) && (GunsmithingPerks.isGunBench(c.s) || c.at(".*(vise|anvil|workbench)")), c -> {
-            for(ItemStack s:c.p.getInventory().items) if((is(s,"oil|.*_oil") || marked(s,"fat")) && s!=c.h && s!=c.o) {
+            for(ItemStack s:c.p.getInventory().items) if((is(s,"oil|.*_oil") || marked(s,"fat")) && s!=c.h && s!=c.o && HandCosts.stock(s)) {
                 s.consume(1,c.p); c.o.consume(1,c.p);
                 if (c.h.isDamaged()) c.h.setDamageValue(Math.max(0,c.h.getDamageValue()-5));
                 return clean(c);
@@ -95,9 +86,9 @@ public final class FieldShots {
                 c -> GunsmithingPerks.supported(c.h), c -> { mark(c.h,"half",marked(c.h,"half")?"":"1"); sound(c.p,SoundEvents.LEVER_CLICK,marked(c.h,"half")?.5f:1.5f); return true; });
         add("gunsmithing.pull_the_ball", "a loaded gun or crossbow", "Unload a single returnable round. If you primed it with corned powder, that extra charge comes back separately. A crossbow returns the loaded bolt.",
                 c -> gun(c.h) && loaded(c.p,c.h), c -> unload(c));
-        add("gunsmithing.wadding", "a loaded gun and off-hand cloth or wool", "Spend cloth or wool on a loaded gun. The next shot resists damp and has less spread when aimed at least fifteen degrees down.",
+        recipe("gunsmithing.wadding", "a loaded gun and off-hand cloth or wool", "Spend cloth or wool on a loaded gun. The next shot resists damp and has less spread when aimed at least fifteen degrees down.",
                 c -> GunsmithingPerks.supported(c.h) && c.off(".*(cloth|wool)") && loaded(c.p,c.h) && !marked(c.h,"wadding"), c -> { mark(c.h,"wadding","1"); c.o.shrink(1); return true; });
-        add("hats.feather_in_your_cap", "a feather and one off-hand hat", "Spend one feather on your hat. Wear it to show a plume to party members within 24 m.",
+        recipe("hats.feather_in_your_cap", "a feather and one off-hand hat", "Spend one feather on your hat. Wear it to show a plume to party members within 24 m.",
                 c -> c.h.is(Items.FEATHER) && OddJobsWaveFourPerks.isHat(c.o) && c.o.getCount() == 1 && !marked(c.o,"feather"), c -> { c.h.shrink(1); mark(c.o,"feather","1"); return true; });
         add("hats.hat_trick", "a hat in hand", "Keep holding the hat. For four seconds catch the first item another player tosses within 3 m.",
                 c -> OddJobsWaveFourPerks.isHat(c.h) && !active(c.p,"catchHat"), c -> {
@@ -273,8 +264,8 @@ public final class FieldShots {
         if(gun(p.getMainHandItem()) && com.cybersicilian.exile_core.event.CombatEvents.isGun(p.getMainHandItem()))
             round(p,a,p.getMainHandItem());
         var arrow=a.getPickupItemStackOrigin();
-        if(marked(arrow,"whistle") && has(p,"archery.whistler")) a.addTag(WHISTLE);
-        if(marked(arrow,"line") && has(p,"archery.line_arrow")) a.addTag(LINE);
+        if (marked(arrow, "whistle")) a.addTag(WHISTLE);
+        if (marked(arrow, "line")) a.addTag(LINE);
     }
     public static void round(ServerPlayer p,Entity shot,ItemStack gun) {
         warningShot(p,shot);
@@ -417,7 +408,7 @@ public final class FieldShots {
             BlockPos b=BlockPos.of(d.getLong("stake"));
             Cue.show(p,b,new ItemStack(Items.ARROW),(int)Math.round(p.position().distanceTo(b.getCenter())));
         }
-        if(has(p,"hats.feather_in_your_cap") && marked(p.getItemBySlot(EquipmentSlot.HEAD),"feather"))
+        if (marked(p.getItemBySlot(EquipmentSlot.HEAD), "feather"))
             for(var q:Fellows.partyNear(p,p.position(),24)) if(q!=p) Cue.show(q,p.blockPosition().above(),new ItemStack(Items.FEATHER));
         if(has(p,"gunnery.dig_in") && Stance.crouchingFor(p)>=40 && ntgl() && NtglPerks.heavy(p.getMainHandItem()) && p.level().getBlockState(p.getOnPos()).is(BlockTags.DIRT)) {
             var b=p.blockPosition().relative(p.getDirection());

@@ -53,10 +53,10 @@
         {
           "id": "tumble",
           "name": "Tumble",
-          "text": "tumble a pebble for a simple furniture inlay that counts as room decor",
+          "text": "smooth a pebble in running water in half the time",
           "level": 10,
           "needs": "stone or cobblestone and a bank beside flowing water",
-          "how": "Alt + Use · Start with stone or cobblestone beside a current. Return in ten minutes to collect it. Crouch-use the pebble on furniture for decor."
+          "how": "Alt + Use · Start with stone or cobblestone beside a current. Collect after ten minutes, or five with practice. Crouch-use the pebble on furniture for decor."
         },
         {
           "id": "cleave_rough",
@@ -107,7 +107,7 @@
         {
           "id": "pry",
           "name": "Pry",
-          "text": "break a gold setting to recover the gem for a new use",
+          "text": "spend less effort prying a cut gem from a gold setting",
           "level": 5,
           "needs": "a gem in a gold setting and an off-hand knife",
           "how": "Alt + Use · Use a knife to free the cut gem from its luck setting. The gold is lost."
@@ -155,7 +155,7 @@
         {
           "id": "inlay",
           "name": "Inlay",
-          "text": "set a gem into furniture: it counts as decor and sheds its effect on the room",
+          "text": "set a cut gem in furniture with less effort to share its effect across the room",
           "level": 90,
           "needs": "a cut gem and furniture",
           "how": "Crouch and use a cut gem on furniture to share its facet with everyone in the room. Break the furniture to retrieve it."
@@ -177,10 +177,10 @@
         {
           "id": "pan_for_chips",
           "name": "Pan for Chips",
-          "text": "wash twelve gravel into an amethyst shard for rough citrine",
+          "text": "save three gravel when washing a full bowl for a shard",
           "level": 10,
           "needs": "twelve gravel, an off-hand bowl and flowing water",
-          "how": "Alt + Use · Aim at the bank next to flowing water. Wash twelve gravel in your bowl for one shard. Smelt the shard for rough citrine."
+          "how": "Alt + Use · Aim at the bank next to flowing water. Bring twelve gravel and wash it in your bowl for one shard. Keep three gravel with practice. Smelt the shard for rough citrine."
         },
         {
           "id": "geode_sense",
@@ -209,7 +209,7 @@
         {
           "id": "specimen_case",
           "name": "Specimen Case",
-          "text": "a cut stone in a display case counts for the museum and room value",
+          "text": "mount a cut gem in a display case with less effort",
           "level": 65,
           "needs": "a display case and a cut stone",
           "how": "Crouch and use a cut stone on a display case or pedestal. It counts as a museum trophy and adds to room value."

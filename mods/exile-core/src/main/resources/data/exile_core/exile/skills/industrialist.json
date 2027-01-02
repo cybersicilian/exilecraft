@@ -112,7 +112,7 @@
         {
           "id": "tailings",
           "name": "Tailings",
-          "text": "wash spoil beside water for sand to melt into glass or clay for the potter",
+          "text": "wash spoil for sand or clay with less effort",
           "level": 65,
           "needs": "four cobblestone or gravel and an off-hand bowl by water",
           "how": "Alt + Use · Wash four cobblestone into sand or four gravel into a ball of clay."

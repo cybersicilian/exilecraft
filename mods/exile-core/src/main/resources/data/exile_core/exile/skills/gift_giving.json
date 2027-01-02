@@ -43,7 +43,7 @@
         {
           "id": "wrap",
           "name": "Wrap",
-          "text": "hide a stack in a parcel until someone unwraps it",
+          "text": "wrap a stack in a parcel with less effort",
           "level": 5,
           "needs": "one stack and off-hand blank paper or parchment",
           "how": "Alt + Use · Wrap a stack. Anyone can use the parcel to open it."
@@ -51,7 +51,7 @@
         {
           "id": "gift_card",
           "name": "Gift Card",
-          "text": "write a line that the receiver sees when they open your gift",
+          "text": "spend less effort adding a message to a wrapped gift",
           "level": 10,
           "needs": "a wrapped gift and off-hand named paper or parchment",
           "how": "Alt + Use · Add the sheet’s line to the gift."

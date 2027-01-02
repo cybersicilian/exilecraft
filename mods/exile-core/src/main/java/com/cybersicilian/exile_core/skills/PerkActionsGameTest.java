@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import java.util.List;
+import com.cybersicilian.exile_core.pickpocket.LiftedMark;
 import com.cybersicilian.exile_core.shop.Haggling;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -253,6 +254,39 @@ public final class PerkActionsGameTest {
             if (!FeatRest.visited(saved, x, z, false)) throw new AssertionError("Lost visit");
         if (FeatRest.visited(saved, -66, -65, false) || !saved.equals(map))
             throw new AssertionError("Probing a dream changed the atlas");
+    }
+
+    @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")
+    public static void aRecipeRequiresTheActualHands(GameTestHelper h) {
+        String sift = "digging.sift";
+        var plain = MockPlayers.join(h, "sift_new");
+        var changed = MockPlayers.join(h, "sift_swap");
+        var marked = MockPlayers.join(h, "sift_mark");
+        var workers = List.of(plain, changed, marked);
+        MockPlayers.check(h, workers, () -> {
+            int x = 1;
+            for (var p : workers) {
+                p.getInventory().clearContent();
+                p.moveTo(h.absolutePos(new BlockPos(x, 1, 1)).getCenter());
+                x += 2;
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GRAVEL, 2));
+                p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.IRON_BARS));
+                if (p == marked) p.getMainHandItem().set(LiftedMark.TYPE.get(), new LiftedMark(plain.getUUID(), "Owner"));
+                PerkAction.use(p, "");
+                var offer = PerkAction.offers.get(p);
+                if ((offer != null && offer.ids().contains(sift)) != (p != marked)) return "Wrong gravel offer";
+            }
+            changed.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+            for (var p : workers) {
+                PerkAction.use(p, sift);
+                PerkAction.state(p).remove("action");
+                PerkAction.use(p, sift);
+                int made = p == plain ? 1 : 0;
+                if (p.getInventory().countItem(Items.FLINT) != made || p.getMainHandItem().getCount() != 2 - made)
+                    return "A changed, marked or replayed order spent an ingredient or made flint";
+            }
+            return null;
+        });
     }
 
     @GameTest(template="empty",templateNamespace="exile_core",batch="perk_verbs")

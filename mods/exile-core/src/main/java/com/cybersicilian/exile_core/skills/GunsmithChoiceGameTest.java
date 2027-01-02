@@ -19,6 +19,18 @@ public final class GunsmithChoiceGameTest {
     private GunsmithChoiceGameTest() {}
 
     @GameTest(template = "empty")
+    public static void anyoneCanFullyWindTheFeed(GameTestHelper test) {
+        int manual = 0;
+        for (int n = 1; n <= 3; n++) {
+            manual = turns(manual, false);
+            test.assertValueEqual(n, manual, "One careful turn");
+        }
+        test.assertValueEqual(manual, turns(0, true), "Practice fills the same spring in one turn");
+        test.assertValueEqual(3, turns(manual, false), "Spring capacity");
+        test.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void firingStateSurvivesAHandSwap(GameTestHelper test) {
         var built = new ItemStack(Items.CROSSBOW);
         CustomData.update(DataComponents.CUSTOM_DATA,built,t -> {

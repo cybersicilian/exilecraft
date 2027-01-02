@@ -177,7 +177,7 @@
         {
           "id": "bark_cup",
           "name": "Bark Cup",
-          "text": "fold a strip of bark into a cup that carries one drink of water",
+          "text": "fold and fill a single-use bark cup with less effort",
           "level": 5,
           "needs": "bark or stripped wood",
           "how": "Alt + Use · Fold a single-use cup and fill at water."

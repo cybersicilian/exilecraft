@@ -18,6 +18,12 @@ To craft in your **inventory**, train [[skill:construction|Construction]] to lev
 
 A fitted cell belongs to the bench. Anyone can use it, even on their first day. Set a [[workbench]] inside a joinery with a Carpenter’s Table touching it for **4×4** patterns. An Engineering Bench in its workroom fits **5×5**. Form the Grand Assembly around its table to fit **6×6**. Use the side to browse recipes. Check the shape, the available cells and the room’s fittings if a pattern won’t fit.
 
+## Work by Hand
+
+Hold the ingredients and press **Alt + Use**. The menu shows the work you can do with what you hold and what you’re facing. Try gravel in one hand and iron bars in the other to sift flint.
+
+Crouch for a second before opening the menu to steady your hands. A practiced hand can work just as lightly without the pause. The finished piece keeps its fittings when you pass it to a friend.
+
 ## Form a Machine
 
 Match each layer of the plan, check the controller’s facing and use the forming hammer. A new builder can form and run the whole machine. If it stands idle, check the input, power and room for the output. Practice can improve the work you get from the same setup.

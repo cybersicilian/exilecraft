@@ -24,7 +24,7 @@ final class HomeMeals {
     private HomeMeals() {}
 
     static void register() {
-        add("hosting.next_day_stew", "a spare root vegetable or leftover and a plain bowl off hand",
+        recipe("hosting.next_day_stew", "a spare root vegetable or leftover and a plain bowl off hand",
                 "After eating a dish, set aside food at a home table. Return empty-handed after sunrise.",
                 HomeMeals::canUse, HomeMeals::stew);
     }

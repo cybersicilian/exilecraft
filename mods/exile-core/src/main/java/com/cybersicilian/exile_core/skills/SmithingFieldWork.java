@@ -26,14 +26,14 @@ final class SmithingFieldWork {
     static void init() {
         add("smithing.maker_s_mark", "an anvil and gear to sign", "Crouch and use gear on an anvil to sign it. With empty hands, call back your visible dropped gear within 24 m.",
                 c -> c.h.isEmpty() && c.o.isEmpty() && nearby(c) != null, SmithingFieldWork::recall);
-        add("smithing.hand_crucible", "a fired crucible and an off-hand nugget", "Hold the crucible over a lit campfire or furnace to melt one compatible nugget. Placed crucibles also melt your charges twice as fast.",
+        recipe("smithing.hand_crucible", "a fired crucible and an off-hand nugget", "Hold the crucible over a lit campfire or furnace to melt one compatible nugget. With practice, a placed crucible melts your charges twice as fast.",
                 c -> c.edit() && c.h.getItem() instanceof CrucibleItem && c.o.is(NUGGETS)
                         && isLitForge(c.s) && PotteryTables.melting(c.o) != null, SmithingFieldWork::melt);
-        add("smithing.remelt", "a fired crucible and a cooled mould by heat", "Reclaim a whole pour before opening its mould. To salvage plain broken gear, crouch and use it at a lit furnace with shears off hand.",
+        recipe("smithing.remelt", "a fired crucible and a cooled mould by heat", "Reclaim a whole pour before opening its mould. To salvage plain broken gear, crouch and use it at a lit furnace with shears off hand.",
                 c -> c.edit() && c.h.getItem() instanceof CrucibleItem && c.l.getBlockEntity(c.b) instanceof MouldBlockEntity m
                         && !m.empty() && !m.hot() && BodyTemperature.fireNear(c.l,c.b),
                 c -> c.l.getBlockEntity(c.b) instanceof MouldBlockEntity m && m.reclaim(c.h));
-        add("smithing.alloy_lore", "two fired crucibles with room for a matching metal", "Transfer up to one ingot from the main hand into the other crucible. Different metals stay separate.",
+        recipe("smithing.alloy_lore", "two fired crucibles with room for a matching metal", "Transfer up to one ingot from the main hand into the other crucible. Different metals stay separate.",
                 c -> c.h.getItem() instanceof CrucibleItem && c.o.getItem() instanceof CrucibleItem
                         && c.h.has(PotteryRegistry.MOLTEN.get()), c -> transfer(c.h, c.o));
     }

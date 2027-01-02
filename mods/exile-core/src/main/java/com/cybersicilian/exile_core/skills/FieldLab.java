@@ -1,31 +1,20 @@
 package com.cybersicilian.exile_core.skills;
 
-import com.cybersicilian.exile_core.character.Characters;
-import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
-import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.*;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -48,7 +37,8 @@ public final class FieldLab {
     /** Prime the chamber, not the shooter. The charge travels with the gun until firing or unloading. */
     static void prime(net.neoforged.neoforge.event.ItemStackedOnOtherEvent e) {
         if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction()!=net.minecraft.world.inventory.ClickAction.SECONDARY
-                || !e.getSlot().allowModification(p) || !marked(e.getCarriedItem(),"corned")) return;
+                || !e.getSlot().allowModification(p) || !HandCosts.stock(e.getCarriedItem())
+                || !HandCosts.stock(e.getStackedOnItem()) || !marked(e.getCarriedItem(),"corned")) return;
         ItemStack gun=e.getStackedOnItem();
         if(!is(gun,".*flintlock") || !FieldShots.loaded(p,gun) || marked(gun,"grains"))return;
         e.setCanceled(true);
@@ -74,7 +64,7 @@ public final class FieldLab {
                 c -> c.hand(".*chalk|white_dye") && pot(c)!=null, c -> { if(!pot(c).chart(false)) return false; c.h.shrink(1); return true; });
         add("alchemy.skim_the_scum", "a glass bottle", "Skim the weakest effect before bottling a blend.",
                 c -> c.h.is(Items.GLASS_BOTTLE) && pot(c)!=null, c -> pot(c).skim());
-        add("alchemy.decant", "a timed draught and off-hand glass bottle", "Split it into two half-duration doses.",
+        recipe("alchemy.decant", "a timed draught and off-hand glass bottle", "Split it into two half-duration doses.",
                 c -> draught(c) && c.o.is(Items.GLASS_BOTTLE), c -> split(c));
         add("alchemy.spill", "a draught", "Pour a single-use puddle on the ground.",
                 c -> draught(c) && c.edit() && c.face==Direction.UP, c -> {
@@ -84,7 +74,7 @@ public final class FieldLab {
             if(!c.l.addFreshEntity(pool)) return false;
             return c.make(new ItemStack(Items.GLASS_BOTTLE));
         });
-        add("industrialist.tailings", "four cobblestone or gravel and an off-hand bowl by water", "Wash four cobblestone into sand or four gravel into a ball of clay.",
+        recipe("industrialist.tailings", "four cobblestone or gravel and an off-hand bowl by water", "Wash four cobblestone into sand or four gravel into a ball of clay.",
                 c -> c.o.is(Items.BOWL) && c.h.getCount() >= 4 && FieldCraft.byWater(c) && !sediment(c.h).isEmpty(),
                 c -> {
                     ItemStack result = sediment(c.h);
@@ -103,35 +93,36 @@ public final class FieldLab {
             int grade = BlackPowder.predictedGrade(mix, has(c.p, "chemistry.true_ratio"));
             return c.say(grade < 0 ? "Incomplete mix" : "Grade " + grade + " · " + BlackPowder.yieldCount(mix) + " powder");
         });
-        add("chemistry.second_wash", "spent ash from a leaching tub", "Wash spent ash in a different leaching tub to recover bone meal.",
+        recipe("chemistry.second_wash", "spent ash from a leaching tub", "Wash spent ash in a different leaching tub to recover bone meal.",
                 c -> c.edit() && c.at("leaching_tub") && marked(c.h,"ash") && !read(c.h,"ash").equals(c.b.toShortString()), c -> c.make(new ItemStack(Items.BONE_MEAL)));
-        add("chemistry.skim_the_dross", "a rod and a hot crucible", "Skim the slag before pouring.",
+        recipe("chemistry.skim_the_dross", "a rod and a hot crucible", "Skim the slag before pouring.",
                 c -> c.edit() && c.hand("stick|.*rod") && c.face == Direction.UP
                         && c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.pottery.CrucibleBlockEntity pot
                         && pot.dross(), c -> {
             ItemStack slag = item("molten_metals:slag_nugget", "immersiveengineering:slag", "tfmg:slag");
             if (slag.isEmpty() || !(c.l.getBlockEntity(c.b) instanceof com.cybersicilian.exile_core.pottery.CrucibleBlockEntity pot)
                     || !pot.skim()) return false;
+            if (has(c.p, "chemistry.skim_the_dross") && c.p.getRandom().nextInt(4) == 0) slag.grow(1);
             give(c.p, slag);
             sound(c.p, SoundEvents.LAVA_EXTINGUISH, 1.6f);
             return true;
         });
-        add("chemistry.seed_crystal", "an amethyst shard", "Seed a cooling tub after the halfway point.",
+        recipe("chemistry.seed_crystal", "an amethyst shard", "Seed a cooling tub after the halfway point.",
                 c -> c.edit() && c.at("leaching_tub") && c.h.is(Items.AMETHYST_SHARD), c -> {
             if (!(c.l.getBlockEntity(c.b) instanceof ApplianceBlockEntity be) || !be.seedCrystal()) return false;
             c.h.shrink(1);
             return true;
         });
-        add("chemistry.banked_fire", "ash", "Bank a hot retort to finish its batch after the fire goes out.",
+        recipe("chemistry.banked_fire", "ash", "Bank a hot retort to finish its batch after the fire goes out.",
                 c -> c.edit() && c.at("retort") && (c.hand("ash|.*_ash|ashes") || c.h.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
                         net.minecraft.resources.ResourceLocation.parse("c:dusts/ash")))), c -> bank(c));
-        add("chemistry.reclaim_the_lead", "a spent cupel and off-hand water bucket", "Wash the cupel to reclaim lead.",
+        recipe("chemistry.reclaim_the_lead", "a spent cupel and off-hand water bucket", "Wash the cupel to reclaim lead.",
                 c -> marked(c.h,"cupel") && c.o.is(Items.WATER_BUCKET), c -> {
             ItemStack lead=item("create_dd:lead_nugget","immersiveengineering:nugget_lead","exile_core:lead_wire");
             if(lead.isEmpty()) return false;
             c.o.shrink(1); give(c.p,new ItemStack(Items.BUCKET)); return c.make(lead);
         });
-        add("chemistry.slow_match", "string and off-hand saltpetre", "Light a fire or TNT with the cord. Hold it off hand to ignite a flintlock.",
+        recipe("chemistry.slow_match", "string and off-hand saltpetre", "Light a fire or TNT with the cord. Hold it off hand to ignite a flintlock.",
                 c -> c.h.is(Items.STRING) && (c.off(".*(nitre|niter|saltpeter|saltpetre).*") || c.o.is(net.minecraft.tags.TagKey.create(
                         net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.parse("c:dusts/saltpeter")))), c -> {
             c.o.shrink(1);
@@ -144,7 +135,7 @@ public final class FieldLab {
             c.h.shrink(1);
             return true;
         });
-        add("chemistry.corned_powder", "gunpowder and off-hand sieve or mesh", "Stand in water to press grains. In your pack, right-click a loaded flintlock with the grains to prime it against damp.",
+        recipe("chemistry.corned_powder", "gunpowder and off-hand sieve or mesh", "Stand in water to press grains. In your pack, right-click a loaded flintlock with the grains to prime it against damp.",
                 c -> c.h.is(Items.GUNPOWDER) && !marked(c.h,"corned") && c.off(".*(sieve|mesh).*") && c.p.isInWater(), c -> {
             ItemStack grains=c.h.copyWithCount(1); sign(grains,"Corned powder");
             mark(grains,"corned","1"); return c.make(grains);
@@ -152,7 +143,7 @@ public final class FieldLab {
         CellarActions.init();
         add("fermentation.sniff_the_bung", "a working keg", "Smell the batch to read days remaining.",
                 c -> c.block && KegWork.remaining(c.l,c.b)>0, c -> c.say(String.format(Locale.ROOT,"%.2f d",KegWork.remaining(c.l,c.b)/24000.0)));
-        add("fermentation.top_up", "matching fresh must", "Top up the running keg.",
+        recipe("fermentation.top_up", "matching fresh must", "Top up the running keg.",
                 c -> c.edit() && !c.h.isEmpty() && KegWork.remaining(c.l,c.b)>0, c -> KegWork.topUp(c.l,c.b,c.h,c.p));
     }
 
@@ -204,7 +195,8 @@ public final class FieldLab {
         String type=name(be.getBlockState());
         if(!(be.getLevel() instanceof ServerLevel level) || !type.matches("leaching_tub|cupel_hearth")) return;
         boolean wash=type.equals("leaching_tub");
-        for(ServerPlayer p:level.players()) if(p.blockPosition().closerThan(be.getBlockPos(),6) && has(p,wash?"chemistry.second_wash":"chemistry.reclaim_the_lead")) {
+        // Keep one recoverable residue for an attended batch, irrespective of who watched it.
+        for (ServerPlayer p : level.players()) if (!p.isSpectator() && p.blockPosition().closerThan(be.getBlockPos(), 6)) {
             var residue=named(wash?Items.GRAY_DYE:Items.BRICK,wash?"Spent ash":"Spent cupel");
             mark(residue,wash?"ash":"cupel",be.getBlockPos().toShortString()); made.add(residue); break;
         }

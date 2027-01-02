@@ -61,7 +61,7 @@
         {
           "id": "darn",
           "name": "Darn",
-          "text": "mend a torn garment with needle and thread wherever you stand, with no bench",
+          "text": "shape a needle and mend cloth in the field with less effort",
           "level": 10,
           "needs": "a bone and shears, then a damaged garment and string",
           "how": "Alt + Use · Shape a bone needle with off-hand shears. Keep it in your pack and darn with off-hand string."
@@ -115,7 +115,7 @@
         {
           "id": "flesh_the_hide",
           "name": "Flesh the Hide",
-          "text": "scrape a fresh hide clean on a log and it does not rot while it waits for the tanning",
+          "text": "scrape a fresh hide with less effort to keep it sound until tanning",
           "level": 5,
           "needs": "fresh hide on a log",
           "how": "Alt + Use · Scrape the hide clean to keep until tanning."
@@ -177,7 +177,7 @@
         {
           "id": "waxed_cloth",
           "name": "Waxed Cloth",
-          "text": "rub wax into a cloak or coat and rain no longer wets you through it",
+          "text": "spend less effort waxing a coat against the rain",
           "level": 5,
           "needs": "coat and off-hand honeycomb",
           "how": "Alt + Use · Wax your coat against rain."

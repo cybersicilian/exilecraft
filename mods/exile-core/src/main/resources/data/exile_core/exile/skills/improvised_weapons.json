@@ -46,7 +46,7 @@
         {
           "id": "chair_leg",
           "name": "Chair Leg",
-          "text": "break a chair for a club",
+          "text": "break a wooden chair into a club with less effort",
           "level": 5,
           "needs": "a wooden chair",
           "how": "Alt + Use · Break a held chair into a club with extra knockback."

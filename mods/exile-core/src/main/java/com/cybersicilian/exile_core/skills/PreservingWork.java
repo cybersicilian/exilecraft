@@ -36,17 +36,17 @@ final class PreservingWork {
     private static final TagKey<Item> PEPPERS = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:crops/pepper"));
 
     static void init() {
-        add("preserving.hang_to_dry", "herbs or peppers and a clear space beneath a log or beam",
+        recipe("preserving.hang_to_dry", "herbs or peppers and a clear space beneath a log or beam",
                 "Hang one bunch. Return empty-handed after a day to take it down.",
                 c -> c.edit() && (c.s.is(BlockTags.LOGS) || c.at(".*beam")) &&
                         (c.h.isEmpty() ? ready(c,DRY) || legacy(c) : dryable(c.h) && c.l.isEmptyBlock(c.b.below())),
                 c -> c.h.isEmpty() ? take(c,DRY) : leave(c,DRY,c.h,24000));
-        add("preserving.brine", "a brine bucket, raw fish in the other hand and an empty cauldron",
+        recipe("preserving.brine", "a brine bucket, raw fish in the other hand and an empty cauldron",
                 "Soak one fish. Return empty-handed after three days for the cured fish.",
                 c -> c.edit() && c.s.is(Blocks.CAULDRON) && (c.h.isEmpty() ? ready(c,BRINE)
                         : c.h.is(Brine.BUCKET.get()) && c.o.is(SaltRecipe.RAW_FISH) && !c.o.has(ExileFood.CURED.get())),
                 c -> c.h.isEmpty() ? take(c,BRINE) : leave(c,BRINE,c.o,(long)(24000*Curing.CURE_DAYS)));
-        add("preserving.waxed_rind", "honeycomb and off-hand cheese or sausage",
+        recipe("preserving.waxed_rind", "honeycomb and off-hand cheese or sausage",
                 "Wax one portion. Hang it on a larder hook to pause spoilage in any room.",
                 c -> c.h.is(Items.HONEYCOMB) && CuringRack.waxable(c.o) && !CuringRack.waxed(c.o) && soundFood(c.l,c.o),
                 c -> {
@@ -56,7 +56,7 @@ final class PreservingWork {
                     give(c.p,cut);
                     return true;
                 });
-        add("preserving.pot_in_fat", "cooked meat, off-hand fat and an empty crock",
+        recipe("preserving.pot_in_fat", "cooked meat, off-hand fat and an empty crock",
                 "Pack one portion under fat in the crock.",
                 c -> c.edit() && c.s.is(PotteryRegistry.CROCK.get()) && c.h.is(Tags.Items.FOODS_COOKED_MEAT)
                         && (marked(c.o,"fat") || c.off(".*fat")) && !c.h.has(ExileFood.CURED.get()),

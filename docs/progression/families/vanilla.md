@@ -422,7 +422,8 @@ their rows.
   decorative bricks on the side of a Mason Table, then change the finish at the Tinkering Table. Use Glowstone
   for decorative Signal Lamps, as in other lamp ingredient substitutions.
 - **Readers.** A Threshold Switch controls a buffer between two levels. Wet Finger reads a local dial without
-  supplying a signal. The Test Lamp perk uses a Light Bulb on an Energy Wire. FE and commands travel separately.
+  supplying a signal. Use a Light Bulb on an Energy Wire. Test Lamp adds tolerance around the strand
+  after checking for a direct hit. FE and commands travel separately.
 - **Recipes.** `recipe_rules/wiring_s4.json` and `ingredient_swaps/{vanilla,wiring}.json` govern the cuts. Recipes
   that take a repeater use a 1 Second Timer. Recipes that take a comparator use the Threshold Switch. These
   substitutions preserve the ingredient route. Timers generate regular pulses.

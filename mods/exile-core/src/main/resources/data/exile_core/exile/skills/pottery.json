@@ -43,7 +43,7 @@
         {
           "id": "wedge_the_clay",
           "name": "Wedge the Clay",
-          "text": "knead clay on a board to drive the air out, and it never bursts in the kiln",
+          "text": "knead air out of clay on a board with less effort",
           "level": 5,
           "needs": "three clay balls on a board",
           "how": "Alt + Use · Knead a flowerpot blank. Join two wedged blanks to fire immediately."
@@ -51,7 +51,7 @@
         {
           "id": "slip",
           "name": "Slip",
-          "text": "join two unfired pots with slip into one shape",
+          "text": "spend less effort joining two unfired pots with slip",
           "level": 10,
           "needs": "an unfired flowerpot in each hand",
           "how": "Alt + Use · Join with slip. Let the seam dry for 30 seconds unless both pots were wedged."

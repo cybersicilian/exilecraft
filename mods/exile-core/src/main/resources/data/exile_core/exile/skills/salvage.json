@@ -43,7 +43,7 @@
         {
           "id": "pull_nails",
           "name": "Pull Nails",
-          "text": "draw the nails from old planks with a hammer's claw to use again",
+          "text": "spot nailed wreck planks even without a hammer in your other hand",
           "level": 5,
           "needs": "a nailed wreck plank and an off-hand hammer",
           "how": "Alt + Use · Pull a reusable nail and keep the bare plank."
@@ -51,7 +51,7 @@
         {
           "id": "strip_wire",
           "name": "Strip Wire",
-          "text": "pull the copper wire out of a broken machine by hand",
+          "text": "spend less effort pulling wire from a failed motor or alternator",
           "level": 10,
           "needs": "a failed electric motor or alternator",
           "how": "Alt + Use · Hold the dropped machine and aim at the face beside its failure to recover the copper wire and shaft."
@@ -91,7 +91,7 @@
         {
           "id": "rebuilt",
           "name": "Rebuilt",
-          "text": "a machine you salvaged can be rebuilt from its own parts, nothing new needed",
+          "text": "spend less effort dismantling a machine and rebuilding it from its matching parts",
           "level": 90,
           "needs": "an empty machine or its recovered parts at an anvil",
           "how": "Alt + Use · Dismantle one machine. To rebuild, hold the assembly with its matching copper wire off hand."

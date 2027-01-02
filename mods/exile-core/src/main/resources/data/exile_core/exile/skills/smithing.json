@@ -176,15 +176,15 @@
         {
           "id": "hand_crucible",
           "name": "Hand Crucible",
-          "text": "melt a nugget directly in a carried crucible over heat and speed up placed crucibles",
+          "text": "melt nuggets in hand with less effort and double the speed of placed crucibles",
           "level": 5,
           "needs": "a fired crucible and an off-hand nugget",
-          "how": "Alt + Use · Hold the crucible over a lit campfire or furnace to melt one compatible nugget. Placed crucibles also melt your charges twice as fast."
+          "how": "Alt + Use · Hold the crucible over a lit campfire or furnace to melt one compatible nugget. With practice, a placed crucible melts your charges twice as fast."
         },
         {
           "id": "remelt",
           "name": "Remelt",
-          "text": "recover a full pour from a closed mould and spare the shears when salvaging gear",
+          "text": "spend less effort reclaiming a full pour and spare the shears on broken gear",
           "level": 10,
           "needs": "a fired crucible and a cooled mould by heat",
           "how": "Alt + Use · Reclaim a whole pour before opening its mould. To salvage plain broken gear, crouch and use it at a lit furnace with shears off hand."
@@ -200,7 +200,7 @@
         {
           "id": "alloy_lore",
           "name": "Measured Pour",
-          "text": "combine partial melts or divide a batch between two crucibles",
+          "text": "transfer molten metal between matching crucibles with less effort",
           "level": 25,
           "needs": "two fired crucibles with room for a matching metal",
           "how": "Alt + Use · Transfer up to one ingot from the main hand into the other crucible. Different metals stay separate."

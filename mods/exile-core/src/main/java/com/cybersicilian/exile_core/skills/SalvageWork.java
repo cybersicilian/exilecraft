@@ -34,7 +34,7 @@ final class SalvageWork {
     }
 
     static void actions() {
-        add(NAILS,"a nailed wreck plank and an off-hand hammer","Pull a reusable nail and keep the bare plank.",
+        recipe(NAILS,"a nailed wreck plank and an off-hand hammer","Pull a reusable nail and keep the bare plank.",
                 c -> nailed(c.h) && hammer(c.o), c -> {
                     var nail=item("cgs:nail");
                     if (nail.isEmpty()) return false;
@@ -45,12 +45,12 @@ final class SalvageWork {
                     PartsBook.receive(c.p,nail,"minecraft:oak_boat");
                     return true;
                 });
-        add("salvage.strip_wire","a failed electric motor or alternator",
+        recipe("salvage.strip_wire","a failed electric motor or alternator",
                 "Hold the dropped machine and aim at the face beside its failure to recover the copper wire and shaft.",
                 c -> failed(c,false), c -> failed(c,true));
-        add(OddJobsWaveNinePerks.REBUILT,"an empty machine or its recovered parts at an anvil",
+        recipe(OddJobsWaveNinePerks.REBUILT,"an empty machine or its recovered parts at an anvil",
                 "Dismantle one machine. To rebuild, hold the assembly with its matching copper wire off hand.",
-                c -> c.edit() && c.s.is(BlockTags.ANVIL) && (part(c.h)!=null || !match(c.p,c.h,c.o).isEmpty()),c -> {
+                c -> c.edit() && HandStations.anvil(c.s) && (part(c.h)!=null || !match(c.p,c.h,c.o).isEmpty()),c -> {
                     if (part(c.h)!=null) return dismantle(c.p,c.h);
                     var machine=match(c.p,c.h,c.o);
                     if (machine.isEmpty()) return false;
@@ -93,11 +93,12 @@ final class SalvageWork {
         boolean board=e.getState().is(BlockTags.PLANKS);
         boolean clean=has(p,OddJobsWaveNinePerks.PICK_CLEAN);
         if (!board && !clean) return;
-        if (!clean && !has(p,NAILS) || !wreck(p.serverLevel(),e.getPos())) return;
+        boolean pull = board && (hammer(p.getOffhandItem()) || has(p, NAILS));
+        if ((!clean && !pull) || !wreck(p.serverLevel(),e.getPos())) return;
         var chunk=p.serverLevel().getChunkAt(e.getPos());
         if (!chunk.getData(ExileAttachments.STRIPPED).add(e.getPos().asLong())) return;
         chunk.setUnsaved(true);
-        if (board && has(p,NAILS)) {
+        if (pull) {
             for (var drop:e.getDrops()) {
                 var stack=drop.getItem();
                 if (!stack.is(ItemTags.PLANKS) || stack.getCount()!=1) continue;
@@ -107,7 +108,7 @@ final class SalvageWork {
             }
         }
         if (clean) {
-            if (!board || !has(p,NAILS)) PartsBook.receive(p,item("cgs:nail"),"minecraft:oak_boat");
+            if (!pull) PartsBook.receive(p,item("cgs:nail"),"minecraft:oak_boat");
             PartsBook.receive(p,item("exile_core:rope_hinge"),"minecraft:oak_door");
             PartsBook.receive(p,item("createaddition:iron_rod"),"exile_core:kiln_hatch");
         }

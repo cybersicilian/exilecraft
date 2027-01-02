@@ -59,7 +59,7 @@
         {
           "id": "sift",
           "name": "Sift",
-          "text": "sift gravel for a guaranteed piece of flint",
+          "text": "sift gravel for flint with less effort",
           "level": 10,
           "needs": "gravel and off-hand iron bars, mesh, net or sieve",
           "how": "Alt + Use · Sift one gravel into flint."

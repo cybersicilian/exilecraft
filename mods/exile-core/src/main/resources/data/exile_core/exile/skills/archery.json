@@ -168,7 +168,7 @@
         {
           "id": "whistler",
           "name": "Whistler",
-          "text": "an arrow with a reed tied on shrieks as it flies, and every hostile that hears it goes to where it lands",
+          "text": "tie a reed to an arrow with less effort to draw hostiles to its landing",
           "level": 5,
           "needs": "arrow and off-hand sugar cane",
           "how": "Alt + Use · Tie a reed to one arrow."
@@ -176,7 +176,7 @@
         {
           "id": "line_arrow",
           "name": "Line Arrow",
-          "text": "an arrow tied to string trails a line, and pulling it drags back the item or small creature it struck",
+          "text": "spend less effort tying a line to retrieve an item or small creature with an arrow",
           "level": 10,
           "needs": "arrow and off-hand string, then bow",
           "how": "Alt + Use · Tie the arrow or pull a struck creature or item."

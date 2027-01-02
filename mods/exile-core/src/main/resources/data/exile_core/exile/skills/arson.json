@@ -49,7 +49,7 @@
         {
           "id": "tinder_bundle",
           "name": "Tinder Bundle",
-          "text": "tie dry tinder for lighting a campfire or making one without coal",
+          "text": "tie tinder or build a campfire without coal for less effort",
           "level": 5,
           "needs": "grass, straw or wheat and string, then optionally three logs",
           "how": "Alt + Use · Tie grass, straw or wheat with off-hand string. Use the bundle to light a campfire, or combine it with three off-hand logs to make a campfire."

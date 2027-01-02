@@ -253,12 +253,10 @@ public final class GemcuttingPerks {
 
         boolean display = isDisplayCase(state);
         boolean pebble = StreamStones.pebble(held);
-        if (pebble) {
-            if (display || !isFurniture(state) || !ExileSkills.has(p,"gemcutting.tumble")) return;
-        } else if (!cut(held) || !(display ? ExileSkills.has(p, SPECIMEN_CASE)
-                : isFurniture(state) && ExileSkills.has(p, INLAY))) return;
+        if (pebble ? display || !isFurniture(state) : !cut(held) || !display && !isFurniture(state)) return;
         String id = pebble ? "pebble" : GemStacks.gem(held).orElse("");
         if (!GemAdornments.place(p, pos, held, display)) return;
+        if (!pebble) HandCosts.work(p, display ? SPECIMEN_CASE : INLAY, Stance.crouchingFor(p));
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         Cue.burst(level, pos.getCenter().add(0, 0.5, 0), SoundEvents.AMETHYST_BLOCK_CHIME,

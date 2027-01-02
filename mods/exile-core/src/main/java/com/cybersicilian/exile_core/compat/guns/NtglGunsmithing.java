@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.skills.HandCosts;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.nukateam.ntgl.common.event.GunFireEvent;
 import com.nukateam.ntgl.common.foundation.init.NtglComponents;
@@ -76,14 +77,14 @@ public final class NtglGunsmithing {
                 || !e.getSlot().allowModification(p)) return;
         ItemStack gun = e.getStackedOnItem(), wool = e.getCarriedItem();
         if (!wool.is(ItemTags.WOOL) || !(gun.getItem() instanceof WeaponItem weapon) || gun.is(NtglPerks.LAUNCHERS)
-                || !ExileSkills.has(p, SUPPRESSOR)) return;
+                || gun.getCount() != 1 || !HandCosts.stock(gun) || !HandCosts.stock(wool)) return;
         e.setCanceled(true);
         if (silenced(gun)) {
             Cue.no(p, Why.DONE);
             return;
         }
         baffle(gun, weapon, p);
-        wool.shrink(1);
+        HandCosts.reagent(p, wool, SUPPRESSOR);
         e.getSlot().setChanged();
         ExileXp.awardFirst(p, Skill.GUNSMITHING, XP, "suppressor:" + BuiltInRegistries.ITEM.getKey(gun.getItem()));
         p.level().playSound(null, p.blockPosition(), SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 0.8F, 0.8F);

@@ -24,7 +24,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
-import com.cybersicilian.exile_core.house.Houses;
 import com.cybersicilian.exile_core.lockpick.Locks;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.decoration.Painting;
@@ -68,17 +67,17 @@ final class FieldObjects {
                         : c.s.is(BlockTags.DIRT) && CurseSight.cursed(c.h) && mayStrip(c.p,c.h)), c -> ward(c,true));
         add("enchanting.read_the_spines", "a bookshelf holding books", "Inspect each stored book and its pages without taking it.",
                 c -> c.edit() && c.at(".*bookshelf"), BookWork::spines);
-        add("enchanting.dog_ear", "an enchanted book and compatible off-hand gear", "Cycle pages away from the bench. At the Arcana bench, apply the marked page or the first compatible one to off-hand gear.",
+        recipe("enchanting.dog_ear", "an enchanted book and compatible off-hand gear", "Cycle pages away from the bench. At the Arcana bench, apply the marked page or the first compatible one to off-hand gear.",
                 c -> c.h.is(Items.ENCHANTED_BOOK) && c.h.getCount() == 1 && mayStrip(c.p,c.h), BookWork::dogEar);
-        add("forgery.trace", "blank paper or parchment and an unmarked signed book in the off hand", "Trace the signature. Crouch and use the tracing at a desk with your other hand empty.",
+        recipe("forgery.trace", "blank paper or parchment and an unmarked signed book in the off hand", "Trace the signature. Crouch and use the tracing at a desk with your other hand empty.",
                 c -> !DocumentWork.tracing(c.h,c.o).isEmpty(), c -> c.make(DocumentWork.tracing(c.h,c.o)));
         add("forgery.blot", "a recently edited book and quill and off-hand bread", "Check the wet page number on the book. Blot that page within a minute of saving.",
                 DocumentWork::canBlot, c -> DocumentWork.blot(c.h,c.o,c.now));
-        add("forgery.copyist", "a lawful filled map or signed book and off-hand blank paper or parchment", "Spend one sheet to copy it. A second-generation book cannot be copied.",
+        recipe("forgery.copyist", "a lawful filled map or signed book and off-hand blank paper or parchment", "Spend one sheet to copy it. A second-generation book cannot be copied.",
                 c -> !DocumentWork.copy(c.h,c.o).isEmpty(), DocumentWork::copy);
-        add("gift_giving.wrap", "one stack and off-hand blank paper or parchment", "Wrap a stack. Anyone can use the parcel to open it.",
+        recipe("gift_giving.wrap", "one stack and off-hand blank paper or parchment", "Wrap a stack. Anyone can use the parcel to open it.",
                 c -> !c.h.isEmpty() && GiftDelivery.wraps(c.o) && packable(c.h), FieldObjects::wrap);
-        add("gift_giving.gift_card", "a wrapped gift and off-hand named paper or parchment", "Add the sheet’s line to the gift.",
+        recipe("gift_giving.gift_card", "a wrapped gift and off-hand named paper or parchment", "Add the sheet’s line to the gift.",
                 c -> gift(c.h) && !marked(c.h,"card") && GiftDelivery.card(c.o), c -> { mark(c.h,"card",label(c.o)); c.o.shrink(1); return true; });
         add("grave_robbing.read_the_stone", "a headstone or grave", "Read the grave goods.",
                 c -> c.block && c.l.getBlockEntity(c.b) instanceof Undertaking.Grave, Undertaking::appraise);

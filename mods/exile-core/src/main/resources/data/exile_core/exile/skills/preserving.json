@@ -43,7 +43,7 @@
         {
           "id": "hang_to_dry",
           "name": "Hang to Dry",
-          "text": "hang herbs and peppers from a beam and they dry by themselves",
+          "text": "hang herbs and peppers to dry with less effort",
           "level": 5,
           "needs": "herbs or peppers and a clear space beneath a log or beam",
           "how": "Alt + Use · Hang one bunch. Return empty-handed after a day to take it down."
@@ -51,7 +51,7 @@
         {
           "id": "pot_in_fat",
           "name": "Pot in Fat",
-          "text": "seal cooked meat under fat in a crock",
+          "text": "seal cooked meat under fat with less effort",
           "level": 10,
           "needs": "cooked meat, off-hand fat and an empty crock",
           "how": "Alt + Use · Pack one portion under fat in the crock."
@@ -59,7 +59,7 @@
         {
           "id": "brine",
           "name": "Brine",
-          "text": "a pail of salt water cures fish as they sit in it",
+          "text": "cure fish in brine with less effort",
           "level": 15,
           "needs": "a brine bucket, raw fish in the other hand and an empty cauldron",
           "how": "Alt + Use · Soak one fish. Return empty-handed after three days for the cured fish."
@@ -75,7 +75,7 @@
         {
           "id": "waxed_rind",
           "name": "Waxed Rind",
-          "text": "cheese and sausage you've waxed keep hung in any room",
+          "text": "spend less effort waxing cheese and sausage for the larder",
           "level": 40,
           "needs": "honeycomb and off-hand cheese or sausage",
           "how": "Alt + Use · Wax one portion. Hang it on a larder hook to pause spoilage in any room."

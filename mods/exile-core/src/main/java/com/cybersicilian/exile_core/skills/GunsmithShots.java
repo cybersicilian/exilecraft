@@ -230,7 +230,8 @@ public final class GunsmithShots {
         shell.shootFromRotation(p,p.getXRot(),p.getYRot(),0,1.75f,0);
         if (!p.serverLevel().addFreshEntity(shell)) return;
         var dir=p.getLookAngle();
-        p.push(-dir.x*.45,.12,-dir.z*.45);
+        double recoil = has(p, HAND_CANNON) ? .3 : .45;
+        p.push(-dir.x * recoil, .12, -dir.z * recoil);
         p.hurtMarked=true;
         p.getCooldowns().addCooldown(gun.getItem(),80);
         gun.consume(1,p);
