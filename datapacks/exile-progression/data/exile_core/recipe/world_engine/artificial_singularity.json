@@ -1,0 +1,78 @@
+{
+  "type": "draconicevolution:fusion_crafting",
+  "catalyst": {
+    "item": "draconicevolution:chaotic_core"
+  },
+  "ingredients": [
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:adamant"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:duratium"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:prometheum"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "type": "neoforge:components",
+        "items": "avaritia:singularity",
+        "components": {
+          "avaritia:singularity_id": "avaritia:starsteel"
+        }
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "item": "exile_core:starfire_tempered_alloy"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "item": "exile_core:resonance_insulator"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "item": "exile_core:folded_space"
+      }
+    },
+    {
+      "consume": true,
+      "ingredient": {
+        "item": "exile_core:recorded_matter_pattern"
+      }
+    }
+  ],
+  "result": {
+    "id": "exile_core:artificial_singularity",
+    "count": 1
+  },
+  "techLevel": "chaotic",
+  "totalEnergy": 2000000000
+}

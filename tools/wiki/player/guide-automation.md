@@ -139,9 +139,21 @@ Wire each machine's side contact to a ring contact with Fulgurium Wire laid on a
 
 Daylight and Weather together also need Winterheart. Each supplier draws 2,000 FE per second plus 1,000 per wing it serves. Combined daylight and weather add 2,000 FE to cooling. Combined gravity and seam add 2,000 FE to rotation. A break in the wire stops the engine. Repair the line and replenish the charge to restart it.
 
+## Commission the Ring
+
+Supply 32 Reinforced Starsteel Girders, 8 Gravitational Bearings, 8 Prismium Field Coils, 16 Cryogenic Conduits, 12 Resonance Capacitors, 4 Quantum Regulators and 6 Containment Lenses at the assembly chute. A feeder can insert each part up to its limit. Touch the chute with an empty hand to see the first shortage.
+
+Roll Starsteel into plate and rivet it to metal girders. Press Drawsteel and roll the plate into races. Roll sintered carbide into rollers. Assemble the races and rollers around magnetic coils. Carry each unfinished bearing through three crossings of the same occupied junction by the same train. Keep the Infinite Coupling active and the train moving at a quarter block per tick or faster.
+
+Feed Blue Ice to Winterheart, bottles to the Atmospheric Engine, Starsteel to the Eternal Hearth, Crystal Matrix to Deep Silence, Ender Pearls to a linked World Seam and paper to an Iteration Engine after a survey. Each operation uses 16,000 FE. Extract the output from the second chute.
+
+Wind Fulgurium Wire around Prismium. Insulate the pipes with coolant and resonance insulators before running them through a Vacuum Freezer. Infuse Crystal Matrix with Liquid Resonance at a spout. Grow synthetic blanks under superheat and cut them with a laser. Use the finished parts to build the regulators and lenses.
+
+Fuse Starsteel, Adamant, Prometheum and Duratium singularities with Starfire-Tempered Alloy, a Resonance Insulator, Folded Space and a Recorded Matter Pattern. Seat the Artificial Singularity in the lodestone.
+
 ## Run the World Engine
 
-Build the nine-wide ring. Fit a Singularity in the lodestone and supply FE to the copper coil. Each wing runs outward from its socket. Use a three-by-three bed at socket height, with three Sea Lanterns along its middle, one block above the bed. At the corners extend the beds sideways, parallel to the weather and daylight wings.
+Build the nine-wide ring. Fit an Artificial Singularity in the lodestone and supply FE to the copper coil. Each wing runs outward from its socket. Use a three-by-three bed at socket height, with three Sea Lanterns along its middle, one block above the bed. At the corners extend the beds sideways, parallel to the weather and daylight wings.
 
 | Wing | Bed | Control |
 | --- | --- | --- |

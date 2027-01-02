@@ -58,6 +58,9 @@
       "face": "south"
     },
     "process": {
+      "alternatives": [
+        {"input": "exile_core:insulated_conduit", "cost": 1, "recovery": 130, "output": "exile_core:cryogenic_conduit", "count": 1}
+      ],
       "input": "minecraft:snow_block",
       "cost": 4,
       "recovery": 130,

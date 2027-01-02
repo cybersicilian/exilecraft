@@ -1,0 +1,14 @@
+{
+  "type": "createaddition:rolling",
+  "ingredients": [
+    {
+      "item": "superbwarfare:cemented_carbide_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:carbide_roller",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "createaddition:rolling",
+  "ingredients": [
+    {
+      "item": "exile_tinkers:starsteel_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:starsteel_plate",
+      "count": 1
+    }
+  ]
+}

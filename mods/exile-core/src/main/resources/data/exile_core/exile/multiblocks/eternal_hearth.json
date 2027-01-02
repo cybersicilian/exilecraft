@@ -9,7 +9,7 @@
       "SSSSS"
     ],
     [
-      "B P B",
+      "BFPDB",
       " W W ",
       "U W  ",
       " W W ",
@@ -39,7 +39,9 @@
     "I": "exile_frontier:prismium_block",
     "L": "minecraft:sea_lantern",
     "P": "immersiveengineering:coil_lv",
-    "U": "exile_frontier:prismium_block"
+    "U": "exile_frontier:prismium_block",
+    "F": "create:chute",
+    "D": "create:chute"
   },
   "form": {
     "parts": {
@@ -47,7 +49,9 @@
       "R": "relic",
       "I": "infinity",
       "P": "power",
-      "U": "service"
+      "U": "service",
+      "F": "feed",
+      "D": "delivery"
     }
   },
   "properties": {

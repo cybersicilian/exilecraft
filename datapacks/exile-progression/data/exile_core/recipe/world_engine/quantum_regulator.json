@@ -1,0 +1,33 @@
+{
+  "type": "create:mechanical_crafting",
+  "key": {
+    "P": {
+      "item": "oritech:processing_unit"
+    },
+    "C": {
+      "item": "ae2:calculation_processor"
+    },
+    "Q": {
+      "item": "celestech:quantum_circuit"
+    },
+    "R": {
+      "item": "exile_core:recorded_matter_pattern"
+    },
+    "O": {
+      "item": "exile_core:installation_beam_collimator"
+    },
+    "F": {
+      "item": "exile_core:folded_space"
+    }
+  },
+  "pattern": [
+    "PCQQCP",
+    "R OO R",
+    "F PP F"
+  ],
+  "accept_mirrored": true,
+  "result": {
+    "id": "exile_core:quantum_regulator",
+    "count": 1
+  }
+}

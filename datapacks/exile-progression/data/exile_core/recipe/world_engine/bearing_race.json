@@ -1,0 +1,14 @@
+{
+  "type": "createaddition:rolling",
+  "ingredients": [
+    {
+      "item": "exile_core:drawsteel_plate"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:bearing_race",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "chemlib:aluminum_oxide_dust"
+    },
+    {
+      "item": "chemlib:aluminum_oxide_dust"
+    },
+    {
+      "item": "chemlib:aluminum_oxide_dust"
+    },
+    {
+      "item": "chemlib:aluminum_oxide_dust"
+    },
+    {
+      "item": "quark:red_corundum_cluster"
+    },
+    {
+      "item": "quark:red_corundum_cluster"
+    },
+    {
+      "item": "quark:red_corundum_cluster"
+    },
+    {
+      "item": "quark:red_corundum_cluster"
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:synthetic_blank",
+      "count": 1
+    }
+  ]
+}

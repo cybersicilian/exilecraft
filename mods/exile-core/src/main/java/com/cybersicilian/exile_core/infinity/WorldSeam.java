@@ -88,6 +88,19 @@ final class WorldSeam {
         return m.worldPos(m.layout().cellsOf("seam").getFirst()).above(2);
     }
 
+    static boolean connected(FormedMachine m) {
+        return partner(m) != null;
+    }
+
+    private static FormedMasterBlockEntity partner(FormedMachine m) {
+        if (!(m.level() instanceof ServerLevel level) || !m.data().hasUUID(TOKEN)) return null;
+        var other = resolve(level.getServer(), m.data().getCompound(LINK));
+        if (!installed(other) || !other.data().hasUUID(TOKEN)
+                || !m.data().getUUID(TOKEN).equals(other.data().getUUID(TOKEN))
+                || !address(m).equals(other.data().getCompound(LINK))) return null;
+        return other;
+    }
+
     static void travel(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level) || !m.data().hasUUID(TOKEN)) return;
         BlockPos entry = threshold(m);
@@ -95,10 +108,8 @@ final class WorldSeam {
         var visitors = level.getEntitiesOfClass(ServerPlayer.class, new AABB(entry).expandTowards(0, 1, 0),
                 p -> !p.isSpectator() && !p.isPassenger() && !p.isVehicle() && !p.isOnPortalCooldown());
         if (visitors.isEmpty()) return;
-        var other = resolve(level.getServer(), m.data().getCompound(LINK));
-        if (!installed(other) || !other.data().hasUUID(TOKEN)
-                || !m.data().getUUID(TOKEN).equals(other.data().getUUID(TOKEN))
-                || !address(m).equals(other.data().getCompound(LINK))) return;
+        var other = partner(m);
+        if (other == null) return;
         var target = (ServerLevel) other.level();
         Direction front = Direction.from2DDataValue(other.rotation());
         BlockPos exit = threshold(other).relative(front, 2);

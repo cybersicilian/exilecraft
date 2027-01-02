@@ -1,0 +1,11 @@
+{
+  "type": "exile_core:beam",
+  "verb": "cut",
+  "ingredient": {
+    "item": "exile_core:synthetic_blank"
+  },
+  "result": {
+    "id": "exile_core:cut_lens",
+    "count": 1
+  }
+}

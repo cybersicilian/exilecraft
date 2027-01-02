@@ -53,6 +53,8 @@ public final class InfinityField implements FormedBehaviour {
         FormBehaviours.register(id("infinite_coupling"), new InfinityField("drawsteel_ingot"));
         for (var service : com.cybersicilian.exile.rules.infinity.SupplyPlan.Service.values()) {
             var field = FormBehaviours.of(id(service.machine)).orElseThrow();
+            com.cybersicilian.exile_core.multiblock.form.FormedItemFaces.register(field,
+                    (m, level, part) -> EngineProduction.face(m, part));
             com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces.register(field, (m, level, part) ->
                     part.equals("power") ? new com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces.Charge(
                             m, SupplyNetwork.POWER, 128_000, 8_000) : null);
@@ -84,6 +86,7 @@ public final class InfinityField implements FormedBehaviour {
 
     @Override public void serverTick(FormedMachine machine) {
         if (machine.data().contains(INGOT) && machine.data().contains(RELIC)) {
+            if (machine.level().getGameTime() % 20 == 0) EngineProduction.run(machine);
             if (machine.definition().equals(id("world_seam"))) {
                 if (powered(machine)) WorldSeam.travel(machine);
             } else if (machine.definition().equals(id("iteration_engine"))) {
@@ -259,6 +262,7 @@ public final class InfinityField implements FormedBehaviour {
 
     @Override public void unforming(FormedMachine machine) {
         remove(machine);
+        EngineProduction.release(machine);
         for (String port : new String[]{RELIC, INGOT}) {
             ItemStack item = held(machine, port);
             machine.data().remove(port);

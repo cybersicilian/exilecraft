@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "key": {
+    "F": {
+      "item": "exile_frontier:fulgurium_wire"
+    },
+    "P": {
+      "item": "exile_frontier:prismium_ingot"
+    }
+  },
+  "pattern": [
+    " FFFF ",
+    "F PP F",
+    "F PP F",
+    " FFFF "
+  ],
+  "accept_mirrored": true,
+  "result": {
+    "id": "exile_core:prismium_field_coil",
+    "count": 1
+  }
+}

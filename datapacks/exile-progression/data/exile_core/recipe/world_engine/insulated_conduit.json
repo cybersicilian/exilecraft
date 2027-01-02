@@ -1,0 +1,30 @@
+{
+  "type": "create:mechanical_crafting",
+  "key": {
+    "L": {
+      "item": "exile_core:lead_wire"
+    },
+    "S": {
+      "item": "exile_core:steel_rod"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "I": {
+      "item": "exile_core:resonance_insulator"
+    },
+    "C": {
+      "item": "exile_core:cryogenic_coolant"
+    }
+  },
+  "pattern": [
+    "LSSSSL",
+    "ICPPCI",
+    "LSSSSL"
+  ],
+  "accept_mirrored": true,
+  "result": {
+    "id": "exile_core:insulated_conduit",
+    "count": 1
+  }
+}

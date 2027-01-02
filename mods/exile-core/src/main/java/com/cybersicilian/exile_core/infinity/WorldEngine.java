@@ -39,11 +39,13 @@ public final class WorldEngine implements FormedBehaviour {
     private static final int PULSE = 20;
     private static final int CAPACITY = 1_000_000;
     private static final int RANGE = 64;
-    private static final ResourceLocation SINGULARITY = ResourceLocation.parse("avaritia:singularity");
+    private static final ResourceLocation SINGULARITY = EnginePart.ARTIFICIAL_SINGULARITY.id;
     private static final ResourceLocation INGOT = ResourceLocation.parse("avaritia:infinity_ingot");
 
     @SubscribeEvent public static void setup(FMLCommonSetupEvent event) {
         FormBehaviours.register(ID, ENGINE);
+        com.cybersicilian.exile_core.multiblock.form.FormedItemFaces.register(ENGINE,
+                (m, level, part) -> part.equals("assembly") ? new EngineAssembly(m) : null);
         FormedEnergyFaces.register(ENGINE, (m, level, part) -> POWER.equals(part)
                 ? new Charge(m, POWER, CAPACITY, 32_000) : null);
     }
@@ -108,7 +110,8 @@ public final class WorldEngine implements FormedBehaviour {
     }
 
     private static boolean ready(FormedMachine m) {
-        if (!has(m, CORE, SINGULARITY) || load(m) > stability(m)) return false;
+        if (!has(m, CORE, SINGULARITY) || load(m) > stability(m) || new EngineAssembly(m).missing() != null)
+            return false;
         for (var entry : WINGS.entrySet())
             if (fitted(m, entry.getKey()) && !wing(m, entry.getKey(), entry.getValue())) return false;
         return true;
@@ -161,6 +164,19 @@ public final class WorldEngine implements FormedBehaviour {
         if (data.hasUUID(OWNER) && !data.getUUID(OWNER).equals(player.getUUID()) && !player.hasPermissions(2)) {
             player.displayClientMessage(Component.translatable("exile_core.infinity.owner"), true);
             return ItemInteractionResult.FAIL;
+        }
+        if (part.equals("assembly")) {
+            var assembly = new EngineAssembly(m);
+            for (int i = 0; i < assembly.getSlots(); i++) {
+                if (!assembly.isItemValid(i, stack)) continue;
+                var rest = assembly.insertItem(i, stack, false);
+                stack.setCount(rest.getCount());
+                return ItemInteractionResult.CONSUME;
+            }
+            var shortage = assembly.missing();
+            operator.displayClientMessage(shortage == null ? Component.translatable("exile_core.infinity.assembled")
+                    : Component.translatable("exile_core.infinity.needs", shortage.stack().getHoverName()), true);
+            return ItemInteractionResult.CONSUME;
         }
         if (player.isShiftKeyDown() && stack.isEmpty() && fitted(m, part)) {
             switch (part) {
@@ -224,6 +240,7 @@ public final class WorldEngine implements FormedBehaviour {
 
     @Override public void unforming(FormedMachine m) {
         InfinityField.remove(m);
+        new EngineAssembly(m).release();
         var sockets = new java.util.ArrayList<>(WINGS.keySet());
         sockets.add(CORE);
         sockets.add("northCoil");

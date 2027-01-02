@@ -1,0 +1,24 @@
+{
+  "type": "create:mechanical_crafting",
+  "key": {
+    "P": {
+      "item": "exile_core:starsteel_plate"
+    },
+    "S": {
+      "item": "exile_core:steel_rod"
+    },
+    "B": {
+      "item": "create:metal_girder"
+    }
+  },
+  "pattern": [
+    "PSSSSP",
+    "  BB  ",
+    "PSSSSP"
+  ],
+  "accept_mirrored": true,
+  "result": {
+    "id": "exile_core:reinforced_starsteel_girder",
+    "count": 1
+  }
+}

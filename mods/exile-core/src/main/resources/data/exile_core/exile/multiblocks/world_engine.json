@@ -16,7 +16,7 @@
       "G   P   N",
       "U  S S  U",
       "  S   S U",
-      " S     S ",
+      " S     SF",
       "W   C   D",
       " S     S ",
       "U S   S  ",
@@ -78,7 +78,8 @@
     "K": "minecraft:gold_block",
     "X": "minecraft:emerald_block",
     "Y": "minecraft:emerald_block",
-    "U": "exile_frontier:prismium_block"
+    "U": "exile_frontier:prismium_block",
+    "F": "create:chute"
   },
   "form": {
     "parts": {
@@ -97,7 +98,8 @@
       "K": "stock",
       "X": "northCoil",
       "Y": "southCoil",
-      "U": "service"
+      "U": "service",
+      "F": "assembly"
     }
   },
   "properties": {

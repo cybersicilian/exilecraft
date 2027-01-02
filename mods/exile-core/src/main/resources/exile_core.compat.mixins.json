@@ -175,6 +175,7 @@
     "create.TrainBuilderMixin",
     "create.TrainTownRunMixin",
     "create.InfiniteCouplingMixin",
+    "create.BearingCrossingMixin",
     "create.ContraptionPaintMixin",
     "oritech.OritechRateMixin",
     "oritech.OritechOutputMixin",

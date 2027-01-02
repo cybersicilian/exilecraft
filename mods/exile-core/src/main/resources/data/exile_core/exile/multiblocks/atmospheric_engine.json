@@ -9,7 +9,7 @@
       "SSSSS"
     ],
     [
-      "B P B",
+      "BFPDB",
       " W W ",
       "U W  ",
       " W W ",
@@ -20,7 +20,7 @@
       " W W ",
       "  W  ",
       " W W ",
-      "D J F"
+      "V J Z"
     ],
     [
       "S   S",
@@ -38,22 +38,26 @@
     "R": "minecraft:amethyst_block",
     "I": "exile_frontier:prismium_block",
     "L": "minecraft:sea_lantern",
-    "D": "minecraft:gold_block",
+    "D": "create:chute",
     "P": "immersiveengineering:coil_lv",
-    "F": "minecraft:iron_block",
+    "F": "create:chute",
     "J": "minecraft:lapis_block",
-    "U": "exile_frontier:prismium_block"
+    "U": "exile_frontier:prismium_block",
+    "V": "minecraft:gold_block",
+    "Z": "minecraft:iron_block"
   },
   "form": {
     "parts": {
       "C": "range",
       "R": "relic",
       "I": "infinity",
-      "D": "direction",
+      "D": "delivery",
       "P": "power",
-      "F": "strength",
+      "F": "feed",
       "J": "rain",
-      "U": "service"
+      "U": "service",
+      "V": "direction",
+      "Z": "strength"
     }
   },
   "properties": {

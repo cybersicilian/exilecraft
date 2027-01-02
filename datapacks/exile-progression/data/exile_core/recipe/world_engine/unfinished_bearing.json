@@ -1,0 +1,24 @@
+{
+  "type": "create:mechanical_crafting",
+  "key": {
+    "R": {
+      "item": "exile_core:bearing_race"
+    },
+    "C": {
+      "item": "exile_core:carbide_roller"
+    },
+    "M": {
+      "item": "oritech:magnetic_coil"
+    }
+  },
+  "pattern": [
+    "  R  ",
+    " CMC ",
+    "  R  "
+  ],
+  "accept_mirrored": true,
+  "result": {
+    "id": "exile_core:unfinished_bearing",
+    "count": 1
+  }
+}

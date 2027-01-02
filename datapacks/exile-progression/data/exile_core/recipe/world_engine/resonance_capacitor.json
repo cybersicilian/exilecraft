@@ -1,0 +1,19 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "avaritia:crystal_matrix"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "create_enchantment_industry:experience",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "exile_core:resonance_capacitor",
+      "count": 1
+    }
+  ]
+}
