@@ -92,7 +92,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
 
-2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 206 bills on .10.2, 208 on main. Pottery by voxel and batch. Rebuild after full coverage. No release approval.
+2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Timber capture adds 3,739 generated bills. Recheck final registry, fitted alternatives and unsupported providers. No approval.
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -610,6 +610,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 12:04 MST** · me · `h-43f71c` — Timber stock 1424acf75 on 0.10.2. **Next:** Verify live alternatives and quantify remaining composite and generated items.
 
 - **2027-01-02 11:58 MST** · me · `h-2af6a4` — Voxel-based pottery at 46b7104cc on .10.2 (#3889), plus .11 kiln bricks and assembly refresh. **Next:** Complete remaining quantities and provider coverage before approval.
 

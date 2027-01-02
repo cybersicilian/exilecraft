@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 from balance import audit, vector
+from capture_timber import swap_ingredients
 from derive import solve
 from stock import ASSETS, compile_stock
 
@@ -21,7 +22,13 @@ def check(snapshot, bills):
             yield key, None, "unquantified", symbols
         elif not set(symbols) <= bills[key].keys():
             yield key, None, "symbol mismatch", sorted(set(symbols) - bills[key].keys())
-    yield from audit(recipes, bills, snapshot["tags"], snapshot["remainders"])
+    for name, recipe in recipes.items():
+        try:
+            row = swap_ingredients(recipe, items)
+        except (KeyError, ValueError, TypeError, AttributeError) as error:
+            yield name, None, "unsupported", str(error)
+            continue
+        yield from audit({name: row}, bills, snapshot["tags"], snapshot["remainders"])
 
 
 def main():
