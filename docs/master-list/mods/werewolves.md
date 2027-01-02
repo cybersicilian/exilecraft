@@ -15,7 +15,7 @@ Not cited by the ladder or problems.json.
 ## Automated checks
 
 - CI: `build.py --check` (row format, the map), `check_ladder.py --check` (ladder `by` refs), `recipe_rules.py check` (cut and recipe rows), `packwiz_hash.py --check`.
-- GameTests (own tree, or naming `werewolves:`): **none**.
+- GameTests (own tree, or naming `werewolves:`): `VanillaCareGameTest`.
 - Not in CI: `regen.sh --check` (pacing, holes, bench, duplicate recipes, roles), the boot test.
 
 ## Balance flags
@@ -32,7 +32,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 |---|---|---|---|---|---|---|
 | `mechanic:werewolves:werewolf_faction` Lycanthropy (the affliction) | mechanic | 2 | Caught from a werewolf's or carrier's bite; lifted by the Wolfsbane draught |  | core-hook; → exile_core forms (werewolf); landed: Forms.bridge reads Werewolves' faction; carrier bites call its infection; native turn and BeastLook stand down. verb: the turn (#3056) | Obtainable from Act 2; made of pack materials, no vanilla gear. |
 | `werewolves:wolfsbane` Wolfsbane | block | 2 | Forests |  | none; verb: the Wolfsbane draught's key (alchemy ingredient wolfsbane, #3060) and the diffuser core; Aconitum lycoctonum | Obtainable from Act 2; made of pack materials, no vanilla gear. |
-| `mechanic:werewolves:rites` Stone altar rite | mechanic | 2 | Stone altar at night (livers, cracked bones) | werewolves:stone_altar, werewolf | core-hook; landed: a rite's level rise is cancelled and pays Werewolf skill XP instead (exile_core:rite_werewolf; VampirismForms.rite). verb: the rite (#3060) | Obtainable from Act 2 at werewolves:stone_altar with Werewolf 0; made of pack materials, no vanilla gear. |
+| `mechanic:werewolves:rites` Stone altar rite | mechanic | 2 | Stone altar at night (livers, cracked bones) | werewolves:stone_altar, werewolf | core-hook; landed: a rite's level rise is cancelled and pays Werewolf skill XP instead (exile_core:rite_werewolf; VampirismForms.rite). verb: the rite (#3060) | Obtainable from Act 2 at werewolves:stone_altar at any skill level; made of pack materials, no vanilla gear. |
 | `mob:werewolves:werewolf_survivalist` Werewolf (four-legged) | mob | 2 | Taiga and werewolf forest at night |  | none; folds under Werewolf (survivalist form) | Obtainable from Act 2; made of pack materials, no vanilla gear. |
 | `mob:werewolves:werewolf_beast` Werewolf | mob | 2 | Taiga and werewolf forest at night; level band 200 |  | none; bite passes Lupus Sanguinem; drops pelts, liver. Scientific name Lycanthropus ferox | Obtainable from Act 2; made of pack materials, no vanilla gear. |
 | `mob:werewolves:human_werewolf` Lycanthrope | mob | 2 | Taiga, by day too; turns when struck at night |  | none; folds under Werewolf (human phase); a person under the curse | Obtainable from Act 2; made of pack materials, no vanilla gear. |
@@ -41,21 +41,21 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | `werewolves:*jacaranda*` Jacaranda, `werewolves:*magic*` Magic wood, `werewolves:wolf_berr*` Wolf Berries, `werewolves:daffodil` Daffodil | block, item | 2 | Werewolf forest |  | none | Obtainable from Act 2; made of pack materials, no vanilla gear. |
 | `werewolves:*` Werewolves (default) | item | 2 | Werewolf forest and taiga nights (Act 2 ring); rows below override |  | none; catch-all | Obtainable from Act 2; made of pack materials, no vanilla gear. |
 | `werewolves:cracked_bone` Cracked Bone | item | 2 | Werewolves' and skeletons' drop |  | none; the rite's reagent | Obtainable from Act 2; made of pack materials, no vanilla gear. |
-| `werewolves:wolfsbane_diffuser_core*` Wolfsbane Diffuser Core | item | 2 | Wool steeped in a Wolfsbane draught at the iron cauldron; the improved core in a grade III draught | exile_core:cauldron, alchemy 10 | datapack; verb: keeps werewolves off a ground. Steeped at exile_core:cauldron (steeping/wolfsbane_diffuser_core*.json, #3060); the Werewolves cauldron recipes removed | Obtainable from Act 2 at exile_core:cauldron with Alchemy 10; made of pack materials, no vanilla gear. |
+| `werewolves:wolfsbane_diffuser_core*` Wolfsbane Diffuser Core | item | 2 | Wool steeped in a Wolfsbane draught at the iron cauldron; the improved core in a grade III draught | exile_core:cauldron, alchemy rating 10 | datapack; verb: keeps werewolves off a ground. Steeped at exile_core:cauldron (steeping/wolfsbane_diffuser_core*.json, #3060); the Werewolves cauldron recipes removed | Obtainable from Act 2 at exile_core:cauldron at any skill level; made of pack materials, no vanilla gear. |
 | `mob:werewolves:alpha_werewolf` Alpha Werewolf | mob | 3 | Werewolf forest; leads a pack |  | none; verb: drops the white pelt and the tooth. folds under Werewolf (the alpha) | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 
 ### gate (1)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `werewolves:*_boat` Boats | item | 2 | Planks | exile:carpentry_bench | datapack | Cannot be had before Planks at exile:carpentry_bench. |
+| `werewolves:*_boat` Boats | item | 2 | Planks | exile:carpentry_bench | datapack | Works at exile:carpentry_bench at level 1 with the listed requirements. |
 
 ### recipe (2)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `werewolves:stone_altar*` Stone Altar | block | 2 | Stone bricks | exile:masonry_table, construction 10 | datapack; verb: the werewolf's rite (form XP) | Old recipe gone; the new one (datapack) works at exile:masonry_table with Construction 10, not before Act 2. |
-| `werewolves:wolfsbane_diffuser_*` Wolfsbane Diffuser | block | 2 | Wolfsbane core, planks and a gem (no diamond, no obsidian) | exile:carpentry_bench, alchemy 10 | datapack; verb: wards a chunk area against werewolves | Old recipe gone; the new one (datapack) works at exile:carpentry_bench with Alchemy 10, not before Act 2. |
+| `werewolves:stone_altar*` Stone Altar | block | 2 | Stone bricks | exile:masonry_table, construction rating 10 | datapack; verb: the werewolf's rite (form XP) | Check the replacement (datapack) at exile:masonry_table at levels 1 and 99 with Act 2 stock. |
+| `werewolves:wolfsbane_diffuser_*` Wolfsbane Diffuser | block | 2 | Wolfsbane core, planks and a gem (no diamond, no obsidian) | exile:carpentry_bench, alchemy rating 10 | datapack; verb: wards a chunk area against werewolves | Check the replacement (datapack) at exile:carpentry_bench at levels 1 and 99 with Act 2 stock. |
 
 ### retag (1)
 
@@ -107,7 +107,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | `werewolves:silver_helmet` Silver Helmet, `werewolves:silver_chestplate` Silver Chestplate, `werewolves:silver_leggings` Silver Leggings, `werewolves:silver_boots` Silver Boots | item | - | Gear rule |  | datapack; → Tinkers armour (gear family) | Nothing yields it (recipe, loot, worldgen, trade); Tinkers armour (gear family) fills its role. |
 | `werewolves:crossbow_arrow_silver_bolt` Silver Bolt | item | - | Gear rule |  | datapack; → Tinkers bolts with silver oil | Nothing yields it (recipe, loot, worldgen, trade); Tinkers bolts with silver oil fills its role. |
 | `werewolves:silver_[ahps]*[delorwx]` Silver tools (sword, axe, pickaxe, shov… | item | - | Gear rule |  | datapack; → Tinkers silver parts (gear family) | Nothing yields it (recipe, loot, worldgen, trade); Tinkers silver parts (gear family) fills its role. |
-| `werewolves:*pelt_*` Pelt armour (12) and pelt hats | item | - | Gear rule |  | datapack; → exile_tinkers:fur_chestplate; fur prefabs stay worn in beast form (#exile_tinkers:beast_form_armor + werewolves tags + AfflictionGear restore, #3310) | Nothing yields it (recipe, loot, worldgen, trade); exile_tinkers:fur_chestplate fills its role. |
+| `werewolves:*pelt_*` Pelt armour (12) and pelt hats | item | - | Gear rule |  | datapack; → exile_tinkers:fur_chestplate; fur prefabs intended to stay worn in beast form; pinned Werewolves swaps per-form armor inventories so integration remains open (#3310) | Nothing yields it (recipe, loot, worldgen, trade); exile_tinkers:fur_chestplate fills its role. |
 | `werewolves:werewolf_minion_*` Moon Charms | item | - | Minions cut |  | datapack; → Command squads | Nothing yields it (recipe, loot, worldgen, trade); Command squads fills its role. |
 | `werewolves:injection_un_werewolf` Strange Injection | item | - | Not offered |  | datapack; → exile_core:flask (Wolfsbane draught) | Nothing yields it (recipe, loot, worldgen, trade); exile_core:flask (Wolfsbane draught) fills its role. |
 | `werewolves:white_pelt_upgrade_smithing_template` Smithing Template | item | - | Not offered |  | datapack; → exile_tinkers:fur_chestplate | Nothing yields it (recipe, loot, worldgen, trade); exile_tinkers:fur_chestplate fills its role. |

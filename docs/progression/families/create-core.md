@@ -173,7 +173,7 @@ Done:
 - **R2:** trains at Act 5. `create:item_application/railway_casing` is brass casing + `#c:ingots/cobalt`;
   `create:sequenced_assembly/track` deploys a `#c:nuggets/cobalt` then an iron or zinc nugget. Rows for the casing,
   track, station, signal, observer, controls, bogeys, railway-encased parts, train doors and Encased/Mixed railway
-  casings are Act 5, Engineering 30. Schedules stay Act 4 (obsidian sheet and paper; harmless without a train).
+  casings are Act 5. Schedules stay Act 4 (obsidian sheet and paper; harmless without a train).
 - **R6:** `create:copycat_panel` and `create:copycat_step` hidden (replaced_by `framedblocks:framed_panel` and
   `framedblocks:framed_slab_edge`); Create's zinc stonecutting for both removed.
 - **R7:** experience nugget and block replaced_by `create_enchantment_industry:experience` (Liquid Resonance). The

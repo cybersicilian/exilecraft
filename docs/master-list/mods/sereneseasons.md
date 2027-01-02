@@ -40,14 +40,14 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `sereneseasons:calendar` Calendar | item | 0 | Paper and ink | exile:workbench, construction 1 | datapack; An in-world surface: hang it in an item frame. Was a clock (gold, redstone). Its tooltip reads the Reckoning: the date, the year of the Fall, the month's work and the next feast (docs/calendar.md) | Old recipe gone; the new one (datapack) works at exile:workbench with Construction 1, not before Act 0. |
-| `sereneseasons:season_sensor` Season sensor | block | 1 | Glass, brass, a calendar | exile:workbench, engineering 5 | datapack; A wiring input (signal by season); quartz (Nether) swapped for brass | Old recipe gone; the new one (datapack) works at exile:workbench with Engineering 5, not before Act 1. |
+| `sereneseasons:calendar` Calendar | item | 0 | Paper and ink | exile:workbench, construction rating 1 | datapack; An in-world surface: hang it in an item frame. Was a clock (gold, redstone). Its tooltip reads the Reckoning: the date, the year of the Fall, the month's work and the next feast (docs/calendar.md) | Check the replacement (datapack) at exile:workbench at levels 1 and 99 with Act 0 stock. |
+| `sereneseasons:season_sensor` Season sensor | block | 1 | Glass, brass, a calendar | exile:workbench, engineering rating 5 | datapack; A wiring input (signal by season); quartz (Nether) swapped for brass | Check the replacement (datapack) at exile:workbench at levels 1 and 99 with Act 1 stock. |
 
 ### retag (2)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:crop_fertility` Seasonal crop fertility | mechanic | 0 | Every crop tagged with its seasons | farming 1 | datapack; Tags now cover Farmer's Delight, Supplementaries, Garnished, Create Cafe, Create Stats, Broken Bad, Mad Lab, Oritech and our redwood; out of season grows slowly (behaviour 0 kept) | Tags read as stated (datapack). |
+| `mechanic:crop_fertility` Seasonal crop fertility | mechanic | 0 | Every crop tagged with its seasons | farming rating 1 | datapack; Tags now cover Farmer's Delight, Supplementaries, Garnished, Create Cafe, Create Stats, Broken Bad, Mad Lab, Oritech and our redwood; out of season grows slowly (behaviour 0 kept) | Tags read as stated (datapack). |
 | `mechanic:tropical_biomes` Wet and dry seasons in hot biomes | mechanic | 0 | Hot biomes |  | datapack; All #c:is_hot/overworld biomes (Terralith's too) use the tropical cycle | Tags read as stated (datapack). |
 
 ### hide (1)

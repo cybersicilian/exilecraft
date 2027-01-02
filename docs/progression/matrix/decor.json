@@ -271,7 +271,7 @@
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "iron for the chisel; any placed block becomes bits"},
             {"from": "minecraft:wood", "via": "material", "what": "wooden blocks chisel like stone"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction 5 at the workbench"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Construction practice"}
           ]}
       }
     },
@@ -370,7 +370,7 @@
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "encased fans and casings"},
             {"from": "create:processing", "via": "part", "what": "andesite alloy and brass sheets"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering at the engineering bench"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice at the engineering bench"}
           ]},
         "machines": {"name": "Golden mixer, hydraulic press, gatling breaker, roll table", "pillar": "make", "act": 1,
           "role": "Faster machines for Create's recipes (golden mixer Act 2, gatling breaker Act 5) and the hydraulic press (Act 3), the one recipe that compacts lava and stone into the palette stones (asurine, crimsite, ochrum, veridium, calcite, tuff).",
@@ -437,7 +437,7 @@
           "leaf": "A transmission: it passes rotation back to Create's machines.",
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "rotation it carries on (its recipes carry feature conditions the checker cannot read)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5 at the engineering bench"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "lights_and_tiles": {"name": "Nixie tubes, lightbulbs, headlamps, girders and tiles", "pillar": "build", "act": 0,
           "role": "Industrial lights (nixie tubes that show a display link's text, lightbulbs, headlamps) and building pieces (girders, tiles in Create's palette stones).",

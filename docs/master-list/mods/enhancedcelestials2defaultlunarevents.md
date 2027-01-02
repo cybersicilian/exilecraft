@@ -32,7 +32,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:enhancedcelestials2defaultlunarevents:harvest_moon` Harvest moon (and super harvest moon) | mechanic | 0 | 10% of nights (super: 5%) | farming 1 | none; Crops in #enhancedcelestials2defaultlunarevents:harvest_moon_crops (c:crops) drop x2 (super x4): a Farming night. Left as it ships until the boot test | Obtainable from Act 0 with Farming 1; made of pack materials, no vanilla gear. |
+| `mechanic:enhancedcelestials2defaultlunarevents:harvest_moon` Harvest moon (and super harvest moon) | mechanic | 0 | 10% of nights (super: 5%) | farming rating 1 | none; Crops in #enhancedcelestials2defaultlunarevents:harvest_moon_crops (c:crops) drop x2 (super x4): a Farming night. Left as it ships until the boot test | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `mechanic:enhancedcelestials2defaultlunarevents:blood_moon` Blood moon (and super blood moon) | mechanic | 0 | 10% of nights (super: 5%, full moon) |  | none; Monsters x2.25 and surface spawning; no sleeping. Left as it ships until the boot test (ROSTER) | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `mechanic:enhancedcelestials2defaultlunarevents:super_moon` Super moon | mechanic | 0 | 5% of nights, full moon |  | none; Slimes spawn everywhere | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 

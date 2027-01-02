@@ -32,7 +32,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `firstaid:defibrillator` Defibrillator | item | 3 | A capacitor (Act 3: electricity opens), iron and a redstone block (#1083) | exile:workbench, engineering 15 | datapack | Old recipe gone; the new one (datapack) works at exile:workbench with Engineering 15, not before Act 3. |
+| `firstaid:defibrillator` Defibrillator | item | 3 | A capacitor (Act 3: electricity opens), iron and a Cinnabar Block (#1083) | exile:workbench, engineering rating 15 | datapack | Check the replacement (datapack) at exile:workbench at levels 1 and 99 with Act 3 stock. |
 
 ### config (1)
 

@@ -145,19 +145,19 @@ booted.
   clear sun between ticks 3,000 and 9,000, half in rain, none in storms or at night, so 32 mirrors.
 - **Status:** designed; nothing built.
 
-## 8. Gates: ReachRules, WieldRules, rings and station ladders
+## 8. Practice, Equipment and Station Tiers
 
-**ReachRules (soft recipe skill gates).** `RULES/recipes/ReachRules.java`; loader `CORE/crafting/RecipeSkills.java`
-(`data/<ns>/exile/recipe_skills/*.json`, `{skill, level, xp, hard, recipes}`, the first rule naming a recipe wins); used
-by `TierWork`, `StumpWork`, `CraftingStumpBlockEntity` and the stockpot, cooking pot and stove botch mixins.
-- 6% botch per level short, capped at 60% (reached 10 short), `botchPerLevel 0.06`, `maxBotch 0.6` (L18-22). Expected
-  cost factor `1/(1-p)`: 2.5x ingredients at 60%. A botch loses ingredients, keeps the XP.
-- `"hard": true` refuses below the level; the only hard file is `COREDATA/recipe_skills/tide.json`. Fishing,
-  fruitsdelight, tailoring and 25 pacing files are soft.
-- Checks: JUnit `ReachRulesTest` (`atOrAboveTheLevelNeverBotches`, `likelierTheFurtherShort`, `neverAWall`,
-  `configIsClamped`); GameTest `CookingPotXpGameTest.fineDiningBotchesBelowItsCookingLevel`. **Gap:** no GameTest for a
-  grid botch or a hard refusal at the stump or workbench.
-- Discrepancy: `docs/handoff/design-doc/04-skills-and-perks.md` L21, L134 say a skill level never unlocks a recipe.
+**Production.** Follow [Production and Practice](../../progression/README.md#production-and-practice).
+A complete recipe works at level 1. Use the same ingredients, place and operator permissions at every
+level. A correct batch returns the base output. Overheating, a wrong cut or contamination can still
+spoil work. Give players a cue they can read and a way to execute the action precisely.
+
+- `CORE/crafting/RecipeSkills.java` reads XP and practice ratings from `exile/recipe_skills`.
+  A recipe match can improve a bonus. The same rule covers grids, trays, cooking vessels and automation.
+- For each multiblock, check structure, controller, orientation and supplies in both a novice and an
+  experienced player's hands. Missing parts should prevent formation for either player.
+- See `CraftGridTest`, `StationLadderTest`, `WorkshopTest`, `BenchTierGameTest` and `CookingPotXpGameTest`.
+  For precise action, compare the edge and heart cases in `LapGridTest` and quench timing in `ForgingRulesTest`.
 
 **WieldRules (weapon skill gap).** `RULES/combat/{WieldRules,WieldConfig}.java`, `CORE/combat/{Wielding,WieldLevels,
 WieldTable}.java`, `COREDATA/wield/vanilla.json`.
@@ -168,13 +168,11 @@ WieldTable}.java`, `COREDATA/wield/vanilla.json`.
 - **Gap (inferred):** nothing calls `WieldLevels.register`, and the only table covers vanilla gear, which rule 6 cuts.
   Tinkers, prefab and gun gear carries no wield level today.
 
-**Grid rings and station ladders.** `SkillRules.TIER_LEVELS = {20,45,70}` give rings 4, 5, 6 (below 20 the cap is 3;
-`CraftGrid.RING_SKILL` L27). Hand grid ring 0-3, backpack 2-4, craft ticks 6 + 4 per ingredient (CraftGrid L15-22).
-Big grids: Acts 2-4 ring 4 (workbench), 5-7 ring 5 (engineering bench), 8+ ring 6 (grand assembly table); CI
-`big_recipes.py --check` (108 recipes in 24 specs; `design-calls-big-grids.md:10` still says 89 in 22).
-Station ladders (`RULES/station/StationLadder.java`): grade drops one per 10 levels short (L95); a tier past the
-crafter's act asks 10 more levels per act (`ACT_LEVELS`, L114); spare piece Fine 10%, Superior 20%, Masterwork 30%
-(L129). Ladders: joinery, smithy, kitchen, apothecary, textile (see [making.md](making.md)).
+**Grid Rings and Station Ladders.** The block, attached parts, room and Act set the working surface.
+Fit adjacent cells with gem beads. The largest patterns need a Workbench (4×4), Engineering Bench
+(5×5) or formed Grand Assembly Table (6×6). Any player with access to the station can pay for a
+cell. Its fittings survive a skill reset and can be used by another builder.
+`StationLadder` uses training to improve the grade and chance of a spare. See [Making](making.md).
 
 ## 9. Power, heat, storage, finite world, materials
 

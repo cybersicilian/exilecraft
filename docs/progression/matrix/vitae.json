@@ -13,7 +13,7 @@
             {"from": "ars_nouveau:apparatus", "via": "gate", "what": "blood-stained glass (tier 3) and the crystal cluster (tier 6) are built on the apparatus"},
             {"from": "ae2:network", "via": "gate", "what": "certus quartz in bloodstone brick (tier 4) and the master orb"},
             {"from": "firstaid:limbs", "via": "hook", "what": "self-sacrifice damage lands on an arm (data/neovitae/firstaid/damage_distributions)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 30"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Arcana practice"},
             {"from": "exile_core:stations", "via": "gate", "what": "the altar is made at the Arcana bench"}
           ]},
         "sigils": {"name": "Sigils (held toggles)", "pillar": "magic", "act": 5,

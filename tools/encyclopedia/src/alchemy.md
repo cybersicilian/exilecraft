@@ -33,7 +33,7 @@ Alchemy is a bench of physical tools, and the cauldron's liquid surface is the r
 - **Paddle.** Stirring moves the marker along the paths of the ingredients you've added, one at a time.
 - **Water ladle.** Each ladle pulls the marker straight back toward the centre, for fine corrections.
 - **Salts.** A pinch rotates the marker around the centre. They come from the Materials tab's chemistry: sea salt, rock salt, saltpeter, alum.
-- **Bellows.** Pumping heat while the marker sits on an effect brews that effect into the liquid. You can stack up to three effects on one brew if you reach three nodes in turn.
+- **Bellows.** Pumping heat while the marker sits on an effect brews that effect into the liquid. You can stack up to four effects on one brew by reaching the nodes in turn.
 - **Vials and flasks** are cast in glass at the smeltery, then filled from the cauldron.
 
 **The map.** The four directions are the four alchemy properties from the Materials tab: restorative (north), stimulant (east), toxic (south) and volatile (west). Every ingredient's path heads mostly toward its properties, so chemistry is the map. Effect nodes sit across the map. Landing near a node's centre makes a strong brew, and the edge makes a weak one. Dark curdle patches, from toxic and volatile excess, spoil the brew into sludge if the marker crosses them.
@@ -55,7 +55,7 @@ Alchemy is a bench of physical tools, and the cauldron's liquid surface is the r
 
 ## Finishing: splash, lingering, longer, stronger
 
-Once a brew is bottled, you can finish it by mixing in another alchemical ingredient at the finishing rack beside the cauldron. Each finish changes the brew's form or strength, and most have a trade-off. A vial has one finishing slot at first, two at Alchemy 45 and three at Alchemy 85. The Finisher branch's capstone adds a fourth.
+Once a brew is bottled, you can finish it by mixing in another alchemical ingredient at the finishing rack beside the cauldron. Each finish changes the brew's form or strength, and most have a trade-off. Each vial has four finishing slots. Bring the ingredients and choose a compatible sequence.
 
 | Finish | Added ingredient | What it does | Trade-off | Act |
 | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Brewing gets its own skill, Alchemy, split from Arcana (Arcana keeps Resonance m
 - **Precision.** Effect nodes catch the marker from farther away as you level, and the Steersman perks give finer stirring and a preview of where salts will turn the marker.
 - **A bigger map.** The fog clears in rings at levels 1, 20, 45 and 70. Each far region clears once you've used its fantasy element's reagent.
 - **Potency.** At level 60 brews come out one grade stronger. At 99, a dead-centre landing makes a masterwork with double duration.
-- **Finishing slots** at levels 1, 45 and 85, as above.
+- **Finishing.** Experienced finishers can save reagents. Four slots are available from the first vial.
 - **Tolerance** rises from 3 draughts at once to 4 at level 60.
 - **XP.** Steering a new brew gives full XP. Repeating a recipe card by hand gives a little, and machines give none. Finishing gives a little.
 

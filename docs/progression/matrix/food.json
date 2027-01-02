@@ -29,7 +29,7 @@
             {"from": "spawn:creatures", "via": "material", "what": "sunflower seeds and roasted seeds (Spawn's sunflower)"},
             {"from": "alexscaves:caves", "via": "material", "what": "pine nuts: a spruce pinecone cracks into them from Act 0", "optional": true},
             {"from": "farmersdelight:kitchen", "via": "part", "what": "the cutting board and cooking pot"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "minecraft:farming", "via": "material", "what": "any milk (#c:foods/milk) in its ice cream, mousse and rosehip pie"}
           ]}
       }
@@ -44,7 +44,7 @@
             {"from": "farmersdelight:kitchen", "via": "part", "what": "the dishes and intermediates it automates"},
             {"from": "create:kinetics", "via": "power", "what": "rotation for the mixer, deployers and cutter"},
             {"from": "create:processing", "via": "part", "what": "the mixer, spout and deployer recipes"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"}
           ]}
       }
     },
@@ -60,7 +60,7 @@
             {"from": "minecraft:workshop", "via": "gate", "what": "the campfire cooks the Act 0 cuts"},
             {"from": "tconstruct:tools", "via": "gate", "what": "the Tinkers dagger is the knife on the cutting board"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen (stove, pot, skillet)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 1, 5"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage for every dish"},
             {"from": "tfmg:industry", "via": "material", "what": "cast iron in the cooking pot, skillet and stove (Act 1)", "optional": true},
             {"from": "create:food", "via": "material", "what": "wheat flour and dough in pie crust, pasta and cookies"},
@@ -71,7 +71,7 @@
           "takes": [
             {"from": "minecraft:farming", "via": "place", "what": "farmland and the wild patches they are found in"},
             {"from": "sereneseasons:seasons", "via": "hook", "what": "each crop's growing seasons (fertility tags)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Farming 1; rich soil at Farming 5"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Farming practice for rich soil"}
           ]},
         "feasts": {"name": "Complex dishes and feasts", "pillar": "survive", "act": 2,
           "role": "Pies, pastas, roasts and placed feasts assembled from kitchen intermediates; the only dishes that carry a table effect (steady hands, green thumb, taut line) through Core's food table.",
@@ -79,7 +79,7 @@
           "takes": [
             {"from": "farmersdelight:kitchen", "via": "part", "what": "pie crust, tomato sauce, cooked rice, raw pasta"},
             {"from": "complicated_bees:products", "via": "material", "what": "honey (bottles filled from pressed-comb droplets) for the honey-glazed ham"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "table effects on complex dishes"},
             {"from": "delightfulcreators:kitchen", "via": "part", "what": "from Act 3 a Create line assembles the same dishes step by step (its incomplete dishes)", "optional": true}
           ]},
@@ -111,7 +111,7 @@
             {"from": "chemlib:elements", "via": "material", "what": "Sodium chloride dust supplies #c:dusts/salt for salad and almond cheese."},
             {"from": "farmersdelight:kitchen", "via": "part", "what": "apple cider, cooked rice", "items": ["farmersdelight:cooked_rice", "garnished:glow_ink_roll"]},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, complex dishes 20"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage; variety groups nut mixes as one flavour"},
             {"from": "expandeddelight:crops", "via": "material", "what": "Peanuts for #c:crops/peanut and the shining dish."}
           ]},
@@ -122,7 +122,7 @@
             {"from": "minecraft:nether", "via": "place", "what": "sepia fungus, soul roots, tusks"},
             {"from": "minecraft:end", "via": "place", "what": "chorus tufts, void dust"},
             {"from": "create:processing", "via": "gate", "what": "crushing, mechanical crafting and sequenced assembly"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 22 (Nether), 38 (tenebrous), 55 (End)"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
           ]},
         "stones": {"name": "Zultanite, mastic, ritualistic stone and dye blowing", "pillar": "build", "act": 0,
@@ -145,7 +145,7 @@
             {"from": "farmersdelight:kitchen", "via": "part", "what": "hot cocoa", "items": ["farmersdelight:hot_cocoa", "create_confectionery:soothing_hot_chocolate"]},
             {"from": "minecraft:farming", "via": "material", "what": "cocoa beans, sugar, milk"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15; ruby chocolate at 55"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "calories; variety counts every chocolate bar as one flavour"}
           ]},
         "decor": {"name": "Gingerbread, chocolate and candy-cane blocks", "pillar": "build", "act": 3,
@@ -174,7 +174,7 @@
             {"from": "create:processing", "via": "part", "what": "wheat flour, milling, mixing"},
             {"from": "create_confectionery:chocolate", "via": "fluid", "what": "caramel (Cafe's melted sugar and syrup are merged into it)"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, milk teas 20"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "calories; caffeine is stripped by the eat hook"},
             {"from": "twilightforest:dimension", "via": "material", "what": "blackberry, blueberry and raspberry teas take Twilight's berries (#c:foods/*berry)", "optional": true},
             {"from": "fruitsdelight:orchard", "via": "material", "what": "durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple teas take its fruit (c:fruits/<fruit>)"},
@@ -219,7 +219,7 @@
             {"from": "expandeddelight:salt", "via": "material", "what": "salt"},
             {"from": "farmersdelight:kitchen", "via": "part", "what": "the pot and board"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
             {"from": "chemlib:elements", "via": "material", "what": "salt (#c:dusts/salt)"}
           ]}
@@ -237,7 +237,7 @@
             {"from": "expandeddelight:crops", "via": "material", "what": "chili"},
             {"from": "create:processing", "via": "material", "what": "flour (#c:flours/wheat) and oil from the millstone"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"},
             {"from": "farm_and_charm:crops", "via": "material", "what": "lettuce (#c:crops/lettuce) in the stockpot soups"}
           ]}
@@ -259,7 +259,7 @@
           "takes": [
             {"from": "vinery:vineyard", "via": "material", "what": "grape juice"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench builds the barrel (planks, iron hoops)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "a food row for every wine"}
           ]}
       }
@@ -330,7 +330,7 @@
             {"from": "minecraft:fishing", "via": "material", "what": "fish for tacos, fish and chips and rolls"},
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "the cutting board and cooking pot"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen (the oven is a kitchen oven)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5, 15"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "calories, spoilage and table effects for every dish"},
             {"from": "farm_and_charm:crops", "via": "material", "what": "corn and its kernels (#c:crops/corn); butter (#c:butter) from its kitchen"},
             {"from": "chemlib:elements", "via": "material", "what": "salt (#c:dusts/salt)"},
@@ -451,7 +451,7 @@
             {"from": "sereneseasons:seasons", "via": "hook", "what": "each tree sets fruit in one season"},
             {"from": "terralith:biomes", "via": "place", "what": "wild trees in the biomes named for each"},
             {"from": "farmersdelight:crops", "via": "material", "what": "straw binds the graft"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Farming 10 to graft; picking trains Farming"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Grafting and picking train Farming"}
           ]},
         "preserves": {"name": "Jams, jellos and fruit dishes", "pillar": "survive", "act": 1,
           "role": "What the orchard is for in the kitchen: each fruit boiled into jam (bottled, or set down as a jam block), jello, and tarts, pies, cookies and salads at the Act 1 kitchen.",
@@ -548,7 +548,7 @@
           "takes": [
             {"from": "irons_spellbooks:spells", "via": "host", "what": "the school, scrolls and casting"},
             {"from": "farmersdelight:kitchen", "via": "part", "what": "the cooking pot, dough and sauces"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, Channeling"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice for food. Channeling governs personal casting."}
           ]}
       }
     },
@@ -589,7 +589,7 @@
             {"from": "pamhc2crops:crops", "via": "material", "what": "its crops, by c: tags"},
             {"from": "pamhc2trees:fruit", "via": "material", "what": "its fruit, by c: tags"},
             {"from": "exile_core:stations", "via": "gate", "what": "the prep table owns grid dishes"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
           ]}
       }
@@ -598,12 +598,12 @@
       "name": "Pam's HarvestCraft 2 - Food Extended",
       "subsystems": {
         "dishes": {"name": "The long dish list", "pillar": "survive", "act": 2,
-          "role": "Hundreds more dishes, juices, jellies and pies from the kept crops and fruit, at the prep table from Cooking 10.",
+          "role": "Hundreds more dishes, juices, jellies and pies from the kept crops and fruit, at the prep table.",
           "leaf": "Ends in the body.",
           "takes": [
             {"from": "pamhc2foodcore:dishes", "via": "part", "what": "its staples and utensils"},
             {"from": "exile_core:stations", "via": "gate", "what": "the prep table"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 10"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Cooking practice"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
           ]}
       }

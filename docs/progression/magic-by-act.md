@@ -26,7 +26,7 @@ sentries wait on #3398.
 | Act | School opens | Foci (Magic tab) | Tome and ink | Summoning | Accessory | Built today |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 Landfall | none | none | none | none | none | Nothing, by design: magic starts with brass. **The Hedge mage background promises a spark wand (see 7)** |
-| 1 Tolling Ring | evocation, lightning | Spark wand (lightning), Gale staff (evocation); Starglass, tuned by the shard bath | Common ink | Clockwork finch | Grounding band | Inscription table and scroll forge (brass, Arcana 5); common ink in a mixer; scrolls. **No crystal source for a focus before Act 3 (see 1)** |
+| 1 Tolling Ring | evocation, lightning | Spark wand (lightning), Gale staff (evocation); Starglass, tuned by the shard bath | Common ink | Clockwork finch | Grounding band | Inscription table and scroll forge (brass); common ink in a mixer; scrolls. **No crystal source for a focus before Act 3 (see 1)** |
 | 2 Splinter Matriarch | ice, nature, holy | Frost needle (ice), Rainleaf staff; Shardglass, tuned by the shard bath | Field tome (3 pages); uncommon ink (silver) | Brass hound | Focus lens | Ironbound Tome; uncommon ink; frost, poison and visibility rings; five Iron's structures. **Holy has no focus until Act 7 (see 3)**. Silver has no placed ore yet (see 12) |
 | 3 Mossback Engine | none | Stormwire rod (lightning), Quarry staff (nature) | Rare ink (lapis) | Lantern wisps | Siphon locket, Resonance coil | Rare ink; expulsion ring; Liquid Resonance from a stand-in mixer recipe. Resonium is refined from here, so Resonance machines start here |
 | 4 Foundry Keeper | fire | Cinder wand, Ember brazier (fire) | none | Ember imp | Conductor's baton | Fire school; fireward ring; Blaze Enchanter; pyromancer tower; Lich scrolls (two are blood, a school early, as intended: see 11) |
@@ -54,7 +54,7 @@ follow these text exports.
    Resonium is refined only from Act 3 (Materials tab, Starglass row). As written, the Act 1 and Act 2 foci can't be made.
    Fix: at Acts 1 and 2 a crystal is a Starglass shard (Act 1) or a purified Shardglass shard (Act 2), cut whole on the
    Arcana bench, with no machine. From Act 3, Resonance machines grow refined Resonium crystals. Nothing new is
-   added. This also matches the Scribe's Ink Charging at Arcana 15, which arrives with rare ink at Act 3.
+   added. Scribe's Ink Charging arrives with rare ink at Act 3.
 2. **The school list is wrong.** The Magic tab names "fire, ice, lightning, earth, holy, ender, blood and nature". Iron's
    Spells has no earth school, and that list leaves out evocation and eldritch, which the pack opens at Acts 1 and 6.
    Fix: list Iron's nine schools with the acts the data pack already uses: evocation and lightning 1; ice, nature and

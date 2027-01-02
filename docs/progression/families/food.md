@@ -18,7 +18,7 @@ Auditor notes, 29 Nov 2026. Ledger: `docs/progression/ledger/food.csv` (717 rows
 
 ## Act ladder
 
-| Act | Food content | Station, skill |
+| Act | Food content | Station and Practice Rating |
 | --- | --- | --- |
 | 0 | Wild crops, mushroom colonies, nut trees and raw nuts, bok choy, kelps, prickly pear, cashew fruit, polar bear meat and hide; coffee and cassava crops; FD raw cuts on the cutting board (Tinkers dagger); campfire foods (bacon, patties, slices, smoked ham); straw, rope, canvas, tatami, crates, sacks, nut wood; ritualistic stone | forage / `minecraft:campfire` / cutting board, Farming 1, Cooking 1 |
 | 1 | Stove, cooking pot, skillet; FD cooked dishes (soups, sandwiches, salads, stews, drinks), pie crust, cabinets, rich soil and compost (hook) | `exile:kitchen`, Cooking 5 |
@@ -138,11 +138,10 @@ ingredients. Check both fillings at the pot and eat each plate of both feasts in
    - Why: skeuomorphic first; the pot's menu is a stopgap.
    - Where: Core kitchen (exile:kitchen).
    - Done when: a dish cooks without opening the pot's menu.
-7. Station and level gates reach Create food recipes
-   - What: Core enforces the ledger's Cooking levels on mixer, press, deployer, spout and fan food recipes.
-   - Why: most Act 3 dishes are Create processing, not crafting.
-   - Where: Core progression gate (`exile/progression/food.json`).
-   - Done when: a mixer refuses a Cooking-20 dish for an owner below level 20.
+7. Check Create food recipes with a new operator
+   - Place the same stock and supply the same speed and heat to a mixer, press, deployer, spout or fan.
+   - Verify that a new cook and a trained cook can both produce the listed dish. Missing heat or a missing
+     ingredient should stop the corresponding process for either cook.
 8. Cutting-board salvaging into teardown (#37)
    - What: FD's `salvaging/*` cuts move to Core's teardown.
    - Why: one way to take things apart.

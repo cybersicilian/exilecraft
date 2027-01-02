@@ -32,9 +32,9 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `dtquark:*_seed` Quark tree seeds | item | 0 | Dropped by leaves | farming 1 | none | Obtainable from Act 0 with Farming 1; made of pack materials, no vanilla gear. |
+| `dtquark:*_seed` Quark tree seeds | item | 0 | Dropped by leaves | farming rating 1 | none | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `dtquark:*` Dynamic Quark trees (ancient, azalea, b… | block | 0 | Wild |  | none | Obtainable from Act 0; made of pack materials, no vanilla gear. |
-| `dtquark:ancient_s*` Ancient seed and sapling, `dtquark:glow_shroom_s*` Glow shroom seed and sapling | item | 4 | Glimmering Weald | farming 22 | none | Obtainable from Act 4 with Farming 22; made of pack materials, no vanilla gear. |
+| `dtquark:ancient_s*` Ancient seed and sapling, `dtquark:glow_shroom_s*` Glow shroom seed and sapling | item | 4 | Glimmering Weald | farming rating 22 | none | Obtainable from Act 4; made of pack materials, no vanilla gear. |
 | `dtquark:ancient_*` Ancient tree, `dtquark:glow_shroom_*` Glow shroom | block | 4 | Glimmering Weald (underground) |  | none; Ancient fruit is Quark's; the quark family places it | Obtainable from Act 4; made of pack materials, no vanilla gear. |
 
 ### hide (2)

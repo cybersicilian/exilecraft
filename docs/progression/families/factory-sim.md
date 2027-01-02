@@ -143,9 +143,9 @@ New rows by act. Act 6, the thinnest act per level (#1092), takes the engine's f
 | 1 | The lab and brass kits; the planner |
 | 2 | Build gun; Shardglass kits |
 | 3 | Small biters and their nests wake where the air is bad; withered leaves; gearwork kits; stone walls, gates, the gun turret and firearm magazines, land mines, repair packs |
-| 4 | Resource scanner at Engineering 22; combinators and numeric signals; medium biters and spitters; foundry kits; the radar (Create Things and Misc's, the pack's one) |
+| 4 | Resource scanner; combinators and numeric signals; medium biters and spitters; foundry kits; the radar (Create Things and Misc's, the pack's one) |
 | 5 | Worms, chargers and burrowers; defender capsules; the flamethrower turret (light oil from biodiesel), piercing magazines |
-| 6 | Bombardiers; miner on rich ground (deposits from the Frontier out), container, biomass burner, power poles and Grid Interface at Engineering 38; big biters; distractor capsules; echo kits; echo cores (#1116); the roboport, logistic and construction robots, Create depots with filtered requests, the laser turret |
+| 6 | Bombardiers; miner on rich ground (deposits from the Frontier out), container, biomass burner, power poles and Grid Interface; big biters; distractor capsules; echo kits; echo cores (#1116); the roboport, logistic and construction robots, Create depots with filtered requests, the laser turret |
 | 7 | Constructor; biter dimension, its flyers and the queen; behemoths and tankers; Smog Night; destroyer capsules; star kits; geothermal vents (#1118); breakers (#1117); the artillery turret, its shells and remote |
 | 8 | The overmind; seal kits |
 | 9 | Spidertron; orbit kits; factory halls run on the engine |
@@ -334,19 +334,19 @@ are mended by a repair pack or a construction robot.
 
 | Piece | Act | Station, skill | Verb | Power or ammo | The road beside it |
 | --- | --- | --- | --- | --- | --- |
-| Stone wall, gate | 3 | Masonry table, Construction 15 | Hold a breach you can mend; the gate lets your own through | None; mended with repair packs | Sandbags soak blasts, barbed wire slows, plain walls aren't the biters' target |
-| Gun turret | 3 | Workbench (4x3), Engineering 15 | Turn a supply line of magazines into a wall's guns | Firearm or piercing magazines by item handler; no power | Arrow turret (arrows from racks), coin turret (spends coins), guardian beam turrets (held beams) |
-| Firearm magazine | 3 | Workbench, Engineering 15 | Feed a turret (lead bullets, lead's role) | - | The gun line's cartridges feed hand guns only |
-| Land mine | 3 | Workbench, Engineering 15 | Mine the ground biters walk: only a hostile sets it off | - | Claymore: directional, the gate trap |
-| Repair pack | 3 | Workbench, Construction 15 | Mend a cracked wall or machine | - | - |
+| Stone wall, gate | 3 | Masonry table | Hold a breach you can mend; the gate lets your own through | None; mended with repair packs | Sandbags soak blasts, barbed wire slows, plain walls aren't the biters' target |
+| Gun turret | 3 | Workbench (4x3) | Turn a supply line of magazines into a wall's guns | Firearm or piercing magazines by item handler; no power | Arrow turret (arrows from racks), coin turret (spends coins), guardian beam turrets (held beams) |
+| Firearm magazine | 3 | Workbench | Feed a turret (lead bullets, lead's role) | - | The gun line's cartridges feed hand guns only |
+| Land mine | 3 | Workbench | Mine the ground biters walk: only a hostile sets it off | - | Claymore: directional, the gate trap |
+| Repair pack | 3 | Workbench | Mend a cracked wall or machine | - | - |
 | Radar | 4 | Cut 2026-11-30: merged into Create Things and Misc's radar | Its verb, finding the nests, is that radar's now: a pulse points at the 3 nearest nests within 7 chunks (cue marks and dials) and charts them on MineTorio's map (Exile Core `pollution/NestRadar`) | none (handheld) | The pack's one radar (DESIGN-CALLS "One radar") |
-| Flamethrower turret | 5 | Engineering bench (5x3), Engineering 30 | Burn a band, not a target | MineTorio light oil (biodiesel and slime in a heated mixer, Act 5) or crude oil (the pack's crude, Act 7) by pipe | No other area turret |
-| Piercing magazine | 5 | Workbench, Engineering 30 | Pierce a big biter's flat armour | - | - |
-| Roboport, logistic and construction robots, five logistic chests | 6 | Engineering bench (5x3) for the port, workbench for the rest, Engineering 38 | Fly items and mends anywhere in a square, with no track | 50 kW idle, recharge up to 4 MW (2,000 FE/t) | Create packages and frogports (addressed, along chains), AE2 (stored as data) |
-| Laser turret | 6 | Engineering bench (5x3), Engineering 38 | Turn the grid into a wall's guns | 8,000 FE a shot from a 2 MJ store | Guardian beam turrets |
-| Artillery turret, shell, remote | 7 | Engineering bench (5x3) for the turret, Engineering 46 | Clear nests from home: fires by itself at nests and worms out to 224 blocks | Shells by item handler; no power | Create Big Cannons (you build and aim), Superb Warfare's mortar (over the wall) |
-| Blueprint, book, deconstruction planner, copy and cut-paste tools (Ian, #1336) | 6 | Workbench, Engineering 38 | Have the bots build, tear down or move a layout | Construction robots and the logistic network's chests | Create schematics and the schematicannon (you place the cannon and feed it) |
-| Uranium magazine (Ian, #1336) | 8 | Workbench, Engineering 55 | Stop a behemoth | Item handler | Piercing magazine (Act 5) |
+| Flamethrower turret | 5 | Engineering bench (5x3) | Burn a band, not a target | MineTorio light oil (biodiesel and slime in a heated mixer, Act 5) or crude oil (the pack's crude, Act 7) by pipe | No other area turret |
+| Piercing magazine | 5 | Workbench | Pierce a big biter's flat armour | - | - |
+| Roboport, logistic and construction robots, five logistic chests | 6 | Engineering bench (5x3) for the port, workbench for the rest | Fly items and mends anywhere in a square, with no track | 50 kW idle, recharge up to 4 MW (2,000 FE/t) | Create packages and frogports (addressed, along chains), AE2 (stored as data) |
+| Laser turret | 6 | Engineering bench (5x3) | Turn the grid into a wall's guns | 8,000 FE a shot from a 2 MJ store | Guardian beam turrets |
+| Artillery turret, shell, remote | 7 | Engineering bench (5x3) for the turret | Clear nests from home: fires by itself at nests and worms out to 224 blocks | Shells by item handler; no power | Create Big Cannons (you build and aim), Superb Warfare's mortar (over the wall) |
+| Blueprint, book, deconstruction planner, copy and cut-paste tools (Ian, #1336) | 6 | Workbench | Have the bots build, tear down or move a layout | Construction robots and the logistic network's chests | Create schematics and the schematicannon (you place the cannon and feed it) |
+| Uranium magazine (Ian, #1336) | 8 | Workbench | Stop a behemoth | Item handler | Piercing magazine (Act 5) |
 
 **Still cut.** MineTorio's own electric poles and substations (the wires carry FE; its circuit wires hop the Satiscraftory poles and towers instead, #1351), the flying robot frame (the robots' recipes carry
 their body: propellers, a lithium cell, a precision mechanism), the upgrade planner and personal roboports, hand guns, the hand flamethrower and its ammo, cannon shells, vehicles.

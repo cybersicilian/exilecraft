@@ -32,16 +32,16 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `createbiomass:mechanical_fertilizer` Mechanical Fertilizer | item | 1 | Biomass powder, bone meal and clay, heated mixing | create:mechanical_mixer, farming 5 | core-hook; → Exile Core soil nutrients (#21); verb: fertilizes: spread on a field (or a crop on one) it puts N-P-K back into every soil within a block and grows nothing itself (SoilFertility, amounts in data/exile_core/… | Obtainable from Act 1 at create:mechanical_mixer with Farming 5; made of pack materials, no vanilla gear. |
-| `createbiomass:biomass_powder` Biomass Powder | item | 1 | Crushed mush | create:crushing_wheel, engineering 5 | none; Fuel table: 0.5 MJ | Obtainable from Act 1 at create:crushing_wheel with Engineering 5; made of pack materials, no vanilla gear. |
+| `createbiomass:mechanical_fertilizer` Mechanical Fertilizer | item | 1 | Biomass powder, bone meal and clay, heated mixing | create:mechanical_mixer, farming rating 5 | core-hook; → Exile Core soil nutrients (#21); verb: fertilizes: spread on a field (or a crop on one) it puts N-P-K back into every soil within a block and grows nothing itself (SoilFertility, amounts in data/exile_core/… | Obtainable from Act 1 at create:mechanical_mixer at any skill level; made of pack materials, no vanilla gear. |
+| `createbiomass:biomass_powder` Biomass Powder | item | 1 | Crushed mush | create:crushing_wheel, engineering rating 5 | none; Fuel table: 0.5 MJ | Obtainable from Act 1 at create:crushing_wheel at any skill level; made of pack materials, no vanilla gear. |
 | `mechanic:createbiomass_efficiency` Biomass fuel efficiency | mechanic | 1 | Fuel values come from exile/fuels |  | core-hook; → exile/fuels (#35); verb: fuels: bio pellets (2.5 MJ) and biomass powder (0.5 MJ) burn by the one fuel table (FuelTable, data/exile_core/exile/fuel/createbiomass.json); the mod gives them no burn time and it… | Obtainable from Act 1; made of pack materials, no vanilla gear. |
-| `createbiomass:bio_pellet` Bio-Pellet | item | 1 | Two mush and a charcoal in the compactor | create:mechanical_press, engineering 5 | none; THE solid biofuel. Fuel table: 2.5 MJ (between wood and charcoal) | Obtainable from Act 1 at create:mechanical_press with Engineering 5; made of pack materials, no vanilla gear. |
+| `createbiomass:bio_pellet` Bio-Pellet | item | 1 | Two mush and a charcoal in the compactor | create:mechanical_press, engineering rating 5 | none; THE solid biofuel. Fuel table: 2.5 MJ (between wood and charcoal) | Obtainable from Act 1 at create:mechanical_press at any skill level; made of pack materials, no vanilla gear. |
 
 ### retag (1)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `createbiomass:biomass_mush` Biomass Mush | item | 1 | Saplings, leaves and plants milled | create:millstone, farming 5 | datapack; createbiomass:biomass_sources now also takes leaves, flowers, grass, ferns, vines and kelp (CA's biomass inputs) | Tags read as stated (datapack). |
+| `createbiomass:biomass_mush` Biomass Mush | item | 1 | Saplings, leaves and plants milled | create:millstone, farming rating 5 | datapack; createbiomass:biomass_sources now also takes leaves, flowers, grass, ferns, vines and kelp (CA's biomass inputs) | Tags read as stated (datapack). |
 
 ### cut (2)
 

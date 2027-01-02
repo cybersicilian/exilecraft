@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `create_pattern_schematics:empty_pattern_schematic` Empty Pattern Schematic, `create_pattern_schematics:pattern_schematic` Pattern Schematic, `create_pattern_schematics:pattern_schematic_and_quill` Pattern Schematic And Quill | item | 1 | Engineering 5; iron sheet and paper | exile:workbench, engineering 5 | none | Obtainable from Act 1 at exile:workbench with Engineering 5; made of pack materials, no vanilla gear. |
+| `create_pattern_schematics:empty_pattern_schematic` Empty Pattern Schematic, `create_pattern_schematics:pattern_schematic` Pattern Schematic, `create_pattern_schematics:pattern_schematic_and_quill` Pattern Schematic And Quill | item | 1 | Iron sheet and paper | exile:workbench, engineering rating 5 | none | Obtainable from Act 1 at exile:workbench at any skill level; made of pack materials, no vanilla gear. |

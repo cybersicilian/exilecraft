@@ -31,7 +31,7 @@ pieces sit at Act 9, where they need the Act 9 stellar chain.
 | Job | Owner today | Where |
 | --- | --- | --- |
 | Uranium ore and raw uranium | Oritech (`oritech:deepslate_uranium_ore`); Alex's Caves uranium merged into it by Almost Unified | `ledger/late-tech.csv`, `ledger/depths.csv` |
-| Fission power (FE) | Oritech's reactor, Act 8, Engineering 55: a sealed block you feed | ladder Power 8, #938 |
+| Fission power (FE) | Oritech's reactor, Act 8: a sealed block you feed | ladder Power 8, #938 |
 | Gas separation by mass | **CelesTech's gas centrifuge**, Act 8: air into N2/O2/Ar; nebula gas into H, He and **deuterium** | `ledger/` celestech rows |
 | Lithium, tritium | CelesTech spodumene (Act 8), "for batteries and tritium" | celestech rows |
 | Plutonium | Oritech plutonium dust and pellet; ChemLib's element item | `ledger/late-tech.csv` |
@@ -190,7 +190,7 @@ the same seam as the IE and TFMG adapters (#2407, #2408), with the arrow pointin
 - *Power.* Boiler columns are a Create boiler heater a step hotter than a superheated blaze. A Create boiler built over
   them runs steam engines, and the alternator turns rotation into electricity. Its pumps and crane draw electricity.
   The cooling tower closes the water loop.
-- *Skill.* It trains Engineering. Forming it needs Engineering 55 (Act 8).
+- *Skill.* It trains Engineering. Build and form the pile with the Act 8 parts.
 - *Meltdown.* A column over its heat limit fails: the lid blows, radiating debris blocks scatter, and the core writes
   land contamination around the pit (§ 2.2). No world-sized blast: a meltdown is a local disaster, not a nuke.
 - *Beside Oritech.* Oritech's reactor is a sealed block you feed for FE. The RBMK is a plant you build, run by hand or

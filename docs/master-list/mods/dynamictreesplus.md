@@ -33,7 +33,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
 | `config:dynamictreesplus-common` Mushroom placement | config | 0 | - |  | none; replaceMushroomSaplingOnPlacement stays false so placed mushrooms still work as decor and Farmer's Delight colonies | Obtainable from Act 0; made of pack materials, no vanilla gear. |
-| `dynamictreesplus:*_seed` Mushroom, cactus and chorus seeds | item | 0 | Dropped by the plant | farming 1 | none | Obtainable from Act 0 with Farming 1; made of pack materials, no vanilla gear. |
+| `dynamictreesplus:*_seed` Mushroom, cactus and chorus seeds | item | 0 | Dropped by the plant | farming rating 1 | none | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `dynamictreesplus:*` Dynamic mushrooms and cacti | block | 0 | Wild; grows by season |  | none; Huge mushrooms and cacti as dynamic plants | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `dynamictreesplus:saguaro_*` Saguaro cactus | block | 1 | Arid biomes (Acts 1-3) |  | none | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 | `dynamictreesplus:saguaro_fruit` Saguaro fruit | block | 1 | Grows on saguaro |  | none; Food family: give its drop a food-table row | Obtainable from Act 1; made of pack materials, no vanilla gear. |

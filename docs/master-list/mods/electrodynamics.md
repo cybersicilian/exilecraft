@@ -37,7 +37,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `electrodynamics:orethorium` Monazite, `electrodynamics:deepslateorethorium` Deepslate Monazite | block | 8 | Mining 55; Act 8 tool tier | mining 55 | datapack; Monazite, (Ce,La,Th)PO4: Electrodynamics' thorium ore under the pack's name (one_name). Ian, 2026-12-13 (#2782): thorium comes from monazite ore, scattered seldom (exile_ores:monazite: pockets of 4, one chunk … | Generates as stated (datapack); ore and biome audits pass. |
+| `electrodynamics:orethorium` Monazite, `electrodynamics:deepslateorethorium` Deepslate Monazite | block | 8 | Mining 55; Act 8 tool tier | mining rating 55 | datapack; Monazite, (Ce,La,Th)PO4: Electrodynamics' thorium ore under the pack's name (one_name). Ian, 2026-12-13 (#2782): thorium comes from monazite ore, scattered seldom (exile_ores:monazite: pockets of 4, one chunk … | Generates as stated (datapack); ore and biome audits pass. |
 
 ### hide (1)
 

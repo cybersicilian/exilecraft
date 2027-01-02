@@ -56,7 +56,7 @@ take, so a gun fed by it is the first weapon it can't drain.
 - **The cell** (`exile_core:charge_cell`, Exile Core `gear/ChargeCells`, rules in exile-rules `ChargeCell`) holds
   20,000 FE, forty shots of 500 FE. It is an FE item that only takes charge in: any item charger fills it (Crafts &
   Additions' tesla coil over a depot, in a second at most), and nothing drains it as a battery. A spent cell is kept.
-  Act 3, Engineering 15 at the workbench: a capacitor, a copper wire and three brass sheets.
+  At the Act 3 workbench, combine a capacitor, a copper wire and three brass sheets.
 - **Where it rides.** No new worn slot: a cell is `#curios:bullets`, so it sits in a bullet slot (or the bag) and the
   ammo crate takes it like a box of rounds.
 - **What fires it.** A gun built with a **Coil barrel** (docs/gun-forms.md; `"feed": "cells"` on the form) loads from

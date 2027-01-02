@@ -17,7 +17,7 @@ alloy); no structure loot, no gear. Worldgen: Railways Untold's track network, S
 
 | Act | Vehicles | Weapons and defense |
 | --- | --- | --- |
-| 0-2 | Core carts (hook, #30); locometal and smokestack decor (iron); the Paraglider (Act 0, loom, Tailoring 5) and its updrafts | |
+| 0-2 | Core carts (hook, #30); locometal and smokestack decor (iron); the Paraglider (Act 0, loom) and its updrafts | |
 | 3 | Physics assembler (bronze) opens built vehicles: wheels, rubber tires, steering, portable engines, springs, winches, propellers and boats, navigation table (Exploration 30), ballast | Artillery: mounts and carriages need bronze; log, wrought iron, cast iron and bronze cannons, solid shot, grapeshot, mortar, smoke, powder charges, basic fuzes; basic guardian beam turret |
 | 4 | Borehead and rock cutting wheel (steel): the skid steer and excavator, whose driver earns Mining for what they dig (#2608); hot-air balloons (steel burner); jetpack hover pack; sensors and Create-link receivers (wiring Act 4) | Steel: built-up cannons, screw breeches, autocannons (steel spring wire), HE, AP, shrapnel and fluid shells, nitro, proximity fuzes |
 | 5 | Trains: Steam 'n' Rails, Train Parts, Bells & Whistles, bogeys, navigator, catenary masts; gyroscopic autopilot (smart propeller, gimbal); docking | Nethersteel cannons; advanced turret (elder guardian, 10 targets) |
@@ -337,7 +337,7 @@ GameTest never ran. This pass finishes the recipes and the ladder:
 Ian: "add basic vehicles like carts and wheelbarrows please, especially in towns". Carts were in (AstikorCarts, above);
 what was missing was the smallest one and any vehicle in a town.
 
-- **The wheelbarrow** (`exile_core:wheelbarrow`, Act 0, Construction 1 at the carpentry bench: planks, sticks, one
+- **The wheelbarrow** (`exile_core:wheelbarrow`, Act 0, at the carpentry bench: planks, sticks, one
   Astikor wheel; eleven woods on one item, the wood a data component). Built on Astikor's drawn-vehicle physics
   (`compat/astikor`, loaded only with the mod), turned round: it stands ahead of whoever pushes it, faces their way,
   and is solid only when parked. Hitch and let go with Astikor's cart key. **Its verb is the tip**: nine slots that take
@@ -364,7 +364,7 @@ what was missing was the smallest one and any vehicle in a town.
 ## Paragliders (2026-11-29)
 
 Ian: "Paraglider early, cut glider". Paragliders replaces the Ornithopter Glider as the one glider.
-- **Glider**: Act 0 at the loom (Tailoring 5) from wool, wooden rods, string and leather. Durability 0. The Leaf Glider
+- **Glider**: Act 0 at the loom from wool, wooden rods, string and leather. Durability 0. The Leaf Glider
   (was Deku Leaf) is its cosmetic twin, swapped with any leaves.
 - **One stamina wheel**: Exile Core's meter. Paraglider and ParCool (`stamina_type = "exile_core:stamina"`) spend from
   it, scaled 0.1, so Agility's discount and the Ledger's STAMINA picks cover gliding and parkour. Gliding costs about

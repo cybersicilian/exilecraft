@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:mcwpaintings_variants` Macaw's painting variants | mechanic | 0 | Vanilla's painting (planks and wool at the carpentry bench) | exile:carpentry_bench, construction 1 | none; #570: the mod adds painting variants only (no blocks or items); they come up when a painting is placed | Obtainable from Act 0 at exile:carpentry_bench with Construction 1; made of pack materials, no vanilla gear. |
+| `mechanic:mcwpaintings_variants` Macaw's painting variants | mechanic | 0 | Vanilla's painting (planks and wool at the carpentry bench) | exile:carpentry_bench, construction rating 1 | none; #570: the mod adds painting variants only (no blocks or items); they come up when a painting is placed | Obtainable from Act 0 at exile:carpentry_bench at any skill level; made of pack materials, no vanilla gear. |

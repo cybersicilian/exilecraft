@@ -22,7 +22,7 @@ Nightly .11 uses the existing Chemist’s Bench. Start the client and server wit
 | Pulse | Lightning rod on the shelf, tier 3 and an idle powered adjacent electrolysis cell | Each exposure draws one native cell tick. No borrowing during a batch. |
 | Pulse Contact | One plain redstone, a touching conductor and an aligned quartz pillar | This uses the exact contact path shared with natural spell hits. Try wax and a rotated pillar. |
 | Infuse | Tier 2, a school-tuned shard on the shelf and five Resonance | Compare schools and insufficient power. No spell or exclusive job comes from a prediction. |
-| Separate | Tier 3, Chemistry 45, sealed vessel, lens and electrical apparatus | In the End, one ender pearl followed by one prismium dust tests an unidentified line. A successful isolation adds Veil Trace to the observer’s Chart. Material outside the trace stays spent. |
+| Separate | Tier 3, sealed vessel, lens and electrical apparatus | In the End, one ender pearl followed by one prismium dust tests an unidentified line. A successful isolation adds Veil Trace to the observer’s Chart. Material outside the trace stays spent. |
 | Process | Piston for grinding, a sealed heated vessel for melting, cooling for casting, water for dissolving | The same reference survives each supported phase change. Try a hot standalone idle retort with a solution and a cold one with a gas. |
 | Bond | A bare eligible Tinkers head on a tool in hand and a solid glass, brick or fired specimen offhand | A separate validated bond uses one facing. Check actual cutting, swap, eligible salvage and reassembly. |
 

@@ -369,24 +369,22 @@ and mods per station, with a default station for the rest. A recipe crafts only 
 (`exile_core:hand`, also any vanilla crafting menu, via `CraftingMenuStationMixin`) makes the recipes named for it
 plus any one-ingredient recipe nothing names. The vanilla crafting table no longer opens; it is a part, made on a stump.
 
-A few recipes belong to a skill, not their station: `data/<ns>/exile/recipe_skills/*.json` (`RecipeSkills`) names
-recipes (ids or globs) with a skill, a level and optionally XP per craft. The level is soft (`ReachRules` in
-`libs/exile-rules`; soft by default, progression README rule 12): below it each craft may botch, spending the set
-for nothing but the XP, 6% a level short up to 60%, for players and station workers alike; `"hard": true` refuses it
-below the level instead, with a line saying what it needs. Recipes a rule names train its skill instead of the
-station's (its `xp`, or the station's per-ingredient XP). Opt-in, recipe by recipe: the ledger's skill and level
-columns are not enforced here. Grafting (`fruitsdelight:graft/*`, Farming 10, #696) was the first; the pacing keys
-(`recipe_skills/pacing/`, written by `tools/progression/pacing.py`) are the rest.
+An entry in `data/<ns>/exile/recipe_skills/*.json` selects the skill a recipe trains. Match recipe IDs
+or globs, set the practice rating in `level` and optionally set `xp` per craft. By default, the station
+pays XP per ingredient. Practice can improve grade and spare yield. A valid pattern returns its output
+at every level in a player’s hands, at a staffed station and under power. Pacing data lives under
+`recipe_skills/pacing/`. See [Production and Practice](../../docs/progression/README.md#production-and-practice).
+
 Picking pays too: a `"use"` entry in `exile/skill_xp` pays when a right-click changes a block in the named state
 (fruit on leaves, a ripe bush), and breaking it pays nothing.
 
 ### Big grids (issue #700)
 
 The stump is one `StationKind` of the grid station block (`CraftingStumpBlock`, `CraftingStumpBlockEntity`; one block
-entity type for all). The others are the workbench (4x4, Act 1, made on a stump), the engineering bench (5x5, Act 4, a
-4x4 recipe made at the workbench) and the grand assembly table (6x6, Act 7, a 5x5 recipe made at the engineering
-bench). Each grows from its 2x2 by bought cells exactly as the stump does; cell costs per ring are in its station file
-(ring 4 silver, ring 5 gold, ring 6 diamond coins). Each also makes the smaller stations' recipes (`"also"`).
+entity type for all). Start a Workbench in a joinery with a Carpenter's Table for 4×4, use the Engineering
+Bench for 5×5 and form the Grand Assembly for 6×6. Each new cell must touch a fitted cell. Station
+data sets the price in gem beads. The station owns its fittings. Removing a physical part can put a
+ring out of use until that part is restored. Players share the fitted cells regardless of training.
 
 Recipes up to 6x6 are `exile_core:shaped` (`GridShapedRecipe`: vanilla's shaped JSON with that type; NeoForge's
 pattern limit is raised to 6x6 in `CraftingRegistry.init`). A recipe's ring is its longer side
@@ -394,7 +392,7 @@ pattern limit is raised to 6x6 in `CraftingRegistry.init`). A recipe's ring is i
 (`StationKind.forRing`), unless its file's station is big enough. The Ledger draws them on a `side` x `side` page per station
 (`StationPages.Grid.side`). `BigGridGameTest` covers parsing, routing and a placed workbench. Retooled third-party
 recipes come from `tools/progression/big_recipes.py`, which also writes each one's Create mechanical-crafting mirror.
-Not yet: multiblock caps, skill-level and part gates on rings 4-6, and drawn art (#723).
+`BenchTierGameTest` covers a new builder and a second operator sharing the largest fitted pattern.
 
 ## Recipe rules (2026-11-29)
 

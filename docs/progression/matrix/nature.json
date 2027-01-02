@@ -12,7 +12,7 @@
           "takes": [
             {"from": "mysticalagriculture:resource_crops", "via": "host", "what": "the infusion altar, grist and farmland"},
             {"from": "oritech:machines", "via": "material", "what": "a Prometheum ingot per Insanium"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Farming 75"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Farming practice for grist recipes"}
           ]}
       }
     },
@@ -93,7 +93,7 @@
             {"from": "complicated_bees:products", "via": "part", "what": "beeswax, royal jelly and pollen for the panels"},
             {"from": "alloyed:alloys", "via": "material", "what": "The rain shield takes #c:plates/bronze."},
             {"from": "createaddition:power", "via": "power", "what": "FE for the energy cell"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Farming, Engineering"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Farming and Engineering practice on the hive and its fittings"}
           ]},
         "products": {"name": "Combs, wax, honey, propolis, royal jelly, silk", "pillar": "make", "act": 2,
           "role": "Combs pressed on the Create press into beeswax, honey, propolis, royal jelly and silk, the pack's source of wax and a second source of honey and string.",
@@ -134,7 +134,7 @@
           "role": "Essence seeds that grow materials on farmland: the first renewable source of ores and materials, opened at Act 7 with the other infinite sources.",
           "leaf": "A source: its essences go back into its own seeds and the materials they make.",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "Farming"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Farming practice for grist recipes"},
             {"from": "minecraft:farming", "via": "place", "what": "farmland and crops"},
             {"from": "ae2:certus", "via": "material", "what": "certus quartz in star grit and sifted grist; fluix in fine grist and the growth accelerator"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel in the infusion altar, pedestals, accelerator and harvester"}
@@ -153,7 +153,7 @@
           "role": "The maple wood set, a warm orange wood of its own, and the sappy maple log tapped with a bottle: the pack's one tree sap.",
           "takes": [
             {"from": "autumnity:biomes", "via": "place", "what": "maple forests"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Logging (#minecraft:logs) and Construction at the carpentry bench"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Logging for logs and Construction practice at the carpentry bench"}
           ]},
         "food": {"name": "Foul berries, maple syrup, pumpkin bread and foul soup", "pillar": "survive", "act": 1,
           "role": "Autumn foods: maple syrup (the pack's one syrup, the topping for Supplementaries' pancakes), pumpkin bread, and foul berries whose Foul Taste lets you eat past full.",

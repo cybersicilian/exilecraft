@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `ballastmod:ballast_stones` Ballast Stones | block | 3 | Engineering 15; cobblestone | exile:masonry_table, engineering 15 | none; Place ballast opposite heavy cargo. The first layer adds two mass units and each extra layer adds one. | Obtainable from Act 3 at exile:masonry_table with Engineering 15; made of pack materials, no vanilla gear. |
+| `ballastmod:ballast_stones` Ballast Stones | block | 3 | Cobblestone | exile:masonry_table, engineering rating 15 | none; Place ballast opposite heavy cargo. The first layer adds two mass units and each extra layer adds one. | Obtainable from Act 3 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |

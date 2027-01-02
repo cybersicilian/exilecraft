@@ -18,7 +18,7 @@ Not cited by the ladder or problems.json.
 ## Automated checks
 
 - CI: `build.py --check` (row format, the map), `check_ladder.py --check` (ladder `by` refs), `recipe_rules.py check` (cut and recipe rows), `packwiz_hash.py --check`.
-- GameTests (own tree, or naming `dndecor:`): **none**.
+- GameTests (own tree, or naming `dndecor:`): `SignalWireGameTest`.
 - Not in CI: `regen.sh --check` (pacing, holes, bench, duplicate recipes, roles), the boot test.
 
 ## Balance flags
@@ -33,43 +33,43 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `dndecor:*andesite*` | block | 0 | Needs andesite (Act 0) | exile:masonry_table, construction 1 | none | Obtainable from Act 0 at exile:masonry_table with Construction 1; made of pack materials, no vanilla gear. |
-| `dndecor:*copper*`, `dndecor:*copper_floor` | block | 0 | Needs copper (Act 0) | exile:masonry_table, construction 1 | none | Obtainable from Act 0 at exile:masonry_table with Construction 1; made of pack materials, no vanilla gear. |
-| `dndecor:*dolomite*` | block | 0 | Needs diorite smelted (Act 0) | exile:masonry_table, construction 1 | none | Obtainable from Act 0 at exile:masonry_table with Construction 1; made of pack materials, no vanilla gear. |
-| `dndecor:*gabbro*` | block | 0 | Needs granite smelted (Act 0) | exile:masonry_table, construction 1 | none | Obtainable from Act 0 at exile:masonry_table with Construction 1; made of pack materials, no vanilla gear. |
-| `dndecor:*cut_*`, `dndecor:*layered_*`, `dndecor:*_pillar` | block | 0 | Needs stone (Act 0) | exile:masonry_table, construction 1 | none | Obtainable from Act 0 at exile:masonry_table with Construction 1; made of pack materials, no vanilla gear. |
-| `dndecor:*_small_*_tiles` | block | 0 | Needs stone and dye | exile:masonry_table, construction 1 | none | Obtainable from Act 0 at exile:masonry_table with Construction 1; made of pack materials, no vanilla gear. |
-| `dndecor:*_velvet_block` | block | 0 | Needs wool (Act 0) | exile:masonry_table, construction 1 | none | Obtainable from Act 0 at exile:masonry_table with Construction 1; made of pack materials, no vanilla gear. |
-| `dndecor:*` Design n' Decor | block | 1 | Metal, stone or dye at the masonry table or the stonecutter, Construction 5 | exile:masonry_table, construction 5 | none; Colour skins of Create parts (cogwheels, flywheels, fans, crushing wheels, millstones, display boards) are looks, not new machines; Coverage (#1403): colour skins in the 16 vanilla colours (the 16 Dye Depot colour… | Obtainable from Act 1 at exile:masonry_table with Construction 5; made of pack materials, no vanilla gear. |
-| `dndecor:*_frontlight` | block | 1 | Needs a luminant (glow ink, Act 1) or prismarine or a blaze rod; data pack override (#1652) | exile:masonry_table, construction 5 | datapack; Metal rows below win where the metal opens later | Obtainable from Act 1 at exile:masonry_table with Construction 5; made of pack materials, no vanilla gear. |
-| `dndecor:andesite_lamp` Andesite Lamp | block | 1 | Needs andesite (Act 1) | exile:masonry_table, construction 5 | none; Split from dndecor:*andesite*: its materials open at Act 1 (#2512) | Obtainable from Act 1 at exile:masonry_table with Construction 5; made of pack materials, no vanilla gear. |
-| `dndecor:copper_lamp` Copper Lamp | block | 1 | Needs copper (Act 1) | exile:masonry_table, construction 5 | none; Split from dndecor:*copper*: its materials open at Act 1 (#2512); copper fitting: stays bright, no patina stages (weathering, #1490 default 2026-12-10: only copper surfaces age; Ian may overrule) | Obtainable from Act 1 at exile:masonry_table with Construction 5; made of pack materials, no vanilla gear. |
+| `dndecor:*andesite*` | block | 0 | Needs andesite (Act 0) | exile:masonry_table, construction rating 1 | none | Obtainable from Act 0 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `dndecor:*copper*`, `dndecor:*copper_floor` | block | 0 | Needs copper (Act 0) | exile:masonry_table, construction rating 1 | none | Obtainable from Act 0 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `dndecor:*dolomite*` | block | 0 | Needs diorite smelted (Act 0) | exile:masonry_table, construction rating 1 | none | Obtainable from Act 0 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `dndecor:*gabbro*` | block | 0 | Needs granite smelted (Act 0) | exile:masonry_table, construction rating 1 | none | Obtainable from Act 0 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `dndecor:*cut_*`, `dndecor:*layered_*`, `dndecor:*_pillar` | block | 0 | Needs stone (Act 0) | exile:masonry_table, construction rating 1 | none | Obtainable from Act 0 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `dndecor:*_small_*_tiles` | block | 0 | Needs stone and dye | exile:masonry_table, construction rating 1 | none | Obtainable from Act 0 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `dndecor:*_velvet_block` | block | 0 | Needs wool (Act 0) | exile:masonry_table, construction rating 1 | none | Obtainable from Act 0 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `dndecor:*` Design n' Decor | block | 1 | Metal, stone or dye at the masonry table or the stonecutter | exile:masonry_table, construction rating 5 | none; Colour skins of Create parts (cogwheels, flywheels, fans, crushing wheels, millstones, display boards) are looks, not new machines; Coverage (#1403): colour skins in the 16 vanilla colours (the 16 Dye Depot colour… | Obtainable from Act 1 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `dndecor:*_frontlight` | block | 1 | Needs a luminant (glow ink, Act 1) or prismarine or a blaze rod; data pack override (#1652) | exile:masonry_table, construction rating 5 | datapack; Metal rows below win where the metal opens later | Obtainable from Act 1 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `dndecor:andesite_lamp` Andesite Lamp | block | 1 | Needs andesite (Act 1) | exile:masonry_table, construction rating 5 | none; Split from dndecor:*andesite*: its materials open at Act 1 (#2512) | Obtainable from Act 1 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `dndecor:copper_lamp` Copper Lamp | block | 1 | Needs copper (Act 1) | exile:masonry_table, construction rating 5 | none; Split from dndecor:*copper*: its materials open at Act 1 (#2512); copper fitting: stays bright, no patina stages (weathering, #1490 default 2026-12-10: only copper surfaces age; Ian may overrule) | Obtainable from Act 1 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
 
 ### gate (14)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `dndecor:*_crushing_wheel` | block | 1 | Needs a Create crushing wheel (Act 1) | exile:masonry_table, construction 5 | none | Cannot be had before Needs a Create crushing wheel (Act 1) at exile:masonry_table with Construction 5. |
-| `dndecor:*_millstone` | block | 1 | Needs a Create millstone (Act 1) | exile:masonry_table, construction 5 | none | Cannot be had before Needs a Create millstone (Act 1) at exile:masonry_table with Construction 5. |
-| `dndecor:*brass*` | block | 1 | Needs brass (Act 1) | exile:masonry_table, construction 5 | none | Cannot be had before Needs brass (Act 1) at exile:masonry_table with Construction 5. |
-| `dndecor:*iron*` | block | 1 | Needs iron (Act 1) | exile:masonry_table, construction 5 | none | Cannot be had before Needs iron (Act 1) at exile:masonry_table with Construction 5. |
-| `dndecor:*zinc*` | block | 1 | Needs zinc (Act 1) | exile:masonry_table, construction 5 | none | Cannot be had before Needs zinc (Act 1) at exile:masonry_table with Construction 5. |
-| `dndecor:amethyst_crushing_wheel` Amethyst Crushing Wheel | block | 2 | Needs a Create crushing wheel (Act 2) | exile:masonry_table, construction 10 | none; Split from dndecor:*_crushing_wheel: its materials open at Act 2 (#2512) | Cannot be had before Needs a Create crushing wheel (Act 2) at exile:masonry_table with Construction 10. |
-| `dndecor:amethyst_millstone` Amethyst Millstone | block | 2 | Needs a Create millstone (Act 2) | exile:masonry_table, construction 10 | none; Split from dndecor:*_millstone: its materials open at Act 2 (#2512) | Cannot be had before Needs a Create millstone (Act 2) at exile:masonry_table with Construction 10. |
-| `dndecor:*gold*` | block | 2 | Needs gold (Act 2) | exile:masonry_table, construction 10 | none | Cannot be had before Needs gold (Act 2) at exile:masonry_table with Construction 10. |
-| `dndecor:*container` | block | 3 | Needs a Create item vault (Act 3) | exile:masonry_table, construction 15 | none | Cannot be had before Needs a Create item vault (Act 3) at exile:masonry_table with Construction 15. |
-| `dndecor:*basalt*` | block | 4 | Needs basalt (Act 4) | exile:masonry_table, construction 22 | none | Cannot be had before Needs basalt (Act 4) at exile:masonry_table with Construction 22. |
-| `dndecor:*blackstone*` | block | 4 | Needs blackstone (Act 4) | exile:masonry_table, construction 22 | none | Cannot be had before Needs blackstone (Act 4) at exile:masonry_table with Construction 22. |
-| `dndecor:*netherrack*` | block | 4 | Needs netherrack (Act 4) | exile:masonry_table, construction 22 | none | Cannot be had before Needs netherrack (Act 4) at exile:masonry_table with Construction 22. |
-| `dndecor:*scorchia*` | block | 4 | Needs scorchia | exile:masonry_table, construction 22 | none | Cannot be had before Needs scorchia at exile:masonry_table with Construction 22. |
-| `dndecor:*netherite*` | block | 5 | Needs netherite (Act 5) | exile:masonry_table, construction 30 | none | Cannot be had before Needs netherite (Act 5) at exile:masonry_table with Construction 30. |
+| `dndecor:*_crushing_wheel` | block | 1 | Needs a Create crushing wheel (Act 1) | exile:masonry_table, construction rating 5 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*_millstone` | block | 1 | Needs a Create millstone (Act 1) | exile:masonry_table, construction rating 5 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*brass*` | block | 1 | Needs brass (Act 1) | exile:masonry_table, construction rating 5 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*iron*` | block | 1 | Needs iron (Act 1) | exile:masonry_table, construction rating 5 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*zinc*` | block | 1 | Needs zinc (Act 1) | exile:masonry_table, construction rating 5 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:amethyst_crushing_wheel` Amethyst Crushing Wheel | block | 2 | Needs a Create crushing wheel (Act 2) | exile:masonry_table, construction rating 10 | none; Split from dndecor:*_crushing_wheel: its materials open at Act 2 (#2512) | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:amethyst_millstone` Amethyst Millstone | block | 2 | Needs a Create millstone (Act 2) | exile:masonry_table, construction rating 10 | none; Split from dndecor:*_millstone: its materials open at Act 2 (#2512) | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*gold*` | block | 2 | Needs gold (Act 2) | exile:masonry_table, construction rating 10 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*container` | block | 3 | Needs a Create item vault (Act 3) | exile:masonry_table, construction rating 15 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*basalt*` | block | 4 | Needs basalt (Act 4) | exile:masonry_table, construction rating 22 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*blackstone*` | block | 4 | Needs blackstone (Act 4) | exile:masonry_table, construction rating 22 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*netherrack*` | block | 4 | Needs netherrack (Act 4) | exile:masonry_table, construction rating 22 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*scorchia*` | block | 4 | Needs scorchia | exile:masonry_table, construction rating 22 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `dndecor:*netherite*` | block | 5 | Needs netherite (Act 5) | exile:masonry_table, construction rating 30 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
 
 ### recipe (17)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `recipe:dndecor:*` | recipe | 1 | Create metals by c: tag |  | datapack; create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them | Old recipe gone; the new one (datapack) works, not before Act 1. |
-| `recipe:dndecor:dye_blowing/*/container`, `recipe:dndecor:dye_blowing/*/solid_container`, `recipe:dndecor:dye_blowing/*/cogwheel`, `recipe:dndecor:dye_blowing/*/large_cogwheel`, `recipe:dndecor:dye_blowing/*/industrial_cogwheel`, `recipe:dndecor:dye_blowing/*/large_industrial_cogwheel`, `recipe:dndecor:dye_blowing/*/flywheel`, `recipe:dndecor:dye_blowing/*/large_fan`, `recipe:dndecor:dye_blowing/*/dark_metal_block`, `recipe:dndecor:dye_blowing/*/dark_metal_plating`, `recipe:dndecor:dye_blowing/*/display_board`, `recipe:dndecor:dye_blowing/*/large_metal_girder`, `recipe:dndecor:dye_blowing/*/sheet_metal`, `recipe:dndecor:dye_blowing/*/small_deepslate_tiles`, `recipe:dndecor:dye_blowing/*/stone_metal`, `recipe:dndecor:dye_blowing/*/velvet_block` | recipe | 1 | Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing) | create:encased_fan, engineering 5 | datapack | Old recipe gone; the new one (datapack) works at create:encased_fan with Engineering 5, not before Act 1. |
+| `recipe:dndecor:*` | recipe | 1 | Create metals by c: tag |  | datapack; create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them | Check the replacement (datapack) at levels 1 and 99 with Act 1 stock. |
+| `recipe:dndecor:dye_blowing/*/container`, `recipe:dndecor:dye_blowing/*/solid_container`, `recipe:dndecor:dye_blowing/*/cogwheel`, `recipe:dndecor:dye_blowing/*/large_cogwheel`, `recipe:dndecor:dye_blowing/*/industrial_cogwheel`, `recipe:dndecor:dye_blowing/*/large_industrial_cogwheel`, `recipe:dndecor:dye_blowing/*/flywheel`, `recipe:dndecor:dye_blowing/*/large_fan`, `recipe:dndecor:dye_blowing/*/dark_metal_block`, `recipe:dndecor:dye_blowing/*/dark_metal_plating`, `recipe:dndecor:dye_blowing/*/display_board`, `recipe:dndecor:dye_blowing/*/large_metal_girder`, `recipe:dndecor:dye_blowing/*/sheet_metal`, `recipe:dndecor:dye_blowing/*/small_deepslate_tiles`, `recipe:dndecor:dye_blowing/*/stone_metal`, `recipe:dndecor:dye_blowing/*/velvet_block` | recipe | 1 | Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing) | create:encased_fan, engineering rating 5 | datapack | Check the replacement (datapack) at create:encased_fan at levels 1 and 99 with Act 1 stock. |
 
 ### merge (17)
 

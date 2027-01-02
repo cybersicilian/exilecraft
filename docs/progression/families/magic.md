@@ -19,8 +19,8 @@ The act-by-act pass of design against build is [../magic-by-act.md](../magic-by-
 
 | Act | What opens |
 | --- | --- |
-| 1 | Inscription table and scroll forge (brass, Arcana 5); scrolls (pages); common ink in a Create mixer; evocation (bell shard or brass sheet) and lightning (bottle o' lightning or redstone) schools; arcane cloth (loom) |
-| 2 | Ironbound Tome (the Field tome stand-in, silver, Tailoring 10); uncommon ink (silver); ice, nature (spore blossom), holy (divine pearl) schools; ward rings in silver; evoker fort, ice spider den, icebreaker, mangrove hut, mountain tower |
+| 1 | Inscription table and scroll forge (brass); scrolls (pages); common ink in a Create mixer; evocation (bell shard or brass sheet) and lightning (bottle o' lightning or redstone) schools; arcane cloth (loom) |
+| 2 | Ironbound Tome (the Field tome stand-in, silver); uncommon ink (silver); ice, nature (spore blossom), holy (divine pearl) schools; ward rings in silver; evoker fort, ice spider den, icebreaker, mangrove hut, mountain tower |
 | 3 | Rare ink (lapis); Liquid Resonance (interim: amethyst + lapis in a heated mixer); printer |
 | 4 | Fire school (blaze rod); blaze enchanter, enchanting templates (spout), grindstone; pyromancer tower, ancient battleground |
 | 5 | Grimoire stand-in (Enchanted Spell Book, cobalt); epic ink (cobalt, superheated); blood school; the Dead King (catacombs) and Tyros (Nether citadel); blaze forger, gem cutter |

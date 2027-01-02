@@ -41,19 +41,18 @@ Part of the [master list](../README.md). CORE, RULES, COREDATA as in [progressio
 
 - **Where:** `CORE/crafting/` (`CraftingStumpBlockEntity`, `RecipeRack`, `StumpWork`, `TierWork`, `TrayWork`,
   `tier/Workrooms`); `COREDATA/stations/{crafting_stump,workbench,engineering_bench,grand_assembly_table,hand,prep_table,
-  arcana_bench}.json`; `station_ladders/joinery.json`; `RULES/station/`, `CraftGrid`, `recipes/ReachRules`.
+  arcana_bench}.json`; `station_ladders/joinery.json`; `RULES/station/`, `CraftGrid` and `RecipeSkills`.
 - **Checks:** GameTests `BenchTierGameTest`, `StumpWoodsGameTest`, `StumpWorkGameTest`, `RecipeRackGameTest`,
   `BenchShelfGameTest`, `BigGridGameTest`, `StationCoverageGameTest`, `CarpenterShopGameTest`, `ArcanaStudyGameTest`,
-  `StationXpGameTest`; JUnit `StationLadderTest`, `CraftGridTest`, `ReachRulesTest`, `BoardGridTest`.
+  `StationXpGameTest`; JUnit `StationLadderTest`, `CraftGridTest`, `BoardGridTest`.
 - **Test criteria:** a tier drops when a part or the workroom is missing; inlaid cells past a tier's ring sit idle; a
-  crafter below the level gets a lower grade and botches; upgrading in place keeps tray, shelf and facing. Gaps: rack
+  level 1 and level 99 both produce the recipe’s output. Practice improves grade and bonus yield. Upgrading in place keeps tray, shelf and facing. Gaps: rack
   look (#1737, #1874), ladder follow-ups (#2136), vanilla blocks folded into stations (#2153).
-- **Balance criteria:** cell costs ring 3 = 3 garnet beads, ring 4 = 2 topaz, ring 5 = 2 sapphire, ring 6 = 1 diamond;
+- **Balance criteria:** cell costs ring 3 = 10 garnet beads at the stump and 3 on the joinery ladder, ring 4 = 2 topaz, ring 5 = 2 sapphire, ring 6 = 1 diamond;
   XP per ingredient stump 0.5, workbench 0.75, engineering bench 1.0, grand table 1.25, prep table 0.5, arcana bench
-  1.0; reach 4 blocks; batch cap 256; rack 120 cards, 64 sets. Ladder: tier 1 workbench Act 1 Construction 0 ring 3
-  Plain; tier 2 workbench in its joinery Act 2 Construction 20 ring 4 Fine (grindstone, workroom); tier 3 engineering
-  bench Act 4 Engineering 45 ring 5 Superior; tier 4 grand assembly table Act 7 Engineering 70 ring 6 Masterwork (press
-  and arm). Grade, botch and spare rules in [progression.md](progression.md) § 8.
+  1.0; reach 4 blocks; batch cap 256; rack 120 cards, 64 sets. The joinery starts with a 3×3 Workbench.
+  Fit a Carpenter’s Table in the workroom for 4×4, move to an Engineering Bench for 5×5 and form
+  the Grand Assembly for 6×6. See [Production and Practice](../../progression/README.md#production-and-practice).
 
 ## 3. Big-grid recipes and recipe rules
 
@@ -109,8 +108,8 @@ per block; fuel cap 16 x 3,200; 2.0 XP per ingot. Act 1, Smithing; coke from the
 `mods/exile-tinkers/README.md` L75-142. Checks: `ForgeGameTest`, `ForgeHeatGameTest`, `AssemblyGameTest`,
 `ViseGameTest`, `StationGameTest`, `WorktopWorkGameTest`, `GunAssemblyGameTest`, `GunFormsGameTest`, `TrimGameTest`,
 `PrefabGameTest`; `ForgingRulesTest`, `AssemblyRulesTest`, `GradingTest`; kits `forging`, `grindstone`. Forge heat
-rate 0.0123, cooling 0.00075, cold below 60; glows from 550; hardening 727. Tempering from level 45; strike 8 ticks;
-assembly up to 6 parts, 4 XP; vise 6 XP per seat; grindstone 8 cranks, 5 XP; fletching 4 arrows, 3 XP. Smithy ladder:
+rate 0.0123, cooling 0.00075, cold below 60; glows from 550; hardening 727. An early quench risks shock. The safe window grows with practice. Strike 8 ticks;
+assembly up to 6 parts, 4 XP; vise 6 XP per seat; grindstone 8 cranks, 5 XP; fletching 4 arrows, 3 XP. Smithy practice ratings by tier and Act follow.
 tier 1 Act 1 Smithing 0; 2 Act 3 at 25; 3 Act 5 at 50; 4 Act 7 at 75 (#2132, #1186). Grades and temper in
 [combat.md](combat.md) § 4.2. Tongs, purity, folding #300-#304.
 
@@ -157,7 +156,7 @@ tier 1 Act 1 Smithing 0; 2 Act 3 at 25; 3 Act 5 at 50; 4 Act 7 at 75 (#2132, #11
   `mods/exile-core/tools/alchemy_map/build.py --check`.
 - **Balance criteria:** fog rings at Alchemy 1, 20, 45, 70; path preview from 10; cauldron 3 thirds of water; drink
   flask 24 ticks, draught 32; splash radius 2.0, throw range 8; flask verbs keen 10%, thrift 20%; mortar cooldown 8
-  ticks; apothecary rack 60 cards, 12 marks; apothecary ladder Alchemy 0, 15, 40, 65 (Acts 0, 1, 3, 6).
+  ticks; apothecary rack 60 cards, 12 marks; apothecary practice ratings in Alchemy 0, 15, 40, 65 (Acts 0, 1, 3, 6).
 - **Status:** built, never seen in a client; #2108, #2109, #2134, #1219; flask body and two draughts placeholders; no
   still (#762, #1082).
 
@@ -202,7 +201,7 @@ circlet (3, Act 4); wheel Act 1, Gemcutting 1. **The lapidary wheel is not built
 `docs/dyes.md`, `dyes.json`; `CORE/paint/`, `vanity/dye/`, `workshop/TextileRoom`, `mixin/DyeVatMixin`;
 `mods/exile-wilderness/tools/gen_dye_plants.py`. CI `check_dyes.py`, `gen_dyes.py`; `PaintGameTest` (9), `DyeGameTest`
 (6), `TextileRoomGameTest`, `LoomXpGameTest`, `DyePlantsGameTest`. Dye vat 2 Tailoring XP; a dye act 3 Dyeing XP; rare
-dye plants by act at `dyes.md:119-125`; textile ladder Tailoring 0, 20, 45, 70. Wearable dye slots still a menu; no
+dye plants by act at `dyes.md:119-125`; textile ladder practice ratings in Tailoring 0, 20, 45, 70. Wearable dye slots still a menu; no
 spinning wheel, mordants, sewing or drying line (#1188, #985, #1809, #2135).
 
 ## 17. Explosives
@@ -223,7 +222,7 @@ popper 30/0; bomb fish 60/3. Snuffing pays 8 Bomb Squad XP; Siegecraft gates 10,
 
 `CORE/wiring/`, `docs/wiring-conduits.md`, `ledger/wiring.csv`, art `tools/textures/wire_conduits.py`. `WireGameTest`
 (6), `BreakerGameTest`, `MachineXpGameTest`; `WiringRulesTest`, `BreakerTest`, `EnergyUnitsTest`. 10,000 FE/t per
-connection; 1 FE = 100 J; 1 FE/t = 2,000 W; a craft gives 8 wires; Act 3; hardened facades Act 4 at Engineering 22.
+connection; 1 FE = 100 J; 1 FE/t = 2,000 W; a craft gives 8 wires; Act 3; hardened facades Act 4.
 Look unchecked (#1252); signal wiring #22; lasers #1104; pays no XP (#2145).
 
 ## 20. Automata
@@ -298,7 +297,7 @@ fade 2/4 ticks. **No checks.**
   `--check`. Waters (level / XP): river and lake 1/4, sea 30/8, lava 60/14, night storm 75/18, void 90 (Abyssal)/20,
   legendary 99/60; a species' first catch x5; crate 6 XP, others 2; releasing an undersized fish needs 45 and pays 3;
   traps hold 8 and refill every 6,000 ticks; night lines bite between 22,000 and 23,000; lure 64 uses; about one catch
-  in ten undersized. Tide's recipe keys are the one hard lock (`recipe_skills/tide.json`).
+  in ten undersized. Four obsidian fragments make one block and train Fishing (`recipe_skills/tide.json`).
 - **Critters and Bestiary** (`CORE/critters/`, `bestiary/`; `tools/guides/`): `CritterNetGameTest`,
   `CritterCatchGameTest`, `GildingGameTest`, `GiltGameTest`, `BestiaryGameTest`, `BugBibleGameTest`; `SpecimenTest`,
   `BestiaryEntryTest`, `SystemaTest`. Gilt brushing once per 24,000 ticks, brush 16 uses; net Act 0, Farming 1. The net

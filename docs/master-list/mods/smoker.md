@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `smoker:smoking_station` Smoking Station | block | 1 | Planks around a campfire with iron bars above and stone bricks below, Cooking 5 | exile:workbench, cooking 5 | datapack; Build a hearth behind the station. The wood affects the batch. Smoking keeps perishable food four times as long. | Old recipe gone; the new one (datapack) works at exile:workbench with Cooking 5, not before Act 1. |
+| `smoker:smoking_station` Smoking Station | block | 1 | Planks around a campfire with iron bars above and stone bricks below | exile:workbench, cooking rating 5 | datapack; Build a hearth behind the station. The wood affects the batch. Smoking keeps perishable food four times as long. | Check the replacement (datapack) at exile:workbench at levels 1 and 99 with Act 1 stock. |

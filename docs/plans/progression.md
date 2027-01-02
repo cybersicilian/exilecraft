@@ -113,7 +113,7 @@ Every cell that lands gets its node in the same change (`gen.py --check`). As st
 
 ## Rules this plan keeps
 
-- **Soft gates.** Hard locks only from skills and bosses; everything else may botch below its level, never refuse.
+- **Production and Practice.** Anyone can use a complete setup. Let precision, timing, materials and machinery carry the challenge. See [Rule 12](../progression/README.md#production-and-practice).
 - **A new kind of problem per act.** No act's new content is "more of the last act"; it answers the act's signature
   kind ([signatures.md](../progression/signatures.md)).
 - **Lean.** Each addition plugs into a system that exists; no new currencies, no XP or emerald rewards, one verb per

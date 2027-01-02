@@ -17,7 +17,7 @@ Not cited by the ladder or problems.json.
 ## Automated checks
 
 - CI: `build.py --check` (row format, the map), `check_ladder.py --check` (ladder `by` refs), `recipe_rules.py check` (cut and recipe rows), `packwiz_hash.py --check`.
-- GameTests (own tree, or naming `wildernature:`): **none**.
+- GameTests (own tree, or naming `wildernature:`): `BestiaryGameTest`.
 - Not in CI: `regen.sh --check` (pacing, holes, bench, duplicate recipes, roles), the boot test.
 
 ## Balance flags
@@ -32,9 +32,9 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `wildernature:beaver_dam`, `wildernature:burrow`, `wildernature:cassowary_meat`, `wildernature:cooked_cassowary_meat`, `wildernature:fish_oil`, `wildernature:hazelnut`, `wildernature:hazelnut_bush`, `wildernature:hollow_cache`, `wildernature:rotten_log`, `wildernature:termite_mound`, `wildernature:termite_mound_storage`, `wildernature:truffle`, `wildernature:woodmeal` | block, item | 0 | Act 0 fields, Exploration 1 | exploration 1 | none | Obtainable from Act 0 with Exploration 1; made of pack materials, no vanilla gear. |
+| `wildernature:beaver_dam`, `wildernature:burrow`, `wildernature:cassowary_meat`, `wildernature:cooked_cassowary_meat`, `wildernature:fish_oil`, `wildernature:hazelnut`, `wildernature:hazelnut_bush`, `wildernature:hollow_cache`, `wildernature:rotten_log`, `wildernature:termite_mound`, `wildernature:termite_mound_storage`, `wildernature:truffle`, `wildernature:woodmeal` | block, item | 0 | Act 0 fields, Exploration 1 | exploration rating 1 | none | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `mob:wildernature:beaver` Beaver, `mob:wildernature:boar` Boar, `mob:wildernature:cassowary` Cassowary, `mob:wildernature:dog` Dog, `mob:wildernature:minisheep` Minisheep, `mob:wildernature:squirrel` Squirrel, `mob:wildernature:swift_fox` Swift Fox, `mob:wildernature:termite` Termite | mob | 0 | Act 0 wilds |  | none | Obtainable from Act 0; made of pack materials, no vanilla gear. |
-| `wildernature:truffle_bag` Truffle Bag | block | 1 | Act 0 fields, Exploration 1; Mechanical Press + Basin (cold, Act 1) | create:mechanical_press, exploration 1 | none | Obtainable from Act 1 at create:mechanical_press with Exploration 1; made of pack materials, no vanilla gear. |
+| `wildernature:truffle_bag` Truffle Bag | block | 1 | Act 0 fields; Mechanical Press + Basin (cold, Act 1) | create:mechanical_press, exploration rating 1 | none | Obtainable from Act 1 at create:mechanical_press at any skill level; made of pack materials, no vanilla gear. |
 
 ### loot (2)
 

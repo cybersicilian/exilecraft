@@ -12,7 +12,7 @@ temperature, fermenting, pouring). The keg's loot table copies its contents, so 
 
 ## Act ladder
 
-| Act | Content | Station, skill |
+| Act | Content | Station and Practice Rating |
 | --- | --- | --- |
 | 1 | Keg, tankard, ice crate; beer, vodka, rice wine, mead, egg grog, strongroot ale, saccharine rum, pale jane, salty folly, bloody mary; flaxen cheese and its dishes (pizza, quiche, sandwich, pasta, soup, omelet); kimchi, kippers, pickled pickles, cocoa fudge, jams | keg / kitchen, Cooking 5; carpentry bench, Construction 5 |
 | 2 | Dread nog (ominous bottle) | keg, Cooking 10 |

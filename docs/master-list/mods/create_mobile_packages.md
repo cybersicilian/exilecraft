@@ -32,11 +32,11 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `create_mobile_packages:bee_port` Bee Port, `create_mobile_packages:drone_port`, `create_mobile_packages:mobile_packager` Mobile Packager, `create_mobile_packages:portable_stock_ticker` Portable Stock Ticker | item | 4 | Engineering 22; needs a packager or stock ticker (Act 4) | exile:workbench, engineering 22 | none; ring 4 recipe (#700) | Obtainable from Act 4 at exile:workbench with Engineering 22; made of pack materials, no vanilla gear. |
+| `create_mobile_packages:bee_port` Bee Port, `create_mobile_packages:drone_port`, `create_mobile_packages:mobile_packager` Mobile Packager, `create_mobile_packages:portable_stock_ticker` Portable Stock Ticker | item | 4 | Needs a packager or stock ticker (Act 4) | exile:workbench, engineering rating 22 | none; ring 4 recipe (#700) | Obtainable from Act 4 at exile:workbench at any skill level; made of pack materials, no vanilla gear. |
 
 ### config (2)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
 | `mechanic:robo_bee_delivery` | mechanic | 4 | Bee ports and packagers |  | config; Ports check a 256-block radius before sending to another port or a player on the network. | Config holds config after a boot. |
-| `create_mobile_packages:robo_bee` Robo Bee | item | 4 | Engineering 22; needs a packager or stock ticker (Act 4) | exile:workbench, engineering 22 | config; Load a Robo Bee Port with a bee and an addressed package. Hand launches leave the package with you. | Config holds config after a boot. |
+| `create_mobile_packages:robo_bee` Robo Bee | item | 4 | Needs a packager or stock ticker (Act 4) | exile:workbench, engineering rating 22 | config; Load a Robo Bee Port with a bee and an addressed package. Hand launches leave the package with you. | Config holds config after a boot. |

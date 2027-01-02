@@ -32,7 +32,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:ftbultimine:range` Ultimine | mechanic | 1 | Block cap from Mining: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64; never logs (Logging) or Foundry sto… | mining 10 | core-hook; Exile Core sets ftbultimine:max_blocks_modifier from Mining level (#932, rules UltimineRange); config max_blocks=3 is the floor | Obtainable from Act 1 with Mining 10; made of pack materials, no vanilla gear. |
+| `mechanic:ftbultimine:range` Ultimine | mechanic | 1 | Block cap from Mining: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64; never logs (Logging) or Foundry sto… | mining rating 10 | core-hook; Exile Core sets ftbultimine:max_blocks_modifier from Mining level (#932, rules UltimineRange); config max_blocks=3 is the floor | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 
 ### hide (1)
 

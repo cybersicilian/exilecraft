@@ -13,7 +13,7 @@
             {"from": "tconstruct:smeltery", "via": "material", "what": "cast metals for barrels and cores"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:engineering_bench makes the components"},
             {"from": "exile_tinkers:bridge", "via": "gate", "what": "the assembly bench lays the gun plan"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Smithing"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Smithing practice"},
             {"from": "create:processing", "via": "material", "what": "brass in the mechanical components"},
             {"from": "chemlib:elements", "via": "material", "what": "lead in bullets and the lead core"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel in clockwork components and the steel core (Act 4)", "optional": true}
@@ -36,7 +36,7 @@
             {"from": "create:processing", "via": "part", "what": "precision mechanisms and pressed sheets"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:engineering_bench for grenades"},
             {"from": "exile_tinkers:bridge", "via": "gate", "what": "the assembly bench lays the gun plan"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Smithing"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Smithing practice"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel nails and piercing gatling rounds"},
             {"from": "chemlib:elements", "via": "material", "what": "lead in gatling rounds"}
           ]}

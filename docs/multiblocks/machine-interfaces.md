@@ -27,7 +27,7 @@ The `minimum_grade` field sets the first permitted grade. Older drawings name it
 | 5 | Cobalt | Engineering Bench | 5×5 | 8 | `SRPRS/RR.RR/P...P/RR.RR/SRPRS` |
 | 8 | Duratium | Grand Assembly Table | 6×6 | 12 | `SRPPRS/RSRRSR/PR..RP/PR..RP/RSRRSR/SRPPRS` |
 
-In the first row W means planks, S stone and L leather. Metal grades use matching rods R, plates P and screws S. Dots mark empty places. File two rods for eight matching screws. A file can make rods from ingots before a rolling mill is available. A soft mallet also forms a Duratium plate. The Fine Workbench needs the joinery workroom and Carpenter's Table at Construction 20. The Engineering Bench requires Engineering 45 and the formed Grand Assembly requires Engineering 70. The joinery ladder and each recipe's Act both apply.
+In the first row W means planks, S stone and L leather. Metal grades use matching rods R, plates P and screws S. Dots mark empty places. File two rods for eight matching screws. A file can make rods from ingots before a rolling mill is available. A soft mallet also forms a Duratium plate. The Fine Workbench needs the joinery workroom and Carpenter's Table. Fit a 5×5 pattern at the Engineering Bench and a 6×6 pattern at a formed Grand Assembly Table. The joinery ladder and each recipe's Act both apply.
 
 ## Physical and Logical Ownership
 

@@ -90,8 +90,10 @@ def load() -> dict:
 def criterion(r: dict) -> str:
     """What a test must show for this row, from its change word."""
     at = f" at {r['station']}" if r["station"] else ""
-    making = bool(r["station"]) or r["change"] == "recipe"
-    lv = " at any skill level" if making else (f" with {r['skill'].title()} {r['level'] or 0}" if r["skill"] else "")
+    making = bool(r["station"]) or r["change"] == "recipe" or r.get("kind") == "recipe"
+    # Machine processes and in-world recipes can also have an empty station column.
+    # A rating alone never tells us that a part or activity is locked.
+    lv = " at any skill level" if making else ""
     act = f"Act {r['act']}" if _act(r["act"]) is not None else "its act"
     mech = _cell(r["mechanism"], 90)
     return {
@@ -114,7 +116,7 @@ def flags(r: dict, d: dict, first_sub_act: int | None) -> list[str]:
     out, act, lv = [], _act(r["act"]), _act(r["level"])
     live = r["change"] not in ("cut", "hide", "merge")
     if live and act is not None and lv is not None and act < 10 and lv > d["skill"][act + 1]:
-        out.append(f"{r['skill']} {lv} is past Act {act + 1}'s default level ({d['skill'][act + 1]}) for an Act {act} part")
+        out.append(f"{r['skill']} rating {lv} exceeds the Act {act + 1} reference ({d['skill'][act + 1]}) for an Act {act} part")
     if live and r["level"].strip() and not r["skill"]:
         out.append("level with no skill")
     sa = d["station_act"].get(r["station"])
@@ -182,7 +184,7 @@ def page(mod: str, rows: list[dict], d: dict) -> tuple[str, dict]:
             r = g[0]
             parts = ", ".join(f"`{x['item']}`" + (f" {_cell(x['name'], 40)}" if x["name"] and len(g) <= 12 else "") for x in g)
             kinds = ", ".join(sorted({x["kind"] for x in g if x["kind"]}))
-            rating = " rating " if r["level"] and (r["station"] or r["change"] == "recipe") else " "
+            rating = " rating " if r["level"] and r["skill"] else " "
             sk = ", ".join(x for x in (r["station"], f"{r['skill']}{rating}{r['level']}".strip()) if x)
             notes = sorted({x["notes"] for x in g if x["notes"]})
             mech = "; ".join(x for x in (r["mechanism"], f"→ {r['replaced_by']}" if r["replaced_by"] else "",
@@ -206,10 +208,12 @@ def index(stats: list[dict]) -> str:
          "- **Change words:** keep (stays as is, at its act), gate (locked behind the gate), recipe (recipe replaced), "
          "retag, config, loot, worldgen, hook (our code drives it), merge (folded into `replaced_by`), hide, cut.",
          "- **Test criterion:** what a GameTest, a check or a playthrough must show for the row.",
-         "- **Balance flags:** a skill level past the next act's default level (Act 0-10 defaults: "
-         "1, 5, 10, 15, 22, 30, 38, 46, 55, 65, 75); a level without a skill (a skill with no level is the convention: it earns XP, no level gate); a station that "
-         "arrives later than the part it makes; a part placed before its mod's first subsystem; a live part with no act; a "
-         "hook with no issue; a cut with no replacement; an unknown change word.",
+         "- **Skills:** Ratings describe the work. The Gate column lists requirements, including any limits on other activities. "
+         "Make each recipe at level 1 with the specified tools and stock. Test high skill for its benefits.",
+         "- **Balance flags:** a rating above the next Act's reference (Act 0–10 values are "
+         "1, 5, 10, 15, 22, 30, 38, 46, 55, 65, 75), a level without a skill, a station that "
+         "arrives later than the part it makes, a part placed before its mod's first subsystem, a live part with no Act, a "
+         "hook with no issue, a cut with no replacement or an unknown change word.",
          "- **GameTests** count a test in the mod's own tree (`mods/exile-core` for `exile_core`) and any test whose string "
          "literals name the mod's namespace; a test that reaches a mod only through our own items is not counted.", "",
          f"**{len(stats)} mods, {total} parts, {sum(s['flags'] for s in stats)} flags.**", "",

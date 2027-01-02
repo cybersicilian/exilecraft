@@ -12,7 +12,7 @@
             {"from": "alexsmobs:creatures", "via": "host", "what": "small sea creatures go in a tank"},
             {"from": "naturalist:animals", "via": "host", "what": "small sea creatures go in a tank"},
             {"from": "crittersandcompanions:animals", "via": "host", "what": "koi and the dumbo octopus"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Fishing 10"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Fishing practice for tanks"},
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench and the carpentry bench"},
             {"from": "fishofthieves:fish", "via": "host", "what": "a bucketed live fish keeps its colour variant in a tank"}
           ]}

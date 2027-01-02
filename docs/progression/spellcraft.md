@@ -57,7 +57,7 @@ The Resonant Art's rule holds: each verb has one owner, and anything that repeat
 | --- | --- | --- |
 | Compose a sentence | Ars' spell book, at Ars' screen | Nothing else composes. The book casts only within reach of a scribe's table, to try a sentence out: in the field you cast from a vessel |
 | Gate which words exist | The act: Ars' book tier and the school's reagent | Unchanged from the Ars family |
-| Gate how much you can say | Circles, from Channeling (cast) and Arcana (write) | Iron's ink rarity stays as a named spell's level, and sets its circle |
+| Cast a prepared spell | Channeling sets personal casting range | Iron's ink rarity stays as a named spell's level, and sets its circle |
 | Hold a spell to cast | Vessels: wand, staff, tome, scroll, sentry, construct core | The Magic tab's "spell cut into its focus" becomes the wand's deck |
 | Cast in order, combine casts | The deck runtime, on wands, staves and sentries | The Codex's "pages cast in sequence" (every wand does it now) |
 | Prepare a list and choose | Tomes (Iron's spellbooks, as the Field tome, Grimoire and Codex) | Iron's spell wheel is how you turn pages |
@@ -202,7 +202,7 @@ owners it has.
 | The CAD, whose assembly, core, socket and battery set its limits | Merge | Tinkers wands and staves: their parts set draw, capacity and recharge (§ 4). No battery: wands hold no mana of their own |
 | Psi energy, its own bar, overspending into your health | Merge | The one bar. Spending past it is overreach (§ 7), not a second pool |
 | Loopcasting, a spell that repeats while held | Merge | The Repeat logic card (Act 7) and staff charge |
-| Levels that unlock groups of pieces | Merge | Circles, from Channeling and Arcana (§ 3) |
+| Spell components | Merge | Book, school and discovered glyphs (§ 3) |
 | Colorizers | Merge | A spell's colour is its crystal's dope (chemistry-early.md) |
 | Exosuit sensors that cast when something happens to you | Cut | Ars' reactive enchantment is cut for the same reason; sentries and Rune traps cast without a hand (DESIGN-CALLS § "Psi and ChromatiCraft") |
 | Programs that tell a construct what to do | Merge | The construct core holds one card (§ 4) |
@@ -223,9 +223,9 @@ Every sentence, named card and deck has a circle from 1 to 9.
 - **A deck's circle** is its highest card's circle, plus one for each Twin, Triple, Trigger, Timer,
   Expiry, Branch, Seek or Repeat (and one per repetition past a Repeat's second), up to 9.
 - **Channeling sets the highest circle you can cast**: circle *n* at Channeling 12*n* − 11 (1, 13, 25, 37, 49, 61, 73,
-  85, 97). **Arcana sets the highest circle you can write** onto a card, on the same steps.
+  85, 97). A scribe can prepare a card beyond their personal casting range.
 - **The act sets which words exist** (book tier and school, as the Ars family does now: tier I at Act 3, II at 5,
-  III at 8). The act gates what you can say; the skills gate how much at once.
+  III at 8). Bring the necessary ingredients and use known glyphs.
 - Iron's ink rarities take Skyrim's tier names in the lang: Novice, Apprentice, Adept, Expert and Master.
 
 *Cost:* one pure function in `libs/exile-rules` with tests, and checks in Core on casting and on writing.
@@ -315,10 +315,10 @@ Tier I words are made at the scribe's table, as in Ars now. Everything above tha
 - **Unravelling** (Skyrim's disenchanting): break a found wand, card, sentry or scroll at the Arcana bench to learn
   the words and cards in it. The item is gone; the knowledge is yours.
   Built for Iron's scrolls (#1028, `compat/irons/ScrollUnravel`): use one on the bench and its spell goes on Iron's
-  learned list (Arcana's circle gate, a first's Arcana). Wands and staves too (#3042, `spellcraft/deck/WandUnravel`):
-  sneak-use one on the bench and it breaks; each card holding words you don't know yet, within your Arcana circle,
+  learned list (the first copy trains Arcana). Wands and staves too (#3042, `spellcraft/deck/WandUnravel`):
+  sneak-use one on the bench and it breaks; each card holding words you don't know yet
   is unravelled (Iron's spells to the learned list, Ars glyphs to the known-glyph list, through each mod's
-  `CardSource.teach`), and every other card (deck and logic cards, known words, cards beyond the circle) comes back.
+  `CardSource.teach`), and every other card (deck and logic cards, known words) comes back.
   A vessel with nothing new to teach stays whole, so your own wand can't be broken by mistake. A sentry is a block, not
   a vessel item (#3398): break it and its cards drop, and each unravels as a loose card does; a loose Ars parchment
   does not unravel on its own.
@@ -515,10 +515,10 @@ Exile Core's `spellcraft/` package carries the rules out in the world; each mod'
   Ars glyph whose act has come, the newly opened school weighted three to one), and Iron's library and bookshelf chests
   hold a tier I glyph one time in four. The town Scribe sells eight a day of the scrolls, glyphs and deck cards its town's act has opened (#549:
   `exile_commons` `profession_wares/scribe.json`, `world/ProfessionWares`; the town's act is the furthest-along player near it).
-- **Circles** (#552): `CircleGate` asks Channeling for casting and Arcana for writing, one circle over allowed
+- **Circles** (#552): `CircleGate` checks Channeling for personal casting, one circle over allowed
   (overreach, surges not yet), further refused with a cue. Iron's spellbook and imbued casts are
-  checked at Iron's pre-cast (scrolls are exempt: anyone can read one); Ars sentences at Ars' cast event; inscribing an
-  Iron's spell and copying a sentence at the scribe's table check Arcana. A named spell's circle comes from its Iron's
+  checked at Iron's pre-cast (scrolls are exempt: anyone can read one); Ars sentences at Ars' cast event.
+  A scribe can copy the spell for somebody else. A named spell's circle comes from its Iron's
   rarity at its level (`IronsCards.circle`), a sentence's from its glyph tiers and inflections (`ArsCards.circle`).
 - **The deck runtime** (#552, `spellcraft/deck/`): `DeckRuntime.play` reads the cards on a vessel, lets the rules'
   `Deck` draw one cast, refuses it when its circle is beyond Channeling, and walks the shot. `CastCards` spends a found scroll's charge only after its first successful play in a draw. A failed carrier cannot start a follow-up (#3843). Cards come through `CardSource` adapters: Ars written parchment is a sentence card (`compat/ars/ArsCards`,

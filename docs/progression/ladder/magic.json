@@ -16,7 +16,7 @@
       "materials": [
         "starglass"
       ],
-      "gate": "the Tolling Ring falls; brass buys the inscription table and scroll forge; Arcana 5",
+      "gate": "the Tolling Ring falls; brass buys the inscription table and scroll forge",
       "by": [
         "irons_spellbooks:scribing",
         "irons_spellbooks:spells",
@@ -32,7 +32,7 @@
             "saltpeter",
             "glass"
           ],
-          "gate": "the cauldron at the Forge (iron), Alchemy 5",
+          "gate": "the cauldron at the Forge (iron)",
           "by": [
             "exile_core:alchemy"
           ],
@@ -46,7 +46,7 @@
         "shardglass",
         "silver"
       ],
-      "gate": "the Splinter Matriarch falls (three Discord Hearts); Arcana 10",
+      "gate": "the Splinter Matriarch falls (three Discord Hearts)",
       "by": [
         "irons_spellbooks:spells",
         "irons_spellbooks:scribing",
@@ -75,7 +75,7 @@
         "resonium",
         "lapis"
       ],
-      "gate": "the Mossback Engine (the shrine heart repaired); Arcana 15",
+      "gate": "the Mossback Engine (the shrine heart repaired)",
       "by": [
         "ars_nouveau:glyphs",
         "ars_nouveau:source",
@@ -119,7 +119,7 @@
         "manasteel",
         "rogdorium"
       ],
-      "gate": "the Foundry Keeper falls; the Nether; Arcana 22",
+      "gate": "the Foundry Keeper falls; the Nether",
       "by": [
         "ars_nouveau:apparatus",
         "botania:infusion",
@@ -163,7 +163,7 @@
       "materials": [
         "echo-bearing ore"
       ],
-      "gate": "the Warden (Sculk Tuning Bell); Channeling and Arcana 38",
+      "gate": "the Warden (Sculk Tuning Bell); Channeling",
       "by": [
         "irons_spellbooks:eldritch",
         "apothic_enchanting:enchanting"
@@ -176,7 +176,7 @@
       "materials": [
         "certus quartz"
       ],
-      "gate": "the Wither falls; first infinite sources; Arcana 46",
+      "gate": "the Wither falls; first infinite sources",
       "by": [
         "ae2:certus",
         "create_enchantment_industry:resonance",
@@ -204,7 +204,7 @@
       "materials": [
         "electrum"
       ],
-      "gate": "the Ender Dragon falls; the End; Arcana 55",
+      "gate": "the Ender Dragon falls; the End",
       "by": [
         "irons_spellbooks:spells",
         "irons_spellbooks:portals",
@@ -217,7 +217,7 @@
     "9": {
       "verb": "Grow the bar from within: three CelesTech implants, one each for more mana, faster regeneration and quicker casts, each a single implant slot with no tiers.",
       "materials": [],
-      "gate": "the Second Starfall; the implant table; Arcana 65",
+      "gate": "the Second Starfall; the implant table",
       "by": [
         "celestech:implants"
       ],
@@ -233,7 +233,7 @@
         "fulgurium",
         "prismium"
       ],
-      "gate": "The four Reaches; Arcana and Engineering 75",
+      "gate": "The four Reaches",
       "by": [
         "exile_frontier:reaches",
         "ars_nouveau:apparatus"

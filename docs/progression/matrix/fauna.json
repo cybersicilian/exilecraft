@@ -162,7 +162,7 @@
           "role": "Very late tier (Act 9, Ian): keeps natural monster spawns out of a wide area anywhere, a whole base at once; patrols and events still come. Before it, hunt trophies ward towns one species at a time (#299, #588).",
           "leaf": "A protection placed in the world, not an ingredient: nothing should take from it.",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 65"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Arcana practice for the ward torch"},
             {"from": "exile_core:stations", "via": "gate", "what": "the Arcana bench"}
           ]}
       }
@@ -198,7 +198,7 @@
           "takes": [
             {"from": "minecraft:farming", "via": "host", "what": "feeds the farm's animals"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Husbandry 10"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Husbandry practice for troughs"}
           ]}
       }
     },

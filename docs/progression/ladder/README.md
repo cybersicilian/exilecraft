@@ -24,7 +24,7 @@ is checked: every cell is filled, every material is used for its role somewhere 
     "3": {
       "verb": "Grow focus crystals: refined Resonium in Resonance machines, and Liquid Resonance charges rare ink.",
       "materials": ["resonium", "certus quartz"],
-      "gate": "Mossback Engine (Act 3); Arcana 15",
+      "gate": "Mossback Engine (Act 3), Resonance Pool and ink",
       "by": ["irons_spellbooks:spells", "ars_nouveau:glyphs"],
       "status": "built",
       "issue": "#368",
@@ -40,7 +40,7 @@ is checked: every cell is filled, every material is used for its role somewhere 
 - **materials**: names from the first column of `../material-roles.md` (any one of a row's comma- or "and"-separated
   names, without its parenthesis, lower case: `bronze`, `verdigris alloy`, `zanite`, `tensium`). Each is used here for
   its role in that table. A cell with no material says so with `[]` and the verb carries it (a place, a boss).
-- **gate**: what opens it in plain words (a boss, an act material, a skill level, a station).
+- **gate**: what opens it in plain words (a boss, an Act material or a station). For production, follow [Production and Practice](../README.md#production-and-practice).
 - **by**: matrix subsystems (`mod:subsystem`, or a bare mod id with one subsystem) that deliver the verb. Each must be
   in the matrix at this act or earlier.
 - **status**:

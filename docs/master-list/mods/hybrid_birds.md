@@ -17,7 +17,7 @@ Not cited by the ladder or problems.json.
 ## Automated checks
 
 - CI: `build.py --check` (row format, the map), `check_ladder.py --check` (ladder `by` refs), `recipe_rules.py check` (cut and recipe rows), `packwiz_hash.py --check`.
-- GameTests (own tree, or naming `hybrid_birds:`): **none**.
+- GameTests (own tree, or naming `hybrid_birds:`): `ServingGameTest`.
 - Not in CI: `regen.sh --check` (pacing, holes, bench, duplicate recipes, roles), the boot test.
 
 ## Balance flags
@@ -50,7 +50,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `recipe:hybrid_birds:turducken` Turducken | recipe | 0 | Turkey, Duckling's raw duck and chicken |  | datapack; one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); the turducken_ingredients tag too | Old recipe gone; the new one (datapack) works, not before Act 0. |
+| `recipe:hybrid_birds:turducken` Turducken | recipe | 0 | Turkey, Duckling's raw duck and chicken |  | datapack; one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); the turducken_ingredients tag too | Check the replacement (datapack) at levels 1 and 99 with Act 0 stock. |
 
 ### worldgen (1)
 

@@ -27,7 +27,7 @@
             {"from": "irons_spellbooks:scribing", "via": "part", "what": "scrolls (pages) written at the scroll forge and bound into the tomes"},
             {"from": "irons_spellbooks:mages", "via": "drop", "what": "loot scrolls split by the schools open at each table's act"},
             {"from": "chemlib:elements", "via": "part", "what": "silver in the Ironbound Tome (the Field tome stand-in); cobalt and platinum rebind the Grimoire and Codex"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Channeling (casting); Tailoring 10/30/55 for the tomes"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Tailoring practice for tomes. Channeling governs personal casting."},
             {"from": "exile_core:stations", "via": "gate", "what": "the tomes are sewn on the loom"},
             {"from": "twilightforest:bosses", "via": "drop", "what": "the Lich's scrolls"}
           ]},
@@ -38,7 +38,7 @@
             {"from": "chemlib:elements", "via": "part", "what": "silver in uncommon ink"},
             {"from": "irons_spellbooks:mages", "via": "drop", "what": "school reagents: frozen bone, permafrost, divine pearl, ice spider parts"},
             {"from": "neovitae:blood", "via": "gate", "what": "the blood vial, the blood school's reagent, is filled on the Ara Vitae (500 LE), with Iron's blood cauldron as a stand-in until it is cut"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 5 (table, forge, common ink) up to Arcana 46 (legendary ink)"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Arcana practice"},
             {"from": "exile_core:stations", "via": "gate", "what": "both blocks are pieces of the Arcana bench"},
             {"from": "exile_core:chemistry", "via": "gate", "what": "common ink is iron-gall ink made in the leaching tub at the Chemist's bench (#1124)"}
           ]},
@@ -84,7 +84,7 @@
           "takes": [
             {"from": "oritech:atomic", "via": "material", "what": "prometheum (#c:ingots/prometheum) in the portal frame, by its non-locality role (C7)"},
             {"from": "irons_spellbooks:spells", "via": "gate", "what": "the ender school (Act 8)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 55 at the Arcana bench"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Arcana practice"},
             {"from": "createaddition:rolling", "via": "material", "what": "electrum (#c:ingots/electrum carries Resonance) in the portal frame, and in the chronicle (Act 2)"}
           ]}
       }
@@ -108,7 +108,7 @@
             {"from": "apotheosis:affixes", "via": "part", "what": "Apotheosis materials and gem dust in the gem cutter, essences and affix templates"},
             {"from": "apothic_enchanting:enchanting", "via": "part", "what": "pearl endshelf, infused breath and ender lead"},
             {"from": "create_enchantment_industry:resonance", "via": "fluid", "what": "250 mB of Liquid Resonance spouted onto each enchanting template"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22 to 55"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "create:processing", "via": "part", "what": "a mechanical press above the spouted template and burner", "recipe": "create_enchantment_industry:smithing/blaze_forger", "items": ["create:mechanical_press", "create_enchantment_industry:blaze_forger"]}
           ]},
         "printer": {"name": "Printer", "pillar": "make", "act": 3,

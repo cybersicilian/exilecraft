@@ -32,7 +32,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `lilis_lucky_lures:fish_bag` Fish Bag | block | 1 | Act 1 kitchen, Cooking 5 | exile:kitchen, cooking 5 | none; Verb: packs nine fish into a block, a fishmonger's sack (storage decor, #584); paced: second-kitchen | Obtainable from Act 1 at exile:kitchen with Cooking 5; made of pack materials, no vanilla gear. |
+| `lilis_lucky_lures:fish_bag` Fish Bag | block | 1 | Act 1 kitchen | exile:kitchen, cooking rating 5 | none; Verb: packs nine fish into a block, a fishmonger's sack (storage decor, #584); paced: second-kitchen | Obtainable from Act 1 at exile:kitchen at any skill level; made of pack materials, no vanilla gear. |
 
 ### cut (33)
 

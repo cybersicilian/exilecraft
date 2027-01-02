@@ -32,16 +32,16 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `copycats:copycat_ghost_block` | block | 1 | Zinc (Act 1) at the mason table, Construction 5 | exile:masonry_table, construction 5 | none; Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look) | Obtainable from Act 1 at exile:masonry_table with Construction 5; made of pack materials, no vanilla gear. |
-| `copycats:wrapped_copycat` | block | 1 | Zinc (Act 1) on the stonecutter, Construction 5 | exile:workbench, engineering 5 | none; Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look) | Obtainable from Act 1 at exile:workbench with Engineering 5; made of pack materials, no vanilla gear. |
-| `copycats:copycat_cogwheel`, `copycats:copycat_large_cogwheel`, `copycats:copycat_shaft`, `copycats:copycat_fluid_pipe`, `copycats:copycat_glass_fluid_pipe` | block | 1 | Zinc (Act 1) with the Create part, Engineering 5 | exile:workbench, engineering 5 | none; Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look) | Obtainable from Act 1 at exile:workbench with Engineering 5; made of pack materials, no vanilla gear. |
+| `copycats:copycat_ghost_block` | block | 1 | Zinc (Act 1) at the mason table | exile:masonry_table, construction rating 5 | none; Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look) | Obtainable from Act 1 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
+| `copycats:wrapped_copycat` | block | 1 | Zinc (Act 1) on the stonecutter | exile:workbench, engineering rating 5 | none; Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look) | Obtainable from Act 1 at exile:workbench at any skill level; made of pack materials, no vanilla gear. |
+| `copycats:copycat_cogwheel`, `copycats:copycat_large_cogwheel`, `copycats:copycat_shaft`, `copycats:copycat_fluid_pipe`, `copycats:copycat_glass_fluid_pipe` | block | 1 | Zinc (Act 1) with the Create part | exile:workbench, engineering rating 5 | none; Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look) | Obtainable from Act 1 at exile:workbench at any skill level; made of pack materials, no vanilla gear. |
 
 ### recipe (2)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `recipe:copycats:*` | recipe | 1 | Create metals by c: tag |  | datapack; create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them | Old recipe gone; the new one (datapack) works, not before Act 1. |
-| `recipe:copycats:crafting/copycat_*` | recipe | 1 | Zinc by tag |  | datapack; create:zinc_ingot -> #c:ingots/zinc (rule 7) | Old recipe gone; the new one (datapack) works, not before Act 1. |
+| `recipe:copycats:*` | recipe | 1 | Create metals by c: tag |  | datapack; create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them | Check the replacement (datapack) at levels 1 and 99 with Act 1 stock. |
+| `recipe:copycats:crafting/copycat_*` | recipe | 1 | Zinc by tag |  | datapack; create:zinc_ingot -> #c:ingots/zinc (rule 7) | Check the replacement (datapack) at levels 1 and 99 with Act 1 stock. |
 
 ### hide (1)
 

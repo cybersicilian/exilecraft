@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `bedspreads:decorated_bed` Decorated bed | block | 0 | One plain bed and one banner at the crafting stump. Craft the decorated bed alone to separate them. | exile_core:crafting_stump, construction 1 | none; One banner per bed. The original retains its hunt record when removed. The bed scores once. | Obtainable from Act 0 at exile_core:crafting_stump with Construction 1; made of pack materials, no vanilla gear. |
+| `bedspreads:decorated_bed` Decorated bed | block | 0 | One plain bed and one banner at the crafting stump. Craft the decorated bed alone to separate them. | exile_core:crafting_stump, construction rating 1 | none; One banner per bed. The original retains its hunt record when removed. The bed scores once. | Obtainable from Act 0 at exile_core:crafting_stump at any skill level; made of pack materials, no vanilla gear. |

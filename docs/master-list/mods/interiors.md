@@ -17,7 +17,7 @@ Not cited by the ladder or problems.json.
 ## Automated checks
 
 - CI: `build.py --check` (row format, the map), `check_ladder.py --check` (ladder `by` refs), `recipe_rules.py check` (cut and recipe rows), `packwiz_hash.py --check`.
-- GameTests (own tree, or naming `interiors:`): **none**.
+- GameTests (own tree, or naming `interiors:`): `AssemblyGameTest`.
 - Not in CI: `regen.sh --check` (pacing, holes, bench, duplicate recipes, roles), the boot test.
 
 ## Balance flags
@@ -34,17 +34,17 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `interiors:*_cushion` | item | 0 | Wool at the loom (an upholstery part) | exile:loom, tailoring 1 | none | Obtainable from Act 0 at exile:loom with Tailoring 1; made of pack materials, no vanilla gear. |
-| `interiors:seatwood_planks` | block | 1 | Crafting part | exile:carpentry_bench, construction 5 | none | Obtainable from Act 1 at exile:carpentry_bench with Construction 5; made of pack materials, no vanilla gear. |
-| `interiors:kelp_*` | block | 1 | Dried kelp and a Create seat | exile:carpentry_bench, construction 5 | none | Obtainable from Act 1 at exile:carpentry_bench with Construction 5; made of pack materials, no vanilla gear. |
-| `interiors:*` Create: Interiors | block | 1 | Wool and a Create seat at the carpentry bench, Construction 5 | exile:carpentry_bench, construction 5 | none; Chairs that work as Create seats on contraptions and trains: a verb Handcrafted's chairs lack; Coverage (#1403): chairs in 16 colours, not per wood; cushions merged into Handcrafted's for every colour | Obtainable from Act 1 at exile:carpentry_bench with Construction 5; made of pack materials, no vanilla gear. |
+| `interiors:*_cushion` | item | 0 | Wool at the loom (an upholstery part) | exile:loom, tailoring rating 1 | none | Obtainable from Act 0 at exile:loom at any skill level; made of pack materials, no vanilla gear. |
+| `interiors:*` Create: Interiors | block | 1 | At the carpentry bench, bind wool to a wooden seat or fit wood to a Create seat. Dye a finished chair to change its col… | exile:carpentry_bench, construction rating 5 | none; Chairs that work as Create seats on contraptions and trains: a verb Handcrafted's chairs lack; Coverage (#1403): chairs in 16 colours, not per wood; cushions merged into Handcrafted's for every colour | Obtainable from Act 1 at exile:carpentry_bench at any skill level; made of pack materials, no vanilla gear. |
+| `interiors:seatwood_planks` | block | 1 | Crafting part | exile:carpentry_bench, construction rating 5 | none | Obtainable from Act 1 at exile:carpentry_bench at any skill level; made of pack materials, no vanilla gear. |
+| `interiors:kelp_*` | block | 1 | Dried kelp and a Create seat | exile:carpentry_bench, construction rating 5 | none | Obtainable from Act 1 at exile:carpentry_bench at any skill level; made of pack materials, no vanilla gear. |
 
 ### recipe (3)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `recipe:interiors:*` | recipe | 1 | Create metals by c: tag |  | datapack; create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them | Old recipe gone; the new one (datapack) works, not before Act 1. |
-| `recipe:interiors:dye_blowing/*/chair`, `recipe:interiors:dye_blowing/*/floor_chair` | recipe | 1 | Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing) | create:encased_fan, engineering 5 | datapack | Old recipe gone; the new one (datapack) works at create:encased_fan with Engineering 5, not before Act 1. |
+| `recipe:interiors:*` | recipe | 1 | Create metals by c: tag |  | datapack; create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them | Check the replacement (datapack) at levels 1 and 99 with Act 1 stock. |
+| `recipe:interiors:dye_blowing/*/chair`, `recipe:interiors:dye_blowing/*/floor_chair` | recipe | 1 | Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing) | create:encased_fan, engineering rating 5 | datapack | Check the replacement (datapack) at create:encased_fan at levels 1 and 99 with Act 1 stock. |
 
 ### merge (16)
 

@@ -6,7 +6,7 @@
       "materials": [
         "clay"
       ],
-      "gate": "Landfall (start); the crafting stump and Construction 1",
+      "gate": "Landfall (start); the crafting stump",
       "by": [
         "exile_core:pottery",
         "exile_core:fire",
@@ -24,7 +24,7 @@
         "iron",
         "cast iron"
       ],
-      "gate": "The Tolling Ring (Act 1): iron and zinc ore; Engineering 5",
+      "gate": "The Tolling Ring (Act 1): iron and zinc ore",
       "by": [
         "create:processing",
         "createaddition:rolling",
@@ -69,7 +69,7 @@
         "cinnabar dust",
         "copper"
       ],
-      "gate": "Mossback Engine (Act 3); Engineering 15 at the engineering bench",
+      "gate": "Mossback Engine (Act 3); the engineering bench",
       "by": [
         "computercraft:computers",
         "computercraft:network"
@@ -96,7 +96,7 @@
         "steel",
         "coke"
       ],
-      "gate": "Foundry Keeper (Act 4); Construction 22 at the masonry table",
+      "gate": "Foundry Keeper (Act 4); the masonry table",
       "by": [
         "immersiveengineering:steelworks",
         "tconstruct:foundry"
@@ -109,7 +109,7 @@
       "materials": [
         "netherite"
       ],
-      "gate": "Overworld bosses (Act 5): ancient debris in the reworked Nether; Smithing 30",
+      "gate": "Overworld bosses (Act 5): ancient debris in the reworked Nether",
       "by": [
         "tconstruct:foundry",
         "tconstruct:modifiers"
@@ -137,7 +137,7 @@
       "materials": [
         "steel"
       ],
-      "gate": "The Warden (Act 6); Engineering 38 at the engineering bench",
+      "gate": "The Warden (Act 6); the engineering bench",
       "by": [
         "immersiveengineering:excavation"
       ],
@@ -168,7 +168,7 @@
         "plastic",
         "diamond"
       ],
-      "gate": "The Wither (Act 7): nickel ore; Engineering 46",
+      "gate": "The Wither (Act 7): nickel ore",
       "by": [
         "oritech:machines",
         "oritech:oil"
@@ -220,7 +220,7 @@
       "materials": [
         "platinum"
       ],
-      "gate": "The Ender Dragon (Act 8): platinum from the End, titanium ore; Engineering 55",
+      "gate": "The Ender Dragon (Act 8): platinum from the End, titanium ore",
       "by": [
         "celestech:refining",
         "rocketnautics:titanium_ore"
@@ -260,7 +260,7 @@
         "tungsten",
         "aluminium"
       ],
-      "gate": "Second Starfall (Act 9): the Moon; Engineering 65",
+      "gate": "Second Starfall (Act 9): the Moon",
       "by": [
         "celestech:refining",
         "rocketnautics:space",
@@ -276,7 +276,7 @@
             "tungsten",
             "osmium"
           ],
-          "gate": "Act 9: a Starborn Plate and a Bedrock Crown with a Carbide Drill Head, Engineering 65",
+          "gate": "Act 9: a Starborn Plate and a Bedrock Crown with a Carbide Drill Head",
           "by": [
             "oritech:deep_drill"
           ],

@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:parcoolxsable:ship_parkour` Parkour on ships | mechanic | 3 | ParCool's moves on a Sable vehicle's blocks; each keeps its Agility level | agility 1 | none; Keep. Verb: parkour on a moving ship (wall run, wall jump, ledge grab, vault, mast and chain climbing). Without it ParCool sees a ship as air, because Sable keeps a ship's blocks far off the map. Built against Par… | Obtainable from Act 3 with Agility 1; made of pack materials, no vanilla gear. |
+| `mechanic:parcoolxsable:ship_parkour` Parkour on ships | mechanic | 3 | ParCool's moves on a Sable vehicle's blocks; each keeps its Agility level | agility rating 1 | none; Keep. Verb: parkour on a moving ship (wall run, wall jump, ledge grab, vault, mast and chain climbing). Without it ParCool sees a ship as air, because Sable keeps a ship's blocks far off the map. Built against Par… | Obtainable from Act 3; made of pack materials, no vanilla gear. |

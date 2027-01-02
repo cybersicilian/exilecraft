@@ -36,8 +36,8 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mowziesmobs:painted_acacia_slab` Painted Acacia Wood Slab | item | 0 | Painted Acacia | exile:carpentry_bench, construction 1 | none | Obtainable from Act 0 at exile:carpentry_bench with Construction 1; made of pack materials, no vanilla gear. |
-| `mowziesmobs:painted_acacia` Painted Acacia Wood | item | 0 | acacia planks and dyes at the Carpentry bench | exile:carpentry_bench, construction 1 | none | Obtainable from Act 0 at exile:carpentry_bench with Construction 1; made of pack materials, no vanilla gear. |
+| `mowziesmobs:painted_acacia_slab` Painted Acacia Wood Slab | item | 0 | Painted Acacia | exile:carpentry_bench, construction rating 1 | none | Obtainable from Act 0 at exile:carpentry_bench at any skill level; made of pack materials, no vanilla gear. |
+| `mowziesmobs:painted_acacia` Painted Acacia Wood | item | 0 | acacia planks and dyes at the Carpentry bench | exile:carpentry_bench, construction rating 1 | none | Obtainable from Act 0 at exile:carpentry_bench at any skill level; made of pack materials, no vanilla gear. |
 | `mowziesmobs:glowing_jelly` Luminous Jelly | item | 1 | Lantern (dark forest) |  | none; food: food family row | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 | `mowziesmobs:captured_grottol` Captured Grottol | item | 1 | a Grottol caught in a minecart |  | none; Mixed with sculk in a heated basin for a diamond at Act 6 (sculk is the Deep Dark's, #1134); Mowzie's smelt and blast stay off | Obtainable from Act 1; made of pack materials, no vanilla gear. |
 | `mob:mowziesmobs:lantern` Lantern | mob | 1 | dark forest; level band 50-120 |  | datapack; drops: Luminous Jelly | Obtainable from Act 1; made of pack materials, no vanilla gear. |
@@ -57,7 +57,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `recipe:mowziesmobs:grottol_in_sculk` Grottol in sculk | recipe | 6 | Heated mixer: a captured grottol and sculk (the Deep Dark, Act 6) | create:mechanical_mixer | datapack; The grottol-to-diamond road, at diamond's act (#1134) | Old recipe gone; the new one (datapack) works at create:mechanical_mixer, not before Act 6. |
+| `recipe:mowziesmobs:grottol_in_sculk` Grottol in sculk | recipe | 6 | Heated mixer: a captured grottol and sculk (the Deep Dark, Act 6) | create:mechanical_mixer | datapack; The grottol-to-diamond road, at diamond's act (#1134) | Check the replacement (datapack) at create:mechanical_mixer at levels 1 and 99 with Act 6 stock. |
 
 ### config (1)
 
@@ -91,7 +91,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mowziesmobs:thatch_block` Thatch | item | 0 | Umvuthana groves only | exile:carpentry_bench, construction 1 | datapack; → quark:thatch; one thatch: Quark's; recipe off, the block drops quark:thatch | Every source yields quark:thatch instead; hidden from the Ledger. |
+| `mowziesmobs:thatch_block` Thatch | item | 0 | Umvuthana groves only | exile:carpentry_bench, construction rating 1 | datapack; → quark:thatch; one thatch: Quark's; recipe off, the block drops quark:thatch | Every source yields quark:thatch instead; hidden from the Ledger. |
 
 ### hide (19)
 

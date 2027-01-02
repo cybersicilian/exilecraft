@@ -32,12 +32,12 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `seeddelight:rosehip` Rosehip | item | 0 | Cut from a rose bush on the cutting board with a knife | farmersdelight:cutting_board, farming 1 | none; herbarium row #598 | Obtainable from Act 0 at farmersdelight:cutting_board with Farming 1; made of pack materials, no vanilla gear. |
-| `seeddelight:pinecone` Pinecone | item | 0 | Cut from a spruce sapling on the cutting board with a knife | farmersdelight:cutting_board, farming 1 | none; herbarium row #598 | Obtainable from Act 0 at farmersdelight:cutting_board with Farming 1; made of pack materials, no vanilla gear. |
-| `seeddelight:acorn_bag` Bag of Acorn, `seeddelight:pinecone_bag` Bag of Pinecone, `seeddelight:rosehip_crate` Rosehip Crate | item | 0 | Nine of its forage at the workbench | exile:workbench | none; storage block of its forage | Obtainable from Act 0 at exile:workbench; made of pack materials, no vanilla gear. |
-| `seeddelight:*` | item | 1 | Fallback: Act 1 kitchen, Cooking 5 | exile:kitchen, cooking 5 | none; Keep: forage foods from rosehips, cherries and pinecones, and dishes from them and from acorns, sunflower seeds and pine nuts. Nutrition in exile/foods/seeddelight.json | Obtainable from Act 1 at exile:kitchen with Cooking 5; made of pack materials, no vanilla gear. |
-| `seeddelight:rosehip_pie` Rosehip Pie | item | 2 | A placed pie and its slices | exile:kitchen, cooking 10 | none; a placed pie, cut into slices; paced: material-acts | Obtainable from Act 2 at exile:kitchen with Cooking 10; made of pack materials, no vanilla gear. |
-| `seeddelight:pinenut_*`, `seeddelight:seed_tart` Seed Tart | item | 2 | Fallback: Act 2 kitchen, Cooking 10 | exile:kitchen, cooking 10 | none; Split from seeddelight:*: its materials open at Act 2 (#2512) | Obtainable from Act 2 at exile:kitchen with Cooking 10; made of pack materials, no vanilla gear. |
+| `seeddelight:rosehip` Rosehip | item | 0 | Cut from a rose bush on the cutting board with a knife | farmersdelight:cutting_board, farming rating 1 | none; herbarium row #598 | Obtainable from Act 0 at farmersdelight:cutting_board at any skill level; made of pack materials, no vanilla gear. |
+| `seeddelight:pinecone` Pinecone | item | 0 | Cut from a spruce sapling on the cutting board with a knife | farmersdelight:cutting_board, farming rating 1 | none; herbarium row #598 | Obtainable from Act 0 at farmersdelight:cutting_board at any skill level; made of pack materials, no vanilla gear. |
+| `seeddelight:acorn_bag` Bag of Acorn, `seeddelight:pinecone_bag` Bag of Pinecone, `seeddelight:rosehip_crate` Rosehip Crate | item | 0 | Nine of its forage at the workbench | exile:workbench | none; storage block of its forage | Obtainable from Act 0 at exile:workbench at any skill level; made of pack materials, no vanilla gear. |
+| `seeddelight:*` | item | 1 | Fallback: Act 1 kitchen | exile:kitchen, cooking rating 5 | none; Keep: forage foods from rosehips, cherries and pinecones, and dishes from them and from acorns, sunflower seeds and pine nuts. Nutrition in exile/foods/seeddelight.json | Obtainable from Act 1 at exile:kitchen at any skill level; made of pack materials, no vanilla gear. |
+| `seeddelight:rosehip_pie` Rosehip Pie | item | 2 | A placed pie and its slices | exile:kitchen, cooking rating 10 | none; a placed pie, cut into slices; paced: material-acts | Obtainable from Act 2 at exile:kitchen at any skill level; made of pack materials, no vanilla gear. |
+| `seeddelight:pinenut_*`, `seeddelight:seed_tart` Seed Tart | item | 2 | Fallback: Act 2 kitchen | exile:kitchen, cooking rating 10 | none; Split from seeddelight:*: its materials open at Act 2 (#2512) | Obtainable from Act 2 at exile:kitchen at any skill level; made of pack materials, no vanilla gear. |
 
 ### merge (6)
 
@@ -54,7 +54,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `seeddelight:rosehip_pie_slice_1` Rosehip Pie Slice 1, `seeddelight:rosehip_pie_slice_2` Rosehip Pie Slice 2, `seeddelight:rosehip_pie_slice_3` Rosehip Pie Slice 3 | item | 1 | A placed pie and its slices | exile:kitchen, cooking 5 | none; placed-pie states | Absent from the Ledger and search; nothing yields it. |
+| `seeddelight:rosehip_pie_slice_1` Rosehip Pie Slice 1, `seeddelight:rosehip_pie_slice_2` Rosehip Pie Slice 2, `seeddelight:rosehip_pie_slice_3` Rosehip Pie Slice 3 | item | 1 | A placed pie and its slices | exile:kitchen, cooking rating 5 | none; placed-pie states | Absent from the Ledger and search; nothing yields it. |
 
 ### cut (2)
 

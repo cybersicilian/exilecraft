@@ -32,7 +32,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:ars_creo_contraptions` Spell turrets, Source jars and braziers… | mechanic | 3 | A spell turret (Act 3) mounted on a Create contraption | arcana 15 | none; Keep. Verb: a moving contraption casts: a drill train's turret breaks or harvests as it goes, jars on board feed it, a brazier rides along. Its display sources show jar and turret state on Create display boards. R… | Obtainable from Act 3 with Arcana 15; made of pack materials, no vanilla gear. |
+| `mechanic:ars_creo_contraptions` Spell turrets, Source jars and braziers… | mechanic | 3 | A spell turret (Act 3) mounted on a Create contraption | arcana rating 15 | none; Keep. Verb: a moving contraption casts: a drill train's turret breaks or harvests as it goes, jars on board feed it, a brazier rides along. Its display sources show jar and turret state on Create display boards. R… | Obtainable from Act 3; made of pack materials, no vanilla gear. |
 
 ### cut (1)
 

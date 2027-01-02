@@ -172,8 +172,7 @@ a process gets an animated Ponder scene, the deep explanation behind the four qu
   mods add theirs to the same JSON.
 - **Why-marks:** a beat may carry `why` (a `cue/Why` mark, where, and a say line). After the step it shows the brass
   mark where the knock would come and, in red, the mark's two-word name and the line (the crucible on a cold fire,
-  the workpiece too cold to hammer, the kiln with a gap, rain on the salt pan and salt line, the vise below
-  Gemcutting 20).
+  the workpiece too cold to hammer, the kiln with a gap, rain on the salt pan and salt line).
 - **Hold H** (`hints/client/HowToKey`): a tap stands the cards as before, now on release; held 8 ticks it opens the
   looked-at block's process scene, or the block's own Ponder scene (Create's machines), or else the scene of the newest
   process card still standing. A card whose process has a scene reads `again · hold to watch` at its foot.

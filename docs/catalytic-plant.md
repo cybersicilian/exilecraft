@@ -10,7 +10,7 @@ prism to see the plan. Build a wall three blocks wide and two high, then strike 
 with a forming hammer. Crouch to place the hopper above the prism. Once the wall forms,
 that block is the plant’s feed port.
 
-Build the **Catalyst Window** at the Engineering Bench with Engineering 46.
+Build the **Catalyst Window** at the Engineering Bench.
 Put Lead Wire between two Nether Quartz across the top. Set Glass between two
 more Lead Wires in the middle. Place a Steel Gear below the glass. For a 25%
 increase in work rate, put the finished window in the centre of a second recipe
@@ -66,7 +66,7 @@ At 20 ticks per second, one stock Enderic Laser aimed directly at the port susta
 
 ## Industrial supply
 
-The Fragment Forge, Centrifuge, Fluid Addon and Foundry require Engineering 46 in Act 7. Fit a Fluid Addon to each centrifuge. Keep all outlets clear, including the byproducts. Rates below assume continuous power and feed, 20 ticks per second and no upgrades.
+The Fragment Forge, Centrifuge, Fluid Addon and Foundry use Act 7 parts. Fit a Fluid Addon to each centrifuge. Keep all outlets clear, including the byproducts. Rates below assume continuous power and feed, 20 ticks per second and no upgrades.
 
 ### Liquid Resonance
 

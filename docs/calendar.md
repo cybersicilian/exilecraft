@@ -55,7 +55,7 @@ summer, and the order's first survey posts go up in the autumn and winter after 
 
 ## Where players see it
 
-- **The Calendar** (Serene Seasons' paper calendar, Act 0: paper and ink at the workbench, Construction 1). Its twelve
+- **The Calendar** (Serene Seasons' paper calendar, Act 0: paper and ink at the workbench). Its twelve
   pictures already follow the sub-season, which is the month. Its tooltip reads the date, the year of the Fall, the
   month's work and the next feast ("Harvest Home in 12 days"; on the day, what the feast is). Hang it in a frame.
 - **The Chronicle.** Every line is dated in the Reckoning. The players' years open with the Wake, and each year with

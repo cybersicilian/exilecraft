@@ -32,7 +32,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:rightclickharvest_xp_soil` RCH Farming XP and soil | mechanic | 0 | Harvesting pays Farming XP and depletes soil | farming 1 | core-hook; → Exile Core listens to RightClickHarvest's harvest event (#101); Verb: harvest by hand, pay XP. RCH 4.7.2 on NeoForge posts BlockEvent.BreakEvent for the ripe crop before each harvest, so Core's WorkEvents (… | Obtainable from Act 0 with Farming 1; made of pack materials, no vanilla gear. |
+| `mechanic:rightclickharvest_xp_soil` RCH Farming XP and soil | mechanic | 0 | Harvesting pays Farming XP and depletes soil | farming rating 1 | core-hook; → Exile Core listens to RightClickHarvest's harvest event (#101); Verb: harvest by hand, pay XP. RCH 4.7.2 on NeoForge posts BlockEvent.BreakEvent for the ripe crop before each harvest, so Core's WorkEvents (… | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 
 ### retag (1)
 
@@ -44,4 +44,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:rightclickharvest` Right-click harvest | mechanic | 0 | Right-click a ripe crop to harvest and replant | farming 1 | config; The one harvesting verb (#101). harvestInRadius off: area harvest is the Tinkers kama/scythe's job. No hoe needed; no hunger or vanilla XP cost (Core calories and Farming XP) | Config holds config after a boot. |
+| `mechanic:rightclickharvest` Right-click harvest | mechanic | 0 | Right-click a ripe crop to harvest and replant | farming rating 1 | config; The one harvesting verb (#101). harvestInRadius off: area harvest is the Tinkers kama/scythe's job. No hoe needed; no hunger or vanilla XP cost (Core calories and Farming XP) | Config holds config after a boot. |

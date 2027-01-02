@@ -42,7 +42,7 @@
             {"from": "create:processing", "via": "part", "what": "the coke oven is Create industrial iron (weave)", "items": ["create:industrial_iron_block", "tfmg:coke_oven"]},
             {"from": "minecraft:terrain", "via": "material", "what": "coal and iron for coke and cast iron; fireclay, sulfur and lead ore dug from the world"},
             {"from": "exile_core:fire", "via": "power", "what": "furnace heat for hand-tier coke and fired fireclay"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering and Smithing at Act 1 levels"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering and Smithing practice with Act 1 materials"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench (coke oven, industrial pipe)"},
             {"from": "tconstruct:smeltery", "via": "part", "what": "cast iron is poured into Tinkers casts (the Act 1 sand cast)", "items": ["tconstruct:ingot_sand_cast", "tfmg:cast_iron_ingot"]}
           ]},
@@ -51,14 +51,14 @@
           "leaf": "A building material: it ends in walls, floors and foundations.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "Create limestone crushed to limesand, cinder flour", "items": ["create:limestone", "tfmg:limesand"]},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Construction practice"}
           ]},
         "metalwork": {"name": "Metal frames, trusses, ladders and bars", "pillar": "build", "act": 0,
           "role": "One structural decor set per metal (copper to aluminium), so each metal's act shows in the buildings made from it.",
           "leaf": "Pure decor.",
           "takes": [
             {"from": "chemlib:elements", "via": "material", "what": "lead, nickel and aluminium ingots and plates"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction at the masonry table"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Construction practice at the masonry table"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel in the steel frame, truss and heavy plated door (Act 4)", "optional": true}
           ]}
       }
@@ -73,7 +73,7 @@
             {"from": "tfmg:industry", "via": "material", "what": "coke (#c:coal_coke) for steel"},
             {"from": "exile_core:fire", "via": "power", "what": "Heat the mixer for bronze. Superheat remelts refined steel."},
             {"from": "create:processing", "via": "gate", "what": "Mix bronze at the basin. Make new steel in a blast furnace or foundry."},
-            {"from": "exile_core:skills", "via": "gate", "what": "Smithing"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Smithing practice"},
             {"from": "immersiveengineering:steelworks", "via": "gate", "what": "the blast furnace is steel's station from Act 4 (the superheated-mixer recipe is cut, #797, #998)"},
             {"from": "tconstruct:foundry", "via": "part", "what": "molten steel alloyed in the foundry is cast into ingots and nuggets on the casting table", "optional": true},
             {"from": "mobs_of_mythology:mobs", "via": "drop", "what": "Automatons drop bronze (c:ingots/bronze, folded into the pack's bronze)"}
@@ -89,7 +89,7 @@
             {"from": "create:kinetics", "via": "part", "what": "an andesite casing and shaft for the basic extruder. The brass upgrade takes the original machine and a brass casing", "items": ["create:andesite_casing", "create_mechanical_extruder:mechanical_extruder"]},
             {"from": "chemlib:elements", "via": "material", "what": "nickel (hot-working dies)"},
             {"from": "exile_core:finite", "via": "gate", "what": "infinite stone waits for Act 7"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     }

@@ -18,8 +18,8 @@ allowed menu, like the AE2 terminals, because programming needs a keyboard. No o
 
 | Act | What opens | Gate |
 | --- | --- | --- |
-| 3 | Computer, monitor, networking cable, wired and wireless modems, disk drive and floppies, printer and printouts, speaker, redstone relay, pocket computer; the Crafts & Additions Digital Adapter | Engineering 15 at the engineering bench; electron tube, tin and copper wire |
-| 4 | Turtle, the colour tier (advanced computer, monitor, pocket computer, turtle), the ender modem | Engineering 22; steel, a precision mechanism, an eye of ender |
+| 3 | Computer, monitor, networking cable, wired and wireless modems, disk drive and floppies, printer and printouts, speaker, redstone relay, pocket computer; the Crafts & Additions Digital Adapter | Engineering bench; electron tube, tin and copper wire |
+| 4 | Turtle, the colour tier (advanced computer, monitor, pocket computer, turtle), the ender modem | Steel, a precision mechanism, an eye of ender |
 
 Act 3 is when the pack's electricity arrives (Crafts & Additions, the four wires), and a computer's redstone runs on
 that electricity. Turtles wait for steel at Act 4, after Create's contraptions.

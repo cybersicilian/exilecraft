@@ -34,4 +34,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 |---|---|---|---|---|---|---|
 | `gravestone:obituary` Obituary | item | 0 | Given on death |  | verb: read: a death record the grave gives (code) | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `mob:gravestone:player_ghost` Ghost of Player | mob | 0 | Off (spawn_ghost=false) |  |  | Obtainable from Act 0; made of pack materials, no vanilla gear. |
-| `gravestone:gravestone` Grave | block | 0 | Placed on death and holds your items | exile:masonry_table, construction 1 |  | Obtainable from Act 0 at exile:masonry_table with Construction 1; made of pack materials, no vanilla gear. |
+| `gravestone:gravestone` Grave | block | 0 | Placed on death and holds your items | exile:masonry_table, construction rating 1 |  | Obtainable from Act 0 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |

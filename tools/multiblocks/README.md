@@ -13,8 +13,8 @@ adds a function once the machine is standing.
    toward you. Hover an item for its source, then select it to open matching recipes.
 2. Find the working part in the list below. Make it at the crafting stump in Act 0,
    the Workbench for Acts 1–4 or the Engineering Bench from Act 5. Use the act of
-   the recipe. A soft rating risks six percentage points of failure for every
-   effective level short, up to 60%. Leave spare ingredients when training.
+   the recipe. The practice rating names the trade and its training target.
+   A correct pattern returns the listed part. A practiced hand can earn a spare.
 3. Reserve the controller cell. Fill one layer at a time. Count one door for its
    upper and lower halves. An opening in a Fish Weir needs water on site. Keep
    marked air channels clear and leave room in front of fittings.
@@ -63,7 +63,7 @@ The material groups below accept the alternatives in the recipe. See the Ledger 
 [portable construction viewer](#portable-construction-viewer) for the exact layout.
 Other machines use specialist stations, an altar, a hatch or a controller already in the plan.
 
-| Act | Machine | Part | Recipe rating | Ingredients |
+| Act | Machine | Part | Practice Rating | Ingredients |
 | ---: | --- | --- | --- | --- |
 | 0 | Sifter | Sifter Mesh | Construction 1 | 2 × rods / wooden, 2 × cordage |
 | 2 | Curing Chamber | Drying Beam | Construction 10 | 2 × cordage, 1 × Larder, 1 × logs |

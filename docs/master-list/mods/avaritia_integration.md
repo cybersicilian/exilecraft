@@ -30,27 +30,27 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:avaritia_integration:tinkers_other` Blaze Cube, Crystal Matrix, Neutronium … | mechanic | 9 | Cast in the smeltery: Blaze Cube (fire), Crystal Matrix (fast mining), Neutronium (heavy), with the jar's own traits | tconstruct:smeltery, smithing 65 | none; netherite tier, below Infinity | Obtainable from Act 9 at tconstruct:smeltery with Smithing 65; made of pack materials, no vanilla gear. |
-| `avaritia_integration:molten_infinity` Infinity Vapor | fluid | 10 | Melt Infinity in the smeltery | tconstruct:smeltery, smithing 75 | none; molten form (logical completion); casts Infinity parts | Obtainable from Act 10 at tconstruct:smeltery with Smithing 75; made of pack materials, no vanilla gear. |
-| `avaritia_integration:molten_infinity_bucket` Infinity Vapor Bucket | item | 10 | Molten Infinity in a bucket |  | none | Obtainable from Act 10; made of pack materials, no vanilla gear. |
-| `mechanic:avaritia_integration:tinkers_infinity` Infinity (Tinkers material) | mechanic | 10 | Part builder and casting with Infinity | tconstruct:smeltery, smithing 75 | datapack; stats rewritten to a post-game row (above the Hollow Star material); one trait, Endless (exile_tinkers:endless) | Obtainable from Act 10 at tconstruct:smeltery with Smithing 75; made of pack materials, no vanilla gear. |
-| `avaritia_integration:molten_infinity_fluid` Infinity Vapor | block | 10 | The fluid block |  | none | Obtainable from Act 10; made of pack materials, no vanilla gear. |
+| `mechanic:avaritia_integration:tinkers_other` Blaze Cube, Crystal Matrix, Neutronium … | mechanic | 9 | Cast in the smeltery: Blaze Cube (fire), Crystal Matrix (fast mining), Neutronium (heavy), with the jar's own traits | tconstruct:smeltery, smithing rating 65 | none; netherite tier, below Infinity | Obtainable from Act 9 at tconstruct:smeltery at any skill level; made of pack materials, no vanilla gear. |
+| `avaritia_integration:molten_infinity` Molten Infinity | fluid | 10 | Melt Infinite Potential or remelt Infinity in the smeltery | tconstruct:smeltery, smithing rating 75 | none; molten form (logical completion); casts Infinity parts | Obtainable from Act 10 at tconstruct:smeltery at any skill level; made of pack materials, no vanilla gear. |
+| `avaritia_integration:molten_infinity_bucket` Molten Infinity Bucket | item | 10 | Molten Infinity in a bucket |  | none | Obtainable from Act 10; made of pack materials, no vanilla gear. |
+| `mechanic:avaritia_integration:tinkers_infinity` Infinity (Tinkers material) | mechanic | 10 | Part builder and casting with Infinity | tconstruct:smeltery, smithing rating 75 | datapack; stats rewritten to a post-game row (above the Hollow Star material); one trait, Endless (exile_tinkers:endless) | Obtainable from Act 10 at tconstruct:smeltery at any skill level; made of pack materials, no vanilla gear. |
+| `avaritia_integration:molten_infinity_fluid` Molten Infinity | block | 10 | The fluid block |  | none | Obtainable from Act 10; made of pack materials, no vanilla gear. |
 
 ### gate (1)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `avaritia_integration:infinity_*` Infinity parts (plate, rod, gear, dust,… | item | 10 | Cast and pressed from Infinity (plate, rod, gear, dust, wire...) | engineering 75 | datapack; parts for the Create and AE2 add-ons | Cannot be had before Cast and pressed from Infinity (plate, rod, gear, dust, wire...) with Engineering 75. |
+| `avaritia_integration:infinity_*` Infinity parts (plate, rod, gear, dust,… | item | 10 | Cast and pressed from Infinity (plate, rod, gear, dust, wire...) | engineering rating 75 | datapack; parts for the Create and AE2 add-ons | Cannot be had before Cast and pressed from Infinity (plate, rod, gear, dust, wire...). |
 
 ### config (5)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:avaritia_integration:create` Extreme basin, burner, depot, fan, crus… | mechanic | 9 | Create machines rebuilt in neutronium and crystal matrix; the creative mechanism needs Infinity | engineering 65 | config; add-on on in load_rules.json | Config holds config after a boot. |
-| `mechanic:avaritia_integration:mysticalagriculture` Crystal Matrix and Infinity cruxes and … | mechanic | 9 | Grow Avaritia materials once you have them; Infinity essence needs the Infinity crux (Act 10) | engineering 65 | config; add-on on in load_rules.json; Creative Essence removed | Config holds config after a boot. |
-| `avaritia_integration:*` Avaritia Integration (default) | item | 9 | Its AE2, Botania, Create, Mystical Agriculture and Tinkers add-ons on (load_rules.json); everything is built from Act 9… | engineering 65 | config; recipe_skills/avaritia.json, avaritia_act10.json | Config holds config after a boot. |
-| `mechanic:avaritia_integration:botania` Asgard Dandelion, Infinity Mana Pool, A… | mechanic | 10 | Mana from Avaritia materials; Gaia spirit and the Starseed feed it | engineering 75 | config; add-on on in load_rules.json | Config holds config after a boot. |
-| `mechanic:avaritia_integration:ae2` Infinity ME cells (AE2) | mechanic | 10 | The bottomless cell, from Infinity: past the storage ladder's quantum tier | engineering 75 | config; add-on on in load_rules.json | Config holds config after a boot. |
+| `mechanic:avaritia_integration:create` Extreme basin, burner, depot, fan, crus… | mechanic | 9 | Create machines rebuilt in neutronium and crystal matrix; the creative mechanism needs Infinity | engineering rating 65 | config; add-on on in load_rules.json | Config holds config after a boot. |
+| `mechanic:avaritia_integration:mysticalagriculture` Crystal Matrix and Infinity cruxes and … | mechanic | 9 | Grow Avaritia materials once you have them; Infinity essence needs the Infinity crux (Act 10) | engineering rating 65 | config; add-on on in load_rules.json; Creative Essence removed | Config holds config after a boot. |
+| `avaritia_integration:*` Avaritia Integration (default) | item | 9 | Its AE2, Botania, Create, Mystical Agriculture and Tinkers add-ons on (load_rules.json); everything is built from Act 9… | engineering rating 65 | config; recipe_skills/avaritia.json, avaritia_act10.json | Config holds config after a boot. |
+| `mechanic:avaritia_integration:botania` Asgard Dandelion, Infinity Mana Pool, A… | mechanic | 10 | Mana from Avaritia materials; Gaia spirit and the Starseed feed it | engineering rating 75 | config; add-on on in load_rules.json | Config holds config after a boot. |
+| `mechanic:avaritia_integration:ae2` Infinity ME cells (AE2) | mechanic | 10 | The bottomless cell, from Infinity: past the storage ladder's quantum tier | engineering rating 75 | config; add-on on in load_rules.json | Config holds config after a boot. |
 
 ### hide (54)
 

@@ -392,9 +392,9 @@ Repair a worn piece at the vise with a repair kit matching its main material. Us
 
 ### Read machines in armour
 
-At Engineering 10, make a pair of engineer's goggles. Wear them as an accessory or fit them to a Tinkers helmet at the worktable. The fitting takes no modifier slot and leaves room for a trim.
+Make a pair of engineer's goggles. Wear them as an accessory or fit them to a Tinkers helmet at the worktable. The fitting takes no modifier slot and leaves room for a trim.
 
-At Smithing 10, lay the helmet, a trim template and a gold ingot on the assembly bench. Hammer in the trim. While you wear it, piglins treat you as wearing gold.
+Lay the helmet, a trim template and a gold ingot on the assembly bench. Hammer in the trim. While you wear it, piglins treat you as wearing gold.
 
 ### Display a hunt
 

@@ -16,7 +16,7 @@ To expand the **stump**, earn Garnet Beads by trading or fighting hostile mobs. 
 
 To craft in your **inventory**, train [[skill:construction|Construction]] to level 5 and pick **Joinery** when it appears on Growth. It gives you a 2×2 grid. Follow the Carpenter branch through **Heirloom**. At level 65, **Fine Work** can appear and expand the grid to 3×3.
 
-A fitted cell belongs to the bench. Anyone can use it, even on their first day. A [[workbench]] fits a **4×4** pattern, an Engineering Bench **5×5** and a Grand Assembly Table **6×6**. Use the side to browse recipes. Check the shape, the available cells and the room’s fittings if a pattern won’t fit.
+A fitted cell belongs to the bench. Anyone can use it, even on their first day. Set a [[workbench]] inside a joinery with a Carpenter’s Table touching it for **4×4** patterns. An Engineering Bench in its workroom fits **5×5**. Form the Grand Assembly around its table to fit **6×6**. Use the side to browse recipes. Check the shape, the available cells and the room’s fittings if a pattern won’t fit.
 
 ## Form a Machine
 

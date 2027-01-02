@@ -71,4 +71,4 @@ Declared links between families (row takes from column).
 | **warfare** |  |  |  |  |  |  |  |  | 1 | 1 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 |  |  |  |  |  |  |  |  | 1 | 1 |  | · |  |
 | **weathering** |  |  |  |  |  |  |  |  |  |  | 4 |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  | 1 |  | 1 |  | 8 |  |  |  | · |
 
-Carriers: gate 428, material 397, part 308, place 182, hook 169, host 160, drop 89, power 74, fluid 24, carry 16, trade 11
+Carriers: material 397, hook 319, part 308, gate 278, place 182, host 160, drop 89, power 74, fluid 24, carry 16, trade 11

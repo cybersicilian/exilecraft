@@ -83,7 +83,7 @@ Changes:
 - **Ores:** the Otherside's gloomslate and sculk-stone ores drop vanilla raw ores and exist only in that dimension, so
   `exile-ores` stays the one Overworld ore table.
 - Building blocks (echo and bloom woods, the gloomslate, sculk stone and grime palettes, soundproof glass) are decor
-  under rule 6. Wood goes to the carpentry bench and stone to the masonry table, at Construction 38.
+  under rule 6. Wood goes to the carpentry bench and stone to the masonry table, with its matching stone.
 - Loot overrides: the five ancient-temple chests and crystallized amber. Vanilla diamond gear, templates and the
   enchanted golden apple become Act 6 materials.
 

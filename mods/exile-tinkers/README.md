@@ -126,9 +126,9 @@ Materials tab "Smithing"). No menu: heat, strike and quench where the metal is. 
    grades, five times for the first of each part and metal).
 5. **Quench and temper (steels).** Use the hot part on a bath (`quench/*.json`: water and water cauldrons, brine,
    plant oil, forge oil, lava). The heat it is quenched at sets the temper: below 727 °C it stays soft; above, the
-   span up to its working heat in thirds is blue, bronze, straw (hottest). A straw quench in water may crack it a
-   grade down; forge oil adds a grade. Below Smithing 45 the colours can't be read, so any hardening quench comes out
-   bronze. Other metals just cool (they work-harden instead). Scorchsteel-style lava-only rows use `quench_in`.
+   span up to its working heat in thirds is blue, bronze, straw (hottest). Quench in the cooler half of the straw
+   band for a hard edge without thermal shock. Reading the colours extends that safe window to working heat.
+   Hotter steel can still crack in water or brine. Forge oil adds a grade. Other metals just cool (they work-harden instead). Scorchsteel-style lava-only rows use `quench_in`.
 6. **Assemble.** At the Tinker Station as usual. `ForgedTools` reads the station's inventory in `ItemCraftedEvent`
    (fired before the parts are used up) and adds `exile_tinkers:quality_<grade>` (the weakest forged part's; Plain
    adds none; Fine and up add upgrade slots, Masterwork an ability slot and a socket for the Apotheosis bridge) and

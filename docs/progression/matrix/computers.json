@@ -11,7 +11,7 @@
           "takes": [
             {"from": "computercraft:computers", "via": "host", "what": "the computer that drives them"},
             {"from": "create:logistics", "via": "part", "what": "the display sources the Target block reads"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -26,7 +26,7 @@
             {"from": "createaddition:rolling", "via": "material", "what": "copper wire in speakers (#c:wires/copper)"},
             {"from": "exile_core:wiring", "via": "hook", "what": "signal output needs a charged cell or FE store beside the computer (exile_core:needs_power)"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "network": {"name": "Networking Cable, Modems, Signal Relay and Peripherals", "pillar": "make", "act": 3,
           "role": "Puts other mods' blocks under a program: Create's speed controllers, gearshifts, gauges, display links, stations, signals and stock tickers through Create's own peripherals, and any FE, item or fluid block (Oritech, vaults, tanks) through CC's generic ones.",
@@ -48,7 +48,7 @@
             {"from": "computercraft:computers", "via": "part", "what": "a computer, components kept"},
             {"from": "alloyed:alloys", "via": "material", "what": "a steel body (#c:plates/steel)"},
             {"from": "tconstruct:tools", "via": "hook", "what": "any Tinkers tool as its tool upgrade, materials and modifiers kept (exile_core:turtle_tools)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "colour": {"name": "Colour tier: advanced computers, monitors, pocket computers and turtles; the ender modem", "pillar": "make", "act": 4,
           "role": "Colour, mouse and touch: touch-screen monitors and colour terminals, made by upgrading the plain one; the ender modem reaches across dimensions.",
@@ -56,7 +56,7 @@
           "takes": [
             {"from": "computercraft:computers", "via": "part", "what": "the plain computer, monitor or pocket computer it upgrades"},
             {"from": "create:processing", "via": "part", "what": "a precision mechanism"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     }

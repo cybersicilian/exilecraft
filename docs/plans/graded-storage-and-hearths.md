@@ -27,10 +27,9 @@ Every pack container is made at a bench, and the bench's station ladder already 
 Superior or Masterwork (`ForgeQuality`, `workshop/Batch.grade`, `crafting/tier/StationTiers`; docs/crafting-stations.md).
 The grade now rides on the container's item (a data component, `exile_core:storage_grade`) and on its block entity, kept by
 `KeepsState` when it is broken and placed again. Containers made by hand without a ladder (basket, hide sack, crate at
-the stump) are Plain, or Rough when the maker's Construction is under the recipe's level. The levels are data:
-the chest and barrel recipes ask Construction 5 (`exile/recipe_skills/pack_storage.json`, written by
-`tools/gen_pack_chests.py`; soft, so below it a craft may also botch), and below a recipe's level the work is one grade
-rougher (`StorageGrade.made`). At a bench the joinery ladder (`exile/station_ladders/joinery.json`: workbench Plain,
+the stump) are Plain. Below a recipe's practice rating the grade drops one step, down to Rough
+(`StorageGrade.made`). Chests and barrels train Construction at rating 5. All makers keep the container.
+See `exile/recipe_skills/pack_storage.json` and `tools/gen_pack_chests.py`. At a bench the joinery ladder (`exile/station_ladders/joinery.json`: workbench Plain,
 workroom Fine, engineering bench Superior, grand assembly Masterwork) sets the grade, one lower for each ten levels
 short of the tier.
 

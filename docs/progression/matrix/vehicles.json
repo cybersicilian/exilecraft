@@ -14,7 +14,7 @@
             {"from": "oritech:oil", "via": "fluid", "what": "diesel, a richer fuel", "optional": true},
             {"from": "oritech:power", "via": "power", "what": "J for the ion thrusters", "optional": true},
             {"from": "rocketnautics:space", "via": "host", "what": "RCS attitude jets in vacuum", "optional": true},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22 to 65"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "wings": {"name": "Copycat wings", "pillar": "move", "act": 4,
           "role": "Lift from forward speed, in any block's look.",
@@ -41,7 +41,7 @@
             {"from": "aeronautics:airships", "via": "host", "what": "the assembled ship it steadies and steers"},
             {"from": "create:kinetics", "via": "power", "what": "rotation for the gyroscope"},
             {"from": "create:signals", "via": "hook", "what": "module outputs on Signal Link frequencies"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -54,7 +54,7 @@
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "rotation drives the entrance and accelerators"},
             {"from": "create:processing", "via": "part", "what": "brass sheets and precision mechanisms"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -70,14 +70,14 @@
             {"from": "twilightforest:woods", "via": "part", "what": "Twilight wood slabs for its tracks"},
             {"from": "framedblocks:shapes", "via": "part", "what": "a framed panel"},
             {"from": "exile_core:fire", "via": "material", "what": "solid and liquid fuel at its fuel-table burn time (realisticTrains)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 30"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "locometal": {"name": "Locometal, boilers and smokestacks", "pillar": "build", "act": 1,
           "role": "Locomotive-metal building blocks and smokestacks in 16 colours (boilers at Act 4) for building engines and stations.",
           "leaf": "Decor.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "iron, a campfire, a blaze rod for boilers"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Construction practice"}
           ]}
       }
     },
@@ -89,7 +89,7 @@
           "leaf": "Decor for train cars.",
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "andesite, brass, copper and railway casings"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction 30"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Construction practice"}
           ]}
       }
     },
@@ -101,7 +101,7 @@
           "leaf": "Decor for train cars.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "brass and andesite alloy"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction 30"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Construction practice"}
           ]}
       }
     },
@@ -124,7 +124,7 @@
           "leaf": "A view of the rail network.",
           "takes": [
             {"from": "create:trains", "via": "part", "what": "railway casing, display board, precision mechanism"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 30"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -138,14 +138,14 @@
             {"from": "oritech:power", "via": "power", "what": "FE from the Act 7 network"},
             {"from": "create:processing", "via": "part", "what": "andesite alloy and cogwheels"},
             {"from": "pantographsandwires:masts", "via": "place", "what": "wire is strung between masts"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46; nickel"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "chemlib:elements", "via": "material", "what": "nickel in the pantograph and the tensioning device"}
           ]},
         "masts": {"name": "Catenary masts and rail infrastructure", "pillar": "build", "act": 5,
           "role": "Masts, strips and rods for rail infrastructure, which weather and are galvanized.",
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "iron strips and rods"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction 30"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Construction practice"},
             {"from": "createaddition:rolling", "via": "material", "what": "iron rods and copper wire"}
           ]},
         "graphite": {"name": "Graphite and the pencil", "pillar": "make", "act": 1,
@@ -166,7 +166,7 @@
             {"from": "create:kinetics", "via": "part", "what": "andesite casing, shafts and a blaze burner"},
             {"from": "alloyed", "via": "material", "what": "bronze and steel cast into barrels and breech pieces; steel plates in the cannon builder and welder (the mounts and carriage are cast iron, C10h)"},
             {"from": "createbigcannons:munitions", "via": "part", "what": "charges, shot and shells"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15 (Act 3), 22 (steel, Act 4)"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "tfmg:industry", "via": "material", "what": "cast iron in the mounts, carriage, breechblocks and AP shot"}
           ]},
         "munitions": {"name": "Shot, shells, powder charges and fuzes", "pillar": "fight", "act": 3,
@@ -186,7 +186,7 @@
           "takes": [
             {"from": "minecraft:mobs", "via": "drop", "what": "guardian and elder guardian beam capacitors"},
             {"from": "create:kinetics", "via": "part", "what": "a shaft"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15, 30"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -199,7 +199,7 @@
           "takes": [
             {"from": "minecraft:farming", "via": "material", "what": "wool, string and leather (#minecraft:wool, #c:strings, #c:leathers)"},
             {"from": "exile_core:stations", "via": "gate", "what": "the loom"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Tailoring 5; the Tailoring 70 perk Glider"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Tailoring practice for the wing. The Glider perk applies in flight."}
           ]},
         "updrafts": {"name": "Updrafts", "pillar": "move", "act": 0,
           "role": "Heat and wind lift a glider: campfires, stoves, kilns, the bloomery, magma and lava, blaze burners, smeltery heaters, engines, chimneys, vents, and Create encased fans blowing up.",
@@ -241,7 +241,7 @@
           "takes": [
             {"from": "create:fluids", "via": "part", "what": "a Create fluid tank"},
             {"from": "create:kinetics", "via": "part", "what": "a propeller and a shaft"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -272,7 +272,7 @@
             {"from": "sable:physics", "via": "hook", "what": "the assembled build is a Sable sub-level"},
             {"from": "create:processing", "via": "part", "what": "brass and andesite casing, iron sheet and the engine's sequenced assembly", "items": ["create:brass_casing", "simulated:analog_transmission"]},
             {"from": "exile_core:fire", "via": "power", "what": "the portable engine burns from the one fuel table"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "exile_core:stations", "via": "gate", "what": "made at the engineering bench"},
             {"from": "ballastmod:ballast", "via": "place", "what": "ballast stones placed into a build set its mass and balance"},
             {"from": "chemlib:elements", "via": "material", "what": "silver plates in the navigation table (a mirror)"}
@@ -283,14 +283,14 @@
           "takes": [
             {"from": "exile_core:wiring", "via": "hook", "what": "sensors are wiring triggers"},
             {"from": "simulated:vehicles", "via": "host", "what": "mounted on a vehicle"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "autopilot": {"name": "Gyroscopic mechanism, gimbal sensor, docking connector", "pillar": "move", "act": 5,
           "role": "Self-levelling and coupling: the gyroscopic mechanism is the autopilot verb for gimbals and smart propellers, and the docking connector couples vehicles and passes FE.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "brass in sequenced assembly"},
             {"from": "simulated:vehicles", "via": "part", "what": "built onto a vehicle"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 30"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -303,7 +303,7 @@
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create's propeller and shafts", "items": ["create:propeller", "aeronautics:andesite_propeller"]},
             {"from": "simulated:vehicles", "via": "hook", "what": "mounted on an assembled vehicle"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "exile_core:stations", "via": "gate", "what": "made at the engineering bench"},
             {"from": "exile_core:skills", "via": "hook", "what": "vehicle skills and the one fuel table (Exile Core)"}
           ]},
@@ -320,7 +320,7 @@
           "leaf": "Controls on a vehicle; the player flies with them.",
           "takes": [
             {"from": "simulated:autopilot", "via": "part", "what": "the gyroscopic mechanism", "items": ["simulated:gyroscopic_mechanism", "aeronautics:gyroscopic_propeller_bearing"]},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 30"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "airships": {"name": "Levitite airships", "pillar": "move", "act": 8,
           "role": "Fuel-free lift that holds altitude, from End stone: the Act 8 verb that makes an airship a base that travels.",
@@ -329,7 +329,7 @@
             {"from": "minecraft:end", "via": "material", "what": "End stone crushed to powder for levitite"},
             {"from": "create:processing", "via": "part", "what": "crushing and mixing the blend"},
             {"from": "aeronautics:balloons", "via": "part", "what": "the envelope and airship build"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 55"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -342,7 +342,7 @@
             {"from": "simulated:vehicles", "via": "part", "what": "springs in the wheel mount", "items": ["simulated:spring", "offroad:wheel_mount"]},
             {"from": "tfmg:industry", "via": "material", "what": "vulcanized rubber for tires (#c:ingots/rubber)"},
             {"from": "create:processing", "via": "part", "what": "casing, gearbox and belts"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "exile_core:stations", "via": "gate", "what": "made at the engineering bench"}
           ]},
         "earthworks": {"name": "Borehead bearing and rock-cutting wheel", "pillar": "move", "act": 4,
@@ -351,7 +351,7 @@
           "takes": [
             {"from": "offroad:wheels", "via": "part", "what": "mounted on a wheeled vehicle"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel sheet"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -376,7 +376,7 @@
             {"from": "minecraft:wood", "via": "material", "what": "planks and wheels"},
             {"from": "minecraft:farming", "via": "host", "what": "draft animals pull it; plows and drills work the fields"},
             {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction, Farming"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Construction, practice"}
           ]}
       }
     },
@@ -399,7 +399,7 @@
           "leaf": "A travel network: it moves players along roads; no recipe takes it.",
           "takes": [
             {"from": "exile_core:stations", "via": "gate", "what": "exile:survey_desk"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Exploration 5"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Exploration practice for roads"},
             {"from": "exile_commons:towns", "via": "hook", "what": "town roads are charted with a signpost at each town, a coach stop (Coaches); a road charted between two towns becomes their link (RoadWorks)"},
             {"from": "exile_commons:road_tamper", "via": "hook", "what": "tamped tiles are path blocks, so a tamped road charts at full quality when walked with the charting map (#1465)"}
           ]}
@@ -412,7 +412,7 @@
           "role": "Build heavy hulls and rigging for surface travel.",
           "leaf": "Surface transport is the result.",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 30"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -422,7 +422,7 @@
         "ocean": {"name": "Abyssal ocean", "pillar": "explore", "act": 6,
           "role": "Deep marine habitats provide sites for exploration.",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38 opens deep exploration."}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice for deep exploration equipment"}
           ]}
       }
     },
@@ -434,7 +434,7 @@
           "leaf": "Underwater travel and exploration.",
           "takes": [
             {"from": "create_abyss:ocean", "via": "place", "what": "Submerged terrain"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     }

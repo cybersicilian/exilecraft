@@ -50,7 +50,7 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mobs_of_mythology:gear` Automaton Gear | item | 3 | Automatons drop 0-2; or four bronze ingots |  | datapack; verb: fed: tames an automaton (code); Its one verb: tames an automaton (by chance) and mends a tame one. Its recipe takes #c:ingots/bronze (mobs_of_mythology/recipe/gear.json): the jar's #c:bronze_ingots held … | Old recipe gone; the new one (datapack) works, not before Act 3. |
+| `mobs_of_mythology:gear` Automaton Gear | item | 3 | Automatons drop 0-2; or four bronze ingots |  | datapack; verb: fed: tames an automaton (code); Its one verb: tames an automaton (by chance) and mends a tame one. Its recipe takes #c:ingots/bronze (mobs_of_mythology/recipe/gear.json): the jar's #c:bronze_ingots held … | Check the replacement (datapack) at levels 1 and 99 with Act 3 stock. |
 
 ### merge (3)
 

@@ -804,15 +804,15 @@ brewery,brewery:cabinet,Cabinet,block,0,Act 0 carpentry bench,exile:carpentry_be
 brewery,brewery:copper_brewingstation,Copper Brewing Station,block,-,Cut,,,,cut,datapack,brewinandchewin:keg,Ian: beers convert to keg recipes. The three stations were stat tiers (rule 2)
 brewery,brewery:dark_brew,Dark Brew,item,1,"Ferment water with JoJannik, Lilitu and MaggoAllan whiskeys in the keg",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
 brewery,brewery:drawer,Drawer,block,0,Act 0 carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:dried_barley,Dried Barley,block,1,"Act 1 fields, Farming 5; drying at the silo",,farming,5,keep,none,,Keg ingredients; paced: material-acts
-brewery,brewery:dried_corn,Dried Corn,block,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
-brewery,brewery:dried_oat,Dried Oat,block,1,"Act 1 fields, Farming 5; drying at the silo",,farming,5,keep,none,,Keg ingredients; paced: material-acts
-brewery,brewery:dried_wheat,Dried Wheat,block,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
+brewery,brewery:dried_barley,Dried Barley,block,1,Dry the Act 1 crop at the silo,,farming,5,keep,none,,Keg ingredients; paced: material-acts
+brewery,brewery:dried_corn,Dried Corn,block,0,Dry the Act 0 crop at the silo,,farming,1,keep,none,,Keg ingredients
+brewery,brewery:dried_oat,Dried Oat,block,1,Dry the Act 1 crop at the silo,,farming,5,keep,none,,Keg ingredients; paced: material-acts
+brewery,brewery:dried_wheat,Dried Wheat,block,0,Dry the Act 0 crop at the silo,,farming,1,keep,none,,Keg ingredients
 brewery,brewery:dumplings,Dumplings,block,1,Cooking pot: mashed potatoes and cabbage,exile:kitchen,cooking,5,keep,none,,"Refiled (#1364): made in Farmer's Delight's pot (farm_and_charm:exile/pot_cooking/dumplings), not at the carpentry bench. Not Farmer's Delight's dumplings: potato dumplings, a different plate (#1590)"
 brewery,brewery:fried_chicken,Fried Chicken,block,3,Merged into rusticdelight:fried_chicken,,,,merge,datapack,rusticdelight:fried_chicken,"Rule 1 (#1590): the same plate twice. Rustic Delight's is the pack's (a food row; fried in oil and batter). Brewery's pot recipe is gone; nothing took it, and the Booze that dropped it is cut"
 brewery,brewery:gingerbread,Gingerbread,block,3,Merged into create_confectionery:gingerbread,,,,merge,datapack,create_confectionery:gingerbread,Rule 1 (#1364): the same gingerbread twice. Create Confectionery's is the pack's (a food row; its gingerbread blocks and man). Farm and Charm's stove bake is off; nothing took Brewery's
 brewery,brewery:half_chicken,Half Chicken,block,0,Act 0 carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:hops,Hops,item,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
+brewery,brewery:hops,Hops,item,0,Dry the Act 0 crop at the silo,,farming,1,keep,none,,Keg ingredients
 brewery,brewery:hops_crop,Hops,block,0,Act 0 carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:hops_crop_body,Hops Crop Body,block,0,Act 0 carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
 brewery,brewery:mashed_potatoes,Mashed Potatoes,block,1,Mincer: a baked potato,exile:kitchen,cooking,5,keep,none,,"Refiled (#1364): Farm and Charm's mincer (Act 1) makes it, not the carpentry bench; Brewery's dumplings take it"
@@ -837,7 +837,7 @@ brewery,brewery:whiskey_jojannik,JoJannik Select,block,1,Ferment water with two 
 brewery,brewery:whiskey_lilitusinglemalt,Lilitu Single Malt,block,1,"Ferment water with dried wheat, dried barley and yeast in the keg",brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
 brewery,brewery:whiskey_maggoallan,"MaggoAllan, Aged",block,1,Ferment water with two portions of dried wheat and yeast in the keg,brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
 brewery,brewery:whiskey_smokey_reverie,"Smokey Reverie, Barrel-Aged",block,1,Ferment water with two portions of dried oat and yeast in the keg,brewinandchewin:keg,cooking,5,recipe,datapack,,Pour 250 mB into a glass bottle.
-brewery,brewery:wild_hops,Wild Hops,block,0,"Act 0 fields, Farming 1; drying at the silo",,farming,1,keep,none,,Keg ingredients
+brewery,brewery:wild_hops,Wild Hops,block,0,Dry the Act 0 crop at the silo,,farming,1,keep,none,,Keg ingredients
 brewery,brewery:wooden_brewingstation,Wooden Brewing Station,block,-,Cut,,,,cut,datapack,brewinandchewin:keg,Ian: beers convert to keg recipes. The three stations were stat tiers (rule 2)
 camping,camping:enderbag,Enderbag,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
 camping,camping:enderpack,Enderpack,block,-,Cut,,,,cut,datapack,sophisticatedbackpacks:backpack,One backpack (rule 1); the back slot is Curios'
@@ -1061,15 +1061,15 @@ farm_and_charm,farm_and_charm:beetroot_bag,Bag of Beetroots,block,0,Merged into 
 farm_and_charm,farm_and_charm:bread_bag,Bread Bag,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:butter,Butter,item,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:carrot_bag,Bag of Carrots,block,0,Merged into farmersdelight:carrot_crate,,,,merge,datapack,farmersdelight:carrot_crate,Recipes off; recipes that took it take the pack's item
-farm_and_charm,farm_and_charm:cat_food,Cat Food,item,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
+farm_and_charm,farm_and_charm:cat_food,Cat Food,item,0,Act 0 farm supplies,,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:cat_food_bag,Cat Food Bag,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
-farm_and_charm,farm_and_charm:cattlegrid,Cattle Grid,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
-farm_and_charm,farm_and_charm:chicken_coop,Chicken Coop,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"A fed hen visits when her next egg is due. The coop collects that egg. Husbandry (#21): feeding, coops, stables; paced: material-acts"
-farm_and_charm,farm_and_charm:chicken_feed,Chicken Feed,item,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
-farm_and_charm,farm_and_charm:chicken_fence,Chicken Fence,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
-farm_and_charm,farm_and_charm:chicken_nest,Chicken Nest,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
+farm_and_charm,farm_and_charm:cattlegrid,Cattle Grid,block,1,Act 1 farm supplies,,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
+farm_and_charm,farm_and_charm:chicken_coop,Chicken Coop,block,1,Act 1 farm supplies,,farming,5,keep,none,,"A fed hen visits when her next egg is due. The coop collects that egg. Husbandry (#21): feeding, coops, stables; paced: material-acts"
+farm_and_charm,farm_and_charm:chicken_feed,Chicken Feed,item,0,Act 0 farm supplies,,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
+farm_and_charm,farm_and_charm:chicken_fence,Chicken Fence,block,1,Act 1 farm supplies,,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
+farm_and_charm,farm_and_charm:chicken_nest,Chicken Nest,block,0,Act 0 farm supplies,,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:chicken_parts,Chicken Parts,item,0,Merged into farmersdelight:chicken_cuts,,,,merge,datapack,farmersdelight:chicken_cuts,Recipes off; recipes that took it take the pack's item
-farm_and_charm,farm_and_charm:chicken_wrapped_in_bacon,Chicken Wrapped in Bacon with Noodles,item,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
+farm_and_charm,farm_and_charm:chicken_wrapped_in_bacon,Chicken Wrapped in Bacon with Noodles,item,1,Act 1 farm supplies,,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
 farm_and_charm,farm_and_charm:compost,Compost,item,0,Merged into farmersdelight:organic_compost,,,,merge,datapack,farmersdelight:organic_compost,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:cooked_bacon,Cooked Bacon,item,0,Merged into farmersdelight:cooked_bacon,,,,merge,datapack,farmersdelight:cooked_bacon,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:cooked_chicken_parts,Cooked Chicken Parts,item,0,Merged into farmersdelight:cooked_chicken_cuts,,,,merge,datapack,farmersdelight:cooked_chicken_cuts,Recipes off; recipes that took it take the pack's item
@@ -1087,7 +1087,7 @@ farm_and_charm,farm_and_charm:corn_grits,Corn Grits,item,3,Act 3 kitchen,exile:k
 farm_and_charm,farm_and_charm:crafting_bowl,Crafting Bowl,block,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,"Verb: mixing batters and doughs (cake, sweet and pie doughs); paced: material-acts"
 farm_and_charm,farm_and_charm:cutting_board,Cutting Board,block,-,Cut,,,,cut,datapack,farmersdelight:cutting_board,One cutting board. Cuts are Farmer's Delight cutting recipes with a knife; plated assemblies are shapeless crafting at the kitchen
 farm_and_charm,farm_and_charm:diamond_cleaver,Diamond Cleaver,item,-,Cut,,,,cut,datapack,tconstruct:cleaver,Rule 6: tools and weapons are Tinkers
-farm_and_charm,farm_and_charm:dog_food,Dog Food,item,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
+farm_and_charm,farm_and_charm:dog_food,Dog Food,item,0,Act 0 farm supplies,,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:dog_food_bag,Dog Food Bag,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:dough,Dough,item,0,Merged into create:dough,,,,merge,datapack,create:dough,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:dungarees,Dungarees,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
@@ -1105,7 +1105,7 @@ farm_and_charm,farm_and_charm:flour_bag,Bag of Flour,block,0,"Act 0 fields, Farm
 farm_and_charm,farm_and_charm:goulash,Goulash,item,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:grandmothers_strawberry_cake,Grandmothers Strawberry Cake,item,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:grandmothers_strawberry_cake_block,Grandma's Strawberry Cake,block,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
-farm_and_charm,farm_and_charm:horse_fodder,Horse Fodder,item,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
+farm_and_charm,farm_and_charm:horse_fodder,Horse Fodder,item,0,Act 0 farm supplies,,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:iron_cleaver,Iron Cleaver,item,-,Cut,,,,cut,datapack,tconstruct:cleaver,Rule 6: tools and weapons are Tinkers
 farm_and_charm,farm_and_charm:iron_divider,Iron Divider,block,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,
 farm_and_charm,farm_and_charm:kernels,Corn Kernels,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
@@ -1135,7 +1135,7 @@ farm_and_charm,farm_and_charm:onion_crop,Onion Crop,block,0,Merged crop,,,,hide,
 farm_and_charm,farm_and_charm:onion_soup,Onion Soup,item,1,Merged into farmersdelight:onion_soup,,,,merge,datapack,farmersdelight:onion_soup,Rule 1 (#1590): the same soup twice in the same pot (bread and two onions; Farmer's Delight's adds milk). Its pot recipe and food row are gone. Its row gave warm_belly; Farmer's Delight's gives no table effect
 farm_and_charm,farm_and_charm:packed_dirt,Packed Dirt,block,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:pasta_with_onion_sauce,Pasta with Onion Sauce,item,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
-farm_and_charm,farm_and_charm:pet_bowl,Pet Bowl,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
+farm_and_charm,farm_and_charm:pet_bowl,Pet Bowl,block,0,Act 0 farm supplies,,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:pitchfork,Pitchfork,item,-,Cut,,,,cut,datapack,tconstruct:cleaver,Rule 6: tools and weapons are Tinkers
 farm_and_charm,farm_and_charm:plow,Plow,item,-,Cut,,,,cut,datapack,"AstikorCarts Redux plows, seed drills and supply carts",One cart system (#335)
 farm_and_charm,farm_and_charm:potato_bag,Bag of Potatoes,block,0,Merged into farmersdelight:potato_crate,,,,merge,datapack,farmersdelight:potato_crate,Recipes off; recipes that took it take the pack's item
@@ -1154,15 +1154,15 @@ farm_and_charm,farm_and_charm:rope,Rope,block,0,Merged into supplementaries:rope
 farm_and_charm,farm_and_charm:rope_knot,Rope Knot,block,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:rotten_tomato,Rotten Tomato,item,0,Merged into farmersdelight:rotten_tomato,,,,merge,datapack,farmersdelight:rotten_tomato,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:sausage_with_oat_patty,Sausage with Oat Patty,item,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
-farm_and_charm,farm_and_charm:scarecrow,§6Scarecrow,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
+farm_and_charm,farm_and_charm:scarecrow,§6Scarecrow,block,1,Act 1 farm supplies,,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
 farm_and_charm,farm_and_charm:scarecrow_dungarees,Scarecrow Dungarees,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
 farm_and_charm,farm_and_charm:seeder,Seeder,item,-,Cut,,,,cut,datapack,"AstikorCarts Redux plows, seed drills and supply carts",One cart system (#335)
 farm_and_charm,farm_and_charm:silo_copper,Copper Silo,block,0,"Drying rack at the farm, Farming",,farming,1,keep,none,,Verb: drying (grain and meat); dried grain feeds the keg's beers
 farm_and_charm,farm_and_charm:silo_wood,Wooden Silo,block,0,"Drying rack at the farm, Farming",,farming,1,keep,none,,Verb: drying (grain and meat); dried grain feeds the keg's beers
 farm_and_charm,farm_and_charm:simple_tomato_soup,Simple Tomato Soup,item,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
-farm_and_charm,farm_and_charm:stable_floor,Stable Floor,block,1,"Act 1 farm, Farming 5",,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
+farm_and_charm,farm_and_charm:stable_floor,Stable Floor,block,1,Act 1 farm supplies,,farming,5,keep,none,,"Husbandry (#21): feeding, coops, stables; paced: material-acts"
 farm_and_charm,farm_and_charm:stove,Stove,block,1,Act 1 kitchen: iron and bricks,exile:kitchen,cooking,5,keep,none,,"Verb: baking. The oven of the set: Bakery's breads and cakes, Candlelight's roasts"
-farm_and_charm,farm_and_charm:straw_stable_floor,Straw Stable Floor,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
+farm_and_charm,farm_and_charm:straw_stable_floor,Straw Stable Floor,block,0,Act 0 farm supplies,,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:strawberry,Strawberry,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:strawberry_bag,Bag of Strawberries,block,1,"Act 0 fields; Mechanical Press + Basin (cold, Act 1)",create:mechanical_press,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:strawberry_crop,Strawberry Crop,block,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
@@ -1183,9 +1183,9 @@ farm_and_charm,farm_and_charm:tomato_crop_body,Tomato Crop Body,block,0,Merged c
 farm_and_charm,farm_and_charm:tomato_seeds,Tomato Seeds,item,0,Merged into farmersdelight:tomato_seeds,,,,merge,datapack,farmersdelight:tomato_seeds,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:tool_rack,Toolrack,block,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,
 farm_and_charm,farm_and_charm:trampled_packed_dirt,Trampled Packed Dirt,block,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
-farm_and_charm,farm_and_charm:trampled_stable_floor,Trampled Stable Floor,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
-farm_and_charm,farm_and_charm:water_sprinkler,Water Sprinkler,block,3,"Act 3: brass and a water supply, Farming 15",,farming,15,gate,none,,"verb: waters a wider field from a water supply: the powered sprinkler, irrigation's Act 3 tier (#475); Ian, 2026-12-01, by card: both sprinklers stay; Irrigation (#475) arrives by act; the sprinkler is its powered tier"
-farm_and_charm,farm_and_charm:water_trough,Water Trough,block,0,"Act 0 farm, Farming 1",,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
+farm_and_charm,farm_and_charm:trampled_stable_floor,Trampled Stable Floor,block,0,Act 0 farm supplies,,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
+farm_and_charm,farm_and_charm:water_sprinkler,Water Sprinkler,block,3,Brass and a water supply in Act 3,,farming,15,gate,none,,"verb: waters a wider field from a water supply: the powered sprinkler, irrigation's Act 3 tier (#475); Ian, 2026-12-01, by card: both sprinklers stay; Irrigation (#475) arrives by act; the sprinkler is its powered tier"
+farm_and_charm,farm_and_charm:water_trough,Water Trough,block,0,Act 0 farm supplies,,farming,1,keep,none,,"Husbandry (#21): feeding, coops, stables"
 farm_and_charm,farm_and_charm:wheat_pile,Wheat Pile,block,1,Act 1 kitchen,exile:kitchen,cooking,5,keep,none,,paced: second-kitchen
 farm_and_charm,farm_and_charm:wild_barley,Wild Barley,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:wild_beetroots,Wild Beetroots,block,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"

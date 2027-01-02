@@ -50,7 +50,7 @@
             {"from": "ars_nouveau:apparatus", "via": "part", "what": "the source tube is made at the enchanting apparatus"},
             {"from": "create:processing", "via": "part", "what": "a precision mechanism and electron tube in the engine and tubes"},
             {"from": "ae2:certus", "via": "material", "what": "certus quartz in the source engine (Act 7)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -78,7 +78,7 @@
             {"from": "ars_nouveau:archwood", "via": "part", "what": "archwood in the scribe's table; magebloom fiber in parchment"},
             {"from": "ars_nouveau:wilden", "via": "drop", "what": "wilden wings, horns and spikes in the Leap and other glyph recipes"},
             {"from": "irons_spellbooks:spells", "via": "gate", "what": "a glyph with a school takes that school's irons_spellbooks:<school>_focus reagent, so it opens with the school"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 15 (Act 3) for the novice book and scribe's table"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Arcana practice for the Act 3 novice book and scribe's table"},
             {"from": "exile_core:stations", "via": "gate", "what": "books at the Arcana bench, the scribe's table at the carpentry bench"},
             {"from": "create:contraptions", "via": "part", "what": "glyphs are built from Create parts: mechanical piston (Gust), deployer (Place Block), funnel (Toss), content observer (item detector)", "items": ["create:deployer", "ars_nouveau:glyph_place_block"]}
           ]},

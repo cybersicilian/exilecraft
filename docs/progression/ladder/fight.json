@@ -40,7 +40,7 @@
         "slimesteel",
         "iron"
       ],
-      "gate": "the Tolling Ring (Cracked Tuning Fork at night); the smeltery; Smithing 5",
+      "gate": "the Tolling Ring (Cracked Tuning Fork at night); the smeltery",
       "by": [
         "exile_frontier:bosses",
         "exile_tinkers:modifiers",
@@ -71,7 +71,7 @@
         "emerald",
         "gold"
       ],
-      "gate": "the Splinter Matriarch (three Discord Hearts); Smithing 10",
+      "gate": "the Splinter Matriarch (three Discord Hearts)",
       "by": [
         "tconstruct:tools",
         "tconstruct:modifiers",
@@ -118,7 +118,7 @@
         "verdigris alloy",
         "verdigris"
       ],
-      "gate": "the Mossback Engine; the Tinker's anvil; Smithing 15",
+      "gate": "the Mossback Engine; the Tinker's anvil",
       "by": [
         "tconstruct:tools",
         "tconstruct:modifiers",
@@ -167,7 +167,7 @@
         "obsidian",
         "ichor slime"
       ],
-      "gate": "the Foundry Keeper (quench it under a sluice); the foundry; Smithing 22",
+      "gate": "the Foundry Keeper (quench it under a sluice); the foundry",
       "by": [
         "exile_tinkers:modifiers",
         "tconstruct:foundry",
@@ -213,7 +213,7 @@
         "gloamroot",
         "Warren chitin"
       ],
-      "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
+      "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them",
       "by": [
         "exile_frontier:bosses",
         "tconstruct:tools",
@@ -275,7 +275,7 @@
         "terrasteel",
         "elementium"
       ],
-      "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
+      "gate": "the Warden (Sculk Tuning Bell); the Deep Dark",
       "by": [
         "minecraft:bosses",
         "botania:elven",
@@ -310,7 +310,7 @@
             "shadow silk",
             "corrodent teeth"
           ],
-          "gate": "the Forlorn Hollows; the Tinker's worktable; Tailoring 38 for shadow silk",
+          "gate": "the Forlorn Hollows; the Tinker's worktable",
           "by": [
             "exile_tinkers:modifiers",
             "tconstruct:modifiers",
@@ -328,7 +328,7 @@
         "adamant",
         "diamond"
       ],
-      "gate": "the Wither (fortress altar; Wither: Reincarnated's phased fight); Smithing 46",
+      "gate": "the Wither (fortress altar; Wither: Reincarnated's phased fight)",
       "by": [
         "witherreincarnated:wither_fight",
         "exile_tinkers:modifiers",
@@ -375,7 +375,7 @@
       "materials": [
         "enderite"
       ],
-      "gate": "the Ender Dragon (the End); the Gaia ritual; Smithing 55",
+      "gate": "the Ender Dragon (the End); the Gaia ritual",
       "by": [
         "minecraft:bosses",
         "botania:gaia",
@@ -430,7 +430,7 @@
         "drill carbide",
         "chiavellite"
       ],
-      "gate": "the Second Starfall; Smithing 65",
+      "gate": "the Second Starfall",
       "by": [
         "exile_frontier:bosses",
         "celestech:drones"
@@ -471,7 +471,7 @@
         "nullium",
         "infinity"
       ],
-      "gate": "Stabilized rifts to the Reaches; then the four keys in the Stellar Cannon; Smithing 75",
+      "gate": "Stabilized rifts to the Reaches; then the four keys in the Stellar Cannon",
       "by": [
         "exile_frontier:reaches",
         "exile_frontier:dark_realm"

@@ -45,8 +45,7 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
   mushroom stew, the gloomgourd pie as pumpkin pie, raw meat and fish with their 0.1 poison, rotten blisterberries
   and goo as `never`).
 - **Building blocks** (grongle, smogstem, wigglewood and ancient-root woods; depthrock, shiverstone, tremblecrust and
-  dreadrock palettes) are decor under rule 6. Wood goes to the carpentry bench and stone to the masonry table, at
-  Construction 28 (36 for ancient root).
+  dreadrock palettes) are decor under rule 6. Wood goes to the carpentry bench and stone to the masonry table.
 - **The infuser is cut** (rule 1: Botania's mana pool is the pack's one single-item infuser). Its four recipes are
   `botania:mana_infusion` recipes now: utherium from a utheric cluster (3,000 mana), the rogdoric gronglet and the
   Denizen totem stand on a **rogdorium block** (purifying), and the utheric gronglet on a **utherium block**

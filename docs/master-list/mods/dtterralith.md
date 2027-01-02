@@ -32,8 +32,8 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `dtterralith:*_seed` Terralith tree seeds | item | 0 | Dropped by leaves | farming 1 | none | Obtainable from Act 0 with Farming 1; made of pack materials, no vanilla gear. |
-| `dtterralith:mega_*_seed` Terralith mega seeds | item | 0 | Four seeds | farming 5 | none | Obtainable from Act 0 with Farming 5; made of pack materials, no vanilla gear. |
+| `dtterralith:*_seed` Terralith tree seeds | item | 0 | Dropped by leaves | farming rating 1 | none | Obtainable from Act 0; made of pack materials, no vanilla gear. |
+| `dtterralith:mega_*_seed` Terralith mega seeds | item | 0 | Four seeds | farming rating 5 | none | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `dtterralith:*` Terralith tree species | block | 0 | Wild, by Terralith biome |  | none; Covers Terralith's vanilla-wood trees; configs keep both fixes on | Obtainable from Act 0; made of pack materials, no vanilla gear. |
 | `dtterralith:amethyst_*` Amethyst tree | block | 2 | Amethyst canyons and rainforests |  | none | Obtainable from Act 2; made of pack materials, no vanilla gear. |
 

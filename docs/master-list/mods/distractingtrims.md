@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `mechanic:distractingtrims_gold_trim` Gold trims calm piglins | mechanic | 2 | A gold trim inlaid on Tinkers armour at the assembly bench | exile_tinkers:assembly, smithing 10 | fork; PiglinInlayMixin checks the active Tinkers trim against distractingtrims:distracts_piglins. Loose and askew overlays add no effects. | Obtainable from Act 2 at exile_tinkers:assembly with Smithing 10; made of pack materials, no vanilla gear. |
+| `mechanic:distractingtrims_gold_trim` Gold trims calm piglins | mechanic | 2 | A gold trim inlaid on Tinkers armour at the assembly bench | exile_tinkers:assembly, smithing rating 10 | fork; PiglinInlayMixin checks the active Tinkers trim against distractingtrims:distracts_piglins. Loose and askew overlays add no effects. | Obtainable from Act 2 at exile_tinkers:assembly at any skill level; made of pack materials, no vanilla gear. |

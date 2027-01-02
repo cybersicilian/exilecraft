@@ -25,7 +25,7 @@
             {"from": "minecraft:terrain", "via": "material", "what": "iron, copper, gold and netherite as golem metals"},
             {"from": "twilightforest:materials", "via": "material", "what": "ironwood, steeleaf, knightmetal and fiery as golem metals and upgrades; carminite (Acts 4-5)", "optional": true},
             {"from": "tconstruct:tools", "via": "host", "what": "a humanoid golem fights with Tinkers weapons in its hands"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Summoning (the workbench is gated on iron until #629)"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Summoning practice at the iron workbench"}
           ]}
       }
     }

@@ -22,9 +22,9 @@ Cosmonautics 26.08.307). Our fork is Oritech 1.2.15 (`mods/oritech`); the index 
 
 | Act | Gate | What opens |
 | --- | --- | --- |
-| 7 | Nickel (every Oritech machine needs a motor or magnetic coil), Engineering 46 | Oritech: pulverizer, fragment forge, foundry (adamant, energite, biosteel), centrifuge, refinery and oil, assembler, cooler, laser arm and quarry, pump, gantries, basic/lava/steam generators, plastic (FE runs on the Act 3 energy wires; Oritech's energy pipe is cut, #407) and carbon fibre |
-| 8 | Platinum (End only now), uranium, Engineering 55 | Oritech: flux gate and superconductor, large storage, solar, bio generator, reactor (radiation), particle accelerator, atomic forge, duratium, deep drill. CelesTech's entry: structure assembler, arc furnace (titanium from ilmenite under argon, invar, lithium), fabricator tiers I-II, PEM electrolyzer, cryogenizer, rocket shipyard and uncrewed asteroid missions; tier I implants at the implant table, made of Oritech's Act 8 parts (pacing move `implants-tier-1`) |
-| 9 | Star matter, titanium alloy, Engineering 65 | CelesTech's stellar tier (star radar, Portable Stellar Cannon, nebula condenser, star generators, stellar foundry and forge, fabricator III-V), implant tier II (tier III at Act 10), combat drones (Summoning); Oritech's prometheum and core 7; Cosmonautics: crewed rockets, orbit and the Moon |
+| 7 | Nickel (every Oritech machine needs a motor or magnetic coil) | Oritech: pulverizer, fragment forge, foundry (adamant, energite, biosteel), centrifuge, refinery and oil, assembler, cooler, laser arm and quarry, pump, gantries, basic/lava/steam generators, plastic (FE runs on the Act 3 energy wires; Oritech's energy pipe is cut, #407) and carbon fibre |
+| 8 | Platinum (End only now), uranium | Oritech: flux gate and superconductor, large storage, solar, bio generator, reactor (radiation), particle accelerator, atomic forge, duratium, deep drill. CelesTech's entry: structure assembler, arc furnace (titanium from ilmenite under argon, invar, lithium), fabricator tiers I-II, PEM electrolyzer, cryogenizer, rocket shipyard and uncrewed asteroid missions; tier I implants at the implant table, made of Oritech's Act 8 parts (pacing move `implants-tier-1`) |
+| 9 | Star matter, titanium alloy | CelesTech's stellar tier (star radar, Portable Stellar Cannon, nebula condenser, star generators, stellar foundry and forge, fabricator III-V), implant tier II (tier III at Act 10), combat drones (Summoning); Oritech's prometheum and core 7; Cosmonautics: crewed rockets, orbit and the Moon |
 
 ## The space spine (design call 1, default applied)
 
@@ -223,7 +223,7 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
    Oritech's reactor at Act 8, and its uranium and particle accelerator hang on it. Options: (a) both, two fuels at Act
    8 (thorium heats boilers, uranium makes FE); (b) New Age only, cut Oritech's reactor and uranium; (c) Oritech's at
    Act 9. **Ruled by Ian (wave 3): Oritech's uranium reactor is the one reactor, Act 8; New Age's is cut (create-power).**
-   The reactor rows are final: controller, rods, ports, walls, vents and reflectors at Act 8 (Engineering 55), the
+   The reactor rows are final: controller, rods, ports, walls, vents and reflectors at Act 8, the
    mechanic row carries the ruling, and radiation stays hook 4.
 9. **Oritech's fuel-burning generators against Create's steam** (new in wave 3). Oritech's basic and lava generators
    make FE from solid fuel and lava at Act 7; Create's boiler, steam engine and the CA alternator do the same from Act
@@ -235,7 +235,7 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 11. **CelesTech's displays at the top of the ladder** (Ian, 2026-11-29; DESIGN-CALLS late-tech 14). CelesTech's
     machine monitors, holograms, camera optics and Neural Visor HUD are the Act 8-9 surface style; CelesTech's machines
     keep them as their only interface, and Oritech's Act 8 machines join them (hook 15). The Holotablet moves from
-    hidden to an Act 8 gate (Engineering 55; platinum and a basic circuit in place of the book and redstone), because
+    hidden to an Act 8 gate (platinum and a basic circuit in place of the book and redstone), because
     its meteorite log is the only display of what the tracking antenna finds; its guide apps go (hook 16). Jade stays on
     at every act, not tied to the Neural Visor (Ian: "Keep Jade on"). **Applied.**
 

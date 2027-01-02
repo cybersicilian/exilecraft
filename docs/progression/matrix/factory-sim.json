@@ -36,7 +36,7 @@
           "takes": [
             {"from": "satiscraftory:power", "via": "power", "what": "the engine grid's watts"},
             {"from": "createaddition:power", "via": "power", "what": "FE from the electrical grid"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
             {"from": "createaddition:power", "via": "part", "what": "capacitors and copper wire"},
             {"from": "immersiveengineering:wires", "via": "part", "what": "the transformer and LV relays"}
@@ -59,7 +59,7 @@
             {"from": "minecraft:terrain", "via": "place", "what": "the ores and rich deposits it reads"},
             {"from": "create:processing", "via": "material", "what": "brass and iron plates and polished rose quartz"},
             {"from": "createaddition:power", "via": "part", "what": "a capacitor and copper wire"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22 to craft, Mining 45 for yield"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice for the scanner. Mining 45 affects yield."},
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench"}
           ]},
         "build_gun": {"name": "Build gun", "pillar": "build", "act": 2,
@@ -106,7 +106,7 @@
           "takes": [
             {"from": "minetorio:biters", "via": "drop", "what": "nest horns, carapace and worm resin make the biter frame"},
             {"from": "chemlib:elements", "via": "material", "what": "nickel and silicon in the gate"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
             {"from": "ae2:network", "via": "material", "what": "silicon in the dimension gate"}
           ]},
@@ -116,7 +116,7 @@
           "takes": [
             {"from": "minecraft:redstone", "via": "material", "what": "Cinnabar Dust and a Signal Torch"},
             {"from": "create:processing", "via": "material", "what": "electron tubes in the arithmetic and decider combinators"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "exile_core:stations", "via": "gate", "what": "the workbench"},
             {"from": "createaddition:rolling", "via": "material", "what": "copper wire in the combinators"}
           ]},
@@ -127,14 +127,14 @@
             {"from": "tconstruct:smeltery", "via": "material", "what": "cobalt in the defender"},
             {"from": "create:processing", "via": "material", "what": "electron tubes and a precision mechanism"},
             {"from": "oritech:machines", "via": "material", "what": "plastic in the destroyer", "optional": true},
-            {"from": "exile_core:skills", "via": "gate", "what": "Summoning 30, 38 and 46"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Summoning practice for capsules"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
           ]},
         "blueprints": {"name": "Blueprints and construction robots", "pillar": "build", "act": 6,
           "role": "The journal shares one layout with the Blueprint Workbench and construction robots. Copy two corners or draft layers from hotbar blocks.",
           "leaf": "A supplied roboport builds the confirmed hologram.",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 38 for the workbench and robots"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice for the workbench and robots"},
             {"from": "exile_core:stations", "via": "gate", "what": "craft the Blueprint Workbench at the workbench"},
             {"from": "create:processing", "via": "material", "what": "an electron tube in the drafting surface"}
           ]},
@@ -144,7 +144,7 @@
           "takes": [
             {"from": "chemlib:elements", "via": "material", "what": "aluminium plates, lithium and silicon"},
             {"from": "oritech:machines", "via": "material", "what": "plastic"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "exile_core:stations", "via": "gate", "what": "the grand assembly table"}
           ]},
         "floors": {"name": "Paving floors: stone brick, concrete, refined concrete", "pillar": "build", "act": 0,
@@ -165,7 +165,7 @@
             {"from": "createaddition:power", "via": "part", "what": "capacitors in the laser turret (Act 6)"},
             {"from": "createaddition:rolling", "via": "material", "what": "copper wire in the laser turret"},
             {"from": "minetorio:biters", "via": "hook", "what": "it targets biters, nests and worms"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15 to 46"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     }

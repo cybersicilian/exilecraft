@@ -571,7 +571,7 @@
    "Tome and ink": "Common ink",
    "Summoning": "Clockwork finch",
    "Accessory": "Grounding band",
-   "Built today": "Inscription table and scroll forge (brass, Arcana 5); common ink in a mixer; scrolls. No crystal source for a focus before Act 3 (see 1)"
+   "Built today": "Inscription table and scroll forge (brass); common ink in a mixer; scrolls. No crystal source for a focus before Act 3 (see 1)"
   },
   {
    "act": 2,
@@ -2247,8 +2247,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction, Farming",
+     "via": "hook",
+     "what": "Construction, practice",
      "known": true,
      "optional": false
     }
@@ -3318,8 +3318,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 1 to 5",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -3469,8 +3469,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 1",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -3772,8 +3772,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 1 to 10",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -3885,8 +3885,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction 1 to 5",
+     "via": "hook",
+     "what": "Construction practice",
      "known": true,
      "optional": false
     },
@@ -3975,8 +3975,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 1 to 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -4023,8 +4023,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 1 to 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -4201,8 +4201,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 1 to 30",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -5221,7 +5221,7 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
+     "via": "hook",
      "what": "Construction XP per tile tamped",
      "known": true,
      "optional": false
@@ -5353,8 +5353,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Chemistry",
+     "via": "hook",
+     "what": "Chemistry practice improves lab work",
      "known": true,
      "optional": false
     },
@@ -6362,7 +6362,7 @@
    "name": "Skills (21)",
    "pillar": "survive",
    "act": 0,
-   "role": "Every verb levels a skill and every skill gates a tier: the one progression clock under all the mods.",
+   "role": "Doing the work trains the skill. Practice can improve control, pace, grade and yield. Equipment and materials determine which recipes fit.",
    "gap": "",
    "takes": [],
    "feeds": [
@@ -6373,13 +6373,13 @@
     },
     {
      "to": "createarscompact:sorcerer_burner",
-     "via": "gate",
-     "what": "Engineering 46"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "ars_nouveau:glyphs",
-     "via": "gate",
-     "what": "Arcana 15 (Act 3) for the novice book and scribe's table"
+     "via": "hook",
+     "what": "Arcana practice for the Act 3 novice book and scribe's table"
     },
     {
      "to": "clay:warband",
@@ -6388,233 +6388,233 @@
     },
     {
      "to": "modulargolems:golems",
-     "via": "gate",
-     "what": "Summoning (the workbench is gated on iron until #629)"
+     "via": "hook",
+     "what": "Summoning practice at the iron workbench"
     },
     {
      "to": "brewinandchewin:keg",
-     "via": "gate",
-     "what": "Construction 5 for the keg"
+     "via": "hook",
+     "what": "Construction practice"
     },
     {
      "to": "brewinandchewin:keg",
-     "via": "gate",
-     "what": "Cooking 5 to 46"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "cccbridge:bridge",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "computercraft:computers",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "computercraft:turtles",
-     "via": "gate",
-     "what": "Engineering 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "computercraft:colour",
-     "via": "gate",
-     "what": "Engineering 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create:kinetics",
-     "via": "gate",
-     "what": "Engineering 1"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create:processing",
-     "via": "gate",
-     "what": "Engineering 5"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create:fluids",
-     "via": "gate",
-     "what": "Engineering 5"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create:steam",
-     "via": "gate",
-     "what": "Engineering 10"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create:contraptions",
-     "via": "gate",
-     "what": "Engineering 1 to 5"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create:logistics",
-     "via": "gate",
-     "what": "Engineering 1 to 10"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create:vaults",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create:packages",
-     "via": "gate",
-     "what": "Engineering 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create:trains",
-     "via": "gate",
-     "what": "Engineering 30"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create:palette",
-     "via": "gate",
-     "what": "Construction 1 to 5"
+     "via": "hook",
+     "what": "Construction practice"
     },
     {
      "to": "create:signals",
-     "via": "gate",
-     "what": "Engineering 5 to 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create_connected:kinetics",
-     "via": "gate",
-     "what": "Engineering 1 to 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create_connected:storage",
-     "via": "gate",
-     "what": "Engineering 1 to 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create_connected:controls",
-     "via": "gate",
-     "what": "Engineering 5 to 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "gnkinetics:gears",
-     "via": "gate",
-     "what": "Engineering 5 for shaft routing and 10 for worm, ring and planetary gears"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "petrolsparts:gearing",
-     "via": "gate",
-     "what": "Engineering 5 to 10"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "createcasing:encased",
-     "via": "gate",
-     "what": "Engineering 1 to 30"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create_things_and_misc:radar",
-     "via": "gate",
-     "what": "Engineering 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "createaddition:rolling",
-     "via": "gate",
-     "what": "Engineering 5"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "createaddition:power",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "light_bulb_addon_create_crafts_and__addions:fittings",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "light_bulb_addon_create_crafts_and__addions:high_voltage",
-     "via": "gate",
-     "what": "Engineering 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "createdieselgenerators:burner",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "createdieselgenerators:engines",
-     "via": "gate",
-     "what": "Engineering 46"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "createhorsepower:horse_crank",
-     "via": "gate",
-     "what": "Engineering 5"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "chiselsandbits:bits",
-     "via": "gate",
-     "what": "Construction 5 at the workbench"
+     "via": "hook",
+     "what": "Construction practice"
     },
     {
      "to": "dndesires:fan_processing",
-     "via": "gate",
-     "what": "Engineering at the engineering bench"
+     "via": "hook",
+     "what": "Engineering practice at the engineering bench"
     },
     {
      "to": "bits_n_bobs:kinetic_extras",
-     "via": "gate",
-     "what": "Engineering 5 at the engineering bench"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "alexscaves:caves",
-     "via": "gate",
-     "what": "Exploration: the spelunkery table turns a tablet into a map"
+     "via": "hook",
+     "what": "Exploration practice at the spelunkery table"
     },
     {
      "to": "alexscaves:tech",
-     "via": "gate",
-     "what": "Engineering, Construction, Mining"
+     "via": "hook",
+     "what": "Engineering, Construction and Mining practice"
     },
     {
      "to": "exile_core:stations",
-     "via": "gate",
-     "what": "a station's tier opens at a skill level"
+     "via": "hook",
+     "what": "Practice improves grade and yield. The block, fittings, room and Act set the working tier."
     },
     {
      "to": "exile_core:alchemy",
-     "via": "gate",
-     "what": "Alchemy"
+     "via": "hook",
+     "what": "Alchemy practice improves aim and potency"
     },
     {
      "to": "exile_core:wiring",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "exile_core:heater",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "exile_core:chemistry",
-     "via": "gate",
-     "what": "Chemistry"
+     "via": "hook",
+     "what": "Chemistry practice improves lab work"
     },
     {
      "to": "exile_core:gas_wash_plant",
-     "via": "gate",
-     "what": "Engineering 38"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "exile_core:dissolving_plant",
-     "via": "gate",
-     "what": "Engineering 65"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "exile_commons:road_tamper",
-     "via": "gate",
+     "via": "hook",
      "what": "Construction XP per tile tamped"
     },
     {
      "to": "exile_tinkers:assembly",
-     "via": "gate",
-     "what": "Smithing"
+     "via": "hook",
+     "what": "Smithing practice"
     },
     {
      "to": "exile_wilderness:deep_line",
@@ -6633,58 +6633,58 @@
     },
     {
      "to": "manifold:grid_interface",
-     "via": "gate",
-     "what": "Engineering 38"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "satiscraftory:scanner",
-     "via": "gate",
-     "what": "Engineering 22 to craft, Mining 45 for yield"
+     "via": "hook",
+     "what": "Engineering practice for the scanner. Mining 45 affects yield."
     },
     {
      "to": "minetorio:dimension",
-     "via": "gate",
-     "what": "Engineering 46"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "minetorio:signals",
-     "via": "gate",
-     "what": "Engineering 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "minetorio:capsules",
-     "via": "gate",
-     "what": "Summoning 30, 38 and 46"
+     "via": "hook",
+     "what": "Summoning practice for capsules"
     },
     {
      "to": "minetorio:blueprints",
-     "via": "gate",
-     "what": "Engineering 38 for the workbench and robots"
+     "via": "hook",
+     "what": "Engineering practice for the workbench and robots"
     },
     {
      "to": "minetorio:spidertron",
-     "via": "gate",
-     "what": "Engineering 65"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "minetorio:turrets",
-     "via": "gate",
-     "what": "Engineering 15 to 46"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "magnumtorch:ward_torch",
-     "via": "gate",
-     "what": "Arcana 65"
+     "via": "hook",
+     "what": "Arcana practice for the ward torch"
     },
     {
      "to": "animal_feeding_trough:trough",
-     "via": "gate",
-     "what": "Husbandry 10"
+     "via": "hook",
+     "what": "Husbandry practice for troughs"
     },
     {
      "to": "betterfishtanks:tanks",
-     "via": "gate",
-     "what": "Fishing 10"
+     "via": "hook",
+     "what": "Fishing practice for tanks"
     },
     {
      "to": "tide:fishing",
@@ -6698,28 +6698,28 @@
     },
     {
      "to": "seeddelight:forage",
-     "via": "gate",
-     "what": "Cooking 5"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "delightfulcreators:kitchen",
-     "via": "gate",
-     "what": "Cooking 15"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "farmersdelight:kitchen",
-     "via": "gate",
-     "what": "Cooking 1, 5"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "farmersdelight:crops",
-     "via": "gate",
-     "what": "Farming 1; rich soil at Farming 5"
+     "via": "hook",
+     "what": "Farming practice for rich soil"
     },
     {
      "to": "farmersdelight:feasts",
-     "via": "gate",
-     "what": "Cooking 15"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "garnished:nuts",
@@ -6728,18 +6728,18 @@
     },
     {
      "to": "garnished:kitchen",
-     "via": "gate",
-     "what": "Cooking 15, complex dishes 20"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "garnished:far_cuisine",
-     "via": "gate",
-     "what": "Cooking 22 (Nether), 38 (tenebrous), 55 (End)"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "create_confectionery:chocolate",
-     "via": "gate",
-     "what": "Cooking 15; ruby chocolate at 55"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "createcafe:crops",
@@ -6748,8 +6748,8 @@
     },
     {
      "to": "createcafe:drinks",
-     "via": "gate",
-     "what": "Cooking 15, milk teas 20"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "rightclickharvest:harvest",
@@ -6763,13 +6763,13 @@
     },
     {
      "to": "expandeddelight:pantry",
-     "via": "gate",
-     "what": "Cooking 5"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "kaleidoscope_cookery:wok",
-     "via": "gate",
-     "what": "Cooking 5"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "vinery:vineyard",
@@ -6778,8 +6778,8 @@
     },
     {
      "to": "vinery:winery",
-     "via": "gate",
-     "what": "Cooking"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "culturaldelights:crops",
@@ -6788,8 +6788,8 @@
     },
     {
      "to": "culturaldelights:kitchen",
-     "via": "gate",
-     "what": "Cooking 5, 15"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "culturaldelights:woods",
@@ -6798,13 +6798,13 @@
     },
     {
      "to": "fruitsdelight:orchard",
-     "via": "gate",
-     "what": "Farming 10 to graft; picking trains Farming"
+     "via": "hook",
+     "what": "Grafting and picking train Farming"
     },
     {
      "to": "farmers_spell:gluttony",
-     "via": "gate",
-     "what": "Cooking 15, Channeling"
+     "via": "hook",
+     "what": "Cooking practice for food. Channeling governs personal casting."
     },
     {
      "to": "pamhc2crops:crops",
@@ -6813,33 +6813,33 @@
     },
     {
      "to": "pamhc2foodcore:dishes",
-     "via": "gate",
-     "what": "Cooking 5"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "pamhc2foodextended:dishes",
-     "via": "gate",
-     "what": "Cooking 10"
+     "via": "hook",
+     "what": "Cooking practice"
     },
     {
      "to": "tconstruct:tools",
-     "via": "gate",
-     "what": "Smithing sets each tool's level"
+     "via": "hook",
+     "what": "Smithing practice affects the grade of a tool"
     },
     {
      "to": "tconstruct:smeltery",
-     "via": "gate",
-     "what": "Smithing 5"
+     "via": "hook",
+     "what": "Smithing practice"
     },
     {
      "to": "apotheosis:affixes",
-     "via": "gate",
-     "what": "Smithing 5 and 22"
+     "via": "hook",
+     "what": "Smithing practice"
     },
     {
      "to": "apothic_enchanting:enchanting",
-     "via": "gate",
-     "what": "Arcana 15 (Act 3) up to 55 (Act 8)"
+     "via": "hook",
+     "what": "Arcana practice"
     },
     {
      "to": "parcool:moves",
@@ -6868,68 +6868,68 @@
     },
     {
      "to": "irons_artifice:guns",
-     "via": "gate",
-     "what": "Smithing"
+     "via": "hook",
+     "what": "Smithing practice"
     },
     {
      "to": "cgs:heavy_guns",
-     "via": "gate",
-     "what": "Smithing"
+     "via": "hook",
+     "what": "Smithing practice"
     },
     {
      "to": "immersiveengineering:wires",
-     "via": "gate",
-     "what": "Construction and Engineering"
+     "via": "hook",
+     "what": "Construction and Engineering practice"
     },
     {
      "to": "immersiveengineering:steelworks",
-     "via": "gate",
-     "what": "Construction and Engineering"
+     "via": "hook",
+     "what": "Construction and Engineering practice"
     },
     {
      "to": "immersiveengineering:excavation",
-     "via": "gate",
-     "what": "Construction and Engineering"
+     "via": "hook",
+     "what": "Construction and Engineering practice"
     },
     {
      "to": "oritech:machines",
-     "via": "gate",
-     "what": "Engineering 46"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "oritech:power",
-     "via": "gate",
-     "what": "Engineering 46; Engineering 55 for the flux gate, big solar and bio generator"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "oritech:atomic",
-     "via": "gate",
-     "what": "Engineering 55 (65 for prometheum and core 7)"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "oritech:reactor",
-     "via": "gate",
-     "what": "Engineering 55"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "celestech:space",
-     "via": "gate",
-     "what": "Engineering 55"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "celestech:refining",
-     "via": "gate",
-     "what": "Engineering 55"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "celestech:stellar",
-     "via": "gate",
-     "what": "Engineering 65"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "celestech:implants",
-     "via": "gate",
-     "what": "Engineering 55"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "celestech:drones",
@@ -6943,18 +6943,18 @@
     },
     {
      "to": "rocketnautics:alloy",
-     "via": "gate",
-     "what": "Engineering 65"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "rocketnautics:rockets",
-     "via": "gate",
-     "what": "Engineering 65"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "cyberspace:virtual_machine",
-     "via": "gate",
-     "what": "Engineering 46 (Act 7 at the earliest, Ian 2026-11-29)"
+     "via": "hook",
+     "what": "Engineering practice from Act 7"
     },
     {
      "to": "farm_and_charm:crops",
@@ -6968,13 +6968,13 @@
     },
     {
      "to": "irons_spellbooks:spells",
-     "via": "gate",
-     "what": "Channeling (casting); Tailoring 10/30/55 for the tomes"
+     "via": "hook",
+     "what": "Tailoring practice for tomes. Channeling governs personal casting."
     },
     {
      "to": "irons_spellbooks:scribing",
-     "via": "gate",
-     "what": "Arcana 5 (table, forge, common ink) up to Arcana 46 (legendary ink)"
+     "via": "hook",
+     "what": "Arcana practice"
     },
     {
      "to": "irons_spellbooks:eldritch",
@@ -6983,43 +6983,43 @@
     },
     {
      "to": "irons_spellbooks:portals",
-     "via": "gate",
-     "what": "Arcana 55 at the Arcana bench"
+     "via": "hook",
+     "what": "Arcana practice"
     },
     {
      "to": "create_enchantment_industry:enchanting",
-     "via": "gate",
-     "what": "Engineering 22 to 55"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "tfmg:industry",
-     "via": "gate",
-     "what": "Engineering and Smithing at Act 1 levels"
+     "via": "hook",
+     "what": "Engineering and Smithing practice with Act 1 materials"
     },
     {
      "to": "tfmg:concrete",
-     "via": "gate",
-     "what": "Construction"
+     "via": "hook",
+     "what": "Construction practice"
     },
     {
      "to": "tfmg:metalwork",
-     "via": "gate",
-     "what": "Construction at the masonry table"
+     "via": "hook",
+     "what": "Construction practice at the masonry table"
     },
     {
      "to": "alloyed:alloys",
-     "via": "gate",
-     "what": "Smithing"
+     "via": "hook",
+     "what": "Smithing practice"
     },
     {
      "to": "create_mechanical_extruder:extruder",
-     "via": "gate",
-     "what": "Engineering 46"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "mysticalagradditions:insanium",
-     "via": "gate",
-     "what": "Farming 75"
+     "via": "hook",
+     "what": "Farming practice for grist recipes"
     },
     {
      "to": "dynamictrees:trees",
@@ -7033,8 +7033,8 @@
     },
     {
      "to": "complicated_bees:mellarium",
-     "via": "gate",
-     "what": "Farming, Engineering"
+     "via": "hook",
+     "what": "Farming and Engineering practice on the hive and its fittings"
     },
     {
      "to": "butterflies:bugs",
@@ -7043,68 +7043,68 @@
     },
     {
      "to": "mysticalagriculture:resource_crops",
-     "via": "gate",
-     "what": "Farming"
+     "via": "hook",
+     "what": "Farming practice for grist recipes"
     },
     {
      "to": "autumnity:maple",
-     "via": "gate",
-     "what": "Logging (#minecraft:logs) and Construction at the carpentry bench"
+     "via": "hook",
+     "what": "Logging for logs and Construction practice at the carpentry bench"
     },
     {
      "to": "exposure:photography",
-     "via": "gate",
-     "what": "Alchemy, Engineering"
+     "via": "hook",
+     "what": "Alchemy, Engineering practice"
     },
     {
      "to": "immersive_melodies:instruments",
-     "via": "gate",
-     "what": "Summoning (the Bard)"
+     "via": "hook",
+     "what": "Summoning practice for instruments"
     },
     {
      "to": "schematicenergistics:cannon_interface",
-     "via": "gate",
-     "what": "Engineering 55 (Act 8)"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "ae2:certus",
-     "via": "gate",
-     "what": "Engineering 46"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "ae2:network",
-     "via": "gate",
-     "what": "Engineering 46"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "ae2:spatial",
-     "via": "gate",
-     "what": "Engineering 65"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "extendedae:addons",
-     "via": "gate",
-     "what": "Engineering 46; 55 for the machine frame"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "megacells:bulk",
-     "via": "gate",
-     "what": "Engineering 55"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "storagedrawers:drawers",
-     "via": "gate",
-     "what": "Construction 15 (and Resonium salts, Act 3, in every drawer)"
+     "via": "hook",
+     "what": "Construction practice with Act 3 Resonium salts"
     },
     {
      "to": "sophisticatedbackpacks:backpacks",
-     "via": "gate",
-     "what": "Tailoring 5, rising with each tier"
+     "via": "hook",
+     "what": "Tailoring practice"
     },
     {
      "to": "merequester:requester",
-     "via": "gate",
-     "what": "Engineering 46; 65 for the wireless terminal"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "minecraft:farming",
@@ -7118,68 +7118,68 @@
     },
     {
      "to": "createpropulsion:thrusters",
-     "via": "gate",
-     "what": "Engineering 22 to 65"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "aeroworks:cockpit",
-     "via": "gate",
-     "what": "Engineering 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create_hypertube:tubes",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "railways:trains",
-     "via": "gate",
-     "what": "Engineering 30"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "railways:locometal",
-     "via": "gate",
-     "what": "Construction"
+     "via": "hook",
+     "what": "Construction practice"
     },
     {
      "to": "create_train_parts:train_parts",
-     "via": "gate",
-     "what": "Construction 30"
+     "via": "hook",
+     "what": "Construction practice"
     },
     {
      "to": "bellsandwhistles:train_dressing",
-     "via": "gate",
-     "what": "Construction 30"
+     "via": "hook",
+     "what": "Construction practice"
     },
     {
      "to": "createrailwaysnavigator:navigator",
-     "via": "gate",
-     "what": "Engineering 30"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "pantographsandwires:catenary",
-     "via": "gate",
-     "what": "Engineering 46; nickel"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "pantographsandwires:masts",
-     "via": "gate",
-     "what": "Construction 30"
+     "via": "hook",
+     "what": "Construction practice"
     },
     {
      "to": "createbigcannons:artillery",
-     "via": "gate",
-     "what": "Engineering 15 (Act 3), 22 (steel, Act 4)"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "creategbd:turrets",
-     "via": "gate",
-     "what": "Engineering 15, 30"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "paraglider:glider",
-     "via": "gate",
-     "what": "Tailoring 5; the Tailoring 70 perk Glider"
+     "via": "hook",
+     "what": "Tailoring practice for the wing. The Glider perk applies in flight."
     },
     {
      "to": "paraglider:shared_wheel",
@@ -7188,28 +7188,28 @@
     },
     {
      "to": "create_jetpack:jetpack",
-     "via": "gate",
-     "what": "Engineering 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "simulated:vehicles",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "simulated:sensors",
-     "via": "gate",
-     "what": "Engineering 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "simulated:autopilot",
-     "via": "gate",
-     "what": "Engineering 30"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "aeronautics:propellers",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "aeronautics:propellers",
@@ -7218,23 +7218,23 @@
     },
     {
      "to": "aeronautics:smart_propellers",
-     "via": "gate",
-     "what": "Engineering 30"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "aeronautics:airships",
-     "via": "gate",
-     "what": "Engineering 55"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "offroad:wheels",
-     "via": "gate",
-     "what": "Engineering 15"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "offroad:earthworks",
-     "via": "gate",
-     "what": "Engineering 22"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "horseman:riding",
@@ -7243,43 +7243,43 @@
     },
     {
      "to": "astikorcartsredux:carts",
-     "via": "gate",
-     "what": "Construction, Farming"
+     "via": "hook",
+     "what": "Construction, practice"
     },
     {
      "to": "via_romana:roads",
-     "via": "gate",
-     "what": "Exploration 5"
+     "via": "hook",
+     "what": "Exploration practice for roads"
     },
     {
      "to": "create_high_seas:hulls",
-     "via": "gate",
-     "what": "Engineering 30"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "create_abyss:ocean",
-     "via": "gate",
-     "what": "Engineering 38 opens deep exploration."
+     "via": "hook",
+     "what": "Engineering practice for deep exploration equipment"
     },
     {
      "to": "create_submarine:diving",
-     "via": "gate",
-     "what": "Engineering 38"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "neovitae:blood",
-     "via": "gate",
-     "what": "Arcana 30"
+     "via": "hook",
+     "what": "Arcana practice"
     },
     {
      "to": "superbwarfare:fortifications",
-     "via": "gate",
-     "what": "Engineering"
+     "via": "hook",
+     "what": "Engineering practice"
     },
     {
      "to": "superbwarfare:emplacements",
-     "via": "gate",
-     "what": "Engineering at the assembling table"
+     "via": "hook",
+     "what": "Engineering practice at the assembling table"
     },
     {
      "to": "immersive_weathering:soils",
@@ -7301,8 +7301,8 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "a station's tier opens at a skill level",
+     "via": "hook",
+     "what": "Practice improves grade and yield. The block, fittings, room and Act set the working tier.",
      "known": true,
      "optional": false
     },
@@ -8640,8 +8640,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Smithing",
+     "via": "hook",
+     "what": "Smithing practice",
      "known": true,
      "optional": false
     }
@@ -8985,8 +8985,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Alchemy, Engineering",
+     "via": "hook",
+     "what": "Alchemy, Engineering practice",
      "known": true,
      "optional": false
     },
@@ -9139,8 +9139,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Farming 1; rich soil at Farming 5",
+     "via": "hook",
+     "what": "Farming practice for rich soil",
      "known": true,
      "optional": false
     }
@@ -9263,8 +9263,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 1, 5",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -9748,8 +9748,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Farming 10 to graft; picking trains Farming",
+     "via": "hook",
+     "what": "Grafting and picking train Farming",
      "known": true,
      "optional": false
     }
@@ -10250,8 +10250,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Summoning (the Bard)",
+     "via": "hook",
+     "what": "Summoning practice for instruments",
      "known": true,
      "optional": false
     },
@@ -13123,8 +13123,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Tailoring 5; the Tailoring 70 perk Glider",
+     "via": "hook",
+     "what": "Tailoring practice for the wing. The Glider perk applies in flight.",
      "known": true,
      "optional": false
     }
@@ -13572,8 +13572,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 5",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -14220,8 +14220,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Smithing sets each tool's level",
+     "via": "hook",
+     "what": "Smithing practice affects the grade of a tool",
      "known": true,
      "optional": false
     },
@@ -14674,8 +14674,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction at the masonry table",
+     "via": "hook",
+     "what": "Construction practice at the masonry table",
      "known": true,
      "optional": false
     },
@@ -15031,8 +15031,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Husbandry 10",
+     "via": "hook",
+     "what": "Husbandry practice for troughs",
      "known": true,
      "optional": false
     }
@@ -15093,8 +15093,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Smithing 5 and 22",
+     "via": "hook",
+     "what": "Smithing practice",
      "known": true,
      "optional": false
     }
@@ -15326,8 +15326,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Logging (#minecraft:logs) and Construction at the carpentry bench",
+     "via": "hook",
+     "what": "Logging for logs and Construction practice at the carpentry bench",
      "known": true,
      "optional": false
     }
@@ -15495,8 +15495,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 5 at the engineering bench",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -15585,8 +15585,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction 5 for the keg",
+     "via": "hook",
+     "what": "Construction practice",
      "known": true,
      "optional": false
     },
@@ -15613,8 +15613,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 5 to 46",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -15666,8 +15666,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction 5 at the workbench",
+     "via": "hook",
+     "what": "Construction practice",
      "known": true,
      "optional": false
     }
@@ -15853,8 +15853,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 5",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -16002,8 +16002,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 5",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -16494,8 +16494,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 5 to 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -16533,8 +16533,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 5 to 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -16745,8 +16745,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 5",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -16990,8 +16990,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 5",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -17185,8 +17185,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 5, 15",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -17348,8 +17348,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering at the engineering bench",
+     "via": "hook",
+     "what": "Engineering practice at the engineering bench",
      "known": true,
      "optional": false
     }
@@ -17743,8 +17743,8 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Alchemy",
+     "via": "hook",
+     "what": "Alchemy practice improves aim and potency",
      "known": true,
      "optional": false
     },
@@ -18402,8 +18402,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 5 for shaft routing and 10 for worm, ring and planetary gears",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -18538,8 +18538,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Smithing",
+     "via": "hook",
+     "what": "Smithing practice",
      "known": true,
      "optional": false
     },
@@ -18608,8 +18608,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Arcana 5 (table, forge, common ink) up to Arcana 46 (legendary ink)",
+     "via": "hook",
+     "what": "Arcana practice",
      "known": true,
      "optional": false
     },
@@ -18675,8 +18675,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Channeling (casting); Tailoring 10/30/55 for the tomes",
+     "via": "hook",
+     "what": "Tailoring practice for tomes. Channeling governs personal casting.",
      "known": true,
      "optional": false
     },
@@ -19005,8 +19005,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Summoning (the workbench is gated on iron until #629)",
+     "via": "hook",
+     "what": "Summoning practice at the iron workbench",
      "known": true,
      "optional": false
     }
@@ -19199,8 +19199,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 5",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -19333,8 +19333,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 5 to 10",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -19402,8 +19402,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction",
+     "via": "hook",
+     "what": "Construction practice",
      "known": true,
      "optional": false
     }
@@ -19542,8 +19542,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Tailoring 5, rising with each tier",
+     "via": "hook",
+     "what": "Tailoring practice",
      "known": true,
      "optional": false
     },
@@ -19636,8 +19636,8 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -19849,8 +19849,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Smithing 5",
+     "via": "hook",
+     "what": "Smithing practice",
      "known": true,
      "optional": false
     },
@@ -20011,8 +20011,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction",
+     "via": "hook",
+     "what": "Construction practice",
      "known": true,
      "optional": false
     }
@@ -20053,8 +20053,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering and Smithing at Act 1 levels",
+     "via": "hook",
+     "what": "Engineering and Smithing practice with Act 1 materials",
      "known": true,
      "optional": false
     },
@@ -20270,8 +20270,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Exploration 5",
+     "via": "hook",
+     "what": "Exploration practice for roads",
      "known": true,
      "optional": false
     },
@@ -20388,8 +20388,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Exploration: the spelunkery table turns a tablet into a map",
+     "via": "hook",
+     "what": "Exploration practice at the spelunkery table",
      "known": true,
      "optional": false
     }
@@ -20515,8 +20515,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Fishing 10",
+     "via": "hook",
+     "what": "Fishing practice for tanks",
      "known": true,
      "optional": false
     },
@@ -20689,8 +20689,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 10",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -20926,8 +20926,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 5",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -20996,8 +20996,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 15",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -21200,8 +21200,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 5",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -21417,7 +21417,7 @@
    "name": "The long dish list",
    "pillar": "survive",
    "act": 2,
-   "role": "Hundreds more dishes, juices, jellies and pies from the kept crops and fruit, at the prep table from Cooking 10.",
+   "role": "Hundreds more dishes, juices, jellies and pies from the kept crops and fruit, at the prep table.",
    "gap": "",
    "takes": [
     {
@@ -21436,8 +21436,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 10",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -21594,8 +21594,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -21720,8 +21720,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -21776,8 +21776,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering, Construction, Mining",
+     "via": "hook",
+     "what": "Engineering, Construction and Mining practice",
      "known": true,
      "optional": false
     },
@@ -21852,8 +21852,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Smithing",
+     "via": "hook",
+     "what": "Smithing practice",
      "known": true,
      "optional": false
     },
@@ -22047,8 +22047,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Arcana 15 (Act 3) up to 55 (Act 8)",
+     "via": "hook",
+     "what": "Arcana practice",
      "known": true,
      "optional": false
     },
@@ -22202,8 +22202,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Arcana 15 (Act 3) for the novice book and scribe's table",
+     "via": "hook",
+     "what": "Arcana practice for the Act 3 novice book and scribe's table",
      "known": true,
      "optional": false
     },
@@ -22802,8 +22802,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -22844,8 +22844,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Smithing",
+     "via": "hook",
+     "what": "Smithing practice",
      "known": true,
      "optional": false
     },
@@ -22907,8 +22907,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Farming, Engineering",
+     "via": "hook",
+     "what": "Farming and Engineering practice on the hive and its fittings",
      "known": true,
      "optional": false
     }
@@ -22969,8 +22969,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -23081,8 +23081,8 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -23146,8 +23146,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 15; ruby chocolate at 55",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -23312,8 +23312,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -23389,8 +23389,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -23526,8 +23526,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15 (Act 3), 22 (steel, Act 4)",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -23627,8 +23627,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 15, milk teas 20",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -23718,8 +23718,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -23766,8 +23766,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15, 30",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -23808,8 +23808,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 15",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     }
@@ -23961,8 +23961,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -24009,8 +24009,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -24171,8 +24171,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 15, Channeling",
+     "via": "hook",
+     "what": "Cooking practice for food. Channeling governs personal casting.",
      "known": true,
      "optional": false
     }
@@ -24233,8 +24233,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 15, complex dishes 20",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -24289,8 +24289,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction and Engineering",
+     "via": "hook",
+     "what": "Construction and Engineering practice",
      "known": true,
      "optional": false
     },
@@ -24363,8 +24363,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -24476,8 +24476,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15 to 46",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -24553,8 +24553,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -24665,8 +24665,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -24750,8 +24750,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction 15 (and Resonium salts, Act 3, in every drawer)",
+     "via": "hook",
+     "what": "Construction practice with Act 3 Resonium salts",
      "known": true,
      "optional": false
     },
@@ -24920,8 +24920,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -25226,8 +25226,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -25268,8 +25268,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -25310,8 +25310,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -25377,8 +25377,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22 to 55",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -25419,8 +25419,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -25502,8 +25502,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -25586,8 +25586,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22 to 65",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -25670,8 +25670,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 22 (Nether), 38 (tenebrous), 55 (End)",
+     "via": "hook",
+     "what": "Cooking practice",
      "known": true,
      "optional": false
     },
@@ -25723,8 +25723,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction and Engineering",
+     "via": "hook",
+     "what": "Construction and Engineering practice",
      "known": true,
      "optional": false
     }
@@ -25830,8 +25830,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -25973,8 +25973,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -26078,8 +26078,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -26120,8 +26120,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22 to craft, Mining 45 for yield",
+     "via": "hook",
+     "what": "Engineering practice for the scanner. Mining 45 affects yield.",
      "known": true,
      "optional": false
     },
@@ -26168,8 +26168,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 22",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -26209,8 +26209,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering at the assembling table",
+     "via": "hook",
+     "what": "Engineering practice at the assembling table",
      "known": true,
      "optional": false
     },
@@ -26731,8 +26731,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 30",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -27100,8 +27100,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction 30",
+     "via": "hook",
+     "what": "Construction practice",
      "known": true,
      "optional": false
     }
@@ -27142,8 +27142,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 30",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -27210,8 +27210,8 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 30",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -27238,8 +27238,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction 30",
+     "via": "hook",
+     "what": "Construction practice",
      "known": true,
      "optional": false
     }
@@ -27266,8 +27266,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 30",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -27770,8 +27770,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Summoning 30, 38 and 46",
+     "via": "hook",
+     "what": "Summoning practice for capsules",
      "known": true,
      "optional": false
     },
@@ -27833,8 +27833,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Arcana 30",
+     "via": "hook",
+     "what": "Arcana practice",
      "known": true,
      "optional": false
     },
@@ -27924,8 +27924,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction 30",
+     "via": "hook",
+     "what": "Construction practice",
      "known": true,
      "optional": false
     },
@@ -27993,8 +27993,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 30",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -28028,8 +28028,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 30",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -28158,8 +28158,8 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 38 opens deep exploration.",
+     "via": "hook",
+     "what": "Engineering practice for deep exploration equipment",
      "known": true,
      "optional": false
     }
@@ -28192,8 +28192,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 38",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -28290,8 +28290,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 38",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -28370,8 +28370,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Construction and Engineering",
+     "via": "hook",
+     "what": "Construction and Engineering practice",
      "known": true,
      "optional": false
     },
@@ -28523,8 +28523,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 38",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -28640,8 +28640,8 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 38 for the workbench and robots",
+     "via": "hook",
+     "what": "Engineering practice for the workbench and robots",
      "known": true,
      "optional": false
     },
@@ -28830,8 +28830,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -28966,8 +28966,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -29091,8 +29091,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -29146,8 +29146,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -29240,8 +29240,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -29274,8 +29274,8 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46 (Act 7 at the earliest, Ian 2026-11-29)",
+     "via": "hook",
+     "what": "Engineering practice from Act 7",
      "known": true,
      "optional": false
     },
@@ -29445,8 +29445,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46; 55 for the machine frame",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -29555,8 +29555,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46; 65 for the wireless terminal",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -29597,8 +29597,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -29653,8 +29653,8 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Farming",
+     "via": "hook",
+     "what": "Farming practice for grist recipes",
      "known": true,
      "optional": false
     },
@@ -29885,8 +29885,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -30150,8 +30150,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46; Engineering 55 for the flux gate, big solar and bio generator",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -30260,8 +30260,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 46; nickel",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -30358,8 +30358,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 55",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -30568,8 +30568,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 55",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -30630,8 +30630,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 55",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -30735,8 +30735,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 55",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -30884,8 +30884,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Arcana 55 at the Arcana bench",
+     "via": "hook",
+     "what": "Arcana practice",
      "known": true,
      "optional": false
     },
@@ -30933,8 +30933,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 55",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -31118,8 +31118,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 55 (65 for prometheum and core 7)",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -31215,8 +31215,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 55",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -31302,8 +31302,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 55 (Act 8)",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -31337,8 +31337,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 65",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -31481,8 +31481,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 65",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -31557,8 +31557,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 65",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -31674,8 +31674,8 @@
    "takes": [
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Arcana 65",
+     "via": "hook",
+     "what": "Arcana practice for the ward torch",
      "known": true,
      "optional": false
     },
@@ -31716,8 +31716,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 65",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -31859,8 +31859,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 65",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     }
@@ -31924,8 +31924,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 65",
+     "via": "hook",
+     "what": "Engineering practice",
      "known": true,
      "optional": false
     },
@@ -32179,8 +32179,8 @@
     },
     {
      "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Farming 75",
+     "via": "hook",
+     "what": "Farming practice for grist recipes",
      "known": true,
      "optional": false
     }
@@ -32207,7 +32207,7 @@
     "materials": [
      "concrete"
     ],
-    "gate": "The Tolling Ring; Construction 5",
+    "gate": "The Tolling Ring",
     "status": "built",
     "issue": null,
     "also": null
@@ -32493,7 +32493,7 @@
      "slimesteel",
      "iron"
     ],
-    "gate": "the Tolling Ring (Cracked Tuning Fork at night); the smeltery; Smithing 5",
+    "gate": "the Tolling Ring (Cracked Tuning Fork at night); the smeltery",
     "status": "built",
     "issue": null,
     "also": null
@@ -32507,7 +32507,7 @@
      "emerald",
      "gold"
     ],
-    "gate": "the Splinter Matriarch (three Discord Hearts); Smithing 10",
+    "gate": "the Splinter Matriarch (three Discord Hearts)",
     "status": "built",
     "issue": null,
     "also": [
@@ -32535,7 +32535,7 @@
      "verdigris alloy",
      "verdigris"
     ],
-    "gate": "the Mossback Engine; the Tinker's anvil; Smithing 15",
+    "gate": "the Mossback Engine; the Tinker's anvil",
     "status": "built",
     "issue": "#1073",
     "also": [
@@ -32564,7 +32564,7 @@
      "obsidian",
      "ichor slime"
     ],
-    "gate": "the Foundry Keeper (quench it under a sluice); the foundry; Smithing 22",
+    "gate": "the Foundry Keeper (quench it under a sluice); the foundry",
     "status": "built",
     "issue": null,
     "also": null
@@ -32588,7 +32588,7 @@
      "gloamroot",
      "Warren chitin"
     ],
-    "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
+    "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them",
     "status": "built",
     "issue": null,
     "also": [
@@ -32616,7 +32616,7 @@
      "terrasteel",
      "elementium"
     ],
-    "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
+    "gate": "the Warden (Sculk Tuning Bell); the Deep Dark",
     "status": "built",
     "issue": "#2536",
     "also": [
@@ -32626,7 +32626,7 @@
        "shadow silk",
        "corrodent teeth"
       ],
-      "gate": "the Forlorn Hollows; the Tinker's worktable; Tailoring 38 for shadow silk",
+      "gate": "the Forlorn Hollows; the Tinker's worktable",
       "by": [
        "exile_tinkers:modifiers",
        "tconstruct:modifiers",
@@ -32644,7 +32644,7 @@
      "adamant",
      "diamond"
     ],
-    "gate": "the Wither (fortress altar; Wither: Reincarnated's phased fight); Smithing 46",
+    "gate": "the Wither (fortress altar; Wither: Reincarnated's phased fight)",
     "status": "built",
     "issue": "#934",
     "also": [
@@ -32672,7 +32672,7 @@
     "materials": [
      "enderite"
     ],
-    "gate": "the Ender Dragon (the End); the Gaia ritual; Smithing 55",
+    "gate": "the Ender Dragon (the End); the Gaia ritual",
     "status": "built",
     "issue": "#1073",
     "also": [
@@ -32710,7 +32710,7 @@
      "drill carbide",
      "chiavellite"
     ],
-    "gate": "the Second Starfall; Smithing 65",
+    "gate": "the Second Starfall",
     "status": "designed",
     "issue": "#563",
     "also": [
@@ -32733,7 +32733,7 @@
      "nullium",
      "infinity"
     ],
-    "gate": "Stabilized rifts to the Reaches; then the four keys in the Stellar Cannon; Smithing 75",
+    "gate": "Stabilized rifts to the Reaches; then the four keys in the Stellar Cannon",
     "status": "designed",
     "issue": "#564",
     "also": null
@@ -32753,7 +32753,7 @@
     "materials": [
      "starglass"
     ],
-    "gate": "the Tolling Ring falls; brass buys the inscription table and scroll forge; Arcana 5",
+    "gate": "the Tolling Ring falls; brass buys the inscription table and scroll forge",
     "status": "built",
     "issue": "#1528",
     "also": [
@@ -32763,7 +32763,7 @@
        "saltpeter",
        "glass"
       ],
-      "gate": "the cauldron at the Forge (iron), Alchemy 5",
+      "gate": "the cauldron at the Forge (iron)",
       "by": [
        "exile_core:alchemy"
       ],
@@ -32777,7 +32777,7 @@
      "shardglass",
      "silver"
     ],
-    "gate": "the Splinter Matriarch falls (three Discord Hearts); Arcana 10",
+    "gate": "the Splinter Matriarch falls (three Discord Hearts)",
     "status": "built",
     "issue": "#1528",
     "also": [
@@ -32800,7 +32800,7 @@
      "resonium",
      "lapis"
     ],
-    "gate": "the Mossback Engine (the shrine heart repaired); Arcana 15",
+    "gate": "the Mossback Engine (the shrine heart repaired)",
     "status": "built",
     "issue": null,
     "also": [
@@ -32836,7 +32836,7 @@
      "manasteel",
      "rogdorium"
     ],
-    "gate": "the Foundry Keeper falls; the Nether; Arcana 22",
+    "gate": "the Foundry Keeper falls; the Nether",
     "status": "built",
     "issue": null,
     "also": null
@@ -32870,7 +32870,7 @@
     "materials": [
      "echo-bearing ore"
     ],
-    "gate": "the Warden (Sculk Tuning Bell); Channeling and Arcana 38",
+    "gate": "the Warden (Sculk Tuning Bell); Channeling",
     "status": "built",
     "issue": null,
     "also": null
@@ -32880,7 +32880,7 @@
     "materials": [
      "certus quartz"
     ],
-    "gate": "the Wither falls; first infinite sources; Arcana 46",
+    "gate": "the Wither falls; first infinite sources",
     "status": "built",
     "issue": null,
     "also": [
@@ -32902,7 +32902,7 @@
     "materials": [
      "electrum"
     ],
-    "gate": "the Ender Dragon falls; the End; Arcana 55",
+    "gate": "the Ender Dragon falls; the End",
     "status": "built",
     "issue": null,
     "also": null
@@ -32910,7 +32910,7 @@
    "9": {
     "verb": "Grow the bar from within: three CelesTech implants, one each for more mana, faster regeneration and quicker casts, each a single implant slot with no tiers.",
     "materials": [],
-    "gate": "the Second Starfall; the implant table; Arcana 65",
+    "gate": "the Second Starfall; the implant table",
     "status": "built",
     "issue": "#558",
     "also": null
@@ -32923,7 +32923,7 @@
      "fulgurium",
      "prismium"
     ],
-    "gate": "The four Reaches; Arcana and Engineering 75",
+    "gate": "The four Reaches",
     "status": "built",
     "issue": "#558",
     "also": [
@@ -32951,7 +32951,7 @@
     "materials": [
      "clay"
     ],
-    "gate": "Landfall (start); the crafting stump and Construction 1",
+    "gate": "Landfall (start); the crafting stump",
     "status": "built",
     "issue": null,
     "also": null
@@ -32965,7 +32965,7 @@
      "iron",
      "cast iron"
     ],
-    "gate": "The Tolling Ring (Act 1): iron and zinc ore; Engineering 5",
+    "gate": "The Tolling Ring (Act 1): iron and zinc ore",
     "status": "built",
     "issue": null,
     "also": [
@@ -32999,7 +32999,7 @@
      "cinnabar dust",
      "copper"
     ],
-    "gate": "Mossback Engine (Act 3); Engineering 15 at the engineering bench",
+    "gate": "Mossback Engine (Act 3); the engineering bench",
     "status": "built",
     "issue": null,
     "also": [
@@ -33022,7 +33022,7 @@
      "steel",
      "coke"
     ],
-    "gate": "Foundry Keeper (Act 4); Construction 22 at the masonry table",
+    "gate": "Foundry Keeper (Act 4); the masonry table",
     "status": "built",
     "issue": null,
     "also": null
@@ -33032,7 +33032,7 @@
     "materials": [
      "netherite"
     ],
-    "gate": "Overworld bosses (Act 5): ancient debris in the reworked Nether; Smithing 30",
+    "gate": "Overworld bosses (Act 5): ancient debris in the reworked Nether",
     "status": "built",
     "issue": null,
     "also": [
@@ -33056,7 +33056,7 @@
     "materials": [
      "steel"
     ],
-    "gate": "The Warden (Act 6); Engineering 38 at the engineering bench",
+    "gate": "The Warden (Act 6); the engineering bench",
     "status": "built",
     "issue": null,
     "also": [
@@ -33084,7 +33084,7 @@
      "plastic",
      "diamond"
     ],
-    "gate": "The Wither (Act 7): nickel ore; Engineering 46",
+    "gate": "The Wither (Act 7): nickel ore",
     "status": "built",
     "issue": null,
     "also": [
@@ -33132,7 +33132,7 @@
     "materials": [
      "platinum"
     ],
-    "gate": "The Ender Dragon (Act 8): platinum from the End, titanium ore; Engineering 55",
+    "gate": "The Ender Dragon (Act 8): platinum from the End, titanium ore",
     "status": "built",
     "issue": null,
     "also": [
@@ -33168,7 +33168,7 @@
      "tungsten",
      "aluminium"
     ],
-    "gate": "Second Starfall (Act 9): the Moon; Engineering 65",
+    "gate": "Second Starfall (Act 9): the Moon",
     "status": "built",
     "issue": "#1080",
     "also": [
@@ -33178,7 +33178,7 @@
        "tungsten",
        "osmium"
       ],
-      "gate": "Act 9: a Starborn Plate and a Bedrock Crown with a Carbide Drill Head, Engineering 65",
+      "gate": "Act 9: a Starborn Plate and a Bedrock Crown with a Carbide Drill Head",
       "by": [
        "oritech:deep_drill"
       ],
@@ -33203,7 +33203,7 @@
    "0": {
     "verb": "Glide: the paraglider carries you down from a height and climbs on updrafts from fires, kilns and fans, spending the shared stamina wheel; roads speed walking and ParCool's rolls and ledge climbs start.",
     "materials": [],
-    "gate": "Landfall (start); the loom, Tailoring 5",
+    "gate": "Landfall (start); the loom",
     "status": "built",
     "issue": null,
     "also": null
@@ -33230,7 +33230,7 @@
      "bronze",
      "rubber"
     ],
-    "gate": "Mossback Engine (Act 3); Engineering 15",
+    "gate": "Mossback Engine (Act 3)",
     "status": "built",
     "issue": null,
     "also": null
@@ -33240,7 +33240,7 @@
     "materials": [
      "steel"
     ],
-    "gate": "Foundry Keeper (Act 4): steel; Engineering 22",
+    "gate": "Foundry Keeper (Act 4): steel",
     "status": "built",
     "issue": null,
     "also": null
@@ -33250,7 +33250,7 @@
     "materials": [
      "iron"
     ],
-    "gate": "Overworld bosses (Act 5); Engineering 30",
+    "gate": "Overworld bosses (Act 5)",
     "status": "built",
     "issue": null,
     "also": [
@@ -33283,7 +33283,7 @@
      "graphite",
      "copper"
     ],
-    "gate": "The Wither (Act 7): the FE network; Engineering 46",
+    "gate": "The Wither (Act 7): the FE network",
     "status": "built",
     "issue": null,
     "also": null
@@ -33291,7 +33291,7 @@
    "8": {
     "verb": "Float a base: levitite gives fuel-free lift that holds altitude, so an airship becomes a base that travels.",
     "materials": [],
-    "gate": "The Ender Dragon (Act 8): End stone; Engineering 55",
+    "gate": "The Ender Dragon (Act 8): End stone",
     "status": "built",
     "issue": null,
     "also": [
@@ -33317,7 +33317,7 @@
      "titanium",
      "obsidian"
     ],
-    "gate": "Second Starfall (Act 9): titanium alloy; Engineering 65",
+    "gate": "Second Starfall (Act 9): titanium alloy",
     "status": "built",
     "issue": null,
     "also": [
@@ -33370,7 +33370,7 @@
     "materials": [
      "copper"
     ],
-    "gate": "Splinter Matriarch (Act 2): the precision mechanism; Engineering 10",
+    "gate": "Splinter Matriarch (Act 2): the precision mechanism",
     "status": "built",
     "issue": null,
     "also": null
@@ -33381,7 +33381,7 @@
      "copper",
      "graphite"
     ],
-    "gate": "Mossback Engine (Act 3); Engineering 15",
+    "gate": "Mossback Engine (Act 3)",
     "status": "built",
     "issue": null,
     "also": null
@@ -33425,7 +33425,7 @@
     "materials": [
      "amethyst"
     ],
-    "gate": "The Warden (Act 6): sculk from the Deep Dark; Engineering 38",
+    "gate": "The Warden (Act 6): sculk from the Deep Dark",
     "status": "built",
     "issue": null,
     "also": null
@@ -33436,7 +33436,7 @@
      "energite",
      "copper"
     ],
-    "gate": "The Wither (Act 7): nickel; Engineering 46",
+    "gate": "The Wither (Act 7): nickel",
     "status": "built",
     "issue": null,
     "also": [
@@ -33466,7 +33466,7 @@
      "beryllium",
      "zirconium"
     ],
-    "gate": "The Ender Dragon (Act 8): uranium ore; Engineering 55",
+    "gate": "The Ender Dragon (Act 8): uranium ore",
     "status": "built",
     "issue": "#938",
     "also": [
@@ -33475,7 +33475,7 @@
       "materials": [
        "fluorite"
       ],
-      "gate": "Act 8; Chemistry 55 at the Chemist's lab, Oritech's centrifuge with its fluid addon",
+      "gate": "Act 8; the Chemist's lab, Oritech's centrifuge with its fluid addon",
       "status": "wired",
       "issue": "#2523",
       "notes": "HBM's Nuclear Tech port, slice 1 (mods/hbm-ntm, docs/plans/hbm-port.md keep rows 1-3). Code uncompiled, sprites placeholders."
@@ -33502,7 +33502,7 @@
      "iridium",
      "helium"
     ],
-    "gate": "Second Starfall (Act 9); Engineering 65",
+    "gate": "Second Starfall (Act 9)",
     "status": "built",
     "issue": null,
     "also": [
@@ -33514,7 +33514,7 @@
        "Lumen Lens",
        "Superconductor"
       ],
-      "gate": "Second Starfall (Act 9); Engineering 65",
+      "gate": "Second Starfall (Act 9)",
       "by": [
        "exile_core:quantum_illuminator"
       ],
@@ -33848,7 +33848,7 @@
     "materials": [
      "cast iron"
     ],
-    "gate": "Cooking 5 at the workbench; brick and Act 1 metal",
+    "gate": "the workbench; brick and Act 1 metal",
     "status": "built",
     "issue": "#404",
     "also": null
@@ -33856,7 +33856,7 @@
    "2": {
     "verb": "Set a feast: placed pies, roasts and pastas carry a table effect (steady hands, green thumb, taut line) for everyone who eats.",
     "materials": [],
-    "gate": "Cooking 10; the Splinter Matriarch",
+    "gate": "the Splinter Matriarch",
     "status": "built",
     "issue": null,
     "also": [
@@ -33876,7 +33876,7 @@
    "3": {
     "verb": "Cook by machine: Create mixers make soups as fluids, spouts bowl them, and sequenced assembly builds dishes, so one kitchen feeds a town.",
     "materials": [],
-    "gate": "Mossback Engine; Cooking 15 and Create's Act 3 machines",
+    "gate": "Mossback Engine; Create's Act 3 machines",
     "status": "built",
     "issue": null,
     "also": [
@@ -33957,7 +33957,7 @@
     "materials": [
      "platinum"
     ],
-    "gate": "Engineering 65; the implant table in a clean room",
+    "gate": "the implant table in a clean room",
     "status": "built",
     "issue": null,
     "also": [

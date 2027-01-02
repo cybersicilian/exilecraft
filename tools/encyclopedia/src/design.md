@@ -314,7 +314,7 @@ Together these give the 0.5× to 2.0× meals range in the content spec.
 | 7 | Resonance cookery (Arcana and Cooking together) | Dishes with lasting buffs, flask ingredients |
 | 9 | Space-tier rations and greenhouses | Compact, dense rations for the Reaches |
 
-**Cooking is a skill.** Cooking levels unlock recipes, raise a dish's quality (more nutrients from the same ingredients), cut waste and cooking time, and grant perks like longer-lasting meals. Every dish trains Cooking, multiplied by meals × home like everything else.
+**Cooking is a skill.** Cooking levels raise a dish's quality (more nutrients from the same ingredients), cut waste and cooking time, and grant perks like longer-lasting meals. Every dish trains Cooking, multiplied by meals × home like everything else.
 
 **Food spoils, and still stacks.** Fresh food loses quality over days, as in Eco. A food stack carries one number, its batch day, rather than a timer on each item:
 
@@ -431,7 +431,8 @@ Crafting happens at physical stations, as in Eco, and each station belongs to a 
 
 How skills shape it:
 
-- **Levels unlock recipes.** A recipe needs its station, its act's materials, and a skill level.
+- **The work sets the challenge.** Anyone with the ingredients, tools, knowledge and a working station can make the recipe. Anyone can build, form, repair or run a multiblock. A fitted surface is shared. A recipe rating describes practice, never permission to try.
+- **Let player skill count.** An archer can steady a drifting sight. A cutter can follow a chalk line. A smith can wait for the right heat. Even a beginner who executes the action precisely can succeed. Never destroy a correct batch on a skill roll.
 - **Levels make crafting better.** Higher levels cut craft time and material cost, as Eco's do, and give a chance of better quality where quality exists (Tinkers parts, furniture value, meal nutrients).
 - **Stations improve too.** Upgrade modules from later acts speed stations up and cut costs, and a station in a good room works faster, so the home score matters here too.
 - **Every craft trains its skill.** Crafting is a main source of skill XP, multiplied by meals × home like everything else.
@@ -440,7 +441,7 @@ How skills shape it:
 
 **Automation versus hand crafting.** Create's mechanical crafters and Oritech's assemblers work recipes at their base cost, with no skill bonus. Early on, crafting by hand with a good skill level beats automation; later, upgraded machines catch up and win on volume. Automation stays possible but never trivial, as the finite-world rules want.
 
-Exile Core builds the station menu and craft-from-nearby, since no existing mod does both with stations and skills. The Ledger is the recipe viewer, and it shows each recipe's station and skill level.
+Exile Core builds the station menu and craft-from-nearby, since no existing mod does both with stations and skills. The Ledger shows where to work, which parts to bring and what the work trains.
 
 **Crafting in the world, not in menus.** The menu is for choosing what to make. Making it should happen in the world, with Minecraft's own tricks wherever they fit:
 
@@ -451,34 +452,20 @@ Exile Core builds the station menu and craft-from-nearby, since no existing mod 
 
 This also makes crafting part of building: a good workshop is a room full of real, working stations, and that room's quality speeds them up.
 
-#### The grid
+#### The Grid
 
-Every crafting grid starts small and grows one cell at a time, so the cells you own decide which recipe shapes you can make.
+Shape and position matter. Slide or mirror the pattern so each ingredient lands on a fitted cell. At the station, sneak and use an empty fitting beside an open cell. The player pays in gem beads. The cell stays on the station when another builder takes over, the first builder resets a skill or the block is moved.
 
-- **Your own grid is one cell.** The 2x2 grid in your inventory becomes 1x1. It handles one-ingredient recipes. The first of those turns a log into a crafting stump.
-- **Every station's grid starts at 2x2 and can grow to 6x6.** It grows in rings: ring 3 completes the 3x3, ring 4 the 4x4, and so on up to 6. Ring n holds 2n − 1 cells, so the full 6x6 is 36 cells.
-- **You buy cells one at a time.** A new cell must touch one you already own. A recipe fits when its shape, slid anywhere on the grid or mirrored, lands only on owned cells. Buying three cells across the top lets you make wide recipes such as beams and rails. Buying three down the side lets you make tall ones such as tools and poles. You choose which comes first, and you get both in the end.
-- **The station sets the cap.** The bigger the grid, the more sophisticated the multiblock it needs.
+| Station | Largest Grid | What Provides the Space |
+| --- | --- | --- |
+| Crafting Stump | 3×3 | Stand upright and use a bare knife blade on a log. |
+| Workbench | 4×4 | In a joinery, place a Carpenter’s Table against the bench. |
+| Engineering Bench | 5×5 | Set the bench in its workroom. |
+| Grand Assembly Table | 6×6 | Form the Grand Assembly around its table. |
 
-| Grid | Largest | Built as | From |
-| --- | --- | --- | --- |
-| Your inventory | 1x1 | Always there | Act 0 |
-| Crafting stump | 3x3 | A log, crafted in your own grid | Act 0 |
-| Workbench | 4x4 | A multiblock: bench, sawhorse and tool rack | Act 1 |
-| Skill stations (carpentry, masonry, loom, forge, Arcana bench, survey desk) | 4x4, or 5x5 when fully built | Their multiblocks, above | Acts 1 to 5 |
-| Engineering bench | 5x5 | A multiblock with a Create-driven vice and press | Act 4 |
-| Grand assembly table | 6x6 | A large multiblock with powered parts, rated in kW | Act 7 |
+Each station sets its own prices. The stump charges ten garnet beads per outer cell. The joinery’s larger rings cost two topaz beads per fourth-ring cell, two sapphire beads per fifth-ring cell and one diamond bead per sixth-ring cell. A missing part can leave outer cells idle. Restore the part to use those cells again.
 
-**What a cell costs.** Each cell costs coins, and the cells of higher rings also need the station's skill level and a part from that station's act:
-
-| Ring | Coins | Skill level | Part |
-| --- | --- | --- | --- |
-| 3 | A few copper | None | None |
-| 4 | Silver | 20 | One part from the station's act |
-| 5 | Gold | 45 | One part from the station's act |
-| 6 | Platinum | 70 | One part from the station's act |
-
-Ring 3 is within reach on the first day. Rings 4 to 6 come with technology and progression. A station keeps its cells when it is broken and moved, because they are stored on its controller.
+Joinery and Fine Work add the convenience of an inventory grid. Every recipe has a station route.
 
 **Recipes grow with the rings.** A recipe's size marks its tier:
 

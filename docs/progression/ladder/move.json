@@ -4,7 +4,7 @@
     "0": {
       "verb": "Glide: the paraglider carries you down from a height and climbs on updrafts from fires, kilns and fans, spending the shared stamina wheel; roads speed walking and ParCool's rolls and ledge climbs start.",
       "materials": [],
-      "gate": "Landfall (start); the loom, Tailoring 5",
+      "gate": "Landfall (start); the loom",
       "by": [
         "paraglider:glider",
         "paraglider:updrafts",
@@ -41,7 +41,7 @@
         "bronze",
         "rubber"
       ],
-      "gate": "Mossback Engine (Act 3); Engineering 15",
+      "gate": "Mossback Engine (Act 3)",
       "by": [
         "simulated:vehicles",
         "sable:physics",
@@ -56,7 +56,7 @@
       "materials": [
         "steel"
       ],
-      "gate": "Foundry Keeper (Act 4): steel; Engineering 22",
+      "gate": "Foundry Keeper (Act 4): steel",
       "by": [
         "aeronautics:balloons",
         "createpropulsion:wings",
@@ -70,7 +70,7 @@
       "materials": [
         "iron"
       ],
-      "gate": "Overworld bosses (Act 5); Engineering 30",
+      "gate": "Overworld bosses (Act 5)",
       "by": [
         "create:trains",
         "railways:trains",
@@ -111,7 +111,7 @@
         "graphite",
         "copper"
       ],
-      "gate": "The Wither (Act 7): the FE network; Engineering 46",
+      "gate": "The Wither (Act 7): the FE network",
       "by": [
         "pantographsandwires:catenary",
         "createpropulsion:thrusters",
@@ -122,7 +122,7 @@
     "8": {
       "verb": "Float a base: levitite gives fuel-free lift that holds altitude, so an airship becomes a base that travels.",
       "materials": [],
-      "gate": "The Ender Dragon (Act 8): End stone; Engineering 55",
+      "gate": "The Ender Dragon (Act 8): End stone",
       "by": [
         "aeronautics:airships"
       ],
@@ -151,7 +151,7 @@
         "titanium",
         "obsidian"
       ],
-      "gate": "Second Starfall (Act 9): titanium alloy; Engineering 65",
+      "gate": "Second Starfall (Act 9): titanium alloy",
       "by": [
         "rocketnautics:rockets",
         "rocketnautics:alloy"

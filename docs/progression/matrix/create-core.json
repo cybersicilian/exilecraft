@@ -11,7 +11,7 @@
             {"from": "minecraft:terrain", "via": "material", "what": "andesite and copper or iron nuggets for andesite alloy"},
             {"from": "minecraft:wood", "via": "material", "what": "planks for cogs, water wheels and sails"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "gnkinetics", "via": "host", "what": "its gears are ordinary blocks in Create's stress network"},
             {"from": "petrolsparts:gearing", "via": "host", "what": "bevel, coaxial and differential gearing joins the same network"},
             {"from": "create_connected:kinetics", "via": "host", "what": "clutches, brakes, bridges and the kinetic battery join the same network"},
@@ -33,7 +33,7 @@
             {"from": "createcobblestone", "via": "material", "what": "generated cobblestone for crushing into gravel and sand (Act 2; hand-quarried cobble before it)", "optional": true},
             {"from": "createbiomass", "via": "host", "what": "Biomass's crushing and pressing recipes for plant waste"},
             {"from": "create_dragons_plus", "via": "host", "what": "the freezing, sanding and ending fan types"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
             {"from": "create_mechanical_extruder:extruder", "via": "material", "what": "extruded crimsite, asurine, ochrum and veridium go to crushing", "optional": true},
             {"from": "dndesires:stirling_engine", "via": "power", "what": "rotation from fuel at Act 1, before steam"},
@@ -58,7 +58,7 @@
             {"from": "create:kinetics", "via": "power", "what": "pumps run on rotation"},
             {"from": "create_connected:storage", "via": "host", "what": "the fluid vessel joins the pipe network as a tank"},
             {"from": "exile_core:finite", "via": "gate", "what": "the hose pulley's infinite sources wait for Act 7"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "steam": {"name": "Steam engines, boilers and whistles", "pillar": "power", "act": 2,
           "role": "The first big rotation: a boiler of Create tanks over a burner drives steam engines (gold precision mechanism, Act 2), the power that turns the first alternators.",
@@ -67,13 +67,13 @@
             {"from": "create:fluids", "via": "fluid", "what": "water pumped into the tanks"},
             {"from": "create:processing", "via": "part", "what": "the precision mechanism in the engine"},
             {"from": "createdieselgenerators:burner", "via": "host", "what": "the boiler counts Diesel's liquid-fuel burner beneath it (Act 3)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 10"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "contraptions": {"name": "Contraptions: bearings, pistons, pulleys, gantries, elevators, minecart contraptions, drills, saws, harvesters", "pillar": "move", "act": 0,
           "role": "Blocks that move: bearings, pistons, pulleys and carts carry built structures, and drills, saws, harvesters and ploughs work the world as they pass; the base of doors, lifts and trains.",
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "rotation"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 5"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "simulated:vehicles", "via": "part", "what": "a symmetric sail turns back into a Create sail", "optional": true}
           ]},
         "logistics": {"name": "Item logistics: belts, chutes, funnels, tunnels, depots, mechanical arm, ejectors, filters", "pillar": "store", "act": 0,
@@ -81,13 +81,13 @@
           "takes": [
             {"from": "create:kinetics", "via": "power", "what": "belts run on rotation"},
             {"from": "minecraft:farming", "via": "material", "what": "dried kelp in belts until raw rubber exists"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 10"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "chemlib:elements", "via": "material", "what": "lead in the weighted ejector"}
           ]},
         "vaults": {"name": "Item vaults", "pillar": "store", "act": 3,
           "role": "Bulk storage that grows by placing more blocks, opened by bronze at Act 3: the storage step after stockpiles and before AE2.",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "packages": {"name": "Package logistics: packagers, frogports, postboxes, stock links and tickers, factory gauges", "pillar": "store", "act": 4,
           "role": "Act 4 ordering: packagers box items, frogports and postboxes send them by address, and stock tickers and factory gauges request what a base is short of.",
@@ -95,7 +95,7 @@
             {"from": "create:logistics", "via": "carry", "what": "packages ride belts and chain conveyors"},
             {"from": "create_mobile_packages", "via": "carry", "what": "robo bees fly packages within 256 blocks"},
             {"from": "alloyed:alloys", "via": "material", "what": "a steel ingot in every packager"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "trains": {"name": "Trains: track, stations, signals, bogeys, controls, schedules", "pillar": "move", "act": 5,
           "role": "Long-haul freight and travel on laid track at Act 5: cobalt train casing and a cobalt nugget per track make the line a real Nether trip.",
@@ -103,7 +103,7 @@
             {"from": "create:contraptions", "via": "host", "what": "a train is an assembled contraption of carriages"},
             {"from": "create:processing", "via": "part", "what": "brass casing under the steel railway casing"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel in the track and the railway casing (C10f)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 30"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "schematics": {"name": "Schematics: schematic table, schematicannon, wand of symmetry", "pillar": "build", "act": 0,
           "role": "Blueprints: save a build to a schematic and the schematicannon prints it from your own stock; the pack's one way to copy a structure.",
@@ -119,7 +119,7 @@
           "takes": [
             {"from": "minecraft:terrain", "via": "material", "what": "stone, copper and iron"},
             {"from": "exile_core:stations", "via": "gate", "what": "masonry table and carpentry bench"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Construction 1 to 5"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Construction practice"},
             {"from": "createframed:framed_glass_and_cardboard", "via": "part", "what": "dyed cardboard and stained framed glass wash back to Create's plain ones", "optional": true},
             {"from": "dndecor:palette", "via": "part", "what": "dyed cogwheels, flywheels and display boards wash back to Create's; its plating, ornate glass and containers cut back to Create's blocks"},
             {"from": "mysticalagriculture:resource_crops", "via": "part", "what": "asurine, crimsite, ochrum, veridium and limestone grown from stone and metal grist (Act 7)", "optional": true}
@@ -131,7 +131,7 @@
             {"from": "create:logistics", "via": "host", "what": "display links and observers read belts, vaults and stock"},
             {"from": "create_connected:controls", "via": "host", "what": "linked buttons and levers transmit on Signal Link frequencies"},
             {"from": "create_things_and_misc:access", "via": "host", "what": "card readers give a signal for the right card"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5 to 22"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "food": {"name": "Create foods: flour, dough, honey, chocolate, sweet roll, builder's tea", "pillar": "survive", "act": 0,
           "role": "Milled flour and mixed chocolate, honey and tea: Create's foods, with calories and spoilage from Core's table.",
@@ -149,7 +149,7 @@
           "role": "Fine control of a rotation line Create lacks: shear pins and overstress clutches that break or slip under load, brakes, six-way and parallel gearboxes, bridges across a gap, and a battery that stores rotation (Act 2).",
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create shafts, cogs and casing"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 22"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "chemlib:elements", "via": "material", "what": "lead in the kinetic battery"}
           ]},
         "storage": {"name": "Fluid vessel, inventory bridge, item silo", "pillar": "store", "act": 0,
@@ -157,13 +157,13 @@
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create casing and parts"},
             {"from": "create:vaults", "via": "gate", "what": "the silo is converted from an item vault (bronze, Act 3)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 15"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]},
         "controls": {"name": "Linked Buttons, Linked Levers and Dashboard", "pillar": "power", "act": 1,
           "role": "A linked lever controls a remote machine on a matching Signal Link frequency. Use a 1, 3 or 5 Second Timer for regular pulses.",
           "takes": [
             {"from": "create:processing", "via": "part", "what": "electron tube and golden sheet in the control chip", "items": ["create:electron_tube", "create_connected:control_chip"]},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5 to 22"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -174,7 +174,7 @@
           "role": "Use a tiny cog or worm for a tight ratio change. Thread a shaft through a hollow cog. Link chainable wheels for a long run or turn a train by hand with a cog crank.",
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create shafts and cogwheels", "items": ["create:shaft", "gnkinetics:cogstone"]},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5 for shaft routing and 10 for worm, ring and planetary gears"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },
@@ -185,7 +185,7 @@
           "role": "Turn a corner with bevels or run two speeds on one axis. A differential combines rotation. A colossal wheel turns once per three large or six small turns.",
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create shafts", "items": ["create:shaft", "petrolsparts:shaft_half"]},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5 to 10"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "gnkinetics:gears", "via": "part", "what": "shaftless cogwheels cut into coaxial gears and the differential"}
           ]}
       }
@@ -198,7 +198,7 @@
           "takes": [
             {"from": "create:kinetics", "via": "part", "what": "Create gearboxes, shafts and cogs", "items": ["create:gearbox", "createcasing:andesite_configurable_gearbox"]},
             {"from": "minecraft:wood", "via": "material", "what": "planks for wood casings"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 1 to 30"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "chemlib:elements", "via": "material", "what": "zinc plates (#c:plates/zinc) case the zinc drives"},
             {"from": "createdeco:metal_decor", "via": "material", "what": "andesite sheets (#c:plates/andesite_alloy) case the andesite drives"}
           ]}
@@ -261,7 +261,7 @@
             {"from": "createaddition:rolling", "via": "material", "what": "copper wire (#c:wires/copper)"},
             {"from": "minecraft:nether", "via": "material", "what": "nether quartz's pulse (Act 4)"},
             {"from": "minetorio:biters", "via": "hook", "what": "it finds their nests (Exile Core NestRadar)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"}
           ]}
       }
     },

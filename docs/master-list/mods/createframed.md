@@ -35,28 +35,28 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `createframed:*` Create: Framed | block | 1 | Create's framed glass or cardboard with dye at the masonry table, Construction 5 | exile:masonry_table, construction 5 | none; Colours and window styles for Create's framed glass and cardboard: decor, not a second look-copy system; Coverage (#1403): every set in the 16 vanilla colours (Dye Depot's hidden); the four metal windows merge int… | Obtainable from Act 1 at exile:masonry_table with Construction 5; made of pack materials, no vanilla gear. |
+| `createframed:*` Create: Framed | block | 1 | Create's framed glass or cardboard with dye at the masonry table | exile:masonry_table, construction rating 5 | none; Colours and window styles for Create's framed glass and cardboard: decor, not a second look-copy system; Coverage (#1403): every set in the 16 vanilla colours (Dye Depot's hidden); the four metal windows merge int… | Obtainable from Act 1 at exile:masonry_table at any skill level; made of pack materials, no vanilla gear. |
 
 ### gate (10)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `createframed:andesite_alloy_window*` | block | 0 | Needs andesite alloy (Act 0) | exile:masonry_table, construction 1 | none | Cannot be had before Needs andesite alloy (Act 0) at exile:masonry_table with Construction 1. |
-| `createframed:copper_window*` | block | 0 | Needs copper (Act 0) | exile:masonry_table, construction 1 | none | Cannot be had before Needs copper (Act 0) at exile:masonry_table with Construction 1. |
-| `createframed:*_cardboard*`, `createframed:*karpboard*` | block | 1 | Needs Create cardboard (Act 1) | exile:masonry_table, construction 5 | none | Cannot be had before Needs Create cardboard (Act 1) at exile:masonry_table with Construction 5. |
-| `createframed:pulp_block` | block | 1 | Needs Create pulp (Act 1) | exile:masonry_table, construction 5 | none | Cannot be had before Needs Create pulp (Act 1) at exile:masonry_table with Construction 5. |
-| `createframed:brass_window*` | block | 1 | Needs brass (Act 1) | exile:masonry_table, construction 5 | none | Cannot be had before Needs brass (Act 1) at exile:masonry_table with Construction 5. |
-| `createframed:zinc_window*` | block | 1 | Needs zinc (Act 1) | exile:masonry_table, construction 5 | none | Cannot be had before Needs zinc (Act 1) at exile:masonry_table with Construction 5. |
-| `createframed:*tinted*` | block | 2 | Needs tinted glass (Act 2) | exile:masonry_table, construction 10 | none; Its only recipe stonecuts tinted glass; the createframed:* row above said Act 1 (#1693) | Cannot be had before Needs tinted glass (Act 2) at exile:masonry_table with Construction 10. |
-| `createframed:*package*` | block | 4 | Needs Create packages (logistics, Act 4) | exile:masonry_table, construction 22 | none | Cannot be had before Needs Create packages (logistics, Act 4) at exile:masonry_table with Construction 22. |
-| `createframed:*quartz_window*` | block | 4 | Needs quartz (Act 4) | exile:masonry_table, construction 22 | none; Rose quartz window and pane stay (wave 3); moved below the Dye Depot rose glob, which had hidden them (#1403) | Cannot be had before Needs quartz (Act 4) at exile:masonry_table with Construction 22. |
+| `createframed:andesite_alloy_window*` | block | 0 | Needs andesite alloy (Act 0) | exile:masonry_table, construction rating 1 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `createframed:copper_window*` | block | 0 | Needs copper (Act 0) | exile:masonry_table, construction rating 1 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `createframed:*_cardboard*`, `createframed:*karpboard*` | block | 1 | Needs Create cardboard (Act 1) | exile:masonry_table, construction rating 5 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `createframed:pulp_block` | block | 1 | Needs Create pulp (Act 1) | exile:masonry_table, construction rating 5 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `createframed:brass_window*` | block | 1 | Needs brass (Act 1) | exile:masonry_table, construction rating 5 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `createframed:zinc_window*` | block | 1 | Needs zinc (Act 1) | exile:masonry_table, construction rating 5 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `createframed:*tinted*` | block | 2 | Needs tinted glass (Act 2) | exile:masonry_table, construction rating 10 | none; Its only recipe stonecuts tinted glass; the createframed:* row above said Act 1 (#1693) | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `createframed:*package*` | block | 4 | Needs Create packages (logistics, Act 4) | exile:masonry_table, construction rating 22 | none | Works at exile:masonry_table at level 1 with the listed requirements. |
+| `createframed:*quartz_window*` | block | 4 | Needs quartz (Act 4) | exile:masonry_table, construction rating 22 | none; Rose quartz window and pane stay (wave 3); moved below the Dye Depot rose glob, which had hidden them (#1403) | Works at exile:masonry_table at level 1 with the listed requirements. |
 
 ### recipe (2)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `recipe:createframed:*` | recipe | 1 | Create metals by c: tag |  | datapack; create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them | Old recipe gone; the new one (datapack) works, not before Act 1. |
-| `recipe:createframed:dye_blowing/*/package` | recipe | 1 | Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing) | create:encased_fan, engineering 5 | datapack; Wave 3b colour framework: bulk dyeing for the 16-colour package set; splashing/undye/package washes it back to createframed:white_package | Old recipe gone; the new one (datapack) works at create:encased_fan with Engineering 5, not before Act 1. |
+| `recipe:createframed:*` | recipe | 1 | Create metals by c: tag |  | datapack; create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them | Check the replacement (datapack) at levels 1 and 99 with Act 1 stock. |
+| `recipe:createframed:dye_blowing/*/package` | recipe | 1 | Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing) | create:encased_fan, engineering rating 5 | datapack; Wave 3b colour framework: bulk dyeing for the 16-colour package set; splashing/undye/package washes it back to createframed:white_package | Check the replacement (datapack) at create:encased_fan at levels 1 and 99 with Act 1 stock. |
 
 ### merge (8)
 

@@ -33,13 +33,13 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
 | `chalk:chalk_box_glowing` Glowing Chalk Box | item | 0 | A chalk box fed glow ink |  | none; Keep: the chalk box's glowing state (its own model id), not a craft | Obtainable from Act 0; made of pack materials, no vanilla gear. |
-| `chalk:chalk_box` Chalk Box | item | 1 | Paper and a slime ball at the crafting stump | exile_core:crafting_stump, construction 5 | none; verb: holds eight chalks and draws from them. Fed glow ink, its marks glow; Keep: carries eight chalks and draws from them, glowing when fed glow ink. The Create cardboard recipe is off (rule 1: one recipe); paced… | Obtainable from Act 1 at exile_core:crafting_stump with Construction 5; made of pack materials, no vanilla gear. |
+| `chalk:chalk_box` Chalk Box | item | 1 | Paper and a slime ball at the crafting stump | exile_core:crafting_stump, construction rating 5 | none; verb: holds eight chalks and draws from them. Fed glow ink, its marks glow; Keep: carries eight chalks and draws from them, glowing when fed glow ink. The Create cardboard recipe is off (rule 1: one recipe); paced… | Obtainable from Act 1 at exile_core:crafting_stump at any skill level; made of pack materials, no vanilla gear. |
 
 ### recipe (1)
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `chalk:chalk` Chalk | item | 0 | Calcite or the Wake's chalk stone at the crafting stump | exile_core:crafting_stump, construction 1 | datapack; Keep. Verb: marks and arrows on any block face, notes friends leave each other (idea 11). Dye a stick to draw in colour on walls and blackboards. Glow ink or glowstone lights field marks. Its recipe takes the … | Old recipe gone; the new one (datapack) works at exile_core:crafting_stump with Construction 1, not before Act 0. |
+| `chalk:chalk` Chalk | item | 0 | Calcite or the Wake's chalk stone at the crafting stump | exile_core:crafting_stump, construction rating 1 | datapack; Keep. Verb: marks and arrows on any block face, notes friends leave each other (idea 11). Dye a stick to draw in colour on walls and blackboards. Glow ink or glowstone lights field marks. Its recipe takes the … | Check the replacement (datapack) at exile_core:crafting_stump at levels 1 and 99 with Act 0 stock. |
 
 ### hide (4)
 

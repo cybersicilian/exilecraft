@@ -9,7 +9,7 @@
           "role": "Field fortification: barbed wire at Act 1, then sandbags that soak blasts, dragon teeth that stop big bodies, the claymore and C4 at Act 3.",
           "leaf": "Ends in a defended wall (invasions-and-defense.md).",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice"},
             {"from": "minecraft:terrain", "via": "material", "what": "sand, stone and iron"}
           ]},
         "emplacements": {"name": "Mortar, rocket battery, TOW, CIWS, Wave-Force tower", "pillar": "fight", "act": 4,
@@ -18,7 +18,7 @@
           "takes": [
             {"from": "create:processing", "via": "part", "what": "precision mechanisms"},
             {"from": "superbwarfare:fortifications", "via": "gate", "what": "the Act 3 defences come first"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering at the assembling table"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Engineering practice at the assembling table"},
             {"from": "alloyed:alloys", "via": "material", "what": "steel in shells, armour plate and cannon parts"},
             {"from": "chemlib:elements", "via": "material", "what": "lead in shell heads; tungsten in cemented carbide and the tungsten rod (Act 9)"}
           ]},

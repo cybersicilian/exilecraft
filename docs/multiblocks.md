@@ -126,8 +126,8 @@ defines.** Rooms stay rooms, hand-work stays one block, and IE keeps forming its
    #2552). The machine's behaviour fills the panel by implementing `MachinePanelSource`.
 5. **Break to unform.** Breaking any part gives back every frame block except the one broken, which drops. This is
    IE's rule, so nothing is lost.
-6. **Soft gates hold.** A tier-4 station whose shape is unformed or broken works as tier 3 (crafting-stations.md
-   rule 6). Forming adds the top tier and never locks the tiers below it.
+6. **Keep working at the built tier.** A tier-4 station whose shape is unformed or broken works as tier 3 (crafting-stations.md
+   rule 6). Forming adds the top tier. Any builder can complete the shape and run it with the right supplies.
 
 **Any hammer forms** (Ian, 2026-12-05: "I am not a fan of the engineer's hammer being needed, let's just make it any
 hammer, and then get rid of the engineer's hammer"). The tag `#exile_core:forming_hammers` takes every hammer tag
@@ -224,7 +224,7 @@ Leave cells marked **Leave clear** open unless using a listed alternative.
    distinct block states fit in one design. Air does not count. The server reports skipped cells.
    Copied layouts preserve orientation and leave empty spaces alone. Add fluids, unsupported machine
    parts, doors, beds and double slabs by hand. Containers start empty and powered blocks start fresh.
-5. **Draw or edit.** Craft a Blueprint Workbench at Engineering 38 with four planks, two paper,
+5. **Draw or edit.** Craft a Blueprint Workbench with four planks, two paper,
    blue dye and an electron tube. Use it, then choose **New blueprint** or **Edit** on a ◆ saved build.
    Paint with hotbar blocks. Right drag erases and middle click picks. Lighter cells show support below.
    Change layers above the palette. Use the four arrows under the grid to move the 16-block window.

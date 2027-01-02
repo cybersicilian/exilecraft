@@ -23,7 +23,7 @@
       "materials": [
         "cast iron"
       ],
-      "gate": "Cooking 5 at the workbench; brick and Act 1 metal",
+      "gate": "the workbench; brick and Act 1 metal",
       "by": [
         "farmersdelight:kitchen",
         "brewinandchewin:keg",
@@ -36,7 +36,7 @@
     "2": {
       "verb": "Set a feast: placed pies, roasts and pastas carry a table effect (steady hands, green thumb, taut line) for everyone who eats.",
       "materials": [],
-      "gate": "Cooking 10; the Splinter Matriarch",
+      "gate": "the Splinter Matriarch",
       "by": [
         "farmersdelight:feasts"
       ],
@@ -58,7 +58,7 @@
     "3": {
       "verb": "Cook by machine: Create mixers make soups as fluids, spouts bowl them, and sequenced assembly builds dishes, so one kitchen feeds a town.",
       "materials": [],
-      "gate": "Mossback Engine; Cooking 15 and Create's Act 3 machines",
+      "gate": "Mossback Engine; Create's Act 3 machines",
       "by": [
         "delightfulcreators:kitchen",
         "garnished:kitchen",
@@ -158,7 +158,7 @@
       "materials": [
         "platinum"
       ],
-      "gate": "Engineering 65; the implant table in a clean room",
+      "gate": "the implant table in a clean room",
       "by": [
         "celestech:implants",
         "rocketnautics:vacuum_gear"

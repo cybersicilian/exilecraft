@@ -27,7 +27,7 @@ from something and feeds something, or says why it doesn't.
           "act": 3,
           "role": "One sentence: the job it does here and its signature verb, the thing no other subsystem does.",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 15"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Arcana practice at the bench"},
             {"from": "create:processing", "via": "part", "what": "a Create-pressed livingrock plate", "items": ["create:x", "botania:y"]}
           ],
           "root": "only when it needs nothing: why",
@@ -53,10 +53,13 @@ from something and feeds something, or says why it doesn't.
   subsystem. Declare a link once, on the consumer; the checker works out what each subsystem feeds.
 - **via** (the carrier): `part` (a part the supplier makes goes into the consumer's recipes; checked against
   recipes), `material` (a shared `#c:` material), `fluid`, `power` (rotation, FE, heat, mana, Source, LP), `gate`
-  (a skill, station or act gate), `drop` (loot or a mob or boss drop), `place` (where it is found or what it is
+  (the required station, Act or other prerequisite), `drop` (loot or a mob or boss drop), `place` (where it is found or what it is
   placed into: a structure, biome or dimension), `carry` (storage or logistics moves its things), `host` (it holds,
   shows or counts the other's blocks: shelves, jars, rooms), `hook` (our mods' code joins them), `trade` (coins and
   the market).
+- Link production to `exile_core:skills` with `hook` for training or bonuses. Put actual
+  ingredients, station, tools, power and world requirements on their own links. Check
+  [Production and Practice](../README.md#production-and-practice) before adding a craft or machine.
 - A `part`, `material`, `fluid` or `power` link from a later act than the consumer's is an error, unless the link has
   `"optional": true`: a later source feeding something that already works without it (drilled ore into Act 1 crushing).
 

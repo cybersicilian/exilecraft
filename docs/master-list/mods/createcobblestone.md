@@ -32,4 +32,4 @@ Grouped where act, gate, station, skill, change, mechanism and replacement agree
 
 | Parts | Kind | Act | Gate | Station, skill | Mechanism, replaced by, notes | Test criterion |
 |---|---|---|---|---|---|---|
-| `createcobblestone:mechanical_generator` Mechanical Generator | block | 2 | Engineering 10; brass casing, drill, water and lava buckets | exile:workbench, engineering 10 | config; Generates cobblestone and stone. Washing gravel yields only flint. Washing sand yields only clay. | Config holds config after a boot. |
+| `createcobblestone:mechanical_generator` Mechanical Generator | block | 2 | Brass casing, drill, water and lava buckets | exile:workbench, engineering rating 10 | config; Generates cobblestone and stone. Washing gravel yields only flint. Washing sand yields only clay.; ring 4 recipe (#700) | Config holds config after a boot. |

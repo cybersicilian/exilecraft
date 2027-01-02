@@ -209,7 +209,7 @@ dodge (3 i-frame ticks; `FORK.md` L174-181); Adrenaline burst; trains Dodging (#
   `GemSetting`, `ResonanceCosts`, `WorldTiers`); `data/exile_tinkers/exile_tinkers/bridge/{categories,rarities}.json`,
   `tinkering/modifiers/rarity_*.json`, `socket.json`, `affix_loot_entries`; `tools/gen_apotheosis_loot.py`.
 - **Balance criteria:** rarity slots: uncommon +1 upgrade; rare +1 upgrade +1 ability; epic +2/+1; mythic +2/+2.
-  Sockets up to 3, a sigil adds up to 2; a whole pry needs Gemcutting 20 (pry XP 3). Rarity floors by level
+  Sockets up to 3, a sigil adds up to 2; a careful pry returns the last stone whole. Rarity floors by level
   (`Scaling.Rarity`): common 1, uncommon 5, rare 20, epic 36, mythic 55, ancient 75. World tiers: Haven Acts 0-1,
   Frontier 2-3, Ascent 4-5, Summit 6-8, Pinnacle 9-11; manual changes off (`gear.csv:595`). XP screens cost 1 Resonance
   per level.
@@ -223,7 +223,7 @@ dodge (3 i-frame ticks; `FORK.md` L174-181); Adrenaline burst; trains Dodging (#
 - **Balance criteria:** quality = minimum blows / blows struck: 0.9+ Superior, 0.7+ Fine, 0.45+ Plain, else Rough; one
   hole caps at Plain, thinning or a burr at Fine; Masterwork = an unmarked perfect plus Smithing 99's 25% chance.
   Cobalt, manyullyn and hepatizon need 1,500 °C. Steel stays workable about 10 s on wood, 25 s on lava. Temper below
-  727 °C stays soft, then thirds blue, bronze, straw; below Smithing 45 always bronze. Fine and up add upgrade slots;
+  727 °C stays soft, then thirds blue, bronze, straw; the lower half of the straw band is safe even at Smithing 1. Fine and up add upgrade slots;
   Masterwork adds an ability slot and a socket. Smithing 8 XP per ingot (x5 first). Salvage grade weights Rough 30,
   Plain 40, Fine 20, Superior 9, Masterwork 1. Prefabs have fewer slots and a born set gimmick (DESIGN-CALLS gear call
   10, #1007).
