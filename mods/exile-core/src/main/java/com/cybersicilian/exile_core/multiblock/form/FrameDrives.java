@@ -71,7 +71,12 @@ final class FrameDrives {
             int rpm=drive.rpm(KineticSpeed.shaft(level,shaft,side.getOpposite(),true));
             int accepted=0;
             if (rpm>0) {
-                if (hand!=null) accepted=hand.rotate(port.link().master(),level,rpm);
+                if (drive==RotaryDrive.DIRECT) {
+                    var master=port.link().master();
+                    var service=FormedService.of(master).orElse(null);
+                    accepted=service!=null && service.wantsRotation(master)
+                            ? service.wind(master,rpm) : hand==null ? 0 : hand.rotate(master,level,rpm);
+                }
                 else accepted=charge.receiveEnergy(drive.output(rpm),false);
             }
             // Slip and conversion heat are input watts minus useful output. Never bank a refused transfer.
@@ -91,7 +96,9 @@ final class FrameDrives {
         int rpm=drive.rpm(KineticSpeed.shaft(level,shaft,side.getOpposite(),false));
         if (rpm==0) return null;
         if (drive==RotaryDrive.DIRECT) {
-            if (!(port.link().behaviour() instanceof HandProcess job) || !job.wantsDrive(master)) return null;
+            HandProcess job=port.link().behaviour() instanceof HandProcess process ? process : null;
+            if (FormedService.of(master).filter(service -> service.wantsRotation(master)).isEmpty()
+                    && (job==null || !job.wantsDrive(master))) return null;
             return new Demand(port,drive,shaft,job,null,readings);
         }
         var charge=FormedEnergyFaces.at(level,port.target());

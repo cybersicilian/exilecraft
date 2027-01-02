@@ -21,12 +21,12 @@ SOURCES = 'mods/*/src/main/resources/data/*/exile/multiblocks/**/*.json'
 # A load class is a design decision, not an implicit gate on the controller, recipe or interface.
 LOADS = {
     'primitive': 'windmill kiln bloomery rocker_box arrastra gravel_riddle pulp_beater curing_chamber fish_weir grain_silo spring_house',
-    'brass': 'power_loom milking_parlour abattoir heartblood_circle '
+    'brass': 'flywheel_bank power_loom milking_parlour abattoir heartblood_circle '
              'relay_stripper quartz_splitter glazing_lehr greenhouse',
-    'bronze': 'stoneworks_yard biogas_digester evaporation_tower gas_wash_plant catalytic_plant',
+    'bronze': 'accumulator_bank stoneworks_yard biogas_digester evaporation_tower gas_wash_plant catalytic_plant',
     'steel': 'machine_shop lumber_factory deep_bore great_cauldron latex_works field_gantry trip_hammer_forge cinder_bath charge_retort '
              'ballast_breaker soul_winnower ember_chimney pearl_recovery vacuum_freezer',
-    'cobalt': 'observatory grand_assembly reclaimer horizon_scope '
+    'cobalt': 'optical_reservoir observatory grand_assembly reclaimer horizon_scope '
               'soul_condenser rbmk dissolving_plant descent_rig void_anchor',
     'duratium': 'sintering_furnace daylight_breeder fusion_reactor rift_stabilizer cloning_vat teleporter_pad '
                 'escapement_mill storm_ground starfire_temper prism_veil',
@@ -35,6 +35,8 @@ BASE = {family: grade for grade, families in LOADS.items() for family in familie
 # These names bind to real native working cells. Retained blocks such as a drive
 # shaft or a reactor column retain their own capabilities and never become sockets.
 PORTS = {
+    'flywheel_bank': dict(crank='intake'),
+    'accumulator_bank': dict(receiver='intake', generator='outlet'),
     'machine_shop': dict(input='rack', output='bins', receiver='power'),
     'lumber_factory': dict(input='deck', output='tables', receiver='power'),
     'sintering_furnace': dict(input='press', output='output', receiver='power', fluid='gas'),

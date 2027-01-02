@@ -8,6 +8,9 @@ Positions are plant-local, with Z increasing towards the operator.
 # Structural conversions are explicit. The RHS is checked against the declared
 # part name and never overrides the controller, a port, a kept part or an addon.
 BEAMS = {
+    'flywheel_bank': {'F': 'frame'},
+    'accumulator_bank': {'F': 'frame'},
+    'optical_reservoir': {'F': 'frame'},
     'abattoir': {'S': 'floor'},
     'ballast_breaker': {'d': 'frame', 'S': 'frame'},
     'cloning_vat': {'F': 'frame'},

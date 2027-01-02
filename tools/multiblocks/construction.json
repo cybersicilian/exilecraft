@@ -1,4 +1,7 @@
 {
+  "flywheel_bank": {"hb_iron":"F","hb_basalt":"B"},
+  "accumulator_bank": {"G":"F","riveted_copper_panel":"B"},
+  "optical_reservoir": {"F":"F","glass_gauge":"B"},
   "arrastra": {"B":"SB", "F":"P"},
   "rocker_box": {"B":"B", "F":"S"},
   "gravel_riddle": {"B":"B", "F":"aS"},

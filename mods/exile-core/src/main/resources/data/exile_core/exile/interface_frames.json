@@ -188,6 +188,151 @@
       ]
     ]
   },
+  "exile_core:accumulator_bank": {
+    "controller": "C",
+    "layers": [
+      [
+        "FOF",
+        "FCF"
+      ],
+      [
+        "FBF",
+        "BBB"
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "frame"
+    },
+    "posts": [],
+    "blocked": [],
+    "grades": [
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "receiver": "intake",
+      "generator": "outlet"
+    },
+    "choices": {
+      "B": [
+        "createaddition:modular_accumulator"
+      ],
+      "C": [
+        "createaddition:modular_accumulator"
+      ],
+      "O": [
+        "create:copper_casing"
+      ]
+    },
+    "minimum_grade": "bronze",
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "receiver",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "generator",
+          "offset": [
+            1,
+            0,
+            -1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "receiver",
+          "offset": [
+            1,
+            0,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "receiver",
+          "offset": [
+            1,
+            0,
+            -1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "generator",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "receiver",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ]
+    ]
+  },
   "exile_core:arrastra": {
     "controller": "C",
     "layers": [
@@ -7308,6 +7453,151 @@
       ]
     ]
   },
+  "exile_core:flywheel_bank": {
+    "controller": "C",
+    "layers": [
+      [
+        "FOF",
+        "FCF"
+      ],
+      [
+        "FBF",
+        "BBB"
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "frame"
+    },
+    "posts": [],
+    "blocked": [],
+    "grades": [
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "crank": "intake"
+    },
+    "choices": {
+      "B": [
+        "create:flywheel"
+      ],
+      "C": [
+        "create:brass_casing"
+      ],
+      "O": [
+        "exile_core:flywheel_output"
+      ]
+    },
+    "minimum_grade": "brass",
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "crank",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "crank",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            1,
+            0,
+            -1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ]
+    ]
+  },
   "exile_core:fusion_reactor": {
     "controller": "L",
     "layers": [
@@ -13360,6 +13650,122 @@
           "face": [
             0,
             1
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:optical_reservoir": {
+    "controller": "C",
+    "layers": [
+      [
+        "FOF",
+        "FCF"
+      ],
+      [
+        "FBF",
+        "BBB"
+      ]
+    ],
+    "frame": "F",
+    "required": [],
+    "members": [],
+    "structural": {
+      "F": "frame"
+    },
+    "posts": [],
+    "blocked": [],
+    "grades": [
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {},
+    "choices": {
+      "B": [
+        "exile_core:sapphire_glass"
+      ],
+      "C": [
+        "oritech:laser_arm_block"
+      ],
+      "O": [
+        "exile_core:lead_glass"
+      ]
+    },
+    "minimum_grade": "cobalt",
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            1,
+            0,
+            -1
+          ],
+          "face": [
+            1,
+            0
           ]
         }
       ]

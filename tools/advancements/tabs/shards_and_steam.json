@@ -16,6 +16,30 @@
     ]
   },
   "nodes": {
+    "frame_flywheel_bank": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "create:brass_casing",
+      "title": "Flywheel Bank",
+      "description": "Fit a Mechanical Power Receiver and connect a turning shaft. Face the Flywheel Output away from the rear of the bank. Switch from Charge to Release for 32 RPM. Stack up to four flywheel decks to expand storage.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:flywheel_bank",
+          "say": "Form the Flywheel Bank"
+        }
+      ],
+      "recipe_items": [
+        "create:brass_casing",
+        "exile_core:brass_machine_frame",
+        "create:flywheel",
+        "exile_core:flywheel_output"
+      ]
+    },
     "bellbronze": {
       "pillar": "fight",
       "frame": "goal",

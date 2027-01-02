@@ -1,0 +1,27 @@
+{
+  "bay": {
+    "name": "Lens Deck",
+    "effect": "Each complete deck directly above the bank adds one base store. Stack up to four. Removing a deck preserves charge and closes intake above capacity.",
+    "start": [
+      -1,
+      2,
+      -1
+    ],
+    "step": [
+      0,
+      1,
+      0
+    ],
+    "limit": 4,
+    "keys": {
+      "F": "exile_core:cobalt_machine_frame",
+      "B": "exile_core:sapphire_glass"
+    },
+    "layers": [
+      [
+        "FBF",
+        "BBB"
+      ]
+    ]
+  }
+}

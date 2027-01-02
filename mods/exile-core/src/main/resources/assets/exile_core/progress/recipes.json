@@ -2464,6 +2464,11 @@
     "alexscaves:magnetic_levitation_rail",
     "minecraft:minecart"
   ],
+  "exile_frontier:first_spark/frame_accumulator_bank": [
+    "createaddition:modular_accumulator",
+    "exile_core:bronze_machine_frame",
+    "create:copper_casing"
+  ],
   "exile_frontier:first_spark/frame_glazing_lehr": [
     "exile_core:annealing_rack",
     "minecraft:bricks",
@@ -3355,6 +3360,12 @@
   ],
   "exile_frontier:shards_and_steam/frame_fish_weir": [
     "minecraft:oak_fence"
+  ],
+  "exile_frontier:shards_and_steam/frame_flywheel_bank": [
+    "create:brass_casing",
+    "exile_core:brass_machine_frame",
+    "create:flywheel",
+    "exile_core:flywheel_output"
   ],
   "exile_frontier:shards_and_steam/gap": [
     "exile_core:parchment",
@@ -4709,6 +4720,12 @@
     "minecraft:daylight_detector",
     "ars_nouveau:arcane_pedestal",
     "minecraft:spyglass"
+  ],
+  "exile_frontier:wither/frame_optical_reservoir": [
+    "oritech:laser_arm_block",
+    "exile_core:cobalt_machine_frame",
+    "exile_core:sapphire_glass",
+    "exile_core:lead_glass"
   ],
   "exile_frontier:wither/frame_relay_stripper": [
     "exile_core:contact_comb",

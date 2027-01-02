@@ -44,6 +44,7 @@ final class CreateCompat {
         GogglesItem.addIsWearingPredicate(Diagnose::reads);
         GogglesItem.addIsWearingPredicate(GoggleSight::sees);   // other gear that sees as goggles (#2503)
         MachineWrench.init(game);
+        com.cybersicilian.exile_core.power.bank.BankShaft.init(modBus);
         BeltBodies.init(game);   // belt bodies (#2392)
         BeltDrives.init(modBus, game);   // the drive pulley, Belt Mk1 (#2383)
         com.cybersicilian.exile_core.compat.drill.CarbideHeads.init(modBus, game);   // the carbide drill head (#3295)

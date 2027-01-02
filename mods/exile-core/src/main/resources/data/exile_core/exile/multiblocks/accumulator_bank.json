@@ -1,0 +1,45 @@
+{
+  "_comment": "Fit a Power Receiver for the supply and a Generator Module for the load. Wire each face separately to charge and discharge at the same time.",
+  "controller": "C",
+  "layers": [
+    [
+      "FOF",
+      "FCF"
+    ],
+    [
+      "FBF",
+      "BBB"
+    ]
+  ],
+  "keys": {
+    "F": "create:copper_casing",
+    "B": "createaddition:modular_accumulator",
+    "C": "createaddition:modular_accumulator",
+    "O": "create:copper_casing"
+  },
+  "form": {
+    "model": "exile_core:formed/accumulator_bank",
+    "body": {"scale": 1, "at": [8, 16, 0]},
+    "dress": [{"model": "exile_core:formed/accumulator_bank_charge", "when": ["key:bank.work"], "lit": true}],
+    "parts": {
+      "F": "frame",
+      "B": "store",
+      "C": "intake",
+      "O": "outlet"
+    },
+    "control": {
+      "part": "intake",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 3
+  },
+  "properties": {
+    "bank": {
+      "capacity": 1200000,
+      "rate": 1000
+    }
+  }
+}

@@ -56,7 +56,10 @@
     ],
     "storage": [
       "exile_core:storehouse",
-      "exile_core:grain_silo"
+      "exile_core:grain_silo",
+      "exile_core:flywheel_bank",
+      "exile_core:accumulator_bank",
+      "exile_core:optical_reservoir"
     ],
     "condensing": [
       "exile_core:evaporation_tower",

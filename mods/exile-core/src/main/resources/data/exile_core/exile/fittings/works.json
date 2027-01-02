@@ -1,4 +1,7 @@
 {
+  "exile_core:flywheel_bank": {"accepts": ["capacity", "extender"], "ports": {"intake": ["shaft"]}, "instrument": "intake", "mounts": []},
+  "exile_core:accumulator_bank": {"accepts": ["capacity", "extender"], "ports": {"intake": ["power_in"], "outlet": ["power_out"]}, "instrument": "intake", "mounts": []},
+  "exile_core:optical_reservoir": {"accepts": ["capacity", "extender"], "ports": {"intake": ["beam"]}, "instrument": "intake", "mounts": []},
   "exile_core:abattoir": {"accepts": ["speed", "processing", "yield", "extender"], "ports": {"bin": ["item_out"]}, "instrument": "rail", "mounts": [{"role": "chime", "part": "rail", "face": "north", "block": "minecraft:note_block"}]},
   "exile_core:ballast_breaker": {"instrument": "frame", "accepts": ["speed", "extender"], "mounts": [{"role": "deliver", "part": "bed", "face": "east", "block": "create:chute"}, {"role": "chime", "part": "frame", "face": "north", "block": "minecraft:note_block"}], "stroke": [0, 30, 90, 160, 200, 210, 260, 300]},
   "exile_core:biogas_digester": {"accepts": ["speed", "processing", "capacity", "extender"], "ports": {"hatch": ["item_in"], "outlet": ["item_out"], "dome": ["fluid_out"]}, "instrument": "tank", "mounts": [{"role": "chime", "part": "tank", "face": "north", "block": "minecraft:note_block"}]},

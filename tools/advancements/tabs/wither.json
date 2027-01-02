@@ -21,6 +21,30 @@
     ]
   },
   "nodes": {
+    "frame_optical_reservoir": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "oritech:laser_arm_block",
+      "title": "Optical Reservoir",
+      "description": "Aim an Enderic Laser at the front controller. Switch from Charge to Release to send light from the rear to a beam sink within 32 blocks. Mirrors can turn the beam. Stack up to four lens decks to expand storage.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:formed",
+          "match": "exile_core:optical_reservoir",
+          "say": "Form the Optical Reservoir"
+        }
+      ],
+      "recipe_items": [
+        "oritech:laser_arm_block",
+        "exile_core:cobalt_machine_frame",
+        "exile_core:sapphire_glass",
+        "exile_core:lead_glass"
+      ]
+    },
     "heart_of_the_deep": {
       "pillar": "fight",
       "frame": "goal",

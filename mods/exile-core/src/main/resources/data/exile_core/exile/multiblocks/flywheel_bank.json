@@ -1,0 +1,48 @@
+{
+  "_comment": "Fit a Mechanical Power Receiver and connect a turning shaft. Face the Flywheel Output away from the rear of the bank. Switch from Charge to Release for 32 RPM.",
+  "controller": "C",
+  "layers": [
+    [
+      "FOF",
+      "FCF"
+    ],
+    [
+      "FBF",
+      "BBB"
+    ]
+  ],
+  "keys": {
+    "F": "create:brass_casing",
+    "B": "create:flywheel",
+    "C": "create:brass_casing",
+    "O": "exile_core:flywheel_output"
+  },
+  "form": {
+    "model": "exile_core:formed/flywheel_bank",
+    "body": {"scale": 1, "at": [8, 16, 0]},
+    "signature": {"part": "wheel", "model": "exile_core:formed/flywheel_bank_wheel", "pivot": [8, 24, 8], "axis": "z", "motion": "spin", "scale": 1},
+    "parts": {
+      "F": "frame",
+      "B": "store",
+      "C": "intake",
+      "O": "outlet"
+    },
+    "control": {
+      "part": "intake",
+      "face": "south"
+    },
+    "keep": [
+      "O"
+    ]
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 2
+  },
+  "properties": {
+    "bank": {
+      "capacity": 153600,
+      "rate": 64
+    }
+  }
+}

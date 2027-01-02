@@ -26,7 +26,15 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 public final class FormedBeams {
     private static final Map<ResourceLocation, Long> CAPACITY = new ConcurrentHashMap<>();
 
+    private static final Map<ResourceLocation, java.util.function.ToLongBiFunction<FormedMasterBlockEntity, Long>>
+            INTAKES = new ConcurrentHashMap<>();
+
     private FormedBeams() {}
+
+    /** A live store owns both the amount and its current capacity. */
+    public static void registerIntake(ResourceLocation id, java.util.function.ToLongBiFunction<FormedMasterBlockEntity, Long> intake) {
+        INTAKES.put(id, intake);
+    }
 
     /** The formed machine {@code definition} takes a beam into its charge, up to {@code capacity} FE. */
     public static void accept(ResourceLocation definition, long capacity) { CAPACITY.put(definition, capacity); }
@@ -34,6 +42,8 @@ public final class FormedBeams {
     /** FE the machine took of {@code fe}: 0 for a definition that takes no beam, or when its charge is full. */
     static long sink(BlockEntity be, long fe) {
         if (!(be instanceof FormedMasterBlockEntity master)) return 0;
+        var intake = INTAKES.get(master.definition());
+        if (intake != null) return intake.applyAsLong(master, fe);
         Long cap = CAPACITY.get(master.definition());
         return cap == null ? 0 : BeamCharge.fill(be, fe, cap);
     }

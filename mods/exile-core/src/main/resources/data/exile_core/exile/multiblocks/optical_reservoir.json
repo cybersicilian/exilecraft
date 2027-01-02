@@ -1,0 +1,45 @@
+{
+  "_comment": "Aim an Enderic Laser at the front controller. Switch from Charge to Release to send light from the rear to a beam sink within 32 blocks. Mirrors can turn the beam.",
+  "controller": "C",
+  "layers": [
+    [
+      "FOF",
+      "FCF"
+    ],
+    [
+      "FBF",
+      "BBB"
+    ]
+  ],
+  "keys": {
+    "F": "create:railway_casing",
+    "B": "exile_core:sapphire_glass",
+    "C": "oritech:laser_arm_block",
+    "O": "exile_core:lead_glass"
+  },
+  "form": {
+    "model": "exile_core:formed/optical_reservoir",
+    "body": {"scale": 1, "at": [8, 16, 0]},
+    "dress": [{"model": "exile_core:formed/optical_reservoir_charge", "when": ["key:bank.work"], "lit": true}],
+    "parts": {
+      "F": "frame",
+      "B": "store",
+      "C": "intake",
+      "O": "outlet"
+    },
+    "control": {
+      "part": "intake",
+      "face": "south"
+    }
+  },
+  "upgrades": {
+    "slots": 4,
+    "act": 7
+  },
+  "properties": {
+    "bank": {
+      "capacity": 2400000,
+      "rate": 2000
+    }
+  }
+}

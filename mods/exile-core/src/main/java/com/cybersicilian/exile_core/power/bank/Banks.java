@@ -1,0 +1,186 @@
+package com.cybersicilian.exile_core.power.bank;
+
+import com.cybersicilian.exile.rules.units.Reserve;
+import com.cybersicilian.exile.rules.units.RotaryDrive;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.FormedBeams;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.cue.Tell;
+import com.cybersicilian.exile_core.multiblock.MultiblockTable;
+import com.cybersicilian.exile_core.multiblock.form.*;
+import com.cybersicilian.exile_core.multiblock.panel.*;
+import java.util.List;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+
+/** Stored work belongs to the controller. Bays only change the intake ceiling. */
+public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService {
+    FLYWHEEL("flywheel_bank", Items.IRON_NUGGET, "rotation"),
+    ELECTRIC("accumulator_bank", Items.REDSTONE, "power"),
+    OPTICAL("optical_reservoir", Items.AMETHYST_SHARD, "beam");
+
+    private static final String STORED = "bank.work";
+    private static final String IN = "intake", OUT = "outlet";
+    private static final MachineSettings.Def MODE = new MachineSettings.Def("bank_mode", Items.LEVER,
+            "exile_core.machine.setting.bank_mode", 2);
+    public static final int RPM = 32;
+    public final ResourceLocation id;
+    private final Item icon;
+    private final String reading;
+
+    Banks(String path, Item icon, String reading) {
+        id = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path);
+        this.icon = icon;
+        this.reading = reading;
+    }
+
+    @EventBusSubscriber(modid = ExileCore.MODID, bus = EventBusSubscriber.Bus.MOD)
+    public static final class Setup {
+        @SubscribeEvent
+        public static void register(FMLCommonSetupEvent event) {
+            for (var bank : values()) FormBehaviours.register(bank.id, bank);
+            FormedService.register(FLYWHEEL.id, FLYWHEEL);
+            FormedBeams.registerIntake(OPTICAL.id, OPTICAL::beamIn);
+            FormedEnergyFaces.register(ELECTRIC, (m, level, part) -> switch (part) {
+                case IN -> new Wire(m, true);
+                case OUT -> new Wire(m, false);
+                default -> null;
+            });
+        }
+    }
+
+    private Reserve limit(FormedMachine m) {
+        var data = MultiblockTable.INSTANCE.get(id).orElseThrow().properties().getAsJsonObject("bank");
+        int capacity = data.get("capacity").getAsInt();
+        return new Reserve(PanelReadings.stats(m).scaled(Math.multiplyExact(capacity, 1 + Bays.count(m))), data.get("rate").getAsInt());
+    }
+
+    public static long stored(FormedMachine m) {
+        return Math.max(0, m.data().getLong(STORED));
+    }
+
+    private boolean running(FormedMachine m) {
+        return m instanceof FormedMasterBlockEntity master && !master.isRemoved() && !master.unforming()
+                && master.knownLayout().isPresent() && MachineSettings.running(m);
+    }
+
+    private boolean charging(FormedMachine m) {
+        return running(m) && (this == ELECTRIC || MachineSettings.get(m, MODE) == 0);
+    }
+
+    private boolean releasing(FormedMachine m) {
+        return running(m) && (this == ELECTRIC || MachineSettings.get(m, MODE) == 1);
+    }
+
+    private int receive(FormedMachine m, long amount, boolean simulate) {
+        if (!charging(m)) return 0;
+        int accepted = limit(m).intake(stored(m), amount);
+        if (!simulate && accepted > 0) change(m, accepted);
+        return accepted;
+    }
+
+    private static void change(FormedMachine m, long delta) {
+        m.data().putLong(STORED, stored(m) + delta);
+        m.data().putLong("bank.active", m.level().getGameTime());
+        m.changed();
+    }
+
+    private long beamIn(FormedMasterBlockEntity m, long amount) {
+        return receive(m, amount, false);
+    }
+
+    @Override public boolean wantsRotation(FormedMasterBlockEntity m) {
+        return receive(m, 1, true) > 0;
+    }
+
+    @Override public int wind(FormedMasterBlockEntity m, int rpm) {
+        return receive(m, Reserve.winding(rpm), false);
+    }
+
+    /** The output buys its full torque for one tick before exposing it to Create. */
+    public static boolean drive(FormedMasterBlockEntity m) {
+        int cost = Reserve.winding(RPM);
+        if (!FLYWHEEL.releasing(m) || stored(m) < cost) return false;
+        change(m, -cost);
+        return true;
+    }
+
+    private record Wire(FormedMasterBlockEntity m, boolean input) implements IEnergyStorage {
+        @Override public int receiveEnergy(int amount, boolean simulate) {
+            return input ? ELECTRIC.receive(m, amount, simulate) : 0;
+        }
+
+        @Override public int extractEnergy(int amount, boolean simulate) {
+            if (input || !ELECTRIC.releasing(m)) return 0;
+            int taken = ELECTRIC.limit(m).outlet(stored(m), amount, 0);
+            if (!simulate && taken > 0) change(m, -taken);
+            return taken;
+        }
+
+        @Override public int getEnergyStored() { return (int) stored(m); }
+        @Override public int getMaxEnergyStored() { return Math.max(getEnergyStored(), ELECTRIC.limit(m).capacity()); }
+        @Override public boolean canReceive() { return input; }
+        @Override public boolean canExtract() { return !input; }
+    }
+
+    @Override public boolean ticks() { return true; }
+
+    @Override public void serverTick(FormedMachine m) {
+        if (this == FLYWHEEL) return;
+        if (!releasing(m) || stored(m) == 0) return;
+        if (this == ELECTRIC) {
+            if (FrameDelivery.energy(m, STORED) > 0) m.data().putLong("bank.active", m.level().getGameTime());
+        } else if (m.level() instanceof ServerLevel level) {
+            int offer = limit(m).outlet(stored(m), Long.MAX_VALUE, 0);
+            int used = BeamOutlet.fire(level, m, offer);
+            if (used > 0) change(m, -used);
+        }
+    }
+
+    @Override public List<MachineSettings.Def> settings() {
+        return this == ELECTRIC ? List.of(MachineSettings.RUN, MachineSettings.REDSTONE)
+                : List.of(MachineSettings.RUN, MachineSettings.REDSTONE, MODE);
+    }
+
+    @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
+        int capacity = limit(m).capacity();
+        if (this == FLYWHEEL) return List.of(PanelReadings.count(icon, (int) stored(m), capacity, reading));
+        return List.of(PanelReadings.gauge(Cue.Gauge.FUEL, icon, stored(m), capacity, "fe", reading));
+    }
+
+    @Override public MachinePanel.State state(FormedMachine m) {
+        if (!running(m)) return MachineSettings.stopped(m);
+        long now = m.level().getGameTime();
+        boolean active = m.data().contains("bank.active") && now - m.data().getLong("bank.active") < 10;
+        String status = stored(m) > limit(m).capacity() ? "bank_excess" : active ? "bank_transfer"
+                : stored(m) == 0 ? "bank_empty" : stored(m) == limit(m).capacity() ? "bank_full" : "bank_ready";
+        return PanelReadings.state(active ? MachinePanel.Kind.WORKING : MachinePanel.Kind.IDLE, status);
+    }
+
+    private double fill(FormedMachine m) {
+        return Math.min(1, stored(m) / (double) limit(m).capacity());
+    }
+
+    @Override public Tell tell(FormedMachine m, String part) {
+        return Tell.Reading.of(Tell.Dial.of(Cue.Gauge.FUEL, fill(m), new ItemStack(icon)));
+    }
+
+    @Override public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand,
+                                               ItemStack stack, BlockHitResult hit) {
+        if (!stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (player instanceof ServerPlayer server) Cue.glance(server, hit.getBlockPos(), Cue.Gauge.FUEL, fill(m), new ItemStack(icon));
+        return ItemInteractionResult.SUCCESS;
+    }
+}
