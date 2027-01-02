@@ -101,6 +101,10 @@ whose `WorkPose` plays the same third-person clip file Moves reads (`anim/client
 an artisan at work strikes, stirs and cranks with the player's own clips, and watching them (Watchers) reads. Players
 and townsfolk call one line, `Beats.beat(worker, verb, family)`, where the station already plays its stroke's sound.
 
+**Tool Animations Paused** (#3838). `WorkBeat.animationsEnabled()` is off. Both cameras use the normal
+held models. The work clips, paired grips, rod bending and drill poses below remain available for later.
+Rebuild and restart after changing the switch because the drill registers its hand renderer at startup.
+
 Held tools share the body's beat. `HeldTool.capture` matches the tool in either hand when the beat arrives.
 Only first- and third-person hand views move. The clip duration sets the clock, and combat interrupts both poses.
 For a rigid tool, match its tag in `HeldTool.matches` and check `stroke` against the clip's contact frame.

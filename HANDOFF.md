@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 13:43 MST, by me: Paired grips for sketching, assay, survey and heavy tools (#3838) Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 13:53 MST, by me: Custom tool animations paused on request (#3838) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2027-01-02 · Paired grips now cover sketching, assay, striking flint, handling long tools and heavy vessels, milking and surveying. ToolGrip owns model and wrist placement. Eight isolated tests passed. Check new grips in both camera views at the next requested client run [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
+**Last updated:** 2027-01-02 13:53 MST, by me: Custom tool animations paused on request (#3838) Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 2027-01-02 · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) · Held Tinkers rod uses resolved material sprites, six bending sections, a turning crank and Tide hook tick tension, including offscreen hooks. Core dev client with Magic, Tinkers and Tide checked wood and iron casts and retrieval in first and front third person, plus rear third person for iron. Tension was injected for the load test. Preview excluded unrelated MillRunnerGameTest. Include in next .10.2 package.
 
@@ -369,6 +369,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 13:53 MST** · me · `main` at `ab39f7c`, no commits · `h-d7ef4c` — Custom tool animations paused on request (#3838) **Next:** Leave disabled until requested. Review kit occlusion and paddle grip before re-enabling (#3838). **Decided:** One switch bypasses work events, paired hands and custom held models. Preserve the code for later.
 
 - **2027-01-02 13:43 MST** · me · `main` `4dba284`→`2103fd1` (1 commit) · `h-908faa` — Paired grips for sketching, assay, survey and heavy tools (#3838) **Next:** Review new grips on the next requested client run (#3838). **Decided:** Attach wrists to the same transforms as moving parts. Preserve one-handed fallback for occupied offhands.
 

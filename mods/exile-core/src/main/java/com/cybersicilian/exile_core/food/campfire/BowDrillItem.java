@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CampRules;
@@ -104,7 +105,10 @@ public final class BowDrillItem extends Item {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.CUSTOM; }   // sawing hands: food/client/BowDrillClient
+    public UseAnim getUseAnimation(ItemStack stack) {
+        // NONE keeps vanilla's held-item transform when the custom hand renderer is disabled.
+        return WorkBeat.animationsEnabled() ? UseAnim.CUSTOM : UseAnim.NONE;
+    }
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) { return DRAW_TICKS; }

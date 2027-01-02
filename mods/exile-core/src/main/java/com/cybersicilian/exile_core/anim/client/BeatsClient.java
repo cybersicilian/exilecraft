@@ -56,6 +56,7 @@ public final class BeatsClient {
     }
 
     static void accept(Beats.Beat beat) {
+        if (!WorkBeat.animationsEnabled()) return;
         Minecraft mc = Minecraft.getInstance();
         WorkBeat verb = beat.beat();
         if (verb == null || mc.level == null) return;

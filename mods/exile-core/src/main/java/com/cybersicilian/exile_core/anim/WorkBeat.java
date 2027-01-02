@@ -72,6 +72,11 @@ public enum WorkBeat {
     /** Bring a second ingredient over the first, tip it in and withdraw. */
     TIP_IN;
 
+    /** Temporary pause for work clips, held models and custom hand poses. Gameplay still runs. */
+    public static boolean animationsEnabled() {
+        return false;
+    }
+
     private static final WorkBeat[] ALL = values();
 
     private final String id = name().toLowerCase(Locale.ROOT);

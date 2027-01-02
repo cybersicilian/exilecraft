@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.client;
 
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.food.campfire.BowDrillItem;
 import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -41,6 +42,7 @@ public final class BowDrillClient {
     private BowDrillClient() {}
 
     public static void init(IEventBus modBus) {
+        if (!WorkBeat.animationsEnabled()) return;
         modBus.addListener((RegisterClientExtensionsEvent e) -> e.registerItem(new Extensions(), CampfireRegistry.BOW_DRILL.get()));
     }
 

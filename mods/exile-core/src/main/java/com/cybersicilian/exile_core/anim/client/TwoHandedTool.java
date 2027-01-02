@@ -66,6 +66,7 @@ public record TwoHandedTool(ToolGrip grip) {
     }
 
     private static TwoHandedTool active(LivingEntity owner) {
+        if (!WorkBeat.animationsEnabled()) return null;
         var stack = owner.getMainHandItem();
         if (stack.isEmpty() || !owner.getOffhandItem().isEmpty()) return null;
         var seen = BeatsClient.recent(owner);
