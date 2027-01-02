@@ -23,13 +23,14 @@ public record BioticLine(Genome wheat, Genome sheep, Rib rib, Fleece fleece) {
     }
 
     /** A named line must still carry the same tissue. Unnamed stock matches by its inherited pair. */
-    public boolean matches(BioticLine stock) {
+    public boolean matches(BioticLine stock, GeneSet crops, GeneSet animals) {
         return rib == stock.rib && fleece == stock.fleece
-                && sameSource(wheat, stock.wheat, "rib") && sameSource(sheep, stock.sheep, "fleece");
+                && sameSource(wheat, stock.wheat, crops, "rib") && sameSource(sheep, stock.sheep, animals, "fleece");
     }
 
-    public static boolean sameSource(Genome original, Genome fresh, String gene) {
+    public static boolean sameSource(Genome original, Genome fresh, GeneSet set, String gene) {
         return original.species().equals(fresh.species()) && original.line().equals(fresh.line())
-                && java.util.Objects.equals(original.genes().get(gene), fresh.genes().get(gene));
+                && set.gene(gene).filter(g -> g.appliesTo(original.species()))
+                .map(g -> set.pair(original, g).equals(set.pair(fresh, g))).orElse(false);
     }
 }

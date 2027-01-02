@@ -111,12 +111,12 @@ final class BioticGrowth {
         if (repair) {
             if (!gear.get().worn(main)) return tell(player, "unworn");
             BioticLine original = main.get(ExileGenomics.BIOTIC.get());
-            seed = stock(player.getInventory(), original.wheat(), "rib");
-            wool = stock(player.getInventory(), original.sheep(), "fleece");
+            seed = stock(player.getInventory(), original.wheat(), crops.get(), "rib");
+            wool = stock(player.getInventory(), original.sheep(), animals.get(), "fleece");
         }
         var line = imprint(crops.get(), seed, animals.get(), wool);
         if (line.isEmpty()) return tell(player, repair ? "mismatch" : "stock");
-        if (repair && !main.get(ExileGenomics.BIOTIC.get()).matches(line.get())) return tell(player, "mismatch");
+        if (repair && !main.get(ExileGenomics.BIOTIC.get()).matches(line.get(), crops.get(), animals.get())) return tell(player, "mismatch");
         if (!MachineSettings.running(house)) return tell(player, "paused");
         var free = GreenhouseBreeding.freeBeds(level, house, GreenhouseCross.all(house.data(), level.registryAccess()), null);
         var bed = free.stream().filter(pos -> wet(level, pos)).findFirst();
@@ -150,12 +150,12 @@ final class BioticGrowth {
         return true;
     }
 
-    private static ItemStack stock(Inventory inventory, Genome source, String gene) {
+    private static ItemStack stock(Inventory inventory, Genome source, GeneSet set, String gene) {
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack candidate = inventory.getItem(i);
             if (gene.equals("rib") ? !candidate.is(Items.WHEAT_SEEDS) : !candidate.is(ItemTags.WOOL)) continue;
             Genome g = candidate.get(ExileGenomics.GENOME.get());
-            if (g != null && BioticLine.sameSource(source, g, gene)) return candidate;
+            if (g != null && BioticLine.sameSource(source, g, set, gene)) return candidate;
         }
         return ItemStack.EMPTY;
     }

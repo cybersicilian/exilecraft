@@ -23,10 +23,34 @@ class BioticLineTest {
         var line = BioticLine.imprint(CROPS, wheat, ANIMALS, sheep).orElseThrow();
         assertEquals(BioticLine.Rib.SPRING, line.rib());
         assertEquals(BioticLine.Fleece.CLASP, line.fleece());
-        assertTrue(line.matches(BioticLine.imprint(CROPS, wheat, ANIMALS, sheep).orElseThrow()));
-        assertFalse(line.matches(BioticLine.imprint(CROPS, wheat, ANIMALS, sheep.named("Other")).orElseThrow()));
-        assertFalse(line.matches(BioticLine.imprint(CROPS, wheat, ANIMALS, sheep.with("fleece", AllelePair.twice("clasp"))).orElseThrow()));
+        assertTrue(line.matches(BioticLine.imprint(CROPS, wheat, ANIMALS, sheep).orElseThrow(), CROPS, ANIMALS));
+        assertFalse(line.matches(BioticLine.imprint(CROPS, wheat, ANIMALS, sheep.named("Other")).orElseThrow(), CROPS, ANIMALS));
+        assertFalse(line.matches(BioticLine.imprint(CROPS, wheat, ANIMALS, sheep.with("fleece", AllelePair.twice("clasp"))).orElseThrow(), CROPS, ANIMALS));
         assertTrue(BioticLine.imprint(CROPS, CROPS.wild("minecraft:carrots"), ANIMALS, sheep).isEmpty());
+    }
+
+    @Test void legacyMissingTissueMatchesExplicitWildInBothDirections() {
+        var legacyWheat = new Genome(WHEAT, Map.of()).named("Heritage");
+        var legacySheep = new Genome(SHEEP, Map.of()).named("Heritage");
+        var wildWheat = legacyWheat.with("rib", AllelePair.twice("stiff"));
+        var wildSheep = legacySheep.with("fleece", AllelePair.twice("slip"));
+        assertTrue(BioticLine.sameSource(legacyWheat, wildWheat, CROPS, "rib"));
+        assertTrue(BioticLine.sameSource(wildWheat, legacyWheat, CROPS, "rib"));
+        assertTrue(BioticLine.sameSource(legacySheep, wildSheep, ANIMALS, "fleece"));
+        assertTrue(BioticLine.sameSource(wildSheep, legacySheep, ANIMALS, "fleece"));
+        var legacy = BioticLine.imprint(CROPS, legacyWheat, ANIMALS, legacySheep).orElseThrow();
+        var wild = BioticLine.imprint(CROPS, wildWheat, ANIMALS, wildSheep).orElseThrow();
+        assertTrue(legacy.matches(wild, CROPS, ANIMALS));
+        assertTrue(wild.matches(legacy, CROPS, ANIMALS));
+
+        assertFalse(BioticLine.sameSource(legacyWheat, wildWheat.named("Other"), CROPS, "rib"));
+        assertFalse(BioticLine.sameSource(legacyWheat, new Genome("minecraft:carrots", Map.of()).named("Heritage"), CROPS, "rib"));
+        assertFalse(BioticLine.sameSource(legacyWheat, wildWheat.with("rib", AllelePair.twice("spring")), CROPS, "rib"));
+        assertFalse(BioticLine.sameSource(legacySheep, wildSheep.with("fleece", AllelePair.twice("clasp")), ANIMALS, "fleece"));
+        var unknown = wildWheat.with("rib", AllelePair.twice("unknown"));
+        assertFalse(BioticLine.sameSource(legacyWheat, unknown, CROPS, "rib"));
+        assertTrue(BioticLine.sameSource(unknown, unknown, CROPS, "rib"));
+        assertFalse(BioticLine.sameSource(legacyWheat, legacyWheat, ANIMALS, "rib"));
     }
 
     @Test void unrelatedSpeciesKeepTheirExistingRollsAndVigor() {
