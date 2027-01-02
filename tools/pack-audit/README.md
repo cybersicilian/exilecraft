@@ -2,6 +2,17 @@
 
 Run `python3 tools/pack-audit/check.py` from the repository, and `python3 -m unittest discover -s tools/pack-audit -v` for its regression tests.
 
+## Offhand Field Notes
+
+Run `python3 tools/pack-audit/offhand_notes.py` from the checkout. Checks runs it on every push and pull request.
+The audit finds item use methods, direct offhand checks, helper calls and hand recipes in Exile Java sources.
+It checks English wording, known gameplay registrations and the Field Notes display path.
+
+- For a new tool, implement `OffhandUse.Tool` or list each registered ID in `exile_core:offhand_tools`.
+- For a contextual action, register the gameplay predicate with `OffhandUse.register`. Map its operand to the note in `CONTEXT` or the item class in `EXTERNAL`. Add passive actions to `ACTIONS` when no direct operand identifies them.
+- Check a flagged use in gameplay before classifying a supply or non-tool. Keep exceptions narrow. A main-hand-only early return is recognized automatically.
+- Source matching cannot resolve arbitrary Java, inherited behavior, nested tags or external jars. Check changed mods in the combined pack, run `offhandNotesFollowTools` and inspect the hovered stack. Include Left Handed when a main-hand action takes priority.
+
 ## Redstone References
 
 Service arms use a **Smart Observer** aimed horizontally into the machine. Rail sensing uses a **Train Observer**. The vanilla Observer is retired. Keep the ingredient swap and the structure-only Warding Eye conversion. After a build is authorized, check placement, creative search, legacy signal output and service links with the power and service GameTests and a client.

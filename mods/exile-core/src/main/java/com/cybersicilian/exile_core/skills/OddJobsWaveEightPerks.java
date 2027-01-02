@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -97,6 +98,7 @@ public final class OddJobsWaveEightPerks {
     private OddJobsWaveEightPerks() {}
 
     public static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.pan", OddJobsWaveEightPerks::isPanOrPot);
         FieldSites.init();
         LivingRock.init();
         Makeshift.init();

@@ -31,6 +31,7 @@
     {"id": "#exile_tinkers:carving_knives", "required": false},
     {"id": "#exile_tinkers:forging/hammers", "required": false},
     {"id": "ae2:network_tool", "required": false},
+    {"id": "aether:ambrosium_torch", "required": false},
     {"id": "ars_additions:advanced_dominion_wand", "required": false},
     {"id": "ars_nouveau:dowsing_rod", "required": false},
     {"id": "ars_nouveau:runic_chalk", "required": false},

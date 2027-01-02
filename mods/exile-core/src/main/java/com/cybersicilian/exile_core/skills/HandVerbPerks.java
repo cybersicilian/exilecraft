@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.Skill;
@@ -129,6 +130,7 @@ public final class HandVerbPerks {
     private HandVerbPerks() {}
 
     public static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.weight", HandVerbPerks::weight);
         NeoForge.EVENT_BUS.addListener(HandVerbPerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(HandVerbPerks::onItemUse);
         NeoForge.EVENT_BUS.addListener(HandVerbPerks::savour);

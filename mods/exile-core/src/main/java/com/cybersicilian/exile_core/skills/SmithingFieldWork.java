@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.body.BodyTemperature;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.gear.BrokenGear;
@@ -24,6 +25,7 @@ final class SmithingFieldWork {
     private SmithingFieldWork() {}
 
     static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.transfer", s -> s.getItem() instanceof CrucibleItem);
         add("smithing.maker_s_mark", "an anvil and gear to sign", "Crouch and use gear on an anvil to sign it. With empty hands, call back your visible dropped gear within 24 m.",
                 c -> c.h.isEmpty() && c.o.isEmpty() && nearby(c) != null, SmithingFieldWork::recall);
         recipe("smithing.hand_crucible", "a fired crucible and an off-hand nugget", "Hold the crucible over a lit campfire or furnace to melt one compatible nugget. With practice, a placed crucible melts your charges twice as fast.",

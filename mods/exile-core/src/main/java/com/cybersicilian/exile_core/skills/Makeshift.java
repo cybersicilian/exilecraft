@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -34,6 +35,7 @@ final class Makeshift {
     private Makeshift() {}
 
     static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.lid", Makeshift::lid);
         NeoForge.EVENT_BUS.addListener(Makeshift::target);
     }
 

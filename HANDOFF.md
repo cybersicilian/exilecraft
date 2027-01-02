@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 10:08 MST, by me: Crucible cooling and remelt (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 10:44 MST, by me: Added offhand Field Notes CI audit and missing notes (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,11 +64,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify tooltips next build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
+
 2027-01-02 — [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Native output diagrams now precede ingredient and station indexing. Isolated Java index probe passed. Verify Storehouse Controller with JEI held and check complete methods after warmup in the shared build.
 
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
-
-2027-01-02 — Audited offhand Field Notes against item actions, station handlers, skill recipes and pack tags. Check the updated `offhandNotesFollowTools` GameTest and tooltips in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
 2027-01-02 — [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Ledger component clicks now leave JEI held. Check Storehouse Controller on a fresh connection for a native shaped method, then test explicit JEI loading and Back. Source checks only, awaiting shared build.
 
@@ -78,11 +78,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2027-01-02 · Item Chemistry [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) targets 0.10.2 at e04fe99f5. Check the full registry and tabs with #3838. Main retains .11 integrations for #3883.
 
-2027-01-02 — Offhand Field Notes now follow tool capabilities, gameplay predicates and the optional `exile_core:offhand_tools` tag. Run `offhandNotesFollowTools` and check Ledger text on the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
-
 2027-01-02 — [Gun Fitting and Reloads](https://github.com/cybersicilian/exilecraft/issues/3838). All 11 plans trim the barrel, lock and stock to individual tolerances from their manufacturing grade. Rough and unstamped allow ±1, Plain ±2, Fine or better ±3, final fittings ±2. The first-person model uses the native hand transform with material layers. PackAmmo syncs worn storage by ammo type every five ticks on changes, displayed separately from ready reserves. Isolated Java checks passed for 30 tolerance boundaries and pack filtering, removal and depletion. Next requested build should run both gun assembly GameTests and check sights, reloads and pack sync in multiplayer.
-
-2027-01-02 — Field Notes explain offhand tool uses alongside sourcing instructions. Check tongs, Slab Split and an ordinary stick in the next combined client build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -589,6 +585,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 10:44 MST** · me · `h-add5fb` — Added offhand Field Notes CI audit and missing notes (#3838). **Next:** Verify offhand tooltips next build (#3838).
 - **2027-01-02 10:34 MST** · me · `h-5e447f` — Audited offhand tool notes and added shared ability checks, skill and station instructions, and optional pack tags (#3838). **Next:** Run offhandNotesFollowTools and verify station priority with Left Handed and third-party items on current pack (#3838).
 - **2027-01-02 10:34 MST** · me · `h-d5b982` — Gunnery covers 11 gun plans and shooter-only damage (#3838). **Next:** Run gunDamageAfterSwappingToBow at the next approved combined GameTest pass.
 - **2027-01-02 10:07 MST** · me · `h-a7b73b` — Animated held tools across 25 work verbs **Next:** Check first and third person in the next approved client pass (#3838).

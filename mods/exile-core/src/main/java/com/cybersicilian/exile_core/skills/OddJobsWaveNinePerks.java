@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -105,6 +106,7 @@ public final class OddJobsWaveNinePerks {
     private OddJobsWaveNinePerks() {}
 
     public static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.camera", s -> s.getItem() instanceof Camera);
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onBlockUse);
         SalvageWork.listen();
         NeoForge.EVENT_BUS.addListener(OddJobsWaveNinePerks::onEntityUse);
