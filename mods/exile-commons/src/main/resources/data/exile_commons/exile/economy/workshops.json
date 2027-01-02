@@ -1,6 +1,10 @@
 {
   "_comment": "Physical items live in the corresponding commodity tags. Order sizes and production units count individual pieces. Inputs pay for the whole batch. Improved workrooms double pace, or give improved_units from the same materials. Buyer amounts are additional daily wants per worker. See docs/economy.md.",
   "commodities": {
+    "apple_pie_slice": {"base_value": 8, "daily_use": 0.025, "food": true, "spoil": 0.08, "min_tier": "town", "kind": "crafted", "tag": "exile_commons:commodities/apple_pie_slice", "order_size": 4, "min_act": 2},
+    "cabbage_rolls": {"base_value": 9, "daily_use": 0.025, "food": true, "spoil": 0.08, "min_tier": "village", "kind": "crafted", "tag": "exile_commons:commodities/cabbage_rolls", "order_size": 3, "min_act": 1},
+    "baked_cod_stew": {"base_value": 19, "daily_use": 0.025, "food": true, "spoil": 0.08, "min_tier": "village", "kind": "crafted", "tag": "exile_commons:commodities/baked_cod_stew", "order_size": 2, "min_act": 1},
+    "bone_broth": {"base_value": 10, "daily_use": 0.025, "food": true, "spoil": 0.08, "min_tier": "hamlet", "kind": "crafted", "tag": "exile_commons:commodities/bone_broth", "order_size": 2, "min_act": 0},
     "raw_copper": {"base_value": 6, "daily_use": 0.002, "food": false, "min_tier": "hamlet", "kind": "crafted", "tag": "exile_commons:commodities/raw_copper", "order_size": 6},
     "copper": {"base_value": 16, "daily_use": 0.002, "food": false, "min_tier": "hamlet", "kind": "crafted", "tag": "exile_commons:commodities/copper", "order_size": 6},
     "raw_gold": {"base_value": 26, "daily_use": 0.0005, "food": false, "min_tier": "town", "kind": "crafted", "tag": "exile_commons:commodities/raw_gold", "order_size": 2, "min_act": 2},
@@ -106,6 +110,10 @@
     "panels": {"base_value": 10, "daily_use": 0.002, "food": false, "min_tier": "hamlet", "kind": "crafted", "tag": "exile_commons:commodities/panels", "order_size": 4}
   },
   "workshops": {
+    "apple_pie_slice": {"make": {"trade": "cook", "room": "kitchen", "units": 4, "from": {"produce": 2, "grain": 2, "fuel": 1}, "improved": "bakery"}, "buyers": {"scribe": 0.04}, "outlets": ["corn_factor"]},
+    "cabbage_rolls": {"make": {"trade": "cook", "room": "kitchen", "units": 3, "from": {"produce": 2, "grain": 1, "meat": 1}, "improved": "potting_shed"}, "buyers": {"gardener": 0.04}, "outlets": ["greengrocer"]},
+    "baked_cod_stew": {"make": {"trade": "cook", "room": "kitchen", "units": 2, "from": {"fish": 2, "produce": 1, "bowls": 2, "fuel": 1}, "improved": "fishers_hut"}, "buyers": {"fisher": 0.04}, "outlets": ["fishmonger"]},
+    "bone_broth": {"make": {"trade": "cook", "room": "kitchen", "units": 2, "from": {"bone": 1, "bowls": 2, "fuel": 1}, "improved": "hunting_lodge"}, "buyers": {"miner": 0.04}, "outlets": ["victualler"]},
     "tools": {"buyers": {"miner": 0.02, "woodcutter": 0.03}},
     "ingots": {"buyers": {"builder": 0.028, "weaponsmith": 0.015}, "sellers": ["toolsmith"], "outlets": ["ironmonger"]},
     "raw_copper": {"make": {"trade": "miner", "units": 4, "from": {}, "gather": true, "improved": "stamp_mill"}, "buyers": {"smith": 0.04}, "outlets": ["smelter"]},

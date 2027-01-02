@@ -172,7 +172,24 @@ An available shop type never guarantees that the settlement has a piece ready to
 | Town Metalwork | Hoppers, carts, brass stock, pipes and pumps | Town and Act 1 |
 | Specialist Stock | Electron tubes, nails and later binders | Town and Act 2 for tubes, Act 3 for nails and binders |
 
-**Supplying the workshop.** `exile/economy/workshops.json` adds 103 products. Its 112 market
+### Regional Kitchens · Nightly .11.1
+
+[Kingdoms Reborn](https://store.steampowered.com/app/1307890/Kingdoms_Reborn/) is a major reference for .11.1 city building. Start a town design with its land, then ask which households it can feed, which workers it can spare and what its neighbours will pay for. Keep autonomous construction and use the buildings players can walk into as the way to specialize.
+
+A riverside village with a full fish crate can still run out of stew. Check its bowls before assigning another cook. A woodcutter can turn boards and pegs into bowls, or a trader can bring a shipment. Once bowls are plentiful, a Fisher’s Hut lets the kitchen use twice as much of the catch. Inland, a Potting Shed makes rolls a better use of a harvest. A road lets either town buy the other’s surplus.
+
+| Dish | Earliest Counter | Kitchen Bill | Pieces per Cook | Room That Doubles Capacity |
+|---|---|---|---:|---|
+| Bone Broth | Hamlet · Act 0 | 1 bone, 2 bowls, 1 fuel | 2 | Hunting Lodge |
+| Baked Cod Stew | Village · Act 1 | 2 fish, 1 produce, 2 bowls, 1 fuel | 2 | Fisher’s Hut |
+| Cabbage Rolls | Village · Act 1 | 2 produce, 1 grain, 1 meat | 3 | Potting Shed |
+| Apple Pie Slice | Town · Act 2 | 2 produce, 2 grain, 1 fuel | 4 | Bakery |
+
+The four orders compete for cooks and kitchen seats. Each cook can take one workshop order per shift. The emptiest eligible shelf gets priority and ties rotate. An upgrade doubles throughput at the same cost per piece. Missing materials leave the cook free to take another order. The bills use town commodities and leave player recipes unchanged.
+
+Households share these dishes as fresh food after regular meals and before preserved stores. Each distinct dish eaten counts toward variety. These dishes have a base spoilage rate of 8% per day before seasonal and storage effects, so sending a surplus down a road can be worth more than expanding the kitchen. See [#3895](https://github.com/cybersicilian/exilecraft/issues/3895) for the .11.1 pack check.
+
+**Supplying the workshop.** `exile/economy/workshops.json` adds 107 products. Its 116 market
 rows include nine existing goods. With all six matching springs and foils registered,
 `workshops_fittings.json` adds six more products and revises the Redstone Contact bill and price.
 Each order names one product. Its item tag determines the stack. A production row names the trade,

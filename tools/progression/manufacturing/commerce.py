@@ -73,6 +73,8 @@ class Economy:
             for item in items:
                 owned[item].add(key)
         required = {k for family in FAMILIES.values() for k in family.orders} - self.absent
+        # Kitchen orders use food recipes outside the hand/powered manufacturing families.
+        required.update(("bone_broth", "baked_cod_stew", "cabbage_rolls", "apple_pie_slice"))
         available = self.paths()
         growers = defaultdict(set)
         for trade, good, units, inputs in self.bills():

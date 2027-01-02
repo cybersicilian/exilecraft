@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.cybersicilian.exile.rules.economy.Appetites;
 import com.cybersicilian.exile_commons.economy.trade.ShopRoster;
 import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.economy.trade.TownTrade;
+import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.ChainReadout;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.RoomVerbs;
@@ -154,6 +156,67 @@ class ManufacturingTest {
                 assertTrue(market.stock(id) <= input.orderSize());
             });
         }
+    }
+
+    @Test void aBowlDeliveryRestartsTheRiverKitchenAndTheHutDoublesThroughput() {
+        var stew = goods.require("baked_cod_stew");
+        assertFalse(stew.canSupply(Tier.HAMLET, 1));
+        assertFalse(stew.canSupply(Tier.VILLAGE, 0));
+        assertTrue(stew.canSupply(Tier.VILLAGE, 1));
+        for (boolean hut : List.of(false, true)) {
+            var s = town(Tier.VILLAGE, "cook");
+            s.rooms.put(RoomType.KITCHEN, 1);
+            if (hut) s.rooms.put(RoomType.FISHERS_HUT, 1);
+            for (String id : List.of("fish", "fuel", "produce")) s.market.setStock(id, 10);
+            assertFalse(RoomVerbs.work(s, goods, jobs).containsKey(stew.id()));
+            assertEquals(10, s.market.stock("fish"));
+            s.market.setStock("bowls", 4);
+            int pieces = hut ? 4 : 2;
+            var exported = EconomyView.roomVerbs(s, goods).getAsJsonArray("make");
+            assertTrue(exported.asList().stream().map(e -> e.getAsJsonObject()).anyMatch(row ->
+                    stew.id().equals(row.get("good").getAsString()) && row.get("amount").getAsDouble() == pieces));
+            assertEquals(4, s.market.stock("bowls"));
+            assertEquals(pieces, RoomVerbs.work(s, goods, jobs).get(stew.id()), 1e-6);
+            assertEquals(4 - pieces, s.market.stock("bowls"));
+            assertEquals(10 - pieces, s.market.stock("fish"));
+        }
+    }
+
+    @Test void aRoadLetsAnInlandTownEatTheCoastsSurplus() {
+        var coast = town(Tier.VILLAGE, "cook");
+        var hill = town(Tier.VILLAGE, "miner");
+        var a = new TownTrade.Stall(new UUID(1, 1), coast.market, coast::target);
+        var b = new TownTrade.Stall(new UUID(1, 2), hill.market, hill::target);
+        var road = new Transport.Link(a.id(), b.id(), 300);
+        road.built = Transport.Kind.ROAD;
+        String stew = "baked_cod_stew";
+        coast.market.setStock(stew, 8);
+        long before = hill.market.treasury();
+        TownTrade.haul(road, a, b, goods, TownTrade.Terms.FREE);
+        assertTrue(hill.market.stock(stew) > 0);
+        assertTrue(hill.market.treasury() < before);
+        assertTrue(coast.market.stock(stew) < 8);
+        assertTrue(coast.market.stock(stew) >= coast.target(goods.require(stew)));
+        assertTrue(hill.step(goods, jobs, UUID::randomUUID).fedFraction() > 0);
+    }
+
+    @Test void oneCookSplitsOrdersAcrossDaysAndHouseholdsEatTheResults() {
+        var s = town(Tier.VILLAGE, "cook");
+        s.rooms.put(RoomType.KITCHEN, 1);
+        for (String id : List.of("fish", "fuel", "produce", "bowls", "bone")) s.market.setStock(id, 10);
+        var first = RoomVerbs.work(s, goods, jobs);
+        assertEquals(1, first.size());
+        s.day++;
+        var second = RoomVerbs.work(s, goods, jobs);
+        assertEquals(1, second.size());
+        assertNotEquals(first.keySet(), second.keySet());
+        var home = town(Tier.TOWN, "scribe");
+        var menu = List.of("bone_broth", "baked_cod_stew", "cabbage_rolls", "apple_pie_slice");
+        for (var id : menu) home.market.setStock(id, 1);
+        var day = home.step(goods, jobs, UUID::randomUUID);
+        assertEquals(1, day.fedFraction(), 1e-6);
+        assertEquals(4, day.foodVariety());
+        for (var id : menu) assertTrue(home.market.stock(id) < 0.9);
     }
 
     @Test void everyTradeCanFillEachOrderWithPaidInputsAndSellFromRealStock() {

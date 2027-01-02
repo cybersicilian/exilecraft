@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 11:23 MST, by me: Chained stations, frames and fittings through prior Exilecraft parts (#3838). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 11:24 MST, by me: Nightly .11.1 Regional Kitchens (#3895). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+2027-01-02 · Nightly .11.1 only · [Regional Kitchens](docs/economy.md#regional-kitchens--nightly-111) [#3895](https://github.com/cybersicilian/exilecraft/issues/3895). Four kitchen orders share cooks and seats. Market audits and 24 focused tests passed against cached classes. No Gradle or pack launch.
 
 2027-01-02 · Station Progression (#3838). Wooden Frames lead into benches and graded machine frames. All working parts and installation fittings use earlier Exilecraft ingredients. Layout and supply checks passed for 112 active plans and three optional plans modeled locally. Unbuilt. Existing structures may need replacement parts.
 
@@ -184,6 +186,8 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 ## Triage
 
+- Blocked, M, [#3895](https://github.com/cybersicilian/exilecraft/issues/3895) — Verify physical food orders, linked trade and reload in the next authorized .11.1 pack.
+
 - Agents, S, [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) — Check Creative pages and search in the next combined client with the new progression tag.
 
 - Blocked, M, [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Run the 0.10.2 (#3838) and .11 registry tests and tooltip checks with #3883. Require zero missing item IDs after reload.
@@ -300,6 +304,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3895](https://github.com/cybersicilian/exilecraft/issues/3895) · Nightly .11.1 Regional Kitchens in Survival.
 
 - [#3893](https://github.com/cybersicilian/exilecraft/issues/3893) · Verify nearby supplies and refunds in Survival.
 
@@ -547,6 +553,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+2027-01-02 · Ian moved the Kingdoms Reborn city-builder direction to .11.1. Keep the four regional foods together for that release. Existing workshop orders let households and traders compete for the same stock.
+
 - **Item Chemistry ([#3889](https://github.com/cybersicilian/exilecraft/issues/3889)).** Keep inferred profiles visibly approximate. Read compound elements before checking machine bills. Use stored water for raw clay so the dry aluminosilicate controls still agree. Keep machine exchanges restricted to approved stock.
 
 - [Production and Practice](docs/progression/README.md#production-and-practice) — Player skill can compensate at level 1. Training improves handling, speed or yield. Hands start at 3×3. Larger stations keep physical costs.
@@ -594,6 +602,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 11:24 MST** · me · `h-1d7e50` — Nightly .11.1 Regional Kitchens (#3895). **Next:** Verify the .11.1 pack in Survival and linked towns under #3895. **Issues:** opened #3895.
 
 - **2027-01-02 11:23 MST** · me · `h-196665` — Chained stations, frames and fittings through prior Exilecraft parts (#3838). **Next:** Verify in game at the next requested build (#3838).
 - **2027-01-02 10:49 MST** · me · `h-6e6dad` — Kiln Bricks from pit-fired shingles and a wet tray. **Next:** Run KilnGameTest and SmeltingGameTest on the next requested build (#3838).
