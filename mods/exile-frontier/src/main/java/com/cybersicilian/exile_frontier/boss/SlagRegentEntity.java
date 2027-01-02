@@ -667,7 +667,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
     private float healthFloor() {
         if (!(level() instanceof ServerLevel level)) return 0.0F;
         if (phase() == 1) return tap.court(level) ? RegentTap.FLOOR : 0.0F;
-        if (phase() == 2 && Resonance.dissonant(level.getServer())) return RegentOverpour.FLOOR;
+        if (phase() == 2 && (Resonance.dissonant(level.getServer()) || com.cybersicilian.exile_frontier.boss.Recurrence.evolved(this))) return RegentOverpour.FLOOR;
         return 0.0F;
     }
 
@@ -843,7 +843,7 @@ public class SlagRegentEntity extends PartedBoss implements GeoEntity {
                 return;
             }
         }
-        if (phase() == 2 && free && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
+        if (phase() == 2 && free && getHealth() <= getMaxHealth() / 4.0F && (Resonance.dissonant(level.getServer()) || com.cybersicilian.exile_frontier.boss.Recurrence.evolved(this))) {
             overpour.begin(level);
             return;
         }

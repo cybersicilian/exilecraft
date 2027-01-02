@@ -45,7 +45,7 @@ final class MatriarchDiscord {
     /** Due at a quarter health in phase two, in Dissonant or Hollow, once she is whole and has shown what she owes. */
     boolean due(ServerLevel level) {
         if (her.phase() != 2 || her.getHealth() > her.getMaxHealth() * AT || her.windingUp()
-                || !Resonance.dissonant(level.getServer())) {
+                || !(Resonance.dissonant(level.getServer()) || com.cybersicilian.exile_frontier.boss.Recurrence.evolved(her))) {
             return false;
         }
         Mode m = her.mode();

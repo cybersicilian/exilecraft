@@ -409,7 +409,7 @@ public class TollingRingEntity extends PartedBoss implements GeoEntity {
         }
         fadeTicks = 0;
 
-        boolean dissonant = Resonance.dissonant(level.getServer());
+        boolean dissonant = (Resonance.dissonant(level.getServer()) || com.cybersicilian.exile_frontier.boss.Recurrence.evolved(this));
         boolean resting = line.tick(level, lastHour.restTop(dissonant)); // nobody in the fight: home, healing
         boolean carried = combos.tick(level); // a drop or swoop carries it, its blows already landed this tick
         sorties.tick(level);

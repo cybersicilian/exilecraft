@@ -72,7 +72,8 @@ public final class CannonChargers {
         if (!(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof ServerPlayer player)) return;
         BlockPos pos = e.getPos();
         if (!isCradle(level, pos) || !inCannon(level, pos)) return;
-        InteractionResult r = use(level, player, pos, e.getItemStack());
+        InteractionResult r = CannonTrials.get(level.getServer()).use(level, player, pos, e.getFace(), e.getItemStack());
+        if (r == InteractionResult.PASS) r = use(level, player, pos, e.getItemStack());
         if (r != InteractionResult.PASS) {
             e.setCanceled(true);
             e.setCancellationResult(r);
@@ -82,6 +83,8 @@ public final class CannonChargers {
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !e.getState().is(Blocks.LODESTONE)) return;
+        if (level.dimension() != Level.OVERWORLD || e.isCanceled()) return;
+        CannonTrials.get(level.getServer()).broken(level, e.getPos());
         CannonData.get(level.getServer()).forget(e.getPos())
                 .ifPresent(k -> Block.popResource(level, e.getPos(), keyStack(k)));
     }

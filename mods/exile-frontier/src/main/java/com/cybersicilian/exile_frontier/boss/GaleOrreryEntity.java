@@ -460,7 +460,7 @@ public class GaleOrreryEntity extends PartedBoss implements GeoEntity {
         if (phase() == 1 && tickCount % 2 == 0) {
             derail(level);
         }
-        if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
+        if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && (Resonance.dissonant(level.getServer()) || com.cybersicilian.exile_frontier.boss.Recurrence.evolved(this))) {
             setPhase(3);
         }
 

@@ -24,6 +24,22 @@ public final class RecurrenceRewardGameTest {
     private RecurrenceRewardGameTest() {}
 
     @GameTest(template = "empty")
+    public static void eachChallengeCombinationPaysOnce(GameTestHelper h) {
+        int[] expected = {1, 2, 2, 3, 2, 3, 3, 5};
+        for (int mask = 0; mask < expected.length; mask++) {
+            int count = com.cybersicilian.exile.rules.boss.RecurrenceTrials.reward(mask);
+            h.assertTrue(count == expected[mask], "wrong payout for mask " + mask);
+            BlockPos pos = h.absolutePos(new BlockPos(3, 2, 3));
+            h.assertTrue(Recurrence.dropReward(h.getLevel(), pos, Recurrence.INFINITE_POTENTIAL, count),
+                    "protected payout");
+            var drops = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(2));
+            h.assertTrue(drops.size() == 1 && drops.getFirst().getItem().getCount() == count, "one reward stack");
+            drops.getFirst().discard();
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void winningDropsOneProtectedRewardItem(GameTestHelper h) {
         BlockPos abs = h.absolutePos(new BlockPos(3, 2, 3));
         ResourceLocation probe = Recurrence.INFINITE_POTENTIAL;

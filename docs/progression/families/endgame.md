@@ -18,9 +18,13 @@ MC Endgame (`mcendgame`) is Fabric only and is not in the pack: its loop is rebu
 
 ## The Recurrence
 
+After the first victory, crouch and fit an Infinity Ingot to a side of a woken charger. The west face calls two bosses together in the open arena. The north face gives later bosses an attack from an earlier rung. The east face opens the strongest phases. Start the run at that same charger. Use an empty hand while crouched to recover the ingots between runs.
+
+The arena pays 1, 2, 3 or 5 Infinite Potential for zero, one, two or three challenges. Each melts into enough Molten Infinity for one ingot. The Starseed is spent on victory and returned on a failed run.
+
 A woken, empty charger accepts a Starseed by hand or through its item input after the Archon's Key sets the
 pods. The machine uses the same seven fights and consumes one seed per clear. A machine starts the run without a party. The fight waits when its arena stops ticking. A lost or stopped run returns its seed.
-The last arena yields one Infinite Potential. Melt it into 90 mB of Molten Infinity and use the existing
+Melt each Infinite Potential into 90 mB of Molten Infinity and use the existing
 Tinkers ingot cast for one Infinity Ingot. See [#3872](https://github.com/cybersicilian/exilecraft/issues/3872).
 
 ## What the data pack and generator change

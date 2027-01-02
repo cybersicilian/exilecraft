@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile.rules.boss.Tempered;
+import com.cybersicilian.exile.rules.boss.RecurrenceTrials;
+import com.cybersicilian.exile_frontier.boss.cannon.CannonTrials;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.hints.ExileHints;
@@ -132,6 +134,20 @@ public final class Recurrence extends SavedData {
             FrontierRegistries.ARCHON);
 
     private boolean active;
+    private boolean won;
+    private int challenges;
+    private UUID companion;
+    private boolean companionFell;
+
+    public static boolean running(MinecraftServer server) { return get(server).active; }
+    public static boolean hasWon(MinecraftServer server) {
+        var run = get(server);
+        return run.won || !run.recall.isEmpty();
+    }
+
+    public static boolean evolved(Mob mob) {
+        return mob.getPersistentData().getBoolean("exile_frontier.recurrence_evolved");
+    }
     /** An offering taken from the player or a machine, returned if the run ends short of the last rung. */
     private boolean seeded;
     /** A machine has no party to recall or move to the Cold Room. The current arena must tick. */
@@ -188,6 +204,9 @@ public final class Recurrence extends SavedData {
         deaths = 0;
         boss = null;
         bossFell = false;
+        companion = null;
+        companionFell = false;
+        challenges = 0;
         pause = PAUSE;
         away = 0;
         setDirty();
@@ -215,7 +234,23 @@ public final class Recurrence extends SavedData {
         }
         if (boss != null) {
             Entity e = level.getEntity(boss);
+            if (companion == null && (challenges & RecurrenceTrials.PAIR) != 0
+                    && LADDER.get(stage) != FrontierRegistries.ARCHON) {
+                summonCompanion(level);
+                return;
+            }
+            if (companion != null && !companionFell) {
+                Entity partner = level.getEntity(companion);
+                if (partner == null || partner.isRemoved()) {
+                    if (!level.isPositionEntityTicking(stand())) return;
+                    summonCompanion(level);
+                    return;
+                }
+                if (bossFell) return;
+            }
             if (bossFell) {
+                companion = null;
+                companionFell = false;
                 boss = null;
                 bossFell = false;
                 takeDownProps(level);
@@ -229,11 +264,17 @@ public final class Recurrence extends SavedData {
                 broadcast(server, Component.translatable("exile_frontier.recurrence.next", stage + 1, LADDER.size()));
             } else if (e == null || e.isRemoved()) {
                 // It left without falling (fled, or lost track of): the Recurrence calls it back, props and all.
+                if (!level.isPositionEntityTicking(stand())) return;
                 takeDownProps(level);
+                if (companion != null && level.getEntity(companion) instanceof Mob partner) partner.discard();
+                companion = null;
+                companionFell = false;
                 boss = null;
                 pause = 40;
                 setDirty();
             } else {
+                if ((challenges & RecurrenceTrials.INHERIT) != 0 && e instanceof FrontierBoss fighter)
+                    InheritedMoves.tick(level, fighter, stage);
                 return;
             }
         }
@@ -268,6 +309,7 @@ public final class Recurrence extends SavedData {
             standProps(level, MossbackPiers.boxes(arena), () -> MossbackPiers.build(level, arena));
         }
         returned(mob);
+        applyForm(mob);
         mob.getPersistentData().putBoolean(TAG, true);
         mob.setPersistenceRequired();
         ServerPlayer target = nearest(level);
@@ -276,6 +318,7 @@ public final class Recurrence extends SavedData {
         }
         level.addFreshEntity(mob);
         boss = mob.getUUID();
+        if ((challenges & RecurrenceTrials.PAIR) != 0) summonCompanion(level);
         setDirty();
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, mob.getX(), mob.getY() + 1.0, mob.getZ(), 80, 1.5, 2.0, 1.5, 0.05);
         level.playSound(null, mob.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.HOSTILE, 3.0F, 0.6F);
@@ -302,7 +345,7 @@ public final class Recurrence extends SavedData {
         MinecraftServer server = level.getServer();
         BlockPos centre = ColdRoom.centre(server);
         if (centre == null || !FoundryData.get(server).hasFlag(ArchonEntity.FLAG)) {
-            if (automated) {
+            if (automated || challenges != 0) {
                 end(server, Component.translatable("exile_frontier.recurrence.no_archon"));
                 return;
             }
@@ -327,8 +370,32 @@ public final class Recurrence extends SavedData {
         ArchonEntity archon = ColdRoom.wake(level, centre, target);
         if (archon == null) return;
         archon.getPersistentData().putBoolean(TAG, true);
+        applyForm(archon);
         boss = archon.getUUID();
         setDirty();
+    }
+
+    private void applyForm(Mob mob) {
+        if ((challenges & RecurrenceTrials.EVOLVED) != 0)
+            mob.getPersistentData().putBoolean("exile_frontier.recurrence_evolved", true);
+    }
+
+    /** The two airborne bosses need no additional floor props. A lost companion is replaced alone. */
+    private void summonCompanion(ServerLevel level) {
+        Mob partner = (LADDER.get(stage) == FrontierRegistries.GALE_ORRERY
+                ? FrontierRegistries.TOLLING_RING : FrontierRegistries.GALE_ORRERY).get().create(level);
+        if (partner == null) return;
+        partner.moveTo(arena.getX() + 8.5, arena.getY() + 14.0, arena.getZ() + 0.5, 90, 0);
+        partner.getPersistentData().putBoolean(TAG, true);
+        applyForm(partner);
+        partner.setPersistenceRequired();
+        var target = nearest(level);
+        if (target != null) partner.setTarget(target);
+        if (level.addFreshEntity(partner)) {
+            companion = partner.getUUID();
+            companionFell = false;
+            setDirty();
+        }
     }
 
     /** Where the run stands now: the Cold Room once it has gone down for its last rung, else its arena. */
@@ -427,6 +494,7 @@ public final class Recurrence extends SavedData {
 
     private void launch(ServerLevel level, BlockPos cradle, @org.jetbrains.annotations.Nullable ServerPlayer player) {
         begin(level, seededArena(level, cradle), player);
+        challenges = hasWon(level.getServer()) ? CannonTrials.get(level.getServer()).mask(cradle) : 0;
         seeded = player == null || !player.getAbilities().instabuild;
         pause = DESCENT;
         setDirty();
@@ -471,17 +539,22 @@ public final class Recurrence extends SavedData {
                 com.cybersicilian.exile_core.hints.ExileHints.fire(p, "exile_frontier:recall", "learned");
             }
         }
-        dropReward(server.overworld(), stand(), INFINITE_POTENTIAL);
+        won = true;
+        dropReward(server.overworld(), stand(), INFINITE_POTENTIAL, RecurrenceTrials.reward(challenges));
         end(server, Component.translatable("exile_frontier.recurrence.complete", deaths));
     }
 
     /** Drops one protected, glowing, non-despawning reward item at {@code at} if {@code itemId} is registered. */
     static boolean dropReward(ServerLevel level, BlockPos at, ResourceLocation itemId) {
+        return dropReward(level, at, itemId, 1);
+    }
+
+    static boolean dropReward(ServerLevel level, BlockPos at, ResourceLocation itemId, int count) {
         Optional<Item> item = BuiltInRegistries.ITEM.getOptional(itemId);
         if (item.isEmpty()) {
             return false;
         }
-        ItemEntity drop = new ItemEntity(level, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, new ItemStack(item.get(), 1));
+        ItemEntity drop = new ItemEntity(level, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, new ItemStack(item.get(), count));
         drop.setDeltaMovement(0.0, 0.2, 0.0);
         drop.setUnlimitedLifetime();
         drop.setInvulnerable(true);
@@ -501,6 +574,10 @@ public final class Recurrence extends SavedData {
                 e.discard();
             }
         }
+        if (companion != null && level.getEntity(companion) instanceof Mob partner) partner.discard();
+        companion = null;
+        companionFell = false;
+        challenges = 0;
         takeDownProps(level);
         if (seeded) {
             // The run ended short of its last rung: the Cannon hands the Starseed back where the run was fought.
@@ -588,7 +665,10 @@ public final class Recurrence extends SavedData {
         if (!r.active) {
             return;
         }
-        if (event.getEntity().getUUID().equals(r.boss)) {
+        if (event.getEntity().getUUID().equals(r.companion)) {
+            r.companionFell = true;
+            r.setDirty();
+        } else if (event.getEntity().getUUID().equals(r.boss)) {
             r.bossFell = true;
             r.setDirty();
         } else if (event.getEntity() instanceof ServerPlayer p && r.group.contains(p.getUUID())) {
@@ -665,6 +745,10 @@ public final class Recurrence extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("Active", active);
+        tag.putBoolean("Won", won);
+        tag.putInt("Challenges", challenges);
+        if (companion != null) tag.putUUID("Companion", companion);
+        tag.putBoolean("CompanionFell", companionFell);
         tag.putBoolean("Seeded", seeded);
         tag.putBoolean("Automated", automated);
         tag.putLong("Arena", arena.asLong());
@@ -697,6 +781,10 @@ public final class Recurrence extends SavedData {
     private static Recurrence load(CompoundTag tag, HolderLookup.Provider registries) {
         Recurrence r = new Recurrence();
         r.active = tag.getBoolean("Active");
+        r.won = tag.getBoolean("Won");
+        r.challenges = tag.getInt("Challenges") & RecurrenceTrials.ALL;
+        r.companion = tag.hasUUID("Companion") ? tag.getUUID("Companion") : null;
+        r.companionFell = tag.getBoolean("CompanionFell");
         r.seeded = tag.getBoolean("Seeded");
         r.automated = tag.getBoolean("Automated");
         r.arena = BlockPos.of(tag.getLong("Arena"));

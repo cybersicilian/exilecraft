@@ -1,4 +1,10 @@
 {
+  "exile_frontier.recurrence.socket": "%s · %s · Victory yields %s Infinite Potential",
+  "exile_frontier.recurrence.pair": "Twin Bosses",
+  "exile_frontier.recurrence.inherit": "Inherited Abilities",
+  "exile_frontier.recurrence.evolved": "Evolved Forms",
+  "exile_frontier.recurrence.fitted": "Installed",
+  "exile_frontier.recurrence.removed": "Recovered",
   "exile_frontier.stabilizer.window_unloaded": "The window is not fully loaded; its crossing cannot be checked.",
   "exile_frontier.stabilizer.window_multiple": "More than one rift occupies the window; hold only one.",
   "exile_frontier.stabilizer.window_brief": "A short-lived rift cannot be held open.",

@@ -402,7 +402,7 @@ public class MossbackEngineEntity extends PartedBoss implements GeoEntity {
     private void phases(ServerLevel level) {
         float share = getHealth() / getMaxHealth();
         if (phase() < 2 && share <= BURN_OFF) setPhase(2);
-        else if (phase() < 3 && share <= THROWN_GEAR && Resonance.dissonant(level.getServer())) setPhase(3);
+        else if (phase() < 3 && share <= THROWN_GEAR && (Resonance.dissonant(level.getServer()) || com.cybersicilian.exile_frontier.boss.Recurrence.evolved(this))) setPhase(3);
     }
 
     @Override

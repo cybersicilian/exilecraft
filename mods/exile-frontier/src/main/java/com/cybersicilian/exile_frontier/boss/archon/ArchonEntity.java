@@ -324,7 +324,7 @@ public class ArchonEntity extends PartedBoss implements GeoEntity {
         float share = getHealth() / getMaxHealth();
         if (phase() < 2 && share <= PHASE_2) setPhase(2);
         else if (phase() < 3 && share <= PHASE_3) setPhase(3);
-        else if (phase() == 3 && share <= PHASE_4 && Resonance.dissonant(level.getServer())) setPhase(4);
+        else if (phase() == 3 && share <= PHASE_4 && (Resonance.dissonant(level.getServer()) || com.cybersicilian.exile_frontier.boss.Recurrence.evolved(this))) setPhase(4);
         if (!attacks.atHome()) count(level); // the Count rests while he is home
         patterns.tick(level);
         attacks.tick(level);

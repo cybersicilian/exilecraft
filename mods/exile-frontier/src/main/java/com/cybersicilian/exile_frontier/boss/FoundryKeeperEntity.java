@@ -503,7 +503,7 @@ public class FoundryKeeperEntity extends PartedBoss implements GeoEntity {
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
             setPhase(2); // its beat: phaseBeat
         }
-        if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
+        if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && (Resonance.dissonant(level.getServer()) || com.cybersicilian.exile_frontier.boss.Recurrence.evolved(this))) {
             setPhase(3); // the third phase: the crucible cracks and it pours in crosses
         }
         if (Resonance.hollow(level.getServer())) {
