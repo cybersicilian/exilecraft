@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.chemistry;
 
 import com.cybersicilian.exile.rules.chemistry.Makeup;
 import com.cybersicilian.exile_core.ExileCore;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Items;
@@ -16,6 +17,17 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class MakeupGameTest {
     private MakeupGameTest() {}
+
+    /** Check registered items, including those added without an item model or wiki page. */
+    @GameTest(template = "empty")
+    public static void everyItemHasChemistry(GameTestHelper helper) {
+        var missing = BuiltInRegistries.ITEM.stream()
+                .filter(item -> item != Items.AIR && MakeupData.of(item).isEmpty())
+                .map(item -> BuiltInRegistries.ITEM.getKey(item).toString()).sorted().toList();
+        if (!missing.isEmpty()) ExileCore.LOGGER.error("Missing item chemistry: {}", missing);
+        helper.assertTrue(missing.isEmpty(), missing.size() + " items lack chemistry: " + missing.stream().limit(20).toList());
+        helper.succeed();
+    }
 
     @GameTest(template = "empty")
     public static void boneGunpowderBread(GameTestHelper helper) {

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile.rules.chemistry.Makeup;
 import com.cybersicilian.exile.rules.matter.Material;
 import com.cybersicilian.exile_core.chemistry.MakeupData;
 import com.cybersicilian.exile_core.matter.Experiments;
@@ -22,6 +23,7 @@ public final class HeadFacings implements Experiments.Facing {
     public static void init() {
         if (!MaterialBlocks.ENABLED) return;
         ComponentMaterials.init();
+        MakeupData.toolComposition(HeadFacings::composition);
         Experiments.facing(new HeadFacings());
         com.cybersicilian.exile_core.matter.LabBench.parts(LabParts::read,new HeadFacings());
         MaterialBlocks.cutting(HeadFacings::cutting);
@@ -30,6 +32,28 @@ public final class HeadFacings implements Experiments.Facing {
 
     private static String faceAt(ToolStack tool,int i) {
         return Objects.requireNonNullElse(tool.getPersistentData().getString(slot(i)),"");
+    }
+
+    private static Makeup composition(ItemStack stack) {
+        if (stack.getItem() instanceof slimeknights.tconstruct.library.tools.part.IToolPart) {
+            var id = slimeknights.tconstruct.library.tools.part.IMaterialItem.getMaterialFromStack(stack);
+            return ComponentMaterials.of(id.toString()).map(Material::makeup).orElse(Makeup.NONE);
+        }
+        if (!built(stack)) return Makeup.NONE;
+        var tool = ToolStack.from(stack);
+        var elements = new LinkedHashSet<String>();
+        for (int i = 0; i < tool.getMaterials().size(); i++) {
+            var part = ComponentMaterials.at(tool, i);
+            if (part.isEmpty()) return Makeup.NONE;
+            elements.addAll(part.get().makeup().elements());
+            // A lab facing may store only its wear class, with no chemical identity.
+            resolve(tool, i, faceAt(tool, i)).ifPresent(surface -> {
+                for (String symbol : surface.makeup().elements()) {
+                    if (!symbol.equals("?")) elements.add(symbol);
+                }
+            });
+        }
+        return Makeup.of(List.of(), List.copyOf(elements));
     }
 
     private static int head(ToolStack tool) {

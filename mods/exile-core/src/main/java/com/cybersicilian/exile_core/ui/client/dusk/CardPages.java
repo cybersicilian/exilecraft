@@ -120,7 +120,8 @@ public final class CardPages {
         sections.topics.forEach((topic, rows) -> sections.extra.add(page(topic.key, topic.label, topic.icon,
                 40 + topic.ordinal(), rows::line, rows::key)));
         var pages = sections.extra;
-        if (lines.size() > 1) pages.add(sections.primary);
+        if (lines.stream().skip(1).anyMatch(line ->
+                line.map(text -> !text.getString().isBlank(), component -> true))) pages.add(sections.primary);
         if (pages.isEmpty()) return;
         pages.sort(Comparator.comparingInt(Page::order));
         if (!ItemStack.matches(e.getItemStack(), item)) {
@@ -137,8 +138,8 @@ public final class CardPages {
             lines.add(current.line.get());
         }
         if (pages.size() == 1) {
-            visible = sections.topics.isEmpty() ? List.of() : pages;
-            if (!visible.isEmpty()) lines.add(1, Either.right(new IconLine(List.of(new Tabs(pages, 0, false)))));
+            visible = pages;
+            lines.add(1, Either.right(new IconLine(List.of(new Tabs(pages, 0, IconLine.words())))));
             return;
         }
         visible = pages;

@@ -44,13 +44,15 @@
   "minecraft:coal": {
     "grade": 2,
     "atoms": {
-      "C": 1024
+      "C": 1024,
+      "S": 16
     }
   },
   "minecraft:coal_block": {
     "grade": 2,
     "atoms": {
-      "C": 9216
+      "C": 9216,
+      "S": 144
     }
   },
   "minecraft:iron_ingot": {
@@ -267,7 +269,8 @@
     "atoms": {
       "Al": 256,
       "Si": 256,
-      "O": 1024
+      "O": 1152,
+      "H": 256
     }
   },
   "minecraft:amethyst_shard": {

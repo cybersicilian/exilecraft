@@ -4,6 +4,7 @@ import java.util.Locale;
 
 /** Multiple providers can add rows to the same section. Only populated topics become tabs. */
 public enum CardTopic {
+    COMPOUNDS("Compounds", CardGlyph.BARS),
     HAZARDS("Hazards", CardGlyph.HAZARDS),
     REQUESTS("Requests", CardGlyph.REQUESTS),
     STORAGE("Storage", CardGlyph.STORAGE),

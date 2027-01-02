@@ -45,6 +45,7 @@ from player_text import gameplay_text, lookup_label, player_line, player_title  
 import models as M  # noqa: E402
 import elements as E  # noqa: E402
 import makeup as MK  # noqa: E402
+import item_chemistry as IC  # noqa: E402
 import jardata as JD  # noqa: E402
 import recipe_inputs as RI  # noqa: E402
 import recipe_materials as RM  # noqa: E402
@@ -3797,6 +3798,13 @@ def item_makeups(pages: list[dict]) -> dict[str, list[str]]:
                        for e in W.elements if e.get("name") and e.get("abbreviation")]
     solver = MK.Solver(rules)
     every = set(names) | {k.replace(":item/", ":", 1) for k in W.models if ":item/" in k and "/" not in k.split(":item/", 1)[1]}
+    materials = json.loads((HERE / "item_materials.json").read_text(encoding="utf-8"))
+    solver.fixed.update(IC.profiles(materials["fixed"]))
+    if W.elements:
+        substances = IC.chemicals(W.elements, W.compounds)
+        for key in every:
+            if key.startswith("chemlib:") and (symbols := IC.chemical_form(key.split(":")[1], substances)):
+                solver.fixed[key] = symbols
     return solver.solve(every, recs, lambda i: tag_index.get(i, ()), names)
 
 
@@ -3874,7 +3882,10 @@ def chemistry(pages: list[dict], *, authoring: bool) -> Chemistry:
         rules = read(HERE / "makeup.json")
         items = item_makeups(pages)
         formulas = rules.get("formulas", {})
-        items.update({i: formula_elements(f) for i, f in formulas.items() if i in items})
+        materials = json.loads((HERE / "item_materials.json").read_text(encoding="utf-8"))
+        IC.author(items, materials, rules.get("minerals", {}), formulas, W.elements, W.compounds,
+                  read(CORE / "makeup/structures.json").get("assemblies", {}),
+                  read(CORE / "makeup/compounds.json") if W.elements else {})
         return Chemistry(items, rules.get("minerals", {}), formulas)
 
     table = read(resources("exile_core") / "assets/exile_core/makeup.json")
@@ -4032,7 +4043,15 @@ def main() -> int:
         Path(a.makeup_missing).write_text("".join(i + "\n" for i in no_mk), encoding="utf-8")
     mk_json = json.dumps(mk_file, indent=0, ensure_ascii=False, sort_keys=False)
     if a.makeup_out:
-        Path(a.makeup_out).write_text(mk_json, encoding="utf-8")
+        # The tooltip also needs labels for elements with no public chart page.
+        from player_tables import CORE, read
+        chart = read(CORE / "element_chart/chart.json")["elements"]
+        for element in E.table(W.elements, lambda _: ("", None)):
+            mk_file["elements"].setdefault(element["y"], {
+                "name": element["n"], "color": element["col"], "tooltip_only": element["y"] not in chart})
+        materials = json.loads((HERE / "item_materials.json").read_text(encoding="utf-8"))
+        mk_file["estimates"] = IC.estimated_keys(mk_file["items"], materials)
+        Path(a.makeup_out).write_text(json.dumps(mk_file, indent=0, ensure_ascii=False) + "\n", encoding="utf-8")
         import compounds as CP  # noqa: E402  the compound layer Exile Core's Makeup API reads, checked against this chart (#974)
         CP.write(chart=set(mk_file["elements"]))
     if not a.check:

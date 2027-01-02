@@ -165,6 +165,10 @@
    "calcium_phosphate": 6,
    "collagen": 4
   },
+  "minecraft:bone_block": {
+   "calcium_phosphate": 8,
+   "collagen": 2
+  },
   "minecraft:bone_meal": {
    "calcium_phosphate": 8,
    "collagen": 2
@@ -181,11 +185,19 @@
   "minecraft:charcoal": {
    "carbon": 10
   },
+  "minecraft:clay": {
+   "aluminosilicate": 8,
+   "water": 2
+  },
   "minecraft:clay_ball": {
    "aluminosilicate": 8,
    "water": 2
   },
   "minecraft:coal": {
+   "carbon": 9,
+   "sulphur": 1
+  },
+  "minecraft:coal_block": {
    "carbon": 9,
    "sulphur": 1
   },
@@ -210,6 +222,11 @@
    "carbon": 3,
    "sulphur": 2
   },
+  "minecraft:hay_block": {
+   "cellulose": 5,
+   "starch": 4,
+   "protein": 1
+  },
   "minecraft:ink_sac": {
    "water": 6,
    "melanin": 4
@@ -233,6 +250,10 @@
    "water": 2
   },
   "minecraft:slime_ball": {
+   "water": 7,
+   "protein": 2
+  },
+  "minecraft:slime_block": {
    "water": 7,
    "protein": 2
   },

@@ -35,12 +35,15 @@ public final class MakeupCommand {
             src.sendFailure(Component.literal("Hold an item, or name one: /exile makeup <item>"));
             return 0;
         }
-        return print(src, stack.getItem());
+        return print(src, stack.getItem(), MakeupData.of(stack));
     }
 
     static int print(CommandSourceStack src, Item item) {
+        return print(src, item, MakeupData.of(item));
+    }
+
+    private static int print(CommandSourceStack src, Item item, Makeup m) {
         String id = BuiltInRegistries.ITEM.getKey(item).toString();
-        Makeup m = MakeupData.of(item);
         if (m.isEmpty()) {
             src.sendFailure(Component.literal(id + " has no makeup"));
             return 0;

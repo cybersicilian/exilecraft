@@ -13,7 +13,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /** Only explicitly approved, unmodified stock can cross the boundary. */
-final class AtomCatalog {
+public final class AtomCatalog {
+    /** Same eligibility and per-item quantities as the machine, including stack alterations. */
+    public static java.util.Optional<String> bill(ItemStack stack) {
+        if (!com.cybersicilian.exile_core.matter.MaterialBlocks.ENABLED) return java.util.Optional.empty();
+        return java.util.Optional.ofNullable(recipe(stack)).map(AtomRecipe::bill);
+    }
+
     private static final Map<String, AtomRecipe> RECIPES = load();
 
     private static Map<String, AtomRecipe> load() {

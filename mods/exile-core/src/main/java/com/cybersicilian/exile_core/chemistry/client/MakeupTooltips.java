@@ -2,6 +2,8 @@ package com.cybersicilian.exile_core.chemistry.client;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.chemistry.MakeupData;
+import com.cybersicilian.exile_core.chemistry.atoms.AtomCatalog;
+import com.cybersicilian.exile_core.ui.client.dusk.CardTopic;
 import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.cybersicilian.exile_core.itemtext.ItemSubtitles;
 import com.cybersicilian.exile_core.rockhound.Assay;
@@ -56,6 +58,7 @@ public final class MakeupTooltips {
     /** One Chart element: its name, chart colour (RGB) and the act it is first isolated in (-1 unknown). */
     public record Element(String name, int color, int act) {}
 
+    private static java.util.Set<String> estimates = java.util.Set.of();
     private static Map<String, Element> elements = Map.of();
     private static Map<String, String> minerals = Map.of();
     private static Map<String, String> formulas = Map.of();
@@ -63,7 +66,8 @@ public final class MakeupTooltips {
     private MakeupTooltips() {}
 
     /** The Chart's elements by symbol, in the table's order (real elements by atomic number, then the Starfall six). */
-    public static Map<String, Element> chart() { return elements; }
+    public static Map<String, Element> chart() { return chart; }
+    private static Map<String, Element> chart = Map.of();
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterClientReloadListenersEvent e) ->
@@ -83,10 +87,14 @@ public final class MakeupTooltips {
         try (Reader r = res.get().openAsReader()) {
             JsonObject root = JsonParser.parseReader(r).getAsJsonObject();
             Map<String, Element> els = new LinkedHashMap<>();
+            Map<String, Element> squares = new LinkedHashMap<>();
             for (Map.Entry<String, JsonElement> en : root.getAsJsonObject("elements").entrySet()) {
                 JsonObject o = en.getValue().getAsJsonObject();
                 els.put(en.getKey(), new Element(o.get("name").getAsString(), parseColor(o.get("color").getAsString()),
                         o.has("act") ? o.get("act").getAsInt() : -1));
+                if (!o.has("tooltip_only") || !o.get("tooltip_only").getAsBoolean()) {
+                    squares.put(en.getKey(), els.get(en.getKey()));
+                }
             }
             Map<String, String> mins = new HashMap<>();
             if (root.has("minerals")) {
@@ -94,6 +102,12 @@ public final class MakeupTooltips {
                     mins.put(en.getKey(), en.getValue().getAsString());
                 }
             }
+            var inferred = new java.util.HashSet<String>();
+            if (root.has("estimates")) {
+                for (var key : root.getAsJsonArray("estimates")) inferred.add(key.getAsString());
+            }
+            estimates = java.util.Set.copyOf(inferred);
+            chart = squares;
             elements = els;
             minerals = mins;
             formulas = strings(root, "formulas");
@@ -104,6 +118,8 @@ public final class MakeupTooltips {
     }
 
     private static void clear() {
+        estimates = java.util.Set.of();
+        chart = Map.of();
         elements = Map.of();
         minerals = Map.of();
         formulas = Map.of();
@@ -155,7 +171,7 @@ public final class MakeupTooltips {
         List<String> makeup = MakeupData.of(stack).elements();
         if (makeup.isEmpty()) return null;
         boolean names = Screen.hasShiftDown();
-        MutableComponent line = Component.empty();
+        MutableComponent line = estimates.contains(id(stack)) ? Component.literal("≈ ") : Component.empty();
         for (int i = 0; i < makeup.size(); i++) {
             if (i > 0) line.append(Component.literal(names ? ", " : " ").withStyle(ChatFormatting.DARK_GRAY));
             Element el = elements.get(makeup.get(i));
@@ -179,11 +195,17 @@ public final class MakeupTooltips {
         if (at < 1) return;
         if (!Screen.hasShiftDown() && !IconLine.words()) drawChips(e, stack, words);
         var line = lines.remove(at);
+        for (var part : MakeupData.of(stack).parts()) {
+            CardPages.fact(e, CardTopic.COMPOUNDS, part.compound().name(),
+                    "≈ " + part.parts() + (part.parts() == 1 ? " part" : " parts"));
+        }
+        AtomCatalog.bill(stack).ifPresent(bill -> CardPages.fact(e, CardTopic.CRAFTING, "Atoms per Item", bill));
         CardPages.add(e, "exile_core.card.chemistry", "Chemistry", CardGlyph.FLASK, 30, () -> line, code -> false);
     }
 
     private static void drawChips(RenderTooltipEvent.GatherComponents e, ItemStack stack, Component words) {
         List<IconLine.Piece> pieces = new ArrayList<>();
+        if (estimates.contains(id(stack))) pieces.add(IconLine.Piece.text("≈ ", 0xAAAAAA));
         for (String symbol : MakeupData.of(stack).elements()) {
             Element el = elements.get(symbol);
             pieces.add(IconLine.Piece.chip(symbol, el != null ? el.color() : 0xAAAAAA));

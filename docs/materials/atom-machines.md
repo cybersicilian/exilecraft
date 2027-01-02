@@ -42,3 +42,13 @@ The controller shows the bill and shortages when you use a material. The machine
 | 6 | 10 | 128 | Titanium and tungsten ingots and blocks |
 
 The Chemist's Chart supplies the element identities. The atom bills set the quantity per material. A block of iron accounts for nine ingots. A diamond takes 65,536 C, the carbon in 64 coal. A study costs its own samples once. The controller refuses altered stacks and recipes whose composition disagrees with the current chemistry table.
+
+## Item Chemistry
+
+The Chemistry tab marks inferred profiles with ≈. Compounds lists rough parts where a mixture is known. With materials enabled, Crafting shows atoms per item only for stock the machines accept. An unassayed mineral stays unidentified. A cut gem uses its cut and a fully resolved Tinkers tool uses its current parts.
+
+Coal retains 1,024 C and also carries 16 S. A coal block has nine times both amounts. A clay ball carries 256 Al, 256 Si, 1,152 O and 256 H, including its water. These quantities are game units. A changed bill requires a new study.
+
+The wiki authoring pass uses `tools/wiki/item_materials.json` for fixed corrections and estimated profiles. Add an explicit material when an ID is ambiguous. ChemLib components, mineral labels, formulas and required assembly parts are checked against the same table. The playable chart and machine allowlist retain their own unlock rules.
+
+Run `python3 -B tools/wiki/test_item_chemistry.py` and `python3 -B tools/materials/test_catalog.py` after a data change. Run `MakeupGameTest.everyItemHasChemistry` on the combined pack to catch items with no model, language entry or recipe.

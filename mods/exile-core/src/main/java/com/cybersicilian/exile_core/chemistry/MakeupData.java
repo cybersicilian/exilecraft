@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.chemistry.Makeup;
 import com.cybersicilian.exile.rules.matter.Material;
 import com.cybersicilian.exile.rules.chemistry.MakeupTable;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.bestiary.GemStacks;
 import com.cybersicilian.exile_core.compat.SeamlessOres;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -63,8 +64,26 @@ public final class MakeupData extends SimpleJsonResourceReloadListener {
 
     public static MakeupTable table() { return table; }
 
+    private static volatile java.util.function.Function<ItemStack, Makeup> toolComposition = stack -> Makeup.NONE;
+
+    /** Installed by the tool integration. The stack, including its current parts, remains authoritative. */
+    public static void toolComposition(java.util.function.Function<ItemStack, Makeup> resolver) {
+        toolComposition = resolver;
+    }
+
     /** What {@code stack} is made of; a Seamless Ores variant reads as its base ore (#3066). */
-    public static Makeup of(ItemStack stack) { return stack.isEmpty() ? Makeup.NONE : of(stack.getItem()); }
+    public static Makeup of(ItemStack stack) {
+        if (stack.isEmpty()) return Makeup.NONE;
+        if (GemStacks.APOTHEOSIS.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace())) {
+            var cut = GemStacks.gem(stack);
+            if (cut.isPresent()) {
+                Makeup mineral = table.of(cut.get());
+                if (!mineral.isEmpty()) return mineral;
+            }
+        }
+        Makeup tool = toolComposition.apply(stack);
+        return tool.isEmpty() ? of(stack.getItem()) : tool;
+    }
 
     public static Makeup of(Item item) { return of(BuiltInRegistries.ITEM.getKey(SeamlessOres.base(item))); }
 

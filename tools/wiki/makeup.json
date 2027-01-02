@@ -841,7 +841,7 @@
       "el": "H O Na Cl"
     },
     {
-      "re": "wool|string|cordage|rope|fibre|fiber|thread|twine|silk|cloth|fabric|carpet|banner|leather|hide\\b|fur\\b|pelt|feather|scute|membrane|web|cobweb|hair|sinew|tendon|gut\\b|shoes|slippers|flippers|dashers|glove|gauntlet|scarf|kimono|hat\\b|fedora|sombrero|cloak|curtain|cushion|umbrella|backpack|piggybackpack|tatters|tripwire|name tag",
+      "re": "wool|string|cordage|rope|fibre|fiber|thread|twine|silk|cloth|fabric\\b|carpet|banner|leather|hide\\b|fur\\b|pelt|feather|scute|membrane|web|cobweb|hair|sinew|tendon|gut\\b|shoes|slippers|flippers|dashers|glove|gauntlet|scarf|kimono|hat\\b|fedora|sombrero|cloak|curtain|cushion|umbrella|backpack|piggybackpack|tatters|tripwire|name tag",
       "el": "C H O N S"
     },
     {
