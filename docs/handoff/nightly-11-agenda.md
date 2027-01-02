@@ -6,7 +6,7 @@ January 2, 2027. Ian added laser power, genetics and the Act 7 Gene Lab to the .
 
 Use the [Lab Bench](../materials/lab-bench.md) for experiments, Veil Series discovery and private observations. Verify specimen processing, crate batches, material properties, spell contacts and Tinkers facings under [#3859](https://github.com/cybersicilian/exilecraft/issues/3859). Check that each character sees only their own notes after reload.
 
-## Resonant Tally
+## Storehouse Network
 
 [#3882](https://github.com/cybersicilian/exilecraft/issues/3882) · Enable `-Dexile.storage11=true` on both sides of the disposable .11 world. The switch defaults to off. The [storage design](http://exo/office/o-36e8b59aedac) starts with physical stores and builds on AE2.
 
