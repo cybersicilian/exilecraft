@@ -509,3 +509,31 @@ Face the die from the south. Set the power port directly above the argon valve o
 Each element holds a graphite core between electrum leads. Build the die at the Grand Assembly Table. Place the sensor and processor between the magnetic coils, with a radiator on each side of the die plates. The sensor and radiators are crafting ingredients. They do not add a separate fluid port.
 
 The modular Fusion Reactor also uses Duratium Machine Frames. The Machine Shop and Lumber Factory accept Steel Machine Frames or higher.
+
+## Battery Ratings
+
+The weakest base frame determines the tier. Each completed bank, including the controller, adds the same
+capacity and transfer rate. The first eligible frame grade is tier one. Each higher grade adds one more
+share of the starting capacity and rate to **every** bank. Capacity fittings can increase storage further.
+
+| Battery | Frame | Banks | Capacity per Bank | Rate per Bank per Tick | Full Build Capacity | Full Build Rate per Tick |
+|---|---|---:|---:|---:|---:|---:|
+| Flywheel | Brass | 2 | 153,600 SU-ticks | 32 SU | 307,200 SU-ticks | 64 SU |
+| Flywheel | Bronze | 3 | 307,200 SU-ticks | 64 SU | 921,600 SU-ticks | 192 SU |
+| Flywheel | Steel | 4 | 460,800 SU-ticks | 96 SU | 1,843,200 SU-ticks | 384 SU |
+| Flywheel | Cobalt | 5 | 614,400 SU-ticks | 128 SU | 3,072,000 SU-ticks | 640 SU |
+| Flywheel | Duratium | 6 | 768,000 SU-ticks | 160 SU | 4,608,000 SU-ticks | 960 SU |
+| Electrical | Bronze | 4 | 1,200,000 FE | 1,000 FE | 4,800,000 FE | 4,000 FE |
+| Electrical | Steel | 5 | 2,400,000 FE | 2,000 FE | 12,000,000 FE | 10,000 FE |
+| Electrical | Cobalt | 6 | 3,600,000 FE | 3,000 FE | 21,600,000 FE | 18,000 FE |
+| Electrical | Duratium | 7 | 4,800,000 FE | 4,000 FE | 33,600,000 FE | 28,000 FE |
+| Laser | Cobalt | 8 | 4,800,000 FE | 4,000 FE | 38,400,000 FE | 32,000 FE |
+| Laser | Duratium | 9 | 9,600,000 FE | 8,000 FE | 86,400,000 FE | 72,000 FE |
+
+Each direction has its own allowance, shared across all ports. At 20 ticks per second, the rated transfer takes
+four minutes for a flywheel and one minute for either other family. A flywheel reaches its intake rating at
+32 RPM with enough stress capacity. At 16 RPM its intake is half that rate. Its release drives a 32 RPM shaft
+until the last partial tick. The electrical bank can charge and supply a load at once. The face rating and
+the cable or machine on the other end can limit each transfer. A stock Enderic Laser supplies 128 FE of light
+per tick. At that rate a full Cobalt reservoir takes 4 hours and 10 minutes to fill, and Duratium takes 9 hours
+and 22 minutes 30 seconds. The reservoir spends only the light the destination accepts.

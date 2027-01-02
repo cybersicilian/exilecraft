@@ -6,6 +6,17 @@ public record Reserve(int capacity, int rate) {
         if (capacity <= 0 || rate <= 0) throw new IllegalArgumentException("Invalid reserve");
     }
 
+    /** One share per complete bank, improved by the frame's tier within its family. */
+    public Reserve scaled(int tier, int banks) {
+        if (tier < 1 || banks < 1) throw new IllegalArgumentException("Invalid bank scale");
+        int shares = Math.multiplyExact(tier, banks);
+        return new Reserve(Math.multiplyExact(capacity, shares), Math.multiplyExact(rate, shares));
+    }
+
+    public int intake(long stored, long offered, int receivedThisTick) {
+        return Math.min(intake(stored, offered), Math.max(0, rate - receivedThisTick));
+    }
+
     public int intake(long stored, long offered) {
         return (int) Math.max(0, Math.min(offered, capacity - stored));
     }
@@ -14,7 +25,8 @@ public record Reserve(int capacity, int rate) {
         return (int) Math.max(0, Math.min(Math.min(stored, requested), rate - sentThisTick));
     }
 
-    public static int winding(int rpm) {
-        return RotaryDrive.DIRECT.rpm(rpm) * RotaryDrive.DIRECT.load;
+    /** Torque is paid at the shaft's actual speed, up to the bank's intake rating. */
+    public int winding(int rpm, int outputRpm) {
+        return Math.min(rate, RotaryDrive.DIRECT.rpm(rpm) * (rate / outputRpm));
     }
 }

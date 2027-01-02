@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.power.bank;
 
 import com.cybersicilian.exile.rules.units.Reserve;
-import com.cybersicilian.exile.rules.units.RotaryDrive;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.FormedBeams;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -25,7 +24,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
-/** Stored work belongs to the controller. Bays only change the intake ceiling. */
+/** Stored work belongs to the controller. Each completed bank contributes its grade-rated share. */
 public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService {
     FLYWHEEL("flywheel_bank", Items.IRON_NUGGET, "rotation"),
     ELECTRIC("accumulator_bank", Items.REDSTONE, "power"),
@@ -62,10 +61,14 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
     }
 
     private Reserve limit(FormedMachine m) {
+        return limit(m, m instanceof FormedMasterBlockEntity master ? Bays.banks(master) : new Bays.BankStack(1, 1, 1));
+    }
+
+    private Reserve limit(FormedMachine m, Bays.BankStack stack) {
         var data = MultiblockTable.INSTANCE.get(id).orElseThrow().properties().getAsJsonObject("bank");
-        int capacity = data.get("capacity").getAsInt();
-        int banks = m instanceof FormedMasterBlockEntity master ? Bays.banks(master) : 1;
-        return new Reserve(PanelReadings.stats(m).scaled(Math.multiplyExact(capacity, banks)), data.get("rate").getAsInt());
+        var base = new Reserve(data.get("capacity").getAsInt(), data.get("rate").getAsInt());
+        var rated = base.scaled(stack.tier(), stack.built());
+        return new Reserve(PanelReadings.stats(m).scaled(rated.capacity()), rated.rate());
     }
 
     public static long stored(FormedMachine m) {
@@ -85,17 +88,36 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
         return running(m) && (this == ELECTRIC || MachineSettings.get(m, MODE) == 1);
     }
 
+    /** All faces share one budget in each direction. A same-tick reload retains
+     * the spent amount. Simulations only read the counters. */
+    private static int spent(FormedMachine m, String direction) {
+        var data = m.data();
+        return data.getLong("bank.tick") == m.level().getGameTime() ? data.getInt("bank." + direction) : 0;
+    }
+
+    private static void commit(FormedMachine m, String direction, int amount) {
+        var data = m.data();
+        long now = m.level().getGameTime();
+        if (data.getLong("bank.tick") != now) {
+            data.putLong("bank.tick", now);
+            data.putInt("bank." + IN, 0);
+            data.putInt("bank." + OUT, 0);
+        }
+        data.putInt("bank." + direction, data.getInt("bank." + direction) + amount);
+        data.putLong("bank.active", now);
+        m.changed();
+    }
+
     private int receive(FormedMachine m, long amount, boolean simulate) {
         if (!charging(m)) return 0;
-        int accepted = limit(m).intake(stored(m), amount);
+        int accepted = limit(m).intake(stored(m), amount, spent(m, IN));
         if (!simulate && accepted > 0) change(m, accepted);
         return accepted;
     }
 
     private static void change(FormedMachine m, long delta) {
         m.data().putLong(STORED, stored(m) + delta);
-        m.data().putLong("bank.active", m.level().getGameTime());
-        m.changed();
+        commit(m, delta > 0 ? IN : OUT, (int) Math.abs(delta));
     }
 
     private long beamIn(FormedMasterBlockEntity m, long amount) {
@@ -106,16 +128,22 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
         return receive(m, 1, true) > 0;
     }
 
-    @Override public int wind(FormedMasterBlockEntity m, int rpm) {
-        return receive(m, Reserve.winding(rpm), false);
+    @Override public int rotationLoad(FormedMasterBlockEntity m) {
+        return limit(m).rate() / RPM;
     }
 
-    /** The output buys its full torque for one tick before exposing it to Create. */
-    public static boolean drive(FormedMasterBlockEntity m) {
-        int cost = Reserve.winding(RPM);
-        if (!FLYWHEEL.releasing(m) || stored(m) < cost) return false;
-        change(m, -cost);
-        return true;
+    @Override public int wind(FormedMasterBlockEntity m, int rpm) {
+        return receive(m, limit(m).winding(rpm, RPM), false);
+    }
+
+    /** Buy the work for one tick. Below one full revolution-rate share, the
+     * shaft slows for its last tick so even a single SU-tick can be recovered. */
+    public static int drive(FormedMasterBlockEntity m) {
+        if (!FLYWHEEL.releasing(m)) return 0;
+        int available = FLYWHEEL.limit(m).outlet(stored(m), Long.MAX_VALUE, spent(m, OUT));
+        int work = available < RPM ? available : available - available % RPM;
+        if (work > 0) change(m, -work);
+        return work;
     }
 
     private record Wire(FormedMasterBlockEntity m, boolean input) implements IEnergyStorage {
@@ -125,7 +153,7 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
 
         @Override public int extractEnergy(int amount, boolean simulate) {
             if (input || !ELECTRIC.releasing(m)) return 0;
-            int taken = ELECTRIC.limit(m).outlet(stored(m), amount, 0);
+            int taken = ELECTRIC.limit(m).outlet(stored(m), amount, spent(m, OUT));
             if (!simulate && taken > 0) change(m, -taken);
             return taken;
         }
@@ -141,10 +169,12 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
     @Override public void serverTick(FormedMachine m) {
         if (this == FLYWHEEL) return;
         if (!releasing(m) || stored(m) == 0) return;
+        int offer = limit(m).outlet(stored(m), Long.MAX_VALUE, spent(m, OUT));
+        if (offer <= 0) return;
         if (this == ELECTRIC) {
-            if (FrameDelivery.energy(m, STORED) > 0) m.data().putLong("bank.active", m.level().getGameTime());
+            int sent = FrameDelivery.energy(m, STORED, offer);
+            if (sent > 0) commit(m, OUT, sent);
         } else if (m.level() instanceof ServerLevel level) {
-            int offer = limit(m).outlet(stored(m), Long.MAX_VALUE, 0);
             int used = BeamOutlet.fire(level, m, offer);
             if (used > 0) change(m, -used);
         }
@@ -156,19 +186,23 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
     }
 
     @Override public List<MachinePanel.Gauge> gauges(FormedMachine m) {
-        int capacity = limit(m).capacity();
+        var stack = m instanceof FormedMasterBlockEntity master ? Bays.banks(master) : new Bays.BankStack(1, 1, 1);
+        var rated = limit(m, stack);
+        int capacity = rated.capacity();
         var energy = this == FLYWHEEL ? PanelReadings.count(icon, (int) stored(m), capacity, reading)
                 : PanelReadings.gauge(Cue.Gauge.FUEL, icon, stored(m), capacity, "fe", reading);
-        if (!(m instanceof FormedMasterBlockEntity master)) return List.of(energy);
-        return List.of(energy, PanelReadings.count(Items.IRON_BLOCK, Bays.banks(master), Bays.bankLimit(master), "banks"));
+        String unit = this == FLYWHEEL ? "bank_su_rate" : "bank_fe_rate";
+        var rate = PanelReadings.gauge(Cue.Gauge.FUEL, Items.COMPARATOR, rated.rate(), rated.rate(), unit, "bank_rate");
+        return List.of(energy, PanelReadings.count(Items.IRON_BLOCK, stack.built(), stack.limit(), "banks"), rate);
     }
 
     @Override public MachinePanel.State state(FormedMachine m) {
         if (!running(m)) return MachineSettings.stopped(m);
         long now = m.level().getGameTime();
         boolean active = m.data().contains("bank.active") && now - m.data().getLong("bank.active") < 10;
-        String status = stored(m) > limit(m).capacity() ? "bank_excess" : active ? "bank_transfer"
-                : stored(m) == 0 ? "bank_empty" : stored(m) == limit(m).capacity() ? "bank_full" : "bank_ready";
+        int capacity = limit(m).capacity();
+        String status = stored(m) > capacity ? "bank_excess" : active ? "bank_transfer"
+                : stored(m) == 0 ? "bank_empty" : stored(m) == capacity ? "bank_full" : "bank_ready";
         return PanelReadings.state(active ? MachinePanel.Kind.WORKING : MachinePanel.Kind.IDLE, status);
     }
 

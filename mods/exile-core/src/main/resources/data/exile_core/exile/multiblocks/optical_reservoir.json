@@ -38,8 +38,8 @@
   },
   "properties": {
     "bank": {
-      "capacity": 2400000,
-      "rate": 2000
+      "capacity": 4800000,
+      "rate": 4000
     }
   }
 }

@@ -115,11 +115,7 @@ public final class Bays extends SimpleJsonResourceReloadListener {
 
     /** Central layers follow the frame grades. The first layer also supports a
      * separate numbered run of side banks. A gap stops only its own run. */
-    public static int bankLimit(FormedMasterBlockEntity master) {
-        var grades = bankGrades(master);
-        if (grades.isEmpty()) return 1;
-        return 1 + grades.size() + sideBanks(master, grades.getFirst(), false);
-    }
+    public record BankStack(int tier, int built, int limit) {}
 
     private static List<String> bankGrades(FormedMasterBlockEntity master) {
         var plan = FramePlans.get(master.definition(), master.spec());
@@ -133,14 +129,18 @@ public final class Bays extends SimpleJsonResourceReloadListener {
                 .toList();
     }
 
-    public static int banks(FormedMasterBlockEntity master) {
+    public static BankStack banks(FormedMasterBlockEntity master) {
         var grades = bankGrades(master);
+        if (grades.isEmpty()) return new BankStack(1, 1, 1);
         int count = 1;
         for (String grade : grades) {
             if (count(master, grade) != 1) break;
             count++;
         }
-        return count == 1 ? count : count + sideBanks(master, grades.getFirst(), true);
+        String first = grades.getFirst();
+        int limit = 1 + grades.size() + sideBanks(master, first, false);
+        if (count > 1) count += sideBanks(master, first, true);
+        return new BankStack(grades.size(), count, limit);
     }
 
     /** The first bank uses the grade name. Its extensions use the same grade

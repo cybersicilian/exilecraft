@@ -32,6 +32,10 @@ public interface FormedService {
     default void tick(FormedMasterBlockEntity master) {}
     default void remove(FormedMasterBlockEntity master) {}
     default boolean wantsRotation(FormedMasterBlockEntity master) { return false; }
+    /** Stress per RPM to declare before the network settles. */
+    default int rotationLoad(FormedMasterBlockEntity master) {
+        return com.cybersicilian.exile.rules.units.RotaryDrive.DIRECT.load;
+    }
     default int wind(FormedMasterBlockEntity master, int rpm) { return 0; }
 
     final class Registry {

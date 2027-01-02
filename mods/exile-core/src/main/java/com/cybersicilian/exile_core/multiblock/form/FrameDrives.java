@@ -59,7 +59,7 @@ final class FrameDrives {
         return "  "+value.rpm()+" rpm  "+EnergyUnits.format(value.watts(),"W");
     }
 
-    private record Demand(FramePort port,RotaryDrive drive,BlockPos shaft,HandProcess hand,
+    private record Demand(FramePort port,RotaryDrive drive,int load,BlockPos shaft,HandProcess hand,
                           IEnergyStorage charge,Map<Direction,Reading> readings) {
         void settle(ServerLevel level) {
             var side=port.face();
@@ -80,7 +80,7 @@ final class FrameDrives {
                 else accepted=charge.receiveEnergy(drive.output(rpm),false);
             }
             // Slip and conversion heat are input watts minus useful output. Never bank a refused transfer.
-            var value=new Reading(rpm,drive.inputWatts(rpm),accepted);
+            var value=new Reading(rpm,drive.inputWatts(rpm)*load/drive.load,accepted);
             readings.put(side,value);
             port.part().rack().dial(side,rpm==0?0:Math.max(1,rpm*15/drive.maximum));
         }
@@ -97,13 +97,14 @@ final class FrameDrives {
         if (rpm==0) return null;
         if (drive==RotaryDrive.DIRECT) {
             HandProcess job=port.link().behaviour() instanceof HandProcess process ? process : null;
-            if (FormedService.of(master).filter(service -> service.wantsRotation(master)).isEmpty()
-                    && (job==null || !job.wantsDrive(master))) return null;
-            return new Demand(port,drive,shaft,job,null,readings);
+            var service=FormedService.of(master).filter(s -> s.wantsRotation(master)).orElse(null);
+            if (service==null && (job==null || !job.wantsDrive(master))) return null;
+            int load=service==null ? drive.load : service.rotationLoad(master);
+            return new Demand(port,drive,load,shaft,job,null,readings);
         }
         var charge=FormedEnergyFaces.at(level,port.target());
         if (charge==null || !charge.canReceive() || charge.receiveEnergy(drive.output(rpm),true)<=0) return null;
-        return new Demand(port,drive,shaft,null,charge,readings);
+        return new Demand(port,drive,drive.load,shaft,null,charge,readings);
     }
 
     static void tick(LevelTickEvent.Post event) {
@@ -121,7 +122,7 @@ final class FrameDrives {
             }
             for (var side:faces.keySet()) {
                 var d=demand(level,at,side,faces);
-                FormedStress.set(level,at.relative(side),at,d==null?0:d.drive.load);
+                FormedStress.set(level,at.relative(side),at,d==null?0:d.load);
                 if (d!=null) pending.add(d);
                 else {
                     faces.put(side,IDLE);

@@ -55,19 +55,19 @@ public final class BankShaft extends DirectionalKineticBlock implements IBE<Bank
     @Override public BlockEntityType<Drive> getBlockEntityType() { return TYPE.get(); }
 
     public static final class Drive extends GeneratingKineticBlockEntity {
-        private boolean paid;
+        private int torque;
+        private int rpm;
 
         public Drive(BlockPos pos, BlockState state) { super(TYPE.get(), pos, state); }
 
         @Override public void addBehaviours(java.util.List<com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour> behaviours) {}
 
         @Override public float calculateAddedStressCapacity() {
-            return paid ? RotaryDrive.DIRECT.load : 0;
+            return torque;
         }
 
         @Override public float getGeneratedSpeed() {
-            if (!paid) return 0;
-            return getBlockState().getValue(FACING).getAxisDirection().getStep() * Banks.RPM;
+            return getBlockState().getValue(FACING).getAxisDirection().getStep() * rpm;
         }
 
         @Override public void tick() {
@@ -82,11 +82,20 @@ public final class BankShaft extends DirectionalKineticBlock implements IBE<Bank
                     && level.shouldTickBlocksAt(master.controllerPos())
                     && level.isLoaded(worldPosition.relative(out))
                     && level.getBlockEntity(worldPosition.relative(out)) instanceof com.simibubi.create.content.kinetics.base.KineticBlockEntity
-                    && !hasSource() && (IndustrialInfinity.spinning(master)
-                    || Banks.FLYWHEEL.id.equals(master.definition()) && Banks.drive(master));
-            if (enabled != paid || !enabled && !hasSource() && getTheoreticalSpeed() != 0) {
-                paid = enabled;
-                updateGeneratedRotation();
+                    && !hasSource();
+            int work = 0;
+            if (enabled) {
+                if (IndustrialInfinity.spinning(master)) work = RotaryDrive.DIRECT.load * Banks.RPM;
+                else if (Banks.FLYWHEEL.id.equals(master.definition())) work = Banks.drive(master);
+            }
+            int nextRpm = Math.min(Banks.RPM, work);
+            int nextTorque = nextRpm == 0 ? 0 : work / nextRpm;
+            boolean speedChanged = nextRpm != rpm || nextRpm == 0 && !hasSource() && getTheoreticalSpeed() != 0;
+            if (speedChanged || nextTorque != torque) {
+                rpm = nextRpm;
+                torque = nextTorque;
+                if (speedChanged) updateGeneratedRotation();
+                else notifyStressCapacityChange(torque);
             }
         }
     }

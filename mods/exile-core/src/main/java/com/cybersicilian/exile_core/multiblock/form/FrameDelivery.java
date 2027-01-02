@@ -79,7 +79,12 @@ public final class FrameDelivery {
     }
 
     public static int energy(FormedMachine m,String buffer) {
-        return send(m,Role.GENERATOR,Integer.MAX_VALUE,(level,port,to,side,budget)->{
+        return energy(m,buffer,Integer.MAX_VALUE);
+    }
+
+    /** Bound the combined deliveries of every generator face on the same controller. */
+    public static int energy(FormedMachine m,String buffer,int limit) {
+        return send(m,Role.GENERATOR,limit,(level,port,to,side,budget)->{
             var type=Capabilities.EnergyStorage.BLOCK;
             var target=level.getCapability(type,to,side);
             var face=level.getCapability(type,port.part().getBlockPos(),port.face());

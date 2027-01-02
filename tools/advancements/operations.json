@@ -142,17 +142,17 @@
   "exile_core:flywheel_bank": {
     "supply": "Face the Flywheel Output away from the rear. Fit a Mechanical Power Receiver and drive it at 1 to 128 RPM.",
     "run": "Leave Bank Mode on Charge to wind the flywheels. Switch to Release to drive a separate line at 32 RPM with 64 SU.",
-    "result": "Build the Brass, Bronze, Steel, Cobalt and Duratium banks in order. Each adds 153,600 SU-ticks. Hold the bank to save the remaining motion."
+    "result": "Build the Brass through Duratium banks in order. Each stores 153,600 SU-ticks and moves 32 SU per tick at Brass. Each higher frame grade adds that much to every bank."
   },
   "exile_core:accumulator_bank": {
     "supply": "Fit a Power Receiver on the supply side and a Generator Module on the load side. Connect separate cables.",
     "run": "Leave the bank running to charge and supply the load together. Hold it to close both sides.",
-    "result": "Build the Bronze central bank, then the left and right coil banks. Steel, Cobalt and Duratium each add a central layer. Each bank adds 1,200,000 FE."
+    "result": "Build the Bronze bank and both side coils, then add central layers. Each bank holds 1,200,000 FE and moves 1,000 FE per tick at Bronze. Each grade adds the same again."
   },
   "exile_core:optical_reservoir": {
     "supply": "Aim an Enderic Laser at the front controller. Point the rear toward a beam-powered machine within 32 blocks.",
     "run": "Charge the reservoir, then switch Bank Mode to Release. Use mirrors to turn the beam around corners.",
-    "result": "Build the Cobalt central bank. Fit the collimators, prisms and resonators in pairs, left first. Duratium adds a central layer. Each bank adds 2,400,000 FE of light."
+    "result": "Build the Cobalt bank, then the collimator, prism and resonator pairs, left first. Each holds 4,800,000 FE and moves 4,000 FE per tick. Duratium doubles both ratings."
   },
   "exile_core:daylight_breeder": {
     "supply": "Load lithium from the Evaporation Tower on the blanket. Place the breeder against the Fusion Reactor’s fuel port.",
