@@ -30,7 +30,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class LabBenchGameTest {
     @GameTest(template="empty",batch="material_interactions")
-    public static void specimenReplicationAndDisclosure(GameTestHelper h) {
+    public static void specimenReplicationAndPrivateNotes(GameTestHelper h) {
         if (!MaterialBlocks.ENABLED) { h.succeed(); return; }
         var level=h.getLevel();
         var a=FakePlayerFactory.get(level,new GameProfile(UUID.randomUUID(),"Chemist"));
@@ -55,23 +55,22 @@ public final class LabBenchGameTest {
         archive.research().observe(trial,true,fixture,Runnable::run);
         var id=archive.specimens.confirm(archive.research(),run,first,2).orElseThrow();
         archive.record(a,run.procedure());
-        var edition=archive.publish(a,0).orElseThrow();
-        var terms=archive.register.agreements;
-        var offer=terms.offer(new ResearchAgreements.Member(first,"Chemist"),
-                new ResearchAgreements.Member(second,"Apprentice"),3).orElseThrow();
-        terms.sign(second,offer.id(),4).orElseThrow();
-        archive.receive(second,"Agreed report");
         var saved=archive.save(new CompoundTag(),level.registryAccess());
         var copy=new MaterialArchive(saved.copy());
         h.assertTrue(copy.specimens.confirm(copy.research(),run,second,3).orElseThrow().equals(id),"one shared identity");
-        h.assertTrue(copy.note(b,0).isEmpty() && copy.readEdition(edition).contains(run.procedure()),"opt-in disclosure");
-        h.assertTrue(copy.report(b,0).equals("Agreed report") && copy.report(a,0).isEmpty(),"separate report inbox");
-        h.assertTrue(copy.register.agreements.active(second,5).equals(Set.of(offer.id())),"contract restored");
-        var corrupt=saved.copy();
-        corrupt.getCompound("agreements").putInt("version",9);
-        var protectedCopy=new MaterialArchive(corrupt);
-        h.assertTrue(protectedCopy.register.agreements==null && protectedCopy.save(new CompoundTag(),level.registryAccess())
-                .getCompound("agreements").getInt("version")==9,"invalid grants quarantined intact");
+        h.assertTrue(copy.note(a,0).equals(run.procedure()) && copy.note(b,0).isEmpty(),"private notebook survives reload");
+        for (String key : List.of("agreements", "reports", "editions")) {
+            h.assertTrue(!saved.contains(key),"new archives omit "+key);
+            var old=new CompoundTag();
+            old.putString("marker",key);
+            saved.put(key,old);
+        }
+        var restored=new MaterialArchive(saved);
+        var roundTrip=restored.save(new CompoundTag(),level.registryAccess());
+        for (String key : List.of("agreements", "reports", "editions")) {
+            h.assertTrue(saved.get(key).equals(roundTrip.get(key)),"legacy data preserved");
+        }
+        h.assertTrue(restored.note(b,0).isEmpty(),"legacy data stays out of notebooks");
         var stack=SpecimenBlock.stack(id,Phase.BLOCK);
         var data=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
         h.assertTrue(data.getAllKeys().equals(Set.of("sample","phase")),"no process, author or composition on stack");

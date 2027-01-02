@@ -50,14 +50,13 @@ public final class LabBench {
         }
     }
     private record View(UUID character,WorkshopTableBlockEntity table,ItemStack a,ItemStack b,
-                        Settings settings,UUID nonce,long expiry,Run run,Response quoted,Set<UUID> agreements,CrateSeries series) {}
+                        Settings settings,UUID nonce,long expiry,Run run,Response quoted,CrateSeries series) {}
     private static final Map<ServerPlayer,View> views=new WeakHashMap<>();
     private static final Settings DEFAULTS=new Settings(Method.MIX,1,1,1);
 
     public static void init(IEventBus bus) {
         SpecimenBlock.init(bus);
         NeoForge.EVENT_BUS.addListener(LabBench::tick);
-        NeoForge.EVENT_BUS.addListener(ResearchDesk::commands);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e)->{
             if (e.getEntity() instanceof ServerPlayer p) views.remove(p);
         });
@@ -75,12 +74,6 @@ public final class LabBench {
                 if (line.isEmpty()) break;
                 finished.add(new Diary.Line(Diary.Kind.DONE,null,com.cybersicilian.exile_core.ledger.LedgerNotes.UNDATED,Component.literal("Lab Notebook · "+(i+1)),
                         Component.literal(line),Component.empty(),Component.empty()));
-            }
-            for (int i=0;i<16;i++) {
-                String line=archive.report(p,i);
-                if (line.isEmpty()) break;
-                finished.add(new Diary.Line(Diary.Kind.DONE,null,com.cybersicilian.exile_core.ledger.LedgerNotes.UNDATED,
-                        Component.literal("Research Report · "+(i+1)),Component.literal(line),Component.empty(),Component.empty()));
             }
         });
     }
@@ -120,21 +113,8 @@ public final class LabBench {
         var lab=at(p,table);
         var token=UUID.randomUUID();
         views.put(p,new View(Characters.id(p),table,a.copy(),b.copy(),settings,token,
-                p.level().getGameTime()+1200,null,Response.UNRESOLVED,Set.of(),null));
+                p.level().getGameTime()+1200,null,Response.UNRESOLVED,null));
         var title=Component.literal("Lab Bench · Tier "+lab.tier()+" · "+lab.vessel()+" · "+(lab.lens()?"lens":"unaided"));
-        title.append(ResearchDesk.action("","Research Agreements"));
-        if (a.is(Items.PAPER)) {
-            if (!a.getComponentsPatch().isEmpty()) title.append(button(token,"read","Read Sealed Copy"));
-            else {
-                var archive=MaterialArchive.get(p.serverLevel().getServer());
-                title.append(" · Seal One Copy of Page");
-                for (int i=0;i<16 && !archive.note(p,i).isEmpty();i++)
-                    title.append(button(token,"seal"+i,""+(i+1)));
-                say(p,"Use /exile materials notes to review pages. Each copy uses one paper. Any holder can read it.");
-            }
-            p.sendSystemMessage(title);
-            return;
-        }
         title.append(button(token,"assay","Examine"));
         if (a.is(Items.REDSTONE) && a.getComponentsPatch().isEmpty())
             title.append(button(token,"contact","Pulse Contact · 1 Redstone"));
@@ -205,13 +185,6 @@ public final class LabBench {
         if (now>v.expiry || !valid(p,v)) return stop(p,"The setup changed. Check the retort again.");
         var lab=at(p,v.table);
         try {
-            if (v.a.is(Items.PAPER)) {
-                if (choice.equals("read") && !v.a.getComponentsPatch().isEmpty())
-                    say(p,ResearchPapers.use(p,-1));
-                else if (choice.matches("seal([0-9]|1[0-5])") && v.a.getComponentsPatch().isEmpty())
-                    say(p,ResearchPapers.use(p,Integer.parseInt(choice.substring(4))));
-                return 1;
-            }
             if (choice.equals("assay")) {
                 var lot=lot(p.serverLevel(),v.a);
                 if (lot.isEmpty()) return stop(p,"No reliable reading. Try a different sample.");
@@ -254,7 +227,7 @@ public final class LabBench {
                     return stop(p,"A crate run is already underway.");
             }
             views.put(p,new View(v.character,v.table,v.a,v.b,v.settings,v.nonce,now+20L*run.setup().seconds(),run,
-                    decision.result(),ResearchDesk.agreementsAtStart(p),series));
+                    decision.result(),series));
             say(p,"Keep both hands steady and face the bench for "+run.setup().seconds()+" s.");
             return 1;
         } catch (IllegalArgumentException invalid) {
@@ -341,11 +314,10 @@ public final class LabBench {
         var next=v.series.next();
         String text=observed(v,lab)+" · "+v.series.output(v.run).getHoverName().getString();
         archive.record(p,text);
-        ResearchDesk.shareReport(p,v.agreements,text);
         say(p,"Crate run · "+(CrateSeries.LIMIT-next.remaining())+"/"+CrateSeries.LIMIT+" delivered.");
         if (!next.ready(p,v.table,v.run)) return false;
         views.put(p,new View(v.character,v.table,v.a,v.b,v.settings,v.nonce,now+20L*v.run.setup().seconds(),
-                v.run,v.quoted,ResearchDesk.agreementsAtStart(p),next));
+                v.run,v.quoted,next));
         return true;
     }
 
@@ -385,7 +357,6 @@ public final class LabBench {
         String finding=d.finding(trial).map(k->label(k)+" · ").orElse("");
         String text=observed(v,lab)+" · "+finding+report;
         note(p,text);
-        ResearchDesk.shareReport(p,v.agreements,text);
     }
     private static String observed(View v,LabApparatus lab) {
         return lab.lens()?v.run.procedure():v.run.charge()+" · "+label(v.settings.method)

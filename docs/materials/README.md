@@ -2,7 +2,7 @@
 
 Implementation and acceptance live in [#3859](https://github.com/cybersicilian/exilecraft/issues/3859). The pack integration builds on `db86c79160` and remains opt-in. Keep it disabled on .10 and on ordinary saves. The feature property is `-Dexile.materials11=true` on both sides of a disposable .11 environment. Missing profiles preserve native behavior and remain open findings. The world archive is server-only. Do not exercise the live judge without an authorized service budget.
 
-For open experiments, equipment, sealed reports and recovery, see [Lab Bench](lab-bench.md).
+For open experiments, equipment, private notebooks and recovery, see [Lab Bench](lab-bench.md).
 
 ## Reproduce the First Interactions
 
@@ -15,7 +15,7 @@ For open experiments, equipment, sealed reports and recovery, see [Lab Bench](la
 | Place a quartz pillar against bare copper with its long axis pointing at the copper. Aim at the copper with plain redstone and run `/exile materials pulse` | One redstone is spent for a valid contact. A spark appears immediately. Repeat after a verdict at the same whole degree and game humidity percentage | Rotate the pillar, introduce a gap or wax the copper. No paid contact |
 | Land a lightning spell on a target standing on the contact | The existing hit and leap keep their owner. An eligible contact underneath the primary hit emits one excitation without a second redstone cost | Verify a secondary leap does not start another contact |
 | Face a smithing table holding a built, unbroken metal-headed Tinkers tool and one plain brick, glass or terracotta in the off hand. Run `/exile materials bond` | Repeat after a stable verdict to attach the facing and consume one piece. The current head sets the backing. A new observation cannot modify a hand later | Try an incompatible head, a copper handle, an existing facing and an unavailable judge. No unauthorized consumption or output |
-| Run `/exile materials notes` and hold plain paper for `/exile materials copy 1` | The latest 16 observations belong to the active character. One paper carries a deliberately released observation for physical exchange | Transfer only the tool, then only the paper. Reading a report cannot grant a verdict |
+| Run `/exile materials notes` | The active character sees their latest 16 observations | Check another character after a relog. Each notebook shows its own observations |
 | As an operator run `/exile materials rollback` on a copied test world | The most recent active detector and its approval disappear. Old callbacks are invalidated | Prior paid actions and already manufactured parts remain unchanged |
 
 The pulse accounts for 100 normalized units. It dissipates 60 at contact. The remaining 40 dissipate, scatter visibly or excite the crystal and emit a block activation event. No stored energy, new damage, harvest permission, spell school or specialist role is issued. The driver accepts the first supported aligned direction in native order. There is no free energy transfer to an FE network.
@@ -39,8 +39,8 @@ Run `python3 -B tools/materials/catalog.py` and `python3 -B tools/materials/test
 | Scope | Source Evidence | Boundary |
 | --- | --- | --- |
 | Bulk | 506 explicit form rows including 56 stock fallbacks, plus built-in controls | A form requires compatible chemistry. A tag with conflicting measured stock cannot choose the first entry. Sealed and oxidized copper retain their treatment on cuts, doors, grates, bulbs and stairs |
-| Internals | 193 shaped bills. Three have candidates for every slot, 157 for some slots and 33 for none | A server reload checks the working-part recipes against the fixed inputs. Alternatives and tags earn no material contribution. Occupied slots weight the estimate, with no assumption about elemental proportions. Of 50 registered tunable internals, two have full candidate coverage, 45 have partial coverage and three have none |
-| Construction | 81 direct candidates, 98 partial and 3 complete bill candidates. 26 bills have no matched material. 88 block IDs lack a form, 27 lack makeup and 19 tags require a live registry | Check actual choices, tuning, old forms and interrupted dismantling on the combined server |
+| Internals | 195 shaped bills. Three have candidates for every slot, 157 for some slots and 35 for none | A server reload checks the working-part recipes against the fixed inputs. Alternatives and tags earn no material contribution. Occupied slots weight the estimate, with no assumption about elemental proportions. Of 50 registered tunable internals, two have full candidate coverage, 45 have partial coverage and three have none |
+| Construction | 83 direct candidates, 98 partial and 3 complete bill candidates. 28 bills have no matched material. 98 block IDs lack a form, 32 lack makeup and 19 tags require a live registry | Check actual choices, tuning, old forms and interrupted dismantling on the combined server |
 | Coverage | 43 .11 source anchors, 36 existing owners and 17 open investigations across 64 scenarios and 32 Tinkers surfaces | All 96 still require gameplay evidence. Native examples include the tank's gas debit, actual socket withdrawal and protection checks. No absence implies an intentional omission |
 
 ### Controls for the Combined Run
@@ -50,7 +50,7 @@ Run `python3 -B tools/materials/catalog.py` and `python3 -B tools/materials/test
 3. Compare equal-area dry, waterlogged and double slabs. A saturated porous block under freezing conditions and restraint on opposite faces takes less work. This applies during work only. It creates no permanent crack or free drop. These shape fractions and the 0 °C outdoor threshold are game approximations.
 4. Repaint a wire with a copper pattern, then change its actual jacket. The paint is returned at crafting. Only paid material affects the sample. A fired binder supplies clay elements, a transparent jacket uses glass, and a hardened shell uses the obsidian surface. No hidden strand or magical continuity is inferred.
 5. Compare tuned internals before and after replacing the weakest known material. The fixed-slot response can reduce the existing quarter bonus by up to one tenth of that bonus. It never changes a machine's required inputs, accepted grade or number of jobs. Remove the designated core and verify that the assembly still fails. The combined test separately checks the real electrum cell contacts and both charged Certus crystals in the coil recipe.
-6. Start one discovery passively. Vary temperature and humidity independently after reload. Only a controlled trial may expand coverage. Compare copied notes, a second character and a fresh world. Restore a pre-test world backup to roll back inventory and machine changes. The research rollback command only withdraws a ruling.
+6. Start one discovery passively. Vary temperature and humidity independently after reload. Only a controlled trial may expand coverage. Compare the original notebook after reload with a second character and a fresh world. Restore a pre-test world backup to roll back inventory and machine changes. The research rollback command only withdraws a ruling.
 
 The native tool stores versioned slot records for forge stamps and carving. Old tools with no record keep existing modifiers and receive no invented provenance. Preserve the entire world before enabling .11. Stop the server and restore the matching pre-test save and mod set before downgrading. Disabling the switch stops new logic and cannot undo an existing item or refund a paid action.
 

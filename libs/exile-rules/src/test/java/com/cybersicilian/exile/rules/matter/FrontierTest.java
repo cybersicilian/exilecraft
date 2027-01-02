@@ -2,7 +2,6 @@ package com.cybersicilian.exile.rules.matter;
 
 import com.cybersicilian.exile.rules.chemistry.Makeup;
 import com.cybersicilian.exile.rules.matter.Laboratory.*;
-import com.cybersicilian.exile.rules.matter.ResearchAgreements.*;
 import com.cybersicilian.exile.rules.matter.SpecimenProcesses.*;
 import static com.cybersicilian.exile.rules.matter.WorldWeights.Response.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -10,9 +9,6 @@ import java.util.*;
 import org.junit.jupiter.api.Test;
 
 class FrontierTest {
-    final Member a=new Member(UUID.randomUUID(),"Pike"), b=new Member(UUID.randomUUID(),"Birch"),
-            c=new Member(UUID.randomUUID(),"Oak");
-    final ResearchAgreements book=new ResearchAgreements(List.of(),()->{});
     final Setup setup=new Setup(Method.SEPARATE,24,45,2,"minecraft:overworld,air0","glass","none","none",5,2);
     final Lot trace=new Lot("sample:"+UUID.randomUUID(),Phase.MAGIC,Makeup.of(List.of(),List.of("Ve")),1,"CRYSTAL");
     final Lot iron=new Lot("minecraft:iron_ingot",Phase.ITEM,Makeup.of(List.of(),List.of("Fe")),1,"stock");
@@ -106,46 +102,6 @@ class FrontierTest {
             var sample=new Product(List.of("Ve"),Material.Form.CRYSTAL,phase,1);
             assertTrue(SpecimenProcesses.plan(sample,station,new Conditions(2200,true,true)).isEmpty());
         }
-    }
-
-    @Test void bilateralFutureOnlyExpiryAndMultipleCharacters() {
-        var invitation=book.offer(a,b,1).orElseThrow();
-        assertTrue(book.offer(b,a,2).isEmpty());
-        assertTrue(book.sign(c.id(),invitation.id(),2).isEmpty());
-        assertTrue(book.sign(a.id(),invitation.id(),2).isEmpty());
-        var before=book.active(a.id(),2);
-        var signed=book.sign(b.id(),invitation.id(),3).orElseThrow();
-        assertTrue(book.recipients(a.id(),before,4).isEmpty());
-        var linked=book.active(a.id(),4);
-        assertTrue(book.sign(b.id(),invitation.id(),4).isEmpty());
-        assertTrue(book.end(c.id(),signed.id(),5).isEmpty());
-        var restored=new ResearchAgreements(book.snapshot(),()->{});
-        assertEquals(List.of(b),restored.recipients(a.id(),linked,6));
-        assertEquals(List.of(a),restored.recipients(b.id(),linked,6));
-        assertTrue(restored.recipients(c.id(),linked,6).isEmpty());
-        assertTrue(restored.recipients(a.id(),linked,signed.until()).isEmpty());
-    }
-
-    @Test void revocationAndRenewalCannotReleaseAnInFlightReport() {
-        var first=book.offer(a,b,0).orElseThrow();
-        book.sign(b.id(),first.id(),1).orElseThrow();
-        var started=book.active(a.id(),2);
-        book.end(a.id(),first.id(),3).orElseThrow();
-        var next=book.offer(a,b,4).orElseThrow();
-        book.sign(b.id(),next.id(),5).orElseThrow();
-        assertTrue(book.recipients(a.id(),started,6).isEmpty());
-        assertFalse(book.end(b.id(),first.id(),7).isPresent());
-        assertTrue(book.end(b.id(),next.id(),8).isPresent());
-        assertThrows(IllegalArgumentException.class,()->new ResearchAgreements(List.of(first,next),()->{}));
-    }
-
-    @Test void staleOffersAndIndirectPartnersStayPrivate() {
-        var stale=book.offer(a,b,0).orElseThrow();
-        assertTrue(book.sign(b.id(),stale.id(),stale.until()).isEmpty());
-        long now=stale.until()+1;
-        book.sign(b.id(),book.offer(a,b,now).orElseThrow().id(),now).orElseThrow();
-        book.sign(c.id(),book.offer(b,c,now).orElseThrow().id(),now).orElseThrow();
-        assertEquals(List.of(b),book.recipients(a.id(),book.active(a.id(),now),now));
     }
 
     @Test void generatedCrystalCanConductButStillNeedsASeparateRuling() {

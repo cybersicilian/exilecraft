@@ -6,17 +6,14 @@ import com.cybersicilian.exile.rules.matter.WorldWeights.Response;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.chemistry.MakeupData;
 import com.cybersicilian.exile_core.world.RoomClimates;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.util.*;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -42,8 +39,6 @@ public final class Experiments {
             for (String action:List.of("pulse","bond","notes","inspect","parts")) {
                 node.then(Commands.literal(action).executes(ctx->perform(ctx.getSource().getPlayerOrException(),action)));
             }
-            node.then(Commands.literal("copy").then(Commands.argument("page",IntegerArgumentType.integer(1,16))
-                    .executes(ctx->copy(ctx.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(ctx,"page")-1))));
             node.then(Commands.literal("audit").requires(s->s.hasPermission(2))
                     .executes(ctx->audit(ctx.getSource(),""))
                     .then(Commands.argument("filter",com.mojang.brigadier.arguments.StringArgumentType.greedyString())
@@ -67,19 +62,6 @@ public final class Experiments {
         player.sendSystemMessage(Component.literal(text));
         return 0;
     }
-    private static int copy(ServerPlayer p,int index) {
-        String note=MaterialArchive.get(p.serverLevel().getServer()).note(p,index);
-        ItemStack paper=p.getMainHandItem();
-        if (note.isEmpty() || !paper.is(Items.PAPER) || !paper.getComponentsPatch().isEmpty() || p.isSpectator())
-            return say(p,"Hold plain paper and select a recorded page.");
-        ItemStack record=new ItemStack(Items.PAPER);
-        record.set(DataComponents.CUSTOM_NAME,Component.literal("Experimental Record"));
-        record.set(DataComponents.LORE,new ItemLore(List.of(Component.literal(note))));
-        paper.shrink(1);
-        if (!p.addItem(record)) p.drop(record,false);
-        return 1;
-    }
-
     private static int perform(ServerPlayer p,String action) {
         ServerLevel level=p.serverLevel();
         var archive=MaterialArchive.get(level.getServer());

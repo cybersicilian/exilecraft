@@ -124,6 +124,13 @@
       },
       "slots": 6
     },
+    "exile_core:copper_sifter_mesh": {
+      "fixed": {
+        "create:copper_nugget": 4,
+        "exile_core:riddle_mesh": 1
+      },
+      "slots": 5
+    },
     "exile_core:culture_diffuser": {
       "fixed": {
         "celestech:containment_crystal": 1,
@@ -256,9 +263,9 @@
     "exile_core:injection_lens": {
       "fixed": {
         "exile_core:beam_face": 2,
-        "exile_core:lead_glass": 2,
         "exile_core:lumen_lens": 1,
-        "exile_core:silver_wire": 4
+        "exile_core:silver_wire": 4,
+        "exile_core:silvered_glass": 2
       },
       "slots": 11
     },
@@ -272,17 +279,17 @@
     },
     "exile_core:installation_beam_collimator": {
       "fixed": {
-        "exile_core:lead_glass": 3,
         "exile_core:ruby_rod": 1,
-        "exile_core:silver_wire": 2
+        "exile_core:silver_wire": 2,
+        "exile_core:silvered_glass": 3
       },
       "slots": 6
     },
     "exile_core:installation_bedrock_crown": {
       "fixed": {
+        "exile_core:carbide_drill_head": 1,
         "exile_core:steel_gear": 3,
-        "oritech:superconductor": 2,
-        "superbwarfare:cemented_carbide_ingot": 1
+        "oritech:superconductor": 2
       },
       "slots": 6
     },
@@ -634,8 +641,8 @@
     },
     "exile_core:installation_sorting_optic": {
       "fixed": {
-        "exile_core:lead_glass": 3,
         "exile_core:silver_wire": 2,
+        "exile_core:silvered_glass": 3,
         "oritech:enderic_lens": 1
       },
       "slots": 6
@@ -769,6 +776,13 @@
         "exile_core:lead_wire": 4,
         "oritech:advanced_battery": 1,
         "pantographsandwires:graphite_ingot": 2
+      },
+      "slots": 9
+    },
+    "exile_core:iron_sifter_mesh": {
+      "fixed": {
+        "exile_core:riddle_mesh": 1,
+        "minecraft:iron_nugget": 8
       },
       "slots": 9
     },
@@ -966,8 +980,8 @@
     },
     "exile_core:sighting_lens": {
       "fixed": {
-        "exile_core:lead_glass": 1,
         "exile_core:silver_wire": 2,
+        "exile_core:silvered_glass": 1,
         "minecraft:quartz": 3
       },
       "slots": 7

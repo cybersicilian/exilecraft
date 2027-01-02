@@ -14,17 +14,16 @@ import net.minecraft.world.level.saveddata.SavedData;
 final class MaterialArchive extends SavedData {
     private final CompoundTag notebooks;
     final Specimens specimens;
-    final ResearchRegister register;
-    private final CompoundTag reports;
-    private final CompoundTag editions;
+    // Retain old sharing records as opaque save data for rollback.
+    private final CompoundTag legacy = new CompoundTag();
     private final Discovery research;
     private final CompoundTag quarantine;
 
     MaterialArchive(CompoundTag saved) {
-        register=new ResearchRegister(saved.getCompound("agreements"),this::setDirty);
-        reports=saved.getCompound("reports");
         notebooks=saved.getCompound("notebooks");
-        editions=saved.getCompound("editions");
+        for (String key : java.util.List.of("agreements", "reports", "editions")) {
+            if (saved.contains(key)) legacy.put(key,saved.get(key).copy());
+        }
         specimens=new Specimens(saved.getCompound("specimens"),this::setDirty);
         Discovery loaded=null;
         try {
@@ -46,21 +45,13 @@ final class MaterialArchive extends SavedData {
     Discovery research() { return research; }
 
     void record(ServerPlayer player,String observation) {
-        append(notebooks,Characters.id(player),observation);
-    }
-
-    void receive(java.util.UUID recipient,String text) { append(reports,recipient,text); }
-    String report(ServerPlayer player,int index) {
-        return reports.getCompound(Characters.id(player).toString()).getString(""+index);
-    }
-    private void append(CompoundTag book,java.util.UUID who,String observation) {
         if (research==null || observation.isBlank() || observation.length()>2048) return;
-        String id=who.toString();
-        CompoundTag pages=book.getCompound(id);
+        String id=Characters.id(player).toString();
+        CompoundTag pages=notebooks.getCompound(id);
         if (observation.equals(pages.getString("0"))) return;
         for (int i=15;i>0;i--) pages.putString(""+i,pages.getString(""+(i-1)));
         pages.putString("0",observation);
-        book.put(id,pages);
+        notebooks.put(id,pages);
         setDirty();
     }
 
@@ -68,32 +59,13 @@ final class MaterialArchive extends SavedData {
         return notebooks.getCompound(Characters.id(player).toString()).getString(""+index);
     }
 
-    /** A transferable sealed report carries no procedure in client data until its holder reads it. */
-    java.util.Optional<java.util.UUID> publish(ServerPlayer player,int index) {
-        String page=note(player,index);
-        if (research==null || page.isBlank() || page.length()>1200) return java.util.Optional.empty();
-        String text=Characters.name(player)+" · "+page;
-        for (String id:editions.getAllKeys()) if (text.equals(editions.getString(id))) {
-            try { return java.util.Optional.of(java.util.UUID.fromString(id)); }
-            catch (IllegalArgumentException bad) { return java.util.Optional.empty(); }
-        }
-        if (editions.size()>=2048) return java.util.Optional.empty();
-        var id=java.util.UUID.randomUUID();
-        editions.putString(id.toString(),text);
-        setDirty();
-        return java.util.Optional.of(id);
-    }
-    String readEdition(java.util.UUID id) { return editions.getString(id.toString()); }
-
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider lookup) {
         if (quarantine!=null) return quarantine.copy();
         tag.putByteArray("weights",research.weights());
         tag.putByteArray("journal",research.journal());
-        tag.put("agreements",register.save());
-        tag.put("reports",reports.copy());
         tag.put("notebooks",notebooks.copy());
         tag.put("specimens",specimens.save());
-        tag.put("editions",editions.copy());
+        tag.merge(legacy);
         return tag;
     }
 }
