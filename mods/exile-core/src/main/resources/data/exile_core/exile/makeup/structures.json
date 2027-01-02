@@ -19,6 +19,7 @@
     },
     "exile_core:anchor_yoke": {
       "fixed": {
+        "exile_core:steel_rod": 2,
         "minecraft:obsidian": 1
       },
       "slots": 6
@@ -80,7 +81,7 @@
     "exile_core:cleaving_guide": {
       "fixed": {
         "create:metal_girder": 1,
-        "minecraft:quartz": 3
+        "exile_core:steel_rod": 3
       },
       "slots": 6
     },
@@ -93,7 +94,7 @@
     "exile_core:collimator": {
       "fixed": {
         "ae2:fluix_crystal": 1,
-        "minecraft:amethyst_block": 2,
+        "exile_core:lead_glass": 2,
         "oritech:advanced_battery": 1,
         "oritech:enderic_lens": 2
       },
@@ -214,8 +215,8 @@
     },
     "exile_core:flux_shutter": {
       "fixed": {
+        "exile_core:lead_glass": 1,
         "minecraft:daylight_detector": 4,
-        "minecraft:tinted_glass": 1,
         "oritech:accelerator_motor": 1,
         "oritech:processing_unit": 2
       },
@@ -296,7 +297,7 @@
     "exile_core:installation_brine_manifold": {
       "fixed": {
         "create:fluid_pipe": 4,
-        "minecraft:packed_ice": 2,
+        "exile_core:lead_glass": 2,
         "oritech:motor": 1
       },
       "slots": 7
@@ -319,22 +320,22 @@
     "exile_core:installation_chaos_cage": {
       "fixed": {
         "draconicevolution:chaos_shard": 1,
-        "draconicevolution:draconium_ingot": 4,
+        "exile_core:resonance_coil": 4,
         "oritech:superconductor": 2
       },
       "slots": 7
     },
     "exile_core:installation_coke_flue": {
       "fixed": {
-        "minecraft:clay_ball": 3,
-        "tfmg:fireproof_brick": 2
+        "exile_core:firebricks": 2,
+        "minecraft:clay_ball": 3
       },
       "slots": 6
     },
     "exile_core:installation_containment_gyre": {
       "fixed": {
-        "draconicevolution:draconium_ingot": 3,
         "draconicevolution:wyvern_core": 1,
+        "exile_core:resonance_coil": 3,
         "oritech:superconductor": 4
       },
       "slots": 8
@@ -372,9 +373,9 @@
     },
     "exile_core:installation_ember_throat": {
       "fixed": {
+        "exile_core:firebricks": 3,
         "iceandfire:fire_dragon_heart": 1,
-        "minecraft:blaze_powder": 4,
-        "minecraft:obsidian": 3
+        "minecraft:blaze_powder": 4
       },
       "slots": 8
     },
@@ -396,8 +397,8 @@
     },
     "exile_core:installation_essence_cup": {
       "fixed": {
+        "exile_core:silver_rod": 2,
         "minecraft:amethyst_shard": 5,
-        "minecraft:gold_ingot": 2,
         "mysticalagriculture:prosperity_shard": 1
       },
       "slots": 8
@@ -420,8 +421,8 @@
     },
     "exile_core:installation_frost_throat": {
       "fixed": {
+        "exile_core:sapphire_glass": 4,
         "iceandfire:ice_dragon_heart": 1,
-        "minecraft:obsidian": 4,
         "minecraft:quartz": 3
       },
       "slots": 8
@@ -430,13 +431,14 @@
       "fixed": {
         "draconicevolution:draconium_core": 1,
         "draconicevolution:draconium_ingot": 3,
-        "oritech:magnetic_coil": 2
+        "exile_core:resonance_coil": 2
       },
       "slots": 6
     },
     "exile_core:installation_germination_focus": {
       "fixed": {
-        "botania:livingrock": 2
+        "botania:livingrock": 2,
+        "exile_core:starglass_shard": 4
       },
       "slots": 7
     },
@@ -449,8 +451,8 @@
     },
     "exile_core:installation_grinding_hub": {
       "fixed": {
-        "create:andesite_alloy": 1,
-        "create:shaft": 2
+        "create:shaft": 2,
+        "exile_core:spalling_stone": 1
       },
       "slots": 4
     },
@@ -458,14 +460,14 @@
       "fixed": {
         "botania:mana_pylon": 1,
         "botania:manasteel_ingot": 2,
-        "minecraft:amethyst_shard": 3
+        "exile_core:sapphire_glass": 3
       },
       "slots": 6
     },
     "exile_core:installation_hot_blast_winding": {
       "fixed": {
-        "create:copper_sheet": 4,
         "create:fluid_pipe": 3,
+        "exile_core:bronze_wire": 4,
         "immersiveengineering:coil_lv": 1
       },
       "slots": 8
@@ -473,7 +475,7 @@
     "exile_core:installation_ignition_tower": {
       "fixed": {
         "create:fluid_pipe": 7,
-        "create:metal_girder": 4,
+        "exile_core:steel_grate": 4,
         "oritech:magnetic_coil": 1
       },
       "slots": 12
@@ -526,7 +528,7 @@
     },
     "exile_core:installation_nocturne_chalice": {
       "fixed": {
-        "minecraft:obsidian": 2,
+        "exile_core:silvered_glass": 2,
         "neovitae:sands_of_vitae": 3
       },
       "slots": 6
@@ -549,7 +551,7 @@
     },
     "exile_core:installation_phase_clock": {
       "fixed": {
-        "oritech:magnetic_coil": 3,
+        "exile_core:resonance_coil": 3,
         "oritech:processing_unit": 1,
         "oritech:superconductor": 4
       },
@@ -565,8 +567,8 @@
     },
     "exile_core:installation_reflux_head": {
       "fixed": {
-        "create:copper_sheet": 2,
         "create:fluid_pipe": 4,
+        "exile_core:silver_wire": 2,
         "oritech:motor": 1
       },
       "slots": 7
@@ -588,8 +590,8 @@
     "exile_core:installation_sail_boss": {
       "fixed": {
         "create:shaft": 1,
-        "minecraft:stick": 1,
-        "minecraft:string": 1
+        "exile_core:woven_panel": 1,
+        "minecraft:stick": 1
       },
       "slots": 3
     },
@@ -610,7 +612,7 @@
     },
     "exile_core:installation_shade_reliquary": {
       "fixed": {
-        "minecraft:amethyst_shard": 2,
+        "exile_core:starglass_shard": 2,
         "minecraft:obsidian": 3
       },
       "slots": 6
@@ -650,14 +652,14 @@
     "exile_core:installation_source_prism": {
       "fixed": {
         "ars_nouveau:sourcestone": 2,
-        "minecraft:gold_ingot": 2
+        "exile_core:starglass_shard": 2
       },
       "slots": 5
     },
     "exile_core:installation_spell_matrix": {
       "fixed": {
         "ars_nouveau:source_gem": 3,
-        "minecraft:amethyst_shard": 2
+        "exile_core:silver_wire": 2
       },
       "slots": 6
     },
@@ -678,9 +680,9 @@
     },
     "exile_core:installation_steam_eccentric": {
       "fixed": {
-        "create:copper_sheet": 2,
         "create:fluid_pipe": 1,
-        "create:shaft": 1
+        "create:shaft": 1,
+        "exile_core:brass_wire": 2
       },
       "slots": 4
     },
@@ -710,8 +712,8 @@
     },
     "exile_core:installation_tank_hoop": {
       "fixed": {
-        "minecraft:copper_ingot": 2,
-        "minecraft:glass": 2
+        "exile_core:kiln_bricks": 2,
+        "minecraft:copper_ingot": 2
       },
       "slots": 5
     },
@@ -726,7 +728,7 @@
     "exile_core:installation_tracking_inverter": {
       "fixed": {
         "createaddition:alternator": 1,
-        "oritech:magnetic_coil": 3,
+        "exile_core:resonance_coil": 3,
         "oritech:processing_unit": 2
       },
       "slots": 6
@@ -735,14 +737,14 @@
       "fixed": {
         "create:cogwheel": 2,
         "create:electron_tube": 1,
-        "minecraft:copper_ingot": 1
+        "exile_core:wooden_peg": 1
       },
       "slots": 4
     },
     "exile_core:installation_tuyere_liner": {
       "fixed": {
         "create:iron_sheet": 3,
-        "minecraft:clay_ball": 2,
+        "exile_core:firebricks": 2,
         "minecraft:magma_block": 1
       },
       "slots": 6
@@ -804,8 +806,8 @@
     "exile_core:lehr_damper": {
       "fixed": {
         "exile_core:bronze_rod": 2,
-        "minecraft:copper_grate": 1,
-        "minecraft:terracotta": 2
+        "exile_core:firebricks": 2,
+        "minecraft:copper_grate": 1
       },
       "slots": 5
     },
@@ -846,7 +848,7 @@
       "fixed": {
         "ae2:engineering_processor": 2,
         "celestech:containment_crystal": 1,
-        "minecraft:amethyst_block": 2,
+        "exile_core:sapphire_glass": 2,
         "oritech:enderic_lens": 3
       },
       "slots": 8
@@ -854,8 +856,8 @@
     "exile_core:phase_insulator": {
       "fixed": {
         "ae2:fluix_crystal": 2,
-        "ae2:quartz_glass": 2,
         "celestech:containment_crystal": 1,
+        "exile_core:lead_glass": 2,
         "oritech:advanced_battery": 2
       },
       "slots": 7
@@ -914,7 +916,8 @@
     "exile_core:quench_nozzle": {
       "fixed": {
         "create:fluid_pipe": 1,
-        "create:fluid_valve": 2
+        "create:fluid_valve": 2,
+        "exile_core:steel_rod": 2
       },
       "slots": 5
     },
@@ -988,7 +991,7 @@
     },
     "exile_core:silo_meter": {
       "fixed": {
-        "create:cogwheel": 1,
+        "exile_core:wooden_peg": 1,
         "minecraft:spruce_trapdoor": 1
       },
       "slots": 4
@@ -1006,8 +1009,8 @@
     "exile_core:sintering_element": {
       "fixed": {
         "createaddition:electrum_wire": 2,
-        "pantographsandwires:graphite_ingot": 1,
-        "tfmg:fireproof_brick": 2
+        "exile_core:firebricks": 2,
+        "pantographsandwires:graphite_ingot": 1
       },
       "slots": 7
     },
@@ -1021,7 +1024,7 @@
     },
     "exile_core:spirit_baffle": {
       "fixed": {
-        "minecraft:bone": 2,
+        "exile_core:starglass_shard": 2,
         "minecraft:soul_sand": 3,
         "neovitae:rune_blank": 1
       },
@@ -1030,8 +1033,8 @@
     "exile_core:spirit_trap": {
       "fixed": {
         "ars_nouveau:arcane_core": 1,
-        "ars_nouveau:scryers_crystal": 3,
         "ars_nouveau:source_gem_block": 1,
+        "exile_core:silvered_glass": 3,
         "minecraft:soul_sand": 2
       },
       "slots": 7
@@ -1055,8 +1058,8 @@
     "exile_core:surge_arrester": {
       "fixed": {
         "createaddition:capacitor": 2,
+        "exile_core:silver_wire": 2,
         "minecraft:lightning_rod": 1,
-        "minecraft:quartz": 2,
         "oritech:superconductor": 2
       },
       "slots": 7
@@ -1455,7 +1458,7 @@
       "fixed": {
         "create:fluid_pipe": 2,
         "create:mechanical_pump": 1,
-        "minecraft:glass": 2
+        "exile_core:silvered_glass": 2
       },
       "slots": 5
     },

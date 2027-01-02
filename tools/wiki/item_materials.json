@@ -13,10 +13,26 @@
    "immersiveengineering:stick_aluminum"
   ],
   "Al Si O": [
+   "exile_core:axe_head_mould",
+   "exile_core:blade_mould",
+   "exile_core:clay_cauldron",
+   "exile_core:clay_cooking_pot",
    "exile_core:clothes/porcelain_mask",
+   "exile_core:crock",
+   "exile_core:crucible",
+   "exile_core:firebricks",
+   "exile_core:ingot_mould",
+   "exile_core:jewel_band_mould",
+   "exile_core:pick_head_mould",
    "exile_core:pickling_crock",
+   "exile_core:roof_shingles",
+   "exile_core:storage_jar",
+   "exile_core:toilet",
+   "minecraft:brick",
    "minecraft:clay",
-   "minecraft:clay_ball"
+   "minecraft:clay_ball",
+   "minecraft:flower_pot",
+   "minecraft:terracotta"
   ],
   "Au": [
    "exile_core:gold_foil",
@@ -597,6 +613,24 @@
   ],
   "W Au Py": [
    "immersiveengineering:stick_netherite"
+  ],
+  "Al Si O H": [
+   "exile_core:kiln_bricks",
+   "exile_core:unfired_axe_head_mould",
+   "exile_core:unfired_blade_mould",
+   "exile_core:unfired_bowl",
+   "exile_core:unfired_bricks",
+   "exile_core:unfired_clay_cauldron",
+   "exile_core:unfired_cooking_pot",
+   "exile_core:unfired_crock",
+   "exile_core:unfired_crucible",
+   "exile_core:unfired_flower_pot",
+   "exile_core:unfired_ingot_mould",
+   "exile_core:unfired_jewel_band_mould",
+   "exile_core:unfired_pick_head_mould",
+   "exile_core:unfired_roof_shingles",
+   "exile_core:unfired_storage_jar",
+   "exile_core:unfired_toilet"
   ]
  },
  "estimates": {
@@ -999,9 +1033,7 @@
    "exile_core:clay_grenade_bouncy",
    "exile_core:clay_grenade_sticky",
    "exile_core:fired_guard",
-   "exile_core:jewel_band_mould",
    "exile_core:unfired_guard",
-   "exile_core:unfired_jewel_band_mould",
    "exile_frontier:glazed_crown",
    "exile_frontier:tithe_brick",
    "exile_scp:porcelain_shard",

@@ -4,6 +4,7 @@ from fractions import Fraction
 import json
 from pathlib import Path
 from balance import vector
+from pottery import pottery
 
 ASSETS = Path(__file__).resolve().parents[2] / "mods/exile-core/src/main/resources/assets/exile_core"
 
@@ -56,6 +57,7 @@ def compile_stock(assets):
                 for s, n in melt.items():
                     full[s] = full.get(s, 0) + n * 1000
                 bills[key] = full
+    bills.update(pottery(assets.parents[1] / "data/exile_core", bills["minecraft:clay_ball"]))
     return {k: {s: str(v) for s, v in row.items()} for k, row in sorted(bills.items())}
 
 

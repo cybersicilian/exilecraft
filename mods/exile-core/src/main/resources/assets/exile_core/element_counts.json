@@ -193,6 +193,167 @@
   "dustydecorations:copper_nugget": {
     "Cu": "1024/9"
   },
+  "exile_core:axe_head_mould": {
+    "Al": "1744",
+    "Si": "1744",
+    "O": "6976"
+  },
+  "exile_core:blade_mould": {
+    "Al": "1824",
+    "Si": "1824",
+    "O": "7296"
+  },
+  "exile_core:clay_cauldron": {
+    "Al": "2240",
+    "Si": "2240",
+    "O": "8960"
+  },
+  "exile_core:clay_cooking_pot": {
+    "Al": "1536",
+    "Si": "1536",
+    "O": "6144"
+  },
+  "exile_core:crock": {
+    "Al": "1728",
+    "Si": "1728",
+    "O": "6912"
+  },
+  "exile_core:crucible": {
+    "Al": "832",
+    "Si": "832",
+    "O": "3328"
+  },
+  "exile_core:firebricks": {
+    "Al": "352",
+    "Si": "352",
+    "O": "1408"
+  },
+  "exile_core:ingot_mould": {
+    "Al": "1920",
+    "Si": "1920",
+    "O": "7680"
+  },
+  "exile_core:jewel_band_mould": {
+    "Al": "1664",
+    "Si": "1664",
+    "O": "6656"
+  },
+  "exile_core:kiln_bricks": {
+    "Al": "352",
+    "Si": "352",
+    "O": "1536",
+    "H": "256"
+  },
+  "exile_core:pick_head_mould": {
+    "Al": "1856",
+    "Si": "1856",
+    "O": "7424"
+  },
+  "exile_core:roof_shingles": {
+    "Al": "192",
+    "Si": "192",
+    "O": "768"
+  },
+  "exile_core:storage_jar": {
+    "Al": "2240",
+    "Si": "2240",
+    "O": "8960"
+  },
+  "exile_core:toilet": {
+    "Al": "1696",
+    "Si": "1696",
+    "O": "6784"
+  },
+  "exile_core:unfired_axe_head_mould": {
+    "Al": "1744",
+    "Si": "1744",
+    "O": "7848",
+    "H": "1744"
+  },
+  "exile_core:unfired_blade_mould": {
+    "Al": "1824",
+    "Si": "1824",
+    "O": "8208",
+    "H": "1824"
+  },
+  "exile_core:unfired_bowl": {
+    "Al": "576",
+    "Si": "576",
+    "O": "2592",
+    "H": "576"
+  },
+  "exile_core:unfired_bricks": {
+    "Al": "1024",
+    "Si": "1024",
+    "O": "4608",
+    "H": "1024"
+  },
+  "exile_core:unfired_clay_cauldron": {
+    "Al": "2240",
+    "Si": "2240",
+    "O": "10080",
+    "H": "2240"
+  },
+  "exile_core:unfired_cooking_pot": {
+    "Al": "1536",
+    "Si": "1536",
+    "O": "6912",
+    "H": "1536"
+  },
+  "exile_core:unfired_crock": {
+    "Al": "1728",
+    "Si": "1728",
+    "O": "7776",
+    "H": "1728"
+  },
+  "exile_core:unfired_crucible": {
+    "Al": "832",
+    "Si": "832",
+    "O": "3744",
+    "H": "832"
+  },
+  "exile_core:unfired_flower_pot": {
+    "Al": "640",
+    "Si": "640",
+    "O": "2880",
+    "H": "640"
+  },
+  "exile_core:unfired_ingot_mould": {
+    "Al": "1920",
+    "Si": "1920",
+    "O": "8640",
+    "H": "1920"
+  },
+  "exile_core:unfired_jewel_band_mould": {
+    "Al": "1664",
+    "Si": "1664",
+    "O": "7488",
+    "H": "1664"
+  },
+  "exile_core:unfired_pick_head_mould": {
+    "Al": "1856",
+    "Si": "1856",
+    "O": "8352",
+    "H": "1856"
+  },
+  "exile_core:unfired_roof_shingles": {
+    "Al": "192",
+    "Si": "192",
+    "O": "864",
+    "H": "192"
+  },
+  "exile_core:unfired_storage_jar": {
+    "Al": "2240",
+    "Si": "2240",
+    "O": "10080",
+    "H": "2240"
+  },
+  "exile_core:unfired_toilet": {
+    "Al": "1696",
+    "Si": "1696",
+    "O": "7632",
+    "H": "1696"
+  },
   "fluid/tconstruct:molten_aluminum": {
     "Al": "8192/45"
   },
@@ -264,6 +425,11 @@
     "O": "2048",
     "Fe": "64"
   },
+  "minecraft:brick": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1024"
+  },
   "minecraft:bucket": {
     "Fe": "3072"
   },
@@ -323,6 +489,11 @@
   "minecraft:flint": {
     "Si": "256",
     "O": "512"
+  },
+  "minecraft:flower_pot": {
+    "Al": "640",
+    "Si": "640",
+    "O": "2560"
   },
   "minecraft:glass": {
     "Si": "1024",
@@ -395,6 +566,11 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "minecraft:terracotta": {
+    "Al": "1024",
+    "Si": "1024",
+    "O": "4096"
   },
   "molten_metals:lead_ingot": {
     "Pb": "1024"
