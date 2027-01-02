@@ -18,6 +18,12 @@ To craft in your **inventory**, train [[skill:construction|Construction]] to lev
 
 For a [[workbench]], lash three planks to four logs with one cordage at the stump. Keep the bench inside a joinery. Use the side to check recipes there too.
 
+## Fit a Fence
+
+For four oak fences, put an oak plank between two sticks in both the top and bottom rows. Fit a wooden peg on each side of the middle row.
+
+For three aluminium fences, put an aluminium rod between two aluminium ingots in each of those rows. Fit a set of screws on each side of the middle row. File a metal rod for two sets of screws. A Mechanical Crafter joins the two rows of metal stock without screws.
+
 ## Use Local Materials
 
 | Job | Materials |

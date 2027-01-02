@@ -61,6 +61,10 @@ def stock_routes(inv):
     return problems
 
 
+def ingot_stock(route):
+    return any(name.startswith("#c:ingots/") or name.endswith("_ingot") for name in route.names)
+
+
 def profile(r):
     """Identify the initial hand build. Recolouring and turning finished parts are separate."""
     item = r.product
@@ -72,7 +76,7 @@ def profile(r):
     if item.endswith("_slab") or item.startswith("immersiveengineering:slab_"):
         if SAW in r.names:
             return "slabs"
-    if item.endswith("_fence") and {PEG, SCREWS}.intersection(r.names):
+    if item.endswith("_fence") and ({PEG, SCREWS}.intersection(r.names) or ingot_stock(r)):
         return "fences"
     return None
 
@@ -102,8 +106,11 @@ def joinery_routes(inv):
         timber = [x for x in stock if not wooden_rod(x)]
         if role == "stairs" and paid != {PEG: 2, FRAME: 1}:
             problems.append(f"{item} needs two pegs and a frame")
-        if role == "fences" and paid not in ({PEG: 2}, {SCREWS: 2}):
-            problems.append(f"{item} needs a matched pair of fasteners")
+        if role == "fences":
+            if ingot_stock(hand) and paid != {SCREWS: 2}:
+                problems.append(f"{item} needs two sets of screws for metal stock")
+            elif paid not in ({PEG: 2}, {SCREWS: 2}):
+                problems.append(f"{item} needs a matched pair of fasteners")
         if role == "slabs" and (paid != {SAW: 1} or len(stock) != 2 or hand.count != 4):
             problems.append(f"{item} needs a saw and two boards for four slabs")
         for r in routes:

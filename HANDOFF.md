@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-01 · [Fence Joinery](docs/progression/manufacturing.md) · [#3819](https://github.com/cybersicilian/exilecraft/issues/3819).** Metal fences use paired screws at the joints. Powered assembly keeps the stock and yield. Check aluminium on the next combined build.
+
 **2027-01-01 · [Multiblock Operator Goals](docs/progression/advancements.md#operator-goals)** · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793). The Ledger has 345 First Run entries for 70 plan families, 90 installations and the Act 2 Machine Core. All 161 have a success goal. Of the 140 new optional goals, 56 use a direct result, 19 accept a result or a delivered production route, and 65 require a delivered route. Keep shared use independent of building. The 77 advancement tests and 10 wiki tests passed. Java syntax checked only. Run the new operator and broken-route GameTests with the next authorised [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) pass.
 
 **2027-01-01 · [Live Wiki Plans](https://cybersicilian.github.io/exilecraft/multiblocks.html).** [Pages 53213979515](https://github.com/cybersicilian/exilecraft/actions/runs/53213979515) deployed `d364aa677` on `user/Ian`. All 32,659 pages passed. Verified 1,356 links on 528 live pages, 99 filtered links and search for 70 plans and 205 goals.

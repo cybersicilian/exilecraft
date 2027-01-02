@@ -36,14 +36,12 @@ final class DecorativeJoinery {
         }
         if (out.endsWith("_fence")) {
             if (inputs.stream().anyMatch(i -> i.endsWith("_fence"))) return null;
-            if (inputs.stream().anyMatch(i -> i.startsWith("#c:ingots/")))
-                return fasten(r, 4, "minecraft:copper_ingot");
             if (inputs.stream().anyMatch(i -> i.contains("nether_brick")))
                 return fasten(r, 6, MORTAR);
-            // Thread metal mesh, wiring and sheet to their posts with the same stock as the brackets.
-            if (inputs.stream().anyMatch(i -> i.startsWith("#c:plates/") || i.startsWith("#c:wires/")
-                    || i.endsWith("_metal_sheet"))) return fasten(r, 4, metalFastener, metalFastener);
-            return fasten(r, 4, PEG, PEG);
+            boolean metal = inputs.stream().anyMatch(i -> i.startsWith("#c:ingots/") || i.endsWith("_ingot")
+                    || i.startsWith("#c:plates/") || i.startsWith("#c:wires/") || i.endsWith("_wire")
+                    || i.endsWith("_metal_sheet"));
+            return fence(r, metal ? metalFastener : PEG);
         }
         if (out.endsWith("_plank_wall") && inputs.stream().noneMatch(i -> i.endsWith("_wall")))
             return fasten(r, 4, PEG, PEG);
@@ -55,6 +53,22 @@ final class DecorativeJoinery {
                 inputs.stream().noneMatch(i -> i.endsWith("_fence") || i.endsWith("_railing")))
             return fasten(r, 4, PEG, PEG);
         return null;
+    }
+
+    /** A pair of rails meets the posts at the two outside joints. Keep the provider's
+     * stock in order so the powered jig can use the original pattern. */
+    private static JsonObject fence(JsonObject source, String joint) {
+        JsonArray pattern = source.getAsJsonArray("pattern");
+        if (pattern.size() != 2 || !text(pattern.get(0)).matches("\S{3}")
+                || !text(pattern.get(1)).matches("\S{3}"))
+            return fasten(source, 4, joint, joint);
+        JsonObject r = source.deepCopy();
+        String symbol = addPart(r.getAsJsonObject("key"), joint);
+        JsonArray fitted = new JsonArray();
+        fitted.add(pattern.get(0));
+        fitted.add(symbol + " " + symbol);
+        fitted.add(pattern.get(1));
+        return finish(r, fitted, 4);
     }
 
     /** Fill unused cells first. Never displace or discard an ingredient from a full grid. */
@@ -71,15 +85,23 @@ final class DecorativeJoinery {
         for (StringBuilder row : rows) {
             for (int c = 0; c < row.length() && n < parts.length; c++) {
                 if (row.charAt(c) != ' ') continue;
-                String symbol = String.valueOf((char) ('a' + n));
-                while (key.has(symbol)) symbol = String.valueOf((char) (symbol.charAt(0) + 1));
-                key.add(symbol, ingredient(parts[n++]));
-                row.setCharAt(c, symbol.charAt(0));
+                row.setCharAt(c, addPart(key, parts[n++]).charAt(0));
             }
         }
         if (n != parts.length) return null;
         JsonArray pattern = new JsonArray();
         rows.forEach(row -> pattern.add(row.toString()));
+        return finish(r, pattern, limit);
+    }
+
+    private static String addPart(JsonObject key, String part) {
+        char symbol = 'a';
+        while (key.has(String.valueOf(symbol))) symbol++;
+        key.add(String.valueOf(symbol), ingredient(part));
+        return String.valueOf(symbol);
+    }
+
+    private static JsonObject finish(JsonObject r, JsonArray pattern, int limit) {
         r.add("pattern", pattern);
         JsonObject stack = r.getAsJsonObject("result");
         if (stack.has("count") && stack.get("count").getAsInt() > limit) stack.addProperty("count", limit);

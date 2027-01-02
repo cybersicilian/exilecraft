@@ -61,7 +61,7 @@ Macaw’s log stairs use the same wood throughout a batch. The hand recipe adds 
 | Terrace | 3 | 2 | 4 | Assemble 5 |
 | Bulk | 3 | 3 | 4 | Assemble 6 |
 
-A wired fence needs its iron bars on both grids. Mesh panels and sheet metal fences take two sets of screws by hand. In a pack without the screw supplier, two iron nuggets serve as rivets. The Mechanical Crafter seats the joints while keeping the posts, wire, sheet or bars and the same batch size.
+A wired fence needs its iron bars on both grids. Solid metal, mesh and sheet metal fences take two sets of screws by hand. For aluminium, put a rod between two ingots above and below the two outer joints. This gives three sections. In a pack without the screw supplier, two iron nuggets serve as rivets. The Mechanical Crafter seats the joints while keeping the posts, wire, sheet or bars and the same batch size.
 
 ## Suppliers, Consumers and Exceptions
 

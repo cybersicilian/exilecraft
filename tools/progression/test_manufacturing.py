@@ -352,6 +352,22 @@ class StockTest(unittest.TestCase):
             hand["ingredients"].append([part, {"item": board}])
             self.assertTrue(issues(hand, saw=saw))
 
+    def test_metal_fence_needs_two_screw_sets_and_keeps_both_rails(self):
+        fence = "immersiveengineering:alu_fence"
+        stock = ["#c:ingots/aluminum", "#c:rods/aluminum", "#c:ingots/aluminum"] * 2
+        driven = {**grid(fence, 3, *stock), "type": "create:mechanical_crafting"}
+
+        def audit(*fittings):
+            hand = grid(fence, 3, *stock, *fittings)
+            return joinery_routes(fixture([], {"hand": hand, "driven": driven}))[0]
+
+        self.assertFalse(audit("#c:screws", "#c:screws"))
+        self.assertTrue(audit("minecraft:copper_ingot"))
+        self.assertTrue(audit("exile_core:wooden_peg", "exile_core:wooden_peg"))
+        self.assertTrue(audit("#c:screws"))
+        driven["ingredients"].pop()
+        self.assertTrue(audit("#c:screws", "#c:screws"))
+
     def test_assembled_profiles_require_every_original_part(self):
         for product, parts, joints in (
             ("trees:cedar_bulk_stairs", ["trees:cedar_log", "trees:stripped_cedar_log"] * 3,
