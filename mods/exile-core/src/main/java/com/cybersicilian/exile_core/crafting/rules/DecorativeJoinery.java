@@ -59,8 +59,8 @@ final class DecorativeJoinery {
      * stock in order so the powered jig can use the original pattern. */
     private static JsonObject fence(JsonObject source, String joint) {
         JsonArray pattern = source.getAsJsonArray("pattern");
-        if (pattern.size() != 2 || !text(pattern.get(0)).matches("\S{3}")
-                || !text(pattern.get(1)).matches("\S{3}"))
+        if (pattern.size() != 2 || !text(pattern.get(0)).matches("\\S{3}")
+                || !text(pattern.get(1)).matches("\\S{3}"))
             return fasten(source, 4, joint, joint);
         JsonObject r = source.deepCopy();
         String symbol = addPart(r.getAsJsonObject("key"), joint);
