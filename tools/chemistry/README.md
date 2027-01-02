@@ -104,3 +104,11 @@ The 167 source recipes in the metal family and frame stock test exercise conditi
 Run `python3 -B tools/chemistry/capture_mechanisms.py CREATE.jar` against the server provider. Review changes before adding `--write`. The source check overlays progression recipes, exercises 49 routes with reference tags and takes the common retained quantities across alternatives. The saw cuts six shafts from one alloy. Copper, iron and zinc are alternatives in the alloy and no single metal is guaranteed. Live tags and final recipes remain mandatory.
 
 The standard line starts with gold in Act 2 and the screwed line with brass in Act 3. The screwed route yields two mechanisms from one sheet and one cog plus a variable screw. Standard assembly retains its five loops and 120 of 150 success weight. Salvage is one exclusive outcome, including a large cog or up to five iron nuggets. The interrupted workpiece retains the first installed cog common to both routes. Each finished mechanism retains half a cog. Only unit workpieces with ordinary deployment and pressing steps are supported.
+
+## Parts and Mounted Assemblies
+
+The compiler reads branch-specific core recipes, capacitor and workshop overrides, and four Create Addition spool recipes from 1.7.2. Reference tags are for derivation and offline regression tests. The runtime audit still needs actual membership and all alternate providers. Missing routes stay unpriced. A one-for-one timer or logic conversion must return exactly the paid starting stock.
+
+Fixed parts retain the common quantities across all modeled sources. The powered wooden frame uses two sticks per frame. A spool retains one twenty-fourth of two iron sheets and a rod. A wired spool also carries four wires. The 0.10.2 sources include 762 mounted recipes and six optical power receivers absent from main.
+
+Natural stock conventions model a withy as a stick plus nitrogen and resin as an abietic acid unit. A red petal carries red dye stock plus nitrogen. Its flower, tall flower and block pay two, four and nine petals. A corundum cluster contains 512 aluminum oxide units with two aluminum sites replaced by chromium for ruby or iron and titanium for sapphire. These game units need checks against every loaded provider, including alternative natural material conversions.

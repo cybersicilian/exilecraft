@@ -98,7 +98,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
 
-2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 14,766 item and 63 fluid bills in .10.2. Raw vanilla replay flags 32 special recipes including missing live samples. All 27 selected Create ore routes pass with vanilla members. All 250 vanilla stonecutting routes checked offline. Copper and red nether brick retain substrate-first profiles. Unfired mud retains paid dirt stock. Large independent ingredient sets checked per element. Source checks cover 82 woods, 49 Create routes and 167 hardware and frame routes with reference inputs. Require live storage and fluid tags, trim combinations and actual pot face samples. Pending Java compilation and live capture. Recheck other components and unsupported providers before approval.
+2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 15,316 item and 63 fluid bills in .10.2. Raw vanilla replay flags 32 special recipes including missing live samples. All 27 selected Create ore routes pass with vanilla members. All 250 vanilla stonecutting routes checked offline. Copper and red nether brick retain substrate-first profiles. Unfired mud retains paid dirt stock. Large independent ingredient sets checked per element. 416 of 768 mounted and optical routes priced. Source checks cover 82 woods, 49 Create routes and 167 hardware and frame routes with reference inputs. Require live storage and fluid tags, trim combinations and actual pot face samples. Pending Java compilation and live capture. Recheck other components and unsupported providers before approval.
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -369,6 +369,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 13:53 MST** · me · `main` `2103fd1`→`ab39f7c` (1 commit) · `h-0c527b` — 0.10.2 bc4bd841c adds 550 item bills, 416/768 mounted and optical routes pass with reference tags. Both branches pass 50 tests. **Next:** #3889 and #3838 held. Resolve 41 mounted inputs. Review Exo scratch in ~/Documents/Codex/2027-01-02/goal-every-item-in-exilecraft-should/work/lanes for motor, magnetic, coke, ae, special, kits, oritech, dynamic. Test live stacks and recipes. **Decided:** Use lower powered frame cost, resolve logic and timer cycles from paid starts, preserve unresolved alternatives as blockers.
 
 - **2027-01-02 13:53 MST** · me · `main` at `ab39f7c`, no commits · `h-d7ef4c` — Custom tool animations paused on request (#3838) **Next:** Leave disabled until requested. Review kit occlusion and paddle grip before re-enabling (#3838). **Decided:** One switch bypasses work events, paired hands and custom held models. Preserve the code for later.
 

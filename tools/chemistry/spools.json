@@ -1,0 +1,86 @@
+{
+  "spool": {
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+      "P": {
+        "tag": "c:plates/iron"
+      },
+      "R": {
+        "tag": "c:rods/iron"
+      }
+    },
+    "pattern": [
+      "P",
+      "R",
+      "P"
+    ],
+    "result": {
+      "count": 24,
+      "id": "createaddition:spool"
+    }
+  },
+  "gold_spool": {
+    "type": "minecraft:crafting_shaped",
+    "category": "redstone",
+    "key": {
+      "S": {
+        "item": "createaddition:spool"
+      },
+      "W": {
+        "tag": "c:wires/gold"
+      }
+    },
+    "pattern": [
+      " W ",
+      "WSW",
+      " W "
+    ],
+    "result": {
+      "count": 1,
+      "id": "createaddition:gold_spool"
+    }
+  },
+  "electrum_spool": {
+    "type": "minecraft:crafting_shaped",
+    "category": "redstone",
+    "key": {
+      "S": {
+        "item": "createaddition:spool"
+      },
+      "W": {
+        "tag": "c:wires/electrum"
+      }
+    },
+    "pattern": [
+      " W ",
+      "WSW",
+      " W "
+    ],
+    "result": {
+      "count": 1,
+      "id": "createaddition:electrum_spool"
+    }
+  },
+  "copper_spool": {
+    "type": "minecraft:crafting_shaped",
+    "category": "redstone",
+    "key": {
+      "S": {
+        "item": "createaddition:spool"
+      },
+      "W": {
+        "tag": "c:wires/copper"
+      }
+    },
+    "pattern": [
+      " W ",
+      "WSW",
+      " W "
+    ],
+    "result": {
+      "count": 1,
+      "id": "createaddition:copper_spool"
+    }
+  }
+}

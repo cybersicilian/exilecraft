@@ -1636,6 +1636,7 @@
    "garnished:sepia_stem",
    "garnished:stripped_sepia_hyphae",
    "garnished:stripped_sepia_stem",
+   "hexalia:tree_resin",
    "immersive_weathering:charred_log",
    "immersive_weathering:charred_planks",
    "immersiveengineering:sawdust",
@@ -1726,6 +1727,7 @@
    "minecraft:yellow_dye"
   ],
   "C H O Fe": [
+   "exile_core:silo_meter",
    "exile_scp:composer_organ",
    "minecraft:chest_minecart",
    "minecraft:shield",
@@ -1735,6 +1737,10 @@
   ],
   "C H O N": [
    "bloomingnature:cactus_planks",
+   "botania:red_mystical_flower",
+   "botania:red_mystical_petal",
+   "botania:red_petal_block",
+   "botania:red_tall_mystical_flower",
    "chipped:anguished_carved_pumpkin",
    "chipped:anguished_jack_o_lantern",
    "chipped:autumnkin",
@@ -2057,6 +2063,7 @@
    "exile_wilderness:stripped_peach_wood",
    "exile_wilderness:stripped_pear_log",
    "exile_wilderness:stripped_pear_wood",
+   "exile_wilderness:withy",
    "garnished:nut_log",
    "garnished:nut_planks",
    "garnished:nut_wood",
@@ -2592,6 +2599,8 @@
    "exile_core:pear_crate",
    "exile_core:pewen_crate",
    "exile_core:redwood_crate",
+   "exile_core:riddle_mesh",
+   "exile_core:rope_hinge",
    "exile_core:sepia_crate",
    "exile_core:smogstem_crate",
    "exile_core:sorting_crate",
@@ -2607,10 +2616,13 @@
    "exile_core:twilight_oak_crate",
    "exile_core:warped_crafting_stump",
    "exile_core:warped_crate",
+   "exile_core:wattle_door",
    "exile_core:wigglewood_crate",
    "exile_core:willow_crate",
    "exile_core:windspar_crate",
    "exile_core:windswept_crate",
+   "exile_core:wooden_frame",
+   "exile_core:woven_panel",
    "exile_tinkers:cordage",
    "exile_tinkers:plant_fibre",
    "goety:philosophers_mace_inventory",
@@ -2745,6 +2757,7 @@
    "exile_core:clothes/buckled_shoes",
    "exile_core:clothes/hobnail_boots",
    "exile_core:clothes/tool_belt",
+   "exile_core:iron_sifter_mesh",
    "minecraft:crossbow",
    "minecraft:crossbow_pulling_0",
    "minecraft:crossbow_pulling_1",
@@ -2942,6 +2955,7 @@
    "chipped:woven_iron_bars",
    "chipped:zippered_iron_bars",
    "create:chute",
+   "createaddition:spool",
    "createbigcannons:molten_nethersteel",
    "exile_core:iron_bricks",
    "exile_core:iron_foil",
@@ -3092,16 +3106,6 @@
    "undergarden:rogdorium",
    "undergarden:rogdorium_block",
    "undergarden:rogdorium_nugget"
-  ],
-  "Fe C Si O Ag Rs": [
-   "exile_core:fabricator"
-  ],
-  "Fe C Si O Pb K Cu Rs": [
-   "exile_core:atomizer",
-   "exile_core:chemvault"
-  ],
-  "Fe C Si O Pb K Rs": [
-   "exile_core:atom_conduit"
   ],
   "Fe Cu Si O Ar": [
    "exile_core:geiger_counter"
@@ -4033,6 +4037,7 @@
    "chipped:vertical_cut_clay",
    "chipped:vertical_disordered_clay_bricks",
    "chipped:weathered_clay",
+   "exile_core:installation_coke_flue",
    "exile_core:kiln_bricks",
    "exile_core:unfired_axe_head_mould",
    "exile_core:unfired_blade_mould",
@@ -5138,6 +5143,7 @@
    "create:andesite_alloy",
    "create:andesite_alloy_block",
    "create:shaft",
+   "exile_core:mill_runner",
    "minecraft:andesite",
    "minecraft:andesite_slab",
    "minecraft:andesite_stairs",
@@ -9027,6 +9033,7 @@
    "createaddition:bronze_rod",
    "createbigcannons:bronze_block",
    "createbigcannons:bronze_ingot",
+   "exile_core:beater_roll",
    "exile_core:bronze_bars",
    "exile_core:bronze_bricks",
    "exile_core:bronze_chain",
@@ -9132,7 +9139,9 @@
   ],
   "Si O Al Ca C H Fe": [
    "create:encased_fan",
-   "create:mechanical_press"
+   "create:mechanical_press",
+   "exile_core:installation_split_anvil",
+   "exile_core:installation_transfer_pawl"
   ],
   "Fe Cu": [
    "create:fluid_valve"
@@ -9146,6 +9155,299 @@
   ],
   "Cu Zn Fe Si O": [
    "create:smart_chute"
+  ],
+  "Zn C H O Cu Hg S Fg": [
+   "createaddition:capacitor"
+  ],
+  "Cu Fe": [
+   "createaddition:copper_spool"
+  ],
+  "Au Ag Fe": [
+   "createaddition:electrum_spool"
+  ],
+  "Au Fe": [
+   "createaddition:gold_spool"
+  ],
+  "Si O C Pb Pt": [
+   "exile_core:acid_impeller"
+  ],
+  "Fe Cu Hg S Fg C H O": [
+   "exile_core:actuator"
+  ],
+  "Fe C Nl Si O Al Ca Mg": [
+   "exile_core:anchor_yoke"
+  ],
+  "Si O Al Ca Hg S Fg C H Cu": [
+   "exile_core:and_gate",
+   "exile_core:nand_gate",
+   "exile_core:nor_gate",
+   "exile_core:or_gate",
+   "exile_core:xnor_gate",
+   "exile_core:xor_gate"
+  ],
+  "Cu Sn Si O": [
+   "exile_core:annealing_rack"
+  ],
+  "Cu Sn C H O N S Py": [
+   "exile_core:bath_jacket"
+  ],
+  "Cu Hg S Fg Na Ca Al Si O": [
+   "exile_core:blue_signal_wire"
+  ],
+  "Si O Al Ca H Cu Na S Pb": [
+   "exile_core:blue_wire"
+  ],
+  "Cu Zn C H O Si Al Ca N S": [
+   "exile_core:brass_machine_core",
+   "exile_core:brass_machine_frame",
+   "exile_core:brass_power_receiver"
+  ],
+  "Fe C Si O Mg Ca Al": [
+   "exile_core:breaker_jaw"
+  ],
+  "Cu Sn Zn C H O Si Al Ca N S Fe": [
+   "exile_core:bronze_machine_core"
+  ],
+  "Cu Sn Zn C H O Si Al Ca N S": [
+   "exile_core:bronze_machine_frame"
+  ],
+  "Cu Sn Si O Al Ca Zn C H N S Fe": [
+   "exile_core:bronze_mechanical_power_receiver"
+  ],
+  "Cu Sn Fe Zn C H O Si Al Ca N S Hg Fg": [
+   "exile_core:bronze_power_receiver"
+  ],
+  "C H O Si Al Ca Cu Sn Fe": [
+   "exile_core:carcass_trolley",
+   "exile_core:governor_axle"
+  ],
+  "Fe C Si O Al Ca": [
+   "exile_core:cleaving_guide",
+   "exile_core:installation_separator_spindle",
+   "exile_core:tuned_cleaving_guide"
+  ],
+  "Co Cu Sn Zn C H O Si Al Ca N S Fe Hg Fg": [
+   "exile_core:cobalt_machine_core"
+  ],
+  "Co Fe C Cu Sn Zn H O Si Al Ca N S": [
+   "exile_core:cobalt_machine_frame"
+  ],
+  "Co Si O Al Ca Fe C Cu Sn Zn H N S Hg Fg": [
+   "exile_core:cobalt_mechanical_power_receiver"
+  ],
+  "Si O Al Ca H Cu C Pb Co Fe Zn Hg S Fg Sn N": [
+   "exile_core:cobalt_power_receiver"
+  ],
+  "Ag Si O C Pb Rs": [
+   "exile_core:condensing_coil"
+  ],
+  "Si O Al Ca H": [
+   "exile_core:conduit_binder",
+   "exile_core:conduit_binder_composite",
+   "exile_core:conduit_facade",
+   "exile_core:transparent_conduit_facade"
+  ],
+  "Cu Sn Au Ag Zn C H O Hg S Fg": [
+   "exile_core:contact_bank"
+  ],
+  "Ag Si O C Pb Fe": [
+   "exile_core:contact_comb"
+  ],
+  "Cu C H O N S": [
+   "exile_core:copper_sifter_mesh"
+  ],
+  "Cu Fe Sn": [
+   "exile_core:digester_valve"
+  ],
+  "Pt W Py Au Co Fe C Cu Sn Zn H O Si Al Ca N S": [
+   "exile_core:duratium_machine_frame"
+  ],
+  "Si O Hg S Fg Cu C H K N": [
+   "exile_core:faulty_logic_gate_lamp"
+  ],
+  "Cu Hg S Fg C H O N Mg": [
+   "exile_core:green_signal_wire"
+  ],
+  "Si O Al Ca H Cu C N Mg Pb": [
+   "exile_core:green_wire"
+  ],
+  "C H O Si Al Ca Fe": [
+   "exile_core:hammer_trunnion",
+   "exile_core:tuned_hammer_trunnion"
+  ],
+  "C H O Si Al Ca Fe Cu Sn": [
+   "exile_core:installation_barrel_clamp"
+  ],
+  "Cu Si O Al Ca C H Fe": [
+   "exile_core:installation_crank_web"
+  ],
+  "Fe C Si O Al Ca Au Ag": [
+   "exile_core:installation_dredge_gearbox"
+  ],
+  "Si O Al Ca Fe C": [
+   "exile_core:installation_governor_rotor"
+  ],
+  "Fe C Si O Al Ca Ni": [
+   "exile_core:installation_indexing_carriage"
+  ],
+  "Cu C H O Fe": [
+   "exile_core:installation_injector_bell",
+   "exile_core:tuned_silo_meter"
+  ],
+  "Ag Cu Au": [
+   "exile_core:installation_loss_recovery_coil"
+  ],
+  "Cu Sn Si O Al Ca Fe": [
+   "exile_core:installation_rifling_chuck"
+  ],
+  "Si O Al Ca C H N S": [
+   "exile_core:installation_sail_boss",
+   "exile_core:primitive_power_receiver"
+  ],
+  "Cu Si O Al Ca Zn": [
+   "exile_core:installation_steam_eccentric"
+  ],
+  "Cu Si O C H Al": [
+   "exile_core:installation_tank_hoop"
+  ],
+  "Fe Al Si O C H N S Py": [
+   "exile_core:installation_tuyere_liner"
+  ],
+  "Si O Al Ca Cu Sn C H": [
+   "exile_core:installation_vault_runner"
+  ],
+  "Fe C H O Si Al Ca": [
+   "exile_core:jaw_bearing",
+   "exile_core:tuned_jaw_bearing"
+  ],
+  "Si O C Pb": [
+   "exile_core:lead_glass"
+  ],
+  "Cu Sn Al Si O": [
+   "exile_core:lehr_damper",
+   "exile_core:tuned_lehr_damper"
+  ],
+  "Si O Hg S Fg Cu C H": [
+   "exile_core:logic_gate_lamp"
+  ],
+  "Si O Al Ca C H Fe N S": [
+   "exile_core:loom_heddle",
+   "exile_core:tuned_loom_heddle"
+  ],
+  "Cu Zn Si O Al Ca C H N S": [
+   "exile_core:mechanical_power_receiver"
+  ],
+  "Si O Al Ca C H Cu Sn Fe": [
+   "exile_core:milk_manifold"
+  ],
+  "Cu Sn Ag Si O Al Ca Nl": [
+   "exile_core:pearl_cradle"
+  ],
+  "C H O N S Si Al Ca": [
+   "exile_core:primitive_machine_frame"
+  ],
+  "C H O Si Al Ca N S": [
+   "exile_core:primitive_mechanical_power_receiver"
+  ],
+  "Si O Al Ca C H Cu Sn": [
+   "exile_core:pulp_cam"
+  ],
+  "Fe Cu C Si O Al Ca": [
+   "exile_core:quench_cam"
+  ],
+  "Fe C Cu": [
+   "exile_core:quench_nozzle",
+   "exile_core:tuned_quench_nozzle"
+  ],
+  "Cu Hg S Fg C H O": [
+   "exile_core:red_signal_wire",
+   "exile_core:yellow_signal_wire"
+  ],
+  "Si O Al Ca H Cu C Pb": [
+   "exile_core:red_wire",
+   "exile_core:yellow_wire"
+  ],
+  "Si O C Pb Fe H N S Py Al Ca Nl": [
+   "exile_core:retort_throat"
+  ],
+  "Al O Cr": [
+   "exile_core:ruby_rod"
+  ],
+  "Ag Cu Zn Si O Fe C Pb": [
+   "exile_core:sample_prism"
+  ],
+  "Al Fe Ti O": [
+   "exile_core:sapphire_glass",
+   "exile_core:sapphire_glass_pane",
+   "quark:blue_corundum_cluster"
+  ],
+  "C H O Si Al Ca Cu Sn": [
+   "exile_core:saw_arbor"
+  ],
+  "Fe C Cu Sn Si O Al Ca H": [
+   "exile_core:scrubber_drum"
+  ],
+  "Si O C Pb Ag H Pt": [
+   "exile_core:solar_collector"
+  ],
+  "Fe C Cu Sn Zn H O Si Al Ca N S": [
+   "exile_core:steel_machine_frame"
+  ],
+  "Fe C Si O Al Ca Cu Sn Zn H N S": [
+   "exile_core:steel_mechanical_power_receiver"
+  ],
+  "Si O Al Ca H Cu C Pb Fe Sn Zn N S Hg Fg": [
+   "exile_core:steel_power_receiver"
+  ],
+  "Si O Al Ca Cu Sn": [
+   "exile_core:stone_feed_bed"
+  ],
+  "Si O Al Ca Hg S Fg Cu C H": [
+   "exile_core:timer_1s",
+   "exile_core:timer_3s",
+   "exile_core:timer_5s"
+  ],
+  "Cu Sn C H O Si Al Ca Fe": [
+   "exile_core:tuned_carcass_trolley"
+  ],
+  "Ag Cu Sn Au Zn C H O Hg S Fg": [
+   "exile_core:tuned_contact_bank"
+  ],
+  "Cu Sn Fe": [
+   "exile_core:tuned_digester_valve"
+  ],
+  "Cu Sn Si O Al Ca C H Fe": [
+   "exile_core:tuned_milk_manifold"
+  ],
+  "Cu Sn Si O Al Ca C H": [
+   "exile_core:tuned_pulp_cam"
+  ],
+  "Cu Sn C H O Si Al Ca": [
+   "exile_core:tuned_saw_arbor"
+  ],
+  "Cu Sn Si O Al Ca": [
+   "exile_core:tuned_stone_feed_bed"
+  ],
+  "Pb Si O C Pt Al Ca Nl": [
+   "exile_core:vacuum_trap"
+  ],
+  "Si O Fe S C H Cu Sn Zn": [
+   "exile_core:winnowing_fan"
+  ],
+  "Al Cr O": [
+   "quark:red_corundum_cluster"
+  ],
+  "Fe C Cu Sn Zn H O Si Al Ca N S Pb Rs": [
+   "exile_core:atomizer"
+  ],
+  "Si O Rs Fe C Cu Sn Zn H Al Ca N S Ag": [
+   "exile_core:fabricator"
+  ],
+  "Si O Rs Fe C Cu Sn Zn H Al Ca N S Pb": [
+   "exile_core:chemvault"
+  ],
+  "Si O Rs C Pb Fe": [
+   "exile_core:atom_conduit"
   ]
  },
  "estimates": {
@@ -9258,12 +9560,6 @@
   "Ag C H O N S Sn Si Fe Hg Fg": [
    "exile_core:installation_virtual_bus"
   ],
-  "Ag Cu Au": [
-   "exile_core:installation_loss_recovery_coil"
-  ],
-  "Ag Cu Sn Au Zn C H O Hg S Fg": [
-   "exile_core:tuned_contact_bank"
-  ],
   "Ag Fe C Rs": [
    "exile_tinkers:cast_no_shadows"
   ],
@@ -9294,14 +9590,10 @@
   "Ag Pb Si O C H S": [
    "exile_core:tuned_ion_grid"
   ],
-  "Ag Pb Si O Fe C": [
-   "exile_core:contact_comb"
-  ],
   "Ag Pb Si O Hg S Fg": [
    "exile_core:laser_pulser"
   ],
   "Ag Pb Si O Rs": [
-   "exile_core:condensing_coil",
    "exile_core:tuned_catalyst_window"
   ],
   "Ag Si O": [
@@ -9423,7 +9715,6 @@
    "quark:yellow_corundum"
   ],
   "Al O Cr": [
-   "exile_core:ruby_rod",
    "garnished:flaming_ruby_hatchet",
    "garnished:nether_ruby_hatchet",
    "garnished:ruby_hatchet"
@@ -9451,10 +9742,6 @@
   ],
   "Al O Fe Ti C H N": [
    "mysticalagriculture:sapphire_crop"
-  ],
-  "Al O Fe Ti Si": [
-   "exile_core:sapphire_glass",
-   "exile_core:sapphire_glass_pane"
   ],
   "Al O Fe Ti Si Pt W Au Py Mg Nl C H Hg S Fg Cu": [
    "exile_core:duratium_mounted_yard_spring_house"
@@ -10623,7 +10910,6 @@
    "electrodynamics:coalcoke",
    "electrodynamics:coalgenerator",
    "exile_commons:diamond_bead_pile",
-   "exile_core:installation_coke_flue",
    "exile_core:loose_coal",
    "fossilslegacy:ancient_boots_diamond_trim",
    "fossilslegacy:ancient_chestplate_diamond_trim",
@@ -11564,7 +11850,6 @@
    "exile_compat:track_willow",
    "exile_core:alpine_birch_branch",
    "exile_core:ancient_branch",
-   "exile_core:and_gate",
    "exile_core:arolla_pine_branch",
    "exile_core:artificers_bestiary_flat",
    "exile_core:artificers_bestiary_open",
@@ -11633,11 +11918,8 @@
    "exile_core:maple_sap_tap",
    "exile_core:marsh_branch",
    "exile_core:mushgloom_branch",
-   "exile_core:nand_gate",
-   "exile_core:nor_gate",
    "exile_core:note",
    "exile_core:olive_branch",
-   "exile_core:or_gate",
    "exile_core:overgrown_willow_branch",
    "exile_core:palm_branch",
    "exile_core:pantry_basket",
@@ -11729,12 +12011,9 @@
    "exile_core:wigglewood_branch",
    "exile_core:windswept_branch",
    "exile_core:wood_tar",
-   "exile_core:wooden_frame",
    "exile_core:wooden_input_hatch",
    "exile_core:wooden_operator_panel",
    "exile_core:wooden_output_hatch",
-   "exile_core:xnor_gate",
-   "exile_core:xor_gate",
    "exile_frontier:amberwax",
    "exile_frontier:bellwood_billet",
    "exile_frontier:falconers_post",
@@ -12087,7 +12366,6 @@
    "hexalia:stripped_cottonwood_wood",
    "hexalia:stripped_willow_log",
    "hexalia:stripped_willow_wood",
-   "hexalia:tree_resin",
    "hexalia:willow_boat",
    "hexalia:willow_button",
    "hexalia:willow_chest_boat",
@@ -14137,7 +14415,6 @@
    "exile_core:bayberry_fruit",
    "exile_core:bayberry_sapling",
    "exile_core:bayberry_seed",
-   "exile_core:beater_roll",
    "exile_core:blood_mushroom_branch",
    "exile_core:blood_mushroom_cap",
    "exile_core:blood_mushroom_cap_center",
@@ -16062,7 +16339,6 @@
    "exile_core:hummingbird_egg",
    "exile_core:kingfisher_egg",
    "exile_core:larder",
-   "exile_core:milk_manifold",
    "exile_core:milking_parlour_emblem",
    "exile_core:parrot_egg",
    "exile_core:pelican_egg",
@@ -16080,7 +16356,6 @@
    "exile_core:sunbird_egg",
    "exile_core:thrush_egg",
    "exile_core:toucan_egg",
-   "exile_core:tuned_milk_manifold",
    "exile_core:twig_albatross_nest",
    "exile_core:twig_alexsmobs_emu_nest",
    "exile_core:twig_arborix_nest",
@@ -17324,7 +17599,6 @@
    "exile_core:gazelle_fur",
    "exile_core:hide_glue",
    "exile_core:hoof",
-   "exile_core:installation_crank_web",
    "exile_core:leaching_tub",
    "exile_core:lure",
    "exile_core:menders_cap",
@@ -17356,20 +17630,16 @@
    "exile_core:primitive_mounted_yard_teleporter_pad",
    "exile_core:primitive_signal_interface",
    "exile_core:refectory_table",
-   "exile_core:riddle_mesh",
    "exile_core:rocker_box",
    "exile_core:rod_holder",
-   "exile_core:rope_hinge",
    "exile_core:rumble_sac",
    "exile_core:sepia_wart",
    "exile_core:silk_line",
    "exile_core:sinew_sling",
    "exile_core:spun_web",
    "exile_core:trackers_nosegay",
-   "exile_core:wattle_door",
    "exile_core:wattle_window",
    "exile_core:whole_game",
-   "exile_core:woven_panel",
    "exile_core:zebra_tail_hair",
    "exile_frontier:amp_eel_organ",
    "exile_frontier:court_flag",
@@ -18349,9 +18619,6 @@
    "createframed:cardboard_window",
    "exile_core:gene_swab"
   ],
-  "C H O N S Si Al Ca": [
-   "exile_core:primitive_machine_frame"
-  ],
   "C H O N S Si Al Ca Na": [
    "pamhc2foodextended:cookedtofeakitem"
   ],
@@ -18365,9 +18632,6 @@
    "exile_core:primitive_mounted_yard_evaporation_tower",
    "exile_core:primitive_mounted_yard_trip_hammer_forge",
    "simulated:white_symmetric_sail"
-  ],
-  "C H O N S Si Al Ca Na Zn Fe Au": [
-   "exile_core:loom_heddle"
   ],
   "C H O N S Si Ca P": [
    "tconstruct:zoom"
@@ -18643,7 +18907,6 @@
   ],
   "C H O Si Al Ca Na Zn": [
    "exile_core:primitive_generator_module",
-   "exile_core:primitive_mechanical_power_receiver",
    "exile_core:primitive_mounted_installation_split_anvil",
    "exile_core:primitive_mounted_yard_catalytic_plant",
    "exile_core:primitive_mounted_yard_fusion_reactor",
@@ -18780,7 +19043,6 @@
   ],
   "C H O Si Al Ca Na Zn N S": [
    "exile_core:hand_crank",
-   "exile_core:installation_sail_boss",
    "exile_core:primitive_mounted_biogas_digester_bay_governor",
    "exile_core:primitive_mounted_catalytic_plant_bridge_governor",
    "exile_core:primitive_mounted_charge_acceptor",
@@ -18855,7 +19117,6 @@
    "decocraft:table_lamp_tall_pink_on",
    "decocraft:table_lamp_tall_white_on",
    "decocraft:table_lamp_white_on",
-   "exile_core:faulty_logic_gate_lamp",
    "fairylights:candle_lantern_light"
   ],
   "C H O Si Cu Au": [
@@ -19049,8 +19310,6 @@
    "decocraft:mailbox_lime_open",
    "decocraft:pendant_lamp_lime_on",
    "decocraft:school_desk_open_lime",
-   "exile_core:installation_barrel_clamp",
-   "exile_core:pearl_cradle",
    "exile_core:pearl_separator",
    "exile_core:tuned_pearl_separator",
    "exile_frontier:warden_carapace",
@@ -19586,12 +19845,8 @@
    "exile_core:cobalt_generator_module",
    "exile_core:cobalt_hand_crank",
    "exile_core:cobalt_input_hatch",
-   "exile_core:cobalt_machine_core",
-   "exile_core:cobalt_machine_frame",
-   "exile_core:cobalt_mechanical_power_receiver",
    "exile_core:cobalt_operator_panel",
    "exile_core:cobalt_output_hatch",
-   "exile_core:cobalt_power_receiver",
    "exile_core:cobalt_processing_upgrade",
    "exile_core:cobalt_signal_interface",
    "exile_core:cobalt_speed_upgrade",
@@ -19679,7 +19934,6 @@
    "electrodynamics:wiresilver",
    "electrodynamics:wiresuperconductive",
    "electrodynamics:wiretin",
-   "exile_core:copper_sifter_mesh",
    "exile_core:loose_copper",
    "exile_tinkers:coil_sling",
    "exile_tinkers:fitting_copper_socket",
@@ -20208,9 +20462,6 @@
    "create_high_seas:seaglide",
    "exile_core:installation_ignition_tower"
   ],
-  "Cu Fe Si O Al Ca Na Zn C H": [
-   "exile_core:tuned_silo_meter"
-  ],
   "Cu Fe Si O Au C Hg S Fg Py Rs": [
    "draconicevolution:energy_transfuser"
   ],
@@ -20350,9 +20601,6 @@
   "Cu Si O Al Fe Mg Ca C H": [
    "exile_core:bench_vise"
   ],
-  "Cu Si O C H": [
-   "exile_core:installation_tank_hoop"
-  ],
   "Cu Si O Fe Al Ca Na Zn C H N S": [
    "exile_frontier:harmonizer"
   ],
@@ -20397,17 +20645,12 @@
    "exile_core:bronze_generator_module",
    "exile_core:bronze_hand_crank",
    "exile_core:bronze_input_hatch",
-   "exile_core:bronze_machine_core",
-   "exile_core:bronze_machine_frame",
-   "exile_core:bronze_mechanical_power_receiver",
    "exile_core:bronze_operator_panel",
    "exile_core:bronze_output_hatch",
-   "exile_core:bronze_power_receiver",
    "exile_core:bronze_processing_upgrade",
    "exile_core:bronze_signal_interface",
    "exile_core:bronze_speed_upgrade",
    "exile_core:bronze_yield_upgrade",
-   "exile_core:installation_injector_bell",
    "exile_frontier:bell_jack",
    "exile_frontier:bell_mould",
    "exile_frontier:bell_spout",
@@ -20439,8 +20682,6 @@
    "exile_core:bronze_optical_power_receiver"
   ],
   "Cu Sn Al Si O": [
-   "exile_core:lehr_damper",
-   "exile_core:tuned_lehr_damper",
    "molten_metals:molten_bronze_ceramic_ingot_mold"
   ],
   "Cu Sn Al Si O C H Ca Na Zn": [
@@ -20460,9 +20701,6 @@
   ],
   "Cu Sn Al Si O Zn Ca Na C H": [
    "exile_core:brass_mounted_trim_lehr_damper"
-  ],
-  "Cu Sn Au Ag Zn C H O Hg S Fg": [
-   "exile_core:contact_bank"
   ],
   "Cu Sn C H O N": [
    "mysticalagriculture:bellbronze_crop",
@@ -20486,10 +20724,6 @@
    "exile_core:bronze_mounted_upgrade_rack",
    "exile_core:bronze_mounted_windmill_tower_governor"
   ],
-  "Cu Sn C H O Si Al Ca Na Zn Fe": [
-   "exile_core:carcass_trolley",
-   "exile_core:tuned_carcass_trolley"
-  ],
   "Cu Sn C H O Si Al Ca Na Zn N Fe": [
    "exile_core:bronze_mounted_efficiency_regulator"
   ],
@@ -20498,9 +20732,7 @@
   ],
   "Cu Sn Fe": [
    "exile_core:bronze_mounted_gas_wash_plant_bridge_governor",
-   "exile_core:bronze_mounted_yard_rbmk",
-   "exile_core:digester_valve",
-   "exile_core:tuned_digester_valve"
+   "exile_core:bronze_mounted_yard_rbmk"
   ],
   "Cu Sn Fe C Ni Si O Rs H N S U Au Ag": [
    "exile_core:grounding_braid"
@@ -20534,9 +20766,6 @@
   "Cu Sn Fe Si O Al Ca Na Zn C H N S": [
    "exile_core:bronze_mounted_windmill_bay_governor"
   ],
-  "Cu Sn Si O": [
-   "exile_core:annealing_rack"
-  ],
   "Cu Sn Si O Al Ca Na Zn": [
    "exile_core:bronze_mounted_upgrade_conduit"
   ],
@@ -20546,11 +20775,7 @@
   "Cu Sn Si O Al Ca Na Zn C H": [
    "exile_core:bronze_mounted_speed_drive",
    "exile_core:bronze_mounted_yard_grain_silo",
-   "exile_core:gearwork_kit",
-   "exile_core:pulp_cam",
-   "exile_core:saw_arbor",
-   "exile_core:tuned_pulp_cam",
-   "exile_core:tuned_saw_arbor"
+   "exile_core:gearwork_kit"
   ],
   "Cu Sn Si O Al Ca Na Zn C H Hg S Fg N Fe": [
    "exile_core:bronze_mounted_yard_rift_stabilizer"
@@ -20560,7 +20785,6 @@
    "exile_core:bronze_mounted_yard_daylight_breeder"
   ],
   "Cu Sn Si O Al Ca Na Zn Fe": [
-   "exile_core:installation_rifling_chuck",
    "exile_core:lathe_spindle",
    "exile_core:tuned_lathe_spindle"
   ],
@@ -20577,9 +20801,6 @@
    "tconstruct:amethyst_bronze",
    "tconstruct:fireprimer",
    "tconstruct:molten_amethyst_bronze"
-  ],
-  "Cu Sn Si O Fe Mg": [
-   "exile_core:bath_jacket"
   ],
   "Cu Sn Si O Hg S Fg Fe Rs C": [
    "voltaic:upgradeimprovedsolarcell"
@@ -20625,12 +20846,9 @@
    "exile_core:brass_input_hatch",
    "exile_core:brass_kit",
    "exile_core:brass_lock",
-   "exile_core:brass_machine_core",
-   "exile_core:brass_machine_frame",
    "exile_core:brass_mounted_installation_resistance_bank",
    "exile_core:brass_mounted_yard_rbmk",
    "exile_core:brass_output_hatch",
-   "exile_core:brass_power_receiver",
    "exile_core:brass_processing_upgrade",
    "exile_core:brass_speed_upgrade",
    "exile_core:brass_yield_upgrade",
@@ -20809,8 +21027,7 @@
    "exile_core:brass_mounted_deep_bore_bridge_governor",
    "exile_core:brass_mounted_installation_split_anvil",
    "exile_core:brass_mounted_yard_trip_hammer_forge",
-   "exile_core:drive_pulley",
-   "exile_core:mechanical_power_receiver"
+   "exile_core:drive_pulley"
   ],
   "Cu Zn Si O Al Ca Na C": [
    "dndecor:cyan_flywheel"
@@ -21069,7 +21286,6 @@
    "exile_core:formed_part",
    "exile_core:installation_chaos_cage",
    "exile_core:iron_lock",
-   "exile_core:iron_sifter_mesh",
    "exile_core:loose_iron",
    "exile_frontier:archon_key",
    "exile_frontier:chiavellite_ingot",
@@ -21583,9 +21799,6 @@
   "Fe Al Si O C Cu": [
    "light_bulb_addon_create_crafts_and__addions:fuse_125a"
   ],
-  "Fe Al Si O Mg": [
-   "exile_core:installation_tuyere_liner"
-  ],
   "Fe Al Si O Ti Au Rs Hg S Fg C Na Ca": [
    "electrodynamics:reinforcedalloyer"
   ],
@@ -21727,11 +21940,8 @@
    "exile_core:steel_hand_crank",
    "exile_core:steel_input_hatch",
    "exile_core:steel_lock",
-   "exile_core:steel_machine_frame",
-   "exile_core:steel_mechanical_power_receiver",
    "exile_core:steel_operator_panel",
    "exile_core:steel_output_hatch",
-   "exile_core:steel_power_receiver",
    "exile_core:steel_signal_interface",
    "exile_frontier:casting_ladle",
    "exile_frontier:feed_chute",
@@ -22043,8 +22253,6 @@
    "electrodynamics:downgradetransformer",
    "electrodynamics:upgradetransformer",
    "exile_core:installation_resistance_bank",
-   "exile_core:quench_nozzle",
-   "exile_core:tuned_quench_nozzle",
    "immersiveengineering:armor_steel_boots_copper_trim",
    "immersiveengineering:armor_steel_chestplate_copper_trim",
    "immersiveengineering:armor_steel_helmet_copper_trim",
@@ -22296,7 +22504,6 @@
    "electrodynamics:thermoelectricgenerator"
   ],
   "Fe C Cu Si O Al Ca Na Zn": [
-   "exile_core:quench_cam",
    "exile_core:steel_mounted_yard_sintering_furnace",
    "immersiveengineering:sample_drill"
   ],
@@ -22355,9 +22562,6 @@
   ],
   "Fe C Cu Sn Si O Al Ca Na Zn H": [
    "exile_core:bronze_mounted_trim_quench_nozzle"
-  ],
-  "Fe C Cu Sn Si O Al Ca Na Zn H Au": [
-   "exile_core:scrubber_drum"
   ],
   "Fe C Cu Sn Si O Rs Hg S Fg": [
    "electrodynamics:mineralcrusher"
@@ -22790,9 +22994,6 @@
   "Fe C H O N S Rs": [
    "chiselsandbits:measuring_tape"
   ],
-  "Fe C H O N S Si Al Ca Na Zn Au": [
-   "exile_core:tuned_loom_heddle"
-  ],
   "Fe C H O N S Sn Si Cu Al Ca Na Zn": [
    "exile_core:installation_tracking_inverter"
   ],
@@ -22815,16 +23016,12 @@
    "railways:semaphore"
   ],
   "Fe C H O Si Al Ca Na Zn": [
-   "exile_core:jaw_bearing",
    "exile_core:primitive_mounted_trim_jaw_bearing",
    "exile_core:steel_mounted_trim_jaw_bearing",
-   "exile_core:steel_mounted_windmill_tower_governor",
-   "exile_core:tuned_jaw_bearing"
+   "exile_core:steel_mounted_windmill_tower_governor"
   ],
   "Fe C H O Si Al Ca Na Zn Au": [
-   "exile_core:hammer_trunnion",
-   "exile_core:steel_mounted_efficiency_regulator",
-   "exile_core:tuned_hammer_trunnion"
+   "exile_core:steel_mounted_efficiency_regulator"
   ],
   "Fe C H O Si Al Ca Na Zn Au P": [
    "exile_core:primitive_mounted_trim_reclamation_auger",
@@ -22850,8 +23047,7 @@
    "exile_core:brass_mounted_trim_jaw_bearing"
   ],
   "Fe C H O Si Al Ca Na Zn Cu Sn": [
-   "exile_core:bronze_mounted_trim_jaw_bearing",
-   "exile_core:governor_axle"
+   "exile_core:bronze_mounted_trim_jaw_bearing"
   ],
   "Fe C H O Si Al Ca Na Zn Hg S Fg Au Nl P": [
    "draconicevolution:grinder"
@@ -22913,9 +23109,6 @@
   ],
   "Fe C Nl H O N P S": [
    "draconicevolution:reactor_prt_stab_frame"
-  ],
-  "Fe C Nl Si O Al Ca Mg": [
-   "exile_core:anchor_yoke"
   ],
   "Fe C Pb": [
    "hbm:rbmk_blank",
@@ -23321,17 +23514,13 @@
    "hbm:rbmk_az5"
   ],
   "Fe C Si O Al Ca Na Zn": [
-   "exile_core:installation_separator_spindle",
    "exile_core:planter_carriage",
-   "exile_core:tuned_cleaving_guide",
    "exile_core:tuned_planter_carriage"
   ],
   "Fe C Si O Al Ca Na Zn Au Ag": [
-   "exile_core:installation_dredge_gearbox",
    "immersiveengineering:heavy_engineering"
   ],
   "Fe C Si O Al Ca Na Zn H": [
-   "exile_core:installation_split_anvil",
    "exile_core:steel_mounted_speed_drive"
   ],
   "Fe C Si O Al Ca Na Zn H Au": [
@@ -23346,9 +23535,6 @@
   ],
   "Fe C Si O Al Ca Na Zn H N S": [
    "exile_core:steel_mounted_windmill_bay_governor"
-  ],
-  "Fe C Si O Al Ca Na Zn Ni": [
-   "exile_core:installation_indexing_carriage"
   ],
   "Fe C Si O Al Ca Na Zn P Cu H Hg S Fg": [
    "exile_core:drill_coupling"
@@ -23376,9 +23562,6 @@
   ],
   "Fe C Si O Mg Au Rs Hg S Fg Na Ca Al H": [
    "voltaic:upgradesilktouch"
-  ],
-  "Fe C Si O Mg Ca": [
-   "exile_core:breaker_jaw"
   ],
   "Fe C Si O Pb S Ag H N": [
    "electrodynamics:tanksteel"
@@ -24243,9 +24426,6 @@
   "Fe Hg S Fg Cu": [
    "immersiveengineering:rs_engineering"
   ],
-  "Fe Hg S Fg Cu Rs": [
-   "exile_core:actuator"
-  ],
   "Fe Hg S Fg Cu Rs C Si O Al Ca Na Zn": [
    "exile_core:steel_mounted_installation_split_anvil"
   ],
@@ -24419,9 +24599,6 @@
   ],
   "Fe Si O Al Ca Na Zn C Cu Sn Hg S Fg": [
    "exile_core:steel_mounted_yard_cloning_vat"
-  ],
-  "Fe Si O Al Ca Na Zn C H": [
-   "exile_core:silo_meter"
   ],
   "Fe Si O Al Ca Na Zn C H Au": [
    "exile_core:installation_launch_gantry",
@@ -24641,7 +24818,6 @@
    "exile_core:installation_plasma_tuyere",
    "exile_core:installation_stellar_bottle",
    "exile_core:installation_stellar_spindle",
-   "exile_core:solar_collector",
    "exile_core:star_kit",
    "exile_frontier:star_glaze",
    "exile_frontier:starborn_plate",
@@ -24698,7 +24874,6 @@
    "exile_core:cloud_fly",
    "exile_core:frostspine_bloom",
    "exile_core:installation_frost_throat",
-   "exile_core:installation_steam_eccentric",
    "exile_core:rain_cistern",
    "exile_core:rainleaf_bloom",
    "exile_frontier:frostmaw_core",
@@ -24892,7 +25067,6 @@
   "H S O": [
    "electrodynamics:battery",
    "electrodynamics:batterybox",
-   "exile_core:acid_impeller",
    "hbm:abm_battery",
    "minetorio:battery",
    "minetorio:battery_equipment",
@@ -24962,12 +25136,6 @@
   "Hg S Fg Cu Py Fe Si O Au C": [
    "draconicevolution:particle_generator"
   ],
-  "Hg S Fg Cu Rs": [
-   "exile_core:blue_signal_wire",
-   "exile_core:green_signal_wire",
-   "exile_core:red_signal_wire",
-   "exile_core:yellow_signal_wire"
-  ],
   "Hg S Fg Cu Rs Zn": [
    "exile_core:signal_interface"
   ],
@@ -25004,11 +25172,6 @@
   ],
   "Hg S Fg Si O Al Ca": [
    "betterfishtanks:structure_cave_stone_redstone_block"
-  ],
-  "Hg S Fg Si O Al Ca Cu Rs": [
-   "exile_core:timer_1s",
-   "exile_core:timer_3s",
-   "exile_core:timer_5s"
   ],
   "Hg S Fg Si O Al Ca Na": [
    "betterfishtanks:structure_cave_andesite_redstone_block",
@@ -25816,9 +25979,6 @@
   "Nl Si O Al Ca C H N": [
    "mysticalagriculture:end_agglomeratio"
   ],
-  "Nl Si O Al Ca Pb Fe C Mg": [
-   "exile_core:retort_throat"
-  ],
   "Nl Si O C H N": [
    "mysticalagriculture:gravitite_crop",
    "mysticalagriculture:gravitite_seeds"
@@ -25921,9 +26081,6 @@
   "Pb Si O C H S": [
    "exile_core:ion_grid"
   ],
-  "Pb Si O Cu Zn Ag Fe": [
-   "exile_core:sample_prism"
-  ],
   "Pb Si O Fe Hg S Fg Cu Py Au C": [
    "exile_core:installation_field_vane"
   ],
@@ -25932,9 +26089,6 @@
   ],
   "Pb Si O Ni Rs C H N S Sn Fe U Au Ag Cu Hg Fg Nl He": [
    "exile_core:installation_entanglement_frame"
-  ],
-  "Pb Si O Pt Nl Al Ca": [
-   "exile_core:vacuum_trap"
   ],
   "Pb Si O Rs": [
    "exile_core:catalyst_window"
@@ -26006,7 +26160,6 @@
    "exile_core:duratium_generator_module",
    "exile_core:duratium_hand_crank",
    "exile_core:duratium_input_hatch",
-   "exile_core:duratium_machine_frame",
    "exile_core:duratium_mechanical_power_receiver",
    "exile_core:duratium_operator_panel",
    "exile_core:duratium_output_hatch",
@@ -27926,9 +28079,7 @@
    "exile_core:dew_cairn",
    "exile_core:hearth_pebble",
    "exile_core:spalling_stone",
-   "exile_core:stone_feed_bed",
    "exile_core:stoneworks_yard_emblem",
-   "exile_core:tuned_stone_feed_bed",
    "exile_frontier:bruised_stone",
    "exile_frontier:carved_stone",
    "exile_frontier:casting_stone",
@@ -28312,7 +28463,6 @@
   "Si O Al Ca Na Zn": [
    "create_train_parts:pole",
    "exile_core:installation_grinding_hub",
-   "exile_core:mill_runner",
    "pantographsandwires:insulator_green"
   ],
   "Si O Al Ca Na Zn C H": [
@@ -28321,7 +28471,6 @@
    "exile_core:primitive_mounted_speed_drive",
    "exile_core:primitive_mounted_windmill_tower_governor",
    "exile_core:primitive_mounted_yard_windmill",
-   "exile_core:primitive_power_receiver",
    "offroad:small_tire"
   ],
   "Si O Al Ca Na Zn C H Co Fe Cu N": [
@@ -28481,9 +28630,6 @@
    "mysticalagriculture:andesite_alloy_crop",
    "mysticalagriculture:andesite_alloy_seeds"
   ],
-  "Si O Al Ca Na Zn C H N Fe Cu": [
-   "exile_core:installation_transfer_pawl"
-  ],
   "Si O Al Ca Na Zn C H N Mg": [
    "exile_core:primitive_mounted_capacity_bin",
    "exile_core:primitive_mounted_installation_indexing_carriage",
@@ -28595,8 +28741,7 @@
   "Si O Al Ca Na Zn Cu Sn C H": [
    "exile_core:bronze_mounted_trim_stone_feed_bed",
    "exile_core:bronze_mounted_upgrade_distributor",
-   "exile_core:bronze_mounted_yard_windmill",
-   "exile_core:installation_vault_runner"
+   "exile_core:bronze_mounted_yard_windmill"
   ],
   "Si O Al Ca Na Zn Cu Sn C H N Fe": [
    "exile_core:bronze_mounted_yard_greenhouse"
@@ -28650,9 +28795,6 @@
    "createcasing:refined_radiance_mechanical_harvester",
    "extendedwrenches:wrench_handle_augment",
    "pantographsandwires:cantilever_green"
-  ],
-  "Si O Al Ca Na Zn Fe C": [
-   "exile_core:installation_governor_rotor"
   ],
   "Si O Al Ca Na Zn Fe C Au Cu": [
    "exile_core:steel_mounted_yard_greenhouse"
@@ -29359,9 +29501,6 @@
   "Si O Fe Al Mg": [
    "betterfishtanks:structure_cave_deepslate_amethyst_block"
   ],
-  "Si O Fe C Al Ca Na Zn": [
-   "exile_core:cleaving_guide"
-  ],
   "Si O Fe C Al Ca Na Zn Co H N": [
    "exile_core:cobalt_mounted_trim_cleaving_guide"
   ],
@@ -29495,9 +29634,6 @@
   ],
   "Si O Hg S Fg": [
    "alexsmobs:gustmaker"
-  ],
-  "Si O Hg S Fg Cu Rs": [
-   "exile_core:logic_gate_lamp"
   ],
   "Si O Hg S Fg Fe Cu": [
    "electrodynamics:solarpanelplate"
@@ -29639,13 +29775,9 @@
    "exile_core:duratium_mounted_trim_ion_grid"
   ],
   "Si O Px": [
-   "exile_core:conduit_binder",
-   "exile_core:conduit_binder_composite",
-   "exile_core:conduit_facade",
    "exile_core:cryogenic_conduit",
    "exile_core:hardened_conduit_facade",
    "exile_core:insulated_conduit",
-   "exile_core:transparent_conduit_facade",
    "exile_core:transparent_hardened_conduit_facade",
    "exile_tinkers:fitting_adept_conduit",
    "exile_tinkers:fitting_apprentice_conduit",
@@ -29670,12 +29802,6 @@
   "Si O Px Al H C N P S Cu Sn": [
    "apothic_enchanting:infused_seashelf",
    "apothic_enchanting:seashelf"
-  ],
-  "Si O Px Cu Rs Pb": [
-   "exile_core:blue_wire",
-   "exile_core:green_wire",
-   "exile_core:red_wire",
-   "exile_core:yellow_wire"
   ],
   "Si O Px Cu Rs Pb Co C H Al Ca Na Zn Fe N": [
    "exile_core:cobalt_mounted_buffer_connector"
@@ -30229,9 +30355,6 @@
   ],
   "Si O Rs Pb Fe C": [
    "exile_core:tuned_culture_diffuser"
-  ],
-  "Si O S Fe Al C H Cu Sn Zn": [
-   "exile_core:winnowing_fan"
   ],
   "Si O S Fe Al Py C H": [
    "apothic_enchanting:hellshelf",
