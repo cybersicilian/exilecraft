@@ -36,6 +36,18 @@ public final class HandRecipesGameTest {
                 .contains("exile_core.ledger.offhand.brush"), "Brush action missing");
         h.assertTrue(OffhandUse.notes(new ItemStack(Items.SHEARS))
                 .contains("exile_core.ledger.offhand.shears"), "Shears action missing");
+        h.assertTrue(OffhandUse.notes(new ItemStack(Items.FISHING_ROD))
+                .contains("exile_core.ledger.offhand.rod"), "Rod action missing");
+        h.assertTrue(OffhandUse.notes(new ItemStack(Items.SPYGLASS))
+                .contains("exile_core.ledger.offhand.loupe"), "Loupe action missing");
+        h.assertTrue(OffhandUse.notes(new ItemStack(Items.SHIELD))
+                .contains("exile_core.ledger.offhand.shield"), "Shield action missing");
+        h.assertTrue(OffhandUse.notes(new ItemStack(Items.FLINT_AND_STEEL))
+                .contains("exile_core.ledger.offhand.generic"), "Tagged igniter missing");
+        h.assertTrue(OffhandUse.notes(new ItemStack(Items.IRON_AXE))
+                .containsAll(List.of("exile_core.ledger.offhand.strip", "exile_core.ledger.offhand.feather")),
+                "An axe should show both its normal use and its hand recipe");
+        h.assertTrue(OffhandUse.notes(new ItemStack(Items.IRON_PICKAXE)).isEmpty(), "Mining alone is main-hand only");
         h.assertTrue(OffhandUse.notes(new ItemStack(Items.STICK)).isEmpty(), "Plain stick has no action");
         h.succeed();
     }

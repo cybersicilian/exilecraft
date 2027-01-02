@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.resources.ResourceLocation;
@@ -145,6 +146,9 @@ public final class AlchemyRegistry {
             () -> AttachmentType.serializable(AlchemyData::new).copyOnDeath().build());
 
     static void register(IEventBus modBus) {
+        OffhandUse.register("exile_core.ledger.offhand.mortar", s -> s.is(MORTAR.get()));
+        OffhandUse.register("exile_core.ledger.offhand.cauldron", s ->
+                s.is(PADDLE.get()) || s.is(LADLE.get()) || s.is(BELLOWS.get()));
         ResourceLocation old = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemist_cauldron");
         ResourceLocation now = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "cauldron");
         BLOCKS.addAlias(old, now);

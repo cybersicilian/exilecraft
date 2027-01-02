@@ -45,6 +45,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.history.History.init(modBus);   // the History skill and its timeline (docs/history-skill.md)
         com.cybersicilian.exile_core.history.LoreDrops.init(modBus);   // historians' lines on the loading screen (docs/history-skill.md)
         com.cybersicilian.exile_core.gear.BrokenGear.init(modBus);
+        com.cybersicilian.exile_core.gear.OffhandActions.init();
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(com.cybersicilian.exile_core.gear.GearGameTest.class); e.register(com.cybersicilian.exile_core.kit.StarterKitGameTest.class); e.register(com.cybersicilian.exile_core.food.campfire.BowDrillGameTest.class); e.register(com.cybersicilian.exile_core.storage.PackAnimalGameTest.class); e.register(com.cybersicilian.exile_core.body.continence.ContinenceGameTest.class); e.register(com.cybersicilian.exile_core.power.PowerGameTest.class); e.register(com.cybersicilian.exile_core.vanity.VanityGameTest.class); });
         Alchemy.init(modBus);
         com.cybersicilian.exile_core.pottery.PotteryRegistry.init(modBus);

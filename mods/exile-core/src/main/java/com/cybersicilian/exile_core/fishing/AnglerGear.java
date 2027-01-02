@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.fishing;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.List;
@@ -64,6 +65,7 @@ public final class AnglerGear {
     }
 
     public static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.rod", NightLines::isRod);
         NeoForge.EVENT_BUS.addListener(AnglerGear::onFished);
     }
 

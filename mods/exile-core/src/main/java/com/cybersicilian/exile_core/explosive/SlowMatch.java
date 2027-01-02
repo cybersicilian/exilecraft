@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.explosive;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,7 +13,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 
 /** A length of treated cord. Use the native ignition action and spend one second of cord per lighting. */
-public final class SlowMatch extends FlintAndSteelItem {
+public final class SlowMatch extends FlintAndSteelItem implements OffhandUse.Tool {
+    @Override
+    public String offhandNote() { return "exile_core.ledger.offhand.match"; }
+
     public SlowMatch(Properties properties) { super(properties); }
 
     @Override public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean selected) {

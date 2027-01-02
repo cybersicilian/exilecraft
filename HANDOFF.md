@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 — Audited offhand Field Notes against item actions, station handlers, skill recipes and pack tags. Check the updated `offhandNotesFollowTools` GameTest and tooltips in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
+
 2027-01-02 — [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Ledger component clicks now leave JEI held. Check Storehouse Controller on a fresh connection for a native shaped method, then test explicit JEI loading and Back. Source checks only, awaiting shared build.
 
 2027-01-02 — [Gunnery](https://github.com/cybersicilian/exilecraft/issues/3838). All 11 gun plans match the firearm tags. Shooter-only NTGL damage and delayed rounds train Gunnery. Verified against pinned jars, uncompiled. Run gunDamageAfterSwappingToBow in the next approved combined GameTest pass.
@@ -583,6 +585,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 10:34 MST** · me · `h-5e447f` — Audited offhand tool notes and added shared ability checks, skill and station instructions, and optional pack tags (#3838). **Next:** Run offhandNotesFollowTools and verify station priority with Left Handed and third-party items on current pack (#3838).
 - **2027-01-02 10:34 MST** · me · `h-d5b982` — Gunnery covers 11 gun plans and shooter-only damage (#3838). **Next:** Run gunDamageAfterSwappingToBow at the next approved combined GameTest pass.
 - **2027-01-02 10:07 MST** · me · `h-a7b73b` — Animated held tools across 25 work verbs **Next:** Check first and third person in the next approved client pass (#3838).
 

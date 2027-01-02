@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.company.Fellows;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -40,7 +41,13 @@ public final class FieldSignals {
     private FieldSignals() {}
     private static final Map<ServerPlayer,List<ItemStack>> sessions=new WeakHashMap<>();
     private static final Map<ServerPlayer,BlockPos> lids=new WeakHashMap<>();
+    private static boolean sleeveBlade(ItemStack stack) {
+        String id = PerkAction.name(stack);
+        return id.contains("knife") || id.contains("dagger") || id.contains("blade");
+    }
+
     static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.sleeve", FieldSignals::sleeveBlade);
         NeoForge.EVENT_BUS.addListener(FieldSignals::noise);
         NeoForge.EVENT_BUS.addListener(FieldSignals::open);
         NeoForge.EVENT_BUS.addListener(FieldSignals::close);
@@ -57,7 +64,7 @@ public final class FieldSignals {
             return false;
         });
         add("throwing.up_the_sleeve","a knife in your off hand","Hide or reveal your off-hand blade.",
-                c->c.off(".*(knife|dagger|blade).*"),c->cover(c.p,c.o,"sleeve"));
+                c->sleeveBlade(c.o),c->cover(c.p,c.o,"sleeve"));
     }
     static boolean cover(ServerPlayer p,ItemStack s,String key) {
         if(s.isEmpty()) return false;

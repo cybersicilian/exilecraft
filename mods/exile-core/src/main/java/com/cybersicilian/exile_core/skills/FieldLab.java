@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
 import net.minecraft.core.*;
@@ -54,7 +55,13 @@ public final class FieldLab {
         return ItemStack.EMPTY;
     }
 
+    private static boolean powderSieve(ItemStack stack) {
+        String id = PerkAction.name(stack);
+        return id.contains("sieve") || id.contains("mesh");
+    }
+
     static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.powder", FieldLab::powderSieve);
         ThrownReagents.init();
         NeoForge.EVENT_BUS.addListener(FieldLab::puddle);
         NeoForge.EVENT_BUS.addListener(FieldLab::prime);
@@ -136,7 +143,7 @@ public final class FieldLab {
             return true;
         });
         recipe("chemistry.corned_powder", "gunpowder and off-hand sieve or mesh", "Stand in water to press grains. In your pack, right-click a loaded flintlock with the grains to prime it against damp.",
-                c -> c.h.is(Items.GUNPOWDER) && !marked(c.h,"corned") && c.off(".*(sieve|mesh).*") && c.p.isInWater(), c -> {
+                c -> c.h.is(Items.GUNPOWDER) && !marked(c.h,"corned") && powderSieve(c.o) && c.p.isInWater(), c -> {
             ItemStack grains=c.h.copyWithCount(1); sign(grains,"Corned powder");
             mark(grains,"corned","1"); return c.make(grains);
         });

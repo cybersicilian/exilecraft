@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.cue.Cue;
 import java.util.*;
@@ -37,6 +38,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 
 final class FieldObjects {
     static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.trace", s -> s.is(Items.COMPASS));
         NeoForge.EVENT_BUS.addListener(CollectionBook::collect);
         NeoForge.EVENT_BUS.addListener(DocumentWork::tooltip);
         NeoForge.EVENT_BUS.addListener(FieldObjects::use);

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.pottery.ClaySeams;
 import com.cybersicilian.exile_core.pottery.PotteryStorageBlock;
@@ -41,6 +42,17 @@ import static com.cybersicilian.exile_core.skills.FieldLab.item;
 
 public final class FieldCraft {
     private static final String MEAT="(beef|chicken|rabbit|porkchop|mutton|venison|cod|salmon)";
+    private static boolean featherTool(ItemStack stack) {
+        return (stack.is(ItemTags.AXES) || name(stack).endsWith("knife"))
+                && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(stack);
+    }
+
+    private static boolean siftTool(ItemStack stack) {
+        String id = name(stack);
+        String type = id.substring(id.lastIndexOf('_') + 1);
+        return stack.is(Items.IRON_BARS) || type.equals("mesh") || type.equals("net") || type.equals("sieve");
+    }
+
     private static boolean wipe(PerkAction c) {
         var food = FoodStacks.food(c.h);
         if (food == null) return false;
@@ -59,6 +71,10 @@ public final class FieldCraft {
     }
 
     static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.feather", FieldCraft::featherTool);
+        OffhandUse.register("exile_core.ledger.offhand.sift", FieldCraft::siftTool);
+        OffhandUse.register("exile_core.ledger.offhand.loupe", s -> s.is(Items.SPYGLASS));
+        OffhandUse.register("exile_core.ledger.offhand.flint", s -> s.is(Items.FLINT));
         Workshop.init();
         NeoForge.EVENT_BUS.addListener(FieldCraft::fire);
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
@@ -103,7 +119,7 @@ public final class FieldCraft {
                 c -> c.edit() && (c.h.is(Items.BONE) && isItem(c.o,"garnished:meat_scraps") || isItem(c.h,"farmersdelight:bone_broth") || marked(c.h,"stock"))
                         && FarmersPot.heated(c.l,c.b) && FarmersPot.isEmpty(c.l,c.b), FieldCraft::stock);
         recipe("digging.sift", "gravel and off-hand iron bars, mesh, net or sieve", "Sift one gravel into flint.",
-                c -> c.h.is(Items.GRAVEL) && (c.o.is(Items.IRON_BARS) || c.off("(?:.*_)?(?:mesh|net|sieve)")), c -> c.make(new ItemStack(Items.FLINT)));
+                c -> c.h.is(Items.GRAVEL) && siftTool(c.o), c -> c.make(new ItemStack(Items.FLINT)));
         add("dyeing.swatch", "a dye and off-hand paper or dyeable gear", "Preview the dye on paper or its blend with the gear’s colour. Check whether the shade suits local camouflage.",
                 c -> c.h.getItem() instanceof DyeItem && (c.o.is(Items.PAPER) || c.o.is(ItemTags.DYEABLE)), DyePerks::swatch);
         recipe("dyeing.tie_dye", "dyeable gear and off-hand dye", "Apply one dye. If the cloth is already coloured, mix the old and new shades in equal parts.",
@@ -114,8 +130,7 @@ public final class FieldCraft {
                 c -> c.h.is(Items.BREAD) && c.o.is(Items.BOWL) && marked(c.o,"crumbs")
                         && !c.o.has(DataComponents.FOOD) && c.p.canEat(false) && !c.p.isUsingItem(), FieldCraft::wipe);
         recipe("firemaking.feather_stick", "stick and off-hand knife or axe", "Shave instant tinder. Use on a campfire.",
-                c -> c.h.is(Items.STICK) && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(c.o)
-                        && (c.off(".*knife") || c.o.is(ItemTags.AXES)), c -> tinder(c,"Feather stick"));
+                c -> c.h.is(Items.STICK) && featherTool(c.o), c -> tinder(c,"Feather stick"));
         add("foraging.nibble_test", "food, flower, mushroom or herb", "Test the plant or food without consuming it.",
                 WildSurvey::sample, WildSurvey::taste);
         add("foraging.season_sense", "empty main hand", "Find harvestable wild plants nearby and follow the nearest one.",

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mine;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.world.MineAir.Flame;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -15,7 +16,10 @@ import net.minecraft.world.item.TooltipFlag;
  * good air ({@link MineGas#lamp}). The flame is set on the stack when a block is mined and drawn by the model's
  * {@link #FLAME_PROPERTY} overrides.
  */
-public final class DavyLampItem extends Item {
+public final class DavyLampItem extends Item implements OffhandUse.Tool {
+    @Override
+    public String offhandNote() { return "exile_core.ledger.offhand.lamp"; }
+
     /** The item property the model overrides read: the flame's ordinal (0 steady, 1 blue, 2 low). */
     public static final ResourceLocation FLAME_PROPERTY = DeepMine.id("flame");
 

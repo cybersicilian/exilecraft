@@ -176,6 +176,7 @@ public final class Wiring {
     public static Item facade(FacadeKind k) { return FACADES.get(k).get(); }
 
     public static void init(IEventBus modBus) {
+        OffhandUse.register("exile_core.ledger.offhand.cutters", stack -> stack.is(WireCutters.CUTTERS));
         OffhandUse.register("exile_core.ledger.offhand.wrench",
                 stack -> stack.is(WRENCHES));
         BLOCKS.register(modBus);

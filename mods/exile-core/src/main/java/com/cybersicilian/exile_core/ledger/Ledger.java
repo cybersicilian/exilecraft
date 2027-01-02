@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.ledger;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.Background;
 import com.cybersicilian.exile.rules.Draft;
 import com.cybersicilian.exile.rules.Progress;
@@ -185,6 +186,7 @@ public final class Ledger {
     private static final Map<UUID, Hud> SENT = new HashMap<>();
 
     public static void init(IEventBus modBus) {
+        OffhandUse.register("exile_core.ledger.offhand.designator", Ledger::isDesignator);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> DiarySync.register(e.registrar("1")));
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("2")
                 .playToServer(Open.TYPE, Open.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {

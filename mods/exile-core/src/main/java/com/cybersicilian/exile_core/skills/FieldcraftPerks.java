@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -103,6 +104,7 @@ public final class FieldcraftPerks {
     private FieldcraftPerks() {}
 
     public static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.staff", FieldcraftPerks::spear);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onJoin);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::listen);
         NeoForge.EVENT_BUS.addListener(FieldcraftPerks::onItemUse);
