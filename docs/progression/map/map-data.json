@@ -1519,7 +1519,7 @@
    "material": "Infinity",
    "act": null,
    "acts": "post",
-   "role": "Endless: a Tinkers part that cannot break and never needs repair; the Recurrence's reward, one ingot per won run (Re:Avaritia, 2026-12-11)",
+   "role": "Endless: a Tinkers part that cannot break and never needs repair; cast from Molten Infinity after melting the Recurrence's Infinite Potential",
    "where": "gear",
    "status": "hook (#3246)"
   },
@@ -34314,9 +34314,9 @@
    "mods": 267
   },
   "ledger": {
-   "rows": 27554,
+   "rows": 27555,
    "byChange": {
-    "keep": 14181,
+    "keep": 14182,
     "loot": 530,
     "cut": 5605,
     "hide": 2645,
@@ -34461,7 +34461,7 @@
      "cut": 5
     },
     "10": {
-     "keep": 161,
+     "keep": 162,
      "hook": 18,
      "recipe": 59,
      "hide": 21,
@@ -34611,7 +34611,7 @@
     "endgame": {
      "8": 45,
      "9": 89,
-     "10": 54,
+     "10": 55,
      "2": 6,
      "0": 4
     },

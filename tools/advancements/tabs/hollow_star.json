@@ -675,13 +675,31 @@
       ],
       "icon": "minecraft:recovery_compass",
       "title": "The Recurrence",
-      "description": "Turn the Archon's Key in a Wake Hall pod, then charge a Starseed on the Stellar Cannon's crown. Every boss returns in order, the Archon last; a third death ends the run. Clear it to learn Recall.",
+      "description": "Turn the Archon's Key in a Wake Hall pod. Feed a Starseed to a woken, empty Stellar Cannon charger. Three deaths end the run. Clear it to learn Recall and earn Infinite Potential.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_frontier:recall",
           "match": "learned",
           "say": "Clear the Recurrence"
+        }
+      ]
+    },
+    "infinite_potential": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "recurrence"
+      ],
+      "icon": "exile_frontier:infinite_potential",
+      "title": "Infinite Potential",
+      "recipe_items": ["avaritia:infinity_ingot"],
+      "description": "The last arena holds the Recurrence's reward. Melt Infinite Potential into Molten Infinity, then pour 90 mB into an ingot cast.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:infinite_potential",
+          "say": "Obtain Infinite Potential"
         }
       ]
     },

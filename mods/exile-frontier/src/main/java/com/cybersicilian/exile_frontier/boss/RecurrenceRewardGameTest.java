@@ -15,7 +15,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * GameTests verifying the Recurrence's Infinity Ingot win reward drop (#3246), and the Starseed that starts a run at
+ * GameTests verifying the Recurrence's Infinite Potential win reward drop (#3246), and the Starseed that starts a run at
  * the Stellar Cannon (#1114): what refuses it, and that a run lost short of its last rung hands it back.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
@@ -26,15 +26,13 @@ public final class RecurrenceRewardGameTest {
     @GameTest(template = "empty")
     public static void winningDropsOneProtectedRewardItem(GameTestHelper h) {
         BlockPos abs = h.absolutePos(new BlockPos(3, 2, 3));
-        ResourceLocation probe = BuiltInRegistries.ITEM.containsKey(Recurrence.INFINITY_INGOT)
-                ? Recurrence.INFINITY_INGOT
-                : ResourceLocation.withDefaultNamespace("nether_star");
+        ResourceLocation probe = Recurrence.INFINITE_POTENTIAL;
         h.assertTrue(Recurrence.dropReward(h.getLevel(), abs, probe), "reward drops at the arena");
 
         List<ItemEntity> dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(abs).inflate(2.0));
         h.assertTrue(dropped.size() == 1, "exactly one reward item entity dropped, got " + dropped.size());
         ItemEntity entity = dropped.get(0);
-        h.assertTrue(entity.getItem().getCount() == 1, "drops exactly one ingot per won run");
+        h.assertTrue(entity.getItem().getCount() == 1, "drops exactly one Infinite Potential per won run");
         h.assertTrue(BuiltInRegistries.ITEM.getKey(entity.getItem().getItem()).equals(probe),
                 "dropped item matches expected reward id");
         h.assertTrue(entity.isInvulnerable(), "reward item is invulnerable to lightning and fire");

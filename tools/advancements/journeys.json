@@ -86,6 +86,6 @@
       ["cores", "lodestar", "cannon", "frame", "coil", "stabilizer"],
       ["prismium", "lens", "fire", "star"], ["residents", "chargers"]
     ],
-    "side": [["hollow_star", "archon", "recurrence"]]
+    "side": [["hollow_star", "archon", "recurrence", "infinite_potential"]]
   }
 }

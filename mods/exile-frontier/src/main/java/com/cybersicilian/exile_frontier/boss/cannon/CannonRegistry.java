@@ -46,6 +46,9 @@ public final class CannonRegistry {
     public static final DeferredItem<BlockItem> CANNON_FRAME_ITEM = ITEMS.registerSimpleBlockItem(CANNON_FRAME,
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
 
+    public static final DeferredItem<Item> INFINITE_POTENTIAL = ITEMS.registerSimpleItem("infinite_potential",
+            new Item.Properties().rarity(Rarity.EPIC).fireResistant());
+
     /** The four keys, by {@link CannonKey}. */
     public static final Map<CannonKey, DeferredItem<Item>> KEYS = keys();
     public static final DeferredItem<Item> KEY_OF_MOTION = KEYS.get(CannonKey.MOTION);
@@ -69,12 +72,14 @@ public final class CannonRegistry {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener(CannonRegistry::tab);
+        modBus.addListener(CannonFeed::register);
         NeoForge.EVENT_BUS.register(CannonChargers.class);
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTab() != FrontierRegistries.TAB.get()) return;
         event.accept(CANNON_FRAME_ITEM.get());
+        event.accept(INFINITE_POTENTIAL.get());
         for (CannonKey k : CannonKey.values()) {
             event.accept(KEYS.get(k).get());
         }

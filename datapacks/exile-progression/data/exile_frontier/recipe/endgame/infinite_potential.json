@@ -1,0 +1,26 @@
+{
+  "type": "tconstruct:melting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "avaritia_integration"
+    }
+  ],
+  "ingredient": {
+    "item": "exile_frontier:infinite_potential"
+  },
+  "result": {
+    "fluid": "avaritia_integration:molten_infinity",
+    "amount": 90
+  },
+  "temperature": 1450,
+  "time": 247
+}

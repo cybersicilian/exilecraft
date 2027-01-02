@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_frontier.boss.cannon;
 
 import com.cybersicilian.exile_frontier.ExileFrontier;
+import com.cybersicilian.exile_frontier.boss.Recurrence;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
@@ -105,6 +106,24 @@ public final class CannonGameTest {
             else flags.clearFlag(CannonShot.FLAG);
             TestPlayers.remove(player);
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void onlyARealChargerCanTakeAStarseed(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
+        buildCradle(level, pos);
+        CannonFeed feed = new CannonFeed(level, pos);
+        ItemStack other = new ItemStack(CannonRegistry.INFINITE_POTENTIAL.get());
+        helper.assertFalse(feed.isItemValid(0, other), "a product cannot start a second run");
+        helper.assertTrue(feed.insertItem(0, other, false).getCount() == 1, "wrong items stay with the sender");
+        BuiltInRegistries.ITEM.getOptional(Recurrence.STARSEED).ifPresent(item -> {
+            ItemStack seeds = new ItemStack(item, 2);
+            helper.assertTrue(feed.isItemValid(0, seeds), "the feed recognizes the Starseed");
+            helper.assertTrue(feed.insertItem(0, seeds, true).getCount() == 2, "simulation rejects an offsite cradle");
+            helper.assertTrue(feed.insertItem(0, seeds, false).getCount() == 2, "no seed is lost off the crown");
+        });
         helper.succeed();
     }
 

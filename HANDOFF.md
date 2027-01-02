@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · [#3872](https://github.com/cybersicilian/exilecraft/issues/3872) · [The Recurrence](docs/progression/families/endgame.md#the-recurrence).** A woken empty Cannon charger accepts one Starseed by hand or item transfer. A machine starts the same fights without a party. Collect Infinite Potential at the last arena, melt it into 90 mB of Molten Infinity and cast an ingot. The source and recipe checks cover the chain. The combined pack still needs the live fight and casting check.
+
 **2027-01-02 · [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) · Vehicle Production and Asphalt Paver.** The pinned jar audit covers 31 vehicles, six emplacements, the scout drone, 45 gated recipes and 24 ammunition IDs. The 35 road surfaces passed chartability checks. See [Warfare](docs/warfare.md). Source only. The next shared build needs live checks.
 
 **2027-01-02 · [#3871](https://github.com/cybersicilian/exilecraft/issues/3871) · Factory Survey and Power.** Engineering 22 opens the Act 4 scanner. Mining 45 shows the selected ore’s base yield underfoot. Engineering 38 opens the Act 6 Grid Interface and Deep Prospectus teaches it. Scoped recipe, Ledger and research checks passed. Java and play checks await the integrated build.
@@ -131,6 +133,8 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, #3872 — Test a player-built Recurrence line and Tinkers casting on the combined pack.
 
 - Blocked, M, [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) — On the next integrated #3838 candidate, test assembly, deployment and asphalt placement.
 
@@ -221,6 +225,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3872](https://github.com/cybersicilian/exilecraft/issues/3872) — Verify the charger feed, fight through reload and cast Infinity from the last arena's reward.
 
 - [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) — Check Engineering boundaries on the vehicle menu and verify that refusals preserve stock. Deploy the J-16 and Happiest Ghast, fire each emplacement and test the Construction 46 paver with blocked shoulders, one block left and sneak use.
 

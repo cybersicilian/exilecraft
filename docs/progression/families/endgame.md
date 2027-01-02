@@ -14,7 +14,14 @@ MC Endgame (`mcendgame`) is Fabric only and is not in the pack: its loop is rebu
 | 8 | End draconium; fusion crafting (draconium and wyvern injectors); the Energy Core, pylons and crystals; capacitors; the mob grinder; the Neutronium Compressor and every metal's singularity |
 | 9 | Awakened draconium (the Dragon's heart); draconic injectors; the Chaos Guardian on its island, an optional hunt |
 | 10 | Chaos shards open the chaotic tier and the reactor; the Starseed, fused from every singularity, opens the Recurrence |
-| post | Infinity: the Recurrence's reward and a Tinkers material (#3246); Haunts deeper than the cap |
+| post | Infinite Potential from the Recurrence, melted and cast into Infinity for Tinkers (#3246); Haunts deeper than the cap |
+
+## The Recurrence
+
+A woken, empty charger accepts a Starseed by hand or through its item input after the Archon's Key sets the
+pods. The machine uses the same seven fights and consumes one seed per clear. A machine starts the run without a party. The fight waits when its arena stops ticking. A lost or stopped run returns its seed.
+The last arena yields one Infinite Potential. Melt it into 90 mB of Molten Infinity and use the existing
+Tinkers ingot cast for one Infinity Ingot. See [#3872](https://github.com/cybersicilian/exilecraft/issues/3872).
 
 ## What the data pack and generator change
 

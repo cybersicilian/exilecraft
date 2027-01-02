@@ -423,7 +423,10 @@
     {
       "id": "avaritia:infinity_ingot",
       "act": 10,
-      "change": "keep"
+      "change": "keep",
+      "skill": "smithing",
+      "level": 75,
+      "station": "tconstruct:casting_table"
     },
     {
       "id": "avaritia:infinity_mace",
@@ -2831,6 +2834,12 @@
       "skill": "engineering",
       "level": 55,
       "station": "draconicevolution:crafting_core"
+    },
+    {
+      "id": "exile_frontier:infinite_potential",
+      "act": 10,
+      "change": "keep",
+      "station": "exile_frontier:cannon_frame"
     },
     {
       "id": "exile_frontier:starwake_crust",

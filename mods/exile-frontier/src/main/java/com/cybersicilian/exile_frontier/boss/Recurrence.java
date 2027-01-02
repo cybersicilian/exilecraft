@@ -96,8 +96,8 @@ public final class Recurrence extends SavedData {
     private static final String NAME = "exile_frontier_recurrence";
     /** Marks a boss the Recurrence called, so it drops nothing. */
     public static final String TAG = "exile_frontier.recurrence";
-    /** The Recurrence's material reward (#3246): one Infinity Ingot per won run, cast into Endless Tinkers gear. */
-    public static final ResourceLocation INFINITY_INGOT = ResourceLocation.fromNamespaceAndPath("avaritia", "infinity_ingot");
+    /** One raw charge per clear. Tinkers melts it before the ingot can be cast. */
+    public static final ResourceLocation INFINITE_POTENTIAL = CannonRegistry.INFINITE_POTENTIAL.getId();
     /**
      * The Starseed (#1114): Re:Avaritia's Infinity Catalyst under the pack's name, fused from one singularity of
      * every pack metal. By id, since Re:Avaritia is not a dependency of this mod.
@@ -132,8 +132,10 @@ public final class Recurrence extends SavedData {
             FrontierRegistries.ARCHON);
 
     private boolean active;
-    /** Whether this run was started by a Starseed, which a run that ends short of the last rung gives back. */
+    /** An offering taken from the player or a machine, returned if the run ends short of the last rung. */
     private boolean seeded;
+    /** A machine has no party to recall or move to the Cold Room. The current arena must tick. */
+    private boolean automated;
     private BlockPos arena = BlockPos.ZERO;
     /** The Cold Room's centre once the run has gone down to it for its last rung; null before. */
     private @org.jetbrains.annotations.Nullable BlockPos room;
@@ -166,17 +168,19 @@ public final class Recurrence extends SavedData {
 
     /** Starts a run fought at {@code at}, for everyone standing near {@code starter}. */
     boolean start(ServerPlayer starter, BlockPos at) {
-        if (active) {
-            return false;
-        }
-        ServerLevel level = starter.serverLevel();
+        return begin(starter.serverLevel(), at, starter);
+    }
+
+    private boolean begin(ServerLevel level, BlockPos at, @org.jetbrains.annotations.Nullable ServerPlayer starter) {
+        if (active) return false;
         active = true;
         seeded = false;
+        automated = starter == null;
         arena = at;
         room = null;
         group.clear();
         for (ServerPlayer p : level.players()) {
-            if (!p.isSpectator() && p.distanceTo(starter) <= GROUP_REACH) {
+            if (starter != null && !p.isSpectator() && p.distanceTo(starter) <= GROUP_REACH) {
                 group.add(p.getUUID());
             }
         }
@@ -187,7 +191,7 @@ public final class Recurrence extends SavedData {
         pause = PAUSE;
         away = 0;
         setDirty();
-        holdTheStorm(level, arena);
+        if (!automated || level.isPositionEntityTicking(arena)) holdTheStorm(level, arena);
         level.playSound(null, arena, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 4.0F, 0.4F);
         broadcast(level.getServer(), Component.translatable("exile_frontier.recurrence.start", LADDER.size()));
         return true;
@@ -198,10 +202,12 @@ public final class Recurrence extends SavedData {
             return;
         }
         ServerLevel level = server.overworld();
+        // A machine never loads chunks on its own. Wait for the fight to be ticking before advancing it.
+        if (automated && !level.isPositionEntityTicking(stand())) return;
         if (server.getTickCount() % 20 == 0) {
             holdTheStorm(level, arena);
         }
-        if (anyoneNear(level)) {
+        if (automated || anyoneNear(level)) {
             away = 0;
         } else if (++away > ABANDON) {
             end(server, Component.translatable("exile_frontier.recurrence.abandoned"));
@@ -296,11 +302,16 @@ public final class Recurrence extends SavedData {
         MinecraftServer server = level.getServer();
         BlockPos centre = ColdRoom.centre(server);
         if (centre == null || !FoundryData.get(server).hasFlag(ArchonEntity.FLAG)) {
+            if (automated) {
+                end(server, Component.translatable("exile_frontier.recurrence.no_archon"));
+                return;
+            }
             stage++;
             setDirty();
             if (stage >= LADDER.size()) complete(server);
             return;
         }
+        if (automated && !level.isPositionEntityTicking(centre)) return;
         ArchonEntity standing = ColdRoom.archon(level, centre);
         if (standing != null) standing.discard(); // one he left standing from a run that ended on him
         room = centre;
@@ -377,9 +388,7 @@ public final class Recurrence extends SavedData {
         }
         MinecraftServer server = level.getServer();
         Recurrence r = get(server);
-        CannonData.Charger charger = CannonData.get(server).charger(cradle);
-        Optional<Why> refusal = seedRefusal(ArchonKeyItem.podsSet(server), charger.awake(),
-                charger.loaded(), r.active);
+        Optional<Why> refusal = r.refusal(server, cradle);
         if (refusal.isPresent()) {
             if (refusal.get() == Why.TIME && FoundryData.get(server).hasFlag(ArchonEntity.FLAG)) {
                 // He has fallen, but the pods are not set yet: the cradle shows the key it waits on.
@@ -391,20 +400,39 @@ public final class Recurrence extends SavedData {
             }
             return InteractionResult.SUCCESS;
         }
-        if (!r.start(player, seededArena(level, cradle))) {
-            Cue.no(player, cradle, Why.BUSY);
-            return InteractionResult.SUCCESS;
-        }
-        r.seeded = true;
-        r.pause = DESCENT;
-        r.setDirty();
+        r.launch(level, cradle, player);
         held.consume(1, player);
-        level.playSound(null, cradle, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 2.0F, 0.5F);
-        level.sendParticles(ParticleTypes.END_ROD, cradle.getX() + 0.5, cradle.getY() + 1.2, cradle.getZ() + 0.5,
-                60, 0.6, 1.2, 0.6, 0.08);
         Cue.done(level, cradle);
         ExileHints.fire(player, CannonChargers.HINT, SEEDED);
         return InteractionResult.SUCCESS;
+    }
+
+    private Optional<Why> refusal(MinecraftServer server, BlockPos cradle) {
+        CannonData.Charger charger = CannonData.get(server).charger(cradle);
+        return seedRefusal(ArchonKeyItem.podsSet(server), charger.awake(), charger.loaded(), active);
+    }
+
+    /** The input face takes one seed at the instant a run starts. Simulation has no side effects. */
+    public static ItemStack insertStarseed(ServerLevel level, BlockPos cradle, ItemStack stack, boolean simulate) {
+        if (!isStarseed(stack) || level.dimension() != Level.OVERWORLD || !level.isLoaded(cradle)
+                || !CannonChargers.isCradle(level, cradle) || !CannonChargers.inCannon(level, cradle)) return stack;
+        MinecraftServer server = level.getServer();
+        Recurrence run = get(server);
+        if (run.refusal(server, cradle).isPresent()) return stack;
+        BlockPos room = ColdRoom.centre(server);
+        if (room == null || !FoundryData.get(server).hasFlag(ArchonEntity.FLAG)) return stack;
+        if (!simulate) run.launch(level, cradle, null);
+        return stack.copyWithCount(stack.getCount() - 1);
+    }
+
+    private void launch(ServerLevel level, BlockPos cradle, @org.jetbrains.annotations.Nullable ServerPlayer player) {
+        begin(level, seededArena(level, cradle), player);
+        seeded = player == null || !player.getAbilities().instabuild;
+        pause = DESCENT;
+        setDirty();
+        level.playSound(null, cradle, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 2.0F, 0.5F);
+        level.sendParticles(ParticleTypes.END_ROD, cradle.getX() + 0.5, cradle.getY() + 1.2, cradle.getZ() + 0.5,
+                60, 0.6, 1.2, 0.6, 0.08);
     }
 
     /**
@@ -443,13 +471,8 @@ public final class Recurrence extends SavedData {
                 com.cybersicilian.exile_core.hints.ExileHints.fire(p, "exile_frontier:recall", "learned");
             }
         }
-        dropInfinityReward(server.overworld(), stand());
+        dropReward(server.overworld(), stand(), INFINITE_POTENTIAL);
         end(server, Component.translatable("exile_frontier.recurrence.complete", deaths));
-    }
-
-    /** Drops one Infinity Ingot at the arena center per won Recurrence run (#3246). */
-    static boolean dropInfinityReward(ServerLevel level, BlockPos at) {
-        return dropReward(level, at, INFINITY_INGOT);
     }
 
     /** Drops one protected, glowing, non-despawning reward item at {@code at} if {@code itemId} is registered. */
@@ -485,6 +508,7 @@ public final class Recurrence extends SavedData {
             dropReward(level, stand(), STARSEED);
         }
         active = false;
+        automated = false;
         room = null;
         boss = null;
         group.clear();
@@ -642,6 +666,7 @@ public final class Recurrence extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("Active", active);
         tag.putBoolean("Seeded", seeded);
+        tag.putBoolean("Automated", automated);
         tag.putLong("Arena", arena.asLong());
         if (room != null) {
             tag.putLong("Room", room.asLong());
@@ -673,6 +698,7 @@ public final class Recurrence extends SavedData {
         Recurrence r = new Recurrence();
         r.active = tag.getBoolean("Active");
         r.seeded = tag.getBoolean("Seeded");
+        r.automated = tag.getBoolean("Automated");
         r.arena = BlockPos.of(tag.getLong("Arena"));
         r.room = tag.contains("Room") ? BlockPos.of(tag.getLong("Room")) : null;
         r.stage = tag.getInt("Stage");
