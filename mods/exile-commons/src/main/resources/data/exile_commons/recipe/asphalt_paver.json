@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" T ", "SHS", " R "],
+  "key": {
+    "T": {"item": "exile_commons:road_tamper"},
+    "S": {"tag": "c:plates/steel"},
+    "H": {"item": "create:chute"},
+    "R": {"item": "create:mechanical_roller"}
+  },
+  "result": {"id": "exile_commons:asphalt_paver"},
+  "neoforge:conditions": [
+    {"type": "neoforge:mod_loaded", "modid": "createdieselgenerators"},
+    {"type": "neoforge:mod_loaded", "modid": "create"}
+  ]
+}

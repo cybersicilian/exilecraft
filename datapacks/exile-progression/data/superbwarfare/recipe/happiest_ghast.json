@@ -1,0 +1,16 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "aircraft",
+  "inputs": [
+    "64 #minecraft:wool",
+    "8 chemlib:aluminum_plate",
+    "2 superbwarfare:large_propeller",
+    "2 oritech:motor",
+    "superbwarfare:heavy_armament_module",
+    "superbwarfare:medium_armament_module",
+    "36 superbwarfare:small_battery_pack"
+  ],
+  "result": {
+    "entity": "superbwarfare:happiest_ghast"
+  }
+}

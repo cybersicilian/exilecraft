@@ -1,0 +1,13 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "misc",
+  "inputs": [
+    "create:deployer",
+    "superbwarfare:superb_item_interface",
+    "oritech:motor",
+    "2 #c:storage_blocks/steel"
+  ],
+  "result": {
+    "item": "superbwarfare:vehicle_deployer"
+  }
+}

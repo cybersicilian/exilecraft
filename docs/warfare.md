@@ -10,8 +10,9 @@ Mod: Superb Warfare (`superbwarfare`) 0.8.9.2-hotfix, GPL-3.0, NeoForge 1.21.1. 
 pack); bundles Simple Bedrock Model, Rhino, and its own copies of GeckoLib, Curios, Cloth Config, Flywheel and Ponder
 (the pack's newer ones win). Incompatible with the GeckoLib/Iris animation fix (not in the pack).
 
-Ledger: `docs/progression/ledger/warfare.csv`, written with the data pack by
-`tools/progression/generators/warfare/warfare_gen.py SBW_JAR` (it owns `datapacks/exile-progression/data/superbwarfare/`).
+The [production ledger](progression/ledger/warfare.csv) lists the retained roster. Recipe overrides live in
+`datapacks/exile-progression/data/superbwarfare/recipe/`. Run `python3 tools/progression/check_warfare.py SBW_JAR`
+against the pinned jar to check the roster, ingredients, ammunition and skill rules.
 
 ## Where it sits
 
@@ -37,10 +38,31 @@ power instead of ammunition. Each piece answers a threat from [invasions-and-def
 | 9-10 | Every vehicle | Armed sorties, the war engines' tier | Starfall Muster and later |
 | 10 | Annihilator | Crewed energy cannon | The Last Muster |
 
-Emplacements and vehicles are built on its **vehicle assembling table** (Act 4, steel). Every one of its recipes
-loses its blueprint; its metals are picked by role (material-roles.md), and its act is held by Engineering's level at
-the table. Land vehicles, boats and light aircraft are Act 9; tanks, attack aircraft, the AC-130,
-the Kirov and the self-propelled guns are Act 10.
+## Building Vehicles and Emplacements
+
+Fit a crafting stump between an iron block and a glass pane. Set three iron ingots above them and three steel ingots
+below to make the Vehicle Assembling Table at Engineering 22. Carry the parts when you open the table. It draws from
+your inventory and drops the packed build at the table. The mortar has its own deployer.
+
+| Engineering | Build | Supply |
+| --- | --- | --- |
+| 22 | Mortar and Type-63 | Fit a barrel, bipod and base plate for the mortar. Mount twelve barrels on two wheels for the Type-63. |
+| 30 | TOW and scout drone | Use the artillery indicator and a deployer for the TOW. Its round is the Medium Anti Ground Missile. |
+| 46 | H/PJ-11 CIWS | Fit a content observer to the cannon core. Load Small Caliber Armor Piercing Shells. |
+| 65 | Wave-Force Tower and light vehicles | Fire carbide in the Sintering Furnace. Fit nine laser units from the Grand Assembly Table to the tower. |
+| 75 | Annihilator, tanks, heavy artillery and attack aircraft | The Annihilator takes 32 laser units. The J-16 uses rolled aluminium sheet, two motors and two armament modules. |
+
+The Happiest Ghast takes wool, rolled aluminium sheet, two large propellers, two motors, medium and heavy armament
+modules and 36 small battery packs. For the pickup and truck, use one or four wooden chests respectively. For the
+small battery pack, combine four lithium ingots, four copper plates, eight glass panes and four Cinnabar Dust at
+the table. The Sintering Furnace supplies the carbide for large propellers and heavy armament modules.
+
+## Asphalt Paver
+
+At Construction 46, fit a Road Tamper above a chute with steel plates on either side and a Mechanical Roller below.
+Mix gravel, sand and heavy oil in a heated basin for asphalt. Aim at the center of the lane. The paver lays a strip
+three tiles across your facing direction. Sneak to lay one tile. Each tile uses one asphalt block and one durability.
+A blocked shoulder stays clear. Walk the finished road with a Via Romana charting map to chart it.
 
 ## Cut, and what does the job
 
@@ -181,9 +203,6 @@ shard in Act 5 from amethyst, a goat horn and grave dust. The ancient city route
 
 ## Known limits
 
-- The act of an emplacement or vehicle is held by Engineering's level at the assembling table; whether Exile Core's
-  gate reads `superbwarfare:vehicle_assembling` recipes is unchecked (#610). Without it, the parts hold them: Oritech's
-  motor (Act 7) and cemented carbide (Act 9).
 - The config's section and key names were read from the jar, not from a generated file; boot test deferred to #632.
 - The towers fire at hostile mobs. The IFF does not change their aim: in the jar it only marks teammates on screen
   (#2960), and a party is a vanilla team (`PartyTeams`, #3013), so it marks the party. Their numbers (the CIWS's 1,200 rounds a minute,

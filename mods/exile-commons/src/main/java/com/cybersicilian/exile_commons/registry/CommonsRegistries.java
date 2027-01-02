@@ -148,6 +148,9 @@ public final class CommonsRegistries {
     public static final DeferredItem<com.cybersicilian.exile_commons.world.RoadTamperItem> ROAD_TAMPER = ITEMS.register("road_tamper",
             () -> new com.cybersicilian.exile_commons.world.RoadTamperItem(new Item.Properties().stacksTo(1).durability(250)));
 
+    public static final DeferredItem<com.cybersicilian.exile_commons.world.RoadTamperItem> ASPHALT_PAVER = ITEMS.register("asphalt_paver",
+            () -> new com.cybersicilian.exile_commons.world.RoadTamperItem(new Item.Properties().durability(750), true));
+
     private CommonsRegistries() {
     }
 
@@ -204,6 +207,7 @@ public final class CommonsRegistries {
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(COIN_CANNON.get());
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ROAD_TAMPER.get());
+            event.accept(ASPHALT_PAVER.get());
             event.accept(FORGED_PAPER.get());
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

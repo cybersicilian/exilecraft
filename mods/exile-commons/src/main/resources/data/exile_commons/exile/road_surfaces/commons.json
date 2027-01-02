@@ -7,6 +7,7 @@
     "flagstone": "minecraft:stone"
   },
   "surfaces": {
+    "createdieselgenerators:asphalt_block": "createdieselgenerators:asphalt_block",
     "_loose": "Loose ground tamped into a path",
     "minecraft:gravel": "mcwpaths:gravel_path_block",
     "minecraft:sand": "mcwpaths:sand_path_block",

@@ -8,6 +8,7 @@
     "mcwroofs:", "mcwwindows:", "displaydelight:", "pantographsandwires:"
   ],
   "path_block_ids": [
+    "createdieselgenerators:asphalt_block",
     "minecraft:dirt_path",
     "minecraft:packed_mud",
     "minecraft:coarse_dirt",

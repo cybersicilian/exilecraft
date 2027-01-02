@@ -4941,6 +4941,14 @@
       "station": "create:mechanical_crafter"
     },
     {
+      "id": "exile_commons:asphalt_paver",
+      "act": 7,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 46,
+      "station": "exile:workbench"
+    },
+    {
       "id": "exile_commons:road_tamper",
       "act": 0,
       "change": "keep"

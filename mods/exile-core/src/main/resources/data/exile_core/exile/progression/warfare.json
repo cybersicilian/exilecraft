@@ -371,9 +371,7 @@
     {
       "id": "superbwarfare:creative_vehicle_key",
       "act": 9,
-      "change": "keep",
-      "skill": "engineering",
-      "station": "superbwarfare:vehicle_assembling_table"
+      "change": "hide"
     },
     {
       "id": "superbwarfare:crowbar",
@@ -1522,8 +1520,9 @@
     {
       "id": "superbwarfare:rifle_ammo_box",
       "act": 9,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
+      "level": 65,
       "station": "superbwarfare:vehicle_assembling_table"
     },
     {
@@ -1601,7 +1600,7 @@
     {
       "id": "superbwarfare:seeker",
       "act": 5,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "station": "superbwarfare:vehicle_assembling_table"
     },
@@ -1819,7 +1818,7 @@
     {
       "id": "superbwarfare:superb_item_interface",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "station": "superbwarfare:vehicle_assembling_table"
     },
@@ -1853,8 +1852,9 @@
     {
       "id": "superbwarfare:tactical_terminal",
       "act": 9,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
+      "level": 65,
       "station": "superbwarfare:vehicle_assembling_table"
     },
     {
@@ -1895,13 +1895,6 @@
     {
       "id": "superbwarfare:tow_bar",
       "act": 9,
-      "change": "keep",
-      "skill": "engineering",
-      "station": "superbwarfare:vehicle_assembling_table"
-    },
-    {
-      "id": "superbwarfare:tow_missile",
-      "act": 5,
       "change": "keep",
       "skill": "engineering",
       "station": "superbwarfare:vehicle_assembling_table"
@@ -1988,22 +1981,24 @@
     {
       "id": "superbwarfare:vehicle_assembling_table",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
-      "station": "superbwarfare:vehicle_assembling_table"
+      "level": 22,
+      "station": "exile:workbench"
     },
     {
       "id": "superbwarfare:vehicle_damage_analyzer",
       "act": 9,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "station": "superbwarfare:vehicle_assembling_table"
     },
     {
       "id": "superbwarfare:vehicle_deployer",
       "act": 9,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
+      "level": 65,
       "station": "superbwarfare:vehicle_assembling_table"
     },
     {

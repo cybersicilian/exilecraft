@@ -1,0 +1,23 @@
+{
+  "skill": "engineering",
+  "level": 75,
+  "hard": true,
+  "recipes": [
+    "superbwarfare:a_10a",
+    "superbwarfare:ac_130h",
+    "superbwarfare:annihilator",
+    "superbwarfare:fh_77bw",
+    "superbwarfare:j_16",
+    "superbwarfare:ju_87",
+    "superbwarfare:kirov",
+    "superbwarfare:kv_16",
+    "superbwarfare:m_1a_2",
+    "superbwarfare:mi_28",
+    "superbwarfare:plz_05",
+    "superbwarfare:prism_tank",
+    "superbwarfare:t_90a",
+    "superbwarfare:tom_6",
+    "superbwarfare:yx_100",
+    "superbwarfare:ztz_99a"
+  ]
+}

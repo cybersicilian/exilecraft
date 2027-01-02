@@ -3,7 +3,7 @@
   "category": "civilian",
   "inputs": [
     "2 #c:storage_blocks/steel",
-    "minecraft:chest",
+    "#c:chests/wooden",
     "9 superbwarfare:small_battery_pack",
     "4 superbwarfare:wheel",
     "oritech:motor"

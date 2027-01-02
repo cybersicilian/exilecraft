@@ -1,0 +1,10 @@
+{
+  "skill": "engineering",
+  "level": 30,
+  "hard": true,
+  "recipes": [
+    "superbwarfare:drone",
+    "superbwarfare:small_battery_pack_assembling",
+    "superbwarfare:tow"
+  ]
+}

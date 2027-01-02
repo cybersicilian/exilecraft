@@ -1,0 +1,6 @@
+{
+  "skill": "construction",
+  "level": 46,
+  "hard": true,
+  "recipes": ["exile_commons:asphalt_paver"]
+}

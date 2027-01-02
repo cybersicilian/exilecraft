@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 21:16 MST, by codex-mcp-client: Shared variant data behind existing IDs in 2009d0982b (#3865). Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 21:46 MST, by codex-mcp-client: Superb Warfare roster production and Asphalt Paver #3870. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-02 · [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) · Vehicle Production and Asphalt Paver.** The pinned jar audit covers 31 vehicles, six emplacements, the scout drone, 45 gated recipes and 24 ammunition IDs. The 35 road surfaces passed chartability checks. See [Warfare](docs/warfare.md). Source only. The next shared build needs live checks.
 
 **2027-01-02 · [#3871](https://github.com/cybersicilian/exilecraft/issues/3871) · Factory Survey and Power.** Engineering 22 opens the Act 4 scanner. Mining 45 shows the selected ore’s base yield underfoot. Engineering 38 opens the Act 6 Grid Interface and Deep Prospectus teaches it. Scoped recipe, Ledger and research checks passed. Java and play checks await the integrated build.
 
@@ -129,6 +131,8 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) — On the next integrated #3838 candidate, test assembly, deployment and asphalt placement.
 
 - Blocked, S, [#3871](https://github.com/cybersicilian/exilecraft/issues/3871) — Verify both recipes and the scanner against a live Mk. 1 in the shared #3838 build.
 
@@ -217,6 +221,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) — Check Engineering boundaries on the vehicle menu and verify that refusals preserve stock. Deploy the J-16 and Happiest Ghast, fire each emplacement and test the Construction 46 paver with blocked shoulders, one block left and sneak use.
 
 - [#3871](https://github.com/cybersicilian/exilecraft/issues/3871) — Check Mining 44/45, claimed and unloaded sites, matching client/server protocol 3 and FE in both directions.
 
@@ -429,6 +435,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+- [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) — Keep the native vehicle table and use the Sintering Furnace for carbide and Grand Assembly for emitters. The paver uses shared road placement and pays per tile.
+
 - [#3871](https://github.com/cybersicilian/exilecraft/issues/3871) — Use the drill’s actual column for the estimate. An Act 6 transformer and steel components replace the late materials.
 
 - [#3865](https://github.com/cybersicilian/exilecraft/issues/3865) — Pool exact immutable values and repeated path fragments while keeping every registry key. Components can cost more per stack and would require migration for existing worlds.
@@ -452,6 +460,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-01 21:46 MST** · codex-mcp-client · `h-162f64` — Superb Warfare roster production and Asphalt Paver #3870. **Next:** Use the next shared candidate to test menu gates, placement and firing, and asphalt with limited stock and obstacles. **Issues:** opened #3870.
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->

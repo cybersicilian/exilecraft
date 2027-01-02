@@ -60270,6 +60270,10 @@
       "required": false
     },
     {
+      "id": "superbwarfare:creative_vehicle_key",
+      "required": false
+    },
+    {
       "id": "superbwarfare:crowbar",
       "required": false
     },

@@ -1,0 +1,11 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "misc",
+  "inputs": [
+    "30 superbwarfare:rifle_ammo",
+    "2 #c:plates/iron"
+  ],
+  "result": {
+    "item": "superbwarfare:rifle_ammo_box"
+  }
+}

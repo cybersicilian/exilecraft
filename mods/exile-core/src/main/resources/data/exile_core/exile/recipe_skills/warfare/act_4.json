@@ -1,0 +1,10 @@
+{
+  "skill": "engineering",
+  "level": 22,
+  "hard": true,
+  "recipes": [
+    "superbwarfare:mortar_deployer",
+    "superbwarfare:type_63",
+    "superbwarfare:vehicle_assembling_table"
+  ]
+}

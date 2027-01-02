@@ -1,0 +1,13 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "misc",
+  "inputs": [
+    "superbwarfare:monitor",
+    "superbwarfare:iff",
+    "superbwarfare:cell",
+    "create:precision_mechanism"
+  ],
+  "result": {
+    "item": "superbwarfare:tactical_terminal"
+  }
+}

@@ -63,7 +63,7 @@ superbwarfare,superbwarfare:copper_plate,Copper Plate,item,0,one item: #c:plates
 superbwarfare,superbwarfare:creative_ammo_box,Creative Ammo Box,item,-,cut,,,,cut,datapack,Iron's Arms and CGS rounds,ammunition for cut guns
 superbwarfare,superbwarfare:creative_charging_station,Creative Charging Station,block,-,cut,,,,cut,datapack,"nothing (test, joke or creative items)",
 superbwarfare,superbwarfare:creative_superb_item_interface,Superb Item Interface,block,-,cut,,,,cut,datapack,"nothing (test, joke or creative items)",
-superbwarfare,superbwarfare:creative_vehicle_key,Creative Vehicle Key,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:creative_vehicle_key,Creative Vehicle Key,item,9,Creative only,,,,hide,datapack,superbwarfare:vehicle_key,Use the ordinary vehicle key in survival
 superbwarfare,superbwarfare:crowbar,Crowbar,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
 superbwarfare,superbwarfare:crust,Crust,item,-,cut,,,,cut,datapack,"nothing (test, joke or creative items)",
 superbwarfare,superbwarfare:crystal_action,Crystal Action,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
@@ -273,7 +273,7 @@ superbwarfare,superbwarfare:regeneration,Regeneration,item,-,cut,,,,cut,datapack
 superbwarfare,superbwarfare:repair_tool,Repair Tool,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:rgo_grenade,RGO Grenade,item,-,cut,,,,cut,datapack,exile_core:clay_grenade,"one grenade (Exile Core's clay grenade, Act 1)"
 superbwarfare,superbwarfare:rifle_ammo,Rifle Ammo,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: rifle-calibre rounds for the vehicles' machine guns (LAV-25, Bradley, BMP-2, T-90A and others; #1134); vehicles are Act 9 and 10"
-superbwarfare,superbwarfare:rifle_ammo_box,Rifle Ammo Box,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:rifle_ammo_box,Rifle Ammo Box,item,9,30 rifle rounds and two iron plates,superbwarfare:vehicle_assembling_table,engineering,65,recipe,datapack,,Assembled at the vehicle table
 superbwarfare,superbwarfare:riot_bullet,Riot Bullet,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:rpg,RPG-7,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:rpg_blueprint,RPG-7 Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
@@ -288,7 +288,7 @@ superbwarfare,superbwarfare:scheelite,Raw Scheelite,item,9,one item: chemlib:tun
 superbwarfare,superbwarfare:scheelite_ore,Scheelite Ore,block,-,cut,,,,cut,datapack,the pack's ores (datapacks/exile-ores),biome modifier off
 superbwarfare,superbwarfare:secondary_cataclysm,Secondary Cataclysm,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:secondary_cataclysm_blueprint,Secondary Cataclysm Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:seeker,Seeker,item,5,"Amethyst shard, iron, compass, quartz and Threshold Switch",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
+superbwarfare,superbwarfare:seeker,Seeker,item,5,"Amethyst shard, iron, compass, quartz and Threshold Switch",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,
 superbwarfare,superbwarfare:senpai_spawn_egg,Senpai Spawn Egg,item,-,cut,,,,cut,datapack,"nothing (test, joke or creative items)",
 superbwarfare,superbwarfare:sentinel,Sentinel,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:sentinel_blueprint,SENTINEL Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
@@ -327,13 +327,13 @@ superbwarfare,superbwarfare:subsistence,Subsistence,item,-,cut,,,,cut,datapack,"
 superbwarfare,superbwarfare:super_star_shooter,Super Star Shooter,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:super_star_shooter_blueprint,Superb Star Shooter Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:superb_blueprint_data_chip,Superb Blueprint Data Chip,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:superb_item_interface,Superb Item Interface,block,4,a hopper and steel,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,loads emplacements from pipes and funnels
+superbwarfare,superbwarfare:superb_item_interface,Superb Item Interface,block,4,a hopper and an andesite funnel with steel,superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,loads emplacements from pipes and funnels
 superbwarfare,superbwarfare:superb_material_pack,Superb Material Pack,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:svd,SVD,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:svd_blueprint,SVD Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
 superbwarfare,superbwarfare:swarm_drone,Swarm Drone,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:t_baton,T-Baton,item,-,cut,,,,cut,datapack,Tinkers tools and weapons,gear rule
-superbwarfare,superbwarfare:tactical_terminal,Personal Tactical Terminal,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:tactical_terminal,Personal Tactical Terminal,item,9,monitor and IFF with a cell and a precision mechanism,superbwarfare:vehicle_assembling_table,engineering,65,recipe,datapack,,Assembled at the vehicle table
 superbwarfare,superbwarfare:target_deployer,Target,item,-,cut,,,,cut,datapack,"nothing (test, joke or creative items)",
 superbwarfare,superbwarfare:target_lock,Target Lock,item,-,cut,,,,cut,datapack,"gun modifiers seated at the gunsmith's vise (docs/warfare.md, Perks)",perk
 superbwarfare,superbwarfare:taser,Taser,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
@@ -342,7 +342,6 @@ superbwarfare,superbwarfare:taser_electrode,Taser Electrode,item,-,cut,,,,cut,da
 superbwarfare,superbwarfare:thermal_imaging_goggles,Thermal Imaging Goggles,item,-,cut,,,,cut,datapack,Tinkers armor and the accessory pool,gear rule
 superbwarfare,superbwarfare:tm_62,TM-62 Anti-tank Mine,item,-,cut,,,,cut,datapack,superbwarfare:claymore_mine,anti-tank mines: no raider drives a vehicle
 superbwarfare,superbwarfare:tow_bar,Tow Bar,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,verb: right-click a catapult shuttle: hooks an aircraft to it for the launch; vehicles are Act 9 and 10
-superbwarfare,superbwarfare:tow_missile,TOW Anti-tank Missile,item,5,its recipe,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,TOW round
 superbwarfare,superbwarfare:towline,Towline,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:trachelium,"""Trachelium-Caeruleum""",item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:trachelium_blueprint,TRACHELIUM Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
@@ -357,9 +356,9 @@ superbwarfare,superbwarfare:us_chest_iotv,US IOTV Chest,item,-,cut,,,,cut,datapa
 superbwarfare,superbwarfare:us_helmet_pasgt,US PASGT Helmet,item,-,cut,,,,cut,datapack,Tinkers armor and the accessory pool,gear rule
 superbwarfare,superbwarfare:vector,Vector,item,-,cut,,,,cut,datapack,Iron's Arms and Create: Gunsmithing guns (docs/guns-and-brewing.md),hand guns are Iron's Arms' and CGS's
 superbwarfare,superbwarfare:vector_blueprint,Vector Blueprint,item,-,cut,,,,cut,datapack,Exile Tinkers gun plans and the act ladder,"blueprint research and loot packs: plans, not drops, set what can be built"
-superbwarfare,superbwarfare:vehicle_assembling_table,Vehicle Assembling Table,block,4,steel and a smithing table,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,"verb: the bench that assembles emplacements, vehicles and their parts (recipe type superbwarfare:vehicle_assembling); the emplacement and vehicle bench"
-superbwarfare,superbwarfare:vehicle_damage_analyzer,Vehicle Damage Analyzer,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
-superbwarfare,superbwarfare:vehicle_deployer,Vehicle Deployer,block,9,its recipe,superbwarfare:vehicle_assembling_table,engineering,,keep,none,,
+superbwarfare,superbwarfare:vehicle_assembling_table,Vehicle Assembling Table,block,4,steel and a crafting stump,exile:workbench,engineering,22,recipe,datapack,,"verb: the bench that assembles emplacements, vehicles and their parts (recipe type superbwarfare:vehicle_assembling); the emplacement and vehicle bench"
+superbwarfare,superbwarfare:vehicle_damage_analyzer,Vehicle Damage Analyzer,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicles are Act 9 and 10
+superbwarfare,superbwarfare:vehicle_deployer,Vehicle Deployer,block,9,deployer and item interface with an Oritech motor and steel,superbwarfare:vehicle_assembling_table,engineering,65,recipe,datapack,,Assembled at the vehicle table
 superbwarfare,superbwarfare:vehicle_gun,Vehicle Gun,item,-,cut,,,,cut,datapack,"Exile Tinkers barrel, lock and stock",gun parts for cut guns
 superbwarfare,superbwarfare:vehicle_key,Vehicle Key,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
 superbwarfare,superbwarfare:vehicle_reset_kit,Vehicle Reset Kit,item,9,"the assembling table, Engineering 65",superbwarfare:vehicle_assembling_table,engineering,,keep,none,,vehicles are Act 9 and 10
@@ -378,11 +377,10 @@ superbwarfare,recipe:superbwarfare:annihilator,Annihilator Energy Cannon,recipe,
 superbwarfare,recipe:superbwarfare:bl_132,130mm/58 BL-132,recipe,-,cut,,,,cut,datapack,createbigcannons cannons with Exile fire control,naval gun: repeats Create Big Cannons
 superbwarfare,recipe:superbwarfare:bmp_2,BMP-2,recipe,9,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:bradley,M2 Bradley,recipe,9,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
-superbwarfare,recipe:superbwarfare:drone,Drone,recipe,9,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:fh_77bw,FH-77BW Archer Self-Propelled Artillery,recipe,10,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:happiest_ghast,Happiest Ghast,recipe,9,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:hpj_11,H/PJ-11 CIWS,recipe,7,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,emplacement: shoots down incoming fire and fliers
-superbwarfare,recipe:superbwarfare:j_16,j_16,recipe,10,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
+superbwarfare,recipe:superbwarfare:j_16,J-16,recipe,10,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:ju_87,Ju-87 Stuka Bomber,recipe,10,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:kirov,Kirov Airship,recipe,10,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:kv_16,KV-16 Ghost Fighter,recipe,10,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
@@ -408,7 +406,6 @@ superbwarfare,recipe:superbwarfare:tom_6,Tom F6F,recipe,10,"the assembling table
 superbwarfare,recipe:superbwarfare:tow,TOW Anti-tank Missile Launcher,recipe,5,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,emplacement: a wire-guided missile for one big target
 superbwarfare,recipe:superbwarfare:truck,Truck,recipe,9,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:type_63,Type-63 107mm MLRS,recipe,4,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,emplacement: a rocket salvo saturates one spot
-superbwarfare,recipe:superbwarfare:vehicle_assembling_table,Vehicle Assembling Table,recipe,9,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:waveforce_tower,Wave-Force Tower,recipe,9,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,emplacement: self-aiming area blast on FE
 superbwarfare,recipe:superbwarfare:wheel_chair,WheelChair,recipe,9,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped
 superbwarfare,recipe:superbwarfare:yx_100,YX-100 MBT,recipe,10,"the assembling table, Engineering by act",superbwarfare:vehicle_assembling_table,engineering,,recipe,datapack,,vehicle; blueprint dropped

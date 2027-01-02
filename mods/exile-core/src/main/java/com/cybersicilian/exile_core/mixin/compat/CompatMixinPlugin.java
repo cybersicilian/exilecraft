@@ -435,7 +435,8 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             return loaded("vampirism", "1.10.13");
         if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.createaddition."))
             return loaded("createaddition", "1.7.2");
-        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.superbwarfare.Relay"))
+        if (mixinClassName.startsWith("com.cybersicilian.exile_core.mixin.compat.superbwarfare.Relay")
+                || mixinClassName.endsWith(".superbwarfare.VehicleAssemblyMixin"))
             return loaded("superbwarfare", "0.8.9.2");
         if (mixinClassName.startsWith(WEREWOLVES)) return loaded("werewolves");
         return true;
