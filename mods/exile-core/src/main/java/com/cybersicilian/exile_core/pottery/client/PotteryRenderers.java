@@ -231,7 +231,7 @@ final class PotteryRenderers {
                 pose.translate(-0.25, -0.5, 0);
                 pose.mulPose(Axis.YP.rotationDegrees(90));
                 pose.translate(-0.5, 0, -0.5);
-                Crucible.pot(pose, buffers, light);
+                Crucible.pot(pose, buffers, light, 0); // Lifted off the fire for pouring.
                 // The last bright sliver narrows to the pouring edge.
                 molten(pose, buffers, 0xF0000000 | c, 5 / 16f, (5 + 5 * fill) / 16f, 11 / 16f, 11 / 16f, 7.95f / 16f);
                 pose.popPose();
