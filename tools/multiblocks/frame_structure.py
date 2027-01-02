@@ -19,6 +19,8 @@ BEAMS = {
     'fish_weir': {'S': 'stakes'},
     'fusion_reactor': {'F': 'frame'},
     'grain_silo': {'F': 'footing'},
+    'arrastra': {'S': 'frame'},
+    'rocker_box': {'S': 'frame'},
     'gravel_riddle': {'S': 'frame'},
     'greenhouse': {'P': 'glazing'},  # vertical logs only, never the panes, stove or vent
     'horizon_scope': {'a': 'frame'},  # sourcestone, not the S collimators

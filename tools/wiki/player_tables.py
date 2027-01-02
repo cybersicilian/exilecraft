@@ -213,13 +213,18 @@ def casting(site: Site) -> str:
 
 
 def ore_bands(site: Site) -> str:
-    ores = read(ROOT / "datapacks/exile-ores/data/exile_ores/ore_table.json")["ores"]
+    geology = read(ROOT / "datapacks/exile-ores/data/exile_ores/ore_table.json")
+    ores = list(geology["ores"])
+    ordinary = {o["name"] for o in ores}
+    ores.extend(o for o in geology["deposits"] if o["name"] not in ordinary)
+    ores.extend(geology["moon_ores"])
     rows = []
     for ore in sorted(ores, key=lambda o: (o["act"], o["name"])):
         rid = next((i for i in ore["blocks"] if site.info(i)["s"] in site.by_slug), None)
-        if not rid:
-            continue
+        rid = rid or ore["blocks"][0]
         label = ore["name"].replace("_", " ").title()
+        if ore["name"] not in ordinary and "dimension" not in ore:
+            label += " (Regional Deposit)"
         sample = ore.get("sample")
         found = item(site, sample, "Loose sample") if sample else "—"
         rows.append((item(site, rid, label), f'{ore["min_y"]} to {ore["max_y"]}', found,

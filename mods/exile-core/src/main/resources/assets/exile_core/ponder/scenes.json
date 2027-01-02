@@ -556,17 +556,18 @@
     "spalling_stone": {
       "family": "metal", "skill": "mining", "title": "Spalling Stone", "card": "exile_core.hint.process.spalling_stone", "components": ["exile_core:spalling_stone"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
-        {"show": [{"id": "exile_core:spalling_stone[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:raw_iron", "focus": [2, 1, 2], "say": "Place raw ore on the stone."},
-        {"item": "exile_tinkers:loose_granite", "focus": [2, 1, 2], "say": "Use a hammer four times to get crushed ore and gravel."},
-        {"focus": [2, 1, 2], "say": "Pick up unworked ore with an empty hand."}
+        {"show": [{"id": "exile_core:spalling_stone[facing=south]", "at": [2, 1, 2]}], "item": "minecraft:raw_iron", "focus": [2, 1, 2], "say": "Strike raw ore four times with a hammer."},
+        {"item": "exile_tinkers:loose_granite", "focus": [2, 1, 2], "say": "For an Arrastra, centre this stone on a clear 3×3 stone floor and place a wooden fence on top."},
+        {"item": "minecraft:oak_fence", "focus": [2, 1, 2], "say": "Follow the drag stone and use the centre from each side."},
+        {"focus": [2, 1, 2], "say": "Crouch empty-handed to unload."}
       ]
     },
     "rocker_box": {
       "family": "metal", "skill": "mining", "title": "Rocker Box", "card": "exile_core.hint.process.rocker_box", "components": ["exile_core:rocker_box"], "plate": 5, "ground": ["minecraft:grass_block"],
       "beats": [
-        {"show": [{"id": "minecraft:water", "at": [1, 1, 2]}, {"id": "exile_core:rocker_box[facing=south]", "at": [2, 1, 2]}], "item": "exile_core:rocker_box", "focus": [2, 1, 2], "say": "Place the rocker box beside water."},
-        {"item": "create:crushed_raw_iron", "focus": [2, 1, 2], "say": "Pour in crushed ore."},
-        {"focus": [2, 1, 2], "say": "Rock the box six times with an empty hand to separate the metal."}
+        {"show": [{"id": "minecraft:water", "at": [1, 1, 2]}, {"id": "exile_core:rocker_box[facing=south]", "at": [2, 1, 2]}], "item": "exile_core:rocker_box", "focus": [2, 1, 2], "say": "Rock crushed ore empty-handed six times beside still water or three beside flowing water."},
+        {"item": "create:crushed_raw_iron", "focus": [2, 1, 2], "say": "Brace opposite sides with logs and run water past an open side for four pieces."},
+        {"focus": [2, 1, 2], "say": "Crouch empty-handed to unload."}
       ]
     },
     "quern": {

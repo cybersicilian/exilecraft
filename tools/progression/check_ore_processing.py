@@ -50,12 +50,14 @@ def options(slot: object, resolve: Callable) -> set[str]:
 def conflicts(recipes: dict, resolve: Callable, table: dict) -> list[str]:
     issues, operations = [], defaultdict(list)
     raw = {r['raw'] for r in table.values()}
+    sifter = read(ore.CORE / 'multiblocks/gravel_riddle.json')
+    meshes = set(sifter['keys'][sifter['controller']])
     recovered = {r[key] for r in table.values() for key in ('ingot', 'washed', 'crushed')}
     for key, row in recipes.items():
         kind = row.get('type', '')
         slots = inputs(row)
         if kind == 'create:deploying' and isinstance(slots, list) and any(
-                'exile_core:riddle_mesh' in options(slot, resolve) for slot in slots):
+                meshes.intersection(options(slot, resolve)) for slot in slots):
             issues.append(f'{key} uses a Sifter Mesh on a Deployer')
         if not isinstance(slots, list) or len(slots) != 1:
             continue

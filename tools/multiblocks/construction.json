@@ -1,4 +1,6 @@
 {
+  "arrastra": {"B":"SB", "F":"P"},
+  "rocker_box": {"B":"B", "F":"S"},
   "gravel_riddle": {"B":"B", "F":"aS"},
   "windmill": {"H":"WP", "W":"CK", "A":"R"},
   "bloomery": {"fired_brick_wall":"WC", "sooty_brick":"R", "stone_footing":"BP"},

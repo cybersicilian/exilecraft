@@ -77,6 +77,9 @@ public final class DressingGameTest {
         var washed = OreDressing.handWashed(level, crushed);
         h.assertTrue(crushed.getCount() == 1 && washed.is(Items.IRON_NUGGET) && washed.getCount() == 9, "1 → 1 → 9");
         h.assertTrue(OreDressing.sample(washed).getCount() == 6 && washed.getCount() == 9, "field mesh leaves a third behind");
+        h.assertTrue(SifterMesh.COPPER.sample(washed).getCount() == 7
+                && SifterMesh.IRON.sample(washed).getCount() == 8 && washed.getCount() == 9,
+                "mesh upgrades must preserve the wash recipe and leave a reason to build a box");
         h.assertTrue(!OreDressing.breaks(level, crushed) && !OreDressing.washes(level, washed), "no repeated step");
         h.assertTrue(OreFlows.gasMetal(level, crushed).isEmpty() && OreFlows.gasMetal(level, raw).is(Items.IRON_INGOT),
                 "only unprocessed iron enters the gas plant");

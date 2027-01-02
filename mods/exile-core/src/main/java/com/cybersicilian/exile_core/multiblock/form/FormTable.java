@@ -81,6 +81,11 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
                     // A Core-only world can lack a material supplied by a companion mod.
                     String ns = ResourceLocation.parse(GsonHelper.getAsString(job, "input")).getNamespace();
                     if (!ns.equals("minecraft") && !net.neoforged.fml.ModList.get().isLoaded(ns)) return;
+                    if (job.has("output")) {
+                        String output = ResourceLocation.parse(GsonHelper.getAsString(job, "output")).getNamespace();
+                        if ((id.equals(DressingFrames.MILL) || id.equals(DressingFrames.BOX))
+                                && !output.equals("minecraft") && !net.neoforged.fml.ModList.get().isLoaded(output)) return;
+                    }
                     jobs.put(id, HandProcess.parse(job));
                 }
                 out.put(id, spec);

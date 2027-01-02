@@ -15,6 +15,17 @@
         {"item": "minecraft:flint", "smoke": true, "focus": [5, 2, 5], "say": "Use a hammer to finish the frame."}
       ]
     },
+    "frame_arrastra": {
+      "family": "frames", "title": "Arrastra", "components": ["exile_core:spalling_stone"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:cobblestone", "at": [1, 1, 1]}, {"id": "minecraft:cobblestone", "at": [2, 1, 1]}, {"id": "minecraft:cobblestone", "at": [3, 1, 1]}, {"id": "minecraft:cobblestone", "at": [1, 1, 2]}, {"id": "minecraft:cobblestone", "at": [2, 1, 2]}, {"id": "minecraft:cobblestone", "at": [3, 1, 2]}, {"id": "minecraft:cobblestone", "at": [1, 1, 3]}, {"id": "minecraft:cobblestone", "at": [2, 1, 3]}, {"id": "minecraft:cobblestone", "at": [3, 1, 3]}], "item": "minecraft:cobblestone", "focus": [2, 1, 2], "say": "Lay a flat bed of stone or cobblestone."},
+        {"show": [{"id": "exile_core:spalling_stone", "at": [2, 2, 2]}], "item": "exile_core:spalling_stone", "focus": [2, 2, 2], "say": "Set the Spalling Stone in the centre. Leave eight spaces clear for the sweep."},
+        {"show": [{"id": "minecraft:oak_fence", "at": [2, 3, 2]}], "item": "minecraft:oak_fence", "focus": [2, 3, 2], "say": "Fit a wooden fence as the pivot."},
+        {"item": "exile_tinkers:loose_stone", "smoke": true, "focus": [2, 2, 2], "say": "Strike the empty centre with a Loose Stone to form the machine."},
+        {"item": "minecraft:raw_copper", "focus": [2, 2, 2], "say": "Feed raw copper at the plate. Each turn grinds one piece."},
+        {"item": "create:crushed_raw_copper", "focus": [3, 1, 2], "say": "A chute takes the crushed ore. Extract the gravel from the bed."}
+      ]
+    },
     "frame_ballast_breaker": {
       "family": "frames", "title": "Ballast Breaker", "components": ["exile_core:breaker_jaw", "exile_core:jaw_bearing", "create:gearbox", "exile_core:tuned_jaw_bearing"], "plate": 7, "ground": ["minecraft:stone_bricks"], "requires": "create",
       "beats": [
@@ -276,11 +287,13 @@
       ]
     },
     "frame_gravel_riddle": {
-      "family": "frames", "title": "Sifter", "components": ["exile_core:riddle_mesh"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "family": "frames", "title": "Sifter", "components": ["exile_core:riddle_mesh", "exile_core:copper_sifter_mesh", "exile_core:iron_sifter_mesh"], "plate": 5, "ground": ["minecraft:stone_bricks"],
       "beats": [
         {"show": [{"id": "minecraft:cobblestone", "at": [1, 1, 2]}, {"id": "minecraft:stripped_oak_log", "at": [2, 1, 2]}, {"id": "minecraft:cobblestone", "at": [3, 1, 2]}], "item": "minecraft:cobblestone", "focus": [2, 1, 2]},
         {"show": [{"id": "minecraft:oak_log", "at": [1, 2, 2]}, {"id": "exile_core:riddle_mesh", "at": [2, 2, 2]}, {"id": "minecraft:oak_log", "at": [3, 2, 2]}], "item": "exile_core:riddle_mesh", "focus": [2, 2, 2], "say": "Make the Sifter Mesh at the crafting stump. Fit it here."},
-        {"item": "exile_tinkers:loose_stone", "smoke": true, "focus": [2, 2, 2], "say": "Strike the mesh with a loose stone. Sift 3 gravel for 1 flint or 1 block of tailings for 1 sand."}
+        {"item": "exile_tinkers:loose_stone", "smoke": true, "focus": [2, 2, 2], "say": "Strike the mesh with a loose stone. Sift 3 gravel for 1 flint or 1 block of tailings for 1 sand."},
+        {"item": "exile_core:copper_sifter_mesh", "focus": [2, 2, 2], "set": [{"at": [2, 2, 2], "id": "exile_core:copper_sifter_mesh"}], "say": "Rebuild with copper for a stroke every 1.5 seconds."},
+        {"item": "exile_core:iron_sifter_mesh", "focus": [2, 2, 2], "set": [{"at": [2, 2, 2], "id": "exile_core:iron_sifter_mesh"}], "say": "Iron screens once a second. Each stroke still costs the same feed."}
       ]
     },
     "frame_great_cauldron": {
@@ -498,6 +511,16 @@
         {"show": [{"id": "minecraft:crying_obsidian", "at": [2, 5, 2]}, {"id": "minecraft:crying_obsidian", "at": [6, 5, 2]}, {"id": "minecraft:crying_obsidian", "at": [2, 5, 6]}, {"id": "minecraft:crying_obsidian", "at": [6, 5, 6]}], "item": "minecraft:crying_obsidian", "focus": [6, 5, 2]},
         {"show": [{"id": "exile_core:resonance_coil", "at": [2, 6, 2]}, {"id": "oritech:iron_plating_block", "at": [3, 6, 2]}, {"id": "exile_core:lumen_lens", "at": [4, 6, 2]}, {"id": "oritech:iron_plating_block", "at": [5, 6, 2]}, {"id": "exile_core:resonance_coil", "at": [6, 6, 2]}, {"id": "oritech:iron_plating_block", "at": [2, 6, 3]}, {"id": "oritech:iron_plating_block", "at": [6, 6, 3]}, {"id": "oritech:iron_plating_block", "at": [2, 6, 4]}, {"id": "oritech:iron_plating_block", "at": [6, 6, 4]}, {"id": "oritech:iron_plating_block", "at": [2, 6, 5]}, {"id": "oritech:iron_plating_block", "at": [6, 6, 5]}, {"id": "exile_core:resonance_coil", "at": [2, 6, 6]}, {"id": "oritech:iron_plating_block", "at": [3, 6, 6]}, {"id": "oritech:iron_plating_block", "at": [4, 6, 6]}, {"id": "oritech:iron_plating_block", "at": [5, 6, 6]}, {"id": "exile_core:resonance_coil", "at": [6, 6, 6]}], "item": "oritech:iron_plating_block", "focus": [4, 6, 6]},
         {"item": "tconstruct:sledge_hammer", "smoke": true, "focus": [4, 6, 2], "say": "Use a hammer to finish the frame."}
+      ]
+    },
+    "frame_rocker_box": {
+      "family": "frames", "title": "Rocker Box", "components": ["exile_core:rocker_box"], "plate": 5, "ground": ["minecraft:stone_bricks"],
+      "beats": [
+        {"show": [{"id": "minecraft:cobblestone", "at": [1, 1, 2]}, {"id": "minecraft:cobblestone", "at": [2, 1, 2]}, {"id": "minecraft:cobblestone", "at": [3, 1, 2]}], "item": "minecraft:cobblestone", "focus": [2, 1, 2], "say": "Lay three stones in a row."},
+        {"show": [{"id": "minecraft:oak_log", "at": [1, 2, 2]}, {"id": "exile_core:rocker_box", "at": [2, 2, 2]}, {"id": "minecraft:oak_log", "at": [3, 2, 2]}], "item": "minecraft:oak_log", "focus": [2, 2, 2], "say": "Brace the box between two logs."},
+        {"item": "exile_tinkers:loose_stone", "smoke": true, "focus": [2, 2, 2], "say": "Strike the empty centre with a Loose Stone to form the machine."},
+        {"show": [{"at": [2, 2, 1], "id": "minecraft:water[level=1]"}], "focus": [2, 2, 1], "item": "minecraft:water_bucket", "say": "Run water past an open side. Still water stalls the formed box."},
+        {"item": "create:crushed_raw_copper", "focus": [2, 2, 2], "say": "Feed crushed copper. Take nine nuggets from each charge."}
       ]
     },
     "frame_sintering_furnace": {

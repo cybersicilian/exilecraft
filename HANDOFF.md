@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 18:22 MST, by codex-mcp-client: Landed e586f384b8 locally. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 18:54 MST, by codex-mcp-client: Integrated the Arrastra and Rocker Box with native frames, fittings, drives, previews, animated models, Ponder and wiki plans. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -80,7 +80,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Field Guide Advancements](tools/wiki/multiblock_links.py).** Current plan IDs link 183 walkthroughs and 77 advancement pages; 13 fortifications match their controllers. Sifter round trip passed at 390 and 1366 px. Tests: `cd tools/wiki && python3 -B -m unittest test_multiblock_links test_construction_pages test_fieldguide test_map_roles`.
 
-**2027-01-01 · Ore Processing · [#3861](https://github.com/cybersicilian/exilecraft/issues/3861).** The formed Sifter accepts one tailings block for one sand. A Rocker Box between logs by flowing water and an Arrastra around a Spalling Stone each take four pieces. Both preserve the eleven-family ore table’s yield per piece. Source checks cover 92 layouts and 55 Ponder schematics. Java compilation and in-game verification await the combined #3838 run.
+**2027-01-01 · Ore Processing · [#3861](https://github.com/cybersicilian/exilecraft/issues/3861).** The Arrastra and Rocker Box form on an empty Spalling Stone or box and run one ore per stroke through the shared stock and fitting system. Unformed hand batches still take up to four. The Sifter’s recoverable fibre, copper and iron controllers set 40/30/20 ticks and pan 6/7/8 of nine. Mining lists 24 main bands, regional Lead and three Moon bands. Recheck with `python3 -B tools/multiblocks/check_build_book.py` and `python3 -B -m unittest discover -s tools/wiki -p test_construction_pages.py`. Source checks cover 94 plans, 57 frame schematics and the five ore lessons. Unrelated Ponder text and progression outputs still drift. Compile and play through the private [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) queue.
 
 **2027-01-01 · [Multiblock Plans](docs/progression/advancements.md#multiblock-plans) · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793).** Landfall teaches the Sifter in three steps. All 11 acts suggest a build. The Ledger links 85 entries to 57 families, with separate builder and operator credit. All 71 advancement tests passed. Java syntax checked only. Check the linked plans and return path in the next combined build.
 
@@ -526,6 +526,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2027-01-01 18:54 MST** · codex-mcp-client · `h-b696ed` — Integrated the Arrastra and Rocker Box with native frames, fittings, drives, previews, animated models, Ponder and wiki plans. **Next:** Keep compilation, GameTests, remote Ledger and visual checks in the private #3838 queue.
 - **2027-01-01 18:22 MST** · codex-mcp-client · `h-93a8cc` — Landed e586f384b8 locally. **Next:** Under #3863 confirm managed replay and fill sparse entries. **Issues:** opened #3863.
 - **2027-01-01 17:56 MST** · codex-mcp-client · `h-4f6972` — Recipes and Nearby tabs now flank the nameplate and open independent outer panels. **Next:** Verify #3862 with the #3838 release owner at multiple GUI scales, including backpack tabs, focus, transfers, highlights and recipe methods.
 - **2027-01-01 17:33 MST** · codex-mcp-client · `h-75c087` — Fence joinery #3819 landed locally in 279f6c656c. **Next:** Under #3819 rerun ~/.local/bin/agent-check -- python3 -B /Users/iancaltabiano/Documents/Codex/2027-01-01/ap/work/test_fences.py when capacity opens.

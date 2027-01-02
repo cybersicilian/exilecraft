@@ -1,0 +1,99 @@
+{
+  "windows": {
+    "tabs": [
+      "work",
+      "input",
+      "stroke",
+      "output",
+      "auto",
+      "process",
+      "meters",
+      "checks",
+      "tune",
+      "ports",
+      "jobs",
+      "setup"
+    ]
+  },
+  "machines": [
+    "exile_core:arrastra"
+  ],
+  "signatures": [
+    "sweep"
+  ],
+  "material": "timber",
+  "face": "workshop",
+  "clock": "batch",
+  "period": 2000,
+  "speed": 2,
+  "linkage": "rod",
+  "reach": 3.2,
+  "controls": [
+    "run",
+    "redstone",
+    "feed",
+    "eject",
+    {
+      "ref": "drive",
+      "shape": "crank",
+      "material": "iron",
+      "return_ms": 295
+    },
+    "*"
+  ],
+  "layers": [
+    {
+      "art": "frame",
+      "box": [
+        0,
+        0,
+        160,
+        112
+      ]
+    },
+    {
+      "art": "tray",
+      "box": [
+        21,
+        81,
+        118,
+        29
+      ]
+    },
+    {
+      "art": "sediment",
+      "box": [
+        28,
+        89,
+        104,
+        10
+      ],
+      "when": "output"
+    },
+    {
+      "art": "roller",
+      "box": [
+        42,
+        11,
+        76,
+        76
+      ],
+      "motion": "turn",
+      "angle": 360,
+      "pin": [
+        0.7,
+        0.46
+      ]
+    },
+    {
+      "art": "fleck",
+      "box": [
+        45,
+        74,
+        72,
+        18
+      ],
+      "motion": "fall"
+    }
+  ]
+}

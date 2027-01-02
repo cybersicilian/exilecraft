@@ -97,6 +97,19 @@ def banded_case():
 def block_model(row, age):
     base = f"exile_core:formed/{age}/"
     top, bottom = TOPS[age]
+    if "face" in row and row["face"] == "riddle_mesh" and row["id"] != row["face"]:
+        # Metal rims and a real lattice on the lid distinguish the two grades in hand and in a plan.
+        step = 3 if row["act"] == 1 else 2
+        elements = banded_case()["elements"]
+        for i in range(2, 15, step):
+            for axis in (0, 2):
+                low, high = [1, 16, 1], [15, 16.4, 15]
+                low[axis], high[axis] = i, i + .65
+                elements.append({"from": low, "to": high, "faces": {
+                    side: {"texture": "#casing"} for side in ("up", "west", "east", "north", "south")}})
+        return {"parent": "minecraft:block/block", "elements": elements,
+                "textures": {"particle": "#casing", "top": base + top, "bottom": base + bottom,
+                             "side": base + row["face"], "casing": row["casing"]}}
     return {"parent": identifier("block/working_part"),
             "textures": {"top": base + top, "bottom": base + bottom,
                          "side": base + row.get("face", row["id"]), "casing": row["casing"]}}
@@ -118,12 +131,15 @@ def records():
         if frame["form"].get("group", name) != machine:
             raise ValueError(f"{name} no longer builds {machine}")
         socket = frame["controller"]
-        if frame["keys"][socket] != identifier(row["id"]):
+        expected = [identifier(option["id"]) for option in [row, *row.get("variants", [])]]
+        if frame["keys"][socket] != (expected if len(expected) > 1 else expected[0]):
             raise ValueError(f"{machine}: expected {row['id']} in {socket}")
         count = "".join(r for layer in frame["layers"] for r in layer).count(socket)
         if count != 1 or socket in frame["form"].get("keep", []):
             raise ValueError(f"{machine}: the working part must occupy one formed cell")
         yield machine, row, frame["act"] if "act" in frame else frame["upgrades"]["act"]
+        for variant in row.get("variants", []):
+            yield machine, variant, variant["act"]
 
 
 def resources():
@@ -145,8 +161,15 @@ def resources():
         yield ASSETS / f"models/block/{part}.json", block_model(row, era(act))
         yield DATA / f"loot_table/blocks/{part}.json", drops(block)
     manifest = (JAVA / "WorkingParts.java").read_text().split("NAMES = List.of(", 1)[1].split(");", 1)[0]
+    variants = {v["id"] for row in FIT.values() for v in row.get("variants", [])}
+    if variants:
+        mesh = (JAVA.parents[1] / "dressing/SifterMesh.java").read_text()
+        if not all(f'"{name}"' in mesh for name in variants):
+            raise ValueError("Missing mesh registration")
+    names -= variants
     if Counter(re.findall(r'"(\w+)"', manifest)) != Counter(names):
         raise ValueError("registry entries and working part ids differ")
+    names.update(variants)
     yield DATA / "tags/item/frame_parts.json", {"values": sorted(map(identifier, names))}
     for tool, entries in mining.items():
         yield DATA / f"tags/block/frame_parts/{tool}.json", {"values": sorted(entries)}

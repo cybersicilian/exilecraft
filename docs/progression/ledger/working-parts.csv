@@ -1,5 +1,7 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 exile_core,exile_core:riddle_mesh,Sifter Mesh,block,0,Construction 1 at the crafting stump,exile:crafting_stump,construction,1,recipe,datapack,,Build the Sifter. Separate loose material with a knotted screen.
+exile_core,exile_core:copper_sifter_mesh,Copper Sifter Mesh,block,1,Construction 5 at the workbench,exile:workbench,construction,5,recipe,datapack,,Build the Sifter. Screen every 30 ticks or pan 7 of 9 nuggets in water.
+exile_core,exile_core:iron_sifter_mesh,Iron Sifter Mesh,block,2,Construction 10 at the workbench,exile:workbench,construction,10,recipe,datapack,,Build the Sifter. Screen every 20 ticks or pan 8 of 9 nuggets in water.
 exile_core,exile_core:drying_beam,Drying Beam,block,2,Construction 10 at the workbench,exile:workbench,construction,10,recipe,datapack,,Build the curing chamber. Support the nine chains above the curing room.
 exile_core,exile_core:annealing_rack,Annealing Rack,block,3,Engineering 15 at the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the glazing lehr. Space hot panes on bronze runners.
 exile_core,exile_core:beater_roll,Beater Roll,block,3,Engineering 15 at the workbench,exile:workbench,engineering,15,recipe,datapack,,Build the pulp beater. Crush soaked stalks between fluted rollers.

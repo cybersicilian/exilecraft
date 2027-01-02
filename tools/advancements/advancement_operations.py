@@ -21,7 +21,7 @@ def stroke(name, job, purpose):
     else:
         result = f"{job['count']} × {label(job['output'])}"
         delivery = "Check your inventory or the output chute. Wait for the gauge to refill."
-    if name in ("exile_core:gravel_riddle", "exile_core:pulp_beater"):
+    if name in ("exile_core:gravel_riddle", "exile_core:pulp_beater", "exile_core:rocker_box", "exile_core:arrastra"):
         drive = "Use the stack by hand. With a Hand Crank fitted, load the inlet and turn the crank empty-handed."
         delivery = "Empty the tray or chute between products. A shaft can automate later batches."
     else:

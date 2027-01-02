@@ -146,6 +146,8 @@
     "exile_core:landfall/mill_coop",
     "exile_core:landfall/sifter_mesh",
     "exile_core:landfall/sifter_frame",
+    "exile_core:landfall/frame_arrastra",
+    "exile_core:landfall/frame_rocker_box",
     "exile_core:landfall/frame_gravel_riddle",
     "exile_core:landfall/harvest",
     "exile_core:landfall/supper",

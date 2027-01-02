@@ -55,10 +55,6 @@
     "recipe": "create:crafting/kinetics/belt_connector",
     "hint": "Lace 2 rows of 3 dried kelp with cordage at each end of the middle row. Mechanical Crafters press the two rows together. Ask a tailor for a belt."
   },
-  "create:crushed_raw_iron": {
-    "recipe": "create:crushing/raw_iron",
-    "hint": "Feed raw iron into a pair of turning Crushing Wheels. Catch the crushed ore below them."
-  },
   "create:dough": {
     "recipe": "create:splashing/wheat_flour",
     "hint": "Pass wheat flour through the spray from an Encased Fan blowing through water. Collect the dough on the far side."
@@ -403,10 +399,6 @@
     "recipe": "exile_core:rock_salt",
     "hint": "Place 1 calcite on a stump and grind it into 4 Rock Salt. Pair one with each cut of fresh meat."
   },
-  "exile_core:rocker_box": {
-    "recipe": "exile_core:rocker_box",
-    "hint": "Fit a woven panel between two planks. Lay three planks below and a peg under each end. Rock crushed ore beside water."
-  },
   "exile_core:rod_holder": {
     "recipe": "exile_core:rod_holder",
     "hint": "Tie 3 sticks with string at a stump. Place the holder where its cast can reach water."
@@ -422,10 +414,6 @@
   "exile_core:scrubber": {
     "recipe": "exile_core:scrubber",
     "hint": "Fit charcoal between 3 iron bars and 5 iron sheets."
-  },
-  "exile_core:spalling_stone": {
-    "recipe": "exile_core:spalling_stone",
-    "hint": "Set a flint into 5 cobblestones on the stump. Use the stone to break down raw ore."
   },
   "exile_core:specimen_case": {
     "recipe": "exile_core:specimen_case",

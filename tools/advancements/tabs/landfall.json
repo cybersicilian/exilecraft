@@ -2818,6 +2818,57 @@
         "minecraft:stripped_oak_log"
       ]
     },
+    "frame_arrastra": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:oak_fence",
+      "title": "Arrastra",
+      "description": "Lay a 3×3 stone or cobblestone floor. Put a Spalling Stone in the centre with a wooden fence on top. Keep the ring clear. Strike the empty stone with a Loose Stone. Feed a piece of raw ore.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:arrastra",
+          "say": "Finish a batch on the Arrastra"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:spalling_stone",
+        "minecraft:oak_fence",
+        "minecraft:cobblestone",
+        "minecraft:raw_copper"
+      ],
+      "parent": "sifter_frame",
+      "sequence": false
+    },
+    "frame_rocker_box": {
+      "pillar": "make",
+      "required": false,
+      "after": [
+        "root"
+      ],
+      "icon": "minecraft:iron_nugget",
+      "title": "Rocker Box",
+      "description": "Lay three cobblestones in a row and set the Rocker Box between two logs above them. Strike the empty box with a Loose Stone. Run water past an open side and wash crushed ore.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_core:worked_frame",
+          "match": "exile_core:rocker_box",
+          "say": "Finish a batch on the Rocker Box"
+        }
+      ],
+      "recipe_items": [
+        "exile_core:rocker_box",
+        "minecraft:oak_log",
+        "minecraft:cobblestone"
+      ],
+      "parent": "sifter_frame",
+      "sequence": false
+    },
     "frame_gravel_riddle": {
       "pillar": "make",
       "required": false,

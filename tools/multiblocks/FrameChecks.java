@@ -91,11 +91,11 @@ public final class FrameChecks {
                         check(used.add(new Offset(p.x()+n*face.x(),y,p.z()+n*face.z())));
                     remaining.remove(mount.role());
                 }
-                boolean riddle=entry.getKey().equals("exile_core:gravel_riddle");
+                boolean compact=entry.getKey().equals("exile_core:gravel_riddle") || entry.getKey().equals("exile_core:rocker_box");
                 boolean powered=plan.ports().containsKey("receiver") || plan.ports().containsKey("generator");
-                check(remaining.isEmpty() && arrangement.size()>=plan.ports().size()+(riddle || powered ? 2 : 3));
+                check(remaining.isEmpty() && arrangement.size()>=plan.ports().size()+(compact || powered ? 2 : 3));
                 check(arrangement.stream().noneMatch(f->f.role().equals("meter") || f.role().equals("relay")));
-                if (riddle) {
+                if (compact) {
                     check(plan.reservedFaces().size()==1);
                     check(plan.arrangements().stream().anyMatch(option->option.stream().anyMatch(m->m.role().equals("signal"))));
                     check(plan.arrangements().stream().anyMatch(option->option.stream().filter(m->m.role().equals("input")).count()==2));

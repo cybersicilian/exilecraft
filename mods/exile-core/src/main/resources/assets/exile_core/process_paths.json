@@ -25,6 +25,32 @@
     },
     "size": 0.42
   },
+  "exile_core:formed/arrastra": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "CRUSH",
+    "feed": {
+      "x": 3,
+      "y": 12,
+      "z": 12
+    },
+    "tool": {
+      "x": 8,
+      "y": 4,
+      "z": 23
+    },
+    "release": {
+      "x": 13,
+      "y": 4,
+      "z": 23
+    },
+    "bin": {
+      "x": 21,
+      "y": -6,
+      "z": 20
+    },
+    "size": 0.4
+  },
   "exile_core:formed/ballast_breaker": {
     "stock": "stroke_stock",
     "table": "table",
@@ -1545,6 +1571,32 @@
       "x": 16,
       "y": 25,
       "z": 5
+    },
+    "size": 0.4
+  },
+  "exile_core:formed/rocker_box": {
+    "stock": "stroke_stock",
+    "table": "table",
+    "action": "WASH",
+    "feed": {
+      "x": -3,
+      "y": 14,
+      "z": 6
+    },
+    "tool": {
+      "x": 8,
+      "y": 10,
+      "z": 6
+    },
+    "release": {
+      "x": 10,
+      "y": 6,
+      "z": 12
+    },
+    "bin": {
+      "x": 18,
+      "y": -6,
+      "z": 11
     },
     "size": 0.4
   },

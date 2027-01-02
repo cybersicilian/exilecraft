@@ -1454,6 +1454,16 @@
     "recipe": "create:crafting/kinetics/crafter_slot_cover",
     "hint": "Make a slot cover from 3 brass nuggets. Use it to close a gap in a crafter array or build an Ion Thruster."
   },
+  "create:crushed_raw_copper": {
+    "action": "crush",
+    "requires": ["exile_core:spalling_stone", "minecraft:raw_copper", "exile_tinkers:loose_stone"],
+    "hint": "Strike raw copper on a Spalling Stone four times or grind it in an Arrastra. Wash the crushed copper in a Rocker Box."
+  },
+  "create:crushed_raw_iron": {
+    "action": "crush",
+    "requires": ["exile_core:spalling_stone", "minecraft:raw_iron", "exile_tinkers:loose_stone"],
+    "hint": "Strike raw iron on a Spalling Stone four times or grind it in an Arrastra. Wash the crushed iron in a Rocker Box."
+  },
   "create:crushed_raw_lead": {
     "recipe": "create:crushing/raw_lead",
     "hint": "Crush raw lead between powered wheels. Save this fraction for silver."
@@ -2239,6 +2249,10 @@
     "recipe": "exile_core:roasting_hearth",
     "hint": "Set 3 bricks across 2 cobblestone. Add a lit fire at the lab and roast raw lead to make the oxide."
   },
+  "exile_core:rocker_box": {
+    "recipe": "exile_core:rocker_box",
+    "hint": "Fit a woven panel between two planks. Lay three planks below and a peg under each end. Rock crushed ore beside water."
+  },
   "exile_core:rope_hinge": {
     "recipe": "exile_core:shelter/rope_hinge",
     "hint": "Lay a wooden peg over cordage, or fit the cordage to a peg with a Deployer. Builders and fletchers sell hinges. A timber door needs 2."
@@ -2274,6 +2288,10 @@
   "exile_core:silver_wire": {
     "recipe": "exile_core:metal_family/wire/silver",
     "hint": "Snip a silver sheet with wire cutters for one wire. A vise or rolling mill draws 2 from the same sheet."
+  },
+  "exile_core:spalling_stone": {
+    "recipe": "exile_core:spalling_stone",
+    "hint": "Set a flint into 5 cobblestones on the stump. Use the stone to break down raw ore."
   },
   "exile_core:starglass": {
     "action": "mine",

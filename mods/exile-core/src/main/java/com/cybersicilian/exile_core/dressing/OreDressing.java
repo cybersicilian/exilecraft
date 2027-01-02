@@ -41,11 +41,10 @@ public final class OreDressing {
     }
 
     /** A field mesh retains two thirds of the heavy fraction. Keep the full batch for the planted box. */
-    public static int sampleCount(int heavy) { return heavy * 2 / 3; }
+    public static int sampleCount(int heavy) { return SifterMesh.FIBRE.sampleCount(heavy); }
 
     public static ItemStack sample(ItemStack heavy) {
-        int count = sampleCount(heavy.getCount());
-        return count > 0 ? heavy.copyWithCount(count) : ItemStack.EMPTY;
+        return SifterMesh.FIBRE.sample(heavy);
     }
 
     public static boolean breaks(ServerLevel level, ItemStack raw) {

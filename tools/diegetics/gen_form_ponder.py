@@ -165,7 +165,27 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
         beats.append({"item": block, "focus": list(places[0]),
                       "say": f"{label} × {len(places)}. Make at the {bench} with {skill} {level}. "
                              f"Tune for more {benefit}."})
+    if name in ("arrastra", "rocker_box"):
+        strike.update(item="exile_tinkers:loose_stone", say="Strike the empty centre with a Loose Stone to form the machine.")
+        card = None
     beats.append(strike)
+    if name == "arrastra":
+        beats[0]["say"] = "Lay a flat bed of stone or cobblestone."
+        beats[1]["say"] = "Set the Spalling Stone in the centre. Leave eight spaces clear for the sweep."
+        beats[-2]["say"] = "Fit a wooden fence as the pivot."
+        beats.extend([{"item": "minecraft:raw_copper", "focus": ctl_at, "say": "Feed raw copper at the plate. Each turn grinds one piece."},
+                      {"item": "create:crushed_raw_copper", "focus": [3, 1, 2], "say": "A chute takes the crushed ore. Extract the gravel from the bed."}])
+    if name == "rocker_box":
+        beats[0]["say"] = "Lay three stones in a row."
+        beats[1]["say"] = "Brace the box between two logs."
+        beats.extend([{"show": [{"at": [2, 2, 1], "id": "minecraft:water[level=1]"}], "focus": [2, 2, 1],
+                       "item": "minecraft:water_bucket", "say": "Run water past an open side. Still water stalls the formed box."},
+                      {"item": "create:crushed_raw_copper", "focus": ctl_at, "say": "Feed crushed copper. Take nine nuggets from each charge."}])
+    if name == "gravel_riddle":
+        beats.extend([{"item": "exile_core:" + grade + "_sifter_mesh", "focus": ctl_at,
+                       "set": [{"at": ctl_at, "id": "exile_core:" + grade + "_sifter_mesh"}],
+                       "say": words} for grade, words in (("copper", "Rebuild with copper for a stroke every 1.5 seconds."),
+                                                          ("iron", "Iron screens once a second. Each stroke still costs the same feed."))])
     for line in card_lines(lang.get(card, "")) if card else []:   # then how it is worked: its how-to card, a sentence a beat
         beats.append({"focus": strike["focus"], "say": line})
     hang = [data["keys"][k] for k in [*sorted(keep), ctl] if k in data["keys"]]
@@ -177,6 +197,8 @@ def scene(name: str, data: dict, lang: dict, sizes: int, card: str | None = None
     if part:
         components.insert(0, working_parts.identifier(part["id"]))
     components = list(dict.fromkeys(components))[:3]
+    if name == "gravel_riddle":
+        components.extend(working_parts.identifier(v["id"]) for v in part["variants"])
     components.extend(block for block in socket_items if block not in components)
     if not components:
         return None

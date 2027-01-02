@@ -12,7 +12,45 @@
       "S": "#c:rods/wooden",
       "C": "#exile_core:cordage"
     },
-    "casing": "exile_core:formed/hearth/plank_deck"
+    "casing": "exile_core:formed/hearth/plank_deck",
+    "variants": [
+      {
+        "id": "copper_sifter_mesh",
+        "act": 1,
+        "machine_name": "Sifter",
+        "name": "Copper Sifter Mesh",
+        "role": "Screen every 30 ticks or pan 7 of 9 nuggets in water.",
+        "pattern": [
+          " N ",
+          "NMN",
+          " N "
+        ],
+        "key": {
+          "M": "exile_core:riddle_mesh",
+          "N": "create:copper_nugget"
+        },
+        "casing": "minecraft:block/cut_copper",
+        "face": "riddle_mesh"
+      },
+      {
+        "id": "iron_sifter_mesh",
+        "act": 2,
+        "machine_name": "Sifter",
+        "name": "Iron Sifter Mesh",
+        "role": "Screen every 20 ticks or pan 8 of 9 nuggets in water.",
+        "pattern": [
+          "NNN",
+          "NMN",
+          "NNN"
+        ],
+        "key": {
+          "M": "exile_core:riddle_mesh",
+          "N": "minecraft:iron_nugget"
+        },
+        "casing": "minecraft:block/iron_block",
+        "face": "riddle_mesh"
+      }
+    ]
   },
   "curing_chamber": {
     "id": "drying_beam",

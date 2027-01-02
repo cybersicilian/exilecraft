@@ -184,6 +184,8 @@
     "run": "Aim an Enderic Laser at the port. Allow a minute at full power per crossing. Sneak and use the plate with both hands empty to check.",
     "result": "Use the plate standing upright to enter that rift’s Reach. Look for materials for the Starlit Lens."
   },
+  "exile_core:arrastra": "Leave room for the sweep. Collect the crushed ore and gravel separately. A fitted chute takes the ore.",
+  "exile_core:rocker_box": "Keep water flowing beside an open side. Collect the nuggets and leave room in the outlet for another catch.",
   "exile_core:gravel_riddle": "Sift 2 coarse dirt or 1 silt for gravel if you run short. Save flint for cutting tools.",
   "exile_core:pulp_beater": "Save paper for the printer.",
   "exile_core:glazing_lehr": "Use the glass for greenhouse walls.",

@@ -1014,12 +1014,23 @@
   "exile_core:landfall/frame": [
     "exile_core:wooden_frame"
   ],
+  "exile_core:landfall/frame_arrastra": [
+    "exile_core:spalling_stone",
+    "minecraft:oak_fence",
+    "minecraft:cobblestone",
+    "minecraft:raw_copper"
+  ],
   "exile_core:landfall/frame_gravel_riddle": [
     "exile_core:riddle_mesh",
     "minecraft:cobblestone",
     "minecraft:oak_log",
     "minecraft:stripped_oak_log",
     "minecraft:gravel"
+  ],
+  "exile_core:landfall/frame_rocker_box": [
+    "exile_core:rocker_box",
+    "minecraft:oak_log",
+    "minecraft:cobblestone"
   ],
   "exile_core:landfall/furnished": [
     "handcrafted:oak_chair"

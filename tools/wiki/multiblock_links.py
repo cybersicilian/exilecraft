@@ -11,6 +11,7 @@ if TYPE_CHECKING:
 # The Field Guide has stable entry IDs. Names change by edition (Gravel Riddle
 # became Sifter), and a fitting or stock list may never name its host.
 HOSTS = {
+    "arrastra": "G060", "rocker_box": "G061",
     "gravel_riddle": "E037 E020 E022 E024", "glazing_lehr": "E039", "pulp_beater": "E041",
     "ballast_breaker": "E043", "cinder_bath": "E045 E023", "quartz_splitter": "E047",
     "soul_winnower": "E049", "relay_stripper": "E051", "soul_condenser": "E053",

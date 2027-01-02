@@ -17,7 +17,7 @@ GUIDES = {
     "automation": "machine_shop power_loom grand_assembly", "stockpiles": "storehouse grain_silo",
     "fields": "greenhouse spring_house field_gantry", "towns": "spring_house storehouse",
     "cooking": "fish_weir curing_chamber milking_parlour", "alchemy": "great_cauldron",
-    "mining": "gravel_riddle deep_bore gas_wash_plant", "materials": "bloomery trip_hammer_forge",
+    "mining": "gravel_riddle arrastra rocker_box deep_bore gas_wash_plant", "materials": "bloomery trip_hammer_forge",
     "crafting": "grand_assembly", "magic": "heartblood_circle observatory",
     "boss-ladder": "descent_rig void_anchor",
 }
@@ -40,6 +40,14 @@ def source_plans() -> list[dict]:
 
 def batches(row: dict) -> list[dict]:
     job = row["job"]
+    if row["host"] in ("exile_core:arrastra", "exile_core:rocker_box"):
+        path = HERE.parents[1] / "mods/exile-core/src/main/resources/data/exile_core/exile/ore_processing/pack.json"
+        ores = json.loads(path.read_text(encoding="utf-8")).values()
+        if row["host"] == "exile_core:arrastra":
+            return [dict(input=o["raw"], cost=1, output=o["crushed"], count=1, extra="minecraft:gravel")
+                    for o in ores if o.get("crush")]
+        return [dict(input=o["crushed"], cost=1, output=o["washed"], count=o["count"])
+                for o in ores if o.get("wash")]
     return [job, *job.get("alternatives", [])] if job else []
 
 
@@ -82,7 +90,7 @@ class ConstructionPages:
                 self.titles[host] = self.words(row, "")
                 self.uses[host] = self.words(row, "use.")
             for job in batches(row):
-                for field in ("input", "output"):
+                for field in ("input", "output", "extra"):
                     if field in job:
                         self.bind(self.builds, job[field], host)
             for key in row["choices"]:
@@ -229,8 +237,30 @@ class ConstructionPages:
             else:
                 effect = job["effect"].split(":")[-1].replace("_", " ").title()
                 result = f'{esc(effect)} for {job["seconds"]} seconds'
+            if "extra" in job:
+                result += " + " + self.site.item_link(job["extra"], 1)
             out.append(f'<tr><td>{item}</td><td>{result}</td></tr>')
         return "".join(out) + '</tbody></table></div>'
+
+    def dressing(self, host: str) -> str:
+        if host == "exile_core:arrastra":
+            tips = ("Keep all eight spaces around the plate clear. Feed raw pieces to the plate, one metal at a time. "
+                    "Each turn takes three seconds at base speed. A fitted chute sends the crushed ore to a "
+                    '<a href="build-exile-core-rocker-box.html">Rocker Box</a>. '
+                    "Drain gravel separately from the bed below. If either output backs up, grinding stops.")
+            frame = "the corner stones of the floor"
+        elif host == "exile_core:rocker_box":
+            tips = ('Feed crushed ore from an <a href="build-exile-core-arrastra.html">Arrastra</a> into the plate. '
+                    "A stream must flow beside an open side at box height. Put the source one block upstream. "
+                    "Still water stops the stroke and leaves the charge in place. Collect nuggets from the bed "
+                    "or fit a chute. Allow two seconds per piece at base speed.")
+            frame = "the two bracing logs"
+        else:
+            return ""
+        return ('<h2>Automation and Fittings</h2><p>' + tips + '</p><p>Replace ' + frame +
+                ' with machine frames to mount fittings. Use an inlet for feed, an outlet for the bed and a crank '
+                'for hand power. Check the panel for a blocked stroke or a full outlet. '
+                '<a href="guide-mining.html">Compare Hand Methods and Sifter Meshes →</a></p>')
 
     def materials(self, row: dict) -> str:
         cells = Counter("".join(line for layer in row["layers"] for line in layer))
@@ -276,7 +306,7 @@ class ConstructionPages:
         trail = self.site.crumbs(f'<a href="multiblocks.html#act-{base["act"]}">Multiblock Plans · Act {base["act"]}</a>')
         out = [f'<article class="page">{trail}<h1>{esc(self.titles[host])}</h1><p>{esc(self.uses[host])}</p>',
                links("Related Advancements", [self.step_link(r) for r in self.steps[host]]),
-               self.instructions[slug(self.act_steps(host)[0])], self.operations(base), '<h2>How to Build It</h2>',
+               self.instructions[slug(self.act_steps(host)[0])], self.operations(base), self.dressing(host), '<h2>How to Build It</h2>',
                *(f'<p>{esc(text)}</p>' for text in directions if text),
                '<p>In the Ledger, select the advancement and choose <b>Open Build Plan</b> '
                'or press <kbd>Shift</kbd> + <kbd>Enter</kbd>. Check <b>Materials</b>, then choose <b>Hologram</b>. '

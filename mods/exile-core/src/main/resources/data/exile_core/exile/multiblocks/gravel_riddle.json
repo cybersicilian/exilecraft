@@ -19,7 +19,11 @@
       "minecraft:oak_log",
       "#minecraft:logs"
     ],
-    "C": "exile_core:riddle_mesh",
+    "C": [
+      "exile_core:riddle_mesh",
+      "exile_core:copper_sifter_mesh",
+      "exile_core:iron_sifter_mesh"
+    ],
     "a": "minecraft:stripped_oak_log"
   },
   "form": {

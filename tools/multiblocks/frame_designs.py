@@ -20,7 +20,7 @@ AUDIT = ROOT / 'docs/multiblocks/frame_layouts.csv'
 SOURCES = 'mods/*/src/main/resources/data/*/exile/multiblocks/**/*.json'
 # A load class is a design decision, not an implicit gate on the controller, recipe or interface.
 LOADS = {
-    'primitive': 'windmill kiln bloomery gravel_riddle pulp_beater curing_chamber fish_weir grain_silo spring_house',
+    'primitive': 'windmill kiln bloomery rocker_box arrastra gravel_riddle pulp_beater curing_chamber fish_weir grain_silo spring_house',
     'brass': 'power_loom milking_parlour abattoir heartblood_circle '
              'relay_stripper quartz_splitter glazing_lehr greenhouse',
     'bronze': 'stoneworks_yard biogas_digester evaporation_tower gas_wash_plant catalytic_plant',
@@ -233,7 +233,7 @@ def profile(components, identity, data, mounts=()):
         ports = {'input': 'plate'}
         if 'output' in process:
             ports['output'] = 'bed'
-            if family in {'gravel_riddle', 'pulp_beater'}:
+            if family in {'gravel_riddle', 'pulp_beater', 'rocker_box', 'arrastra'}:
                 ports['crank'] = 'plate'
     assert set(ports.values()) <= set(form['parts'].values()), (identity, ports)
     layers = data['layers']
@@ -272,7 +272,7 @@ def profile(components, identity, data, mounts=()):
             blocked.append(face)
     faces = list(sites(layers, frame, required, blocked))
     original_faces = len(faces) if members else 0
-    examples = arrangements(faces, ports, compact=family=="gravel_riddle", clearance=clearance)
+    examples = arrangements(faces, ports, compact=family in {"gravel_riddle", "rocker_box"}, clearance=clearance)
     assert examples, (identity, ports, len(faces), faces[:4])
     cfg = dict(controller=data['controller'], layers=layers, frame=frame, required=required,
                members=braces, structural=members, posts=[list(p) for p in posts],

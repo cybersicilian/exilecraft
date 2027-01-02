@@ -9,6 +9,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[2] / 'mods/exile-core/src/main/resources'
 DEST = BASE / 'assets/exile_core/process_paths.json'
 ACTIONS = {
+    'arrastra': 'CRUSH', 'rocker_box': 'WASH',
     'ballast_breaker': 'CRUSH', 'cinder_bath': 'WASH', 'charge_retort': 'HEAT',
     'descent_rig': 'SIFT', 'ember_chimney': 'HEAT', 'escapement_mill_works': 'CRUSH',
     'glazing_lehr': 'HEAT', 'gravel_riddle': 'SIFT', 'horizon_scope': 'FOCUS',
@@ -124,6 +125,10 @@ def routes():
         dest = (x+8*span, y-2*span, z)
         if name == 'gravel_riddle':
             feed, (x,y,z), release, dest = (-3,15,7), (8,12,8), (8,7,12), (16,5,12)
+        if name == 'arrastra':
+            feed, (x,y,z), release, dest = (3,12,12), (8,4,23), (13,4,23), (21,-6,20)
+        if name == 'rocker_box':
+            feed, (x,y,z), release, dest = (-3,14,6), (8,10,6), (10,6,12), (18,-6,11)
         profiles[name] = path('stroke_stock', action, feed, (x,y,z), release, dest, size)
     return {plans[n]['model']: v for n,v in sorted(profiles.items())}
 

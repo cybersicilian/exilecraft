@@ -37,9 +37,33 @@ class OreTest(unittest.TestCase):
         magnet = audit.read(ore.recipe('exile_core:deploying/magnetic_sand'))
         resolve = lambda tag: {'exile_core:riddle_mesh'}
         self.assertFalse(audit.conflicts({'magnet': magnet}, resolve, self.table))
-        for mesh in ({'item': 'exile_core:riddle_mesh'}, {'tag': 'test:meshes'}):
+        for mesh in ({'item': 'exile_core:riddle_mesh'}, {'item': 'exile_core:copper_sifter_mesh'},
+                     {'item': 'exile_core:iron_sifter_mesh'}, {'tag': 'test:meshes'}):
             old = dict(type='create:deploying', ingredients=[{'item': 'exile_core:tailings'}, mesh])
             self.assertIn('Sifter Mesh', audit.conflicts({'old': old}, resolve, self.table)[0])
+
+    def test_mesh_upgrades_and_formed_feeds(self):
+        def frame(name):
+            return audit.read(ore.CORE / f'multiblocks/{name}.json')
+        sifter = frame('gravel_riddle')
+        base, copper, iron = sifter['keys'][sifter['controller']]
+        self.assertEqual(base, 'exile_core:riddle_mesh')
+        for item, metal, count, act, level in ((copper, 'create:copper_nugget', 4, 1, 5),
+                                               (iron, 'minecraft:iron_nugget', 8, 2, 10)):
+            path = 'working_part/workbench/' + item.split(':')[1]
+            craft = audit.read(ore.CORE.parent / f'recipe/{path}.json')
+            cells = [craft['key'][c]['item'] for c in ''.join(craft['pattern']) if c != ' ']
+            self.assertCountEqual(cells, [base] + [metal] * count)
+            self.assertEqual(craft['result'], dict(id=item, count=1))
+            rule = audit.read(ore.CORE / f'recipe_skills/working_parts/act_{act}.json')
+            self.assertEqual((rule['skill'], rule['level']), ('construction', level))
+            self.assertIn('exile_core:' + path, rule['recipes'])
+        row = self.table['copper']
+        for name, feed, result, n in [('arrastra', 'raw', 'crushed', 1), ('rocker_box', 'crushed', 'washed', row['count'])]:
+            plan = frame(name)
+            self.assertTrue(plan['properties']['strike_controller'])
+            job = plan['form']['process']
+            self.assertEqual((job['input'], job['cost'], job['output'], job['count']), (row[feed], 1, row[result], n))
 
     def test_raw_and_crushed(self):
         for m in ore.GRIT:

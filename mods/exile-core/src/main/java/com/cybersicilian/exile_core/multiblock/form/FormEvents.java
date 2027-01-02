@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.dressing.DressingRegistry;
+import com.cybersicilian.exile_core.worktop.Worktop;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -16,6 +18,8 @@ public final class FormEvents {
         if (!(e.getLevel() instanceof ServerLevel level) || !FormService.isTool(e.getItemStack())) return;
         var state=level.getBlockState(e.getPos());
         if (FormedParts.isFormed(state)) return;
+        // A hammer on a loaded Spalling Stone advances the hand job.
+        if (state.is(DressingRegistry.SPALLING_STONE.get()) && !Worktop.items(level, e.getPos()).isEmpty()) return;
         if (MachineFrame.staged(state) && e.getFace()!=null && level.getBlockEntity(e.getPos()) instanceof FormedPartBlockEntity part
                 && part.fitted() && part.rack().role(e.getFace())!=FrameSocket.Role.FRAME) return;
         if (FormService.strike(level, e.getPos(), e.getEntity(), e.getItemStack()) == FormService.Outcome.NONE) return;

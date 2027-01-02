@@ -1295,11 +1295,9 @@
     },
     {
       "id": "create:crushed_raw_copper",
-      "act": 1,
+      "act": 0,
       "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "create:crushing_wheel"
+      "station": "exile_core:spalling_stone"
     },
     {
       "id": "create:crushed_raw_gold",

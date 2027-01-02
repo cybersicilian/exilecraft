@@ -135,7 +135,9 @@ class ActMultiblocks(unittest.TestCase):
                      for z, row in enumerate(layer) for x, c in enumerate(row) if c != " " and data["keys"].get(c) != "air"}
             (plate,) = [p for p, c in cells.items() if c == data["controller"]]
             x, y, z = plate
-            self.assertEqual(z, len(data["layers"][0]) - 1, key)
+            # A recessed plate must face a reserved, unobstructed path all the way to the edge.
+            for front in range(z + 1, len(data["layers"][y])):
+                self.assertEqual("air", data["keys"].get(data["layers"][y][front][x]), key)
             self.assertNotIn((x, y + 1, max(0, z - 1)), cells, key)
             todo = [plate]
             while todo:

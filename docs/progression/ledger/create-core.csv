@@ -78,7 +78,7 @@ create,create:zinc_ore,,block,1,Mining 5; placed by datapacks/exile-ores,,mining
 create,create:deepslate_zinc_ore,,block,1,Mining 5; placed by datapacks/exile-ores,,mining,5,keep,none,,
 create,create:raw_zinc,,item,1,Mining zinc ore,,mining,5,keep,none,,
 create,create:raw_zinc_block,,block,1,"Raw zinc; Mechanical Press + Basin + lit Blaze Burner (hot, Act 1)",create:mechanical_press,,,keep,none,,
-create,create:crushed_raw_copper,,item,1,Crushing wheels (Act 1) on copper ore,create:crushing_wheel,engineering,5,keep,none,,
+create,create:crushed_raw_copper,,item,0,Break raw copper on the Spalling Stone or grind it in an Arrastra,exile_core:spalling_stone,,,keep,none,,
 create,create:crushed_raw_iron,,item,1,Crushing wheels (Act 1) on iron ore,create:crushing_wheel,engineering,5,keep,none,,
 create,create:crushed_raw_zinc,,item,1,Crushing wheels (Act 1) on zinc ore,create:crushing_wheel,engineering,5,keep,none,,
 create,create:crushed_raw_tin,,item,1,Crushing wheels (Act 1) on tin ore,create:crushing_wheel,engineering,5,keep,none,,Act of its metal; the washing step for non-Create metals is the materials family's (request)

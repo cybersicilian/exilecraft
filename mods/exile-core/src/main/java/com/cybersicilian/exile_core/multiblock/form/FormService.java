@@ -175,6 +175,7 @@ public final class FormService {
         }
         var plan = c.modular() ? FramePlans.get(c.id(), c.spec()) : null;
         if (c.modular() && plan == null) return false;
+        if (!DressingFrames.available(level, c.id(), controller)) return false;
         if (!KeptStores.available(level,controller,layout,plan)) return false;
         // If a modular footing is underway, a failed grade/shape check must
         // never turn the upper machine into its unframed legacy counterpart.

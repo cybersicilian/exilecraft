@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.multiblock.panel.FormedHost;
 import com.cybersicilian.exile_core.multiblock.panel.MachinePanels;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -55,6 +56,7 @@ public final class HandProcessGameTest {
                     continue;
                 }
                 var frame = FormGameTest.build(h, id, FormGameTest.hammer());
+                BlockPos channel = null;
                 try {
                     var at = h.absolutePos(frame.controller());
                     if (net.minecraft.util.GsonHelper.getAsBoolean(definition.properties(), "strike_controller", false))
@@ -93,7 +95,16 @@ public final class HandProcessGameTest {
                     h.assertTrue(panel.settings().contains(MachineSettings.FEED)
                             && panel.settings().contains(MachineSettings.EJECT) == (job.result() instanceof HandProcess.Product),
                             id + " incorrect automation switches");
-                    automate(h, job, master);
+                    if (DressingFrames.BOX.equals(id)) {
+                        for (Direction side : Direction.Plane.HORIZONTAL) {
+                            if (level.isEmptyBlock(at.relative(side))) {
+                                channel = at.relative(side);
+                                break;
+                            }
+                        }
+                        h.assertTrue(channel != null, "no open channel beside Rocker Box");
+                    }
+                    automate(h, job, master, channel);
                     if (riddle) {
                         h.assertTrue(formed.isDone(), "forming the Sifter did not record assembly");
                         sift(h, job, master);
@@ -134,11 +145,13 @@ public final class HandProcessGameTest {
                     }
                     checked++;
                 } finally {
+                    if (channel != null) level.removeBlock(channel, false);
                     FormGameTest.clear(h, frame);
                 }
             }
             // Two Works use Frontier inputs. The other eighteen processes load in Core alone.
             int expected = net.neoforged.fml.ModList.get().isLoaded("exile_frontier") ? 20 : 18;
+            if (net.neoforged.fml.ModList.get().isLoaded("create")) expected += 2;
             for (String family : java.util.List.of("storm_ground", "prism_veil", "starfire_temper", "escapement_mill")) {
                 var compact = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, family);
                 h.assertTrue(com.cybersicilian.exile_core.multiblock.MultiblockTable.INSTANCE.get(compact).isEmpty()
@@ -239,7 +252,7 @@ public final class HandProcessGameTest {
         }
     }
 
-    private static void automate(GameTestHelper h, HandProcess job, FormedMasterBlockEntity m) {
+    private static void automate(GameTestHelper h, HandProcess job, FormedMasterBlockEntity m, BlockPos channel) {
         var level = h.getLevel();
         var stock = job.ports(m);
         var at = m.worldPos(m.layout().cellsOf(stock.inlet()).getFirst());
@@ -255,6 +268,15 @@ public final class HandProcessGameTest {
         }
         h.assertTrue(inlet.insertItem(0, payment.copyWithCount(1), false).isEmpty()
                 && inlet.extractItem(0, 1, false).isEmpty(), id + " inlet routing");
+        if (channel != null) {
+            job.work(m, level);
+            h.assertTrue(inlet.getStackInSlot(0).getCount() == job.cost(), "dry box consumed ore");
+            var water = Blocks.WATER.defaultBlockState();
+            level.setBlockAndUpdate(channel, water);
+            job.work(m, level);
+            h.assertTrue(inlet.getStackInSlot(0).getCount() == job.cost(), "still water washed ore");
+            level.setBlockAndUpdate(channel, water.setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL, 1));
+        }
         MachineSettings.set(m, MachineSettings.RUN, 1);
         job.work(m, level);
         MachineSettings.set(m, MachineSettings.RUN, 0);
@@ -287,8 +309,11 @@ public final class HandProcessGameTest {
             var preview = out.extractItem(0, 64, true);
             h.assertTrue(inlet.getStackInSlot(0).isEmpty() && preview.is(product.item())
                     && preview.getCount() == product.count(), id + " wrong automated cost or yield");
-            h.assertTrue(ItemStack.matches(preview, out.extractItem(0, 64, false))
-                    && out.extractItem(0, 64, false).isEmpty(), id + " lost or duplicated product");
+            h.assertTrue(ItemStack.matches(preview, out.extractItem(0, 64, false)), id + " lost product");
+            if (DressingFrames.MILL.equals(id))
+                h.assertTrue(ItemStack.matches(new ItemStack(Items.GRAVEL), out.extractItem(0, 64, false)),
+                        "Arrastra must keep one gravel per crushed piece");
+            h.assertTrue(out.extractItem(0, 64, false).isEmpty(), id + " duplicated product");
             inlet.insertItem(0, payment, false);
             job.work(m, level);
             h.assertTrue(inlet.getStackInSlot(0).getCount() == job.cost(), id + " skipped recovery");

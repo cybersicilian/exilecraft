@@ -34,6 +34,22 @@ class ConstructionTests(unittest.TestCase):
 
         cls.index = cls.plans.write(write, "Starfall Wiki")
 
+    def test_dressing_line(self):
+        from construction_pages import batches
+        from player_tables import ore_bands
+        bands = ore_bands(self.plans.site)
+        self.assertEqual(28, bands.count('scope="row"'))
+        for label in ("Lead (Regional Deposit)", "Lunar Titanium", "Lunar Nickel", "Lunar Spodumene"):
+            self.assertEqual(1, bands.count(label))
+        for host in ("exile_core:arrastra", "exile_core:rocker_box"):
+            page = self.pages[address(host) + ".html"]
+            self.assertIn("Automation and Fittings", page)
+            self.assertIn("Hologram", page)
+            jobs = batches(self.plans.families[host][0])
+            self.assertIn("minecraft:raw_copper" if host.endswith("arrastra") else "create:crushed_raw_copper",
+                          [job["input"] for job in jobs])
+            self.assertTrue(all(("extra" in job) == host.endswith("arrastra") for job in jobs))
+
     def test_complete_plans_and_layers(self):
         plans = self.plans
         self.assertEqual({r[1] + ".html" for r in self.index}, set(self.pages))

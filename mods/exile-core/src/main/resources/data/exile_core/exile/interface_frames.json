@@ -188,6 +188,233 @@
       ]
     ]
   },
+  "exile_core:arrastra": {
+    "controller": "C",
+    "layers": [
+      [
+        "SBS",
+        "BBB",
+        "SBS"
+      ],
+      [
+        "xxx",
+        "xCx",
+        "xxx"
+      ],
+      [
+        "   ",
+        " P ",
+        "   "
+      ]
+    ],
+    "frame": "S",
+    "required": [],
+    "members": [],
+    "structural": {
+      "S": "frame"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        0,
+        0,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "grades": [
+      "primitive",
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "plate",
+      "output": "bed",
+      "crank": "plate"
+    },
+    "choices": {
+      "B": [
+        "minecraft:cobblestone",
+        "minecraft:stone",
+        "#c:cobblestones"
+      ],
+      "C": [
+        "exile_core:spalling_stone"
+      ],
+      "P": [
+        "minecraft:oak_fence",
+        "#minecraft:wooden_fences"
+      ],
+      "x": [
+        "air"
+      ]
+    },
+    "minimum_grade": "primitive",
+    "reservedFaces": [
+      {
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "side": "north"
+      }
+    ],
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -1,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -1,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            1,
+            -1,
+            -1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "crank",
+          "offset": [
+            1,
+            -1,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -1,
+            1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            1,
+            -1,
+            1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            -1,
+            -1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            1,
+            -1,
+            -1
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            1,
+            -1,
+            -1
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "crank",
+          "offset": [
+            -1,
+            -1,
+            1
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            -1,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            1,
+            -1,
+            1
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ]
+    ]
+  },
   "exile_core:ballast_breaker": {
     "controller": "C",
     "layers": [
@@ -8522,7 +8749,9 @@
         "#exile_core:quarried_stone"
       ],
       "C": [
-        "exile_core:riddle_mesh"
+        "exile_core:riddle_mesh",
+        "exile_core:copper_sifter_mesh",
+        "exile_core:iron_sifter_mesh"
       ],
       "a": [
         "minecraft:stripped_oak_log",
@@ -15883,6 +16112,193 @@
           ],
           "face": [
             -1,
+            0
+          ]
+        }
+      ]
+    ]
+  },
+  "exile_core:rocker_box": {
+    "controller": "C",
+    "layers": [
+      [
+        "BBB"
+      ],
+      [
+        "SCS"
+      ]
+    ],
+    "frame": "S",
+    "required": [],
+    "members": [],
+    "structural": {
+      "S": "frame"
+    },
+    "posts": [],
+    "blocked": [
+      [
+        0,
+        1,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "grades": [
+      "primitive",
+      "brass",
+      "bronze",
+      "steel",
+      "cobalt",
+      "duratium"
+    ],
+    "ports": {
+      "input": "plate",
+      "output": "bed",
+      "crank": "plate"
+    },
+    "choices": {
+      "B": [
+        "minecraft:cobblestone",
+        "minecraft:stone",
+        "#c:cobblestones"
+      ],
+      "C": [
+        "exile_core:rocker_box"
+      ]
+    },
+    "minimum_grade": "primitive",
+    "reservedFaces": [
+      {
+        "at": [
+          0,
+          1,
+          0
+        ],
+        "side": "north"
+      }
+    ],
+    "arrangements": [
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            1,
+            0
+          ]
+        },
+        {
+          "role": "crank",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        }
+      ],
+      [
+        {
+          "role": "panel",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            -1,
+            0
+          ]
+        },
+        {
+          "role": "input",
+          "offset": [
+            -1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "output",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            -1
+          ]
+        },
+        {
+          "role": "crank",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            0,
+            1
+          ]
+        },
+        {
+          "role": "signal",
+          "offset": [
+            1,
+            0,
+            0
+          ],
+          "face": [
+            1,
             0
           ]
         }

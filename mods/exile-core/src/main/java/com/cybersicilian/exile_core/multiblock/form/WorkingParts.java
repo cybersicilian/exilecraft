@@ -32,6 +32,12 @@ final class WorkingParts {
             var block = FormRegistry.BLOCKS.registerSimpleBlock(name, properties);
             stock.add(items.registerSimpleBlockItem(block));
         }
+        for (var mesh : com.cybersicilian.exile_core.dressing.SifterMesh.values()) {
+            if (mesh == com.cybersicilian.exile_core.dressing.SifterMesh.FIBRE) continue;
+            var block = FormRegistry.BLOCKS.registerSimpleBlock(mesh.id.getPath(),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F).sound(SoundType.METAL));
+            stock.add(items.registerSimpleBlockItem(block));
+        }
         items.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) stock.forEach(i -> e.accept(i.get()));
