@@ -2,6 +2,14 @@
 
 **Gemini / Antigravity:** read [GEMINI.md](GEMINI.md) first (onboarding, coordination through Exo and GitHub issues, your queue in `docs/agents/antigravity/PACKETS.md`).
 
+## Save Compatibility From .10.2
+
+**Release blocker for .11 and every future build.** Every candidate must open and continue any save created or last saved by .10.2 or any subsequent earlier build, including direct upgrades that skip versions. No world reset, mandatory intermediate install, manual data repair or silent loss is acceptable.
+
+Keep persisted IDs, keys and meanings stable. When formats or content change, provide automatic, versioned migrations that tolerate missing legacy fields and are safe to repeat. Preserve existing terrain, dimensions, placed blocks, entities, player identities and progress, inventories, machine contents, networks, ownership and mod data. New features must initialize safely in existing worlds. Never discard unknown data to force a load.
+
+Before release, test disposable copies of populated .10.2 and later saves on integrated and dedicated servers. Cover each persisted format, the previous build, direct skips and chained upgrades. Compare state before and after loading, playing, saving, restarting and rejoining. Verify no missing mappings, loss, duplication or repeated conversions. Retain untouched originals and record source and target builds, fixtures and results. Block release on failure or missing evidence. Fresh worlds alone cannot establish compatibility.
+
 ## One modded Minecraft at a time
 
 **One modded Minecraft per machine (Ian, 29 Nov 2026).** Parallel agents each starting a dev client, GameTest server or pack server swamped the Mac (11 game JVMs, load average past 200). Before `runClient`, `runServer`, `runGameTestServer`, `runData` or `pack/tools/boot-test.sh`, the launch waits for the machine's game slot (`tools/game-slot/game-slot.sh`; it lists who holds it). GameTest servers have a second slot of their own (Ian, #902), so one game plus one GameTest run at most. Stop your game as soon as you have what you need, and never leave a client or server running at the end of a turn. Run tasks get the wait through `tools/game-slot/game-slot.init.gradle`: install it once with `tools/game-slot/install.sh` (links it into `~/.gradle/init.d`), or pass `-I tools/game-slot/game-slot.init.gradle`. `EXILE_GAME_SLOTS` and `EXILE_GAMETEST_SLOTS` raise the limits only when Ian says so; `EXILE_GAME_SLOT_WAIT` (seconds, default 1800) sets the wait.
