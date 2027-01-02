@@ -29,8 +29,8 @@ worldgen) are not in the fork. They live in the progression data pack (`datapack
 for rewrites, Exile Core recipe rules in `data/exile_core/exile/recipe_rules/progression/oritech.json` for removals),
 written by `tools/progression/generators/late-tech/gen.py` with the ledger `docs/progression/ledger/late-tech.csv`.
 
-**Not shipped yet (#267).** The pack still pins upstream Oritech 1.2.14 (`pack/mods/oritech.pw.toml`;
-`pack/tools/export.sh` bundles Tide but not this fork), so none of the changes below reach a player until it ships.
+**Private pack (#267).** Packwiz supplies the dependencies. The pack builder compiles the fork and stages the
+NeoForge jar in shared overrides for both sides. Existing installs replace the verified 1.2.14 pin.
 
 The fork only changes what data cannot:
 
@@ -39,9 +39,7 @@ The fork only changes what data cannot:
    with more than two entries ran past the foundry's slots. `OritechRecipe.getCountedInputs()` merges equal
    ingredients for the viewers (4 scrap and 4 gold show as two slots). The foundry's netherite is now the pack's one
    recipe, 4 netherite scrap + 4 gold (`OritechRecipeGenerator`, generated `foundry/alloy/netherite.json`).
-   The progression pack still removes `oritech:foundry/alloy/netherite` (upstream's 1 scrap + 1 gold) through
-   `ORI_OFF_IDS` in the late-tech generator and the folded recipe rule; once this fork ships, drop that id, refold,
-   and set the ledger row `mechanic:oritech:netherite_foundry` from `hook` to done (#267).
+   The progression data allows the fork’s four-scrap, four-gold recipe.
 2. **Units (#35).** Every energy number a player sees is in joules and watts: 1 FE = 100 J, 1 FE/t = 2000 W
    (`util/EnergyUnits`, the one place the conversion lives). Stored values, configs and maths stay in FE.
 3. **Cables carry any FE (late-tech hook 12).** Cables pull from pure sources (storages that can be drained but not
@@ -117,8 +115,7 @@ The fork only changes what data cannot:
 13. **Laser power, the third grid (#1104, `docs/progression/design-calls-laser-power.md`).** The Enderic Laser
    keeps `energyPerTick` and `maxEnergyInsertion` in beam units. The wire pays for them at `emitterPercent` (80%).
    A stock shot costs 160 FE, delivers 128 and leaves 96 on the far wire. Check with
-   `LaserGridGameTest.aStockBeamPaysForBothConversions`. Refresh the power_words book overlay when switching
-   to this fork (#267) so the pinned upstream laser guide cannot mask the new page. The Enderic Laser powers
+   `LaserGridGameTest.aStockBeamPaysForBothConversions`. The Enderic Laser powers
    only blocks in `#oritech:laser_powered` (the atomic forge, bedrock extractor, arcane catalyst, Schrödinger's safe,
    the accelerator's motors and the new receiver; Exile Core adds AE2's quantum link and spatial IO port and the
    Stellar Cannon). Anything else it hits, energy store or not, it cuts, so a beam is never a wireless wire. Two new
