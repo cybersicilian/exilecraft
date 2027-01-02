@@ -866,7 +866,7 @@
       "parent": "fire",
       "icon": "exile_core:ash_flatbread",
       "title": "Eat Well",
-      "description": "Eat three meals. Start with food from the barrels or hang meat on a drying rack for jerky.",
+      "description": "Eat three times anywhere. Try berries or food from the starting barrels. Keep a carrot or potato for your first field.",
       "criteria": [
         {
           "kind": "hint",
@@ -2917,13 +2917,13 @@
       "required": false,
       "icon": "minecraft:rabbit_stew",
       "title": "Supper Under Cover",
-      "description": "Eat a meal inside a claimed home while the host is present, or eat three meals on the road.",
+      "description": "Eat once inside a claimed home. Food from the starting barrels counts.",
       "criteria": [
         {
           "kind": "hint",
           "trigger": "exile_core:work",
           "match": "supper",
-          "say": "Eat at home or with a host"
+          "say": "Eat inside a claimed home"
         }
       ]
     },
@@ -3077,14 +3077,14 @@
       "pillar": "fight",
       "required": true,
       "icon": "minecraft:cooked_chicken",
-      "title": "Get food: hunt, forage or fish",
+      "title": "Gather Food",
       "frame": "task",
-      "description": "Pick a mushroom in a shady forest, reel in a fish, or hunt two grazing animals. For the hunting route, collect two rawhide strips and bind three hides with cordage to make a sack.",
+      "description": "Pick sweet berries in a taiga, glow berries in caves, chillberries in snow or mushrooms in shade. You can also reel in a fish or complete The Hunt with two grazers, two rawhide strips and a hide sack.",
       "criteria": [
         {
           "kind": "advancement",
-          "match": "exile_core:landfall/hunt|exile_core:foraging/mushrooms|exile_core:fishing/rod",
-          "say": "Choose one: The Hunt / Mushrooms / A bi…"
+          "match": "exile_core:landfall/hunt|exile_core:foraging/berries|exile_core:foraging/mushrooms|exile_core:fishing/rod",
+          "say": "Choose one: The Hunt / Berries / Mushro…"
         }
       ],
       "parent": "route_first_tool"
@@ -3095,7 +3095,7 @@
       "icon": "minecraft:apple",
       "title": "Eat Well",
       "frame": "task",
-      "description": "Eat a meal inside a claimed home while the host is present, or eat three meals on the road.",
+      "description": "Eat once inside a claimed home or three times anywhere. Try berries while you travel. Save a potato to plant near water.",
       "criteria": [
         {
           "kind": "advancement",
@@ -3546,6 +3546,22 @@
       "plan": "exile_core:storehouse",
       "recipe_items": [
         "exile_core:storehouse_controller"
+      ]
+    },
+    "hot_meal": {
+      "pillar": "survive",
+      "parent": "fire",
+      "required": false,
+      "icon": "minecraft:cooked_salmon",
+      "title": "A Hot Meal",
+      "description": "Use a potato, raw cod or raw salmon on a lit campfire. Pick up the food when it pops off and eat it.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "eat",
+          "match": "minecraft:baked_potato|minecraft:cooked_cod|minecraft:cooked_salmon",
+          "say": "Eat baked potato or cooked cod or salmon"
+        }
       ]
     }
   }

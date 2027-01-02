@@ -109,10 +109,13 @@
    },
    {
     "id": "food",
-    "title": "Get food: hunt, forage or fish",
+    "title": "Gather Food",
     "ways": [
      {
       "ref": "landfall/hunt"
+     },
+     {
+      "ref": "foraging/berries"
      },
      {
       "ref": "foraging/mushrooms"
@@ -121,7 +124,7 @@
       "ref": "fishing/rod"
      }
     ],
-    "description": "Pick a mushroom in a shady forest, reel in a fish, or hunt two grazing animals. For the hunting route, collect two rawhide strips and bind three hides with cordage to make a sack.",
+    "description": "Pick sweet berries in a taiga, glow berries in caves, chillberries in snow or mushrooms in shade. You can also reel in a fish or complete The Hunt with two grazers, two rawhide strips and a hide sack.",
     "icon": "minecraft:cooked_chicken"
    },
    {
@@ -135,7 +138,7 @@
       "ref": "landfall/table"
      }
     ],
-    "description": "Eat a meal inside a claimed home while the host is present, or eat three meals on the road.",
+    "description": "Eat once inside a claimed home or three times anywhere. Try berries while you travel. Save a potato to plant near water.",
     "icon": "minecraft:apple"
    },
    {

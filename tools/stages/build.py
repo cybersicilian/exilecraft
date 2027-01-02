@@ -102,7 +102,7 @@ def act_of_steps(tabs):
             if "act" in t:
                 continue
             rid = f"{t['mod']}:{t['tab']}/root"
-            opens = [o.get("match") for o in t.get("opens", []) if o.get("kind") == "advancement"]
+            opens = [o["match"].split("|", 1)[0] for o in t.get("opens", []) if o.get("kind") == "advancement"]
             acts[rid] = max([acts.get(o, 0) for o in opens] or [0])
             for nid, n in t["nodes"].items():
                 deps = [qual(t, n["parent"])] if n.get("parent") else [rid]
@@ -136,7 +136,9 @@ def step_commands(t, nid, n, act, steps, acts_tabs):
     else:
         for o in t.get("opens", []):
             if o.get("kind") == "advancement":
-                lines.append(f"advancement grant @s until {o['match']}")
+                # An OR criterion needs just one id for the vanilla grant command.
+                first = o["match"].split("|", 1)[0]
+                lines.append(f"advancement grant @s until {first}")
     deps = ([qual(t, n["parent"])] if n.get("parent") else []) + [qual(t, a) for a in n.get("after", [])]
     # A displayed parent is often also an explicit prerequisite. Grant its path once.
     deps = list(dict.fromkeys(deps))

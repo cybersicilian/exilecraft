@@ -1085,6 +1085,11 @@
     "exile_core:wattle_window",
     "exile_core:casement_window"
   ],
+  "exile_core:landfall/hot_meal": [
+    "minecraft:baked_potato",
+    "minecraft:cooked_cod",
+    "minecraft:cooked_salmon"
+  ],
   "exile_core:landfall/hum": [
     "minecraft:amethyst_shard"
   ],
@@ -1288,6 +1293,9 @@
   "exile_core:landfall/route_food": [
     "exile_tinkers:rawhide_strip",
     "exile_core:hide_sack",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "hexalia:chillberries",
     "minecraft:brown_mushroom",
     "minecraft:red_mushroom",
     "hexalia:dreamshroom"

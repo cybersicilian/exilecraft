@@ -26,9 +26,10 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
-          "exile_core:landfall/table"
+          "exile_core:landfall/table",
+          "exile_core:landfall/supper"
         ],
-        "any": false
+        "any": true
       }
     }
   },

@@ -39,6 +39,21 @@ class OpeningRoutes(unittest.TestCase):
         p.settle()
         return p
 
+    def test_first_food_and_kitchen(self):
+        berries = 'exile_core:foraging/berries'
+        self.assertIn(berries, self.routes[LAND + 'route_food'])
+        self.assertEqual({'c0'}, set(self.advs[berries]['criteria']))
+        fruits = self.advs[berries]['criteria']['c0']['conditions']['match'].split('|')
+        opening = self.advs['exile_core:foraging/root']['criteria']['c0']['conditions']
+        self.assertTrue(set(fruits) <= set(opening['match'].split('|')))
+        kitchen = self.advs['exile_core:kitchen/root']['criteria']['c0']['conditions']
+        self.assertTrue(kitchen['any'])
+        self.assertCountEqual(self.routes[LAND + 'route_eat'], kitchen['advancements'])
+        hot = self.advs[LAND + 'hot_meal']['criteria']
+        self.assertEqual([LAND + 'fire'], hot['after']['conditions']['advancements'])
+        self.assertEqual('eat', hot['c0']['conditions']['trigger'])
+        self.assertNotIn(LAND + 'hot_meal', self.tabs[0]['required'])
+
     def test_every_alternative_without_its_siblings(self):
         # The transfer and stock-control trials replace three compulsory equipment steps.
         self.assertEqual(92, len(self.routes))

@@ -8,8 +8,8 @@
   "opens": [
     {
       "kind": "advancement",
-      "match": "exile_core:landfall/table",
-      "say": "Earn Eat Well"
+      "match": "exile_core:landfall/table|exile_core:landfall/supper",
+      "say": "Earn Supper Under Cover or Eat Well"
     }
   ],
   "nodes": {

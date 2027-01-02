@@ -25,7 +25,7 @@
     "c0": {
       "trigger": "exile_core:holding",
       "conditions": {
-        "match": "hexalia:mandrake|hexalia:witchweed|hexalia:ghost_fern|hexalia:spirit_bloom|hexalia:celestial_bloom|minecraft:brown_mushroom|minecraft:red_mushroom|hexalia:dreamshroom|exile_core:sunwort_bloom",
+        "match": "hexalia:mandrake|hexalia:witchweed|hexalia:ghost_fern|hexalia:spirit_bloom|hexalia:celestial_bloom|minecraft:brown_mushroom|minecraft:red_mushroom|hexalia:dreamshroom|exile_core:sunwort_bloom|minecraft:sweet_berries|minecraft:glow_berries|hexalia:chillberries",
         "count": 1
       }
     }

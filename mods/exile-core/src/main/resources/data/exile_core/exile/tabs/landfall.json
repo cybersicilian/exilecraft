@@ -158,7 +158,8 @@
     "exile_core:landfall/fieldwork_tideline",
     "exile_core:landfall/fieldwork_clambake",
     "exile_core:landfall/operate_windmill",
-    "exile_core:landfall/operate_storehouse"
+    "exile_core:landfall/operate_storehouse",
+    "exile_core:landfall/hot_meal"
   ],
   "required": [
     "exile_core:landfall/turning",

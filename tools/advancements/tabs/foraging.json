@@ -8,7 +8,7 @@
   "opens": [
     {
       "kind": "have",
-      "match": "hexalia:mandrake|hexalia:witchweed|hexalia:ghost_fern|hexalia:spirit_bloom|hexalia:celestial_bloom|minecraft:brown_mushroom|minecraft:red_mushroom|hexalia:dreamshroom|exile_core:sunwort_bloom",
+      "match": "hexalia:mandrake|hexalia:witchweed|hexalia:ghost_fern|hexalia:spirit_bloom|hexalia:celestial_bloom|minecraft:brown_mushroom|minecraft:red_mushroom|hexalia:dreamshroom|exile_core:sunwort_bloom|minecraft:sweet_berries|minecraft:glow_berries|hexalia:chillberries",
       "say": "Pick a wild plant"
     }
   ],
@@ -63,9 +63,6 @@
       ]
     },
     "berries": {
-      "after": [
-        "exile_frontier:tolling_ring/root"
-      ],
       "icon": "minecraft:sweet_berries",
       "title": "Berries",
       "description": "Pick sweet berries from bushes in a taiga, glow berries from cave vines or chillberries in snowy areas.",

@@ -13440,7 +13440,7 @@
    "tab": "foraging",
    "tabTitle": "Foraging",
    "node": "berries",
-   "act": 1,
+   "act": 0,
    "route": "side",
    "boss": false,
    "challenge": false,
@@ -13453,16 +13453,12 @@
     "Pick berries"
    ],
    "parent": "exile_core:foraging/root",
-   "after": [
-    "exile_frontier:tolling_ring/root"
-   ],
+   "after": [],
    "stage": "/function exile_stage:foraging/berries",
    "commands": [
-    "# Berries (exile_core:foraging/berries), act 1",
+    "# Berries (exile_core:foraging/berries), act 0",
     "gamemode survival @s",
-    "advancement grant @s from exile_core:landfall/root",
-    "advancement grant @s until exile_frontier:tolling_ring/root",
-    "exile trial skill all 5",
+    "exile trial skill all 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Berries\"}]"
    ]
   },
@@ -22261,7 +22257,7 @@
    "exists": false,
    "hidden": false,
    "title": "Eat Well",
-   "description": "Eat three meals. Start with food from the barrels or hang meat on a drying rack for jerky.",
+   "description": "Eat three times anywhere. Try berries or food from the starting barrels. Keep a carrot or potato for your first field.",
    "pillar": "survive",
    "criteria": [
     "Eat 3 times"
@@ -24875,10 +24871,10 @@
    "exists": false,
    "hidden": false,
    "title": "Supper Under Cover",
-   "description": "Eat a meal inside a claimed home while the host is present, or eat three meals on the road.",
+   "description": "Eat once inside a claimed home. Food from the starting barrels counts.",
    "pillar": "survive",
    "criteria": [
-    "Eat at home or with a host"
+    "Eat inside a claimed home"
    ],
    "parent": "exile_core:landfall/fire",
    "after": [],
@@ -25078,6 +25074,36 @@
     "give @s crabbersdelight:clam 1",
     "give @s crabbersdelight:raw_clam_meat 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Clambake\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:landfall/hot_meal",
+   "tab": "landfall",
+   "tabTitle": "Landfall",
+   "node": "hot_meal",
+   "act": 0,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "A Hot Meal",
+   "description": "Use a potato, raw cod or raw salmon on a lit campfire. Pick up the food when it pops off and eat it.",
+   "pillar": "survive",
+   "criteria": [
+    "Eat baked potato or cooked cod or salmon"
+   ],
+   "parent": "exile_core:landfall/fire",
+   "after": [],
+   "stage": "/function exile_stage:landfall/hot_meal",
+   "commands": [
+    "# A Hot Meal (exile_core:landfall/hot_meal), act 0",
+    "gamemode survival @s",
+    "advancement grant @s only exile_core:landfall/root",
+    "advancement grant @s until exile_core:landfall/fire",
+    "exile trial skill all 1",
+    "give @s exile_core:bow_drill 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"A Hot Meal\"}]"
    ]
   },
   {
@@ -40451,10 +40477,13 @@
    },
    {
     "id": "food",
-    "title": "Get food: hunt, forage or fish",
+    "title": "Gather Food",
     "ways": [
      {
       "ref": "landfall/hunt"
+     },
+     {
+      "ref": "foraging/berries"
      },
      {
       "ref": "foraging/mushrooms"
@@ -40463,7 +40492,7 @@
       "ref": "fishing/rod"
      }
     ],
-    "description": "Pick a mushroom in a shady forest, reel in a fish, or hunt two grazing animals. For the hunting route, collect two rawhide strips and bind three hides with cordage to make a sack.",
+    "description": "Pick sweet berries in a taiga, glow berries in caves, chillberries in snow or mushrooms in shade. You can also reel in a fish or complete The Hunt with two grazers, two rawhide strips and a hide sack.",
     "icon": "minecraft:cooked_chicken",
     "needs": [
      "0/first_tool"
@@ -40480,7 +40509,7 @@
       "ref": "landfall/table"
      }
     ],
-    "description": "Eat a meal inside a claimed home while the host is present, or eat three meals on the road.",
+    "description": "Eat once inside a claimed home or three times anywhere. Try berries while you travel. Save a potato to plant near water.",
     "icon": "minecraft:apple",
     "needs": [
      "0/food",

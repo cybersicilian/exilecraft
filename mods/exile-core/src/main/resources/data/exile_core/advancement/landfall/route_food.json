@@ -21,6 +21,7 @@
       "conditions": {
         "advancements": [
           "exile_core:landfall/hunt",
+          "exile_core:foraging/berries",
           "exile_core:foraging/mushrooms",
           "exile_core:fishing/rod"
         ],

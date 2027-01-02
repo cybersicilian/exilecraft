@@ -1,6 +1,4 @@
-# Berries (exile_core:foraging/berries), act 1
+# Berries (exile_core:foraging/berries), act 0
 gamemode survival @s
-advancement grant @s from exile_core:landfall/root
-advancement grant @s until exile_frontier:tolling_ring/root
-exile trial skill all 5
+exile trial skill all 1
 tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Berries"}]
