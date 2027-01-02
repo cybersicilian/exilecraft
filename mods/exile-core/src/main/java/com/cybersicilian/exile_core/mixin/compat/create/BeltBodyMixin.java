@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.mixin.compat.create;
 import com.cybersicilian.exile.rules.belt.BeltBody;
 import com.cybersicilian.exile_core.compat.belt.BeltBodies;
 import com.cybersicilian.exile_core.compat.belt.BeltBodyHolder;
+import com.cybersicilian.exile_core.compat.belt.FixedMachineOutputs;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import net.minecraft.core.Direction;
@@ -31,6 +32,13 @@ abstract class BeltBodyMixin implements BeltBodyHolder {
 
     @Shadow
     private ItemStack tryInsertingFromSide(TransportedItemStack transportedStack, Direction side, boolean simulate) { throw new AssertionError(); }
+
+    // All segments initialize their handler, including those that return before the controller ticks.
+    @Inject(method = "tick", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
+            target = "Lcom/simibubi/create/content/kinetics/belt/BeltBlockEntity;initializeItemHandler()V"))
+    private void exile$collectFixedOutput(CallbackInfo ci) {
+        FixedMachineOutputs.tick((BeltBlockEntity) (Object) this);
+    }
 
     @Override
     public BeltBody exile$body() { return exile$body; }

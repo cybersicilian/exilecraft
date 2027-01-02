@@ -66,7 +66,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-02 · [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) · [Quantum Illuminator](docs/progression/design-calls-laser-power.md#calls).** Act 9, Engineering 65. Named paper links 7 × 4 × 9 prisms. Sneak-use empty-handed to switch ends. Live insertions pool power across dimensions and divide it between loaded outputs. Three BeamPool tests and all four orientations with 572 missing-cell checks passed. The private Oritech outlet and Exile Core still need the combined build and a live test. The progression map passed. Broader checks reported unrelated warfare rows and generated-file drift.
 
-**2027-01-02 · [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) · Fixed Multiblock Transport.** Create belt ends can feed the public sided item handler on an original formed cell or retained station. The Create compatibility tests cover the Sifter through a tunnel and funnels, and the retained kiln hatch. Checked the pinned Create signatures and source diff. Compilation and play checks await the next combined build.
+**2027-01-02 · [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) · Fixed Multiblock Transport.** Direct Create belt input and output use fixed item faces. Source checks passed. Run three GameTests in the next combined build.
 
 **2027-01-02 · [#3872](https://github.com/cybersicilian/exilecraft/issues/3872) · [The Recurrence](docs/progression/families/endgame.md#the-recurrence).** A woken empty Cannon charger accepts one Starseed by hand or item transfer. A machine starts the same fights without a party. Collect Infinite Potential at the last arena, melt it into 90 mB of Molten Infinity and cast an ingot. The source and recipe checks cover the chain. The combined pack still needs the live fight and casting check.
 
@@ -98,13 +98,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Multiblock Plans](docs/progression/advancements.md#multiblock-plans) · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793).** Landfall teaches the Sifter in three steps. All 11 acts suggest a build. The Ledger links 85 entries to 57 families, with separate builder and operator credit. All 71 advancement tests passed. Java syntax checked only. Check the linked plans and return path in the next combined build.
 
-**2027-01-01 · Inventory Recipes · [#3862](https://github.com/cybersicilian/exilecraft/issues/3862).** Recipes and Nearby flank the nameplate and independently open the outer left and outer right panels. Both start closed and remember choices until disconnect. Narrow windows use edge overlays below the tabs. Searches and filters remain independent. Ctrl/Command + F opens Recipes. Undiscovered methods and stations remain visible, with crafting gates and deferred JEI unchanged. Focused Java 21 compilation and 64 offline tests passed. Live checks remain with the #3838 release owner.
+**2027-01-01 · Inventory Recipes · [#3862](https://github.com/cybersicilian/exilecraft/issues/3862).** Recipes and Nearby open independently and remember choices until disconnect. Java 21 and 64 offline checks passed. Live checks await #3838.
 
 **2027-01-01 · Tinkers [#3860](https://github.com/cybersicilian/exilecraft/issues/3860).** `1368ece9e` and `e15b0e32eb` bring the anvil to 86 outlines. [Hand Filing](tools/wiki/guides/06-forging.md#hand-filing) covers GTNH stock and fittings. Eight offline tests passed. No pack build or gameplay check. #3838 hold.
 
 **2027-01-01 · [Single Panel Controls](docs/multiblock-look-and-panels.md#using-a-cabinet-in-the-world) · [#3821](https://github.com/cybersicilian/exilecraft/issues/3821).** Full-height fitted panels keep the active product, quantity, progress and timed countdown below Work, Resources, Automation and Diagnostics. Aim at the operating end of a joined wall for the same details. Public faces keep state and progress. Verified 80 focused JUnit cases and 18 private .10 M02 captures including two batches on the same furnace, service tabs and one operator across one, two and three panels. Capture record in 2027-01-01/thes/work/batch/session/verified-frames.json. Paired acceptance and release remain with #3821 and #3838.
 
-**2027-01-01 · [Terramity Assets #3855](https://github.com/cybersicilian/exilecraft/issues/3855).** Restored 40 private textures and two animation sidecars; importer and static checks distinguish model parents from textures, and the blood bucket uses NeoForge loader IDs. Offline checks pass. At the next authorized client check, coordinate with the release owner and verify representative blocks, lamps, key, fluid and actual inventory bucket; no build or launch was authorized. The owned, redrawn fairy dust intentionally retains no upstream animation sidecar.
+**2027-01-01 · [Terramity Assets #3855](https://github.com/cybersicilian/exilecraft/issues/3855).** Restored 40 private textures and two sidecars. Offline checks passed. Verify blocks, lamps, key, fluid and bucket on the next authorized client.
 
 **2027-01-01 · [Wiki Actions #3853](https://github.com/cybersicilian/exilecraft/issues/3853).** Direct Pages workflow actions target Node 24. `upload-pages-artifact@v4` still pins `upload-artifact@v4.6.2` (Node 20); monitor upstream and update when fixed. An authorized deployed run must verify both job annotations, search and recipe indexes, and a tagged recipe before closing #3853.
 
@@ -230,7 +230,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) — Quantum Illuminator needs the fork (#267), compilation and in-world acceptance. Check readdressing, unload, breakage, mirrors and power conservation.
 
-- [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Run fixedMachineTransfers and retainedKilnHatchUsesNativeAdmission in BeltBodyGameTest. Check a fixed Sifter and Grain Silo with a tunnel, bulk feed, a full inlet and output funnels. Verify a sealed paid connection and a dismantled machine reject direct delivery.
+- [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Run BeltBodyGameTest.fixedMachineTransfers, fixedOutputFeedsBeltWithoutFunnel and retainedKilnHatchUsesNativeAdmission. Check both directions, blocked belts, tunnels, Hold and Eject, sealed ports and dismantling on the next build.
 
 - [#3872](https://github.com/cybersicilian/exilecraft/issues/3872) — Verify the charger feed, fight through reload and cast Infinity from the last arena's reward.
 
@@ -449,7 +449,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - #3876. Pool only one tick of paid beams per address. Rotate the remainder to avoid favoring the first output. Each prism uses the existing controller pattern and the fork’s laser target rules.
 
-- [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Use the machine’s public sided item handler for the two Create belt-end lookups. Create keeps the unaccepted remainder and controls spacing and tunnel movement. A fitted input takes precedence over direct delivery.
+- [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Use public sided inventory. Create handles tunnel routing and spacing. Each moving segment takes one product per second from a touching fixed outlet. Fitted ports retain their paid routes.
 
 - [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) — Use materials and physical layouts for production. Remove the new hard skill gates. A forming hammer consumes each complete emplacement and carried components once. Forward travel paves from the hopper. Piloting belongs to Wayfarer.
 

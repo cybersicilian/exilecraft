@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.multiblock.panel.MachinePanel.Link;
 import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.LivePorts;
@@ -44,16 +45,47 @@ public final class FormedItemFaces {
      * public sided capability first so claims, crate markings and machine valves still apply. */
     @Nullable
     public static IItemHandler fixedInput(ServerLevel level, BlockPos pos, Direction side) {
+        return fixed(level, pos, side, false);
+    }
+
+    /** Automatic pickup is limited to declared product faces. In particular, an adjacent
+     * belt must never empty a retained supply chest, a crafting shelf or an operator's tools. */
+    @Nullable
+    public static IItemHandler fixedOutput(ServerLevel level, BlockPos pos, Direction side) {
+        return fixed(level, pos, side, true);
+    }
+
+    @Nullable
+    private static IItemHandler fixed(ServerLevel level, BlockPos pos, Direction side, boolean output) {
         if (!level.isLoaded(pos)) return null;
         var cell = level.getBlockEntity(pos);
         if (cell == null || cell.isRemoved()) return null;
         var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
         if (handler == null) return null;
         var master = FormedParts.loadedMaster(level, pos).orElseGet(() -> KeptUse.owner(cell).orElse(null));
-        if (master == null) return null;
-        if (master.frameOffsets().isEmpty()) return handler;
-        var plan = FramePlans.get(master.definition(), master.spec());
-        return plan != null && !plan.ports().containsKey("input") ? handler : null;
+        if (master == null || master.knownLayout().isEmpty()) return null;
+        if (!master.frameOffsets().isEmpty()) {
+            var plan = FramePlans.get(master.definition(), master.spec());
+            if (plan == null || plan.ports().containsKey(output ? "output" : "input")) return null;
+        }
+        if (!output) return handler;
+        if (!MachineSettings.running(master) || !MachineSettings.ejects(master)) return null;
+        var behaviour = FormBehaviours.of(master.definition()).orElse(null);
+        if (behaviour instanceof StockMachine machine && atPart(master, pos, machine.ports(master).outlet()))
+            return handler;
+        for (var port : Fittings.of(master).ports()) {
+            // A shared hatch (kiln, bloomery or work crate) enforces its own extraction rules.
+            if ((port.link() == Link.ITEM_OUT || port.link() == Link.ITEMS) && atPart(master, pos, port.part()))
+                return handler;
+        }
+        return null;
+    }
+
+    private static boolean atPart(FormedMasterBlockEntity master, BlockPos pos, String name) {
+        if (name.isEmpty()) return false;
+        for (var cell : master.layout().cellsOf(name))
+            if (master.worldPos(cell).equals(pos)) return true;
+        return false;
     }
 
     /** Registers the provider on the mod bus, so {@code ExileCore} needs no line for it. */

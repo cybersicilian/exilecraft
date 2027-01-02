@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.multiblock.form.FormedItemFaces;
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.cybersicilian.exile_core.multiblock.form.KeptUse;
 import com.cybersicilian.exile_core.multiblock.form.StockMachine;
+import com.cybersicilian.exile_core.multiblock.panel.MachineSettings;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltHelper;
@@ -142,6 +143,56 @@ public final class BeltBodyGameTest {
     }
 
     @GameTest(template = "empty", templateNamespace = "exile_core", batch = "belt_bodies")
+    public static void fixedOutputFeedsBeltWithoutFunnel(GameTestHelper h) {
+        var level = h.getLevel();
+        var id = ResourceLocation.parse("exile_core:gravel_riddle");
+        var frame = FormGameTest.build(h, id, FormGameTest.hammer());
+        var feed = h.absolutePos(frame.controller());
+        var start = feed.below().south();
+        var end = start.south(4);
+        try {
+            h.assertTrue(FormGameTest.strike(h, frame) == FormService.Outcome.FORMED, "Sifter did not form");
+            var master = FormedParts.loadedMaster(level, feed).orElseThrow();
+            var ports = ((StockMachine) FormBehaviours.of(id).orElseThrow()).ports(master);
+            var stock = ports.read().get();
+            stock.lay(new ItemStack(Items.FLINT, 2));
+            ports.save().accept(stock);
+            h.assertTrue(FormedItemFaces.fixedOutput(level, feed, Direction.SOUTH) == null, "feed exposed as output");
+            BeltConnectorItem.createBelts(level, start, end);
+            BeltBlock.initBelt(level, start);
+            var belt = BeltHelper.getSegmentBE(level, start);
+            h.assertTrue(belt != null, "missing belt controller");
+            FixedMachineOutputs.transfer(level, belt);
+            h.assertTrue(ports.read().get().made() == 2, "stopped belt drew stock");
+            belt.setSpeed(64);
+            MachineSettings.set(master, MachineSettings.EJECT, 1);
+            FixedMachineOutputs.transfer(level, belt);
+            h.assertTrue(ports.read().get().made() == 2, "closed eject drew stock");
+            MachineSettings.set(master, MachineSettings.EJECT, 0);
+            MachineSettings.set(master, MachineSettings.RUN, 1);
+            FixedMachineOutputs.transfer(level, belt);
+            h.assertTrue(ports.read().get().made() == 2, "held machine released stock");
+            MachineSettings.set(master, MachineSettings.RUN, 0);
+            FixedMachineOutputs.transfer(level, belt);
+            belt.getInventory().tick();
+            var items = belt.getInventory().getTransportedItems();
+            h.assertTrue(items.size() == 1 && items.getFirst().stack.is(Items.FLINT)
+                    && items.getFirst().stack.getCount() == 1 && ports.read().get().made() == 1,
+                    "direct delivery lost or duplicated a product");
+            FixedMachineOutputs.transfer(level, belt);
+            h.assertTrue(ports.read().get().made() == 1, "occupied belt drew stock");
+            for (int i = 0; i < 12; i++) belt.getInventory().tick();
+            FixedMachineOutputs.transfer(level, belt);
+            belt.getInventory().tick();
+            h.assertTrue(ports.read().get().made() == 0 && items.size() == 2, "delivery did not resume");
+        } finally {
+            for (var pos : BlockPos.betweenClosed(start, end)) level.removeBlock(pos, false);
+            FormGameTest.clear(h, frame);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = "exile_core", batch = "belt_bodies")
     public static void retainedKilnHatchUsesNativeAdmission(GameTestHelper h) {
         var level = h.getLevel();
         var frame = FormGameTest.build(h, ResourceLocation.parse("exile_core:kiln_3"), FormGameTest.hammer());
@@ -157,6 +208,8 @@ public final class BeltBodyGameTest {
                     && inlet.getSlots() == 1 && inlet.insertItem(0, sand, false).isEmpty()
                     && inlet.getStackInSlot(1).getCount() == 2 && inlet.extractItem(1, 1, false).isEmpty(),
                     "kiln admission or unfired piece protection failed");
+            var outlet = FormedItemFaces.fixedOutput(level, hatch, Direction.SOUTH);
+            h.assertTrue(outlet != null && outlet.extractItem(1, 1, true).isEmpty(), "belt pulled unfired pieces");
             level.removeBlock(master.controllerPos(), false);
             h.assertTrue(FormedItemFaces.fixedInput(level, hatch, Direction.SOUTH) == null, "unformed hatch still routed");
         } finally {
