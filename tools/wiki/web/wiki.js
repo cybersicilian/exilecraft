@@ -66,6 +66,7 @@ function score(p, q, words) {
   }
   // A task like "first night" can also be a Ledger title. Keep the guide above the map entry.
   if (p.k.startsWith("Advancement")) s = Math.min(s, 86);
+  if (p.k === "Disambiguation" && s === 100) return 105;
   if (p.k.startsWith("Material") && s === 100) s += 1;
   return s ? s + (p.k.startsWith("Perk") ? -3 : 0) - t.length / 100 : 0;
 }

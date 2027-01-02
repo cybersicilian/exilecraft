@@ -38,6 +38,42 @@ class Lists(unittest.TestCase):
 
         return Catalogues(site, write, self.out)
 
+    def test_article_links_room_data_and_history(self):
+        from article_reference import disambiguate, notes, room_effects
+        entries = [
+            dict(s="oak-door", t="Door", k="block", id="minecraft:oak_door"),
+            dict(s="iron-door", t="Door", k="block", id="minecraft:iron_door", inventory=True),
+            dict(s="bead", t="Garnet Bead", k="item", id="exile_commons:garnet_bead"),
+        ]
+        book = self.book(entries)
+        site = book.site
+        site.w["rooms"] = {"tags": {"doors": [entries[0]["id"], entries[1]["id"]]},
+                           "rules": {"minecraft:oak_door": {"category": "decor", "value": 3}}}
+        room_effects(site)
+        notes(site)
+        index = disambiguate(site, book.write, "Wiki")
+        self.assertEqual(len(index), 1)
+        slug = index[0][1]
+        for page in entries[:2]:
+            self.assertIn(page["s"] + ".html", self.html[slug + ".html"])
+            self.assertEqual(page["namesakes"], slug)
+            self.assertIn("heat and moisture", page["room_effects"][0][1][0])
+        body = layout.view_page(site, entries[0], lambda _: None, book)
+        self.assertIn("Base value 3", body)
+        self.assertIn('id="changelog"', body)
+        body = layout.view_page(site, entries[2], lambda _: None, book)
+        self.assertLess(body.index('id="fun-facts"'), body.index('id="changelog"'))
+
+    def test_inventory_only_use_has_a_permanent_grid(self):
+        source = dict(t="Flax", id="test:flax", s="flax", k="item", inventory=True, ru=[0])
+        row = {"id": "test:oil", "in": [{"o": ["test:flax"]}], "out": [{"fl": "pack:water"}],
+               "ty": "test:press", "st": "Press"}
+        book = self.book([source], [row])
+        href = book.recipes.targets[0]
+        name, anchor = href.split("#")
+        self.assertIn(f'id="{anchor}"', self.html[name])
+        self.assertIn('class="cui"', self.html[name])
+
     def test_budgets_measure_the_encoded_page(self):
         check_size("entry.html", "é" * (96 * 1024))
         with self.assertRaisesRegex(ValueError, "entry.html"):
@@ -167,8 +203,10 @@ class Lists(unittest.TestCase):
         self.assertIn('href="#crafting"', product)
         self.assertIn('id="crafting"', product)
         self.assertIn('id="recipe-test-press"', product)
-        self.assertIn('Recipe Diagram</summary>', product)
-        self.assertLess(product.index('class="recipe-parts"'), product.index('<details class="rg">'))
+        self.assertIn('class="cui"', product)
+        self.assertIn('class="cui"', material)
+        self.assertNotIn('Recipe Diagram</summary>', product)
+        self.assertIn('aria-label="3 × Ore"', material)
 
     def test_unindexed_fluid_and_colliding_recipe_names(self):
         ids = list(range(GRIDS + 1))

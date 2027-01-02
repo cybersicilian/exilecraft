@@ -1,3 +1,23 @@
+.wiki-banner { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px;
+  background: var(--panel-2); border: 1px solid var(--rule); border-left: 4px solid var(--brass);
+  padding: 8px 12px; font-size: var(--step--1); }
+.wiki-banner > div { flex: 1 1 20rem; min-width: 0; }
+.wiki-banner a { display: inline-block; min-height: 26px; }
+.article-jumps .tw { margin: 0; max-width: 100%; }
+.article-jumps table { min-width: 15rem; }
+.article-jumps td { text-align: right; font-variant-numeric: tabular-nums; }
+.article-jumps th a { display: inline-block; min-height: 24px; }
+.article-jumps th a::before { content: "↓ "; color: var(--ink-soft); }
+.article-sections .field-table { width: 100%; }
+.usage .cui { gap: 6px; padding: 5px; }
+.usage .cui .cgrid { max-width: 180px; }
+.usage .cui .slot.big { width: 36px; height: 36px; }
+.cins { display: grid; grid-template-columns: repeat(auto-fit, minmax(32px, 1fr)); width: 112px; }
+.cui .cins .slot { width: 100%; }
+.usage .cui .cins .slot { height: 32px; }
+.usage .cui .arrow { width: 18px; }
+.cui .cgrid .slot { width: 100%; }
+.usage .cui .recipe-yield { flex-shrink: 0; }
 /* A three-input graph leads to the finished item. Use the same mark in
    navigation, exact recipe links, and the ingredient chooser. */
 :root {

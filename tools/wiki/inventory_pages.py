@@ -139,17 +139,16 @@ def collect(data, unavailable, blocks, pictured, registered, *, fluid_exclusions
 def article(site, page, art, recipes) -> str:
     """The namesake's source, ingredient families and all indexed recipes."""
     from views import article_intro
+    from article_reference import namesakes, room_section, end_sections
 
     mod = site.mod_link(page["m"])
     out = [site.crumbs(site.link("guide-crafting", "Crafting and Research"), mod),
-           f'<h1>{escape(page["t"])}</h1><div class="body">', article_intro(site.infobox(page, art), recipes.shortcuts(page)),
-           '<div class="article-sections">']
+           f'<h1>{escape(page["t"])}</h1><div class="body">', article_intro(site.infobox(page, art), namesakes(site, page) + page.get("d", "") + recipes.shortcuts(page)),
+           '<div class="article-sections">', room_section(page)]
     if sources := page.get("sources"):
-        related = defaultdict(list)
-        for slug, kind in sources:
-            related[kind].append(site.link(slug, site.by_slug[slug]["t"]))
-        for group, links in related.items():
-            out.append(f'<h2>{group}</h2><p>{", ".join(links)}</p>')
+        from player_tables import table
+        rows = [(escape(kind), site.link(slug, site.by_slug[slug]["t"])) for slug, kind in sources]
+        out.append('<h2 id="references">References</h2>' + table(("Relationship", "Page"), rows))
     if tags := page.get("groups"):
         buttons = []
         for tag in tags:
@@ -161,7 +160,7 @@ def article(site, page, art, recipes) -> str:
                 buttons.append(site.tag_link(tag))
         if buttons:
             out.append(f'<h2>Ingredient Tags</h2><div class="recipe-parts">{" ".join(buttons)}</div>')
-    out.append(recipes.render(page))
+    out.extend((recipes.render(page), end_sections(page)))
     return '<article class="page inventory">' + "".join(out) + "</div></div></article>"
 
 
@@ -191,7 +190,7 @@ def uses(book, ids) -> str:
                     '<p role="status" class="meta"></p>')
     more = (f'<button class="more" type="button">Show More ({len(ids)-INITIAL:,})</button>' if controls else "")
     return (f'<section class="lookup inventory-uses" id="uses"{attr}><h2>Used In</h2>{controls}'
-            '<div class="tw"><table class="wt uses"><thead><tr><th>Result</th><th>Ingredients</th>'
+            '<div class="tw"><table class="wt uses"><thead><tr><th>Result</th><th>Recipe</th>'
             f'<th>Station</th></tr></thead><tbody>{first}</tbody></table></div>{more}</section>')
 
 

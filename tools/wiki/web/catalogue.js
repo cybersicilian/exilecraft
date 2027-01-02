@@ -222,8 +222,9 @@ function lookup(section) {
     }
     return Array.from(rows, row => {
       const text = [...row.cells].map(cell => cell.textContent);
+      for (const cell of row.querySelectorAll(".gs[aria-label]")) text.push(cell.getAttribute("aria-label"));
       for (const tag of row.querySelectorAll("[data-tag]")) {
-        const label = tag.querySelector("strong")?.textContent || "";
+        const label = tag.querySelector("strong")?.textContent || tag.getAttribute("aria-label") || "";
         text.push(RecipeChoices.tagTerms({id: tag.dataset.tag, label}));
       }
       return {row, text: normalize(text.join(" "))};

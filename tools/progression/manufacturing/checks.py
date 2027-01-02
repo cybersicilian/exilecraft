@@ -106,7 +106,7 @@ def gate(route):
         if any(n.endswith("_door") for n in names):
             return ()
         if names.intersection(("minecraft:iron_bars", "minecraft:iron_ingot")) and not timber:
-            return ("minecraft:copper_ingot", "minecraft:lever")
+            return ("#c:screws", "minecraft:lever")
         if timber or any(n.endswith("_slab") for n in names):
             return (FRAME, HINGE)
     if path.endswith("_ranch_trapdoor") and timber:

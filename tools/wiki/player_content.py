@@ -104,10 +104,11 @@ def joined(parts: list[str]) -> str:
 
 
 def recipes(site: Site, p: Page) -> str:
-    """Name real outputs and stations. Skip byproducts, ambiguous inputs and self-loops."""
-    data = site.w["recipes"]
+    """Name guaranteed results, including recipes that accept this item through a tag."""
+    data = site.recipes
     rid = p.get("id")
-    if not rid:
+    ids = {rid, *(v[0] for v in p.get("var", ()))}
+    if not rid and not p.get("var"):
         return ""
     for i in p.get("rc", []):
         recipe = data[i]
@@ -120,32 +121,10 @@ def recipes(site: Site, p: Page) -> str:
             gear = f" with {esc(needs)}" if needs else ""
             servings = f" Each batch makes {count}." if count > 1 else ""
             return f'<p>At the {site.station_link("exile_core:cooks_table")}{gear}, this dish takes {esc(time)}.{servings}</p>' if time else ""
-        if not recipe.get("in") or len(recipe["in"]) > 5 or not recipe.get("st"):
-            continue
-        if any(slot.get("o") == [rid] for slot in recipe["in"]):
-            continue
-        station = p.get("led", {}).get("station") or recipe["st"]
-        station = station.strip("\x05\x06")
-        if station == "Crafting grid" or not re.fullmatch(r"[\w’' .&:/-]+", station):
-            continue
-        parts = []
-        for slot in recipe["in"]:
-            ids = slot.get("o", [])
-            if slot.get("tag") or len(ids) != 1:
-                break
-            info = site.info(ids[0])
-            if info["s"] not in site.by_slug or info["s"] == p["s"]:
-                break
-            part = site.link(info["s"], info["t"])
-            if part not in parts:
-                parts.append(part)
-        else:
-            return f'<p><b>{site.station_link(station)}</b> · {joined(parts)}</p>'
-
     outputs = {}
     for i in p.get("ru", []):
         recipe = data[i]
-        if not recipe.get("out") or not any(s.get("o") == [rid] and not s.get("tag") for s in recipe["in"]):
+        if not recipe.get("out") or not any(ids.intersection(s.get("o", ())) for s in recipe["in"]):
             continue
         out = recipe["out"][0]
         if len(out.get("o", [])) != 1 or out.get("ch", 1) != 1:
@@ -154,9 +133,11 @@ def recipes(site: Site, p: Page) -> str:
         key = info["s"]
         if key in site.by_slug and key != p["s"]:
             outputs.setdefault(key, site.link(key, info["t"]))
-        if len(outputs) == 3:
-            break
-    return f"<p>Use it to make {joined(list(outputs.values()))}.</p>" if outputs else ""
+    if not outputs:
+        return ""
+    sample = joined(list(outputs.values())[:3])
+    more = f' and <a href="#uses">{len(outputs) - 3} other products</a>' if len(outputs) > 3 else ""
+    return f"<p>Use it to make {sample}{more}.</p>"
 
 
 def lead(site: Site, p: Page) -> str:
@@ -177,12 +158,17 @@ def lead(site: Site, p: Page) -> str:
         brews = [site.by_slug[x] for x in p.get("usedby", []) if x in site.by_slug]
         if brews:
             return "<p>Use this ingredient for " + joined([site.link(q["s"], q["t"]) for q in brews[:3]]) + ".</p>"
-    if p["k"] in ("block", "item", "material"):
-        for how, key in p.get("fr", []):
-            if key != p["s"] and (source := site.by_slug.get(key)):
-                return f'<p>{esc(how)} {site.link(key, source["t"])}.</p>'
+    if p["k"] in ("block", "item", "material", "food", "ingredient"):
         return recipes(site, p)
     return ""
+
+
+def usage_text(text: str) -> str:
+    """Keep instructions for using the finished item, even when it has a crafting recipe."""
+    def placement(sentence):
+        return (re.match(r"^(?:Place|Put|Lay|Stack|Arrange|Set|Fill|Surround|Line|Pair|Combine|Mix|Fit)\b", sentence)
+                and re.search(r"\b(?:row|column|grid|stump|slot|centre|middle|above|below|over|between|either side|diagonally|corners?)\b", sentence))
+    return " ".join(line for line in re.split(r"(?<=[.!?]) +", text) if not placement(line))
 
 
 def prepare(site: Site, atlas: Atlas) -> None:
@@ -207,22 +193,40 @@ def prepare(site: Site, atlas: Atlas) -> None:
         source = facts.get(page.get("id"))
         if source or key in steps or key in tips:
             page.get("led", {}).pop("gate", None)
+        if page.get("rc"):
+            facts = {rid: usage_text(text) for rid, text in facts.items()}
+            source = facts.get(page.get("id"))
         if source:
             page["d"] = f"<p>{esc(source)}</p>" + page.get("d", "")
-        if key in steps:
+        if page.get("rc"):
+            if key in steps:
+                steps[key] = [use for line in steps[key] if (use := usage_text(line))]
+            if key in tips:
+                tips[key] = usage_text(tips[key])
+        if steps.get(key):
             body = "<ol>" + "".join(f"<li>{esc(line)}</li>" for line in steps[key]) + "</ol>"
             page.setdefault("sec", []).insert(0, ["How to Use It", body])
-        elif key in tips and tips[key] != source:
+        elif tips.get(key) and tips[key] != source:
             page["d"] = page.get("d", "") + f"<p>{esc(tips[key])}</p>"
         if page.get("var") and facts:
-            rows = [(esc(label), esc(facts[rid])) for rid, label, _ in page["var"] if rid in facts]
+            rows = [(esc(label), esc(facts[rid])) for rid, label, _ in page["var"] if facts.get(rid)]
             if len(rows) == 1 and not page.get("d"):
                 label, method = rows[0]
                 page["d"] = f"<p><b>{label}</b> · {method}</p>"
             elif rows:
                 page.setdefault("sec", []).append(["How to Get the Parts", table(("Form", "Method"), rows)])
-        if not page.get("d") and key not in steps and not page.get("var"):
+        if not page.get("d") and not steps.get(key):
             page["d"] = lead(site, page)
+    for page in site.inventory:
+        if not page.get("d") and page.get("ru"):
+            page["d"] = recipes(site, page)
+    for page in (*site.pages, *site.inventory):
+        if not page.get("id") or page["k"] not in ("block", "item", "material", "station"):
+            continue
+        prefix = "exile_core.adv.operation." + page["id"].replace(":", ".")
+        operation = [copy.instructions(lang.get(prefix + "." + part, "")) for part in ("run", "result")]
+        if any(operation):
+            page["d"] = "".join(f"<p>{esc(line)}</p>" for line in operation if line)
     specimens(site, lang, copy)
     remedies(site, lang, copy)
     resident_pages(site, lang, copy)

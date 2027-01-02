@@ -2,10 +2,11 @@ For a campfire and a bow drill, set aside **two logs, four sticks and one cordag
 
 ## Light Your First Fire
 
-1. Put two sticks side by side above two logs on the stump. Use the side to take the [[campfire]]. Place it under cover.
-2. Put two sticks in a column with [[cordage]] to the right of the upper stick. Craft the [[bow drill]].
-3. Aim at the cold campfire and hold Use. If you see smoke without a flame, try again. Damp air makes ignition harder. Each attempt costs calories and wears the cord.
-4. Feed the fire sticks, logs or charcoal. Low embers mean it needs more fuel. Rain can put it out. Relight it to use the fuel that remains.
+{{recipes:minecraft:campfire,exile_core:bow_drill}}
+
+1. Place the [[campfire]] under cover.
+2. Aim at the cold campfire with the bow drill and hold Use. If you see smoke without a flame, try again. Damp air makes ignition harder. Each attempt costs calories and wears the cord.
+3. Feed the fire sticks, logs or charcoal. Low embers mean it needs more fuel. Rain can put it out. Relight it to use the fuel that remains.
 
 Keep the fire going while you [[guide-cooking|cook]] or [[guide-materials|melt copper]]. A crucible only heats while the fire underneath burns.
 

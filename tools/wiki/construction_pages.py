@@ -52,15 +52,11 @@ def size(row: dict) -> str:
     return label + (" · Mirrored" if row["id"].endswith("_mirrored") else "")
 
 
-def links(label: str, entries: list[str], limit: int = 4) -> str:
+def links(label: str, entries: list[str]) -> str:
     if not entries:
         return ""
-    tail = ""
-    if len(entries) > limit:
-        more = entries[limit:]
-        tail = (f'<details><summary>{len(more)} More {label}</summary>'
-                f'<p>{" · ".join(more)}</p></details>')
-    return f'<p class="related"><b>{label}</b> · {" · ".join(entries[:limit])}</p>' + tail
+    return (f'<nav class="related wiki-banner" aria-label="{label}"><b>{label}</b>'
+            f'<div>{" · ".join(entries)}</div></nav>')
 
 
 class ConstructionPages:

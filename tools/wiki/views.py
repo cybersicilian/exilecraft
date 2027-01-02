@@ -272,9 +272,10 @@ class Site:
 
             cells = "".join(square(x, y) for y in range(h2) for x in range(w2))
             return f'<div class="cui"><div class="cgrid" style="grid-template-columns:repeat({w2}, minmax(0, 36px))">{cells}</div>{result}</div>'
+        # Unordered inputs occupy slots without suggesting a required pattern.
         ins = "".join(self.ui_slot(s, pos=i) for i, s in enumerate(r["in"]))
         shapeless = '<div class="sub">Shapeless · Any Arrangement</div>' if "crafting_shapeless" in (r.get("ty") or "") else ""
-        return f'<div class="cui"><div class="cins">{ins}</div>{result}</div>{shapeless}'
+        return f'<div class="cui"><div class="cins" aria-label="Inputs">{ins}</div>{result}</div>{shapeless}'
 
     def chain_link(self, recipe: dict, owner: str = "") -> str:
         if not recipe.get("id"):
@@ -294,18 +295,15 @@ class Site:
             r = self.recipes[i]
             outs = "".join(self.slot_for(o) for o in r["out"])
             chain = self.chain_link(r, owner)
-            names = self.ingredients.parts(r["in"])
             t = r.get("time")
             time = f'<div class="sub">{esc(clock(t))}</div>' if t else ""
             diagram = self.craft_ui(r)
-            if not r.get("g"):
-                diagram = f'<details class="rg"><summary>Recipe Diagram</summary>{diagram}</details>'
             rows.append(f'<tr{anchor}><td><div class="result-set"><div>{outs}</div>{chain}</div></td>'
-                        f'<td>{names}{diagram}</td><td class="st">{self.stations.link(r, illustrated=True)}{time}</td></tr>')
+                        f'<td>{diagram}</td><td class="st">{self.stations.link(r, illustrated=True)}{time}</td></tr>')
         attr = f' id="{section_id}"' if section_id else ""
         heading = f"<h2{attr}>{esc(title)}</h2>" if title else ""
         return (f'{heading}<div class="tw"><table class="wt recipes"><thead><tr><th scope="col">Result</th>'
-                f'<th scope="col">Ingredients</th><th scope="col">Station</th></tr></thead>'
+                f'<th scope="col">Recipe</th><th scope="col">Station</th></tr></thead>'
                 f'<tbody>{"".join(rows)}</tbody></table></div>')
 
     def drops_table(self, dr: list | None, title: str = "Drops") -> str:

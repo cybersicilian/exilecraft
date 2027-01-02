@@ -3553,7 +3553,8 @@ def export(reference: bool = False) -> dict:
     ids = {rid: W.pages[key]["slug"] for rid, key in W.by_id.items()
            if key in W.pages and rid not in items and W.pages[key].get("id") != rid}
     W.used_tex.update(inline_icons)
-    return {"catalogue_tags": {c: key for c, key in catalogues.items() if key in groups},
+    from article_reference import room_rules
+    return {"rooms": room_rules(tag_members), "catalogue_tags": {c: key for c, key in catalogues.items() if key in groups},
             "reference_tags": references, "text_fluids": text_fluids, "bare_tags": sorted(bare_tags),
             "fluid_icons": fluid_icons, "intermediates": links, "tools": tag_members("exile_core:tools"), "inline_icons": sorted(inline_icons), "pages": out_pages, "recipes": W.recipes, "items": items, "ids": ids, "tags": tags, "fluids": fluids,
             "acts": {str(k): v for k, v in sorted(ACT_NAMES.items())}, "navs": navs,

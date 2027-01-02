@@ -269,14 +269,11 @@ def meals(site: Site) -> str:
         label = site.info(rid)["t"]
         if recipe.get("count", 1) > 1:
             label = f"{label} × {recipe['count']}"
-        things = []
-        for step in recipe["ingredients"]:
-            key = step["item"]
-            name = item(site, key, site.info(key)["t"])
-            things.append((f"{step['count']} × " if step.get("count", 1) > 1 else "") + name)
+        slots = [{"o": [step["item"]], "n": step.get("count", 1)} for step in recipe["ingredients"]]
+        diagram = site.craft_ui({"in": slots, "out": [{"o": [rid], "n": recipe.get("count", 1)}]})
         needs = " + ".join("Prep surface" if x == "prep" else x.title() for x in recipe["needs"])
-        rows.append((item(site, rid, label), ", ".join(things), esc(needs), f'{recipe["seconds"]} s'))
-    return table(("Dish", "Ingredients", "Equipment", "Time"), rows)
+        rows.append((item(site, rid, label), diagram, esc(needs), f'{recipe["seconds"]} s'))
+    return table(("Dish", "Recipe", "Equipment", "Time"), rows)
 
 
 TABLES = {"knapping": patterns, "wand-parts": wand_parts, "focus-crystals": focus_crystals,
@@ -285,7 +282,25 @@ TABLES = {"knapping": patterns, "wand-parts": wand_parts, "focus-crystals": focu
           "species": species, "backgrounds": backgrounds, "classes": classes, "meals": meals}
 
 
+def recipe_examples(site: Site, items: list[str]) -> str:
+    """Show the first hand and powered route for each example, using final pack recipes."""
+    wanted = set(items)
+    routes = defaultdict(dict)
+    for i, row in enumerate(site.w.get("recipes", ())):
+        if not row.get("in") or not row.get("out"):
+            continue
+        for rid in wanted.intersection(row["out"][0].get("o", ())):
+            if any(rid in slot.get("o", ()) for slot in row["in"]):
+                continue
+            powered = row.get("ty", "").startswith(("create:", "createaddition:"))
+            routes[rid].setdefault(powered, i)
+    ids = [index for rid in items for _, index in sorted(routes[rid].items())]
+    return site.recipe_table(ids, "")
+
+
 def insert_tables(site: Site, body: str) -> str:
+    body = re.sub(r"<p>\{\{recipes:([a-z0-9_:,./-]+)\}\}</p>",
+                  lambda m: recipe_examples(site, m[1].split(",")), body)
     return re.sub(r"<p>\{\{([a-z-]+)\}\}</p>", lambda m: TABLES[m[1]](site), body)
 
 

@@ -16,37 +16,29 @@ To expand the **stump**, earn Garnet Beads by trading or fighting hostile mobs. 
 
 To craft in your **inventory**, train [[skill:construction|Construction]] to level 5 and pick **Joinery** when it appears on Growth. It gives you a 2×2 grid. Follow the Carpenter branch through **Heirloom**. At level 65, **Fine Work** can appear and expand the grid to 3×3.
 
-For a [[workbench]], lash three planks to four logs with one cordage at the stump. Keep the bench inside a joinery. Use the side to check recipes there too.
+Keep your [[workbench]] inside a joinery. Use its side to browse recipes.
+
+{{recipes:exile_core:workbench}}
 
 ## Fit a Fence
 
-For four oak fences, put an oak plank between two sticks in both the top and bottom rows. Fit a wooden peg on each side of the middle row.
+Use wooden pegs for timber and screws for metal. File a metal rod for two sets of screws. A Mechanical Crafter saves both sets on each batch of aluminium fences.
 
-For three aluminium fences, put an aluminium rod between two aluminium ingots in each of those rows. Fit a set of screws on each side of the middle row. File a metal rod for two sets of screws. A Mechanical Crafter joins the two rows of metal stock without screws.
+{{recipes:minecraft:oak_fence,immersiveengineering:alu_fence,minecraft:oak_fence_gate,immersiveengineering:alu_fence_gate}}
 
 ## Use Local Materials
 
-| Job | Materials |
-| --- | --- |
-| Quern | Fit a stick above four rough stones and two logs. Sandstone, granite and cobblestone all work. |
-| Paper | Lay three stalks of cane, reed, cattail or rush over a wooden frame for three sheets. |
-| Plant Fibre | Arrange three cuttings in an L on the stump. Mix dry grass, reeds, cattails, Alphacene grass or curly ferns as needed. |
-| Concrete Powder | Mix four blocks of sand, four of gravel and one dye. Black sand works for concrete. Use ordinary or red sand for glass. |
+Sandstone, granite and cobblestone all work in a quern. Save ordinary or red sand for glass. Black sand works for concrete.
+
+{{recipes:exile_core:quern,minecraft:paper,exile_tinkers:plant_fibre,minecraft:white_concrete_powder}}
 
 ## Make or Buy the Fittings
 
 Use a chisel on one plank for a wooden bowl. A saw turns a stick into two pegs. A Mechanical Saw cuts four. A fletcher sells pegs and rope hinges, and a builder sells frames. For a single project, check the [[guide-towns|town shops]] before setting up a second trade.
 
-| Job | By Hand | With Power |
-| --- | --- | --- |
-| Shape a bucket | Bend an iron rod over three ingots in a V. | Fold a handle from the same three ingots. |
-| Launch a boat | Lay a paddle, cordage and a peg across the top. Put a frame between two matching planks over three more. A nail, screw or pitch can replace the peg. | Feed the five planks into Mechanical Crafters in a U. |
-| Glaze a wall | Score six glass blocks with a chisel for 16 panes. | Feed the same six blocks to a grid in two rows of three for 20 panes. |
-| Glaze a table | Set a glass block above a matching coffee table. Put clay or pitch beside the glass. A matching end table also works. | Stack the glass over the table. The machine makes the seal. |
-| Insulate four coils | Put four bare coils of one voltage in a diamond. Fill the four corners and centre with canvas. | Feed two rows of coil, canvas, coil. |
-| Bind a book | Put three sheets over a cover and cordage. Leather or canvas works. | Feed the sheets and cover directly into the grid. |
+A nail, screw or pitch can fasten a boat. For a plain candle, save Amberwax for sealing and burn beeswax, honeycomb, tallow or wicked wax instead.
 
-For a [[minecraft:candle|plain candle]], place string or [[exile_tinkers:cordage|cordage]] above honeycomb, beeswax, tallow or wicked wax. Save [[exile_frontier:amberwax|Amberwax]] for sealing. To make three at once, set a length of string above the middle of a row of three wax in Mechanical Crafters.
+{{recipes:minecraft:bucket,minecraft:oak_boat,minecraft:glass_pane,minecraft:book,minecraft:candle}}
 
 ## Finish a Piece
 

@@ -110,16 +110,17 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
         rb = (p.get("led") or {}).get("replaced_by")
         use = f"; use {site.item_link(rb) if re.match(r'^[a-z0-9_]+:', rb) else esc(rb)} instead" if rb else ""
         notice = f'<p class="cutnote">Removed from the pack{use}.</p>'
-    intro = notice + site.fix_links(p.get("d") or "")
+    from article_reference import namesakes, room_section, end_sections
+    intro = notice + namesakes(site, p) + site.fix_links(p.get("d") or "")
     shortcuts = book.recipes.shortcuts(p) if book else ""
     if skill:
         h.extend((intro, shortcuts))
     else:
         h.extend((article_intro(site.infobox(p, art), intro + shortcuts), '<div class="article-sections">'))
-    guides = site.guide_links.get(p["s"], [])[:3]
+    guides = site.guide_links.get(p["s"], [])
     if guides:
         links = " · ".join(site.link(key, site.by_slug[key]["t"]) for key in guides)
-        h.append(f'<p class="related">Guides · {links}</p>')
+        h.append(f'<nav class="related wiki-banner" aria-label="Guides"><b>Guides</b><div>{links}</div></nav>')
     for hd, b in p.get("sec") or []:
         h.append(f"<h2>{esc(hd)}</h2>{site.fix_links(b)}")
     for hd, b in site.extra.get(p["s"], []):
@@ -151,34 +152,43 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
             return f"{title}<p>{book.related(p, key, heading, entries)}</p>"
         return title + site.listing(entries)
 
+    h.append(room_section(p))
     if p["k"] in ("biome", "boss"):
         h.append(relations("mobs", "Inhabitants"))
     h.append(relations("hab", "Found In", "found-in"))
     h.append(site.drops_table(p.get("dr"), drop_heading(p)))
     if p.get("fr"):
-        groups: dict[str, list[str]] = {}
-        for how, s in p["fr"]:
-            groups.setdefault(how, []).append(s)
+        from player_tables import table
         sources = []
-        for i, (how, slugs) in enumerate(groups.items()):
-            # Several variants may lead to the very same source article.
-            slugs = list(dict.fromkeys(slugs))
-            if book and len(slugs) > PAGE_SIZE and all(s in site.by_slug for s in slugs):
-                text = book.related(p, f"source-{i}", how.title(), [site.by_slug[s] for s in slugs])
-            else:
-                links = [site.link(s, site.by_slug[s]["t"]) if s in site.by_slug else esc(s) for s in slugs]
-                text = ", ".join(links)
-                if len(links) > 12:
-                    text = (", ".join(links[:4]) + f'<details><summary>{len(links) - 4} More Sources</summary>'
-                            + ", ".join(links[4:]) + "</details>")
-            sources.append(f'<li><b>{esc(how)}</b> · {text}</li>')
-        h.append(f'<h2 id="obtained-from">Obtained From</h2><ul>{"".join(sources)}</ul>')
+        groups = {}
+        for how, slug in p["fr"]:
+            groups.setdefault(how, {})[slug] = site.by_slug.get(slug)
+        for i, (how, members) in enumerate(groups.items()):
+            if book and len(members) > PAGE_SIZE and all(members.values()):
+                label = book.related(p, f"source-{i}", how, list(members.values()))
+                sources.append((esc(how.title()), label, ""))
+                continue
+            for slug, source in members.items():
+                if source:
+                    name = site.link(slug, source["t"])
+                    sprite = site.slot(source.get("sp"), source["t"], source["k"])
+                    label = f'<span class="il">{sprite}{name}</span>'
+                    drops = [d for d in source.get("dr", []) if site.info(d["id"])["s"] == p["s"]]
+                    amounts = [f'{esc(d["n"])} · {d["p"]:.2%} × {esc(d["r"])}' for d in drops]
+                else:
+                    label, amounts = esc(slug), []
+                sources.append((esc(how.title()), label, "<br>".join(amounts)))
+        columns = ("Method", "Source", "Quantity · Chance per Roll × Rolls")
+        if not any(row[2] for row in sources):
+            sources = [row[:2] for row in sources]
+            columns = columns[:2]
+        h.append('<h2 id="obtained-from">Obtained From</h2>' + table(columns, sources))
     if book:
         h.append(book.recipes.render(p))
     else:
         h.append(site.recipe_table(p.get("rc"), "Crafting"))
         h.append(site.recipe_table(p.get("ru"), "Used In"))
-    h.append(relations("usedby", "Used in Brews"))
+    h.append(relations("usedby", "Used in Brews", "brews"))
     if p.get("path"):
         h.append(site.path_diagram(p["path"]))
     if p.get("var"):
@@ -188,7 +198,7 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
             f'{site.slot(site.info(i)["sp"], t, "item")}<span>{esc(t)}</span></a></td><td><code>{esc(i)}</code></td>'
             f'<td class="num">{esc(a) if a is not None else ""}</td></tr>' for i, t, a in p["var"])
         what = f"{len(p['var'])} forms of {esc(p['t'])}, from every mod in the pack, share this page" if mat else f"{len(p['var'])} variants share this page"
-        h.append(f'<h2>{"Forms" if mat else "Variants"}</h2><p class="meta">{what}. The recipe and drop tables cover all of them.</p>'
+        h.append(f'<h2 id="variants">{"Forms" if mat else "Variants"}</h2><p class="meta">{what}. The recipe and drop tables cover all of them.</p>'
                  f'<div class="tw"><table class="wt"><thead><tr><th>{"Form" if mat else "Variant"}</th><th>ID</th><th class="num">Act</th></tr></thead><tbody>{rows}</tbody></table></div>')
     if p.get("mem"):
         n = p.get("memn") or len(p["mem"])
@@ -208,6 +218,7 @@ def view_page(site: Site, p: Page, art: Callable[[str], str | None], book: Catal
         h.append(f'<h2>Members</h2><p class="meta">{n:,} entr{"y" if n == 1 else "ies"} belong to this group{shown}.</p>')
         h.append(book.members(p, rows) if book else
                  f'<div class="tw"><table class="wt"><thead><tr><th>Member</th><th>ID</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    h.append(end_sections(p))
     if not skill:
         h.append("</div>")
     h.append("</div>")

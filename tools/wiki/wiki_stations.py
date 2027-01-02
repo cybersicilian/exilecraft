@@ -173,13 +173,13 @@ class Stations:
                 related[text, url][page["s"]] = page
         for title, url in sorted(groups.keys() | related.keys()):
             rows, seen = [], set()
-            columns = ("Result", "Ingredients") if groups[title, url] else ("Items",)
+            columns = ("Result", "Recipe") if groups[title, url] else ("Items",)
             for recipe, index in groups[title, url]:
                 result = book.products(index)
                 for slot in recipe["out"]:
                     seen.update(site.info(k)["s"] for k in slot.get("o", ()))
                 rows.append(f'<tr class="usage"><td><div class="result-set"><div>{result}</div>'
-                            f'{site.chain_link(recipe)}</div></td><td>{site.ingredients.parts(recipe["in"])}</td></tr>')
+                            f'{site.chain_link(recipe)}</div></td><td>{site.craft_ui(recipe)}</td></tr>')
             for slug, page in related[title, url].items():
                 if slug not in seen:
                     link = site.link(slug, page["t"])

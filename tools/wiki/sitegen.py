@@ -288,6 +288,11 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
     def write_part(name: str, label: str, body: str) -> None:
         write(name, label, body, cls="directory" if 'class="page catalogue"' in body else "")
 
+    from article_reference import disambiguate, notes, room_effects
+    if not data["meta"].get("reference"):
+        room_effects(site)
+        notes(site)
+    ambiguous = disambiguate(site, write, title)
     book = Catalogues(site, write_part, out)
     for p in data["pages"]:
         cls = "skills" if p["k"] == "skill" and not data["meta"].get("reference") else ""
@@ -315,6 +320,7 @@ def write_site(data: dict, tex: dict[str, bytes], quads: dict[str, list], art: d
             " ".join(dict.fromkeys([p.get("id") or ""] + [v[0] for v in p.get("var") or []] + held.get(p["s"], [])))] for p in data["pages"]]
     # Topic words are separate from registry IDs used by the in-game lookup.
     idx += [[g["t"], g["s"], "Guide", "", "", g.get("topics", "")] for g in data["guides"]]
+    idx += ambiguous
     idx += construction.write(write, title)
     idx += atlas.write(write, title, out)
     idx += field.write(write_table, title, out)

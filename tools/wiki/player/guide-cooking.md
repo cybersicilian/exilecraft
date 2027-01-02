@@ -27,14 +27,16 @@ Grind wheat, barley, oats, rye, millet, sorghum, amaranth or quinoa into flour. 
 
 | Dish | Local Ingredients |
 | --- | --- |
-| Bread | Lay three grains in a row on the Prep Table. You can mix varieties. |
+| Bread | Mix grain varieties on the Prep Table. |
 | Fried Egg | Cook a chicken, duck or goose egg. An emu egg boils in its shell. |
 | Mushroom Stew | Use any two of the seven cooking mushrooms. Try a chanterelle and a puffball. |
 | Omelet | Chicken, duck, goose and emu eggs all work. |
 
 ## Cure Meat for a Journey
 
-Make a [[larder]] on the [[crafting stump]] with a log and a wooden frame above two bones. Put it in a cool cellar, an icehouse or a winter shed.
+{{recipes:exile_core:larder}}
+
+Put the [[larder]] in a cool cellar, an icehouse or a winter shed.
 
 1. Grind calcite for salt or fill a [[salt pan]] with seawater. Dry the pan in sunlight for a day or over a fire for a few minutes. Keep the rain off and scrape out the salt.
 2. Combine salt and raw meat on the stump. Hang the cut from a larder hook.

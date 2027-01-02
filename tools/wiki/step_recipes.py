@@ -61,13 +61,13 @@ class StepRecipes:
         station = self.site.stations.link(r)
         if time := r.get("time"):
             station += f" · {esc(clock(time))}"
-        ingredients = self.site.ingredients.parts(r["in"])
         results = " + ".join(map(self.label, r["out"]))
+        inputs = esc(" + ".join(map(self.label, r["in"])))
         outputs = " + ".join(self.site.slot_for(slot) for slot in r["out"])
         return ('<figure class="step-recipe"><figcaption>'
                 f'<strong>{outputs}</strong> · {station} {link(r, item, results)}'
-                f'<div aria-label="{esc(" + ".join(map(self.label, r["in"])))}">{ingredients}</div></figcaption>'
-                f'<div class="step-diagram">{self.site.craft_ui(r)}</div></figure>')
+                "</figcaption>"
+                f'<div class="step-diagram" role="group" aria-label="{inputs}">{self.site.craft_ui(r)}</div></figure>')
 
     def preview(self, rid, slug):
         recipe = next(self.choices(rid), None)

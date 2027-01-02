@@ -2,7 +2,9 @@ Start with a [[guide-mill|wheel that can turn a millstone]]. Run a shaft to a Me
 
 ## Make Four Copper Wires
 
-1. Put a shaft over an andesite casing with three iron ingots along the bottom. Connect the [[Mechanical Press]] to the drive.
+{{recipes:create:mechanical_press}}
+
+1. Connect the [[Mechanical Press]] to the drive.
 2. Place a depot beneath the press. Press each ingot into a copper sheet.
 3. Feed both sheets to the powered [[adv:exile_frontier:tolling_ring/route_wire|Rolling Mill]]. Collect two wires per sheet.
 
@@ -12,12 +14,9 @@ Wire cutters give one wire per sheet. The Rolling Mill gives two. Use the same p
 
 ## Size the Batch
 
-| Product | By Hand | Mechanical Crafters |
-| --- | --- | --- |
-| Iron bars | Four rods and four ingots give 16. | Six ingots give 18. Fill the top row, centre and both bottom corners. |
-| Rails | Set a peg, stick and wooden slab between two columns of iron for 16. | Leave just the stick between the columns for 18. |
-| Carpets | Bind two matching wool blocks with cordage for three carpets. | Two wool blocks give four carpets. |
-| Lantern | Cap a torch and two panes with six iron nuggets. | Put one nugget above the torch and three beneath the row of panes and torch. |
+Compare the output count on the hand and powered grids before you stock the line.
+
+{{recipes:minecraft:iron_bars,minecraft:rail,minecraft:white_carpet,minecraft:lantern}}
 
 A powered line can finish only part of a job. Mechanical Crafters mould two unfired flower pots from five clay balls or four unfired bowls from nine. Fire the pieces in a kiln. For paper, press cane directly or feed pulp to a Mechanical Saw for three sheets at a time.
 

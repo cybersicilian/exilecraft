@@ -1,6 +1,8 @@
 Rename a [[Town Charter]] before placing it to name your settlement. Put it under a roof. Use it to see the boundary, then select **Residents** to see who lives there and what would draw newcomers.
 
-For a town hall, put a book and five planks on a stump for a [[Town Hall Ledger]]. Place the ledger and a meeting table in the hall.
+Place a [[Town Hall Ledger]] and a meeting table in the hall.
+
+{{recipes:exile_commons:charter,exile_commons:town_ledger}}
 
 ## Attract a Specialist
 

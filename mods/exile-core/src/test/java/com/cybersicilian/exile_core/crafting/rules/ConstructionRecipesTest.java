@@ -123,6 +123,42 @@ class ConstructionRecipesTest {
         }
     }
 
+    @Test void metalLeavesPayForBothPivotsAndOneLever() {
+        for (boolean screws : new boolean[]{true, false}) {
+            recipes.clear();
+            var door = add("door", """
+                    {"type":"minecraft:crafting_shaped","pattern":["ii","ii","ii"],
+                     "key":{"i":{"tag":"c:ingots/steel"}},"result":{"id":"test:steel_door","count":3}}
+                    """);
+            recipes.put("door", ShelterUpgrades.upgrade(door, FittedRecipes.metalFastener(screws)));
+            add("hatch", """
+                    {"type":"minecraft:crafting_shaped","pattern":["ii","ii"],
+                     "key":{"i":{"item":"create:iron_sheet"}},"result":{"id":"test:steel_trapdoor"}}
+                    """);
+            add("gate", """
+                    {"type":"minecraft:crafting_shaped","pattern":["rir","rir"],
+                     "key":{"i":{"tag":"c:ingots/aluminum"},"r":{"tag":"c:rods/aluminum"}},
+                     "result":{"id":"test:alu_fence_gate"}}
+                    """);
+            ConstructionRecipes.apply(recipes, s -> s, s -> screws, false);
+            String fitting = screws ? "#c:screws" : "minecraft:iron_nugget";
+            for (String name : new String[]{"door", "hatch", "gate"}) {
+                var hand = at(name);
+                var key = hand.getAsJsonObject("key");
+                int joints = 0, controls = 0;
+                for (var row : hand.getAsJsonArray("pattern")) {
+                    for (char c : row.getAsString().toCharArray()) {
+                        String part = FittedRecipes.id(key.get(String.valueOf(c)));
+                        if (part.equals(fitting)) joints++;
+                        if (part.equals("minecraft:lever")) controls++;
+                    }
+                }
+                assertEquals(2, joints, name);
+                assertEquals(1, controls, name);
+            }
+        }
+    }
+
     @Test void aReducedPackCanRivetTheMeshWhenTheScrewSupplierIsAbsent() {
         add("test:mesh", """
                 {"type":"minecraft:crafting_shaped","pattern":["pip","pip"],

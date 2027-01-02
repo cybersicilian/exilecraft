@@ -1,0 +1,224 @@
+{
+  "exile_commons:charter": {
+    "lead": [
+      "A Town Charter founds a settlement. Place it more than 192 blocks from the centre of any other town in the same dimension. Rename it before placement to choose the town’s name.",
+      "Use the charter with an empty hand to open the town book. Check the boundary on Town and select Residents to see who lives here and what each prospective resident needs. Keep a spare bedroom ready for the next arrival."
+    ],
+    "facts": [
+      "Founding a town also drops a Wayside Statue beside the charter. Offer four Spirit Orbs at the statue for an extra heart."
+    ]
+  },
+  "exile_commons:garnet_bead": {
+    "lead": [
+      "Garnet beads are the smallest unit of money. Pay at market stalls, carry a bead to attract a peddler, or spend 10 to open a locked cell beside an open one on a crafting stump."
+    ],
+    "facts": [
+      "One topaz bead is worth 100 garnet beads. A diamond bead is worth a million."
+    ],
+    "changes": {
+      "0.1.0-alpha.20261227.8": "Gem bead icons appear beside currency totals."
+    }
+  },
+  "exile_core:crafting_stump": {
+    "page": "crafting-stump",
+    "lead": [
+      "Stand upright and use a bare knapped blade on top of a placed log to cut a crafting stump. It starts with four open cells. Sneak and use a locked cell beside an open one to buy it for 10 garnet beads. All five extra cells cost 50 beads.",
+      "Use the side to craft one batch. With an empty hand, sneak and use the side to repeat the recipe. Clear the grid and use the side to browse recipes."
+    ],
+    "facts": [
+      "You can break and move a stump without losing its unlocked cells."
+    ]
+  },
+  "exile_core:casement_window": {
+    "lead": [
+      "Open the casement to ventilate a room. Close it to keep indoor heat and moisture from escaping. A closed window still contributes light."
+    ],
+    "facts": [
+      "At base prices the parts cost 51 garnet beads. A finished casement costs 70."
+    ]
+  },
+  "exile_core:wattle_window": {
+    "lead": [
+      "Use a wattle window to brighten a shelter. Open it to let heat and moisture through, or close it to keep the light while limiting air exchange."
+    ]
+  },
+  "exile_core:wattle_door": {
+    "lead": [
+      "Hang a wattle door in the entrance to a first shelter. A door lets the Ledger recognise separate rooms. Check Home after you finish the roof and light the room."
+    ]
+  },
+  "minecraft:oak_door": {
+    "lead": [
+      "Use an oak door to separate a bedroom from the rest of your house. Open it to share heat and moisture between the rooms."
+    ],
+    "facts": [
+      "A powered line makes two plain doors from six planks."
+    ]
+  },
+  "minecraft:oak_fence": {
+    "lead": [
+      "Use oak fences to enclose a pen or line a path. Leave a gap for a fence gate so you can cross the boundary on foot."
+    ]
+  },
+  "immersiveengineering:alu_fence": {
+    "lead": [
+      "Use aluminium fences to enclose a yard. A Mechanical Crafter saves two sets of screws per batch of three fences."
+    ]
+  },
+  "exile_core:rope_hinge": {
+    "lead": [
+      "Use rope hinges to hang doors and shutters. A wattle door needs two hinges. A casement needs one. A fletcher sells hinges if you are short on cordage."
+    ]
+  },
+  "exile_core:wooden_frame": {
+    "lead": [
+      "Use frames to support panels, mattresses and windows. A first shelter with a wattle door and straw bed needs three frames. Builders sell them in town."
+    ]
+  },
+  "exile_core:wooden_peg": {
+    "lead": [
+      "Pegs fasten timber joints. Use them for fences, stairs and rope hinges. A mechanical saw gives twice as many pegs per stick as a hand saw."
+    ]
+  },
+  "exile_core:bandage": {
+    "lead": [
+      "Hold Use for two seconds to treat a head, torso or arm injury. Aim at another player to bandage them instead."
+    ]
+  },
+  "exile_core:splint": {
+    "lead": [
+      "Hold Use for two seconds to splint an injured arm or leg. A broken limb takes priority. If both legs are broken, use one splint for each."
+    ]
+  },
+  "exile_core:straw_mattress": {
+    "lead": [
+      "Fit a straw mattress to a wooden frame to make a straw bed. The bed lets you set your spawn inside a lit, enclosed bedroom."
+    ]
+  },
+  "exile_commons:town_ledger": {
+    "lead": [
+      "Place the Town Hall Ledger beside a meeting table in the town hall. Check which rooms the settlement has and keep a bedroom ready for the next resident."
+    ]
+  },
+  "create:basin": {
+    "lead": [
+      "Place a basin under a Mechanical Press to compact materials or under a Mechanical Mixer to combine them. A heated recipe needs a lit Blaze Burner below the basin. For fluid alloys from Act 5 onward, set a Keeper’s Crucible against the basin."
+    ]
+  },
+  "create:mechanical_mixer": {
+    "lead": [
+      "Power the mixer above a basin to combine ingredients. Supply heat from below the basin when the recipe calls for it."
+    ]
+  },
+  "create:mechanical_press": {
+    "lead": [
+      "Power the press above a depot to flatten ingots into sheets. Switch to a basin for compacting. A depot needs one clear block between its surface and the press."
+    ]
+  },
+  "create:millstone": {
+    "lead": [
+      "Supply rotation from a windmill or water wheel and feed wheat into the millstone. Stay within 12 m until the batch finishes to earn the Landfall advancement."
+    ]
+  },
+  "exile_core:straw_stuffing": {
+    "lead": [
+      "Dry plant fibre on a rack to make stuffing for a straw mattress. Set aside two bundles for a first bed."
+    ]
+  },
+  "exile_core:woven_panel": {
+    "lead": [
+      "Use woven panels to make a wattle door and a straw mattress. Weave three panels for a first shelter and keep two for the bed."
+    ]
+  },
+  "exile_core:bow_drill": {
+    "lead": [
+      "Aim at a cold campfire and hold Use. Smoke means the fire needs another attempt. Damp air makes lighting it harder. Each attempt wears the cord and costs calories."
+    ]
+  },
+  "exile_core:larder": {
+    "lead": [
+      "Keep the larder in a cool cellar, icehouse or winter shed. Use it to cure meat before a journey."
+    ]
+  },
+  "exile_core:quern": {
+    "lead": [
+      "Turn the quern twice per grain to grind flour. A powered millstone can yield extra flour from the same grain."
+    ]
+  },
+  "minecraft:iron_door": {
+    "lead": [
+      "Use a redstone signal to open an iron door. A button lets it close automatically. A lever holds it open until you switch it off."
+    ]
+  },
+  "minecraft:iron_trapdoor": {
+    "lead": [
+      "Use a redstone signal to open an iron trapdoor. Leave a clear passage on both sides for a loft or cellar entrance."
+    ]
+  },
+  "minecraft:oak_fence_gate": {
+    "lead": [
+      "Place a gate in a fence line for an entrance you can open by hand. Close it behind you to keep animals inside the pen."
+    ]
+  },
+  "minecraft:oak_trapdoor": {
+    "lead": [
+      "Use a trapdoor to cover a ladder or make a shutter. Leave a clear space above and below it for the room to recognise a passage."
+    ]
+  },
+  "exile_core:heartblood_altar": {
+    "lead": [
+      "Use the Ritual Cairn to start a ritual. Build the full pattern around the cairn and check the plan for the exact floor markings."
+    ]
+  },
+  "oritech:deep_drill_block": {
+    "lead": [
+      "Use the Bedrock Extractor for ore from bedrock. Check the assembly plan for the machine and its power connections before you start drilling."
+    ]
+  },
+  "goety:soul_bolt_focus": {
+    "lead": [
+      "Fire a Soul Bolt to knock an enemy back. It deals a small amount of magic damage. Keep a spare focus to make Magic Bolt or Magic Sword."
+    ]
+  },
+  "create:blaze_cake": {
+    "lead": [
+      "Feed a Blaze Cake to a Blaze Burner for recipes that need more heat than ordinary fuel provides."
+    ]
+  },
+  "create:blaze_cake_base": {
+    "lead": [
+      "Use a Spout above a Depot to finish the cake. Each base takes 250 mB of lava."
+    ]
+  },
+  "exile_core:spalling_stone": {
+    "lead": [
+      "Strike raw ore four times with a hammer on the Spalling Stone. For an Arrastra, place the stone at the centre of a clear 3×3 stone floor."
+    ]
+  },
+  "exile_commons:garnet_bead_pile": {
+    "lead": [
+      "Mine a garnet bead pile to collect garnet beads. The size of the pile determines how many beads it yields."
+    ]
+  },
+  "exile_commons:topaz_bead_pile": {
+    "lead": [
+      "Mine a topaz bead pile to collect topaz beads. The size of the pile determines how many beads it yields."
+    ]
+  },
+  "exile_commons:sapphire_bead_pile": {
+    "lead": [
+      "Mine a sapphire bead pile to collect sapphire beads. The size of the pile determines how many beads it yields."
+    ]
+  },
+  "exile_commons:diamond_bead_pile": {
+    "lead": [
+      "Mine a diamond bead pile to collect diamond beads. The size of the pile determines how many beads it yields."
+    ]
+  },
+  "minecraft:campfire": {
+    "lead": [
+      "Use a bow drill on a cold campfire to light it. Feed it sticks, logs or charcoal when the embers run low. Keep it under cover so rain cannot put it out.",
+      "A lit campfire heats a crucible. Place one near a Cook’s Table to prepare hot meals."
+    ]
+  }
+}

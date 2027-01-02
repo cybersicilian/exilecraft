@@ -64,19 +64,17 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2027-01-01 · [Fence Joinery](docs/progression/manufacturing.md) · [#3819](https://github.com/cybersicilian/exilecraft/issues/3819).** Metal fences use paired screws at the joints. Powered assembly keeps the stock and yield. Check aluminium on the next combined build.
+**2027-01-01 · [Starfall Wiki](tools/wiki/article_reference.py) · [#3863](https://github.com/cybersicilian/exilecraft/issues/3863).** Recipe grids, article tables, room effects and disambiguation landed locally. The local preview passed links on 34,757 pages. Verify the managed pack replay before publication.
+
+**2027-01-01 · [Joinery](docs/progression/manufacturing.md) · [#3819](https://github.com/cybersicilian/exilecraft/issues/3819).** Check paired metal fittings and the powered routes on the next authorized combined build.
 
 **2027-01-01 · [Multiblock Operator Goals](docs/progression/advancements.md#operator-goals)** · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793). The Ledger has 345 First Run entries for 70 plan families, 90 installations and the Act 2 Machine Core. All 161 have a success goal. Of the 140 new optional goals, 56 use a direct result, 19 accept a result or a delivered production route, and 65 require a delivered route. Keep shared use independent of building. The 77 advancement tests and 10 wiki tests passed. Java syntax checked only. Run the new operator and broken-route GameTests with the next authorised [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) pass.
 
 **2027-01-01 · [Live Wiki Plans](https://cybersicilian.github.io/exilecraft/multiblocks.html).** [Pages 53213979515](https://github.com/cybersicilian/exilecraft/actions/runs/53213979515) deployed `d364aa677` on `user/Ian`. All 32,659 pages passed. Verified 1,356 links on 528 live pages, 99 filtered links and search for 70 plans and 205 goals.
 
-**2027-01-01 · [Starfall Wiki Design](tools/wiki/layout.py).** Direct guide and reference links, visible recipe ingredients and stations, fact boxes, compact Used In tables. [Pages 53211807959](https://github.com/cybersicilian/exilecraft/actions/runs/53211807959) deployed 1051c1969. All 32,596 pages passed links and terminology; live home and Flint, mobile and keyboard preview, and unit tests passed.
-
 **2027-01-01 · Act 0 Soft Mallet** · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838). Two whittled sticks supply the Hammer Head and Tool Handle. The Ledger points to the Crafting Stump. The Sledge Hammer retains Act 1 and Smithing 5. Run `python3 -B -m unittest discover -s tools/progression -p test_soft_mallet.py`. The Java carving and joint rules passed offline. Run `WhittleGameTest.softMalletFromTwoSticks` and cycle to the mallet on a fresh stump in the authorized combined check. The full stock audit separately hits a removed lead recipe ([#3861](https://github.com/cybersicilian/exilecraft/issues/3861)).
 
 **2027-01-01 · [Field Guide Advancements](tools/wiki/multiblock_links.py).** Current plan IDs link 183 walkthroughs and 77 advancement pages; 13 fortifications match their controllers. Sifter round trip passed at 390 and 1366 px. Tests: `cd tools/wiki && python3 -B -m unittest test_multiblock_links test_construction_pages test_fieldguide test_map_roles`.
-
-**2027-01-01 · [Wiki Build Plans](tools/wiki/construction_pages.py).** Verified 105 layout anchors and 98 two-way Ledger links. First Run links to Working the Line on 234 pages.
 
 **2027-01-01 · Ore Processing · [#3861](https://github.com/cybersicilian/exilecraft/issues/3861).** The formed Sifter accepts one tailings block for one sand. A Rocker Box between logs by flowing water and an Arrastra around a Spalling Stone each take four pieces. Both preserve the eleven-family ore table’s yield per piece. Source checks cover 92 layouts and 55 Ponder schematics. Java compilation and in-game verification await the combined #3838 run.
 
@@ -136,6 +134,7 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 
 ## Triage
 
+- Agent, M, #3863 — Confirm replayed recipe grids and sparse item pages.
 - Blocked, M, [#3861](https://github.com/cybersicilian/exilecraft/issues/3861) — Verify whole and crushed feed, grade changes, reload and multiplayer Ledger pages on the combined .10 build.
 
 - Blocked, S, #3862 — Test recipe methods in-client.
@@ -290,6 +289,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Open work
 
+- [#3863](https://github.com/cybersicilian/exilecraft/issues/3863) — Verify the managed wiki build and sparse item uses.
 - [#3861](https://github.com/cybersicilian/exilecraft/issues/3861) — Run Dressing, Bloomery, Lab, Gas Wash and Dissolving Plant GameTests in the private #3838 queue. Confirm old stock recovery and physical handoffs using the issue checklist.
 
 - [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Check nameplate tabs on both inventories at different GUI scales, long names, narrow overlays, transfers, highlights, keyboard focus and filter persistence. Verify fresh-character methods, late JEI, hand autofill, station overflow and first-open performance.

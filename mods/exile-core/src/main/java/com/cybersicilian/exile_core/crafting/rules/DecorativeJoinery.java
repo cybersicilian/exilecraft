@@ -29,18 +29,18 @@ final class DecorativeJoinery {
         }
         if (out.endsWith("_gate")) {
             if (inputs.stream().anyMatch(i -> i.endsWith("_gate"))) return null;
-            boolean metal = inputs.stream().anyMatch(i -> i.endsWith("_metal_fence") || i.endsWith(":iron_bars")
-                    || i.startsWith("#c:ingots/"));
-            return metal ? fasten(r, 1, "minecraft:copper_ingot", "minecraft:lever")
+            boolean metal = inputs.stream().anyMatch(i -> i.endsWith("_metal_fence") || metalStock(i)
+                    || i.startsWith("#c:wires/") || i.endsWith("_wire"));
+            return metal ? fasten(r, 1, metalFastener, "minecraft:lever", metalFastener)
                     : fasten(r, 1, HINGE, PEG, HINGE);
         }
         if (out.endsWith("_fence")) {
             if (inputs.stream().anyMatch(i -> i.endsWith("_fence"))) return null;
             if (inputs.stream().anyMatch(i -> i.contains("nether_brick")))
                 return fasten(r, 6, MORTAR);
-            boolean metal = inputs.stream().anyMatch(i -> i.startsWith("#c:ingots/") || i.endsWith("_ingot")
-                    || i.startsWith("#c:plates/") || i.startsWith("#c:wires/") || i.endsWith("_wire")
-                    || i.endsWith("_metal_sheet"));
+            // Bars reinforce a wooden fence. They do not replace the timber joints.
+            boolean metal = inputs.stream().anyMatch(i -> (metalStock(i) && !i.endsWith(":iron_bars"))
+                    || i.startsWith("#c:wires/") || i.endsWith("_wire"));
             return fence(r, metal ? metalFastener : PEG);
         }
         if (out.endsWith("_plank_wall") && inputs.stream().noneMatch(i -> i.endsWith("_wall")))
@@ -59,8 +59,8 @@ final class DecorativeJoinery {
      * stock in order so the powered jig can use the original pattern. */
     private static JsonObject fence(JsonObject source, String joint) {
         JsonArray pattern = source.getAsJsonArray("pattern");
-        if (pattern.size() != 2 || !text(pattern.get(0)).matches("\S{3}")
-                || !text(pattern.get(1)).matches("\S{3}"))
+        if (pattern.size() != 2 || !text(pattern.get(0)).matches("\\S{3}")
+                || !text(pattern.get(1)).matches("\\S{3}"))
             return fasten(source, 4, joint, joint);
         JsonObject r = source.deepCopy();
         String symbol = addPart(r.getAsJsonObject("key"), joint);

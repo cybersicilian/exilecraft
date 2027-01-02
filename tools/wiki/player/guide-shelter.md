@@ -4,16 +4,11 @@ Before dark, put a door on your shelter, finish the roof and light the inside. A
 
 At a fully grown coppice stool in the Grove of Einhar, use an empty hand to collect withies. Take them to your [[crafting stump]]. For both the door and bed, make **three panels and three frames**.
 
-| Part | How to Make One |
-| --- | --- |
-| [[adv:exile_core:landfall/weave|Woven Panel]] | Set two withies diagonally. Fill the gaps with plant fibre. |
-| [[adv:exile_core:landfall/frame|Wooden Frame]] | Put two sticks above a stick and cordage. |
-| [[adv:exile_core:landfall/rack|Drying Rack]] | Put a stick and cordage above two matching planks. Hang plant fibre on the rack for straw stuffing. |
+Hang plant fibre on a drying rack for straw stuffing. Make two rope hinges for the door. Keep the other two panels and frames for the mattress and bed.
 
-1. Make two rope hinges, each with a peg over cordage. Stack the hinges on the left. Put a frame above a panel on the right. Place your [[adv:exile_core:landfall/wattle|Wattle Door]].
-2. Put the other two panels over two bundles of straw stuffing to make a straw mattress.
-3. Put the mattress and a cordage above two wooden frames to make a Straw Bed. Use it in the enclosed, lit room to set your spawn.
-4. Open **Home** in the Ledger. If the room doesn’t register as a bedroom, check the roof, door, light and bed. Add a table and a chair to improve the furnishing score.
+{{recipes:exile_core:woven_panel,exile_core:wooden_frame,exile_core:rope_hinge,exile_core:wattle_door,exile_core:straw_stuffing,exile_core:straw_mattress,meadow:straw_bed}}
+
+Place the door, finish the roof and use the bed in the lit room to set your spawn. Open **Home** in the Ledger to check the room type. Add a table and a chair to improve the furnishing score.
 
 Only your best room of each kind counts in full. Try a dining room next. Give it its own table and chairs and check the room type in the Ledger. [[guide-skills|Your home and meals]] both affect how quickly you learn.
 
@@ -23,19 +18,20 @@ Bring a shopping list to a [[guide-towns|settlement]]. For one oak door and one 
 
 - A woodcutter sells planks. Check a builder for frames and a fletcher for pegs and hinges. Tailors prepare rawhide strips.
 - Ask a glassblower for panes and a smith for the copper ingot. Compare the village builder’s price with the cost of the parts. At base prices, a finished casement costs 70 garnet beads and its parts cost 51 garnet beads.
-- For the door, fill the left column with a hinge, frame and hinge. Fill the middle column with oak. Put a peg, an oak plank and rawhide down the right.
-- For the casement, put a frame between two panes. Set a peg, plank and hinge above them and a peg, plank and copper ingot below.
+For a long street, a powered shop makes two doors per batch and saves the hinges, peg, frame and rawhide.
 
-A powered shop can save materials on a long street. Feed six matching planks to Mechanical Crafters in two columns of three for two plain doors.
+{{recipes:minecraft:oak_door,exile_core:casement_window,minecraft:iron_door,minecraft:iron_trapdoor}}
 
 ## Treat an Injury
 
 Put the ingredients on a stump in any order. Hold Use for **two seconds** to treat yourself. Aim at an injured friend to treat them instead.
 
-| Injury | Treatment | One Batch |
-| --- | --- | --- |
-| Head, torso or arm | [[Bandage]] | 2 paper and 1 string give 2 bandages |
-| Arm or leg | [[Splint]] | 2 sticks and 1 string give 1 splint |
+| Injury | Treatment |
+| --- | --- |
+| Head, torso or arm | [[Bandage]] |
+| Arm or leg | [[Splint]] |
+
+{{recipes:exile_core:bandage,exile_core:splint}}
 
 A splint goes to a broken limb first. A leg at 0% needs one before it can mend. For two broken legs, use two splints, one at a time. After 30 seconds without damage, your head and legs start to heal slowly.
 

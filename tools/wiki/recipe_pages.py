@@ -1,4 +1,4 @@
-"""Give every recipe a grid at its result. Link back from ingredients without copying hundreds of grids."""
+"""Give every recipe a grid at its result. Show the grid beside each use and link to its result."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,7 +9,7 @@ from views import Page, Site, drop_heading, esc, slugify
 
 GRIDS = 6
 USES = 24
-COLUMNS = ("Result", "Ingredients", "Station")
+COLUMNS = ("Result", "Recipe", "Station")
 
 
 class RecipePages:
@@ -42,9 +42,9 @@ class RecipePages:
                 self.by_result[i, p["s"]] = url
                 self.targets.setdefault(i, url)
         # Fluid-only outputs and some byproducts don't have a result article.
-        for p in site.pages:
+        for p in (*site.pages, *site.inventory):
             ids = p.get("ru") or []
-            missing = [i for i in ids if i not in self.targets] if not p.get("inventory") else []
+            missing = [i for i in ids if i not in self.targets]
             for start in range(0, len(missing), GRIDS):
                 group = missing[start:start + GRIDS]
                 name = page_url(p["s"] + "--other", start // GRIDS + 1)
@@ -75,12 +75,11 @@ class RecipePages:
 
     def compact(self, i: int, owner: str = "") -> str:
         r = self.all_recipes[i]
-        parts = self.site.ingredients
         result = f"<div>{self.products(i)}</div>"
         station = self.site.stations.link(r, illustrated=True)
         chain = self.site.chain_link(r, owner)
         return (f'<tr class="usage"><td><div class="result-set">{result}{chain}</div></td>'
-                f'<td>{parts.parts(r["in"])}</td><td class="st">{station}</td></tr>')
+                f'<td>{self.site.craft_ui(r)}</td><td class="st">{station}</td></tr>')
 
     def section(self, p: Page, ids: list[int], making: bool) -> str:
         title = "Crafting" if making else "Used In"
@@ -111,23 +110,38 @@ class RecipePages:
         return first
 
     def shortcuts(self, p: Page) -> str:
+        from player_tables import table
+
         links = []
         for key, anchor, label in (
+            ("room_effects", "room-properties", "Room Properties"), ("sources", "references", "References"),
             ("hab", "found-in", "Found In"), ("dr", "drops", drop_heading(p)),
             ("fr", "obtained-from", "Obtained From"), ("rc", "crafting", "Crafting"), ("ru", "uses", "Used In"),
         ):
             if p.get(key):
-                links.append(f'<a href="#{anchor}">{label}</a>')
+                count = len(set(map(tuple, p[key]))) if key == "fr" else len(p[key])
+                links.append((f'<a href="#{anchor}">{label}</a>', f'{count:,}'))
+        for key, anchor, label in (("usedby", "brews", "Used in Brews"), ("var", "variants", "Forms" if p["k"] == "material" else "Variants")):
+            if p.get(key):
+                links.append((f'<a href="#{anchor}">{label}</a>', f'{len(p[key]):,}'))
+        for key, label in (("facts", "Fun Facts"), ("history", "Changelog")):
+            if p.get(key):
+                links.append((f'<a href="#{slugify(label)}">{label}</a>', str(len(p[key]))))
         if ids := p.get("rc"):
             choices = [self.all_recipes[i] for i in ids]
             keys = [key for recipe in choices for key in recipe_chain.results(recipe)
                     if recipe_chain.for_article(self.site, key, p["s"])]
             if keys:
                 key = p.get("id") if p.get("id") in keys else keys[0]
-                links.append(recipe_chain.link(item=key, title=self.site.ingredients.index.title(key)))
+                chain = recipe_chain.link(item=key, title=self.site.ingredients.index.title(key))
             else:
-                links.append(self.site.chain_link(choices[0]))
-        return f'<nav class="article-jumps" aria-label="On This Page">{"".join(links)}</nav>' if any(links) else ""
+                chain = self.site.chain_link(choices[0])
+            if chain:
+                links.append(("Recipe Chain", chain))
+        if not links:
+            return ""
+        contents = table(("On This Page", "Entries"), links)
+        return f'<nav class="article-jumps" aria-label="On This Page">{contents}</nav>'
 
     def use_row(self, i: int) -> str:
         if i not in self.rows:

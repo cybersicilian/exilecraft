@@ -113,9 +113,9 @@ class TagNames(unittest.TestCase):
         site = sample([r])
         site.w["tags"][name] = site.w["tags"]["test:planks"]
         page = site.recipe_table([0], "Crafting")
-        self.assertEqual(page.count('data-tag="minecraft:planks"'), 3)
-        self.assertEqual(page.count('Any Wood Plank · #minecraft:planks'), 3)
-        self.assertIn("<strong>Any Wood Plank</strong>", page)
+        self.assertEqual(page.count('data-tag="minecraft:planks"'), 2)
+        self.assertEqual(page.count('Any Wood Plank · #minecraft:planks'), 2)
+        self.assertIn("Any Wood Plank", page)
         self.assertNotIn(">#minecraft:planks<", page)
         digest, = set(re.findall(r'data-choices="([0-9a-f]+)"', page))
         with TemporaryDirectory() as tmp:

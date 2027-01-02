@@ -24,7 +24,8 @@ public final class Replay {
             for (String line; (line = in.readLine()) != null;) {
                 int split = line.indexOf(' ');
                 var id = ResourceLocation.parse(line.substring(0, split));
-                recipes.put(id, ShelterUpgrades.upgrade(JsonParser.parseString(line.substring(split + 1))));
+                recipes.put(id, ShelterUpgrades.upgrade(JsonParser.parseString(line.substring(split + 1)),
+                        FittedRecipes.metalFastener(items.contains("satiscraftory:screws"))));
             }
         }
         ConstructionRecipes.apply(recipes, ResourceLocation::parse, items::contains, true);
