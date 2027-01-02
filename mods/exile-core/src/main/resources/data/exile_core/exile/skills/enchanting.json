@@ -26,15 +26,11 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "use lapis on the Arcana bench to enchant"
+      "text": "use lapis at the Arcana Bench. Improve your shelves and equipment for stronger enchantments"
     },
     {
       "level": 20,
       "text": "see a table's Eterna, Quanta and Arcana at a glance"
-    },
-    {
-      "level": 45,
-      "text": "higher enchanting tiers"
     },
     {
       "level": 60,

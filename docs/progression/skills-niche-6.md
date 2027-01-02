@@ -71,8 +71,8 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   container whose owner is a hostile faction or a holding at war with your house (`ownerOf` and the war table, read
   once at the take), more for its coin value. Lawful in war. The same take from a holding at peace is THEFT and
   trains Burglary instead. A Lootr chest in a camp trains Rummaging as well.
-- **Unlocks:** 20 Weigh the Hoard: rap a camp's store and a dial over it shows its worth in coin before you open it.
-  45 Plunder Sack: a sack (made at the tailor's) that holds a chest's worth and slows you while it's full. 70
+- **Unlocks:** 1 A Plunder Sack holds a chest’s worth. A full sack slows you less as you train. 20 Weigh the Hoard: rap a camp's
+  store and a dial over it shows its worth in beads before you open it. 70
   Strongbox: a camp's or ship's store lifts whole in your arms however heavy (Carry On's carry), to open at home; the
   lift is plunder. 99 First Pick: when a raid leader has fallen, the store in its camp holds one find more for you.
 - **Branch, Raider:** 15 Grab and Go (open a camp's store with foes near and what fits tips straight into your pack) ·
@@ -168,9 +168,8 @@ the jail and its sentence timer, the town board. From the realms: the war table 
   impact, with `ownerOf` or a structure lookup; the room's size read once at the lighting, more for bigger rooms).
   Your own builds don't count; that's just a fire. An owned room reports ARSON (a new kind, below); a hostile camp is
   no crime. Nothing here changes fire spread, which is vanilla's random tick and fires no event.
-- **Unlocks:** 20 Slow Burn: light it sneaking and it smoulders (a wisp of smoke) for half a minute before it flames,
-  time to walk off; it's judged at the flame, so a witness who arrives after can't name you. 45 Firebomb: a bottle of
-  the still's ethanol with a rag, lit and thrown, sets a 3x3 alight where it breaks. 70 Smoke Them Out: anything
+- **Unlocks:** 1 Practice increases the radius of your firebombs. 20 Slow Burn: light it sneaking and it smoulders (a wisp of smoke) for half a minute before it flames,
+  time to walk off. A witness arriving after the flame cannot name you. 70 Smoke Them Out: anything
   inside a room you set alight runs for the nearest door. 99 Pyromaniac: standing by a fire you set heals you slowly
   (half a heart every two seconds).
 - **Branch, Firebug:** 15 Strike Anywhere (flint in one hand and any tool in the other strikes a spark) · 30 Fuse
@@ -215,25 +214,16 @@ the jail and its sentence timer, the town board. From the realms: the war table 
 ### Forgery
 
 - **Line:** "New skill: Forgery. Signed, sealed, made up."
-- **Trained by:** forging a paper at a writing desk: copying a real pass, toll writ, pardon, letter of introduction
-  or deed you hold (ink, paper and the original). One new item, a forged paper, with a component naming what it
-  copies. Never coins: the coin die stays cut (#1359). A guard who checks one and spots it reports FRAUD (a new kind,
-  below). _Built (#1501, not compiled): `exile_commons:forged_paper`, made by sneak-using paper on a lectern or a
-  study desk with ink in the other hand, for the town where your heat is hottest; shown at that town's guard stop.
-  Taken, the watch looks away for a day, and from Forged Pardon (70) against light heat it clears the heat. Steady
-  Hand, Forged Pardon, Masterwork and the bonus are live. The other papers are the same sheet with more on it
-  (2026-12-13, not compiled): Seal Copy presses a wax seal with a honeycomb from the pack and Aged Ink ages it (each
-  likelier to be taken); with Pin It on Them it is a confession, which clears heat however grave; a hand of 99 makes
-  a writ of title, which clears any heat and turns that town's watch away for a season; with Trade Writ and no town
-  after you the desk makes a toll writ, shown at a toll post in place of coin (seen through: FRAUD, weighed by the
-  toll). A deed and a letter of introduction are cut: the pack has no letter, and an outpost deed's worth is the
-  town's standing (DESIGN-CALLS, "Forgery's other papers")._
-- **Unlocks:** 20 Steady Hand: forged papers pass a quick look. 45 Seal Copy: press a wax copy of a seal you've held
-  and forge in that house's name. 70 Forged Pardon: a forged pardon (R2) clears a mark of severity 2 or less, unless
-  the hall checks its archive. 99 Letters Patent: forge a title's writ (R8); one holding's townsfolk treat you as its
-  holder for a season, until someone checks.
+- **Trained by:** writing at a lectern or study desk (#1501). Crouch and use paper or parchment with
+  ink in the other hand. A tracing can stand in for both. A town that wants the writer gets the paper
+  for the highest heat. When no town wants them, the same materials make a toll writ. Trade Writ can
+  save the ink. Press a honeycomb onto a paper at a desk for a wax seal. A town guard or a toll keeper
+  who detects a forgery reports FRAUD.
+- **Unlocks:** 20 Steady Hand: forged papers pass a quick look. 45 Seal Copy: press a seal automatically
+  with honeycomb from your pack. 70 Forged Pardon: an accepted paper can clear minor heat. 99 Letters
+  Patent: a writ of title can clear any heat and turn the watch away for a season.
 - **Branch, Scrivener:** 15 Aged Ink (a forged paper looks years old) · 30 Copyist (copy a map or book in one go;
-  lawful) · 50 Trade Writ (a forged toll writ lets a caravan you ride with pass free) · 70 Pin It on Them (a forged
+  lawful) · 50 Trade Writ (sometimes save the ink when writing a toll writ) · 70 Pin It on Them (a forged
   confession moves a mark from you to "a stranger") · 90 Masterwork (your forgeries can't be told from the real
   thing).
 - **Bonus:** +30% chance a forgery passes a check; −50% ink and paper per forgery.

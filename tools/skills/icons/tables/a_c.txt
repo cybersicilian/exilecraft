@@ -7,7 +7,7 @@ rope_climb=rope_coil+up chimney=climber+two ledge_hang=platform_stairs+hand shim
 combat_roll=croucher+loop wall_kick=brick_pair+boot air_turn=jumper+left flip=jumper+shield ghost_step=runner~s:frostspine~l:frostspine+ghost
 [alchemy] brew_flask
 b:brew_strength=flask+up b:catch_radius=net+spark
-1=map~u:resonance+drop 10=cauldron+eye 20=map~f:ergot+two 30=@attractive+spark 45=map~f:ergot+three 60=flask~j:sunwort+wind 70=map~f:ergot+star 85=vial+three 99=flask~j:gold+crown
+1=map~u:resonance+drop 10=cauldron+eye 20=map~f:ergot+two 45=map~f:ergot+three 60=flask~j:sunwort+wind 70=map~f:ergot+star 99=flask~j:gold+crown
 steady_paddle=cauldron+hand counter_stir=cauldron+loop salt_sense=salt+eye curdle_ward=cauldron+shield dead_centre=target_ring+drop
 mother_liquor=wine~f:ergot+loop compound_lore=@tipped+plus cask_ageing=keg+clock essences=retort+drop grand_alchemist=vial+two
 infusion=stew+drop bottle_traps=tripwire+venom fumigation=spore_cloud~f:glimmer volatile_mastery=flask~j:ember+burst fourth_finish=vial~j:sunwort+plus
@@ -17,7 +17,7 @@ b:sneezes=sneeze+down b:sneeze_knockback=sneeze+burst
 clear_the_air=smoke+no pollen_cloud=tulip+fume snot_rocket=nose~n:malachite+right honey_cure=honey+check sneeze_of_doom=tornado~r:malachite
 [arcana] crystal_cluster
 b:resonance_output=@lightning_rod+up b:crystal_yield=crystal+plus
-1=@manaborne+gear 20=@socket+two 30=ring_ward+shield 45=@socket+three 60=spell_staff+eye 70=@socket+star 99=crystal_cluster+check
+1=@manaborne+gear 30=ring_ward+shield 60=spell_staff+eye 99=crystal_cluster+check
 ink_charging=ink_pot+bolt copyist=page+two scrolls=scroll+spark focus_cutting=gem~j:resonance+axe living_tome=runed_tome+alert
 hum=@manaborne+eye grounding=@lightning_rod+no resonant_coupling=crystal+link charged_strike=@tide_lunge+bolt resonant_soul=soul+mana
 seed_shard=crystal+leaf second_fusion=cards+two twinned_growth=crystal~r:fluxite+two flaw_reading=magnifier+gem bichrome=crystal~r:glimmer+half
@@ -30,7 +30,7 @@ quick_draw=quiver+haste split_shot=arrows3+two rain=arrows3+down barrage=crossbo
 snare_arrows=arrow+slow tripwire=tripwire+arrow smoke_arrows=smoke+arrow net_arrows=net_web+arrow hunter_s_mark=target_ring+people
 [arson] firebottle
 b:fire_damage=fire+shield b:firebomb_radius=firebottle+out
-20=torch+clock 45=firebottle+burst 70=house+fume 99=fire+heart
+1=firebottle+burst 20=torch+clock 70=house+fume 99=fire+heart
 strike_anywhere=@dwarven+flame fuse_trail=rope_coil+flame backdraft=open_door+flame not_me=house+flame burn_it_down=tent+flame
 [bartering] piglin_ingot
 b:piglin_calm=piglin_ingot+clock b:gold_armour_wears=cuirass~s:gold+down
@@ -81,7 +81,7 @@ palm=cards+hand next_card=cards+eye field_shuffle=campfire_lit+spark reprise=car
 spillover=spell_staff+drop quiet_casting=spell_staff+mask close_quarters=spell_staff+target mana_skin=arm+mana cut_the_deck=cards+left trade_cards=cards+swap
 [chemistry] retort
 b:recovery=test_tube+plus
-1=table+drop 10=candle+eye 45=ore+flame 60=gem~j:resonance+two 99=@solid+book
+1=table+drop 10=candle+eye 45=ore+flame 99=@solid+book
 quick_leach=basin+haste streak_reader=ore+magnify nose_for_it=nose+flame
 clean_cupel=crucible+plus double_distil=retort+two assay_grade=ingot~g:silver+up
 draught_hood=smoke+down true_ratio=weights+check flash_test=test_tube+flame
@@ -95,14 +95,14 @@ b:rally=crowd+sword b:second_wind=crowd+bolt
 told_you_so=point+check hype=cheer+spark scouting_report=leg+target read_the_play=page+eye championship_season=trophy+people
 [construction] framed_house
 b:furniture_value=chair+coin b:material=plank+down b:reach=framed_house+out
-1=crate+up 20=loot_chest+up 30=magnifier+house 40=brass_gear+hand 45=framed_house+three 70=framed_house+star 99=sign+house
+1=crate+up 20=loot_chest+up 30=magnifier+house 40=brass_gear+hand 99=sign+house
 joinery=chair+hand mouldings=plank+spark heirloom=chair+crown fine_work=@gold_guard+house master_builder=page+house
 dry_stone=wall+no arches=arch+up murder_holes=wall+arrow breach_mender=wall+hammer bastion=tower+moon
 leaded_lights=window+sun stained_glass=stained+spark skylights=window+up lamplighter=lamp+clock grand_hall=column+people
 creaky_boards=plank+ear built_ins=bookshelf+house rubble_fill=wall+half good_draw=hearth+up cullet=broken_bottle+loop one_way_pane=window+eye
 [cooking] chef_hat
 b:quality=chef_hat+up b:waste=compost+down
-1=campfire_lit+food 10=lips+food 20=cook_pot+two 45=cook_pot+three 60=stew+spark 70=cook_pot+star 99=roast+star
+1=campfire_lit+food 10=lips+food 60=stew+spark 99=roast+star
 butchery=ham+axe seasoning=salt+heart signature_dish=pie+quill remedy_cook=stew+heart master_chef=stew+two
 curing_chamber=ham+clock clamp_storage=carrot+lock live_cultures=bread+bubbly canner=@preserved+lock larder_lord=cheese+crown
 trail_rations=bundle+boot big_pot=cook_pot+people tavern_keeper=beer_mug+speech banquet=table+food feastmaker=roast+people

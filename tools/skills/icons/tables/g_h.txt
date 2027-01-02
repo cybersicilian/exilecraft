@@ -13,7 +13,7 @@ b:flowers_shears_harvest=tulip+plus
 deadhead=shears+leaf trellis=vine+up cutting=tulip+loop hedge_maze=hedge+question evergreen=flower_pot+snow
 [gemcutting] cut_gem
 b:quality=cut_gem+up b:dust=dust~n:diamond+down
-1=gem+axe 20=@socket+open 45=gem~j:garnet+axe 70=cut_gem+three 99=gem~j:diamond+two
+1=gem+axe 20=@socket+open 99=gem~j:diamond+two
 cleave_rough=raw_gem+two facet_choice=gem+right recut=gem+loop matched_set=gem~j:malachite+link resonant_cut=gem~j:resonance+note
 socketwright=@socket+plus swap_setting=@socket+swap bezel=@socket+lock unmake=ring_band+half inlay=chisel+gem
 geode_sense=raw_gem+eye crack_geode=raw_gem~t:deepslate+hammer fossil_hunter=@strong_bones+eye specimen_case=cut_gem+house heartstone=ore+heart
@@ -49,7 +49,7 @@ rest=rifle+down windage=rifle+wind crippling_shot=leg+bolt through_and_through=b
 hip_brace=gatling+boot spin_up=gatling+loop suppress=gatling+slow shell_shock=shell+ear backblast=shell+left
 [gunsmithing] gun_barrel
 b:quality=gun_barrel+up
-1=scroll+target 20=pistol+eye 45=gun_barrel+loop 70=bullet+gear 99=gun_barrel+crown
+1=scroll+target 20=pistol+eye 99=gun_barrel+crown
 choke_bore=gun_barrel+out swivel_mount=rifle+gear twin_barrel=gun_barrel+two suppressor=gun_barrel+ear hand_cannon=shell+hand
 percussion_lock=revolver+drop clockwork_feed=revolver+gear safety_catch=revolver+lock field_strip=gun_barrel+swap many_lock=revolver+two
 paper_cartridges=paper_round+scroll metal_rounds=bullet~c:steel+hammer loads=weights+target coated_rounds=bullet+venom resonant_rounds=bullet~c:resonance+mana

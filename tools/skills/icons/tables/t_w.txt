@@ -1,7 +1,7 @@
 # tailoring to werewolf
 [tailoring] needle_thread
 b:dye=needle_thread+drop b:thread=needle_thread+down
-1=rope_coil+plus 20=needle_thread+two 30=cloak+drop 45=needle_thread+bolt 60=needle_thread+person 70=needle_thread+three 99=cloth+spark
+1=rope_coil+plus 60=needle_thread+person 99=cloth+spark
 patterns=cloth+star upholstery=chair+swap tapestry=cloth+house dye_vats=dye_vat+out resonant_weave=cloth~x:resonance+note
 tanning_pits=pelt+drop tooling=pelt+hammer quivers=quiver+swap saddler=saddle+plus hidebound=pelt+paw
 bedroll=bed_thing+moon tents=tent+plus pouches=pouch+plus glider=hang_glider+wind expedition_kit=bundle+flame
@@ -25,7 +25,7 @@ b:quick_stack_range=broom+out
 dust_off=broom+house stocktake=crate+eye matching_set=crate+link found_it=crate+hammer assigned_seating=crate+lock
 [trade] scales
 b:prices=scales+up b:relationships=scales+heart
-1=speech+coin 20=villager+heart 30=stall+clock 45=scroll+coin 60=stall+person 70=scales+three 99=stall+star
+1=speech+coin 20=villager+heart 30=stall+clock 45=scroll+coin 60=stall+person 99=stall+star
 sharp_eye=coins+eye barter=scales+swap hard_bargain=scales+two fence=cracked_gear+coin master_trader=scales+crown
 warm_greeting=handshake+sun persuade=speech+check patron=villager+scroll mediator=two_bubbles+check beloved=villager+star
 ledger_keeping=ledger_book+coin caravans=wagon+loop investor=stall+up guild_ties=town+plus guild_founder=banner+star

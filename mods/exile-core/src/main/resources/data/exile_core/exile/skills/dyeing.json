@@ -20,16 +20,12 @@
   ],
   "unlocks": [
     {
+      "level": 1,
+      "text": "Use a mordant on a compatible dyed block to shift its colour"
+    },
+    {
       "level": 20,
       "text": "Colour Match: see the exact dye mix behind any colour you look at"
-    },
-    {
-      "level": 45,
-      "text": "Over-dye: dye something already dyed a new colour without bleaching it first"
-    },
-    {
-      "level": 70,
-      "text": "Mordant: cloth set with a mordant takes a second colour as a pattern"
     },
     {
       "level": 99,

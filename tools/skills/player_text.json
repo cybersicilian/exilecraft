@@ -1,5 +1,5 @@
 {
-  "_doc": "What the Ledger prints on a skill's page, for the skills gen_skills_30.py and gen_skills_niche.py write. The docs they read are design notes (events, checks, issue numbers); these lines are for players: what you do, in plain words, with no code, issue, act or mod-internals. trained_by replaces the docs' Trained by, stations the docs' stations, unlocks a fixed unlock's text by level, perks a perk's text by id, bonuses a flat bonus's text by stat id.",
+  "_doc": "The Ledger uses plain-language training, practice and perk text. The current core tables live in the skill files. The niche generator applies these entries to the authored drafts. Only real benefits are level milestones. Recipes belong at level 1 or in the practice list.",
   "trained_by": {
     "afterglow": "surviving radiation exposure",
     "agility": "rolling, climbing, wall running, and rooftop courses in towns",
@@ -48,7 +48,7 @@
     "firemaking": "lighting fires, campfires and torches by hand",
     "fishing": "catching fish and crates, and the Netmender's quest fish",
     "foraging": "picking wild plants, herbs, mushrooms and berries, and netting critters",
-    "forgery": "forging a paper at a writing desk (sneak-use paper on a lectern or study desk, ink in the other hand) for a town that wants you",
+    "forgery": "writing papers and toll writs at a lectern or study desk with a sheet and ink",
     "freeloading": "eating or sleeping in another player's home",
     "gardening": "planting flowers, shrubs and hedges at home, and clipping them with shears",
     "gemcutting": "cutting gems, setting and lifting sockets, combining accessories, and collecting geodes and fossils",
@@ -155,52 +155,42 @@
   "unlocks": {
     "agility": {"10": "hop fences and walls"},
     "alchemy": {
-      "1": "the water map, its first ring clear of fog; one finishing slot",
-      "20": "ring 4 of the station grid; the map's second ring clears",
-      "45": "ring 5 of the station grid; the map's third ring clears; a second finishing slot",
-      "70": "ring 6 of the station grid; the whole inner map clears"
+      "1": "steep any known mixture with its ingredients and tools. A fresh brew holds four effects and four finishes",
+      "20": "see through the second ring of fog",
+      "45": "see through the third ring of fog",
+      "70": "see the whole inner map"
     },
-    "arcana": {"20": "ring 4 of the station grid", "45": "ring 5 of the station grid", "70": "ring 6 of the station grid"},
-    "arson": {"20": "Slow Burn: light a fire while sneaking and it smoulders for half a minute before it flames", "99": "Pyromaniac: standing by a fire you set slowly heals you", "45": "Firebomb: a bottle of ethanol with a rag, lit and thrown, sets a 3x3 alight where it breaks"},
+    "arson": {
+      "1": "Practice increases the radius of your firebombs",
+      "20": "Slow Burn: light a fire while sneaking and it smoulders for half a minute before it flames",
+      "99": "Pyromaniac: standing by a fire you set slowly heals you"
+    },
     "bounty_hunting": {"99": "Most Wanted: a realm's most dangerous named foe gets a poster only you can take, and its bounty carries a title"},
     "bribery": {"99": "Friends in High Places: a bribed steward or reeve carries your pardon petition through at the next court day"},
-    "construction": {
-      "20": "ring 4 of the station grid; lift a full chest or a skill station",
-      "45": "ring 5 of the station grid",
-      "70": "ring 6 of the station grid"
-    },
-    "cooking": {"20": "ring 4 of the station grid", "45": "ring 5 of the station grid", "70": "ring 6 of the station grid"},
+    "construction": {"20": "lift a full chest or a skill station"},
     "enchanting": {
-      "1": "use lapis on the Arcana bench to enchant",
-      "45": "higher enchanting tiers",
+      "1": "use lapis at the Arcana Bench. Improve your shelves and equipment for stronger enchantments",
       "60": "read an item's hidden enchantment affinities"
     },
-    "engineering": {
-      "1": "Create's andesite parts",
-      "20": "ring 4 of the station grid",
-      "45": "ring 5 of the station grid; assembler patterns",
-      "70": "ring 6 of the station grid"
-    },
-    "exploration": {
-      "20": "ring 4 of the station grid",
-      "45": "ring 5 of the station grid; higher map device tiers",
-      "70": "ring 6 of the station grid; the star chart"
-    },
+    "engineering": {"1": "build andesite parts and wire logic gates. Give an assembler its encoded pattern"},
+    "exploration": {"70": "the star chart"},
     "fishing": {"60": "lava fishing in the Nether"},
     "foraging": {"1": "forage; catch critters with a net"},
     "forgery": {
       "20": "Steady Hand: forged papers pass a quick look",
-      "45": "Seal Copy: with honeycomb in your pack, a wax seal is pressed on each paper you forge, and it is taken more readily",
+      "45": "Seal Copy presses a seal automatically with honeycomb from your pack. You can also press one by hand at a desk.",
       "70": "Forged Pardon: a forged pardon clears a minor mark, unless the hall checks its archive",
       "99": "Letters Patent: your papers are writs of title; one taken clears any heat, and that town's watch looks away for a season"
     },
     "gardening": {"45": "Topiary: shears clip a leaf block into shapes in place"},
     "grave_robbing": {"20": "Fresh Earth: opening a grave marks others nearby that still hold goods", "45": "Heirloom: opening a grave in a tomb shows where a lost heirloom lies in it"},
     "highway_robbery": {"45": "Roadblock: a log or a cart across a road halts the next caravan there"},
-    "husbandry": {"20": "breeding pens and skeps"},
     "improvised_weapons": {"45": "Chair Shot: a block you're carrying can be swung once, and breaks"},
     "looting": {"20": "Turn Out Their Pockets: a search also takes whatever pickpockets left behind"},
-    "plundering": {"70": "Strongbox: lift a camp's or ship's store whole, however heavy, and open it at home", "45": "Plunder Sack: a hide sack (made at the workbench) that holds a chest's worth and slows you while it's full"}
+    "plundering": {
+      "1": "A Plunder Sack holds a chest’s worth. A full sack slows you less as you train",
+      "70": "Strongbox: lift a camp's or ship's store whole, however heavy, and open it at home"
+    }
   },
   "bonuses": {
     "social.party_xp": "more skill XP for party members near you",
@@ -214,24 +204,38 @@
     "engineering.spare_parts": "chance a craft at an engineering station returns one part"
   },
   "perks": {
+    "dyeing.banner_mark": "share a rally point on the maps your group carries",
+    "dyeing.camouflage": "local colours hide you from distant enemies",
+    "dyeing.colourfast": "switch between two dyed faces of a garment as the terrain changes",
+    "dyeing.wash_out": "wash a coloured block or bed stack back to its base colour",
+    "forgery.aged_ink": "age your ink so guards and toll keepers accept more forgeries",
+    "forgery.pin_it_on_them": "a forged confession can clear even the gravest heat in one town",
+    "plundering.divide_the_spoils": "plunder you carry off splits evenly with groupmates within 16 m",
+    "fermentation.blend": "blend two drinks for both benefits with less effort",
+    "forgery.copyist": "copy an unmarked map or signed book with less effort",
+    "hosting.next_day_stew": "set aside supper for a morning stew with less effort",
+    "preserving.brine": "cure fish in brine with less effort",
+    "preserving.waxed_rind": "spend less effort waxing cheese and sausage for the larder",
+    "salvage.rebuilt": "spend less effort dismantling a machine and rebuilding it from its matching parts",
+    "teaching.patience": "help a nearby friend earn extra practice XP",
     "engineering.freewheel": "check whether a Freewheel Clutch is passing rotation",
     "engineering.shear_pin": "check how much more load a running line can carry",
-    "enchanting.runesmith": "fuse one compatible enchantment onto enchanted gear above the stronger of its two levels",
-    "enchanting.lift": "transfer a compatible enchantment one level lower",
+    "enchanting.runesmith": "earn the fusion bonus even with different compatible enchantments",
+    "enchanting.lift": "preserve the full enchantment when transferring to worn gear",
     "enchanting.reroll": "change enchantment offers once per item",
-    "enchanting.curse_forge": "raise an enchantment by one level in exchange for a curse",
+    "enchanting.curse_forge": "sometimes save a reagent when raising an enchantment in exchange for a curse",
     "enchanting.break_curse": "remove all curses and lose one other enchantment if present",
-    "enchanting.hex_ward": "ward an uncursed item so later curses burn off while carried",
-    "enchanting.grand_library": "inscribe the first compatible enchantment from your Catalogue",
-    "enchanting.catalogue": "record enchantments and choose which one Grand Library tries first",
-    "enchanting.bridgework": "tune an enchanted item for damage, protection, reach or digging speed",
+    "enchanting.hex_ward": "sometimes save the lapis when warding an item against curses",
+    "enchanting.grand_library": "save one lapis when inscribing a page from your Catalogue",
+    "enchanting.catalogue": "record enchantments automatically while working at the bench",
+    "enchanting.bridgework": "sometimes save the shard while tuning an enchanted item",
     "enchanting.eterna_sense": "read your shelf power against the Grand Library requirement",
     "enchanting.ring_test": "count non-curse enchantments compatible with an item",
     "mining.survey_stakes": "mark a box and clear up to 16 blocks per swing",
     "mining.vein_chaser": "follow the same vein across different kinds of rock",
     "mining.lodestar": "take a compass bearing to the nearest ore and see how far up or down to dig",
     "mining.vein_map": "count nearby pieces of the same ore across host rocks",
-    "forgery.trade_writ": "a forged toll writ passes a toll post in place of beads",
+    "forgery.trade_writ": "sometimes save the ink when writing a toll writ",
     "cybernetics.interface": "operate a terminal from up to 8 m away through your implant",
     "digging.clay_nose": "clay beds and dig sites glint within 16 m",
     "enchanting.index": "retrieve an enchanted book from nearby shelves by the gear it fits",

@@ -9,7 +9,7 @@ b:economy=flying_wing+gear
 trim=flying_wing+right climb=flying_wing+flame descent=flying_wing+down reserve=battery+wing long_haul=flying_wing+crown
 [plundering] crossbones_flag
 b:plunder_store=crossbones_flag+plus
-20=scales+skull 45=bundle+skull 70=strongbox+up 99=crossbones_flag+crown
+1=bundle+skull 20=scales+skull 70=strongbox+up 99=crossbones_flag+crown
 grab_and_go=backpack+haste load_up=boat+bag divide_the_spoils=crossbones_flag+people trophy=banner+house dread_name=crossbones_flag+alert
 [pottery] amphora
 b:kiln_speed=kiln+haste
@@ -87,7 +87,7 @@ b:speed_ice=ice_skate+haste
 slapshot=ice+right sled=sled+snow packed_snow=snowpile+right blade_kick=ice_skate+spark figure_eight=ice_skate+snow
 [smithing] anvil
 b:quality=anvil+up b:heat_retention=anvil+flame
-1=ingot~g:iron+hammer 20=anvil+two 30=ingot~g:iron+loop 45=ingot~g:steel+flame 60=anvil+magnify 70=anvil+three 99=anvil+star
+1=ingot~g:iron+hammer 30=ingot~g:iron+loop 45=ingot~g:steel+flame 60=anvil+magnify 99=anvil+star
 forge_welding=ingot~g:iron+link edge_sense=blade+target damascus=blade+loop differential_hardening=blade+drop maker_s_mark=blade+scroll
 field_rivets=cuirass+pin articulation=cuirass+boot layering=cuirass+two tempered_shell=cuirass+flame bulwark=cuirass+plus
 lost_wax_casting=candle+gear alloy_lore=crucible+swap twin_cast=crucible+two slag_glass=window+flame bell_founding=crucible+bell

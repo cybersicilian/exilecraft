@@ -166,9 +166,8 @@ already runs, and Cybernetics' daily credit rides the dawn check. Node names are
 - **Line:** "New skill: Dyeing. Your hands are blue. They will be blue for some time."
 - **Trained by:** dyeing cloth, wool, leather, glass and banners (any recipe made with a dye, or the loom). Tailoring still trains on
   making the cloth.
-- **Unlocks:** 20 Colour Match: see the exact dye mix behind any colour you look at. 45 Over-dye: dye something
-  already dyed a new colour without bleaching it first. 70 Mordant: cloth set with a mordant takes a second colour as
-  a pattern. 99 Signature Colour: name a colour of your own mixing, and the Ledger keeps it for everyone in the world.
+- **Unlocks:** 1 Use a mordant on a compatible dyed block to shift its colour.
+  20 Colour Match: see the exact dye mix behind any colour you look at. 99 Signature Colour: name a colour of your own mixing, and the Ledger keeps it for everyone in the world.
 - **Branch, Dye Works:** 15 Wash Out (wash anything dyed back to its base colour in a cauldron) · 30 Dip (dye a whole
   stack at once) · 50 Banner Mark (a banner you design flies as your group's mark, and allies see it on their maps) · 70
   Camouflage (cloth dyed to a biome's colours hides you a little there) · 90 Colourfast (gear you dye keeps its colour

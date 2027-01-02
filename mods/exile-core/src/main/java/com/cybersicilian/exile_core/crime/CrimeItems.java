@@ -23,8 +23,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The crime skills' own things (#1552): Arson's {@link Firebomb} (45) and the ethanol line Fuse Trail pours
- * ({@link FuseTrail}), and Plundering's {@link PlunderSack} (45). Ethanol is the pack's, from Create Diesel
+ * The crime skills' own things (#1552): Arson's {@link Firebomb} and the ethanol line Fuse Trail pours
+ * ({@link FuseTrail}), and Plundering's {@link PlunderSack}. Ethanol is the pack's, from Create Diesel
  * Generators (the still is cut, #762): {@link #ETHANOL} names its bucket.
  */
 public final class CrimeItems {

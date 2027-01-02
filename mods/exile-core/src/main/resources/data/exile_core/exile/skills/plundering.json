@@ -25,12 +25,12 @@
   ],
   "unlocks": [
     {
-      "level": 20,
-      "text": "Weigh the Hoard: rap a camp's store and a dial over it shows its worth in beads before you open it"
+      "level": 1,
+      "text": "A Plunder Sack holds a chest’s worth. A full sack slows you less as you train"
     },
     {
-      "level": 45,
-      "text": "Plunder Sack: a hide sack (made at the workbench) that holds a chest's worth and slows you while it's full"
+      "level": 20,
+      "text": "Weigh the Hoard: rap a camp's store and a dial over it shows its worth in beads before you open it"
     },
     {
       "level": 70,

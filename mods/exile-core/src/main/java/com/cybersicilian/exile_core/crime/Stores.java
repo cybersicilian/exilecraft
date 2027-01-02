@@ -31,7 +31,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -57,7 +56,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  *   <li>Divide the Spoils: plunder carried off splits evenly with groupmates within 16 blocks.</li>
  * </ul>
  * More plunder and grave goods in a store opened first are the bonuses, read where the loot is rolled
- * ({@code skills/ChestFinds}). The Plunder Sack (45) and its slow are {@link PlunderSack} (#1552).
+ * ({@code skills/ChestFinds}). The Plunder Sack and its slow are {@link PlunderSack} (#1552).
  */
 public final class Stores {
     public static final String GRAB_AND_GO = "plundering.grab_and_go", LOAD_UP = "plundering.load_up",

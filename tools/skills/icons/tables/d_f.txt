@@ -17,7 +17,7 @@ b:sentence_length=calendar+down b:dig_speed_improvised=spoon+haste
 commissary=jail_bars+food cellmate=jail_bars+speech yard_rules=clenched_fist+people file_in_a_cake=cake+key connections=handshake+mask
 [dyeing] dye_vat
 b:dye_used=dye_vat+down
-20=palette+eye 45=cloth~x:glimmer+loop 70=cloth~x:malachite+two 99=palette+crown
+1=cloth~x:malachite+two 20=palette+eye 99=palette+crown
 wash_out=basin+loop dip=dye_vat+three banner_mark=banner+pin camouflage=cloak~v:foliage+leaf colourfast=dye_vat+lock
 [eating] fork_knife
 b:eat_speed=fork_knife+haste
@@ -25,20 +25,20 @@ b:eat_speed=fork_knife+haste
 sniff=nose+food leftovers=stew+half spread=table+spark eating_contest=pie+two pie_face=pie+right
 [enchanting] runed_tome
 b:cost=runed_tome+down b:shelf_power=bookshelf+up
-1=runed_tome+star 20=runed_tome+eye 45=runed_tome+up 60=magnifier+spark 99=runed_tome+check
+1=runed_tome+star 20=runed_tome+eye 60=magnifier+spark 99=runed_tome+check
 eterna_sense=rune+eye bridgework=bridge+spark lift=runed_tome+right arcane_mending=hammer+spark runesmith=rune+plus
 read_curse=grimoire+eye break_curse=grimoire+no turn_curse=grimoire+right hex_ward=grimoire+shield curse_forge=grimoire+hammer
 catalogue=ledger_book+spark reroll=dice+loop mirror_shelf=bookshelf+two index=lectern+magnify grand_library=bookshelf+crown
 [engineering] brass_gear
 b:machine_speed=brass_gear+haste b:spare_parts=brass_gear+plus
-1=@kinetic+gear 20=brass_gear+two 30=chip+link 45=brass_gear+three 60=dial+eye 70=brass_gear+star 99=brass_gear+up
+1=@kinetic+gear 60=dial+eye 99=brass_gear+up
 hand_crank=lever_arm+hand field_repair=wrench+check overclock=dial+haste tolerances=brass_gear+target clockmaker=robot+clock
 hot_work=wire+flame logic=chip+plus substations=@inlay_loose+bolt insulation=wire+shield lightning_tamer=battery+bolt
 plumb_line=page+gear belt_sense=belt+eye dual_patterns=page~q:resonance+two blueprints=scroll~p:sapphire+house factory_mind=brain+gear
 shear_pin=piston+shield freewheel=wheel+loop test_lamp=lamp+bolt fuse_box=wire+burst stencils=belt+quill colour_code=belt+link
 [exploration] compass
 b:bestiary=book+paw b:boss_spoils=loot_chest+crown
-1=map+quill 15=compass+chain 20=map+two 30=sextant+pin 45=map+three 50=spyglass+gem 70=star_big+pin 99=book+check
+1=map+quill 15=compass+chain 30=sextant+pin 50=spyglass+gem 70=star_big+pin 99=book+check
 triangulate=mountain+pin contour=mountain+up core_samples=drips+down star_reader=falling_star+house cartographer_royal=map+crown
 field_sketch=page+paw field_notes=page+skull naturalist=map+paw monster_lore=book+alert calls_and_lures=@call+paw
 blaze_trail=tree+pin map_sense=scroll+eye echo_runner=@echolocation+house atlas_keeper=map+loop worldwalker=arch_portal+plus
@@ -70,7 +70,7 @@ b:igniter_wear=campfire_lit+shield
 bank_the_fire=ember_pile+moon fire_walk=fire+boot firebreak=fire+no ember_eyes=ember_pile+eye tame_the_blaze=fire+hand
 [fishing] fish_hook
 b:power=cast_rod+up b:bite_speed=cast_rod+haste
-1=fish+drop 10=cave_mouth+fish 15=@soft+fish 20=cloud+fish 30=fish~u:ultramarine+wave 45=fish+magnify 60=fish~u:ember+flame 75=fish~u:ergot+moon 99=great_fish+star
+1=fish+drop 10=cave_mouth+fish 20=cloud+fish 30=fish~u:ultramarine+wave 45=fish+magnify 60=fish~u:ember+flame 75=fish~u:ergot+moon 99=great_fish+star
 fly_casting=cast_rod+target lure_making=feathers~q:utherium+fish trophy_mounts=frame+fish night_lines=cast_rod+moon legend_seeker=great_fish+eye
 cast_net=net+fish salvage_hook=anchor+bag fish_traps=@forming+fish clean_gut=fish+two
 sea_legs=boat+fish tide_reader=wave+clock cold_water=ice+fish wreck_diver=crate+wave abyssal=fish~u:energite+swirl

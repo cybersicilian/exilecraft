@@ -20,19 +20,11 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "flintlock plans"
+      "text": "work from flintlock plans, fit rifled barrels and press batches of rounds with the right equipment"
     },
     {
       "level": 20,
       "text": "read a gun's wear and misfire chance"
-    },
-    {
-      "level": 45,
-      "text": "rifled barrels"
-    },
-    {
-      "level": 70,
-      "text": "make rounds in batches at a Create press"
     },
     {
       "level": 99,

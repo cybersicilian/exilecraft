@@ -2,7 +2,7 @@
 """Writes Exile Core's niche skill tables (#836, #894, #903, #904, #905, #1501) from docs/progression/skills-niche*.md.
 
 Each "### Name" section with a "- **Line:**" bullet becomes data/exile_core/exile/skills/<id>.json in the Odd jobs
-area: the discovery line, what trains it, four fixed unlocks (20, 45, 70, 99), one branch of five perks, or seven on the full ladder (ladder.py)
+area: the discovery line, what trains it, milestones in rising order (1 to 99), one branch of five perks, or seven on the full ladder (ladder.py)
 and the flat bonuses at 99. A "- **Character level:** no" bullet makes a bonus skill ("character_level": false, left out
 of level 999; skills-niche-11.md). The skill id is the name in snake case. Stat ids are <skill>.<first words of the bonus>,
 unless STATS names them; a "−N%" bonus is written as "less ..." with a positive figure, as the core files do.
@@ -32,7 +32,7 @@ DOCS = [ROOT / "docs/progression" / f for f in
          "skills-niche-12.md", "skills-niche-observation.md",
          "skills-niche-13.md")]
 OUT = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile/skills"
-UNLOCK_LEVELS = [20, 45, 70, 99]
+MILESTONE = re.compile(r"(?:^|(?<=\. ))([0-9]+) (?=[A-Z])")
 STAT_WORDS = 3
 FEWER = {"sneezes", "batches_spoiled"}
 WORDING = {"less wages": "lower wages", "less inn and tavern prices": "lower inn and tavern prices",
@@ -58,15 +58,11 @@ def bullet(body, label):
 
 
 def unlocks(text, name):
-    starts = []
-    pos = 0
-    for lvl in UNLOCK_LEVELS:
-        pat = re.compile(rf"(?:^|(?<=\. )){lvl} ")
-        m = pat.search(text, pos)
-        if not m:
-            raise SystemExit(f"{name}: no unlock at {lvl}")
-        starts.append((lvl, m.start(), m.end()))
-        pos = m.end()
+    """A skill can start with an ordinary action. Only real benefits belong at later levels."""
+    starts = [(int(m[1]), m.start(), m.end()) for m in MILESTONE.finditer(text)]
+    levels = [level for level, _, _ in starts]
+    if not starts or starts[0][1] != 0 or levels != sorted(set(levels)) or not 1 <= levels[0] <= levels[-1] <= 99:
+        raise SystemExit(f"{name}: use increasing milestone levels from 1 to 99")
     out = []
     for i, (lvl, _, body_start) in enumerate(starts):
         end = starts[i + 1][1] if i + 1 < len(starts) else len(text)

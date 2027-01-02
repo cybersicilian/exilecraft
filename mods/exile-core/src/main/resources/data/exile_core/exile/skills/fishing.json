@@ -25,15 +25,11 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "river and lake fish"
+      "text": "river and lake fish. Prepare bait in a mixer"
     },
     {
       "level": 10,
       "text": "cave fish in the dark pools underground"
-    },
-    {
-      "level": 15,
-      "text": "bait from Create mixers"
     },
     {
       "level": 20,

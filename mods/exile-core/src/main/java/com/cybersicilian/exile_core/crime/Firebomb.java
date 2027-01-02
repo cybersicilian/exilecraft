@@ -29,11 +29,10 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Arson 45's Firebomb (#1552): a bottle of ethanol with a rag, lit as it's thrown. It breaks on whatever it hits and
+ * The Firebomb (#1552): a bottle of ethanol with a rag, lit as it's thrown. It breaks on whatever it hits and
  * sets the ground round it alight, a 3x3 that {@value #RADIUS_BONUS} widens (+30% at Arson 99); what stands in it
  * burns. The fire is judged as Arson's lighting is ({@link Arson#setAlight}) where it breaks, for the thrower, and
- * every fire it sets is a place the claim mods may refuse ({@code Blasts.place}). The recipe's Arson 45 gate is the
- * unlock (ledger, explosives.csv).
+ * every fire it sets is a place the claim mods may refuse ({@code Blasts.place}). Arson practice increases the radius from the first throw.
  */
 public final class Firebomb extends ThrowableItemProjectile {
     public static final String RADIUS_BONUS = "arson.firebomb_radius";

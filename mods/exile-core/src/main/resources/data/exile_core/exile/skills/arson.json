@@ -25,12 +25,12 @@
   ],
   "unlocks": [
     {
-      "level": 20,
-      "text": "Slow Burn: light a fire while sneaking and it smoulders for half a minute before it flames"
+      "level": 1,
+      "text": "Practice increases the radius of your firebombs"
     },
     {
-      "level": 45,
-      "text": "Firebomb: a bottle of ethanol with a rag, lit and thrown, sets a 3x3 alight where it breaks"
+      "level": 20,
+      "text": "Slow Burn: light a fire while sneaking and it smoulders for half a minute before it flames"
     },
     {
       "level": 70,

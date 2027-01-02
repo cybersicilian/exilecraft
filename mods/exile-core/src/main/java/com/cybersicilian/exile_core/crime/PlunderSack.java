@@ -32,11 +32,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Plundering 45's Plunder Sack (#1552): a hide sack that holds a chest's worth ({@value #SLOTS} slots, kept on the
+ * The Plunder Sack (#1552): a hide sack that holds a chest's worth ({@value #SLOTS} slots, kept on the
  * stack), opened from the hand like a chest. While a sack you carry is full (no slot empty) it slows you by
  * {@value #SLOW}, less {@value #SLOW_BONUS} (−30% of it at Plundering 99). A sack can't go in a sack, nor anything
- * that can't sit in a container item (a shulker box). The recipe's Plundering 45 gate is the unlock (ledger,
- * lockpicking.csv).
+ * that can't sit in a container item (a shulker box). Anyone with the materials can make one at a workbench.
  */
 public final class PlunderSack extends Item {
     public static final String SLOW_BONUS = "plundering.slow_full_sack";

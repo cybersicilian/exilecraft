@@ -68,10 +68,11 @@ is false by default and the pack keeps it.
   a week, ask a worker to work through the night. 99 Promotion: a worker who has served you a season becomes a
   foreman and restocks their station from your crates.
 - **Branch, Synergy:** 15 Pep Rally (a speech lifts every worker's mood in earshot) · 25 Team Building (sneak-use a villager for 20 seconds of Haste I) · 40 Casual Friday (once per week,
-  sneak-use a villager for 20 seconds of Regeneration I). Shared crate access and reduced wages are not established;
-  supply each station and budget the full wage until verified (#3775) · 70 Restructuring (move a worker to another station without them quitting) · 90 Hostile Takeover (hire a worker
+  sneak-use a villager for 20 seconds of Regeneration I) · 70 Restructuring (move a worker to another station without them quitting) · 90 Hostile Takeover (hire a worker
   away from another town without its grudge).
 - **Bonus:** −20% wages; workers quit 50% less.
+- **Verification** (#3775). Shared crate access and reduced wages are not established. Supply each station
+  and budget the full wage until verified.
 
 ### Pickpocketing
 

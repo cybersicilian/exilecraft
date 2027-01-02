@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.crime.Crime;
 import com.cybersicilian.exile.rules.crime.CrimeKind;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.character.Characters;
-import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.event.CrimeActs;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -70,7 +69,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  *   <li>Backdraft: opening a door on a burning room throws a gout of flame at the creatures before it (never a player).</li>
  *   <li>Burn It Down: a hostile camp you set alight breaks: its fighters within 32 blocks flee, its banners fall.</li>
  * </ul>
- * Firebomb (45) and its radius are {@link Firebomb}, Fuse Trail is {@link FuseTrail} (#1552); Not Me waits on the law (#1427).
+ * Firebomb and its radius are {@link Firebomb}, Fuse Trail is {@link FuseTrail} (#1552); Not Me waits on the law (#1427).
  */
 public final class Arson {
     public static final String STRIKE_ANYWHERE = "arson.strike_anywhere", BACKDRAFT = "arson.backdraft",

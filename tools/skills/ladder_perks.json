@@ -74,7 +74,7 @@
       "hard_hat",
       {"id": "spoil_heap", "name": "Spoil Heap", "text": "stone and dirt you dig never fill your pack; they pile in a heap where you stand"},
       "straight_in_the_bin",
-      {"id": "tailings", "name": "Tailings", "text": "wash spoil beside water for sand to melt into glass or clay for the potter"},
+      {"id": "tailings", "name": "Tailings", "text": "wash spoil for sand or clay with less effort"},
       "controlled_blast"
     ]
   },
@@ -82,7 +82,7 @@
     "scribe": [
       "ink_charging",
       {"id": "palimpsest", "name": "Palimpsest", "text": "scrape a spell page you wrote back to a blank and write it again"},
-      {"id": "illumination", "name": "Illumination", "text": "a gilded page set on a lectern counts as decor and lights the room"},
+      {"id": "illumination", "name": "Illumination", "text": "gild a lectern with a gold nugget in place of an ingot"},
       "copyist", "scrolls", "focus_cutting", "living_tome"
     ],
     "attuner": [
@@ -128,7 +128,7 @@
     ],
     "glazier": [
       {"id": "cullet", "name": "Cullet", "text": "salvage clear glass or panes from broken windows"},
-      {"id": "one_way_pane", "name": "One-Way Pane", "text": "a pane you silver lets you see out while nobody sees in"},
+      {"id": "one_way_pane", "name": "One-Way Pane", "text": "silver up to four one-way glass panes with one nugget"},
       "leaded_lights", "stained_glass", "skylights", "lamplighter", "grand_hall"
     ]
   },
@@ -139,7 +139,7 @@
       "hand_crank", "field_repair", "overclock", "tolerances", "clockmaker"
     ],
     "electrician": [
-      {"id": "test_lamp", "name": "Test Lamp", "text": "check an Energy Wire with a Light Bulb"},
+      {"id": "test_lamp", "name": "Test Lamp", "text": "steady a Light Bulb against a wire strand to read its charge"},
       {"id": "fuse_box", "name": "Fuse Box", "text": "a fuse you set blows before a fault can burn the machines behind it"},
       "hot_work", "logic", "substations", "insulation", "lightning_tamer"
     ],
@@ -158,7 +158,7 @@
     ],
     "sawyer": [
       {"id": "sawdust", "name": "Sawdust", "text": "save sawdust from each hand-sawn log for fuel"},
-      {"id": "froe_work", "name": "Froe Work", "text": "split a log into shingles and fence rails with a froe, no saw needed"},
+      {"id": "froe_work", "name": "Froe Work", "text": "split logs into shingles and rails without wearing out the froe"},
       "quarter_sawing", "bark_stripper", "fine_grain", "pitch_kiln", "curved_timber"
     ],
     "forester": [
@@ -191,13 +191,13 @@
       "forge_welding", "edge_sense", "damascus", "differential_hardening", "maker_s_mark"
     ],
     "armourer": [
-      {"id": "ringmaker", "name": "Ringmaker", "text": "knit four metal nuggets into two chains for reinforcing armour"},
-      {"id": "padding", "name": "Padding", "text": "line armour with wool or felt and it keeps the cold out"},
+      {"id": "ringmaker", "name": "Ringmaker", "text": "knit four metal nuggets into two chains without wearing out the shears"},
+      {"id": "padding", "name": "Padding", "text": "sometimes save wool when lining armour against the cold"},
       "field_rivets", "articulation", "layering", "tempered_shell", "bulwark"
     ],
     "founder": [
-      {"id": "hand_crucible", "name": "Hand Crucible", "text": "melt a nugget directly in a carried crucible over heat and speed up placed crucibles"},
-      {"id": "remelt", "name": "Remelt", "text": "reclaim the full pour from a cooled mould before opening it"},
+      {"id": "hand_crucible", "name": "Hand Crucible", "text": "melt nuggets in hand with less effort and double the speed of placed crucibles"},
+      {"id": "remelt", "name": "Remelt", "text": "spend less effort reclaiming a full pour and spare the shears on broken gear"},
       "lost_wax_casting", "alloy_lore", "twin_cast", "slag_glass", "bell_founding"
     ]
   },
@@ -209,7 +209,7 @@
     ],
     "brewer": [
       {"id": "skim_the_scum", "name": "Skim the Scum", "text": "skim a brew with an empty bottle to take its weakest effect out of it"},
-      {"id": "decant", "name": "Decant", "text": "pour one draught into an empty vial to make two half doses"},
+      {"id": "decant", "name": "Decant", "text": "split a timed draught into two half doses with less effort"},
       "mother_liquor", "compound_lore", "cask_ageing", "essences", "grand_alchemist"
     ],
     "finisher": [
@@ -230,8 +230,8 @@
       "quick_draw", "split_shot", "rain", "barrage", "stormfront"
     ],
     "trapper": [
-      {"id": "whistler", "name": "Whistler", "text": "an arrow with a reed tied on shrieks as it flies, and every hostile that hears it goes to where it lands"},
-      {"id": "line_arrow", "name": "Line Arrow", "text": "an arrow tied to string trails a line, and pulling it drags back the item or small creature it struck"},
+      {"id": "whistler", "name": "Whistler", "text": "tie a reed to an arrow with less effort to draw hostiles to its landing"},
+      {"id": "line_arrow", "name": "Line Arrow", "text": "spend less effort tying a line to retrieve an item or small creature with an arrow"},
       "snare_arrows", "tripwire", "smoke_arrows", "net_arrows", "hunter_s_mark"
     ]
   },
@@ -253,23 +253,23 @@
       "quick_leach",
       {"id": "waft", "name": "Waft", "text": "stand by a tank or pipe end and waft: you know which gas it holds without opening it"},
       "streak_reader",
-      {"id": "second_wash", "name": "Second Wash", "text": "recover bone meal from spent leaching ash"},
+      {"id": "second_wash", "name": "Second Wash", "text": "recover bone meal from spent leaching ash with less effort"},
       "nose_for_it"
     ],
     "refiner": [
-      {"id": "skim_the_dross", "name": "Skim the Dross", "text": "draw a rod across a melt to take its slag off the top before you pour"},
-      {"id": "seed_crystal", "name": "Seed Crystal", "text": "drop a crystal into a cooling solution and a larger one grows on it"},
+      {"id": "skim_the_dross", "name": "Skim the Dross", "text": "sometimes recover extra slag when skimming a hot crucible"},
+      {"id": "seed_crystal", "name": "Seed Crystal", "text": "seed a cooling tub with less effort to grow a larger crystal"},
       "clean_cupel",
-      {"id": "banked_fire", "name": "Banked Fire", "text": "bank a retort's fire with ash and it holds its heat long enough to finish the batch after the fuel is gone"},
+      {"id": "banked_fire", "name": "Banked Fire", "text": "bank a hot retort with less effort to finish after the fire goes out"},
       "double_distil",
-      {"id": "reclaim_the_lead", "name": "Reclaim the Lead", "text": "break up a spent cupel and wash it to get back the lead it drank"},
+      {"id": "reclaim_the_lead", "name": "Reclaim the Lead", "text": "wash a spent cupel for lead with less effort"},
       "assay_grade"
     ],
     "pyrochemist": [
-      {"id": "slow_match", "name": "Slow Match", "text": "soak cord in saltpetre for a match that smoulders in your hand and lights fuses, fires and guns without flint"},
+      {"id": "slow_match", "name": "Slow Match", "text": "spend less effort making a slow-burning match from cord and saltpetre"},
       {"id": "coloured_flame", "name": "Coloured Flame", "text": "light a minute-long signal fire that outlines approaching monsters"},
       "draught_hood",
-      {"id": "corned_powder", "name": "Corned Powder", "text": "wet your powder and press it through a sieve into grains, and it no longer spoils when it gets damp"},
+      {"id": "corned_powder", "name": "Corned Powder", "text": "press damp-resistant grains with less effort"},
       "true_ratio",
       {"id": "sand_bucket", "name": "Sand Bucket", "text": "sand you throw on a fire or a lit fuse smothers it at once"},
       "flash_test"
@@ -278,17 +278,17 @@
   "cooking": {
     "hearth": [
       {"id": "laid_ready", "name": "Laid Ready", "text": "lay a recipe's ingredients out beside the pot and each goes in by itself, in order, as you stir"},
-      {"id": "render", "name": "Render", "text": "melt fat trimmings in a pan into dripping, which fries a dish with no oil"},
+      {"id": "render", "name": "Render", "text": "render dripping and fry a portion with less effort"},
       "butchery", "seasoning", "signature_dish", "remedy_cook", "master_chef"
     ],
     "cellar": [
-      {"id": "wax_seal", "name": "Wax Seal", "text": "seal a crock or jar with wax and what is in it stops ageing until someone breaks the seal"},
-      {"id": "salt_down", "name": "Salt Down", "text": "salt a fresh raw cut or fish by hand to triple its ordinary shelf life"},
+      {"id": "wax_seal", "name": "Wax Seal", "text": "cap a filled jar or crock against spoilage with less effort"},
+      {"id": "salt_down", "name": "Salt Down", "text": "salt a fresh cut or fish with less effort to triple its shelf life"},
       "curing_chamber", "clamp_storage", "live_cultures", "canner", "larder_lord"
     ],
     "feast": [
       {"id": "dinner_bell", "name": "Dinner Bell", "text": "ring a bell by a laid table and everyone in your group sees where the meal is"},
-      {"id": "stock_pot", "name": "Stock Pot", "text": "boil bones and scraps into stock, and a soup begun on stock starts with one ingredient already in"},
+      {"id": "stock_pot", "name": "Stock Pot", "text": "spend less effort making stock or starting soup with it"},
       "trail_rations", "big_pot", "tavern_keeper", "banquet", "feastmaker"
     ]
   },
@@ -305,7 +305,7 @@
     ],
     "librarian": [
       {"id": "read_the_spines", "name": "Read the Spines", "text": "read the individual enchantments and levels in books on a shelf"},
-      {"id": "dog_ear", "name": "Dog-Ear", "text": "choose one page from a book and transfer it at full strength while keeping the other pages"},
+      {"id": "dog_ear", "name": "Dog-Ear", "text": "bookmark and transfer a single page at full strength with less effort"},
       "catalogue", "reroll", "mirror_shelf", "index", "grand_library"
     ]
   },
@@ -355,7 +355,7 @@
       "net_sweep", "critter_lure", "terrarium", "glowkeeper", "collector"
     ],
     "wildcrafter": [
-      {"id": "bark_cup", "name": "Bark Cup", "text": "fold a strip of bark into a cup that carries one drink of water"},
+      {"id": "bark_cup", "name": "Bark Cup", "text": "fold and fill a single-use bark cup with less effort"},
       {"id": "pitch_glue", "name": "Pitch Glue", "text": "tap a conifer for resin to mend a quarter of a bow, rod, shield or wooden tool"},
       "bark_tan", "wild_fibre", "poultice", "tinder", "off_the_land"
     ]
@@ -380,7 +380,7 @@
   "gunsmithing": {
     "bore": [
       {"id": "sight_the_bore", "name": "Sight the Bore", "text": "inspect remaining barrel life, loaded rounds and active fittings"},
-      {"id": "lap_the_bore", "name": "Lap the Bore", "text": "lap a worn bore at a bench to restore five shots and clear fouling"},
+      {"id": "lap_the_bore", "name": "Lap the Bore", "text": "clear fouling and restore up to five shots with less effort"},
       "choke_bore", "swivel_mount", "twin_barrel", "suppressor", "hand_cannon"
     ],
     "action": [
@@ -390,7 +390,7 @@
     ],
     "powder": [
       {"id": "pull_the_ball", "name": "Pull the Ball", "text": "unload an intact round and recover any added corned powder"},
-      {"id": "wadding", "name": "Wadding", "text": "pack cloth around a load to resist damp and steady a downhill shot"},
+      {"id": "wadding", "name": "Wadding", "text": "pack a load against damp with less effort for a steadier downhill shot"},
       "paper_cartridges", "metal_rounds", "loads", "coated_rounds", "resonant_rounds"
     ]
   },
@@ -476,16 +476,16 @@
   "tailoring": {
     "weaver": [
       {"id": "unpick", "name": "Unpick", "text": "pick old cloth apart at the seams and wind it back into thread"},
-      {"id": "darn", "name": "Darn", "text": "mend a torn garment with needle and thread wherever you stand, with no bench"},
+      {"id": "darn", "name": "Darn", "text": "shape a needle and mend cloth in the field with less effort"},
       "patterns", "upholstery", "tapestry", "dye_vats", "resonant_weave"
     ],
     "leatherworker": [
-      {"id": "flesh_the_hide", "name": "Flesh the Hide", "text": "scrape a fresh hide clean on a log and it does not rot while it waits for the tanning"},
+      {"id": "flesh_the_hide", "name": "Flesh the Hide", "text": "scrape a fresh hide with less effort to keep it sound until tanning"},
       {"id": "cut_thong", "name": "Cut Thong", "text": "cut a lead from one piece of leather"},
       "tanning_pits", "tooling", "quivers", "saddler", "hidebound"
     ],
     "outfitter": [
-      {"id": "waxed_cloth", "name": "Waxed Cloth", "text": "rub wax into a cloak or coat and rain no longer wets you through it"},
+      {"id": "waxed_cloth", "name": "Waxed Cloth", "text": "spend less effort waxing a coat against the rain"},
       {"id": "take_it_in", "name": "Take It In", "text": "refit a garment cut for another body so that it sits right on yours"},
       "bedroll", "tents", "pouches", "glider", "expedition_kit"
     ]
@@ -572,7 +572,7 @@
   "fermentation": {
     "cellar": [
       {"id": "sniff_the_bung", "name": "Sniff the Bung", "text": "smell a keg and know how many days it has left to work"},
-      {"id": "top_up", "name": "Top Up", "text": "pour fresh must into a working keg and the batch carries on from where it was"},
+      {"id": "top_up", "name": "Top Up", "text": "add fresh must to a running keg with less effort"},
       "skim", "cellar_sense", "blend", "bottle_conditioning", "house_style"
     ]
   },
@@ -598,17 +598,17 @@
   "gemcutting": {
     "lapidary": [
       {"id": "loupe", "name": "Loupe", "text": "look at a rough gem through a loupe and see its flaws before you cut"},
-      {"id": "tumble", "name": "Tumble", "text": "tumble a pebble for a simple furniture inlay that counts as room decor"},
+      {"id": "tumble", "name": "Tumble", "text": "smooth a pebble in running water in half the time"},
       "cleave_rough", "facet_choice", "recut", "matched_set", "resonant_cut"
     ],
     "setter": [
-      {"id": "pry", "name": "Pry", "text": "break a gold setting to recover the gem for a new use"},
+      {"id": "pry", "name": "Pry", "text": "spend less effort prying a cut gem from a gold setting"},
       {"id": "test_fit", "name": "Test Fit", "text": "hold a gem against an item to see what it would do there before you set it"},
       "socketwright", "swap_setting", "bezel", "unmake", "inlay"
     ],
     "rockhound": [
       {"id": "streak_test", "name": "Streak Test", "text": "test a vein before breaking it to find the best block to mine first"},
-      {"id": "pan_for_chips", "name": "Pan for Chips", "text": "wash twelve gravel into an amethyst shard for rough citrine"},
+      {"id": "pan_for_chips", "name": "Pan for Chips", "text": "save three gravel when washing a full bowl for a shard"},
       "geode_sense", "crack_geode", "fossil_hunter", "specimen_case", "heartstone"
     ]
   },
@@ -697,15 +697,15 @@
   },
   "pottery": {
     "wheel": [
-      {"id": "wedge_the_clay", "name": "Wedge the Clay", "text": "knead clay on a board to drive the air out, and it never bursts in the kiln"},
-      {"id": "slip", "name": "Slip", "text": "join two unfired pots with slip into one shape"},
+      {"id": "wedge_the_clay", "name": "Wedge the Clay", "text": "knead air out of clay on a board with less effort"},
+      {"id": "slip", "name": "Slip", "text": "spend less effort joining two unfired pots with slip"},
       "one_pull", "kintsugi", "cool_pot", "sherd_reader", "terracotta_guard"
     ]
   },
   "preserving": {
     "larder": [
-      {"id": "hang_to_dry", "name": "Hang to Dry", "text": "hang herbs and peppers from a beam and they dry by themselves"},
-      {"id": "pot_in_fat", "name": "Pot in Fat", "text": "seal cooked meat under fat in a crock"},
+      {"id": "hang_to_dry", "name": "Hang to Dry", "text": "hang herbs and peppers to dry with less effort"},
+      {"id": "pot_in_fat", "name": "Pot in Fat", "text": "seal cooked meat under fat with less effort"},
       "brine", "jerky", "waxed_rind", "cut_away", "siege_stores"
     ]
   },
@@ -739,8 +739,8 @@
   },
   "salvage": {
     "scrapyard": [
-      {"id": "pull_nails", "name": "Pull Nails", "text": "draw the nails from old planks with a hammer's claw to use again"},
-      {"id": "strip_wire", "name": "Strip Wire", "text": "pull the copper wire out of a broken machine by hand"},
+      {"id": "pull_nails", "name": "Pull Nails", "text": "spot nailed wreck planks even without a hammer in your other hand"},
+      {"id": "strip_wire", "name": "Strip Wire", "text": "spend less effort pulling wire from a failed motor or alternator"},
       "pick_clean", "sort_the_scrap", "jury_rig", "parts_catalogue", "rebuilt"
     ]
   },
@@ -840,7 +840,7 @@
   },
   "arson": {
     "firebug": [
-      {"id": "tinder_bundle", "name": "Tinder Bundle", "text": "tie dry tinder for lighting a campfire or making one without coal"},
+      {"id": "tinder_bundle", "name": "Tinder Bundle", "text": "tie tinder or build a campfire without coal for less effort"},
       {"id": "candle_timer", "name": "Candle Timer", "text": "stand a candle in tinder and it sets the fire when it burns down, long after you have gone"},
       "strike_anywhere", "fuse_trail", "backdraft", "not_me", "burn_it_down"
     ]
@@ -943,7 +943,7 @@
   "digging": {
     "dig_site": [
       {"id": "test_pit", "name": "Test Pit", "text": "dig one spadeful to see the layers beneath, without making a hole"},
-      {"id": "sift", "name": "Sift", "text": "sift gravel for a guaranteed piece of flint"},
+      {"id": "sift", "name": "Sift", "text": "sift gravel for flint with less effort"},
       "steady_brush", "clay_nose", "backfill", "mole", "sinkhole"
     ]
   },
@@ -957,7 +957,7 @@
   "dyeing": {
     "dye_works": [
       {"id": "swatch", "name": "Swatch", "text": "preview a dye blend and test it against the local terrain before spending dye"},
-      {"id": "tie_dye", "name": "Tie-Dye", "text": "blend dyes on your gear to make a repeatable camouflage shade"},
+      {"id": "tie_dye", "name": "Tie-Dye", "text": "apply and blend dyes on your gear with less effort"},
       "wash_out", "dip", "banner_mark", "camouflage", "colourfast"
     ]
   },
@@ -984,14 +984,14 @@
   },
   "firemaking": {
     "hearth": [
-      {"id": "feather_stick", "name": "Feather Stick", "text": "shave a stick into curls that light from one spark"},
+      {"id": "feather_stick", "name": "Feather Stick", "text": "shave instant tinder from a stick with less effort"},
       {"id": "read_the_smoke", "name": "Read the Smoke", "text": "watch an outdoor campfire to read tomorrow’s weather once a day"},
       "bank_the_fire", "fire_walk", "firebreak", "ember_eyes", "tame_the_blaze"
     ]
   },
   "forgery": {
     "scrivener": [
-      {"id": "trace", "name": "Trace", "text": "trace an author’s signature to forge without an ink sac"},
+      {"id": "trace", "name": "Trace", "text": "trace a signature with less effort and use it in place of ink"},
       {"id": "blot", "name": "Blot", "text": "lift the last changed page with bread while the ink is wet"},
       "aged_ink", "copyist", "trade_writ", "pin_it_on_them", "masterwork"
     ]
@@ -1005,8 +1005,8 @@
   },
   "gift_giving": {
     "generous": [
-      {"id": "wrap", "name": "Wrap", "text": "hide a stack in a parcel until someone unwraps it"},
-      {"id": "gift_card", "name": "Gift Card", "text": "write a line that the receiver sees when they open your gift"},
+      {"id": "wrap", "name": "Wrap", "text": "wrap a stack in a parcel with less effort"},
+      {"id": "gift_card", "name": "Gift Card", "text": "spend less effort adding a message to a wrapped gift"},
       "gift_horse", "care_package", "ribbon", "token", "keepsake"
     ]
   },
@@ -1223,7 +1223,7 @@
   },
   "teaching": {
     "mentor": [
-      {"id": "show_me", "name": "Show Me", "text": "watch a friend work and see what they did wrong"},
+      {"id": "show_me", "name": "Show Me", "text": "see how a friend’s latest craft compares to their training"},
       {"id": "chalkboard", "name": "Chalkboard", "text": "write a lesson on a board and whoever reads it learns it"},
       "patience", "pop_quiz", "hands_on", "field_trip", "legacy"
     ]
@@ -1346,7 +1346,7 @@
   },
   "hats": {
     "milliner": [
-      {"id": "feather_in_your_cap", "name": "Feather in Your Cap", "text": "stick a feather in your hat and your group picks you out in a crowd"},
+      {"id": "feather_in_your_cap", "name": "Feather in Your Cap", "text": "spend less effort fitting a feather that helps your party spot you"},
       {"id": "hat_trick", "name": "Hat Trick", "text": "hold out a hat to catch a passing throw"},
       "doff", "thinking_cap", "boomerang_brim", "hats_off", "mad_hatter"
     ]
@@ -1381,7 +1381,7 @@
   },
   "improvised_weapons": {
     "bar_brawl": [
-      {"id": "chair_leg", "name": "Chair Leg", "text": "break a chair for a club"},
+      {"id": "chair_leg", "name": "Chair Leg", "text": "break a wooden chair into a club with less effort"},
       {"id": "fling_a_drink", "name": "Fling a Drink", "text": "throw your drink in a foe's face"},
       "broken_bottle", "pan_block", "table_flip", "haymaker", "tavern_legend"
     ]

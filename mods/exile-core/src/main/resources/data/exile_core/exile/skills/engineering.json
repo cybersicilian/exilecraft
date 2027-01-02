@@ -25,15 +25,7 @@
   "unlocks": [
     {
       "level": 1,
-      "text": "Create's andesite parts"
-    },
-    {
-      "level": 30,
-      "text": "wiring logic gates"
-    },
-    {
-      "level": 45,
-      "text": "assembler patterns"
+      "text": "build andesite parts and wire logic gates. Give an assembler its encoded pattern"
     },
     {
       "level": 60,

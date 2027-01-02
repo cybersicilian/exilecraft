@@ -1,7 +1,7 @@
 # husbandry to photography
 [husbandry] cow_head
 b:yield=cow_head+plus b:breeding=cow_head+heart
-1=sheep+food 20=hive+house 30=magnifier+paw 45=hive+right 60=sheep+two 99=cow_head+shield
+1=sheep+food 30=magnifier+paw 45=hive+right 60=sheep+two 99=cow_head+shield
 gentle_touch=sheep+hand milking_parlour=bucket~i:quartz+gear rotational_grazing=sheep+loop training=hound+check drover=cow_head+right
 smoker=hive+fume swarm_calling=bee+two hive_reading=hive+ear pollination_routes=bee+leaf true_queen=bee+crown
 pedigree=scroll+paw crossbreed=chicken+link draft_line=bull+gear hardy_line=cow_head+snow wild_blood=wolf_pack+blood
