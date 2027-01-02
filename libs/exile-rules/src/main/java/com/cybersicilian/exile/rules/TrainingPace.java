@@ -56,38 +56,59 @@ public final class TrainingPace {
         return weight * rarity * Math.max(1, (double) width(step) / (83 + 18 * (step - 1)));
     }
 
-    // Hard time gates already limit attempts. Even these stay below one full level.
-    public static double capacity(String id) {
-        return switch (id) {
-            case "hugging", "napping", "insomnia", "bushcraft" -> 0.85;
-            default -> 0.5;
-        };
+    // Express recent work in level widths so the same curve follows the full XP table.
+    // The scale sets where diminishing returns become noticeable, never a maximum.
+    // Scarcer activities tend to pay in larger, more widely spaced installments.
+    private static double scale(String id) {
+        return 0.36 + 0.045 * Math.log1p(weight(id) / 4);
     }
 
-    // A single swing, shift-craft or chain of callbacks shares half a bar. Refill over five
-    // seconds. Count actual payouts including party payback, never debit unspent cache.
-    private static final int REFILL_TICKS = 100;
+    private static final double DECAY_TICKS = 20.0;
     private final Map<String, Burst> bursts = new HashMap<>();
 
     private static final class Burst {
         long tick;
-        double remaining;
-
-        Burst(double capacity) { remaining = capacity; }
+        double work;
     }
 
-    public long room(String id, int level, long tick) {
-        if (level >= XpCurve.MAX_LEVEL) return Long.MAX_VALUE;
-        Burst b = bursts.computeIfAbsent(id, ignored -> new Burst(capacity(id)));
-        if (tick < b.tick) b.remaining = capacity(id);
-        else b.remaining = Math.min(capacity(id), b.remaining + (tick - b.tick) * 0.5 / REFILL_TICKS);
+    // Sixth root of log(1 + x^6): linear for small actions, increasing without bound.
+    private static double progress(double x) {
+        double cube = x * x * x;
+        return Math.pow(Math.log1p(cube * cube), 1.0 / 6);
+    }
+
+    /** Pay the marginal value of this action. Splitting a batch within a tick gives
+     * the same total at a fixed level. Recent work fades continuously between actions. */
+    public double earn(String id, int level, long tick, double xp) {
+        if (!(xp > 0)) return 0;
+        if (level >= XpCurve.MAX_LEVEL) return xp;
+        Burst b = bursts.computeIfAbsent(id, ignored -> new Burst());
+        double previous = tick < b.tick ? 0 : b.work * Math.exp((b.tick - tick) / DECAY_TICKS);
+        double scale = scale(id) * width(level);
         b.tick = tick;
-        return (long) (b.remaining * width(level));
+        b.work = previous + xp / scale;
+        return scale * (progress(b.work) - progress(previous));
     }
 
-    public void spend(String id, int level, long paid) {
-        if (level >= XpCurve.MAX_LEVEL) return;
-        Burst b = bursts.get(id);
-        b.remaining = Math.max(0, b.remaining - (double) paid / width(level));
+    /** Apply overflow at its own level, including on the action that first earns mastery. */
+    public double award(String id, int level, long total, String overflow, int overflowLevel,
+                        long tick, double earned) {
+        double raw = earned * factor(id, level == XpCurve.MAX_LEVEL ? overflowLevel : level);
+        return apply(id, level, total, overflow, overflowLevel, tick, raw);
+    }
+
+    /** Cached XP was already weighted when earned. Only debit the part actually released. */
+    public long payback(String id, int level, long total, String overflow, int overflowLevel,
+                        long tick, long offered) {
+        return Math.round(apply(id, level, total, overflow, overflowLevel, tick, offered));
+    }
+
+    private double apply(String id, int level, long total, String overflow, int overflowLevel,
+                         long tick, double raw) {
+        if (level == XpCurve.MAX_LEVEL || total >= XpCurve.xpForLevel(XpCurve.MAX_LEVEL)) return earn(overflow, overflowLevel, tick, raw);
+        double gain = earn(id, level, tick, raw);
+        long left = XpCurve.xpForLevel(XpCurve.MAX_LEVEL) - total;
+        if (gain <= left || id.equals(overflow)) return gain;
+        return left + earn(overflow, overflowLevel, tick, gain - left);
     }
 }

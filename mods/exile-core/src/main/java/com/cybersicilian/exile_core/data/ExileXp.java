@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.SkillTree;
-import com.cybersicilian.exile.rules.TrainingPace;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile.rules.XpMultiplier;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -58,32 +57,23 @@ public final class ExileXp {
         bonus *= com.cybersicilian.exile.rules.Foundation.factor(data.progress(), skill);   // its foundation: faster behind, braked far ahead
         // Past mastery, pace the recipient of the one-for-one credit, shared across mastered skills.
         int current = data.progress().level(skill);
-        Skill recipient = current == XpCurve.MAX_LEVEL ? Overachiever.SKILL : skill;
-        int level = recipient == skill ? current : data.progress().level(recipient);
+        int overflowLevel = current >= XpCurve.MAX_LEVEL - 1 ? data.progress().level(Overachiever.SKILL) : 1;
         long tick = player.level().getGameTime();
-        long room = data.training.room(recipient.id(), level, tick);
-        long toCap = XpCurve.xpForLevel(XpCurve.MAX_LEVEL) - data.xp(skill);
-        boolean crossing = current < XpCurve.MAX_LEVEL && room > toCap && skill != Overachiever.SKILL;
-        int overflowLevel = crossing ? data.progress().level(Overachiever.SKILL) : 0;
-        if (crossing) {
-            long extra = data.training.room(Overachiever.SKILL.id(), overflowLevel, tick);
-            room = toCap + Math.min(room - toCap, extra);
-        }
-        if (room <= 0) return 0;
         double earned = XpMultiplier.earned(baseXp * boost(player) * learning * bonus, data.multiplier(),
                 !data.calories().empty(), data.needsOff());
-        long given = data.xpCarry().take(skill, Math.min(room, earned * TrainingPace.factor(skill.id(), level)));
+        long given = data.xpCarry().take(skill, data.training.award(skill.id(), current, data.xp(skill),
+                Overachiever.SKILL.id(), overflowLevel, tick, earned));
         if (given <= 0) return 0;
         // The party's rubber band (company.Band): past the ceiling the XP waits in the skill's cache; with room, it pays back.
-        com.cybersicilian.exile.rules.company.RubberBand.Split band = com.cybersicilian.exile_core.company.Band.pass(player, skill, given, room);
-        data.training.spend(recipient.id(), level, band.toSkill() + band.cached());
+        long afterBase = data.xp(skill) + given;
+        var band = com.cybersicilian.exile_core.company.Band.pass(player, skill, given,
+                offered -> data.training.payback(skill.id(), current, afterBase,
+                        Overachiever.SKILL.id(), overflowLevel, tick, offered));
         if (band.toSkill() <= 0) {
             com.cybersicilian.exile_core.ledger.Ledger.held(player, skill, band.cached());
             return 0;
         }
         given = band.toSkill();
-        if (crossing && given > toCap)
-            data.training.spend(Overachiever.SKILL.id(), overflowLevel, given - toCap);
         SkillTable.tree().headStart(data.progress(), skill);
         long before = data.progress().xp(skill);
         Progress.Gain gain = data.progress().addXp(skill, given);

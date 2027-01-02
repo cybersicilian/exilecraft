@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 09:09 MST, by me: Rebalanced skill XP and limited routine bursts. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 09:15 MST, by me: Replaced XP burst ceilings with continuous diminishing returns. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2027-01-02 — TrainingPace scales XP by activity and level and limits bursts including cache payouts. JDK 21 `python3 tools/skills/check_pace.py` passed for the 164-skill roster. Pack unbuilt by policy.
+2027-01-02 — TrainingPace scales XP by activity and level with smooth diminishing returns across bursts, party payback and mastery overflow. JDK 21 `python3 tools/skills/check_pace.py` passed all 151 direct rates across 98 boundaries. Pack unbuilt by policy.
 
 **2027-01-02 · NeoTinkers Tanks.** 786fda948 guards null still and flowing NeoTinkers tank textures client-side.
 
@@ -568,6 +568,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - **2027-01-01 23:03 MST** · codex-mcp-client · `h-cb6ecb` — Added biotic spear and coat cultivation and repair. **Next:** Run greenhouse_breeding with Tinkers and check combat, grade and reload in play under #3878. **Issues:** opened #3878.
 - **2027-01-01 22:05 MST** · codex-mcp-client · `h-7b6dcd` — Added the Act 9 Quantum Illuminator and optical outlet, controller art, recipe, Ledger blueprint and progression. **Next:** Verify #3876 on the next authorized build with the Oritech fork #267 and a cross-dimensional multi-end link. **Issues:** opened #3876.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2027-01-02 09:15 MST** · me · `h-9727b1` — Replaced XP burst ceilings with continuous diminishing returns. **Next:** Use python3 tools/skills/check_pace.py for pacing regressions.
 - **2027-01-02 09:09 MST** · me · `h-1d4e86` — Rebalanced skill XP and limited routine bursts. **Next:** Use tools/skills/check_pace.py when tuning activity rates.
 - **2027-01-01 21:16 MST** · codex-mcp-client · `h-cc2c44` — Shared variant data behind existing IDs in 2009d0982b (#3865). **Next:** On the next #3838 pair, run the #3865 old-save, crafting, furniture, rejoin, reload and memory checks in docs/variant-data.md. **Issues:** opened #3865.
 - **2027-01-01 18:54 MST** · codex-mcp-client · `h-b696ed` — Integrated the Arrastra and Rocker Box with native frames, fittings, drives, previews, animated models, Ponder and wiki plans. **Next:** Keep compilation, GameTests, remote Ledger and visual checks in the private #3838 queue.

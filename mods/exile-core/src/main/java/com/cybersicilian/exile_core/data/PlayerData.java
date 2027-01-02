@@ -53,7 +53,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
     /** Skill the player last trained, for the XP bar (not saved). */
     public Skill lastTrained;
 
-    // Short-lived burst allowance, reset along with fractional XP on login.
+    // Recent training activity, reset along with fractional XP on login.
     final TrainingPace training = new TrainingPace();
 
     /** Each skill's XP below a whole point, for the next award (not saved: a relog loses under one point a skill). */
