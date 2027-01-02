@@ -2,7 +2,7 @@
   "parent": "minecraft:block/orientable",
   "textures": {
     "front": "exile_core:block/kiln_hatch_front",
-    "side": "minecraft:block/bricks",
-    "top": "minecraft:block/bricks"
+    "side": "exile_core:formed/hearth/fired_brick_wall",
+    "top": "exile_core:formed/hearth/fired_brick_wall"
   }
 }

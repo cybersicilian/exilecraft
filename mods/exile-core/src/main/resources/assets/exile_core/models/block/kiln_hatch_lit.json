@@ -2,8 +2,8 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "minecraft:block/bricks",
-    "side": "minecraft:block/bricks",
+    "particle": "exile_core:formed/hearth/fired_brick_wall",
+    "side": "exile_core:formed/hearth/fired_brick_wall",
     "front": "exile_core:block/kiln_hatch_front_lit",
     "glow": "exile_core:block/kiln_hatch_front_lit_glow"
   },

@@ -45,7 +45,7 @@ public final class KilnRecipes extends SimpleJsonResourceReloadListener {
 
     private static volatile List<String> metal = List.of("#c:ores", "#c:raw_materials");
     private static volatile List<String> refuse = List.of("#minecraft:logs");
-    private static volatile List<String> builtOnly = List.of("minecraft:*_glazed_terracotta");
+    private static volatile List<String> builtOnly = List.of("minecraft:*_glazed_terracotta", "exile_core:firebricks");
 
     private KilnRecipes() {
         super(new Gson(), "exile/kiln");
@@ -128,7 +128,7 @@ public final class KilnRecipes extends SimpleJsonResourceReloadListener {
         return stack.has(DataComponents.FOOD);
     }
 
-    private static boolean builtOnly(ResourceLocation result) {
+    public static boolean builtOnly(ResourceLocation result) {
         for (String m : builtOnly) if (idMatches(result, m)) return true;
         return false;
     }

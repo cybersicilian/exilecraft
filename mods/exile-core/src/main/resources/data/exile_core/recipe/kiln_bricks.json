@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "exile_core:unfired_bricks"
+    },
+    {
+      "item": "exile_core:roof_shingles"
+    },
+    {
+      "item": "exile_core:roof_shingles"
+    }
+  ],
+  "result": {
+    "id": "exile_core:kiln_bricks",
+    "count": 4
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_comment": "Pit kiln firing (By hand tab). ticks: how long the pieces need; a kiln burns as long as its slowest piece (16000 is most of a day). energy: the fuel energy the kiln must hold before it will light (burn ticks: stick 100, log 300, charcoal 1600); the kiln needs its hungriest piece's. Rows without it use the fuel table's kiln default (exile/fuel/fuel.json, 1600).",
+  "_comment": "Pottery firing (By hand tab). ticks: how long the pieces need; a kiln burns as long as its slowest piece (16000 is most of a day). energy: the fuel energy the kiln must hold before it will light (burn ticks: stick 100, log 300, charcoal 1600); the kiln needs its hungriest piece's. Rows without it use the fuel table's kiln default (exile/fuel/fuel.json, 1600).",
   "entries": [
     {
       "input": "exile_core:unfired_bowl",
@@ -102,6 +102,13 @@
       "result": "exile_core:jewel_band_mould",
       "count": 1,
       "ticks": 16000
+    },
+    {
+      "input": "exile_core:kiln_bricks",
+      "result": "exile_core:firebricks",
+      "count": 1,
+      "ticks": 16000,
+      "energy": 2000
     }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "exile_core:formed/hearth/sooty_brick"
+  }
+}

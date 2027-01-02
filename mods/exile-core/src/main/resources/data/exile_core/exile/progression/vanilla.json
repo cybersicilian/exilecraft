@@ -16,6 +16,19 @@
       "station": "exile:workbench"
     },
     {
+      "id": "exile_core:firebricks",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "station": "exile_core:kiln_hatch"
+    },
+    {
+      "id": "exile_core:kiln_bricks",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction"
+    },
+    {
       "id": "exile_core:kiln_hatch",
       "act": 1,
       "change": "keep",

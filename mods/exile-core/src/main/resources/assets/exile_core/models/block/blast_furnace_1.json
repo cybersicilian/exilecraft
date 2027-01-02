@@ -2,8 +2,8 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "minecraft:block/bricks",
-    "side": "minecraft:block/bricks",
+    "particle": "exile_core:formed/hearth/sooty_brick",
+    "side": "exile_core:formed/hearth/sooty_brick",
     "front": "exile_core:block/blast_furnace_front_1",
     "glow": "exile_core:block/blast_furnace_front_1_glow"
   },

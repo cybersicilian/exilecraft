@@ -42,7 +42,7 @@ public final class KilnYardGameTest {
             for (int y = 1; y <= 5; y++)
                 for (int z = 0; z <= 4; z++) {
                     boolean inside = x >= 1 && x <= 3 && y >= 2 && y <= 4 && z >= 1 && z <= 3;
-                    helper.setBlock(new BlockPos(x, y, z), inside ? Blocks.AIR : Blocks.BRICKS);
+                    helper.setBlock(new BlockPos(x, y, z), inside ? Blocks.AIR : PotteryRegistry.KILN_BRICKS.get());
                 }
         helper.setBlock(HATCH, PotteryRegistry.KILN_HATCH.get().defaultBlockState().setValue(KilnHatchBlock.FACING, Direction.NORTH));
         helper.setBlock(CHEST, Blocks.CHEST);

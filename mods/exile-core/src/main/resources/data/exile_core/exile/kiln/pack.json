@@ -1,5 +1,5 @@
 {
-  "_comment": "What kilns refuse and where it goes instead (docs/progression/vanilla-rework.md, section 1; KilnRecipes). metal: ores and raw metals (also anything with a blasting recipe) go to the crucible or the Blast Furnace; refuse: logs go to the charcoal pit; built_only: glazes fire only in a built kiln. Food goes to the campfire or kitchen. Explicit pottery firings take priority, including chorus fruit for Purpur and sand for clear glass.",
+  "_comment": "What kilns refuse and where it goes instead (docs/progression/vanilla-rework.md, section 1; KilnRecipes). metal: ores and raw metals (also anything with a blasting recipe) go to the crucible or the Blast Furnace; refuse: logs go to the charcoal pit; built_only: glazes and firebricks fire only in a built kiln. Food goes to the campfire or kitchen. Explicit pottery firings take priority, including chorus fruit for Purpur and sand for clear glass.",
   "metal": [
     "#c:ores",
     "#c:raw_materials",
@@ -16,6 +16,7 @@
     "#minecraft:logs"
   ],
   "built_only": [
-    "minecraft:*_glazed_terracotta"
+    "minecraft:*_glazed_terracotta",
+    "exile_core:firebricks"
   ]
 }

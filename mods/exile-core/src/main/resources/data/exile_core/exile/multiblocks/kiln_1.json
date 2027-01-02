@@ -21,19 +21,19 @@
   ],
   "keys": {
     "C": [
-      "minecraft:bricks",
+      "exile_core:kiln_bricks",
       "#exile_core:refractory_walls"
     ],
     "W": [
-      "minecraft:bricks",
+      "exile_core:kiln_bricks",
       "#exile_core:refractory_walls"
     ],
     "F": [
-      "minecraft:bricks",
+      "exile_core:kiln_bricks",
       "#exile_core:refractory_walls"
     ],
     "L": [
-      "minecraft:bricks",
+      "exile_core:kiln_bricks",
       "#exile_core:refractory_walls"
     ],
     "H": [

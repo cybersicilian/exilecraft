@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.work.StationPace;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.pottery.KilnGameTest;
+import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.work.StationWork;
 import com.cybersicilian.exile_core.work.Worker;
 import com.mojang.authlib.GameProfile;
@@ -54,7 +55,7 @@ public final class SmeltingGameTest {
         helper.setBlock(HEARTH, SmeltingRegistry.BLAST_FURNACE.get().defaultBlockState().setValue(BlastFurnaceBlock.FACING, Direction.NORTH));
         for (int y = 1; y <= 3; y++) {
             BlockPos c = HEARTH.above(y);
-            for (Direction d : Direction.Plane.HORIZONTAL) helper.setBlock(c.relative(d), Blocks.BRICKS);
+            for (Direction d : Direction.Plane.HORIZONTAL) helper.setBlock(c.relative(d), PotteryRegistry.FIREBRICKS.get());
         }
         BlastFurnaceBlockEntity be = (BlastFurnaceBlockEntity) helper.getBlockEntity(HEARTH);
         be.scan();
@@ -63,6 +64,22 @@ public final class SmeltingGameTest {
         int took = be.take(iron, false);
         if (took != ore) helper.fail("The hearth took " + took + " of " + ore + " raw iron (shaft " + be.height() + ")");
         return be;
+    }
+
+    @GameTest(template = "room7")
+    public static void shaftNeedsFurnaceLining(GameTestHelper helper) {
+        var hearth = build(helper, 1);
+        var wall = HEARTH.above(2).north();
+        helper.setBlock(wall, Blocks.BRICKS);
+        hearth.scan();
+        helper.assertTrue(hearth.height() == 0, "Ordinary bricks sealed a shaft");
+        helper.setBlock(wall, PotteryRegistry.KILN_BRICKS.get());
+        hearth.scan();
+        helper.assertTrue(hearth.height() == 0, "Unvitrified Kiln Bricks sealed a shaft");
+        helper.setBlock(wall, PotteryRegistry.FIREBRICKS.get());
+        hearth.scan();
+        helper.assertTrue(hearth.height() == 3, "Firebricks failed to seal the shaft");
+        helper.succeed();
     }
 
     @GameTest(template = "room7", timeoutTicks = 1600)

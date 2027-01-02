@@ -8,7 +8,7 @@
   ],
   "key": {
     "B": {
-      "item": "minecraft:bricks"
+      "item": "exile_core:firebricks"
     },
     "C": {
       "tag": "c:ingots/copper"

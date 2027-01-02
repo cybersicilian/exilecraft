@@ -2012,7 +2012,7 @@
   },
   "exile_core:blast_furnace": {
     "recipe": "exile_core:blast_furnace",
-    "hint": "At a stump, leave a hollow in 7 brick blocks and cap it with a copper ingot. Set this hearth below the shaft."
+    "hint": "Set a copper ingot above the hollow centre of 7 Firebricks. Build an open shaft of Firebricks 3 to 8 blocks tall above the hearth."
   },
   "exile_core:bow_drill": {
     "recipe": "exile_core:bow_drill",
@@ -2139,6 +2139,15 @@
     "recipe": "exile_core:factory_port",
     "hint": "At the Grand Assembly Table, pair a hopper and a Brass Funnel. Add 2 pipes, 2 iron sheets, 2 brass sheets and 2 sets of screws for 2 ports."
   },
+  "exile_core:firebricks": {
+    "action": "fire",
+    "hint": "Fire Kiln Bricks through the hatch of a built Kiln. Reserve 7 Firebricks for the hearth and 12 for the shortest shaft.",
+    "requires": [
+      "exile_core:kiln_bricks",
+      "job:kiln",
+      "exile_core:kiln_hatch"
+    ]
+  },
   "exile_core:flickerroot_bloom": {
     "action": "pick",
     "hint": "Look for Flickerroot on moss in lush caves. Pick an open plant for its bloom. Each plant opens for three minutes, then rests for three."
@@ -2171,9 +2180,13 @@
       "job:pit"
     ]
   },
+  "exile_core:kiln_bricks": {
+    "recipe": "exile_core:kiln_bricks",
+    "hint": "Bind 2 fired Roof Shingles with one tray of Unfired Bricks to make 4 Kiln Bricks."
+  },
   "exile_core:kiln_hatch": {
     "recipe": "exile_core:kiln_hatch",
-    "hint": "Place two iron rods on the hinge side of six fired bricks. Fire the first bricks in a pit kiln."
+    "hint": "Set 2 copper ingots down the hinge side of 6 Kiln Bricks. Enclose one air block with the hatch and 5 more Kiln Bricks."
   },
   "exile_core:larder": {
     "recipe": "exile_core:larder",
@@ -2289,6 +2302,14 @@
     "recipe": "exile_core:rocker_box",
     "hint": "Fit a woven panel between two planks. Lay three planks below and a peg under each end. Rock crushed ore beside water."
   },
+  "exile_core:roof_shingles": {
+    "action": "fire",
+    "hint": "Shape 3 clay balls into a layer 6 rows wide and fire the 4 unfired shingles in a Pit Kiln.",
+    "requires": [
+      "minecraft:clay_ball",
+      "job:pit"
+    ]
+  },
   "exile_core:rope_hinge": {
     "recipe": "exile_core:shelter/rope_hinge",
     "hint": "Lay a wooden peg over cordage, or fit the cordage to a peg with a Deployer. Builders and fletchers sell hinges. A timber door needs 2."
@@ -2388,7 +2409,7 @@
   },
   "exile_core:unfired_bricks": {
     "action": "shape",
-    "hint": "Lay 4 balls of clay into one flat 8 × 8 layer for a tray of four. Fire the tray before laying masonry.",
+    "hint": "Shape 4 clay balls into a flat tray. Bind Roof Shingles with the wet tray for Kiln Bricks or fire the tray for ordinary bricks.",
     "requires": [
       "minecraft:clay_ball"
     ]

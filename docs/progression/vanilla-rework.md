@@ -29,11 +29,12 @@ and blast furnace recipe lists are empty. The wiki applies the same routing befo
   which go to the charcoal pit. So there is one route per job.
 - **Pit kiln** (Act 0, unchanged): one block, four pieces, most of a day, rain puts it out.
 - **Built kiln** (Act 1): a **Kiln Hatch** set in the wall of a closed chamber of kiln walls
-  (`#exile_core:kiln_walls`: bricks, mud bricks, stone and deepslate bricks, terracotta). The chamber can be any
+  (`#exile_core:kiln_walls`: Kiln Bricks or refractory lining). The chamber can be any
   hollow box from 1x1x1 to 5x5x5 inside. A **larger kiln** holds 16 pieces per block inside, and its fuel need grows
   more slowly than its capacity (`KilnRules`, need proportional to volume^0.75), so a big kiln fires each piece for
-  less fuel. Walls keep the rain off, and the fire takes half the pit's time. The hatch needs iron hinges, so the
-  built kiln is Act 1. Glazes (glazed terracotta) fire only in a built kiln.
+  less fuel. Walls keep the rain off, and the fire takes half the pit's time. Bind two pit-fired Roof Shingles with one tray of Unfired Bricks
+  for four Kiln Bricks. Six blocks and two copper ingots make the hatch. Five more blocks enclose the smallest
+  chamber. Fire spare Kiln Bricks here for Firebricks. Glazes and Firebricks need a built kiln.
 - **Diegetic.** No menu. You load the kiln through the hatch the way you load the pit: a piece with a sneak-use,
   fuel with a use. The status is a glance dial over the hatch (docs/feedback.md), the pieces stand on the chamber floor where you can see them,
   and the hatch glows while it burns. An empty hand takes out what has been fired. Create funnels can feed the hatch
@@ -52,12 +53,12 @@ and blast furnace recipe lists are empty. The wiki applies the same routing befo
 The vanilla blast furnace is cut the same way. The Act 1 iron furnace is Exile Core's **Blast Furnace**: a hearth
 block at the foot of a shaft.
 
-- **Recipe.** Bricks round a copper ingot (copper is Act 0, cast from the crucible). It can't need iron: the hearth
+- **Recipe.** Seven Firebricks around a hollow centre with a copper ingot at the top (copper is Act 0, cast from the crucible). It can't need iron: the hearth
   is where iron comes from. Coke comes first from roasting coal in a kiln (coal has a smelting recipe and no metal),
   then from TFMG's coke oven.
 
 - **Shape.** The hearth sits under a column of 3 to 8 open blocks, walled on all four sides by
-  `#exile_core:blast_furnace_walls` (bricks, stone and deepslate bricks, Tinkers' seared bricks), and open at the top.
+  `#exile_core:blast_furnace_walls` (Firebricks or refractory lining), and open at the top.
   A taller shaft holds more charge.
 - **Charge from the top.** Drop ore and coke into the shaft by hand, from a chute, or off a belt. The hearth takes
   what falls onto it: any item with a `exile_core:blast` recipe (or a firing recipe the kiln refuses as ore), and
@@ -106,6 +107,6 @@ These move from Act 0 to Act 1, gated by an Act 1 machine and not by a number:
 - **Concrete powder**: mixed in Create's mechanical mixer (its whisk is iron), no longer crafted.
 - **Stained glass**: glass dyed in the mixer. Five colours come from a metal in a heated mixer instead of a dye
   (#984): cobalt blue, copper green, iron oxide amber, gold ruby, tin oxide opal white.
-- **Glazed terracotta**: fired only in a built kiln (iron hinges).
+- **Glazed terracotta**: fired only in a built kiln.
 - **Banners**: woven at the loom from cloth, not crafted from raw wool (the hook on `exile:loom`, #20). Until the loom
   lands, the banner recipe also needs an iron nugget for the crossbar's fitting.

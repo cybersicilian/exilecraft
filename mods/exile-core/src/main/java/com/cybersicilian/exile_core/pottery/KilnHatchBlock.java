@@ -39,7 +39,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The Kiln Hatch: the iron-hinged door of a built kiln (Act 1; {@link KilnHatchBlockEntity}). Set it in one face of
+ * The Kiln Hatch: the copper-hinged door of a built kiln (Act 1; {@link KilnHatchBlockEntity}). Set it in one face of
  * a closed box of {@code #exile_core:kiln_walls} with air inside; its front faces you. Use pieces on it to load them
  * (sneak loads the whole stack), fuel to pack it, an igniter to light it; an empty hand takes fired pieces or says
  * what is wrong with the chamber (and puffs smoke where the gap is). Lit, it is Fire heat ({@link Heat}).

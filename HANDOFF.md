@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) · Replace ordinary Kiln and Blast Furnace walls with Kiln Bricks and Firebricks respectively. Copper hinges let a built Kiln fire the shaft lining before first iron. All 13 layouts checked, unbuilt.
+
 2027-01-02 · Nearby supplies cover grid fills, builds and material bills. Type checks and isolated simulations passed. Survival pending [#3893](https://github.com/cybersicilian/exilecraft/issues/3893).
 
 [January 2 Workshop and Interface Checks](docs/handoff/january-2-workshop-checks.md)
@@ -591,6 +593,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 10:49 MST** · me · `h-6e6dad` — Kiln Bricks from pit-fired shingles and a wet tray. **Next:** Run KilnGameTest and SmeltingGameTest on the next requested build (#3838).
 - **2027-01-02 10:52 MST** · me · `h-843ea8` — Nearby crafting, construction and material payments. **Next:** Combined Survival verification #3893. **Issues:** opened #3893.
 
 - **2027-01-02 10:49 MST** · me · `main` `52703db`→`a5d9fb0` (13 commits) · `h-331dab` — Organized Creative into eight themed groups. Retired entries removed from category and search lists. Standalone and datapack checks passed. **Next:** Check full client tabs and search under #3891. **Decided:** Keep explicit Creative-only supplies, variant stacks and item owners. Use the shared progression tag. **Issues:** opened #3891.

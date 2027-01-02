@@ -8,10 +8,10 @@
   ],
   "key": {
     "B": {
-      "item": "minecraft:brick"
+      "item": "exile_core:kiln_bricks"
     },
     "I": {
-      "tag": "c:rods/iron"
+      "tag": "c:ingots/copper"
     }
   },
   "result": {

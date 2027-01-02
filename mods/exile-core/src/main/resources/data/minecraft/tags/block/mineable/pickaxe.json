@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "exile_core:kiln_bricks",
+    "exile_core:firebricks",
     "#exile_core:frame_parts/pickaxe",
     "#exile_core:internals/pickaxe",
     "#exile_core:installations/pickaxe",

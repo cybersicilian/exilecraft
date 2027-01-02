@@ -81,6 +81,10 @@ public final class PotteryRegistry {
     public static final DeferredBlock<CharcoalPitBlock> CHARCOAL_PIT = BLOCKS.registerBlock("charcoal_pit",
             CharcoalPitBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5f)
                     .sound(SoundType.WOOD).noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY).lightLevel(s -> 12));
+    public static final DeferredBlock<Block> KILN_BRICKS = BLOCKS.registerSimpleBlock("kiln_bricks",
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(2.0f, 6.0f).sound(SoundType.STONE));
+    public static final DeferredBlock<Block> FIREBRICKS = BLOCKS.registerSimpleBlock("firebricks",
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(2.0f, 6.0f).sound(SoundType.STONE));
     public static final DeferredBlock<Block> CHARCOAL_PILE = BLOCKS.registerSimpleBlock("charcoal_pile",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.6f).sound(SoundType.GRAVEL));
     public static final DeferredBlock<CrucibleBlock> CRUCIBLE = BLOCKS.registerBlock("crucible",
@@ -98,7 +102,7 @@ public final class PotteryRegistry {
             ClayPot::block, fired());
     public static final DeferredBlock<MouldBlock> JEWEL_BAND_MOULD = BLOCKS.registerBlock("jewel_band_mould", MouldBlock::new, fired().noLootTable());
 
-    /** The built kiln's door (Act 1, iron hinges): docs/progression/vanilla-rework.md, section 1. */
+    /** The built kiln's door (Act 1, copper hinges): docs/progression/vanilla-rework.md, section 1. */
     public static final DeferredBlock<KilnHatchBlock> KILN_HATCH = BLOCKS.registerBlock("kiln_hatch",
             KilnHatchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2.5f)
                     .sound(SoundType.METAL).lightLevel(s -> s.getValue(KilnHatchBlock.LIT) ? 10 : 0));
@@ -168,6 +172,8 @@ public final class PotteryRegistry {
     public static final DeferredItem<BlockItem> BLADE_MOULD_ITEM = ITEMS.registerSimpleBlockItem(BLADE_MOULD);
     public static final DeferredItem<BlockItem> INGOT_MOULD_ITEM = ITEMS.registerSimpleBlockItem(INGOT_MOULD);
     public static final DeferredItem<BlockItem> JEWEL_BAND_MOULD_ITEM = ITEMS.registerSimpleBlockItem(JEWEL_BAND_MOULD);
+    public static final DeferredItem<BlockItem> KILN_BRICKS_ITEM = ITEMS.registerSimpleBlockItem(KILN_BRICKS);
+    public static final DeferredItem<BlockItem> FIREBRICKS_ITEM = ITEMS.registerSimpleBlockItem(FIREBRICKS);
     public static final DeferredItem<BlockItem> CHARCOAL_PILE_ITEM = ITEMS.registerSimpleBlockItem(CHARCOAL_PILE);
     public static final DeferredItem<BlockItem> KILN_HATCH_ITEM = ITEMS.registerSimpleBlockItem(KILN_HATCH);
 
@@ -216,6 +222,8 @@ public final class PotteryRegistry {
             e.accept(CHARCOAL_PILE_ITEM);
         } else if (e.getTabKey() == CreativeSections.WORKSHOPS) {
             e.accept(CRUCIBLE_ITEM);
+            e.accept(KILN_BRICKS_ITEM);
+            e.accept(FIREBRICKS_ITEM);
             e.accept(KILN_HATCH_ITEM);
             e.accept(CROCK_ITEM);
             e.accept(STORAGE_JAR_ITEM);

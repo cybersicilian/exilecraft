@@ -15,6 +15,7 @@ import com.cybersicilian.exile_core.food.campfire.CampfireRegistry;
 import com.cybersicilian.exile_core.food.kitchen.KitchenRecipes;
 import com.cybersicilian.exile_core.workshop.WorkshopRecipes;
 import com.cybersicilian.exile_core.workshop.Workshops;
+import com.cybersicilian.exile_core.pottery.KilnRecipes;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.pottery.PotteryTables;
 import com.cybersicilian.exile_core.recipes.PageKind;
@@ -58,6 +59,7 @@ public final class CorePages {
     public static final PageKind HAND = PageKind.of(Paper.id("hand"), HAND_ICON);
     public static final PageKind STUMP = PageKind.of(Paper.id("crafting_stump"), Things.of(stump()));
     public static final PageKind CLAY_FORMING = PageKind.of(Paper.id("clay_forming"), Things.of(Items.CLAY_BALL));
+    public static final PageKind BUILT_KILN = PageKind.of(Paper.id("built_kiln"), Things.of(PotteryRegistry.KILN_HATCH_ITEM.get()));
     public static final PageKind PIT_KILN = PageKind.of(Paper.id("pit_kiln"), blockIcon(PotteryRegistry.PIT_KILN.get()));
     public static final PageKind FIRE_FUEL = PageKind.of(Paper.id("fire_fuel"), Plate.FULL_FLAME.icon());
     public static final PageKind CHARCOAL_PIT = PageKind.of(Paper.id("charcoal_pit"), Things.of(PotteryRegistry.CHARCOAL_PILE_ITEM.get()));
@@ -75,7 +77,7 @@ public final class CorePages {
         return oak != null ? oak.get().asItem() : Items.OAK_LOG;
     }
 
-    private static final List<PageKind> CATEGORIES = List.of(HAND, STUMP, CLAY_FORMING, PIT_KILN, FIRE_FUEL,
+    private static final List<PageKind> CATEGORIES = List.of(HAND, STUMP, CLAY_FORMING, PIT_KILN, BUILT_KILN, FIRE_FUEL,
             CHARCOAL_PIT, CRUCIBLE, MOULD_CASTING, FIRE_LIGHTING, SALT_PAN, STOCKPILE, ALCHEMY, ALCHEMY_FINISH, COOKS_TABLE);
 
     public static void write(RecipeBook.Writer registry) {
@@ -123,6 +125,7 @@ public final class CorePages {
         otherBenches(r, STUMP, StationAssignments.STUMP);
         r.alternative(STUMP, HAND, leaf -> StationPages.handDiagram(leaf, HAND));
         r.maker(CLAY_FORMING, Things.of(PotteryRegistry.CLAY));
+        r.maker(BUILT_KILN, Things.of(PotteryRegistry.KILN_HATCH_ITEM.get()));
         r.maker(PIT_KILN, Things.of(PotteryRegistry.KINDLING));
         r.maker(FIRE_FUEL, Things.of(Items.CAMPFIRE));
         r.maker(FIRE_FUEL, Things.of(PotteryRegistry.CRUCIBLE_ITEM.get()));
@@ -219,7 +222,10 @@ public final class CorePages {
     private static void pottery(RecipeBook.Writer r) {
         for (PotteryTables.Form f : PotteryTables.forms()) r.page(new PotteryPages.Forming(CLAY_FORMING, f));
         int i = 0;
-        for (PotteryTables.Firing f : PotteryTables.firings()) r.page(new PotteryPages.Kiln(PIT_KILN, f, i++));
+        for (PotteryTables.Firing f : PotteryTables.firings()) {
+            var kind = KilnRecipes.builtOnly(f.result()) ? BUILT_KILN : PIT_KILN;
+            r.page(new PotteryPages.Kiln(kind, f, i++));
+        }
         i = 0;
         for (PotteryTables.Melting m : PotteryTables.meltings()) {
             PotteryPages.Crucible page = new PotteryPages.Crucible(CRUCIBLE, m, i++);

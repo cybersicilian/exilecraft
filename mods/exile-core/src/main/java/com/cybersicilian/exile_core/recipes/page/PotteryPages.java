@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.pottery.ClayForm;
 import com.cybersicilian.exile.rules.pottery.ClayPattern;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.pottery.CharcoalPitBlockEntity;
+import com.cybersicilian.exile.rules.pottery.KilnRules;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.pottery.PotteryTables;
 import com.cybersicilian.exile_core.recipes.PageKind;
@@ -102,7 +103,7 @@ final class PotteryPages {
             outputs.add(output);
             this.heatLine = tr("kiln.heat", energy);
             this.fuelLine = tr("kiln.fuel_like", count(Items.STICK), count(Items.OAK_LOG), count(Items.CHARCOAL));
-            this.timeLine = tr("kiln.time", time(firing.ticks()));
+            this.timeLine = tr("kiln.time", time(category == CorePages.BUILT_KILN ? KilnRules.ticks(firing.ticks()) : firing.ticks()));
             this.height = 26 + textHeight(heatLine, TEXT) + 7 + textHeight(fuelLine, TEXT) + textHeight(timeLine, TEXT) + 3;
         }
 

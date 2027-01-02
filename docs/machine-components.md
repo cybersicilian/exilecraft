@@ -4,7 +4,7 @@ Open the Ledger and choose Multiblocks to see placement and stock for the select
 
 The standard set gives the normal rate. A fully tuned set adds 25% to the listed stat. Each tuned position contributes an equal share. Four tuned windings out of eight parts on a Teleporter Pad add 12.5% efficiency. The sender and receiver each use their own efficiency. External fittings keep their slots. A 25% work rate increase takes a 10-second operation to 8 seconds before any other upgrades.
 
-Lay fired bricks at the firebox and bellows. Larger kiln walls can use terracotta. Both kilns and bloomeries accept refractory linings. A controller recipe showing bronze, steel or lead bricks can take the corresponding metal block. Steel tiles can take steel blocks and End stone bricks can take End stone. These choices apply to machine part recipes only.
+Build the kiln from Kiln Bricks. Fire spare Kiln Bricks in it for the Firebricks of the hearth and shaft. Both kilns and bloomeries accept refractory linings. A controller recipe showing bronze, steel or lead bricks can take the corresponding metal block. Steel tiles can take steel blocks and End stone bricks can take End stone. These choices apply to machine part recipes only.
 
 Use the Workbench through Act 4 and the Engineering Bench from Act 5. To tune a part, place it between four tuning ingredients in a cross. Each recipe makes one block.
 
