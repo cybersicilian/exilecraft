@@ -40,6 +40,14 @@ public final class BeamRelays {
         return true;
     }
 
+    /** A direct shot reaches the same optical input as the last segment of a reflected shot. */
+    public static boolean direct(ServerLevel level, BlockPos target, Vec3 head, long power, BlockPos source) {
+        if (power <= 0 || !level.isLoaded(target) || !accepts(level.getBlockState(target).getBlock())) return false;
+        var config = OritechConfig.laserArmConfig;
+        return receive(level, target, List.of(head, target.getCenter()), power, source,
+                config.range.get(), config.maxMirrorHops.get());
+    }
+
     /** Append the actual path through mirrors, ending at the unloaded boundary or range in open air. */
     public static BlockPos trace(ServerLevel level, BlockPos origin, Direction face, int range, int hops, List<Vec3> points) {
         BlockPos first = LaserBeams.nextSolid(level, origin, face.getNormal(), range);

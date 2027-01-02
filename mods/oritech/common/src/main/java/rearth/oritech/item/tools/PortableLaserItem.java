@@ -48,6 +48,8 @@ import rearth.oritech.OritechPlatform;
 import rearth.oritech.api.energy.EnergyApi;
 import rearth.oritech.api.energy.containers.DynamicEnergyStorage;
 import rearth.oritech.block.entity.MachineCoreEntity;
+import rearth.oritech.api.laser.BeamEnergy;
+import rearth.oritech.api.laser.BeamRelays;
 import rearth.oritech.block.entity.interaction.LaserArmBlockEntity;
 import rearth.oritech.client.init.ParticleContent;
 import rearth.oritech.client.renderers.PortableLaserRenderer;
@@ -138,10 +140,10 @@ public class PortableLaserItem extends Item implements OritechEnergyItem, GeoIte
         var hit = getPlayerTargetRay(player);
         
         if (hit != null) {
-            var targetBlockPos = BlockPos.containing(hit.getLocation());
+            var targetBlockPos = hit instanceof BlockHitResult block ? block.getBlockPos() : BlockPos.containing(hit.getLocation());
             var canInteract = OritechPlatform.INSTANCE.canPlayerBreakBlock(world, targetBlockPos, world.getBlockState(targetBlockPos), player);
             
-            if (canInteract)
+            if (!relay(player, hit, energyUsed) && canInteract)
                 world.explode(null, new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.LIGHTNING_BOLT), player),
                   null, hit.getLocation(), OritechStartupConfig.portableLaserConfig.explosionStrength.get(), false, Level.ExplosionInteraction.MOB);
             
@@ -194,6 +196,7 @@ public class PortableLaserItem extends Item implements OritechEnergyItem, GeoIte
         
         laserItem.triggerAnim(player, GeoItem.getId(stack), "laser", "shooting");
         
+        if (relay(player, finalHit, rfUsage)) return;
         if (finalHit instanceof BlockHitResult blockHitResult && laserItem.isMiningEnabled(stack)) {
             var blockPos = blockHitResult.getBlockPos();
             var blockState = world.getBlockState(blockPos);
@@ -221,6 +224,17 @@ public class PortableLaserItem extends Item implements OritechEnergyItem, GeoIte
         
     }
     
+    private static boolean relay(Player player, HitResult hit, long input) {
+        if (!(hit instanceof BlockHitResult block) || !(player.level() instanceof ServerLevel level)) return false;
+        var pos = block.getBlockPos();
+        if (!BeamRelays.accepts(level.getBlockState(pos).getBlock())) return false;
+        if (OritechPlatform.INSTANCE.canPlayerBreakBlock(level, pos, level.getBlockState(pos), player)) {
+            long power = BeamEnergy.output(input, OritechConfig.laserArmConfig.emitterPercent.get());
+            BeamRelays.direct(level, pos, player.getEyePosition(), power, player.blockPosition());
+        }
+        return true;
+    }
+
     public static @Nullable HitResult getPlayerTargetRay(Player player) {
         
         // block raycast

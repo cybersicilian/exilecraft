@@ -231,8 +231,12 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
         // check that there is a target, that is still alive and still in range
         if (currentLivingTarget != null && validTarget(currentLivingTarget)) {
             
+            var relay = hunterObstacle(currentLivingTarget);
             var behavior = LaserArmBlock.getBehaviorForEntity(currentLivingTarget.getType());
-            if (behavior.fireAtEntity(world, this, currentLivingTarget)) {
+            boolean fired = relay == null ? behavior.fireAtEntity(world, this, currentLivingTarget)
+                    : world instanceof ServerLevel server && BeamRelays.direct(server, relay, laserHead,
+                            energyRequiredToFire(), getBlockPos());
+            if (fired) {
                 payForPulse(cost);
                 this.targetDirection = currentLivingTarget.blockPosition();
                 lastFiredAt = world.getGameTime();
@@ -389,16 +393,22 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
             return false;
         } else {
             var target = entity.getEyePosition();
-            var direction = target.subtract(laserHead).normalize();
             if (laserHead.distanceTo(target) > 128.0) {
                 return false;
             } else {
-                // can see if basicRaycast() doesn't find anything it can't pass through between laser and target
-                return basicRaycast(laserHead.add(direction.scale(1.5)), direction, (int) (laserHead.distanceTo(target) - 1), 0.2f) == null;
+                var obstacle = hunterObstacle(entity);
+                return obstacle == null || BeamRelays.accepts(level.getBlockState(obstacle).getBlock());
             }
         }
     }
     
+    private BlockPos hunterObstacle(LivingEntity entity) {
+        var target = entity.getEyePosition();
+        var direction = target.subtract(laserHead).normalize();
+        return basicRaycast(laserHead.add(direction.scale(1.5)), direction,
+                (int) (laserHead.distanceTo(target) - 1), 0.2f);
+    }
+
     private boolean validTarget(LivingEntity entity) {
         return entity.isAlive() && canSee(entity) && huntedTarget(entity) && entity.position().closerThan(getLaserHeadPosition().getCenter(), hunterRange());
     }
@@ -519,6 +529,7 @@ public class LaserArmBlockEntity extends NetworkedBlockEntity implements
     }
     
     public boolean canPassThrough(BlockState state, BlockPos blockPos) {
+        if (hunterAddons > 0 && BeamRelays.accepts(state.getBlock())) return false;
         // When targetting entities, don't let grass, vines, small mushrooms, pressure plates, etc. get in the way of the laser
         return state.isAir() || !state.getFluidState().isEmpty() || state.is(TagContent.LASER_PASSTHROUGH) || (hunterAddons > 0 && !state.isRedstoneConductor(level, blockPos));
     }
