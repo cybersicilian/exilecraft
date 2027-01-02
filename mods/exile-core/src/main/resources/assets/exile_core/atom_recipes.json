@@ -2,8 +2,8 @@
   "minecraft:stone": {
     "grade": 1,
     "atoms": {
-      "Si": 512,
-      "O": 2048,
+      "Si": 1280,
+      "O": 3584,
       "Al": 256,
       "Ca": 256
     }
@@ -258,8 +258,8 @@
   "minecraft:gravel": {
     "grade": 1,
     "atoms": {
-      "Si": 512,
-      "O": 2048,
+      "Si": 1280,
+      "O": 3584,
       "Al": 256,
       "Ca": 256
     }

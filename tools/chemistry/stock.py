@@ -32,6 +32,9 @@ def compile_stock(assets):
                     raise ValueError(f"stock conflict {key}")
                 bills[key] = part
     for key, source, count in [
+        # Flint is a quarter quartz unit. Gravel also carries a guaranteed sand fraction.
+        ("minecraft:flint", "quartz", Fraction(1, 4)),
+        ("minecraft:cobblestone", "stone", 1), ("minecraft:stone_bricks", "stone", 1),
         ("minecraft:bucket", "iron_ingot", 3), ("minecraft:iron_bars", "iron_ingot", Fraction(1, 3)),
         ("minecraft:chain", "iron_ingot", Fraction(11, 9)), ("minecraft:minecart", "iron_ingot", 5),
         ("minecraft:clay", "clay_ball", 4), ("minecraft:glass_pane", "glass", Fraction(1, 4)),

@@ -92,7 +92,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
 
-2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Private archive 30184dc15fbe excludes quantitative chemistry and failed publisher and SSH preflight as required. Stock counts, tooltip support, snapshot and exact audit are partial. Do not sign off from symbol checks. See tools/chemistry/README.md. Publisher replays pinned runtime quantities and recipe evidence before approval. Publication guards added in source only. Deployment still on hold. No archive approved. Raw scan covered 57,151 resources. Implicit losses allowed. Require no per-element surplus after all recoverable outputs.
+2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 176 bills. Verify sediment recovery and proof replay. No approval.
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -198,7 +198,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 - Agents, S, [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) — Check Creative pages and search in the next combined client with the new progression tag.
 
-- Agents, XL, [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Complete all stack counts, generated and composite adapters and recipe accounting before #3838 signoff. Verify in the next authorized combined pack.
+- Agents, XL, [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Finish quantitative coverage before #3838.
 
 - Blocked, M, [#3856](https://github.com/cybersicilian/exilecraft/issues/3856) — Integration owner to check novice, veteran and reset on the same equipment.
 
@@ -319,7 +319,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) — Verify the Creative cleanup with modded variants and Creative-only items after reload.
 
-- [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Require positive quantities for every stack, no element surplus in any recipe outcome, no unsupported paths, and client checks. Preserve .11 compatibility (#3883).
+- [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Verify every stack and recipe. See tools/chemistry/README.md.
 
 - [#3887](https://github.com/cybersicilian/exilecraft/issues/3887) — Playtest Skip History on new worlds with the rule on and off, including reload and pending history retry.
 
@@ -563,7 +563,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 2027-01-02 · Ian moved the Kingdoms Reborn city-builder direction to .11.1. Keep the four regional foods together for that release. Existing workshop orders let households and traders compete for the same stock.
 
-- **Item Chemistry ([#3889](https://github.com/cybersicilian/exilecraft/issues/3889)).** Keep inferred profiles visibly approximate. Read compound elements before checking machine bills. Use stored water for raw clay so the dry aluminosilicate controls still agree. Keep machine exchanges restricted to approved stock.
+- **Item Chemistry ([#3889](https://github.com/cybersicilian/exilecraft/issues/3889)).** Allow losses, forbid surplus. Preserve assay and mark estimates.
 
 - [Production and Practice](docs/progression/README.md#production-and-practice) — Player skill can compensate at level 1. Training improves handling, speed or yield. Hands start at 3×3. Larger stations keep physical costs.
 
@@ -610,6 +610,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 11:54 MST** · me · `h-a4a440` — Sediment e2d293ad3 and proof replay a12f6fe66 (#3889). **Next:** Finish quantity coverage before release.
 
 - **2027-01-02 11:44 MST** · me · `h-2b04e2` — Gunnery and Gunsmithing across both firearm families (#3838). **Next:** Next approved pack run: gunTradeAndChambers and gunDamageAfterSwappingToBow, paired shots, fan, coatings, safety and splash.
 - **2027-01-02 11:48 MST** · me · `h-9cfa7b` — 0.10.2 source bd2f1978c guards publication and permits implicit losses (#3889 #3838). **Next:** Complete count coverage and surplus remediation.
