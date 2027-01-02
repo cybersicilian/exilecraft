@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_tinkers.forge;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.heat.ItemHeat;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.function.Supplier;
@@ -88,6 +89,8 @@ public final class Forge {
     }
 
     public static void register(IEventBus modBus) {
+        OffhandUse.register("exile_core.ledger.offhand.tongs",
+                Tongs::holds);
         WorkshopShapes.register(ITEMS);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);

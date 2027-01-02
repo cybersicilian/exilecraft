@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.gadget;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.gadget.Hooks;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -14,7 +15,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /** A grappling hook ({@link Hooks}): held in either hand; use throws the line, use again lets go ({@link Lines}). */
-public final class HookItem extends Item {
+public final class HookItem extends Item implements OffhandUse.Tool {
     private final Hooks.Hook hook;
 
     public HookItem(Hooks.Hook hook, Properties props) {

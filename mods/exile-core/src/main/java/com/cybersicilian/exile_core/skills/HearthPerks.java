@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -43,6 +44,8 @@ public final class HearthPerks {
     private HearthPerks() {}
 
     public static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.chisel",
+                HearthPerks::chisel);
         NeoForge.EVENT_BUS.addListener(HearthPerks::onUse);
         NeoForge.EVENT_BUS.addListener(HearthPerks::onDrops);
     }
@@ -81,7 +84,7 @@ public final class HearthPerks {
         e.getDrops().add(new ItemEntity(e.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(slab.get(), 2)));
     }
 
-    public static boolean chisel(ItemStack s) {
+    static boolean chisel(ItemStack s) {
         return !s.isEmpty() && BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("chisel");
     }
 

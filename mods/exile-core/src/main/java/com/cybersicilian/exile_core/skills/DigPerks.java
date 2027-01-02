@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.compat.UltimineKey;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -50,6 +51,8 @@ public final class DigPerks {
     private DigPerks() {}
 
     public static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.brush",
+                stack -> stack.getItem() instanceof BrushItem);
         NeoForge.EVENT_BUS.addListener(DigPerks::onDrops);
         NeoForge.EVENT_BUS.addListener(DigPerks::onHit);
         NeoForge.EVENT_BUS.addListener(DigPerks::onTick);

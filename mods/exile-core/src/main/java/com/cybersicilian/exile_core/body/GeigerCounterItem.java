@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.body;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.body.Radiation;
 import com.cybersicilian.exile.rules.world.Contamination;
 import com.cybersicilian.exile_core.ExileCore;
@@ -46,7 +47,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * and 100 (the lines in exile-rules {@code world/Contamination}). Put away, the needle falls back to rest. Pointed at
  * an animal close by, the needle adds its body load read as land (#2817): a cow off a 10-unit field reads 10.
  */
-public final class GeigerCounterItem extends Item {
+public final class GeigerCounterItem extends Item implements OffhandUse.Tool {
+    @Override
+    public String offhandNote() { return "exile_core.ledger.offhand.geiger"; }
+
     /** Ticks between readings: the dose scan walks block entities, so it reads twice a second and clicks every tick. */
     private static final int READ_TICKS = 10;
     /** Each holder's last reading, in clicks a second. */

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.data.ExileAttachments;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -23,11 +24,13 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import static com.cybersicilian.exile_core.skills.PerkAction.*;
 import static com.cybersicilian.exile_core.skills.FieldLab.item;
 
-public final class SalvageWork {
+final class SalvageWork {
     private static final String NAILS="salvage.pull_nails", PAIR="salvagePair", SOURCE="salvageHost";
     private SalvageWork() {}
 
     static void listen() {
+        OffhandUse.register("exile_core.ledger.offhand.hammer",
+                SalvageWork::hammer);
         LedgerNotes.source(PartsBook::notes);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,SalvageWork::strip);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,SalvageWork::placed);
@@ -61,7 +64,7 @@ public final class SalvageWork {
                 c -> OddmentPerks.canRig(c.h), c -> OddmentPerks.rig(c.p,c.h));
     }
 
-    public static boolean hammer(ItemStack h) {
+    private static boolean hammer(ItemStack h) {
         return (h.is(FormRegistry.FORMING_HAMMERS) || is(h,".*hammer")) && !BrokenGear.isBroken(h);
     }
 

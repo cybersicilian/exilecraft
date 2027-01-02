@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
@@ -28,6 +29,16 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class HandRecipesGameTest {
     private HandRecipesGameTest() {}
+
+    @GameTest(template = "empty", batch = "perk_verbs")
+    public static void offhandNotesFollowTools(GameTestHelper h) {
+        h.assertTrue(OffhandUse.notes(new ItemStack(Items.BRUSH))
+                .contains("exile_core.ledger.offhand.brush"), "Brush action missing");
+        h.assertTrue(OffhandUse.notes(new ItemStack(Items.SHEARS))
+                .contains("exile_core.ledger.offhand.shears"), "Shears action missing");
+        h.assertTrue(OffhandUse.notes(new ItemStack(Items.STICK)).isEmpty(), "Plain stick has no action");
+        h.succeed();
+    }
     private static final BlockPos AT = new BlockPos(2, 1, 2);
 
     @GameTest(template = "empty", batch = "perk_verbs")

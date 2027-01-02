@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
@@ -175,6 +176,8 @@ public final class Wiring {
     public static Item facade(FacadeKind k) { return FACADES.get(k).get(); }
 
     public static void init(IEventBus modBus) {
+        OffhandUse.register("exile_core.ledger.offhand.wrench",
+                stack -> stack.is(WRENCHES));
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);

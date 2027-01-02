@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.rockhound;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -13,7 +14,10 @@ import net.minecraft.world.level.Level;
  * The assay kit (#983): use it on an ore face or a set-out specimen to assay that block, or in the air to assay the
  * stone held in the other hand. {@link Assay} does the test.
  */
-public class AssayKitItem extends Item {
+public class AssayKitItem extends Item implements OffhandUse.Tool {
+    @Override
+    public String offhandNote() { return "exile_core.ledger.offhand.assay"; }
+
     public AssayKitItem(Properties props) { super(props); }
 
     @Override

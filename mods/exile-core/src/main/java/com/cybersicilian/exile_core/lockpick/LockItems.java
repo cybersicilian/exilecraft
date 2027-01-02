@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.lockpick;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.lockpick.LockTier;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.EnumMap;
@@ -40,6 +41,8 @@ public final class LockItems {
     private LockItems() {}
 
     static void init(IEventBus modBus) {
+        OffhandUse.register("exile_core.ledger.offhand.pick",
+                LockItems::isPick);
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;

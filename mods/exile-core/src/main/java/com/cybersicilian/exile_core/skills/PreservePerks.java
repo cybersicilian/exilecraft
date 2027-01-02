@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.combat.KnifeBandolier;
 import com.cybersicilian.exile_core.event.NicheActs;
@@ -35,6 +36,8 @@ public final class PreservePerks {
     private PreservePerks() {}
 
     public static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.knife",
+                PreservePerks::knife);
         NeoForge.EVENT_BUS.addListener(PreservePerks::onUse);
     }
 

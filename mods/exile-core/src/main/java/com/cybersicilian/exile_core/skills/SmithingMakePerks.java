@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.character.Characters;
 import com.cybersicilian.exile_core.gear.BrokenGear;
@@ -113,6 +114,8 @@ public final class SmithingMakePerks {
     private SmithingMakePerks() {}
 
     public static void init() {
+        OffhandUse.register("exile_core.ledger.offhand.shears",
+                stack -> stack.is(Items.SHEARS) && HandCosts.stock(stack) && !BrokenGear.isBroken(stack));
         NeoForge.EVENT_BUS.addListener(SmithingMakePerks::onStacked);
         NeoForge.EVENT_BUS.addListener(SmithingMakePerks::onBlockUse);
         NeoForge.EVENT_BUS.addListener(SmithingMakePerks::onDamage);
