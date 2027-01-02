@@ -123,7 +123,11 @@ public final class CombatEvents {
     /** Entity-wide ranged skill classification for any living shooter. */
     public static Skill shotSkill(Projectile shot, net.minecraft.world.entity.LivingEntity shooter) {
         if (shot.getType().is(THROWN)) return Skill.THROWING;
-        if (shot.getType().is(ROUNDS) || shooter.getMainHandItem().is(GUNS)) return Skill.GUNNERY;
+        if (shot.getType().is(ROUNDS)) return Skill.GUNNERY;
+        // An arrow carries its own launcher. An off-hand bow or a later slot change must not turn it into a round.
+        if (shot instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow && arrow.getWeaponItem() != null)
+            return isGun(arrow.getWeaponItem()) ? Skill.GUNNERY : Skill.ARCHERY;
+        if (shooter.getMainHandItem().is(GUNS)) return Skill.GUNNERY;
         return Skill.ARCHERY;
     }
 

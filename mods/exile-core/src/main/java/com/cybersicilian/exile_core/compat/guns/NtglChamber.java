@@ -4,7 +4,6 @@ import com.cybersicilian.exile.rules.Ammo;
 import com.cybersicilian.exile_core.crafting.RoleMaterials;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.gear.AmmoSlots;
-import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.skills.GunsmithingPerks;
 import com.nukateam.ntgl.common.data.WeaponData;
 import com.nukateam.ntgl.common.data.holders.AmmoHolder;
@@ -142,7 +141,7 @@ public final class NtglChamber {
         if (settings.getBoolean(GunsmithingPerks.TWIN_KEY)
                 && WeaponStateHelper.getAmmoCount(d)>0 && WeaponStateHelper.getFireMode(d)!=FireMode.MULTI
                 && canTwin(p,gun) && !(p.isShiftKeyDown() && p.getOffhandItem().isEmpty() && gun.is(NtglPerks.REVOLVERS)
-                && ExileSkills.has(p,NtglPerks.FAN))) twin(p,gun,d);
+                && NtglPerks.fanReady(p,gun))) twin(p,gun,d);
         int turns = settings.getInt(GunsmithingPerks.WIND);
         if (turns<=0 || !settings.getBoolean(GunsmithingPerks.CLOCKWORK_KEY)
                 || !room(d)) return;

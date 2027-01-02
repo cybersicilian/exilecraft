@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.compat.guns.NtglPerks;
-import com.cybersicilian.exile_core.cue.Cue;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -33,8 +32,8 @@ public final class GunPractice {
         if (gun.isEmpty()) return;
         Vec3 v = shot.getDeltaMovement();
         if (v.lengthSqr() < .0001) return;
-        if (has(p,GunneryRest.REST) && GunneryRest.rested(p)) v = p.getLookAngle().scale(v.length());
-        if (!sidearm && has(p,"gunnery.sight_in")) {
+        if (GunneryRest.steadied(p)) v = p.getLookAngle().scale(v.length());
+        if (!sidearm && (p.isShiftKeyDown() || has(p,"gunnery.sight_in"))) {
             shot.getPersistentData().putLong("exile_fired_from",p.blockPosition().asLong());
             int range = tag(gun).getInt("rangeBlocks");
             // NTGL moves once before applying gravity. Keep natural drop beyond the calibrated distance.
@@ -44,11 +43,11 @@ public final class GunPractice {
             }
         }
         shot.setDeltaMovement(v);
-        if (name(gun).equals("gatling") && has(p,"gunnery.spin_up")) screen(p,gun);
+        if (name(gun).equals("gatling")) screen(p,gun);
     }
 
     public static void strike(ServerPlayer p, ItemStack gun, Entity shot, BlockPos hit) {
-        if (!has(p,"gunnery.sight_in") || !shot.getPersistentData().contains("exile_fired_from")) return;
+        if (!shot.getPersistentData().contains("exile_fired_from")) return;
         var from = BlockPos.of(shot.getPersistentData().getLong("exile_fired_from"));
         shot.getPersistentData().remove("exile_fired_from");
         int range = (int)Math.round(Math.hypot(hit.getX()-from.getX(),hit.getZ()-from.getZ()));
@@ -66,7 +65,8 @@ public final class GunPractice {
     }
 
     static void sight(ServerPlayer p) {
-        if (!p.isShiftKeyDown() || !has(p,"gunnery.windage") || !FieldShots.ntgl()) return;
+        if (!p.isShiftKeyDown() || !FieldShots.ntgl()
+                || !(has(p,"gunnery.windage") || Stance.crouchingFor(p) >= 20)) return;
         var gun = p.getMainHandItem();
         if (!NtglPerks.weapon(gun)) return;
         var eye = p.getEyePosition();
@@ -91,7 +91,7 @@ public final class GunPractice {
         int n = last == null || now < last.last || now - last.last > (last.shots >= 3 ? 60 : 20)
                 ? 1 : Math.min(3,last.shots+1);
         bursts.put(gun,new Burst(now,n));
-        if (n < 3) return;
+        if (n < 3 || !(p.isShiftKeyDown() || has(p, "gunnery.spin_up"))) return;
         for (var a : near(p,AbstractArrow.class,7)) {
             if (a instanceof ThrownTrident || !(a.getOwner() instanceof Mob m) || !(m instanceof Enemy)
                     || m.isAlliedTo(p) || !p.hasLineOfSight(a)) continue;

@@ -36,7 +36,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             FIELD_OF_FIRE = "siegecraft.field_of_fire", SALT_SENSE = "alchemy.salt_sense",
             CORE_SAMPLES = "exploration.core_samples";
     /** Every perk a client needs to know it holds. */
-    static final List<String> CLIENT_PERKS = List.of(OddJobsWaveNinePerks.JUNK_SENSE, ARC_SHOT, QUICK_DRAW, GunneryRest.REST, FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
+    static final List<String> CLIENT_PERKS = List.of(OddJobsWaveNinePerks.JUNK_SENSE, ARC_SHOT, QUICK_DRAW, "gunnery.hip_brace", FIELD_OF_FIRE, SALT_SENSE, CORE_SAMPLES,
             com.cybersicilian.exile_core.reading.ReadingPerks.SQUINT, com.cybersicilian.exile_core.reading.ReadingPerks.BOOKMARK,
             HelmPerks.ICE_RUN, HelmPerks.STEADY_DECK,
             NavigationPerks.STAR_BEARING, NavigationPerks.WAYMARK, NavigationPerks.BACK_BEARING, ObservationPerks.LONG_LOOK,
@@ -45,7 +45,7 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
             Senses.GUT_FEELING, Senses.PINS_AND_NEEDLES, Senses.BODY_CLOCK,
             com.cybersicilian.exile_core.stamina.Stamina.LEDGE_HANG,
             "channeling.palm", "channeling.spell_fusion", "channeling.reprise", "channeling.storm_within", "sentinel.shield_up", "sentinel.iron_grip",
-            StancePerks.OFF_THE_BLOCKS, "agility.skid_stop", "agility.handrail", "agility.kip_up", GritPerks.LEAN, HandVerbPerks.SAVOUR, MovePerks.AGILITY_WALL_KICK, "archery.pick_the_shaft", "getting_ambushed.over_the_shoulder", "photography.frame_up", "photography.self_portrait", "photography.spirit_photography", "skating.snowplough",
+            StancePerks.OFF_THE_BLOCKS, "agility.skid_stop", "agility.handrail", HandVerbPerks.SAVOUR, "archery.pick_the_shaft", "getting_ambushed.over_the_shoulder", "photography.frame_up", "photography.self_portrait", "photography.spirit_photography", "skating.snowplough",
             FarmPerks.MUTATION_SENSE, TradePerks.SHARP_EYE, TradePerks.BARTER, HuntingPerks.TROPHY_SCORE, SmithingMakePerks.REMELT,
             com.cybersicilian.exile_core.food.EatingPerks.SNIFF);
 
@@ -87,7 +87,10 @@ public record FightSync(List<String> perks) implements CustomPacketPayload {
         if (GlidePerks.strafing(sp)) held.add(GlidePerks.STRAFE);
         if (WaterPerks.canTread(sp)) held.add("swimming.tread_water");
         if (OffMap.bushwhack(sp)) held.add(OddJobsWaveSevenPerks.BUSHWHACK);
+        if (GunsmithShots.mounted(sp)) held.add("gunnery.mounted");
         if (StillnessPerks.steady(sp)) held.add(StillnessPerks.STEADY);
+        if (StillnessPerks.stillTicks(sp) >= GunneryRest.AIMED || ExileSkills.has(sp, GunneryRest.REST))
+            held.add(GunneryRest.REST);
         if (GritPerks.fullStride(sp)) held.add(GritPerks.GRIT_TEETH);
         if (Naps.dreaming(sp)) held.add("napping.dream_walk");
         if (FeatSenses.clearStorm(sp)) held.add(FeatSenses.CLEAR_STORM);

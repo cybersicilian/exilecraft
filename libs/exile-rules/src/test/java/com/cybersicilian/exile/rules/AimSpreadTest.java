@@ -22,16 +22,31 @@ class AimSpreadTest {
     }
 
     @Test
-    void aStrayIsClampedToAFewSpreads() {
-        assertEquals(AimSpread.NOVICE * AimSpread.CLAMP, AimSpread.stray(1, 10), 1e-9);
-        assertEquals(-AimSpread.NOVICE * AimSpread.CLAMP, AimSpread.stray(1, -10), 1e-9);
-        assertEquals(0, AimSpread.stray(AimSpread.STEADY, 2), 1e-9);
+    void everyShooterCanReleaseStraightAndTheSightRepeatsExactly() {
+        for (int shooter : new int[]{0, 1, 7, 789112, -1}) {
+            for (int level = 1; level <= 99; level++) {
+                int still = 0;
+                double width = AimSpread.degrees(level);
+                for (int t = -10; t < AimSpread.PERIOD - 10; t++) {
+                    var point = AimSpread.sight(width, t, shooter);
+                    assertEquals(point, AimSpread.sight(width, t + AimSpread.PERIOD, shooter));
+                    if (point.equals(AimSpread.Offset.CENTRE)) still++;
+                    assertTrue(Math.hypot(point.right(), point.up()) <= Math.tan(Math.toRadians(width)) + 1e-10);
+                }
+                assertEquals(level < AimSpread.STEADY ? AimSpread.REST : AimSpread.PERIOD, still);
+            }
+        }
     }
 
     @Test
-    void aHeavyGunOnTheMoveStraysWideAndClamped() {
-        assertTrue(AimSpread.ON_THE_MOVE > AimSpread.NOVICE);
-        assertEquals(AimSpread.ON_THE_MOVE, AimSpread.onTheMove(1), 1e-9);
-        assertEquals(-AimSpread.ON_THE_MOVE * AimSpread.CLAMP, AimSpread.onTheMove(-10), 1e-9);
+    void practiceNarrowsTheSamePathAndTheHeavyWeaponStillSettles() {
+        for (int t = 0; t < AimSpread.PERIOD; t++) {
+            var first = AimSpread.sight(AimSpread.NOVICE, t, 0);
+            var trained = AimSpread.sight(AimSpread.degrees(42), t, 0);
+            var moving = AimSpread.sight(AimSpread.ON_THE_MOVE, t, 0);
+            assertTrue(first.up() * trained.up() >= 0 && first.right() * trained.right() >= 0);
+            assertTrue(Math.hypot(trained.up(), trained.right()) <= Math.hypot(first.up(), first.right()));
+            assertEquals(t < AimSpread.REST, moving.equals(AimSpread.Offset.CENTRE));
+        }
     }
 }

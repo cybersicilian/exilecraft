@@ -69,6 +69,14 @@ public final class GunsmithShots {
         return c.say("Braced");
     }
 
+    static boolean mounted(ServerPlayer p) {
+        ItemStack gun = com.cybersicilian.exile_core.event.CombatEvents.isGun(p.getMainHandItem())
+                ? p.getMainHandItem() : p.getOffhandItem();
+        if (!com.cybersicilian.exile_core.event.CombatEvents.isGun(gun)) return false;
+        var data = tag(gun);
+        return data.contains(BRACE) && braced(p, data.getCompound(BRACE));
+    }
+
     private static boolean braced(ServerPlayer p,CompoundTag base) {
         if (!base.getString("world").equals(p.level().dimension().location().toString())) return false;
         if (base.hasUUID("vehicle")) return vehicle(p) && p.getVehicle().getUUID().equals(base.getUUID("vehicle"));
@@ -147,13 +155,13 @@ public final class GunsmithShots {
     /** Called before the first NTGL tick, including paired rounds, either hand and Fan the Hammer. */
     public static boolean fire(ServerPlayer p,Entity shot,ItemStack gun) {
         var data = tag(gun);
-        boolean mount = data.contains(BRACE) && has(p,SWIVEL_MOUNT) && braced(p,data.getCompound(BRACE));
+        boolean mount = data.contains(BRACE) && braced(p,data.getCompound(BRACE));
         double width = switch (data.getString(CHOKE_KEY)) {
             case "tight" -> .4;
             case "wide" -> 1.8;
             default -> 1;
         };
-        if (mount) width *= .25;
+        if (mount) width *= has(p, SWIVEL_MOUNT) ? .25 : .5;
         if (marked(gun,"wadding") && p.getXRot()>=15) width *= .35;
         double speed = switch (data.getString(LOAD_KEY)) {
             case "light" -> .7;

@@ -134,7 +134,7 @@ final class PerkPicker extends Screen {
     private static void scroll(InputEvent.MouseScrollingEvent e) {
         var p=Minecraft.getInstance().player;
         if(p!=null && p.isUsingItem() && p.getUseItem().getItem() instanceof net.minecraft.world.item.BowItem
-                && FightSync.clientHas("archery.pick_the_shaft") && e.getScrollDeltaY()!=0) {
+                && (p.isShiftKeyDown() || FightSync.clientHas("archery.pick_the_shaft")) && e.getScrollDeltaY()!=0) {
             e.setCanceled(true);
             PacketDistributor.sendToServer(new PerkAction.Request(e.getScrollDeltaY()>0?"next":"prev"));
         }

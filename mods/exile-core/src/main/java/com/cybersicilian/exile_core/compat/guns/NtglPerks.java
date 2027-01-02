@@ -1,13 +1,12 @@
 package com.cybersicilian.exile_core.compat.guns;
 
-import com.cybersicilian.exile.rules.AimSpread;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.skills.GunneryRest;
+import com.cybersicilian.exile_core.stamina.Stamina;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.combat.RangedAim;
-import com.cybersicilian.exile_core.cue.Cue;
-import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
-import com.cybersicilian.exile_core.skills.StillnessPerks;
 import com.nukateam.ntgl.common.data.WeaponData;
 import com.nukateam.ntgl.common.data.holders.WeaponMode;
 import com.nukateam.ntgl.common.event.GunFireEvent;
@@ -52,11 +51,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
  *   <li><b>Last Round</b>: a kill by a round from the sidearm in your hand loads one round back into it.</li>
  *   <li><b>Backblast</b>: a launcher's shot throws you back, and every hostile within {@link #BLAST_REACH} blocks
  *       behind you is knocked off its feet.</li>
- *   <li><b>Two Guns</b>: without it, a gun in the off hand won't fire while the main hand holds a gun too (the shot is
- *       refused on the server, with a "no" cue); with it, both hands fire as NTGL has them.</li>
- *   <li><b>Hip Brace</b>: for everyone, a heavy gun's round fired while walking or sprinting strays up to
- *       {@link AimSpread#ON_THE_MOVE} degrees a spread off the line (crouch-walking and standing are steady); the perk
- *       takes that away, so a heavy gun fires on the move at standing aim.</li>
+ *   <li><b>Two Guns</b>: save effort on the second gun. Both hands always fire under NTGL's own rules.</li>
+ *   <li><b>Hip Brace</b>: keep standing aim with a heavy gun in motion. Crouch-walking also works.</li>
  * </ul>
  * NTGL's rounds are plain entities, not vanilla projectiles, so a round is told by its own class here.
  */
@@ -64,9 +60,7 @@ public final class NtglPerks {
     public static final String SNAP_SHOT = "gunnery.snap_shot", FAN = "gunnery.fan_the_hammer", LAST_ROUND = "gunnery.last_round",
             BACKBLAST = "gunnery.backblast", TWO_GUNS = "gunnery.two_guns", HIP_BRACE = "gunnery.hip_brace";
     static final TagKey<Item> SIDEARMS = tag("sidearms"), REVOLVERS = tag("revolvers"), LAUNCHERS = tag("launchers"),
-            HEAVY = tag("heavy_guns");
-    /** Two Guns' "no" cue at most this often (ticks), so a held trigger doesn't flood it. */
-    static final long NO_EVERY = 20;
+            HEAVY = RangedAim.HEAVY;
     /** Snap Shot waits this long after joining the world, so a pistol in hand at login or respawn stays quiet. */
     static final int SETTLED = 40;
     static final double FAN_SPREAD = 9, BLAST_REACH = 5, BEHIND = -0.5;
@@ -118,11 +112,20 @@ public final class NtglPerks {
                 InteractionHand.MAIN_HAND, WeaponMode.PRIMARY), p);
     }
 
+    public static boolean canFan(ServerPlayer p, ItemStack gun) {
+        return gun.is(REVOLVERS) && loaded(gun, p) && WeaponStateHelper.getAmmoCount(data(gun, p)) > 1;
+    }
+
+    static boolean fanReady(ServerPlayer p, ItemStack gun) {
+        return NicheActs.real(p) && (ExileSkills.has(p, FAN)
+                || com.cybersicilian.exile_core.skills.FieldShots.fanPrimed(p, gun));
+    }
+
     /** Fan the Hammer: a revolver's round joining the world brings the rest of the cylinder a tick behind it. */
     private static void onRound(EntityJoinLevelEvent e) {
         if (fanning || e.loadedFromDisk() || !(e.getEntity() instanceof ProjectileEntity shot) || !(e.getLevel() instanceof ServerLevel level)
                 || !(shot.getShooter() instanceof ServerPlayer p) || !p.isShiftKeyDown() || !p.getOffhandItem().isEmpty()
-                || shot.getWeapon() != p.getMainHandItem() || !shot.getWeapon().is(REVOLVERS) || !has(p, FAN)) return;
+                || shot.getWeapon() != p.getMainHandItem() || !shot.getWeapon().is(REVOLVERS) || !fanReady(p, shot.getWeapon())) return;
         ItemStack original = shot.getWeapon();
         EntityType<? extends Entity> type = shot.getType();
         MinecraftServer server = level.getServer();
@@ -132,7 +135,8 @@ public final class NtglPerks {
     private static void fan(ServerLevel level, ServerPlayer p, EntityType<? extends Entity> type, ItemStack original) {
         ItemStack gun = p.getMainHandItem();
         if (!p.isAlive() || p.level() != level || gun != original || !p.getOffhandItem().isEmpty()
-                || !gun.is(REVOLVERS) || !has(p,FAN)) return;
+                || !gun.is(REVOLVERS) || !fanReady(p, gun)) return;
+        com.cybersicilian.exile_core.skills.FieldShots.cancelFan(p);
         WeaponData data = data(gun, p);
         int left = WeaponStateHelper.getAmmoCount(data);
         if (left <= 0) return;
@@ -154,7 +158,10 @@ public final class NtglPerks {
 
     /** Backblast. */
     private static void onFired(GunFireEvent.Post e) {
-        if (e.isClient() || !(e.getEntity() instanceof ServerPlayer p) || !e.getStack().is(LAUNCHERS) || !has(p, BACKBLAST)) return;
+        if (e.isClient() || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
+        if (e.getHand() == InteractionHand.OFF_HAND && weapon(p.getMainHandItem()) && !ExileSkills.has(p, TWO_GUNS))
+            Stamina.spend(p, 4);
+        if (!e.getStack().is(LAUNCHERS) || !has(p, BACKBLAST)) return;
         Vec3 look = p.getLookAngle();
         p.setDeltaMovement(p.getDeltaMovement().add(look.x * -RECOIL, 0.25, look.z * -RECOIL));
         p.hurtMarked = true;   // the client owns its player's motion: send the throw
@@ -191,20 +198,12 @@ public final class NtglPerks {
         p.level().playSound(null, p.blockPosition(), SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 0.7F, 1.4F);
     }
 
-    /** Two Guns: an off-hand shot beside a gun in the main hand is refused without the perk. */
+    /** Keep the shooter's safety switch. NTGL validates the hand and ammunition. */
     private static void onOffHand(GunFireEvent.Pre e) {
-        if (!e.isClient() && e.getEntity() instanceof ServerPlayer shooter &&
-                com.cybersicilian.exile_core.skills.FieldShots.safety(shooter,e.getStack())) {
-            e.setCanceled(true);
-            return;
-        }
-        if (e.isClient() || e.getHand() != InteractionHand.OFF_HAND || !(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)
-                || !(p.getMainHandItem().getItem() instanceof IWeapon) || ExileSkills.has(p, TWO_GUNS)) return;
-        e.setCanceled(true);
-        if (NicheActs.rationed(p, "two_guns", NO_EVERY)) Cue.no(p, Why.UNSKILLED);
+        if (!e.isClient() && e.getEntity() instanceof ServerPlayer p
+                && com.cybersicilian.exile_core.skills.FieldShots.safety(p, e.getStack())) e.setCanceled(true);
     }
 
-    /** Hip Brace: a heavy gun's round fired on the move strays wide, unless its shooter holds the perk. */
     public static boolean weapon(ItemStack s) { return s.getItem() instanceof IWeapon; }
     public static boolean loaded(ItemStack gun, ServerPlayer p) {
         return gun.getItem() instanceof IWeapon && WeaponStateHelper.hasAmmo(data(gun,p));
@@ -264,20 +263,14 @@ public final class NtglPerks {
         com.cybersicilian.exile_core.skills.WarningShots.launch(p,shot);
         boolean braced = com.cybersicilian.exile_core.skills.GunsmithShots.fire(p,shot,gun);
         if (fanning) return;
-        com.cybersicilian.exile_core.skills.FieldShots.round(p,shot,gun);
-        com.cybersicilian.exile_core.skills.GunneryRest.mark(p,shot);
         com.cybersicilian.exile_core.skills.GunPractice.fire(p,gun,shot,gun.is(SIDEARMS),
                 shot.getProjectile().isGravity() ? shot.getModifiedGravity() : 0);
+        if (!GunneryRest.steadied(p)) {
+            boolean moving = !braced && gun.is(HEAVY) && RangedAim.moving(p) && !ExileSkills.has(p, HIP_BRACE);
+            RangedAim.guide(p, shot, Skill.GUNNERY, moving);
+        }
+        com.cybersicilian.exile_core.skills.FieldShots.round(p,shot,gun);
+        GunneryRest.mark(p,shot);
         if (gun.is(LAUNCHERS)) shot.getPersistentData().putUUID("exile_launcher_owner",p.getUUID());
-        if (braced || !gun.is(HEAVY) || !onTheMove(p) || ExileSkills.has(p, HIP_BRACE)) return;
-        Vec3 v = shot.getDeltaMovement();
-        if (v.lengthSqr() < 1.0E-6) return;
-        double stray = Math.abs(AimSpread.onTheMove(p.getRandom().nextGaussian()));
-        shot.setDeltaMovement(RangedAim.turn(v, Math.toRadians(stray), p.getRandom()));
-    }
-
-    /** Walking or sprinting this tick; standing, or creeping crouched, is not. */
-    static boolean onTheMove(ServerPlayer p) {
-        return p.isSprinting() || (!p.isShiftKeyDown() && StillnessPerks.stillTicks(p) == 0);
     }
 }

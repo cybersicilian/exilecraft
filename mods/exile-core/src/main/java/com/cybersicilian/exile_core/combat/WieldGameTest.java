@@ -6,6 +6,8 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
+import com.cybersicilian.exile.rules.AimSpread;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -42,6 +44,21 @@ public final class WieldGameTest {
         sword.enchant(sharp, 5);
         player.setItemInHand(InteractionHand.MAIN_HAND, sword);
         return sword;
+    }
+
+    @GameTest(template = "empty")
+    public static void sightAndProjectileAgree(GameTestHelper helper) {
+        Vec3 level = new Vec3(0, 0, 3);
+        var sight = new AimSpread.Offset(.08, .03);
+        Vec3 ray = RangedAim.aim(level, sight, 0);
+        helper.assertTrue(Math.abs(ray.length() - 3) < 1e-6, "preserve launch speed");
+        helper.assertTrue(Math.abs(-ray.x / ray.z - sight.right()) < 1e-6
+                && Math.abs(ray.y / ray.z - sight.up()) < 1e-6, "project onto the sight, including screen right");
+        Vec3 vertical = RangedAim.aim(new Vec3(0, 3, 0), sight, 0);
+        helper.assertTrue(vertical.x < 0 && vertical.z < 0 && Math.abs(vertical.length() - 3) < 1e-6,
+                "looking straight up retains the yaw basis");
+        helper.assertTrue(RangedAim.aim(level, AimSpread.Offset.CENTRE, 0).equals(level), "true at centre");
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

@@ -1,8 +1,8 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.FlatBonus;
 import com.cybersicilian.exile_core.event.CombatEvents;
-import com.cybersicilian.exile_core.event.MobLevels;
 import com.cybersicilian.exile_core.event.NicheActs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,9 +19,8 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
  * Gunnery's rested shots (#2421). A gunner is <i>rested</i> crouched behind a solid block at chest height, right in
  * front of them, the barrel laid on it.
  * <ul>
- *   <li><b>Rest</b>: a rested gunner's rounds fly true (no stray, {@code combat/RangedAim} asks).</li>
- *   <li><b>One Shot</b>: a round fired rested, after a second held still, kills outright a foe that hasn't marked
- *       anyone and is below your Gunnery level (never a boss).</li>
+ *   <li><b>Rest</b> settles the sights immediately. A second on the support also steadies them.</li>
+ *   <li><b>One Shot</b> shortens the hold for an aimed shot at an unaware foe's head.</li>
  * </ul>
  */
 public final class GunneryRest {
@@ -48,7 +47,11 @@ public final class GunneryRest {
 
     /** Whether this gunner's round should fly true (Rest). */
     public static boolean steadied(ServerPlayer p, Projectile shot) {
-        return CombatEvents.shotSkill(shot, p) == Skill.GUNNERY && ExileSkills.has(p, REST) && rested(p);
+        return CombatEvents.shotSkill(shot, p) == Skill.GUNNERY && steadied(p);
+    }
+
+    public static boolean steadied(ServerPlayer p) {
+        return rested(p) && (StillnessPerks.stillTicks(p) >= AIMED || ExileSkills.has(p, REST));
     }
 
     /** One Shot: a round fired rested and still is marked as aimed. */
@@ -59,7 +62,7 @@ public final class GunneryRest {
     }
 
     public static void mark(ServerPlayer p,net.minecraft.world.entity.Entity shot) {
-        if (rested(p) && StillnessPerks.stillTicks(p) >= AIMED && ExileSkills.has(p, ONE_SHOT)) {
+        if (rested(p) && StillnessPerks.stillTicks(p) >= (ExileSkills.has(p, ONE_SHOT) ? AIMED : 2 * AIMED)) {
             shot.addTag(AIMED_TAG);
         }
     }
@@ -68,9 +71,15 @@ public final class GunneryRest {
         var shot = e.getSource().getDirectEntity();
         if (e.getNewDamage() <= 0 || shot == null || !shot.getTags().contains(AIMED_TAG)
                 || !(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob foe)
-                || foe.getTarget() != null || foe.getType().is(Tags.EntityTypes.BOSSES) || foe.isAlliedTo(p)
+                || !(foe instanceof net.minecraft.world.entity.monster.Enemy) || foe.getTarget() != null || foe.getType().is(Tags.EntityTypes.BOSSES) || foe.isAlliedTo(p)
                 || SentinelPerks.ally(p,foe)) return;
-        if (MobLevels.of(foe, p, Skill.GUNNERY) >= com.cybersicilian.exile.rules.Scaling.levelOfSkill(ExileSkills.level(p, Skill.GUNNERY))) return;
+        // Project this tick's flight onto the eye, so a fast bullet cannot skip the target between samples.
+        Vec3 v = shot.getDeltaMovement();
+        Vec3 eye = foe.getEyePosition().subtract(shot.position());
+        double fraction = v.lengthSqr() < 1e-8 ? 0 : Math.clamp(eye.dot(v) / v.lengthSqr(), -1, 1);
+        double radius = Math.clamp(foe.getBbWidth() * .35, .12, .45)
+                + .01 + .1 * FlatBonus.scale(ExileSkills.level(p, Skill.GUNNERY));
+        if (eye.subtract(v.scale(fraction)).lengthSqr() > radius * radius) return;
         e.setNewDamage(Math.max(e.getNewDamage(), foe.getHealth() + 1));
     }
 }

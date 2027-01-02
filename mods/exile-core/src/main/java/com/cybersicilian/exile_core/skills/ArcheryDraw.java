@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
  * <ul>
  *   <li><b>Deadeye</b>: time slows round your mark: every hostile within 24 blocks in front of you moves at a crawl
  *       while you hold the draw (not a boss).</li>
- *   <li><b>Barrage</b>: keep holding and the bow looses a full-power arrow every half second, each paid from your
+ *   <li><b>Barrage</b>: keep holding for full-power shots twice as often, each paid from your
  *       quiver as usual.</li>
  * </ul>
  */
@@ -59,7 +59,8 @@ public final class ArcheryDraw {
                 m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, CRAWL, 3, false, false), p);
             }
         }
-        if (elapsed > 0 && ExileSkills.has(p, BARRAGE) && PerkAction.state(p).getBoolean("repeatBow")
+        if (elapsed > 0 && PerkAction.state(p).getBoolean("repeatBow")
+                && (elapsed % (2 * BARRAGE_EVERY) == 0 || ExileSkills.has(p, BARRAGE))
                 && RangedGear.canRepeat(held, p)) {
             held.getItem().releaseUsing(held, p.level(), p, e.getDuration());
         }

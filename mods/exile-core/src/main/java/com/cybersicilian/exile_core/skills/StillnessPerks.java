@@ -72,7 +72,9 @@ public final class StillnessPerks {
         Still s = STILL.get(p.getUUID());
         boolean still = s != null && s.at().distanceToSqr(now) < STIR && p.onGround();
         STILL.put(p.getUUID(), new Still(still ? s.at() : now, still ? s.ticks() + 1 : 0));
-        if ((still && s.ticks()+1==SETTLE || !still && s!=null && s.ticks()>=SETTLE)
+        boolean restChanged = still && s.ticks() + 1 == GunneryRest.AIMED
+                || !still && s != null && s.ticks() >= GunneryRest.AIMED;
+        if (restChanged || (still && s.ticks()+1==SETTLE || !still && s!=null && s.ticks()>=SETTLE)
                 && ExileSkills.has(p,STEADY)) FightSync.send(p,false);
         if (still && s.ticks() + 1 == COIL && ExileSkills.has(p, COILED)) {
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 0.4F, 0.7F);
@@ -85,7 +87,7 @@ public final class StillnessPerks {
         if (e.getSource().getDirectEntity() instanceof ServerPlayer p && hurt != p && stillTicks(p) >= COIL
                 && NicheActs.real(p) && ExileSkills.has(p, COILED)) {
             STILL.put(p.getUUID(), new Still(p.position(), 0));   // spent: stand a minute again
-            if (ExileSkills.has(p,STEADY)) FightSync.send(p,false);
+            FightSync.send(p,false);
             CombatBalance.stagger(hurt, 40, 3, 0);
             Vec3 away = hurt.position().subtract(p.position());
             hurt.knockback(1.0, -away.x, -away.z);

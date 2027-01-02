@@ -38,6 +38,16 @@ public final class FieldShots {
     public static boolean safety(ServerPlayer p,ItemStack gun) {
         return marked(gun,"half") && (p.fallDistance>1 || p.hurtTime>0);
     }
+    // A short, explicit commitment to spend the cylinder. Changing weapons never transfers it.
+    private static final Map<ServerPlayer,ItemStack> FAN = new WeakHashMap<>();
+    public static boolean fanPrimed(ServerPlayer p, ItemStack gun) {
+        return FAN.get(p) == gun && active(p,"fanCylinder");
+    }
+    public static void cancelFan(ServerPlayer p) {
+        FAN.remove(p);
+        state(p).remove("fanCylinder");
+    }
+
     static void init() {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, HatTricks::tossed);
         ServerPerkTicks.add(e->tick((ServerPlayer)e.getEntity()));
@@ -52,7 +62,7 @@ public final class FieldShots {
             c.h.shrink(1); c.data.putLong("stake",c.b.asLong());
             c.data.putString("rangeWorld",c.l.dimension().location().toString()); return true;
         });
-        add("archery.barrage", "a bow", "Toggle repeating shots. Hold a full draw to fire every half second.",
+        add("archery.barrage", "a bow", "Toggle repeating shots. Hold a full draw to fire once a second, twice with Barrage.",
                 c -> com.cybersicilian.exile_core.combat.RangedGear.bow(c.h), c -> {
                     boolean repeat = !c.data.getBoolean("repeatBow");
                     c.data.putBoolean("repeatBow",repeat);
@@ -64,6 +74,13 @@ public final class FieldShots {
                 c -> c.h.is(ItemTags.ARROWS) && c.o.is(Items.SUGAR_CANE), c -> tie(c,"whistle"));
         recipe("archery.line_arrow", "arrow and off-hand string, then bow", "Tie the arrow or pull a struck creature or item.",
                 c -> c.h.is(ItemTags.ARROWS) && c.o.is(Items.STRING) || c.h.getItem() instanceof BowItem && active(c.p,"hook"), c -> c.h.is(ItemTags.ARROWS)?tie(c,"line"):pull(c));
+        add("gunnery.fan_the_hammer", "a loaded revolver and empty off hand",
+            "Prime the cylinder. Crouch and shoot within five seconds to fire every round.",
+            c -> ntgl() && c.o.isEmpty() && NtglPerks.canFan(c.p, c.h) && !has(c.p, NtglPerks.FAN), c -> {
+                FAN.put(c.p, c.h);
+                start(c.p,"fanCylinder",100);
+                return c.say("Crouch and shoot to empty the cylinder");
+            });
         add("gunnery.tap_and_rack", "misfired gun and empty off hand", "Clear the lock for the next shot.",
                 c -> gun(c.h) && c.o.isEmpty() && marked(c.h,"jam"), c -> clean(c));
         add("gunnery.sling", "an empty hand and a long gun outside the hotbar", "Crouch to draw the first long gun in your pack. Stand to stow it.",
@@ -162,7 +179,7 @@ public final class FieldShots {
     }
 
     static void cycle(ServerPlayer p,int delta) {
-        if(!has(p,"archery.pick_the_shaft") || !(p.getUseItem().getItem() instanceof BowItem)) return;
+        if (!(p.getUseItem().getItem() instanceof BowItem) || !(p.isShiftKeyDown() || has(p,"archery.pick_the_shaft"))) return;
         var inv=p.getInventory().items;
         int at=state(p).getInt("shaft");
         for(int i=1;i<=inv.size();i++) {
@@ -174,7 +191,7 @@ public final class FieldShots {
     }
     static void ammo(LivingGetProjectileEvent e) {
         if(e.getEntity() instanceof ServerPlayer p && e.getProjectileWeaponItemStack().getItem() instanceof BowItem
-                && has(p,"archery.pick_the_shaft") && state(p).contains("shaft")) {
+                && state(p).contains("shaft")) {
             var s=p.getInventory().getItem(state(p).getInt("shaft"));
             if(s.is(ItemTags.ARROWS)) e.setProjectileItemStack(s);
         }
@@ -208,7 +225,8 @@ public final class FieldShots {
     }
     // Credit the actual recoverable shaft exactly once, even for a piercing shot.
     private static void embed(AbstractArrow arrow, ServerPlayer archer, Mob target) {
-        if (arrow.pickup != AbstractArrow.Pickup.ALLOWED || !has(archer, "archery.pull_arrows")) return;
+        if (arrow.pickup != AbstractArrow.Pickup.ALLOWED
+                || !(archer.isShiftKeyDown() || has(archer, "archery.pull_arrows"))) return;
         ItemStack stack = arrow.getPickupItemStackOrigin();
         if (!stack.is(ItemTags.ARROWS)) return;
         var key = "embedded_" + archer.getUUID();
@@ -220,8 +238,7 @@ public final class FieldShots {
     }
 
     static void death(LivingDropsEvent e) {
-        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)
-                || !has(p, "archery.pull_arrows")) return;
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getEntity() instanceof Mob m)) return;
         var d = state(m);
         var key = "embedded_" + p.getUUID();
         var stacks = d.getList(key, net.minecraft.nbt.Tag.TAG_COMPOUND);
@@ -291,7 +308,7 @@ public final class FieldShots {
                 && arrow.getOwner() instanceof ServerPlayer archer && e.getEntity() instanceof Mob mob)
             embed(arrow, archer, mob);
         if(e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity()==p
-                && e.getNewDamage()>0 && has(p,"gunnery.pistol_whip") && ntgl() && NtglPerks.sidearm(p.getMainHandItem()) && !loaded(p,p.getMainHandItem()))
+                && e.getNewDamage()>0 && (p.isShiftKeyDown() || has(p,"gunnery.pistol_whip")) && ntgl() && NtglPerks.sidearm(p.getMainHandItem()) && !loaded(p,p.getMainHandItem()))
             e.getEntity().knockback(.65,p.getX()-e.getEntity().getX(),p.getZ()-e.getEntity().getZ());
     }
     private static final String WHISTLE = "exile_whistler";
@@ -403,14 +420,14 @@ public final class FieldShots {
         stow(p);
         if (p.tickCount%4 == 0) GunPractice.sight(p);
         if(p.tickCount%10!=0) return;
-        if(has(p,"archery.range_stake") && d.contains("stake") && p.getUseItem().getItem() instanceof BowItem
+        if(d.contains("stake") && (p.isShiftKeyDown() || has(p,"archery.range_stake")) && p.getUseItem().getItem() instanceof BowItem
                 && d.getString("rangeWorld").equals(p.level().dimension().location().toString())) {
             BlockPos b=BlockPos.of(d.getLong("stake"));
             Cue.show(p,b,new ItemStack(Items.ARROW),(int)Math.round(p.position().distanceTo(b.getCenter())));
         }
         if (marked(p.getItemBySlot(EquipmentSlot.HEAD), "feather"))
             for(var q:Fellows.partyNear(p,p.position(),24)) if(q!=p) Cue.show(q,p.blockPosition().above(),new ItemStack(Items.FEATHER));
-        if(has(p,"gunnery.dig_in") && Stance.crouchingFor(p)>=40 && ntgl() && NtglPerks.heavy(p.getMainHandItem()) && p.level().getBlockState(p.getOnPos()).is(BlockTags.DIRT)) {
+        if(Stance.crouchingFor(p) >= (has(p,"gunnery.dig_in") ? 40 : 70) && ntgl() && NtglPerks.heavy(p.getMainHandItem()) && p.level().getBlockState(p.getOnPos()).is(BlockTags.DIRT)) {
             var b=p.blockPosition().relative(p.getDirection());
             if (allowed(p,b) && p.level().isEmptyBlock(b) && !active(p,"dug") && p.level().getBlockState(b.below()).isFaceSturdy(p.level(),b.below(),Direction.UP)) {
                 var bank=Blocks.DIRT_PATH.defaultBlockState();
