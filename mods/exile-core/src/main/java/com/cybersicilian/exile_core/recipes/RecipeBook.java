@@ -218,6 +218,12 @@ public final class RecipeBook {
         return true;
     }
 
+    /** One native diagram per method for the browser while reverse lookups are still building. */
+    public static List<Leaf> pendingMethods(Thing thing) {
+        if (pendingWriter == null || pendingWriter.index == null) return List.of();
+        return pendingWriter.index.methods(thing.key()).stream().filter(RecipeBook::available).toList();
+    }
+
     private static Written written() {
         if (written == null) warmStep(Long.MAX_VALUE);
         return written;
@@ -294,7 +300,11 @@ public final class RecipeBook {
     /** All compatible stations for browsing, including undiscovered alternatives. */
     public static List<Things> makers(PageKind kind) {
         Set<String> seen = new LinkedHashSet<>();
-        return allMakers(kind).flatMap(m -> m.displayed().options().stream())
+        Stream<Things> options = written == null && pendingWriter != null && pendingWriter.index != null
+                ? pendingWriter.makers.getOrDefault(kind.id(), List.of()).stream()
+                        .filter(m -> !m.isEmpty() && m.options().stream().anyMatch(t -> !hidden(t)))
+                : allMakers(kind);
+        return options.flatMap(m -> m.displayed().options().stream())
                 .filter(option -> seen.add(option.key())).map(Things::of).toList();
     }
 

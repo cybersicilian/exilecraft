@@ -164,42 +164,46 @@ public final class CorePages {
         Map<ResourceLocation, PageKind> other = new HashMap<>();
         Set<ResourceLocation> filed = new HashSet<>();
         for (RecipeHolder<CraftingRecipe> holder : mc.level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
-            StationPages.Grid grid = StationPages.Grid.of(holder, registries);
-            if (grid == null) continue;   // special recipes stay in vanilla's Crafting pages
-            StationAssignments.Assignment a = stations.assign(holder, registries);
-            ResourceLocation rid = holder.id();
-            String path = rid.getNamespace() + "/" + rid.getPath();
-            boolean single = grid.used() == 1;
-            boolean own = grid.side() <= CraftGrid.HAND_MAX && stations.allows(StationAssignments.HAND, holder, registries);
-            if (a.station().equals(StationAssignments.HAND)) {
-                if (single) r.page(new StationPages.Hand(HAND, Paper.id("/hand/" + path), grid));
-                else r.page(stump(Paper.id("/crafting_stump/" + path), grid, false, ringCost, own));
-            } else if (a.station().equals(StationAssignments.STUMP)) {
-                boolean byHand = single && !a.named();
-                r.page(stump(Paper.id("/crafting_stump/" + path), grid, byHand, ringCost, own));
-                if (byHand) r.page(new StationPages.Hand(HAND, Paper.id("/hand/" + path), grid));
-            } else {
-                // a later station (workbench, carpentry bench...): its own page set, named by its station id
-                PageKind c = other.computeIfAbsent(a.station(), s -> {
-                    Item icon = BuiltInRegistries.ITEM.getOptional(s).orElse(Items.STICK);
-                    ResourceLocation id = Paper.id("station/" + s.getNamespace() + "/" + s.getPath());
-                    PageKind cat = PageKind.of(id, Things.of(icon));
-                    if (icon != Items.STICK) {
-                        cat = new PageKind(id, Component.translatableWithFallback(id.toLanguageKey("recipe_kind"),
-                                icon.getDescription().getString()), cat.icon());
-                        r.maker(cat, Things.of(icon));
-                    }
-                    otherBenches(r, cat, s);
-                    return cat;
-                });
-                ResourceLocation page = Paper.id("/station/" + a.station().getPath() + "/" + path);
-                if (a.station().equals(com.cybersicilian.exile_core.crafting.StationKind.HEARTBLOOD_ALTAR.id())) {
-                    r.page(new StationPages.Tray(c, page, grid, 3, 6, tr("heartblood_altar.work")));
+            try {
+                StationPages.Grid grid = StationPages.Grid.of(holder, registries);
+                if (grid == null) continue;   // special recipes stay in vanilla's Crafting pages
+                StationAssignments.Assignment a = stations.assign(holder, registries);
+                ResourceLocation rid = holder.id();
+                String path = rid.getNamespace() + "/" + rid.getPath();
+                boolean single = grid.used() == 1;
+                boolean own = grid.side() <= CraftGrid.HAND_MAX && stations.allows(StationAssignments.HAND, holder, registries);
+                if (a.station().equals(StationAssignments.HAND)) {
+                    if (single) r.page(new StationPages.Hand(HAND, Paper.id("/hand/" + path), grid));
+                    else r.page(stump(Paper.id("/crafting_stump/" + path), grid, false, ringCost, own));
+                } else if (a.station().equals(StationAssignments.STUMP)) {
+                    boolean byHand = single && !a.named();
+                    r.page(stump(Paper.id("/crafting_stump/" + path), grid, byHand, ringCost, own));
+                    if (byHand) r.page(new StationPages.Hand(HAND, Paper.id("/hand/" + path), grid));
                 } else {
-                    r.page(new StationPages.Stump(c, page, grid, false, null));
+                    // a later station (workbench, carpentry bench...): its own page set, named by its station id
+                    PageKind c = other.computeIfAbsent(a.station(), s -> {
+                        Item icon = BuiltInRegistries.ITEM.getOptional(s).orElse(Items.STICK);
+                        ResourceLocation id = Paper.id("station/" + s.getNamespace() + "/" + s.getPath());
+                        PageKind cat = PageKind.of(id, Things.of(icon));
+                        if (icon != Items.STICK) {
+                            cat = new PageKind(id, Component.translatableWithFallback(id.toLanguageKey("recipe_kind"),
+                                    icon.getDescription().getString()), cat.icon());
+                            r.maker(cat, Things.of(icon));
+                        }
+                        otherBenches(r, cat, s);
+                        return cat;
+                    });
+                    ResourceLocation page = Paper.id("/station/" + a.station().getPath() + "/" + path);
+                    if (a.station().equals(com.cybersicilian.exile_core.crafting.StationKind.HEARTBLOOD_ALTAR.id())) {
+                        r.page(new StationPages.Tray(c, page, grid, 3, 6, tr("heartblood_altar.work")));
+                    } else {
+                        r.page(new StationPages.Stump(c, page, grid, false, null));
+                    }
                 }
+                filed.add(rid);
+            } catch (RuntimeException e) {
+                ExileCore.LOGGER.error("Ledger could not file crafting recipe {}", holder.id(), e);
             }
-            filed.add(rid);
         }
         // vanilla's Crafting pages for the same recipes would show them twice, on a table the pack doesn't have
         r.drop(leaf -> leaf.kind().id().equals(CRAFTING) && leaf.id() != null && filed.contains(leaf.id()));

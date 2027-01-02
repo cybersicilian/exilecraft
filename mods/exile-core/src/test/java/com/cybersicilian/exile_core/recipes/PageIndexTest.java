@@ -48,7 +48,15 @@ class PageIndexTest {
                 Map.of(KIND.id(), List.of(station)), Set.of(skipped.id()));
         assertFalse(index.finish(() -> true));
         assertTrue(index.pages.isEmpty());
-        int frames = 0;
+        // A held JEI library is irrelevant: native outputs are ready on the first slice,
+        // even though the first page has thousands of ingredient variants.
+        assertTrue(index.methods("test:result").isEmpty());
+        var firstSlice = new AtomicInteger();
+        assertFalse(index.finish(() -> firstSlice.getAndIncrement() > 0));
+        assertEquals(List.of(first), index.methods("test:result"));
+        assertEquals(List.of(first, second), List.copyOf(index.making.get("test:result").get(KIND)));
+        assertFalse(index.using.containsKey("test:bench"));
+        int frames = 1;
         do {
             var checks = new AtomicInteger();
             frames++;

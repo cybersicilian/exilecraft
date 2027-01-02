@@ -36,6 +36,7 @@ final class RecipeView {
     private Map<PageKind, Reading> readings = new LinkedHashMap<>();
     private List<RecipeBook.Source> pendingSources;
     private final ArrayDeque<Reading> seeking = new ArrayDeque<>();
+    private int previewEdition = -1;
     private int sourceCursor;
     private boolean kindsReady;
     private int edition = -1, told, snapshot = Known.snapshot();
@@ -120,7 +121,19 @@ final class RecipeView {
             page = 0;
         }
         if (!RecipeBook.isWarmed() && !RecipeBook.warmStep(until)) {
-            if (edition != RecipeBook.edition()) readings.clear();
+            if (previewEdition != RecipeBook.edition()) {
+                readings.clear();
+                open = null;
+                previewEdition = RecipeBook.edition();
+            }
+            if (lazyKinds && !guide && !localOnly && look == Look.MAKING && readings.isEmpty()) {
+                for (Leaf leaf : RecipeBook.pendingMethods(thing)) {
+                    Reading preview = new Reading(leaf.kind());
+                    preview.found.add(leaf);
+                    readings.put(leaf.kind(), preview);
+                    if (open == null) open(leaf.kind());
+                }
+            }
             return;
         }
         if (edition != RecipeBook.edition() || told != RecipeBook.told()) {

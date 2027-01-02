@@ -20,7 +20,7 @@ final class PageIndex {
     final Map<PageKind, List<Page>> pages = new LinkedHashMap<>();
     final Map<String, Map<PageKind, Collection<Leaf>>> making = new LinkedHashMap<>(), using = new LinkedHashMap<>();
 
-    private enum Phase { PAGES, STATIONS, FREEZE, DONE }
+    private enum Phase { PAGES, INPUTS, STATIONS, FREEZE, DONE }
     private Phase phase = Phase.PAGES;
     private final Map<ResourceLocation, List<Things>> makers;
     private final Set<ResourceLocation> without;
@@ -38,6 +38,14 @@ final class PageIndex {
         groups = source.entrySet().iterator();
         this.makers = makers;
         this.without = without;
+    }
+
+    /** Only expose complete output groups, after removals and before large ingredient tags. */
+    List<Leaf> methods(String key) {
+        if (phase == Phase.PAGES) return List.of();
+        var matches = making.get(key);
+        if (matches == null) return List.of();
+        return matches.values().stream().map(group -> group.iterator().next()).toList();
     }
 
     boolean finish(BooleanSupplier expired) {
@@ -70,6 +78,7 @@ final class PageIndex {
                     kept.add(page);
                 }
                 outputs = page.outputs().iterator();
+            } else if (phase == Phase.INPUTS) {
                 inputs = Iterators.concat(page.inputs().iterator(), page.catalysts().iterator());
             } else {
                 inputs = makers.get(page.kind().id()).iterator();
@@ -79,10 +88,10 @@ final class PageIndex {
             if (phase == Phase.PAGES) {
                 kept = without.isEmpty() ? group.getValue() : new ArrayList<>();
                 pages.put(group.getKey(), kept);
-            } else if (!makers.containsKey(group.getKey().id())) return;
+            } else if (phase == Phase.STATIONS && !makers.containsKey(group.getKey().id())) return;
             rows = group.getValue().iterator();
-        } else if (phase == Phase.PAGES) {
-            phase = Phase.STATIONS;
+        } else if (phase == Phase.PAGES || phase == Phase.INPUTS) {
+            phase = phase == Phase.PAGES ? Phase.INPUTS : Phase.STATIONS;
             groups = pages.entrySet().iterator();
         } else {
             phase = Phase.FREEZE;
