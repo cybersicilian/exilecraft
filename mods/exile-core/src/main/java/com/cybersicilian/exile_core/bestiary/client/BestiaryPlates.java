@@ -141,6 +141,22 @@ public final class BestiaryPlates {
         byWash.forEach((wash, all) -> PlateInk.draw(g, x, y, w, h, wash, (page, at) -> all.forEach(f -> draw(page, at, f))));
     }
 
+    /** Fit once at a fixed angle so an animated turn neither pumps the scale nor caches every frame. */
+    public void portrait(GuiGraphics g, String id, LivingEntity who, int x, int y, int size, float turn) {
+        float angle = 135f;
+        Figure fit = figure(id, who, x + 5, y + 5, size - 10, size - 10, angle);
+        Figure pose = new Figure(id, who, x, y, size, size, fit.cx, fit.feet, fit.perBlock, angle + turn);
+        g.enableScissor(x, y, x + size, y + size);
+        try {
+            Minecraft mc = Minecraft.getInstance();
+            GuiGraphics pen = new GuiGraphics(mc, mc.renderBuffers().bufferSource());
+            posed(pose, () -> InventoryScreen.renderEntityInInventory(pen, fit.cx, fit.feet, fit.perBlock,
+                    new Vector3f(), new Quaternionf().rotateZ((float) Math.PI), new Quaternionf(), who));
+        } finally {
+            g.disableScissor();
+        }
+    }
+
     private void draw(GuiGraphics page, PlateInk.Page at, Figure f) {
         at.scissor(page, f.x, f.y, f.w, f.h);
         Minecraft mc = Minecraft.getInstance();
