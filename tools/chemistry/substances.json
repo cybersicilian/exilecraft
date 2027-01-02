@@ -1,0 +1,2100 @@
+{
+ "compounds": {
+  "acetic_acid": [
+   [
+    "carbon",
+    2
+   ],
+   [
+    "hydrogen",
+    4
+   ],
+   [
+    "oxygen",
+    2
+   ]
+  ],
+  "acetylene": [
+   [
+    "carbon",
+    2
+   ],
+   [
+    "hydrogen",
+    2
+   ]
+  ],
+  "acetylsalicylic_acid": [
+   [
+    "carbon",
+    9
+   ],
+   [
+    "hydrogen",
+    8
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "aluminum_hydroxide": [
+   [
+    "aluminum",
+    1
+   ],
+   [
+    "hydroxide",
+    3
+   ]
+  ],
+  "aluminum_nitrate": [
+   [
+    "aluminum",
+    1
+   ],
+   [
+    "nitrate",
+    3
+   ]
+  ],
+  "aluminum_oxide": [
+   [
+    "aluminum",
+    2
+   ],
+   [
+    "oxygen",
+    3
+   ]
+  ],
+  "amide": [
+   [
+    "nitrogen",
+    1
+   ],
+   [
+    "hydrogen",
+    2
+   ]
+  ],
+  "ammonia": [
+   [
+    "nitrogen",
+    1
+   ],
+   [
+    "hydrogen",
+    3
+   ]
+  ],
+  "ammonium": [
+   [
+    "nitrogen",
+    1
+   ],
+   [
+    "hydrogen",
+    4
+   ]
+  ],
+  "ammonium_chloride": [
+   [
+    "nitrogen",
+    1
+   ],
+   [
+    "hydrogen",
+    4
+   ],
+   [
+    "chlorine",
+    1
+   ]
+  ],
+  "antimony_trioxide": [
+   [
+    "antimony",
+    2
+   ],
+   [
+    "oxygen",
+    3
+   ]
+  ],
+  "antimony_trisulfide": [
+   [
+    "antimony",
+    2
+   ],
+   [
+    "sulfur",
+    3
+   ]
+  ],
+  "arsenic_sulfide": [
+   [
+    "arsenic",
+    4
+   ],
+   [
+    "sulfur",
+    4
+   ]
+  ],
+  "barium_carbonate": [
+   [
+    "barium",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "barium_chloride": [
+   [
+    "barium",
+    1
+   ],
+   [
+    "chlorine",
+    2
+   ]
+  ],
+  "barium_hydroxide": [
+   [
+    "barium",
+    1
+   ],
+   [
+    "hydroxide",
+    2
+   ]
+  ],
+  "barium_nitrate": [
+   [
+    "barium",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "barium_oxide": [
+   [
+    "barium",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "barium_sulfate": [
+   [
+    "barium",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "barium_sulfide": [
+   [
+    "barium",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ]
+  ],
+  "beryl": [
+   [
+    "beryllium",
+    3
+   ],
+   [
+    "aluminum",
+    2
+   ],
+   [
+    "silicon",
+    6
+   ],
+   [
+    "oxygen",
+    18
+   ]
+  ],
+  "beryllium_carbonate": [
+   [
+    "beryllium",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "beryllium_chloride": [
+   [
+    "beryllium",
+    1
+   ],
+   [
+    "chlorine",
+    2
+   ]
+  ],
+  "beryllium_hydroxide": [
+   [
+    "beryllium",
+    1
+   ],
+   [
+    "hydroxide",
+    2
+   ]
+  ],
+  "beryllium_nitrate": [
+   [
+    "beryllium",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "beryllium_oxide": [
+   [
+    "beryllium",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "beryllium_sulfate": [
+   [
+    "beryllium",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "beta_carotene": [
+   [
+    "carbon",
+    40
+   ],
+   [
+    "hydrogen",
+    56
+   ]
+  ],
+  "butane": [
+   [
+    "carbon",
+    4
+   ],
+   [
+    "hydrogen",
+    10
+   ]
+  ],
+  "cadmium_carbonate": [
+   [
+    "cadmium",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "cadmium_hydroxide": [
+   [
+    "cadmium",
+    1
+   ],
+   [
+    "hydroxide",
+    2
+   ]
+  ],
+  "cadmium_nitrate": [
+   [
+    "cadmium",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "cadmium_sulfate": [
+   [
+    "cadmium",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "cadmium_sulfide": [
+   [
+    "cadmium",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ]
+  ],
+  "caffeine": [
+   [
+    "carbon",
+    8
+   ],
+   [
+    "hydrogen",
+    10
+   ],
+   [
+    "nitrogen",
+    4
+   ],
+   [
+    "oxygen",
+    2
+   ]
+  ],
+  "calcium_carbonate": [
+   [
+    "calcium",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "calcium_chloride": [
+   [
+    "calcium",
+    1
+   ],
+   [
+    "chlorine",
+    2
+   ]
+  ],
+  "calcium_hydroxide": [
+   [
+    "calcium",
+    1
+   ],
+   [
+    "hydroxide",
+    2
+   ]
+  ],
+  "calcium_nitrate": [
+   [
+    "calcium",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "calcium_oxide": [
+   [
+    "calcium",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "calcium_sulfate": [
+   [
+    "calcium",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "calcium_sulfide": [
+   [
+    "calcium",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ]
+  ],
+  "carbon_dioxide": [
+   [
+    "carbon",
+    1
+   ],
+   [
+    "oxygen",
+    2
+   ]
+  ],
+  "carbon_disulfide": [
+   [
+    "carbon",
+    1
+   ],
+   [
+    "sulfur",
+    2
+   ]
+  ],
+  "carbon_monoxide": [
+   [
+    "carbon",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "carbonate": [
+   [
+    "carbon",
+    1
+   ],
+   [
+    "oxygen",
+    3
+   ]
+  ],
+  "cellulose": [
+   [
+    "carbon",
+    6
+   ],
+   [
+    "hydrogen",
+    10
+   ],
+   [
+    "oxygen",
+    5
+   ]
+  ],
+  "cesium_carbonate": [
+   [
+    "cesium",
+    2
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "cesium_chloride": [
+   [
+    "cesium",
+    1
+   ],
+   [
+    "chlorine",
+    1
+   ]
+  ],
+  "cesium_hydroxide": [
+   [
+    "cesium",
+    1
+   ],
+   [
+    "hydroxide",
+    1
+   ]
+  ],
+  "cesium_nitrate": [
+   [
+    "cesium",
+    1
+   ],
+   [
+    "nitrate",
+    1
+   ]
+  ],
+  "cesium_sulfate": [
+   [
+    "cesium",
+    2
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "chitin": [
+   [
+    "carbon",
+    8
+   ],
+   [
+    "hydrogen",
+    13
+   ],
+   [
+    "oxygen",
+    5
+   ],
+   [
+    "nitrogen",
+    1
+   ]
+  ],
+  "chromium_oxide": [
+   [
+    "chromium",
+    2
+   ],
+   [
+    "oxygen",
+    3
+   ]
+  ],
+  "cobalt_aluminate": [
+   [
+    "cobalt",
+    1
+   ],
+   [
+    "aluminum",
+    2
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "cobalt_carbonate": [
+   [
+    "cobalt",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "cobalt_nitrate": [
+   [
+    "cobalt",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "cobalt_sulfate": [
+   [
+    "cobalt",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "copper_carbonate": [
+   [
+    "copper",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "copper_chloride": [
+   [
+    "copper",
+    1
+   ],
+   [
+    "chlorine",
+    2
+   ]
+  ],
+  "copper_i_oxide": [
+   [
+    "copper",
+    2
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "copper_i_sulfide": [
+   [
+    "copper",
+    2
+   ],
+   [
+    "sulfur",
+    1
+   ]
+  ],
+  "copper_ii_hydroxide": [
+   [
+    "copper",
+    1
+   ],
+   [
+    "hydroxide",
+    2
+   ]
+  ],
+  "copper_ii_sulfate": [
+   [
+    "copper",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "copper_nitrate": [
+   [
+    "copper",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "cucurbitacin": [
+   [
+    "carbon",
+    32
+   ],
+   [
+    "hydrogen",
+    44
+   ],
+   [
+    "oxygen",
+    8
+   ]
+  ],
+  "diammonium_phosphate": [
+   [
+    "ammonium",
+    2
+   ],
+   [
+    "hydrogen",
+    1
+   ],
+   [
+    "phosphate",
+    1
+   ]
+  ],
+  "epinephrine": [
+   [
+    "carbon",
+    9
+   ],
+   [
+    "hydrogen",
+    13
+   ],
+   [
+    "nitrogen",
+    1
+   ],
+   [
+    "oxygen",
+    3
+   ]
+  ],
+  "ethane": [
+   [
+    "carbon",
+    2
+   ],
+   [
+    "hydrogen",
+    6
+   ]
+  ],
+  "ethanol": [
+   [
+    "carbon",
+    2
+   ],
+   [
+    "hydrogen",
+    5
+   ],
+   [
+    "hydroxide",
+    1
+   ]
+  ],
+  "ethylene": [
+   [
+    "carbon",
+    2
+   ],
+   [
+    "hydrogen",
+    4
+   ]
+  ],
+  "graphite": [
+   [
+    "carbon",
+    4
+   ]
+  ],
+  "han_purple": [
+   [
+    "barium",
+    1
+   ],
+   [
+    "copper",
+    1
+   ],
+   [
+    "silicon",
+    2
+   ],
+   [
+    "oxygen",
+    6
+   ]
+  ],
+  "hexane": [
+   [
+    "carbon",
+    6
+   ],
+   [
+    "hydrogen",
+    14
+   ]
+  ],
+  "hydrochloric_acid": [
+   [
+    "hydrogen",
+    1
+   ],
+   [
+    "chlorine",
+    1
+   ]
+  ],
+  "hydrogen_sulfide": [
+   [
+    "hydrogen",
+    2
+   ],
+   [
+    "sulfur",
+    1
+   ]
+  ],
+  "hydroxide": [
+   [
+    "oxygen",
+    1
+   ],
+   [
+    "hydrogen",
+    1
+   ]
+  ],
+  "hydroxylapatite": [
+   [
+    "calcium",
+    5
+   ],
+   [
+    "phosphate",
+    6
+   ],
+   [
+    "hydroxide",
+    2
+   ]
+  ],
+  "iron_carbonate": [
+   [
+    "iron",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "iron_disulfide": [
+   [
+    "iron",
+    1
+   ],
+   [
+    "sulfur",
+    2
+   ]
+  ],
+  "iron_ii_oxide": [
+   [
+    "iron",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "iron_ii_sulfate": [
+   [
+    "iron",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "iron_iii_nitrate": [
+   [
+    "iron",
+    1
+   ],
+   [
+    "nitrate",
+    3
+   ]
+  ],
+  "iron_oxide": [
+   [
+    "iron",
+    2
+   ],
+   [
+    "oxygen",
+    3
+   ]
+  ],
+  "kaolinite": [
+   [
+    "aluminum_oxide",
+    1
+   ],
+   [
+    "silicon_dioxide",
+    2
+   ],
+   [
+    "water",
+    2
+   ]
+  ],
+  "keratin": [
+   [
+    "protein",
+    2
+   ],
+   [
+    "starch",
+    2
+   ],
+   [
+    "sulfur_dioxide",
+    5
+   ]
+  ],
+  "lead_carbonate": [
+   [
+    "lead",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "lead_iodide": [
+   [
+    "lead",
+    1
+   ],
+   [
+    "iodine",
+    2
+   ]
+  ],
+  "lead_nitrate": [
+   [
+    "lead",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "lead_oxide": [
+   [
+    "lead",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "lead_sulfate": [
+   [
+    "lead",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "lead_sulfide": [
+   [
+    "lead",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ]
+  ],
+  "lithium_carbonate": [
+   [
+    "lithium",
+    2
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "lithium_chloride": [
+   [
+    "lithium",
+    1
+   ],
+   [
+    "chlorine",
+    1
+   ]
+  ],
+  "lithium_hydroxide": [
+   [
+    "lithium",
+    1
+   ],
+   [
+    "hydroxide",
+    1
+   ]
+  ],
+  "lithium_nitrate": [
+   [
+    "lithium",
+    1
+   ],
+   [
+    "nitrate",
+    1
+   ]
+  ],
+  "lithium_oxide": [
+   [
+    "lithium",
+    2
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "lithium_sulfate": [
+   [
+    "lithium",
+    2
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "magnesium_carbonate": [
+   [
+    "magnesium",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "magnesium_chloride": [
+   [
+    "magnesium",
+    1
+   ],
+   [
+    "chlorine",
+    2
+   ]
+  ],
+  "magnesium_hydroxide": [
+   [
+    "magnesium",
+    1
+   ],
+   [
+    "hydroxide",
+    2
+   ]
+  ],
+  "magnesium_nitrate": [
+   [
+    "magnesium",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "magnesium_oxide": [
+   [
+    "magnesium",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "magnesium_sulfate": [
+   [
+    "magnesium",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "manganese_carbonate": [
+   [
+    "manganese",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "manganese_hydroxide": [
+   [
+    "manganese",
+    1
+   ],
+   [
+    "hydroxide",
+    2
+   ]
+  ],
+  "manganese_nitrate": [
+   [
+    "manganese",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "manganese_oxide": [
+   [
+    "manganese",
+    1
+   ],
+   [
+    "oxygen",
+    2
+   ]
+  ],
+  "manganese_sulfate": [
+   [
+    "manganese",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "mercury_sulfide": [
+   [
+    "mercury",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ]
+  ],
+  "methane": [
+   [
+    "carbon",
+    1
+   ],
+   [
+    "hydrogen",
+    4
+   ]
+  ],
+  "mullite": [
+   [
+    "aluminum_oxide",
+    2
+   ],
+   [
+    "silicon_dioxide",
+    1
+   ]
+  ],
+  "nickel_carbonate": [
+   [
+    "nickel",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "nickel_chloride": [
+   [
+    "nickel",
+    1
+   ],
+   [
+    "chlorine",
+    2
+   ]
+  ],
+  "nickel_nitrate": [
+   [
+    "nickel",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "nickel_oxide": [
+   [
+    "nickel",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "nickel_sulfate": [
+   [
+    "nickel",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "nickel_sulfide": [
+   [
+    "nickel",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ]
+  ],
+  "nitrate": [
+   [
+    "nitrogen",
+    1
+   ],
+   [
+    "oxygen",
+    3
+   ]
+  ],
+  "nitric_acid": [
+   [
+    "hydrogen",
+    1
+   ],
+   [
+    "nitrogen",
+    1
+   ],
+   [
+    "oxygen",
+    3
+   ]
+  ],
+  "nitric_oxide": [
+   [
+    "nitrogen",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "nitrogen_dioxide": [
+   [
+    "nitrogen",
+    1
+   ],
+   [
+    "oxygen",
+    2
+   ]
+  ],
+  "pentane": [
+   [
+    "carbon",
+    5
+   ],
+   [
+    "hydrogen",
+    12
+   ]
+  ],
+  "phosphate": [
+   [
+    "phosphorus",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "phosphoric_acid": [
+   [
+    "hydrogen",
+    3
+   ],
+   [
+    "phosphorus",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "polyvinyl_chloride": [
+   [
+    "carbon",
+    2
+   ],
+   [
+    "hydrogen",
+    3
+   ],
+   [
+    "chlorine",
+    1
+   ]
+  ],
+  "potassium_carbonate": [
+   [
+    "potassium",
+    2
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "potassium_chloride": [
+   [
+    "potassium",
+    1
+   ],
+   [
+    "chlorine",
+    1
+   ]
+  ],
+  "potassium_cyanide": [
+   [
+    "potassium",
+    1
+   ],
+   [
+    "carbon",
+    1
+   ],
+   [
+    "nitrogen",
+    1
+   ]
+  ],
+  "potassium_dichromate": [
+   [
+    "potassium",
+    2
+   ],
+   [
+    "chromium",
+    2
+   ],
+   [
+    "oxygen",
+    7
+   ]
+  ],
+  "potassium_ethyl_xanthate": [
+   [
+    "potassium",
+    1
+   ],
+   [
+    "polyvinyl_chloride",
+    1
+   ],
+   [
+    "water",
+    1
+   ],
+   [
+    "carbon_disulfide",
+    1
+   ]
+  ],
+  "potassium_hydroxide": [
+   [
+    "potassium",
+    1
+   ],
+   [
+    "hydroxide",
+    1
+   ]
+  ],
+  "potassium_nitrate": [
+   [
+    "potassium",
+    1
+   ],
+   [
+    "nitrate",
+    1
+   ]
+  ],
+  "potassium_oxide": [
+   [
+    "potassium",
+    2
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "potassium_permanganate": [
+   [
+    "potassium",
+    1
+   ],
+   [
+    "manganese",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "potassium_sulfate": [
+   [
+    "potassium",
+    2
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "propane": [
+   [
+    "carbon",
+    3
+   ],
+   [
+    "hydrogen",
+    8
+   ]
+  ],
+  "protein": [
+   [
+    "ammonia",
+    1
+   ],
+   [
+    "carbon_dioxide",
+    1
+   ],
+   [
+    "ethylene",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ]
+  ],
+  "rubidium_carbonate": [
+   [
+    "rubidium",
+    2
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "rubidium_chloride": [
+   [
+    "rubidium",
+    1
+   ],
+   [
+    "chlorine",
+    1
+   ]
+  ],
+  "rubidium_hydroxide": [
+   [
+    "rubidium",
+    1
+   ],
+   [
+    "hydroxide",
+    1
+   ]
+  ],
+  "rubidium_nitrate": [
+   [
+    "rubidium",
+    1
+   ],
+   [
+    "nitrate",
+    1
+   ]
+  ],
+  "rubidium_oxide": [
+   [
+    "rubidium",
+    2
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "rubidium_sulfate": [
+   [
+    "rubidium",
+    2
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "silicon_dioxide": [
+   [
+    "silicon",
+    1
+   ],
+   [
+    "oxygen",
+    2
+   ]
+  ],
+  "sodium_bisulfate": [
+   [
+    "sodium",
+    1
+   ],
+   [
+    "hydrogen",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "sodium_carbonate": [
+   [
+    "sodium",
+    2
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "sodium_chloride": [
+   [
+    "sodium",
+    1
+   ],
+   [
+    "chlorine",
+    1
+   ]
+  ],
+  "sodium_hydroxide": [
+   [
+    "sodium",
+    1
+   ],
+   [
+    "hydroxide",
+    1
+   ]
+  ],
+  "sodium_nitrate": [
+   [
+    "sodium",
+    1
+   ],
+   [
+    "nitrate",
+    1
+   ]
+  ],
+  "sodium_oxide": [
+   [
+    "sodium",
+    2
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "sodium_sulfate": [
+   [
+    "sodium",
+    2
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "starch": [
+   [
+    "carbon",
+    12
+   ],
+   [
+    "hydrogen",
+    20
+   ],
+   [
+    "oxygen",
+    10
+   ]
+  ],
+  "strontium_carbonate": [
+   [
+    "strontium",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "strontium_chloride": [
+   [
+    "strontium",
+    1
+   ],
+   [
+    "chlorine",
+    2
+   ]
+  ],
+  "strontium_hydroxide": [
+   [
+    "strontium",
+    1
+   ],
+   [
+    "hydroxide",
+    2
+   ]
+  ],
+  "strontium_nitrate": [
+   [
+    "strontium",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "strontium_oxide": [
+   [
+    "strontium",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "strontium_sulfate": [
+   [
+    "strontium",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "sucrose": [
+   [
+    "carbon",
+    12
+   ],
+   [
+    "hydrogen",
+    22
+   ],
+   [
+    "oxygen",
+    11
+   ]
+  ],
+  "sulfur_dioxide": [
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    2
+   ]
+  ],
+  "sulfur_trioxide": [
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    3
+   ]
+  ],
+  "sulfuric_acid": [
+   [
+    "hydrogen",
+    2
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "tin_oxide": [
+   [
+    "tin",
+    1
+   ],
+   [
+    "oxygen",
+    2
+   ]
+  ],
+  "tin_sulfate": [
+   [
+    "tin",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "titanium_oxide": [
+   [
+    "titanium",
+    2
+   ],
+   [
+    "oxygen",
+    3
+   ]
+  ],
+  "triglyceride": [
+   [
+    "carbon",
+    18
+   ],
+   [
+    "hydrogen",
+    32
+   ],
+   [
+    "oxygen",
+    2
+   ]
+  ],
+  "urea": [
+   [
+    "carbon",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ],
+   [
+    "amide",
+    2
+   ]
+  ],
+  "water": [
+   [
+    "hydrogen",
+    2
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "zinc_carbonate": [
+   [
+    "zinc",
+    1
+   ],
+   [
+    "carbonate",
+    1
+   ]
+  ],
+  "zinc_hydroxide": [
+   [
+    "zinc",
+    1
+   ],
+   [
+    "hydroxide",
+    2
+   ]
+  ],
+  "zinc_nitrate": [
+   [
+    "zinc",
+    1
+   ],
+   [
+    "nitrate",
+    2
+   ]
+  ],
+  "zinc_oxide": [
+   [
+    "zinc",
+    1
+   ],
+   [
+    "oxygen",
+    1
+   ]
+  ],
+  "zinc_sulfate": [
+   [
+    "zinc",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ],
+   [
+    "oxygen",
+    4
+   ]
+  ],
+  "zinc_sulfide": [
+   [
+    "zinc",
+    1
+   ],
+   [
+    "sulfur",
+    1
+   ]
+  ]
+ },
+ "elements": {
+  "actinium": "Ac",
+  "aluminum": "Al",
+  "americium": "Am",
+  "antimony": "Sb",
+  "argon": "Ar",
+  "arsenic": "As",
+  "astatine": "At",
+  "barium": "Ba",
+  "berkelium": "Bk",
+  "beryllium": "Be",
+  "bismuth": "Bi",
+  "bohrium": "Bh",
+  "boron": "B",
+  "bromine": "Br",
+  "cadmium": "Cd",
+  "calcium": "Ca",
+  "californium": "Cf",
+  "carbon": "C",
+  "cerium": "Ce",
+  "cesium": "Cs",
+  "chlorine": "Cl",
+  "chromium": "Cr",
+  "cobalt": "Co",
+  "copernicium": "Cn",
+  "copper": "Cu",
+  "curium": "Cm",
+  "darmstadtium": "Ds",
+  "dubnium": "Db",
+  "dysprosium": "Dy",
+  "einsteinium": "Es",
+  "erbium": "Er",
+  "europium": "Eu",
+  "fermium": "Fm",
+  "flerovium": "Fl",
+  "fluorine": "F",
+  "francium": "Fr",
+  "gadolinium": "Gd",
+  "gallium": "Ga",
+  "germanium": "Ge",
+  "gold": "Au",
+  "hafnium": "Hf",
+  "hassium": "Hs",
+  "helium": "He",
+  "holmium": "Ho",
+  "hydrogen": "H",
+  "indium": "In",
+  "iodine": "I",
+  "iridium": "Ir",
+  "iron": "Fe",
+  "krypton": "Kr",
+  "lanthanum": "La",
+  "lawrencium": "Lr",
+  "lead": "Pb",
+  "lithium": "Li",
+  "livermorium": "Lv",
+  "lutetium": "Lu",
+  "magnesium": "Mg",
+  "manganese": "Mn",
+  "meitnerium": "Mt",
+  "mendelevium": "Md",
+  "mercury": "Hg",
+  "molybdenum": "Mo",
+  "moscovium": "Mc",
+  "neodymium": "Nd",
+  "neon": "Ne",
+  "neptunium": "Np",
+  "nickel": "Ni",
+  "nihonium": "Nh",
+  "niobium": "Nb",
+  "nitrogen": "N",
+  "nobelium": "No",
+  "oganesson": "Og",
+  "osmium": "Os",
+  "oxygen": "O",
+  "palladium": "Pd",
+  "phosphorus": "P",
+  "platinum": "Pt",
+  "plutonium": "Pu",
+  "polonium": "Po",
+  "potassium": "K",
+  "praseodymium": "Pr",
+  "promethium": "Pm",
+  "protactinium": "Pa",
+  "radium": "Ra",
+  "radon": "Rn",
+  "rhenium": "Re",
+  "rhodium": "Rh",
+  "roentgenium": "Rg",
+  "rubidium": "Rb",
+  "ruthenium": "Ru",
+  "rutherfordium": "Rf",
+  "samarium": "Sm",
+  "scandium": "Sc",
+  "seaborgium": "Sg",
+  "selenium": "Se",
+  "silicon": "Si",
+  "silver": "Ag",
+  "sodium": "Na",
+  "strontium": "Sr",
+  "sulfur": "S",
+  "tantalum": "Ta",
+  "technetium": "Tc",
+  "tellurium": "Te",
+  "tennessine": "Ts",
+  "terbium": "Tb",
+  "thallium": "Tl",
+  "thorium": "Th",
+  "thulium": "Tm",
+  "tin": "Sn",
+  "titanium": "Ti",
+  "tungsten": "W",
+  "uranium": "U",
+  "vanadium": "V",
+  "xenon": "Xe",
+  "ytterbium": "Yb",
+  "yttrium": "Y",
+  "zinc": "Zn",
+  "zirconium": "Zr"
+ },
+ "provider": "chemlib-1.21.1-2.1.5.jar",
+ "sha256": "4b78b10419084d5c9e1e99a974b6f13f0e28cf73eea425872eabe0f4e6baf0a0"
+}

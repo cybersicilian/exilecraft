@@ -94,7 +94,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
 
-2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Timber capture adds 4,849 generated bills. Recheck final registry, fitted alternatives and unsupported providers. No approval.
+2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 6,489 item and 54 fluid bills in .10.2. Recheck tags, components and unsupported providers before approval.
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -612,6 +612,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 12:12 MST** · me · `h-3e100d` — ChemLib formulas and metal forms e8331075e (#3889). **Next:** Verify glass alternatives in live export.
 
 - **2027-01-02 12:09 MST** · me · `h-376171` — MysticAg e174ead547 links Wither and Star to The Fields through the first ripe iron harvest. **Next:** During the next pack playtest, follow Star Grit in The Fields and right-click ripe Iron Seeds.
 

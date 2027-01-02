@@ -24,7 +24,7 @@ def chemicals(elements: list[dict], compounds: dict[str, dict]) -> dict[str, lis
 
 def chemical_form(path: str, substances: dict[str, list[str]]) -> list[str] | None:
     if path.endswith("_lamp_block") and path[:-11] in substances:
-        return merge(substances[path[:-11]], ["Si", "O", "Cu"])
+        return merge(substances[path[:-11]], ["Si", "O"])
     return substances.get(path) or substances.get(re.sub(
         r"_(?:metal_block|block|dust|plate|nugget|ingot|bucket|gas|fluid|liquid)$", "", path))
 

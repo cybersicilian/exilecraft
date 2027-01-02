@@ -122,6 +122,9 @@
     "H": "4000",
     "O": "2000"
   },
+  "alexscaves:uranium_rod": {
+    "U": "512"
+  },
   "alloyed:steel_block": {
     "Fe": "9216",
     "C": "9216"
@@ -133,6 +136,10 @@
   "alloyed:steel_nugget": {
     "Fe": "1024/9",
     "C": "1024/9"
+  },
+  "alloyed:steel_sheet": {
+    "Fe": "1024",
+    "C": "1024"
   },
   "alpinewhispers:arolla_pine_fence": {
     "C": "384",
@@ -739,14 +746,45 @@
     "H": "3920",
     "O": "1960"
   },
+  "celestech:copper_dust": {
+    "Cu": "1024"
+  },
+  "celestech:gold_dust": {
+    "Au": "8192"
+  },
+  "celestech:iridium_plate": {
+    "Ir": "1024"
+  },
+  "celestech:iron_dust": {
+    "Fe": "1024"
+  },
+  "celestech:lithium_dust": {
+    "Li": "1024"
+  },
+  "celestech:lithium_ingot": {
+    "Li": "1024"
+  },
+  "celestech:nickel_dust": {
+    "Ni": "4096"
+  },
   "celestech:nickel_ingot": {
+    "Ni": "4096"
+  },
+  "celestech:nickel_plate": {
     "Ni": "4096"
   },
   "celestech:steel_ingot": {
     "Fe": "1024",
     "C": "1024"
   },
+  "celestech:steel_plate": {
+    "Fe": "1024",
+    "C": "1024"
+  },
   "celestech:titanium_ingot": {
+    "Ti": "32768"
+  },
+  "celestech:titanium_plate": {
     "Ti": "32768"
   },
   "cgs:lead_block": {
@@ -770,14 +808,774 @@
     "Fe": "1024/9",
     "C": "1024/9"
   },
+  "cgs:steel_sheet": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "chemlib:acetic_acid": {
+    "C": "2",
+    "H": "4",
+    "O": "2"
+  },
+  "chemlib:acetic_acid_bucket": {
+    "C": "2000",
+    "H": "4000",
+    "O": "2000",
+    "Fe": "3072"
+  },
+  "chemlib:acetylene": {
+    "C": "2",
+    "H": "2"
+  },
+  "chemlib:acetylene_bucket": {
+    "C": "2000",
+    "H": "2000",
+    "Fe": "3072"
+  },
+  "chemlib:acetylsalicylic_acid": {
+    "C": "9",
+    "H": "8",
+    "O": "4"
+  },
+  "chemlib:acetylsalicylic_acid_dust": {
+    "C": "9",
+    "H": "8",
+    "O": "4"
+  },
+  "chemlib:actinium": {
+    "Ac": "1"
+  },
+  "chemlib:actinium_dust": {
+    "Ac": "1024"
+  },
+  "chemlib:actinium_ingot": {
+    "Ac": "1024"
+  },
+  "chemlib:actinium_metal_block": {
+    "Ac": "9216"
+  },
+  "chemlib:actinium_nugget": {
+    "Ac": "1024/9"
+  },
+  "chemlib:actinium_plate": {
+    "Ac": "1024"
+  },
+  "chemlib:aluminum": {
+    "Al": "1"
+  },
+  "chemlib:aluminum_dust": {
+    "Al": "16384"
+  },
+  "chemlib:aluminum_hydroxide": {
+    "Al": "1",
+    "O": "3",
+    "H": "3"
+  },
+  "chemlib:aluminum_hydroxide_dust": {
+    "Al": "1",
+    "O": "3",
+    "H": "3"
+  },
   "chemlib:aluminum_ingot": {
     "Al": "16384"
   },
   "chemlib:aluminum_metal_block": {
     "Al": "147456"
   },
+  "chemlib:aluminum_nitrate": {
+    "Al": "1",
+    "N": "3",
+    "O": "9"
+  },
+  "chemlib:aluminum_nitrate_dust": {
+    "Al": "1",
+    "N": "3",
+    "O": "9"
+  },
   "chemlib:aluminum_nugget": {
     "Al": "16384/9"
+  },
+  "chemlib:aluminum_oxide": {
+    "Al": "2",
+    "O": "3"
+  },
+  "chemlib:aluminum_oxide_dust": {
+    "Al": "2",
+    "O": "3"
+  },
+  "chemlib:aluminum_plate": {
+    "Al": "16384"
+  },
+  "chemlib:americium": {
+    "Am": "1"
+  },
+  "chemlib:amide": {
+    "N": "1",
+    "H": "2"
+  },
+  "chemlib:amide_dust": {
+    "N": "1",
+    "H": "2"
+  },
+  "chemlib:ammonia": {
+    "N": "1",
+    "H": "3"
+  },
+  "chemlib:ammonia_bucket": {
+    "N": "1000",
+    "H": "3000",
+    "Fe": "3072"
+  },
+  "chemlib:ammonium": {
+    "N": "1",
+    "H": "4"
+  },
+  "chemlib:ammonium_bucket": {
+    "N": "1000",
+    "H": "4000",
+    "Fe": "3072"
+  },
+  "chemlib:ammonium_chloride": {
+    "N": "1",
+    "H": "4",
+    "Cl": "1"
+  },
+  "chemlib:ammonium_chloride_dust": {
+    "N": "1",
+    "H": "4",
+    "Cl": "1"
+  },
+  "chemlib:antimony": {
+    "Sb": "1"
+  },
+  "chemlib:antimony_dust": {
+    "Sb": "1"
+  },
+  "chemlib:antimony_trioxide": {
+    "Sb": "2",
+    "O": "3"
+  },
+  "chemlib:antimony_trioxide_dust": {
+    "Sb": "2",
+    "O": "3"
+  },
+  "chemlib:antimony_trisulfide": {
+    "Sb": "2",
+    "S": "3"
+  },
+  "chemlib:antimony_trisulfide_dust": {
+    "Sb": "2",
+    "S": "3"
+  },
+  "chemlib:argon": {
+    "Ar": "1"
+  },
+  "chemlib:argon_bucket": {
+    "Ar": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:argon_lamp_block": {
+    "Ar": "5",
+    "Si": "4096",
+    "O": "8192"
+  },
+  "chemlib:arsenic": {
+    "As": "1"
+  },
+  "chemlib:arsenic_dust": {
+    "As": "1"
+  },
+  "chemlib:arsenic_sulfide": {
+    "As": "4",
+    "S": "4"
+  },
+  "chemlib:astatine": {
+    "At": "1"
+  },
+  "chemlib:astatine_dust": {
+    "At": "1"
+  },
+  "chemlib:barium": {
+    "Ba": "1"
+  },
+  "chemlib:barium_carbonate": {
+    "Ba": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:barium_carbonate_dust": {
+    "Ba": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:barium_chloride": {
+    "Ba": "1",
+    "Cl": "2"
+  },
+  "chemlib:barium_chloride_dust": {
+    "Ba": "1",
+    "Cl": "2"
+  },
+  "chemlib:barium_dust": {
+    "Ba": "1024"
+  },
+  "chemlib:barium_hydroxide": {
+    "Ba": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:barium_hydroxide_dust": {
+    "Ba": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:barium_ingot": {
+    "Ba": "1024"
+  },
+  "chemlib:barium_metal_block": {
+    "Ba": "9216"
+  },
+  "chemlib:barium_nitrate": {
+    "Ba": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:barium_nitrate_dust": {
+    "Ba": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:barium_nugget": {
+    "Ba": "1024/9"
+  },
+  "chemlib:barium_oxide": {
+    "Ba": "1",
+    "O": "1"
+  },
+  "chemlib:barium_oxide_dust": {
+    "Ba": "1",
+    "O": "1"
+  },
+  "chemlib:barium_plate": {
+    "Ba": "1024"
+  },
+  "chemlib:barium_sulfate": {
+    "Ba": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:barium_sulfide": {
+    "Ba": "1",
+    "S": "1"
+  },
+  "chemlib:barium_sulfide_dust": {
+    "Ba": "1",
+    "S": "1"
+  },
+  "chemlib:berkelium": {
+    "Bk": "1"
+  },
+  "chemlib:beryl": {
+    "Be": "3",
+    "Al": "2",
+    "Si": "6",
+    "O": "18"
+  },
+  "chemlib:beryl_dust": {
+    "Be": "3",
+    "Al": "2",
+    "Si": "6",
+    "O": "18"
+  },
+  "chemlib:beryllium": {
+    "Be": "1"
+  },
+  "chemlib:beryllium_carbonate": {
+    "Be": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:beryllium_carbonate_dust": {
+    "Be": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:beryllium_chloride": {
+    "Be": "1",
+    "Cl": "2"
+  },
+  "chemlib:beryllium_chloride_dust": {
+    "Be": "1",
+    "Cl": "2"
+  },
+  "chemlib:beryllium_dust": {
+    "Be": "1024"
+  },
+  "chemlib:beryllium_hydroxide": {
+    "Be": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:beryllium_hydroxide_dust": {
+    "Be": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:beryllium_ingot": {
+    "Be": "1024"
+  },
+  "chemlib:beryllium_metal_block": {
+    "Be": "9216"
+  },
+  "chemlib:beryllium_nitrate": {
+    "Be": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:beryllium_nitrate_dust": {
+    "Be": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:beryllium_nugget": {
+    "Be": "1024/9"
+  },
+  "chemlib:beryllium_oxide": {
+    "Be": "1",
+    "O": "1"
+  },
+  "chemlib:beryllium_oxide_dust": {
+    "Be": "1",
+    "O": "1"
+  },
+  "chemlib:beryllium_plate": {
+    "Be": "1024"
+  },
+  "chemlib:beryllium_sulfate": {
+    "Be": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:beryllium_sulfate_dust": {
+    "Be": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:beta_carotene": {
+    "C": "40",
+    "H": "56"
+  },
+  "chemlib:beta_carotene_dust": {
+    "C": "40",
+    "H": "56"
+  },
+  "chemlib:bismuth": {
+    "Bi": "1"
+  },
+  "chemlib:bismuth_dust": {
+    "Bi": "1024"
+  },
+  "chemlib:bismuth_ingot": {
+    "Bi": "1024"
+  },
+  "chemlib:bismuth_metal_block": {
+    "Bi": "9216"
+  },
+  "chemlib:bismuth_nugget": {
+    "Bi": "1024/9"
+  },
+  "chemlib:bismuth_plate": {
+    "Bi": "1024"
+  },
+  "chemlib:bohrium": {
+    "Bh": "1"
+  },
+  "chemlib:boron": {
+    "B": "1"
+  },
+  "chemlib:boron_dust": {
+    "B": "1"
+  },
+  "chemlib:bromine": {
+    "Br": "1"
+  },
+  "chemlib:bromine_bucket": {
+    "Br": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:butane": {
+    "C": "4",
+    "H": "10"
+  },
+  "chemlib:butane_bucket": {
+    "C": "4000",
+    "H": "10000",
+    "Fe": "3072"
+  },
+  "chemlib:cadmium": {
+    "Cd": "1"
+  },
+  "chemlib:cadmium_carbonate": {
+    "Cd": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:cadmium_carbonate_dust": {
+    "Cd": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:cadmium_dust": {
+    "Cd": "1024"
+  },
+  "chemlib:cadmium_hydroxide": {
+    "Cd": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:cadmium_hydroxide_dust": {
+    "Cd": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:cadmium_ingot": {
+    "Cd": "1024"
+  },
+  "chemlib:cadmium_metal_block": {
+    "Cd": "9216"
+  },
+  "chemlib:cadmium_nitrate": {
+    "Cd": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:cadmium_nitrate_dust": {
+    "Cd": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:cadmium_nugget": {
+    "Cd": "1024/9"
+  },
+  "chemlib:cadmium_plate": {
+    "Cd": "1024"
+  },
+  "chemlib:cadmium_sulfate": {
+    "Cd": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:cadmium_sulfate_dust": {
+    "Cd": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:cadmium_sulfide": {
+    "Cd": "1",
+    "S": "1"
+  },
+  "chemlib:cadmium_sulfide_dust": {
+    "Cd": "1",
+    "S": "1"
+  },
+  "chemlib:caffeine": {
+    "C": "8",
+    "H": "10",
+    "N": "4",
+    "O": "2"
+  },
+  "chemlib:caffeine_dust": {
+    "C": "8",
+    "H": "10",
+    "N": "4",
+    "O": "2"
+  },
+  "chemlib:calcium": {
+    "Ca": "1"
+  },
+  "chemlib:calcium_carbonate": {
+    "Ca": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:calcium_carbonate_dust": {
+    "Ca": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:calcium_chloride": {
+    "Ca": "1",
+    "Cl": "2"
+  },
+  "chemlib:calcium_chloride_dust": {
+    "Ca": "1",
+    "Cl": "2"
+  },
+  "chemlib:calcium_dust": {
+    "Ca": "1024"
+  },
+  "chemlib:calcium_hydroxide": {
+    "Ca": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:calcium_hydroxide_dust": {
+    "Ca": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:calcium_ingot": {
+    "Ca": "1024"
+  },
+  "chemlib:calcium_metal_block": {
+    "Ca": "9216"
+  },
+  "chemlib:calcium_nitrate": {
+    "Ca": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:calcium_nitrate_dust": {
+    "Ca": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:calcium_nugget": {
+    "Ca": "1024/9"
+  },
+  "chemlib:calcium_oxide": {
+    "Ca": "1",
+    "O": "1"
+  },
+  "chemlib:calcium_oxide_dust": {
+    "Ca": "1",
+    "O": "1"
+  },
+  "chemlib:calcium_plate": {
+    "Ca": "1024"
+  },
+  "chemlib:calcium_sulfate": {
+    "Ca": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:calcium_sulfate_dust": {
+    "Ca": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:calcium_sulfide": {
+    "Ca": "1",
+    "S": "1"
+  },
+  "chemlib:californium": {
+    "Cf": "1"
+  },
+  "chemlib:carbon": {
+    "C": "1"
+  },
+  "chemlib:carbon_dioxide": {
+    "C": "1",
+    "O": "2"
+  },
+  "chemlib:carbon_dioxide_bucket": {
+    "C": "1000",
+    "O": "2000",
+    "Fe": "3072"
+  },
+  "chemlib:carbon_disulfide": {
+    "C": "1",
+    "S": "2"
+  },
+  "chemlib:carbon_disulfide_bucket": {
+    "C": "1000",
+    "S": "2000",
+    "Fe": "3072"
+  },
+  "chemlib:carbon_dust": {
+    "C": "1"
+  },
+  "chemlib:carbon_monoxide": {
+    "C": "1",
+    "O": "1"
+  },
+  "chemlib:carbon_monoxide_bucket": {
+    "C": "1000",
+    "O": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:carbonate": {
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:carbonate_dust": {
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:cellulose": {
+    "C": "6",
+    "H": "10",
+    "O": "5"
+  },
+  "chemlib:cellulose_dust": {
+    "C": "6",
+    "H": "10",
+    "O": "5"
+  },
+  "chemlib:cerium": {
+    "Ce": "1"
+  },
+  "chemlib:cerium_dust": {
+    "Ce": "1024"
+  },
+  "chemlib:cerium_ingot": {
+    "Ce": "1024"
+  },
+  "chemlib:cerium_metal_block": {
+    "Ce": "9216"
+  },
+  "chemlib:cerium_nugget": {
+    "Ce": "1024/9"
+  },
+  "chemlib:cerium_plate": {
+    "Ce": "1024"
+  },
+  "chemlib:cesium": {
+    "Cs": "1"
+  },
+  "chemlib:cesium_carbonate": {
+    "Cs": "2",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:cesium_carbonate_dust": {
+    "Cs": "2",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:cesium_chloride": {
+    "Cs": "1",
+    "Cl": "1"
+  },
+  "chemlib:cesium_chloride_dust": {
+    "Cs": "1",
+    "Cl": "1"
+  },
+  "chemlib:cesium_dust": {
+    "Cs": "1024"
+  },
+  "chemlib:cesium_hydroxide": {
+    "Cs": "1",
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:cesium_hydroxide_dust": {
+    "Cs": "1",
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:cesium_ingot": {
+    "Cs": "1024"
+  },
+  "chemlib:cesium_metal_block": {
+    "Cs": "9216"
+  },
+  "chemlib:cesium_nitrate": {
+    "Cs": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:cesium_nitrate_dust": {
+    "Cs": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:cesium_nugget": {
+    "Cs": "1024/9"
+  },
+  "chemlib:cesium_plate": {
+    "Cs": "1024"
+  },
+  "chemlib:cesium_sulfate": {
+    "Cs": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:cesium_sulfate_dust": {
+    "Cs": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:chitin": {
+    "C": "8",
+    "H": "13",
+    "O": "5",
+    "N": "1"
+  },
+  "chemlib:chitin_dust": {
+    "C": "8",
+    "H": "13",
+    "O": "5",
+    "N": "1"
+  },
+  "chemlib:chlorine": {
+    "Cl": "1"
+  },
+  "chemlib:chlorine_bucket": {
+    "Cl": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:chromium": {
+    "Cr": "1"
+  },
+  "chemlib:chromium_dust": {
+    "Cr": "1024"
+  },
+  "chemlib:chromium_ingot": {
+    "Cr": "1024"
+  },
+  "chemlib:chromium_metal_block": {
+    "Cr": "9216"
+  },
+  "chemlib:chromium_nugget": {
+    "Cr": "1024/9"
+  },
+  "chemlib:chromium_oxide": {
+    "Cr": "2",
+    "O": "3"
+  },
+  "chemlib:chromium_oxide_dust": {
+    "Cr": "2",
+    "O": "3"
+  },
+  "chemlib:chromium_plate": {
+    "Cr": "1024"
+  },
+  "chemlib:cobalt": {
+    "Co": "1"
+  },
+  "chemlib:cobalt_aluminate": {
+    "Co": "1",
+    "Al": "2",
+    "O": "4"
+  },
+  "chemlib:cobalt_aluminate_dust": {
+    "Co": "1",
+    "Al": "2",
+    "O": "4"
+  },
+  "chemlib:cobalt_carbonate": {
+    "Co": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:cobalt_carbonate_dust": {
+    "Co": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:cobalt_dust": {
+    "Co": "8192"
   },
   "chemlib:cobalt_ingot": {
     "Co": "8192"
@@ -785,17 +1583,1004 @@
   "chemlib:cobalt_metal_block": {
     "Co": "73728"
   },
+  "chemlib:cobalt_nitrate": {
+    "Co": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:cobalt_nitrate_dust": {
+    "Co": "1",
+    "N": "2",
+    "O": "6"
+  },
   "chemlib:cobalt_nugget": {
     "Co": "8192/9"
+  },
+  "chemlib:cobalt_plate": {
+    "Co": "8192"
+  },
+  "chemlib:cobalt_sulfate": {
+    "Co": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:cobalt_sulfate_dust": {
+    "Co": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:copernicium": {
+    "Cn": "1"
+  },
+  "chemlib:copper": {
+    "Cu": "1"
+  },
+  "chemlib:copper_carbonate": {
+    "Cu": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:copper_carbonate_dust": {
+    "Cu": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:copper_chloride": {
+    "Cu": "1",
+    "Cl": "2"
+  },
+  "chemlib:copper_dust": {
+    "Cu": "1024"
+  },
+  "chemlib:copper_i_oxide": {
+    "Cu": "2",
+    "O": "1"
+  },
+  "chemlib:copper_i_oxide_dust": {
+    "Cu": "2",
+    "O": "1"
+  },
+  "chemlib:copper_i_sulfide": {
+    "Cu": "2",
+    "S": "1"
+  },
+  "chemlib:copper_i_sulfide_dust": {
+    "Cu": "2",
+    "S": "1"
+  },
+  "chemlib:copper_ii_hydroxide": {
+    "Cu": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:copper_ii_hydroxide_dust": {
+    "Cu": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:copper_ii_sulfate": {
+    "Cu": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:copper_ii_sulfate_dust": {
+    "Cu": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:copper_nitrate": {
+    "Cu": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:copper_nitrate_dust": {
+    "Cu": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:copper_plate": {
+    "Cu": "1024"
+  },
+  "chemlib:cucurbitacin": {
+    "C": "32",
+    "H": "44",
+    "O": "8"
+  },
+  "chemlib:cucurbitacin_dust": {
+    "C": "32",
+    "H": "44",
+    "O": "8"
+  },
+  "chemlib:curium": {
+    "Cm": "1"
+  },
+  "chemlib:darmstadtium": {
+    "Ds": "1"
+  },
+  "chemlib:diammonium_phosphate": {
+    "N": "2",
+    "H": "9",
+    "P": "1",
+    "O": "4"
+  },
+  "chemlib:diammonium_phosphate_dust": {
+    "N": "2",
+    "H": "9",
+    "P": "1",
+    "O": "4"
+  },
+  "chemlib:dubnium": {
+    "Db": "1"
+  },
+  "chemlib:dysprosium": {
+    "Dy": "1"
+  },
+  "chemlib:dysprosium_dust": {
+    "Dy": "1024"
+  },
+  "chemlib:dysprosium_ingot": {
+    "Dy": "1024"
+  },
+  "chemlib:dysprosium_metal_block": {
+    "Dy": "9216"
+  },
+  "chemlib:dysprosium_nugget": {
+    "Dy": "1024/9"
+  },
+  "chemlib:dysprosium_plate": {
+    "Dy": "1024"
+  },
+  "chemlib:einsteinium": {
+    "Es": "1"
+  },
+  "chemlib:epinephrine": {
+    "C": "9",
+    "H": "13",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:epinephrine_bucket": {
+    "C": "9000",
+    "H": "13000",
+    "N": "1000",
+    "O": "3000",
+    "Fe": "3072"
+  },
+  "chemlib:erbium": {
+    "Er": "1"
+  },
+  "chemlib:erbium_dust": {
+    "Er": "1024"
+  },
+  "chemlib:erbium_ingot": {
+    "Er": "1024"
+  },
+  "chemlib:erbium_metal_block": {
+    "Er": "9216"
+  },
+  "chemlib:erbium_nugget": {
+    "Er": "1024/9"
+  },
+  "chemlib:erbium_plate": {
+    "Er": "1024"
+  },
+  "chemlib:ethane": {
+    "C": "2",
+    "H": "6"
+  },
+  "chemlib:ethane_bucket": {
+    "C": "2000",
+    "H": "6000",
+    "Fe": "3072"
+  },
+  "chemlib:ethanol": {
+    "C": "2",
+    "H": "6",
+    "O": "1"
+  },
+  "chemlib:ethanol_bucket": {
+    "C": "2000",
+    "H": "6000",
+    "O": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:ethylene": {
+    "C": "2",
+    "H": "4"
+  },
+  "chemlib:ethylene_bucket": {
+    "C": "2000",
+    "H": "4000",
+    "Fe": "3072"
+  },
+  "chemlib:ethylene_fluid": {
+    "C": "2",
+    "H": "4"
+  },
+  "chemlib:europium": {
+    "Eu": "1"
+  },
+  "chemlib:europium_dust": {
+    "Eu": "1024"
+  },
+  "chemlib:europium_ingot": {
+    "Eu": "1024"
+  },
+  "chemlib:europium_metal_block": {
+    "Eu": "9216"
+  },
+  "chemlib:europium_nugget": {
+    "Eu": "1024/9"
+  },
+  "chemlib:europium_plate": {
+    "Eu": "1024"
+  },
+  "chemlib:fermium": {
+    "Fm": "1"
+  },
+  "chemlib:flerovium": {
+    "Fl": "1"
+  },
+  "chemlib:fluorine": {
+    "F": "1"
+  },
+  "chemlib:fluorine_bucket": {
+    "F": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:francium": {
+    "Fr": "1"
+  },
+  "chemlib:francium_dust": {
+    "Fr": "1024"
+  },
+  "chemlib:francium_ingot": {
+    "Fr": "1024"
+  },
+  "chemlib:francium_metal_block": {
+    "Fr": "9216"
+  },
+  "chemlib:francium_nugget": {
+    "Fr": "1024/9"
+  },
+  "chemlib:francium_plate": {
+    "Fr": "1024"
+  },
+  "chemlib:gadolinium": {
+    "Gd": "1"
+  },
+  "chemlib:gadolinium_dust": {
+    "Gd": "1024"
+  },
+  "chemlib:gadolinium_ingot": {
+    "Gd": "1024"
+  },
+  "chemlib:gadolinium_metal_block": {
+    "Gd": "9216"
+  },
+  "chemlib:gadolinium_nugget": {
+    "Gd": "1024/9"
+  },
+  "chemlib:gadolinium_plate": {
+    "Gd": "1024"
+  },
+  "chemlib:gallium": {
+    "Ga": "1"
+  },
+  "chemlib:gallium_dust": {
+    "Ga": "1024"
+  },
+  "chemlib:gallium_ingot": {
+    "Ga": "1024"
+  },
+  "chemlib:gallium_metal_block": {
+    "Ga": "9216"
+  },
+  "chemlib:gallium_nugget": {
+    "Ga": "1024/9"
+  },
+  "chemlib:gallium_plate": {
+    "Ga": "1024"
+  },
+  "chemlib:germanium": {
+    "Ge": "1"
+  },
+  "chemlib:germanium_dust": {
+    "Ge": "1"
+  },
+  "chemlib:gold": {
+    "Au": "1"
+  },
+  "chemlib:gold_dust": {
+    "Au": "8192"
+  },
+  "chemlib:gold_plate": {
+    "Au": "8192"
+  },
+  "chemlib:graphite": {
+    "C": "4"
+  },
+  "chemlib:graphite_dust": {
+    "C": "4"
+  },
+  "chemlib:hafnium": {
+    "Hf": "1"
+  },
+  "chemlib:hafnium_dust": {
+    "Hf": "1024"
+  },
+  "chemlib:hafnium_ingot": {
+    "Hf": "1024"
+  },
+  "chemlib:hafnium_metal_block": {
+    "Hf": "9216"
+  },
+  "chemlib:hafnium_nugget": {
+    "Hf": "1024/9"
+  },
+  "chemlib:hafnium_plate": {
+    "Hf": "1024"
+  },
+  "chemlib:han_purple": {
+    "Ba": "1",
+    "Cu": "1",
+    "Si": "2",
+    "O": "6"
+  },
+  "chemlib:hassium": {
+    "Hs": "1"
+  },
+  "chemlib:helium": {
+    "He": "1"
+  },
+  "chemlib:helium_bucket": {
+    "He": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:helium_lamp_block": {
+    "He": "5",
+    "Si": "4096",
+    "O": "8192"
+  },
+  "chemlib:hexane": {
+    "C": "6",
+    "H": "14"
+  },
+  "chemlib:hexane_bucket": {
+    "C": "6000",
+    "H": "14000",
+    "Fe": "3072"
+  },
+  "chemlib:holmium": {
+    "Ho": "1"
+  },
+  "chemlib:holmium_dust": {
+    "Ho": "1024"
+  },
+  "chemlib:holmium_ingot": {
+    "Ho": "1024"
+  },
+  "chemlib:holmium_metal_block": {
+    "Ho": "9216"
+  },
+  "chemlib:holmium_nugget": {
+    "Ho": "1024/9"
+  },
+  "chemlib:holmium_plate": {
+    "Ho": "1024"
+  },
+  "chemlib:hydrochloric_acid": {
+    "H": "1",
+    "Cl": "1"
+  },
+  "chemlib:hydrochloric_acid_bucket": {
+    "H": "1000",
+    "Cl": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:hydrogen": {
+    "H": "1"
+  },
+  "chemlib:hydrogen_bucket": {
+    "H": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:hydrogen_sulfide": {
+    "H": "2",
+    "S": "1"
+  },
+  "chemlib:hydrogen_sulfide_bucket": {
+    "H": "2000",
+    "S": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:hydroxide": {
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:hydroxide_dust": {
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:hydroxylapatite": {
+    "Ca": "5",
+    "P": "6",
+    "O": "26",
+    "H": "2"
+  },
+  "chemlib:indium": {
+    "In": "1"
+  },
+  "chemlib:indium_dust": {
+    "In": "1024"
+  },
+  "chemlib:indium_ingot": {
+    "In": "1024"
+  },
+  "chemlib:indium_metal_block": {
+    "In": "9216"
+  },
+  "chemlib:indium_nugget": {
+    "In": "1024/9"
+  },
+  "chemlib:indium_plate": {
+    "In": "1024"
+  },
+  "chemlib:iodine": {
+    "I": "1"
+  },
+  "chemlib:iodine_dust": {
+    "I": "1"
+  },
+  "chemlib:iridium": {
+    "Ir": "1"
+  },
+  "chemlib:iridium_dust": {
+    "Ir": "1024"
+  },
+  "chemlib:iridium_ingot": {
+    "Ir": "1024"
+  },
+  "chemlib:iridium_metal_block": {
+    "Ir": "9216"
+  },
+  "chemlib:iridium_nugget": {
+    "Ir": "1024/9"
+  },
+  "chemlib:iridium_plate": {
+    "Ir": "1024"
+  },
+  "chemlib:iron": {
+    "Fe": "1"
+  },
+  "chemlib:iron_carbonate": {
+    "Fe": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:iron_carbonate_dust": {
+    "Fe": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:iron_disulfide": {
+    "Fe": "1",
+    "S": "2"
+  },
+  "chemlib:iron_disulfide_dust": {
+    "Fe": "1",
+    "S": "2"
+  },
+  "chemlib:iron_dust": {
+    "Fe": "1024"
+  },
+  "chemlib:iron_ii_oxide": {
+    "Fe": "1",
+    "O": "1"
+  },
+  "chemlib:iron_ii_oxide_dust": {
+    "Fe": "1",
+    "O": "1"
+  },
+  "chemlib:iron_ii_sulfate": {
+    "Fe": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:iron_ii_sulfate_dust": {
+    "Fe": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:iron_iii_nitrate": {
+    "Fe": "1",
+    "N": "3",
+    "O": "9"
+  },
+  "chemlib:iron_iii_nitrate_dust": {
+    "Fe": "1",
+    "N": "3",
+    "O": "9"
+  },
+  "chemlib:iron_oxide": {
+    "Fe": "2",
+    "O": "3"
+  },
+  "chemlib:iron_oxide_dust": {
+    "Fe": "2",
+    "O": "3"
+  },
+  "chemlib:iron_plate": {
+    "Fe": "1024"
+  },
+  "chemlib:kaolinite": {
+    "Al": "2",
+    "O": "9",
+    "Si": "2",
+    "H": "4"
+  },
+  "chemlib:keratin": {
+    "N": "2",
+    "H": "54",
+    "C": "30",
+    "O": "34",
+    "S": "7"
+  },
+  "chemlib:keratin_dust": {
+    "N": "2",
+    "H": "54",
+    "C": "30",
+    "O": "34",
+    "S": "7"
+  },
+  "chemlib:krypton": {
+    "Kr": "1"
+  },
+  "chemlib:krypton_bucket": {
+    "Kr": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:krypton_lamp_block": {
+    "Kr": "5",
+    "Si": "4096",
+    "O": "8192"
+  },
+  "chemlib:lanthanum": {
+    "La": "1"
+  },
+  "chemlib:lanthanum_dust": {
+    "La": "1024"
+  },
+  "chemlib:lanthanum_ingot": {
+    "La": "1024"
+  },
+  "chemlib:lanthanum_metal_block": {
+    "La": "9216"
+  },
+  "chemlib:lanthanum_nugget": {
+    "La": "1024/9"
+  },
+  "chemlib:lanthanum_plate": {
+    "La": "1024"
+  },
+  "chemlib:lawrencium": {
+    "Lr": "1"
+  },
+  "chemlib:lead": {
+    "Pb": "1"
+  },
+  "chemlib:lead_carbonate": {
+    "Pb": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:lead_carbonate_dust": {
+    "Pb": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:lead_dust": {
+    "Pb": "1024"
   },
   "chemlib:lead_ingot": {
     "Pb": "1024"
   },
+  "chemlib:lead_iodide": {
+    "Pb": "1",
+    "I": "2"
+  },
   "chemlib:lead_metal_block": {
     "Pb": "9216"
   },
+  "chemlib:lead_nitrate": {
+    "Pb": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:lead_nitrate_dust": {
+    "Pb": "1",
+    "N": "2",
+    "O": "6"
+  },
   "chemlib:lead_nugget": {
     "Pb": "1024/9"
+  },
+  "chemlib:lead_oxide": {
+    "Pb": "1",
+    "O": "1"
+  },
+  "chemlib:lead_oxide_dust": {
+    "Pb": "1",
+    "O": "1"
+  },
+  "chemlib:lead_plate": {
+    "Pb": "1024"
+  },
+  "chemlib:lead_sulfate": {
+    "Pb": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:lead_sulfate_dust": {
+    "Pb": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:lead_sulfide": {
+    "Pb": "1",
+    "S": "1"
+  },
+  "chemlib:lead_sulfide_dust": {
+    "Pb": "1",
+    "S": "1"
+  },
+  "chemlib:lithium": {
+    "Li": "1"
+  },
+  "chemlib:lithium_carbonate": {
+    "Li": "2",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:lithium_carbonate_dust": {
+    "Li": "2",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:lithium_chloride": {
+    "Li": "1",
+    "Cl": "1"
+  },
+  "chemlib:lithium_chloride_dust": {
+    "Li": "1",
+    "Cl": "1"
+  },
+  "chemlib:lithium_dust": {
+    "Li": "1024"
+  },
+  "chemlib:lithium_hydroxide": {
+    "Li": "1",
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:lithium_hydroxide_dust": {
+    "Li": "1",
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:lithium_ingot": {
+    "Li": "1024"
+  },
+  "chemlib:lithium_metal_block": {
+    "Li": "9216"
+  },
+  "chemlib:lithium_nitrate": {
+    "Li": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:lithium_nitrate_dust": {
+    "Li": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:lithium_nugget": {
+    "Li": "1024/9"
+  },
+  "chemlib:lithium_oxide": {
+    "Li": "2",
+    "O": "1"
+  },
+  "chemlib:lithium_oxide_dust": {
+    "Li": "2",
+    "O": "1"
+  },
+  "chemlib:lithium_plate": {
+    "Li": "1024"
+  },
+  "chemlib:lithium_sulfate": {
+    "Li": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:lithium_sulfate_dust": {
+    "Li": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:livermorium": {
+    "Lv": "1"
+  },
+  "chemlib:lutetium": {
+    "Lu": "1"
+  },
+  "chemlib:lutetium_dust": {
+    "Lu": "1024"
+  },
+  "chemlib:lutetium_ingot": {
+    "Lu": "1024"
+  },
+  "chemlib:lutetium_metal_block": {
+    "Lu": "9216"
+  },
+  "chemlib:lutetium_nugget": {
+    "Lu": "1024/9"
+  },
+  "chemlib:lutetium_plate": {
+    "Lu": "1024"
+  },
+  "chemlib:magnesium": {
+    "Mg": "1"
+  },
+  "chemlib:magnesium_carbonate": {
+    "Mg": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:magnesium_carbonate_dust": {
+    "Mg": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:magnesium_chloride": {
+    "Mg": "1",
+    "Cl": "2"
+  },
+  "chemlib:magnesium_chloride_dust": {
+    "Mg": "1",
+    "Cl": "2"
+  },
+  "chemlib:magnesium_dust": {
+    "Mg": "1024"
+  },
+  "chemlib:magnesium_hydroxide": {
+    "Mg": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:magnesium_hydroxide_dust": {
+    "Mg": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:magnesium_ingot": {
+    "Mg": "1024"
+  },
+  "chemlib:magnesium_metal_block": {
+    "Mg": "9216"
+  },
+  "chemlib:magnesium_nitrate": {
+    "Mg": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:magnesium_nitrate_dust": {
+    "Mg": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:magnesium_nugget": {
+    "Mg": "1024/9"
+  },
+  "chemlib:magnesium_oxide": {
+    "Mg": "1",
+    "O": "1"
+  },
+  "chemlib:magnesium_oxide_dust": {
+    "Mg": "1",
+    "O": "1"
+  },
+  "chemlib:magnesium_plate": {
+    "Mg": "1024"
+  },
+  "chemlib:magnesium_sulfate": {
+    "Mg": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:manganese": {
+    "Mn": "1"
+  },
+  "chemlib:manganese_carbonate": {
+    "Mn": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:manganese_carbonate_dust": {
+    "Mn": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:manganese_dust": {
+    "Mn": "1024"
+  },
+  "chemlib:manganese_hydroxide": {
+    "Mn": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:manganese_hydroxide_dust": {
+    "Mn": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:manganese_ingot": {
+    "Mn": "1024"
+  },
+  "chemlib:manganese_metal_block": {
+    "Mn": "9216"
+  },
+  "chemlib:manganese_nitrate": {
+    "Mn": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:manganese_nitrate_dust": {
+    "Mn": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:manganese_nugget": {
+    "Mn": "1024/9"
+  },
+  "chemlib:manganese_oxide": {
+    "Mn": "1",
+    "O": "2"
+  },
+  "chemlib:manganese_oxide_dust": {
+    "Mn": "1",
+    "O": "2"
+  },
+  "chemlib:manganese_plate": {
+    "Mn": "1024"
+  },
+  "chemlib:manganese_sulfate": {
+    "Mn": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:manganese_sulfate_dust": {
+    "Mn": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:meitnerium": {
+    "Mt": "1"
+  },
+  "chemlib:mendelevium": {
+    "Md": "1"
+  },
+  "chemlib:mercury": {
+    "Hg": "1"
+  },
+  "chemlib:mercury_bucket": {
+    "Hg": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:mercury_sulfide": {
+    "Hg": "1",
+    "S": "1"
+  },
+  "chemlib:mercury_sulfide_dust": {
+    "Hg": "1",
+    "S": "1"
+  },
+  "chemlib:methane": {
+    "C": "1",
+    "H": "4"
+  },
+  "chemlib:methane_bucket": {
+    "C": "1000",
+    "H": "4000",
+    "Fe": "3072"
+  },
+  "chemlib:molybdenum": {
+    "Mo": "1"
+  },
+  "chemlib:molybdenum_dust": {
+    "Mo": "1024"
+  },
+  "chemlib:molybdenum_ingot": {
+    "Mo": "1024"
+  },
+  "chemlib:molybdenum_metal_block": {
+    "Mo": "9216"
+  },
+  "chemlib:molybdenum_nugget": {
+    "Mo": "1024/9"
+  },
+  "chemlib:molybdenum_plate": {
+    "Mo": "1024"
+  },
+  "chemlib:moscovium": {
+    "Mc": "1"
+  },
+  "chemlib:mullite": {
+    "Al": "4",
+    "O": "8",
+    "Si": "1"
+  },
+  "chemlib:mullite_dust": {
+    "Al": "4",
+    "O": "8",
+    "Si": "1"
+  },
+  "chemlib:neodymium": {
+    "Nd": "1"
+  },
+  "chemlib:neodymium_dust": {
+    "Nd": "1024"
+  },
+  "chemlib:neodymium_ingot": {
+    "Nd": "1024"
+  },
+  "chemlib:neodymium_metal_block": {
+    "Nd": "9216"
+  },
+  "chemlib:neodymium_nugget": {
+    "Nd": "1024/9"
+  },
+  "chemlib:neodymium_plate": {
+    "Nd": "1024"
+  },
+  "chemlib:neon": {
+    "Ne": "1"
+  },
+  "chemlib:neon_bucket": {
+    "Ne": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:neon_lamp_block": {
+    "Ne": "5",
+    "Si": "4096",
+    "O": "8192"
+  },
+  "chemlib:neptunium": {
+    "Np": "1"
+  },
+  "chemlib:nickel": {
+    "Ni": "1"
+  },
+  "chemlib:nickel_carbonate": {
+    "Ni": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:nickel_carbonate_dust": {
+    "Ni": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:nickel_chloride": {
+    "Ni": "1",
+    "Cl": "2"
+  },
+  "chemlib:nickel_chloride_dust": {
+    "Ni": "1",
+    "Cl": "2"
+  },
+  "chemlib:nickel_dust": {
+    "Ni": "4096"
   },
   "chemlib:nickel_ingot": {
     "Ni": "4096"
@@ -803,8 +2588,124 @@
   "chemlib:nickel_metal_block": {
     "Ni": "36864"
   },
+  "chemlib:nickel_nitrate": {
+    "Ni": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:nickel_nitrate_dust": {
+    "Ni": "1",
+    "N": "2",
+    "O": "6"
+  },
   "chemlib:nickel_nugget": {
     "Ni": "4096/9"
+  },
+  "chemlib:nickel_oxide": {
+    "Ni": "1",
+    "O": "1"
+  },
+  "chemlib:nickel_oxide_dust": {
+    "Ni": "1",
+    "O": "1"
+  },
+  "chemlib:nickel_plate": {
+    "Ni": "4096"
+  },
+  "chemlib:nickel_sulfate": {
+    "Ni": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:nickel_sulfate_dust": {
+    "Ni": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:nickel_sulfide": {
+    "Ni": "1",
+    "S": "1"
+  },
+  "chemlib:nickel_sulfide_dust": {
+    "Ni": "1",
+    "S": "1"
+  },
+  "chemlib:nihonium": {
+    "Nh": "1"
+  },
+  "chemlib:niobium": {
+    "Nb": "1"
+  },
+  "chemlib:niobium_dust": {
+    "Nb": "1024"
+  },
+  "chemlib:niobium_ingot": {
+    "Nb": "1024"
+  },
+  "chemlib:niobium_metal_block": {
+    "Nb": "9216"
+  },
+  "chemlib:niobium_nugget": {
+    "Nb": "1024/9"
+  },
+  "chemlib:niobium_plate": {
+    "Nb": "1024"
+  },
+  "chemlib:nitrate": {
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:nitrate_dust": {
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:nitric_acid": {
+    "H": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:nitric_acid_bucket": {
+    "H": "1000",
+    "N": "1000",
+    "O": "3000",
+    "Fe": "3072"
+  },
+  "chemlib:nitric_oxide": {
+    "N": "1",
+    "O": "1"
+  },
+  "chemlib:nitric_oxide_bucket": {
+    "N": "1000",
+    "O": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:nitrogen": {
+    "N": "1"
+  },
+  "chemlib:nitrogen_bucket": {
+    "N": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:nitrogen_dioxide": {
+    "N": "1",
+    "O": "2"
+  },
+  "chemlib:nitrogen_dioxide_bucket": {
+    "N": "1000",
+    "O": "2000",
+    "Fe": "3072"
+  },
+  "chemlib:nobelium": {
+    "No": "1"
+  },
+  "chemlib:oganesson": {
+    "Og": "1"
+  },
+  "chemlib:osmium": {
+    "Os": "1"
+  },
+  "chemlib:osmium_dust": {
+    "Os": "16384"
   },
   "chemlib:osmium_ingot": {
     "Os": "16384"
@@ -815,6 +2716,78 @@
   "chemlib:osmium_nugget": {
     "Os": "16384/9"
   },
+  "chemlib:osmium_plate": {
+    "Os": "16384"
+  },
+  "chemlib:oxygen": {
+    "O": "1"
+  },
+  "chemlib:oxygen_bucket": {
+    "O": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:palladium": {
+    "Pd": "1"
+  },
+  "chemlib:palladium_dust": {
+    "Pd": "1024"
+  },
+  "chemlib:palladium_ingot": {
+    "Pd": "1024"
+  },
+  "chemlib:palladium_metal_block": {
+    "Pd": "9216"
+  },
+  "chemlib:palladium_nugget": {
+    "Pd": "1024/9"
+  },
+  "chemlib:palladium_plate": {
+    "Pd": "1024"
+  },
+  "chemlib:pentane": {
+    "C": "5",
+    "H": "12"
+  },
+  "chemlib:pentane_bucket": {
+    "C": "5000",
+    "H": "12000",
+    "Fe": "3072"
+  },
+  "chemlib:periodic_table": {
+    "C": "6",
+    "H": "18",
+    "O": "5"
+  },
+  "chemlib:phosphate": {
+    "P": "1",
+    "O": "4"
+  },
+  "chemlib:phosphate_dust": {
+    "P": "1",
+    "O": "4"
+  },
+  "chemlib:phosphoric_acid": {
+    "H": "3",
+    "P": "1",
+    "O": "4"
+  },
+  "chemlib:phosphoric_acid_dust": {
+    "H": "3",
+    "P": "1",
+    "O": "4"
+  },
+  "chemlib:phosphorus": {
+    "P": "1"
+  },
+  "chemlib:phosphorus_dust": {
+    "P": "1"
+  },
+  "chemlib:platinum": {
+    "Pt": "1"
+  },
+  "chemlib:platinum_dust": {
+    "Pt": "16384"
+  },
   "chemlib:platinum_ingot": {
     "Pt": "16384"
   },
@@ -823,6 +2796,435 @@
   },
   "chemlib:platinum_nugget": {
     "Pt": "16384/9"
+  },
+  "chemlib:platinum_plate": {
+    "Pt": "16384"
+  },
+  "chemlib:plutonium": {
+    "Pu": "1"
+  },
+  "chemlib:polonium": {
+    "Po": "1"
+  },
+  "chemlib:polonium_dust": {
+    "Po": "1024"
+  },
+  "chemlib:polonium_ingot": {
+    "Po": "1024"
+  },
+  "chemlib:polonium_metal_block": {
+    "Po": "9216"
+  },
+  "chemlib:polonium_nugget": {
+    "Po": "1024/9"
+  },
+  "chemlib:polonium_plate": {
+    "Po": "1024"
+  },
+  "chemlib:polyvinyl_chloride": {
+    "C": "2",
+    "H": "3",
+    "Cl": "1"
+  },
+  "chemlib:polyvinyl_chloride_dust": {
+    "C": "2",
+    "H": "3",
+    "Cl": "1"
+  },
+  "chemlib:polyvinyl_chloride_plate": {
+    "C": "2",
+    "H": "3",
+    "Cl": "1"
+  },
+  "chemlib:potassium": {
+    "K": "1"
+  },
+  "chemlib:potassium_carbonate": {
+    "K": "2",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:potassium_carbonate_dust": {
+    "K": "2",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:potassium_chloride": {
+    "K": "1",
+    "Cl": "1"
+  },
+  "chemlib:potassium_chloride_dust": {
+    "K": "1",
+    "Cl": "1"
+  },
+  "chemlib:potassium_cyanide": {
+    "K": "1",
+    "C": "1",
+    "N": "1"
+  },
+  "chemlib:potassium_cyanide_dust": {
+    "K": "1",
+    "C": "1",
+    "N": "1"
+  },
+  "chemlib:potassium_dichromate": {
+    "K": "2",
+    "Cr": "2",
+    "O": "7"
+  },
+  "chemlib:potassium_dust": {
+    "K": "1024"
+  },
+  "chemlib:potassium_ethyl_xanthate": {
+    "K": "1",
+    "C": "3",
+    "H": "5",
+    "Cl": "1",
+    "O": "1",
+    "S": "2"
+  },
+  "chemlib:potassium_ethyl_xanthate_dust": {
+    "K": "1",
+    "C": "3",
+    "H": "5",
+    "Cl": "1",
+    "O": "1",
+    "S": "2"
+  },
+  "chemlib:potassium_hydroxide": {
+    "K": "1",
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:potassium_hydroxide_dust": {
+    "K": "1",
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:potassium_ingot": {
+    "K": "1024"
+  },
+  "chemlib:potassium_metal_block": {
+    "K": "9216"
+  },
+  "chemlib:potassium_nitrate": {
+    "K": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:potassium_nitrate_dust": {
+    "K": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:potassium_nugget": {
+    "K": "1024/9"
+  },
+  "chemlib:potassium_oxide": {
+    "K": "2",
+    "O": "1"
+  },
+  "chemlib:potassium_oxide_dust": {
+    "K": "2",
+    "O": "1"
+  },
+  "chemlib:potassium_permanganate": {
+    "K": "1",
+    "Mn": "1",
+    "O": "4"
+  },
+  "chemlib:potassium_plate": {
+    "K": "1024"
+  },
+  "chemlib:potassium_sulfate": {
+    "K": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:potassium_sulfate_dust": {
+    "K": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:praseodymium": {
+    "Pr": "1"
+  },
+  "chemlib:praseodymium_dust": {
+    "Pr": "1024"
+  },
+  "chemlib:praseodymium_ingot": {
+    "Pr": "1024"
+  },
+  "chemlib:praseodymium_metal_block": {
+    "Pr": "9216"
+  },
+  "chemlib:praseodymium_nugget": {
+    "Pr": "1024/9"
+  },
+  "chemlib:praseodymium_plate": {
+    "Pr": "1024"
+  },
+  "chemlib:promethium": {
+    "Pm": "1"
+  },
+  "chemlib:propane": {
+    "C": "3",
+    "H": "8"
+  },
+  "chemlib:propane_bucket": {
+    "C": "3000",
+    "H": "8000",
+    "Fe": "3072"
+  },
+  "chemlib:protactinium": {
+    "Pa": "1"
+  },
+  "chemlib:protactinium_dust": {
+    "Pa": "1024"
+  },
+  "chemlib:protactinium_ingot": {
+    "Pa": "1024"
+  },
+  "chemlib:protactinium_metal_block": {
+    "Pa": "9216"
+  },
+  "chemlib:protactinium_nugget": {
+    "Pa": "1024/9"
+  },
+  "chemlib:protactinium_plate": {
+    "Pa": "1024"
+  },
+  "chemlib:protein": {
+    "N": "1",
+    "H": "7",
+    "C": "3",
+    "O": "2",
+    "S": "1"
+  },
+  "chemlib:radium": {
+    "Ra": "1"
+  },
+  "chemlib:radium_dust": {
+    "Ra": "1024"
+  },
+  "chemlib:radium_ingot": {
+    "Ra": "1024"
+  },
+  "chemlib:radium_metal_block": {
+    "Ra": "9216"
+  },
+  "chemlib:radium_nugget": {
+    "Ra": "1024/9"
+  },
+  "chemlib:radium_plate": {
+    "Ra": "1024"
+  },
+  "chemlib:radon": {
+    "Rn": "1"
+  },
+  "chemlib:radon_bucket": {
+    "Rn": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:radon_lamp_block": {
+    "Rn": "5",
+    "Si": "4096",
+    "O": "8192"
+  },
+  "chemlib:rhenium": {
+    "Re": "1"
+  },
+  "chemlib:rhenium_dust": {
+    "Re": "1024"
+  },
+  "chemlib:rhenium_ingot": {
+    "Re": "1024"
+  },
+  "chemlib:rhenium_metal_block": {
+    "Re": "9216"
+  },
+  "chemlib:rhenium_nugget": {
+    "Re": "1024/9"
+  },
+  "chemlib:rhenium_plate": {
+    "Re": "1024"
+  },
+  "chemlib:rhodium": {
+    "Rh": "1"
+  },
+  "chemlib:rhodium_dust": {
+    "Rh": "1024"
+  },
+  "chemlib:rhodium_ingot": {
+    "Rh": "1024"
+  },
+  "chemlib:rhodium_metal_block": {
+    "Rh": "9216"
+  },
+  "chemlib:rhodium_nugget": {
+    "Rh": "1024/9"
+  },
+  "chemlib:rhodium_plate": {
+    "Rh": "1024"
+  },
+  "chemlib:roentgenium": {
+    "Rg": "1"
+  },
+  "chemlib:rubidium": {
+    "Rb": "1"
+  },
+  "chemlib:rubidium_carbonate": {
+    "Rb": "2",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:rubidium_carbonate_dust": {
+    "Rb": "2",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:rubidium_chloride": {
+    "Rb": "1",
+    "Cl": "1"
+  },
+  "chemlib:rubidium_chloride_dust": {
+    "Rb": "1",
+    "Cl": "1"
+  },
+  "chemlib:rubidium_dust": {
+    "Rb": "1024"
+  },
+  "chemlib:rubidium_hydroxide": {
+    "Rb": "1",
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:rubidium_hydroxide_dust": {
+    "Rb": "1",
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:rubidium_ingot": {
+    "Rb": "1024"
+  },
+  "chemlib:rubidium_metal_block": {
+    "Rb": "9216"
+  },
+  "chemlib:rubidium_nitrate": {
+    "Rb": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:rubidium_nitrate_dust": {
+    "Rb": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:rubidium_nugget": {
+    "Rb": "1024/9"
+  },
+  "chemlib:rubidium_oxide": {
+    "Rb": "2",
+    "O": "1"
+  },
+  "chemlib:rubidium_oxide_dust": {
+    "Rb": "2",
+    "O": "1"
+  },
+  "chemlib:rubidium_plate": {
+    "Rb": "1024"
+  },
+  "chemlib:rubidium_sulfate": {
+    "Rb": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:rubidium_sulfate_dust": {
+    "Rb": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:ruthenium": {
+    "Ru": "1"
+  },
+  "chemlib:ruthenium_dust": {
+    "Ru": "1024"
+  },
+  "chemlib:ruthenium_ingot": {
+    "Ru": "1024"
+  },
+  "chemlib:ruthenium_metal_block": {
+    "Ru": "9216"
+  },
+  "chemlib:ruthenium_nugget": {
+    "Ru": "1024/9"
+  },
+  "chemlib:ruthenium_plate": {
+    "Ru": "1024"
+  },
+  "chemlib:rutherfordium": {
+    "Rf": "1"
+  },
+  "chemlib:samarium": {
+    "Sm": "1"
+  },
+  "chemlib:samarium_dust": {
+    "Sm": "1024"
+  },
+  "chemlib:samarium_ingot": {
+    "Sm": "1024"
+  },
+  "chemlib:samarium_metal_block": {
+    "Sm": "9216"
+  },
+  "chemlib:samarium_nugget": {
+    "Sm": "1024/9"
+  },
+  "chemlib:samarium_plate": {
+    "Sm": "1024"
+  },
+  "chemlib:scandium": {
+    "Sc": "1"
+  },
+  "chemlib:scandium_dust": {
+    "Sc": "1024"
+  },
+  "chemlib:scandium_ingot": {
+    "Sc": "1024"
+  },
+  "chemlib:scandium_metal_block": {
+    "Sc": "9216"
+  },
+  "chemlib:scandium_nugget": {
+    "Sc": "1024/9"
+  },
+  "chemlib:scandium_plate": {
+    "Sc": "1024"
+  },
+  "chemlib:seaborgium": {
+    "Sg": "1"
+  },
+  "chemlib:selenium": {
+    "Se": "1"
+  },
+  "chemlib:selenium_dust": {
+    "Se": "1"
+  },
+  "chemlib:silicon": {
+    "Si": "1"
+  },
+  "chemlib:silicon_dioxide": {
+    "Si": "1",
+    "O": "2"
+  },
+  "chemlib:silicon_dust": {
+    "Si": "1"
+  },
+  "chemlib:silver": {
+    "Ag": "1"
+  },
+  "chemlib:silver_dust": {
+    "Ag": "2048"
   },
   "chemlib:silver_ingot": {
     "Ag": "2048"
@@ -833,6 +3235,332 @@
   "chemlib:silver_nugget": {
     "Ag": "2048/9"
   },
+  "chemlib:silver_plate": {
+    "Ag": "2048"
+  },
+  "chemlib:sodium": {
+    "Na": "1"
+  },
+  "chemlib:sodium_bisulfate": {
+    "Na": "1",
+    "H": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:sodium_bisulfate_dust": {
+    "Na": "1",
+    "H": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:sodium_carbonate": {
+    "Na": "2",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:sodium_carbonate_dust": {
+    "Na": "2",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:sodium_chloride": {
+    "Na": "1",
+    "Cl": "1"
+  },
+  "chemlib:sodium_chloride_dust": {
+    "Na": "1",
+    "Cl": "1"
+  },
+  "chemlib:sodium_dust": {
+    "Na": "1024"
+  },
+  "chemlib:sodium_hydroxide": {
+    "Na": "1",
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:sodium_hydroxide_dust": {
+    "Na": "1",
+    "O": "1",
+    "H": "1"
+  },
+  "chemlib:sodium_ingot": {
+    "Na": "1024"
+  },
+  "chemlib:sodium_metal_block": {
+    "Na": "9216"
+  },
+  "chemlib:sodium_nitrate": {
+    "Na": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:sodium_nitrate_dust": {
+    "Na": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "chemlib:sodium_nugget": {
+    "Na": "1024/9"
+  },
+  "chemlib:sodium_oxide": {
+    "Na": "2",
+    "O": "1"
+  },
+  "chemlib:sodium_oxide_dust": {
+    "Na": "2",
+    "O": "1"
+  },
+  "chemlib:sodium_plate": {
+    "Na": "1024"
+  },
+  "chemlib:sodium_sulfate": {
+    "Na": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:sodium_sulfate_dust": {
+    "Na": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:starch": {
+    "C": "12",
+    "H": "20",
+    "O": "10"
+  },
+  "chemlib:starch_dust": {
+    "C": "12",
+    "H": "20",
+    "O": "10"
+  },
+  "chemlib:strontium": {
+    "Sr": "1"
+  },
+  "chemlib:strontium_carbonate": {
+    "Sr": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:strontium_carbonate_dust": {
+    "Sr": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:strontium_chloride": {
+    "Sr": "1",
+    "Cl": "2"
+  },
+  "chemlib:strontium_chloride_dust": {
+    "Sr": "1",
+    "Cl": "2"
+  },
+  "chemlib:strontium_dust": {
+    "Sr": "1024"
+  },
+  "chemlib:strontium_hydroxide": {
+    "Sr": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:strontium_hydroxide_dust": {
+    "Sr": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:strontium_ingot": {
+    "Sr": "1024"
+  },
+  "chemlib:strontium_metal_block": {
+    "Sr": "9216"
+  },
+  "chemlib:strontium_nitrate": {
+    "Sr": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:strontium_nitrate_dust": {
+    "Sr": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:strontium_nugget": {
+    "Sr": "1024/9"
+  },
+  "chemlib:strontium_oxide": {
+    "Sr": "1",
+    "O": "1"
+  },
+  "chemlib:strontium_oxide_dust": {
+    "Sr": "1",
+    "O": "1"
+  },
+  "chemlib:strontium_plate": {
+    "Sr": "1024"
+  },
+  "chemlib:strontium_sulfate": {
+    "Sr": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:strontium_sulfate_dust": {
+    "Sr": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:sucrose": {
+    "C": "12",
+    "H": "22",
+    "O": "11"
+  },
+  "chemlib:sucrose_dust": {
+    "C": "12",
+    "H": "22",
+    "O": "11"
+  },
+  "chemlib:sulfur": {
+    "S": "1"
+  },
+  "chemlib:sulfur_dioxide": {
+    "S": "1",
+    "O": "2"
+  },
+  "chemlib:sulfur_dioxide_bucket": {
+    "S": "1000",
+    "O": "2000",
+    "Fe": "3072"
+  },
+  "chemlib:sulfur_dust": {
+    "S": "1"
+  },
+  "chemlib:sulfur_trioxide": {
+    "S": "1",
+    "O": "3"
+  },
+  "chemlib:sulfur_trioxide_bucket": {
+    "S": "1000",
+    "O": "3000",
+    "Fe": "3072"
+  },
+  "chemlib:sulfuric_acid": {
+    "H": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:sulfuric_acid_bucket": {
+    "H": "2000",
+    "S": "1000",
+    "O": "4000",
+    "Fe": "3072"
+  },
+  "chemlib:tantalum": {
+    "Ta": "1"
+  },
+  "chemlib:tantalum_dust": {
+    "Ta": "1024"
+  },
+  "chemlib:tantalum_ingot": {
+    "Ta": "1024"
+  },
+  "chemlib:tantalum_metal_block": {
+    "Ta": "9216"
+  },
+  "chemlib:tantalum_nugget": {
+    "Ta": "1024/9"
+  },
+  "chemlib:tantalum_plate": {
+    "Ta": "1024"
+  },
+  "chemlib:technetium": {
+    "Tc": "1"
+  },
+  "chemlib:tellurium": {
+    "Te": "1"
+  },
+  "chemlib:tellurium_dust": {
+    "Te": "1"
+  },
+  "chemlib:tennessine": {
+    "Ts": "1"
+  },
+  "chemlib:terbium": {
+    "Tb": "1"
+  },
+  "chemlib:terbium_dust": {
+    "Tb": "1024"
+  },
+  "chemlib:terbium_ingot": {
+    "Tb": "1024"
+  },
+  "chemlib:terbium_metal_block": {
+    "Tb": "9216"
+  },
+  "chemlib:terbium_nugget": {
+    "Tb": "1024/9"
+  },
+  "chemlib:terbium_plate": {
+    "Tb": "1024"
+  },
+  "chemlib:thallium": {
+    "Tl": "1"
+  },
+  "chemlib:thallium_dust": {
+    "Tl": "1024"
+  },
+  "chemlib:thallium_ingot": {
+    "Tl": "1024"
+  },
+  "chemlib:thallium_metal_block": {
+    "Tl": "9216"
+  },
+  "chemlib:thallium_nugget": {
+    "Tl": "1024/9"
+  },
+  "chemlib:thallium_plate": {
+    "Tl": "1024"
+  },
+  "chemlib:thorium": {
+    "Th": "1"
+  },
+  "chemlib:thorium_dust": {
+    "Th": "1024"
+  },
+  "chemlib:thorium_ingot": {
+    "Th": "1024"
+  },
+  "chemlib:thorium_metal_block": {
+    "Th": "9216"
+  },
+  "chemlib:thorium_nugget": {
+    "Th": "1024/9"
+  },
+  "chemlib:thorium_plate": {
+    "Th": "1024"
+  },
+  "chemlib:thulium": {
+    "Tm": "1"
+  },
+  "chemlib:thulium_dust": {
+    "Tm": "1024"
+  },
+  "chemlib:thulium_ingot": {
+    "Tm": "1024"
+  },
+  "chemlib:thulium_metal_block": {
+    "Tm": "9216"
+  },
+  "chemlib:thulium_nugget": {
+    "Tm": "1024/9"
+  },
+  "chemlib:thulium_plate": {
+    "Tm": "1024"
+  },
+  "chemlib:tin": {
+    "Sn": "1"
+  },
+  "chemlib:tin_dust": {
+    "Sn": "1024"
+  },
   "chemlib:tin_ingot": {
     "Sn": "1024"
   },
@@ -841,6 +3569,33 @@
   },
   "chemlib:tin_nugget": {
     "Sn": "1024/9"
+  },
+  "chemlib:tin_oxide": {
+    "Sn": "1",
+    "O": "2"
+  },
+  "chemlib:tin_oxide_dust": {
+    "Sn": "1",
+    "O": "2"
+  },
+  "chemlib:tin_plate": {
+    "Sn": "1024"
+  },
+  "chemlib:tin_sulfate": {
+    "Sn": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:tin_sulfate_dust": {
+    "Sn": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:titanium": {
+    "Ti": "1"
+  },
+  "chemlib:titanium_dust": {
+    "Ti": "32768"
   },
   "chemlib:titanium_ingot": {
     "Ti": "32768"
@@ -851,6 +3606,29 @@
   "chemlib:titanium_nugget": {
     "Ti": "32768/9"
   },
+  "chemlib:titanium_oxide": {
+    "Ti": "2",
+    "O": "3"
+  },
+  "chemlib:titanium_plate": {
+    "Ti": "32768"
+  },
+  "chemlib:triglyceride": {
+    "C": "18",
+    "H": "32",
+    "O": "2"
+  },
+  "chemlib:triglyceride_dust": {
+    "C": "18",
+    "H": "32",
+    "O": "2"
+  },
+  "chemlib:tungsten": {
+    "W": "1"
+  },
+  "chemlib:tungsten_dust": {
+    "W": "32768"
+  },
   "chemlib:tungsten_ingot": {
     "W": "32768"
   },
@@ -860,17 +3638,209 @@
   "chemlib:tungsten_nugget": {
     "W": "32768/9"
   },
+  "chemlib:tungsten_plate": {
+    "W": "32768"
+  },
+  "chemlib:uranium": {
+    "U": "1"
+  },
+  "chemlib:uranium_dust": {
+    "U": "1024"
+  },
+  "chemlib:uranium_ingot": {
+    "U": "1024"
+  },
+  "chemlib:uranium_metal_block": {
+    "U": "9216"
+  },
+  "chemlib:uranium_nugget": {
+    "U": "1024/9"
+  },
+  "chemlib:uranium_plate": {
+    "U": "1024"
+  },
+  "chemlib:urea": {
+    "C": "1",
+    "O": "1",
+    "N": "2",
+    "H": "4"
+  },
+  "chemlib:urea_dust": {
+    "C": "1",
+    "O": "1",
+    "N": "2",
+    "H": "4"
+  },
+  "chemlib:vanadium": {
+    "V": "1"
+  },
+  "chemlib:vanadium_dust": {
+    "V": "1024"
+  },
+  "chemlib:vanadium_ingot": {
+    "V": "1024"
+  },
+  "chemlib:vanadium_metal_block": {
+    "V": "9216"
+  },
+  "chemlib:vanadium_nugget": {
+    "V": "1024/9"
+  },
+  "chemlib:vanadium_plate": {
+    "V": "1024"
+  },
+  "chemlib:water": {
+    "H": "2",
+    "O": "1"
+  },
+  "chemlib:xenon": {
+    "Xe": "1"
+  },
+  "chemlib:xenon_bucket": {
+    "Xe": "1000",
+    "Fe": "3072"
+  },
+  "chemlib:xenon_lamp_block": {
+    "Xe": "5",
+    "Si": "4096",
+    "O": "8192"
+  },
+  "chemlib:ytterbium": {
+    "Yb": "1"
+  },
+  "chemlib:ytterbium_dust": {
+    "Yb": "1024"
+  },
+  "chemlib:ytterbium_ingot": {
+    "Yb": "1024"
+  },
+  "chemlib:ytterbium_metal_block": {
+    "Yb": "9216"
+  },
+  "chemlib:ytterbium_nugget": {
+    "Yb": "1024/9"
+  },
+  "chemlib:ytterbium_plate": {
+    "Yb": "1024"
+  },
+  "chemlib:yttrium": {
+    "Y": "1"
+  },
+  "chemlib:yttrium_dust": {
+    "Y": "1024"
+  },
+  "chemlib:yttrium_ingot": {
+    "Y": "1024"
+  },
+  "chemlib:yttrium_metal_block": {
+    "Y": "9216"
+  },
+  "chemlib:yttrium_nugget": {
+    "Y": "1024/9"
+  },
+  "chemlib:yttrium_plate": {
+    "Y": "1024"
+  },
+  "chemlib:zinc": {
+    "Zn": "1"
+  },
+  "chemlib:zinc_carbonate": {
+    "Zn": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:zinc_carbonate_dust": {
+    "Zn": "1",
+    "C": "1",
+    "O": "3"
+  },
+  "chemlib:zinc_dust": {
+    "Zn": "1024"
+  },
+  "chemlib:zinc_hydroxide": {
+    "Zn": "1",
+    "O": "2",
+    "H": "2"
+  },
+  "chemlib:zinc_hydroxide_dust": {
+    "Zn": "1",
+    "O": "2",
+    "H": "2"
+  },
   "chemlib:zinc_ingot": {
     "Zn": "1024"
   },
   "chemlib:zinc_metal_block": {
     "Zn": "9216"
   },
+  "chemlib:zinc_nitrate": {
+    "Zn": "1",
+    "N": "2",
+    "O": "6"
+  },
+  "chemlib:zinc_nitrate_dust": {
+    "Zn": "1",
+    "N": "2",
+    "O": "6"
+  },
   "chemlib:zinc_nugget": {
     "Zn": "1024/9"
   },
+  "chemlib:zinc_oxide": {
+    "Zn": "1",
+    "O": "1"
+  },
+  "chemlib:zinc_oxide_dust": {
+    "Zn": "1",
+    "O": "1"
+  },
+  "chemlib:zinc_plate": {
+    "Zn": "1024"
+  },
+  "chemlib:zinc_sulfate": {
+    "Zn": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:zinc_sulfate_dust": {
+    "Zn": "1",
+    "S": "1",
+    "O": "4"
+  },
+  "chemlib:zinc_sulfide": {
+    "Zn": "1",
+    "S": "1"
+  },
+  "chemlib:zinc_sulfide_dust": {
+    "Zn": "1",
+    "S": "1"
+  },
+  "chemlib:zirconium": {
+    "Zr": "1"
+  },
+  "chemlib:zirconium_dust": {
+    "Zr": "1024"
+  },
+  "chemlib:zirconium_ingot": {
+    "Zr": "1024"
+  },
+  "chemlib:zirconium_metal_block": {
+    "Zr": "9216"
+  },
+  "chemlib:zirconium_nugget": {
+    "Zr": "1024/9"
+  },
+  "chemlib:zirconium_plate": {
+    "Zr": "1024"
+  },
   "create:copper_nugget": {
     "Cu": "1024/9"
+  },
+  "create:copper_sheet": {
+    "Cu": "1024"
+  },
+  "create:iron_sheet": {
+    "Fe": "1024"
   },
   "create:zinc_block": {
     "Zn": "9216"
@@ -881,6 +3851,39 @@
   "create:zinc_nugget": {
     "Zn": "1024/9"
   },
+  "create_better_motors:copper_wire": {
+    "Cu": "512"
+  },
+  "create_better_motors:iron_wire": {
+    "Fe": "512"
+  },
+  "create_new_age:copper_wire": {
+    "Cu": "512"
+  },
+  "create_stats:copper_wire": {
+    "Cu": "512"
+  },
+  "createaddition:copper_rod": {
+    "Cu": "512"
+  },
+  "createaddition:copper_wire": {
+    "Cu": "512"
+  },
+  "createaddition:gold_rod": {
+    "Au": "4096"
+  },
+  "createaddition:gold_wire": {
+    "Au": "4096"
+  },
+  "createaddition:iron_rod": {
+    "Fe": "512"
+  },
+  "createaddition:iron_wire": {
+    "Fe": "512"
+  },
+  "createaddition:zinc_sheet": {
+    "Zn": "1024"
+  },
   "createbigcannons:steel_block": {
     "Fe": "9216",
     "C": "9216"
@@ -888,6 +3891,24 @@
   "createbigcannons:steel_ingot": {
     "Fe": "1024",
     "C": "1024"
+  },
+  "createcasing:zinc_sheet": {
+    "Zn": "1024"
+  },
+  "createchromaticreturn:polonium_nugget": {
+    "Po": "1024/9"
+  },
+  "createdeco:zinc_sheet": {
+    "Zn": "1024"
+  },
+  "createmetallurgy:copper_dust": {
+    "Cu": "1024"
+  },
+  "createmetallurgy:gold_dust": {
+    "Au": "8192"
+  },
+  "createmetallurgy:iron_dust": {
+    "Fe": "1024"
   },
   "createmetallurgy:steel_block": {
     "Fe": "9216",
@@ -900,11 +3921,23 @@
   "createmetallurgy:tungsten_block": {
     "W": "294912"
   },
+  "createmetallurgy:tungsten_dust": {
+    "W": "32768"
+  },
   "createmetallurgy:tungsten_ingot": {
     "W": "32768"
   },
   "createmetallurgy:tungsten_nugget": {
     "W": "32768/9"
+  },
+  "createmetallurgy:tungsten_sheet": {
+    "W": "32768"
+  },
+  "createmetallurgy:tungsten_wire": {
+    "W": "16384"
+  },
+  "createmetallurgy:zinc_dust": {
+    "Zn": "1024"
   },
   "createpropulsion:platinum_block": {
     "Pt": "147456"
@@ -914,6 +3947,9 @@
   },
   "createpropulsion:platinum_nugget": {
     "Pt": "16384/9"
+  },
+  "createpropulsion:platinum_sheet": {
+    "Pt": "16384"
   },
   "deeperdarker:bloom_fence": {
     "C": "384",
@@ -27060,6 +30096,9 @@
     "Si": "1536",
     "O": "6144"
   },
+  "exile_core:cobalt_rod": {
+    "Co": "4096"
+  },
   "exile_core:crock": {
     "Al": "1728",
     "Si": "1728",
@@ -27100,6 +30139,9 @@
     "Si": "352",
     "O": "1408"
   },
+  "exile_core:gold_dust": {
+    "Au": "8192"
+  },
   "exile_core:ingot_mould": {
     "Al": "1920",
     "Si": "1920",
@@ -27116,20 +30158,55 @@
     "O": "1536",
     "H": "256"
   },
+  "exile_core:lead_rod": {
+    "Pb": "512"
+  },
+  "exile_core:lead_wire": {
+    "Pb": "512"
+  },
+  "exile_core:nickel_wire": {
+    "Ni": "2048"
+  },
   "exile_core:pick_head_mould": {
     "Al": "1856",
     "Si": "1856",
     "O": "7424"
+  },
+  "exile_core:platinum_wire": {
+    "Pt": "8192"
   },
   "exile_core:roof_shingles": {
     "Al": "192",
     "Si": "192",
     "O": "768"
   },
+  "exile_core:silver_rod": {
+    "Ag": "1024"
+  },
+  "exile_core:silver_wire": {
+    "Ag": "1024"
+  },
+  "exile_core:steel_dust": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "exile_core:steel_rod": {
+    "Fe": "512",
+    "C": "512"
+  },
   "exile_core:storage_jar": {
     "Al": "2240",
     "Si": "2240",
     "O": "8960"
+  },
+  "exile_core:tin_dust": {
+    "Sn": "1024"
+  },
+  "exile_core:tin_rod": {
+    "Sn": "512"
+  },
+  "exile_core:tin_wire": {
+    "Sn": "512"
   },
   "exile_core:toilet": {
     "Al": "1696",
@@ -27225,6 +30302,15 @@
     "Si": "1696",
     "O": "7632",
     "H": "1696"
+  },
+  "exile_core:zinc_dust": {
+    "Zn": "1024"
+  },
+  "exile_core:zinc_rod": {
+    "Zn": "512"
+  },
+  "exile_core:zinc_wire": {
+    "Zn": "512"
   },
   "exile_wilderness:bayberry_fence": {
     "C": "384",
@@ -27746,8 +30832,155 @@
     "H": "3920",
     "O": "1960"
   },
+  "fluid/chemlib:acetic_acid": {
+    "C": "2",
+    "H": "4",
+    "O": "2"
+  },
+  "fluid/chemlib:acetylene": {
+    "C": "2",
+    "H": "2"
+  },
+  "fluid/chemlib:ammonia": {
+    "N": "1",
+    "H": "3"
+  },
+  "fluid/chemlib:ammonium": {
+    "N": "1",
+    "H": "4"
+  },
+  "fluid/chemlib:argon": {
+    "Ar": "1"
+  },
+  "fluid/chemlib:bromine": {
+    "Br": "1"
+  },
+  "fluid/chemlib:butane": {
+    "C": "4",
+    "H": "10"
+  },
+  "fluid/chemlib:carbon_dioxide": {
+    "C": "1",
+    "O": "2"
+  },
+  "fluid/chemlib:carbon_disulfide": {
+    "C": "1",
+    "S": "2"
+  },
+  "fluid/chemlib:carbon_monoxide": {
+    "C": "1",
+    "O": "1"
+  },
+  "fluid/chemlib:chlorine": {
+    "Cl": "1"
+  },
+  "fluid/chemlib:epinephrine": {
+    "C": "9",
+    "H": "13",
+    "N": "1",
+    "O": "3"
+  },
+  "fluid/chemlib:ethane": {
+    "C": "2",
+    "H": "6"
+  },
+  "fluid/chemlib:ethanol": {
+    "C": "2",
+    "H": "6",
+    "O": "1"
+  },
+  "fluid/chemlib:ethylene": {
+    "C": "2",
+    "H": "4"
+  },
+  "fluid/chemlib:fluorine": {
+    "F": "1"
+  },
+  "fluid/chemlib:helium": {
+    "He": "1"
+  },
+  "fluid/chemlib:hexane": {
+    "C": "6",
+    "H": "14"
+  },
+  "fluid/chemlib:hydrochloric_acid": {
+    "H": "1",
+    "Cl": "1"
+  },
+  "fluid/chemlib:hydrogen": {
+    "H": "1"
+  },
+  "fluid/chemlib:hydrogen_sulfide": {
+    "H": "2",
+    "S": "1"
+  },
+  "fluid/chemlib:krypton": {
+    "Kr": "1"
+  },
+  "fluid/chemlib:mercury": {
+    "Hg": "1"
+  },
+  "fluid/chemlib:methane": {
+    "C": "1",
+    "H": "4"
+  },
+  "fluid/chemlib:neon": {
+    "Ne": "1"
+  },
+  "fluid/chemlib:nitric_acid": {
+    "H": "1",
+    "N": "1",
+    "O": "3"
+  },
+  "fluid/chemlib:nitric_oxide": {
+    "N": "1",
+    "O": "1"
+  },
+  "fluid/chemlib:nitrogen": {
+    "N": "1"
+  },
+  "fluid/chemlib:nitrogen_dioxide": {
+    "N": "1",
+    "O": "2"
+  },
+  "fluid/chemlib:oxygen": {
+    "O": "1"
+  },
+  "fluid/chemlib:pentane": {
+    "C": "5",
+    "H": "12"
+  },
+  "fluid/chemlib:propane": {
+    "C": "3",
+    "H": "8"
+  },
+  "fluid/chemlib:radon": {
+    "Rn": "1"
+  },
+  "fluid/chemlib:sulfur_dioxide": {
+    "S": "1",
+    "O": "2"
+  },
+  "fluid/chemlib:sulfur_trioxide": {
+    "S": "1",
+    "O": "3"
+  },
+  "fluid/chemlib:sulfuric_acid": {
+    "H": "2",
+    "S": "1",
+    "O": "4"
+  },
+  "fluid/chemlib:xenon": {
+    "Xe": "1"
+  },
   "fluid/tconstruct:molten_aluminum": {
     "Al": "8192/45"
+  },
+  "fluid/tconstruct:molten_cadmium": {
+    "Cd": "512/45"
+  },
+  "fluid/tconstruct:molten_chromium": {
+    "Cr": "512/45"
   },
   "fluid/tconstruct:molten_cobalt": {
     "Co": "4096/45"
@@ -27785,6 +31018,9 @@
   },
   "fluid/tconstruct:molten_tungsten": {
     "W": "16384/45"
+  },
+  "fluid/tconstruct:molten_uranium": {
+    "U": "512/45"
   },
   "fluid/tconstruct:molten_zinc": {
     "Zn": "512/45"
@@ -28630,6 +31866,11 @@
     "Mg": "256",
     "Fe": "256"
   },
+  "minecraft:paper": {
+    "C": "6",
+    "H": "10",
+    "O": "5"
+  },
   "minecraft:quartz": {
     "Si": "1024",
     "O": "2048"
@@ -28764,6 +32005,16 @@
     "Si": "1024",
     "O": "4096"
   },
+  "minetorio:copper_plate": {
+    "Cu": "1024"
+  },
+  "minetorio:iron_plate": {
+    "Fe": "1024"
+  },
+  "minetorio:steel_plate": {
+    "Fe": "1024",
+    "C": "1024"
+  },
   "molten_metals:lead_ingot": {
     "Pb": "1024"
   },
@@ -28777,11 +32028,32 @@
   "molten_metals:tin_ingot": {
     "Sn": "1024"
   },
+  "neovitae:copper_dust": {
+    "Cu": "1024"
+  },
+  "neovitae:gold_dust": {
+    "Au": "8192"
+  },
+  "neovitae:iron_dust": {
+    "Fe": "1024"
+  },
+  "oritech:copper_dust": {
+    "Cu": "1024"
+  },
   "oritech:copper_nugget": {
     "Cu": "1024/9"
   },
+  "oritech:gold_dust": {
+    "Au": "8192"
+  },
+  "oritech:iron_dust": {
+    "Fe": "1024"
+  },
   "oritech:nickel_block": {
     "Ni": "36864"
+  },
+  "oritech:nickel_dust": {
+    "Ni": "4096"
   },
   "oritech:nickel_ingot": {
     "Ni": "4096"
@@ -28791,6 +32063,9 @@
   },
   "oritech:platinum_block": {
     "Pt": "147456"
+  },
+  "oritech:platinum_dust": {
+    "Pt": "16384"
   },
   "oritech:platinum_ingot": {
     "Pt": "16384"
@@ -28802,9 +32077,28 @@
     "Fe": "9216",
     "C": "9216"
   },
+  "oritech:steel_dust": {
+    "Fe": "1024",
+    "C": "1024"
+  },
   "oritech:steel_ingot": {
     "Fe": "1024",
     "C": "1024"
+  },
+  "oritech:uranium_dust": {
+    "U": "1024"
+  },
+  "pantographsandwires:copper_wire": {
+    "Cu": "512"
+  },
+  "pantographsandwires:iron_rod": {
+    "Fe": "512"
+  },
+  "powergrid:iron_wire": {
+    "Fe": "512"
+  },
+  "powergrid:zinc_sheet": {
+    "Zn": "1024"
   },
   "quark:ancient_fence": {
     "C": "384",
@@ -28846,6 +32140,12 @@
     "H": "4000",
     "O": "2000"
   },
+  "quark:iron_plate": {
+    "Fe": "1024"
+  },
+  "quark:iron_rod": {
+    "Fe": "512"
+  },
   "quark:stripped_ancient_log": {
     "C": "2352",
     "H": "3920",
@@ -28874,6 +32174,18 @@
   },
   "rocketnautics:titanium_nugget": {
     "Ti": "32768/9"
+  },
+  "rocketnautics:titanium_sheet": {
+    "Ti": "32768"
+  },
+  "satiscraftory:copper_sheet": {
+    "Cu": "1024"
+  },
+  "satiscraftory:iron_plate": {
+    "Fe": "1024"
+  },
+  "satiscraftory:iron_rod": {
+    "Fe": "512"
   },
   "spawn:date_fence": {
     "C": "384",
@@ -28945,6 +32257,9 @@
     "H": "3920",
     "O": "1960"
   },
+  "superbwarfare:copper_plate": {
+    "Cu": "1024"
+  },
   "superbwarfare:lead_block": {
     "Pb": "9216"
   },
@@ -28965,11 +32280,18 @@
     "Fe": "1024",
     "C": "1024"
   },
+  "superbwarfare:steel_plate": {
+    "Fe": "1024",
+    "C": "1024"
+  },
   "superbwarfare:tungsten_block": {
     "W": "294912"
   },
   "superbwarfare:tungsten_ingot": {
     "W": "32768"
+  },
+  "superbwarfare:tungsten_rod": {
+    "W": "16384"
   },
   "tconstruct:bloodshroom_fence": {
     "C": "384",
@@ -29027,6 +32349,14 @@
     "Fe": "3072",
     "Al": "1638400/9"
   },
+  "tconstruct:molten_cadmium_bucket": {
+    "Fe": "3072",
+    "Cd": "102400/9"
+  },
+  "tconstruct:molten_chromium_bucket": {
+    "Fe": "3072",
+    "Cr": "102400/9"
+  },
   "tconstruct:molten_cobalt_bucket": {
     "Fe": "3072",
     "Co": "819200/9"
@@ -29073,6 +32403,10 @@
   "tconstruct:molten_tungsten_bucket": {
     "Fe": "3072",
     "W": "3276800/9"
+  },
+  "tconstruct:molten_uranium_bucket": {
+    "Fe": "3072",
+    "U": "102400/9"
   },
   "tconstruct:molten_zinc_bucket": {
     "Fe": "3072",
@@ -29149,6 +32483,15 @@
   "tfmg:aluminum_nugget": {
     "Al": "16384/9"
   },
+  "tfmg:aluminum_sheet": {
+    "Al": "16384"
+  },
+  "tfmg:aluminum_wire": {
+    "Al": "8192"
+  },
+  "tfmg:copper_wire": {
+    "Cu": "512"
+  },
   "tfmg:lead_block": {
     "Pb": "9216"
   },
@@ -29158,6 +32501,18 @@
   "tfmg:lead_nugget": {
     "Pb": "1024/9"
   },
+  "tfmg:lead_sheet": {
+    "Pb": "1024"
+  },
+  "tfmg:lithium_block": {
+    "Li": "9216"
+  },
+  "tfmg:lithium_ingot": {
+    "Li": "1024"
+  },
+  "tfmg:lithium_nugget": {
+    "Li": "1024/9"
+  },
   "tfmg:nickel_block": {
     "Ni": "36864"
   },
@@ -29166,6 +32521,9 @@
   },
   "tfmg:nickel_nugget": {
     "Ni": "4096/9"
+  },
+  "tfmg:nickel_sheet": {
+    "Ni": "4096"
   },
   "tfmg:steel_block": {
     "Fe": "9216",

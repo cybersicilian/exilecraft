@@ -6,6 +6,7 @@ from pathlib import Path
 from balance import vector
 from pottery import pottery
 from timber import add_timber
+from substances import extend_metals, substances
 
 ASSETS = Path(__file__).resolve().parents[2] / "mods/exile-core/src/main/resources/assets/exile_core"
 
@@ -21,7 +22,8 @@ def compile_stock(assets):
         if name.endswith("_ingot"):
             metals[name[:-6]].append(bills[key])
     # Units from manufacturing/conservation.py. Unproven shapes stay unresolved.
-    forms = {"ingot": 90, "nugget": 10, "block": 810, "metal_block": 810}
+    extend_metals(metals, table["items"])
+    forms = {"plate": 90, "sheet": 90, "rod": 45, "wire": 45, "dust": 90, "ingot": 90, "nugget": 10, "block": 810, "metal_block": 810}
     for key, row in table["items"].items():
         name = key.split(":")[1]
         for metal, candidates in metals.items():
@@ -59,6 +61,7 @@ def compile_stock(assets):
                     full[s] = full.get(s, 0) + n * 1000
                 bills[key] = full
     bills.update(pottery(assets.parents[1] / "data/exile_core", bills["minecraft:clay_ball"]))
+    substances(bills, table["items"], metals)
     add_timber(bills, table["items"])
     return {k: {s: str(v) for s, v in row.items()} for k, row in sorted(bills.items())}
 
