@@ -36,3 +36,9 @@ One ice block represents one bucket of water. Packing uses nine blocks per step.
 Run `python3 -B tools/chemistry/capture_masonry.py SERVER-UNPACKED.jar` against the unpacked 1.21.1 server. Use `--write` to refresh the graph after review. Regenerate stock and run the chemistry tests. The graph checks the yield of each path including cuts from intermediate products. Runtime recipes can override these defaults and still need independent validation.
 
 Quantities are game units. Weathering preserves the copper substrate, wax splits with each cut, wool retains four strings, and carpet retains two thirds of a wool block. Concrete retains sand and gravel. Pigment and other unretained inputs can be lost. Bone meal models mineral and collagen together. Regional rock inclusions and fantasy minerals are modeled feedstocks.
+
+## Independent Recipe Choices
+
+For more than 256 combinations the audit checks the greatest possible surplus separately for each element. The cost of an ingredient is its full bill minus the container returned by that choice. Each slot can independently minimize this cost. Taking every possible drop gives the largest output since quantities are positive. This covers elements found only in returns. The reported indices identify distinct worst cases, not positions in the exhaustive list.
+
+Only use this reduction for independent choices with fixed results. Correlated inputs or mutually exclusive rolls need provider-specific handling. Every choice needs a nonempty bill, even if it never minimizes cost. Proposal generation still requires exhaustive branches and retains its size limit.

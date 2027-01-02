@@ -114,7 +114,68 @@ CREATE = {"create:" + k for k in ("crushing", "mixing", "compacting", "splashing
           "milling", "pressing", "cutting", "filling", "emptying", "haunting", "deploying")}
 
 
-def expand(row, tags, remainders):
+def returned(consumed, kind, remainders):
+    back = Counter()
+    for key, n in consumed.items():
+        if key in remainders:
+            if kind not in GRID:
+                raise Unsupported("machine container handling " + key)
+            for item, count in stack(remainders[key]).items():
+                back[item] += n * count
+    return back
+
+
+def witnesses(slots, drops, catalysts, kind, remainders, bills):
+    """Prove independent choices without enumerating their Cartesian product.
+
+    Every optional drop adds nonnegative quantities, so take all rolls. For
+    each element choose the least net payment in each slot independently.
+    This constructs a real worst case for that element, including returns.
+    Never use this reduction to infer quantities or for coupled choices.
+    """
+    output = sum((choices[-1] for choices in drops), Counter())
+    symbols = set()
+    priced = []
+    missing = set()
+    for slot in slots:
+        choices = []
+        for choice in slot:
+            back = returned(choice, kind, remainders)
+            cost = Counter()
+            for side, sign in ((choice, 1), (back, -1)):
+                for key, n in side.items():
+                    if not bills.get(key):
+                        missing.add(key)
+                        continue
+                    for symbol, amount in bills[key].items():
+                        cost[symbol] += sign * n * amount
+                        if sign < 0:
+                            symbols.add(symbol)
+            choices.append((choice, back, cost))
+        priced.append(choices)
+    for key in output.keys() | catalysts.keys():
+        if not bills.get(key):
+            missing.add(key)
+        else:
+            symbols.update(bills[key])
+    if missing:
+        raise MissingStock(sorted(missing))
+    seen = set()
+    for symbol in sorted(symbols):
+        indices = tuple(min(range(len(slot)), key=lambda i: slot[i][2][symbol]) for slot in priced)
+        if indices in seen:
+            continue
+        seen.add(indices)
+        selected = [slot[i] for slot, i in zip(priced, indices)]
+        yield Outcome(sum((x[0] for x in selected), Counter()), output,
+                      sum((x[1] for x in selected), Counter()), catalysts, Counter())
+
+
+class MissingStock(ValueError):
+    pass
+
+
+def expand(row, tags, remainders, *, audit_bills=None):
     kind = row["type"]
     common = "type category group show_notification "
     catalysts = Counter()
@@ -165,17 +226,15 @@ def expand(row, tags, remainders):
         raise Unsupported("missing inputs")
     slots = [options(x, tags) for x in raw]
     drops = list(outputs(results))
-    if prod(map(len, slots + drops)) > 65536:
+    size = prod(map(len, slots + drops))
+    if size > 256 and audit_bills is not None:
+        yield from witnesses(slots, drops, catalysts, kind, remainders, audit_bills)
+        return
+    if size > 65536:
         raise Unsupported("branch limit")
     for combo in product(*slots):
         consumed = sum(combo, Counter())
-        back = Counter()
-        for key, n in consumed.items():
-            if key in remainders:
-                if kind not in GRID:
-                    raise Unsupported("machine container handling " + key)
-                for item, count in stack(remainders[key]).items():
-                    back[item] += n * count
+        back = returned(consumed, kind, remainders)
         for branch in product(*drops):
             yield Outcome(consumed, sum(branch, Counter()), back, catalysts, Counter())
 
@@ -183,14 +242,17 @@ def expand(row, tags, remainders):
 def audit(recipes, bills, tags, remainders):
     for name, row in recipes.items():
         try:
-            for index, outcome in enumerate(expand(row, tags, remainders)):
-                missing = sorted(set().union(outcome.inputs, outcome.outputs, outcome.returns,
-                                             outcome.catalysts, outcome.waste) - bills.keys())
+            for index, outcome in enumerate(expand(row, tags, remainders, audit_bills=bills)):
+                required = set().union(outcome.inputs, outcome.outputs, outcome.returns,
+                                       outcome.catalysts, outcome.waste)
+                missing = sorted(k for k in required if not bills.get(k))
                 if missing:
                     yield name, index, "missing", missing
                     continue
                 delta = outcome.delta(bills)
                 if delta:
                     yield name, index, "unbalanced", delta
+        except MissingStock as err:
+            yield name, None, "missing", err.args[0]
         except (ValueError, TypeError, KeyError, AttributeError) as err:
             yield name, None, "unsupported", str(err)
