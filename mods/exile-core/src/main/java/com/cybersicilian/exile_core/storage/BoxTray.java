@@ -86,13 +86,17 @@ public final class BoxTray {
             box.setChanged();
         }
         BlockPos pos = box.getBlockPos();
+        boolean chest = box.getBlockState().getBlock() instanceof PackChestBlock;
         if (box.isEmpty()) {
+            if (chest) box.jog();
             Cue.no(player, pos, Why.EMPTY);
             return;
         }
         send(player, box, true);
-        player.level().playSound(null, pos, box.getBlockState().getBlock() instanceof StorageBoxBlock b && b.crate()
-                ? SoundEvents.BARREL_OPEN : SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 0.6f, 1f);
+        var sound = chest ? SoundEvents.CHEST_OPEN
+                : box.getBlockState().getBlock() instanceof StorageBoxBlock b && b.crate()
+                ? SoundEvents.BARREL_OPEN : SoundEvents.BUNDLE_INSERT;
+        player.level().playSound(null, pos, sound, SoundSource.BLOCKS, 0.6f, 1f);
         box.jog();
     }
 

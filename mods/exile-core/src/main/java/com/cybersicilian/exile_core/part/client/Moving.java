@@ -45,7 +45,13 @@ public record Moving(ModelResourceLocation model, int part, Drive drive, Motion 
          * something under it or takes it out ({@code PartState.pulse}).
          */
         static Drive lid(float stiff) {
-            Drive hinge = swing(stiff).through(Linkage.STOP);
+            return lid(stiff, (be, p, now) -> be.want(p));
+        }
+
+        /** A client-side target can hold the same hinge open while a player is using it. */
+        static Drive lid(float stiff, Drive target) {
+            Drive swing = (be, p, now) -> be.parts().swing(p, target.at(be, p, now), stiff, now);
+            Drive hinge = swing.through(Linkage.STOP);
             return (be, p, now) -> {
                 float dip = be.parts().pulse(p, 2, 0, 7, now), at = hinge.at(be, p, now);
                 return at + dip * Mth.clampedLerp(0.12f, -0.22f, at);   // shut, the hand lifts it a crack instead

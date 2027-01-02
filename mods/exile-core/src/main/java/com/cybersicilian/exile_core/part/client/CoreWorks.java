@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.part.client;
 
 import com.cybersicilian.exile_core.part.client.Moving.Linkage;
+import com.cybersicilian.exile_core.ui.client.board.WorldBoards;
 import com.cybersicilian.exile_core.defense.DefenseRegistry;
 import com.cybersicilian.exile_core.defense.ListeningDrumBlockEntity;
 import com.cybersicilian.exile_core.food.ExileFood;
@@ -84,11 +85,14 @@ public final class CoreWorks {
     static final List<Moving> AMMO_CRATE = List.of(
             part("ammo_crate", "lid", StorageBoxBlockEntity.LID, Drive.lid(0.45f), Motion.turn(1, 0, 0, 8, 10, 13, 0, 100)));
 
-    /** Each pack chest's lid (#3437), hinged at the back: lifts as you come near, as the ammo crate's does. */
+    /** Each pack chest's lid (#3437), hinged at the back: held open while anyone reads its tray. */
     static final java.util.Map<net.minecraft.world.level.block.Block, List<Moving>> CHEST_LIDS = new java.util.HashMap<>();
 
     private static List<Moving> chestLid(String wood) {
-        return List.of(part(wood + "_chest", "lid", StorageBoxBlockEntity.LID, Drive.lid(0.45f), Motion.turn(1, 0, 0, 8, 10, 15, 0, 95)));
+        Drive tray = (be, p, now) -> be instanceof StorageBoxBlockEntity box
+                && WorldBoards.standingAt(box.getBlockPos()) ? 1 : 0;
+        return List.of(part(wood + "_chest", "lid", StorageBoxBlockEntity.LID,
+                Drive.lid(0.45f, tray), Motion.turn(1, 0, 0, 8, 10, 15, 0, 95)));
     }
 
     static final List<Moving> WORK_CRATE = List.of(

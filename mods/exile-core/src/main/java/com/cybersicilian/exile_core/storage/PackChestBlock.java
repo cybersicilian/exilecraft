@@ -36,7 +36,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * model"): {@code <wood>_chest} for every wood, in place of {@code minecraft:chest}. Act 1 at the carpentry bench.
  * Items only, as every store; graded (#3436): Rough 9 slots to Masterwork 17, and its fittings show its grade
  * ({@link #GRADE}: cordage lashing, pegged, copper corners, iron bands, brass fittings). Its lid is a moving part that
- * lifts as you come near (part/client CoreWorks).
+ * stays up while anyone reads the tray (part/client CoreWorks).
  *
  * <p><b>Rigged</b> (in place of the trapped chest): a tripwire hook sneak-used on it rigs it, and opening it then sends
  * a short signal. One chest, one more verb, no second block.

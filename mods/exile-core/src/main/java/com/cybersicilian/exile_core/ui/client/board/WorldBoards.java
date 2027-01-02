@@ -74,6 +74,15 @@ public final class WorldBoards {
         return up != null && !up.folding() && up.board.pos().equals(pos) ? up.board : null;
     }
 
+    /** Includes other readers without making their boards interactive. */
+    public static boolean standingAt(BlockPos pos) {
+        if (at(pos) != null) return true;
+        for (StoodBoard other : BoardMirrors.all()) {
+            if (!other.folding() && other.board.pos().equals(pos)) return true;
+        }
+        return false;
+    }
+
     /** What hangs on the board changed in place. */
     public static void changed(WorldBoard board) {
         if (up == null || up.board != board) return;
