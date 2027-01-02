@@ -64,8 +64,19 @@ public final class CannonTrials extends SavedData {
         var server = level.getServer();
         if (Recurrence.running(server) || !Recurrence.hasWon(server) || !CannonData.get(server).charger(cradle).awake())
             return InteractionResult.FAIL;
+        return exchange(p, cradle, face, stack);
+    }
+
+    /** These checks also protect the independently owned sockets after a save and reload. */
+    InteractionResult exchange(ServerPlayer p, BlockPos cradle, Direction face, ItemStack stack) {
+        int bit = trial(face);
+        if (bit == 0 || !stack.isEmpty() && !INGOT.equals(BuiltInRegistries.ITEM.getKey(stack.getItem())))
+            return InteractionResult.FAIL;
+        var key = new Socket(cradle.immutable(), bit);
+        var old = fitted.get(key);
         if (old != null && !old.owner().equals(p.getUUID()) && !p.hasPermissions(2)) return InteractionResult.FAIL;
         if (old == null) {
+            if (stack.isEmpty()) return InteractionResult.FAIL;
             fitted.put(key, new Installation(p.getUUID(), stack.copyWithCount(1)));
             stack.shrink(1);
         } else if (stack.isEmpty()) {
@@ -73,7 +84,7 @@ public final class CannonTrials extends SavedData {
             p.getInventory().placeItemBackInInventory(old.ingot());
         } else return InteractionResult.FAIL;
         setDirty();
-        String trial = switch (bit) {
+        String trial = switch (key.trial()) {
             case RecurrenceTrials.PAIR -> "pair";
             case RecurrenceTrials.INHERIT -> "inherit";
             default -> "evolved";
@@ -81,7 +92,7 @@ public final class CannonTrials extends SavedData {
         p.displayClientMessage(Component.translatable("exile_frontier.recurrence.socket",
                 Component.translatable("exile_frontier.recurrence." + trial),
                 Component.translatable(old == null ? "exile_frontier.recurrence.fitted"
-                        : "exile_frontier.recurrence.removed"), RecurrenceTrials.reward(mask(cradle))), true);
+                        : "exile_frontier.recurrence.removed"), RecurrenceTrials.reward(mask(key.cradle()))), true);
         return InteractionResult.SUCCESS;
     }
 

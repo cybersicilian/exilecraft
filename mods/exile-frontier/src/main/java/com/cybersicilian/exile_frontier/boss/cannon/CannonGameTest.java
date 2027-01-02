@@ -127,6 +127,42 @@ public final class CannonGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void socketsRetainTheirOwnersAndRecoverOnce(GameTestHelper helper) {
+        var ingot = BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse("avaritia:infinity_ingot"));
+        if (ingot.isEmpty()) {
+            helper.succeed();
+            return;
+        }
+        var level = helper.getLevel();
+        var cradle = helper.absolutePos(new BlockPos(3, 2, 3));
+        var a = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(cradle.north()), "socket_a");
+        var b = TestPlayers.spawn(helper, Vec3.atBottomCenterOf(cradle.south()), "socket_b");
+        try {
+            var bank = new CannonTrials();
+            var first = new ItemStack(ingot.get(), 2);
+            var second = new ItemStack(ingot.get());
+            var west = net.minecraft.core.Direction.WEST;
+            var east = net.minecraft.core.Direction.EAST;
+            helper.assertTrue(bank.exchange(a, cradle, west, first).consumesAction() && first.getCount() == 1,
+                    "only one ingot enters a socket");
+            helper.assertFalse(bank.exchange(b, cradle, west, second).consumesAction(), "an occupied socket rejects a second ingot");
+            helper.assertTrue(bank.exchange(b, cradle, east, second).consumesAction() && second.isEmpty(), "second owner fits another socket");
+            var saved = bank.save(new net.minecraft.nbt.CompoundTag(), level.registryAccess());
+            var loaded = CannonTrials.load(saved, level.registryAccess());
+            helper.assertTrue(loaded.mask(cradle) == 5 && loaded.mask(cradle.east()) == 0, "only the original cradle remembers its challenges");
+            helper.assertFalse(loaded.exchange(b, cradle, west, ItemStack.EMPTY).consumesAction(), "the other owner cannot withdraw");
+            helper.assertTrue(loaded.exchange(a, cradle, west, ItemStack.EMPTY).consumesAction(), "the installer recovers the ingot");
+            helper.assertFalse(loaded.exchange(a, cradle, west, ItemStack.EMPTY).consumesAction(), "no duplicate recovery");
+            helper.assertTrue(loaded.exchange(b, cradle, east, ItemStack.EMPTY).consumesAction() && loaded.mask(cradle) == 0,
+                    "the final removal restores standard difficulty");
+        } finally {
+            TestPlayers.remove(a);
+            TestPlayers.remove(b);
+        }
+        helper.succeed();
+    }
+
     private static void buildCradle(ServerLevel level, BlockPos cradle) {
         level.setBlockAndUpdate(cradle.below(), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
         level.setBlockAndUpdate(cradle, Blocks.LODESTONE.defaultBlockState());

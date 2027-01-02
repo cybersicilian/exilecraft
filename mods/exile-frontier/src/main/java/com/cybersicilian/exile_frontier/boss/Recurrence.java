@@ -234,8 +234,8 @@ public final class Recurrence extends SavedData {
         }
         if (boss != null) {
             Entity e = level.getEntity(boss);
-            if (companion == null && (challenges & RecurrenceTrials.PAIR) != 0
-                    && LADDER.get(stage) != FrontierRegistries.ARCHON) {
+            if (e == null && !bossFell && !level.isPositionEntityTicking(stand())) return;
+            if (companion == null && (challenges & RecurrenceTrials.PAIR) != 0) {
                 summonCompanion(level);
                 return;
             }
@@ -246,6 +246,8 @@ public final class Recurrence extends SavedData {
                     summonCompanion(level);
                     return;
                 }
+                if ((challenges & RecurrenceTrials.INHERIT) != 0 && partner instanceof FrontierBoss fighter)
+                    InheritedMoves.tick(level, fighter, stage);
                 if (bossFell) return;
             }
             if (bossFell) {
@@ -316,7 +318,12 @@ public final class Recurrence extends SavedData {
         if (target != null) {
             mob.setTarget(target);
         }
-        level.addFreshEntity(mob);
+        if (!level.addFreshEntity(mob)) {
+            takeDownProps(level);
+            pause = 40;
+            setDirty();
+            return;
+        }
         boss = mob.getUUID();
         if ((challenges & RecurrenceTrials.PAIR) != 0) summonCompanion(level);
         setDirty();
@@ -372,6 +379,7 @@ public final class Recurrence extends SavedData {
         archon.getPersistentData().putBoolean(TAG, true);
         applyForm(archon);
         boss = archon.getUUID();
+        if ((challenges & RecurrenceTrials.PAIR) != 0) summonCompanion(level);
         setDirty();
     }
 
@@ -382,10 +390,12 @@ public final class Recurrence extends SavedData {
 
     /** The two airborne bosses need no additional floor props. A lost companion is replaced alone. */
     private void summonCompanion(ServerLevel level) {
-        Mob partner = (LADDER.get(stage) == FrontierRegistries.GALE_ORRERY
-                ? FrontierRegistries.TOLLING_RING : FrontierRegistries.GALE_ORRERY).get().create(level);
+        boolean ring = room != null || LADDER.get(stage) == FrontierRegistries.GALE_ORRERY;
+        Mob partner = (ring ? FrontierRegistries.TOLLING_RING : FrontierRegistries.GALE_ORRERY).get().create(level);
         if (partner == null) return;
-        partner.moveTo(arena.getX() + 8.5, arena.getY() + 14.0, arena.getZ() + 0.5, 90, 0);
+        BlockPos center = stand();
+        partner.moveTo(center.getX() + 8.5, center.getY() + (room == null ? 14.0 : 10.0), center.getZ() + 0.5, 90, 0);
+        if (!level.noCollision(partner, partner.getBoundingBox())) return;
         partner.getPersistentData().putBoolean(TAG, true);
         applyForm(partner);
         partner.setPersistenceRequired();

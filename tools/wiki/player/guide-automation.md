@@ -151,6 +151,12 @@ Wind Fulgurium Wire around Prismium. Insulate the pipes with coolant and resonan
 
 Fuse Starsteel, Adamant, Prometheum and Duratium singularities with Starfire-Tempered Alloy, a Resonance Insulator, Folded Space and a Recorded Matter Pattern. Seat the Artificial Singularity in the lodestone.
 
+## Challenge the Recurrence
+
+After your first win, crouch and fit Infinity Ingots into the awakened Stellar Cannon charger you use for a Starseed. The west face calls two bosses, the north face gives each later boss an inherited attack and the east face opens evolved forms. Recover the ingots with an empty hand between runs.
+
+A standard victory yields one Infinite Potential. One challenge yields two, two challenges yield three and all three yield five. Melt each reward and cast its 90 mB of Molten Infinity into one Infinity Ingot.
+
 ## Stabilize the Bearings
 
 Seat a Hundredcar Drawsteel Ingot and a Carbide Drill Head in the Catalytic Plant. Feed four Steel Ingots, 500 mB of Liquid Resonance and 48,000 FE per batch. Recover both tools when you change over. Roll the plates into races.
