@@ -1,0 +1,590 @@
+{
+  "ae2:silicon": {
+    "Si": "1024"
+  },
+  "alloyed:steel_block": {
+    "Fe": "9216",
+    "C": "9216"
+  },
+  "alloyed:steel_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "alloyed:steel_nugget": {
+    "Fe": "1024/9",
+    "C": "1024/9"
+  },
+  "celestech:nickel_ingot": {
+    "Ni": "4096"
+  },
+  "celestech:steel_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "celestech:titanium_ingot": {
+    "Ti": "32768"
+  },
+  "cgs:lead_block": {
+    "Pb": "9216"
+  },
+  "cgs:lead_ingot": {
+    "Pb": "1024"
+  },
+  "cgs:lead_nugget": {
+    "Pb": "1024/9"
+  },
+  "cgs:steel_block": {
+    "Fe": "9216",
+    "C": "9216"
+  },
+  "cgs:steel_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "cgs:steel_nugget": {
+    "Fe": "1024/9",
+    "C": "1024/9"
+  },
+  "chemlib:aluminum_ingot": {
+    "Al": "16384"
+  },
+  "chemlib:aluminum_metal_block": {
+    "Al": "147456"
+  },
+  "chemlib:aluminum_nugget": {
+    "Al": "16384/9"
+  },
+  "chemlib:cobalt_ingot": {
+    "Co": "8192"
+  },
+  "chemlib:cobalt_metal_block": {
+    "Co": "73728"
+  },
+  "chemlib:cobalt_nugget": {
+    "Co": "8192/9"
+  },
+  "chemlib:lead_ingot": {
+    "Pb": "1024"
+  },
+  "chemlib:lead_metal_block": {
+    "Pb": "9216"
+  },
+  "chemlib:lead_nugget": {
+    "Pb": "1024/9"
+  },
+  "chemlib:nickel_ingot": {
+    "Ni": "4096"
+  },
+  "chemlib:nickel_metal_block": {
+    "Ni": "36864"
+  },
+  "chemlib:nickel_nugget": {
+    "Ni": "4096/9"
+  },
+  "chemlib:osmium_ingot": {
+    "Os": "16384"
+  },
+  "chemlib:osmium_metal_block": {
+    "Os": "147456"
+  },
+  "chemlib:osmium_nugget": {
+    "Os": "16384/9"
+  },
+  "chemlib:platinum_ingot": {
+    "Pt": "16384"
+  },
+  "chemlib:platinum_metal_block": {
+    "Pt": "147456"
+  },
+  "chemlib:platinum_nugget": {
+    "Pt": "16384/9"
+  },
+  "chemlib:silver_ingot": {
+    "Ag": "2048"
+  },
+  "chemlib:silver_metal_block": {
+    "Ag": "18432"
+  },
+  "chemlib:silver_nugget": {
+    "Ag": "2048/9"
+  },
+  "chemlib:tin_ingot": {
+    "Sn": "1024"
+  },
+  "chemlib:tin_metal_block": {
+    "Sn": "9216"
+  },
+  "chemlib:tin_nugget": {
+    "Sn": "1024/9"
+  },
+  "chemlib:titanium_ingot": {
+    "Ti": "32768"
+  },
+  "chemlib:titanium_metal_block": {
+    "Ti": "294912"
+  },
+  "chemlib:titanium_nugget": {
+    "Ti": "32768/9"
+  },
+  "chemlib:tungsten_ingot": {
+    "W": "32768"
+  },
+  "chemlib:tungsten_metal_block": {
+    "W": "294912"
+  },
+  "chemlib:tungsten_nugget": {
+    "W": "32768/9"
+  },
+  "chemlib:zinc_ingot": {
+    "Zn": "1024"
+  },
+  "chemlib:zinc_metal_block": {
+    "Zn": "9216"
+  },
+  "chemlib:zinc_nugget": {
+    "Zn": "1024/9"
+  },
+  "create:copper_nugget": {
+    "Cu": "1024/9"
+  },
+  "create:zinc_block": {
+    "Zn": "9216"
+  },
+  "create:zinc_ingot": {
+    "Zn": "1024"
+  },
+  "create:zinc_nugget": {
+    "Zn": "1024/9"
+  },
+  "createbigcannons:steel_block": {
+    "Fe": "9216",
+    "C": "9216"
+  },
+  "createbigcannons:steel_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "createmetallurgy:steel_block": {
+    "Fe": "9216",
+    "C": "9216"
+  },
+  "createmetallurgy:steel_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "createmetallurgy:tungsten_block": {
+    "W": "294912"
+  },
+  "createmetallurgy:tungsten_ingot": {
+    "W": "32768"
+  },
+  "createmetallurgy:tungsten_nugget": {
+    "W": "32768/9"
+  },
+  "createpropulsion:platinum_block": {
+    "Pt": "147456"
+  },
+  "createpropulsion:platinum_ingot": {
+    "Pt": "16384"
+  },
+  "createpropulsion:platinum_nugget": {
+    "Pt": "16384/9"
+  },
+  "dustydecorations:copper_nugget": {
+    "Cu": "1024/9"
+  },
+  "fluid/tconstruct:molten_aluminum": {
+    "Al": "8192/45"
+  },
+  "fluid/tconstruct:molten_cobalt": {
+    "Co": "4096/45"
+  },
+  "fluid/tconstruct:molten_copper": {
+    "Cu": "512/45"
+  },
+  "fluid/tconstruct:molten_gold": {
+    "Au": "4096/45"
+  },
+  "fluid/tconstruct:molten_iron": {
+    "Fe": "512/45"
+  },
+  "fluid/tconstruct:molten_lead": {
+    "Pb": "512/45"
+  },
+  "fluid/tconstruct:molten_nickel": {
+    "Ni": "2048/45"
+  },
+  "fluid/tconstruct:molten_osmium": {
+    "Os": "8192/45"
+  },
+  "fluid/tconstruct:molten_platinum": {
+    "Pt": "8192/45"
+  },
+  "fluid/tconstruct:molten_silver": {
+    "Ag": "1024/45"
+  },
+  "fluid/tconstruct:molten_steel": {
+    "Fe": "512/45",
+    "C": "512/45"
+  },
+  "fluid/tconstruct:molten_tin": {
+    "Sn": "512/45"
+  },
+  "fluid/tconstruct:molten_tungsten": {
+    "W": "16384/45"
+  },
+  "fluid/tconstruct:molten_zinc": {
+    "Zn": "512/45"
+  },
+  "iceandfire:copper_block": {
+    "Cu": "9216"
+  },
+  "iceandfire:copper_ingot": {
+    "Cu": "1024"
+  },
+  "iceandfire:copper_nugget": {
+    "Cu": "1024/9"
+  },
+  "iceandfire:silver_block": {
+    "Ag": "18432"
+  },
+  "iceandfire:silver_ingot": {
+    "Ag": "2048"
+  },
+  "iceandfire:silver_nugget": {
+    "Ag": "2048/9"
+  },
+  "minecraft:amethyst_block": {
+    "Si": "4096",
+    "O": "8192",
+    "Fe": "256"
+  },
+  "minecraft:amethyst_shard": {
+    "Si": "1024",
+    "O": "2048",
+    "Fe": "64"
+  },
+  "minecraft:bucket": {
+    "Fe": "3072"
+  },
+  "minecraft:chain": {
+    "Fe": "11264/9"
+  },
+  "minecraft:charcoal": {
+    "C": "1024"
+  },
+  "minecraft:clay": {
+    "Al": "1024",
+    "Si": "1024",
+    "O": "4608",
+    "H": "1024"
+  },
+  "minecraft:clay_ball": {
+    "Al": "256",
+    "Si": "256",
+    "O": "1152",
+    "H": "256"
+  },
+  "minecraft:coal": {
+    "C": "1024",
+    "S": "16"
+  },
+  "minecraft:coal_block": {
+    "C": "9216",
+    "S": "144"
+  },
+  "minecraft:copper_block": {
+    "Cu": "9216"
+  },
+  "minecraft:copper_ingot": {
+    "Cu": "1024"
+  },
+  "minecraft:diamond": {
+    "C": "65536"
+  },
+  "minecraft:diamond_block": {
+    "C": "589824"
+  },
+  "minecraft:dirt": {
+    "Si": "128",
+    "O": "512",
+    "C": "128",
+    "H": "128",
+    "N": "32",
+    "P": "16",
+    "K": "16"
+  },
+  "minecraft:glass": {
+    "Si": "1024",
+    "O": "2048"
+  },
+  "minecraft:glass_bottle": {
+    "Si": "1024",
+    "O": "2048"
+  },
+  "minecraft:glass_pane": {
+    "Si": "256",
+    "O": "512"
+  },
+  "minecraft:gold_block": {
+    "Au": "73728"
+  },
+  "minecraft:gold_ingot": {
+    "Au": "8192"
+  },
+  "minecraft:gold_nugget": {
+    "Au": "8192/9"
+  },
+  "minecraft:gravel": {
+    "Si": "512",
+    "O": "2048",
+    "Al": "256",
+    "Ca": "256"
+  },
+  "minecraft:iron_bars": {
+    "Fe": "1024/3"
+  },
+  "minecraft:iron_block": {
+    "Fe": "9216"
+  },
+  "minecraft:iron_ingot": {
+    "Fe": "1024"
+  },
+  "minecraft:iron_nugget": {
+    "Fe": "1024/9"
+  },
+  "minecraft:minecart": {
+    "Fe": "5120"
+  },
+  "minecraft:obsidian": {
+    "Si": "2048",
+    "O": "4096",
+    "Mg": "256",
+    "Fe": "256"
+  },
+  "minecraft:quartz": {
+    "Si": "1024",
+    "O": "2048"
+  },
+  "minecraft:quartz_block": {
+    "Si": "4096",
+    "O": "8192"
+  },
+  "minecraft:sand": {
+    "Si": "1024",
+    "O": "2048"
+  },
+  "minecraft:stone": {
+    "Si": "512",
+    "O": "2048",
+    "Al": "256",
+    "Ca": "256"
+  },
+  "molten_metals:lead_ingot": {
+    "Pb": "1024"
+  },
+  "molten_metals:silver_ingot": {
+    "Ag": "2048"
+  },
+  "molten_metals:steel_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "molten_metals:tin_ingot": {
+    "Sn": "1024"
+  },
+  "oritech:copper_nugget": {
+    "Cu": "1024/9"
+  },
+  "oritech:nickel_block": {
+    "Ni": "36864"
+  },
+  "oritech:nickel_ingot": {
+    "Ni": "4096"
+  },
+  "oritech:nickel_nugget": {
+    "Ni": "4096/9"
+  },
+  "oritech:platinum_block": {
+    "Pt": "147456"
+  },
+  "oritech:platinum_ingot": {
+    "Pt": "16384"
+  },
+  "oritech:platinum_nugget": {
+    "Pt": "16384/9"
+  },
+  "oritech:steel_block": {
+    "Fe": "9216",
+    "C": "9216"
+  },
+  "oritech:steel_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "rocketnautics:titanium_block": {
+    "Ti": "294912"
+  },
+  "rocketnautics:titanium_ingot": {
+    "Ti": "32768"
+  },
+  "rocketnautics:titanium_nugget": {
+    "Ti": "32768/9"
+  },
+  "superbwarfare:lead_block": {
+    "Pb": "9216"
+  },
+  "superbwarfare:lead_ingot": {
+    "Pb": "1024"
+  },
+  "superbwarfare:silver_block": {
+    "Ag": "18432"
+  },
+  "superbwarfare:silver_ingot": {
+    "Ag": "2048"
+  },
+  "superbwarfare:steel_block": {
+    "Fe": "9216",
+    "C": "9216"
+  },
+  "superbwarfare:steel_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "superbwarfare:tungsten_block": {
+    "W": "294912"
+  },
+  "superbwarfare:tungsten_ingot": {
+    "W": "32768"
+  },
+  "tconstruct:cobalt_block": {
+    "Co": "73728"
+  },
+  "tconstruct:cobalt_ingot": {
+    "Co": "8192"
+  },
+  "tconstruct:cobalt_nugget": {
+    "Co": "8192/9"
+  },
+  "tconstruct:copper_nugget": {
+    "Cu": "1024/9"
+  },
+  "tconstruct:molten_aluminum_bucket": {
+    "Fe": "3072",
+    "Al": "1638400/9"
+  },
+  "tconstruct:molten_cobalt_bucket": {
+    "Fe": "3072",
+    "Co": "819200/9"
+  },
+  "tconstruct:molten_copper_bucket": {
+    "Fe": "3072",
+    "Cu": "102400/9"
+  },
+  "tconstruct:molten_gold_bucket": {
+    "Fe": "3072",
+    "Au": "819200/9"
+  },
+  "tconstruct:molten_iron_bucket": {
+    "Fe": "130048/9"
+  },
+  "tconstruct:molten_lead_bucket": {
+    "Fe": "3072",
+    "Pb": "102400/9"
+  },
+  "tconstruct:molten_nickel_bucket": {
+    "Fe": "3072",
+    "Ni": "409600/9"
+  },
+  "tconstruct:molten_osmium_bucket": {
+    "Fe": "3072",
+    "Os": "1638400/9"
+  },
+  "tconstruct:molten_platinum_bucket": {
+    "Fe": "3072",
+    "Pt": "1638400/9"
+  },
+  "tconstruct:molten_silver_bucket": {
+    "Fe": "3072",
+    "Ag": "204800/9"
+  },
+  "tconstruct:molten_steel_bucket": {
+    "Fe": "130048/9",
+    "C": "102400/9"
+  },
+  "tconstruct:molten_tin_bucket": {
+    "Fe": "3072",
+    "Sn": "102400/9"
+  },
+  "tconstruct:molten_tungsten_bucket": {
+    "Fe": "3072",
+    "W": "3276800/9"
+  },
+  "tconstruct:molten_zinc_bucket": {
+    "Fe": "3072",
+    "Zn": "102400/9"
+  },
+  "tconstruct:steel_block": {
+    "Fe": "9216",
+    "C": "9216"
+  },
+  "tconstruct:steel_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "tconstruct:steel_nugget": {
+    "Fe": "1024/9",
+    "C": "1024/9"
+  },
+  "tfmg:aluminum_block": {
+    "Al": "147456"
+  },
+  "tfmg:aluminum_ingot": {
+    "Al": "16384"
+  },
+  "tfmg:aluminum_nugget": {
+    "Al": "16384/9"
+  },
+  "tfmg:lead_block": {
+    "Pb": "9216"
+  },
+  "tfmg:lead_ingot": {
+    "Pb": "1024"
+  },
+  "tfmg:lead_nugget": {
+    "Pb": "1024/9"
+  },
+  "tfmg:nickel_block": {
+    "Ni": "36864"
+  },
+  "tfmg:nickel_ingot": {
+    "Ni": "4096"
+  },
+  "tfmg:nickel_nugget": {
+    "Ni": "4096/9"
+  },
+  "tfmg:steel_block": {
+    "Fe": "9216",
+    "C": "9216"
+  },
+  "tfmg:steel_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "tfmg:steel_nugget": {
+    "Fe": "1024/9",
+    "C": "1024/9"
+  },
+  "twilightforest:copper_nugget": {
+    "Cu": "1024/9"
+  },
+  "werewolves:silver_block": {
+    "Ag": "18432"
+  },
+  "werewolves:silver_ingot": {
+    "Ag": "2048"
+  },
+  "werewolves:silver_nugget": {
+    "Ag": "2048/9"
+  }
+}

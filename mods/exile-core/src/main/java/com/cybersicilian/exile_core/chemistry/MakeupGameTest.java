@@ -30,6 +30,13 @@ public final class MakeupGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void quantifiedRegistry(GameTestHelper helper) {
+        int missing = ChemistrySnapshot.write(helper.getLevel());
+        helper.assertTrue(missing == 0, missing + " unquantified items. Audit exile-chemistry.json with tools/chemistry/check.py");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void generatedStock(GameTestHelper helper) {
         boolean fitted = com.cybersicilian.exile_core.storage.StorageConfig.STORAGE_11
                 && BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.parse("exile_core:bronze_screw"));

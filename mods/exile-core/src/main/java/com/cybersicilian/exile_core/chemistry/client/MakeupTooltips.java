@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.chemistry.client;
 
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.chemistry.MakeupData;
+import com.cybersicilian.exile_core.chemistry.ElementCounts;
 import com.cybersicilian.exile_core.chemistry.atoms.AtomCatalog;
 import com.cybersicilian.exile_core.ui.client.dusk.CardTopic;
 import com.cybersicilian.exile_core.bestiary.GemStacks;
@@ -173,14 +174,16 @@ public final class MakeupTooltips {
 
     /** The makeup line as words: symbols in chart colour, or names with Shift held; {@code null} for no makeup. */
     static @Nullable Component words(ItemStack stack) {
-        List<String> makeup = MakeupData.of(stack).elements();
+        var counts = ElementCounts.of(stack);
+        List<String> makeup = counts.isEmpty() ? MakeupData.of(stack).elements() : List.copyOf(counts.keySet());
         if (makeup.isEmpty()) return null;
         boolean names = Screen.hasShiftDown();
-        MutableComponent line = estimated(stack) ? Component.literal("≈ ") : Component.empty();
+        MutableComponent line = counts.isEmpty() && estimated(stack) ? Component.literal("≈ ") : Component.empty();
         for (int i = 0; i < makeup.size(); i++) {
             if (i > 0) line.append(Component.literal(names ? ", " : " ").withStyle(ChatFormatting.DARK_GRAY));
             Element el = elements.get(makeup.get(i));
             String text = el != null && names ? el.name() : makeup.get(i);
+            if (!counts.isEmpty()) text += " ×" + counts.get(makeup.get(i));
             line.append(Component.literal(text).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(brighten(el != null ? el.color() : 0xAAAAAA)))));
         }
         return Component.translatable("exile_core.makeup.elements", line).withStyle(ChatFormatting.GRAY);
@@ -210,10 +213,13 @@ public final class MakeupTooltips {
 
     private static void drawChips(RenderTooltipEvent.GatherComponents e, ItemStack stack, Component words) {
         List<IconLine.Piece> pieces = new ArrayList<>();
-        if (estimated(stack)) pieces.add(IconLine.Piece.text("≈ ", 0xAAAAAA));
-        for (String symbol : MakeupData.of(stack).elements()) {
+        var counts = ElementCounts.of(stack);
+        if (counts.isEmpty() && estimated(stack)) pieces.add(IconLine.Piece.text("≈ ", 0xAAAAAA));
+        Iterable<String> symbols = counts.isEmpty() ? MakeupData.of(stack).elements() : counts.keySet();
+        for (String symbol : symbols) {
             Element el = elements.get(symbol);
             pieces.add(IconLine.Piece.chip(symbol, el != null ? el.color() : 0xAAAAAA));
+            if (!counts.isEmpty()) pieces.add(IconLine.Piece.text("×" + counts.get(symbol), 0xDDDDDD));
         }
         IconLine.swap(e.getTooltipElements(), words, pieces);
     }

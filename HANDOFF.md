@@ -88,7 +88,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
 
-2027-01-02 · Item Chemistry [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) targets 0.10.2 at e04fe99f5. Check the full registry and tabs with #3838. Main retains .11 integrations for #3883.
+2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — The e6e47829c524 private archive predates quantitative chemistry. Stock counts, tooltip support, snapshot and exact audit are partial. Do not sign off from symbol checks. See tools/chemistry/README.md.
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -194,7 +194,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 - Agents, S, [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) — Check Creative pages and search in the next combined client with the new progression tag.
 
-- Blocked, M, [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Run the 0.10.2 (#3838) and .11 registry tests and tooltip checks with #3883. Require zero missing item IDs after reload.
+- Agents, XL, [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Complete all stack counts, generated and composite adapters and recipe accounting before #3838 signoff. Verify in the next authorized combined pack.
 
 - Blocked, M, [#3856](https://github.com/cybersicilian/exilecraft/issues/3856) — Integration owner to check novice, veteran and reset on the same equipment.
 
@@ -315,7 +315,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) — Verify the Creative cleanup with modded variants and Creative-only items after reload.
 
-- [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Verify the full item registry, estimated material profiles, assay visibility, cut gems, tool swaps and accepted atom bills on the .11 build.
+- [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Require positive quantities for every stack, every recipe and outcome balanced, no unsupported paths, and client checks. Preserve .11 compatibility (#3883).
 
 - [#3887](https://github.com/cybersicilian/exilecraft/issues/3887) — Playtest Skip History on new worlds with the rule on and off, including reload and pending history retry.
 
@@ -606,6 +606,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 11:41 MST** · me · `h-3a371f` — Expanded #3889 release hold. **Next:** Use tools/chemistry/README.md.
 
 - **2027-01-02 11:35 MST** · me · `h-896c00` — Articulated the pestle, drill, roller, kits, striker, cutters and survey instruments **Next:** Verify both hand views on the next approved client run (#3838).
 

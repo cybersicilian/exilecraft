@@ -1,0 +1,174 @@
+"""Exact element accounting. All vectors use the same unit per item or per mB."""
+from collections import Counter
+from fractions import Fraction
+from dataclasses import dataclass
+from itertools import product
+from math import prod
+
+
+class Unsupported(ValueError):
+    pass
+
+
+def positive(n):
+    if type(n) is not int or n <= 0:
+        raise Unsupported(f"invalid count {n}")
+    return n
+
+
+def vector(row, symbols):
+    if not isinstance(row, dict) or not row or row.keys() - symbols:
+        raise Unsupported(f"invalid element vector {row}")
+    result = {}
+    for key, value in row.items():
+        if type(value) not in (int, str):
+            raise Unsupported("inexact quantity")
+        amount = Fraction(value)
+        if amount <= 0:
+            raise Unsupported("nonpositive quantity")
+        result[key] = amount
+    return result
+
+
+@dataclass(frozen=True)
+class Outcome:
+    inputs: Counter
+    outputs: Counter
+    returns: Counter
+    catalysts: Counter
+    waste: Counter
+
+    def delta(self, bills):
+        totals = Counter()
+        for side, sign in [(self.inputs, -1), (self.outputs, 1), (self.returns, 1),
+                           (self.waste, 1), (self.catalysts, 0)]:
+            for key, count in side.items():
+                for symbol, amount in bills[key].items():
+                    totals[symbol] += sign * amount * positive(count)
+        return {k: str(v) for k, v in totals.items() if v}
+
+
+def fields(row, allowed):
+    if not isinstance(row, dict) or row.keys() - set(allowed.split()):
+        raise Unsupported(f"unexpected fields {str(row)[:180]}")
+
+
+def stack(row):
+    if isinstance(row, str):
+        row = {"id": row}
+    fields(row, "id item count fluid amount")
+    if len(row.keys() & {"id", "item", "fluid"}) != 1:
+        raise Unsupported("ambiguous stack")
+    if "fluid" in row:
+        fields(row, "fluid amount")
+        return Counter({"fluid/" + row["fluid"]: positive(row["amount"])})
+    if "amount" in row:
+        raise Unsupported("unknown amount")
+    key = row.get("item", row.get("id"))
+    if isinstance(key, dict):
+        fields(key, "id count")
+        if "count" in row and "count" in key:
+            raise Unsupported("nested count")
+        return stack(key) if "count" not in row else stack(dict(key, count=row["count"]))
+    if not isinstance(key, str) or ":" not in key or key.startswith("#"):
+        raise Unsupported("invalid item")
+    return Counter({key: positive(row.get("count", 1))})
+
+
+def options(row, tags):
+    if isinstance(row, list):
+        if not row:
+            raise Unsupported("empty ingredient")
+        return [s for x in row for s in options(x, tags)]
+    if isinstance(row, dict) and "tag" in row:
+        fields(row, "tag count")
+        keys = tags.get(row["tag"])
+        if not keys:
+            raise Unsupported("unresolved tag " + row["tag"])
+        return [stack(dict(id=k, count=row.get("count", 1))) for k in keys]
+    return [stack(row)]
+
+
+def outputs(rows):
+    if not isinstance(rows, list) or not rows:
+        raise Unsupported("missing results")
+    for row in rows:
+        if isinstance(row, dict) and "chance" in row:
+            row = row.copy()
+            chance = row.pop("chance")
+            if type(chance) not in (float, int) or not 0 < chance <= 1:
+                raise Unsupported("invalid chance")
+            if chance < 1:
+                yield [Counter(), stack(row)]
+                continue
+        yield [stack(row)]
+
+
+GRID = {"minecraft:crafting_shaped", "minecraft:crafting_shapeless", "exile_core:shaped"}
+COOK = {"minecraft:smelting", "minecraft:blasting", "minecraft:smoking",
+        "minecraft:campfire_cooking", "minecraft:stonecutting"}
+CREATE = {"create:" + k for k in ("crushing", "mixing", "compacting", "splashing",
+          "milling", "pressing", "cutting", "filling", "emptying", "haunting", "deploying")}
+
+
+def expand(row, tags, remainders):
+    kind = row["type"]
+    common = "type category group show_notification "
+    catalysts = Counter()
+    if kind in GRID or kind == "create:mechanical_crafting":
+        if kind.endswith("shapeless"):
+            fields(row, common + "ingredients result")
+            raw = row["ingredients"]
+        else:
+            fields(row, common + "pattern key result accept_mirrored")
+            raw = [row["key"][c] for line in row["pattern"] for c in line if c != " "]
+        results = [row["result"]]
+    elif kind in COOK:
+        fields(row, common + "ingredient result experience cookingtime")
+        raw, results = [row["ingredient"]], [row["result"]]
+    elif kind in CREATE:
+        fields(row, "type ingredients results heat_requirement processing_time keep_held_item")
+        raw, results = row["ingredients"], row["results"]
+        if "keep_held_item" in row:
+            if kind != "create:deploying" or type(row["keep_held_item"]) is not bool or len(raw) != 2:
+                raise Unsupported("unknown catalyst")
+            if row["keep_held_item"]:
+                held = options(raw[1], tags)
+                if len(held) != 1:
+                    raise Unsupported("multiple catalysts")
+                catalysts, raw = held[0], raw[:1]
+    else:
+        raise Unsupported("unhandled type " + kind)
+    if not isinstance(raw, list) or not raw:
+        raise Unsupported("missing inputs")
+    slots = [options(x, tags) for x in raw]
+    drops = list(outputs(results))
+    if prod(map(len, slots + drops)) > 65536:
+        raise Unsupported("branch limit")
+    for combo in product(*slots):
+        consumed = sum(combo, Counter())
+        back = Counter()
+        for key, n in consumed.items():
+            if key in remainders:
+                if kind not in GRID:
+                    raise Unsupported("machine container handling " + key)
+                for item, count in stack(remainders[key]).items():
+                    back[item] += n * count
+        for branch in product(*drops):
+            yield Outcome(consumed, sum(branch, Counter()), back, catalysts, Counter())
+
+
+def audit(recipes, bills, tags, remainders):
+    for name, row in recipes.items():
+        try:
+            for index, outcome in enumerate(expand(row, tags, remainders)):
+                missing = sorted(set().union(outcome.inputs, outcome.outputs, outcome.returns,
+                                             outcome.catalysts, outcome.waste) - bills.keys())
+                if missing:
+                    yield name, index, "missing", missing
+                    continue
+                delta = outcome.delta(bills)
+                if delta:
+                    yield name, index, "unbalanced", delta
+        except (ValueError, TypeError, KeyError, AttributeError) as err:
+            yield name, None, "unsupported", str(err)
