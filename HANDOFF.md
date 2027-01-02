@@ -64,15 +64,13 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+[Prior .10.2 Builds](docs/handoff/january-2-nightly-10-2-builds.md)
+
 2027-01-02 — [Gunnery and Gunsmithing](https://github.com/cybersicilian/exilecraft/issues/3838). Both gun families use shared perk and chamber checks. NTGL retains the round on player damage. Forge, carving, gun recipes and repairs train Gunsmithing. Seven focused checks and 27-source type analysis passed. Unbuilt. Next approved combined run should exercise gunTradeAndChambers, gunDamageAfterSwappingToBow, paired fire, fan, launcher splash and paid rounds on both adapters.
 
 2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Combined private candidate ~/Documents/Codex/2027-01-02/goal-exilecraft-guns-should-be-harder/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 278bbbf53b5bfad8de6384d45fa5b6f568339f04b1e4ecdcf3a869e97c879233. All 16 changed Java sources from 05db29f73 to ff01c849f compiled together on Java 21. Gun workshop, material models, backpack counts, reloads, 85 px welcomes and quantitative Chemistry included. Verified 173 stock entries, seven offline tests and 378 external mod hashes. [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) still holds release. Raw audit bd2f1978c found four unbalanced Create outcomes, three invalid JSON resources and unresolved or unsupported inputs. Raw recipes are incomplete evidence. Run quantifiedRegistry and check.py, check both tooltip modes and paired play before signoff. Seattle .10.1 remains held under [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
 
-2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Prior private candidate includes the gun workshop changes from f85547893, first-person material models, pack counts, reload clips and 85 px welcomes. Forge barrel and lock on the anvil, carve the stock, any grade. Bench lean affects grade only. Incremental Java 21 repack of 05db29f73, excluding the later separate chemistry work (851540747), only exile_core.jar and exile_tinkers.jar changed. Archive checked. Client and GameTests pending. ~/Documents/Codex/2027-01-02/goal-exilecraft-guns-should-be-harder/work/rollback-30184dc15.mrpack SHA-256 30184dc15fbebcc99cae23ff38505746fd28e9a22247c1845f2a47b1a0094bed. Seattle .10.1 held [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
-
 2027-01-02 · Held tools now separate the pestle, drill, roller, kit parts and survey readings. Six isolated tests passed. Check both hand views in the next client pass [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
-
-2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Prior private candidate with 30 carved welcome titles (85 px), replacing the 72 px version. ~/Documents/Codex/2027-01-02/ever-2/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 e6e47829c5246332f9daaa67b7f807409be5959fecd2e6032acd8d6cab06be42. Java 21 incremental repack, only DimensionWelcome.class and 30 sheets changed. Client check pending. Seattle .10.1 held [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
 
 2027-01-02 · Nightly .11.1 only · [Regional Kitchens](docs/economy.md#regional-kitchens--nightly-111) [#3895](https://github.com/cybersicilian/exilecraft/issues/3895). Four kitchen orders share cooks and seats. Market audits and 24 focused tests passed against cached classes. No Gradle or pack launch.
 
