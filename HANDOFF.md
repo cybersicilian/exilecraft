@@ -94,7 +94,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
 
-2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 14,091 item and 59 fluid bills in .10.2. Raw vanilla replay flags 32 special recipes including missing live samples. All 27 selected Create ore routes pass with vanilla members. All 250 vanilla stonecutting routes checked offline. Copper and red nether brick retain substrate-first profiles. Unfired mud retains paid dirt stock. Large independent ingredient sets checked per element. Require live fluid tags, trim combinations and actual pot face samples. Pending Java compilation and live capture. Recheck other components and unsupported providers before approval.
+2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — 14,557 item and 59 fluid bills in .10.2. Raw vanilla replay flags 32 special recipes including missing live samples. All 27 selected Create ore routes pass with vanilla members. All 250 vanilla stonecutting routes checked offline. Copper and red nether brick retain substrate-first profiles. Unfired mud retains paid dirt stock. Large independent ingredient sets checked per element. Storage and stump source checks cover 82 woods. Require live storage and fluid tags, trim combinations and actual pot face samples. Pending Java compilation and live capture. Recheck other components and unsupported providers before approval.
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -365,6 +365,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 13:25 MST** · me · `main` `33e1f6a`→`dbc98b9` (1 commit) · `h-899eea` — Patch ecd4fbfd5 quantifies 466 more items. Both branches pass 41 tests, including 328 storage recipes and 303 stump log alternatives across 81 stumps. **Next:** Verify actual stripping, tags and all #3889 provider recipes. Audit 0.10.2 separately because its shaped recipe set differs from .11. **Decided:** Reserve bark for unstripped logs. Include copper fittings and minimum cordage. Avoid assuming non-item blocks register as items.
 
 - **2027-01-02 13:17 MST** · me · `main` `fa6d6b6`→`6016322` (1 commit) · `h-559969` — Patch a0b641f12 adds 375 item quantities. Both branches passed 39 offline tests. Raw vanilla flags 32 special recipes. Earlier feature detail and backlog retained under docs/handoff. **Next:** Verify Exile Core items, generated stacks, special recipes and live providers before #3889 approval. **Decided:** Budget full simultaneous ore recovery. Retain the least amount paid across alternate ingredients.
 

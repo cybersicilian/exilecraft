@@ -86,3 +86,9 @@ Run `python3 -B tools/chemistry/capture_ordinary.py SERVER-UNPACKED.jar CREATE.j
 A fixed product retains at most the least amount of each element supplied across every slot substitution and alternate route. Only reviewed recipes with no returns, catalysts or secondary outputs belong in this graph. Additions need an updated provider comparison and stock regeneration. The default rocket is the one-charge recipe. Other charges and stars still need stack-specific validation.
 
 Ore quantities include rock and the maximum mineral yield. The modeled raw concentrates retain inclusions needed to pay washing byproducts. Crushing separates experience before washing. One experience nugget carries one Rs. Weathering preserves copper. These are game quantities and the vanilla checks do not certify modded recovery paths.
+
+## Storage and Stump Cuts
+
+Run `python3 -B tools/chemistry/capture_storage.py SERVER-UNPACKED.jar` with the 1.21.1 server to check source patterns and block tags. Use `--write` only after reviewing changed families. The 82 wood families share four storage patterns. An oak specimen case has no species prefix. Retained quantities include copper fittings, the common cordage contribution or glass and wool. Reference tags cover the Create Addition copper rod, vanilla strings and wool, and three-fibre cordage. The registry audit must check all actual substitutions.
+
+A log can supply one stump and a bark strip. Source calculations reserve a strip on unstripped logs and use the least net contribution across each tag. Stripped Archwood blocks without catalog items count as block inputs only. Echo and End woods carry eight units per board of Rs and Nl respectively. Nutrient-bearing boards use the cherry stock. Confirm actual stripping behavior and tag overrides at runtime.

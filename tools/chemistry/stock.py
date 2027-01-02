@@ -6,6 +6,7 @@ from pathlib import Path
 from balance import vector
 from pottery import pottery
 from timber import add_timber
+from storage_stock import extend as add_storage
 from bases import extend as add_bases
 from minerals import extend as add_minerals
 from ordinary import extend as add_ordinary
@@ -81,6 +82,7 @@ def compile_stock(assets):
     add_minerals(bills)
     add_bases(bills)
     add_ordinary(bills)
+    add_storage(bills, table["items"])
     # A blank shell contains four brick faces. Each vanilla sherd
     # substitutes one face. Other providers need their own stock.
     brick = bills["minecraft:brick"]

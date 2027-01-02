@@ -1,0 +1,825 @@
+{
+ "cordage": {
+  "category": "misc",
+  "ingredients": [
+   {
+    "item": "exile_tinkers:plant_fibre"
+   },
+   {
+    "item": "exile_tinkers:plant_fibre"
+   },
+   {
+    "item": "exile_tinkers:plant_fibre"
+   }
+  ],
+  "result": {
+   "count": 1,
+   "id": "exile_tinkers:cordage"
+  },
+  "type": "minecraft:crafting_shapeless"
+ },
+ "patterns": {
+  "barrel": {
+   "category": "misc",
+   "group": "exile_core:barrel",
+   "key": {
+    "I": {
+     "tag": "c:rods/copper"
+    },
+    "P": {
+     "item": "BOARD"
+    }
+   },
+   "pattern": [
+    "PIP",
+    "P P",
+    "PIP"
+   ],
+   "result": {
+    "count": 1,
+    "id": "RESULT"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "chest": {
+   "category": "misc",
+   "group": "exile_core:chest",
+   "key": {
+    "I": {
+     "tag": "c:rods/copper"
+    },
+    "P": {
+     "item": "BOARD"
+    }
+   },
+   "pattern": [
+    "PIP",
+    "P P",
+    "PPP"
+   ],
+   "result": {
+    "count": 1,
+    "id": "RESULT"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "crate": {
+   "category": "misc",
+   "group": "exile_core:crate",
+   "key": {
+    "C": {
+     "tag": "exile_core:cordage"
+    },
+    "P": {
+     "item": "BOARD"
+    }
+   },
+   "pattern": [
+    "PP",
+    "PC"
+   ],
+   "result": {
+    "count": 1,
+    "id": "RESULT"
+   },
+   "type": "minecraft:crafting_shaped"
+  },
+  "specimen_case": {
+   "category": "misc",
+   "group": "exile_core:specimen_case",
+   "key": {
+    "G": {
+     "item": "minecraft:glass_pane"
+    },
+    "P": {
+     "item": "BOARD"
+    },
+    "W": {
+     "tag": "minecraft:wool"
+    }
+   },
+   "pattern": [
+    "GGG",
+    "PWP"
+   ],
+   "result": {
+    "count": 1,
+    "id": "RESULT"
+   },
+   "type": "minecraft:crafting_shaped"
+  }
+ },
+ "woods": {
+  "acacia": {
+   "board": "minecraft:acacia_planks",
+   "logs": [
+    "minecraft:acacia_log",
+    "minecraft:acacia_wood",
+    "minecraft:stripped_acacia_log",
+    "minecraft:stripped_acacia_wood"
+   ]
+  },
+  "aether_skyroot": {
+   "board": "aether:skyroot_planks",
+   "logs": [
+    "aether:skyroot_log",
+    "aether:skyroot_wood",
+    "aether:stripped_skyroot_log",
+    "aether:stripped_skyroot_wood"
+   ]
+  },
+  "ancient": {
+   "board": "quark:ancient_planks",
+   "logs": [
+    "quark:ancient_log",
+    "quark:ancient_wood",
+    "quark:stripped_ancient_log",
+    "quark:stripped_ancient_wood"
+   ]
+  },
+  "archwood": {
+   "board": "ars_nouveau:archwood_planks",
+   "logs": [
+    "ars_nouveau:stripped_archwood_log",
+    "ars_nouveau:stripped_archwood_wood"
+   ]
+  },
+  "arolla_pine": {
+   "board": "alpinewhispers:arolla_pine_planks",
+   "logs": [
+    "alpinewhispers:arolla_pine_log",
+    "alpinewhispers:arolla_pine_wood",
+    "alpinewhispers:stripped_arolla_pine_log",
+    "alpinewhispers:stripped_arolla_pine_wood"
+   ]
+  },
+  "aspen": {
+   "board": "bloomingnature:aspen_planks",
+   "logs": [
+    "bloomingnature:aspen_log",
+    "bloomingnature:aspen_wood",
+    "bloomingnature:stripped_aspen_log",
+    "bloomingnature:stripped_aspen_wood"
+   ]
+  },
+  "azalea": {
+   "board": "quark:azalea_planks",
+   "logs": [
+    "quark:azalea_log",
+    "quark:azalea_wood",
+    "quark:stripped_azalea_log",
+    "quark:stripped_azalea_wood"
+   ]
+  },
+  "bamboo": {
+   "board": "minecraft:bamboo_planks",
+   "logs": [
+    "minecraft:bamboo_block",
+    "minecraft:stripped_bamboo_block"
+   ]
+  },
+  "baobab": {
+   "board": "bloomingnature:baobab_planks",
+   "logs": [
+    "bloomingnature:baobab_log",
+    "bloomingnature:baobab_wood",
+    "bloomingnature:stripped_baobab_log",
+    "bloomingnature:stripped_baobab_wood"
+   ]
+  },
+  "bayberry": {
+   "board": "exile_wilderness:bayberry_planks",
+   "logs": [
+    "exile_wilderness:bayberry_log",
+    "exile_wilderness:bayberry_wood",
+    "exile_wilderness:stripped_bayberry_log",
+    "exile_wilderness:stripped_bayberry_wood"
+   ]
+  },
+  "birch": {
+   "board": "minecraft:birch_planks",
+   "logs": [
+    "minecraft:birch_log",
+    "minecraft:birch_wood",
+    "minecraft:stripped_birch_log",
+    "minecraft:stripped_birch_wood"
+   ]
+  },
+  "bloodshroom": {
+   "board": "tconstruct:bloodshroom_planks",
+   "logs": [
+    "tconstruct:bloodshroom_log",
+    "tconstruct:bloodshroom_wood",
+    "tconstruct:stripped_bloodshroom_log",
+    "tconstruct:stripped_bloodshroom_wood"
+   ]
+  },
+  "blossom": {
+   "board": "quark:blossom_planks",
+   "logs": [
+    "quark:blossom_log",
+    "quark:blossom_wood",
+    "quark:stripped_blossom_log",
+    "quark:stripped_blossom_wood"
+   ]
+  },
+  "cactus": {
+   "board": "bloomingnature:cactus_planks"
+  },
+  "canopy": {
+   "board": "twilightforest:canopy_planks",
+   "logs": [
+    "twilightforest:canopy_log",
+    "twilightforest:canopy_wood",
+    "twilightforest:stripped_canopy_log",
+    "twilightforest:stripped_canopy_wood"
+   ]
+  },
+  "charred": {
+   "board": "immersive_weathering:charred_planks",
+   "logs": [
+    "immersive_weathering:charred_log"
+   ]
+  },
+  "cherry": {
+   "board": "minecraft:cherry_planks",
+   "logs": [
+    "minecraft:cherry_log",
+    "minecraft:cherry_wood",
+    "minecraft:stripped_cherry_log",
+    "minecraft:stripped_cherry_wood"
+   ]
+  },
+  "chestnut": {
+   "board": "bloomingnature:chestnut_planks",
+   "logs": [
+    "bloomingnature:chestnut_log",
+    "bloomingnature:chestnut_wood",
+    "bloomingnature:stripped_chestnut_log",
+    "bloomingnature:stripped_chestnut_wood"
+   ]
+  },
+  "chorus": {
+   "board": "goety:chorus_planks",
+   "logs": [
+    "goety:chorus_log",
+    "goety:chorus_wood"
+   ]
+  },
+  "cinnamon": {
+   "board": "expandeddelight:cinnamon_planks",
+   "logs": [
+    "expandeddelight:cinnamon_log",
+    "expandeddelight:cinnamon_wood",
+    "expandeddelight:stripped_cinnamon_log",
+    "expandeddelight:stripped_cinnamon_wood"
+   ]
+  },
+  "coconut": {
+   "board": "fishofthieves:coconut_planks",
+   "logs": [
+    "fishofthieves:coconut_log",
+    "fishofthieves:coconut_wood",
+    "fishofthieves:stripped_coconut_log",
+    "fishofthieves:stripped_coconut_wood"
+   ]
+  },
+  "corrupt_chorus": {
+   "board": "goety:corrupt_chorus_planks",
+   "logs": [
+    "goety:corrupt_chorus_log",
+    "goety:corrupt_chorus_wood"
+   ]
+  },
+  "cottonwood": {
+   "board": "hexalia:cottonwood_planks",
+   "logs": [
+    "hexalia:cottonwood_log",
+    "hexalia:cottonwood_wood",
+    "hexalia:stripped_cottonwood_log",
+    "hexalia:stripped_cottonwood_wood"
+   ]
+  },
+  "crimson": {
+   "board": "minecraft:crimson_planks",
+   "logs": [
+    "minecraft:crimson_hyphae",
+    "minecraft:crimson_stem",
+    "minecraft:stripped_crimson_hyphae",
+    "minecraft:stripped_crimson_stem"
+   ]
+  },
+  "crystal_wood": {
+   "board": "trailandtales_delight:crystal_wood_planks",
+   "logs": [
+    "trailandtales_delight:crystal_wood_log",
+    "trailandtales_delight:stripped_crystal_wood_log"
+   ]
+  },
+  "cypress": {
+   "board": "bloomingnature:cypress_planks",
+   "logs": [
+    "bloomingnature:cypress_log",
+    "bloomingnature:cypress_wood",
+    "bloomingnature:stripped_cypress_log",
+    "bloomingnature:stripped_cypress_wood"
+   ]
+  },
+  "dark": {
+   "board": "twilightforest:dark_planks",
+   "logs": [
+    "twilightforest:dark_log",
+    "twilightforest:dark_wood",
+    "twilightforest:stripped_dark_log",
+    "twilightforest:stripped_dark_wood"
+   ]
+  },
+  "dark_oak": {
+   "board": "minecraft:dark_oak_planks",
+   "logs": [
+    "minecraft:dark_oak_log",
+    "minecraft:dark_oak_wood",
+    "minecraft:stripped_dark_oak_log",
+    "minecraft:stripped_dark_oak_wood"
+   ]
+  },
+  "date": {
+   "board": "spawn:date_planks",
+   "logs": [
+    "spawn:date_log",
+    "spawn:stripped_date_log"
+   ]
+  },
+  "dreadwood": {
+   "board": "iceandfire:dreadwood_planks",
+   "logs": [
+    "iceandfire:dreadwood_log"
+   ]
+  },
+  "dreamwood": {
+   "board": "botania:dreamwood_planks",
+   "logs": [
+    "botania:dreamwood_log",
+    "botania:stripped_dreamwood_log"
+   ]
+  },
+  "durian": {
+   "board": "exile_wilderness:durian_planks",
+   "logs": [
+    "exile_wilderness:durian_log",
+    "exile_wilderness:durian_wood",
+    "exile_wilderness:stripped_durian_log",
+    "exile_wilderness:stripped_durian_wood"
+   ]
+  },
+  "ebony": {
+   "board": "bloomingnature:ebony_planks",
+   "logs": [
+    "bloomingnature:ebony_log",
+    "bloomingnature:ebony_wood",
+    "bloomingnature:stripped_ebony_log",
+    "bloomingnature:stripped_ebony_wood"
+   ]
+  },
+  "echo": {
+   "board": "deeperdarker:echo_planks",
+   "logs": [
+    "deeperdarker:echo_log",
+    "deeperdarker:echo_wood",
+    "deeperdarker:stripped_echo_log",
+    "deeperdarker:stripped_echo_wood"
+   ]
+  },
+  "enderbark": {
+   "board": "tconstruct:enderbark_planks",
+   "logs": [
+    "tconstruct:enderbark_log",
+    "tconstruct:enderbark_wood",
+    "tconstruct:stripped_enderbark_log",
+    "tconstruct:stripped_enderbark_wood"
+   ]
+  },
+  "fan_palm": {
+   "board": "bloomingnature:fan_palm_planks",
+   "logs": [
+    "bloomingnature:fan_palm_log",
+    "bloomingnature:fan_palm_wood",
+    "bloomingnature:stripped_fan_palm_log",
+    "bloomingnature:stripped_fan_palm_wood"
+   ]
+  },
+  "fig": {
+   "board": "exile_wilderness:fig_planks",
+   "logs": [
+    "exile_wilderness:fig_log",
+    "exile_wilderness:fig_wood",
+    "exile_wilderness:stripped_fig_log",
+    "exile_wilderness:stripped_fig_wood"
+   ]
+  },
+  "fir": {
+   "board": "bloomingnature:fir_planks",
+   "logs": [
+    "bloomingnature:fir_log",
+    "bloomingnature:fir_wood",
+    "bloomingnature:stripped_fir_log",
+    "bloomingnature:stripped_fir_wood"
+   ]
+  },
+  "goety_rotten": {
+   "board": "goety:rotten_planks",
+   "logs": [
+    "goety:rotten_log",
+    "goety:rotten_wood",
+    "goety:stripped_rotten_log",
+    "goety:stripped_rotten_wood"
+   ]
+  },
+  "greenheart": {
+   "board": "tconstruct:greenheart_planks",
+   "logs": [
+    "tconstruct:greenheart_log",
+    "tconstruct:greenheart_wood",
+    "tconstruct:stripped_greenheart_log",
+    "tconstruct:stripped_greenheart_wood"
+   ]
+  },
+  "grongle": {
+   "board": "undergarden:grongle_planks",
+   "logs": [
+    "undergarden:grongle_log",
+    "undergarden:grongle_wood",
+    "undergarden:stripped_grongle_log",
+    "undergarden:stripped_grongle_wood"
+   ]
+  },
+  "guava": {
+   "board": "exile_wilderness:guava_planks",
+   "logs": [
+    "exile_wilderness:guava_log",
+    "exile_wilderness:guava_wood",
+    "exile_wilderness:stripped_guava_log",
+    "exile_wilderness:stripped_guava_wood"
+   ]
+  },
+  "haunted": {
+   "board": "goety:haunted_planks",
+   "logs": [
+    "goety:haunted_log",
+    "goety:haunted_wood",
+    "goety:stripped_haunted_log",
+    "goety:stripped_haunted_wood"
+   ]
+  },
+  "hawthorn": {
+   "board": "exile_wilderness:hawthorn_planks",
+   "logs": [
+    "exile_wilderness:hawthorn_log",
+    "exile_wilderness:hawthorn_wood",
+    "exile_wilderness:stripped_hawthorn_log",
+    "exile_wilderness:stripped_hawthorn_wood"
+   ]
+  },
+  "jungle": {
+   "board": "minecraft:jungle_planks",
+   "logs": [
+    "minecraft:jungle_log",
+    "minecraft:jungle_wood",
+    "minecraft:stripped_jungle_log",
+    "minecraft:stripped_jungle_wood"
+   ]
+  },
+  "larch": {
+   "board": "bloomingnature:larch_planks",
+   "logs": [
+    "bloomingnature:larch_log",
+    "bloomingnature:larch_wood",
+    "bloomingnature:stripped_larch_log",
+    "bloomingnature:stripped_larch_wood"
+   ]
+  },
+  "livingwood": {
+   "board": "botania:livingwood_planks",
+   "logs": [
+    "botania:livingwood_log",
+    "botania:stripped_livingwood_log"
+   ]
+  },
+  "lychee": {
+   "board": "exile_wilderness:lychee_planks",
+   "logs": [
+    "exile_wilderness:lychee_log",
+    "exile_wilderness:lychee_wood",
+    "exile_wilderness:stripped_lychee_log",
+    "exile_wilderness:stripped_lychee_wood"
+   ]
+  },
+  "mango": {
+   "board": "exile_wilderness:mango_planks",
+   "logs": [
+    "exile_wilderness:mango_log",
+    "exile_wilderness:mango_wood",
+    "exile_wilderness:stripped_mango_log",
+    "exile_wilderness:stripped_mango_wood"
+   ]
+  },
+  "mangosteen": {
+   "board": "exile_wilderness:mangosteen_planks",
+   "logs": [
+    "exile_wilderness:mangosteen_log",
+    "exile_wilderness:mangosteen_wood",
+    "exile_wilderness:stripped_mangosteen_log",
+    "exile_wilderness:stripped_mangosteen_wood"
+   ]
+  },
+  "mangrove": {
+   "board": "minecraft:mangrove_planks",
+   "logs": [
+    "minecraft:mangrove_log",
+    "minecraft:mangrove_wood",
+    "minecraft:stripped_mangrove_log",
+    "minecraft:stripped_mangrove_wood"
+   ]
+  },
+  "maple": {
+   "board": "autumnity:maple_planks",
+   "logs": [
+    "autumnity:maple_log",
+    "autumnity:maple_wood",
+    "autumnity:stripped_maple_log",
+    "autumnity:stripped_maple_wood"
+   ]
+  },
+  "marsh": {
+   "board": "goety:marsh_planks",
+   "logs": [
+    "goety:marsh_log",
+    "goety:marsh_wood",
+    "goety:stripped_marsh_log",
+    "goety:stripped_marsh_wood"
+   ]
+  },
+  "meadow_pine": {
+   "board": "meadow:pine_planks",
+   "logs": [
+    "meadow:pine_log",
+    "meadow:pine_wood",
+    "meadow:stripped_pine_log",
+    "meadow:stripped_pine_wood"
+   ]
+  },
+  "mining": {
+   "board": "twilightforest:mining_planks",
+   "logs": [
+    "twilightforest:mining_log",
+    "twilightforest:mining_wood",
+    "twilightforest:stripped_mining_log",
+    "twilightforest:stripped_mining_wood"
+   ]
+  },
+  "nut": {
+   "board": "garnished:nut_planks",
+   "logs": [
+    "garnished:nut_log",
+    "garnished:nut_wood",
+    "garnished:stripped_nut_log",
+    "garnished:stripped_nut_wood"
+   ]
+  },
+  "oak": {
+   "board": "minecraft:oak_planks",
+   "logs": [
+    "minecraft:oak_log",
+    "minecraft:oak_wood",
+    "minecraft:stripped_oak_log",
+    "minecraft:stripped_oak_wood"
+   ]
+  },
+  "olive": {
+   "board": "exile_wilderness:olive_planks",
+   "logs": [
+    "exile_wilderness:olive_log",
+    "exile_wilderness:olive_wood",
+    "exile_wilderness:stripped_olive_log",
+    "exile_wilderness:stripped_olive_wood"
+   ]
+  },
+  "palm": {
+   "board": "beachparty:palm_planks",
+   "logs": [
+    "beachparty:palm_log",
+    "beachparty:palm_wood",
+    "beachparty:stripped_palm_log",
+    "beachparty:stripped_palm_wood"
+   ]
+  },
+  "pawpaw": {
+   "board": "exile_wilderness:pawpaw_planks",
+   "logs": [
+    "exile_wilderness:pawpaw_log",
+    "exile_wilderness:pawpaw_wood",
+    "exile_wilderness:stripped_pawpaw_log",
+    "exile_wilderness:stripped_pawpaw_wood"
+   ]
+  },
+  "peach": {
+   "board": "exile_wilderness:peach_planks",
+   "logs": [
+    "exile_wilderness:peach_log",
+    "exile_wilderness:peach_wood",
+    "exile_wilderness:stripped_peach_log",
+    "exile_wilderness:stripped_peach_wood"
+   ]
+  },
+  "pear": {
+   "board": "exile_wilderness:pear_planks",
+   "logs": [
+    "exile_wilderness:pear_log",
+    "exile_wilderness:pear_wood",
+    "exile_wilderness:stripped_pear_log",
+    "exile_wilderness:stripped_pear_wood"
+   ]
+  },
+  "pewen": {
+   "board": "alexscaves:pewen_planks",
+   "logs": [
+    "alexscaves:pewen_log",
+    "alexscaves:pewen_wood",
+    "alexscaves:stripped_pewen_log",
+    "alexscaves:stripped_pewen_wood"
+   ]
+  },
+  "redwood": {
+   "board": "exile_wilderness:redwood_planks",
+   "logs": [
+    "exile_wilderness:redwood_heartwood",
+    "exile_wilderness:redwood_log",
+    "exile_wilderness:redwood_wood",
+    "exile_wilderness:stripped_redwood_log",
+    "exile_wilderness:stripped_redwood_wood"
+   ]
+  },
+  "sepia": {
+   "board": "garnished:sepia_planks",
+   "logs": [
+    "garnished:sepia_hyphae",
+    "garnished:sepia_stem",
+    "garnished:stripped_sepia_hyphae",
+    "garnished:stripped_sepia_stem"
+   ]
+  },
+  "smogstem": {
+   "board": "undergarden:smogstem_planks",
+   "logs": [
+    "undergarden:smogstem_log",
+    "undergarden:smogstem_wood",
+    "undergarden:stripped_smogstem_log",
+    "undergarden:stripped_smogstem_wood"
+   ]
+  },
+  "sorting": {
+   "board": "twilightforest:sorting_planks",
+   "logs": [
+    "twilightforest:sorting_log",
+    "twilightforest:sorting_wood",
+    "twilightforest:stripped_sorting_log",
+    "twilightforest:stripped_sorting_wood"
+   ]
+  },
+  "spawn_rotten": {
+   "board": "spawn:rotten_planks",
+   "logs": [
+    "spawn:rotten_log",
+    "spawn:rotten_wood",
+    "spawn:stripped_rotten_log",
+    "spawn:stripped_rotten_wood"
+   ]
+  },
+  "spruce": {
+   "board": "minecraft:spruce_planks",
+   "logs": [
+    "minecraft:spruce_log",
+    "minecraft:spruce_wood",
+    "minecraft:stripped_spruce_log",
+    "minecraft:stripped_spruce_wood"
+   ]
+  },
+  "starfruit": {
+   "board": "exile_wilderness:starfruit_planks",
+   "logs": [
+    "exile_wilderness:starfruit_log",
+    "exile_wilderness:starfruit_wood",
+    "exile_wilderness:stripped_starfruit_log",
+    "exile_wilderness:stripped_starfruit_wood"
+   ]
+  },
+  "swamp_cypress": {
+   "board": "bloomingnature:swamp_cypress_planks",
+   "logs": [
+    "bloomingnature:stripped_swamp_cypress_log",
+    "bloomingnature:stripped_swamp_cypress_wood",
+    "bloomingnature:swamp_cypress_log",
+    "bloomingnature:swamp_cypress_wood"
+   ]
+  },
+  "swamp_oak": {
+   "board": "bloomingnature:swamp_oak_planks",
+   "logs": [
+    "bloomingnature:stripped_swamp_oak_log",
+    "bloomingnature:stripped_swamp_oak_wood",
+    "bloomingnature:swamp_oak_log",
+    "bloomingnature:swamp_oak_wood"
+   ]
+  },
+  "tconstruct_skyroot": {
+   "board": "tconstruct:skyroot_planks",
+   "logs": [
+    "tconstruct:skyroot_log",
+    "tconstruct:skyroot_wood",
+    "tconstruct:stripped_skyroot_log",
+    "tconstruct:stripped_skyroot_wood"
+   ]
+  },
+  "thornwood": {
+   "board": "alexscaves:thornwood_planks",
+   "logs": [
+    "alexscaves:stripped_thornwood_log",
+    "alexscaves:stripped_thornwood_wood",
+    "alexscaves:thornwood_log",
+    "alexscaves:thornwood_wood"
+   ]
+  },
+  "time": {
+   "board": "twilightforest:time_planks",
+   "logs": [
+    "twilightforest:stripped_time_log",
+    "twilightforest:stripped_time_wood",
+    "twilightforest:time_log",
+    "twilightforest:time_wood"
+   ]
+  },
+  "transformation": {
+   "board": "twilightforest:transformation_planks",
+   "logs": [
+    "twilightforest:stripped_transformation_log",
+    "twilightforest:stripped_transformation_wood",
+    "twilightforest:transformation_log",
+    "twilightforest:transformation_wood"
+   ]
+  },
+  "twilight_oak": {
+   "board": "twilightforest:twilight_oak_planks",
+   "logs": [
+    "twilightforest:stripped_twilight_oak_log",
+    "twilightforest:stripped_twilight_oak_wood",
+    "twilightforest:twilight_oak_log",
+    "twilightforest:twilight_oak_wood"
+   ]
+  },
+  "warped": {
+   "board": "minecraft:warped_planks",
+   "logs": [
+    "minecraft:stripped_warped_hyphae",
+    "minecraft:stripped_warped_stem",
+    "minecraft:warped_hyphae",
+    "minecraft:warped_stem"
+   ]
+  },
+  "wigglewood": {
+   "board": "undergarden:wigglewood_planks",
+   "logs": [
+    "undergarden:stripped_wigglewood_log",
+    "undergarden:stripped_wigglewood_wood",
+    "undergarden:wigglewood_log",
+    "undergarden:wigglewood_wood"
+   ]
+  },
+  "willow": {
+   "board": "hexalia:willow_planks",
+   "logs": [
+    "hexalia:stripped_willow_log",
+    "hexalia:stripped_willow_wood",
+    "hexalia:willow_log",
+    "hexalia:willow_wood"
+   ]
+  },
+  "windspar": {
+   "board": "exile_wilderness:windspar_planks",
+   "logs": [
+    "exile_wilderness:stripped_windspar_log",
+    "exile_wilderness:stripped_windspar_wood",
+    "exile_wilderness:windspar_log",
+    "exile_wilderness:windspar_wood"
+   ]
+  },
+  "windswept": {
+   "board": "goety:windswept_planks",
+   "logs": [
+    "goety:stripped_windswept_log",
+    "goety:stripped_windswept_wood",
+    "goety:windswept_log",
+    "goety:windswept_wood"
+   ]
+  }
+ }
+}

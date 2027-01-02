@@ -346,6 +346,12 @@
     "H": "4000",
     "O": "2000"
   },
+  "bloomingnature:cactus_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "bloomingnature:chestnut_fence": {
     "C": "384",
     "H": "640",
@@ -43595,6 +43601,36 @@
     "H": "640",
     "O": "320"
   },
+  "deeperdarker:echo_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "Rs": "50"
+  },
+  "deeperdarker:echo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Rs": "8"
+  },
+  "deeperdarker:echo_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "Rs": "50"
+  },
+  "deeperdarker:stripped_echo_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "Rs": "49"
+  },
+  "deeperdarker:stripped_echo_wood": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "Rs": "49"
+  },
   "dustydecorations:copper_nugget": {
     "Cu": "1024/9"
   },
@@ -69700,15 +69736,666 @@
     "H": "960",
     "O": "480"
   },
+  "exile_core:acacia_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:acacia_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:acacia_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:acacia_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:acacia_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:aether_skyroot_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:aether_skyroot_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:aether_skyroot_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:aether_skyroot_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:aether_skyroot_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:ancient_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:ancient_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:ancient_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:ancient_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:ancient_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:archwood_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:archwood_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:archwood_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:archwood_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:archwood_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:arolla_pine_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:arolla_pine_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:arolla_pine_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:arolla_pine_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:arolla_pine_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:aspen_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:aspen_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:aspen_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:aspen_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:aspen_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
   "exile_core:axe_head_mould": {
     "Al": "1744",
     "Si": "1744",
     "O": "6976"
   },
+  "exile_core:azalea_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:azalea_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:azalea_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:azalea_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:azalea_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:bamboo_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "24",
+    "Cu": "1024"
+  },
+  "exile_core:bamboo_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "28",
+    "Cu": "512"
+  },
+  "exile_core:bamboo_crafting_stump": {
+    "C": "816",
+    "H": "1360",
+    "O": "680",
+    "N": "17/2"
+  },
+  "exile_core:bamboo_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "15",
+    "S": "3"
+  },
+  "exile_core:bamboo_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "72",
+    "S": "224"
+  },
+  "exile_core:baobab_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:baobab_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:baobab_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:baobab_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:baobab_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:bayberry_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:bayberry_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:bayberry_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:bayberry_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:bayberry_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:birch_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:birch_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:birch_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:birch_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:birch_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
   "exile_core:blade_mould": {
     "Al": "1824",
     "Si": "1824",
     "O": "7296"
+  },
+  "exile_core:bloodshroom_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:bloodshroom_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:bloodshroom_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:bloodshroom_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:bloodshroom_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:blossom_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "24",
+    "Cu": "1024"
+  },
+  "exile_core:blossom_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "28",
+    "Cu": "512"
+  },
+  "exile_core:blossom_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_core:blossom_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "15",
+    "S": "3"
+  },
+  "exile_core:blossom_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "72",
+    "S": "224"
+  },
+  "exile_core:cactus_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "24",
+    "Cu": "1024"
+  },
+  "exile_core:cactus_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "28",
+    "Cu": "512"
+  },
+  "exile_core:cactus_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "15",
+    "S": "3"
+  },
+  "exile_core:cactus_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "72",
+    "S": "224"
+  },
+  "exile_core:canopy_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:canopy_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:canopy_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:canopy_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:canopy_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:charred_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:charred_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:charred_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:charred_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:charred_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:cherry_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "24",
+    "Cu": "1024"
+  },
+  "exile_core:cherry_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "28",
+    "Cu": "512"
+  },
+  "exile_core:cherry_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_core:cherry_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "15",
+    "S": "3"
+  },
+  "exile_core:cherry_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "72",
+    "S": "224"
+  },
+  "exile_core:chestnut_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:chestnut_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:chestnut_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:chestnut_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:chestnut_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:chorus_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Nl": "48",
+    "Cu": "1024"
+  },
+  "exile_core:chorus_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Nl": "56",
+    "Cu": "512"
+  },
+  "exile_core:chorus_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "Nl": "50"
+  },
+  "exile_core:chorus_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "Nl": "24",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:chorus_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "Nl": "16",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:cinnamon_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:cinnamon_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:cinnamon_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:cinnamon_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:cinnamon_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
   },
   "exile_core:clay_cauldron": {
     "Al": "2240",
@@ -69723,6 +70410,145 @@
   "exile_core:cobalt_rod": {
     "Co": "4096"
   },
+  "exile_core:coconut_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:coconut_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:coconut_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:coconut_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:coconut_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:corrupt_chorus_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Nl": "48",
+    "Cu": "1024"
+  },
+  "exile_core:corrupt_chorus_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Nl": "56",
+    "Cu": "512"
+  },
+  "exile_core:corrupt_chorus_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "Nl": "50"
+  },
+  "exile_core:corrupt_chorus_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "Nl": "24",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:corrupt_chorus_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "Nl": "16",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:cottonwood_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:cottonwood_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:cottonwood_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:cottonwood_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:cottonwood_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:crimson_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "48",
+    "S": "12",
+    "Cu": "1024"
+  },
+  "exile_core:crimson_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "56",
+    "S": "14",
+    "Cu": "512"
+  },
+  "exile_core:crimson_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
+  "exile_core:crimson_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "27",
+    "S": "9"
+  },
+  "exile_core:crimson_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "80",
+    "S": "228"
+  },
   "exile_core:crock": {
     "Al": "1728",
     "Si": "1728",
@@ -69732,6 +70558,38 @@
     "Al": "832",
     "Si": "832",
     "O": "3328"
+  },
+  "exile_core:crystal_wood_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:crystal_wood_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:crystal_wood_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:crystal_wood_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:crystal_wood_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
   },
   "exile_core:cured_fence": {
     "C": "384",
@@ -69758,13 +70616,631 @@
     "H": "640",
     "O": "320"
   },
+  "exile_core:cypress_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:cypress_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:cypress_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:cypress_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:cypress_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:dark_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:dark_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:dark_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:dark_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:dark_oak_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:dark_oak_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:dark_oak_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:dark_oak_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:dark_oak_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:dark_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:date_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:date_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:date_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:date_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:date_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:dreadwood_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:dreadwood_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:dreadwood_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:dreadwood_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:dreadwood_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:dreamwood_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:dreamwood_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:dreamwood_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:dreamwood_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:dreamwood_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:durian_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:durian_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:durian_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:durian_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:durian_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:ebony_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:ebony_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:ebony_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:ebony_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:ebony_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:echo_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Rs": "48",
+    "Cu": "1024"
+  },
+  "exile_core:echo_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Rs": "56",
+    "Cu": "512"
+  },
+  "exile_core:echo_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "Rs": "49"
+  },
+  "exile_core:echo_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "Rs": "24",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:echo_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "Rs": "16",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:enderbark_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Nl": "48",
+    "Cu": "1024"
+  },
+  "exile_core:enderbark_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Nl": "56",
+    "Cu": "512"
+  },
+  "exile_core:enderbark_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "Nl": "49"
+  },
+  "exile_core:enderbark_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "Nl": "24",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:enderbark_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "Nl": "16",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:fan_palm_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:fan_palm_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:fan_palm_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:fan_palm_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:fan_palm_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:fig_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:fig_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:fig_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:fig_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:fig_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:fir_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:fir_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:fir_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:fir_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:fir_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
   "exile_core:firebricks": {
     "Al": "352",
     "Si": "352",
     "O": "1408"
   },
+  "exile_core:goety_rotten_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:goety_rotten_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:goety_rotten_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:goety_rotten_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:goety_rotten_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
   "exile_core:gold_dust": {
     "Au": "8192"
+  },
+  "exile_core:greenheart_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:greenheart_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:greenheart_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:greenheart_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:greenheart_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:grongle_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:grongle_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:grongle_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:grongle_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:grongle_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:guava_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:guava_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:guava_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:guava_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:guava_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:haunted_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:haunted_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:haunted_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:haunted_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:haunted_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:hawthorn_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:hawthorn_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:hawthorn_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:hawthorn_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:hawthorn_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
   },
   "exile_core:ingot_mould": {
     "Al": "1920",
@@ -69776,11 +71252,75 @@
     "Si": "1664",
     "O": "6656"
   },
+  "exile_core:jungle_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:jungle_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:jungle_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:jungle_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:jungle_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
   "exile_core:kiln_bricks": {
     "Al": "352",
     "Si": "352",
     "O": "1536",
     "H": "256"
+  },
+  "exile_core:larch_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:larch_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:larch_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:larch_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:larch_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
   },
   "exile_core:lead_rod": {
     "Pb": "512"
@@ -69788,8 +71328,559 @@
   "exile_core:lead_wire": {
     "Pb": "512"
   },
+  "exile_core:livingwood_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:livingwood_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:livingwood_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:livingwood_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:livingwood_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:lychee_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:lychee_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:lychee_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:lychee_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:lychee_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:mango_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "24",
+    "Cu": "1024"
+  },
+  "exile_core:mango_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "28",
+    "Cu": "512"
+  },
+  "exile_core:mango_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_core:mango_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "15",
+    "S": "3"
+  },
+  "exile_core:mango_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "72",
+    "S": "224"
+  },
+  "exile_core:mangosteen_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "24",
+    "Cu": "1024"
+  },
+  "exile_core:mangosteen_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "28",
+    "Cu": "512"
+  },
+  "exile_core:mangosteen_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_core:mangosteen_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "15",
+    "S": "3"
+  },
+  "exile_core:mangosteen_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "72",
+    "S": "224"
+  },
+  "exile_core:mangrove_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:mangrove_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:mangrove_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:mangrove_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:mangrove_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:maple_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:maple_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:maple_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:maple_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:maple_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:marsh_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:marsh_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:marsh_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:marsh_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:marsh_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:meadow_pine_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:meadow_pine_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:meadow_pine_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:meadow_pine_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:meadow_pine_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:mining_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:mining_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:mining_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:mining_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:mining_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
   "exile_core:nickel_wire": {
     "Ni": "2048"
+  },
+  "exile_core:nut_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "24",
+    "Cu": "1024"
+  },
+  "exile_core:nut_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "28",
+    "Cu": "512"
+  },
+  "exile_core:nut_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_core:nut_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "15",
+    "S": "3"
+  },
+  "exile_core:nut_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "72",
+    "S": "224"
+  },
+  "exile_core:oak_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:oak_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:oak_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:oak_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:olive_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:olive_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:olive_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:olive_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:olive_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:palm_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:palm_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:palm_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:palm_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:palm_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:pawpaw_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:pawpaw_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:pawpaw_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:pawpaw_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:pawpaw_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:peach_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "24",
+    "Cu": "1024"
+  },
+  "exile_core:peach_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "28",
+    "Cu": "512"
+  },
+  "exile_core:peach_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_core:peach_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "15",
+    "S": "3"
+  },
+  "exile_core:peach_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "72",
+    "S": "224"
+  },
+  "exile_core:pear_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "24",
+    "Cu": "1024"
+  },
+  "exile_core:pear_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "28",
+    "Cu": "512"
+  },
+  "exile_core:pear_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_core:pear_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "15",
+    "S": "3"
+  },
+  "exile_core:pear_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "72",
+    "S": "224"
+  },
+  "exile_core:pewen_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:pewen_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:pewen_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:pewen_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:pewen_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
   },
   "exile_core:pick_head_mould": {
     "Al": "1856",
@@ -69799,16 +71890,248 @@
   "exile_core:platinum_wire": {
     "Pt": "8192"
   },
+  "exile_core:redwood_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:redwood_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:redwood_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:redwood_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:redwood_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
   "exile_core:roof_shingles": {
     "Al": "192",
     "Si": "192",
     "O": "768"
+  },
+  "exile_core:sepia_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:sepia_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:sepia_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:sepia_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:sepia_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
   },
   "exile_core:silver_rod": {
     "Ag": "1024"
   },
   "exile_core:silver_wire": {
     "Ag": "1024"
+  },
+  "exile_core:smogstem_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:smogstem_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:smogstem_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:smogstem_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:smogstem_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:sorting_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:sorting_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:sorting_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:sorting_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:sorting_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:spawn_rotten_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:spawn_rotten_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:spawn_rotten_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:spawn_rotten_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:spawn_rotten_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:spruce_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:spruce_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:spruce_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:spruce_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:spruce_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:starfruit_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:starfruit_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:starfruit_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:starfruit_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:starfruit_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
   },
   "exile_core:steel_dust": {
     "Fe": "1024",
@@ -69823,6 +72146,166 @@
     "Si": "2240",
     "O": "8960"
   },
+  "exile_core:swamp_cypress_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:swamp_cypress_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:swamp_cypress_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:swamp_cypress_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:swamp_cypress_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:swamp_oak_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:swamp_oak_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:swamp_oak_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:swamp_oak_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:swamp_oak_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:tconstruct_skyroot_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:tconstruct_skyroot_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:tconstruct_skyroot_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:tconstruct_skyroot_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:tconstruct_skyroot_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:thornwood_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:thornwood_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:thornwood_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:thornwood_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:thornwood_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:time_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:time_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:time_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:time_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:time_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
   "exile_core:tin_dust": {
     "Sn": "1024"
   },
@@ -69836,6 +72319,70 @@
     "Al": "1696",
     "Si": "1696",
     "O": "6784"
+  },
+  "exile_core:transformation_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:transformation_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:transformation_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:transformation_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:transformation_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:twilight_oak_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:twilight_oak_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:twilight_oak_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:twilight_oak_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:twilight_oak_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
   },
   "exile_core:unfired_axe_head_mould": {
     "Al": "1744",
@@ -69927,6 +72474,172 @@
     "O": "7632",
     "H": "1696"
   },
+  "exile_core:warped_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "N": "48",
+    "S": "12",
+    "Cu": "1024"
+  },
+  "exile_core:warped_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "N": "56",
+    "S": "14",
+    "Cu": "512"
+  },
+  "exile_core:warped_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
+  "exile_core:warped_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "27",
+    "S": "9"
+  },
+  "exile_core:warped_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "80",
+    "S": "228"
+  },
+  "exile_core:wigglewood_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:wigglewood_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:wigglewood_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:wigglewood_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:wigglewood_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:willow_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:willow_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:willow_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:willow_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:willow_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:windspar_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:windspar_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:windspar_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:windspar_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:windspar_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
+  "exile_core:windswept_barrel": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Cu": "1024"
+  },
+  "exile_core:windswept_chest": {
+    "C": "2688",
+    "H": "4480",
+    "O": "2240",
+    "Cu": "512"
+  },
+  "exile_core:windswept_crafting_stump": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "exile_core:windswept_crate": {
+    "C": "1305",
+    "H": "2181",
+    "O": "1086",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_core:windswept_specimen_case": {
+    "Si": "768",
+    "O": "3264",
+    "C": "1728",
+    "H": "3008",
+    "N": "64",
+    "S": "224"
+  },
   "exile_core:zinc_dust": {
     "Zn": "1024"
   },
@@ -69935,6 +72648,25 @@
   },
   "exile_core:zinc_wire": {
     "Zn": "512"
+  },
+  "exile_tinkers:bark_strip": {
+    "C": "48",
+    "H": "80",
+    "O": "40"
+  },
+  "exile_tinkers:cordage": {
+    "C": "153",
+    "H": "261",
+    "O": "126",
+    "N": "3",
+    "S": "3"
+  },
+  "exile_tinkers:plant_fibre": {
+    "C": "51",
+    "H": "87",
+    "O": "42",
+    "N": "1",
+    "S": "1"
   },
   "exile_wilderness:bayberry_fence": {
     "C": "384",
@@ -70116,6 +72848,42 @@
     "H": "4000",
     "O": "2000"
   },
+  "exile_wilderness:mango_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "exile_wilderness:mango_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "exile_wilderness:mango_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "exile_wilderness:mangosteen_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "exile_wilderness:mangosteen_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "exile_wilderness:mangosteen_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
   "exile_wilderness:olive_fence": {
     "C": "384",
     "H": "640",
@@ -70176,10 +72944,51 @@
     "H": "4000",
     "O": "2000"
   },
+  "exile_wilderness:peach_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "exile_wilderness:peach_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "exile_wilderness:peach_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "exile_wilderness:pear_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "exile_wilderness:pear_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "exile_wilderness:pear_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
   "exile_wilderness:redwood_fence": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "exile_wilderness:redwood_heartwood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000"
   },
   "exile_wilderness:redwood_log": {
     "C": "2400",
@@ -70296,6 +73105,30 @@
     "H": "3920",
     "O": "1960"
   },
+  "exile_wilderness:stripped_mango_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_wilderness:stripped_mango_wood": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_wilderness:stripped_mangosteen_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_wilderness:stripped_mangosteen_wood": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
   "exile_wilderness:stripped_olive_log": {
     "C": "2352",
     "H": "3920",
@@ -70315,6 +73148,30 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "exile_wilderness:stripped_peach_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_wilderness:stripped_peach_wood": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_wilderness:stripped_pear_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "exile_wilderness:stripped_pear_wood": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
   },
   "exile_wilderness:stripped_redwood_log": {
     "C": "2352",
@@ -70801,10 +73658,33 @@
     "H": "3920",
     "O": "1960"
   },
+  "garnished:nut_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "garnished:nut_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "garnished:nut_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
   "garnished:sepia_fence": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "garnished:sepia_hyphae": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000"
   },
   "garnished:sepia_planks": {
     "C": "384",
@@ -70820,6 +73700,69 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "garnished:sepia_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000"
+  },
+  "garnished:stripped_nut_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "garnished:stripped_nut_wood": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "garnished:stripped_sepia_hyphae": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "garnished:stripped_sepia_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
+  "goety:chorus_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "Nl": "50"
+  },
+  "goety:chorus_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Nl": "8"
+  },
+  "goety:chorus_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "Nl": "50"
+  },
+  "goety:corrupt_chorus_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "Nl": "50"
+  },
+  "goety:corrupt_chorus_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Nl": "8"
+  },
+  "goety:corrupt_chorus_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "Nl": "50"
   },
   "goety:haunted_fence": {
     "C": "384",
@@ -71103,6 +74046,16 @@
     "C": "48",
     "H": "80",
     "O": "40"
+  },
+  "immersive_weathering:charred_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000"
+  },
+  "immersive_weathering:charred_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320"
   },
   "immersive_weathering:dark_oak_bark": {
     "C": "48",
@@ -77750,6 +80703,24 @@
     "H": "4000",
     "O": "2000"
   },
+  "quark:blossom_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "quark:blossom_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "quark:blossom_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
   "quark:iron_plate": {
     "Fe": "1024"
   },
@@ -77775,6 +80746,18 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "quark:stripped_blossom_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "quark:stripped_blossom_wood": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
   },
   "rocketnautics:titanium_block": {
     "Ti": "294912"
@@ -77935,6 +80918,24 @@
   "tconstruct:copper_nugget": {
     "Cu": "1024/9"
   },
+  "tconstruct:enderbark_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "Nl": "50"
+  },
+  "tconstruct:enderbark_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Nl": "8"
+  },
+  "tconstruct:enderbark_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "Nl": "50"
+  },
   "tconstruct:greenheart_fence": {
     "C": "384",
     "H": "640",
@@ -78063,6 +81064,18 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "tconstruct:stripped_enderbark_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "Nl": "49"
+  },
+  "tconstruct:stripped_enderbark_wood": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "Nl": "49"
   },
   "tconstruct:stripped_greenheart_log": {
     "C": "2352",
