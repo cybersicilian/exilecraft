@@ -33,6 +33,11 @@ public final class QuernRegistry {
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5f, 6f).sound(SoundType.STONE).noOcclusion());
     public static final DeferredItem<BlockItem> QUERN_ITEM = ITEMS.registerSimpleBlockItem(QUERN);
 
+    // Keep the .10.2 block and item IDs and propertyless state for existing worlds and inventories.
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> MILL_RUNNER = BLOCKS.registerSimpleBlock("mill_runner",
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5f, 6f).sound(SoundType.STONE).noOcclusion());
+    public static final DeferredItem<BlockItem> MILL_RUNNER_ITEM = ITEMS.registerSimpleBlockItem(MILL_RUNNER);
+
     public static final Supplier<BlockEntityType<QuernBlockEntity>> QUERN_BE = BLOCK_ENTITIES.register("quern",
             () -> BlockEntityType.Builder.of(QuernBlockEntity::new, QUERN.get()).build(null));
 
@@ -43,7 +48,10 @@ public final class QuernRegistry {
         modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
                 QUERN_BE.get(), (quern, side) -> quern.access()));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeSections.WORKSHOPS) e.accept(QUERN_ITEM);
+            if (e.getTabKey() == CreativeSections.WORKSHOPS) {
+                e.accept(QUERN_ITEM);
+                e.accept(MILL_RUNNER_ITEM);
+            }
         });
     }
 }
