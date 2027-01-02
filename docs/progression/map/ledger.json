@@ -3649,6 +3649,7 @@
 ["create-core","exile_core:beam_face","Beam Face","item",7,"Engineering 46; two silver plates, two silicon and a lead glass lens (#984)","recipe","engineering","46","exile:engineering_bench",""],
 ["create-core","exile_core:carbide_drill_head","Carbide Drill Head","item",9,"Three carbide teeth on a geared steel shank","recipe","engineering","65","exile:grand_assembly_table",""],
 ["create-core","exile_core:lumen_lens","Lumen Lens","block",9,"Engineering 65; four titanium alloy, two silver plates, two superconductors and sapphire glass","recipe","engineering","65","exile:engineering_bench",""],
+["create-core","exile_core:quantum_illuminator","Quantum Illuminator","block",9,"Four Prometheum ingots, two Quantum Circuits, two Superconductors and one Lumen Lens","recipe","engineering","65","exile:engineering_bench",""],
 ["create-core","create:belt","","block",0,"Engineering 1; Placed belt","keep","engineering","1","exile:workbench",""],
 ["create-core","create:basin","Basin","block",0,"Engineering 1; Andesite alloy","keep","engineering","1","exile:workbench",""],
 ["create-core","create:depot","Depot","block",0,"Engineering 1; Andesite alloy and casing","keep","engineering","1","exile:workbench",""],

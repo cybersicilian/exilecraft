@@ -33456,6 +33456,22 @@
     "issue": null,
     "also": [
      {
+      "verb": "Carry laser power across any distance or dimension. Match the Quantum Address on each prism and share the incoming beams evenly among the loaded outputs.",
+      "materials": [
+       "Prometheum",
+       "Quantum Circuit",
+       "Lumen Lens",
+       "Superconductor"
+      ],
+      "gate": "Second Starfall (Act 9); Engineering 65",
+      "by": [
+       "exile_core:quantum_illuminator"
+      ],
+      "status": "designed",
+      "issue": "#3876",
+      "notes": "Requires the private Oritech fork (#267)."
+     },
+     {
       "verb": "Ignite and hold a plasma: the fusion reactor's laser port takes an Enderic Laser's charge to light it, and lit it burns tritium that a daylight breeder breeds from lithium while the local sun is up, so the place's latitude and season set the fuel rate.",
       "materials": [
        "lithium"
@@ -34314,7 +34330,7 @@
    "mods": 267
   },
   "ledger": {
-   "rows": 27555,
+   "rows": 27556,
    "byChange": {
     "keep": 14182,
     "loot": 530,
@@ -34322,7 +34338,7 @@
     "hide": 2645,
     "merge": 1234,
     "retag": 52,
-    "recipe": 1999,
+    "recipe": 2000,
     "config": 99,
     "gate": 921,
     "hook": 89,
@@ -34451,7 +34467,7 @@
     "9": {
      "keep": 316,
      "hook": 13,
-     "recipe": 91,
+     "recipe": 92,
      "hide": 79,
      "gate": 169,
      "config": 3,
@@ -34567,7 +34583,7 @@
      "3": 8,
      "7": 15,
      "8": 25,
-     "9": 2,
+     "9": 3,
      "6": 6
     },
     "create-power": {

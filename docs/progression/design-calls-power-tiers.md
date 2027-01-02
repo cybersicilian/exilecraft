@@ -36,7 +36,7 @@ Create machine stays and is re-powered (step 1). Each grid keeps its own flavour
 | --- | --- | --- |
 | Rotation | Motion. Things turn where they stand, blocks move as contraptions, and a whole shaft line shares one stress budget. Bulk, physical and visible. | Cross a gap with nothing in it; work in a sealed room with no shaft. |
 | Electricity | Placement and control. A machine runs anywhere a wire reaches; it can be switched, fused, metered and scheduled by circuits and computers; batteries hold a charge, so work can come in bursts. | Move blocks itself (it drives a motor or a contraption for that). |
-| Laser | Distance and intensity. Work is done at range by line of sight, with nothing touching the work: cutting, heat beyond any fuel, and power across open air. A beam burns whatever crosses it. | Be stored (light can't be kept: store FE in front of the emitter), be split (call 4 of the laser calls), or carry items. |
+| Laser | Distance and intensity. Work is done at range by line of sight, with nothing touching the work: cutting, heat beyond any fuel, and power across open air. A beam burns whatever crosses it. | Be stored (light can't be kept: store FE in front of the emitter), carry items, or divide a local beam with a mirror. The Act 9 Quantum Illuminator shares power among outputs at one address (laser call 12). |
 
 **No counterpart, by design.** These stay Create's and are re-powered:
 

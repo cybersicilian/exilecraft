@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 21:46 MST, by codex-mcp-client: Superb Warfare roster production and Asphalt Paver #3870. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 22:05 MST, by codex-mcp-client: Added the Act 9 Quantum Illuminator and optical outlet, controller art, recipe, Ledger blueprint and progression. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) · [Quantum Illuminator](docs/progression/design-calls-laser-power.md#calls).** Act 9, Engineering 65. Named paper links 7 × 4 × 9 prisms. Sneak-use empty-handed to switch ends. Live insertions pool power across dimensions and divide it between loaded outputs. Three BeamPool tests and all four orientations with 572 missing-cell checks passed. The private Oritech outlet and Exile Core still need the combined build and a live test. The progression map passed. Broader checks reported unrelated warfare rows and generated-file drift.
+
 **2027-01-02 · [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) · Fixed Multiblock Transport.** Create belt ends can feed the public sided item handler on an original formed cell or retained station. The Create compatibility tests cover the Sifter through a tunnel and funnels, and the retained kiln hatch. Checked the pinned Create signatures and source diff. Compilation and play checks await the next combined build.
 
 **2027-01-02 · [#3872](https://github.com/cybersicilian/exilecraft/issues/3872) · [The Recurrence](docs/progression/families/endgame.md#the-recurrence).** A woken empty Cannon charger accepts one Starseed by hand or item transfer. A machine starts the same fights without a party. Collect Infinite Potential at the last arena, melt it into 90 mB of Molten Infinity and cast an ingot. The source and recipe checks cover the chain. The combined pack still needs the live fight and casting check.
@@ -122,19 +124,15 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2026-12-31 · [#3751](https://github.com/cybersicilian/exilecraft/issues/3751) · [Follow-Through Register](http://exo/office/o-ccf1884fa338).** All ten .9 client and nine server omissions ran. Across 135 copied-world checks, ten failures matched the control. Ian explicitly accepted loss of Freeze materials, placed fluid and Extended Wrenches in existing saves. Use fresh worlds and leave original saves untouched. Check 46 on the client HUD. Both sides remove 71, 75, 86, 87, 102, 133, 184, 185 and 186. Verify 416 Packwiz pins and fresh terrain, map and automation routes. The first 186 crashed in game-rule setup. A single background worker let it finish. Preserve both receipts. All 63 groups have findings. Thirteen had related failures.
 
-Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a40026) in the combined .10 check. Count graves and credits after a rescue. Verify costs with Neo Vitae 1.1.54. Leave rescue defaults unchanged. Evidence under Codex/2026-12-27/goal-in-exilecraft-go-through-every/work/trial111/intake115.json.
-
-**2026-12-30 · House of Boul #3834 · .10** · [Seven rooms and live shop](docs/progression/DESIGN-CALLS.md#nightly-10-city-3834). Stage five packs with the updated supervisor. #3838 P01 owes 20 live checks and nine captures. Use disposable Annal H3838-Ports for committed crossings, never Commons W3838-01.
-
-**2026-12-30 · Living Finance [#3820](https://github.com/cybersicilian/exilecraft/issues/3820)** · [Day Hires and Dated Shifts](docs/finance/implementation-3820.md#day-hires-and-dated-shifts). Payroll checks both hires. Letter purchases require NPC surplus at payment. 156 rule groups and 56 station cases passed. Hosted transfers off. Paired play and migration pending #3838.
-
-**2026-12-30 · [Nightly .10](http://exo/office/o-9993b05f5c22) · #3838** · [Checks](http://exo/office/o-4eb12b2d6f14). Unpinned. Required Three Scales With Finance on N10-3838-P01 / W3838-01. See night10/PLAN.md and Checks rows 127–147. Both P01 attempts stopped. Do not resubmit. Include verifyLocalAnnal for the matching local adapter. Keep the historic checks intact. When cleared, retry seed 35173 first, then the solo founder loan. Sign the named shift at the Charter before increasing the minimum. Capture next-day output before exiting. Pair dacd8f05b9 and ead0fcb4f finance. Hosted writes off. Pair 85a280282 and 0bddbb3ee for city visits. Retest 6004a40026 sigils, fc06a07c7 Chalk Sign and 1c9c2c2ce Light Fingers. Retest 3b54819cd willow and paper after packaging. 613a15d4b8 adds map targets. 55b1cd3e5d adds fittings. Pair panel v4 through aa2f3be04. #3751 h-719bde and h-1e6357 own .9 trials. Control-b 136/150, fixture 23/29. Client 96 local pass, 42 partial. Reopen stock first. Run ~/Documents/Codex/2026-12-27/so/work/night10/audit.py on main. No removals.
+[December 30–31 Release Checks](docs/handoff/december-30-31-checks.md#release-checks)
 
 **2026-12-29 · [Nightly .9](docs/handoff/nightly-9-release-2026-12-29.md) · [#3798](https://github.com/cybersicilian/exilecraft/issues/3798)** · Client and server are live. Check multiplayer and visuals under #3798. [Launcher, Guide, Atlas and memory checks](docs/handoff/nightly-9-release-2026-12-29.md#verification-notes) include #3750.
 
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) — Run IlluminatorGameTest with the private Oritech fork and verify a multi-input, multi-output link between dimensions on the next authorized build.
 
 - Blocked, M, [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Run the fixed transport GameTests on the next authorized combined build and check a live belt line.
 
@@ -229,6 +227,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) — Quantum Illuminator needs the fork (#267), compilation and in-world acceptance. Check readdressing, unload, breakage, mirrors and power conservation.
 
 - [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Run fixedMachineTransfers and retainedKilnHatchUsesNativeAdmission in BeltBodyGameTest. Check a fixed Sifter and Grain Silo with a tunnel, bulk feed, a full inlet and output funnels. Verify a sealed paid connection and a dismantled machine reject direct delivery.
 
@@ -447,6 +447,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+- #3876. Pool only one tick of paid beams per address. Rotate the remainder to avoid favoring the first output. Each prism uses the existing controller pattern and the fork’s laser target rules.
+
 - [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Use the machine’s public sided item handler for the two Create belt-end lookups. Create keeps the unaccepted remainder and controls spacing and tunnel movement. A fitted input takes precedence over direct delivery.
 
 - [#3870](https://github.com/cybersicilian/exilecraft/issues/3870) — Keep the native vehicle table and use the Sintering Furnace for carbide and Grand Assembly for emitters. The paver uses shared road placement and pays per tile.
@@ -478,6 +480,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 22:05 MST** · codex-mcp-client · `h-7b6dcd` — Added the Act 9 Quantum Illuminator and optical outlet, controller art, recipe, Ledger blueprint and progression. **Next:** Verify #3876 on the next authorized build with the Oritech fork #267 and a cross-dimensional multi-end link. **Issues:** opened #3876.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2027-01-01 21:16 MST** · codex-mcp-client · `h-cc2c44` — Shared variant data behind existing IDs in 2009d0982b (#3865). **Next:** On the next #3838 pair, run the #3865 old-save, crafting, furniture, rejoin, reload and memory checks in docs/variant-data.md. **Issues:** opened #3865.
 - **2027-01-01 18:54 MST** · codex-mcp-client · `h-b696ed` — Integrated the Arrastra and Rocker Box with native frames, fittings, drives, previews, animated models, Ponder and wiki plans. **Next:** Keep compilation, GameTests, remote Ledger and visual checks in the private #3838 queue.

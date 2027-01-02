@@ -1,0 +1,66 @@
+{
+  "_comment": "Aim at the controller on the triangular end. The central lens row runs the length of the prism.",
+  "act": 9,
+  "controller": "C",
+  "layers": [
+    [
+      "SSSSSSS",
+      "TSSSSST",
+      "TSSSSST",
+      "TSSSSST",
+      "SSSSSSS",
+      "TSSSSST",
+      "TSSSSST",
+      "TSSSSST",
+      "SSSSSSS"
+    ],
+    [
+      " TGLGT ",
+      " GGLGG ",
+      " GGLGG ",
+      " GGLGG ",
+      " TGLGT ",
+      " GGLGG ",
+      " GGLGG ",
+      " GGLGG ",
+      " TGCGT "
+    ],
+    [
+      "  TGT  ",
+      "  GGG  ",
+      "  GGG  ",
+      "  GGG  ",
+      "  TGT  ",
+      "  GGG  ",
+      "  GGG  ",
+      "  GGG  ",
+      "  TGT  "
+    ],
+    [
+      "   T   ",
+      "   G   ",
+      "   G   ",
+      "   G   ",
+      "   T   ",
+      "   G   ",
+      "   G   ",
+      "   G   ",
+      "   T   "
+    ]
+  ],
+  "keys": {
+    "S": "exile_core:cut_steel",
+    "T": "exile_core:starsteel_block",
+    "G": "exile_core:sapphire_glass",
+    "L": "exile_core:lead_glass"
+  },
+  "properties": {
+    "plan": {
+      "controller": "exile_core:quantum_illuminator"
+    }
+  },
+  "upgrades": {
+    "slots": 0,
+    "act": 9
+  }
+}

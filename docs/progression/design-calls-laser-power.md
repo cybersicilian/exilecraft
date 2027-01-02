@@ -60,7 +60,7 @@ separate unit.
 4. **The Laser Mirror (new, in the Oritech fork, Act 7).** A beam that hits a mirror leaves through the mirror's face and
    powers the first block in that line, up to the laser's range per hop. This is the routing verb: getting a beam
    around a hill or into a sealed room. Made of silver (material roles: silver is optics) and clear glass. One
-   block only; a splitter waits until play shows it is needed.
+   block only. The Quantum Illuminator shares beams at a distance (call 12).
 5. **The beam is a physical thing.** Solid blocks stop it, sapphire glass lets it through (ordinary glass it cuts,
    #1516), and a living thing crossing it
    burns (reuse Oritech's laser damage). That danger is why a beam is not a wire: you route it, guard it and keep
@@ -90,6 +90,22 @@ separate unit.
     charge on purpose: build the pylons out.
 11. **The Stellar Cannon** is in `#oritech:laser_powered` now; its fork (the cannon's Act 10 firing) draws on the same
     beam charge when it is built.
+
+12. **Quantum Illuminator (Act 9, Engineering 65, #3876).** At each end, build a 7-wide, 4-high, 9-long triangular prism.
+    The Ledger blueprint takes one controller, 51 Cut Steel, 27 Blocks of Starsteel, 57 Sapphire Glass and 8 Lead Glass.
+    The controller faces out from the middle of the second row on the triangular end.
+
+    Use a sheet of paper named on an anvil to set the Quantum Address. Reuse the same sheet on every prism in the link.
+    Matching is case-sensitive. Ordinary paper clears the address. New prisms accept light. Sneak-use a formed controller
+    empty-handed to switch between insertion and output. Use it empty-handed to read the address, the opposite end count
+    and the last pulse in watts. Aim an Enderic Laser at each insertion. The beam leaves each output through its front.
+
+    A server pools all paid shots at an address for one tick. Every formed, loaded output gets an equal share, with
+    leftover units rotating between them. Two insertions giving 600 kW and 300 kW feed three outputs at 300 kW each.
+    A fourth output brings each share to 225 kW. The link crosses dimensions without range loss or chunk loading.
+    No live output means the insertion declines the pulse. A blocked outlet still gets its share. Local beams follow
+    mirrors, burn crossings and work items or power laser targets. Light expires each tick. The link has no wire or
+    shaft connection. The existing Laser Receiver can convert the light at the far end. Requires the private fork (#267).
 
 ## Extension points
 
