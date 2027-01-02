@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -45,6 +46,11 @@ public final class OvercastDispatchGameTest {
         var ordinary = DeckRuntime.play(p, three, DeckRuntime.TEST_WAND);
         expectTrue(ordinary.outcome() == DeckRuntime.Outcome.CAST && ordinary.fired() == 3,
                 "ordinary supplied casting must still admit the circle-three shot");
+        Spellcraft.body().addMana(p, Spellcraft.body().maxMana(p));
+        var held = IronsDeckChecks.wand(twin.copy(), IronsDeckChecks.scroll(bolt, 1), IronsDeckChecks.scroll(bolt, 1));
+        p.setItemInHand(InteractionHand.MAIN_HAND, held);
+        DeckRuntime.use(p, InteractionHand.MAIN_HAND, DeckRuntime.TEST_WAND, 0, DeckRuntime.Intent.OVERCAST);
+        expectTrue(held.has(DeckItems.STATE.get()), "explicit use must reach the admitted draw");
         h.succeed();
     }
 }
