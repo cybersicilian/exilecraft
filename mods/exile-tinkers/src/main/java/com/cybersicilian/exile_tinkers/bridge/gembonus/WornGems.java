@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_tinkers.bridge.gembonus;
 
 import com.cybersicilian.exile_core.accessory.AccessoryPool;
-import com.cybersicilian.exile_core.combat.Wielding;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
 import dev.shadowsoffire.apotheosis.socket.gem.GemInstance;
 import dev.shadowsoffire.apotheosis.socket.gem.bonus.GemBonus;
@@ -40,7 +39,7 @@ public final class WornGems {
     }
 
     private static <B extends GemBonus> void collect(ItemStack stack, Class<B> type, List<Worn<B>> out) {
-        if (stack.isEmpty() || Wielding.effectsOff(stack) || SocketHelper.getSockets(stack) == 0) {
+        if (stack.isEmpty() || SocketHelper.getSockets(stack) == 0) {
             return;
         }
         SocketHelper.getGems(stack).streamValidGems().forEach(gem -> gem.getBonus()

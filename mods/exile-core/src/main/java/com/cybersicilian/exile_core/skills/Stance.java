@@ -92,7 +92,7 @@ public final class Stance {
         }
         if (crouching && !e.crouching) {
             if (e.sprinting && p.onGround() && !p.isPassenger() && !p.isInWater() && p.getForcedPose()==null
-                    && ExileSkills.has(p,"sprinting.slide")) slide(p);
+                    && MovePerks.fit(p)) slide(p);
             e.crouchedAt = now;
             e.crouchedFrom = p.position();
         }
@@ -113,6 +113,8 @@ public final class Stance {
     private static void slide(ServerPlayer p) {
         var direction=p.getKnownMovement().multiply(1,0,1);
         if (direction.lengthSqr()<.001) return;
+        if (!ExileSkills.has(p, "sprinting.slide")
+                && !com.cybersicilian.exile_core.stamina.Stamina.trySpend(p, 6)) return;
         SLIDES.put(p,p.level().getGameTime()+12);
         p.setForcedPose(net.minecraft.world.entity.Pose.SWIMMING);
         p.setPose(net.minecraft.world.entity.Pose.SWIMMING);

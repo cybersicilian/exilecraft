@@ -55,7 +55,6 @@ public final class CheckVariantTables {
             new Case("ActXpTable", "act_xp", "acts"),
             new Case("MachineXpTable", "machine_xp", "byBlock"),
             new Case("FieldFinds$Catalog", "field_finds", "byTable"),
-            new Case("PerkUses", "perk_uses", "byItem"),
             new Case("GenomeStrips", "genome_strip", "keys"));
 
     static Map<ResourceLocation, JsonElement> files(String input) {
@@ -83,7 +82,6 @@ public final class CheckVariantTables {
             String folder = switch (test.name) {
                 case "MachineXpTable" -> "compat";
                 case "FieldFinds$Catalog" -> "loot";
-                case "PerkUses" -> "skills";
                 case "GenomeStrips" -> "critters.vat";
                 default -> "data";
             };

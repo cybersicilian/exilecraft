@@ -31,10 +31,10 @@ import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 /**
- * Size on the line and catch-and-release (Fishing 45, #817). Tide gives each caught fish a length (its
+ * Catch and release (#817). Tide gives each caught fish a length (its
  * {@code tide:fish_length} component, read by id so Core needs no Tide class); each species' legal length is the data
  * map {@code exile_core:legal_length} (centimetres, Tide's typical low length, from
- * {@code tools/fishing/gen_fishing_data.py}). An undersized fish says so on its tooltip; at Fishing 45 an angler who
+ * {@code tools/fishing/gen_fishing_data.py}). An undersized fish says so on its tooltip. An angler who
  * crouches and uses it toward water lets it go (a splash, and a little Fishing XP). A legal fish is always kept.
  */
 public final class FishRelease {
@@ -88,11 +88,11 @@ public final class FishRelease {
     }
 
     /**
-     * Lets one undersized fish go, if this angler may: true when it went. The use is claimed on both sides whenever the
+     * Lets one undersized fish go toward water. The use is claimed on both sides whenever the
      * gesture fits (crouching, an undersized fish, facing water), so the fish is never eaten instead.
      */
     public static boolean release(ServerPlayer player, ItemStack stack) {
-        if (!FishingRules.mayRelease(ExileSkills.level(player, Skill.FISHING), length(stack), legal(stack))) return false;
+        if (stack.isEmpty() || !player.isShiftKeyDown() || !undersized(stack) || !facingWater(player)) return false;
         stack.shrink(1);
         ServerLevel level = player.serverLevel();
         Vec3 at = player.getEyePosition().add(player.getLookAngle().scale(2));

@@ -26,14 +26,13 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Night Lines (Fishing 70, Angler, #1152): a baited rod set in a rod holder on the bank fishes on its own overnight.
+ * Night Lines (#1152): a baited rod set in a rod holder on the bank fishes on its own overnight.
  * Once a night, in the last hour before sunrise ({@link FishingRules#nightLineHour}, so night fish still bite), the
  * line rolls one catch from Tide's tables for the water in front of the holder, as its setter would catch it there
- * (their catch gates and luck), uses the rod's bait, wears the rod by one and takes one fish from the chunk's trap
- * stock ({@link TrapWater}, shared with Fish Traps). The catch waits on the line for the morning. The setter must have
- * the node and be on the server; anyone may set the holder itself (an Act 0 fixture, #3314).
+ * with their luck. Each catch uses bait, wears the rod and debits the water's shared stock.
+ * The setter must be on the server. Night Lines marks a successful haul for a nearby setter.
  *
- * <p>The roll is Tide's (fork change 10): Tide hands Core its roller over InterModComms ({@code Fishing.sendGates}).
+ * <p>The roll is Tide's (fork change 10): Tide hands Core its roller over InterModComms ({@code Fishing.sendFishingHooks}).
  * Without Tide a line catches nothing. A line is a machine: it trains no one.
  */
 public final class NightLines {
@@ -77,11 +76,12 @@ public final class NightLines {
     }
 
     /**
-     * One night's catch for {@code setter}'s line at {@code water} with {@code rod}: empty without the node, with the
+     * One night's catch for {@code setter}'s line at {@code water} with {@code rod}: empty with the
      * trap stock out, or when nothing bites. On a catch the stock gives one fish and the rod wears by one.
      */
     public static List<ItemStack> haul(ServerLevel level, BlockPos water, ServerPlayer setter, ItemStack rod) {
-        if (!ExileSkills.has(setter, NODE) || TrapWater.stock(level, water) <= 0) return List.of();
+        if (!isRod(rod) || !level.getFluidState(water).is(FluidTags.WATER) || TrapWater.stock(level, water) <= 0)
+            return List.of();
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(water))
                 .withParameter(LootContextParams.TOOL, rod)
@@ -92,6 +92,8 @@ public final class NightLines {
         if (caught.isEmpty()) return caught;
         TrapWater.take(level, water);
         rod.hurtAndBreak(1, level, setter, item -> {});
+        if (setter.level() == level && water.closerToCenterThan(setter.position(), 32) && ExileSkills.has(setter, NODE))
+            com.cybersicilian.exile_core.cue.Cue.mark(setter, water.above());
         if (returned.isEmpty()) return caught;
         List<ItemStack> haul = new ArrayList<>(caught);
         haul.addAll(returned);

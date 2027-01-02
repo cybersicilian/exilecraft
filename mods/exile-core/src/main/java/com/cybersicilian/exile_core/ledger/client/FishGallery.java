@@ -33,7 +33,7 @@ import net.minecraft.world.level.ItemLike;
  * on the left every species caught out of every fish a line brings up, each with its icon, its best length and its bar to
  * the next Bestiary stage (a catch is a study), then a "???" for each not yet caught; on the right the fish picked, with
  * its own creature's model inked as the Bestiary inks it, its scientific name once its page shows it, its best length against the record, the Tide Reader's hours, weather and
- * moon, and a link to its Bestiary page; under it the waters the Fishing level has opened, or, a click on "Bait" away,
+ * moon, and a link to its Bestiary page; under it species counts by habitat, or, a click on "Bait" away,
  * every bait with its bite speed, luck and whether it works in lava (#2188). Over the list, the nearest town Angler's
  * fish of the day, with its hours (#1182).
  */
@@ -176,7 +176,7 @@ final class FishGallery {
         c.g().pose().popPose();
     }
 
-    /** The waters, and which the Fishing level has opened; or the baits, one click away in the header. */
+    /** Species counts for each habitat, or the baits, one click away in the header. */
     private void waters(LedgerCtx c, FishingPage page, int y) {
         int x = c.rx();
         c.header(tr(showBaits ? "fishing.baits" : "fishing.waters"), x, y);
@@ -190,13 +190,11 @@ final class FishGallery {
         }
         for (FishingPage.WaterLine w : page.waters()) {
             if (y > c.bottom() - 10) return;
-            c.text(tr("fishing.water." + w.water()), x, y, w.open() ? INK : FADED);
-            String state = w.open() ? tr("fishing.open").getString()
-                    : tr(w.perk().isEmpty() ? "fishing.at" : "fishing.at_node", w.level()).getString();
-            c.right(state, x + w(), y, w.open() ? RESONANT : FADED);
+            c.text(tr("fishing.water." + w.water()), x, y, INK);
+            c.right(w.count(), x + w(), y, w.total() > 0 && w.caught() == w.total() ? RESONANT : FADED);
             y += 11;
         }
-        if (page.reader() && y <= c.bottom() - 20) c.wrap(tr("fishing.reader"), x, y + 6, FADED);
+        if (y <= c.bottom() - 20) c.wrap(tr(page.reader() ? "fishing.reader" : "fishing.clock"), x, y + 6, FADED);
     }
 
     /** Each bait: its icon and name, then its bite speed and luck as figures, and a flame when it works in lava. */

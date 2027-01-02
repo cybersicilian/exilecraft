@@ -158,10 +158,9 @@ final class PerkPicker extends Screen {
         boolean jump = Minecraft.getInstance().options.keyJump.isDown();
         if (jump && !jumpHeld && Minecraft.getInstance().screen == null) {
             boolean down = com.cybersicilian.exile_core.body.client.BodyClient.status.apply(p).downed() >= 0;
-            if (down && (FightSync.clientHas("agility.kip_up") || FightSync.clientHas(GritPerks.LEAN)))
+            if (down)
                 PacketDistributor.sendToServer(new PerkAction.Request("kip_up"));
-            else if (!down && !p.onGround() && input.shiftKeyDown && p.horizontalCollision
-                    && FightSync.clientHas(MovePerks.AGILITY_WALL_KICK))
+            else if (!down && !p.onGround() && input.shiftKeyDown && p.horizontalCollision)
                 PacketDistributor.sendToServer(new PerkAction.Request("wall_kick"));
             else if (!down && !p.onGround() && !input.shiftKeyDown && !p.isInWaterOrBubble() && !p.onClimbable()
                     && com.cybersicilian.exile_core.agility.AgilitySync.clientAllowed(
@@ -205,7 +204,7 @@ final class PerkPicker extends Screen {
             }
             boolean skid=p.isSprinting() && !input.jumping && FightSync.clientHas("agility.skid_stop")
                     && v.horizontalDistanceSqr()>.02 && p.level().noCollision(p,p.getBoundingBox().move(v.x*2,-.65,v.z*2));
-            if(skid || FightSync.clientHas("skating.snowplough") && input.shiftKeyDown && floor.is(net.minecraft.tags.BlockTags.ICE)) {
+            if(skid || (FightSync.clientHas("skating.snowplough") || input.down) && input.shiftKeyDown && floor.is(net.minecraft.tags.BlockTags.ICE)) {
                 p.setDeltaMovement(0,v.y,0);
                 input.forwardImpulse=0;
                 input.leftImpulse=0;

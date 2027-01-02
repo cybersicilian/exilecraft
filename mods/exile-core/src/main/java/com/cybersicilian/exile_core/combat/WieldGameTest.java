@@ -22,7 +22,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Gear asks for skill: an under-skilled diamond sword swings slower and loses its enchantments; a skilled one does not. */
+/** Waiting for the swing preserves every effect on a first sword. */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class WieldGameTest {
@@ -45,20 +45,24 @@ public final class WieldGameTest {
     }
 
     @GameTest(template = "empty")
-    public static void underSkilledSwordIsSlowAndPlain(GameTestHelper helper) {
+    public static void freshSwordIsSlowAndSharp(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         Holder<Enchantment> sharp = sharpness(helper);
         ItemStack sword = heldSword(player, sharp);
         Wielding.refresh(player);
         var speed = player.getAttribute(Attributes.ATTACK_SPEED).getModifier(Wielding.SPEED);
         if (speed == null || speed.amount() >= 0) {
-            helper.fail("Blades 1 with a diamond sword should be slowed, got " + speed);
+            helper.fail("Warrior 1 with a diamond sword should be slowed, got " + speed);
             return;
         }
-        if (sword.getEnchantmentLevel(sharp) != 0 || EnchantmentHelper.getItemEnchantmentLevel(sharp, sword) != 0) {
-            helper.fail("Sharpness should read 0 while under-skilled");
-            return;
-        }
+        helper.assertTrue(sword.getEnchantmentLevel(sharp) == 5
+                && EnchantmentHelper.getItemEnchantmentLevel(sharp, sword) == 5, "Sharpness on the first swing");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        player.setItemInHand(InteractionHand.OFF_HAND, sword);
+        Wielding.refresh(player);
+        helper.assertTrue(sword.getEnchantmentLevel(sharp) == 5, "Sharpness in the other hand");
+        helper.assertTrue(player.getAttribute(Attributes.ATTACK_SPEED).getModifier(Wielding.SPEED) == null,
+                "putting the sword away clears the slowdown");
         helper.succeed();
     }
 
@@ -68,11 +72,11 @@ public final class WieldGameTest {
         Holder<Enchantment> sharp = sharpness(helper);
         ItemStack sword = heldSword(player, sharp);
         Wielding.refresh(player);
-        ExileXp.of(player).progress().addXp(Skill.WARRIOR, XpCurve.xpForLevel(WieldLevels.required(sword)));
+        ExileXp.of(player).progress().addXp(Skill.WARRIOR, XpCurve.xpForLevel(WieldLevels.rating(sword)));
         player.tickCount = 20; // the once-a-second recheck
         Wielding.refresh(player);
         if (player.getAttribute(Attributes.ATTACK_SPEED).getModifier(Wielding.SPEED) != null) {
-            helper.fail("The slow modifier should be gone once Blades reaches the sword's level");
+            helper.fail("The slow modifier should be gone once Warrior meets the handling rating");
             return;
         }
         if (sword.getEnchantmentLevel(sharp) != 5 || EnchantmentHelper.getItemEnchantmentLevel(sharp, sword) != 5) {

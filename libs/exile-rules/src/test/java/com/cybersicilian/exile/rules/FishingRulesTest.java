@@ -1,20 +1,12 @@
 package com.cybersicilian.exile.rules;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import com.cybersicilian.exile.rules.FishingRules.Water;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 class FishingRulesTest {
-    private static final Set<String> NO_PERKS = Set.of();
 
     @Test
     void overnightHaulSurvivesSleepWithoutReplayingMissedNights() {
@@ -26,26 +18,6 @@ class FishingRulesTest {
         assertEquals(-1, FishingRules.dueNight(30000,14000,-1));
         assertEquals(2, FishingRules.dueNight(72000,1000,-1));
         assertEquals(-1, FishingRules.dueNight(72001,1000,2));
-    }
-
-    @Test
-    void riverFishBiteFromTheStart() {
-        assertTrue(FishingRules.mayFish(Water.RIVER, 1, NO_PERKS::contains));
-        assertFalse(FishingRules.mayFish(Water.SEA, 1, NO_PERKS::contains));
-    }
-
-    @Test
-    void eachWaterOpensAtItsLevel() {
-        for (Water w : List.of(Water.CAVE, Water.SKY, Water.SEA, Water.LAVA, Water.NIGHT_STORM, Water.LEGENDARY)) {
-            assertFalse(FishingRules.mayFish(w, w.level() - 1, NO_PERKS::contains), w.name());
-            assertTrue(FishingRules.mayFish(w, w.level(), NO_PERKS::contains), w.name());
-        }
-    }
-
-    @Test
-    void theVoidNeedsTheAbyssalNodeAsWellAsTheLevel() {
-        assertFalse(FishingRules.mayFish(Water.VOID, 99, NO_PERKS::contains));
-        assertTrue(FishingRules.mayFish(Water.VOID, 90, Set.of("fishing.abyssal")::contains));
     }
 
     @Test
@@ -89,45 +61,24 @@ class FishingRulesTest {
     }
 
     @Test
-    void mediumsMapToTheirWaters() {
-        assertEquals(Water.LAVA, FishingRules.forMedium("lava"));
-        assertEquals(Water.VOID, FishingRules.forMedium("void"));
-        assertEquals(Water.RIVER, FishingRules.forMedium("water"));
-    }
-
-    /** The levels here are the Fishing table's unlock verbs (Rule 4); the table and the rules must not drift apart. */
-    @Test
-    void levelsMatchTheFishingTable() throws IOException {
-        Path table = Path.of("../../mods/exile-core/src/main/resources/data/exile_core/exile/skills/fishing.json");
-        assumeTrue(Files.exists(table), "fishing.json is read from the repository checkout");
-        String json = Files.readString(table);
-        String unlocks = json.substring(json.indexOf("\"unlocks\""), json.indexOf("\"branches\""));
-        Matcher m = Pattern.compile("\"level\":\\s*(\\d+)").matcher(unlocks);
-        Set<Integer> levels = new java.util.HashSet<>();
-        while (m.find()) levels.add(Integer.parseInt(m.group(1)));
-        for (Water w : Water.values()) {
-            if (w.perk() != null) {
-                assertTrue(json.contains("\"id\": \"" + w.perk().substring("fishing.".length()) + "\""), w.perk());
-                assertTrue(json.contains("\"level\": " + w.level()), w.name());
-            } else {
-                assertTrue(levels.contains(w.level()), w.name() + " opens at " + w.level() + ", not an unlock level");
-            }
+    void watchingTheFloatAlwaysProtectsAMovingLine() {
+        for (int level = 1; level <= 99; level++) {
+            double dot = Technique.facing(level, 20, 50);
+            assertFalse(FishingRules.lineSnaps(true, .2, 1.0 >= dot));
+            assertTrue(FishingRules.lineSnaps(true, .2, 0.0 >= dot));
         }
     }
 
     @Test
-    void onlyAnUndersizedFishGoesBackAndOnlyFromFishing45() {
+    void onlyAnUndersizedFishGoesBack() {
         assertTrue(FishingRules.undersized(20, 24));
         assertFalse(FishingRules.undersized(24, 24), "a fish at the legal length is a keeper");
         assertFalse(FishingRules.undersized(0, 24), "no length read: not undersized");
         assertFalse(FishingRules.undersized(20, 0), "no legal length known: not undersized");
-        assertTrue(FishingRules.mayRelease(45, 20, 24));
-        assertFalse(FishingRules.mayRelease(44, 20, 24), "below Fishing 45 nothing is released");
-        assertFalse(FishingRules.mayRelease(99, 30, 24), "a legal fish is kept");
     }
 
     @Test
-    void aLineFromABoatUnderWaySnapsWithoutSeaLegs() {
+    void aLineFromABoatUnderWaySnapsUnlessBraced() {
         assertTrue(FishingRules.lineSnaps(true, 0.3, false));
         assertFalse(FishingRules.lineSnaps(true, 0.3, true), "Sea Legs fishes from a moving boat");
         assertFalse(FishingRules.lineSnaps(true, 0.01, false), "a boat at rest is a fine place to fish");

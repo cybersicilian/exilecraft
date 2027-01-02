@@ -57,9 +57,7 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
  * times), crates and other items a flat amount. Which water a fish is from is the item tag
  * {@code exile_core:fishing/<water>}; untagged fish are river fish.
  *
- * <p>When Tide is loaded, its catch gates (the pack's Tide fork, {@code com.li64.tide.compat.CatchGates}) get two
- * predicates over InterModComms: a fish from a water the angler has not opened never bites, and a hook cast into lava
- * or the void before then works like a plain hook. At cast, the hook also takes the angler's Fishing bonuses as luck
+ * <p>Tide checks tackle and habitat. At cast, the hook also takes the angler's Fishing bonuses as luck
  * ({@code fishing.power}) and lure speed ({@code fishing.bite_speed}, #353), and Fly Casting's aim and target
  * ({@code fishing/FlyCasting}, #1150); Tide hands back its hookless catch roller for Night Lines ({@code fishing/NightLines},
  * #1152). A fish on the line is also a study of its Bestiary page, and its length is kept ({@code fishing/FishRecords},
@@ -91,7 +89,13 @@ public final class Fishing {
         Tackle.init(modBus);
         LegendSeeker.init(modBus);
         CritterBait.init();   // netted critters are live bait (#2188)
-        if (ModList.get().isLoaded(TIDE)) modBus.addListener(Fishing::sendGates);
+        if (ModList.get().isLoaded(TIDE)) modBus.addListener(Fishing::sendFishingHooks);
+    }
+
+    /** Keep overlapping habitat tags intact for targeting and tackle bonuses. */
+    public static boolean tagged(Item fish, Water water) {
+        var tag = TAGS.get(water);
+        return tag != null && fish.builtInRegistryHolder().is(tag);
     }
 
     /** The water a fish comes from: the hardest of its tags. */
@@ -99,11 +103,6 @@ public final class Fishing {
         List<Water> tagged = new ArrayList<>(1);
         TAGS.forEach((water, tag) -> { if (fish.is(tag)) tagged.add(water); });
         return FishingRules.hardest(tagged);
-    }
-
-    /** Whether this angler's Fishing level (and perks) have opened {@code water}. */
-    public static boolean mayFish(ServerPlayer player, Water water) {
-        return FishingRules.mayFish(water, ExileSkills.level(player, Skill.FISHING), id -> ExileSkills.has(player, id));
     }
 
     /** What one item on the hook is: a crate, a fish (tagged with a water, or {@code #minecraft:fishes}), or other. */
@@ -137,9 +136,7 @@ public final class Fishing {
         }
     }
 
-    private static void sendGates(InterModEnqueueEvent event) {
-        BiPredicate<Player, Item> fish = (p, item) -> !(p instanceof ServerPlayer sp) || mayFish(sp, waterOf(item.builtInRegistryHolder()));
-        BiPredicate<Player, ResourceLocation> medium = (p, id) -> !(p instanceof ServerPlayer sp) || mayFish(sp, FishingRules.forMedium(id.getPath()));
+    private static void sendFishingHooks(InterModEnqueueEvent event) {
         ToIntFunction<Player> luck = p -> p instanceof ServerPlayer sp ? FishingRules.luck(ExileSkills.bonus(sp, "fishing.power")
                 + (AlchemyEffects.level(sp, DraughtVerbs.ANGLERS) > 0 ? DraughtVerbs.ANGLERS_POWER : 0)) : 0;
         ToIntFunction<Player> lure = p -> p instanceof ServerPlayer sp ? FishingRules.lure(ExileSkills.bonus(sp, "fishing.bite_speed"))
@@ -147,8 +144,6 @@ public final class Fishing {
         BiPredicate<Level, BlockPos> river = (level, pos) -> level instanceof ServerLevel server
                 && server.canSeeSky(pos.above()) && RunningWater.at(server, pos) == RunningWater.Answer.RUNNING;
         InterModComms.sendTo(TIDE, "river_water", () -> river);
-        InterModComms.sendTo(TIDE, "fish_gate", () -> fish);
-        InterModComms.sendTo(TIDE, "medium_gate", () -> medium);
         InterModComms.sendTo(TIDE, "luck_bonus", () -> luck);
         InterModComms.sendTo(TIDE, "lure_bonus", () -> lure);
         // Alchemy's wrecker's and sounding draughts (#86, Tide FORK.md change 17): crates bite more, and what bit shows.
@@ -185,7 +180,11 @@ public final class Fishing {
         ToDoubleBiFunction<Player, ItemStack> belt = (p, stack) -> com.cybersicilian.exile_core.fishing.AnglerGear.keep(p);
         ToDoubleFunction<Player> cast = com.cybersicilian.exile_core.fishing.AnglerGear::castPower;
         InterModComms.sendTo(TIDE, "bait_kept", () -> belt);
+        ToDoubleBiFunction<Player, ItemStack> mending = (p, stack) ->
+                p instanceof ServerPlayer sp && stack.is(com.cybersicilian.exile_core.fishing.Tackle.LURE.get())
+                        && ExileSkills.has(sp, "fishing.lure_making") ? .25 : 0;
+        InterModComms.sendTo(TIDE, "bait_kept", () -> mending);
         InterModComms.sendTo(TIDE, "cast_power", () -> cast);
-        ExileCore.LOGGER.info("Exile Core: Fishing gates sent to Tide");
+        ExileCore.LOGGER.info("Exile Core: Fishing bonuses sent to Tide");
     }
 }

@@ -52,7 +52,7 @@ public final class WieldTable extends SimpleJsonResourceReloadListener {
         ExileCore.LOGGER.info("Exile Core: {} wield items and {} tags", byItem.size(), byTag.size());
     }
 
-    /** The table's required level for a stack; 0 when it has none. */
+    /** The table's handling rating for a stack; 0 when it has none. */
     public int level(ItemStack stack) {
         Integer direct = byItem.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
         if (direct != null) return direct;

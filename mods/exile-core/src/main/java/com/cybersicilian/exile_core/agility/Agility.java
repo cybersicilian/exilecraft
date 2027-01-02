@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * {@link #allowed} before a move, {@link #maxStamina} and {@link #staminaCost} for its bar, {@link #moved} after a
  * move to train Agility. {@link AgilitySync} tells the client which moves are open (Jump Over Fences' hop, #670).
  * Numbers are in {@code config/exile_core-agility.toml}. The pack's movement mod is ParCool, which reaches Agility
- * through {@code compat/movement}: {@code ParCoolGate} for what opens, {@code ParCoolTraining} for the XP, paid per action
+ * through {@code compat/movement}: {@code ParCoolGate} for safe starts, {@code ParCoolTraining} for the XP, paid per action
  * from {@code act_xp/parcool.json} rather than through {@link #moved} (#1377), which stays the flat-rate door for a
  * movement mod with no table. {@code /exile agility} shows a player's moves.
  */
@@ -46,9 +46,13 @@ public final class Agility {
 
     public static AgilityConfig cfg() { return SETTINGS.get(); }
 
-    /** Whether the player can do a move now: unlocked by Agility level and both legs sound enough. */
+    public static Verdict parkour(ServerPlayer player) {
+        return AgilityRules.allowed(ExileBody.penalties(player));
+    }
+
+    /** Stable API for movement providers. All moves follow the same physical restriction. */
     public static Verdict allowed(ServerPlayer player, Move move) {
-        return AgilityRules.allowed(move, ExileXp.of(player).level(Skill.AGILITY), ExileBody.penalties(player), cfg());
+        return parkour(player);
     }
 
     /** The stamina bar's size: base, Stamina Vessels and gear ({@code Vitals}), the torso and sickness. */
@@ -82,7 +86,6 @@ public final class Agility {
             sb.append(m.id()).append(' ').append(switch (allowed(p, m)) {
                 case ALLOWED -> "ok";
                 case INJURED -> "hurt leg";
-                case LOCKED -> "at " + AgilityRules.unlockLevel(m, cfg());
             }).append("; ");
         }
         c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);

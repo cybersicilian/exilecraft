@@ -7,7 +7,6 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class CombatConfig {
     private static final ModConfigSpec.DoubleValue SLOW_PER_LEVEL;
     private static final ModConfigSpec.DoubleValue MAX_SLOW;
-    private static final ModConfigSpec.IntValue EFFECTS_GRACE;
     static final ModConfigSpec SPEC;
 
     static {
@@ -16,10 +15,8 @@ public final class CombatConfig {
         b.push("wield");
         SLOW_PER_LEVEL = b.comment("Attack speed lost per level a weapon is above your skill in its class (0.025 = 2.5%).")
                 .defineInRange("slow_per_level", d.slowPerLevel(), 0.0, 1.0);
-        MAX_SLOW = b.comment("The most attack speed an under-skilled weapon can lose (0.5 = never slower than half speed).")
-                .defineInRange("max_slow", d.maxSlow(), 0.0, 1.0);
-        EFFECTS_GRACE = b.comment("Levels above your skill a weapon may be and still keep its enchantments (0 = none).")
-                .defineInRange("effects_grace", d.effectsGrace(), 0, 99);
+        MAX_SLOW = b.comment("The most attack speed a demanding weapon can lose (0.5 = never slower than half speed).")
+                .defineInRange("max_slow", d.maxSlow(), 0.0, WieldConfig.LIMIT);
         b.pop();
         SPEC = b.build();
     }
@@ -29,7 +26,7 @@ public final class CombatConfig {
     /** The wield numbers; the defaults until the config file has loaded, so the rules hold from the first tick. */
     public static WieldConfig wield() {
         try {
-            return new WieldConfig(SLOW_PER_LEVEL.get(), MAX_SLOW.get(), EFFECTS_GRACE.get());
+            return new WieldConfig(SLOW_PER_LEVEL.get(), MAX_SLOW.get());
         } catch (IllegalStateException notLoaded) {
             return WieldConfig.DEFAULTS;
         }

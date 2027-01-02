@@ -109,8 +109,7 @@ public final class GemSetting implements ItemFitter, GemSockets {
     }
 
     private static void collect(ItemStack item, List<ItemStack> out) {
-        if (item.isEmpty() || SocketHelper.getSockets(item) == 0
-                || com.cybersicilian.exile_core.combat.Wielding.effectsOff(item)) return;
+        if (item.isEmpty() || SocketHelper.getSockets(item) == 0) return;
         SocketHelper.getGems(item).streamValidGems().forEach(gem -> out.add(gem.gemStack()));
     }
 

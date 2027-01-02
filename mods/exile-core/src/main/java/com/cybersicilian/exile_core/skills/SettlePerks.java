@@ -53,7 +53,7 @@ import org.joml.Vector3f;
  *   <li>Husbandry, Apiarist: Smoker ({@code husbandry.smoker}): bees never turn on the keeper unless the keeper hits
  *       one, so a hive gives up its honey without stings.</li>
  * </ul>
- * Agility's Vault and Kick Off open ParCool actions ({@code AgilityRules.PARCOOL_PERKS}); Pace Setter is in
+ * Vault and Kick Off recover stamina on ParCool starts; Pace Setter is in
  * {@code Stamina}.
  */
 public final class SettlePerks {

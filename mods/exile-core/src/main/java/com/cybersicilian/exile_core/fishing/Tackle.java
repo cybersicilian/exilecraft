@@ -21,14 +21,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * The Angler branch's own tackle (Fishing, #1061):
  * <ul>
- *   <li>Lure ({@code exile_core:lure}, Lure Making, Fishing 30, #1151): a tied fly that sits in a rod's bait slot and
- *       needs no bait. Tide's fork wears damageable bait instead of eating it (FORK.md, change 8), so a lure lasts
- *       {@value #LURE_WEAR} fish; its bait stats are Tide data ({@code data/tide/bait/exile_core/lure.json}). It clips
- *       onto a rod only for an angler with the node ({@code exile/perk_uses/tide.json}); tied and mended at the
- *       workbench ({@code recipe/lure.json}, {@code recipe/lure_mend.json}).</li>
- *   <li>Rod holder ({@code exile_core:rod_holder}, Night Lines, Fishing 70, #1152): a baited rod set in it fishes
- *       overnight ({@link NightLines}). Anyone sets one, an Act 0 fixture (the Tackle Room's, #3314); only a setter
- *       with the node gets the catch.</li>
+ *   <li>Lure ({@code exile_core:lure}, #1151) occupies the bait slot. Tie or mend one at the workbench.
+ *       Tide wears damageable bait on a catch. Lure Making can spare that wear.</li>
+ *   <li>Rod holder ({@code exile_core:rod_holder}, #1152). A baited rod set over water fishes
+ *       overnight ({@link NightLines}).</li>
  *   <li>Made bait (docs/progression/families/fishing.md § Bait): the dough ball, cut bait, glow bait, cloud fly and
  *       prize bait. Each is plain data ({@code data/exile_core/exile/bait/}, {@link CritterBait}): what it draws,
  *       whether a fish leaves it on the hook. The cloud fly is tied, so it wears like the lure ({@value #FLY_WEAR}

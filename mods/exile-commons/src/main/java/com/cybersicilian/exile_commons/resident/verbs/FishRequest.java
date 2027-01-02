@@ -11,7 +11,6 @@ import com.cybersicilian.exile_core.cue.Marks;
 import com.cybersicilian.exile_core.fishing.FishBook;
 import com.cybersicilian.exile_core.ledger.FishingPage;
 import com.cybersicilian.exile_core.progress.Acts;
-import com.cybersicilian.exile_core.skills.Fishing;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -29,7 +28,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The Angler's verb ({@code exile_commons:fish_request}), after Terraria's Angler quests: each day the town's Angler
- * wants one fish from the {@code tag} (less {@code exclude}), among this player's open catches. Bring it and they
+ * wants one fish from the {@code tag} (less {@code exclude}), among this region's seasonal catches. Bring it and they
  * pay {@code copper} from the town treasury and give the day's {@code rewards}, once a day each; otherwise they say
  * which fish and hold up a sketch of it. Their Quest button.
  *
@@ -130,7 +129,6 @@ final class FishRequest implements Verb {
         List<Item> out = new ArrayList<>();
         for (Holder<Item> h : BuiltInRegistries.ITEM.getTagOrEmpty(from)) {
             if (not != null && h.is(not) || !StockActs.open(h.value(), act)) continue;
-            if (!Fishing.mayFish(player, Fishing.waterOf(h))) continue;
             if (FishBook.of(player.server, h.value()).map(f -> f.inSeason(player.serverLevel(), town.center))
                     .orElse(true)) out.add(h.value());
         }

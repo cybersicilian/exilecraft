@@ -40,7 +40,7 @@ public final class FishingGround {
     }
 
     public static boolean takeBait(ServerPlayer p, ItemStack rod) {
-        if (!(rod.getItem() instanceof FishingRodItem) || !marked(rod,"bait") || !has(p,"fishing.bait_bucket"))
+        if (!(rod.getItem() instanceof FishingRodItem) || !marked(rod,"bait"))
             return false;
         mark(rod,"bait","");
         return true;

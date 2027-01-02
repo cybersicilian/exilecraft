@@ -65,7 +65,10 @@ public final class TackleGameTest {
         }
         ServerPlayer plain = FishingPerksGameTest.angler(h, "no_fly_casting");
         plain.lookAt(EntityAnchorArgument.Anchor.EYES, water);
-        if (FlyCasting.aim(plain) != null) { h.fail("without Fly Casting a cast is not aimed"); return; }
+        h.assertTrue(FlyCasting.aim(plain) == null, "an ordinary standing cast keeps its arc");
+        plain.setShiftKeyDown(true);
+        var braced = FlyCasting.aim(plain);
+        h.assertTrue(braced != null && braced.distanceTo(water) <= 1.0, "crouch to aim at the same water");
         h.succeed();
     }
 
@@ -78,17 +81,29 @@ public final class TackleGameTest {
         if (FlyCasting.weight(caster, Items.COD) != 1) { h.fail("a fish not in hand keeps its weight"); return; }
         ServerPlayer plain = FishingPerksGameTest.angler(h, "no_fly_target");
         plain.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SALMON));
-        if (FlyCasting.weight(plain, Items.SALMON) != 1) { h.fail("without Fly Casting nothing is targeted"); return; }
+        h.assertTrue(FlyCasting.weight(plain, Items.SALMON) == 1, "regular cast");
+        plain.setShiftKeyDown(true);
+        h.assertTrue(FlyCasting.weight(plain, Items.SALMON) == FlyCasting.TARGET_WEIGHT, "target by hand");
         h.succeed();
     }
 
     @GameTest(template = "empty")
-    public static void aLureClipsOnOnlyWithLureMaking(GameTestHelper h) {
-        if (!FishingPerksGameTest.clipRefused(FishingPerksGameTest.angler(h, "no_lure_making"), Tackle.LURE.get())) {
-            h.fail("without Lure Making a lure went on the rod"); return;
+    public static void aFirstLureFitsTheBaitSlot(GameTestHelper h) {
+        if (FishingPerksGameTest.clipRefused(FishingPerksGameTest.angler(h, "no_lure_making"), Tackle.LURE.get())) {
+            h.fail("the first lure was refused"); return;
         }
         if (FishingPerksGameTest.clipRefused(FishingPerksGameTest.angler(h, "lure_making", "fishing.lure_making"), Tackle.LURE.get())) {
             h.fail("Lure Making should let a lure on"); return;
+        }
+        if (ModList.get().isLoaded(Fishing.TIDE)) {
+            var p = FishingPerksGameTest.angler(h, "first_tie");
+            var rod = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Fishing.TIDE, "stone_fishing_rod")));
+            var slot = p.inventoryMenu.getSlot(9);
+            slot.set(rod);
+            var lure = new ItemStack(Tackle.LURE.get());
+            h.assertTrue(rod.overrideOtherStackedOnMe(lure, slot, net.minecraft.world.inventory.ClickAction.SECONDARY,
+                    p, net.minecraft.world.entity.SlotAccess.NULL) && lure.isEmpty(), "Tide accepted the lure");
         }
         h.succeed();
     }

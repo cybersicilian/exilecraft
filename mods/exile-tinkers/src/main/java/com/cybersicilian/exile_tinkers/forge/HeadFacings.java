@@ -120,7 +120,7 @@ public final class HeadFacings implements Experiments.Facing {
     }
 
     static double cutting(ItemStack stack,Material target) {
-        if (!built(stack) || com.cybersicilian.exile_core.combat.Wielding.effectsOff(stack)) return 1;
+        if (!built(stack)) return 1;
         var tool=ToolStack.from(stack);
         int i=head(tool);
         if (i<0 || tool.isBroken()) return 1;

@@ -29,8 +29,8 @@ import net.minecraft.world.item.Item;
  * The Ledger's fish gallery (#350, #2709), in place of Tide's fishing journal (a screen, off in the pack): every species
  * the player has caught (the {@code catch:<item>} firsts that {@link Fishing} records) out of every fish a line can bring
  * up ({@link FishBook}), each with its water, its Bestiary page and how far that is studied (a catch is a study), its
- * scientific name once the page shows it, the angler's best length against the species record, and which waters the
- * Fishing level has opened. With the Tide Reader node (Deepwater, Fishing 30) each catch also shows its best hours,
+ * scientific name once the page shows it, the angler's best length against the species record, and the count in each habitat.
+ * With a clock in hand or Tide Reader, each catch also shows its best hours,
  * weather and moon. Every bait and what it does (Tide's bait and live critters, #2188) is listed too, and the nearest
  * town Angler's fish of the day with its water and hours (#1182). Sent inside the Ledger's pages under {@code "fishing"};
  * the client keeps the last one in {@link #latest}.
@@ -48,8 +48,10 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
     public record Caught(String item, String water, String creature, String page, int stage, int stages, boolean named, double best, double record,
                          String hours, String weather, String moon) {}
 
-    /** One water: its id, the Fishing level that opens it, the node it also needs (or ""), whether it is open. */
-    public record WaterLine(String water, int level, String perk, boolean open) {}
+    /** Species caught out of the local catalog for this habitat. */
+    public record WaterLine(String water, int caught, int total) {
+        public String count() { return caught + "/" + total; }
+    }
 
     /** One bait: an item, or a critter in a net ({@code critter}); its bite speed and luck levels; whether it works in lava. */
     public record BaitLine(String id, boolean critter, int speed, int luck, boolean lava, int keep, int crates, List<String> draws) {
@@ -82,7 +84,9 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
     public static FishingPage latest = EMPTY;
 
     public static CompoundTag write(ServerPlayer player) {
-        boolean reader = ExileSkills.has(player, READER);
+        boolean reader = player.isHolding(net.minecraft.world.item.Items.CLOCK) || ExileSkills.has(player, READER);
+        int[] landed = new int[Water.values().length];
+        int[] habitat = new int[Water.values().length];
         Map<Item, FishBook.Fish> book = FishBook.all(player.server);
         Set<Item> every = new HashSet<>(book.keySet());
         ListTag caught = new ListTag();
@@ -94,7 +98,9 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
             FishBook.Fish fish = book.get(item);
             CompoundTag c = new CompoundTag();
             c.putString("item", id.toString());
-            c.putString("water", Fishing.waterOf(item.builtInRegistryHolder()).id());
+            Water habitatOfCatch = Fishing.waterOf(item.builtInRegistryHolder());
+            landed[habitatOfCatch.ordinal()]++;
+            c.putString("water", habitatOfCatch.id());
             if (fish != null && fish.creature() != null) c.putString("creature", fish.creature().toString());
             BestiaryEntry page = fish == null || fish.creature() == null ? null : BestiaryBook.of(fish.creature()).orElse(null);
             if (page != null) {
@@ -115,13 +121,13 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
             }
             caught.add(c);
         }
+        for (Item item : every) habitat[Fishing.waterOf(item.builtInRegistryHolder()).ordinal()]++;
         ListTag waters = new ListTag();
         for (Water water : Water.values()) {
             CompoundTag w = new CompoundTag();
             w.putString("water", water.id());
-            w.putInt("level", water.level());
-            w.putString("perk", water.perk() == null ? "" : water.perk());
-            w.putBoolean("open", Fishing.mayFish(player, water));
+            w.putInt("caught", landed[water.ordinal()]);
+            w.putInt("total", habitat[water.ordinal()]);
             waters.add(w);
         }
         CompoundTag t = new CompoundTag();
@@ -190,7 +196,7 @@ public record FishingPage(List<Caught> caught, int total, List<WaterLine> waters
         List<WaterLine> waters = new ArrayList<>();
         for (Tag x : t.getList("waters", Tag.TAG_COMPOUND)) {
             CompoundTag w = (CompoundTag) x;
-            waters.add(new WaterLine(w.getString("water"), w.getInt("level"), w.getString("perk"), w.getBoolean("open")));
+            waters.add(new WaterLine(w.getString("water"), w.getInt("caught"), w.getInt("total")));
         }
         List<BaitLine> baits = new ArrayList<>();
         for (Tag x : t.getList("baits", Tag.TAG_COMPOUND)) {

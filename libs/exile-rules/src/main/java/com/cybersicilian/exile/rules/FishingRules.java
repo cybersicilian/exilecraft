@@ -1,54 +1,30 @@
 package com.cybersicilian.exile.rules;
 
 import java.util.Collection;
-import java.util.function.Predicate;
 
-/**
- * The Fishing skill's rules (Skills and perks tab, Fishing; issue #322). Tide is the engine: it picks which fish bites
- * from biome, depth, weather, time and moon. These rules decide which waters an angler's skill has opened, and what a
- * catch pays.
- *
- * <p>Rule 4 (verbs, not numbers): a level opens a kind of water, not a stat. The levels are the Fishing table's
- * unlocks ({@code data/exile_core/exile/skills/fishing.json}): river and lake fish from the start, cave pools at 10, the
- * Welkin's sky lakes at 20, the sea at 30, lava at 60, night and storm species at 75, each biome's legendary fish at 99. Void fishing is the Deepwater
- * branch's last node, Abyssal ("fish the Reaches' strange fluids"). Below a water's level its fish never bite (another
- * fish or loot does), and a hook cast into lava or the void before then works like a plain hook.
- *
- * <p>Which fish belongs to which water is data (item tags {@code exile_core:fishing/<water>}), so Frontier's own fish
- * join by tag.
- */
+/** Tide checks the water, time, weather and tackle. The habitat determines the XP for a catch. */
 public final class FishingRules {
-    /** The waters a fish comes from, in the order the skill opens them. */
+    /** Habitats ordered by the value of a catch. */
     public enum Water {
-        RIVER("river", 1, null, 4),
-        CAVE("cave", 10, null, 6),
-        SKY("sky", 20, null, 7),
-        SEA("sea", 30, null, 8),
-        LAVA("lava", 60, null, 14),
-        NIGHT_STORM("night_storm", 75, null, 18),
-        VOID("void", 90, "fishing.abyssal", 20),
-        LEGENDARY("legendary", 99, null, 60);
+        RIVER("river", 4),
+        CAVE("cave", 6),
+        SKY("sky", 7),
+        SEA("sea", 8),
+        LAVA("lava", 14),
+        NIGHT_STORM("night_storm", 18),
+        VOID("void", 20),
+        LEGENDARY("legendary", 60);
 
         private final String id;
-        private final int level;
-        private final String perk;
         private final double xp;
 
-        Water(String id, int level, String perk, double xp) {
+        Water(String id, double xp) {
             this.id = id;
-            this.level = level;
-            this.perk = perk;
             this.xp = xp;
         }
 
         /** The tag path under {@code exile_core:fishing/}. */
         public String id() { return id; }
-
-        /** The Fishing level that opens this water. */
-        public int level() { return level; }
-
-        /** The perk node this water also needs, or null. */
-        public String perk() { return perk; }
 
         /** Base Fishing XP for one catch from this water (a species' first catch pays {@link SkillRules#FIRST_MULTIPLIER}x). */
         public double xp() { return xp; }
@@ -83,11 +59,6 @@ public final class FishingRules {
         return hardest;
     }
 
-    /** Whether an angler at {@code level} with the perks {@code hasPerk} answers may catch fish of {@code water}. */
-    public static boolean mayFish(Water water, int level, Predicate<String> hasPerk) {
-        return level >= water.level() && (water.perk() == null || hasPerk.test(water.perk()));
-    }
-
     /** Fishing power (the {@code fishing.power} bonus, 30 at 99) per level of luck on the hook: Luck of the Sea III at 99. */
     public static final double POWER_PER_LUCK = 10;
     /** A typical wait for a bite, in ticks (vanilla's 100 to 600). */
@@ -108,8 +79,6 @@ public final class FishingRules {
         return (int) Math.round(Math.max(0, biteSpeed) * TYPICAL_WAIT_TICKS / TICKS_PER_LURE);
     }
 
-    /** The Fishing level that lets an angler release an undersized fish (the table's 45 unlock, #817). */
-    public static final int RELEASE_LEVEL = 45;
     /** Fishing XP for a clean release, which keeps the stock up. */
     public static final double RELEASE_XP = 3;
 
@@ -121,20 +90,15 @@ public final class FishingRules {
         return lengthCm > 0 && legalCm > 0 && lengthCm < legalCm;
     }
 
-    /** Whether an angler at {@code level} may let this fish go: only an undersized one, from Fishing 45. */
-    public static boolean mayRelease(int level, double lengthCm, double legalCm) {
-        return level >= RELEASE_LEVEL && undersized(lengthCm, legalCm);
-    }
-
     /** A boat moving faster than this, in blocks per tick across the water, is under way. */
     public static final double UNDER_WAY = 0.05;
 
-    /** Whether a line out from a boat snaps: only under way, and never for an angler with Sea Legs (Deepwater 15). */
-    public static boolean lineSnaps(boolean inBoat, double boatSpeed, boolean seaLegs) {
-        return inBoat && boatSpeed > UNDER_WAY && !seaLegs;
+    /** Whether an unbraced line out from a boat snaps. */
+    public static boolean lineSnaps(boolean inBoat, double boatSpeed, boolean braced) {
+        return inBoat && boatSpeed > UNDER_WAY && !braced;
     }
 
-    /** Fish a chunk's water holds for traps (Fish Traps, Netter 50, #1062): each trap catch takes one. */
+    /** Fish a chunk holds for traps (#1062). each trap catch takes one. */
     public static final int TRAP_STOCK = 8;
     /** Ticks for one fish to come back to a chunk's trap stock (a quarter of a day). */
     public static final long TRAP_REFILL_TICKS = 6000;
@@ -149,7 +113,7 @@ public final class FishingRules {
         return (int) Math.min(TRAP_STOCK, Math.max(0, was) + back);
     }
 
-    /** Day times (mod 24000) of the hour before sunrise, when a night line rolls its catch (Night Lines, Angler 70, #1152). */
+    /** Day times (mod 24000) of the hour before sunrise, when a night line rolls its catch (Night Lines, #1152). */
     public static final long NIGHT_LINE_FROM = 22000, NIGHT_LINE_UNTIL = 23000;
 
     /** Whether a night line rolls at {@code dayTime}: in the hour before sunrise, so night fish still bite. */
@@ -166,12 +130,4 @@ public final class FishingRules {
         return setAt <= dawn || nightLineHour(now) && setAt <= now ? night : -1;
     }
 
-    /** The water a Tide fishing medium stands for, by its id's path ({@code lava}, {@code void}); anything else is RIVER. */
-    public static Water forMedium(String path) {
-        return switch (path) {
-            case "lava" -> Water.LAVA;
-            case "void" -> Water.VOID;
-            default -> Water.RIVER;
-        };
-    }
 }

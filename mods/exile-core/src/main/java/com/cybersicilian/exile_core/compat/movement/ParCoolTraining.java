@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.compat.movement;
 
 import com.alrex.parcool.api.action.ParCoolActionEvent;
 import com.cybersicilian.exile_core.data.ActXpTable;
+import com.cybersicilian.exile.rules.agility.AgilityRules;
+import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.stamina.Stamina;
 import com.cybersicilian.exile_core.skills.Landing;
 import net.neoforged.bus.api.EventPriority;
 import java.util.HashMap;
@@ -48,6 +51,9 @@ public final class ParCoolTraining {
         Long before = last.get(action);
         if (before != null && now - before < GAP) return 0;
         last.put(action, now);
+        String perk = AgilityRules.FOOTWORK.get(action.getPath());
+        if (perk != null && action.getNamespace().equals("parcool") && ExileSkills.has(player, perk))
+            Stamina.restore(player, 3f);
         return ActXpTable.award(player, action, null, 0);
     }
 }

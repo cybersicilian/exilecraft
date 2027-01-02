@@ -1,5 +1,10 @@
 package com.cybersicilian.exile_core.skills;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.Technique;
+import com.cybersicilian.exile_core.agility.Agility;
+import com.cybersicilian.exile.rules.agility.AgilityRules;
+import com.cybersicilian.exile_core.stamina.Stamina;
 import com.cybersicilian.exile_core.event.NicheActs;
 import java.util.List;
 import java.util.Map;
@@ -93,7 +98,7 @@ public final class MovePerks {
         List<LivingEntity> under = p.level().getEntitiesOfClass(LivingEntity.class,
                 p.getBoundingBox().expandTowards(0, -0.6, 0), le -> le != p && le.isAlive());
         if (under.isEmpty()) return;
-        if (ExileSkills.has(p, POUNCE)) {
+        if (Stance.crouchedWithin(p, beat(p)) || ExileSkills.has(p, POUNCE)) {
             for (LivingEntity foe:under) {
                 if (!(foe instanceof Mob mob) || !MishapPerks.foe(p,mob) || mob.getY()>p.getY()+.2) continue;
                 Knockdown.topple(mob,50);
@@ -101,7 +106,7 @@ public final class MovePerks {
                 break;
             }
         }
-        if (e.getDistance()>=DROP && ExileSkills.has(p, BOUNCE)) {
+        if (e.getDistance()>=DROP && (Stance.stoodWithin(p, beat(p)) || ExileSkills.has(p, BOUNCE))) {
             p.setDeltaMovement(p.getDeltaMovement().x, 0.7, p.getDeltaMovement().z);
             p.hurtMarked = true;
             p.level().playSound(null, p.blockPosition(), SoundEvents.SLIME_JUMP, SoundSource.PLAYERS, 0.7F, 1.3F);
@@ -109,12 +114,33 @@ public final class MovePerks {
         }
     }
 
+    static boolean fit(ServerPlayer p) {
+        return !p.isPassenger() && !p.isSleeping() && !p.isFallFlying() && !p.getAbilities().flying
+                && Agility.parkour(p) == AgilityRules.Verdict.ALLOWED;
+    }
+
+    /** Learn to keep purchase at a shallower angle. The same steep look works for everyone. */
+    private static boolean eyesUp(ServerPlayer p) {
+        return p.getLookAngle().y >= Technique.facing(ExileSkills.level(p, Skill.AGILITY), 45, 75);
+    }
+
+    private static boolean square(ServerPlayer p) {
+        Vec3 look = p.getLookAngle();
+        var face = p.getDirection();
+        return look.x * face.getStepX() + look.z * face.getStepZ()
+                >= Technique.facing(ExileSkills.level(p, Skill.AGILITY), 20, 44);
+    }
+
+    static int beat(ServerPlayer p) {
+        return Technique.ticks(ExileSkills.level(p, Skill.AGILITY), 5, 10);
+    }
+
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p)) return;
         Gait was = GAIT.getOrDefault(p.getUUID(), new Gait(false, false, p.getYRot()));
         Gait now = new Gait(p.isSprinting(), p.isInWater(), p.getYRot());
         GAIT.put(p.getUUID(), now);
-        if (now.sprinting() && !was.sprinting() && ExileSkills.has(p, DUST)) {
+        if (now.sprinting() && !was.sprinting() && (p.getXRot() >= 60 || ExileSkills.has(p, DUST))) {
             Vec3 facing = p.getLookAngle().multiply(1, 0, 1);
             for (Mob m : chasers(p)) {
                 if (m.position().subtract(p.position()).dot(facing)<0 && !m.getType().is(Tags.EntityTypes.BOSSES)) {
@@ -124,25 +150,31 @@ public final class MovePerks {
             }
             p.serverLevel().sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX(), p.getY() + 0.2, p.getZ(), 6, 0.4, 0.1, 0.4, 0.01);
         }
-        if (now.wet() && !was.wet() && p.level().getBiome(p.blockPosition()).is(BiomeTags.IS_RIVER) && ExileSkills.has(p, TRAIL_COLD)) {
+        if (now.wet() && !was.wet() && (Stance.crouchedWithin(p, beat(p)) || ExileSkills.has(p, TRAIL_COLD))
+                && p.level().getBiome(p.blockPosition()).is(BiomeTags.IS_RIVER)) {
             chasers(p).stream().filter(m -> !m.getType().is(Tags.EntityTypes.BOSSES)).forEach(m -> m.setTarget(null));
+        }
+        if (p.onGround() || p.isInWater()) p.getPersistentData().remove(KICKED_UP);
+        if (!fit(p)) {
+            PerkAction.state(p).remove("caught");
+            PerkAction.state(p).remove("wallImpact");
+            return;
         }
         if (PerkAction.active(p, "wallImpact")) impact(p);
         if (PerkAction.active(p, "caught") && holdLedge(p)) return;
-        if (now.sprinting() && ExileSkills.has(p, BARGE)) barge(p);
-        if (now.sprinting() && ExileSkills.has(p, GHOST_STEP)) ghostStep(p);
+        if (now.sprinting() && (Stance.sprintStartedNow(p) || ExileSkills.has(p, BARGE))) barge(p);
+        if (now.sprinting() && (Stance.stoodWithin(p, beat(p)) || ExileSkills.has(p, GHOST_STEP))) ghostStep(p);
         if (now.sprinting() && p.onGround() && ExileSkills.has(p, CORNER)) corner(p, was.yaw(), now.yaw());
-        if (ExileSkills.has(p, ROPE_CLIMB) && tryRopeClimb(p)) return;
-        if (!p.isInWater() && p.horizontalCollision && p.isCrouching() && ExileSkills.has(p, MOUNTAINEER) && tryMountaineer(p)) return;
+        if ((p.horizontalCollision || p.getDeltaMovement().y >= .05) && (eyesUp(p) || ExileSkills.has(p, ROPE_CLIMB)) && tryRopeClimb(p)) return;
+        if (!p.isInWater() && p.horizontalCollision && p.isCrouching() && (eyesUp(p) || ExileSkills.has(p, MOUNTAINEER)) && tryMountaineer(p)) return;
         if (!p.onGround() && !p.isInWater()) {
             if (ExileSkills.has(p, AIR_TURN)) corner(p, was.yaw(), now.yaw());
-            if (ExileSkills.has(p, CHIMNEY) && tryChimney(p)) return;
-            if (ExileSkills.has(p, SHIMMY) && tryShimmy(p)) return;
-            if (ExileSkills.has(p, LEDGE_VAULT) && tryLedgeVault(p)) return;
-            if (ExileSkills.has(p, LEDGE_CATCH) && tryLedgeCatch(p)) return;
-            if (ExileSkills.has(p, WALL_KICK)) tryWallKickUp(p);
-        } else if (p.getPersistentData().contains(KICKED_UP)) {
-            p.getPersistentData().remove(KICKED_UP);   // back on the ground (or in water): the next jump may kick again
+            if (!p.horizontalCollision && !p.isCrouching()) return;
+            if ((eyesUp(p) || ExileSkills.has(p, CHIMNEY)) && tryChimney(p)) return;
+            if ((square(p) || ExileSkills.has(p, SHIMMY)) && tryShimmy(p)) return;
+            if ((p.isSprinting() && square(p) || ExileSkills.has(p, LEDGE_VAULT)) && tryLedgeVault(p)) return;
+            if ((Stance.stoodWithin(p, beat(p)) || ExileSkills.has(p, LEDGE_CATCH)) && tryLedgeCatch(p)) return;
+            if (eyesUp(p) || ExileSkills.has(p, WALL_KICK)) tryWallKickUp(p);
         }
     }
 
@@ -315,7 +347,7 @@ public final class MovePerks {
         var b = FeatKit.pin(p, "caughtEdge");
         var face = p.getDirection();
         var next = p.blockPosition().relative(face);
-        boolean shimmy = b != null && ExileSkills.has(p, SHIMMY);
+        boolean shimmy = b != null && (square(p) || ExileSkills.has(p, SHIMMY));
         if (shimmy && !b.equals(next) && b.getY() == next.getY() && b.distManhattan(next) == 1
                 && next.subtract(b).get(face.getAxis()) == 0 && !p.level().getBlockState(next.above()).blocksMotion()) {
             b = next;
@@ -323,7 +355,7 @@ public final class MovePerks {
         }
         if (b == null || p.isShiftKeyDown() || p.onGround() || !p.horizontalCollision
                 || !b.equals(next)
-                || !p.level().getBlockState(b).blocksMotion() || !ExileSkills.has(p, LEDGE_CATCH)) {
+                || !p.level().getBlockState(b).blocksMotion()) {
             PerkAction.state(p).remove("caught");
             return false;
         }
@@ -382,6 +414,7 @@ public final class MovePerks {
         net.minecraft.core.Direction facing = p.getDirection();
         net.minecraft.core.BlockPos wall = p.blockPosition().relative(facing);
         if (!p.level().getBlockState(wall).blocksMotion() || !p.level().getBlockState(wall.above()).blocksMotion()) return false;
+        if (!ExileSkills.has(p, AGILITY_WALL_KICK) && !Stamina.trySpend(p, 6)) return false;
         p.getPersistentData().putLong(KICK_AT, now);
         p.setDeltaMovement(-facing.getStepX() * 0.42, 0.52, -facing.getStepZ() * 0.42);
         p.resetFallDistance();
@@ -405,7 +438,8 @@ public final class MovePerks {
     }
 
     private static void onToss(ItemTossEvent e) {
-        if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p) || !ExileSkills.has(p, DISTRACTION)) return;
+        if (!(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)
+                || !(p.isShiftKeyDown() || ExileSkills.has(p, DISTRACTION))) return;
         ItemEntity bait = e.getEntity();
         for (Mob m : chasers(p)) {
             if (m.getType().is(Tags.EntityTypes.BOSSES)) continue;

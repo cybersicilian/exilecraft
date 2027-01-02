@@ -162,7 +162,7 @@ final class PerkAction {
         if (id.equals("wall_kick")) {
             if (!p.onGround() && !p.isPassenger() && !p.isInWaterOrBubble() && !p.isInLava()
                     && !p.isFallFlying() && !p.getAbilities().flying && p.isShiftKeyDown()
-                    && has(p, MovePerks.AGILITY_WALL_KICK)) MovePerks.tryAgilityWallKick(p);
+                    && MovePerks.fit(p)) MovePerks.tryAgilityWallKick(p);
             return;
         }
         if (id.equals("kip_up") || id.equals("air_dash")) {

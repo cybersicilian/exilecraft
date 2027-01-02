@@ -1,6 +1,11 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile.rules.FishingRules;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.Technique;
+import com.cybersicilian.exile_core.fishing.FishBook;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.stamina.Stamina;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.List;
 import java.util.Map;
@@ -32,19 +37,16 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * The Fishing perk nodes that work on any rod, Tide's or vanilla's (#819, #820), beside the catch gates in
- * {@link Fishing}:
+ * Fishing benefits for Tide and vanilla rods (#819, #820).
  * <ul>
  *   <li>Clean Gut ({@code fishing.clean_gut}): every fish also gives one of each item in
  *       {@code #exile_core:fishing/gut_yield} (fish meal, fish oil).</li>
- *   <li>Sea Legs ({@code fishing.sea_legs}): without it, a line cast from a boat under way snaps.</li>
+ *   <li>Sea Legs ({@code fishing.sea_legs}): keep a moving line taut even when looking away.</li>
  *   <li>Salvage Hook ({@code fishing.salvage_hook}): a catch also brings up every dropped item lying in the water
  *       within {@value #SALVAGE_REACH} blocks of the hook, anyone's, the angler's own included (#1062).</li>
  *   <li>Wreck Diver ({@code fishing.wreck_diver}): a crate on the line also brings up a roll of the shipwreck
  *       tables ({@code exile_core:gameplay/fishing/wreck_diver}).</li>
  * </ul>
- * Trophy Mounts and Cold Water are data ({@code exile/perk_uses/tide.json}, {@code exile/furniture/tide.json}): a fish
- * display is placed, and the permafrost hook (it chills the water so cold-water fish bite) clipped on, only with the node.
  */
 public final class FishingPerks {
     public static final String CLEAN_GUT = "fishing.clean_gut";
@@ -53,7 +55,6 @@ public final class FishingPerks {
     public static final String SALVAGE_HOOK = "fishing.salvage_hook";
     /** How far from the hook Salvage Hook reaches for things lying in the water. */
     public static final int SALVAGE_REACH = 3;
-    /** Cold Water: Tide's permafrost hook clips onto a rod only with it ({@code exile/perk_uses/tide.json}, #1063). */
     public static final String COLD_WATER = "fishing.cold_water";
     public static final TagKey<Item> GUT_YIELD = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "fishing/gut_yield"));
@@ -75,11 +76,21 @@ public final class FishingPerks {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         for (ItemStack stack : event.getDrops()) {
             FishingRules.Catch kind = Fishing.kindOf(stack);
+            if (kind == FishingRules.Catch.FISH && ExileSkills.has(player, "fishing.trophy_mounts")) {
+                double length = FishRelease.length(stack);
+                double record = FishBook.of(player.server, stack.getItem()).map(FishBook.Fish::recordCm).orElse(0.0);
+                if (record > 0 && length > 0)
+                    Cue.glance(player, Cue.hands(player), Cue.Gauge.PROGRESS, Math.min(1, length / record), stack);
+            }
             if (kind == FishingRules.Catch.FISH && ExileSkills.has(player, CLEAN_GUT)) {
                 for (int n=stack.getCount();n>0;n--) give(player, gutYield());
             }
             if (kind == FishingRules.Catch.CRATE && ExileSkills.has(player, WRECK_DIVER)) give(player, wreckHaul(player));
         }
+        if (event.getHookEntity() != null && ExileSkills.has(player, COLD_WATER)
+                && event.getDrops().stream().anyMatch(s -> Fishing.kindOf(s) == FishingRules.Catch.FISH)
+                && player.level().getBiome(event.getHookEntity().blockPosition()).value().getBaseTemperature() < .15f)
+            Stamina.restore(player, 5);
         if (ExileSkills.has(player, SALVAGE_HOOK)) salvage(player,event.getHookEntity());
     }
 
@@ -112,7 +123,7 @@ public final class FishingPerks {
         stacks.forEach(player.getInventory()::placeItemBackInInventory);
     }
 
-    /** Without Sea Legs, a line out from a boat under way snaps. */
+    /** Watch the float on a moving boat. Sea Legs takes up the slack when you turn. */
     private static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer player) || player.tickCount % CHECK_TICKS != 0) return;
         if (!(player.getVehicle() instanceof Boat boat) || player.fishing == null) {
@@ -122,7 +133,11 @@ public final class FishingPerks {
         // A rowed boat moves on the client; the server sees only its positions, so speed is measured between checks.
         Vec3 was = BOAT_AT.put(player, boat.position());
         double speed = was == null ? 0 : boat.position().subtract(was).horizontalDistance() / CHECK_TICKS;
-        if (FishingRules.lineSnaps(true, speed, ExileSkills.has(player, SEA_LEGS))) snapLine(player);
+        if (speed <= FishingRules.UNDER_WAY) return;
+        Vec3 line = player.fishing.position().subtract(player.getEyePosition());
+        boolean tracking = line.lengthSqr() < 1 || player.getLookAngle().dot(line.normalize())
+                >= Technique.facing(ExileSkills.level(player, Skill.FISHING), 20, 50);
+        if (FishingRules.lineSnaps(true, speed, tracking || ExileSkills.has(player, SEA_LEGS))) snapLine(player);
     }
 
     /** Takes the player's line in, vanilla's hook and Tide's both, with the sound of a line breaking. */

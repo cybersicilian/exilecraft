@@ -54,21 +54,25 @@ public final class FishTrapsGameTest {
         return e.getUseItem() == TriState.FALSE;
     }
 
-    /** Cast Net (Fishing 15): only an angler with the node sets the net down. */
+    /** A first angler can place a net. */
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_fish_traps")
-    public static void castNetGatesPlacingTheNet(GameTestHelper h) {
+    public static void bothAnglersPlaceANet(GameTestHelper h) {
         BlockPos floor = new BlockPos(1, 0, 1);
-        if (!placeRefused(h, angler(h, "no_cast_net"), floor)) { h.fail("without Cast Net the net was placed"); return; }
+        if (placeRefused(h, angler(h, "no_cast_net"), floor)) { h.fail("first placement refused"); return; }
         if (placeRefused(h, angler(h, "cast_net", "fishing.cast_net"), floor)) { h.fail("Cast Net should place the net"); return; }
         h.succeed();
     }
 
-    /** Fish Traps (Fishing 65): a net is a trap only when its setter has the node, and the trap mark moves with it. */
+    /** A crouched placement and an assisted one both record the setter. */
     @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_fish_traps")
-    public static void aNetIsATrapOnlyForFishTraps(GameTestHelper h) {
+    public static void tieANetByHandOrWithFishTraps(GameTestHelper h) {
         BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
         if (FishTraps.set(h.getLevel(), at, angler(h, "netter_15", "fishing.cast_net"))) { h.fail("Cast Net alone sets no trap"); return; }
         if (FishTraps.takeSetter(h.getLevel(), at).isPresent()) { h.fail("no trap was set, so none should be remembered"); return; }
+        ServerPlayer first = angler(h, "tie_by_hand");
+        first.setShiftKeyDown(true);
+        h.assertTrue(FishTraps.set(h.getLevel(), at, first), "crouching ties a trap");
+        h.assertTrue(FishTraps.takeSetter(h.getLevel(), at).equals(Optional.of(Characters.id(first))), "first setter recorded");
         ServerPlayer trapper = angler(h, "netter_65", "fishing.cast_net", FishTraps.FISH_TRAPS);
         if (!FishTraps.set(h.getLevel(), at, trapper)) { h.fail("Fish Traps should make the net a trap"); return; }
         FishTraps.set(h.getLevel(), at, angler(h, "net_replaced", "fishing.cast_net"));

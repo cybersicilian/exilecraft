@@ -201,7 +201,7 @@ final class GuideReaders {
         b.begin("waters", tr("fishing.waters").getString());
         if (page.caught().isEmpty()) b.add(tr("fishing.none").getString());
         for (var water : page.waters()) {
-            String state = water.open() ? tr("fishing.open").getString() : Integer.toString(water.level());
+            String state = water.count();
             b.add(tr("fishing.water." + water.water()).getString() + " · " + state);
         }
         for (var fish : page.caught()) {

@@ -146,12 +146,12 @@ public final class FishingPerksGameTest {
         h.succeed();
     }
 
-    /** Cold Water (#1063): Tide's permafrost hook clips onto a rod only for an angler with the node. */
+    /** Core never vetoes a hook. Tide handles the fitting. */
     @GameTest(template = "empty")
-    public static void coldWaterClipsThePermafrostHook(GameTestHelper h) {
+    public static void permafrostHookHasNoFittingVeto(GameTestHelper h) {
         Item permafrost = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Fishing.TIDE, "permafrost_hook"));
         if (permafrost == Items.AIR) { h.succeed(); return; } // Tide is not in this run (-PwithTide)
-        if (!clipRefused(angler(h, "no_cold_water"), permafrost)) { h.fail("without Cold Water the permafrost hook clipped on"); return; }
+        if (clipRefused(angler(h, "no_cold_water"), permafrost)) { h.fail("a fresh angler was refused a permafrost hook"); return; }
         if (clipRefused(angler(h, "cold_water", FishingPerks.COLD_WATER), permafrost)) { h.fail("Cold Water should let the permafrost hook on"); return; }
         if (clipRefused(angler(h, "plain_hook"), BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Fishing.TIDE, "fishing_hook")))) {
             h.fail("a plain hook needs no node"); return;
@@ -159,11 +159,11 @@ public final class FishingPerksGameTest {
         h.succeed();
     }
 
-    /** Right-clicks {@code hook} onto a rod in {@code p}'s inventory; true when the perk gate refused it. */
+    /** Right-clicks {@code hook} onto a rod in {@code p}'s inventory; tests the event only. The rod itself handles fitting. */
     public static boolean clipRefused(ServerPlayer p, Item hook) {
         ItemStackedOnOtherEvent e = new ItemStackedOnOtherEvent(new ItemStack(hook), new ItemStack(Items.FISHING_ROD),
                 p.inventoryMenu.getSlot(9), ClickAction.SECONDARY, p, SlotAccess.NULL);
-        PerkUses.onStack(e);
+        NeoForge.EVENT_BUS.post(e);
         return e.isCanceled();
     }
 }

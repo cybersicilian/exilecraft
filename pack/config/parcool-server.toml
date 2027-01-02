@@ -7,7 +7,7 @@
 	stamina_type = "exile_core:stamina"
 
 [game]
-	# Agility is ParCool's tree (#933): its own skill tree and points are off, so every action is learned, and Exile
-	# Core opens each by Agility level (compat/movement/ParCoolGate; levels in exile-rules AgilityRules.PARCOOL_LEVELS).
+	# All moves are available from the start. ParCool checks terrain, Exile checks leg injuries.
+	# They share a stamina wheel. Agility practice reduces its drain.
 	enable_skill_tree = false
 	enable_skill_tree_ui = false

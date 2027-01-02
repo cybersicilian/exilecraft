@@ -3,7 +3,7 @@
 tells the player what it needs and how to use it.
 
 A node acts when its full id ("mining.tunneler") appears in mod or library Java (not a comment, not a GameTest) or in
-an exile/ data file (perk_uses, for instance), or when it carries "grants" or "effects" (rows the passive engine
+an exile/ data file, or when it carries "grants" or "effects" (rows the passive engine
 reads at a flat value while the node is held, docs/progression/passives.md). Otherwise exile/perk_status/deferred.json must
 name it, its branch ("mining/prospector") or its skill ("lich") with the reason and the issue that will carry it out. A
 deferral on a node that acts is stale and is reported too.

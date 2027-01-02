@@ -34,7 +34,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Legend Seeker (Fishing 90, Angler, #1153): legendary fish leave signs. Ian (30 Nov): the two biome legendaries
  * (coelacanth and shooting starfish, Tide's deep-ocean fish) are a vanilla map mark; the other five show as ripples and
- * a glint on their water, seen only by an angler with the node.
+ * a glint on their water. Crouch with a filled map to look for these signs. Legend Seeker spots them in passing.
  * <ul>
  *   <li>Mark: whenever such an angler lands a catch in the Overworld, each filled map they carry without it gets the
  *       {@code exile_core:legend} mark on the nearest deep ocean ({@code #minecraft:is_deep_ocean}, as Tide's data
@@ -80,10 +80,14 @@ public final class LegendSeeker {
         if (e.getEntity() instanceof ServerPlayer p) mark(p);
     }
 
-    /** Marks the nearest deep ocean on each filled map {@code p} carries that lacks it; how many maps were marked. */
+    private static boolean watching(ServerPlayer p) {
+        return p.isShiftKeyDown() && p.isHolding(Items.FILLED_MAP) || ExileSkills.has(p, NODE);
+    }
+
+    /** Mark each blank map with the nearest deep ocean. */
     public static int mark(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
-        if (level.dimension() != Level.OVERWORLD || !ExileSkills.has(p, NODE)) return 0;
+        if (level.dimension() != Level.OVERWORLD || !watching(p)) return 0;
         List<ItemStack> maps = Stream.concat(p.getInventory().items.stream(), p.getInventory().offhand.stream())
                 .filter(LegendSeeker::lacksMark).toList();
         if (maps.isEmpty()) return 0;
@@ -101,7 +105,7 @@ public final class LegendSeeker {
     }
 
     private static void onTick(PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % SIGN_TICKS != 0 || !ExileSkills.has(p, NODE)) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % SIGN_TICKS != 0 || !watching(p)) return;
         ServerLevel level = p.serverLevel();
         for (Sign sign : SIGNS) {
             if (sign.dim() != level.dimension()) continue;

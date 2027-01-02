@@ -77,6 +77,10 @@ public final class SleepGameTest {
                 helper.assertTrue(Sleep.beddingLayers(player) == 0, "warmth stopped after leaving " + path);
             }
             helper.assertTrue(Sleep.sleptAtHome(player, home), "permanent home still works");
+            com.cybersicilian.exile_core.data.ExileXp.of(player).progress().restorePerk("tailoring.bedroll");
+            player.setSleepingPos(field);
+            helper.assertTrue(Sleep.beddingLayers(player) == 2, "trained bedding keeps an extra layer of warmth");
+            helper.assertFalse(Sleep.sleptAtHome(player, field), "extra warmth does not move home");
         } finally {
             player.clearSleepingPos();
             level.setBlock(field, oldBlock, 18);

@@ -123,9 +123,19 @@ public final class FirstAidBackend implements BodyBackend {
     }
 
     @Override
+    public boolean downed(ServerPlayer player) {
+        return recovery(player) != null;
+    }
+
+    private static ichttt.mods.firstaid.common.damagesystem.PlayerDamageModel recovery(ServerPlayer player) {
+        return model(player) instanceof ichttt.mods.firstaid.common.damagesystem.PlayerDamageModel m
+                && m.canGiveUp() && m.getUnconsciousTicks() > 0 ? m : null;
+    }
+
+    @Override
     public boolean revive(ServerPlayer player) {
-        if (!(model(player) instanceof ichttt.mods.firstaid.common.damagesystem.PlayerDamageModel m)
-                || !m.canGiveUp() || m.getUnconsciousTicks() <= 0) return false;
+        var m = recovery(player);
+        if (m == null) return false;
         m.revivePlayer(player);
         m.scheduleResync();
         return true;

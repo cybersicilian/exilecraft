@@ -21,9 +21,6 @@
     "AnchorBootsMixin",
     "CastBlankMixin",
     "CastingFrameMixin",
-    "WieldToolStackMixin",
-    "WieldModifierUtilMixin",
-    "WieldAffixMixin",
     "ToolRustMixin",
     "BeeProofMixin"
   ],

@@ -151,7 +151,7 @@ final class FieldMovement {
     static void jumpPressed(ServerPlayer p, boolean getUp) {
         if (!ready(p,"pressJump",3)) return;
         if (getUp) {
-            if (has(p,"agility.kip_up") || GritPerks.supported(p,ExileBody.health(p))) ExileBody.revive(p);
+            rise(p);
             return;
         }
         if (p.onGround() || p.isPassenger() || p.getAbilities().flying || p.isFallFlying() || p.isInWaterOrBubble()
@@ -164,10 +164,26 @@ final class FieldMovement {
         push(p, forward.scale(.92).add(0, p.getDeltaMovement().y, 0));
     }
 
+    /** Two jump presses a second apart. Listen for the second beat. The backend owns the downed timer. */
+    private static void rise(ServerPlayer p) {
+        if (!ExileBody.downed(p)) return;
+        var d = state(p);
+        long age = p.level().getGameTime() - d.getLong("kipBeat");
+        boolean timed = d.contains("kipBeat") && age >= 0 && age <= 2 * MovePerks.beat(p);
+        if (timed || has(p,"agility.kip_up") || GritPerks.supported(p,ExileBody.health(p))) {
+            d.remove("kipBeat");
+            ExileBody.revive(p);
+        } else if (age >= 0 || !d.contains("kipBeat")) {
+            start(p, "kipBeat", 20);
+            p.playNotifySound(SoundEvents.WOOD_HIT, SoundSource.PLAYERS, .8f, .7f);
+        }
+    }
+
     private static void jump(LivingEvent.LivingJumpEvent e) {
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
         IceMoves.kick(p);
-        if(p.isShiftKeyDown() && has(p,"jumping.tuck_jump")) tuck(p);
+        if (p.isShiftKeyDown() && MovePerks.fit(p)
+                && (Stance.crouchedWithin(p, MovePerks.beat(p)) || has(p,"jumping.tuck_jump"))) tuck(p);
         if(p.getServer().getPlayerCount()>1)start(p,"boostJump",12);
     }
 
@@ -191,10 +207,11 @@ final class FieldMovement {
 
     /** A short run-up still needs to cross the crouching ally's shoulders, directly against the wall. */
     private static void boost(ServerPlayer p){
-        if(p.onGround() || p.getDeltaMovement().y<-.25 || p.isPassenger())return;
+        if (p.onGround() || p.getDeltaMovement().y < -.25 || !MovePerks.fit(p)) return;
         var level=p.serverLevel();
         for(var ally:near(p,ServerPlayer.class,2)){
-            if(!ally.isShiftKeyDown() || !Fellows.sameParty(p,ally) || !has(ally,"agility.give_a_boost")
+            if(!ally.isShiftKeyDown() || !Fellows.sameParty(p,ally) || !MovePerks.fit(ally)
+                    || (ally.getXRot() > -40 && !has(ally,"agility.give_a_boost"))
                     || p.getY()<ally.getY()+.85 || !ally.getBoundingBox().intersects(p.getBoundingBox()))continue;
             for(var dir:Direction.Plane.HORIZONTAL){
                 var wall=ally.blockPosition().relative(dir);
@@ -220,7 +237,8 @@ final class FieldMovement {
     }
     private static void fall(LivingFallEvent e) {
         if(!(e.getEntity() instanceof ServerPlayer p)) return;
-        if (has(p,"clumsiness.catch_yourself") && e.getDistance() < 6 && handhold(p)) e.setDistance(0);
+        if (e.getDistance() < 6 && (has(p,"clumsiness.catch_yourself") || Stance.crouchedWithin(p, MovePerks.beat(p)))
+                && handhold(p)) e.setDistance(0);
     }
 
     /** Test beside the body. The floor under both feet is not a handhold. */
@@ -231,10 +249,13 @@ final class FieldMovement {
         return p.level().getBlockCollisions(p, reach).iterator().hasNext();
     }
     private static void pushback(LivingKnockBackEvent e) {
-        if(!(e.getEntity() instanceof ServerPlayer p) || !p.onGround() || !has(p,"bravery.stand_your_ground")) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !p.onGround()) return;
+        boolean braced = Stance.crouchedWithin(p, MovePerks.beat(p));
+        boolean steady = has(p,"bravery.stand_your_ground");
+        if (!braced && !steady) return;
         // Knockback ratios point towards the source. A threat ahead cannot cover a blow from behind.
         Vec3 from = new Vec3(e.getRatioX(), 0, e.getRatioZ()).normalize();
-        if(p.getLookAngle().dot(from) <= 0) return;
+        if (p.getLookAngle().dot(from) <= (steady ? 0 : .9)) return;
         for(Mob m : near(p,Mob.class,8)) {
             if(m.getTarget()!=p || !p.hasLineOfSight(m)) continue;
             Vec3 facing = m.position().subtract(p.position()).multiply(1,0,1).normalize();
@@ -253,7 +274,8 @@ final class FieldMovement {
             return;
         }
         if(e.getSource().getDirectEntity() instanceof ServerPlayer other && Fellows.sameParty(p,other)
-                && (has(p,"coaching.spar") || has(other,"coaching.spar"))
+                && (has(p,"coaching.spar") || has(other,"coaching.spar")
+                    || p.isShiftKeyDown() && other.isShiftKeyDown())
                 && Coaching.practiceWeapon(p) && Coaching.practiceWeapon(other)) {
             e.setCanceled(true);
             if (ready(other,"sparHit",8)) {
@@ -271,6 +293,14 @@ final class FieldMovement {
     }
     private static void tick(ServerPlayer p) {
         var d=state(p);
+        if (d.contains("kipBeat")) {
+            long age = p.level().getGameTime() - d.getLong("kipBeat");
+            if (age < -20 || age > 20 || !ExileBody.downed(p)) d.remove("kipBeat");
+            else if (age == 0) {
+                p.playNotifySound(SoundEvents.WOOD_HIT, SoundSource.PLAYERS, 1f, 1.5f);
+                Cue.mark(p, p.blockPosition().above());
+            }
+        }
         Makeshift.raise(p);
         if (p.onGround() && d.contains("dashed")) d.remove("dashed");
         if(active(p,"tuckRise") && d.contains("tuckLanding")) {
@@ -295,18 +325,19 @@ final class FieldMovement {
         }
         if(d.hasUUID("tow")) {
             var q=p.server.getPlayerList().getPlayer(d.getUUID("tow"));
-            if(q==null || p.isShiftKeyDown() || q.isShiftKeyDown() || !has(p,"skating.tow") || !Fellows.sameParty(p,q)
-                    || p.distanceTo(q)>5 || !p.level().getBlockState(p.getOnPos()).is(BlockTags.ICE)) d.remove("tow");
+            if(q==null || p.isShiftKeyDown() || q.isShiftKeyDown() || p.level() != q.level() || !Fellows.sameParty(p,q)
+                    || p.distanceTo(q) > (has(p,"skating.tow") ? 5 : 3) || !p.level().getBlockState(p.getOnPos()).is(BlockTags.ICE)) d.remove("tow");
             else if(p.distanceTo(q)>1.5) push(q,p.position().subtract(q.position()).scale(.23));
         }
         if(p.tickCount%5!=0) return;
-        if(has(p,"jumping.puddle_jump")) {
+        if (has(p,"jumping.puddle_jump") || p.isShiftKeyDown()) {
             if(p.isInWater() && active(p,"landing")) {
                 for(LivingEntity t:near(p,LivingEntity.class,3)) { t.clearFire(); Cue.motes(p.serverLevel(),t.getEyePosition(),ParticleTypes.SPLASH,10,.5); }
                 d.remove("landing");
             } else if(p.fallDistance>.3f) start(p,"landing",10);
         }
-        if(has(p,"bravery.stare_down") && p.getDeltaMovement().horizontalDistanceSqr()<.002)
+        if (p.getDeltaMovement().horizontalDistanceSqr()<.002
+                && (Stance.crouchingFor(p) >= 15 || has(p,"bravery.stare_down")))
             for(Mob m:near(p,Mob.class,7)) if(m.getTarget()==p && p.hasLineOfSight(m)
                     && p.getLookAngle().dot(m.getEyePosition().subtract(p.getEyePosition()).normalize())>.98) {
                 var side=m.position().subtract(p.position()).cross(new Vec3(0,1,0)).normalize();

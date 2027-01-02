@@ -34,9 +34,8 @@ import plus.dragons.createintegratedfarming.common.fishing.net.FishingNetCatchPr
 /**
  * Create: Integrated Farming's fishing net and the Netter branch of Fishing (#1062).
  * <ul>
- *   <li>Cast Net ({@code fishing.cast_net}, Fishing 15): the net is placed only by an angler with the node (data,
- *       {@code exile/perk_uses/create_integrated_farming.json}). Both moving and resting nets take one food portion from local stock.</li>
- *   <li>Fish Traps ({@value #FISH_TRAPS}, Fishing 65): a net set by an angler with the node is their trap. On a
+ *   <li>Cast Net shows the local stock at placement. Each catch takes one portion.</li>
+ *   <li>Crouch when placing to set a trap. Fish Traps also sets it standing. On a
  *       contraption at rest it keeps fishing unattended, once per CIF's catch delay, in fishable water, and each fish
  *       comes out of the chunk's trap stock ({@link TrapWater}, {@code FishingRules.trapStock}): traps thin the local
  *       water, and an empty chunk's traps catch nothing until it refills.</li>
@@ -71,9 +70,12 @@ public final class FishTraps {
                 && BuiltInRegistries.BLOCK.getKey(e.getPlacedBlock().getBlock()).equals(NET)) set(level, e.getPos(), p);
     }
 
-    /** {@code p} set a net at {@code pos}: it is their trap when they have Fish Traps. Answers whether it is. */
+    /** Everyone can place and sweep a net. Knot it for fishing at rest by crouching during placement. */
     public static boolean set(ServerLevel level, BlockPos pos, ServerPlayer p) {
-        if (!ExileSkills.has(p, FISH_TRAPS)) {
+        if (ExileSkills.has(p, "fishing.cast_net"))
+            com.cybersicilian.exile_core.cue.Cue.glance(p, pos.getCenter(), com.cybersicilian.exile_core.cue.Cue.Gauge.PROGRESS,
+                    stock(level, pos) / (double) FishingRules.TRAP_STOCK, p.getMainHandItem());
+        if (!p.isShiftKeyDown() && !ExileSkills.has(p, FISH_TRAPS)) {
             takeSetter(level, pos); // A replacement net cannot inherit the last trapper's permission.
             return false;
         }

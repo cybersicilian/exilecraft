@@ -71,8 +71,8 @@ public final class Sleep {
     }
 
     static int beddingLayers(ServerPlayer player) {
-        return player.getSleepingPos().filter(pos -> player.level().getBlockState(pos).is(NicheActs.BEDROLLS))
-                .isPresent() ? 1 : 0;
+        if (player.getSleepingPos().filter(pos -> player.level().getBlockState(pos).is(NicheActs.BEDROLLS)).isEmpty()) return 0;
+        return com.cybersicilian.exile_core.skills.ExileSkills.has(player, "tailoring.bedroll") ? 2 : 1;
     }
 
     /** Housemates share an ordinary bed. A bedroll beside a claimed bed is still field bedding. */

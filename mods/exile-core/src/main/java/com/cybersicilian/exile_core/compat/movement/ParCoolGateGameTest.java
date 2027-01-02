@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.compat.movement;
 
 import com.cybersicilian.exile.rules.Skill;
-import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -16,8 +15,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * ParCool's actions open by Agility (#933): at level 1 a player can break a fall but not wall-run; at 20 they can
- * wall-run but not slide. Moves train Agility once per cooldown ({@link ParCoolTraining}, #1377). The checks read only
+ * A fresh player can use all the installed movement actions. Moves train Agility once per cooldown ({@link ParCoolTraining}, #1377). The checks read only
  * Exile's own types, so they run without ParCool: a GameTest mock player crashes the server with ParCool loaded (see
  * the -PwithMovement note in build.gradle).
  */
@@ -27,17 +25,14 @@ public final class ParCoolGateGameTest {
     private ParCoolGateGameTest() {}
 
     @GameTest(template = "empty")
-    public static void parcoolActionsOpenByAgility(GameTestHelper helper) {
+    public static void parcoolMovementUsesTheBody(GameTestHelper helper) {
         ServerPlayer p = MockPlayers.join(helper, "pc_gate");
         try {
-            helper.assertTrue(ParCoolGate.allows(p, "breakfall"), "breakfall is open at Agility 1");
-            helper.assertTrue(!ParCoolGate.allows(p, "wall_run"), "wall run is shut at Agility 1");
-            ExileXp.of(p).progress().addXp(Skill.AGILITY, XpCurve.xpForLevel(20));
-            helper.assertTrue(ParCoolGate.allows(p, "wall_run"), "wall run opens at Agility 20");
-            helper.assertTrue(!ParCoolGate.allows(p, "slide"), "slide waits for Agility 30");
-            helper.assertTrue(!ParCoolGate.allows(p, "vault"), "vaulting waits for the Vault perk, not a level (#98)");
-            ExileXp.of(p).progress().restorePerk("agility.vault");
-            helper.assertTrue(ParCoolGate.allows(p, "vault"), "the Vault perk opens ParCool's vault");
+            for (String action : java.util.List.of("breakfall", "wall_run", "slide", "vault", "wall_jump",
+                    "ride_zipline", "grapple", "fast_run", "long_jump", "climb_up", "horizontal_wall_run")) {
+                helper.assertTrue(ParCoolGate.allows(p, action), "a fresh player can perform " + action);
+            }
+            helper.assertTrue(!ParCoolGate.allows(p, "dodge"), "only one dodge provider");
         } finally {
             MockPlayers.leave(p);
         }

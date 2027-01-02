@@ -32,7 +32,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * #19 in a dev world: the survey layers follow Exploration and tools, Agility gates moves by level, a poisoned meal
+ * #19 in a dev world: the survey layers follow Exploration and tools, Agility saves effort, a poisoned meal
  * reaches the body, exposure data sets lung sickness in, and the body's numbers come from its config file. A fake
  * player stands in: the mock player's login trips First Aid's attachment sync on the test server.
  */
@@ -79,12 +79,14 @@ public final class MovementAndSicknessGameTest {
     }
 
     @GameTest(template = "empty")
-    public static void agilityGatesMovesByLevel(GameTestHelper helper) {
+    public static void agilitySavesStaminaOnTheSameMoves(GameTestHelper helper) {
         ServerPlayer p = player(helper);
         helper.assertTrue(Agility.allowed(p, Move.ROLL) == Verdict.ALLOWED, "rolls from level 1");
-        helper.assertTrue(Agility.allowed(p, Move.WALL_RUN) == Verdict.LOCKED, "wall runs wait for level 20");
-        ExileXp.of(p).progress().addXp(Skill.AGILITY, XpCurve.xpForLevel(Agility.cfg().wallRunLevel()));
-        helper.assertTrue(Agility.allowed(p, Move.WALL_RUN) == Verdict.ALLOWED, "wall runs at 20");
+        helper.assertTrue(Agility.allowed(p, Move.WALL_RUN) == Verdict.ALLOWED, "wall runs from level 1");
+        double before = Agility.staminaCost(p, 10);
+        ExileXp.of(p).progress().addXp(Skill.AGILITY, XpCurve.xpForLevel(65));
+        helper.assertTrue(Agility.staminaCost(p, 10) < before, "practice costs less stamina");
+        helper.assertTrue(Agility.allowed(p, Move.AIR_DASH) == Verdict.ALLOWED, "the same moves with training");
         helper.assertTrue(Agility.maxStamina(p) == Agility.cfg().baseStamina(), "no Stamina Vessels: the base bar");
         helper.succeed();
     }

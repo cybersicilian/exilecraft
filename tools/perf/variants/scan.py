@@ -15,7 +15,7 @@ DATA = re.compile(r"data/([a-z0-9_.-]+)/(recipe|loot_table|tags/item|tags/block|
 ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
 FURNITURE = ("_bench", "_couch", "_fancy_bed", "_table")
 TABLES = {"exile/" + name for name in ("furniture", "foods", "skill_xp", "act_xp", "machine_xp", "recipe_skills",
-                                                       "emporium", "field_finds", "perk_uses", "genome_strip",
+                                                       "emporium", "field_finds", "genome_strip",
                                                        "wield", "sky_workings")}
 
 

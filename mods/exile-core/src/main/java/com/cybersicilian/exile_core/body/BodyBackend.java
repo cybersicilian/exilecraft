@@ -46,6 +46,9 @@ public interface BodyBackend {
 
     default boolean cool(ServerPlayer player) { return false; }
 
+    /** A live recovery window. Callers must recheck this on the finishing input. */
+    default boolean downed(ServerPlayer player) { return false; }
+
     default boolean revive(ServerPlayer player) { return false; }
 
     /** The store without part health: hurts become plain vanilla damage. */

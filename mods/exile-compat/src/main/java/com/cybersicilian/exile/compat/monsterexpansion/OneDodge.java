@@ -8,7 +8,6 @@ import com.cybersicilian.exile_core.agility.Agility;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import com.cybersicilian.exile_core.stamina.Stamina;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.EventPriority;
@@ -56,13 +55,13 @@ public final class OneDodge {
         }
     }
 
-    /** Agility's gate and an empty bar: refuse the roll before it bursts or costs anything. */
+    /** An injured leg or an empty bar: refuse the roll before it bursts or costs anything. */
     static void gate(PlayerRollEvent.Start e) {
         ServerPlayer p = e.getEntity();
         Verdict v = Agility.allowed(p, Move.ROLL);
         if (v != Verdict.ALLOWED) {
             e.setCanceled(true);
-            com.cybersicilian.exile_core.cue.Cue.no(p, com.cybersicilian.exile_core.cue.Why.UNSKILLED);   // legs too hurt, or Agility below the roll's level
+            com.cybersicilian.exile_core.cue.Cue.no(p, com.cybersicilian.exile_core.cue.Why.TIME);   // wait for the injured leg to recover
         } else if (Stamina.get(p) <= 0.0F && !DodgePerks.freeRoll(p)) {
             e.setCanceled(true);
             Stamina.spend(p, Stamina.ROLL_COST);   // empty: changes nothing, shudders the bar

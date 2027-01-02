@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.skills;
 
-import com.cybersicilian.exile.rules.FishingRules;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -22,9 +21,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Catch-and-release at Fishing 45 (#817): an angler at 45 facing water lets an undersized fish go and keeps a legal
- * one; at 44 nothing goes back. Needs Tide in the dev run (its fish, their length component and the legal-length data
- * map): without Tide it passes as skipped.
+ * A first angler can return a small fish. Check size, stance and sight of water in the same pool.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -51,11 +48,11 @@ public final class FishReleaseGameTest {
     }
 
     @GameTest(template = "empty")
-    public static void fishing45LetsAnUndersizedFishGoAndKeepsALegalOne(GameTestHelper h) {
+    public static void facingWaterLetsAnUndersizedFishGoAndKeepsALegalOne(GameTestHelper h) {
         if (!ModList.get().isLoaded(Fishing.TIDE)) { h.succeed(); return; } // skipped without Tide
         h.setBlock(new BlockPos(1, 0, 1), Blocks.WATER);
         for (int y = 1; y <= 4; y++) h.setBlock(new BlockPos(1, y, 1), Blocks.AIR);
-        ServerPlayer angler = angler(h, FishingRules.RELEASE_LEVEL, "release_45");
+        ServerPlayer angler = angler(h, 1, "release_1");
         if (!FishRelease.facingWater(angler)) {
             h.fail("the angler should be facing the water below: eye " + h.relativeVec(angler.getEyePosition()) + " look "
                     + angler.getLookAngle() + " column " + h.getBlockState(new BlockPos(1, 3, 1)) + "/" + h.getBlockState(new BlockPos(1, 2, 1))
@@ -66,12 +63,18 @@ public final class FishReleaseGameTest {
         double legal = FishRelease.legal(small);
         if (legal <= 0) { h.fail("the arapaima has no legal length: is data_maps/item/legal_length.json loaded?"); return; }
         if (!FishRelease.undersized(small)) { h.fail("a 1 cm arapaima should be undersized (legal " + legal + ")"); return; }
-        if (!FishRelease.release(angler, small) || !small.isEmpty()) { h.fail("at Fishing 45 the small fish should go back"); return; }
+        if (!FishRelease.release(angler, small) || !small.isEmpty()) { h.fail("a first angler can release a small fish"); return; }
         ItemStack big = fish(legal + 1);
         if (FishRelease.release(angler, big) || big.isEmpty()) { h.fail("a legal fish should be kept"); return; }
-        ServerPlayer novice = angler(h, FishingRules.RELEASE_LEVEL - 1, "release_44");
+        ServerPlayer expert = angler(h, 99, "release_99");
         ItemStack another = fish(1.0);
-        if (FishRelease.release(novice, another) || another.isEmpty()) { h.fail("below Fishing 45 nothing goes back"); return; }
+        expert.setShiftKeyDown(false);
+        h.assertTrue(!FishRelease.release(expert, another) && !another.isEmpty(), "keep it while standing");
+        expert.setShiftKeyDown(true);
+        expert.setXRot(-90);
+        h.assertTrue(!FishRelease.release(expert, another) && !another.isEmpty(), "keep it when looking away");
+        expert.setXRot(90);
+        h.assertTrue(FishRelease.release(expert, another) && another.isEmpty(), "release over water");
         h.succeed();
     }
 }

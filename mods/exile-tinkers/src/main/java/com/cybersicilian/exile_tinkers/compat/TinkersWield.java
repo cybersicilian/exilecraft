@@ -8,14 +8,10 @@ import net.minecraft.world.item.ItemStack;
 import slimeknights.tconstruct.library.materials.definition.IMaterial;
 import slimeknights.tconstruct.library.materials.definition.MaterialManager;
 
-/**
- * The level a Tinkers weapon asks of its wielder (#241): the act of its latest head material, at that act's default
- * skill level. Tinkers tools are one item whatever they are made of, so Exile Core's wield table can't price them.
- * Which act a material belongs to is data, the Tinkers material tags {@code #exile_tinkers:wield/act_N} (from the
- * Materials tab, docs/progression/README.md § Acts); a tool with no head in any of them asks nothing.
- */
+/** Built tools take the handling rating of their latest head material. Materials use the
+ * {@code #exile_tinkers:wield/act_N} tags. Without a match the ordinary item table applies. */
 public final class TinkersWield {
-    /** Default skill level per act, from docs/progression/README.md § Acts (tools/progression/pacing.py reads it). */
+    /** Default handling rating per Act, from docs/progression/README.md § Acts (tools/progression/pacing.py reads it). */
     private static final int[] ACT_LEVELS = {1, 5, 10, 15, 22, 30, 38, 46, 55, 65, 75};
 
     @SuppressWarnings("unchecked")
@@ -43,7 +39,7 @@ public final class TinkersWield {
         com.cybersicilian.exile_core.skills.FeatTools.splinteringMaterials(HeadMaterials::splinters);
     }
 
-    /** The level the latest act among the stack's head materials asks; empty for anything that isn't a built tool. */
+    /** The handling rating of the latest Act among the stack's head materials; empty for anything that isn't a built tool. */
     static OptionalInt required(ItemStack stack) {
         for (int act = ACTS.length - 1; act >= 0; act--) {
             if (HeadMaterials.anyHeadIn(stack, ACTS[act])) return OptionalInt.of(ACT_LEVELS[act]);
