@@ -52,6 +52,32 @@ public final class StockpileGameTest {
     private StockpileGameTest() {}
 
     @GameTest(template = "stockpile_ground")
+    public static void ownedFixedBayWithdrawsOnlyItsPhysicalStock(GameTestHelper h) {
+        if (!StorageConfig.STORAGE_11) { h.succeed(); return; }
+        floor(h);
+        FakePlayer owner = player(h), stranger = player(h);
+        var level = h.getLevel();
+        var data = StockpileData.get(level);
+        BlockPos controller = h.absolutePos(new BlockPos(0, 1, 0));
+        BlockPos cell = h.absolutePos(new BlockPos(1, 1, 1));
+        BlockPos neighbor = h.absolutePos(new BlockPos(2, 1, 1));
+        var bay = data.addFixed(controller, cell.getX(), cell.getZ(), cell.getX(), cell.getZ(), cell.getY(), 1, 8);
+        h.setBlock(new BlockPos(1, 1, 1), Blocks.OAK_LOG);
+        h.setBlock(new BlockPos(2, 1, 1), Blocks.OAK_LOG);
+        var service = StockpileService.INSTANCE;
+        ItemStack log = new ItemStack(Items.OAK_LOG);
+        h.assertTrue(service.takeOwnedFixedBay(owner, controller, log, 2).isEmpty(), "unowned bay issued stock");
+        data.setOwner(bay, com.cybersicilian.exile_core.character.Characters.id(owner));
+        h.assertTrue(service.takeOwnedFixedBay(stranger, controller, log, 2).isEmpty(), "wrong character issued stock");
+        h.assertTrue(service.takeOwnedFixedBay(owner, neighbor, log, 2).isEmpty(), "unregistered controller issued stock");
+        h.assertTrue(service.takeOwnedFixedBay(owner, controller, log, 2).getCount() == 1, "owner did not receive exactly one log");
+        h.assertTrue(service.takeOwnedFixedBay(owner, controller, log, 2).isEmpty(), "stock issued twice");
+        h.assertTrue(level.getBlockState(neighbor).is(Blocks.OAK_LOG), "withdrawal touched neighboring stock");
+        data.removeByStake(controller);
+        h.succeed();
+    }
+
+    @GameTest(template = "stockpile_ground")
     public static void ropeLimitsIncludeTheOtherSides(GameTestHelper h) {
         FakePlayer p = player(h);
         floor(h);

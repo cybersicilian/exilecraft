@@ -179,6 +179,25 @@ public final class StockpileService implements StockpileAccess {
         return count == 0 ? ItemStack.EMPTY : result.copyWithCount(count);
     }
 
+    /** Withdraw physical stock from exactly the fixed bay registered to this controller, for its owning character.
+     * The caller must deliver the returned stack; no inventories or adjacent bays are searched. */
+    public ItemStack takeOwnedFixedBay(ServerPlayer requester, BlockPos controller, ItemStack item, int amount) {
+        ServerLevel level = requester.serverLevel();
+        if (!StorageConfig.STORAGE_11 || !level.getServer().isSameThread() || !requester.mayBuild()
+                || requester.isSpectator() || !LoadedBlockGrid.ready(level, controller)
+                || !level.mayInteract(requester, controller)) return ItemStack.EMPTY;
+        StockpileData data = StockpileData.get(level);
+        Stockpiles.Area area = data.byStake(controller);
+        if (area == null || !data.isFixed(area) || !Characters.id(requester).equals(data.owner(area)))
+            return ItemStack.EMPTY;
+        for (Pos cell : allCells(area)) {
+            BlockPos at = StockpileData.block(cell);
+            if (!LoadedBlockGrid.ready(level, at) || !level.mayInteract(requester, at)
+                    || !area.equals(data.containing(at))) return ItemStack.EMPTY;
+        }
+        return takeFromTop(level, area, item, amount);
+    }
+
     private static List<Stockpiles.Area> areas(Level level, BlockPos min, BlockPos max) {
         if (!(level instanceof ServerLevel sl)) return List.of();
         return StockpileData.get(sl).touching(min, max);
