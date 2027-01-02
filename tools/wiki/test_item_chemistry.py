@@ -74,6 +74,26 @@ class ItemChemistry(unittest.TestCase):
                             ("bone_block", "bone_meal"), ("coal_block", "coal")):
             self.assertEqual(set(self.items["minecraft:" + block]), set(self.items["minecraft:" + unit]), block)
 
+    def test_retained_progression_items(self):
+        # Wildcards need the registry GameTest. Only literal identities can be checked here.
+        ledger = read(HERE.parents[1] / "docs/progression/map/ledger.json")
+        keys = {row[1] for row in ledger if row[3] in {"item", "machine"}
+                and row[6] not in {"cut", "hide", "merge"}
+                and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", row[1])}
+        self.assertTrue(keys)
+        self.assertEqual(sorted(keys - self.items.keys()), [])
+
+    def test_substances_and_assemblies_reject_conflicts(self):
+        with self.assertRaises(ValueError):
+            chemistry.profiles({"Fe": ["sample:bar"], "Au": ["sample:bar"]})
+        with self.assertRaises(ValueError):
+            chemistry.assemblies({}, {"a": {"slots": 1, "fixed": {"a": 1}}})
+        items = {"bar": ["Cu"], "gear": ["Fe"]}
+        chemistry.assemblies(items, {"gear": {"slots": 2, "fixed": {"bar": 1}}})
+        self.assertEqual(items["gear"], ["Fe", "Cu"])
+        chemistry.assemblies(items, {"gear": {"slots": 1, "fixed": {"bar": 1}}})
+        self.assertEqual(items["gear"], ["Cu"])
+
     def test_registered_clothes(self):
         clothes = read(RES / "exile_core/clothes.json")["clothes"]
         for piece in clothes:

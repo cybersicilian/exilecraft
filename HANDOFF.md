@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+**2027-01-02 · [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) · Item Chemistry.** All 6,636 retained literal item IDs in the progression map have element rows. The .11 atom catalog passes 44 effective composition checks, including coal and wet clay. See [Item Chemistry](docs/materials/atom-machines.md#item-chemistry). No Gradle build or game run.
+
 **2027-01-02 · Station Feedback · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** Anvil placement and strikes name the required hardness. Locked cells and tray recipes show the next upgrade. Awaiting combined build and playtest.
 
 2027-01-02 — Third-person work clips mirror the player's main arm. [Offhand checks](tools/diegetics/README.md#offhand-and-placement-checks) cover both views and steel kits. In-game signoff awaits the next requested build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
@@ -157,6 +159,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Run the combined .11 registry test and tooltip checks with #3883. Require zero missing item IDs after reload.
 
 - Blocked, M, [#3856](https://github.com/cybersicilian/exilecraft/issues/3856) — Integration owner to check novice, veteran and reset on the same equipment.
 
@@ -270,6 +274,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Verify the full item registry, estimated material profiles, assay visibility, cut gems, tool swaps and accepted atom bills on the .11 build.
 
 - [#3887](https://github.com/cybersicilian/exilecraft/issues/3887) — Playtest Skip History on new worlds with the rule on and off, including reload and pending history retry.
 
@@ -511,6 +517,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+- **Item Chemistry ([#3889](https://github.com/cybersicilian/exilecraft/issues/3889)).** Keep inferred profiles visibly approximate. Read compound elements before checking machine bills. Use stored water for raw clay so the dry aluminosilicate controls still agree. Keep machine exchanges restricted to approved stock.
+
 - [Production and Practice](docs/progression/README.md#production-and-practice) — Player skill can compensate at level 1. Training improves handling, speed or yield. Hands start at 3×3. Larger stations keep physical costs.
 
 - [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) — A binding owns the drawing and pays upkeep at its desk. The physical Runes run the signal so their targets and memory persist. The first platform accepts one Fork and a common Join.
@@ -556,6 +564,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 09:36 MST** · me · `h-9ff039` — Item Chemistry (#3889) landed at b78c32ced. **Next:** Run MakeupGameTest.everyItemHasChemistry and inspect tooltip tabs on the combined .11 build alongside #3883. **Issues:** opened #3889.
 
 - **2027-01-02 09:26 MST** · me · `h-26bf4f` — Added in-world upgrade guidance for soft anvils and tier-locked crafting surfaces (#3838). **Next:** On the next shared #3838 build run ForgeGameTest and BenchTierGameTest, compare steel on iron vs steel, locked cells vs priced cells and blocked tray recipes.
 

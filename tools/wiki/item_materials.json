@@ -890,6 +890,7 @@
    "deeperdarker:gloomslate_tile_stairs",
    "deeperdarker:gloomslate_tile_wall",
    "deeperdarker:gloomslate_tiles",
+   "deeperdarker:grime_ball",
    "dndecor:cut_dolomite_slab",
    "dndecor:polished_cut_dolomite_slab",
    "dndesires:cut_breccia_slab",
@@ -990,6 +991,7 @@
    "mcwroofs:white_top_roof",
    "mcwroofs:white_upper_lower_roof",
    "mcwroofs:white_upper_steep_roof",
+   "minecraft:decorated_pot",
    "molten_metals:ceramic_ingot_mold",
    "molten_metals:molten_necromium_ceramic_ingot_mold",
    "molten_metals:unfired_ceramic_ingot_mold",
@@ -2162,6 +2164,7 @@
    "botania:livingwood_avatar",
    "botania:livingwood_slingshot",
    "botania:planestriders_sash",
+   "brewery:sideboard",
    "burnt:blazing_fence",
    "burnt:blazing_fence_gate",
    "burnt:blazing_hollow_log",
@@ -2359,6 +2362,7 @@
    "burnt:wood_fire_7",
    "burnt:wood_fire_8",
    "burnt:wood_fire_9",
+   "candlelight:sideboard",
    "celestisynth:celestial_crafting_table",
    "cgs:barrel",
    "cgs:barrel_sturdy",
@@ -2743,6 +2747,7 @@
    "draconicevolution:wyvern_axe",
    "draconicevolution:wyvern_chestpiece",
    "dustydecorations:burlap_awning",
+   "dustydecorations:burlap_sack",
    "dustydecorations:cerulean_sea_window",
    "dustydecorations:hazel_sea_window",
    "dustydecorations:liquorice_sea_window",
@@ -4011,6 +4016,7 @@
    "exile_core:implant_mirror"
   ],
   "C H O Al Si": [
+   "chipped:botanist_workbench",
    "tconstruct:spitting"
   ],
   "C H O Al Si Ca": [
@@ -8716,6 +8722,7 @@
    "draconicevolution:draconic_sword",
    "draconicevolution:stabilized_spawner",
    "draconicevolution:wyvern_sword",
+   "dustydecorations:plushie",
    "electrodynamics:fiberglasssheet",
    "electrodynamics:insulation",
    "endermanoverhaul:badlands_hood",
@@ -9713,6 +9720,7 @@
    "exile_core:fletchers_satchel",
    "exile_core:spinning_wheel",
    "exile_core:tackle_belt",
+   "furniture:sewing_kit",
    "iceandfire:hippogryph_sword",
    "tconstruct:tool_belt"
   ],
@@ -10138,6 +10146,12 @@
   ],
   "C H O Si N S Cu": [
    "exile_core:casement_window"
+  ],
+  "C H O Si Px": [
+   "complicated_bees:apiary"
+  ],
+  "C H O Si Rs": [
+   "aether:ambrosium_ore"
   ],
   "C H Rs Si O Fe N": [
    "minetorio:destroyer_capsule"
@@ -11315,6 +11329,9 @@
   "Cu C Rs Ca O": [
    "simulated:cyan_nameplate"
   ],
+  "Cu C S": [
+   "supplementaries:fire_pit"
+  ],
   "Cu Ca P O C": [
    "tconstruct:channeling"
   ],
@@ -11797,6 +11814,9 @@
   ],
   "Cu Zn Si O C H N Mg Hg S Fg": [
    "create_hypertube:hypertube_junction"
+  ],
+  "Cu Zn Si O Fe Rs Nl": [
+   "create_enchantment_industry:affix_augmentor"
   ],
   "Cu Zn Sn": [
    "exile_tinkers:kill_clip"
@@ -13383,6 +13403,7 @@
    "exile_tinkers:wyrmbreath_bow",
    "exile_tinkers:yoke_mace",
    "exile_wilderness:hoplite_spearhead",
+   "expandeddelight:cask",
    "fairylights:spearhead_pennant",
    "goety:abyss_staff",
    "goety:geo_staff",
@@ -15042,6 +15063,9 @@
   "Fe Rs Cu": [
    "electrodynamics:motor"
   ],
+  "Fe Rs Cu Sn Si O": [
+   "complicated_bees:mellarium_mutator"
+  ],
   "Fe Rs Hg S Fg C Cu Pb Ag H O N Si Al Ca": [
    "electrodynamics:fermentationplant"
   ],
@@ -15711,7 +15735,8 @@
    "minetorio:explosive_cannon_shell"
   ],
   "K N O C S H": [
-   "electrodynamics:dustniter"
+   "electrodynamics:dustniter",
+   "minecraft:firework_rocket"
   ],
   "K N O C S Si Al Ca Hg Fg Fe": [
    "superbwarfare:large_aerial_bomb",
@@ -15761,6 +15786,7 @@
    "mysticalagriculture:lithium_seeds"
   ],
   "Mg Al Si O": [
+   "exile_commons:garnet_bead",
    "exile_commons:garnet_bead_pile"
   ],
   "Mg Fe Si O C H N": [
@@ -18363,6 +18389,7 @@
    "exile_core:tuned_refraction_cell"
   ],
   "Si O Al": [
+   "dustydecorations:jars",
    "immersiveengineering:alu_window",
    "immersiveengineering:connector_hv_relay"
   ],
@@ -19425,6 +19452,9 @@
   "Si O C H Rs Mg Fe": [
    "exile_core:ritual_edge_breach"
   ],
+  "Si O Ca Au Fe Rs": [
+   "botania:alchemy_catalyst"
+  ],
   "Si O Ca C": [
    "cgs:flintlock_mortar_barrel"
   ],
@@ -19695,6 +19725,9 @@
   "Si O Mg Fe Au": [
    "exile_core:installation_nocturne_chalice",
    "vampirism:altar_infusion"
+  ],
+  "Si O Mg Fe Au Nl": [
+   "mysticalagriculture:infusion_altar"
   ],
   "Si O Mg Fe C Au Rs Hg S Fg Na Ca Al": [
    "electrodynamics:circuitultimate"

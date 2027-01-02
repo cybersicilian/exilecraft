@@ -3779,7 +3779,9 @@ ITEM_KINDS = ("item", "block", "food", "ingredient", "material", "fluid")
 
 def is_thing(p: dict) -> bool:
     """An item-like page that has a makeup: not a status effect or enchantment the ledger lists as an item row."""
-    return p["k"] in ITEM_KINDS and p.get("sub") not in ("Effect", "Enchantment")
+    kind = LEDGER_ROWS.get(p.get("id"), {}).get("kind")
+    return (p["k"] in ITEM_KINDS and p.get("sub") not in ("Effect", "Enchantment")
+            and kind not in {"combo", "multiblock", "modifier"})
 
 
 def item_makeups(pages: list[dict]) -> dict[str, list[str]]:
