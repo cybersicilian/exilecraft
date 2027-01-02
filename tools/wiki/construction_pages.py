@@ -82,6 +82,7 @@ class ConstructionPages:
         self.lang = {}
         for path in sorted((HERE.parents[1] / "mods").glob("*/src/main/resources/assets/*/lang/en_us.json")):
             self.lang.update(json.loads(path.read_text(encoding="utf-8")))
+        self.routes = json.loads((self.atlas.assets / "progress/routes.json").read_text())
         for row in source_plans():
             host = row["host"]
             self.families[host].append(row)
@@ -103,6 +104,10 @@ class ConstructionPages:
         ns, name = row["host"].split(":")
         prefix = ns + ".multiblock." + kind
         value = self.lang.get(prefix + name) or self.lang.get(prefix + row["id"])
+        if not value and row.get("bank"):
+            # A storage frame has a Ledger operation instead of a hand-process recipe.
+            route = next(r for r in self.routes.values() if r.get("plan", {}).get("family") == row["host"])
+            value = self.lang[route["title"] + (".desc" if kind else "")]
         # "Planned batches" in the Lumber Mill tip describes a cut, not future content.
         value = gameplay_text((value or "").replace("planned batches of lumber", "batches of lumber"))
         if not value:
@@ -115,7 +120,7 @@ class ConstructionPages:
             index[key][target] = None
 
     def connect(self) -> None:
-        routes = json.loads((self.atlas.assets / "progress/routes.json").read_text())
+        routes = self.routes
         for rid, node in self.atlas.nodes.items():
             if operation := routes.get(rid, {}).get("operation"):
                 paragraphs = [esc(self.lang[operation + "." + key]) for key in ("supply", "run", "result")]

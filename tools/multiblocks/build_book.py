@@ -123,8 +123,9 @@ def book():
                                  step=bay['step'], limit=bay['limit'], effect=bay['effect']))
         machines.append(dict(pattern(data),bays=bays,id=path.stem,host=host,act=act,caps=caps,yard=yard,
                              slots=data.get('upgrades',{}).get('slots'), formed=bool(form), mounts=mounts,
+                             bank=data.get('properties', {}).get('bank'),
                              roles=form.get('parts',{}), job=form.get('process'), keep=form.get('keep',[])))
-    assert {m['host'] for m in machines if not m['job']}==set(yards)
+    assert {m['host'] for m in machines if not m['job'] and not m['bank']} == set(yards)
     return sorted(machines,key=lambda row:(row['act'],row['host'],row['total']))
 
 
