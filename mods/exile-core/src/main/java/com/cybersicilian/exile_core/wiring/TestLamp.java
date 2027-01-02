@@ -34,7 +34,7 @@ public final class TestLamp {
     private TestLamp() {}
 
     /** The line's reading: FE stored in what feeds it, the most it could hold, and whether a signal cuts it. */
-    record Reading(long stored, long capacity, boolean cut) {
+    public record Reading(long stored, long capacity, boolean cut, long flow) {
         boolean live() { return stored > 0 && !cut; }
 
         double share() { return capacity <= 0 || cut ? 0 : (double) stored / capacity; }
@@ -77,8 +77,10 @@ public final class TestLamp {
     }
 
     /** Walks colour {@code c}'s network through {@code from}, weighing what gives energy into it. */
-    static Reading read(ServerLevel level, BlockPos from, WireColour c) {
-        long stored = 0, capacity = 0;
+    public static Reading read(ServerLevel level, BlockPos from, WireColour c) {
+        long stored = 0, capacity = 0, flow = 0;
+        long tick = level.getGameTime() - 1;
+        Set<BlockPos> counted = new HashSet<>();
         boolean cut = false;
         Set<BlockPos> seen = new HashSet<>();
         ArrayDeque<BlockPos> todo = new ArrayDeque<>();
@@ -87,6 +89,7 @@ public final class TestLamp {
         while (!todo.isEmpty() && seen.size() <= WireGrid.MAX_TILES) {
             BlockPos at = todo.poll();
             if (!(level.getBlockEntity(at) instanceof WireBundleBlockEntity be)) continue;
+            flow += be.transferred(tick, c);
             BlockPos remote = Substations.peer(level, be, c);
             if (remote != null && seen.add(remote)) todo.add(remote);
             WireLook look = be.look();
@@ -96,8 +99,11 @@ public final class TestLamp {
                 if (look.toBlock(c, d) && be.mode(c, d).extracts() && level.isLoaded(n)) {
                     IEnergyStorage src = level.getCapability(Capabilities.EnergyStorage.BLOCK, n, d.getOpposite());
                     if (src != null && src.canExtract()) {
-                        stored += src.getEnergyStored();
-                        capacity += src.getMaxEnergyStored();
+                        // Multiple sockets can see the same battery.
+                        if (counted.add(n)) {
+                            stored += src.getEnergyStored();
+                            capacity += src.getMaxEnergyStored();
+                        }
                         feeds = true;
                     }
                 }
@@ -105,6 +111,6 @@ public final class TestLamp {
             }
             if (feeds && level.hasNeighborSignal(at)) cut = true;
         }
-        return new Reading(stored, capacity, cut);
+        return new Reading(stored, capacity, cut, flow);
     }
 }

@@ -31,6 +31,19 @@ import org.jetbrains.annotations.Nullable;
 final class WireEnergy {
     private final WireBundleBlockEntity be;
     private final int[] used = new int[24];
+    private int[] previous;
+    private long previousTick = Long.MIN_VALUE;
+
+    /** Read a complete tick even when Jade polls halfway through the next one. */
+    int transferred(long tick, WireColour colour) {
+        int[] counts = tick == usedTick ? used : tick == previousTick ? previous : null;
+        if (counts == null) return 0;
+        int first = colour.ordinal() * 6;
+        int total = 0;
+        for (int i = first; i < first + 6; i++) total += counts[i];
+        return total;
+    }
+
     private long lastCredit = -40;
     private long usedTick = Long.MIN_VALUE;
     private final WireGrid.Net[] nets = new WireGrid.Net[4];
@@ -84,6 +97,11 @@ final class WireEnergy {
 
     private int budget(Level level, WireColour c, Direction d) {
         if (level.getGameTime() != usedTick) {
+            if (usedTick == level.getGameTime() - 1) {
+                if (previous == null) previous = new int[used.length];
+                System.arraycopy(used, 0, previous, 0, used.length);
+                previousTick = usedTick;
+            }
             usedTick = level.getGameTime();
             Arrays.fill(used, 0);
         }

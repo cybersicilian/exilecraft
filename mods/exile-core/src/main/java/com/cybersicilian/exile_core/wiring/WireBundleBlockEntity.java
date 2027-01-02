@@ -101,6 +101,8 @@ public class WireBundleBlockEntity extends BlockEntity implements ScenePose {
 
     public WireLook look() { return new WireLook(colours, links, WireLook.sockets(links, modes), facade, kind); }
 
+    int transferred(long tick, WireColour colour) { return energy.transferred(tick, colour); }
+
     public boolean has(WireColour c) { return (colours & 1 << c.ordinal()) != 0; }
 
     public boolean empty() { return colours == 0; }
