@@ -142,7 +142,7 @@
   "exile_core:flywheel_bank": {
     "supply": "Face the Flywheel Output away from the rear. Fit a Mechanical Power Receiver and drive it at 1 to 128 RPM.",
     "run": "Leave Bank Mode on Charge to wind the flywheels. Switch to Release to drive a separate line at 32 RPM with 64 SU.",
-    "result": "Build the Brass through Duratium banks in order. Each stores 153,600 SU-ticks and moves 32 SU per tick at Brass. Each higher frame grade adds that much to every bank."
+    "result": "Each Brass bank stores 8 million SU-ticks and transfers up to 2,048 SU. Each higher grade adds the same again per bank. The shaft draws only spare stress."
   },
   "exile_core:accumulator_bank": {
     "supply": "Fit a Power Receiver on the supply side and a Generator Module on the load side. Connect separate cables.",

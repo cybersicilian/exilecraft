@@ -33,9 +33,10 @@ public interface FormedService {
     default void remove(FormedMasterBlockEntity master) {}
     default boolean wantsRotation(FormedMasterBlockEntity master) { return false; }
     /** Stress per RPM to declare before the network settles. */
-    default int rotationLoad(FormedMasterBlockEntity master) {
+    default int rotationLoad(FormedMasterBlockEntity master, net.minecraft.core.BlockPos shaft, net.minecraft.core.BlockPos source, int rpm) {
         return com.cybersicilian.exile.rules.units.RotaryDrive.DIRECT.load;
     }
+    default int wind(FormedMasterBlockEntity master, int rpm, int load) { return wind(master, rpm); }
     default int wind(FormedMasterBlockEntity master, int rpm) { return 0; }
 
     final class Registry {

@@ -25,8 +25,15 @@ public record Reserve(int capacity, int rate) {
         return (int) Math.max(0, Math.min(Math.min(stored, requested), rate - sentThisTick));
     }
 
-    /** Torque is paid at the shaft's actual speed, up to the bank's intake rating. */
-    public int winding(int rpm, int outputRpm) {
-        return Math.min(rate, RotaryDrive.DIRECT.rpm(rpm) * (rate / outputRpm));
+    /** Only draw torque the source can supply. The shaft may be slower than the
+     * outlet, and faster inputs never pay for work the bank cannot accept. */
+    public int windingLoad(int rpm, int outputRpm, int spareSu) {
+        int speed = RotaryDrive.DIRECT.rpm(rpm);
+        if (speed == 0 || spareSu <= 0) return 0;
+        return Math.min(rate / Math.max(outputRpm, speed), spareSu / speed);
+    }
+
+    public int winding(int rpm, int load) {
+        return (int) Math.min(rate, (long) RotaryDrive.DIRECT.rpm(rpm) * Math.max(0, load));
     }
 }

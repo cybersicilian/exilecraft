@@ -35,7 +35,21 @@ public final class KineticSpeed {
         return CREATE && level.isLoaded(pos) && level.shouldTickBlocksAt(pos) ? Create.shaft(level,pos,toward,loaded) : 0;
     }
 
+    /** Replace only this receiver's contribution when quoting a new load.
+     * Other receivers on the same network keep their existing claims. */
+    public static int spareStress(Level level, BlockPos shaft, BlockPos source, int rpm) {
+        if (!CREATE || rpm <= 0 || !level.isLoaded(shaft)) return 0;
+        return Create.spareStress(level, shaft, source, rpm);
+    }
+
     private static final class Create {
+        static int spareStress(Level level, BlockPos shaft, BlockPos source, int rpm) {
+            if (!(level.getBlockEntity(shaft) instanceof KineticBlockEntity k) || !k.hasNetwork()) return 0;
+            var network = k.getOrCreateNetwork();
+            float own = FormedStress.claim(level, shaft, source) * rpm;
+            return Math.max(0, (int) Math.floor(network.calculateCapacity() - network.calculateStress() + own));
+        }
+
         static float shaft(Level level, BlockPos pos, net.minecraft.core.Direction toward, boolean loaded) {
             var state=level.getBlockState(pos);
             if (!(state.getBlock() instanceof com.simibubi.create.content.kinetics.base.IRotate drive)

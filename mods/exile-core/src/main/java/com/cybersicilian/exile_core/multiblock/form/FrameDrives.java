@@ -75,7 +75,7 @@ final class FrameDrives {
                     var master=port.link().master();
                     var service=FormedService.of(master).orElse(null);
                     accepted=service!=null && service.wantsRotation(master)
-                            ? service.wind(master,rpm) : hand==null ? 0 : hand.rotate(master,level,rpm);
+                            ? service.wind(master,rpm,load) : hand==null ? 0 : hand.rotate(master,level,rpm);
                 }
                 else accepted=charge.receiveEnergy(drive.output(rpm),false);
             }
@@ -99,7 +99,8 @@ final class FrameDrives {
             HandProcess job=port.link().behaviour() instanceof HandProcess process ? process : null;
             var service=FormedService.of(master).filter(s -> s.wantsRotation(master)).orElse(null);
             if (service==null && (job==null || !job.wantsDrive(master))) return null;
-            int load=service==null ? drive.load : service.rotationLoad(master);
+            int load=service==null ? drive.load : service.rotationLoad(master,shaft,at,rpm);
+            if (load<=0) return null;
             return new Demand(port,drive,load,shaft,job,null,readings);
         }
         var charge=FormedEnergyFaces.at(level,port.target());

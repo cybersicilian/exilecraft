@@ -518,11 +518,11 @@ share of the starting capacity and rate to **every** bank. Capacity fittings can
 
 | Battery | Frame | Banks | Capacity per Bank | Rate per Bank per Tick | Full Build Capacity | Full Build Rate per Tick |
 |---|---|---:|---:|---:|---:|---:|
-| Flywheel | Brass | 2 | 153,600 SU-ticks | 32 SU | 307,200 SU-ticks | 64 SU |
-| Flywheel | Bronze | 3 | 307,200 SU-ticks | 64 SU | 921,600 SU-ticks | 192 SU |
-| Flywheel | Steel | 4 | 460,800 SU-ticks | 96 SU | 1,843,200 SU-ticks | 384 SU |
-| Flywheel | Cobalt | 5 | 614,400 SU-ticks | 128 SU | 3,072,000 SU-ticks | 640 SU |
-| Flywheel | Duratium | 6 | 768,000 SU-ticks | 160 SU | 4,608,000 SU-ticks | 960 SU |
+| Flywheel | Brass | 2 | 8,000,000 SU-ticks | 2,048 SU | 16,000,000 SU-ticks | 4,096 SU |
+| Flywheel | Bronze | 3 | 16,000,000 SU-ticks | 4,096 SU | 48,000,000 SU-ticks | 12,288 SU |
+| Flywheel | Steel | 4 | 24,000,000 SU-ticks | 6,144 SU | 96,000,000 SU-ticks | 24,576 SU |
+| Flywheel | Cobalt | 5 | 32,000,000 SU-ticks | 8,192 SU | 160,000,000 SU-ticks | 40,960 SU |
+| Flywheel | Duratium | 6 | 40,000,000 SU-ticks | 10,240 SU | 240,000,000 SU-ticks | 61,440 SU |
 | Electrical | Bronze | 4 | 1,200,000 FE | 1,000 FE | 4,800,000 FE | 4,000 FE |
 | Electrical | Steel | 5 | 2,400,000 FE | 2,000 FE | 12,000,000 FE | 10,000 FE |
 | Electrical | Cobalt | 6 | 3,600,000 FE | 3,000 FE | 21,600,000 FE | 18,000 FE |
@@ -530,10 +530,14 @@ share of the starting capacity and rate to **every** bank. Capacity fittings can
 | Laser | Cobalt | 8 | 4,800,000 FE | 4,000 FE | 38,400,000 FE | 32,000 FE |
 | Laser | Duratium | 9 | 9,600,000 FE | 8,000 FE | 86,400,000 FE | 72,000 FE |
 
-Each direction has its own allowance, shared across all ports. At 20 ticks per second, the rated transfer takes
-four minutes for a flywheel and one minute for either other family. A flywheel reaches its intake rating at
-32 RPM with enough stress capacity. At 16 RPM its intake is half that rate. Its release drives a 32 RPM shaft
-until the last partial tick. The electrical bank can charge and supply a load at once. The face rating and
+Each direction has its own allowance, shared across all ports. At 20 ticks per second, a fully supplied
+flywheel charges or discharges in about 3 minutes 15 seconds. Electrical and laser storage take one minute.
+The flywheel draws the available spare stress up to its rating. A 32 RPM shaft reaches full intake with
+enough stress capacity. A 16 RPM shaft reaches half the rating. The output turns at 32 RPM until its final
+partial tick. At 200 SU-ticks per FE, a full Duratium flywheel holds 1.2 million FE of mechanical work
+before conversion losses. A 16,384 SU source at 32 RPM takes about 12 minutes 12 seconds to charge it.
+
+The electrical bank can charge and supply a load at once. The face rating and
 the cable or machine on the other end can limit each transfer. A stock Enderic Laser supplies 128 FE of light
 per tick. At that rate a full Cobalt reservoir takes 4 hours and 10 minutes to fill, and Duratium takes 9 hours
 and 22 minutes 30 seconds. The reservoir spends only the light the destination accepts.

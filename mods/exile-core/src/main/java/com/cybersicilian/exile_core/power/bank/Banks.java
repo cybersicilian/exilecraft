@@ -9,6 +9,7 @@ import com.cybersicilian.exile_core.multiblock.MultiblockTable;
 import com.cybersicilian.exile_core.multiblock.form.*;
 import com.cybersicilian.exile_core.multiblock.panel.*;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -128,12 +129,13 @@ public enum Banks implements FormedBehaviour, MachinePanelSource, FormedService 
         return receive(m, 1, true) > 0;
     }
 
-    @Override public int rotationLoad(FormedMasterBlockEntity m) {
-        return limit(m).rate() / RPM;
+    @Override public int rotationLoad(FormedMasterBlockEntity m, BlockPos shaft, BlockPos source, int rpm) {
+        int spare = com.cybersicilian.exile_core.compat.KineticSpeed.spareStress(m.level(), shaft, source, rpm);
+        return limit(m).windingLoad(rpm, RPM, spare);
     }
 
-    @Override public int wind(FormedMasterBlockEntity m, int rpm) {
-        return receive(m, limit(m).winding(rpm, RPM), false);
+    @Override public int wind(FormedMasterBlockEntity m, int rpm, int load) {
+        return receive(m, limit(m).winding(rpm, load), false);
     }
 
     /** Buy the work for one tick. Below one full revolution-rate share, the

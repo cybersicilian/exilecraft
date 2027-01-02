@@ -71,6 +71,12 @@ public final class FormedStress {
         return total;
     }
 
+    /** The caller's current claim, in stress per RPM, for resizing an existing load. */
+    static float claim(Level level, BlockPos pos, BlockPos source) {
+        var cells = LOADS.get(GlobalPos.of(level.dimension(), pos));
+        return cells == null ? 0 : cells.getOrDefault(source, 0f);
+    }
+
     private static final class Create {
         static void tell(@Nullable BlockEntity be) {
             if (be instanceof KineticBlockEntity k && k.hasNetwork()) k.getOrCreateNetwork().updateStressFor(k, k.calculateStressApplied());
