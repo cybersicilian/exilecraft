@@ -2532,7 +2532,11 @@ def filter_recipes(hidden: set[str]):
                 excluded.add(page["id"])
     rows = [row for row in W.recipes if row["id"] not in cuts and RI.available(row, excluded)]
     foods = {p["id"] for p in W.pages.values() if p.get("id") and p["k"] == "food"}
-    W.recipes = RI.thermal_routes(rows, kiln_rules(), foods)
+    if W.jar_ns:
+        import server_registry
+        W.recipes = server_registry.project(rows, server_registry.load(), excluded)
+    else:
+        W.recipes = RI.thermal_routes(rows, kiln_rules(), foods)
     W.unavailable = excluded
     for page in W.pages.values():
         if page.get("members"):
