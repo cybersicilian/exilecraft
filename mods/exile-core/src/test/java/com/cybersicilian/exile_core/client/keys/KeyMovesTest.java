@@ -18,13 +18,25 @@ class KeyMovesTest {
         keys.put(JOURNAL, "key.keyboard.j:NONE");
         keys.put(HOW_TO, "key.keyboard.h:NONE");
         var changes = KeyMoves.changes(keys, moves);
-        assertEquals(12, changes.size());
+        assertEquals(moves.size(), changes.size());
         assertTrue(changes.containsKey(FILTER));
         keys.putAll(changes);
         assertEquals(keys.size(), keys.values().stream().distinct().count());
         assertEquals("key.keyboard.j:NONE", keys.get(JOURNAL));
         assertEquals("key.keyboard.h:NONE", keys.get(HOW_TO));
         assertTrue(KeyMoves.changes(keys, moves).isEmpty());
+    }
+
+    @Test void plainKeysFromOlderProfilesAlsoMove() throws IOException {
+        var moves = KeyMoves.read();
+        Map<String, String> keys = new HashMap<>();
+        moves.forEach((name, move) -> keys.put(name, move.from().split(":")[0] + ":NONE"));
+        keys.put(JOURNAL, "key.keyboard.j:NONE");
+        keys.put(HOW_TO, "key.keyboard.h:NONE");
+        var changes = KeyMoves.changes(keys, moves);
+        assertEquals("key.keyboard.right.bracket:SHIFT", changes.get("key.goety.witch.brewCircle"));
+        assertEquals("key.keyboard.u:ALT", changes.get("key.jetpack.toggle_hover.description"));
+        assertEquals(moves.size(), changes.size());
     }
 
     @Test void respectCustomKeysUnboundActionsAndOccupiedDestinations() throws IOException {

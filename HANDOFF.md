@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
+
 2027-01-02 — Audited offhand Field Notes against item actions, station handlers, skill recipes and pack tags. Check the updated `offhandNotesFollowTools` GameTest and tooltips in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
 2027-01-02 — [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Ledger component clicks now leave JEI held. Check Storehouse Controller on a fresh connection for a native shaped method, then test explicit JEI loading and Back. Source checks only, awaiting shared build.

@@ -43,7 +43,6 @@ REMAP = {
     "key.punchy_moves.free_camera": ("key.keyboard.backslash", "B opens the backpack"),
     "key.punchy_moves.emote_menu": ("key.keyboard.f10", "C is crawl"),
     "key.punchy.inspect": ("key.keyboard.i:CONTROL", "I looks up a hovered item"),
-    "key.punchy.triggerable.punchy_sword_inspect_old": (U, "use Inspect, J opens the Ledger"),
     "key.punchy.triggerable.punchy_sword_inspect_rework": (U, "use Inspect, G opens accessories"),
     **{"key.aero_cam_sync.devtest." + name: (U, "development controls stay available in Controls")
        for name in ("collision", "policy", "probe", "snapshot", "suppress", "third_person", "vanilla_eye")},
@@ -81,13 +80,10 @@ REMAP = {
     "supplementaries.keybind.quiver": ("key.keyboard.v", "mod default; listed so a later change is noticed"),
     "key.sophisticatedbackpacks.inventory_interaction": ("key.keyboard.c:SHIFT", "C is crawl"),
     "keybinds.give_up": ("key.keyboard.g:CONTROL", "G is accessories; giving up should take two keys"),
-    "keybinds.show_wounds": (U, "no menus: the HUD figure and the Ledger's Body page show the wounds, Core's bandages treat from the hand (#80)"),
     "create_mobile_packages.keyinfo.open_portable_stock_ticker": ("key.keyboard.apostrophe", "G is accessories"),
-    "create_mobile_packages.keyinfo.open_player_networks_screen": (U, "no menus the pack doesn't need (Ian, 2026-12-06): the networks screen; the stock ticker stays"),
     "key.oritech.augment_screen": ("key.keyboard.g:SHIFT", "G is accessories"),
     "key.celestech.implante_modo": ("key.keyboard.n:ALT", "implants are worn inside; their keys live on Alt"),
     "key.celestech.implante_sobremarcha": ("key.keyboard.g:ALT", "implants live on Alt"),
-    "key.celestech.implante_bolsillo": ("key.keyboard.m:ALT", "implants live on Alt"),
     "key.celestech.ver_mundo": ("key.keyboard.o:ALT", "Y was free but Ctrl+Y is redo; the guide pair sits on O"),
     # Worn gear is on all the time, so it can't take V (cast), B (backpack), G or H from the player.
     "key.celestech.visor_alternar": ("key.keyboard.v:ALT", "V is spell casting"),
@@ -101,10 +97,7 @@ REMAP = {
     "key.ntgl.attachments": (U, "the vise replaces NTGL's attachment screen"),
     "key.ntgl.leave": (U, "G is accessories; NTGL's power armor is cut (guns.csv: NTGL is CGS's runtime only)"),
     # H is the how-to key (Exile Core's process cards come back on it); what else sat on plain H moves off.
-    "accessories.key.open_accessories_screen": (U, "H is the how-to card; G is Curios' screen, and Accessories' own has its button in the inventory"),
     "key.hide_icons": (U, "H is the how-to card; voice chat's own settings hide the icons"),
-    "key.neovitae.edit_hud": (U, "H is the how-to card; the HUD layout editor is rare, bind it to rearrange the HUD"),
-    "key.superbwarfare.edit_mode": (U, "H is the how-to card; Superb Warfare's hand guns are cut (docs/warfare.md)"),
     # Refreshed from the 2026-12-04 client (#2539): ~300 bindings the checker had never seen.
     "key.jei.showRecipe": (U, "the Ledger is the recipe viewer (#1758); R over an item opens its recipes"),
     "key.jei.showUses": (U, "the Ledger is the recipe viewer (#1758); U over an item opens its uses"),
@@ -381,7 +374,7 @@ def refresh_from_report(path):
     print(f"contexts for {len(contexts)} bindings; {len(added)} new bindings added to defaults.txt")
 
 
-def apply_to(instance):
+def apply_to(instance, reserved_only=False):
     """Writes the plan into an instance made before it (#3319): Default Options applies keybindings.txt only on an
     instance's first start. A binding still at its mod default takes the plan's key; one the player changed is kept.
     Backs options.txt up first, and refuses while that instance's game runs (it rewrites options.txt on exit)."""
@@ -401,7 +394,11 @@ def apply_to(instance):
         if not l.startswith("key_") or ":" not in l:
             continue
         name, value = l[len("key_"):].split(":", 1)
-        legacy = name in MOVES and split(value) == split(MOVES[name]["from"])
+        # Older profiles also stored plain J/H for actions later moved to modified keys.
+        source = split(MOVES[name]["from"]) if name in MOVES else None
+        legacy = source and split(value) in (source, (source[0], "NONE"))
+        if reserved_only and not legacy:
+            continue
         if legacy:
             old = split(value)[0]
             if current.get(EXCLUSIVE[old]) != (old, "NONE") or plan[name] in current.values():
@@ -424,12 +421,15 @@ def main():
     modes.add_argument("--check-live", metavar="TSV", help="audit current assignments without writing")
     modes.add_argument("--report", metavar="TSV", help="refresh recorded contexts and generate defaults")
     modes.add_argument("--apply", metavar="INSTANCE", help="back up and migrate an older instance")
+    parser.add_argument("--reserved-only", action="store_true", help="only migrate J and H with --apply")
     args = parser.parse_args()
+    if args.reserved_only and not args.apply:
+        parser.error("--reserved-only requires --apply")
     if args.check_live is not None:
         check_live(args.check_live, load_rules())
         return
     if args.apply is not None:
-        apply_to(args.apply)
+        apply_to(args.apply, args.reserved_only)
         return
     if args.report is not None:
         refresh_from_report(args.report)

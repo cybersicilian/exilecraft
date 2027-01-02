@@ -31,8 +31,10 @@ final class KeyMoves {
     static Map<String, String> changes(Map<String, String> bindings, Map<String, Move> moves) {
         Map<String, String> result = new HashMap<>();
         moves.forEach((name, move) -> {
-            if (!move.from().equals(bindings.get(name))) return;
             String key = move.from().split(":")[0];
+            String current = bindings.get(name);
+            // Some carried profiles predate the Shift and Alt defaults.
+            if (!move.from().equals(current) && !(key + ":NONE").equals(current)) return;
             String owner = key.equals("key.keyboard.j") ? "key.exile_core.ledger" : "key.exile_core.how_to";
             if (!(key + ":NONE").equals(bindings.get(owner))) return;
             if (!bindings.containsValue(move.to())) result.put(name, move.to());

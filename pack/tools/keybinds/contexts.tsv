@@ -528,5 +528,7 @@ key.punchy.triggerable.punchy_sword_inspect_old	UNIVERSAL	report
 key.punchy.triggerable.punchy_sword_inspect_rework	UNIVERSAL	report
 key.punchy_moves.camera_editor	UNIVERSAL	report
 key.punchy_moves.camera_toggle_v	UNIVERSAL	report
+key.punchy_moves.emote.hello	UNIVERSAL	report
+key.punchy_moves.emote.hello_b	UNIVERSAL	report
 key.punchy_moves.emote_menu	UNIVERSAL	report
 key.punchy_moves.free_camera	UNIVERSAL	report

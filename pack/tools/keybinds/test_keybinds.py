@@ -47,6 +47,19 @@ class KeyChecks(unittest.TestCase):
             self.assertIn(error, output)
         return output
 
+    def test_reserved_only_migrates_plain_keys_once(self):
+        options = self.root / "options.txt"
+        owners = "key_key.exile_core.ledger:key.keyboard.j\nkey_key.exile_core.how_to:key.keyboard.h\n"
+        other = "key_key.trashslot.delete_all:key.keyboard.delete:SHIFT\n"
+        options.write_text(owners + other + "key_key.goety.witch.brewCircle:key.keyboard.j\n"
+                           + "key_key.punchy_moves.emote.hello:key.keyboard.h\n")
+        for _ in range(2):
+            subprocess.run([sys.executable, "-B", self.script, "--apply", self.root, "--reserved-only"],
+                           check=True, capture_output=True)
+            self.assertEqual(options.read_text(), owners + other
+                             + "key_key.goety.witch.brewCircle:key.keyboard.right.bracket:SHIFT\n"
+                             + "key_key.punchy_moves.emote.hello:key.keyboard.9:ALT\n")
+
     def test_plan(self):
         self.verify("--check")
         self.out.write_text(self.out.read_text() + "key_extra:key.keyboard.w:NONE\n")

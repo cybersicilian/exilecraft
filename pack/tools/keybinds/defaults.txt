@@ -569,5 +569,7 @@ key.punchy.triggerable.punchy_sword_inspect_old:key.keyboard.j
 key.punchy.triggerable.punchy_sword_inspect_rework:key.keyboard.g
 key.punchy_moves.camera_editor:key.keyboard.f7
 key.punchy_moves.camera_toggle_v:key.keyboard.v
+key.punchy_moves.emote.hello:key.keyboard.h
+key.punchy_moves.emote.hello_b:key.keyboard.j
 key.punchy_moves.emote_menu:key.keyboard.c
 key.punchy_moves.free_camera:key.keyboard.b
