@@ -64,9 +64,11 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Latest private candidate includes the gun workshop changes from f85547893, first-person material models, pack counts, reload clips and 85 px welcomes. Forge barrel and lock on the anvil, carve the stock, any grade. Bench lean affects grade only. Incremental Java 21 repack of 05db29f73, excluding the later separate chemistry work (851540747), only exile_core.jar and exile_tinkers.jar changed. Archive checked. Client and GameTests pending. ~/Documents/Codex/2027-01-02/goal-exilecraft-guns-should-be-harder/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 30184dc15fbebcc99cae23ff38505746fd28e9a22247c1845f2a47b1a0094bed. Seattle .10.1 held [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
+
 2027-01-02 · Held tools now separate the pestle, drill, roller, kit parts and survey readings. Six isolated tests passed. Check both hand views in the next client pass [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
 
-2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Latest private candidate with 30 carved welcome titles (85 px), replacing the 72 px version. ~/Documents/Codex/2027-01-02/ever-2/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 e6e47829c5246332f9daaa67b7f807409be5959fecd2e6032acd8d6cab06be42. Java 21 incremental repack, only DimensionWelcome.class and 30 sheets changed. Client check pending. Seattle .10.1 held [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
+2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Prior private candidate with 30 carved welcome titles (85 px), replacing the 72 px version. ~/Documents/Codex/2027-01-02/ever-2/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 e6e47829c5246332f9daaa67b7f807409be5959fecd2e6032acd8d6cab06be42. Java 21 incremental repack, only DimensionWelcome.class and 30 sheets changed. Client check pending. Seattle .10.1 held [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
 
 2027-01-02 · Nightly .11.1 only · [Regional Kitchens](docs/economy.md#regional-kitchens--nightly-111) [#3895](https://github.com/cybersicilian/exilecraft/issues/3895). Four kitchen orders share cooks and seats. Market audits and 24 focused tests passed against cached classes. No Gradle or pack launch.
 
