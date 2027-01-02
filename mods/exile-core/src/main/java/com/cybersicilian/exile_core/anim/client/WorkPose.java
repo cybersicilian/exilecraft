@@ -1,6 +1,5 @@
 package com.cybersicilian.exile_core.anim.client;
 
-import com.cybersicilian.exile_core.food.campfire.BowDrillItem;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -39,12 +38,10 @@ public final class WorkPose {
     public static void apply(HumanoidModel<?> model, LivingEntity entity, float ageInTicks) {
         BeatsClient.Seen seen = BeatsClient.recent(entity);
         if (ageInTicks == 0) return;
-        if (entity.isUsingItem() && entity.getUseItem().getItem() instanceof BowDrillItem) {
-            TwoHandedTool.poseArms(model, entity);
-            sleeves(model);
+        if (seen == null || entity.isUsingItem()) {
+            if (TwoHandedTool.poseArms(model, entity)) sleeves(model);
             return;
         }
-        if (seen == null) return;
         Clips.Clip clip = Clips.get(seen.verb().clip());
         if (clip == null) return;
         float t = time(clip, seen, ageInTicks);

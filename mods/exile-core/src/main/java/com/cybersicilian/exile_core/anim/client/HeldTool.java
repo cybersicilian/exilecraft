@@ -126,9 +126,9 @@ public record HeldTool(Item item, boolean offhand) {
         if (stack.is(Survey.BRASS_COMPASS.get()))
             return new ToolParts(ToolMechanism.COMPASS, owner.getViewYRot(partial) + 180 + 37);
         if (stack.is(Survey.SEXTANT.get()))
-            return new ToolParts(ToolMechanism.SEXTANT, 50 * owner.level().getTimeOfDay(partial) - 25);
+            return new ToolParts(ToolMechanism.SEXTANT, sextantAngle(owner, partial));
         if (stack.is(Survey.THEODOLITE.get()))
-            return new ToolParts(ToolMechanism.THEODOLITE, -owner.getViewXRot(partial) * .35f);
+            return new ToolParts(ToolMechanism.THEODOLITE, scopeAngle(owner, partial));
         BeatsClient.Seen beat = BeatsClient.recent(owner);
         if (beat == null || beat.tool() == null) return null;
         HeldTool tool = beat.tool();
@@ -164,7 +164,9 @@ public record HeldTool(Item item, boolean offhand) {
                 default -> null;
             };
             if (joint != null) return new ToolParts(joint, joint.angle(motion, t));
-            if (motion != WorkBeat.ROCK || off || !owner.getOffhandItem().isEmpty()) stroke(pose, motion, t);
+            // A paired grip has already moved the entire tool with both wrists.
+            if (off || !owner.getOffhandItem().isEmpty() || TwoHandedTool.kind(stack, beat.verb()) == null)
+                stroke(pose, motion, t);
         }
         return null;
     }
@@ -187,6 +189,19 @@ public record HeldTool(Item item, boolean offhand) {
         pose.mulPose(Axis.ZP.rotationDegrees(side * 25));
     }
 
+    static boolean longHandle(ItemStack stack) {
+        return !stack.is(STONES) && !stack.is(MALLETS) && (stack.is(HAMMERS)
+                || stack.is(ItemTags.AXES) || stack.is(ItemTags.PICKAXES));
+    }
+
+    static float sextantAngle(LivingEntity owner, float partial) {
+        return 50 * owner.level().getTimeOfDay(partial) - 25;
+    }
+
+    static float scopeAngle(LivingEntity owner, float partial) {
+        return -owner.getViewXRot(partial) * .35f;
+    }
+
     static float drillStroke(float t) {
         return (float) Math.sin(4 * Math.PI * t) * pulse(t, .5f);
     }
@@ -195,7 +210,7 @@ public record HeldTool(Item item, boolean offhand) {
         return x * x * (3 - 2 * x);
     }
 
-    private static float pulse(float t, float peak) {
+    static float pulse(float t, float peak) {
         return ease(t < peak ? t / peak : (1 - t) / (1 - peak));
     }
 

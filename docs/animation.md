@@ -105,8 +105,14 @@ Held tools share the body's beat. `HeldTool.capture` matches the tool in either 
 Only first- and third-person hand views move. The clip duration sets the clock, and combat interrupts both poses.
 For a rigid tool, match its tag in `HeldTool.matches` and check `stroke` against the clip's contact frame.
 
-With an empty offhand, the mortar, bellows, drill, sifter and rolling pin use both arms. `TwoHandedTool`
-places the model once and transforms the two wrist targets through the moving parts on that same surface.
+With an empty offhand, `TwoHandedTool` picks a grip from the tool and the action. `ToolGrip` places
+the model and both wrists together. The sketching hand follows the quill's transform while the
+support hand holds the book still. The assay kit, flint and steel, mortar, drill, bellows, roller,
+sextant and theodolite also attach the working wrist to the moving part. The sifter, paddle, file,
+long handles, nets and heavy vessels move as a unit. A milking hand works above the held pail.
+Loose quills, spoons, scoops, hammerstones and other small tools retain their single-hand strokes.
+Run `ToolGripTest` to check mirrored reach, hand separation and contact with the quill.
+
 The first-person pass draws the player's sleeves. Third person aims both arms from the shoulders.
 Keep the one-handed path for an occupied offhand. Check the work stroke facing both toward and away
 from spawn, since the hand stack includes camera rotation. The core dev client needs `-PwithMagic`
