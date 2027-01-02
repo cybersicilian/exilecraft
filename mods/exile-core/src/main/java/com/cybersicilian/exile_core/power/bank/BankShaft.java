@@ -25,6 +25,9 @@ public final class BankShaft extends DirectionalKineticBlock implements IBE<Bank
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
     private static final String NAME = "flywheel_output";
+    private static final java.util.function.Supplier<net.minecraft.world.level.block.Block> THROAT =
+            BLOCKS.registerBlock("manifold_throat", net.minecraft.world.level.block.Block::new,
+                    Properties.of().strength(4).sound(SoundType.METAL).requiresCorrectToolForDrops());
     private static final java.util.function.Supplier<BankShaft> BLOCK = BLOCKS.registerBlock(NAME, BankShaft::new,
             Properties.of().strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops());
     private static final java.util.function.Supplier<BlockEntityType<Drive>> TYPE = ENTITIES.register(NAME,
@@ -32,6 +35,10 @@ public final class BankShaft extends DirectionalKineticBlock implements IBE<Bank
 
     public static void init(IEventBus bus) {
         ITEMS.registerSimpleBlockItem(NAME, BLOCK);
+        ITEMS.registerSimpleBlockItem("manifold_throat", THROAT);
+        bus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(() ->
+                com.simibubi.create.api.contraption.train.PortalTrackProvider.REGISTRY.register(THROAT.get(),
+                        com.cybersicilian.exile_core.infinity.ManifoldRail::exit)));
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
@@ -76,7 +83,8 @@ public final class BankShaft extends DirectionalKineticBlock implements IBE<Bank
             Direction out = getBlockState().getValue(FACING);
             var master = FormedParts.loadedMaster(level, worldPosition.relative(out.getOpposite())).orElse(null);
             boolean enabled = master != null && (Banks.FLYWHEEL.id.equals(master.definition())
-                    || IndustrialInfinity.FLYWHEEL.equals(master.definition()))
+                    || IndustrialInfinity.FLYWHEEL.equals(master.definition())
+                    || com.cybersicilian.exile_core.infinity.DimensionalManifold.ID.equals(master.definition()))
                     && master.knownLayout().isPresent()
                     && master.layout().cellsOf("outlet").stream().anyMatch(cell -> master.worldPos(cell).equals(worldPosition))
                     && level.shouldTickBlocksAt(master.controllerPos())
@@ -89,6 +97,11 @@ public final class BankShaft extends DirectionalKineticBlock implements IBE<Bank
                 else if (Banks.FLYWHEEL.id.equals(master.definition())) work = Banks.drive(master);
             }
             int nextRpm = Math.min(Banks.RPM, work);
+            if (enabled && com.cybersicilian.exile_core.infinity.DimensionalManifold.ID.equals(master.definition())) {
+                nextRpm = Math.min(Banks.RPM, Math.round(Math.abs(
+                        com.cybersicilian.exile_core.infinity.DimensionalManifold.speed(master))));
+                work = nextRpm * RotaryDrive.DIRECT.load;
+            }
             int nextTorque = nextRpm == 0 ? 0 : work / nextRpm;
             boolean speedChanged = nextRpm != rpm || nextRpm == 0 && !hasSource() && getTheoreticalSpeed() != 0;
             if (speedChanged || nextTorque != torque) {

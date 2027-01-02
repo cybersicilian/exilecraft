@@ -1,0 +1,78 @@
+{
+  "controller": "C",
+  "layers": [
+    [
+      "SSSSSSS",
+      "S     S",
+      "S  S  S",
+      "S     S",
+      "S  C  S"
+    ],
+    [
+      "SF P  S",
+      "S     S",
+      "S  R  S",
+      "S    SS",
+      "AD S OB"
+    ],
+    [
+      "S     S",
+      "S     S",
+      "S     S",
+      "S     S",
+      "I     U"
+    ],
+    [
+      "S     S",
+      "S     S",
+      "S     S",
+      "S     S",
+      "S     S"
+    ],
+    [
+      "SSSSSSS",
+      "S     S",
+      "S  T  S",
+      "S     S",
+      "SSSSSSS"
+    ]
+  ],
+  "keys": {
+    "S": "exile_core:starsteel_block",
+    "C": "minecraft:lodestone",
+    "P": "immersiveengineering:coil_lv",
+    "R": "exile_core:manifold_throat",
+    "T": "exile_frontier:prismium_block",
+    "A": "exile_frontier:prismium_block",
+    "B": "exile_frontier:prismium_block",
+    "D": "minecraft:iron_block",
+    "O": "exile_core:flywheel_output",
+    "F": "create:chute",
+    "I": "create:fluid_pipe",
+    "U": "create:fluid_pipe"
+  },
+  "form": {
+    "parts": {
+      "C": "line",
+      "P": "power",
+      "R": "rail",
+      "A": "first",
+      "B": "second",
+      "T": "third",
+      "D": "drive",
+      "O": "outlet",
+      "F": "cargo",
+      "I": "inletPipe",
+      "U": "outletPipe"
+    },
+    "keep": [
+      "O",
+      "R"
+    ]
+  },
+  "properties": {
+    "plan": {
+      "act": 10
+    }
+  }
+}

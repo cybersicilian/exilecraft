@@ -174,6 +174,12 @@ Each wing takes one Infinity Ingot and draws 4 stability. Running both wings of 
 
 Start with 6 stability. Add 2 per Beacon above a diamond corner and another 2 per Diamond Block stacked above that Beacon, up to four additional blocks per corner. The ring holds 30 stability until you put an Infinity Ingot in each emerald coil. Each coil raises the limit by 5. Running all eight wings takes ten ring ingots, 40 stability and 160,000 FE per second. Budget another eight ingots for the seven suppliers and the second World Seam. Withdraw an ingot with an empty hand. If a wing loses a block or the load exceeds stability, the engine stops.
 
+## Join Factory Floors
+
+Build two Dimensional Manifold frames. Fit three Infinity Ingots at the driving end and two at the receiving end. Supply 4,000 FE per second to each. Touch both lodestones with an empty hand to pair them. Walk over the Manifold Throat to cross. Keep the landing clear.
+
+Feed the chute with a belt and collect from the other chute. Pipe fluid into one inlet and pull it from the opposite outlet. Turn the iron drive on the three-ingot side with a shaft. Face the receiving Flywheel Output away from the frame. Approach the throat with a straight track from the front.
+
 ## Fold a Factory
 
 Build the Folded Factory outside Cyberspace. Fit two Infinity Ingots and feed 4,000 FE per second into the coil. On your Cyberspace floor, place barrels four and six blocks east of your arrival point at the same height. Build your production line between them. Feed the lodestone from outside to fill the first barrel. Extract from the same lodestone to collect products from the second. Keep the factory loaded.

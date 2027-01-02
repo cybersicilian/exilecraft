@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "category": "redstone",
+  "pattern": [
+    " S ",
+    "BMB",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "exile_core:prismium_field_coil"
+    },
+    "B": {
+      "item": "exile_core:starsteel_block"
+    },
+    "M": {
+      "item": "exile_core:folded_space"
+    }
+  },
+  "result": {
+    "id": "exile_core:manifold_throat",
+    "count": 1
+  }
+}

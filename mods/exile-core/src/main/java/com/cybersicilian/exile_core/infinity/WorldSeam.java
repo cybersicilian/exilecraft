@@ -43,12 +43,14 @@ final class WorldSeam {
         var master = FormedParts.loadedMaster(level, pos).orElse(null);
         return master != null && master.controllerPos().equals(pos)
                 && (master.definition().equals(InfinityField.id("world_seam"))
-                        || master.definition().equals(WorldEngine.ID)) ? master : null;
+                        || master.definition().equals(WorldEngine.ID)
+                        || master.definition().equals(DimensionalManifold.ID)) ? master : null;
     }
 
     private static boolean installed(FormedMachine m) {
         if (m == null || !m.data().hasUUID(ownerKey(m))) return false;
         if (m.definition().equals(WorldEngine.ID)) return WorldEngine.operating(m, "seam", m.controllerPos());
+        if (m.definition().equals(DimensionalManifold.ID)) return DimensionalManifold.installed(m);
         return InfinityField.poweredAt(m);
     }
 
@@ -64,7 +66,10 @@ final class WorldSeam {
             return;
         }
         var other = resolve(operator.serverLevel().getServer(), settings.getCompound(PENDING));
-        if (!installed(other) || other.level() == m.level()
+        boolean manifold = m.definition().equals(DimensionalManifold.ID);
+        if (!installed(other) || other == m
+                || manifold != other.definition().equals(DimensionalManifold.ID)
+                || (manifold ? !DimensionalManifold.complementary(m, other) : other.level() == m.level())
                 || !other.data().getUUID(ownerKey(other)).equals(m.data().getUUID(ownerKey(m)))) {
             settings.remove(PENDING);
             operator.displayClientMessage(Component.translatable("exile_core.infinity.seam_invalid"), true);
@@ -84,6 +89,7 @@ final class WorldSeam {
     }
 
     private static BlockPos threshold(FormedMachine m) {
+        if (m.definition().equals(DimensionalManifold.ID)) return m.worldPos(m.layout().cellsOf("rail").getFirst()).above();
         if (!m.definition().equals(WorldEngine.ID)) return m.controllerPos().above();
         return m.worldPos(m.layout().cellsOf("seam").getFirst()).above(2);
     }
@@ -92,7 +98,7 @@ final class WorldSeam {
         return partner(m) != null;
     }
 
-    private static FormedMasterBlockEntity partner(FormedMachine m) {
+    static FormedMasterBlockEntity partner(FormedMachine m) {
         if (!(m.level() instanceof ServerLevel level) || !m.data().hasUUID(TOKEN)) return null;
         var other = resolve(level.getServer(), m.data().getCompound(LINK));
         if (!installed(other) || !other.data().hasUUID(TOKEN)
