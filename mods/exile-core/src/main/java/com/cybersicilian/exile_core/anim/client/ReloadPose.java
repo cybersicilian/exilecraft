@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.anim.client;
 
+import com.cybersicilian.exile_core.ExileCore;
+import com.nukateam.ntgl.client.util.handler.ClientReloadHandler;
+import io.redspace.irons_artifice.item.GunItem;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.model.PlayerModel;
@@ -9,16 +12,52 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Client-side reload playback. Keep timing on the player so camera changes never restart a clip. */
+@EventBusSubscriber(modid = ExileCore.MODID, value = Dist.CLIENT)
 public final class ReloadPose {
+    private static final boolean NTGL = ModList.get().isLoaded("ntgl");
+    private static final boolean IRONS = ModList.get().isLoaded("irons_artifice");
+
+    @SubscribeEvent
+    static void tick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof AbstractClientPlayer player)) return;
+        update(player, loading(player, InteractionHand.MAIN_HAND) ? InteractionHand.MAIN_HAND
+                : loading(player, InteractionHand.OFF_HAND) ? InteractionHand.OFF_HAND : null);
+    }
+
+    private static boolean loading(AbstractClientPlayer player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (stack.isEmpty()) return false;
+        if (IRONS && Irons.gun(stack)) return Irons.loading(stack);
+        return NTGL && Ntgl.loading(player, hand);
+    }
+
+    // Keep optional mod classes out of the subscriber's signatures and class initialization.
+    private static class Irons {
+        static boolean gun(ItemStack stack) { return stack.getItem() instanceof GunItem; }
+        static boolean loading(ItemStack stack) { return GunItem.isReloading(stack); }
+    }
+
+    private static class Ntgl {
+        static boolean loading(AbstractClientPlayer player, InteractionHand hand) {
+            return ClientReloadHandler.get().isReloading(player, hand);
+        }
+    }
+
     private record State(InteractionHand hand, Item gun, int start, boolean finishing) {}
     private static final Map<Entity, State> ACTIVE = new WeakHashMap<>();
 
     private ReloadPose() {}
 
     /** A null hand ends the reload. Only chamber if the same gun type is still in that hand. */
-    public static void update(AbstractClientPlayer player, InteractionHand hand) {
+    private static void update(AbstractClientPlayer player, InteractionHand hand) {
         State state = ACTIVE.get(player);
         if (!player.isAlive() || player.isSpectator()) {
             ACTIVE.remove(player);

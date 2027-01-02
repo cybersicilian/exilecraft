@@ -4,13 +4,12 @@ import com.cybersicilian.exile_core.anim.HeldCondition;
 import com.cybersicilian.exile_core.anim.Moves;
 import com.cybersicilian.exile_core.combat.client.CombatMoves;
 import com.cybersicilian.exile_core.event.CombatEvents;
-import com.cybersicilian.exile_core.anim.client.ReloadPose;
 import com.nukateam.ntgl.client.util.handler.AimingHandler;
+import com.nukateam.ntgl.client.util.handler.ClientReloadHandler;
 import com.nukateam.ntgl.common.event.GunFireEvent;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -23,19 +22,27 @@ import net.neoforged.neoforge.common.NeoForge;
  * {@code ntgl} is loaded.
  */
 public final class NtglMoves {
-    private static final HeldCondition HELD = new HeldCondition("combat/gun_held"), AIM = new HeldCondition("combat/gun_aim");
+    private static final HeldCondition HELD = new HeldCondition("combat/gun_held"), AIM = new HeldCondition("combat/gun_aim"),
+            RELOADING = new HeldCondition("combat/gun_reloading");
 
     private NtglMoves() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(NtglMoves::onTick);
         NeoForge.EVENT_BUS.addListener(NtglMoves::onFire);
-        NeoForge.EVENT_BUS.addListener(NtglMoves::onPlayerTick);
     }
 
-    // NTGL syncs the reload flags per entity. Track them even when the camera is in first person.
-    private static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof AbstractClientPlayer player)) return;
+    private static void onTick(ClientTickEvent.Post e) {
+        LocalPlayer p = Minecraft.getInstance().player;
+        boolean held = p != null && (CombatEvents.isGun(p.getMainHandItem()) || CombatEvents.isGun(p.getOffhandItem()));
+        HELD.set(held);
+        boolean aimed = held && AimingHandler.get().isAiming();
+        AIM.set(aimed);
+        CombatMoves.gunAimed(aimed);
+        ClientReloadHandler reload = ClientReloadHandler.get();
+        boolean reloading = held && (reload.isReloading(p, InteractionHand.MAIN_HAND) || reload.isReloading(p, InteractionHand.OFF_HAND));
+        // Cut short by putting the gun away, a reload ends with no chamber.
+        if (RELOADING.set(reloading) && (reloading || held)) Moves.moment(reloading ? "combat/gun_reload" : "combat/gun_chamber");
     }
 
     private static void onFire(GunFireEvent.Post e) {
