@@ -79,9 +79,9 @@ public final class SuperskillsGameTest {
     public static void aSuperskillTeachesAndGivesAHeadStart(GameTestHelper helper) {
         with(helper, "su_learn", null, (p, data) -> {
             Progress pr = data.progress();
-            long plain = ExileXp.award(p, Skill.MINING, 4000);
+            long plain = ExileXp.award(p, Skill.WARRIOR, 32);
             pr.restoreXp(Skill.require("combat"), XpCurve.xpForLevel(99));
-            long taught = ExileXp.award(p, Skill.ARCHERY, 4000);
+            long taught = ExileXp.award(p, Skill.ARCHERY, 32);
             if (Math.abs(taught - plain * 1.25) > 2) return "Combat 99 taught " + taught + " against " + plain;
             long kept = pr.xp(Skill.ARCHERY) - taught;
             return kept == XpCurve.xpForLevel(20) ? null : "Archery started at " + kept;

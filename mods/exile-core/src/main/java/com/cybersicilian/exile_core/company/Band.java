@@ -28,13 +28,13 @@ public final class Band {
     }
 
     /** What an award of {@code xp} to {@code skill} comes to after the band: held, paid back, or as it was. */
-    public static RubberBand.Split pass(ServerPlayer p, Skill skill, long xp) {
+    public static RubberBand.Split pass(ServerPlayer p, Skill skill, long xp, long room) {
         Map<String, Long> cache = p.getData(ExileAttachments.XP_CACHE);
         long have = cache.getOrDefault(skill.id(), 0L);
         RubberBand.Settings s = CompanyConfig.band();
         boolean held = held(p, s);
         if (!held && have <= 0) return new RubberBand.Split(xp, 0, 0);
-        RubberBand.Split split = RubberBand.split(xp, have, held, s);
+        RubberBand.Split split = RubberBand.split(xp, Math.min(have, room - xp), held, s);
         long left = have + split.cached() - split.paidBack();
         if (left > 0) cache.put(skill.id(), left);
         else cache.remove(skill.id());
