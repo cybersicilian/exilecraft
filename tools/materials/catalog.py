@@ -114,6 +114,10 @@ def compile_catalog():
         product=recipe["result"]["id"]
         if product in assemblies:
             raise ValueError(f"Conflicting bill for {product}")
+        # A provider-dependent route cannot prove an unconditional assembly.
+        # Leave it to the loaded recipe audit. Reject other conditions as before.
+        if recipe.get("neoforge:conditions") == [{"type":"neoforge:mod_loaded","modid":"create"}]:
+            continue
         assemblies[product]=fixed_inputs(recipe)
     return {"forms":forms,"stock":aliases,"assemblies":assemblies}
 
