@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Set;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -24,7 +25,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Test Lamp ({@code engineering.test_lamp}, #2421): a light bulb touched to a power wire reads the line it is held to. The
- * strand aimed at (else the tile's first colour) is walked like {@link WireGrid#walk}, and every battery or source
+ * strand aimed at (with a little more leeway for a trained hand) is walked like {@link WireGrid#walk}, and every battery or source
  * feeding it in is weighed: the lamp's glow over the wire is how full they are together. A live line sparks and chimes;
  * a dead one (nothing feeding it, or a redstone signal cutting it) gives a wisp of smoke. No text (docs/feedback.md).
  * Only on wires, so placing a lamp against anything else is untouched.
@@ -46,7 +47,7 @@ public final class TestLamp {
                 && DuskLamps.BULB.equals(BuiltInRegistries.ITEM.getKey(held.getItem())))) return;
         if (!(e.getLevel().getBlockEntity(e.getPos()) instanceof WireBundleBlockEntity be) || be.isSignal()) return;
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) {
-            if (e.getLevel().isClientSide) {   // the client can't see perks; let the server answer, and place nothing
+            if (e.getLevel().isClientSide) {   // the server reads the actual hit
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
             }
@@ -54,14 +55,13 @@ public final class TestLamp {
         }
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
-        if (!ExileSkills.has(p, EngineeringPerks.TEST_LAMP)) {
-            Cue.no(p, e.getPos(), Why.UNSKILLED);
+        Vec3 px = e.getHitVec().getLocation().subtract(Vec3.atLowerCornerOf(e.getPos())).scale(16);
+        var part = probe(be.look(), px, ExileSkills.has(p, EngineeringPerks.TEST_LAMP));
+        if (part == null) {
+            Cue.no(p, e.getPos(), Why.PLACE);
             return;
         }
-        Vec3 px = e.getHitVec().getLocation().subtract(Vec3.atLowerCornerOf(e.getPos())).scale(16);
-        WireGeometry.Part part = WireGeometry.aimed(be.look(), px);
-        WireColour c = part != null ? part.colour() : first(be);
-        if (c == null) return;
+        WireColour c = part.colour();
         Reading r = read(level, e.getPos(), c);
         Vec3 at = e.getHitVec().getLocation();
         Cue.glance(p, at, Cue.Gauge.FUEL, r.share(), held.copyWithCount(1));
@@ -70,9 +70,10 @@ public final class TestLamp {
         p.swing(e.getHand(), true);
     }
 
-    private static WireColour first(WireBundleBlockEntity be) {
-        for (WireColour c : WireColour.values()) if (be.has(c)) return c;
-        return null;
+    /** Prefer the actual hit even when an adjacent plate falls within the extra margin. */
+    static @Nullable WireGeometry.Part probe(WireLook look, Vec3 px, boolean practiced) {
+        var hit = WireGeometry.aimed(look, px);
+        return hit != null || !practiced ? hit : WireGeometry.aimed(look, px, 0.5F);
     }
 
     /** Walks colour {@code c}'s network through {@code from}, weighing what gives energy into it. */

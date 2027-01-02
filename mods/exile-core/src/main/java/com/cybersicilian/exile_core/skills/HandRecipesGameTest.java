@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
+import com.cybersicilian.exile_core.crafting.CraftingRegistry;
+import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.food.CookingPerks;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
@@ -12,6 +14,7 @@ import com.cybersicilian.exile_core.gametest.Handwork;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
@@ -29,7 +32,7 @@ public final class HandRecipesGameTest {
 
     @GameTest(template = "empty", batch = "perk_verbs")
     public static void aLoomNeedsTheLeatherAndFastener(GameTestHelper h) {
-        h.setBlock(AT, Blocks.LOOM);
+        h.setBlock(AT, CraftingRegistry.STATIONS.get(StationKind.SEWING_TABLE).get());
         var p = MockPlayers.join(h, "loom_hand");
         MockPlayers.check(h, List.of(p), () -> {
             var feet = h.absolutePos(AT.south());
@@ -38,16 +41,16 @@ public final class HandRecipesGameTest {
             var fasteners = new ItemStack(Items.IRON_INGOT, 2);
             p.setItemInHand(InteractionHand.OFF_HAND, fasteners);
             var hides = new ItemStack(Items.LEATHER, 2);
-            Handwork.use(h, p, AT, hides);
+            Handwork.use(h, p, AT, hides, Direction.SOUTH);
             h.assertTrue(hides.getCount() == 2 && fasteners.getCount() == 2
                     && !p.getInventory().contains(TailoringPerks::isFittedSaddle), "short a hide, keep both stacks");
             hides.grow(1);
-            Handwork.use(h, p, AT, hides);
+            Handwork.use(h, p, AT, hides, Direction.SOUTH);
             h.assertTrue(hides.isEmpty() && fasteners.getCount() == 1
                     && p.getInventory().contains(TailoringPerks::isFittedSaddle), "a new character can finish a saddle");
             MockPlayers.trained(p, feet, Skill.TAILORING, 99, TailoringPerks.SADDLER);
             hides = new ItemStack(Items.LEATHER, 2);
-            Handwork.use(h, p, AT, hides);
+            Handwork.use(h, p, AT, hides, Direction.SOUTH);
             h.assertTrue(hides.isEmpty() && fasteners.isEmpty() && p.getInventory().countItem(Items.SADDLE) == 2,
                     "Saddler saves one hide and still pays for the fastener");
             return null;

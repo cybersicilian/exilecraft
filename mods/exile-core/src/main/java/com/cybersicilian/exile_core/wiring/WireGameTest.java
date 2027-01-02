@@ -51,6 +51,26 @@ public final class WireGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void aBulbFollowsTheStrandAtAnyRank(GameTestHelper h) {
+        var look = tile(h, M, WireColour.values()).look();
+        for (var colour : WireColour.values()) {
+            var centre = new net.minecraft.world.phys.Vec3(WireGeometry.centre(colour, Direction.Axis.X),
+                    WireGeometry.centre(colour, Direction.Axis.Y), WireGeometry.centre(colour, Direction.Axis.Z));
+            var edge = centre.add(WireGeometry.HALF, 0, 0);
+            for (boolean trained : new boolean[]{false, true}) {
+                var exact = TestLamp.probe(look, edge, trained);
+                h.assertTrue(exact != null && exact.colour() == colour, "exact contact on " + colour);
+                h.assertTrue(TestLamp.probe(look, edge.add(0.6, 0, 0), trained) == null, "clear miss");
+            }
+            var near = edge.add(0.4, 0, 0);
+            var assisted = TestLamp.probe(look, near, true);
+            h.assertTrue(TestLamp.probe(look, near, false) == null && assisted != null && assisted.colour() == colour,
+                    "a practiced probe steadies a near miss");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void substationsKeepStrandsAndFaultsSeparate(GameTestHelper h) {
         h.setBlock(W.below(), Blocks.COPPER_BLOCK);
         var a = tile(h, W, WireColour.RED);

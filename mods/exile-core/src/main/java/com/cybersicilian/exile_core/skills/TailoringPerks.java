@@ -200,7 +200,8 @@ public final class TailoringPerks {
         }
 
         // 2. Patterns & Saddler on a Loom while sneaking
-        if (p.isSecondaryUseActive() && state.is(Blocks.LOOM) && HandCosts.stock(held) && HandCosts.stock(p.getOffhandItem())) {
+        if (p.isSecondaryUseActive() && HandStations.loom(state, e.getFace())
+                && HandCosts.stock(held) && HandCosts.stock(p.getOffhandItem())) {
             if ((held.is(ItemTags.WOOL) || held.is(ItemTags.WOOL_CARPETS)) && p.getOffhandItem().getItem() instanceof net.minecraft.world.item.DyeItem
                     && !isPatterned(held)) {
                 e.setCanceled(true);
@@ -222,7 +223,8 @@ public final class TailoringPerks {
                 if (fastener.is(Items.IRON_INGOT)) {
                     hides=3;
                     gear=new ItemStack(Items.SADDLE);
-                } else if(fastener.is(Items.CHEST)) {
+                } else if ((fastener.is(Items.CHEST) || fastener.is(net.neoforged.neoforge.common.Tags.Items.CHESTS_WOODEN))
+                        && !fastener.has(DataComponents.BLOCK_ENTITY_DATA) && !fastener.has(DataComponents.CONTAINER)) {
                     hides=2;
                     gear=PerkAction.named(Items.CHEST,"Pack Saddlebags");
                 } else if(fastener.is(Items.LEAD)) {

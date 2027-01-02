@@ -69,10 +69,10 @@
         {
           "id": "facet_choice",
           "name": "Facet Choice",
-          "text": "choose a facet at a grindstone or stonecutter too",
+          "text": "choose a facet at a Mason Table too",
           "level": 25,
-          "needs": "a loose gem and a lapidary wheel, grindstone or stonecutter",
-          "how": "Sneak and use a loose stone on the wheel to cycle its bonus. This perk lets a grindstone or stonecutter do the same job."
+          "needs": "a loose gem and a lapidary wheel",
+          "how": "Crouch and use a loose stone on the wheel to cycle its bonus. With this perk a Mason Table works too."
         },
         {
           "id": "recut",

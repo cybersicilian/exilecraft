@@ -124,7 +124,7 @@
         {
           "id": "froe_work",
           "name": "Froe Work",
-          "text": "split a log into shingles and fence rails with a froe, no saw needed",
+          "text": "split logs into shingles and rails without wearing out the froe",
           "level": 10,
           "needs": "an iron ingot and a stick",
           "how": "Crouch and use the ingot on a sawhorse with the stick in your other hand. Use the froe on a log for roofing and rails."
@@ -156,15 +156,15 @@
         {
           "id": "pitch_kiln",
           "name": "Pitch Kiln",
-          "text": "turn resin and stumps into pitch and tar for boats and roofs",
+          "text": "sometimes draw extra pitch from resin or tar from roots",
           "level": 65,
           "needs": "resin or roots",
-          "how": "Crouch and use resin for pitch or mangrove roots for tar on a lit kiln, hearth or furnace. Seal timber or crouch and mend a damaged boat."
+          "how": "Crouch and use resin for pitch or mangrove roots for tar on a lit kiln, hearth or furnace. This perk gives an extra portion one time in four. Seal timber or crouch and mend a damaged boat."
         },
         {
           "id": "curved_timber",
           "name": "Curved Timber",
-          "text": "saw curved beams for hulls, arches and bridges",
+          "text": "saw curved beams without wearing out the saw",
           "level": 90,
           "needs": "a saw",
           "how": "Crouch and saw a placed log. Fit the sealed curves in arches and bridges or crouch and use one to mend a boat."

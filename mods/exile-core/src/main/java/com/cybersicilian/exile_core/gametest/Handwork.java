@@ -18,11 +18,15 @@ public final class Handwork {
     private Handwork() {}
 
     public static void use(GameTestHelper h, ServerPlayer player, BlockPos relative, ItemStack held) {
+        use(h, player, relative, held, Direction.UP);
+    }
+
+    public static void use(GameTestHelper h, ServerPlayer player, BlockPos relative, ItemStack held, Direction face) {
         BlockPos at = h.absolutePos(relative);
         player.setItemInHand(InteractionHand.MAIN_HAND, held);
         player.setShiftKeyDown(true);
         NeoForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, at,
-                new BlockHitResult(at.getCenter(), Direction.UP, at, false)));
+                new BlockHitResult(at.getCenter().relative(face, 0.5), face, at, false)));
     }
 
     public static ItemStack stack(ServerPlayer player, ItemStack target, ItemStack carried) {

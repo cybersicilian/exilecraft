@@ -29,7 +29,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
-import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
@@ -144,11 +143,11 @@ public final class SmithingMakePerks {
                 || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
         ItemStack target = e.getStackedOnItem();
         ItemStack carried = e.getCarriedItem();
-        if (target.isEmpty() || target.getCount() != 1 || carried.isEmpty()) return;
+        if (target.getCount() != 1 || !HandCosts.stock(target) || !HandCosts.stock(carried)) return;
 
         // Forge Welding: metal ingot onto a damageable weapon/tool -> welded edge (+1 melee damage, wear cushion)
         if (!(target.getItem() instanceof ArmorItem) && target.isDamageableItem()
-                && ExileSkills.has(p, FORGE_WELDING) && SmithingFieldWork.weldable(target, carried)) {
+                && SmithingFieldWork.weldable(target, carried)) {
             e.setCanceled(true);
             if (forgeWelded(target)) {
                 Cue.no(p, Why.DONE);
@@ -158,7 +157,7 @@ public final class SmithingMakePerks {
                 tag.putBoolean(FORGE_WELDED_KEY, true);
                 tag.putString("exile_weld_metal", BuiltInRegistries.ITEM.getKey(carried.getItem()).toString());
             });
-            if (!p.getAbilities().instabuild) carried.shrink(1);
+            HandCosts.reagent(p, carried, FORGE_WELDING);
             e.getSlot().setChanged();
             ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "weld:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
             p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.7F, 1.15F);
@@ -167,11 +166,11 @@ public final class SmithingMakePerks {
 
         if (!(target.getItem() instanceof ArmorItem) || BrokenGear.isBroken(target) || !BrokenGear.managed(target)) return;
 
-        if (carried.is(INGOTS) && ExileSkills.has(p, TEMPERED_SHELL) && BrokenGear.fits(target, carried)
+        if (carried.is(INGOTS) && BrokenGear.fits(target, carried)
                 && target.isDamageableItem() && !tempered(target) && !target.isDamaged()) {
             e.setCanceled(true);
             CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(TEMPERED, true));
-            carried.consume(1,p);
+            HandCosts.reagent(p, carried, TEMPERED_SHELL);
             e.getSlot().setChanged();
             return;
         }
@@ -193,14 +192,14 @@ public final class SmithingMakePerks {
         }
 
         // Layering: chain layered beneath armour stacks physical protection
-        if (carried.is(Items.CHAIN) && ExileSkills.has(p, LAYERING)) {
+        if (carried.is(Items.CHAIN)) {
             e.setCanceled(true);
             if (layered(target)) {
                 Cue.no(p, Why.DONE);
                 return;
             }
             CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(LAYERED_KEY, true));
-            if (!p.getAbilities().instabuild) carried.shrink(1);
+            HandCosts.reagent(p, carried, LAYERING);
             e.getSlot().setChanged();
             ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "layering:" + BuiltInRegistries.ITEM.getKey(target.getItem()));
             p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.8F, 1.0F);
@@ -212,15 +211,15 @@ public final class SmithingMakePerks {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return;
         ItemStack held = p.getMainHandItem();
-        if (held.isEmpty() || !BuilderPlans.mayEdit(p, e.getPos())) return;
+        if (!HandCosts.stock(held) || !BuilderPlans.mayEdit(p, e.getPos())) return;
         BlockState state = e.getLevel().getBlockState(e.getPos());
 
         // 1. Maker's Mark: sneak-use an anvil with damageable gear to stamp your mark
-        if (p.isSecondaryUseActive() && state.getBlock() instanceof AnvilBlock
+        if (p.isSecondaryUseActive() && HandStations.anvil(state)
                 && held.isDamageableItem() && ExileSkills.has(p, MAKER_S_MARK)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!makerName(held).isEmpty() || com.cybersicilian.exile_core.shop.ShopPrice.marked(held)) {
+            if (!makerName(held).isEmpty()) {
                 Cue.no(p, e.getPos(), Why.DONE);
                 return;
             }
@@ -237,13 +236,15 @@ public final class SmithingMakePerks {
         }
 
         // 2. Slag Glass: use slag on a lit furnace or campfire -> vitrify into Tinted Glass (or Smooth Basalt when sneaking)
-        if (isSlag(held) && isLitForge(state) && ExileSkills.has(p, SLAG_GLASS)) {
+        if (isSlag(held) && isLitForge(state)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            ItemStack out = new ItemStack(p.isSecondaryUseActive() ? Items.SMOOTH_BASALT : Items.TINTED_GLASS);
-            if (!p.getAbilities().instabuild) held.shrink(1);
-            if (!p.getInventory().add(out)) p.drop(out, false);
-            ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "slag_glass:" + BuiltInRegistries.ITEM.getKey(out.getItem()));
+            int n = HandCosts.batch(p, held, SLAG_GLASS, 4);
+            ItemStack out = new ItemStack(p.isSecondaryUseActive() ? Items.SMOOTH_BASALT : Items.TINTED_GLASS, n);
+            held.consume(n, p);
+            var glass = BuiltInRegistries.ITEM.getKey(out.getItem());
+            p.getInventory().placeItemBackInInventory(out);
+            ExileXp.awardFirst(p, Skill.SMITHING, 5.0, "slag_glass:" + glass);
             Cue.burst(p.serverLevel(), e.getPos().getCenter().add(0, 0.6, 0), SoundEvents.LAVA_EXTINGUISH,
                     0.5f, 1.4f, ParticleTypes.FLAME, 6);
             return;
@@ -252,7 +253,7 @@ public final class SmithingMakePerks {
         if (!p.isSecondaryUseActive()) return;
 
         // 3. Spark Test: sneak-grind metal on a Grindstone to read its spark signature
-        if (state.is(net.minecraft.world.level.block.Blocks.GRINDSTONE) && ExileSkills.has(p, SPARK_TEST)) {
+        if (HandStations.grinder(state) && ExileSkills.has(p, SPARK_TEST)) {
             String sig = sparkClass(held);
             if (SmithingFieldWork.identify(p,held)) {
                 e.setCanceled(true);
@@ -273,11 +274,13 @@ public final class SmithingMakePerks {
         }
 
         // 4. Ringmaker: sneak-use 4 metal nuggets on an Anvil with shears in off-hand -> knit 2 Chains
-        if (state.getBlock() instanceof AnvilBlock && held.is(NUGGETS) && held.getCount() >= 4
-                && p.getOffhandItem().is(Items.SHEARS) && ExileSkills.has(p, RINGMAKER)) {
+        if (HandStations.anvil(state) && held.is(NUGGETS) && held.getCount() >= 4
+                && p.getOffhandItem().is(Items.SHEARS) && HandCosts.stock(p.getOffhandItem())
+                && !BrokenGear.isBroken(p.getOffhandItem())) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
-            if (!p.getAbilities().instabuild) held.shrink(4);
+            held.consume(4, p);
+            if (!ExileSkills.has(p, RINGMAKER)) p.getOffhandItem().hurtAndBreak(1, p, EquipmentSlot.OFFHAND);
             ItemStack mail = new ItemStack(Items.CHAIN, 2);
             if (!p.getInventory().add(mail)) p.drop(mail, false);
             p.level().playSound(null, e.getPos(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.7F, 1.35F);
@@ -290,26 +293,26 @@ public final class SmithingMakePerks {
         if (isLitForge(state) && BrokenGear.isBroken(held) && !held.isEnchanted()
                 && !held.has(DataComponents.CUSTOM_NAME) && !held.has(DataComponents.CONTAINER)
                 && p.getOffhandItem().is(Items.SHEARS)
-                && !com.cybersicilian.exile_core.shop.ShopPrice.marked(held) && ExileSkills.has(p, REMELT)) {
+                && HandCosts.stock(p.getOffhandItem()) && !BrokenGear.isBroken(p.getOffhandItem())) {
             ItemStack recovered = remeltYield(held);
             if (!recovered.isEmpty()) {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
                 if (!p.getAbilities().instabuild) held.shrink(1);
-                if (!p.getInventory().add(recovered)) p.drop(recovered, false);
+                if (!ExileSkills.has(p, REMELT)) p.getOffhandItem().hurtAndBreak(1, p, EquipmentSlot.OFFHAND);
+                var ingot = BuiltInRegistries.ITEM.getKey(recovered.getItem());
+                p.getInventory().placeItemBackInInventory(recovered);
                 Cue.burst(p.serverLevel(), e.getPos().getCenter().add(0, 0.5, 0), SoundEvents.LAVA_EXTINGUISH,
                         0.6F, 1.1F, ParticleTypes.FLAME, 8);
-                ExileXp.awardFirst(p, Skill.SMITHING, 4.0, "remelt:" + BuiltInRegistries.ITEM.getKey(recovered.getItem()));
+                ExileXp.awardFirst(p, Skill.SMITHING, 4.0, "remelt:" + ingot);
                 return;
             }
         }
 
         // Bell Founding uses a full block of bell metal.
-        if ((state.is(net.minecraft.world.level.block.Blocks.BLAST_FURNACE) && isLitForge(state)
-                || state.getBlock() instanceof AnvilBlock)
+        if ((HandStations.anvil(state) || (isLitForge(state) && ExileSkills.has(p, BELL_FOUNDING)))
                 && (held.is(Items.GOLD_BLOCK) || held.is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:storage_blocks/bronze")))
-                        || held.is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:storage_blocks/brass"))))
-                && ExileSkills.has(p, BELL_FOUNDING)) {
+                        || held.is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:storage_blocks/brass"))))) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             if (!p.getAbilities().instabuild) held.shrink(1);

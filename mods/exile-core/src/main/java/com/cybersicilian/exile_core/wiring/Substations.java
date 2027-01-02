@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.wiring;
 
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.skills.BuilderPlans;
+import com.cybersicilian.exile_core.skills.EngineeringWavePerks;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -29,7 +32,13 @@ public final class Substations {
         if (tag.contains(PEER)) {
             BlockPos peer = BlockPos.of(tag.getLong(PEER));
             if (level.isLoaded(peer) && level.getBlockEntity(peer) instanceof WireBundleBlockEntity other
-                    && pointsTo(other, pos)) clear(other);
+                    && pointsTo(other, pos)) {
+                if (!BuilderPlans.mayEdit(player, peer)) {
+                    Cue.no(player, pos);
+                    return true;
+                }
+                clear(other);
+            }
             clear(wire);
             Cue.done(level, pos);
             return true;
@@ -39,12 +48,13 @@ public final class Substations {
                 Cue.want(player, pos.below(), Blocks.COPPER_BLOCK);
                 return true;
             }
-            pending.put(player, new Start(level.dimension(), pos.immutable(), level.getGameTime() + 12000));
+            int window = ExileSkills.has(player, EngineeringWavePerks.SUBSTATIONS) ? 12000 : 6000;
+            pending.put(player, new Start(level.dimension(), pos.immutable(), level.getGameTime() + window));
             Cue.mark(player, pos);
             return true;
         }
         BlockPos start = first.pos();
-        if (start.equals(pos) || !level.isLoaded(start) || !level.mayInteract(player, start)
+        if (start.equals(pos) || !level.isLoaded(start) || !BuilderPlans.mayEdit(player, start)
                 || !(level.getBlockEntity(start) instanceof WireBundleBlockEntity source) || source.isSignal()
                 || source.getPersistentData().contains(PEER) || !level.getBlockState(start.below()).is(Blocks.COPPER_BLOCK)) return true;
         bind(source, pos, true);

@@ -68,10 +68,10 @@
         {
           "id": "hand_crank",
           "name": "Hand Crank",
-          "text": "run a small Create machine by hand when power fails",
+          "text": "turn an idle machine by hand with half the effort",
           "level": 15,
-          "needs": "an idle small Create machine",
-          "how": "Crouch and use an empty hand to turn one unpowered machine for two seconds. It must draw at most four stress units per RPM."
+          "needs": "a small idle machine",
+          "how": "Crouch and use an empty hand to turn one unpowered machine for two seconds. It must draw at most four stress units per RPM. This perk halves the exertion."
         },
         {
           "id": "field_repair",
@@ -100,10 +100,10 @@
         {
           "id": "clockmaker",
           "name": "Clockmaker",
-          "text": "wind a clockwork collector to gather loose items as you work or filter them by a sample",
+          "text": "double the run time of a clockwork collector",
           "level": 90,
-          "needs": "a clock and an anvil or Engineering bench",
-          "how": "Crouch and use a clock on an anvil or Engineering bench. Use the collector in the air to start or stop. Hold it for up to 30 seconds with an optional filter item off hand."
+          "needs": "a clock and an anvil or Engineering Bench",
+          "how": "Crouch and use a clock on an anvil or the side of an Engineering Bench. Use the collector in the air to start or stop. Hold it for 15 seconds, or 30 with this perk. An off-hand sample filters what it picks up."
         }
       ]
     },
@@ -114,10 +114,10 @@
         {
           "id": "test_lamp",
           "name": "Test Lamp",
-          "text": "check an Energy Wire with a Light Bulb",
+          "text": "steady a Light Bulb against a wire strand to read its charge",
           "level": 5,
           "needs": "a Light Bulb and an Energy Wire",
-          "how": "Sneak and use the bulb on an Energy Wire. The gauge shows the stored charge. Sparks and a chime mean the line is live. Smoke means the feed is cut or empty."
+          "how": "Crouch and touch the bulb to the strand you want to test. This perk steadies a near miss. The gauge shows charge. Sparks and a chime mean live power. Smoke means an empty or cut line."
         },
         {
           "id": "fuse_box",
@@ -138,18 +138,18 @@
         {
           "id": "logic",
           "name": "Logic",
-          "text": "more gates per wiring block",
+          "text": "sometimes save the dust when combining two gates",
           "level": 25,
           "needs": "Cinnabar Dust and two logic gates",
-          "how": "Place one gate. Crouch and use Cinnabar Dust on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack."
+          "how": "Place one gate. Crouch and use Cinnabar Dust on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack. This perk saves the dust one time in four."
         },
         {
           "id": "substations",
           "name": "Substations",
-          "text": "link distant grids through one transformer",
+          "text": "double the time to finish linking distant grids",
           "level": 40,
           "needs": "a copper block and a copper ingot",
-          "how": "Set a wire on the copper block. Crouch and use the ingot on that wire and then on a distant wire in the same dimension. Matching colours share power while both ends are loaded. Repeat to unlink."
+          "how": "Set a wire on the copper block. Crouch and use the ingot on that wire and then on another in the same dimension within five minutes, or ten with this perk. Matching colours share power while both ends are loaded. Repeat to unlink."
         },
         {
           "id": "insulation",
@@ -216,10 +216,10 @@
         {
           "id": "blueprints",
           "name": "Blueprints",
-          "text": "copy a built machine room into a blueprint others can build from",
+          "text": "double the time to trace a room onto a blueprint",
           "level": 65,
           "needs": "an empty map",
-          "how": "Crouch and use the map on opposite room corners, up to 4,096 blocks and 32 along any side. Anyone can crouch and use the plan on the same anchor face repeatedly to see the next blocks, starting at the lower northwest corner."
+          "how": "Crouch and use an empty map on opposite corners within one minute, or two with this perk. Trace up to 4,096 blocks, 32 along any side. Crouch and use the plan repeatedly on the same face to see the next blocks from the lower northwest corner."
         },
         {
           "id": "factory_mind",

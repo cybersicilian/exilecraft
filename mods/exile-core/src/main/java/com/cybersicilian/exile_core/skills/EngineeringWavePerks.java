@@ -62,7 +62,7 @@ public final class EngineeringWavePerks {
         ServerPerkTicks.add(e -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 40 == 0 &&
                     isAutomaton(p.getMainHandItem()) && PerkAction.active(p,"clockwork") &&
-                    NicheActs.real(p) && ExileSkills.has(p, CLOCKMAKER)) collect(p);
+                    NicheActs.real(p)) collect(p);
         });
         NeoForge.EVENT_BUS.addListener(EngineeringWavePerks::onItemUse);
     }
@@ -157,11 +157,11 @@ public final class EngineeringWavePerks {
                 e.setCancellationResult(InteractionResult.SUCCESS);
                 return;
             }
-            if (ExileSkills.has(p, HAND_CRANK) && level.mayInteract(p, pos)
+            if (BuilderPlans.mayEdit(p, pos)
                     && level.getBlockEntity(pos) instanceof DriveReadings drive && drive.exile$crank()) {
                 e.setCanceled(true);
                 e.setCancellationResult(InteractionResult.SUCCESS);
-                p.causeFoodExhaustion(0.4F);
+                p.causeFoodExhaustion(ExileSkills.has(p, HAND_CRANK) ? 0.4F : 0.8F);
                 level.playSound(null, pos, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.6F, 1.2F);
                 ExileXp.awardFirst(p, Skill.ENGINEERING, 3.0, "hand_crank:" + pos.asLong());
             }
@@ -184,7 +184,7 @@ public final class EngineeringWavePerks {
             MachinePlan.show(p, pos.relative(e.getFace()), held);
             return;
         }
-        if (held.is(Items.MAP) && ExileSkills.has(p, BLUEPRINTS)) {
+        if (held.is(Items.MAP) && HandCosts.stock(held) && BuilderPlans.mayEdit(p, pos)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             MachinePlan.trace(p, pos, held);
@@ -192,10 +192,9 @@ public final class EngineeringWavePerks {
         }
 
         // Clockmaker: clock on a crafting table/anvil builds a wind-up Clockwork Automaton
-        if (held.is(Items.CLOCK) && !isAutomaton(held) && (state.is(Blocks.CRAFTING_TABLE) || state.is(net.minecraft.tags.BlockTags.ANVIL)
-                || com.cybersicilian.exile_core.crafting.CraftingStumpBlock.kind(state) ==
-                   com.cybersicilian.exile_core.crafting.StationKind.ENGINEERING_BENCH)
-                && BuilderPlans.mayEdit(p,pos) && ExileSkills.has(p, CLOCKMAKER)) {
+        if (held.is(Items.CLOCK) && !isAutomaton(held) && HandCosts.stock(held) && BuilderPlans.mayEdit(p, pos)
+                && (state.is(Blocks.CRAFTING_TABLE) || HandStations.anvil(state)
+                || HandStations.side(state, e.getFace(), com.cybersicilian.exile_core.crafting.StationKind.ENGINEERING_BENCH))) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             if (!p.getAbilities().instabuild) held.shrink(1);
@@ -209,17 +208,18 @@ public final class EngineeringWavePerks {
         // The offhand gate is a reusable pattern. The redstone pays for the second circuit.
         if (held.is(Items.REDSTONE) && state.getBlock() instanceof LogicGateBlock
                 && p.getOffhandItem().getItem() instanceof BlockItem item && item.getBlock() instanceof LogicGateBlock input
-                && ExileSkills.has(p, LOGIC) && level.mayInteract(p, pos) && p.mayUseItemAt(pos, e.getFace(), held)) {
+                && HandCosts.stock(held) && HandCosts.stock(p.getOffhandItem())
+                && BuilderPlans.mayEdit(p, pos) && p.mayUseItemAt(pos, e.getFace(), held)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             if (!LogicGateBlock.pack(level, pos, state, input.logic)) return;
-            if (!p.getAbilities().instabuild) held.shrink(1);
+            HandCosts.reagent(p, held, LOGIC);
             Cue.done(level, pos);
             ExileXp.awardFirst(p, Skill.ENGINEERING, 4.0, "logic:" + pos.asLong());
             return;
         }
 
-        if (held.is(Tags.Items.INGOTS_COPPER) && ExileSkills.has(p, SUBSTATIONS)
+        if (held.is(Tags.Items.INGOTS_COPPER) && HandCosts.stock(held) && BuilderPlans.mayEdit(p, pos)
                 && p.mayUseItemAt(pos, e.getFace(), held)
                 && com.cybersicilian.exile_core.wiring.Substations.use(p, pos)) {
             e.setCanceled(true);
@@ -232,13 +232,14 @@ public final class EngineeringWavePerks {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return;
         ItemStack held = e.getItemStack();
-        if (!isAutomaton(held) || !ExileSkills.has(p, CLOCKMAKER)) return;
+        if (!isAutomaton(held)) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         boolean stop = PerkAction.active(p, "clockwork");
-        PerkAction.start(p, "clockwork", stop ? 0 : 600);
+        int seconds = ExileSkills.has(p, CLOCKMAKER) ? 30 : 15;
+        PerkAction.start(p, "clockwork", stop ? 0 : 20 * seconds);
         if (!stop) collect(p);
-        p.displayClientMessage(Component.literal(stop ? "Clockwork stopped" : "Clockwork · 30 s"), true);
+        p.displayClientMessage(Component.literal(stop ? "Clockwork stopped" : "Clockwork · " + seconds + " s"), true);
     }
 
     /** Use the normal pickup path so ownership, delays, quest triggers and inventory limits all apply. */

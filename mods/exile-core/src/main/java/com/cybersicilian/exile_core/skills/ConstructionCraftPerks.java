@@ -35,8 +35,6 @@ import net.minecraft.world.level.block.StainedGlassBlock;
 import net.minecraft.world.level.block.StainedGlassPaneBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Half;
-import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
-import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.gear.BrokenGear;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -181,9 +179,7 @@ public final class ConstructionCraftPerks {
         }
 
         // The boards choose the wood and the off-hand part chooses the piece.
-        if (held.is(ItemTags.PLANKS) && (state.is(Blocks.CRAFTING_TABLE)
-                || (e.getFace().getAxis().isHorizontal() && CraftingStumpBlock.kind(state) == StationKind.WORKBENCH)
-                || BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("carpentry"))) {
+        if (held.is(ItemTags.PLANKS) && HandStations.carpentry(state, e.getFace())) {
             var part = p.getOffhandItem();
             boolean master = ExileSkills.has(p, MASTER_BUILDER);
             int boards = master ? 3 : 4;

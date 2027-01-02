@@ -67,6 +67,8 @@ public final class GemcuttingPerks {
     public static void sockets(GemSockets adapter) { sockets = adapter; }
     public static String facetDescription(ItemStack stack) { return GemFacets.description(stack); }
 
+    static boolean atWheel(BlockState state) { return sockets != null && sockets.atWheel(state); }
+
     static boolean cut(ItemStack gem) { return sockets != null && sockets.cutStone(gem); }
 
     static boolean inspect(PerkAction c) {
@@ -226,7 +228,7 @@ public final class GemcuttingPerks {
 
         // Work a loose stone at the wheel. Facet Choice lets a cutter substitute ordinary grinding tools.
         if (!BuilderPlans.mayEdit(p, pos)) return;
-        if (GemStacks.gem(held).isPresent() && (sockets != null && sockets.atWheel(state)
+        if (GemStacks.gem(held).isPresent() && (atWheel(state)
                 || isLapidaryStation(state) && ExileSkills.has(p, FACET_CHOICE))) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
@@ -265,7 +267,8 @@ public final class GemcuttingPerks {
     }
 
     static boolean isLapidaryStation(BlockState s) {
-        if (s.is(Blocks.GRINDSTONE) || s.is(Blocks.STONECUTTER)) return true;
+        if (HandStations.grinder(s) || s.is(Blocks.STONECUTTER)
+                || com.cybersicilian.exile_core.world.TableSides.STONE.hosts(s)) return true;
         String path = BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath();
         return path.contains("lapidary") || path.contains("gem_cutting") || path.contains("polisher");
     }

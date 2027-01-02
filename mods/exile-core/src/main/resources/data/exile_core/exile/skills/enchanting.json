@@ -77,18 +77,18 @@
         {
           "id": "bridgework",
           "name": "Bridgework",
-          "text": "tune an enchanted item for damage, protection, reach or digging speed",
+          "text": "sometimes save the shard while tuning an enchanted item",
           "level": 25,
           "needs": "an enchanted item and an amethyst shard",
-          "how": "Crouch and use the Arcana bench with a shard off hand. Cycle Edge, Ward, Reach and Haste. Hold the tuned item in your main hand to use its trait."
+          "how": "Crouch and use the side of an Arcana Bench with a shard off hand. Cycle Edge, Ward, Reach and Haste. Hold the tuned item in your main hand to use its trait. This perk saves the shard one time in four."
         },
         {
           "id": "lift",
           "name": "Lift",
-          "text": "transfer a compatible enchantment one level lower",
+          "text": "preserve the full enchantment when transferring to worn gear",
           "level": 40,
-          "needs": "an item and a donor with a level two or higher enchantment",
-          "how": "Crouch and use the Arcana bench with the donor in your off hand. The donor loses the enchantment. Runesmith takes priority on enchanted targets that can still be fused."
+          "needs": "gear and a donor with a compatible enchantment",
+          "how": "Crouch and use the side of an Arcana Bench with the donor off hand. The donor loses the enchantment. Repair worn gear first to avoid losing one level, down to a minimum of one. This perk preserves full strength even on worn gear."
         },
         {
           "id": "arcane_mending",
@@ -101,10 +101,10 @@
         {
           "id": "runesmith",
           "name": "Runesmith",
-          "text": "fuse one compatible enchantment onto enchanted gear above the stronger of its two levels",
+          "text": "earn the fusion bonus even with different compatible enchantments",
           "level": 90,
           "needs": "enchanted gear and an enchanted donor",
-          "how": "Crouch and use the Arcana bench with an enchanted donor off hand. The donor loses that enchantment. The result can exceed its usual maximum by one, once per item."
+          "how": "Crouch and use the side of an Arcana Bench with enchanted gear and an enchanted donor off hand. A matching enchantment gains a level over the stronger copy, up to one above its usual maximum. The donor loses that enchantment. Fuse once per item."
         }
       ]
     },
@@ -155,18 +155,18 @@
         {
           "id": "hex_ward",
           "name": "Hex Ward",
-          "text": "ward an uncursed item so later curses burn off while carried",
+          "text": "sometimes save the lapis when warding an item against curses",
           "level": 65,
           "needs": "an uncursed item and one lapis",
-          "how": "Crouch and use the Arcana bench with the item in your main hand and one lapis in your off hand. The ward spends one lapis. With Grand Library, three or more lapis on an unenchanted tool attempt an inscription."
+          "how": "Crouch and use the side of an Arcana Bench with the item in your main hand and one lapis off hand. This perk saves the stone one time in four. Three or more lapis on a plain tool attempt an inscription."
         },
         {
           "id": "curse_forge",
           "name": "Curse Forge",
-          "text": "raise an enchantment by one level in exchange for a curse",
+          "text": "sometimes save a reagent when raising an enchantment in exchange for a curse",
           "level": 90,
           "needs": "an enchanted item without a ward and a wither rose, fermented spider eye or echo shard",
-          "how": "Crouch and use the Arcana bench with the reagent in your off hand. Once per item, spend it to raise the first non-curse enchantment. Armor gets Binding. Other items get Vanishing."
+          "how": "Crouch and use the side of an Arcana Bench with the reagent off hand. Once per item, raise the first non-curse enchantment. Armour gets Binding. Other items get Vanishing. This perk saves the reagent one time in four."
         }
       ]
     },
@@ -193,10 +193,10 @@
         {
           "id": "catalogue",
           "name": "Catalogue",
-          "text": "record enchantments and choose which one Grand Library tries first",
+          "text": "record enchantments automatically while working at the bench",
           "level": 15,
           "needs": "enchanted gear or a book",
-          "how": "Crouch and use the Arcana bench with your main hand empty. The marked or first non-curse page of the off-hand item moves to the front of your Catalogue."
+          "how": "Crouch and use the side of an Arcana Bench with your main hand empty. Study the item in your other hand and move its marked or first non-curse page to the front. This perk records both hands as you work."
         },
         {
           "id": "reroll",
@@ -225,10 +225,10 @@
         {
           "id": "grand_library",
           "name": "Grand Library",
-          "text": "inscribe the first compatible enchantment from your Catalogue",
+          "text": "save one lapis when inscribing a page from your Catalogue",
           "level": 90,
-          "needs": "15 shelf power, a bookshelf, a chiseled bookshelf and a lectern near the Arcana bench",
-          "how": "Choose a priority page with Catalogue. Crouch and use the Arcana bench with plain gear and at least three lapis off hand. The first compatible non-curse entry costs three lapis and starts at level one."
+          "needs": "15 shelf power, a bookshelf, a chiseled bookshelf and a lectern near the Arcana Bench",
+          "how": "Study a page, then crouch and use the side of the bench with plain gear and at least three lapis off hand. The first compatible non-curse entry starts at level one. Offer three lapis and keep one with this perk."
         }
       ]
     }

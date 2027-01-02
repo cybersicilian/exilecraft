@@ -196,8 +196,8 @@
   "how": "Sneak and use an empty hand on the bud. Fractured two-slot crystals alternate their cards."
  },
  "arcana.focus_cutting": {
-  "needs": "a grown focus and a grindstone or Arcana bench",
-  "how": "Sneak and use the focus on a grindstone to cycle bolt, cone and ring. With this perk an Arcana bench works too."
+  "needs": "a grown focus and a lapidary wheel or Arcana Bench",
+  "how": "Crouch and use a grown focus on the lapidary wheel to cycle bolt, cone and ring. With this perk an Arcana Bench works too."
  },
  "arcana.grounding": {
   "needs": "a lightning rod",
@@ -1217,35 +1217,35 @@
  },
  "enchanting.bridgework": {
   "needs": "an enchanted item and an amethyst shard",
-  "how": "Crouch and use the Arcana bench with a shard off hand. Cycle Edge, Ward, Reach and Haste. Hold the tuned item in your main hand to use its trait."
+  "how": "Crouch and use the side of an Arcana Bench with a shard off hand. Cycle Edge, Ward, Reach and Haste. Hold the tuned item in your main hand to use its trait. This perk saves the shard one time in four."
  },
  "enchanting.catalogue": {
   "needs": "enchanted gear or a book",
-  "how": "Crouch and use the Arcana bench with your main hand empty. The marked or first non-curse page of the off-hand item moves to the front of your Catalogue."
+  "how": "Crouch and use the side of an Arcana Bench with your main hand empty. Study the item in your other hand and move its marked or first non-curse page to the front. This perk records both hands as you work."
  },
  "enchanting.curse_forge": {
   "needs": "an enchanted item without a ward and a wither rose, fermented spider eye or echo shard",
-  "how": "Crouch and use the Arcana bench with the reagent in your off hand. Once per item, spend it to raise the first non-curse enchantment. Armor gets Binding. Other items get Vanishing."
+  "how": "Crouch and use the side of an Arcana Bench with the reagent off hand. Once per item, raise the first non-curse enchantment. Armour gets Binding. Other items get Vanishing. This perk saves the reagent one time in four."
  },
  "enchanting.eterna_sense": {
   "needs": "two empty hands",
   "how": "Crouch and use the Arcana bench with both hands empty. Lit shelves contribute to the total. Clear obstructions to reach 15 power."
  },
  "enchanting.grand_library": {
-  "needs": "15 shelf power, a bookshelf, a chiseled bookshelf and a lectern near the Arcana bench",
-  "how": "Choose a priority page with Catalogue. Crouch and use the Arcana bench with plain gear and at least three lapis off hand. The first compatible non-curse entry costs three lapis and starts at level one."
+  "needs": "15 shelf power, a bookshelf, a chiseled bookshelf and a lectern near the Arcana Bench",
+  "how": "Study a page, then crouch and use the side of the bench with plain gear and at least three lapis off hand. The first compatible non-curse entry starts at level one. Offer three lapis and keep one with this perk."
  },
  "enchanting.hex_ward": {
   "needs": "an uncursed item and one lapis",
-  "how": "Crouch and use the Arcana bench with the item in your main hand and one lapis in your off hand. The ward spends one lapis. With Grand Library, three or more lapis on an unenchanted tool attempt an inscription."
+  "how": "Crouch and use the side of an Arcana Bench with the item in your main hand and one lapis off hand. This perk saves the stone one time in four. Three or more lapis on a plain tool attempt an inscription."
  },
  "enchanting.index": {
   "needs": "a lectern and stocked chiseled shelves within 5 m",
   "how": "Crouch and use a lectern empty-handed with gear off hand to find a compatible page. Leave both hands empty for the first book."
  },
  "enchanting.lift": {
-  "needs": "an item and a donor with a level two or higher enchantment",
-  "how": "Crouch and use the Arcana bench with the donor in your off hand. The donor loses the enchantment. Runesmith takes priority on enchanted targets that can still be fused."
+  "needs": "gear and a donor with a compatible enchantment",
+  "how": "Crouch and use the side of an Arcana Bench with the donor off hand. The donor loses the enchantment. Repair worn gear first to avoid losing one level, down to a minimum of one. This perk preserves full strength even on worn gear."
  },
  "enchanting.mirror_shelf": {
   "needs": "a chiseled bookshelf and an adjacent powered shelf",
@@ -1261,7 +1261,7 @@
  },
  "enchanting.runesmith": {
   "needs": "enchanted gear and an enchanted donor",
-  "how": "Crouch and use the Arcana bench with an enchanted donor off hand. The donor loses that enchantment. The result can exceed its usual maximum by one, once per item."
+  "how": "Crouch and use the side of an Arcana Bench with enchanted gear and an enchanted donor off hand. A matching enchantment gains a level over the stronger copy, up to one above its usual maximum. The donor loses that enchantment. Fuse once per item."
  },
  "enchanting.turn_curse": {
   "needs": "a cursed weapon",
@@ -1273,11 +1273,11 @@
  },
  "engineering.blueprints": {
   "needs": "an empty map",
-  "how": "Crouch and use the map on opposite room corners, up to 4,096 blocks and 32 along any side. Anyone can crouch and use the plan on the same anchor face repeatedly to see the next blocks, starting at the lower northwest corner."
+  "how": "Crouch and use an empty map on opposite corners within one minute, or two with this perk. Trace up to 4,096 blocks, 32 along any side. Crouch and use the plan repeatedly on the same face to see the next blocks from the lower northwest corner."
  },
  "engineering.clockmaker": {
-  "needs": "a clock and an anvil or Engineering bench",
-  "how": "Crouch and use a clock on an anvil or Engineering bench. Use the collector in the air to start or stop. Hold it for up to 30 seconds with an optional filter item off hand."
+  "needs": "a clock and an anvil or Engineering Bench",
+  "how": "Crouch and use a clock on an anvil or the side of an Engineering Bench. Use the collector in the air to start or stop. Hold it for 15 seconds, or 30 with this perk. An off-hand sample filters what it picks up."
  },
  "engineering.colour_code": {
   "needs": "dye and a Create belt, pump or pipe",
@@ -1304,8 +1304,8 @@
   "how": "Put batteries above the breaker and machines below. After a trip, reduce the load or add power. Once the line can meet demand within 20 MW for 2 seconds, it resets even while you are away. A handle you open stays open."
  },
  "engineering.hand_crank": {
-  "needs": "an idle small Create machine",
-  "how": "Crouch and use an empty hand to turn one unpowered machine for two seconds. It must draw at most four stress units per RPM."
+  "needs": "a small idle machine",
+  "how": "Crouch and use an empty hand to turn one unpowered machine for two seconds. It must draw at most four stress units per RPM. This perk halves the exertion."
  },
  "engineering.hot_work": {
   "needs": "wire cutters and a spare energy wire",
@@ -1321,7 +1321,7 @@
  },
  "engineering.logic": {
   "needs": "Cinnabar Dust and two logic gates",
-  "how": "Place one gate. Crouch and use Cinnabar Dust on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack."
+  "how": "Place one gate. Crouch and use Cinnabar Dust on it with the second gate in your other hand. Its logic combines the bottom two lamps before the first gate reads the stack. This perk saves the dust one time in four."
  },
  "engineering.overclock": {
   "needs": "a wrench in your off hand, main hand empty",
@@ -1341,11 +1341,11 @@
  },
  "engineering.substations": {
   "needs": "a copper block and a copper ingot",
-  "how": "Set a wire on the copper block. Crouch and use the ingot on that wire and then on a distant wire in the same dimension. Matching colours share power while both ends are loaded. Repeat to unlink."
+  "how": "Set a wire on the copper block. Crouch and use the ingot on that wire and then on another in the same dimension within five minutes, or ten with this perk. Matching colours share power while both ends are loaded. Repeat to unlink."
  },
  "engineering.test_lamp": {
   "needs": "a Light Bulb and an Energy Wire",
-  "how": "Sneak and use the bulb on an Energy Wire. The gauge shows the stored charge. Sparks and a chime mean the line is live. Smoke means the feed is cut or empty."
+  "how": "Crouch and touch the bulb to the strand you want to test. This perk steadies a near miss. The gauge shows charge. Sparks and a chime mean live power. Smoke means an empty or cut line."
  },
  "engineering.tolerances": {
   "needs": "a Create mechanical crafter and a marked forging blank",
@@ -1791,8 +1791,8 @@
   "how": "Break a geode nodule or wild amethyst growth with a forging or forming hammer to recover a whole crystal."
  },
  "gemcutting.facet_choice": {
-  "needs": "a loose gem and a lapidary wheel, grindstone or stonecutter",
-  "how": "Sneak and use a loose stone on the wheel to cycle its bonus. This perk lets a grindstone or stonecutter do the same job."
+  "needs": "a loose gem and a lapidary wheel",
+  "how": "Crouch and use a loose stone on the wheel to cycle its bonus. With this perk a Mason Table works too."
  },
  "gemcutting.fossil_hunter": {
   "needs": "a brush",
@@ -2720,7 +2720,7 @@
  },
  "logging.pitch_kiln": {
   "needs": "resin or roots",
-  "how": "Crouch and use resin for pitch or mangrove roots for tar on a lit kiln, hearth or furnace. Seal timber or crouch and mend a damaged boat."
+  "how": "Crouch and use resin for pitch or mangrove roots for tar on a lit kiln, hearth or furnace. This perk gives an extra portion one time in four. Seal timber or crouch and mend a damaged boat."
  },
  "logging.quarter_sawing": {
   "needs": "a saw",
@@ -3806,8 +3806,8 @@
   "how": "Perform the same moves in armour for their unarmoured stamina cost. Normal injuries and stamina limits still apply."
  },
  "smithing.bell_founding": {
-  "needs": "a bronze, brass or gold block and an anvil or lit blast furnace",
-  "how": "Crouch and use the metal block at an anvil or a lit blast furnace. Place the bell to call residents."
+  "needs": "a bronze, brass or gold block and an anvil",
+  "how": "Crouch and use the metal block at an anvil. With this perk a lit furnace or campfire works too. Place the bell to call residents."
  },
  "smithing.bulwark": {
   "needs": "",
@@ -3835,7 +3835,7 @@
  },
  "smithing.forge_welding": {
   "needs": "an unwelded metal tool and a different metal ingot",
-  "how": "In your pack, right-click an intact metal tool or weapon with a different ingot. Its welded edge adds one melee damage and can recover wear."
+  "how": "In your pack, right-click an intact metal tool or weapon with a different ingot. Its welded edge adds one melee damage and can recover wear. This perk saves the ingot one time in four."
  },
  "smithing.hand_crucible": {
   "needs": "a fired crucible and an off-hand nugget",
@@ -3843,7 +3843,7 @@
  },
  "smithing.layering": {
   "needs": "armour and a chain",
-  "how": "In your pack, right-click armour with a chain. Wear the reinforced piece for 2.5% less physical damage per piece, up to 10%."
+  "how": "In your pack, right-click armour with a chain. Wear the reinforced piece for 2.5% less physical damage per piece, up to 10%. This perk saves the chain one time in four."
  },
  "smithing.lost_wax_casting": {
   "needs": "a clay mould, molten metal and a honeycomb",
@@ -3855,7 +3855,7 @@
  },
  "smithing.padding": {
   "needs": "wool and a piece of armour",
-  "how": "Right-click wool onto a piece of armour in your pack to line it; a lined piece resists the cold."
+  "how": "Right-click armour with wool in your pack to line it against the cold. This perk saves the wool one time in four."
  },
  "smithing.remelt": {
   "needs": "a fired crucible and a cooled mould by heat",
@@ -3867,7 +3867,7 @@
  },
  "smithing.slag_glass": {
   "needs": "slag and a lit campfire or furnace",
-  "how": "Use slag on a lit campfire or furnace for tinted glass. Crouch to make smooth basalt instead."
+  "how": "Use slag on a lit campfire or furnace for tinted glass. Crouch to make smooth basalt. Each piece makes one block. This perk lets you fire four together."
  },
  "smithing.spark_test": {
   "needs": "a grindstone and metal stock or gear",
@@ -3875,7 +3875,7 @@
  },
  "smithing.tempered_shell": {
   "needs": "an armour piece and matching metal ingot",
-  "how": "In your pack, right-click undamaged armour with its repair ingot. Tempering saves the last point of durability once. Repair the piece and temper it again."
+  "how": "Right-click undamaged armour in your pack with its repair ingot. Tempering saves the last point of durability once. This perk saves the ingot one time in four."
  },
  "smithing.twin_cast": {
   "needs": "a mould and a crucible",
@@ -4206,8 +4206,8 @@
   "how": "Study the beast first. Right-click tooled armour with tanned leather from that beast. With this perk, tooling armour already made from its hide binds the trait directly."
  },
  "tailoring.patterns": {
-  "needs": "wool or carpet, dye and a loom",
-  "how": "Sneak and use wool or carpet on a loom with dye off hand. One dye patterns a single piece, or the whole stack with this perk. Hang it in a frame for decor."
+  "needs": "wool or carpet, dye and a Sewing Table or loom",
+  "how": "Crouch and use wool or carpet on the side of a Sewing Table or on a loom with dye off hand. One dye patterns a single piece, or the whole stack with this perk."
  },
  "tailoring.pouches": {
   "needs": "",
@@ -4222,8 +4222,8 @@
   "how": "Right-click one string with Resonium dust. Apply the thread to cloth gear, then add a compatible enchanted book or a brew. This perk can save dust."
  },
  "tailoring.saddler": {
-  "needs": "leather and a loom",
-  "how": "Sneak and use leather on a loom. Hold an iron ingot with three leather for a saddle, a chest with two for a pack or a lead with seven for a harness. This perk reduces each count by one."
+  "needs": "leather, a fastener and a Sewing Table or loom",
+  "how": "Crouch and use leather on the side of a Sewing Table or on a loom. Hold an iron ingot with three leather for a saddle, an empty chest with two for a pack or a lead with seven for a harness. Save one leather with this perk."
  },
  "tailoring.tanning_pits": {
   "needs": "a hide, tanning bark and a water cauldron",

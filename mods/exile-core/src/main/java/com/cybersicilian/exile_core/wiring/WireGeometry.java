@@ -126,9 +126,13 @@ public final class WireGeometry {
 
     /** The piece under {@code px} (a hit point in pixels inside the tile), or null. */
     public static @Nullable Part aimed(WireLook look, Vec3 px) {
+        return aimed(look, px, 0.05F);
+    }
+
+    static @Nullable Part aimed(WireLook look, Vec3 px, float tolerance) {
         Part best = null;
         for (Part p : parts(look)) {
-            if (p.box().contains(px, 0.05f) && (best == null || best.side() == null)) best = p;
+            if (p.box().contains(px, tolerance) && (best == null || best.side() == null)) best = p;
         }
         return best;
     }

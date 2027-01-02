@@ -56,10 +56,11 @@ public final class HexWard {
         if (!(e.getEntity() instanceof ServerPlayer p) || !NicheActs.real(p) || !p.isSecondaryUseActive()
                 || e.getHand() != InteractionHand.MAIN_HAND || !p.getOffhandItem().is(Tags.Items.GEMS_LAPIS)
                 || !EnchantingPerks.arcanaBench(p.level().getBlockState(e.getPos()))
-                || !ExileSkills.has(p, HEX_WARD)) return;
+                || e.getFace() == null || !e.getFace().getAxis().isHorizontal()
+                || !HandCosts.stock(p.getOffhandItem()) || !FieldObjects.mayStrip(p, p.getOffhandItem())) return;
         ItemStack held = p.getMainHandItem();
-        if (held.isEmpty() || held.getCount() != 1 || !BuilderPlans.mayEdit(p, e.getPos())
-                || !FieldObjects.mayStrip(p, held) || EnchantingPerks.libraryOffer(p, held, p.getOffhandItem())) return;
+        if (!HandCosts.stock(held) || held.getCount() != 1 || !BuilderPlans.mayEdit(p, e.getPos())
+                || !FieldObjects.mayStrip(p, held) || EnchantingPerks.libraryOffer(held, p.getOffhandItem())) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         BlockPos at = e.getPos();
@@ -68,7 +69,7 @@ public final class HexWard {
             return;
         }
         ward(held);
-        if (!p.getAbilities().instabuild) p.getOffhandItem().shrink(1);
+        HandCosts.reagent(p, p.getOffhandItem(), HEX_WARD);
         p.level().playSound(null, at, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.8f, 0.7f);
         Cue.done(p.serverLevel(), at);
     }

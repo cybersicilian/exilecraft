@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.gear.BrokenGear;
 import com.cybersicilian.exile_core.lumber.Sawing;
 import com.cybersicilian.exile_core.lumber.LumberRegistry;
 import com.cybersicilian.exile_core.lumber.Joinery;
@@ -173,7 +174,8 @@ public final class LoggingPerks {
         ItemStack held = p.getMainHandItem();
 
         if (state.is(LumberRegistry.SAWHORSE.get()) && held.is(Items.IRON_INGOT)
-                && p.getOffhandItem().is(Items.STICK) && ExileSkills.has(p, FROE_WORK)) {
+                && p.getOffhandItem().is(Items.STICK) && HandCosts.stock(held) && HandCosts.stock(p.getOffhandItem())
+                && BuilderPlans.mayEdit(p, pos)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             held.consume(1, p);
@@ -191,13 +193,14 @@ public final class LoggingPerks {
         if (held.isEmpty()) return;
 
         // 0c. Curved Timber: sneak-use a saw on a placed log to cut curved architectural beams
-        if (state.is(BlockTags.LOGS) && !state.is(TreeFellPerks.BRANCHES) && held.is(Sawing.SAWS) && ExileSkills.has(p, CURVED_TIMBER)) {
+        if (state.is(BlockTags.LOGS) && !state.is(TreeFellPerks.BRANCHES) && held.is(Sawing.SAWS)
+                && !BrokenGear.isBroken(held) && !state.hasBlockEntity() && BuilderPlans.mayEdit(p, pos)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             ItemStack beams = makeCurvedBeam(state);
             if (!level.removeBlock(pos, false)) return;
             Block.popResource(level, pos, beams);
-            if (!p.getAbilities().instabuild) held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
+            if (!ExileSkills.has(p, CURVED_TIMBER)) held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
             level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.85F, 1.25F);
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state),
                     pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, 0.25, 0.25, 0.25, 0.04);
@@ -226,7 +229,8 @@ public final class LoggingPerks {
         }
 
         if (state.is(BlockTags.LOGS) && !state.is(TreeFellPerks.BRANCHES)
-                && held.is(LumberRegistry.FROE.get()) && ExileSkills.has(p, FROE_WORK)) {
+                && held.is(LumberRegistry.FROE.get()) && !BrokenGear.isBroken(held)
+                && !state.hasBlockEntity() && BuilderPlans.mayEdit(p, pos)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             ItemStack[] riven = riveLog(level, state);
@@ -234,7 +238,7 @@ public final class LoggingPerks {
             for (ItemStack drop : riven) {
                 if (!drop.isEmpty()) Block.popResource(level, pos, drop);
             }
-            if (!p.getAbilities().instabuild) held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
+            if (!ExileSkills.has(p, FROE_WORK)) held.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
             level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.9F, 1.15F);
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state),
                     pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 10, 0.25, 0.25, 0.25, 0.05);
@@ -243,13 +247,15 @@ public final class LoggingPerks {
         }
 
         // Resin yields pitch. Distil the wood tar from stumps and roots.
-        if (isPitchSource(held) && isLitKiln(state) && ExileSkills.has(p, PITCH_KILN)) {
+        if (isPitchSource(held) && isLitKiln(state) && HandCosts.stock(held) && BuilderPlans.mayEdit(p, pos)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             boolean roots = held.is(Items.MANGROVE_ROOTS);
             var material = BuiltInRegistries.ITEM.getKey(held.getItem());
             held.consume(1, p);
-            p.getInventory().placeItemBackInInventory(roots ? new ItemStack(LumberRegistry.WOOD_TAR.get()) : makePitch());
+            var result = roots ? new ItemStack(LumberRegistry.WOOD_TAR.get()) : makePitch();
+            if (ExileSkills.has(p, PITCH_KILN) && p.getRandom().nextInt(4) == 0) result.grow(1);
+            p.getInventory().placeItemBackInInventory(result);
             level.playSound(null, pos, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.7F, 0.85F);
             level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5,
                     5, 0.15, 0.2, 0.15, 0.02);

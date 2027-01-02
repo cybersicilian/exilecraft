@@ -71,8 +71,8 @@
           "name": "Patterns",
           "text": "pattern a stack of cloth using a single dye",
           "level": 15,
-          "needs": "wool or carpet, dye and a loom",
-          "how": "Sneak and use wool or carpet on a loom with dye off hand. One dye patterns a single piece, or the whole stack with this perk. Hang it in a frame for decor."
+          "needs": "wool or carpet, dye and a Sewing Table or loom",
+          "how": "Crouch and use wool or carpet on the side of a Sewing Table or on a loom with dye off hand. One dye patterns a single piece, or the whole stack with this perk."
         },
         {
           "id": "upholstery",
@@ -157,8 +157,8 @@
           "name": "Saddler",
           "text": "save one leather when making a saddle, pack or harness",
           "level": 65,
-          "needs": "leather and a loom",
-          "how": "Sneak and use leather on a loom. Hold an iron ingot with three leather for a saddle, a chest with two for a pack or a lead with seven for a harness. This perk reduces each count by one."
+          "needs": "leather, a fastener and a Sewing Table or loom",
+          "how": "Crouch and use leather on the side of a Sewing Table or on a loom. Hold an iron ingot with three leather for a saddle, an empty chest with two for a pack or a lead with seven for a harness. Save one leather with this perk."
         },
         {
           "id": "hidebound",

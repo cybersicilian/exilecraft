@@ -166,9 +166,9 @@ public final class ArcanaCraftPerks {
             return;
         }
 
-        // The grindstone cuts any grown focus. Focus Cutting also works on other Arcana benches.
+        // The lapidary wheel cuts any grown focus. Focus Cutting also works on other Arcana benches.
         if (PerkAction.tag(held).contains(CrystalGrowth.CORE)
-                && (state.is(Blocks.GRINDSTONE) || isArcanaBench(state) && ExileSkills.has(p, FOCUS_CUTTING))) {
+                && (HandStations.grinder(state) || isArcanaBench(state) && ExileSkills.has(p, FOCUS_CUTTING))) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             String shape = cycleFocusShape(held);

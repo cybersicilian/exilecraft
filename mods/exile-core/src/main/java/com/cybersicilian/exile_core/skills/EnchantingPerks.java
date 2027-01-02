@@ -49,10 +49,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *   <li><b>Eterna Sense</b> ({@code enchanting.eterna_sense}): sneak-use the Arcana bench bare-handed to read its
  *       surrounding shelf ring (bookshelf count, total enchant power, and active shelf particles).</li>
  *   <li><b>Lift</b>: sneak-use with an enchanted item or book in the off hand to move its first non-curse enchantment
- *       to the main-hand item, one level lower.</li>
+ *       to the main-hand item. Lift preserves its level even on worn gear.</li>
  *   <li><b>Runesmith</b> ({@code enchanting.runesmith}): sneak-use with an enchanted item in the main hand and a
  *       second enchanted item/book in the off hand to fuse a matching or compatible enchantment onto the main item at
- *       +1 bonus level (up to {@code maxLevel + 1}), once per item.</li>
+ *       +1 bonus level for a matching enchantment or a practiced hand, once per item.</li>
  *   <li><b>Break Curse</b>: sneak-use with a cursed item to strip every curse and one other enchantment.</li>
  *   <li><b>Reroll</b>: sneak-use with any enchantable item to reroll the table's offers, once per item.</li>
  *   <li><b>Turn Curse</b> ({@code enchanting.turn_curse}): hitting a foe with a cursed weapon causes Weakness and
@@ -97,7 +97,9 @@ public final class EnchantingPerks {
 
     /** Records every enchantment on {@code stack} into the player's Enchanting Catalogue ({@link #CATALOGUE}). */
     public static int recordCatalogue(ServerPlayer p, ItemStack stack) {
-        if (stack.isEmpty() || !ExileSkills.has(p, CATALOGUE)) return 0;
+        boolean studying = p.getMainHandItem().isEmpty() && p.getOffhandItem() == stack;
+        if (!HandCosts.stock(stack) || !FieldObjects.mayStrip(p, stack)
+                || (!studying && !ExileSkills.has(p, CATALOGUE))) return 0;
         ItemEnchantments enchs = EnchantmentHelper.getEnchantmentsForCrafting(stack);
         if (enchs.isEmpty()) return 0;
         String seen = catalogue(p).getString(CATALOGUE_KEY);
@@ -108,7 +110,7 @@ public final class EnchantingPerks {
             String key = h.unwrapKey().map(k -> k.location().toString()).orElse("");
             if (!key.isEmpty() && ids.add(key)) added++;
         }
-        if (p.getMainHandItem().isEmpty() && p.getOffhandItem() == stack) {
+        if (studying) {
             var choice = BookWork.selected(stack, ItemStack.EMPTY);
             if (choice != null) {
                 String id = choice.getRegisteredName();
@@ -173,7 +175,7 @@ public final class EnchantingPerks {
                 || !NicheActs.real(p)) return;
         ItemStack weapon = p.getMainHandItem();
         if (weapon.isEmpty() || !weapon.isEnchanted() || BrokenGear.isBroken(weapon)) return;
-        if ("edge".equals(bridgeTrait(weapon)) && ExileSkills.has(p, BRIDGEWORK)) {
+        if ("edge".equals(bridgeTrait(weapon))) {
             e.setAmount(e.getAmount() + 1.0F);
         }
         if (!EnchantmentHelper.hasTag(weapon, EnchantmentTags.CURSE) || !ExileSkills.has(p, TURN_CURSE)) return;
@@ -191,9 +193,9 @@ public final class EnchantingPerks {
     }
 
     /** At a complete library offer three lapis to inscribe. One lapis always means a ward. */
-    static boolean libraryOffer(ServerPlayer player, ItemStack target, ItemStack lapis) {
+    static boolean libraryOffer(ItemStack target, ItemStack lapis) {
         return lapis.getCount() >= 3 && lapis.is(Tags.Items.GEMS_LAPIS)
-                && !target.isEnchanted() && target.isEnchantable() && ExileSkills.has(player, GRAND_LIBRARY);
+                && target.getCount() == 1 && !target.isEnchanted() && target.isEnchantable();
     }
 
     private static void onTable(PlayerInteractEvent.RightClickBlock e) {
@@ -215,7 +217,10 @@ public final class EnchantingPerks {
         if (!arcanaBench(clicked) || !BuilderPlans.mayEdit(p, at)) return;
         ItemStack held = p.getMainHandItem(), source = p.getOffhandItem();
 
-        // Catalogue: passively record any enchantments seen on main or off hand at the table
+        // Keep the top free for the crafting grid. Study off-hand gear deliberately or catalogue as you work.
+        if (!source.isEmpty() && (e.getFace() == null || !e.getFace().getAxis().isHorizontal()
+                || !HandCosts.stock(source))) return;
+        if (!held.isEmpty() && !HandCosts.stock(held)) return;
         if (!FieldObjects.mayStrip(p, held) || !FieldObjects.mayStrip(p, source)) return;
         recordCatalogue(p, held);
         recordCatalogue(p, source);
@@ -230,7 +235,8 @@ public final class EnchantingPerks {
         }
 
         boolean done;
-        if (held.isEnchanted() && source.is(Items.AMETHYST_SHARD) && ExileSkills.has(p, BRIDGEWORK)) {
+        if (held.getCount() != 1) return;
+        if (held.isEnchanted() && source.is(Items.AMETHYST_SHARD)) {
             var mode = cycleBridgeTrait(held);
             p.displayClientMessage(Component.literal(switch (mode) {
                 case "ward" -> "Ward · +2 armour";
@@ -238,20 +244,17 @@ public final class EnchantingPerks {
                 case "haste" -> "Haste · +25% digging speed";
                 default -> "Edge · +1 melee damage";
             }), true);
-            if (!p.getAbilities().instabuild) source.shrink(1);
+            HandCosts.reagent(p, source, BRIDGEWORK);
             ExileXp.awardFirst(p, Skill.ENCHANTING, 4.0, "bridgework:" + bridgeTrait(held));
             done = true;
-        } else if (libraryOffer(p, held, source)) {
+        } else if (libraryOffer(held, source)) {
             done = isGrandLibrary(p.serverLevel(), at, ExileSkills.has(p, MIRROR_SHELF)) && inscribeFromCatalogue(p, held, source);
-        } else if (held.isEnchanted() && isCurseReagent(source) && ExileSkills.has(p, CURSE_FORGE)) {
+        } else if (held.isEnchanted() && isCurseReagent(source)) {
             done = curseForge(p, held, source);
         } else if (source.isEnchanted() || source.is(Items.ENCHANTED_BOOK)) {
-            if (source.getCount() != 1 || held.getCount() != 1) return;
-            if (held.isEnchanted() && ExileSkills.has(p, RUNESMITH) && !isRunefused(held)) {
-                done = runesmithFuse(p, source, held);
-            } else if (ExileSkills.has(p, LIFT)) {
-                done = lift(p, source, held);
-            } else return;
+            if (source.getCount() != 1) return;
+            done = held.isEnchanted() && !isRunefused(held)
+                    ? runesmithFuse(p, source, held) : lift(p, source, held);
         } else if (source.isEmpty() && EnchantmentHelper.hasTag(held, EnchantmentTags.CURSE)) {
             if (!ExileSkills.has(p, BREAK_CURSE)) return;
             done = breakCurse(p, held);
@@ -269,7 +272,7 @@ public final class EnchantingPerks {
         }
     }
 
-    /** Grand Library: inscribes the first compatible enchantment from the player's Catalogue for 3 Lapis. */
+    /** Grand Library: inscribes the first compatible enchantment from the player's Catalogue. Offer three lapis, save one with practice. */
     private static boolean inscribeFromCatalogue(ServerPlayer p, ItemStack target, ItemStack lapis) {
         var reg = p.serverLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         for (String idStr : seenEnchantments(p)) {
@@ -279,7 +282,7 @@ public final class EnchantingPerks {
             Holder<Enchantment> h = reg.get(key).orElse(null);
             if (h == null || h.is(EnchantmentTags.CURSE) || !h.value().canEnchant(target)) continue;
             EnchantmentHelper.updateEnchantments(target, m -> m.set(h, 1));
-            if (!p.getAbilities().instabuild) lapis.shrink(3);
+            lapis.consume(ExileSkills.has(p, GRAND_LIBRARY) ? 2 : 3, p);
             ExileXp.awardFirst(p, Skill.ENCHANTING, 6.0, "grand_library:" + idStr);
             return true;
         }
@@ -309,7 +312,7 @@ public final class EnchantingPerks {
             m.set(curse, 1);
         });
         CustomData.update(DataComponents.CUSTOM_DATA, target, tag -> tag.putBoolean(CURSE_FORGED, true));
-        if (!p.getAbilities().instabuild) reagent.shrink(1);
+        HandCosts.reagent(p, reagent, CURSE_FORGE);
         ExileXp.awardFirst(p, Skill.ENCHANTING, 6.0, "curse_forge:" + chosen.getRegisteredName());
         return true;
     }
@@ -389,17 +392,15 @@ public final class EnchantingPerks {
         return !item.isEmpty() && item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(RUNEFUSED);
     }
 
-    /**
-     * Runesmith: fuses the off-hand item's first compatible non-curse enchantment onto {@code target} at +1 bonus
-     * level (up to {@code maxLevel + 1}), marking {@code target} as runefused.
-     */
+    /** Matching inscriptions earn the fusion bonus. Runesmith also earns it across compatible inscriptions. */
     static boolean runesmithFuse(ServerPlayer p, ItemStack source, ItemStack target) {
         ItemEnchantments from = EnchantmentHelper.getEnchantmentsForCrafting(source);
         ItemEnchantments onTarget = EnchantmentHelper.getEnchantmentsForCrafting(target);
         for (Holder<Enchantment> ench : from.keySet()) {
             if (ench.is(EnchantmentTags.CURSE) || !ench.value().canEnchant(target)) continue;
+            int bonus = onTarget.getLevel(ench) > 0 || ExileSkills.has(p, RUNESMITH) ? 1 : 0;
             int fusedLevel = Math.min(ench.value().getMaxLevel() + 1,
-                    Math.max(from.getLevel(ench), onTarget.getLevel(ench)) + 1);
+                    Math.max(from.getLevel(ench), onTarget.getLevel(ench)) + bonus);
             if (onTarget.getLevel(ench) >= fusedLevel) continue;
             List<Holder<Enchantment>> others = new ArrayList<>(onTarget.keySet());
             others.remove(ench);
@@ -415,13 +416,14 @@ public final class EnchantingPerks {
         return false;
     }
 
-    /** Moves the source's first enchantment that isn't a curse to {@code target}, one level lower. */
+    /** Repair the target before transfer to keep full strength even without Lift. */
     static boolean lift(ServerPlayer p, ItemStack source, ItemStack target) {
         ItemEnchantments from = EnchantmentHelper.getEnchantmentsForCrafting(source);
         ItemEnchantments onTarget = EnchantmentHelper.getEnchantmentsForCrafting(target);
         for (Holder<Enchantment> ench : from.keySet()) {
-            int level = from.getLevel(ench) - 1;
-            if (ench.is(EnchantmentTags.CURSE) || level < 1 || !ench.value().canEnchant(target)) continue;
+            int loss = target.isDamaged() && !ExileSkills.has(p, LIFT) ? 1 : 0;
+            int level = Math.max(1, from.getLevel(ench) - loss);
+            if (ench.is(EnchantmentTags.CURSE) || !ench.value().canEnchant(target)) continue;
             if (onTarget.getLevel(ench) >= level) continue;
             List<Holder<Enchantment>> others = new ArrayList<>(onTarget.keySet());
             others.remove(ench);

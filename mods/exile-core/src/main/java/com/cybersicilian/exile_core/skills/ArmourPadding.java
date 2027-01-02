@@ -24,7 +24,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
 
 /**
- * Smithing's Padding (#2421): right-click wool onto a piece of armour in the inventory and a smith with the perk lines
+ * Smithing's Padding (#2421): right-click wool onto a piece of armour in the inventory and a smith lines
  * it. A lined piece resists the cold by {@link #PIPS} pip (docs/resistances.md), whoever wears it: whiteouts chill it
  * less ({@code WeatherHazards}), and the resist card shows the pip. One lining a piece; a lined piece refuses more
  * wool with the "no" cue. The lining is a flag in the piece's custom data, so it travels with the item.
@@ -60,14 +60,14 @@ public final class ArmourPadding {
                 || !e.getSlot().allowModification(p)) return;
         ItemStack armour = e.getStackedOnItem(), wool = e.getCarriedItem();
         if (!wool.is(ItemTags.WOOL) || !(armour.getItem() instanceof ArmorItem) || armour.getCount() != 1
-                || !ExileSkills.has(p, PADDING)) return;
+                || !HandCosts.stock(armour) || !HandCosts.stock(wool)) return;
         e.setCanceled(true);
         if (lined(armour)) {
             Cue.no(p, Why.DONE);
             return;
         }
         CustomData.update(DataComponents.CUSTOM_DATA, armour, tag -> tag.putBoolean(LINED, true));
-        wool.shrink(1);
+        HandCosts.reagent(p, wool, PADDING);
         e.getSlot().setChanged();
         ExileXp.awardFirst(p, Skill.SMITHING, XP, "padding:" + BuiltInRegistries.ITEM.getKey(armour.getItem()));
         p.level().playSound(null, p.blockPosition(), SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 0.8F, 0.9F);

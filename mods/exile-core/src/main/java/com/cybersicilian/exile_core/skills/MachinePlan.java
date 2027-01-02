@@ -35,7 +35,8 @@ final class MachinePlan {
         var level = p.serverLevel();
         Corner start = corners.remove(p);
         if (start == null || start.dimension() != level.dimension() || start.expires() < level.getGameTime()) {
-            corners.put(p, new Corner(level.dimension(), end.immutable(), level.getGameTime() + 2400));
+            int window = ExileSkills.has(p, EngineeringWavePerks.BLUEPRINTS) ? 2400 : 1200;
+            corners.put(p, new Corner(level.dimension(), end.immutable(), level.getGameTime() + window));
             Cue.mark(p, end);
             return;
         }

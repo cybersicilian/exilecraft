@@ -92,8 +92,8 @@
           "name": "Focus Cutting",
           "text": "reshape a grown focus at any Arcana bench",
           "level": 65,
-          "needs": "a grown focus and a grindstone or Arcana bench",
-          "how": "Sneak and use the focus on a grindstone to cycle bolt, cone and ring. With this perk an Arcana bench works too."
+          "needs": "a grown focus and a lapidary wheel or Arcana Bench",
+          "how": "Crouch and use a grown focus on the lapidary wheel to cycle bolt, cone and ring. With this perk an Arcana Bench works too."
         },
         {
           "id": "living_tome",

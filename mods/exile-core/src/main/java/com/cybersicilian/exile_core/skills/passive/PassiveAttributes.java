@@ -16,7 +16,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -79,7 +78,7 @@ public final class PassiveAttributes {
                     pv.add() ? AttributeModifier.Operation.ADD_VALUE : AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         }
         var hand = p.getMainHandItem();
-        String mode = hand.isEnchanted() && !BrokenGear.isBroken(hand) && ExileSkills.has(p, EnchantingPerks.BRIDGEWORK)
+        String mode = hand.isEnchanted() && !BrokenGear.isBroken(hand)
                 ? EnchantingPerks.bridgeTrait(hand) : "";
         set(p.getAttribute(Attributes.ARMOR), BRIDGE, mode.equals("ward") ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
         set(p.getAttribute(Attributes.ENTITY_INTERACTION_RANGE), BRIDGE, mode.equals("reach") ? .75 : 0, AttributeModifier.Operation.ADD_VALUE);
