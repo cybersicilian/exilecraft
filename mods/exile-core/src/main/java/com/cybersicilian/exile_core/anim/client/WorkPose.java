@@ -5,6 +5,7 @@ import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
@@ -41,12 +42,15 @@ public final class WorkPose {
         if (clip == null) return;
         float t = time(clip, seen, ageInTicks);
         if (t < 0) return;
-        bone(clip, "head", model.head, t);
-        bone(clip, "body", model.body, t);
-        bone(clip, "right_arm", model.rightArm, t);
-        bone(clip, "left_arm", model.leftArm, t);
-        bone(clip, "right_leg", model.rightLeg, t);
-        bone(clip, "left_leg", model.leftLeg, t);
+        // Clips are authored with the tool on the right. Reflect only the clip, never the base pose.
+        boolean left = entity.getMainArm() == HumanoidArm.LEFT;
+        int side = left ? -1 : 1;
+        bone(clip, "head", model.head, t, side);
+        bone(clip, "body", model.body, t, side);
+        bone(clip, "right_arm", left ? model.leftArm : model.rightArm, t, side);
+        bone(clip, "left_arm", left ? model.rightArm : model.leftArm, t, side);
+        bone(clip, "right_leg", left ? model.leftLeg : model.rightLeg, t, side);
+        bone(clip, "left_leg", left ? model.rightLeg : model.leftLeg, t, side);
         model.hat.copyFrom(model.head);
         if (model instanceof PlayerModel<?> p) {
             p.jacket.copyFrom(p.body);
@@ -64,18 +68,18 @@ public final class WorkPose {
         return t < 0 || t > clip.length() ? -1 : t;
     }
 
-    private static void bone(Clips.Clip clip, String name, ModelPart part, float t) {
+    private static void bone(Clips.Clip clip, String name, ModelPart part, float t, int side) {
         Clips.Bone bone = clip.bones().get(name);
         if (bone == null) return;
         if (bone.rotation() != null) {
             bone.rotation().sample(t, V);
             part.xRot += V[0] * Mth.DEG_TO_RAD;
-            part.yRot -= V[1] * Mth.DEG_TO_RAD;
-            part.zRot -= V[2] * Mth.DEG_TO_RAD;
+            part.yRot -= side * V[1] * Mth.DEG_TO_RAD;
+            part.zRot -= side * V[2] * Mth.DEG_TO_RAD;
         }
         if (bone.position() != null) {
             bone.position().sample(t, V);
-            part.x -= V[0];
+            part.x -= side * V[0];
             part.y -= V[1];
             part.z += V[2];
         }

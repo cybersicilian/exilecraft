@@ -65,6 +65,28 @@ whole function: look for `Failed to load function` in `logs/latest.log`.
 A hammer is anything in `#exile_tinkers:forging/hammers`: the sledge hammer, and every hammerstone (loose rocks and
 flint) too.
 
+### Offhand and Placement Checks
+
+Run `python3 -B tools/diegetics/test_offhand.py` to check the kit supplies and both sets of animation keys.
+Use a clear area in a disposable world for these play checks. Watch in first and third person, then switch
+the main hand to Left and repeat. The tool should move with its hand and settle back after each action.
+
+1. Run `/function diegetics:forging`. It starts in Creative, so bare hands will not burn. Put tongs in
+   your offhand and steel in your main hand. Hold Use on the campfire. Check for one reach as heating
+   starts and a flare at working heat. Use the side of the far steel anvil. The tongs should follow the
+   metal down. Sneak and use the piece with an empty main hand to lift it. Check that its heat is preserved.
+2. Try the iron anvil with steel. Check for a refusal and no lost ingot. Block the space over the steel
+   anvil and repeat. Clear the space and try again. A rejected placement should never play the grip.
+3. Run `/function diegetics:survival` after setting up. Start heating without tongs and look for the tongs
+   cue. Holding metal at or above 550 °C can ignite you. Put the tongs back before it glows. Compare the
+   same action with tongs equipped. The safety check applies to held metal, not hammer blows.
+4. Run `/function diegetics:process/quench`. Forge steel and use the glowing part on the water cauldron.
+   Watch both hands dip together. At the alchemy bench, apply a compatible offhand finish to a brew.
+   The ingredient hand should tip over the vial only on success.
+5. Run `/function diegetics:process/tinker_station`. Use a dedicated tool part against the bench side.
+   Aim at the bench base to add another compatible part. Check that each use seats one part and that
+   ordinary block placement still works with unrelated stock.
+
 **Trying the two rooms.** Each kit splits its supplies across three oak chests so the ingredients fit even at Rough grade.
 
 - In `apothecary`, fill both cauldrons with water. Use the bench empty-handed and look for dust over each part.
