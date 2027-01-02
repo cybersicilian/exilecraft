@@ -1,5 +1,6 @@
 """Resolve fixed assemblies only when every input and alternative is priced."""
 from collections import defaultdict
+import motor
 from functools import reduce
 import json
 from operator import and_
@@ -16,7 +17,7 @@ RECIPES = ROOT / "mods/exile-core/src/main/resources/data/exile_core/recipe"
 ADDITION = ROOT / "datapacks/exile-progression/data/createaddition/recipe/crafting"
 SPOOLS = Path(__file__).with_name("spools.json")
 TAGS = {
-    **CREATE, **STORAGE,
+    **CREATE, **STORAGE, **motor.TAGS,
     "c:gravels": ["minecraft:gravel"], "c:sands": ["minecraft:sand", "minecraft:red_sand"],
     "c:plates/lead": ["chemlib:lead_plate"], "c:plates/silver": ["chemlib:silver_plate"],
     "c:glass_blocks/colorless": ["minecraft:glass"], "c:gunpowders": ["minecraft:gunpowder"],
@@ -41,6 +42,7 @@ TAGS = {
 
 def sources():
     rows = json.loads(SPOOLS.read_text())
+    rows.update(motor.sources(ADDITION.parents[2]))
     for path in ADDITION.glob("capacitor_*.json"):
         rows[path.stem] = json.loads(path.read_text())
     shop = ADDITION.parents[2] / "exile_core/recipe/workshops/red_signal_wire.json"
@@ -52,7 +54,7 @@ def sources():
         if not (name.startswith(("working_part/", "shelter/", "wiring/")) or "_mounted_" in name
                 or name.endswith(("_power_receiver", "_machine_core", "_machine_frame"))
                 or name in {"joinery/frames", "manufacturing/rope_hinge", "laser/lead_glass",
-                            "laser/ruby_rod", "laser/sapphire_glass", "laser/sapphire_glass_pane"}):
+                            "resonance_coil", "laser/ruby_rod", "laser/sapphire_glass", "laser/sapphire_glass_pane"}):
             continue
         row = json.loads(path.read_text())
         rows[name] = row
@@ -71,8 +73,8 @@ def grid(row):
         row["type"] = "minecraft:crafting_shaped"
     if row["type"] == "minecraft:blasting":
         row["type"] = "minecraft:smelting"
-    if row["type"] in ("create:deploying", "create:mixing", "create:compacting", "create:cutting"):
-        fields(row, "type ingredients results processing_time heat_requirement")
+    if row["type"] in ("oritech:assembler", "create:deploying", "create:mixing", "create:compacting", "create:cutting"):
+        fields(row, "type ingredients results processing_time heat_requirement" + (" time" if row["type"] == "oritech:assembler" else ""))
         result, = row["results"]
         row = {"type": "minecraft:crafting_shapeless", "ingredients": row["ingredients"], "result": result}
     return row
@@ -134,4 +136,5 @@ def extend(bills):
     for key, count in (("red_mystical_petal", 1), ("red_mystical_flower", 2),
                        ("red_tall_mystical_flower", 4), ("red_petal_block", 9)):
         bills["botania:" + key] = {s: n * count for s, n in petal.items()}
+    motor.extend(bills)
     return resolve(sources(), bills, TAGS)

@@ -699,6 +699,7 @@
    "minecraft:yellow_terracotta"
   ],
   "Au": [
+   "ae2:printed_logic_processor",
    "chipped:ancient_gold_block",
    "chipped:chipped_gold_block",
    "chipped:embossed_gold_block",
@@ -2123,7 +2124,8 @@
    "quark:blossom_planks",
    "quark:blossom_wood",
    "quark:stripped_blossom_log",
-   "quark:stripped_blossom_wood"
+   "quark:stripped_blossom_wood",
+   "undergarden:ditchbulb"
   ],
   "C H O N S": [
    "alexscaves:extinction_spear_inventory",
@@ -2908,9 +2910,6 @@
   "Cu Fe Rs": [
    "minecraft:trial_spawner"
   ],
-  "Cu Fe Si O Rs": [
-   "exile_core:resonance_coil"
-  ],
   "Cu Si O": [
    "minecraft:trident",
    "minecraft:trident_in_hand",
@@ -2921,6 +2920,10 @@
    "minecraft:spyglass_in_hand"
   ],
   "Fe": [
+   "ae2:engineering_processor_press",
+   "ae2:logic_processor_press",
+   "ae2:silicon_press",
+   "alexscaves:heart_of_iron",
    "chipped:ancient_iron_block",
    "chipped:barbed_iron_bars",
    "chipped:bolted_iron_bars",
@@ -2993,7 +2996,8 @@
    "minecraft:iron_trapdoor",
    "minecraft:shears",
    "minetorio:iron_stick",
-   "tconstruct:molten_cinderslime"
+   "tconstruct:molten_cinderslime",
+   "tfmg:magnet"
   ],
   "Fe C": [
    "celestech:placa_acero",
@@ -3291,6 +3295,7 @@
    "minecraft:sculk_sensor"
   ],
   "Si O": [
+   "ae2:quartz_glass",
    "apotheosis:gem",
    "chipped:angry_quartz_block",
    "chipped:angry_sandstone",
@@ -3898,6 +3903,9 @@
    "minecraft:lava_bucket"
   ],
   "Si O Rs": [
+   "ae2:certus_quartz_crystal",
+   "ae2:certus_quartz_dust",
+   "ae2:charged_certus_quartz_crystal",
    "chipped:glowing_soul_sand",
    "chipped:graveled_soul_sand",
    "exile_core:runeglass",
@@ -4203,6 +4211,7 @@
    "minecraft:tinted_glass"
   ],
   "C": [
+   "ae2:printed_engineering_processor",
    "chipped:ancient_diamond_block",
    "chipped:chipped_diamond_block",
    "chipped:diamond_block_panels",
@@ -4215,13 +4224,25 @@
    "chipped:sheet_diamond_block",
    "chipped:shuttered_diamond_block",
    "chipped:stacked_diamond_block",
+   "immersiveengineering:coal_coke",
+   "immersiveengineering:dust_coke",
    "minecraft:black_dye",
    "minecraft:diamond_boots",
    "minecraft:diamond_chestplate",
    "minecraft:diamond_helmet",
    "minecraft:diamond_horse_armor",
    "minecraft:diamond_leggings",
-   "minecraft:gray_dye"
+   "minecraft:gray_dye",
+   "pantographsandwires:coal_coke",
+   "pantographsandwires:coal_coke_block",
+   "pantographsandwires:crushed_coal_coke",
+   "pantographsandwires:graphite_block",
+   "pantographsandwires:graphite_ingot",
+   "superbwarfare:coal_powder",
+   "tfmg:coal_coke",
+   "tfmg:coal_coke_block",
+   "tfmg:coal_coke_dust",
+   "undergarden:ditchbulb_paste"
   ],
   "Si O Al Ca": [
    "chipped:andesite_bricks",
@@ -9437,17 +9458,79 @@
   "Al Cr O": [
    "quark:red_corundum_cluster"
   ],
-  "Fe C Cu Sn Zn H O Si Al Ca N S Pb Rs": [
-   "exile_core:atomizer"
-  ],
   "Si O Rs Fe C Cu Sn Zn H Al Ca N S Ag": [
    "exile_core:fabricator"
   ],
-  "Si O Rs Fe C Cu Sn Zn H Al Ca N S Pb": [
-   "exile_core:chemvault"
-  ],
   "Si O Rs C Pb Fe": [
    "exile_core:atom_conduit"
+  ],
+  "C Si Hg S Fg": [
+   "ae2:engineering_processor"
+  ],
+  "Si O Rs Hg S Fg": [
+   "ae2:fluix_block",
+   "ae2:fluix_crystal",
+   "ae2:fluix_dust"
+  ],
+  "Au Si Hg S Fg": [
+   "ae2:logic_processor"
+  ],
+  "Si": [
+   "ae2:printed_silicon"
+  ],
+  "Nd": [
+   "alexscaves:azure_neodymium_ingot",
+   "alexscaves:azure_neodymium_node",
+   "alexscaves:block_of_azure_neodymium",
+   "alexscaves:block_of_scarlet_neodymium",
+   "alexscaves:raw_azure_neodymium",
+   "alexscaves:raw_scarlet_neodymium",
+   "alexscaves:scarlet_neodymium_ingot",
+   "alexscaves:scarlet_neodymium_node"
+  ],
+  "C Si O Al Ca Fe Cu": [
+   "createaddition:alternator"
+  ],
+  "C Si O Al Ca Fe Cu Zn H Hg S Fg": [
+   "createaddition:electric_motor"
+  ],
+  "Si O Fe Cu C H Al Ca Zn Hg S Fg": [
+   "createaddition:servo_motor"
+  ],
+  "Cu Fe C Ni": [
+   "exile_core:installation_ignition_tower"
+  ],
+  "Ni Fe C Cu": [
+   "exile_core:installation_resistance_bank",
+   "oritech:magnetic_coil"
+  ],
+  "Ag Cu Si O Rs Ni Fe C H": [
+   "exile_core:resonance_coil"
+  ],
+  "Cu Fe C Si O Al Ca Zn H Hg S Fg": [
+   "exile_core:scrubber_packing"
+  ],
+  "Fe C Au Ag Al Si O": [
+   "exile_core:sintering_element"
+  ],
+  "Fe C Cu Si O Al Ca Zn H Hg S Fg": [
+   "exile_core:tuned_scrubber_packing"
+  ],
+  "Ag Cu Si O Rs Ni Fe C H Au Al": [
+   "exile_core:tuned_sintering_element"
+  ],
+  "Rs Nd": [
+   "mysticalagriculture:azure_neodymium_essence",
+   "mysticalagriculture:scarlet_neodymium_essence"
+  ],
+  "Rs C": [
+   "mysticalagriculture:graphite_essence"
+  ],
+  "Fe C Cu Sn Zn H O Si Al Ca N S Pb Ag Rs Ni": [
+   "exile_core:atomizer"
+  ],
+  "Si O Rs Fe C Cu Sn Zn H Al Ca N S Pb Ag Ni": [
+   "exile_core:chemvault"
   ]
  },
  "estimates": {
@@ -10924,10 +11007,8 @@
    "garnished:cincinnasite_diamond_hatchet",
    "iceandfire:ash",
    "iceandfire:diamond_hippogryph_armor",
-   "immersiveengineering:coal_coke",
    "immersiveengineering:coke",
    "immersiveengineering:coke_oven",
-   "immersiveengineering:dust_coke",
    "immersiveengineering:dust_hop_graphite",
    "immersiveengineering:graphite_electrode",
    "immersiveengineering:ingot_hop_graphite",
@@ -20438,9 +20519,6 @@
   "Cu Fe C Si O Al Ca Na Zn H Au": [
    "exile_core:steel_mounted_installation_reflux_head"
   ],
-  "Cu Fe C Si O Al Ca Na Zn H Hg S Fg": [
-   "exile_core:scrubber_packing"
-  ],
   "Cu Fe C Sn Si O Al Ca Na Zn H": [
    "exile_core:bronze_mounted_trim_scrubber_packing"
   ],
@@ -20459,8 +20537,7 @@
    "minetorio:copper_ore_deposit"
   ],
   "Cu Fe Si O Al Ca Na Zn": [
-   "create_high_seas:seaglide",
-   "exile_core:installation_ignition_tower"
+   "create_high_seas:seaglide"
   ],
   "Cu Fe Si O Au C Hg S Fg Py Rs": [
    "draconicevolution:energy_transfuser"
@@ -22157,9 +22234,6 @@
    "immersiveengineering:armor_steel_helmet_gold_trim",
    "immersiveengineering:armor_steel_leggings_gold_trim"
   ],
-  "Fe C Au Ag Al Si O": [
-   "exile_core:sintering_element"
-  ],
   "Fe C Au Ag Al Si O Ca Na Zn H": [
    "exile_core:steel_mounted_trim_sintering_element"
   ],
@@ -22252,7 +22326,6 @@
    "createbigcannons:traffic_cone",
    "electrodynamics:downgradetransformer",
    "electrodynamics:upgradetransformer",
-   "exile_core:installation_resistance_bank",
    "immersiveengineering:armor_steel_boots_copper_trim",
    "immersiveengineering:armor_steel_chestplate_copper_trim",
    "immersiveengineering:armor_steel_helmet_copper_trim",
@@ -22515,9 +22588,6 @@
    "exile_core:primitive_mounted_trim_quench_cam",
    "exile_core:steel_mounted_trim_quench_cam",
    "exile_core:steel_mounted_trim_quench_nozzle"
-  ],
-  "Fe C Cu Si O Al Ca Na Zn H Hg S Fg": [
-   "exile_core:tuned_scrubber_packing"
   ],
   "Fe C Cu Si O Al Ca Na Zn Pt W Au Py H Ni": [
    "exile_core:duratium_mounted_trim_quench_cam"
@@ -27209,9 +27279,6 @@
    "mysticalagriculture:cast_iron_essence",
    "mysticalagriculture:shadow_steel_essence"
   ],
-  "Rs Fe C Au Ag Al Si O": [
-   "exile_core:tuned_sintering_element"
-  ],
   "Rs Fe C Cu Sn Hg S Fg": [
    "voltaic:upgradebasicspeed"
   ],
@@ -27280,10 +27347,6 @@
   ],
   "Rs Na Cl": [
    "mysticalagriculture:salt_essence"
-  ],
-  "Rs Nd": [
-   "mysticalagriculture:azure_neodymium_essence",
-   "mysticalagriculture:scarlet_neodymium_essence"
   ],
   "Rs Ni C": [
    "mysticalagriculture:adamant_essence"

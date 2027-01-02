@@ -290,8 +290,32 @@ def expand(row, tags, remainders, *, audit_bills=None):
     elif kind in COOK:
         fields(row, common + "ingredient result experience cookingtime")
         raw, results = [row["ingredient"]], [row["result"]]
-    elif kind in ("createaddition:rolling", "oritech:foundry"):
-        fields(row, "type ingredients results" + (" time" if kind == "oritech:foundry" else ""))
+    elif kind == "ae2:charger":
+        fields(row, "type ingredient result")
+        raw, results = [row["ingredient"]], [row["result"]]
+    elif kind == "ae2:transform":
+        # Environmental conditions do not contribute material.
+        fields(row, "type ingredients result")
+        raw, results = row["ingredients"], [row["result"]]
+    elif kind == "ae2:inscriber":
+        fields(row, "type ingredients mode result")
+        slots = row["ingredients"]
+        fields(slots, "top middle bottom")
+        raw, results = [slots["middle"]], [row["result"]]
+        if row["mode"] not in ("press", "inscribe"):
+            raise Unsupported("unknown press behavior")
+        for position in ("top", "bottom"):
+            if position not in slots:
+                continue
+            if row["mode"] == "press":
+                raw.append(slots[position])
+            else:
+                dies = options(slots[position], tags)
+                if len(dies) != 1 or sum(dies[0].values()) != 1:
+                    raise Unsupported("ambiguous retained die")
+                catalysts.update(dies[0])
+    elif kind in ("createaddition:rolling", "oritech:foundry", "oritech:assembler"):
+        fields(row, "type ingredients results" + (" time" if kind.startswith("oritech:") else ""))
         raw, results = row["ingredients"], row["results"]
         if kind == "createaddition:rolling" and len(raw) != 1:
             raise Unsupported("unexpected rolling input")

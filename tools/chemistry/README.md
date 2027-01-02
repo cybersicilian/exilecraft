@@ -112,3 +112,9 @@ The compiler reads branch-specific core recipes, capacitor and workshop override
 Fixed parts retain the common quantities across all modeled sources. The powered wooden frame uses two sticks per frame. A spool retains one twenty-fourth of two iron sheets and a rod. A wired spool also carries four wires. The 0.10.2 sources include 762 mounted recipes and six optical power receivers absent from main.
 
 Natural stock conventions model a withy as a stick plus nitrogen and resin as an abietic acid unit. A red petal carries red dye stock plus nitrogen. Its flower, tall flower and block pay two, four and nine petals. A corundum cluster contains 512 aluminum oxide units with two aluminum sites replaced by chromium for ruby or iron and titanium for sapphire. These game units need checks against every loaded provider, including alternative natural material conversions.
+
+## Motors and Circuits
+
+The compiler resolves Create Addition motor and servo recipes, both magnetic coil routes and all three magnet recipes against reference ingredients. The assembly audit checks reusable inscriber dies as catalysts. The output retains only components supplied by consumed ingredients. The 32 provider examples in `motor_routes.json` come from AE2 19.2.20, Alex's Caves 1.1.3, The Undergarden 0.9.6 and Pantographs and Wires beta 0.2.3. Loaded recipe and tag evidence still governs release.
+
+A fuel bulb supplies half a coal of carbon. Account for two coke per upgraded hearth charge and two dusts per graphite in the creosote mixer. The reference calculation credits no carbon from creosote. Fluid accounting is still required. Natural magnetic ore uses three raw pieces per Nd ingot and five per node, with one iron ingot per dropped heart. Crop units carry 768 Nd or 512 C plus eight Rs. Certus uses quartz with 16 Rs and fluix retains half of the two-crystal transformation batch. These are game stock conventions, subject to alternate route checks.

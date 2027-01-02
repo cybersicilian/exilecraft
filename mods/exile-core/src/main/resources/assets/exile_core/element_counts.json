@@ -1,6 +1,81 @@
 {
+  "ae2:certus_quartz_crystal": {
+    "Si": "1024",
+    "O": "2048",
+    "Rs": "16"
+  },
+  "ae2:certus_quartz_dust": {
+    "Si": "1024",
+    "O": "2048",
+    "Rs": "16"
+  },
+  "ae2:charged_certus_quartz_crystal": {
+    "Si": "1024",
+    "O": "2048",
+    "Rs": "16"
+  },
+  "ae2:engineering_processor": {
+    "C": "65536",
+    "Si": "1024",
+    "Hg": "128",
+    "S": "128",
+    "Fg": "32"
+  },
+  "ae2:engineering_processor_press": {
+    "Fe": "9216"
+  },
+  "ae2:fluix_block": {
+    "Si": "4096",
+    "O": "8192",
+    "Rs": "32",
+    "Hg": "256",
+    "S": "256",
+    "Fg": "64"
+  },
+  "ae2:fluix_crystal": {
+    "Si": "1024",
+    "O": "2048",
+    "Rs": "8",
+    "Hg": "64",
+    "S": "64",
+    "Fg": "16"
+  },
+  "ae2:fluix_dust": {
+    "Si": "1024",
+    "O": "2048",
+    "Rs": "8",
+    "Hg": "64",
+    "S": "64",
+    "Fg": "16"
+  },
+  "ae2:logic_processor": {
+    "Au": "8192",
+    "Si": "1024",
+    "Hg": "128",
+    "S": "128",
+    "Fg": "32"
+  },
+  "ae2:logic_processor_press": {
+    "Fe": "9216"
+  },
+  "ae2:printed_engineering_processor": {
+    "C": "65536"
+  },
+  "ae2:printed_logic_processor": {
+    "Au": "8192"
+  },
+  "ae2:printed_silicon": {
+    "Si": "1024"
+  },
+  "ae2:quartz_glass": {
+    "Si": "2304",
+    "O": "4608"
+  },
   "ae2:silicon": {
     "Si": "1024"
+  },
+  "ae2:silicon_press": {
+    "Fe": "9216"
   },
   "aether:skyroot_fence": {
     "C": "384",
@@ -42,6 +117,21 @@
     "H": "3920",
     "O": "1960"
   },
+  "alexscaves:azure_neodymium_ingot": {
+    "Nd": "1024"
+  },
+  "alexscaves:azure_neodymium_node": {
+    "Nd": "5120/3"
+  },
+  "alexscaves:block_of_azure_neodymium": {
+    "Nd": "9216"
+  },
+  "alexscaves:block_of_scarlet_neodymium": {
+    "Nd": "9216"
+  },
+  "alexscaves:heart_of_iron": {
+    "Fe": "1024"
+  },
   "alexscaves:pewen_fence": {
     "C": "384",
     "H": "640",
@@ -71,6 +161,18 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "alexscaves:raw_azure_neodymium": {
+    "Nd": "1024/3"
+  },
+  "alexscaves:raw_scarlet_neodymium": {
+    "Nd": "1024/3"
+  },
+  "alexscaves:scarlet_neodymium_ingot": {
+    "Nd": "1024"
+  },
+  "alexscaves:scarlet_neodymium_node": {
+    "Nd": "5120/3"
   },
   "alexscaves:stripped_pewen_log": {
     "C": "2352",
@@ -43796,6 +43898,15 @@
   "create_stats:copper_wire": {
     "Cu": "512"
   },
+  "createaddition:alternator": {
+    "C": "1024",
+    "Si": "3584",
+    "O": "9216",
+    "Al": "512",
+    "Ca": "512",
+    "Fe": "16640/3",
+    "Cu": "8192"
+  },
   "createaddition:brass_rod": {
     "Cu": "1024/3",
     "Zn": "512/3"
@@ -43823,6 +43934,20 @@
   },
   "createaddition:copper_wire": {
     "Cu": "512"
+  },
+  "createaddition:electric_motor": {
+    "C": "1222",
+    "Si": "1792",
+    "O": "4773",
+    "Al": "256",
+    "Ca": "256",
+    "Fe": "5440",
+    "Cu": "7168",
+    "Zn": "1024",
+    "H": "330",
+    "Hg": "128",
+    "S": "128",
+    "Fg": "32"
   },
   "createaddition:electrum_block": {
     "Au": "36864",
@@ -43868,6 +43993,20 @@
   },
   "createaddition:iron_wire": {
     "Fe": "512"
+  },
+  "createaddition:servo_motor": {
+    "Si": "13312/3",
+    "O": "13549",
+    "Fe": "8512",
+    "Cu": "8192",
+    "C": "3766",
+    "H": "4570",
+    "Al": "1792/3",
+    "Ca": "1792/3",
+    "Zn": "1024",
+    "Hg": "128",
+    "S": "128",
+    "Fg": "32"
   },
   "createaddition:spool": {
     "Fe": "320/3"
@@ -72348,6 +72487,12 @@
     "Fe": "8704",
     "C": "8704"
   },
+  "exile_core:installation_ignition_tower": {
+    "Cu": "17152/3",
+    "Fe": "84640/9",
+    "C": "28160/3",
+    "Ni": "4096/3"
+  },
   "exile_core:installation_indexing_carriage": {
     "Fe": "16384",
     "C": "81920",
@@ -72368,6 +72513,12 @@
     "Ag": "4608",
     "Cu": "2048",
     "Au": "2048"
+  },
+  "exile_core:installation_resistance_bank": {
+    "Ni": "16384/3",
+    "Fe": "68992/9",
+    "C": "22784/3",
+    "Cu": "7168/3"
   },
   "exile_core:installation_rifling_chuck": {
     "Cu": "768",
@@ -73390,6 +73541,17 @@
     "N": "64",
     "S": "224"
   },
+  "exile_core:resonance_coil": {
+    "Ag": "2048",
+    "Cu": "12544/3",
+    "Si": "2048",
+    "O": "6056",
+    "Rs": "32",
+    "Ni": "4096/3",
+    "Fe": "1696/9",
+    "C": "7568/3",
+    "H": "3920"
+  },
   "exile_core:retort_throat": {
     "Si": "5888",
     "O": "30725/2",
@@ -73471,6 +73633,20 @@
     "Ca": "64/3",
     "H": "320"
   },
+  "exile_core:scrubber_packing": {
+    "Cu": "11008",
+    "Fe": "13376",
+    "C": "8134",
+    "Si": "1792",
+    "O": "4773",
+    "Al": "256",
+    "Ca": "256",
+    "Zn": "1024",
+    "H": "330",
+    "Hg": "128",
+    "S": "128",
+    "Fg": "32"
+  },
   "exile_core:sepia_barrel": {
     "C": "2304",
     "H": "3840",
@@ -73551,6 +73727,15 @@
   },
   "exile_core:silver_wire": {
     "Ag": "1024"
+  },
+  "exile_core:sintering_element": {
+    "Fe": "2048",
+    "C": "2560",
+    "Au": "4096",
+    "Ag": "1024",
+    "Al": "704",
+    "Si": "704",
+    "O": "2816"
   },
   "exile_core:smogstem_barrel": {
     "C": "2304",
@@ -74233,12 +74418,39 @@
     "C": "2544",
     "H": "4240"
   },
+  "exile_core:tuned_scrubber_packing": {
+    "Fe": "29760",
+    "C": "24518",
+    "Cu": "11008",
+    "Si": "1792",
+    "O": "4773",
+    "Al": "256",
+    "Ca": "256",
+    "Zn": "1024",
+    "H": "330",
+    "Hg": "128",
+    "S": "128",
+    "Fg": "32"
+  },
   "exile_core:tuned_silo_meter": {
     "Cu": "4096",
     "C": "1248",
     "H": "2080",
     "O": "1040",
     "Fe": "1024"
+  },
+  "exile_core:tuned_sintering_element": {
+    "Ag": "9216",
+    "Cu": "50176/3",
+    "Si": "8896",
+    "O": "27040",
+    "Rs": "128",
+    "Ni": "16384/3",
+    "Fe": "25216/9",
+    "C": "37952/3",
+    "H": "15680",
+    "Au": "4096",
+    "Al": "704"
   },
   "exile_core:tuned_stone_feed_bed": {
     "Cu": "10752",
@@ -76120,6 +76332,12 @@
     "C": "48",
     "H": "80",
     "O": "40"
+  },
+  "immersiveengineering:coal_coke": {
+    "C": "256"
+  },
+  "immersiveengineering:dust_coke": {
+    "C": "256"
   },
   "immersiveengineering:sawdust": {
     "C": "48",
@@ -82663,6 +82881,18 @@
   "molten_metals:tin_ingot": {
     "Sn": "1024"
   },
+  "mysticalagriculture:azure_neodymium_essence": {
+    "Nd": "768",
+    "Rs": "8"
+  },
+  "mysticalagriculture:graphite_essence": {
+    "C": "512",
+    "Rs": "8"
+  },
+  "mysticalagriculture:scarlet_neodymium_essence": {
+    "Nd": "768",
+    "Rs": "8"
+  },
   "neovitae:copper_dust": {
     "Cu": "1024"
   },
@@ -82726,6 +82956,12 @@
   "oritech:iron_dust": {
     "Fe": "1024"
   },
+  "oritech:magnetic_coil": {
+    "Ni": "4096/3",
+    "Fe": "1696/9",
+    "C": "512/3",
+    "Cu": "1024/3"
+  },
   "oritech:nickel_block": {
     "Ni": "36864"
   },
@@ -82765,8 +83001,23 @@
   "oritech:uranium_dust": {
     "U": "1024"
   },
+  "pantographsandwires:coal_coke": {
+    "C": "256"
+  },
+  "pantographsandwires:coal_coke_block": {
+    "C": "2304"
+  },
   "pantographsandwires:copper_wire": {
     "Cu": "512"
+  },
+  "pantographsandwires:crushed_coal_coke": {
+    "C": "256"
+  },
+  "pantographsandwires:graphite_block": {
+    "C": "4608"
+  },
+  "pantographsandwires:graphite_ingot": {
+    "C": "512"
   },
   "pantographsandwires:iron_rod": {
     "Fe": "512"
@@ -82974,6 +83225,9 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "superbwarfare:coal_powder": {
+    "C": "256"
   },
   "superbwarfare:copper_plate": {
     "Cu": "1024"
@@ -83279,6 +83533,15 @@
     "Fe": "1024",
     "C": "1024"
   },
+  "tfmg:coal_coke": {
+    "C": "256"
+  },
+  "tfmg:coal_coke_block": {
+    "C": "2304"
+  },
+  "tfmg:coal_coke_dust": {
+    "C": "256"
+  },
   "tfmg:copper_wire": {
     "Cu": "512"
   },
@@ -83302,6 +83565,9 @@
   },
   "tfmg:lithium_nugget": {
     "Li": "1024/9"
+  },
+  "tfmg:magnet": {
+    "Fe": "256"
   },
   "tfmg:nickel_block": {
     "Ni": "36864"
@@ -83719,6 +83985,15 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "undergarden:ditchbulb": {
+    "C": "512",
+    "H": "896",
+    "O": "448",
+    "N": "16"
+  },
+  "undergarden:ditchbulb_paste": {
+    "C": "512"
   },
   "undergarden:grongle_fence": {
     "C": "384",

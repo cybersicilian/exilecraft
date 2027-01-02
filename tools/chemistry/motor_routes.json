@@ -1,0 +1,524 @@
+{
+  "data/ae2/recipe/inscriber/engineering_processor_press.json": {
+    "type": "ae2:inscriber",
+    "ingredients": {
+      "middle": {
+        "item": "minecraft:iron_block"
+      },
+      "top": {
+        "item": "ae2:engineering_processor_press"
+      }
+    },
+    "mode": "inscribe",
+    "result": {
+      "count": 1,
+      "id": "ae2:engineering_processor_press"
+    }
+  },
+  "data/ae2/recipe/inscriber/engineering_processor_print.json": {
+    "type": "ae2:inscriber",
+    "ingredients": {
+      "middle": {
+        "tag": "c:gems/diamond"
+      },
+      "top": {
+        "item": "ae2:engineering_processor_press"
+      }
+    },
+    "mode": "inscribe",
+    "result": {
+      "count": 1,
+      "id": "ae2:printed_engineering_processor"
+    }
+  },
+  "data/ae2/recipe/inscriber/logic_processor.json": {
+    "type": "ae2:inscriber",
+    "ingredients": {
+      "bottom": {
+        "item": "ae2:printed_silicon"
+      },
+      "middle": {
+        "item": "minecraft:redstone"
+      },
+      "top": {
+        "item": "ae2:printed_logic_processor"
+      }
+    },
+    "mode": "press",
+    "result": {
+      "count": 1,
+      "id": "ae2:logic_processor"
+    }
+  },
+  "data/ae2/recipe/inscriber/logic_processor_press.json": {
+    "type": "ae2:inscriber",
+    "ingredients": {
+      "middle": {
+        "item": "minecraft:iron_block"
+      },
+      "top": {
+        "item": "ae2:logic_processor_press"
+      }
+    },
+    "mode": "inscribe",
+    "result": {
+      "count": 1,
+      "id": "ae2:logic_processor_press"
+    }
+  },
+  "data/ae2/recipe/inscriber/fluix_dust.json": {
+    "type": "ae2:inscriber",
+    "ingredients": {
+      "middle": {
+        "tag": "c:gems/fluix"
+      }
+    },
+    "mode": "inscribe",
+    "result": {
+      "count": 1,
+      "id": "ae2:fluix_dust"
+    }
+  },
+  "data/ae2/recipe/inscriber/logic_processor_print.json": {
+    "type": "ae2:inscriber",
+    "ingredients": {
+      "middle": {
+        "tag": "c:ingots/gold"
+      },
+      "top": {
+        "item": "ae2:logic_processor_press"
+      }
+    },
+    "mode": "inscribe",
+    "result": {
+      "count": 1,
+      "id": "ae2:printed_logic_processor"
+    }
+  },
+  "data/ae2/recipe/inscriber/silicon_press.json": {
+    "type": "ae2:inscriber",
+    "ingredients": {
+      "middle": {
+        "item": "minecraft:iron_block"
+      },
+      "top": {
+        "item": "ae2:silicon_press"
+      }
+    },
+    "mode": "inscribe",
+    "result": {
+      "count": 1,
+      "id": "ae2:silicon_press"
+    }
+  },
+  "data/ae2/recipe/inscriber/silicon_print.json": {
+    "type": "ae2:inscriber",
+    "ingredients": {
+      "middle": {
+        "tag": "c:silicon"
+      },
+      "top": {
+        "item": "ae2:silicon_press"
+      }
+    },
+    "mode": "inscribe",
+    "result": {
+      "count": 1,
+      "id": "ae2:printed_silicon"
+    }
+  },
+  "data/ae2/recipe/inscriber/certus_quartz_dust.json": {
+    "type": "ae2:inscriber",
+    "ingredients": {
+      "middle": {
+        "tag": "c:gems/certus_quartz"
+      }
+    },
+    "mode": "inscribe",
+    "result": {
+      "count": 1,
+      "id": "ae2:certus_quartz_dust"
+    }
+  },
+  "data/ae2/recipe/inscriber/engineering_processor.json": {
+    "type": "ae2:inscriber",
+    "ingredients": {
+      "bottom": {
+        "item": "ae2:printed_silicon"
+      },
+      "middle": {
+        "item": "minecraft:redstone"
+      },
+      "top": {
+        "item": "ae2:printed_engineering_processor"
+      }
+    },
+    "mode": "press",
+    "result": {
+      "count": 1,
+      "id": "ae2:engineering_processor"
+    }
+  },
+  "data/ae2/recipe/misc/deconstruction_fluix_block.json": {
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+      {
+        "item": "ae2:fluix_block"
+      }
+    ],
+    "result": {
+      "count": 4,
+      "id": "ae2:fluix_crystal"
+    }
+  },
+  "data/ae2/recipe/decorative/quartz_glass.json": {
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+      "a": {
+        "tag": "ae2:all_quartz_dust"
+      },
+      "b": {
+        "tag": "c:glass_blocks/cheap"
+      }
+    },
+    "pattern": [
+      "aba",
+      "bab",
+      "aba"
+    ],
+    "result": {
+      "count": 4,
+      "id": "ae2:quartz_glass"
+    }
+  },
+  "data/ae2/recipe/blasting/silicon_from_certus_quartz_dust.json": {
+    "type": "minecraft:blasting",
+    "category": "misc",
+    "cookingtime": 100,
+    "experience": 0.35,
+    "ingredient": {
+      "tag": "c:dusts/certus_quartz"
+    },
+    "result": {
+      "count": 1,
+      "id": "ae2:silicon"
+    }
+  },
+  "data/ae2/recipe/smelting/silicon_from_certus_quartz_dust.json": {
+    "type": "minecraft:smelting",
+    "category": "misc",
+    "cookingtime": 200,
+    "experience": 0.35,
+    "ingredient": {
+      "tag": "c:dusts/certus_quartz"
+    },
+    "result": {
+      "count": 1,
+      "id": "ae2:silicon"
+    }
+  },
+  "data/ae2/recipe/charger/charged_certus_quartz_crystal.json": {
+    "type": "ae2:charger",
+    "ingredient": {
+      "item": "ae2:certus_quartz_crystal"
+    },
+    "result": {
+      "count": 1,
+      "id": "ae2:charged_certus_quartz_crystal"
+    }
+  },
+  "data/ae2/recipe/transform/fluix_crystal.json": {
+    "type": "ae2:transform",
+    "ingredients": [
+      {
+        "item": "ae2:charged_certus_quartz_crystal"
+      },
+      {
+        "item": "ae2:fluix_dust"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "ae2:fluix_crystal"
+    }
+  },
+  "data/ae2/recipe/transform/fluix_crystals.json": {
+    "type": "ae2:transform",
+    "ingredients": [
+      {
+        "item": "ae2:charged_certus_quartz_crystal"
+      },
+      {
+        "item": "minecraft:redstone"
+      },
+      {
+        "item": "minecraft:quartz"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "ae2:fluix_crystal"
+    }
+  },
+  "data/ae2/recipe/transform/certus_quartz_crystals.json": {
+    "type": "ae2:transform",
+    "ingredients": [
+      {
+        "item": "ae2:charged_certus_quartz_crystal"
+      },
+      {
+        "item": "ae2:certus_quartz_dust"
+      }
+    ],
+    "result": {
+      "count": 2,
+      "id": "ae2:certus_quartz_crystal"
+    }
+  },
+  "data/undergarden/recipe/ditchbulb_paste.json": {
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+      {
+        "item": "undergarden:ditchbulb"
+      }
+    ],
+    "result": {
+      "count": 1,
+      "id": "undergarden:ditchbulb_paste"
+    }
+  },
+  "data/undergarden/recipe/torch_ditchbulb_paste.json": {
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+      "D": {
+        "item": "undergarden:ditchbulb_paste"
+      },
+      "S": {
+        "tag": "c:rods/wooden"
+      }
+    },
+    "pattern": [
+      "D",
+      "S"
+    ],
+    "result": {
+      "count": 2,
+      "id": "minecraft:torch"
+    }
+  },
+  "data/alexscaves/recipe/azure_neodymium_ingot.json": {
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "alexscaves:raw_azure_neodymium"
+      },
+      {
+        "item": "alexscaves:raw_azure_neodymium"
+      },
+      {
+        "item": "alexscaves:raw_azure_neodymium"
+      },
+      {
+        "tag": "alexscaves:ingots/iron"
+      },
+      {
+        "tag": "alexscaves:ingots/iron"
+      },
+      {
+        "tag": "alexscaves:ingots/iron"
+      }
+    ],
+    "result": {
+      "id": "alexscaves:azure_neodymium_ingot",
+      "count": 1
+    }
+  },
+  "data/alexscaves/recipe/azure_neodymium_ingot_from_block.json": {
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "alexscaves:block_of_azure_neodymium"
+      }
+    ],
+    "result": {
+      "id": "alexscaves:azure_neodymium_ingot",
+      "count": 9
+    }
+  },
+  "data/alexscaves/recipe/azure_neodymium_node.json": {
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+      " N ",
+      "NNN",
+      " N "
+    ],
+    "key": {
+      "N": {
+        "item": "alexscaves:raw_azure_neodymium"
+      }
+    },
+    "result": {
+      "id": "alexscaves:azure_neodymium_node",
+      "count": 1
+    }
+  },
+  "data/alexscaves/recipe/block_of_azure_neodymium.json": {
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+      "NNN",
+      "NNN",
+      "NNN"
+    ],
+    "key": {
+      "N": {
+        "item": "alexscaves:azure_neodymium_ingot"
+      }
+    },
+    "result": {
+      "id": "alexscaves:block_of_azure_neodymium",
+      "count": 1
+    }
+  },
+  "data/alexscaves/recipe/block_of_scarlet_neodymium.json": {
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+      "NNN",
+      "NNN",
+      "NNN"
+    ],
+    "key": {
+      "N": {
+        "item": "alexscaves:scarlet_neodymium_ingot"
+      }
+    },
+    "result": {
+      "id": "alexscaves:block_of_scarlet_neodymium",
+      "count": 1
+    }
+  },
+  "data/alexscaves/recipe/scarlet_neodymium_ingot.json": {
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "alexscaves:raw_scarlet_neodymium"
+      },
+      {
+        "item": "alexscaves:raw_scarlet_neodymium"
+      },
+      {
+        "item": "alexscaves:raw_scarlet_neodymium"
+      },
+      {
+        "tag": "alexscaves:ingots/iron"
+      },
+      {
+        "tag": "alexscaves:ingots/iron"
+      },
+      {
+        "tag": "alexscaves:ingots/iron"
+      }
+    ],
+    "result": {
+      "id": "alexscaves:scarlet_neodymium_ingot",
+      "count": 1
+    }
+  },
+  "data/alexscaves/recipe/scarlet_neodymium_ingot_from_block.json": {
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "alexscaves:block_of_scarlet_neodymium"
+      }
+    ],
+    "result": {
+      "id": "alexscaves:scarlet_neodymium_ingot",
+      "count": 9
+    }
+  },
+  "data/alexscaves/recipe/scarlet_neodymium_node.json": {
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+      " N ",
+      "NNN",
+      " N "
+    ],
+    "key": {
+      "N": {
+        "item": "alexscaves:raw_scarlet_neodymium"
+      }
+    },
+    "result": {
+      "id": "alexscaves:scarlet_neodymium_node",
+      "count": 1
+    }
+  },
+  "data/pantographsandwires/recipe/compacting/graphite.json": {
+    "type": "create:compacting",
+    "ingredients": [
+      {
+        "tag": "c:dusts/coal_coke"
+      },
+      {
+        "tag": "c:dusts/coal_coke"
+      },
+      {
+        "tag": "c:dusts/coal_coke"
+      },
+      {
+        "tag": "c:dusts/coal_coke"
+      }
+    ],
+    "results": [
+      {
+        "id": "pantographsandwires:graphite_ingot"
+      }
+    ]
+  },
+  "data/pantographsandwires/recipe/graphite_block.json": {
+    "type": "minecraft:crafting_shaped",
+    "key": {
+      "A": {
+        "tag": "c:ingots/graphite"
+      }
+    },
+    "pattern": [
+      "AAA",
+      "AAA",
+      "AAA"
+    ],
+    "result": {
+      "count": 1,
+      "id": "pantographsandwires:graphite_block"
+    }
+  },
+  "data/pantographsandwires/recipe/graphite_ingot.json": {
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+      {
+        "item": "pantographsandwires:graphite_block"
+      }
+    ],
+    "result": {
+      "id": "pantographsandwires:graphite_ingot",
+      "count": 9
+    }
+  },
+  "data/pantographsandwires/recipe/milling/crushed_coal_coke.json": {
+    "type": "create:milling",
+    "ingredients": [
+      {
+        "tag": "c:coal_coke"
+      }
+    ],
+    "results": [
+      {
+        "id": "pantographsandwires:crushed_coal_coke"
+      }
+    ],
+    "processing_time": 200
+  }
+}
