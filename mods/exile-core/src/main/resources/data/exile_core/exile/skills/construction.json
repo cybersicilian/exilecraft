@@ -66,7 +66,7 @@
             "hand_grid.ticks_saved": 2
           },
           "needs": "",
-          "how": "Your 3×3 grid works from the start. After setup, each ingredient takes two ticks instead of four."
+          "how": "Works by itself: each ingredient takes two ticks instead of four after setup. You can use all nine cells from the start."
         },
         {
           "id": "creaky_boards",
@@ -109,7 +109,7 @@
             "hand_grid.ticks_saved": 1
           },
           "needs": "",
-          "how": "After the same six ticks of setup, a full nine-ingredient pattern takes nine more ticks. You can take the result when the arrow fills."
+          "how": "Works by itself: a full nine-ingredient pattern takes six ticks to start and nine more to finish. Take the result when the arrow fills."
         },
         {
           "id": "master_builder",

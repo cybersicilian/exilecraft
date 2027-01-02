@@ -150,7 +150,7 @@
           "text": "each effect after the first adds 10% to the brew’s duration",
           "level": 25,
           "needs": "a cauldron",
-          "how": "Catch up to four effects in a fresh brew. Compound Lore rewards every additional one."
+          "how": "Works by itself: catch up to four effects in a fresh brew. The fourth brings the duration bonus to 30%."
         },
         {
           "id": "cask_ageing",

@@ -89,7 +89,7 @@
  },
  "alchemy.compound_lore": {
   "needs": "a cauldron",
-  "how": "Catch up to four effects in a fresh brew. Compound Lore rewards every additional one."
+  "how": "Works by itself: catch up to four effects in a fresh brew. The fourth brings the duration bonus to 30%."
  },
  "alchemy.counter_stir": {
   "needs": "a paddle and a cauldron",
@@ -841,7 +841,7 @@
  },
  "construction.fine_work": {
   "needs": "",
-  "how": "After the same six ticks of setup, a full nine-ingredient pattern takes nine more ticks. You can take the result when the arrow fills."
+  "how": "Works by itself: a full nine-ingredient pattern takes six ticks to start and nine more to finish. Take the result when the arrow fills."
  },
  "construction.good_draw": {
   "needs": "a fireplace",
@@ -857,7 +857,7 @@
  },
  "construction.joinery": {
   "needs": "",
-  "how": "Your 3×3 grid works from the start. After setup, each ingredient takes two ticks instead of four."
+  "how": "Works by itself: each ingredient takes two ticks instead of four after setup. You can use all nine cells from the start."
  },
  "construction.lamplighter": {
   "needs": "a clock and a powered Industrial Lamp or Ceiling Lamp",

@@ -600,7 +600,7 @@
   "exile_core.frame.fluid": "Fluid Inlet",
   "exile_core.frame.panel": "Control Panel",
   "exile_core.frame.meter": "Charge Meter",
-  "exile_core.frame.relay": "Charge Relay (20\u201380%)",
+  "exile_core.frame.relay": "Charge Relay (20–80%)",
   "exile_core.frame.fixed": "Use an exposed side of an eligible Machine Frame.",
   "block.exile_core.planted_spear": "Planted Spear",
   "item.exile_core.whole_game": "Whole Game",

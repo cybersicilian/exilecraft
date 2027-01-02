@@ -57,7 +57,7 @@ PAGES = [
      "Axe mould, blade mould, bowl, bricks, clay cauldron, cooking pot, crock, crucible (4 balls), flower "
      "pot, ingot mould, pick mould (8 balls), shingles, storage jar. The list repeats."),
     ("Pit Kiln",
-     "Dig a pit one block deep in earth or stone. Sneak and place up to four unfired pieces on the floor. "
+     "Dig a pit 1 m deep in earth or stone. Sneak and place up to four unfired pieces on the floor. "
      "Add plant fibre, then sticks or logs until the dial fills. Light it with a bow drill."),
     ("Firing",
      "Allow eight logs for a crucible or six for most pieces, plus kindling. Stay nearby and keep rain off "
