@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mixin.anim;
 
+import com.cybersicilian.exile_core.anim.client.HeldRod;
 import com.cybersicilian.exile_core.anim.client.HeldTool;
 import com.cybersicilian.exile_core.anim.client.ToolParts;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -32,6 +33,7 @@ abstract class HeldToolMixin {
     private void exile$withHolder(ItemRenderer renderer, ItemStack stack, ItemDisplayContext view, boolean left,
             PoseStack pose, MultiBufferSource buffers, int light, int overlay, BakedModel model,
             Operation<Void> draw, @Local(argsOnly = true) LivingEntity owner) {
+        if (HeldRod.draw(owner, stack, view, left, pose, buffers, light, overlay, model)) return;
         LivingEntity previous = exile$holder;
         exile$holder = owner;
         try {

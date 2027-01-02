@@ -328,6 +328,8 @@
     "character.SpeciesBodyMixin",
     "anim.WorkPoseMixin",
     "anim.HeldToolMixin",
+    "anim.RodLineMixin",
+    "anim.RodTensionMixin",
     "character.SpeciesHandMixin",
     "character.SpeciesBackMixin",
     "character.SpeciesElytraMixin",

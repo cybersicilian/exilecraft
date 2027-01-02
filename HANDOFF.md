@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) · Held Tinkers rod uses resolved material sprites, six bending sections, a turning crank and Tide hook tick tension, including offscreen hooks. Core dev client with Magic, Tinkers and Tide checked wood and iron casts and retrieval in first and front third person, plus rear third person for iron. Tension was injected for the load test. Preview excluded unrelated MillRunnerGameTest. Include in next .10.2 package.
+
 2027-01-02 · Adult grazers can drop Sinew (one at 50%). Splints, rod holders and tackle belts use #exile_core:lashings. Tool bindings and carving accept Sinew as Tinkers string material without widening #c:strings. Data checked, unbuilt per checkout policy.
 
 2027-01-02 · MysticAg e174ead547 links the Wither to First Iron Harvest in The Fields. The Dragon still requires only altar placement for this branch.
@@ -365,6 +367,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 13:36 MST** · me · `main` `1d0d2c8`→`7ee2de0` (11 commits) · `h-c0df50` — Checked the 3D Tinkers fishing rod in both hand views with Tide (#3838) **Next:** Include in the next .10.2 package and check live fish fights. **Decided:** Use hook ticks for tension so the rod bends even with the bobber behind the camera.
 
 - **2027-01-02 13:34 MST** · me · `main` at `118c003`, no commits · `h-f6446c` — 0.10.2 0457acc3c adds alloy and hardware quantities. 43 tests per branch, 167 reference routes. Both local checks reject the existing archive. **Next:** #3889 and #3838 held. Resolve 92 missing direct inputs to 768 mounted recipes, dynamic stacks, alternate provider routes and 32 vanilla specials. Require live candidate replay. **Decided:** Count surviving tools in full. Powered yields bound retained quantities. Loss is implicit.
 
