@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ledger.client.InventoryFilters;
 import com.cybersicilian.exile_core.recipes.Catalogue;
 import com.cybersicilian.exile_core.recipes.ItemThing;
 import com.cybersicilian.exile_core.recipes.Jotter;
+import com.cybersicilian.exile_core.recipes.Thing;
 import com.cybersicilian.exile_core.storage.nearby.NearbyStorage;
 import com.cybersicilian.exile_core.storage.nearby.NearbySnapshot;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -19,6 +20,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
+import com.cybersicilian.exile_core.ui.client.InventoryTab;
 import com.cybersicilian.exile_core.ui.client.InventoryViews;
 import com.cybersicilian.exile_core.ui.client.dusk.Dusk;
 import com.cybersicilian.exile_core.ui.client.dusk.DuskArt;
@@ -34,6 +36,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
@@ -111,23 +114,29 @@ public final class NearbyPanel {
             snapshot = next;
             contents = next.items();
             reach = c.reach();
-            rebuild();
+            // Keep counts available to the Ledger even while the drawer is closed.
+            if (InventoryTab.NEARBY.expanded()) rebuild();
+            else scan = null;
         };
         NearbyStorage.onFound = f -> {
-            if (!active() || shown.isEmpty()) return;
+            if (!InventoryTab.NEARBY.expanded() || !active() || shown.isEmpty()) return;
             found = f.at();
             foundUntil = search == null ? System.currentTimeMillis() + LINGER_MS : Long.MAX_VALUE;
         };
         NeoForge.EVENT_BUS.addListener(NearbyPanel::onInit);
+        NeoForge.EVENT_BUS.addListener((ScreenEvent.Render.Pre e) -> {
+            var s = InventoryViews.of(e.getScreen());
+            if (s != null) place(layout(s), s);
+        });
         NeoForge.EVENT_BUS.addListener(NearbyPanel::onRender);
-        NeoForge.EVENT_BUS.addListener(NearbyPanel::onClick);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, NearbyPanel::onClick);
         NeoForge.EVENT_BUS.addListener((ScreenEvent.MouseButtonReleased.Pre e) -> {
             if (InventoryViews.of(e.getScreen()) != null && pressed == e.getButton()) {
                 pressed = -1;
                 e.setCanceled(true);
             }
         });
-        NeoForge.EVENT_BUS.addListener(NearbyPanel::onScroll);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, NearbyPanel::onScroll);
         NeoForge.EVENT_BUS.addListener(NearbyPanel::onKey);
         NeoForge.EVENT_BUS.addListener(NearbyPanel::onClose);
         NeoForge.EVENT_BUS.addListener(NearbyPanel::onTick);
@@ -135,7 +144,8 @@ public final class NearbyPanel {
     }
 
     private static NearbyLayout layout(AbstractContainerScreen<?> s) {
-        return NearbyLayout.fit(s.width, s.height, InventoryViews.right(s), InventoryViews.top(s), InventoryViews.shelf(s));
+        if (!InventoryTab.NEARBY.expanded()) return null;
+        return NearbyLayout.fit(s.width, s.height, InventoryViews.right(s), InventoryViews.top(s), s.getGuiTop() + s.getYSize());
     }
 
     public static int right(AbstractContainerScreen<?> s) {
@@ -143,16 +153,38 @@ public final class NearbyPanel {
         return b == null ? InventoryViews.right(s) : Math.max(InventoryViews.right(s), b.x() + b.width());
     }
 
+    public static boolean covers(Screen screen, double x, double y) {
+        var s = InventoryViews.of(screen);
+        var b = s == null ? null : layout(s);
+        return b != null && b.contains(x, y);
+    }
+
+    @javax.annotation.Nullable
+    public static Thing under(Screen screen, double x, double y) {
+        var s = InventoryViews.of(screen);
+        var b = s == null ? null : layout(s);
+        if (b == null) return null;
+        int cell = b.cell(x, y), index = scroll * b.columns() + cell;
+        return cell < 0 || index >= shown.size() ? null : shown.get(index).thing;
+    }
+
     private static void place(NearbyLayout b, AbstractContainerScreen<?> screen) {
         if (search == null) return;
+        boolean opening = !search.visible && b != null;
         search.visible = b != null;
         if (b == null) {
             if (search.isFocused()) screen.setFocused(null);
+            found = List.of();
+            requests.edited(true);
             return;
         }
-        search.setX(b.x() + 7);
-        search.setY(b.y() + 18);
-        search.setWidth(b.width() - 25);
+        if (opening) {
+            if (scan == null || !scan.over(stock)) rebuild();
+            if (active()) requests.edited(false);
+        }
+        search.setX(b.x() + 8);
+        search.setY(b.y() + 21);
+        search.setWidth(b.width() - 26);
         scroll = b.clamp(scroll, shown.size());
     }
 
@@ -173,8 +205,8 @@ public final class NearbyPanel {
             filters.edit(q);
             changed();
         });
+        search.visible = false;
         place(layout(s), s);
-        if (active()) requests.edited(false);
         e.addListener(search);
         if (requests.needsLook(Util.getMillis(), s.getMenu() instanceof CarriedSlots)) {
             PacketDistributor.sendToServer(new NearbyStorage.Look());
@@ -183,6 +215,11 @@ public final class NearbyPanel {
 
     static void onTick(ClientTickEvent.Post e) {
         if (InventoryViews.of(Minecraft.getInstance().screen) == null) return;
+        if (!InventoryTab.NEARBY.expanded()) {
+            // The Ledger still uses storage counts for its shopping list. Skip searches and highlights.
+            if (requests.refreshDue()) PacketDistributor.sendToServer(new NearbyStorage.Look(true));
+            return;
+        }
         if (scan != null && !scan.over(stock)) rebuild();
         else if (marked && edition != Jotter.edition()) refilter();
         if (scan != null && !scan.done()) {
@@ -196,7 +233,7 @@ public final class NearbyPanel {
 
     static void onClose(ScreenEvent.Closing e) {
         if (InventoryViews.of(e.getScreen()) != null) {
-            if (requests.flush() && Minecraft.getInstance().getConnection() != null) find();
+            if (requests.flush() && InventoryTab.NEARBY.expanded() && Minecraft.getInstance().getConnection() != null) find();
             if (!found.isEmpty()) foundUntil = System.currentTimeMillis() + LINGER_MS;
             search = null;
             pressed = -1;
@@ -205,7 +242,7 @@ public final class NearbyPanel {
 
     /** Typing in the search box must not close the inventory or swap hotbar slots. */
     static void onKey(ScreenEvent.KeyPressed.Pre e) {
-        if (InventoryViews.of(e.getScreen()) == null || search == null || !search.isFocused()) return;
+        if (!InventoryTab.NEARBY.expanded() || InventoryViews.of(e.getScreen()) == null || search == null || !search.isFocused()) return;
         if (e.getKeyCode() == GLFW.GLFW_KEY_TAB) return;
         if (e.getKeyCode() == GLFW.GLFW_KEY_ESCAPE) {
             search.setFocused(false);
@@ -220,9 +257,10 @@ public final class NearbyPanel {
         AbstractContainerScreen<?> s = InventoryViews.of(e.getScreen());
         if (s == null) return;
         var b = layout(s);
-        place(b, s);
         if (b == null) return;
         GuiGraphics g = e.getGuiGraphics();
+        g.pose().pushPose();
+        if (b.x() < InventoryViews.right(s)) g.pose().translate(0, 0, 350);
         Minecraft mc = Minecraft.getInstance();
         Font font = mc.font;
         int x = b.x(), y = b.y(), h = b.height(), w = b.width(), cols = b.columns(), rows = b.rows();
@@ -235,9 +273,9 @@ public final class NearbyPanel {
         if (font.width(title) > w - 24) title = Component.translatable("exile_core.nearby.title_short", reach);
         g.drawString(font, font.plainSubstrByWidth(title.getString(), w - 24), x + 6, y + 6, INK, false);
         g.drawString(font, marked ? "★" : "☆", x + w - 16, y + 6, marked || b.star(mx, my) ? GOLD : INK, false);
-        g.fill(x + 5, y + 16, x + w - 5, y + 29, SHADE);
-        g.fill(x + 5, y + 28, x + w - 5, y + 29, search != null && search.isFocused() ? GOLD : EDGE);
-        if (active()) g.drawString(font, "×", x + w - 14, y + 18, b.clear(mx, my) ? GOLD : INK, false);
+        g.fill(x + 5, y + 18, x + w - 5, y + 32, SHADE);
+        g.fill(x + 5, y + 31, x + w - 5, y + 32, search != null && search.isFocused() ? GOLD : EDGE);
+        if (active()) g.drawString(font, "×", x + w - 14, y + 21, b.clear(mx, my) ? GOLD : INK, false);
         for (int i = 0; i < InventoryFilters.COUNT; i++) {
             filters.draw(g, i, b.filterX(i), b.filterY(), b.filterSize(), filter == i);
         }
@@ -312,6 +350,7 @@ public final class NearbyPanel {
             g.renderComponentTooltip(font, List.of(Component.translatable("exile_core.nearby.search"),
                     hint("scope"), hint("syntax"), hint("example")), mx, my);
         }
+        g.pose().popPose();
     }
 
     private static Component hint(String key) { return Component.translatable("exile_core.recipes.sidebar." + key); }
@@ -412,7 +451,7 @@ public final class NearbyPanel {
     // ---- Highlights in the world ------------------------------------------------------------------------------
 
     static void onLevel(RenderLevelStageEvent e) {
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || found.isEmpty()) return;
+        if (!InventoryTab.NEARBY.expanded() || e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || found.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         boolean open = InventoryViews.of(mc.screen) != null;
         if (!open && System.currentTimeMillis() > foundUntil) {

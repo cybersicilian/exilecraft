@@ -32,11 +32,6 @@ final class CatalogueInk {
         return ResourceLocation.fromNamespaceAndPath("exile_core", "dusk/" + name);
     }
 
-    static void tab(GuiGraphics g, CatalogueLayout b, int mx, int my) {
-        g.blitSprite(dusk(b.hit(mx, my) == Part.BOOK ? "button_hover" : "button"), b.x(), b.y(), b.width(), b.height());
-        g.blitSprite(BOOK, b.x() + 3, b.y() + 3, 16, 16);
-    }
-
     static void header(GuiGraphics g, CatalogueLayout b, boolean marked, int mx, int my) {
         Font font = Minecraft.getInstance().font;
         int x = b.x(), y = b.y(), w = b.width();
@@ -44,17 +39,14 @@ final class CatalogueInk {
         g.blitSprite(SHEET, x, y, w, b.height());
         Component title = tr(marked ? "marked" : "recipes");
         int label = x + PAD;
-        if (font.width(title) + 61 <= w || font.width(title) > w - 43) {
+        if (font.width(title) + 44 <= w || font.width(title) > w - 26) {
             g.blitSprite(BOOK, label, y + 2, 16, 16);
             label += 18;
         }
-        if (font.width(title) <= x + w - 37 - label) {
+        if (font.width(title) <= x + w - 20 - label) {
             g.drawString(font, title, label, y + 6, over == Part.BOOK ? GOLD : opaque(Dusk.HEADING), false);
         }
-        int cx = x + w - 28, color = over == Part.FOLD ? GOLD : TEXT;
-        g.fill(cx - 4, y + 9, cx + 5, y + 11, color);
-        if (b.collapsed()) g.fill(cx, y + 6, cx + 2, y + 14, color);
-        else centered(g, font, marked ? "★" : "☆", x + w - 12, y + 6, marked || over == Part.MARKS ? GOLD : TEXT);
+        centered(g, font, marked ? "★" : "☆", x + w - 12, y + 6, marked || over == Part.MARKS ? GOLD : TEXT);
     }
 
     static void draw(GuiGraphics g, CatalogueLayout b, List<Entry> items, int first, CatalogueCursor cursor,
@@ -128,7 +120,6 @@ final class CatalogueInk {
             return;
         }
         Component hint = switch (part) {
-            case FOLD -> tr(b.collapsed() ? "sidebar.expand" : "sidebar.collapse");
             case BOOK -> tr("sidebar.open", LedgerClient.OPEN.getTranslatedKeyMessage());
             case MARKS -> tr(marked ? "sidebar.all" : "sidebar.marked");
             case FILTER -> InventoryFilters.RECIPES.hint(b.filter(x, y));

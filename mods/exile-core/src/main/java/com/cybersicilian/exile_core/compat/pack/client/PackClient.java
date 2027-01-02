@@ -20,8 +20,7 @@ public final class PackClient {
 
     public static void init(IEventBus modBus) {
         InventoryViews.register(s -> s instanceof PackInventoryScreen, RIGHT_INSET, 1,
-                PackInventoryScreen.BAND, s -> ((PackInventoryScreen) s).left(),
-                s -> InventoryViews.Shelf.below(((PackInventoryScreen) s).strip(), SETTINGS));
+                PackInventoryScreen.BAND, s -> ((PackInventoryScreen) s).left());
         modBus.addListener((RegisterMenuScreensEvent e) -> e.<BackpackContainer, PackInventoryScreen>register(PackHosting.MENU.get(),
                 (menu, inv, title) -> new PackInventoryScreen((PackInventoryMenu) menu, inv, title)));
     }

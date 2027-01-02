@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.recipes.Met;
 import com.cybersicilian.exile_core.recipes.RecipeBook;
 import com.cybersicilian.exile_core.recipes.RecipeBook.Look;
 import com.cybersicilian.exile_core.recipes.Thing;
+import com.cybersicilian.exile_core.storage.nearby.client.NearbyPanel;
 import com.mojang.blaze3d.platform.InputConstants;
 import javax.annotation.Nullable;
 import java.util.List;
@@ -84,17 +85,18 @@ public final class RecipeKeys {
         e.setCanceled(true);
     }
 
-    /** The thing under the mouse on any screen: the item in a slot, else what its mod says is there. */
+    /** The thing under the mouse on any screen: the topmost panel, a slot or a mod-provided ingredient. */
     @Nullable
     private static Thing under(Screen screen) {
         Minecraft mc = Minecraft.getInstance();
+        double mx = mc.mouseHandler.xpos() * screen.width / mc.getWindow().getScreenWidth();
+        double my = mc.mouseHandler.ypos() * screen.height / mc.getWindow().getScreenHeight();
+        if (InventoryCatalogue.covers(screen, mx, my)) return InventoryCatalogue.under(screen, mx, my);
+        if (NearbyPanel.covers(screen, mx, my)) return NearbyPanel.under(screen, mx, my);
         if (screen instanceof AbstractContainerScreen<?> c) {
             Slot slot = c.getSlotUnderMouse();
             if (slot != null && slot.hasItem()) return ItemThing.of(slot.getItem()).times(1);
         }
-        double mx = mc.mouseHandler.xpos() * screen.width / mc.getWindow().getScreenWidth();
-        double my = mc.mouseHandler.ypos() * screen.height / mc.getWindow().getScreenHeight();
-        Thing entry = InventoryCatalogue.under(screen, mx, my);
-        return entry != null ? entry : RecipeBook.under(screen, mx, my);
+        return RecipeBook.under(screen, mx, my);
     }
 }

@@ -6,32 +6,30 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class CatalogueLayoutTest {
-    @Test void keepsBothSidesOfInventoryUsable() {
-        var wide = CatalogueLayout.fit(640, 360, 162, 557, 89, 271);
+    @Test void staysOnTheLeftEvenWhenMoreSpaceIsAvailableOnTheRight() {
+        var wide = CatalogueLayout.fit(360, 162, 89, 271);
         assertEquals(8, wide.columns());
         assertEquals(7, wide.rows());
         assertTrue(wide.x() + wide.width() < 162);
-        var nested = CatalogueLayout.fit(640, 360, 140, 471, 89, 271);
-        assertTrue(nested.x() + nested.width() < 140);
-        var right = CatalogueLayout.fit(427, 240, 55, 344, 29, 211);
-        assertEquals(3, right.columns());
-        assertTrue(right.x() > 344);
-        assertTrue(CatalogueLayout.fit(320, 240, 8, 287, 10, 230).tab());
-        assertNull(CatalogueLayout.fit(320, 240, 15, 301, 15, 225));
+        var narrow = CatalogueLayout.fit(240, 55, 29, 211);
+        assertEquals(3, narrow.columns());
+        assertEquals(3, narrow.x());
+        assertTrue(narrow.y() >= 29 + 7);
+        assertNull(CatalogueLayout.fit(90, 140, 29, 211));
     }
 
-    @Test void scaledAndTallInventoriesStayOnScreenAndClearOfReservedEdges() {
+    @Test void scaledAndTallInventoriesKeepClearOfTheRailWhenSpaceAllows() {
         int[] widths = {320, 360, 427, 480, 640, 854, 960, 1280};
         for (int w : widths) for (int height : new int[] {180, 240, 360, 540}) {
             for (int extra = 0; extra <= 150; extra += 5) for (int buffs : new int[]{0, 28, 50}) {
                 int margin = (w - 216 - extra) / 2;
                 int left = margin >= 28 ? margin - 28 : margin;
-                int right = w - margin + (margin >= 107 ? 107 : 0) + buffs;
-                var b = CatalogueLayout.fit(w, height, left, right, (height - 254) / 2, (height + 254) / 2);
+                left -= buffs;
+                var b = CatalogueLayout.fit(height, left, (height - 254) / 2, (height + 254) / 2);
                 if (b == null) continue;
                 assertTrue(b.x() >= 0 && b.y() >= 0);
                 assertTrue(b.x() + b.width() <= w && b.y() + b.height() <= height);
-                assertTrue(b.x() + b.width() <= left || b.x() >= right);
+                assertTrue(b.x() + b.width() <= left || (b.columns() == 3 && b.x() == 3));
                 for (int i = 0; i < b.capacity(); i++) {
                     assertEquals(i, b.cell(b.cellX(i), b.cellY(i)));
                     assertEquals(i, b.cell(b.cellX(i) + 17.99, b.cellY(i) + 17.99));
@@ -39,25 +37,6 @@ class CatalogueLayoutTest {
                 }
             }
         }
-    }
-
-    @Test void foldLeavesOnlyAReopenableHeaderAndKeepsTheSameTarget() {
-        for (int cols = 3; cols <= 9; cols++) {
-            var b = new CatalogueLayout(12, 36, cols, 5);
-            int x = b.x() + b.width() - 28, y = b.y() + 10;
-            assertEquals(FOLD, b.hit(x, y));
-            var folded = b.fold();
-            assertTrue(folded.collapsed());
-            assertFalse(folded.tab());
-            assertEquals(0, folded.capacity());
-            assertEquals(FOLD, folded.hit(x, y));
-            assertEquals(FOLD, folded.hit(b.x() + 8, y));
-            assertEquals(OUTSIDE, folded.hit(b.cellX(0), b.cellY(0)));
-            assertEquals(-1, folded.cell(b.cellX(0), b.cellY(0)));
-            assertEquals(-1, folded.filter(b.filterX(0), b.filterY(0)));
-        }
-        var tab = new CatalogueLayout(10, 12, 0, 0);
-        assertEquals(BOOK, tab.fold().hit(12, 14));
     }
 
     @Test void searchButtonsAndGuttersNeverCountAsItems() {

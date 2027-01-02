@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 17:33 MST, by codex-mcp-client: Fence joinery #3819 landed locally in 279f6c656c. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 17:56 MST, by codex-mcp-client: Recipes and Nearby tabs now flank the nameplate and open independent outer panels. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -82,7 +82,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **2027-01-01 · [Multiblock Plans](docs/progression/advancements.md#multiblock-plans) · [#3793](https://github.com/cybersicilian/exilecraft/issues/3793).** Landfall teaches the Sifter in three steps. All 11 acts suggest a build. The Ledger links 85 entries to 57 families, with separate builder and operator credit. All 71 advancement tests passed. Java syntax checked only. Check the linked plans and return path in the next combined build.
 
-**2027-01-01 · Inventory Recipes · [#3862](https://github.com/cybersicilian/exilecraft/issues/3862).** Nearby sits under cosmetics, reserving backpack settings. It shares the Ledger query syntax and six filters with Recipes, with independent selections and marked items. Fold Recipes to pause slot dimming. Click its header or press Ctrl/Command + F to restore. All methods and stations remain visible before discovery. Crafting gates and deferred JEI are unchanged. Focused Java 21 compilation and 63 offline tests passed. Live checks remain with the #3838 release owner.
+**2027-01-01 · Inventory Recipes · [#3862](https://github.com/cybersicilian/exilecraft/issues/3862).** Recipes and Nearby flank the nameplate and independently open the outer left and outer right panels. Both start closed and remember choices until disconnect. Narrow windows use edge overlays below the tabs. Searches and filters remain independent. Ctrl/Command + F opens Recipes. Undiscovered methods and stations remain visible, with crafting gates and deferred JEI unchanged. Focused Java 21 compilation and 64 offline tests passed. Live checks remain with the #3838 release owner.
 
 **2027-01-01 · Tinkers [#3860](https://github.com/cybersicilian/exilecraft/issues/3860).** `1368ece9e` and `e15b0e32eb` bring the anvil to 86 outlines. [Hand Filing](tools/wiki/guides/06-forging.md#hand-filing) covers GTNH stock and fittings. Eight offline tests passed. No pack build or gameplay check. #3838 hold.
 
@@ -292,7 +292,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3861](https://github.com/cybersicilian/exilecraft/issues/3861) — Run Dressing, Bloomery, Lab, Gas Wash and Dissolving Plant GameTests in the private #3838 queue. Confirm old stock recovery and physical handoffs using the issue checklist.
 
-- [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Verify both inventories at different GUI scales, Nearby filters and world highlights, backpack tabs, stack transfers, Recipes fold and focus, fresh-character methods, late JEI, hand autofill, station overflow and first-open performance.
+- [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Check nameplate tabs on both inventories at different GUI scales, long names, narrow overlays, transfers, highlights, keyboard focus and filter persistence. Verify fresh-character methods, late JEI, hand autofill, station overflow and first-open performance.
 
 - [#3860](https://github.com/cybersicilian/exilecraft/issues/3860) — Run `gearPoursUseOneRecipeAndNeedFinishing` and check live Create transfers. Compare vise and shop yields, reject soft steel, check iron Plate Shield assembly and bore a steel barrel.
 
@@ -515,6 +515,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 17:56 MST** · codex-mcp-client · `h-4f6972` — Recipes and Nearby tabs now flank the nameplate and open independent outer panels. **Next:** Verify #3862 with the #3838 release owner at multiple GUI scales, including backpack tabs, focus, transfers, highlights and recipe methods.
 - **2027-01-01 17:33 MST** · codex-mcp-client · `h-75c087` — Fence joinery #3819 landed locally in 279f6c656c. **Next:** Under #3819 rerun ~/.local/bin/agent-check -- python3 -B /Users/iancaltabiano/Documents/Codex/2027-01-01/ap/work/test_fences.py when capacity opens.
 - **2027-01-01 17:28 MST** · codex-mcp-client · `h-3c1c42` — Storage cleanup verified 2318005521d935d8fd55396f5e5b6345bb8b1f8c on local and upstream main. **Next:** The original checkpoint notes and relay history are retained.
 - **2027-01-01 17:27 MST** · codex-mcp-client · `h-254634` — Storage cleanup verified 7134a131ce4bfe51faecef064ee075f42dd4f52e on local and upstream main. **Next:** The original checkpoint notes and relay history are retained.

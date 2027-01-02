@@ -1,25 +1,18 @@
 package com.cybersicilian.exile_core.storage.nearby.client;
 
 import com.cybersicilian.exile_core.ledger.client.InventoryFilters;
-import com.cybersicilian.exile_core.ui.client.InventoryViews.Shelf;
-import com.cybersicilian.exile_core.vanity.VanityLayout;
+import com.cybersicilian.exile_core.ui.client.PanelGrid;
 
-/** One geometry for drawing, scrolling and hit testing. The backpack reserves its settings rail in the shelf. */
+/** The outer right rail, past cosmetics and backpack controls. Use the screen edge on narrow windows. */
 record NearbyLayout(int x, int y, int width, int rows) {
-    static final int CELL = 18, GRID = 46, FOOT = 20;
-    private static final int GAP = 2;
-    static NearbyLayout fit(int width, int height, int right, int top, Shelf shelf) {
-        if (shelf != null) {
-            int y = shelf.y() + GAP;
-            int rows = Math.min(6, (height - GAP - y - GRID - FOOT) / CELL);
-            if (rows > 0 && y >= 0 && shelf.x() + VanityLayout.STRIP_WIDTH <= width) {
-                return new NearbyLayout(shelf.x(), y, VanityLayout.STRIP_WIDTH, rows);
-            }
-        }
-        // Vanilla has no strip. A very short window can also have more room alongside than below.
-        int rows = Math.min(6, (height - 2 * GAP - GRID - FOOT) / CELL);
-        if (rows < 1 || right + GAP + 104 > width) return null;
-        return new NearbyLayout(right + GAP, Math.clamp(top + 2, GAP, height - GAP - GRID - FOOT - rows * CELL), 104, rows);
+    static final int CELL = PanelGrid.CELL, GRID = PanelGrid.FILTER_Y + CELL + 2, FOOT = PanelGrid.FOOT;
+    private static final int GAP = PanelGrid.GAP;
+
+    static NearbyLayout fit(int width, int height, int right, int top, int bottom) {
+        int room = width - right - 2 * GAP;
+        int w = room >= 120 ? 120 : room >= 104 ? 104 : 89;
+        var fit = PanelGrid.fit(height, top, bottom, GRID, room < w);
+        return fit == null ? null : new NearbyLayout(Math.min(right + GAP, width - GAP - w), fit.y(), w, fit.rows());
     }
 
     int columns() { return (width - 12) / CELL; }
@@ -28,8 +21,8 @@ record NearbyLayout(int x, int y, int width, int rows) {
     int gridY() { return y + GRID; }
     int buttonY() { return y + height() - 18; }
     int filterSize() { return (width - 10) / InventoryFilters.COUNT; }
-    int filterX(int i) { return x + 5 + i * filterSize(); }
-    int filterY() { return y + 31; }
+    int filterX(int i) { return x + (width - InventoryFilters.COUNT * filterSize()) / 2 + i * filterSize(); }
+    int filterY() { return y + PanelGrid.FILTER_Y; }
     int totalRows(int count) { return Math.ceilDiv(count, columns()); }
     int clamp(int scroll, int count) { return Math.clamp(scroll, 0, Math.max(0, totalRows(count) - rows)); }
 
@@ -37,10 +30,10 @@ record NearbyLayout(int x, int y, int width, int rows) {
         return mx >= x && mx < x + width && my >= y && my < y + height();
     }
     boolean star(double mx, double my) {
-        return contains(mx, my) && my < y + 16 && mx >= x + width - 20;
+        return contains(mx, my) && my < y + 18 && mx >= x + width - 20;
     }
     boolean search(double mx, double my) {
-        return contains(mx, my) && my >= y + 16 && my < y + 30;
+        return contains(mx, my) && my >= y + 18 && my < y + PanelGrid.FILTER_Y - 1;
     }
     boolean clear(double mx, double my) {
         return search(mx, my) && mx >= x + width - 18;
