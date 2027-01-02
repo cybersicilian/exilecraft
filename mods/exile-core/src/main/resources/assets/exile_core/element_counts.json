@@ -4189,6 +4189,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:angry_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:angry_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -4323,6 +4331,25 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:anguished_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:anguished_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
+  "chipped:antique_hay_block": {
+    "C": "4644",
+    "H": "7956",
+    "O": "3816",
+    "N": "144",
+    "S": "117"
   },
   "chipped:arched_black_stained_glass_pane_pillar": {
     "Si": "256",
@@ -4491,10 +4518,35 @@
     "Si": "1024",
     "O": "2048"
   },
+  "chipped:autumnkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:bad_time_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:bad_time_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
   "chipped:bamboo_barrel": {
     "C": "2688",
     "H": "4480",
     "O": "2240"
+  },
+  "chipped:bamboo_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
   },
   "chipped:bamboo_planks_fine_mosaic": {
     "C": "384",
@@ -5292,6 +5344,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:blank_magma_block_carving": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:blank_mossy_cobblestone_carving": {
     "Si": "1280",
     "O": "3584",
@@ -5648,6 +5708,13 @@
     "Al": "128",
     "Ca": "128"
   },
+  "chipped:blue_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
+  },
   "chipped:blue_glazed_terracotta_pillar_sides": {
     "Al": "1024",
     "Si": "1024",
@@ -5882,6 +5949,18 @@
     "Al": "128",
     "Ca": "128"
   },
+  "chipped:boo_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:boo_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
   "chipped:bordered_amethyst_block": {
     "Si": "4096",
     "O": "8192",
@@ -6011,6 +6090,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:bordered_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:bordered_mossy_cobblestone": {
     "Si": "1280",
@@ -6424,6 +6511,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:brick_bordered_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:brick_bordered_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -6650,6 +6745,12 @@
     "N": "8",
     "S": "2"
   },
+  "chipped:bright_melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
+  },
   "chipped:broken_cobweb": {
     "N": "144",
     "H": "3888",
@@ -6686,6 +6787,13 @@
     "Al": "128",
     "Ca": "128"
   },
+  "chipped:brown_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
+  },
   "chipped:brown_glazed_terracotta_pillar_sides": {
     "Al": "1024",
     "Si": "1024",
@@ -6705,6 +6813,30 @@
     "Al": "1024",
     "Si": "1024",
     "O": "4096"
+  },
+  "chipped:brown_mushroom_bulb": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:brown_mushroom_bushel": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:brown_mushroom_cluster": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:brown_mushroom_trio": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:brown_terracotta_bricks": {
     "Al": "1024",
@@ -6731,10 +6863,22 @@
     "Si": "1024",
     "O": "4096"
   },
+  "chipped:bulbed_brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:bulbed_glowstone": {
     "Ca": "640",
     "P": "384",
     "Px": "128"
+  },
+  "chipped:bulbed_red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:bundled_acacia_log": {
     "C": "2400",
@@ -6847,6 +6991,13 @@
     "C": "960",
     "O": "1088",
     "S": "224"
+  },
+  "chipped:bundled_hay_block": {
+    "C": "4644",
+    "H": "7956",
+    "O": "3816",
+    "N": "144",
+    "S": "117"
   },
   "chipped:bundled_jungle_log": {
     "C": "2400",
@@ -7021,6 +7172,12 @@
     "H": "80",
     "O": "40"
   },
+  "chipped:button_brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:button_mud": {
     "Si": "128",
     "O": "512",
@@ -7047,6 +7204,12 @@
     "N": "32",
     "P": "16",
     "K": "16"
+  },
+  "chipped:button_red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:calcite_bricks": {
     "Ca": "1024",
@@ -7207,6 +7370,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:carved_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:carved_mangrove_planks": {
     "C": "384",
@@ -7685,6 +7856,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:checkered_magma_block_tiles": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:checkered_mangrove_trapdoor": {
     "C": "1152",
@@ -8424,6 +8603,18 @@
     "Si": "256",
     "O": "512"
   },
+  "chipped:clustered_brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:clustered_red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:coal_barrel": {
     "C": "2688",
     "H": "4480",
@@ -8574,6 +8765,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:cobbled_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:cobbled_mossy_cobblestone": {
     "Si": "1280",
@@ -8787,6 +8986,13 @@
     "O": "960",
     "N": "24",
     "S": "6"
+  },
+  "chipped:compact_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
   },
   "chipped:copper_barrel": {
     "C": "2688",
@@ -9300,6 +9506,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:cracked_disordered_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:cracked_disordered_mossy_cobblestone_bricks": {
     "Si": "1280",
     "O": "3584",
@@ -9542,6 +9756,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:cracked_flat_magma_block_tiles": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:cracked_flat_mossy_cobblestone_tiles": {
     "Si": "1280",
     "O": "3584",
@@ -9672,6 +9894,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:cracked_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:cracked_mossy_cobblestone_bricks": {
     "Si": "1280",
@@ -10277,6 +10507,14 @@
     "Al": "128",
     "Ca": "128"
   },
+  "chipped:creeper_magma_block_carving": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:creeper_mossy_cobblestone_carving": {
     "Si": "1280",
     "O": "3584",
@@ -10448,6 +10686,18 @@
     "Al": "128",
     "Ca": "128"
   },
+  "chipped:creepy_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:creepy_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
   "chipped:crimson_barrel": {
     "C": "2688",
     "H": "4480",
@@ -10457,6 +10707,13 @@
     "C": "2688",
     "H": "4480",
     "O": "2240"
+  },
+  "chipped:crimson_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
   },
   "chipped:crimson_planks_mosaic": {
     "C": "384",
@@ -11116,6 +11373,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:crying_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:crying_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -11720,6 +11985,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:curly_magma_block_pillar": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:curly_mossy_cobblestone_pillar": {
     "Si": "1280",
     "O": "3584",
@@ -12021,6 +12294,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:cut_blank_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:cut_blank_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -12299,6 +12580,14 @@
     "Al": "1024",
     "Si": "1024",
     "O": "4096"
+  },
+  "chipped:cut_magma_block_column": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:cut_mangrove_planks": {
     "C": "384",
@@ -12641,6 +12930,12 @@
     "C": "144",
     "N": "72"
   },
+  "chipped:dark_melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
+  },
   "chipped:dark_oak_crate": {
     "C": "2688",
     "H": "4480",
@@ -12933,6 +13228,13 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:detailed_hay_block": {
+    "C": "4644",
+    "H": "7956",
+    "O": "3816",
+    "N": "144",
+    "S": "117"
+  },
   "chipped:detailed_jungle_planks": {
     "C": "384",
     "H": "640",
@@ -12959,6 +13261,24 @@
     "O": "320",
     "N": "8",
     "S": "2"
+  },
+  "chipped:devious_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:devious_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
+  "chipped:dewkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:diagonal_acacia_planks": {
     "C": "384",
@@ -13192,11 +13512,29 @@
     "P": "16",
     "K": "16"
   },
+  "chipped:dirty_dewkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:dirty_goldkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:dirty_gravel": {
     "Si": "1280",
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:dirty_rosekin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:distorted_acacia_trapdoor": {
     "C": "1152",
@@ -13252,6 +13590,12 @@
     "C": "304",
     "H": "80",
     "O": "40"
+  },
+  "chipped:double_brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:double_herringbone_acacia_planks": {
     "C": "384",
@@ -13345,6 +13689,12 @@
     "N": "32",
     "P": "16",
     "K": "16"
+  },
+  "chipped:double_red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:double_roped_bone_block": {
     "Ca": "1440",
@@ -13569,6 +13919,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:duh_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:duh_mossy_cobblestone": {
     "Si": "1280",
@@ -13901,6 +14259,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:edged_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:edged_mossy_cobblestone_bricks": {
     "Si": "1280",
     "O": "3584",
@@ -14215,6 +14581,42 @@
     "N": "8",
     "S": "2"
   },
+  "chipped:end_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:end_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
+  "chipped:end_pumpkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:end_pumpkin_purple": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:end_purple_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:end_purple_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
   "chipped:end_stone_bricks": {
     "Si": "1280",
     "O": "3584",
@@ -14405,6 +14807,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:engraved_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:engraved_mossy_cobblestone": {
     "Si": "1280",
@@ -14694,6 +15104,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:eroded_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:eroded_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -14925,6 +15343,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:etched_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:etched_mossy_cobblestone_bricks": {
     "Si": "1280",
@@ -15425,6 +15851,13 @@
     "Si": "256",
     "O": "512"
   },
+  "chipped:fertile_hay_block": {
+    "C": "4644",
+    "H": "7956",
+    "O": "3816",
+    "N": "144",
+    "S": "117"
+  },
   "chipped:fine_acacia_planks": {
     "C": "384",
     "H": "640",
@@ -15593,6 +16026,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:fine_magma_block_pillar": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:fine_mangrove_planks": {
     "C": "384",
@@ -15994,6 +16435,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:flat_magma_block_tiles": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:flat_mossy_cobblestone_tiles": {
     "Si": "1280",
     "O": "3584",
@@ -16281,6 +16730,18 @@
     "N": "8",
     "S": "2"
   },
+  "chipped:franken_brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:franken_red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:fruit_barrel": {
     "C": "2688",
     "H": "4480",
@@ -16489,6 +16950,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:glad_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:glad_mossy_cobblestone": {
     "Si": "1280",
@@ -16783,6 +17252,18 @@
     "O": "960",
     "N": "24",
     "S": "6"
+  },
+  "chipped:golden_melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
+  },
+  "chipped:goldkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:granite_bricks": {
     "Si": "3328",
@@ -17984,6 +18465,18 @@
     "P": "384",
     "Px": "128"
   },
+  "chipped:hooded_brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:hooded_red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:horned_mud": {
     "Si": "128",
     "O": "512",
@@ -18010,6 +18503,18 @@
     "N": "32",
     "P": "16",
     "K": "16"
+  },
+  "chipped:horrified_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:horrified_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:i_sign_stripped_acacia_log": {
     "C": "2352",
@@ -18220,6 +18725,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:inlayed_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:inlayed_mossy_cobblestone": {
     "Si": "1280",
@@ -18560,6 +19073,14 @@
     "Si": "1024",
     "O": "4096"
   },
+  "chipped:inscribed_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:inscribed_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -18791,6 +19312,13 @@
     "H": "4480",
     "O": "2240"
   },
+  "chipped:jungle_hay_block": {
+    "C": "4644",
+    "H": "7956",
+    "O": "3816",
+    "N": "144",
+    "S": "117"
+  },
   "chipped:jungle_planks_mosaic": {
     "C": "384",
     "H": "640",
@@ -18866,6 +19394,12 @@
     "N": "49",
     "S": "49/4"
   },
+  "chipped:kabotchkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:kelp_sand": {
     "Si": "1024",
     "O": "2048"
@@ -18896,6 +19430,18 @@
     "N": "32",
     "P": "16",
     "K": "16"
+  },
+  "chipped:kitty_faced_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:kitty_faced_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:knitted_black_carpet": {
     "N": "128/3",
@@ -19634,6 +20180,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:layed_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:layed_mossy_cobblestone_bricks": {
     "Si": "1280",
     "O": "3584",
@@ -19962,6 +20516,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:leafy_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
   },
   "chipped:leafy_jungle_trapdoor": {
     "C": "1152",
@@ -20365,6 +20926,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:loded_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:loded_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -20686,6 +21255,46 @@
     "Si": "1024",
     "O": "4096"
   },
+  "chipped:magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
+  "chipped:magma_block_mini_tiles": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
+  "chipped:magma_block_pillar": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
+  "chipped:magma_block_pillar_top": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
+  "chipped:magma_block_scales": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:mangrove_brick_barrel": {
     "C": "2688",
     "H": "4480",
@@ -20845,6 +21454,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:massive_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:massive_mossy_cobblestone_bricks": {
     "Si": "1280",
@@ -21051,6 +21668,30 @@
     "C": "448",
     "H": "2240/3",
     "O": "1120/3"
+  },
+  "chipped:micro_brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:micro_red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:mini_brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:mini_red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:mini_tiled_mud": {
     "Si": "128",
@@ -21332,6 +21973,13 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:mossy_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
   },
   "chipped:mossy_ladder": {
     "C": "448",
@@ -21640,10 +22288,28 @@
     "Fe": "512",
     "S": "512"
   },
+  "chipped:nether_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
   "chipped:nether_engraved_glowstone": {
     "Ca": "640",
     "P": "384",
     "Px": "128"
+  },
+  "chipped:nether_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
+  "chipped:nether_pumpkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:netherite_block_panels": {
     "W": "36864",
@@ -21689,6 +22355,13 @@
     "O": "1728",
     "Fe": "128",
     "S": "128"
+  },
+  "chipped:netherwart_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
   },
   "chipped:nice_redstone_lamp": {
     "Hg": "512",
@@ -21954,6 +22627,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:offset_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:offset_mossy_cobblestone_bricks": {
     "Si": "1280",
@@ -22384,6 +23065,14 @@
     "Si": "256",
     "O": "512"
   },
+  "chipped:ornate_magma_block_pillar": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:ornate_mossy_cobblestone_pillar": {
     "Si": "1280",
     "O": "3584",
@@ -22598,6 +23287,12 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:overgrown_autumnkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:overgrown_bamboo_door": {
     "C": "768",
     "H": "1280",
@@ -22687,6 +23382,12 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:overgrown_lumpkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:overgrown_mangrove_door": {
     "C": "768",
     "H": "1280",
@@ -22717,6 +23418,18 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:overgrown_pimpkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:overgrown_pumpkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:overgrown_sand": {
     "Si": "1024",
     "O": "2048"
@@ -22742,6 +23455,18 @@
     "O": "960",
     "N": "24",
     "S": "6"
+  },
+  "chipped:overjoyed_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:overjoyed_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:overlapping_amethyst_block_tiles": {
     "Si": "4096",
@@ -22872,6 +23597,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:overlapping_magma_block_tiles": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:overlapping_mossy_cobblestone_tiles": {
     "Si": "1280",
@@ -23008,6 +23741,18 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:owo_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:owo_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
   "chipped:packed_ice_bricks": {
     "H": "18000",
     "O": "9000"
@@ -23068,6 +23813,13 @@
     "N": "32",
     "P": "16",
     "K": "16"
+  },
+  "chipped:pale_hay_block": {
+    "C": "4644",
+    "H": "7956",
+    "O": "3816",
+    "N": "144",
+    "S": "117"
   },
   "chipped:pancake_mud": {
     "Si": "128",
@@ -23887,6 +24639,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:pillar_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:pillar_mossy_cobblestone_bricks": {
     "Si": "1280",
     "O": "3584",
@@ -23994,6 +24754,12 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:pimpkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:pink_concrete_bricks": {
     "Si": "1152",
@@ -24439,6 +25205,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:polished_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:polished_mangrove_planks": {
     "C": "384",
     "H": "640",
@@ -24829,6 +25603,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:prismal_magma_block_remnants": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:prismal_mossy_cobblestone_remnants": {
     "Si": "1280",
@@ -25772,6 +26554,30 @@
     "Si": "1024",
     "O": "4096"
   },
+  "chipped:red_mushroom_bulb": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:red_mushroom_bushel": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:red_mushroom_cluster": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:red_mushroom_trio": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "chipped:red_nether_bricks_bricks": {
     "C": "768",
     "H": "1280",
@@ -26433,10 +27239,23 @@
     "O": "1088",
     "S": "224"
   },
+  "chipped:rich_hay_block": {
+    "C": "4644",
+    "H": "7956",
+    "O": "3816",
+    "N": "144",
+    "S": "117"
+  },
   "chipped:ringed_mangrove_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:ripe_melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
   },
   "chipped:rope_planked_ladder": {
     "C": "448",
@@ -26455,6 +27274,12 @@
     "C": "448",
     "H": "2240/3",
     "O": "1120/3"
+  },
+  "chipped:rosekin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:rotted_warped_stem": {
     "C": "2400",
@@ -26520,6 +27345,13 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:rough_crimson_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
+  },
   "chipped:rough_crying_obsidian": {
     "Si": "2048",
     "O": "4096",
@@ -26583,6 +27415,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:rough_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:rough_mossy_cobblestone": {
     "Si": "1280",
@@ -26882,6 +27722,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:rounded_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:rounded_mossy_cobblestone_bricks": {
     "Si": "1280",
     "O": "3584",
@@ -27147,6 +27995,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:runic_carved_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:runic_carved_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -27351,6 +28207,12 @@
     "Al": "128",
     "Ca": "128"
   },
+  "chipped:rustic_melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
+  },
   "chipped:sad_amethyst_block": {
     "Si": "4096",
     "O": "8192",
@@ -27480,6 +28342,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:sad_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:sad_mossy_cobblestone": {
     "Si": "1280",
@@ -27745,6 +28615,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:sanded_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:sanded_mossy_cobblestone": {
     "Si": "1280",
@@ -28440,6 +29318,13 @@
     "N": "50",
     "S": "25/2"
   },
+  "chipped:shroomy_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
+  },
   "chipped:shrunken_black_glazed_terracotta": {
     "Al": "1024",
     "Si": "1024",
@@ -28660,6 +29545,18 @@
     "N": "49",
     "S": "49/4"
   },
+  "chipped:silly_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:silly_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
   "chipped:simple_amethyst_block_pillar": {
     "Si": "4096",
     "O": "8192",
@@ -28789,6 +29686,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:simple_magma_block_pillar": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:simple_mossy_cobblestone_pillar": {
     "Si": "1280",
@@ -29039,6 +29944,18 @@
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:slight_smile_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:slight_smile_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:slotted_acacia_trapdoor": {
     "C": "1152",
@@ -29375,6 +30292,14 @@
     "Si": "1024",
     "O": "4096"
   },
+  "chipped:small_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:small_mossy_cobblestone_bricks": {
     "Si": "1280",
     "O": "3584",
@@ -29592,6 +30517,18 @@
     "Al": "1024",
     "Si": "1024",
     "O": "4096"
+  },
+  "chipped:smiling_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:smiling_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:smooth_acacia_planks": {
     "C": "384",
@@ -29940,6 +30877,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:smooth_inlayed_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:smooth_inlayed_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -30084,6 +31029,14 @@
     "O": "2816",
     "Al": "128",
     "Ca": "128"
+  },
+  "chipped:smooth_magma_block_column": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:smooth_mangrove_planks": {
     "C": "384",
@@ -30365,6 +31318,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:smooth_ringed_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:smooth_ringed_mossy_cobblestone": {
     "Si": "1280",
@@ -30719,6 +31680,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:smoothed_double_inlayed_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:smoothed_double_inlayed_mossy_cobblestone": {
     "Si": "1280",
@@ -31294,6 +32263,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:spider_magma_block_carving": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:spider_mossy_cobblestone_carving": {
     "Si": "1280",
     "O": "3584",
@@ -31586,6 +32563,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:spiraled_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:spiraled_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -31689,6 +32674,18 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:spooky_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:spooky_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:spruce_barrel": {
     "C": "2688",
@@ -31863,6 +32860,18 @@
   "chipped:square_yellow_stained_glass_pane": {
     "Si": "256",
     "O": "512"
+  },
+  "chipped:squished_cute_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:squished_cute_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:stacked_acacia_planks": {
     "C": "384",
@@ -32107,6 +33116,14 @@
     "O": "2816",
     "Al": "128",
     "Ca": "128"
+  },
+  "chipped:stacked_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:stacked_mangrove_planks": {
     "C": "384",
@@ -32580,6 +33597,12 @@
     "N": "49",
     "S": "49/4"
   },
+  "chipped:sticky_melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
+  },
   "chipped:stone_mini_tiles": {
     "Si": "1280",
     "O": "3584",
@@ -33047,6 +34070,19 @@
   "chipped:sturdy_iron_bars": {
     "Fe": "1024/3"
   },
+  "chipped:sugarcane_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
+  },
+  "chipped:sunny_melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
+  },
   "chipped:supported_acacia_door": {
     "C": "768",
     "H": "1280",
@@ -33120,6 +34156,12 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:suspicious_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
   "chipped:suspicious_cherry_trapdoor": {
     "C": "1152",
     "H": "1920",
@@ -33130,6 +34172,12 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:suspicious_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:suspicious_jungle_trapdoor": {
     "C": "1152",
@@ -33157,6 +34205,25 @@
     "O": "960",
     "N": "24",
     "S": "6"
+  },
+  "chipped:swampy_hay_block": {
+    "C": "4644",
+    "H": "7956",
+    "O": "3816",
+    "N": "144",
+    "S": "117"
+  },
+  "chipped:swampy_melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
+  },
+  "chipped:sweet_melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
   },
   "chipped:symbol_mud": {
     "Si": "128",
@@ -33388,6 +34455,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:thick_inlayed_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:thick_inlayed_mossy_cobblestone": {
     "Si": "1280",
@@ -33955,6 +35030,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:tiled_bordered_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:tiled_bordered_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -34506,6 +35589,22 @@
     "C": "960",
     "O": "1088",
     "S": "224"
+  },
+  "chipped:tiled_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
+  "chipped:tiled_magma_block_column": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:tiled_mangrove_planks": {
     "C": "384",
@@ -35118,6 +36217,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:tiny_brick_bordered_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:tiny_brick_bordered_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -35576,6 +36683,22 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:tiny_layered_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
+  "chipped:tiny_layered_magma_block_slabs": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:tiny_layered_mossy_cobblestone_bricks": {
     "Si": "1280",
     "O": "3584",
@@ -35819,6 +36942,14 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:tiny_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:tiny_mossy_cobblestone_bricks": {
     "Si": "1280",
     "O": "3584",
@@ -35938,6 +37069,18 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:tiny_smug_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:tiny_smug_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
   "chipped:tiny_snow_block_bricks": {
     "H": "2000",
     "O": "1000"
@@ -35953,6 +37096,18 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:traditional_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:traditional_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:triangular_black_terracotta": {
     "Al": "1024",
@@ -36385,6 +37540,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:trodden_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:trodden_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -36493,6 +37656,12 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:tropics_melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
+  },
   "chipped:tuff_bricks": {
     "Si": "1280",
     "O": "3584",
@@ -36588,6 +37757,18 @@
     "O": "960",
     "N": "24",
     "S": "6"
+  },
+  "chipped:umbrella_brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:umbrella_red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:unamused_amethyst_block": {
     "Si": "4096",
@@ -36718,6 +37899,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:unamused_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:unamused_mossy_cobblestone": {
     "Si": "1280",
@@ -36853,6 +38042,18 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:upside_down_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:upside_down_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:varnished_barrel": {
     "C": "2688",
@@ -37078,6 +38279,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:vertical_cut_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:vertical_cut_mossy_cobblestone": {
     "Si": "1280",
@@ -37348,6 +38557,14 @@
     "Si": "3456",
     "O": "13824",
     "S": "1152"
+  },
+  "chipped:vertical_disordered_magma_block_bricks": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
   },
   "chipped:vertical_disordered_mossy_cobblestone_bricks": {
     "Si": "1280",
@@ -37907,6 +39124,13 @@
     "H": "80",
     "O": "40"
   },
+  "chipped:wart_dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
+  },
   "chipped:warted_acacia_trapdoor": {
     "C": "1152",
     "H": "1920",
@@ -38170,6 +39394,14 @@
     "O": "13824",
     "S": "1152"
   },
+  "chipped:weathered_magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
   "chipped:weathered_mossy_cobblestone": {
     "Si": "1280",
     "O": "3584",
@@ -38428,6 +39660,18 @@
     "Al": "1024",
     "Si": "1024",
     "O": "4096"
+  },
+  "chipped:wicked_brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "chipped:wicked_red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "chipped:wickered_acacia_planks": {
     "C": "384",
@@ -38708,6 +39952,18 @@
     "C": "960",
     "O": "1088",
     "S": "224"
+  },
+  "chipped:wide_eyed_carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
+  },
+  "chipped:wide_eyed_jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
   },
   "chipped:wide_lantern": {
     "Fe": "8192/9",
@@ -39725,8 +40981,34 @@
   "create:copper_sheet": {
     "Cu": "1024"
   },
+  "create:dough": {
+    "C": "156",
+    "H": "268",
+    "O": "128",
+    "N": "4",
+    "S": "4"
+  },
+  "create:honey_bucket": {
+    "Fe": "3072",
+    "C": "1152",
+    "H": "2624",
+    "O": "1312"
+  },
+  "create:honeyed_apple": {
+    "C": "480",
+    "H": "1104",
+    "O": "552",
+    "N": "8"
+  },
   "create:iron_sheet": {
     "Fe": "1024"
+  },
+  "create:wheat_flour": {
+    "C": "156",
+    "H": "268",
+    "O": "128",
+    "N": "4",
+    "S": "4"
   },
   "create:zinc_block": {
     "Zn": "9216"
@@ -66859,6 +68141,34 @@
   "fluid/chemlib:xenon": {
     "Xe": "1"
   },
+  "fluid/create:flowing_honey": {
+    "C": "144/125",
+    "H": "328/125",
+    "O": "164/125"
+  },
+  "fluid/create:honey": {
+    "C": "144/125",
+    "H": "328/125",
+    "O": "164/125"
+  },
+  "fluid/minecraft:flowing_milk": {
+    "C": "3/25",
+    "H": "254/125",
+    "O": "253/250",
+    "N": "1/125",
+    "P": "1/500",
+    "S": "1/125",
+    "Ca": "3/1000"
+  },
+  "fluid/minecraft:milk": {
+    "C": "3/25",
+    "H": "254/125",
+    "O": "253/250",
+    "N": "1/125",
+    "P": "1/500",
+    "S": "1/125",
+    "Ca": "3/1000"
+  },
   "fluid/minecraft:water": {
     "H": "2",
     "O": "1"
@@ -67577,6 +68887,12 @@
   "minecraft:anvil": {
     "Fe": "31744"
   },
+  "minecraft:apple": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "minecraft:archer_pottery_sherd": {
     "Al": "256",
     "Si": "256",
@@ -67594,6 +68910,12 @@
     "N": "24",
     "Mg": "4",
     "Ca": "24"
+  },
+  "minecraft:baked_potato": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "minecraft:bamboo": {
     "C": "96",
@@ -67717,6 +69039,14 @@
     "Fe": "256",
     "Mg": "256"
   },
+  "minecraft:beef": {
+    "C": "192",
+    "H": "576",
+    "O": "224",
+    "N": "48",
+    "P": "4",
+    "S": "4"
+  },
   "minecraft:beetroot": {
     "C": "384",
     "H": "640",
@@ -67732,6 +69062,15 @@
     "O": "40",
     "N": "4",
     "S": "1"
+  },
+  "minecraft:beetroot_soup": {
+    "C": "2592",
+    "H": "4320",
+    "O": "2544",
+    "N": "144",
+    "Mg": "24",
+    "Ca": "144",
+    "S": "24"
   },
   "minecraft:birch_boat": {
     "C": "1920",
@@ -68058,6 +69397,13 @@
     "H": "480",
     "O": "240"
   },
+  "minecraft:bread": {
+    "C": "156",
+    "H": "268",
+    "O": "128",
+    "N": "4",
+    "S": "4"
+  },
   "minecraft:breeze_rod": {
     "Rs": "64",
     "N": "512",
@@ -68151,6 +69497,12 @@
     "Si": "1024",
     "O": "4096"
   },
+  "minecraft:brown_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "minecraft:brown_stained_glass": {
     "Si": "1024",
     "O": "2048"
@@ -68187,6 +69539,15 @@
     "Mg": "4",
     "Ca": "24"
   },
+  "minecraft:cake": {
+    "C": "2228",
+    "H": "9420",
+    "O": "4612",
+    "N": "96",
+    "S": "67",
+    "Ca": "41",
+    "P": "10"
+  },
   "minecraft:calcite": {
     "Ca": "1024",
     "C": "1024",
@@ -68198,6 +69559,25 @@
     "O": "304",
     "N": "16",
     "S": "56"
+  },
+  "minecraft:carrot": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "minecraft:carrot_on_a_stick": {
+    "C": "1248",
+    "H": "2272",
+    "O": "1248",
+    "N": "40",
+    "S": "112"
+  },
+  "minecraft:carved_pumpkin": {
+    "C": "96",
+    "H": "224",
+    "O": "112",
+    "N": "4"
   },
   "minecraft:cauldron": {
     "Fe": "7168"
@@ -68315,6 +69695,14 @@
     "C": "3072",
     "H": "5120",
     "O": "2560"
+  },
+  "minecraft:chicken": {
+    "C": "192",
+    "H": "576",
+    "O": "224",
+    "N": "48",
+    "P": "4",
+    "S": "4"
   },
   "minecraft:chiseled_copper": {
     "Cu": "2304"
@@ -68477,10 +69865,84 @@
     "Mg": "4",
     "Ca": "24"
   },
+  "minecraft:cod": {
+    "C": "192",
+    "H": "576",
+    "O": "224",
+    "N": "48",
+    "P": "4",
+    "S": "4"
+  },
   "minecraft:composter": {
     "C": "1344",
     "H": "2240",
     "O": "1120"
+  },
+  "minecraft:cooked_beef": {
+    "C": "192",
+    "H": "320",
+    "O": "96",
+    "N": "48",
+    "P": "4",
+    "S": "4"
+  },
+  "minecraft:cooked_chicken": {
+    "C": "192",
+    "H": "320",
+    "O": "96",
+    "N": "48",
+    "P": "4",
+    "S": "4"
+  },
+  "minecraft:cooked_cod": {
+    "C": "192",
+    "H": "320",
+    "O": "96",
+    "N": "48",
+    "P": "4",
+    "S": "4"
+  },
+  "minecraft:cooked_mutton": {
+    "C": "192",
+    "H": "320",
+    "O": "96",
+    "N": "48",
+    "P": "4",
+    "S": "4"
+  },
+  "minecraft:cooked_porkchop": {
+    "C": "192",
+    "H": "320",
+    "O": "96",
+    "N": "48",
+    "P": "4",
+    "S": "4"
+  },
+  "minecraft:cooked_rabbit": {
+    "C": "192",
+    "H": "320",
+    "O": "96",
+    "N": "48",
+    "P": "4",
+    "S": "4",
+    "Nl": "4"
+  },
+  "minecraft:cooked_salmon": {
+    "C": "192",
+    "H": "320",
+    "O": "96",
+    "N": "48",
+    "P": "4",
+    "S": "4"
+  },
+  "minecraft:cookie": {
+    "C": "177",
+    "H": "301",
+    "O": "154",
+    "N": "7",
+    "S": "13/4",
+    "Mg": "1/2",
+    "Ca": "3"
   },
   "minecraft:copper_block": {
     "Cu": "9216"
@@ -68978,6 +70440,20 @@
     "P": "16",
     "K": "16"
   },
+  "minecraft:dried_kelp": {
+    "C": "96",
+    "H": "160",
+    "O": "80",
+    "N": "8",
+    "Mg": "2"
+  },
+  "minecraft:dried_kelp_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "72",
+    "Mg": "18"
+  },
   "minecraft:dripstone_block": {
     "Ca": "1024",
     "C": "1024",
@@ -68987,6 +70463,15 @@
     "C": "458752",
     "Si": "4096",
     "O": "8192"
+  },
+  "minecraft:egg": {
+    "C": "128",
+    "H": "320",
+    "O": "128",
+    "N": "24",
+    "Ca": "32",
+    "P": "4",
+    "S": "4"
   },
   "minecraft:emerald": {
     "Be": "768",
@@ -69125,6 +70610,13 @@
     "Si": "256",
     "O": "512"
   },
+  "minecraft:glistering_melon_slice": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8",
+    "Au": "65536/9"
+  },
   "minecraft:glowstone": {
     "Ca": "640",
     "P": "384",
@@ -69144,6 +70636,13 @@
   "minecraft:gold_nugget": {
     "Au": "8192/9"
   },
+  "minecraft:golden_apple": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8",
+    "Au": "65536"
+  },
   "minecraft:golden_axe": {
     "C": "384",
     "H": "640",
@@ -69152,6 +70651,13 @@
   },
   "minecraft:golden_boots": {
     "Au": "32768"
+  },
+  "minecraft:golden_carrot": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8",
+    "Au": "65536/9"
   },
   "minecraft:golden_chestplate": {
     "Au": "65536"
@@ -69372,6 +70878,13 @@
     "Si": "256",
     "O": "1024"
   },
+  "minecraft:hay_block": {
+    "C": "4644",
+    "H": "7956",
+    "O": "3816",
+    "N": "144",
+    "S": "117"
+  },
   "minecraft:heart_pottery_sherd": {
     "Al": "256",
     "Si": "256",
@@ -69387,10 +70900,26 @@
     "W": "1024",
     "Nl": "128"
   },
+  "minecraft:honey_block": {
+    "C": "1152",
+    "H": "2624",
+    "O": "1312"
+  },
+  "minecraft:honey_bottle": {
+    "Si": "1024",
+    "O": "2376",
+    "C": "288",
+    "H": "656"
+  },
   "minecraft:honeycomb": {
     "C": "736",
     "H": "1472",
     "O": "32"
+  },
+  "minecraft:honeycomb_block": {
+    "C": "2944",
+    "H": "5888",
+    "O": "128"
   },
   "minecraft:hopper": {
     "C": "3072",
@@ -69489,6 +71018,12 @@
     "N": "128",
     "S": "8"
   },
+  "minecraft:jack_o_lantern": {
+    "C": "400",
+    "H": "304",
+    "O": "152",
+    "N": "4"
+  },
   "minecraft:jungle_boat": {
     "C": "1920",
     "H": "3200",
@@ -69565,6 +71100,13 @@
     "H": "4000",
     "O": "2000"
   },
+  "minecraft:kelp": {
+    "C": "96",
+    "H": "288",
+    "O": "144",
+    "N": "8",
+    "Mg": "2"
+  },
   "minecraft:ladder": {
     "C": "448",
     "H": "2240/3",
@@ -69600,6 +71142,13 @@
     "Mg": "8",
     "Ca": "48",
     "S": "8"
+  },
+  "minecraft:lead": {
+    "C": "558",
+    "H": "998",
+    "O": "608",
+    "N": "34",
+    "S": "114"
   },
   "minecraft:leather": {
     "C": "512",
@@ -69970,6 +71519,22 @@
     "O": "1088",
     "S": "224"
   },
+  "minecraft:magma_block": {
+    "C": "624",
+    "H": "1072",
+    "O": "512",
+    "N": "16",
+    "S": "528",
+    "Py": "64"
+  },
+  "minecraft:magma_cream": {
+    "C": "156",
+    "H": "268",
+    "O": "128",
+    "N": "4",
+    "S": "132",
+    "Py": "16"
+  },
   "minecraft:mangrove_boat": {
     "C": "1920",
     "H": "3200",
@@ -70045,6 +71610,34 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "minecraft:melon": {
+    "C": "1728",
+    "H": "4032",
+    "O": "2016",
+    "N": "72"
+  },
+  "minecraft:melon_seeds": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "minecraft:melon_slice": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "minecraft:milk_bucket": {
+    "Fe": "3072",
+    "C": "120",
+    "H": "2032",
+    "O": "1012",
+    "N": "8",
+    "P": "2",
+    "S": "8",
+    "Ca": "3"
   },
   "minecraft:minecart": {
     "Fe": "5120"
@@ -70151,6 +71744,20 @@
     "N": "32",
     "P": "16",
     "K": "16"
+  },
+  "minecraft:mushroom_stew": {
+    "C": "672",
+    "H": "1376",
+    "O": "688",
+    "N": "16"
+  },
+  "minecraft:mutton": {
+    "C": "192",
+    "H": "576",
+    "O": "224",
+    "N": "48",
+    "P": "4",
+    "S": "4"
   },
   "minecraft:nether_brick": {
     "Si": "768",
@@ -70821,6 +72428,20 @@
     "Mg": "4",
     "Ca": "24"
   },
+  "minecraft:porkchop": {
+    "C": "192",
+    "H": "576",
+    "O": "224",
+    "N": "48",
+    "P": "4",
+    "S": "4"
+  },
+  "minecraft:potato": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
   "minecraft:prismarine": {
     "Si": "1024",
     "O": "2048",
@@ -70865,6 +72486,27 @@
     "Al": "256",
     "Si": "256",
     "O": "1024"
+  },
+  "minecraft:pumpkin": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
+  },
+  "minecraft:pumpkin_pie": {
+    "C": "416",
+    "H": "944",
+    "O": "440",
+    "N": "32",
+    "Ca": "32",
+    "P": "4",
+    "S": "4"
+  },
+  "minecraft:pumpkin_seeds": {
+    "C": "24",
+    "H": "56",
+    "O": "28",
+    "N": "1"
   },
   "minecraft:purple_banner": {
     "C": "5952",
@@ -70993,12 +72635,30 @@
     "Si": "4096",
     "O": "8192"
   },
+  "minecraft:rabbit": {
+    "C": "192",
+    "H": "576",
+    "O": "224",
+    "N": "48",
+    "P": "4",
+    "S": "4",
+    "Nl": "4"
+  },
   "minecraft:rabbit_hide": {
     "C": "128",
     "H": "192",
     "O": "48",
     "N": "32",
     "S": "2"
+  },
+  "minecraft:rabbit_stew": {
+    "C": "1056",
+    "H": "2144",
+    "O": "1008",
+    "N": "72",
+    "P": "4",
+    "S": "4",
+    "Nl": "4"
   },
   "minecraft:raiser_armor_trim_smithing_template": {
     "C": "458752",
@@ -71081,6 +72741,12 @@
     "Al": "1024",
     "Si": "1024",
     "O": "4096"
+  },
+  "minecraft:red_mushroom": {
+    "C": "192",
+    "H": "448",
+    "O": "224",
+    "N": "8"
   },
   "minecraft:red_nether_brick_slab": {
     "C": "384",
@@ -71212,6 +72878,14 @@
     "Mg": "8",
     "Ca": "48"
   },
+  "minecraft:salmon": {
+    "C": "192",
+    "H": "576",
+    "O": "224",
+    "N": "48",
+    "P": "4",
+    "S": "4"
+  },
   "minecraft:sand": {
     "Si": "1024",
     "O": "2048"
@@ -71298,6 +72972,20 @@
     "Al": "256",
     "Si": "256",
     "O": "1024"
+  },
+  "minecraft:slime_ball": {
+    "C": "156",
+    "H": "268",
+    "O": "128",
+    "N": "4",
+    "S": "4"
+  },
+  "minecraft:slime_block": {
+    "C": "1404",
+    "H": "2412",
+    "O": "1152",
+    "N": "36",
+    "S": "36"
   },
   "minecraft:smithing_table": {
     "Fe": "2048",
@@ -71473,6 +73161,19 @@
     "C": "192",
     "H": "320",
     "O": "160"
+  },
+  "minecraft:sticky_piston": {
+    "C": "1308",
+    "H": "2188",
+    "O": "15424",
+    "N": "4",
+    "S": "132",
+    "Hg": "128",
+    "Fg": "32",
+    "Si": "5120",
+    "Al": "1024",
+    "Ca": "1024",
+    "Fe": "1024"
   },
   "minecraft:stone": {
     "Si": "1280",
@@ -71678,6 +73379,16 @@
     "O": "1960",
     "N": "49",
     "S": "49/4"
+  },
+  "minecraft:sugar": {
+    "C": "96",
+    "H": "176",
+    "O": "88"
+  },
+  "minecraft:sugar_cane": {
+    "C": "312",
+    "H": "568",
+    "O": "284"
   },
   "minecraft:sunflower": {
     "C": "768",
@@ -72063,6 +73774,13 @@
   },
   "minecraft:weathered_cut_copper_stairs": {
     "Cu": "2304"
+  },
+  "minecraft:wheat": {
+    "C": "516",
+    "H": "884",
+    "O": "424",
+    "N": "16",
+    "S": "13"
   },
   "minecraft:wheat_seeds": {
     "C": "48",

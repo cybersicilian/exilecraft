@@ -128,6 +128,10 @@ final class ChemistrySnapshot {
             }
         }
         var potResults = new JsonObject();
+        // Keep fluid tags distinct from identically named item tags.
+        BuiltInRegistries.FLUID.holders().forEach(fluid -> fluid.tags().forEach(tag ->
+                tags.computeIfAbsent("fluid/" + tag.location(), ignored -> new ArrayList<>())
+                        .add(fluid.key().location().toString())));
         var trimResults = new JsonObject();
         var loaded = level.getRecipeManager().getRecipes();
         for (var holder : loaded) {

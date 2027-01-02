@@ -72,3 +72,9 @@ The audit requires all ingredient choices to have quantities and every observed 
 The default shell contains four bricks. A decorated stack replaces the default shell with its four ordered faces, using a brick for each blank position. Container contents are added separately. Vanilla pottery sherds each retain one brick of fired clay. Additional ingredients require their own quantities.
 
 The registry probe crafts each loaded pot ingredient in each of the four positions with three other bricks. Every sample must equal those inputs with no crafting returns. The test suite includes a sherd with a different composition to catch double counting. Live evidence is still required.
+
+## Crops and Containers
+
+The wheat mill can recover three flour and a seed together. Dough and bread retain flour solids because splashing supplies no measured water debit. Carving leaves half the pumpkin in its shell and four one-eighth seed portions. Milk models water, lactose, protein and calcium phosphate. Each milk bucket includes one shell. Each honey bottle carries 250 mB and a glass bottle. Cane and one honey portion can each supply three sugar portions.
+
+The registry exports fluid tags under `fluid/<namespace>:<path>` separately from item tags. Audit every member at the consumed mB amount. A Create drain recipe must explicitly guarantee any known returned shell. Grid crafting accounts for the registered remainder instead. Spent tint is discarded from dough-based slime so it cannot introduce a new element into assemblies.

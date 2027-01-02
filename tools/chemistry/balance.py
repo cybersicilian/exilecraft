@@ -92,6 +92,28 @@ def options(row, tags):
     return [stack(row)]
 
 
+def processing_options(row, tags):
+    if isinstance(row, dict) and row.get("type") == "neoforge:tag":
+        fields(row, "type amount tag")
+        keys = tags.get("fluid/" + row["tag"])
+        if not isinstance(keys, list) or not keys:
+            raise Unsupported("unresolved fluid tag " + row["tag"])
+        return [stack({"fluid": k, "amount": row["amount"]}) for k in keys]
+    return options(row, tags)
+
+
+def processing_results(rows):
+    if not isinstance(rows, list):
+        raise Unsupported("missing processing results")
+    results = []
+    for row in rows:
+        if isinstance(row, dict) and "amount" in row and "id" in row:
+            fields(row, "id amount")
+            row = {"fluid": row["id"], "amount": row["amount"]}
+        results.append(row)
+    return results
+
+
 def outputs(rows):
     if not isinstance(rows, list) or not rows:
         raise Unsupported("missing results")
@@ -235,8 +257,25 @@ def expand(row, tags, remainders, *, audit_bills=None):
         raise Unsupported("unhandled type " + kind)
     if not isinstance(raw, list) or not raw:
         raise Unsupported("missing inputs")
-    slots = [options(x, tags) for x in raw]
+    if kind in CREATE:
+        slots = [processing_options(x, tags) for x in raw]
+        results = processing_results(results)
+    else:
+        slots = [options(x, tags) for x in raw]
     drops = list(outputs(results))
+    if kind == "create:emptying":
+        # The drain returns the shell explicitly. Require that output on
+        # every roll before suppressing the grid-only crafting remainder.
+        if len(slots) != 1:
+            raise Unsupported("ambiguous drain input")
+        guaranteed = sum((choices[0] for choices in drops if len(choices) == 1), Counter())
+        for choice in slots[0]:
+            key, count = next(iter(choice.items()))
+            if count != 1 or key.startswith("fluid/"):
+                raise Unsupported("unknown drain container")
+            if key in remainders and not stack(remainders[key]) <= guaranteed:
+                raise Unsupported("missing drain return " + key)
+        remainders = {}
     size = prod(map(len, slots + drops))
     if size > 256 and audit_bills is not None:
         yield from witnesses(slots, drops, catalysts, kind, remainders, audit_bills)
