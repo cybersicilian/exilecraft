@@ -1,4 +1,4 @@
-# Ore from a seed (exile_frontier:ender_dragon/essence_seeds), act 8
+# Ore From a Seed (exile_frontier:ender_dragon/essence_seeds), act 8
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -20,4 +20,4 @@ advancement grant @s until exile_frontier:ender_dragon/nether_star
 exile trial skill all 55
 give @s minecraft:nether_star 1
 give @s minecraft:nether_star 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Ore from a seed"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Ore From a Seed"}]

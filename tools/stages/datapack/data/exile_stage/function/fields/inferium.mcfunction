@@ -1,4 +1,4 @@
-# Essence seeds (exile_core:fields/inferium), act 7
+# Coarse Grist Seeds (exile_core:fields/inferium), act 8
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -14,8 +14,10 @@ advancement grant @s from exile_frontier:first_spark/root
 advancement grant @s from exile_frontier:foundry_keeper/root
 advancement grant @s from exile_frontier:slag_regent/root
 advancement grant @s from exile_frontier:warden/root
-advancement grant @s until exile_core:fields/sprinkler
+advancement grant @s from exile_frontier:wither/root
+advancement grant @s until exile_core:fields/star_grit
 advancement grant @s until exile_frontier:wither/root
-exile trial skill all 46
-give @s create_things_and_misc:sprinkler 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Essence seeds"}]
+exile trial skill all 55
+give @s minecraft:nether_star 1
+give @s mysticalagriculture:prosperity_shard 1
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Coarse Grist Seeds"}]

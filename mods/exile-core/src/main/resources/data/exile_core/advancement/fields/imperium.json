@@ -5,7 +5,7 @@
       "modid": "mysticalagriculture"
     }
   ],
-  "parent": "exile_core:fields/inferium",
+  "parent": "exile_core:fields/fine_grist",
   "display": {
     "icon": {
       "id": "mysticalagriculture:imperium_essence"

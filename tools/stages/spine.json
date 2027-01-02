@@ -2119,7 +2119,7 @@
    },
    {
     "id": "seeds",
-    "title": "Ore from a seed",
+    "title": "Ore From a Seed",
     "ways": [
      {
       "ref": "ender_dragon/essence_seeds"

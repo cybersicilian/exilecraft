@@ -6064,7 +6064,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Star",
-   "description": "The Wither drops the Nether Star. Pick it up where it fell.",
+   "description": "Pick up the Wither’s Nether Star. To grow iron, use one star for Star Grit and another for the Germination Focus. Follow Star Grit in The Fields.",
    "pillar": "fight",
    "criteria": [
     "The Nether Star"
@@ -6247,8 +6247,8 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Ore from a seed",
-   "description": "Place an Infusion Altar of steel and obsidian. On it a seed takes in a metal's essence, and grows it back each season.",
+   "title": "Ore From a Seed",
+   "description": "Place the Infusion Altar. Fit a Germination Focus between 2 Gold Ingots above 4 Obsidian. Ring the altar with 8 Infusion Pedestals. Follow Star Grit in The Fields to grow iron.",
    "pillar": "settle",
    "criteria": [
     "Place an infusion altar"
@@ -6257,7 +6257,7 @@
    "after": [],
    "stage": "/function exile_stage:ender_dragon/essence_seeds",
    "commands": [
-    "# Ore from a seed (exile_frontier:ender_dragon/essence_seeds), act 8",
+    "# Ore From a Seed (exile_frontier:ender_dragon/essence_seeds), act 8",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -6279,7 +6279,7 @@
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
     "give @s minecraft:nether_star 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ore from a seed\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Ore From a Seed\"}]"
    ]
   },
   {
@@ -9255,19 +9255,19 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Seeds of ore",
-   "description": "Grow coal, iron or copper essence from essence seeds.",
+   "title": "Seeds of Ore",
+   "description": "Collect Coal Grist, Iron Grist or Copper Grist. For iron, follow Seed Blank, The Pedestal Ring and Iron Seeds.",
    "pillar": "",
    "criteria": [
-    "Coal, iron or copper essence"
+    "Coal Grist, Iron Grist or Copper Grist"
    ],
-   "parent": "exile_core:fields/sprinkler",
+   "parent": "exile_core:fields/fine_grist",
    "after": [
     "exile_frontier:ender_dragon/root"
    ],
    "stage": "/function exile_stage:fields/seed_crop",
    "commands": [
-    "# Seeds of ore (exile_core:fields/seed_crop), act 8",
+    "# Seeds of Ore (exile_core:fields/seed_crop), act 8",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -9284,12 +9284,12 @@
     "advancement grant @s from exile_frontier:slag_regent/root",
     "advancement grant @s from exile_frontier:warden/root",
     "advancement grant @s from exile_frontier:wither/root",
-    "advancement grant @s until exile_core:fields/sprinkler",
+    "advancement grant @s until exile_core:fields/fine_grist",
     "advancement grant @s until exile_frontier:ender_dragon/root",
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
-    "give @s create_things_and_misc:sprinkler 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Seeds of ore\"}]"
+    "give @s mysticalagriculture:tertium_essence 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Seeds of Ore\"}]"
    ]
   },
   {
@@ -9422,71 +9422,25 @@
    "tab": "fields",
    "tabTitle": "The Fields",
    "node": "inferium",
-   "act": 7,
-   "route": "side",
-   "boss": false,
-   "challenge": false,
-   "exists": false,
-   "hidden": false,
-   "title": "Essence seeds",
-   "description": "Get inferium seeds or essence. Inferium is the first tier of essence.",
-   "pillar": "",
-   "criteria": [
-    "Inferium seeds or essence"
-   ],
-   "parent": "exile_core:fields/sprinkler",
-   "after": [
-    "exile_frontier:wither/root"
-   ],
-   "stage": "/function exile_stage:fields/inferium",
-   "commands": [
-    "# Essence seeds (exile_core:fields/inferium), act 7",
-    "gamemode survival @s",
-    "exile flag set boss/tolling_ring",
-    "exile flag set boss/splinter_matriarch",
-    "exile flag set boss/mossback_engine",
-    "exile flag set boss/foundry_keeper",
-    "exile flag set boss/slag_regent",
-    "exile flag set boss/gale_orrery",
-    "exile flag set boss/warden",
-    "advancement grant @s from exile_core:landfall/root",
-    "advancement grant @s from exile_frontier:tolling_ring/root",
-    "advancement grant @s from exile_frontier:shards_and_steam/root",
-    "advancement grant @s from exile_frontier:first_spark/root",
-    "advancement grant @s from exile_frontier:foundry_keeper/root",
-    "advancement grant @s from exile_frontier:slag_regent/root",
-    "advancement grant @s from exile_frontier:warden/root",
-    "advancement grant @s until exile_core:fields/sprinkler",
-    "advancement grant @s until exile_frontier:wither/root",
-    "exile trial skill all 46",
-    "give @s create_things_and_misc:sprinkler 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Essence seeds\"}]"
-   ]
-  },
-  {
-   "id": "exile_core:fields/imperium",
-   "tab": "fields",
-   "tabTitle": "The Fields",
-   "node": "imperium",
    "act": 8,
    "route": "side",
    "boss": false,
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Higher essence",
-   "description": "Combine essence up the tiers to imperium, the fourth. Each tier takes the one below.",
+   "title": "Coarse Grist Seeds",
+   "description": "Put Wheat Seeds in the centre, 4 Star Grit on the sides and 4 Bone Meal in the corners. Plant the Coarse Grist Seeds on farmland. Harvest ripe crops until you have 64 Coarse Grist.",
    "pillar": "",
    "criteria": [
-    "Imperium essence"
+    "Carry Coarse Grist Seeds or Coarse Grist"
    ],
-   "parent": "exile_core:fields/inferium",
+   "parent": "exile_core:fields/star_grit",
    "after": [
-    "exile_frontier:ender_dragon/root"
+    "exile_frontier:wither/root"
    ],
-   "stage": "/function exile_stage:fields/imperium",
+   "stage": "/function exile_stage:fields/inferium",
    "commands": [
-    "# Higher essence (exile_core:fields/imperium), act 8",
+    "# Coarse Grist Seeds (exile_core:fields/inferium), act 8",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -9503,12 +9457,60 @@
     "advancement grant @s from exile_frontier:slag_regent/root",
     "advancement grant @s from exile_frontier:warden/root",
     "advancement grant @s from exile_frontier:wither/root",
-    "advancement grant @s until exile_core:fields/inferium",
+    "advancement grant @s until exile_core:fields/star_grit",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s mysticalagriculture:prosperity_shard 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Coarse Grist Seeds\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/imperium",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "imperium",
+   "act": 8,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Bolted Grist",
+   "description": "Set 4 Fine Grist around Popped Chorus Fruit to make Bolted Grist for the Harvester.",
+   "pillar": "",
+   "criteria": [
+    "Carry Bolted Grist"
+   ],
+   "parent": "exile_core:fields/fine_grist",
+   "after": [
+    "exile_frontier:ender_dragon/root"
+   ],
+   "stage": "/function exile_stage:fields/imperium",
+   "commands": [
+    "# Bolted Grist (exile_core:fields/imperium), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s until exile_core:fields/fine_grist",
     "advancement grant @s until exile_frontier:ender_dragon/root",
     "exile trial skill all 55",
     "give @s minecraft:nether_star 1",
-    "give @s mysticalagriculture:inferium_seeds 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Higher essence\"}]"
+    "give @s mysticalagriculture:tertium_essence 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Bolted Grist\"}]"
    ]
   },
   {
@@ -9570,11 +9572,11 @@
    "challenge": false,
    "exists": false,
    "hidden": false,
-   "title": "Supreme essence",
-   "description": "Combine imperium up to supremium essence, the fifth tier.",
+   "title": "Pure Grist",
+   "description": "Set 4 Bolted Grist around Dragon’s Breath to make Pure Grist.",
    "pillar": "",
    "criteria": [
-    "Supremium essence"
+    "Carry Pure Grist"
    ],
    "parent": "exile_core:fields/imperium",
    "after": [
@@ -9582,7 +9584,7 @@
    ],
    "stage": "/function exile_stage:fields/supremium",
    "commands": [
-    "# Supreme essence (exile_core:fields/supremium), act 9",
+    "# Pure Grist (exile_core:fields/supremium), act 9",
     "gamemode survival @s",
     "exile flag set boss/tolling_ring",
     "exile flag set boss/splinter_matriarch",
@@ -9605,7 +9607,7 @@
     "exile trial skill all 65",
     "give @s minecraft:dragon_breath 4",
     "give @s mysticalagriculture:imperium_essence 1",
-    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Supreme essence\"}]"
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Pure Grist\"}]"
    ]
   },
   {
@@ -9667,6 +9669,339 @@
     "exile trial skill all 1",
     "give @s minecraft:composter 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Feed the Next Crop\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/star_grit",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "star_grit",
+   "act": 8,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Star Grit",
+   "description": "Surround a Nether Star with 8 Certus Quartz for 16 Star Grit. Save 4 for Coarse Grist Seeds, 8 for Essence Cups and 4 for a Seed Blank. The altar takes a second star.",
+   "pillar": "",
+   "criteria": [
+    "Make Star Grit"
+   ],
+   "parent": "exile_core:fields/sow",
+   "after": [
+    "exile_frontier:ender_dragon/nether_star"
+   ],
+   "stage": "/function exile_stage:fields/star_grit",
+   "commands": [
+    "# Star Grit (exile_core:fields/star_grit), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s until exile_core:fields/sow",
+    "advancement grant @s until exile_frontier:ender_dragon/nether_star",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s minecraft:nether_star 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Star Grit\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/sifted_grist",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "sifted_grist",
+   "act": 8,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Sifted Grist",
+   "description": "Set 4 Coarse Grist around 1 Certus Quartz for 1 Sifted Grist. For Iron Seeds, make 16 batches using 64 Coarse Grist and 16 Certus Quartz.",
+   "pillar": "",
+   "criteria": [
+    "Make Sifted Grist"
+   ],
+   "parent": "exile_core:fields/inferium",
+   "after": [
+    "exile_core:fields/inferium"
+   ],
+   "stage": "/function exile_stage:fields/sifted_grist",
+   "commands": [
+    "# Sifted Grist (exile_core:fields/sifted_grist), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s until exile_core:fields/inferium",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s mysticalagriculture:inferium_seeds 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Sifted Grist\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/fine_grist",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "fine_grist",
+   "act": 8,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Fine Grist",
+   "description": "Set 4 Sifted Grist around 1 Fluix Crystal for 1 Fine Grist. Make 4 batches for Iron Seeds. Bring 4 Iron Ingots to the altar.",
+   "pillar": "",
+   "criteria": [
+    "Make Fine Grist"
+   ],
+   "parent": "exile_core:fields/sifted_grist",
+   "after": [
+    "exile_core:fields/sifted_grist"
+   ],
+   "stage": "/function exile_stage:fields/fine_grist",
+   "commands": [
+    "# Fine Grist (exile_core:fields/fine_grist), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s until exile_core:fields/sifted_grist",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s mysticalagriculture:prudentium_essence 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Fine Grist\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/seed_blank",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "seed_blank",
+   "act": 8,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Seed Blank",
+   "description": "Set 4 Star Grit around Wheat Seeds to make a Seed Blank. Leave the corners empty. Keep the blank for the centre of the Infusion Altar.",
+   "pillar": "",
+   "criteria": [
+    "Make a Seed Blank"
+   ],
+   "parent": "exile_core:fields/fine_grist",
+   "after": [
+    "exile_core:fields/fine_grist"
+   ],
+   "stage": "/function exile_stage:fields/seed_blank",
+   "commands": [
+    "# Seed Blank (exile_core:fields/seed_blank), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s until exile_core:fields/fine_grist",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s mysticalagriculture:tertium_essence 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Seed Blank\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/iron_ring",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "iron_ring",
+   "act": 8,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "The Pedestal Ring",
+   "description": "At the Workbench, make 1 Germination Focus and 8 Essence Cups. Make the altar and 8 Infusion Pedestals with Gold Ingots and Obsidian. Place the altar and surround it with the pedestals.",
+   "pillar": "",
+   "criteria": [
+    "Place 8 Infusion Pedestals"
+   ],
+   "parent": "exile_core:fields/seed_blank",
+   "after": [
+    "exile_core:fields/seed_blank",
+    "exile_frontier:ender_dragon/essence_seeds"
+   ],
+   "stage": "/function exile_stage:fields/iron_ring",
+   "commands": [
+    "# The Pedestal Ring (exile_core:fields/iron_ring), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s until exile_core:fields/seed_blank",
+    "advancement grant @s until exile_frontier:ender_dragon/essence_seeds",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s mysticalagriculture:prosperity_seed_base 1",
+    "give @s mysticalagriculture:infusion_altar 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"The Pedestal Ring\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/iron_seeds",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "iron_seeds",
+   "act": 8,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "Iron Seeds",
+   "description": "Place the Seed Blank on the Infusion Altar. Alternate 4 Iron Ingots with 4 Fine Grist around the pedestals. Pulse the altar with Signal Wire. Take the Iron Seeds from the centre.",
+   "pillar": "",
+   "criteria": [
+    "Collect Iron Seeds"
+   ],
+   "parent": "exile_core:fields/iron_ring",
+   "after": [
+    "exile_core:fields/iron_ring"
+   ],
+   "stage": "/function exile_stage:fields/iron_seeds",
+   "commands": [
+    "# Iron Seeds (exile_core:fields/iron_seeds), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s until exile_core:fields/iron_ring",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s mysticalagriculture:infusion_pedestal 8",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Iron Seeds\"}]"
+   ]
+  },
+  {
+   "id": "exile_core:fields/iron_harvest",
+   "tab": "fields",
+   "tabTitle": "The Fields",
+   "node": "iron_harvest",
+   "act": 8,
+   "route": "side",
+   "boss": false,
+   "challenge": false,
+   "exists": false,
+   "hidden": false,
+   "title": "First Iron Harvest",
+   "description": "Plant Iron Seeds on farmland. Right-click the ripe crop to harvest Iron Grist and replant it. Arrange 8 Iron Grist around an empty centre to make 6 Iron Ingots.",
+   "pillar": "",
+   "criteria": [
+    "Harvest and replant a ripe iron crop"
+   ],
+   "parent": "exile_core:fields/iron_seeds",
+   "after": [
+    "exile_core:fields/iron_seeds"
+   ],
+   "stage": "/function exile_stage:fields/iron_harvest",
+   "commands": [
+    "# First Iron Harvest (exile_core:fields/iron_harvest), act 8",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s from exile_frontier:wither/root",
+    "advancement grant @s until exile_core:fields/iron_seeds",
+    "exile trial skill all 55",
+    "give @s minecraft:nether_star 1",
+    "give @s mysticalagriculture:iron_seeds 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"First Iron Harvest\"}]"
    ]
   },
   {
@@ -38236,7 +38571,7 @@
    "exists": false,
    "hidden": false,
    "title": "The Wither",
-   "description": "On the Tithe Court's dais, set 4 soul sand in a T and the 3 skulls on top to call the Wither. It can't be fought from outside the court. Kill it.",
+   "description": "Kill the Wither inside the Tithe Court. On the dais, set 4 Soul Sand in a T and place 3 Wither Skeleton Skulls on top. Pick up the Nether Star. To grow iron, follow Star Grit in The Fields.",
    "pillar": "fight",
    "criteria": [
     "Kill the Wither"
@@ -39423,6 +39758,100 @@
     "give @s ae2:formation_core 1",
     "give @s ae2:annihilation_core 1",
     "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"In and Out of Storage\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/operate_mysticalagriculture_infusion_altar",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "operate_mysticalagriculture_infusion_altar",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Infusion Altar Production Route",
+   "description": "Complete a production route through the Infusion Altar. Try Botanical cellulose. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+   "pillar": "magic",
+   "criteria": [
+    "Complete a route through this station"
+   ],
+   "parent": "exile_frontier:wither/install_infusion_altar",
+   "after": [
+    "exile_frontier:wither/root"
+   ],
+   "stage": "/function exile_stage:wither/operate_mysticalagriculture_infusion_altar",
+   "commands": [
+    "# Infusion Altar Production Route (exile_frontier:wither/operate_mysticalagriculture_infusion_altar), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/install_infusion_altar",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 46",
+    "give @s mysticalagriculture:infusion_altar 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Infusion Altar Production Route\"}]"
+   ]
+  },
+  {
+   "id": "exile_frontier:wither/operate_mysticalagriculture_infusion_pedestal",
+   "tab": "wither",
+   "tabTitle": "The Wither",
+   "node": "operate_mysticalagriculture_infusion_pedestal",
+   "act": 7,
+   "route": "alternate",
+   "boss": false,
+   "challenge": false,
+   "exists": true,
+   "hidden": false,
+   "title": "Infusion Pedestal Production Route",
+   "description": "Complete a production route through the Infusion Pedestal. Try Botanical cellulose. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
+   "pillar": "magic",
+   "criteria": [
+    "Complete a route through this station"
+   ],
+   "parent": "exile_frontier:wither/install_infusion_pedestal",
+   "after": [
+    "exile_frontier:wither/root"
+   ],
+   "stage": "/function exile_stage:wither/operate_mysticalagriculture_infusion_pedestal",
+   "commands": [
+    "# Infusion Pedestal Production Route (exile_frontier:wither/operate_mysticalagriculture_infusion_pedestal), act 7",
+    "gamemode survival @s",
+    "exile flag set boss/tolling_ring",
+    "exile flag set boss/splinter_matriarch",
+    "exile flag set boss/mossback_engine",
+    "exile flag set boss/foundry_keeper",
+    "exile flag set boss/slag_regent",
+    "exile flag set boss/gale_orrery",
+    "exile flag set boss/warden",
+    "advancement grant @s from exile_core:landfall/root",
+    "advancement grant @s from exile_frontier:tolling_ring/root",
+    "advancement grant @s from exile_frontier:shards_and_steam/root",
+    "advancement grant @s from exile_frontier:first_spark/root",
+    "advancement grant @s from exile_frontier:foundry_keeper/root",
+    "advancement grant @s from exile_frontier:slag_regent/root",
+    "advancement grant @s from exile_frontier:warden/root",
+    "advancement grant @s only exile_frontier:wither/root",
+    "advancement grant @s until exile_frontier:wither/install_infusion_pedestal",
+    "advancement grant @s until exile_frontier:wither/root",
+    "exile trial skill all 46",
+    "give @s mysticalagriculture:infusion_pedestal 1",
+    "tellraw @s [{\"text\":\"Staged: \",\"color\":\"gold\"},{\"text\":\"Infusion Pedestal Production Route\"}]"
    ]
   }
  ],

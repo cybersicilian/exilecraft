@@ -443,7 +443,7 @@
       "frame": "challenge",
       "icon": "minecraft:bone_block",
       "title": "The Wither",
-      "description": "On the Tithe Court's dais, set 4 soul sand in a T and the 3 skulls on top to call the Wither. It can't be fought from outside the court. Kill it.",
+      "description": "Kill the Wither inside the Tithe Court. On the dais, set 4 Soul Sand in a T and place 3 Wither Skeleton Skulls on top. Pick up the Nether Star. To grow iron, follow Star Grit in The Fields.",
       "criteria": [
         {
           "kind": "kill",
@@ -1298,7 +1298,7 @@
       "icon": "minecraft:nether_star",
       "title": "The Wither falls",
       "frame": "challenge",
-      "description": "On the Tithe Court's dais, set 4 soul sand in a T and the 3 skulls on top to call the Wither. It can't be fought from outside the court. Kill it.",
+      "description": "Kill the Wither inside the Tithe Court. On the dais, set 4 Soul Sand in a T and place 3 Wither Skeleton Skulls on top. Pick up the Nether Star. To grow iron, follow Star Grit in The Fields.",
       "criteria": [
         {
           "kind": "advancement",
@@ -2521,7 +2521,7 @@
         "root"
       ],
       "icon": "exile_core:installation_germination_focus",
-      "title": "Run the Infusion Altar",
+      "title": "Infusion Altar Production Route",
       "description": "Complete a production route through the Infusion Altar. Try Botanical cellulose. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
       "frame": "goal",
       "criteria": [
@@ -2552,7 +2552,7 @@
         "root"
       ],
       "icon": "exile_core:installation_essence_cup",
-      "title": "Run the Infusion Pedestal",
+      "title": "Infusion Pedestal Production Route",
       "description": "Complete a production route through the Infusion Pedestal. Try Botanical cellulose. Use a book on the Machine Core for the bill. Follow Working the Line in Act 2 and use the last core twice.",
       "frame": "goal",
       "criteria": [

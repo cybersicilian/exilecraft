@@ -1,4 +1,4 @@
-# Higher essence (exile_core:fields/imperium), act 8
+# Bolted Grist (exile_core:fields/imperium), act 8
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -15,9 +15,9 @@ advancement grant @s from exile_frontier:foundry_keeper/root
 advancement grant @s from exile_frontier:slag_regent/root
 advancement grant @s from exile_frontier:warden/root
 advancement grant @s from exile_frontier:wither/root
-advancement grant @s until exile_core:fields/inferium
+advancement grant @s until exile_core:fields/fine_grist
 advancement grant @s until exile_frontier:ender_dragon/root
 exile trial skill all 55
 give @s minecraft:nether_star 1
-give @s mysticalagriculture:inferium_seeds 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Higher essence"}]
+give @s mysticalagriculture:tertium_essence 1
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Bolted Grist"}]

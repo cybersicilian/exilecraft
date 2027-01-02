@@ -164,11 +164,11 @@
     "result": "Wait for the reagents to lift. Take the crafted item from the apparatus."
   },
   "mysticalagriculture:infusion_altar": {
-    "run": "Put a seed base on the altar and the recipe’s essence and crop materials on the eight pedestals. Pulse the altar.",
-    "result": "Take the infused seed from the centre. Plant it on suitable farmland to grow resource essence."
+    "run": "For Iron Seeds, put a Seed Blank on the altar. Alternate 4 Iron Ingots and 4 Fine Grist on the pedestals. Pulse the altar with Signal Wire.",
+    "result": "Take the Iron Seeds from the centre. Plant them on farmland and harvest the ripe crop for Iron Grist."
   },
   "mysticalagriculture:infusion_pedestal": {
-    "run": "Fill the ring with the required essence and crop materials. Set the seed base in the centre and pulse the altar.",
+    "run": "For Iron Seeds, put a Seed Blank on the altar. Alternate 4 Iron Ingots and 4 Fine Grist on the pedestals. Pulse the altar with Signal Wire.",
     "result": "Watch the pedestal items move inward. Collect the infused seed at the altar."
   },
   "goety:dark_altar": {

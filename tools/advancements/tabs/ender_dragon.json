@@ -24,7 +24,7 @@
       "frame": "goal",
       "icon": "minecraft:nether_star",
       "title": "The Star",
-      "description": "The Wither drops the Nether Star. Pick it up where it fell.",
+      "description": "Pick up the Wither’s Nether Star. To grow iron, use one star for Star Grit and another for the Germination Focus. Follow Star Grit in The Fields.",
       "criteria": [
         {
           "kind": "have",
@@ -32,7 +32,11 @@
           "say": "The Nether Star"
         }
       ],
-      "required": false
+      "required": false,
+      "recipe_items": [
+        "mysticalagriculture:prosperity_shard",
+        "exile_core:installation_germination_focus"
+      ]
     },
     "beacon": {
       "pillar": "survive",
@@ -92,8 +96,8 @@
       "parent": "nether_star",
       "frame": "goal",
       "icon": "mysticalagriculture:infusion_altar",
-      "title": "Ore from a seed",
-      "description": "Place an Infusion Altar of steel and obsidian. On it a seed takes in a metal's essence, and grows it back each season.",
+      "title": "Ore From a Seed",
+      "description": "Place the Infusion Altar. Fit a Germination Focus between 2 Gold Ingots above 4 Obsidian. Ring the altar with 8 Infusion Pedestals. Follow Star Grit in The Fields to grow iron.",
       "criteria": [
         {
           "kind": "hint",
@@ -103,7 +107,13 @@
         }
       ],
       "required": false,
-      "operates": "mysticalagriculture:infusion_altar"
+      "operates": "mysticalagriculture:infusion_altar",
+      "recipe_items": [
+        "mysticalagriculture:infusion_altar",
+        "exile_core:installation_germination_focus",
+        "mysticalagriculture:infusion_pedestal",
+        "exile_core:installation_essence_cup"
+      ]
     },
     "network": {
       "pillar": "store",
@@ -873,304 +883,6 @@
           "say": "Block seven eighths of the dose"
         }
       ]
-    },
-    "route_star": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:wither_rose",
-      "title": "The Nether Star",
-      "frame": "task",
-      "description": "The Wither drops the Nether Star. Pick it up where it fell.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/nether_star",
-          "say": "The Star"
-        }
-      ],
-      "after": [
-        "exile_frontier:wither/route_wither"
-      ]
-    },
-    "route_beacon": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "exile_core:star_chart",
-      "title": "Supercharge the Cairn",
-      "frame": "task",
-      "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Channel a rite from the Star page to bind an aura. Each layer extends its reach.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/beacon",
-          "say": "A Star in Stone"
-        }
-      ],
-      "parent": "route_star"
-    },
-    "route_starsteel": {
-      "pillar": "make",
-      "required": true,
-      "icon": "exile_tinkers:starsteel_ingot",
-      "title": "Starsteel",
-      "frame": "task",
-      "description": "Pour 720 mB of molten steel over a Nether Star in a casting basin: eight starsteel ingots, and the star is spent.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:smithing/starsteel",
-          "say": "Starsteel"
-        }
-      ],
-      "parent": "route_star"
-    },
-    "route_seeds": {
-      "pillar": "settle",
-      "required": true,
-      "icon": "mysticalagriculture:infusion_pedestal",
-      "title": "Ore from a seed",
-      "frame": "task",
-      "description": "Place an Infusion Altar of steel and obsidian. On it a seed takes in a metal's essence, and grows it back each season.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/essence_seeds",
-          "say": "Ore from a seed"
-        }
-      ],
-      "parent": "route_star"
-    },
-    "route_geiger": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "exile_core:lead_glass",
-      "title": "Clicks: a Geiger counter",
-      "frame": "task",
-      "description": "Make a Geiger counter. It clicks faster near radiation: warm ore, fuel and reactors make you sick over a long day.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/geiger",
-          "say": "Clicks"
-        }
-      ],
-      "after": [
-        "exile_frontier:wither/route_processor"
-      ]
-    },
-    "route_autocraft": {
-      "pillar": "store",
-      "required": true,
-      "icon": "ae2:pattern_provider",
-      "title": "Replace What You Use",
-      "frame": "challenge",
-      "description": "Crouch and use parchment or paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 m. Or trigger an automatic Factory Gauge order.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/autocraft",
-          "say": "Replace What You Use"
-        }
-      ],
-      "parent": "route_star",
-      "after": [
-        "exile_frontier:wither/route_processor"
-      ]
-    },
-    "route_uranium": {
-      "pillar": "make",
-      "required": true,
-      "icon": "oritech:raw_uranium",
-      "title": "Uranium",
-      "frame": "task",
-      "description": "Uranium and platinum ore. Carry a Geiger counter: raw uranium is radioactive.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:mining/uranium",
-          "say": "Hot rock"
-        }
-      ],
-      "parent": "route_geiger"
-    },
-    "route_reactor": {
-      "pillar": "power",
-      "required": true,
-      "icon": "oritech:reactor_rod",
-      "title": "Fission",
-      "frame": "task",
-      "description": "Place a Reactor Controller to build a fission reactor. Fuel rods behind thick walls give more power than any engine, and punish carelessness.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/reactor",
-          "say": "Fission"
-        }
-      ],
-      "parent": "route_uranium"
-    },
-    "route_lining": {
-      "pillar": "survive",
-      "required": true,
-      "icon": "chemlib:lead_metal_block",
-      "title": "Behind the Shield",
-      "frame": "task",
-      "description": "Hold a Geiger counter within range of a fuel port, waste drum or RTG. Cut the radiation reaching your position to an eighth of the unshielded dose. The counter measures before armour.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/shielded",
-          "say": "Behind the Shield"
-        }
-      ],
-      "parent": "route_reactor"
-    },
-    "route_cell": {
-      "pillar": "power",
-      "required": true,
-      "icon": "oritech:superconductor",
-      "title": "Power to carry",
-      "frame": "task",
-      "description": "Make an Advanced Battery: a lithium cell that rides in a vehicle or on your back and runs what you plug into it.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/battery",
-          "say": "Power to carry"
-        }
-      ],
-      "parent": "route_reactor"
-    },
-    "route_airship": {
-      "pillar": "move",
-      "required": true,
-      "icon": "aeronautics:wooden_propeller",
-      "title": "An airship",
-      "frame": "task",
-      "description": "Place levitite in an assembled ship. It floats on its own and holds the ship up with no burner lit.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/airship",
-          "say": "Airship"
-        }
-      ],
-      "parent": "route_starsteel"
-    },
-    "route_archmage": {
-      "pillar": "make",
-      "required": true,
-      "icon": "ars_nouveau:archmage_spell_book",
-      "title": "Archmage's book",
-      "frame": "task",
-      "description": "Upgrade your spell book to the archmage tier to hold every glyph and form. A netherite spell book also completes this step.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_core:glyphcraft/archmage|exile_core:spellcraft/netherite_book",
-          "say": "Choose one: The archmage book / The net…"
-        }
-      ],
-      "parent": "route_beacon",
-      "after": [
-        "exile_frontier:wither/route_ink"
-      ]
-    },
-    "route_eyes": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "minecraft:blaze_powder",
-      "title": "Eyes in the frame",
-      "frame": "task",
-      "description": "Make eyes of ender from ender pearls and blaze powder. Thrown, one flies toward the Sealed Gate and drops near it. Gather 12.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/eyes",
-          "say": "Eyes in the Frame"
-        }
-      ],
-      "parent": "route_star"
-    },
-    "route_stronghold": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "minecraft:iron_bars",
-      "title": "The stronghold",
-      "frame": "task",
-      "description": "Follow thrown eyes to the Sealed Gate in the Hardlands: a gatehouse over a stair down to a vault of twelve frames round a lava well.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/stronghold",
-          "say": "The stronghold"
-        }
-      ],
-      "parent": "route_eyes"
-    },
-    "route_gate": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:eye_armor_trim_smithing_template",
-      "title": "Pass the Sealed Gate",
-      "frame": "task",
-      "description": "The Wither's fall unseals every Sealed Gate. Until then the frames refuse eyes. After it, set an eye of ender in a frame of the gate's vault.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/gate_open",
-          "say": "The Gate Unsealed"
-        }
-      ],
-      "parent": "route_stronghold"
-    },
-    "route_end": {
-      "pillar": "explore",
-      "required": true,
-      "icon": "minecraft:chorus_flower",
-      "title": "The End",
-      "frame": "task",
-      "description": "Set an eye in each of the Sealed Gate's twelve frames to open the way to the End, an island of pale stone over nothing. Go through.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/the_end",
-          "say": "The End"
-        }
-      ],
-      "parent": "route_gate"
-    },
-    "route_dragon": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:dragon_breath",
-      "title": "The Ender Dragon falls",
-      "frame": "challenge",
-      "description": "The Ender Dragon circles the End's island, healed by crystals on the pillars. Break the crystals, then kill it.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/dragon_falls",
-          "say": "The Ender Dragon"
-        }
-      ],
-      "parent": "route_end"
-    },
-    "route_eclipse": {
-      "pillar": "fight",
-      "required": true,
-      "icon": "minecraft:daylight_detector",
-      "title": "Repel the Eclipse",
-      "frame": "challenge",
-      "description": "With the Seal broken, some days the sun goes dark at noon and the Starborn hunt. Their leader takes a trick from each crater it crosses. Drive them off before the light returns.",
-      "criteria": [
-        {
-          "kind": "advancement",
-          "match": "exile_frontier:ender_dragon/eclipse",
-          "say": "The Eclipse"
-        }
-      ],
-      "parent": "route_dragon"
     },
     "fieldwork_vents": {
       "pillar": "explore",
@@ -2240,6 +1952,304 @@
       "recipe_items": [
         "oritech:unstable_container"
       ]
+    },
+    "route_star": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:wither_rose",
+      "title": "The Nether Star",
+      "frame": "task",
+      "description": "Pick up the Wither’s Nether Star. To grow iron, use one star for Star Grit and another for the Germination Focus. Follow Star Grit in The Fields.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/nether_star",
+          "say": "The Star"
+        }
+      ],
+      "after": [
+        "exile_frontier:wither/route_wither"
+      ]
+    },
+    "route_beacon": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "exile_core:star_chart",
+      "title": "Supercharge the Cairn",
+      "frame": "task",
+      "description": "Use a Nether Star on the front basin of a formed Ritual Cairn. Channel a rite from the Star page to bind an aura. Each layer extends its reach.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/beacon",
+          "say": "A Star in Stone"
+        }
+      ],
+      "parent": "route_star"
+    },
+    "route_starsteel": {
+      "pillar": "make",
+      "required": true,
+      "icon": "exile_tinkers:starsteel_ingot",
+      "title": "Starsteel",
+      "frame": "task",
+      "description": "Pour 720 mB of molten steel over a Nether Star in a casting basin: eight starsteel ingots, and the star is spent.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:smithing/starsteel",
+          "say": "Starsteel"
+        }
+      ],
+      "parent": "route_star"
+    },
+    "route_seeds": {
+      "pillar": "settle",
+      "required": true,
+      "icon": "mysticalagriculture:infusion_pedestal",
+      "title": "Ore From a Seed",
+      "frame": "task",
+      "description": "Place the Infusion Altar. Fit a Germination Focus between 2 Gold Ingots above 4 Obsidian. Ring the altar with 8 Infusion Pedestals. Follow Star Grit in The Fields to grow iron.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/essence_seeds",
+          "say": "Ore From a Seed"
+        }
+      ],
+      "parent": "route_star"
+    },
+    "route_geiger": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "exile_core:lead_glass",
+      "title": "Clicks: a Geiger counter",
+      "frame": "task",
+      "description": "Make a Geiger counter. It clicks faster near radiation: warm ore, fuel and reactors make you sick over a long day.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/geiger",
+          "say": "Clicks"
+        }
+      ],
+      "after": [
+        "exile_frontier:wither/route_processor"
+      ]
+    },
+    "route_autocraft": {
+      "pillar": "store",
+      "required": true,
+      "icon": "ae2:pattern_provider",
+      "title": "Replace What You Use",
+      "frame": "challenge",
+      "description": "Crouch and use parchment or paper on a box of parts, then a box of products. Let the parts fall, refill them and grow the product stock automatically. Stay within 48 m. Or trigger an automatic Factory Gauge order.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/autocraft",
+          "say": "Replace What You Use"
+        }
+      ],
+      "parent": "route_star",
+      "after": [
+        "exile_frontier:wither/route_processor"
+      ]
+    },
+    "route_uranium": {
+      "pillar": "make",
+      "required": true,
+      "icon": "oritech:raw_uranium",
+      "title": "Uranium",
+      "frame": "task",
+      "description": "Uranium and platinum ore. Carry a Geiger counter: raw uranium is radioactive.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:mining/uranium",
+          "say": "Hot rock"
+        }
+      ],
+      "parent": "route_geiger"
+    },
+    "route_reactor": {
+      "pillar": "power",
+      "required": true,
+      "icon": "oritech:reactor_rod",
+      "title": "Fission",
+      "frame": "task",
+      "description": "Place a Reactor Controller to build a fission reactor. Fuel rods behind thick walls give more power than any engine, and punish carelessness.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/reactor",
+          "say": "Fission"
+        }
+      ],
+      "parent": "route_uranium"
+    },
+    "route_lining": {
+      "pillar": "survive",
+      "required": true,
+      "icon": "chemlib:lead_metal_block",
+      "title": "Behind the Shield",
+      "frame": "task",
+      "description": "Hold a Geiger counter within range of a fuel port, waste drum or RTG. Cut the radiation reaching your position to an eighth of the unshielded dose. The counter measures before armour.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/shielded",
+          "say": "Behind the Shield"
+        }
+      ],
+      "parent": "route_reactor"
+    },
+    "route_cell": {
+      "pillar": "power",
+      "required": true,
+      "icon": "oritech:superconductor",
+      "title": "Power to carry",
+      "frame": "task",
+      "description": "Make an Advanced Battery: a lithium cell that rides in a vehicle or on your back and runs what you plug into it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/battery",
+          "say": "Power to carry"
+        }
+      ],
+      "parent": "route_reactor"
+    },
+    "route_airship": {
+      "pillar": "move",
+      "required": true,
+      "icon": "aeronautics:wooden_propeller",
+      "title": "An airship",
+      "frame": "task",
+      "description": "Place levitite in an assembled ship. It floats on its own and holds the ship up with no burner lit.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/airship",
+          "say": "Airship"
+        }
+      ],
+      "parent": "route_starsteel"
+    },
+    "route_archmage": {
+      "pillar": "make",
+      "required": true,
+      "icon": "ars_nouveau:archmage_spell_book",
+      "title": "Archmage's book",
+      "frame": "task",
+      "description": "Upgrade your spell book to the archmage tier to hold every glyph and form. A netherite spell book also completes this step.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_core:glyphcraft/archmage|exile_core:spellcraft/netherite_book",
+          "say": "Choose one: The archmage book / The net…"
+        }
+      ],
+      "parent": "route_beacon",
+      "after": [
+        "exile_frontier:wither/route_ink"
+      ]
+    },
+    "route_eyes": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:blaze_powder",
+      "title": "Eyes in the frame",
+      "frame": "task",
+      "description": "Make eyes of ender from ender pearls and blaze powder. Thrown, one flies toward the Sealed Gate and drops near it. Gather 12.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/eyes",
+          "say": "Eyes in the Frame"
+        }
+      ],
+      "parent": "route_star"
+    },
+    "route_stronghold": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:iron_bars",
+      "title": "The stronghold",
+      "frame": "task",
+      "description": "Follow thrown eyes to the Sealed Gate in the Hardlands: a gatehouse over a stair down to a vault of twelve frames round a lava well.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/stronghold",
+          "say": "The stronghold"
+        }
+      ],
+      "parent": "route_eyes"
+    },
+    "route_gate": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:eye_armor_trim_smithing_template",
+      "title": "Pass the Sealed Gate",
+      "frame": "task",
+      "description": "The Wither's fall unseals every Sealed Gate. Until then the frames refuse eyes. After it, set an eye of ender in a frame of the gate's vault.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/gate_open",
+          "say": "The Gate Unsealed"
+        }
+      ],
+      "parent": "route_stronghold"
+    },
+    "route_end": {
+      "pillar": "explore",
+      "required": true,
+      "icon": "minecraft:chorus_flower",
+      "title": "The End",
+      "frame": "task",
+      "description": "Set an eye in each of the Sealed Gate's twelve frames to open the way to the End, an island of pale stone over nothing. Go through.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/the_end",
+          "say": "The End"
+        }
+      ],
+      "parent": "route_gate"
+    },
+    "route_dragon": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:dragon_breath",
+      "title": "The Ender Dragon falls",
+      "frame": "challenge",
+      "description": "The Ender Dragon circles the End's island, healed by crystals on the pillars. Break the crystals, then kill it.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/dragon_falls",
+          "say": "The Ender Dragon"
+        }
+      ],
+      "parent": "route_end"
+    },
+    "route_eclipse": {
+      "pillar": "fight",
+      "required": true,
+      "icon": "minecraft:daylight_detector",
+      "title": "Repel the Eclipse",
+      "frame": "challenge",
+      "description": "With the Seal broken, some days the sun goes dark at noon and the Starborn hunt. Their leader takes a trick from each crater it crosses. Drive them off before the light returns.",
+      "criteria": [
+        {
+          "kind": "advancement",
+          "match": "exile_frontier:ender_dragon/eclipse",
+          "say": "The Eclipse"
+        }
+      ],
+      "parent": "route_dragon"
     }
   }
 }

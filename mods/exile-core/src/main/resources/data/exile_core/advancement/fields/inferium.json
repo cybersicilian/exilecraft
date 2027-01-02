@@ -5,7 +5,7 @@
       "modid": "mysticalagriculture"
     }
   ],
-  "parent": "exile_core:fields/sprinkler",
+  "parent": "exile_core:fields/star_grit",
   "display": {
     "icon": {
       "id": "mysticalagriculture:inferium_seeds"

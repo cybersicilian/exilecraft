@@ -2,7 +2,7 @@
   "tab": "fields",
   "mod": "exile_core",
   "title": "The Fields",
-  "description": "Sow and replant crops, harvest in season, flood a rice paddy, water by sprinkler and grow essence seeds.",
+  "description": "Sow and replant crops, harvest in season, flood a rice paddy and water by sprinkler. After the Wither, start with Star Grit to grow iron.",
   "icon": "minecraft:hay_block",
   "background": "exile_core:textures/gui/advancements/backgrounds/fields.png",
   "opens": [
@@ -120,19 +120,19 @@
       ]
     },
     "seed_crop": {
-      "parent": "sprinkler",
+      "parent": "fine_grist",
       "after": [
         "exile_frontier:ender_dragon/root"
       ],
       "frame": "goal",
       "icon": "mysticalagriculture:iron_essence",
-      "title": "Seeds of ore",
-      "description": "Grow coal, iron or copper essence from essence seeds.",
+      "title": "Seeds of Ore",
+      "description": "Collect Coal Grist, Iron Grist or Copper Grist. For iron, follow Seed Blank, The Pedestal Ring and Iron Seeds.",
       "criteria": [
         {
           "kind": "have",
           "match": "mysticalagriculture:coal_essence|mysticalagriculture:iron_essence|mysticalagriculture:copper_essence",
-          "say": "Coal, iron or copper essence"
+          "say": "Coal Grist, Iron Grist or Copper Grist"
         }
       ]
     },
@@ -200,35 +200,35 @@
       ]
     },
     "inferium": {
-      "parent": "sprinkler",
+      "parent": "star_grit",
       "after": [
         "exile_frontier:wither/root"
       ],
       "frame": "goal",
       "icon": "mysticalagriculture:inferium_seeds",
-      "title": "Essence seeds",
-      "description": "Get inferium seeds or essence. Inferium is the first tier of essence.",
+      "title": "Coarse Grist Seeds",
+      "description": "Put Wheat Seeds in the centre, 4 Star Grit on the sides and 4 Bone Meal in the corners. Plant the Coarse Grist Seeds on farmland. Harvest ripe crops until you have 64 Coarse Grist.",
       "criteria": [
         {
           "kind": "have",
           "match": "mysticalagriculture:inferium_seeds|mysticalagriculture:inferium_essence",
-          "say": "Inferium seeds or essence"
+          "say": "Carry Coarse Grist Seeds or Coarse Grist"
         }
       ]
     },
     "imperium": {
-      "parent": "inferium",
+      "parent": "fine_grist",
       "after": [
         "exile_frontier:ender_dragon/root"
       ],
       "icon": "mysticalagriculture:imperium_essence",
-      "title": "Higher essence",
-      "description": "Combine essence up the tiers to imperium, the fourth. Each tier takes the one below.",
+      "title": "Bolted Grist",
+      "description": "Set 4 Fine Grist around Popped Chorus Fruit to make Bolted Grist for the Harvester.",
       "criteria": [
         {
           "kind": "have",
           "match": "mysticalagriculture:imperium_essence",
-          "say": "Imperium essence"
+          "say": "Carry Bolted Grist"
         }
       ]
     },
@@ -254,13 +254,13 @@
         "exile_frontier:above_the_sky/root"
       ],
       "icon": "mysticalagriculture:supremium_essence",
-      "title": "Supreme essence",
-      "description": "Combine imperium up to supremium essence, the fifth tier.",
+      "title": "Pure Grist",
+      "description": "Set 4 Bolted Grist around Dragon’s Breath to make Pure Grist.",
       "criteria": [
         {
           "kind": "have",
           "match": "mysticalagriculture:supremium_essence",
-          "say": "Supremium essence"
+          "say": "Carry Pure Grist"
         }
       ]
     },
@@ -306,6 +306,138 @@
         "mysticalagriculture:fertilized_essence",
         "minecraft:composter"
       ]
+    },
+    "star_grit": {
+      "parent": "sow",
+      "after": [
+        "exile_frontier:ender_dragon/nether_star"
+      ],
+      "icon": "mysticalagriculture:prosperity_shard",
+      "title": "Star Grit",
+      "description": "Surround a Nether Star with 8 Certus Quartz for 16 Star Grit. Save 4 for Coarse Grist Seeds, 8 for Essence Cups and 4 for a Seed Blank. The altar takes a second star.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:prosperity_shard",
+          "say": "Make Star Grit"
+        }
+      ]
+    },
+    "sifted_grist": {
+      "parent": "inferium",
+      "after": [
+        "inferium"
+      ],
+      "icon": "mysticalagriculture:prudentium_essence",
+      "title": "Sifted Grist",
+      "description": "Set 4 Coarse Grist around 1 Certus Quartz for 1 Sifted Grist. For Iron Seeds, make 16 batches using 64 Coarse Grist and 16 Certus Quartz.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:prudentium_essence",
+          "say": "Make Sifted Grist"
+        }
+      ]
+    },
+    "fine_grist": {
+      "parent": "sifted_grist",
+      "after": [
+        "sifted_grist"
+      ],
+      "icon": "mysticalagriculture:tertium_essence",
+      "title": "Fine Grist",
+      "description": "Set 4 Sifted Grist around 1 Fluix Crystal for 1 Fine Grist. Make 4 batches for Iron Seeds. Bring 4 Iron Ingots to the altar.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:tertium_essence",
+          "say": "Make Fine Grist"
+        }
+      ]
+    },
+    "seed_blank": {
+      "parent": "fine_grist",
+      "after": [
+        "fine_grist"
+      ],
+      "icon": "mysticalagriculture:prosperity_seed_base",
+      "title": "Seed Blank",
+      "description": "Set 4 Star Grit around Wheat Seeds to make a Seed Blank. Leave the corners empty. Keep the blank for the centre of the Infusion Altar.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:prosperity_seed_base",
+          "say": "Make a Seed Blank"
+        }
+      ]
+    },
+    "iron_ring": {
+      "parent": "seed_blank",
+      "after": [
+        "seed_blank",
+        "exile_frontier:ender_dragon/essence_seeds"
+      ],
+      "icon": "mysticalagriculture:infusion_pedestal",
+      "title": "The Pedestal Ring",
+      "description": "At the Workbench, make 1 Germination Focus and 8 Essence Cups. Make the altar and 8 Infusion Pedestals with Gold Ingots and Obsidian. Place the altar and surround it with the pedestals.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "mysticalagriculture:infusion_pedestal",
+          "say": "Place 8 Infusion Pedestals",
+          "trigger": "place",
+          "count": 8
+        }
+      ],
+      "recipe_items": [
+        "mysticalagriculture:infusion_altar",
+        "exile_core:installation_germination_focus",
+        "mysticalagriculture:infusion_pedestal",
+        "exile_core:installation_essence_cup"
+      ]
+    },
+    "iron_seeds": {
+      "parent": "iron_ring",
+      "after": [
+        "iron_ring"
+      ],
+      "icon": "mysticalagriculture:iron_seeds",
+      "title": "Iron Seeds",
+      "description": "Place the Seed Blank on the Infusion Altar. Alternate 4 Iron Ingots with 4 Fine Grist around the pedestals. Pulse the altar with Signal Wire. Take the Iron Seeds from the centre.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "mysticalagriculture:iron_seeds",
+          "say": "Collect Iron Seeds"
+        }
+      ],
+      "recipe_items": [
+        "mysticalagriculture:iron_seeds",
+        "mysticalagriculture:prosperity_seed_base",
+        "mysticalagriculture:tertium_essence"
+      ]
+    },
+    "iron_harvest": {
+      "parent": "iron_seeds",
+      "after": [
+        "iron_seeds"
+      ],
+      "icon": "minecraft:iron_ingot",
+      "title": "First Iron Harvest",
+      "description": "Plant Iron Seeds on farmland. Right-click the ripe crop to harvest Iron Grist and replant it. Arrange 8 Iron Grist around an empty centre to make 6 Iron Ingots.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "match": "mysticalagriculture:iron_crop",
+          "say": "Harvest and replant a ripe iron crop",
+          "trigger": "exile_core:replant"
+        }
+      ],
+      "recipe_items": [
+        "mysticalagriculture:iron_seeds",
+        "minecraft:iron_ingot"
+      ],
+      "frame": "goal"
     }
   }
 }

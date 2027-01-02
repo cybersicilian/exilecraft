@@ -5,7 +5,7 @@
       "modid": "mysticalagriculture"
     }
   ],
-  "parent": "exile_core:fields/sprinkler",
+  "parent": "exile_core:fields/fine_grist",
   "display": {
     "icon": {
       "id": "mysticalagriculture:iron_essence"

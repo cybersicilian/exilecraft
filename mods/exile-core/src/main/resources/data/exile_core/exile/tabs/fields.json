@@ -18,7 +18,14 @@
     "exile_core:fields/harvester",
     "exile_core:fields/supremium",
     "exile_core:fields/compost",
-    "exile_core:fields/meal"
+    "exile_core:fields/meal",
+    "exile_core:fields/star_grit",
+    "exile_core:fields/sifted_grist",
+    "exile_core:fields/fine_grist",
+    "exile_core:fields/seed_blank",
+    "exile_core:fields/iron_ring",
+    "exile_core:fields/iron_seeds",
+    "exile_core:fields/iron_harvest"
   ],
   "required": [
     "exile_core:fields/sow",
@@ -38,7 +45,14 @@
     "exile_core:fields/harvester",
     "exile_core:fields/supremium",
     "exile_core:fields/compost",
-    "exile_core:fields/meal"
+    "exile_core:fields/meal",
+    "exile_core:fields/star_grit",
+    "exile_core:fields/sifted_grist",
+    "exile_core:fields/fine_grist",
+    "exile_core:fields/seed_blank",
+    "exile_core:fields/iron_ring",
+    "exile_core:fields/iron_seeds",
+    "exile_core:fields/iron_harvest"
   ],
   "notes": {},
   "flags": {},

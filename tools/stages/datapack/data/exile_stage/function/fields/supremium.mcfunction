@@ -1,4 +1,4 @@
-# Supreme essence (exile_core:fields/supremium), act 9
+# Pure Grist (exile_core:fields/supremium), act 9
 gamemode survival @s
 exile flag set boss/tolling_ring
 exile flag set boss/splinter_matriarch
@@ -21,4 +21,4 @@ advancement grant @s until exile_frontier:above_the_sky/root
 exile trial skill all 65
 give @s minecraft:dragon_breath 4
 give @s mysticalagriculture:imperium_essence 1
-tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Supreme essence"}]
+tellraw @s [{"text":"Staged: ","color":"gold"},{"text":"Pure Grist"}]
