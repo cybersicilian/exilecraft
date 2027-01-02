@@ -309,6 +309,7 @@ class Wiki:
         self.by_id: dict[str, str] = {}        # game id -> key
         self.by_norm: dict[str, str] = {}      # normalized title -> key
         self.recipes: list[dict] = []
+        self.unavailable: set[str] = set()
         self.intermediates: list[dict] = []  # active recipes without a dedicated result article
         self.tool_parts: dict[str, list[str]] = {}
         self.material_samples: dict[str, str] = {}
@@ -1263,6 +1264,8 @@ def tag_members(tag: str, kind="item", seen=None) -> list[str]:
             out.append(full(v))
     if not out and kind == "item" and f"item:{tag}" not in W.tags:
         out = tag_members(tag, "block", seen)
+    if kind in ("item", "block", "entity_type"):
+        out = [rid for rid in out if rid not in W.unavailable]
     return list(dict.fromkeys(out))
 
 
@@ -1271,10 +1274,10 @@ def tag_members(tag: str, kind="item", seen=None) -> list[str]:
 STATION_NAMES = {
     "tconstruct:tool_building": "Tinker Station", "tconstruct:part_builder": "Part Builder (Wood)",
     "minecraft:crafting_shaped": "Crafting grid", "minecraft:crafting_shapeless": "Crafting grid",
-    "minecraft:smelting": "Furnace", "minecraft:blasting": "Blast furnace", "minecraft:smoking": "Smoker",
+    "minecraft:smoking": "Smoking Station",
     "twilightforest:drying": "Drying Rack",
-    "minecraft:campfire_cooking": "Campfire", "minecraft:stonecutting": "Stonecutter",
-    "minecraft:smithing_transform": "Smithing table", "minecraft:smithing_trim": "Smithing table",
+    "minecraft:campfire_cooking": "Campfire", "minecraft:stonecutting": "Mason Table",
+    "minecraft:smithing_transform": "Gunsmith’s Vise", "minecraft:smithing_trim": "Crafting Stump",
 }
 SKIP_RECIPE_TYPES = {"minecraft:crafting_special_", "neoforge:conditional"}
 
@@ -1525,7 +1528,7 @@ def read_recipes(roots, gson: Path | None = None):
                 for f in rd.rglob("*.json"):
                     rid = f"{nsd.name}:{f.relative_to(rd).with_suffix('').as_posix()}"
                     seen[rid] = (f, nsd.name)  # later roots (neoforge) win over common
-    rules = recipe_rules.load()
+    rules = recipe_rules.load(loaded_mods=installed_mods() if W.jar_ns else None)
     raw = {}
     for rid, (f, ns) in sorted(seen.items()):
         row = f if isinstance(f, dict) else jload(f)
@@ -2496,10 +2499,55 @@ def registered(rid: str) -> bool:
             or f"{ns}:item/{pth}" in W.tex or f"{ns}:mob_effect/{pth}" in W.tex)
 
 
+def kiln_rules():
+    patterns = defaultdict(list)
+    for directory in exile_dirs("kiln"):
+        for path in sorted(directory.rglob("*.json")):
+            for name, values in (jload(path) or {}).items():
+                if name in ("metal", "refuse", "built_only"):
+                    for value in values:
+                        patterns[name].extend(tag_members(value[1:]) if value.startswith("#") else [value])
+    return {name: recipe_rules.IdPatterns(patterns[name]) for name in ("metal", "refuse", "built_only")}
+
+
+def filter_recipes(hidden: set[str]):
+    """Filter before building any article, search entry or intermediate dependency."""
+    excluded = set(hidden)
+    cuts = set()
+    # Ledger wildcards can describe a subset of a mod's recipe types. The pack
+    # rules apply those cuts with their exclusions before this pass.
+    for key, row in LEDGER_ROWS.items():
+        if row.get("change", "").lower() not in REMOVE_CHANGES and row.get("act") != "-":
+            continue
+        if key.startswith("recipe:") and "*" not in key:
+            cuts.add(key[7:])
+        elif key.startswith("mob:"):
+            excluded.add(key[4:])
+        elif key.count(":") == 1 and "*" not in key and not key.startswith("#"):
+            excluded.add(key)
+    for page in W.pages.values():
+        if page.get("cut") or page.get("led", {}).get("change", "").lower() in REMOVE_CHANGES:
+            excluded.update(page.get("members", ()))
+            if page.get("id"):
+                excluded.add(page["id"])
+    rows = [row for row in W.recipes if row["id"] not in cuts and RI.available(row, excluded)]
+    foods = {p["id"] for p in W.pages.values() if p.get("id") and p["k"] == "food"}
+    W.recipes = RI.thermal_routes(rows, kiln_rules(), foods)
+    W.unavailable = excluded
+    for page in W.pages.values():
+        if page.get("members"):
+            page["members"] = [rid for rid in page["members"] if rid not in excluded]
+        if page.get("drops"):
+            page["drops"] = [drop for drop in page["drops"] if drop["id"] not in excluded]
+        station = page.get("led", {}).get("station")
+        if station in excluded:
+            page["led"].pop("station")
+
+
 def drop_removed():
     """Cut, hidden and merged entries (ledger change words, or c:hidden_from_recipe_viewers) are not content:
     they leave the wiki and are listed on the "Removed content" page with what replaced them."""
-    hidden = set(tag_members("c:hidden_from_recipe_viewers"))
+    hidden = W.unavailable
     # The public build reads local projects from source. Only external
     # providers also appear in the downloaded jars.
     namespaces = W.jar_ns | installed_mods() | PSEUDO_NS
@@ -3009,7 +3057,7 @@ def invader_examples():
 
 
 def finalize(doc: Doc, vanilla_ok: bool, reference: bool):
-    # Recipes -> crafted-from / used-in (before filtering and clustering, so pages recipes create are filtered and clustered too).
+    filter_recipes(set(tag_members("c:hidden_from_recipe_viewers")))
     for i, r in enumerate(W.recipes):
         for s in r["out"]:
             for o in s.get("o", [])[:1]:
@@ -3986,8 +4034,8 @@ def main() -> int:
         if not a.reference and W.jar_ns:
             from inventory_pages import collect, illustrate_collections, inactive_fluids
             data["equivalents"] = W.equivalents
-            data["hidden_items"] = sorted(set(tag_members("c:hidden_from_recipe_viewers")))
-            excluded = set(data["hidden_items"]) | {r["id"] for r in REMOVED}
+            data["hidden_items"] = sorted(W.unavailable)
+            excluded = W.unavailable | {r["id"] for r in REMOVED}
             collect(data, excluded, W.blockstates, W.drawn_as, registered,
                     fluid_exclusions=inactive_fluids(LEDGER_ROWS))
             illustrate_collections(data, pretty)

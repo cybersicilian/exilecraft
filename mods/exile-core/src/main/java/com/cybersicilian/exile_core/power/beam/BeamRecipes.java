@@ -13,6 +13,7 @@ import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import com.cybersicilian.exile_core.smelting.ThermalRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
@@ -55,8 +56,8 @@ public final class BeamRecipes {
         RecipeManager recipes = level.getRecipeManager();
         Optional<RecipeHolder<BeamRecipe>> beam = recipes.getRecipeFor(TYPE.get(), in, level);
         if (beam.isPresent()) return beam.get().value().assemble(in, level.registryAccess());
-        Optional<? extends RecipeHolder<? extends AbstractCookingRecipe>> cook = recipes.getRecipeFor(RecipeType.BLASTING, in, level);
-        if (cook.isEmpty()) cook = recipes.getRecipeFor(RecipeType.SMELTING, in, level);
+        Optional<? extends RecipeHolder<? extends AbstractCookingRecipe>> cook = recipes.getRecipeFor(ThermalRecipe.BLAST.get(), in, level);
+        if (cook.isEmpty()) cook = recipes.getRecipeFor(ThermalRecipe.FIRING.get(), in, level);
         ItemStack out = cook.map(h -> h.value().assemble(in, level.registryAccess())).orElse(ItemStack.EMPTY);
         return stack.has(DataComponents.FOOD) || out.has(DataComponents.FOOD) ? ItemStack.EMPTY : out;
     }

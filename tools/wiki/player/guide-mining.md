@@ -16,7 +16,7 @@ For a second find in the same trip, mine copper ore by hand with a pick for a ch
 
 ## Choose a Route Before Crushing
 
-For a quick ingot, check the raw piece in the Ledger for a furnace recipe. To collect gravel too, lay one raw piece on a **Spalling Stone** and strike it four times with a hammer. A **Crank Stamp Mill** takes a stack and needs three turns per piece. Both leave the same crushed ore you can feed to a washing line. Keep whole pieces aside if you plan to use a Gas Wash Plant.
+For iron, load raw iron into the Blast Furnace Hearth, burn coke and pump the bellows. Tap the ingot with an empty hand. To collect gravel too, lay one raw piece on a **Spalling Stone** and strike it four times with a hammer. A **Crank Stamp Mill** takes a stack and needs three turns per piece. Both leave the same crushed ore you can feed to a washing line. Keep whole pieces aside if you plan to use a Gas Wash Plant.
 
 Cassiterite gives tin oxide. Check its own heat recipes. Keep tin for bronze and zinc for brass.
 

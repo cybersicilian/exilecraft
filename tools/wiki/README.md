@@ -38,6 +38,12 @@ Trial totals, backup and restore always cover every walkthrough, including the o
 
 ## Recipe Chains
 
+The build applies the pack's recipe rules and the progression ledger before creating recipe links.
+Cut, hidden and merged items are excluded from ingredient options, outputs, tags and intermediate recipes.
+For heat processing, the blast table takes priority over firing. Explicit pottery recipes take priority
+over fallback kiln recipes. Check the four raw iron, iron ore, deepslate iron ore and Galena routes
+against the Blast Furnace Hearth article and the generated `recipe-index.js`.
+
 The branching icon opens a [Recipe Chain](https://cybersicilian.github.io/exilecraft/recipe-chain.html?recipe=exile_core:station/workbench)
 for that result and method. **Used In** links each result to its exact grid. Follow the station name to
 its article or its recipe list. To change a process in the graph, open the numbered dropdown beside
