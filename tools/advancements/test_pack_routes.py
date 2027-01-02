@@ -31,7 +31,10 @@ class PackRoutes(unittest.TestCase):
             self.assertIn({"type": "neoforge:item_exists", "item": item}, step["neoforge:conditions"])
             self.assertIn(rid, self.public.nodes)
             self.assertIn(rid, self.public.tabs[self.reference.roots[rid]]["nodes"])
-            self.assertIn(rid, self.public.next[step["parent"]])
+            self.assertIn(rid, self.public.branches[step["parent"]])
+            for criterion in step["criteria"].values():
+                for prerequisite in criterion.get("conditions", {}).get("advancements", []):
+                    self.assertIn(rid, self.public.next[prerequisite])
         aimed = self.public.nodes[FRONTIER + "wither/designator"]
         arm = FRONTIER + "wither/laser"
         self.assertEqual(aimed["parent"], arm)

@@ -86,7 +86,10 @@ At Act 9, build a Quantum Illuminator at each end of a long link. Use the same n
 
     import power_books
     import unit_books
-    return power_terms.book(path, unit_books.adapt(path, power_books.adapt(path, text)), rewrite)
+    page = power_terms.book(path, unit_books.adapt(path, power_books.adapt(path, text)), rewrite)
+    if path.endswith(("/utility/laser_arm_block.mdx", "/utility/shrinker_block.mdx")) and path.startswith("assets/oracle_index/books/oritech/"):
+        return re.sub(r"(?m) $", "", page)
+    return page
 
 
 def _jars(paths):
