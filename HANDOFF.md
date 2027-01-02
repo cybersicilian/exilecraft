@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 22:12 MST, by codex-mcp-client: #3870: Drivable Asphalt Paver, six in-world emplacement conversions and Wayfarer Piloting. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 23:03 MST, by codex-mcp-client: Added biotic spear and coat cultivation and repair. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-02 · #3878 · [Biotic Gear](docs/genomics.md#biotic-weapons-and-armor).** Greenhouse spear and coat growth and repair. 19 genome tests and cached compilation passed.
 
 **2027-01-02 · [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) · [Quantum Illuminator](docs/progression/design-calls-laser-power.md#calls).** Act 9, Engineering 65. Named paper links 7 × 4 × 9 prisms. Sneak-use empty-handed to switch ends. Live insertions pool power across dimensions and divide it between loaded outputs. Three BeamPool tests and all four orientations with 572 missing-cell checks passed. The private Oritech outlet and Exile Core still need the combined build and a live test. The progression map passed. Broader checks reported unrelated warfare rows and generated-file drift.
 
@@ -131,6 +133,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, [#3878](https://github.com/cybersicilian/exilecraft/issues/3878) — Verify the biotic greenhouse loop and combat in the combined pack.
 
 - Blocked, M, [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) — Run IlluminatorGameTest with the private Oritech fork and verify a multi-input, multi-output link between dimensions on the next authorized build.
 
@@ -227,6 +231,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3878](https://github.com/cybersicilian/exilecraft/issues/3878) — Run greenhouse_breeding with Tinkers and verify both forms in play.
 
 - [#3876](https://github.com/cybersicilian/exilecraft/issues/3876) — Quantum Illuminator needs the fork (#267), compilation and in-world acceptance. Check readdressing, unload, breakage, mirrors and power conservation.
 
@@ -447,6 +453,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+- #3878. Grow in the house and repair the original with matching tissue pairs and names.
+
 - #3876. Pool only one tick of paid beams per address. Rotate the remainder to avoid favoring the first output. Each prism uses the existing controller pattern and the fork’s laser target rules.
 
 - [#3875](https://github.com/cybersicilian/exilecraft/issues/3875) — Use public sided inventory. Create handles tunnel routing and spacing. Each moving segment takes one product per second from a touching fixed outlet. Fitted ports retain their paid routes.
@@ -481,6 +489,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
+- **2027-01-01 23:03 MST** · codex-mcp-client · `h-cb6ecb` — Added biotic spear and coat cultivation and repair. **Next:** Run greenhouse_breeding with Tinkers and check combat, grade and reload in play under #3878. **Issues:** opened #3878.
 - **2027-01-01 22:05 MST** · codex-mcp-client · `h-7b6dcd` — Added the Act 9 Quantum Illuminator and optical outlet, controller art, recipe, Ledger blueprint and progression. **Next:** Verify #3876 on the next authorized build with the Oritech fork #267 and a cross-dimensional multi-end link. **Issues:** opened #3876.
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2027-01-01 21:16 MST** · codex-mcp-client · `h-cc2c44` — Shared variant data behind existing IDs in 2009d0982b (#3865). **Next:** On the next #3838 pair, run the #3865 old-save, crafting, furniture, rejoin, reload and memory checks in docs/variant-data.md. **Issues:** opened #3865.

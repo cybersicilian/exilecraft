@@ -69,7 +69,7 @@ public final class GenomeText {
         MutableComponent out = Component.empty();
         genome.line().ifPresent(l -> out.append(Component.literal(l).withStyle(ChatFormatting.GOLD)).append(": "));
         boolean any = false;
-        for (Gene g : set.genes()) {
+        for (Gene g : set.genesFor(genome.species())) {
             String shows = set.showing(genome, g).id();
             if (shows.equals(g.wild().id())) continue;
             if (any) out.append(", ");
@@ -84,7 +84,7 @@ public final class GenomeText {
     public static List<Component> lines(GeneSet set, Genome genome, int farmingLevel) {
         List<Component> out = new ArrayList<>();
         genome.line().ifPresent(l -> out.add(Component.translatable("exile_genomics.line", l).withStyle(ChatFormatting.GOLD)));
-        for (Gene g : set.genes()) {
+        for (Gene g : set.genesFor(genome.species())) {
             MutableComponent line = Component.empty().append(gene(g)).append(": ")
                     .append(Component.empty().append(allele(g, set.showing(genome, g).id())).withStyle(ChatFormatting.WHITE));
             if (farmingLevel >= CARRIED_LEVEL) {

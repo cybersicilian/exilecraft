@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_genomics;
 
 import com.cybersicilian.exile.rules.genome.Allele;
+import com.cybersicilian.exile.rules.genome.BioticLine;
 import com.cybersicilian.exile.rules.genome.AllelePair;
 import com.cybersicilian.exile.rules.genome.Gene;
 import com.cybersicilian.exile.rules.genome.Genome;
@@ -34,6 +35,16 @@ public final class GenomeCodecs {
 
     public static final StreamCodec<ByteBuf, Genome> GENOME_STREAM = ByteBufCodecs.fromCodec(GENOME);
 
+    public static final Codec<BioticLine> BIOTIC =
+            RecordCodecBuilder.create(i -> i.group(
+                    GENOME.fieldOf("wheat").forGetter(BioticLine::wheat),
+                    GENOME.fieldOf("sheep").forGetter(BioticLine::sheep),
+                    Codec.STRING.xmap(BioticLine.Rib::valueOf, Enum::name)
+                            .fieldOf("rib").forGetter(BioticLine::rib),
+                    Codec.STRING.xmap(BioticLine.Fleece::valueOf, Enum::name)
+                            .fieldOf("fleece").forGetter(BioticLine::fleece)
+            ).apply(i, BioticLine::new));
+
     public static final Codec<Allele> ALLELE = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("id").forGetter(Allele::id),
             Codec.INT.optionalFieldOf("dominance", 0).forGetter(Allele::dominance),
@@ -43,7 +54,8 @@ public final class GenomeCodecs {
 
     public static final Codec<Gene> GENE = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("id").forGetter(Gene::id),
-            ALLELE.listOf().fieldOf("alleles").forGetter(Gene::alleles)
+            ALLELE.listOf().fieldOf("alleles").forGetter(Gene::alleles),
+            Codec.STRING.listOf().optionalFieldOf("species", List.of()).forGetter(Gene::species)
     ).apply(i, Gene::new));
 
     /** {@code {"parents": [a, b], "child": c, "chance": 0.1, "conditions": ["warmth:hot"]}} (#1013). */

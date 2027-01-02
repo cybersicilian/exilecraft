@@ -62,6 +62,8 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
 
     @Override
     public ItemInteractionResult use(FormedMachine m, String part, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
+        if (player instanceof ServerPlayer server && GreenhouseHub.get().use(m, server, hand))
+            return ItemInteractionResult.CONSUME;
         if (!STOVE.equals(part) || !FuelTable.burnable(stack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(m.level() instanceof ServerLevel level)) return ItemInteractionResult.SUCCESS;
         int energy = FuelTable.energy(stack);
@@ -136,7 +138,10 @@ final class GreenhouseBehaviour implements FormedBehaviour, MachinePanelSource {
 
     @Override
     public void unforming(FormedMachine m) {
-        if (m.level() instanceof ServerLevel level) GreenhouseIndex.get(level).remove(m.controllerPos());
+        if (m.level() instanceof ServerLevel level) {
+            GreenhouseHub.get().unforming(m, level);
+            GreenhouseIndex.get(level).remove(m.controllerPos());
+        }
     }
 
     /** Sets the stove's burn on the machine and in the index. */

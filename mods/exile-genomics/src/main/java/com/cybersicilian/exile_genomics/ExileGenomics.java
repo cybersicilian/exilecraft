@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_genomics;
 
 import com.cybersicilian.exile.rules.genome.Genome;
+import com.cybersicilian.exile.rules.genome.BioticLine;
 import com.cybersicilian.exile_core.holder.HolderItem;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
@@ -38,6 +39,10 @@ public final class ExileGenomics {
     private static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
             DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MODID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BioticLine>> BIOTIC =
+            COMPONENTS.registerComponentType("biotic", b -> b.persistent(GenomeCodecs.BIOTIC)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.fromCodec(GenomeCodecs.BIOTIC)));
 
     /** The genome a seed (later a bee, a sapling, a spawn egg of a bred line) carries. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Genome>> GENOME =
@@ -81,6 +86,7 @@ public final class ExileGenomics {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(BREEDERS_LOUPE);
         });
         CropEvents.init();
+        BioticEvents.init();
         LivestockGenetics.init();   // livestock roll genes, pass them on at breeding, drop by yield (#316)
         CropPerks.init();   // Farming's Backcross and Hand Pollination, Foraging's Wild Seed (#2421)
         HolderItem.LINE_NOTES.add(com.cybersicilian.exile_genomics.SeedLines::note);   // a holder's lines name their genes

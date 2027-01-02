@@ -68,6 +68,7 @@ public final class GreenhouseBreeding implements GreenhouseHub {
 
     @Override
     public void tick(FormedMachine house, ServerLevel level) {
+        BioticGrowth.tick(house, level);
         CompoundTag data = house.data();
         if (!data.contains(GreenhouseCross.TAG)) return;
         List<GreenhouseCross> crosses = GreenhouseCross.all(data, level.registryAccess());
@@ -107,7 +108,21 @@ public final class GreenhouseBreeding implements GreenhouseHub {
     }
 
     @Override
-    public List<MachinePanel.Job> jobs(FormedMachine house) { return CrossBoard.jobs(house); }
+    public List<MachinePanel.Job> jobs(FormedMachine house) {
+        List<MachinePanel.Job> jobs = new ArrayList<>(CrossBoard.jobs(house));
+        BioticGrowth.job(house).ifPresent(jobs::add);
+        return jobs;
+    }
+
+    @Override
+    public boolean use(FormedMachine house, ServerPlayer player, net.minecraft.world.InteractionHand hand) {
+        return BioticGrowth.use(house, player, hand);
+    }
+
+    @Override
+    public void unforming(FormedMachine house, ServerLevel level) {
+        BioticGrowth.unforming(house, level);
+    }
 
     @Override
     public List<MachinePanel.Gauge> gauges(FormedMachine house) { return CrossBoard.gauges(house); }
@@ -386,6 +401,7 @@ public final class GreenhouseBreeding implements GreenhouseHub {
     /** The house's free beds (air over farmland inside it), less those another cross has chosen. */
     static List<BlockPos> freeBeds(ServerLevel level, FormedMachine house, List<GreenhouseCross> crosses, GreenhouseCross self) {
         Set<BlockPos> taken = new HashSet<>();
+        BioticGrowth.bed(house).ifPresent(taken::add);
         for (GreenhouseCross o : crosses) {
             if (o == self || o.step == GreenhouseCross.Step.DONE) continue;
             if (o.bedA != null) taken.add(o.bedA);

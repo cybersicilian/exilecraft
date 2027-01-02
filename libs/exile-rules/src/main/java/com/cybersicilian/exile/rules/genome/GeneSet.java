@@ -24,6 +24,11 @@ public record GeneSet(String kind, List<Gene> genes, Map<String, Double> vigor) 
             if (!Double.isFinite(e.getValue()) || e.getValue() < 0) throw new IllegalArgumentException(kind + ": vigor " + e.getKey() + " must be >= 0");
     }
 
+    /** Species-specific genes do not dilute vigor or introduce extra rolls in other organisms. */
+    public List<Gene> genesFor(String species) {
+        return genes.stream().filter(g -> g.appliesTo(species)).toList();
+    }
+
     public Optional<Gene> gene(String id) {
         for (Gene g : genes) if (g.id().equals(id)) return Optional.of(g);
         return Optional.empty();
@@ -32,7 +37,7 @@ public record GeneSet(String kind, List<Gene> genes, Map<String, Double> vigor) 
     /** A wild organism of {@code species}: two copies of each gene's wild type. */
     public Genome wild(String species) {
         Map<String, AllelePair> m = new HashMap<>();
-        for (Gene g : genes) m.put(g.id(), AllelePair.twice(g.wild().id()));
+        for (Gene g : genesFor(species)) m.put(g.id(), AllelePair.twice(g.wild().id()));
         return new Genome(species, m);
     }
 
@@ -48,10 +53,11 @@ public record GeneSet(String kind, List<Gene> genes, Map<String, Double> vigor) 
 
     /** The share of genes whose two alleles differ, 0 (true-bred everywhere) to 1. */
     public double heterozygosity(Genome genome) {
-        if (genes.isEmpty()) return 0;
+        List<Gene> active = genesFor(genome.species());
+        if (active.isEmpty()) return 0;
         int mixed = 0;
-        for (Gene g : genes) if (!pair(genome, g).homozygous()) mixed++;
-        return (double) mixed / genes.size();
+        for (Gene g : active) if (!pair(genome, g).homozygous()) mixed++;
+        return (double) mixed / active.size();
     }
 
     /** True-bred: every gene's two alleles match, so the organism's offspring by itself are its exact copies. */
@@ -62,20 +68,20 @@ public record GeneSet(String kind, List<Gene> genes, Map<String, Double> vigor) 
     /** The product of the showing alleles' multipliers on {@code stat}, times hybrid vigor. 1 for a wild organism. */
     public double stat(Genome genome, String stat) {
         double v = 1;
-        for (Gene g : genes) v *= showing(genome, g).stat(stat);
+        for (Gene g : genesFor(genome.species())) v *= showing(genome, g).stat(stat);
         return v * (1 + vigor.getOrDefault(stat, 0.0) * heterozygosity(genome));
     }
 
     /** Whether a showing allele gives the organism {@code trait}. */
     public boolean has(Genome genome, String trait) {
-        for (Gene g : genes) if (showing(genome, g).traits().contains(trait)) return true;
+        for (Gene g : genesFor(genome.species())) if (showing(genome, g).traits().contains(trait)) return true;
         return false;
     }
 
     /** Drops genes this set doesn't have (an allele the set renamed reads as wild through {@link Gene#alleleOrWild}). */
     public Genome clean(Genome genome) {
         Map<String, AllelePair> m = new HashMap<>();
-        for (Gene g : genes) m.put(g.id(), pair(genome, g));
-        return new Genome(genome.species(), m, genome.line(), genome.locked().filter(l -> genes.stream().anyMatch(g -> g.id().equals(l))));
+        for (Gene g : genesFor(genome.species())) m.put(g.id(), pair(genome, g));
+        return new Genome(genome.species(), m, genome.line(), genome.locked().filter(l -> m.containsKey(l)));
     }
 }

@@ -1,6 +1,14 @@
 {
   "genes": [
     {
+      "id": "rib",
+      "species": ["minecraft:wheat"],
+      "alleles": [
+        {"id": "stiff", "dominance": 0},
+        {"id": "spring", "dominance": 1}
+      ]
+    },
+    {
       "id": "yield",
       "alleles": [
         {"id": "fair", "dominance": 1},
@@ -35,6 +43,7 @@
   "vigor": {"yield": 0.4, "growth": 0.25},
   "landraces": [
     {"weights": {
+      "rib": {"stiff": 0.5, "spring": 0.5},
       "yield": {"fair": 0.86, "bountiful": 0.06, "meagre": 0.08},
       "growth": {"steady": 0.86, "brisk": 0.06, "sluggish": 0.08},
       "hardiness": {"tender": 1.0},

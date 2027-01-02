@@ -19,7 +19,7 @@ public final class Landrace {
      */
     public static Genome roll(GeneSet set, String species, Map<String, Map<String, Double>> weights, RandomGenerator random) {
         Map<String, AllelePair> m = new HashMap<>();
-        for (Gene g : set.genes()) {
+        for (Gene g : set.genesFor(species)) {
             Map<String, Double> w = weights.getOrDefault(g.id(), Map.of());
             m.put(g.id(), AllelePair.of(pick(g, w, random), pick(g, w, random)));
         }

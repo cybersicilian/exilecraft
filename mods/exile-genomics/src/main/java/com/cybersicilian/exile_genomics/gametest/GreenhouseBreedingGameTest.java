@@ -1,6 +1,19 @@
 package com.cybersicilian.exile_genomics.gametest;
 
 import com.cybersicilian.exile.rules.ProcessJob;
+import com.cybersicilian.exile.rules.genome.AllelePair;
+import com.cybersicilian.exile.rules.genome.BioticLine;
+import com.cybersicilian.exile_core.greenhouse.BioticGear;
+import com.cybersicilian.exile_genomics.LivestockGenetics;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import com.cybersicilian.exile.rules.genome.Gene;
 import com.cybersicilian.exile.rules.genome.GeneSet;
 import com.cybersicilian.exile.rules.genome.Genome;
@@ -278,6 +291,98 @@ public final class GreenhouseBreedingGameTest {
     }
 
     /** A cross at its STORE step with {@code harvest} left to put away, as the hub saves it. */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "greenhouse_breeding")
+    public static void bioticGearGrowsAndMendsFromTheSameLines(GameTestHelper h) {
+        if (BioticGear.get().isEmpty()) {
+            h.succeed(); // Genomics also runs without Tinkers.
+            return;
+        }
+        ServerLevel level = h.getLevel();
+        var pattern = MultiblockTable.INSTANCE.get(SMALL).orElseThrow().pattern();
+        var spec = FormTable.INSTANCE.get(SMALL).orElseThrow();
+        var behaviour = FormBehaviours.of(SMALL).orElseThrow();
+        var stove = h.absolutePos(STOVE);
+        build(level, pattern, stove);
+        var layout = new FormLayout(pattern, 0, spec);
+        FormedMachine house = new StandIn(SMALL, spec, 0, layout, level, stove, new CompoundTag());
+        behaviour.formed(house);
+        ServerPlayer player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "grower"));
+        player.getInventory().clearContent();
+        player.getInventory().setItem(8, new ItemStack(ExileGenomics.BREEDERS_LOUPE.get()));
+        try {
+            var soil = GreenhouseHub.interior(house).stream().filter(p -> p.getY() == stove.getY() - 1).findFirst().orElseThrow();
+            level.setBlockAndUpdate(soil, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
+            var crops = CropGenomicsGameTest.set(h);
+            var wheat = crops.wild("minecraft:wheat");
+            var spring = wheat.with("rib", AllelePair.twice("spring"));
+            var seed = com.cybersicilian.exile.rules.genome.Breeding.offspring(crops, wheat, spring, new java.util.Random(1));
+            var animals = LivestockGenetics.set(level.registryAccess()).orElseThrow();
+            var ewe = h.spawn(EntityType.SHEEP, new BlockPos(1, 2, 1));
+            var ram = h.spawn(EntityType.SHEEP, new BlockPos(2, 2, 1));
+            var slip = animals.wild("minecraft:sheep");
+            LivestockGenetics.put(ewe, slip);
+            LivestockGenetics.put(ram, slip.with("fleece", AllelePair.twice("clasp")));
+            var lamb = h.spawn(EntityType.SHEEP, new BlockPos(3, 2, 1));
+            var fleece = LivestockGenetics.bred(level, ewe, ram, lamb, 0).orElseThrow();
+            lamb.setAge(0);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHEARS));
+            NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player, InteractionHand.MAIN_HAND, lamb));
+            h.assertTrue(lamb.isSheared(), "the adult offspring was shorn");
+            var sample = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, lamb.getBoundingBox().inflate(3))
+                    .stream().map(e -> e.getItem()).filter(s -> fleece.equals(s.get(ExileGenomics.GENOME.get()))).findFirst().orElseThrow();
+            var hub = GreenhouseHub.get();
+            for (boolean spear : List.of(true, false)) {
+                ItemStack seeds = CropGenetics.withGenome(new ItemStack(Items.WHEAT_SEEDS, 2), seed);
+                ItemStack wool = sample.copyWithCount(2);
+                player.setItemInHand(InteractionHand.MAIN_HAND, spear ? seeds : wool);
+                player.setItemInHand(InteractionHand.OFF_HAND, spear ? wool : seeds);
+                h.assertTrue(hub.use(house, player, InteractionHand.MAIN_HAND), "form is accepted");
+                h.assertTrue(seeds.getCount() == 1 && wool.getCount() == 1, "one of each input");
+                for (int i = 0; i < 100; i++) hub.tick(house, level);
+                house = new StandIn(SMALL, spec, 0, layout, level, stove, house.data().copy());
+                level.setBlockAndUpdate(soil, Blocks.FARMLAND.defaultBlockState());
+                CompoundTag before = house.data().copy();
+                hub.tick(house, level);
+                h.assertTrue(before.equals(house.data()), "dry soil pauses the saved job");
+                level.setBlockAndUpdate(soil, Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 7));
+                for (int i = 0; i < 1200; i++) hub.tick(house, level);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ExileGenomics.BREEDERS_LOUPE.get()));
+                for (int i = 1; i < 36; i++) player.getInventory().setItem(i, new ItemStack(Items.STICK));
+                hub.use(house, player, InteractionHand.MAIN_HAND);
+                h.assertTrue(!hub.jobs(house).isEmpty(), "a full inventory leaves the piece in the bed");
+                player.getInventory().setItem(1, ItemStack.EMPTY);
+                hub.use(house, player, InteractionHand.MAIN_HAND);
+                h.assertTrue(!hub.use(house, player, InteractionHand.MAIN_HAND), "a second pickup cannot duplicate gear");
+                ItemStack piece = player.getInventory().removeItemNoUpdate(1);
+                var line = piece.get(ExileGenomics.BIOTIC.get());
+                h.assertTrue(line != null && line.rib() == BioticLine.Rib.SPRING && line.fleece() == BioticLine.Fleece.CLASP, "lineage survives harvest");
+                h.assertTrue(BuiltInRegistries.ITEM.getKey(piece.getItem()).toString().equals(spear ? "exile_tinkers:spear" : "tconstruct:plate_chestplate"), "the chosen form");
+                piece.set(DataComponents.CUSTOM_NAME, Component.literal("First Growth"));
+                piece.setDamageValue(5);
+                player.setItemInHand(InteractionHand.MAIN_HAND, piece);
+                player.getInventory().setItem(1, seeds);
+                player.setItemInHand(InteractionHand.OFF_HAND, CropGenetics.withGenome(sample.copyWithCount(1), slip));
+                hub.use(house, player, InteractionHand.MAIN_HAND);
+                h.assertTrue(hub.jobs(house).isEmpty() && seeds.getCount() == 1 && !piece.isEmpty(), "wrong fleece spends nothing");
+                player.setItemInHand(InteractionHand.OFF_HAND, wool);
+                hub.use(house, player, InteractionHand.MAIN_HAND);
+                h.assertTrue(piece.isEmpty() && seeds.isEmpty() && wool.isEmpty(), "the repair takes the worn piece and matching stock");
+                for (int i = 0; i < 1200; i++) hub.tick(house, level);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ExileGenomics.BREEDERS_LOUPE.get()));
+                hub.use(house, player, InteractionHand.MAIN_HAND);
+                ItemStack fixed = player.getInventory().removeItemNoUpdate(1);
+                h.assertTrue(!BioticGear.get().orElseThrow().worn(fixed) && line.equals(fixed.get(ExileGenomics.BIOTIC.get()))
+                        && fixed.getHoverName().getString().equals("First Growth"), "repair keeps the name and lineage");
+                player.getInventory().clearContent();
+                player.getInventory().setItem(8, new ItemStack(ExileGenomics.BREEDERS_LOUPE.get()));
+            }
+        } finally {
+            behaviour.unforming(house);
+            player.getInventory().clearContent();
+        }
+        h.succeed();
+    }
+
     private static void storing(ServerLevel level, FormedMachine house, ItemStack harvest) {
         CompoundTag t = new CompoundTag();
         t.putInt("id", 0);

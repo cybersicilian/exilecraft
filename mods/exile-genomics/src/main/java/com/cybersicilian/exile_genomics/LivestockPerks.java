@@ -166,7 +166,7 @@ public final class LivestockPerks {
 
     private static boolean isOutcross(GeneSet set, Genome a, Genome b) {
         if (a.line().isPresent() && b.line().isPresent() && !Objects.equals(a.line(), b.line())) return true;
-        for (Gene g : set.genes()) {
+        for (Gene g : set.genesFor(a.species())) {
             if (!set.showing(a, g).id().equals(set.showing(b, g).id())) return true;
         }
         return false;

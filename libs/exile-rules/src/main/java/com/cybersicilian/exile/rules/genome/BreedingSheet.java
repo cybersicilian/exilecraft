@@ -46,7 +46,7 @@ public record BreedingSheet(List<Row> rows, double vigorShare, double trueBredCh
     public static BreedingSheet of(GeneSet set, Genome mother, Genome father) {
         List<Row> rows = new ArrayList<>();
         double mixed = 0, trueBred = 1;
-        for (Gene g : set.genes()) {
+        for (Gene g : set.genesFor(mother.species())) {
             AllelePair m = set.pair(mother, g), f = set.pair(father, g);
             Map<AllelePair, Double> square = Breeding.geneOdds(set, mother, father, g);
             Map<String, Double> shows = new LinkedHashMap<>();

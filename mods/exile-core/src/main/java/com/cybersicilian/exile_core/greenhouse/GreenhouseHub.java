@@ -22,6 +22,12 @@ public interface GreenhouseHub {
     /** One tick of the hub while the house runs (not while held). */
     default void tick(FormedMachine house, ServerLevel level) {}
 
+    /** Direct work at a formed house, before the stove handles fuel. */
+    default boolean use(FormedMachine house, ServerPlayer player, net.minecraft.world.InteractionHand hand) { return false; }
+
+    /** Return any work in progress before the controller is removed. */
+    default void unforming(FormedMachine house, ServerLevel level) {}
+
     /** The Recipe band: what can be picked now. */
     default MachinePanel.Recipe recipe(FormedMachine house) { return MachinePanel.Recipe.NONE; }
 

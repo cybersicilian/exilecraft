@@ -50,8 +50,9 @@ public final class CropGenomicsGameTest {
 
     /** A true-bred line in every gene, flavor (#1014) too. */
     static Genome line(String species, String yield, String growth, String hardiness, String flavor) {
-        return new Genome(species, Map.of("yield", AllelePair.twice(yield), "growth", AllelePair.twice(growth),
+        Genome line = new Genome(species, Map.of("yield", AllelePair.twice(yield), "growth", AllelePair.twice(growth),
                 "hardiness", AllelePair.twice(hardiness), "flavor", AllelePair.twice(flavor)));
+        return species.equals("minecraft:wheat") ? line.with("rib", AllelePair.twice("stiff")) : line;
     }
 
     static GeneSet set(GameTestHelper h) {
@@ -203,7 +204,7 @@ public final class CropGenomicsGameTest {
         BlockPos abs = h.absolutePos(at);
         PlantedGenes.remove(h.getLevel(), abs);
         Optional<Genome> g = CropGenetics.genomeAt(h.getLevel(), abs, h.getLevel().getBlockState(abs));
-        if (g.isEmpty() || g.get().genes().size() != set(h).genes().size()) { h.fail("wheat with no record should roll a landrace, got " + g); return; }
+        if (g.isEmpty() || g.get().genes().size() != set(h).genesFor("minecraft:wheat").size()) { h.fail("wheat with no record should roll a landrace, got " + g); return; }
         if (!PlantedGenes.get(h.getLevel(), abs).equals(g)) { h.fail("the landrace should be recorded"); return; }
         h.succeed();
     }

@@ -1,6 +1,14 @@
 {
   "genes": [
     {
+      "id": "fleece",
+      "species": ["minecraft:sheep"],
+      "alleles": [
+        {"id": "slip", "dominance": 0},
+        {"id": "clasp", "dominance": 1}
+      ]
+    },
+    {
       "id": "yield",
       "alleles": [
         {"id": "fair", "dominance": 1},
@@ -43,6 +51,7 @@
   "vigor": {"yield": 0.2},
   "landraces": [
     {"weights": {
+      "fleece": {"slip": 0.5, "clasp": 0.5},
       "yield": {"fair": 0.86, "bountiful": 0.06, "meagre": 0.08},
       "fertility": {"average": 0.92, "fecund": 0.08},
       "temper": {"calm": 0.8, "docile": 0.08, "skittish": 0.12},

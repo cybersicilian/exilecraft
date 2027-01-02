@@ -138,10 +138,11 @@ public final class LivestockGenetics {
 
     /** {@code times} times, one allele of a random gene becomes a random allele of that gene. */
     static Genome mutate(GeneSet set, Genome genome, int times, ServerLevel level) {
-        if (times <= 0 || set.genes().isEmpty()) return genome;
+        List<Gene> active = set.genesFor(genome.species());
+        if (times <= 0 || active.isEmpty()) return genome;
         Map<String, AllelePair> genes = new HashMap<>(genome.genes());
         for (int i = 0; i < times; i++) {
-            Gene g = set.genes().get(level.random.nextInt(set.genes().size()));
+            Gene g = active.get(level.random.nextInt(active.size()));
             if (genome.locked().filter(g.id()::equals).isPresent()) continue;
             String allele = g.alleles().get(level.random.nextInt(g.alleles().size())).id();
             AllelePair p = set.pair(genome, g);

@@ -6,10 +6,19 @@ import java.util.Optional;
 import java.util.Set;
 
 /** A gene (#54): its id and the alleles it can take, the wild type first. List order breaks dominance ties. */
-public record Gene(String id, List<Allele> alleles) {
+public record Gene(String id, List<Allele> alleles, List<String> species) {
+    public Gene(String id, List<Allele> alleles) {
+        this(id, alleles, List.of());
+    }
+
+    public boolean appliesTo(String organism) {
+        return species.isEmpty() || species.contains(organism);
+    }
+
     public Gene {
         if (id == null || id.isBlank()) throw new IllegalArgumentException("gene id is blank");
         alleles = List.copyOf(alleles);
+        species = List.copyOf(species);
         if (alleles.isEmpty()) throw new IllegalArgumentException("gene " + id + " has no alleles");
         Set<String> seen = new HashSet<>();
         for (Allele a : alleles) if (!seen.add(a.id())) throw new IllegalArgumentException("gene " + id + ": allele " + a.id() + " listed twice");

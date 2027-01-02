@@ -176,14 +176,14 @@ public final class CropHarvest extends LootModifier {
     }
 
     static boolean wild(GeneSet set, Genome g) {
-        for (Gene gene : set.genes()) if (!set.pair(g, gene).first().equals(gene.wild().id())) return false;
+        for (Gene gene : set.genesFor(g.species())) if (!set.pair(g, gene).first().equals(gene.wild().id())) return false;
         return true;
     }
 
     static void payTrueLine(ServerPlayer p, GeneSet set, Genome g) {
         if (!set.trueBred(g) || wild(set, g)) return;
         StringBuilder key = new StringBuilder("genomics:line:").append(g.species());
-        for (Gene gene : set.genes()) key.append(':').append(set.pair(g, gene).first());
+        for (Gene gene : set.genesFor(g.species())) key.append(':').append(set.pair(g, gene).first());
         String k = key.toString();
         if (!ExileXp.of(p).progress().seen(k)) ExileXp.awardFirst(p, Skill.FARMING, TRUE_LINE_XP, k);
     }

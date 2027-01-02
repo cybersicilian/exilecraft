@@ -169,6 +169,21 @@ machine) breed only in a pen, meaning a feeding trough within 8 blocks and a her
 breeding a player makes by hand is never refused. The loupe reads an animal by the reader's Husbandry: the carried
 allele at 30, true-bred at 60.
 
+## Biotic Weapons and Armor
+
+[#3878](https://github.com/cybersicilian/exilecraft/issues/3878) · First greenhouse trial. Requires Exile Tinkers and a Breeder’s Loupe. One house grows one piece at a time alongside its ordinary crop crosses.
+
+1. **Breed wheat.** Plant two wheat lines side by side. Read the seed from the ripe crop with a loupe. Spring dominates Stiff. Cross two Spring/Stiff plants for a 75% chance of Spring and a 25% chance of a true Spring/Spring pair. Keep a second seed for repair. Take loose seed out of its packet for the form.
+2. **Breed sheep.** Breed two sheep with wheat. Clasp dominates Slip. When the lamb matures, shear it with a loupe in your inventory. Its wool carries the sheep’s genome. Read the wool with the loupe or hold it in the other hand while reading a second sheep to see the Clasp odds for that cross. Keep a second sample or shear the same sheep after its wool regrows.
+3. **Grow a form.** Keep a free bed of moist farmland inside a running, formed greenhouse. With the loupe in your inventory, use a loose bred wheat seed in your main hand and sampled wool in your other hand on the greenhouse. Reverse the two hands for a Rib Coat. The job takes one of each. The Jobs panel shows the reserved bed and progress. Growth takes 1,200 ticks at a growth multiplier of one. Dry soil, an occupied bed or a paused greenhouse stops the clock.
+4. **Harvest.** Use the loupe on the greenhouse to check progress or collect the ready piece. Leave an inventory slot free. The piece shows both lines, their expressed traits and its action.
+5. **Use.** Crouch on the ground and land a melee hit with a Spring/Clasp Hook Spear to draw a light foe closer. Spring/Slip makes a Reed Spear that steps you back. A Stiff Spear checks an approaching foe. Crouch in the Rib Coat and face a shove. Clasp catches it at a cost of wear. Slip softens it.
+6. **Repair.** Hold the worn piece and use it on the greenhouse with the loupe and matching loose seed and fleece in your inventory. Each sample must match its source name and tissue pair. A mismatch spends nothing. Collect the repaired original with the loupe. Its name, modifiers, material and lineage travel with it.
+
+**Implementation.** Species-scoped genes in the genome rules keep other species’ rolls and vigor calculations intact. Old lines without a tissue gene read as its wild pair. The greenhouse saves the actual Tinkers stack and paid inputs in its controller. Unforming returns the unfinished stock and any original piece, or the completed gear. The first forms use wood and string for the spear and wooden plating with leather maille for the coat. The greenhouse expresses the dominant traits directly. The proposed Act 7 Gene Lab and chemical treatments are separate follow-up work.
+
+**Verification.** Run the shared genome tests and the combined-pack `greenhouse_breeding` GameTest batch with Exile Tinkers installed. The biotic case covers both forms with a stand-in controller, a copied save, dry soil, full inventory, duplicate pickup and repair. Check live combat, original-world reload, and the named piece’s grade and modifiers in the combined build.
+
 ## Next
 
 - #2712 holders: the in-game check (uncompiled when they landed)

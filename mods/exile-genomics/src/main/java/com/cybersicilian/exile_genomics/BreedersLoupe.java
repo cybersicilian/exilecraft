@@ -63,6 +63,11 @@ public final class BreedersLoupe extends Item {
         }
         Optional<Genome> g = CropGenetics.seedGenome(other);
         if (g.isEmpty()) return InteractionResultHolder.pass(loupe);
+        if (other.is(net.minecraft.tags.ItemTags.WOOL)) {
+            if (player instanceof ServerPlayer p) LivestockGenetics.set(level.registryAccess()).ifPresent(set ->
+                    tell(p, other.getHoverName(), GenomeText.lines(set, g.get(), ExileSkills.level(p, Skill.HUSBANDRY))));
+            return InteractionResultHolder.sidedSuccess(loupe, level.isClientSide);
+        }
         if (player instanceof ServerPlayer p)
             CropGenetics.set(level).ifPresent(set -> tell(p, set, g.get(), other.getHoverName()));
         return InteractionResultHolder.sidedSuccess(loupe, level.isClientSide);
@@ -81,6 +86,14 @@ public final class BreedersLoupe extends Item {
                             return;
                         }
                         List<Component> lines = new ArrayList<>(GenomeText.lines(set, genome, ExileSkills.level(p, Skill.HUSBANDRY)));
+                        ItemStack other = p.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+                        if (other.is(net.minecraft.tags.ItemTags.WOOL)) {
+                            CropGenetics.seedGenome(other).filter(wool -> wool.species().equals(genome.species()))
+                                    .ifPresent(wool -> set.gene("fleece").filter(g -> g.appliesTo(genome.species())).ifPresent(g -> {
+                                        double chance = com.cybersicilian.exile.rules.genome.Breeding.chanceShowing(set, genome, wool, g, "clasp");
+                                        lines.add(Component.translatable("exile_genomics.biotic.odds", Math.round(chance * 100)));
+                                    }));
+                        }
                         lines.addAll(LivestockPerks.pedigreeLines(target));
                         tell(p, target.getName(), lines);
                     }));
@@ -94,7 +107,7 @@ public final class BreedersLoupe extends Item {
 
     /** Locks the gene after the one locked now, in the set's order; past the last, the line is unlocked. */
     private static Genome lockNext(ServerPlayer p, GeneSet set, Genome genome) {
-        List<String> ids = set.genes().stream().map(com.cybersicilian.exile.rules.genome.Gene::id).toList();
+        List<String> ids = set.genesFor(genome.species()).stream().map(com.cybersicilian.exile.rules.genome.Gene::id).toList();
         int at = genome.locked().map(ids::indexOf).orElse(-1);
         String next = at + 1 < ids.size() ? ids.get(at + 1) : null;
         Cue.read(p, List.of(next == null ? Component.translatable("exile_genomics.loupe.unlocked")

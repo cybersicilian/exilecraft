@@ -26,7 +26,7 @@ public final class Breeding {
     /** Every gene's Punnett square for a cross: gene id to (genotype to chance). */
     public static Map<String, Map<AllelePair, Double>> odds(GeneSet set, Genome mother, Genome father) {
         Map<String, Map<AllelePair, Double>> out = new LinkedHashMap<>();
-        for (Gene g : set.genes()) out.put(g.id(), geneOdds(set, mother, father, g));
+        for (Gene g : set.genesFor(mother.species())) out.put(g.id(), geneOdds(set, mother, father, g));
         return out;
     }
 
@@ -54,7 +54,7 @@ public final class Breeding {
     public static Genome offspring(GeneSet set, Genome mother, Genome father, RandomGenerator random) {
         Objects.requireNonNull(random, "random");
         Map<String, AllelePair> child = new HashMap<>();
-        for (Gene g : set.genes()) {
+        for (Gene g : set.genesFor(mother.species())) {
             AllelePair m = set.pair(mother, g);
             AllelePair f = set.pair(father, g);
             String fromMother = random.nextBoolean() ? m.first() : m.second();
@@ -62,8 +62,8 @@ public final class Breeding {
             child.put(g.id(), AllelePair.of(fromMother, fromFather));
         }
         Genome locker = mother.locked().isPresent() ? mother : father;
-        java.util.Optional<String> lock = locker.locked();
-        for (Gene g : set.genes()) if (lock.isPresent() && g.id().equals(lock.get())) child.put(g.id(), set.pair(locker, g));
+        java.util.Optional<String> lock = locker.locked().filter(child::containsKey);
+        for (Gene g : set.genesFor(mother.species())) if (lock.isPresent() && g.id().equals(lock.get())) child.put(g.id(), set.pair(locker, g));
         boolean sameLine = mother.line().isPresent() && mother.line().equals(father.line());
         return new Genome(mother.species(), child, sameLine ? mother.line() : java.util.Optional.empty(), lock);
     }
