@@ -581,13 +581,13 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 [Through 18:58 MST, December 30](docs/handoff/deltas-2026-12-30-through-1858.md)
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2027-01-02 04:38 MST** · codex-mcp-client · `h-36b3bb` — Open Production #3856 through 460cbe4092. **Next:** Check the same setups with novice, expert and reset operators on the next authorized build.
-- **2027-01-01 23:12 MST** · codex-mcp-client · `h-10f920` — Oritech 1.2.15 is a shared private fork in the pack. **Next:** Full client, foundry and reload checks under #267 and #3876.
-- **2027-01-01 23:03 MST** · codex-mcp-client · `h-cb6ecb` — Added biotic spear and coat cultivation and repair. **Next:** Run greenhouse_breeding with Tinkers and check combat, grade and reload in play under #3878. **Issues:** opened #3878.
-- **2027-01-01 22:05 MST** · codex-mcp-client · `h-7b6dcd` — Added the Act 9 Quantum Illuminator and optical outlet, controller art, recipe, Ledger blueprint and progression. **Next:** Verify #3876 on the next authorized build with the Oritech fork #267 and a cross-dimensional multi-end link. **Issues:** opened #3876.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2027-01-02 09:15 MST** · me · `h-9727b1` — Replaced XP burst ceilings with continuous diminishing returns. **Next:** Use python3 tools/skills/check_pace.py for pacing regressions.
 - **2027-01-02 09:09 MST** · me · `h-1d4e86` — Rebalanced skill XP and limited routine bursts. **Next:** Use tools/skills/check_pace.py when tuning activity rates.
+- **2027-01-02 04:38 MST** · codex-mcp-client · `h-36b3bb` — Open Production #3856 through 460cbe4092. **Next:** Check the same setups with novice, expert and reset operators on the next authorized build.
+- **2027-01-01 23:12 MST** · codex-mcp-client · `h-10f920` — Oritech 1.2.15 is a shared private fork in the pack. **Next:** Full client, foundry and reload checks under #267 and #3876.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2027-01-01 23:03 MST** · codex-mcp-client · `h-cb6ecb` — Added biotic spear and coat cultivation and repair. **Next:** Run greenhouse_breeding with Tinkers and check combat, grade and reload in play under #3878. **Issues:** opened #3878.
+- **2027-01-01 22:05 MST** · codex-mcp-client · `h-7b6dcd` — Added the Act 9 Quantum Illuminator and optical outlet, controller art, recipe, Ledger blueprint and progression. **Next:** Verify #3876 on the next authorized build with the Oritech fork #267 and a cross-dimensional multi-end link. **Issues:** opened #3876.
 - **2027-01-01 21:16 MST** · codex-mcp-client · `h-cc2c44` — Shared variant data behind existing IDs in 2009d0982b (#3865). **Next:** On the next #3838 pair, run the #3865 old-save, crafting, furniture, rejoin, reload and memory checks in docs/variant-data.md. **Issues:** opened #3865.
 - **2027-01-01 18:54 MST** · codex-mcp-client · `h-b696ed` — Integrated the Arrastra and Rocker Box with native frames, fittings, drives, previews, animated models, Ponder and wiki plans. **Next:** Keep compilation, GameTests, remote Ledger and visual checks in the private #3838 queue.
 - **2027-01-01 18:22 MST** · codex-mcp-client · `h-93a8cc` — Landed e586f384b8 locally. **Next:** Under #3863 confirm managed replay and fill sparse entries. **Issues:** opened #3863.
