@@ -72,7 +72,7 @@ A bore charge cuts into the face it sticks to, so sticky is the tunneller's casi
   worktops, the war damage record). What a charge places (dirt, lava, quenched rock) is a block place by its
   thrower, cancelled where they may not build.
 - **Siegecraft:** a charge you threw or a rabbit you strapped going off is the `exile_core:charge` act (TNT's).
-  Siegecraft gates the Act 2 to 4 charges (10, 15, 22), so the Act 1 ones train it.
+  The materials and workbench determine what you can make. Acts 2 through 4 carry Siegecraft practice ratings of 10, 15 and 22.
 - **Throwing:** lit charges are in `#exile_core:projectiles/thrown`, so their hits train Throwing.
 - **Sapper:** sells TNT, clay grenades and powder bombs, then dynamite after the Foundry Keeper (`sapper.json`).
 - **Dispensers** throw any charge.

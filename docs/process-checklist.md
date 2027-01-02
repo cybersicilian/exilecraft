@@ -177,7 +177,7 @@ Goal: Repair gear, swap parts, fit gems and gun parts, or change modifiers and n
 - [ ] 1. Clamp a tool, armour piece, gun or enchanted book in the vise.
 - [ ] 2. Add a fitting, repair material, replacement part or Book and Quill. Remove a modifier with a wet sponge or recover it with a sky slime crystal and wet sponge.
 - [ ] 3. Use a hammer to fit the part. Keep extra materials, lapis, gold or a wet sponge in your pack as needed.
-- [ ] 4. Use the gap between the jaws empty-handed to remove the last fitting. Below Gemcutting level 20, confirming breaks a gem into dust. Use the jaws to release the item.
+- [ ] 4. Use the gap between the jaws empty-handed to remove the last fitting. The gem comes back intact. Use the jaws to release the item.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ### Gem setting
@@ -187,7 +187,7 @@ Goal: Add sockets, set gems or remove them at a gunsmith's vise.
 - [ ] 1. Clamp a tool, armour piece or gun in the vise.
 - [ ] 2. Lay a cut gem on the item.
 - [ ] 3. Use a hammer to set the gem.
-- [ ] 4. Hammer in a Sigil of Socketing to add a socket, up to two. A Sigil of Withdrawal returns all gems intact.
+- [ ] 4. Hammer in a Sigil of Socketing for each of three sockets. Socketwright opens the first two together. A Sigil of Withdrawal lifts every gem whole.
 - [ ] Card stands on first look; steps listed; tooltip goal line; Ledger ticks it met
 
 ## kitchen

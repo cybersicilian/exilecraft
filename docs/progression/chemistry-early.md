@@ -175,11 +175,12 @@ when it is both (skills-asymmetry: actions may train several distinct skills).
 | Mixing iron-gall ink | Chemistry |
 | Laying a salt line | Warding |
 
-**Chemistry, a draft.** Passive: recovery, +40% at 99 on leach, roast and cupel yields (the "better processing
-recovers more" rule, by hand). Unlocks: 1 tub and hearth; 10 the flame test names compounds too; 15 the retort; 30 the
-cupel hearth; 45 read the makeup of an unassayed specimen by flame (the assay kit, #983, does it without the skill);
-60 a second dope in one shard (a focus with two schools' colours; the second school at half strength); 99 a perfect
-cupel returns the litharge as lead. Branches: **Assayer** (flame and streak reading, rockhounding), **Refiner**
+**Chemistry and Practice.** Fit the bath, hearth, retort or cupel beside the bench to run its recipes.
+At level 1 a careful operator can separate a mixture and work a shard bath with the correct reagents.
+Practice improves recovery up to a 40% chance of one more unit of the first product. At 10 the flame test
+names compounds, at 45 it reads unassayed specimens and at 99 the Chart shows every reaction of each
+isolated element. For two schools on one crystal, use a chip of another school on a small or medium bud.
+Bichrome extends the window to a large bud. Branches: **Assayer** (flame and streak reading, rockhounding), **Refiner**
 (yields, purer silver and quicksilver), **Pyrochemist** (black powder grade #986, safer roasting: less SO₂).
 
 ## What this changes in other files (when built)

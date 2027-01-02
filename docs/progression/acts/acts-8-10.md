@@ -32,8 +32,7 @@ Act 8 is one short of fifteen and Act 10 is unchanged; both are explained under 
 
 ## Act 8: The Ender Dragon, by strand
 
-The tab runs from the Nether Star to the Dragon, so it holds what the star makes and what Engineering 55 opens, not
-what lies past the gateway.
+The tab covers the journey from the Nether Star to the Dragon. It includes work made possible by the star and the materials gathered along the way.
 
 | Strand | Head | Required | Optional |
 | --- | --- | --- | --- |

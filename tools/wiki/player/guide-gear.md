@@ -35,6 +35,6 @@ Clamp the item in the vise. Add a matching repair material or repair kit and tap
 
 ## Set or Recover a Gem
 
-Set a rough gem on the [[lapidary wheel]]. Grind the waste cells just outside the chalk lines. A steady first cut can finish even a flawless stone. As you practise, the wheel forgives more of a slip along the edge. A cut through the heart still shatters the gem. Clamp the gear in the vise, lay a [[adv:exile_core:gemcutting/sigil|Sigil of Socketing]] on it and strike with a hammer to open a socket. Sigils usually allow up to two. Lay a cut gem on the item and strike again to fill the first open socket.
+Set a rough gem on the [[lapidary wheel]]. Grind the waste cells just outside the chalk lines. A steady first cut can finish even a flawless stone. As you practise, the wheel forgives more of a slip along the edge. A cut through the heart still shatters the gem. Clamp the gear in the vise, lay a [[adv:exile_core:gemcutting/sigil|Sigil of Socketing]] on it and strike with a hammer to open a socket. You can open three sockets, one sigil at a time. With Socketwright, the first sigil opens two on an item with none. Lay a cut gem on the item and strike again to fill the first open socket.
 
 **To lift one gem whole**, sneak and use the gap between the jaws with an empty hand. The last gem comes out first. A [[adv:exile_core:gemcutting/withdrawal|Sigil of Withdrawal]] lifts every gem in one go. Use the jaws themselves to release the item with its fittings intact.

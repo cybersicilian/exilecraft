@@ -37,10 +37,11 @@ and have a sketch carried out: [HOWTO.md](../progression/canvas/HOWTO.md).
 - **Testing a system:** its section's "Checks" are what exists; "Test criteria" are what a playthrough or a new test
   must show; [testing.md](systems/testing.md) § 10 lists what nothing automated covers.
 - **Balancing:** the numbers in each section are the current values with their source line; the per-mod pages flag a
-  part whose skill level is past the next act's default, a part made at a station that arrives later, a part placed
+  part whose practice rating exceeds the next act's default, a part made at a station that arrives later, a part placed
   before its mod's first subsystem, and a hook with no issue.
-- **Progression minutiae:** per part, the mod pages give act, gate, station, skill and level; per system, the
-  "Progression" line gives its act, skill and the issues that finish it.
+- Follow [Production and Practice](../progression/README.md#production-and-practice) when reading the tables.
+  The gate describes required equipment, materials or world progress. The trade and practice rating describe
+  training. Test a fitted station with a level 1 visitor and a veteran.
 
 ## Cross-cutting findings (2026-12-04)
 

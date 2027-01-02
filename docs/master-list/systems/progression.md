@@ -86,25 +86,24 @@ booted.
   designed, wired and hole cells name an issue.
 - **Balance criteria:** 110 cells: 80 built, 8 wired, 22 designed, 0 holes (`ladder.md` L6). Fight is designed at
   Acts 3 and 6-10; Act 10 is designed in every pillar; Magic 1-2 are wired (Starglass and Shardglass foci owed). Cell
-  gates follow the default levels (Power: Engineering 10, 15, 38, 46, 55, 65 at Acts 2, 3, 6, 7, 8, 9).
+  gates trace the materials, tools and world milestones that make each step possible.
 
 ## 4. Pacing overlay
 
-- **Verb:** move crowded early content later, with soft skill keys.
+- **Verb:** space out crowded content by material and act. Use the skill table to rate the work for training.
 - **Where:** `docs/progression/pacing.json` (36 moves), `tools/progression/pacing.py` (`report`, `apply`, `check`),
   output `COREDATA/recipe_skills/pacing/*.json` (25 files), `tools/progression/act_audit.py` (moves a row to its
   material act). Move content by adding a move, never by editing a generated act.
 - **Checks:** `pacing.py check` (in `regen.sh --check` only, needs a content index).
 - **Balance criteria:** a valley is an act under 0.5x the mean of its neighbours, a crowd over 2x (`pacing.py` L350).
   Moves by target act: 1 (bakery, kinetic refinements, second kitchen, wayside structures); 2 (wok, juicer and casks,
-  winery, shops at Trade 10, cobblestone generator at Engineering, gem cutting, factory readouts, exotic gearing, fan
+  winery, shops, cobblestone generator, gem cutting, factory readouts, exotic gearing, fan
   catalysts, fish tanks, travel cuisines, gunsmithing mods, copycats, beach party, remnant villages, second cuisines,
   settling structures); 3 (stockpot, fine dining, landmark structures); 4 (rose quartz sheet, blaze balloon); 5 (train
   signage); 6 (frost and deep foci, epic ink, Goety second lords, sculptor); 8 (implants tier 1); 9 (pure grist);
   10 (grade-three implants, insanium); `material-acts` is the audit move.
-- **Discrepancy (verify):** the `material-acts` audit moved `createaddition:alternator` and `electric_motor` to Act 5
-  at Engineering 30 (`ledger/create-power.csv` L3-4), while the Power ladder, `mechanic:ca_fe_network` and README put
-  first electricity at Act 3, Engineering 15.
+- Check the alternator, motor and `mechanic:ca_fe_network` together in `ledger/create-power.csv`.
+  Act 3 brings the materials for the first electrical network. Engineering 15 is its practice rating.
 
 ## 5. World pace (slower clocks)
 
@@ -178,19 +177,19 @@ cell. Its fittings survive a skill reset and can be used by another builder.
 
 **Power ladder** (`ladder/power.json`; README L79-81; `design-calls-laser-power.md`, `design-calls-power-tiers.md`):
 
-| Act | Step | Gate |
+| Act | Step | World Progress and Materials |
 |---|---|---|
-| 0 | Create shafts | |
-| 1 | Hot heat (coke) | |
-| 2 | Steam engines, kinetic battery | Engineering 10 |
-| 3 | Alternator FE, energy wires, LV overhead | Engineering 15 |
-| 4 | Blazing heat | |
-| 5 | Ambrosium in the Aether | |
-| 6 | Sculk signals | Engineering 38 |
-| 7 | Enderic Laser, diesel | Engineering 46 |
-| 8 | Reactor (wired, #938); lossy laser receiver back to FE | Engineering 55 |
-| 9 | Star power | Engineering 65 |
-| 10 | Pyrrhium coils (designed, #448) | |
+| 0 | Create shafts | Landfall |
+| 1 | Hot heat | The Tolling Ring, coal and the Coke Oven |
+| 2 | Steam engines and kinetic battery | Splinter Matriarch and the precision mechanism |
+| 3 | Alternator FE, energy wires and LV overhead | Mossback Engine |
+| 4 | Blazing heat | Foundry Keeper and blazes in the Nether |
+| 5 | Ambrosium | Gale Orrery and access to the Aether |
+| 6 | Sculk signals | The Warden and sculk from the Deep Dark |
+| 7 | Enderic Laser and diesel | Wither and nickel |
+| 8 | Reactor and laser receiver | Ender Dragon and uranium ore |
+| 9 | Star power | Second Starfall |
+| 10 | Pyrrhium coils | Stabilized rift to the Glassmelt and Pyrrhium |
 
 Conversion: alternator 88% (`fe_at_max_rpm 96`; 16,384 su about 164 kW in, 144 kW out); motor 85% (192 kW to 164 kW).
 Lines upgrade in place across grids. Checks: GameTests `PowerGameTest` (4), `WireGameTest` (6), `ResonanceCoilGameTest`,
@@ -202,9 +201,9 @@ Heated; Act 1); Blazing 1,700 (blaze, Create Superheated; Act 4; Source in a sor
 
 **Storage and carry:** stockpiles (0), bigger (1), storehouses, Create vaults, Storage Drawers (3), Create logistics
 and trains (4-5), AE2 in Resonium cells (7), ender chest and shulker (8), quantum and dimensional (9), Nullium bin
-(10, #1077); Act 6 adds nothing (#1589). Stockpile size by Construction (`RULES/Stockpiles.java` L23-30): 0 → 5x5x2,
-5 → 7x7x3, 15 → 9x9x3, 30 → 11x11x4 (the roped-post data `COREDATA/stockpiles/sizes.json` says 8/12/16/24 wide; see
-[making.md](making.md) § Stockpiles). Craft-from-nearby radius 4/6/10 at Acts 0/1/3. Inventory (`RULES/Inventory.java`
+(10, #1077); Act 6 adds nothing (#1589). Rope four posts around clear ground. The shipped
+`COREDATA/stockpiles/sizes.json` allows up to 24×24×3 for any builder. `RULES/Stockpiles.maximum`
+uses the widest configured size when loading older tables. See [making.md](making.md#22-stockpiles-and-storage). Craft-from-nearby radius 4/6/10 at Acts 0/1/3. Inventory (`RULES/Inventory.java`
 L17-28): 18 slots, then 27/36/45/54 at Acts 1/4/7/9 through backpacks; Tailoring pockets add rows. `CarryWeight`
 MIN_MOVE 8, heavy blocks at 27 stacks.
 

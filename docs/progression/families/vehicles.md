@@ -18,7 +18,7 @@ alloy); no structure loot, no gear. Worldgen: Railways Untold's track network, S
 | Act | Vehicles | Weapons and defense |
 | --- | --- | --- |
 | 0-2 | Core carts (hook, #30); locometal and smokestack decor (iron); the Paraglider (Act 0, loom) and its updrafts | |
-| 3 | Physics assembler (bronze) opens built vehicles: wheels, rubber tires, steering, portable engines, springs, winches, propellers and boats, navigation table (Exploration 30), ballast | Artillery: mounts and carriages need bronze; log, wrought iron, cast iron and bronze cannons, solid shot, grapeshot, mortar, smoke, powder charges, basic fuzes; basic guardian beam turret |
+| 3 | Physics assembler (bronze) opens built vehicles: wheels, rubber tires, steering, portable engines, springs, winches, propellers and boats, navigation table (Exploration practice rating 30), ballast | Artillery: mounts and carriages need bronze; log, wrought iron, cast iron and bronze cannons, solid shot, grapeshot, mortar, smoke, powder charges, basic fuzes; basic guardian beam turret |
 | 4 | Borehead and rock cutting wheel (steel): the skid steer and excavator, whose driver earns Mining for what they dig (#2608); hot-air balloons (steel burner); jetpack hover pack; sensors and Create-link receivers (wiring Act 4) | Steel: built-up cannons, screw breeches, autocannons (steel spring wire), HE, AP, shrapnel and fluid shells, nitro, proximity fuzes |
 | 5 | Trains: Steam 'n' Rails, Train Parts, Bells & Whistles, bogeys, navigator, catenary masts; gyroscopic autopilot (smart propeller, gimbal); docking | Nethersteel cannons; advanced turret (elder guardian, 10 targets) |
 | 7 | Electric trains: pantograph and tensioning device (nickel) on the one FE network | |

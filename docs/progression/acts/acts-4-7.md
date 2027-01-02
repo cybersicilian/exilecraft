@@ -38,7 +38,7 @@ opens; the tab for act N ends on that boss.
 | The Warden's Heart of the Deep | Act 7, The Wither | the Otherside |
 | The Wither's Nether Star | Act 8, The Ender Dragon | the Ritual Cairn aura, the ME controller, the infusion altar (essence seeds) |
 
-A step that needs only the act's skill band, station and materials stays in its own act's tab: steel, the Undergarden
+A step that needs only the act's station and materials stays in its own act's tab: steel, the Undergarden
 (the Descent), the packager, core samples, Oritech's machines.
 
 ## Pillars by act
@@ -82,8 +82,9 @@ an optional node counts (Act 6's Move).
 
 A Tinkers trait or modifier is a component on a tool, which the match grammar cannot read, so Fight's steps are the
 things a player can hold or kill: the act metal as an ingot (froststeel, cobalt, zanite, the boss metals), the alloy
-out of the foundry (manyullyn), and the kills. Tempering (the ladder's Act 4 verb) opens at Smithing 45
-(`Smith.TEMPERING_LEVEL`) and leaves no item; Hushed (#1073) and starsteel (#934) are designed.
+out of the foundry (manyullyn), and the kills. Temper steel at any Smithing level. For a safe
+straw temper in a harsh bath, cool the steel into the lower half of the straw band. At Smithing 45 the safe
+window extends to working heat. The temper is a property of the part. Hushed (#1073) and starsteel (#934) are designed.
 
 ## Act 4: The Foundry Keeper, by strand
 

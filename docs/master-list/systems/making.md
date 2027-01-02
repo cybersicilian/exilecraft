@@ -5,11 +5,10 @@ Part of the [master list](../README.md). CORE, RULES, COREDATA as in [progressio
 
 ## 0. Findings
 
-1. **Acts disagree between the ledger and the docs or data:** workbench (ledger 0; `station_ladders/joinery.json` and
-   `docs/crafting-stations.md` 1); engineering bench (ledger 5; ladder 4); Resonance cell (`automata.csv` 3;
+1. **Acts disagree between the ledger and the docs or data:** Resonance cell (`automata.csv` 3;
    `docs/automata.md` 2); Cook's Table (ledger 0; diegetics map 1); rod holder (`fishing.csv` 9 at Fishing 70; map 0);
    storehouse controller (ledger 0; map 2+); energy wires (`wiring.csv` made at `exile:workbench`;
-   `docs/wiring-conduits.md` engineering bench at Engineering 15).
+   `docs/wiring-conduits.md` engineering bench).
 2. `docs/diegetics-map.md` says clay forming and knapping have no GameTest; `ClayFormingGameTest` (3) and
    `KnapStrikeGameTest` exist.
 3. Big grids: `design-calls-big-grids.md:10` says 89 items in 22 mods; specs hold 108 recipes in 24 files.
@@ -139,10 +138,10 @@ tier 1 Act 1 Smithing 0; 2 Act 3 at 25; 3 Act 5 at 50; 4 Act 7 at 75 (#2132, #11
   15/10/2/-/1; slaked lime tub 10/5/2; lye 20/10/3; quicksilver retort 30/20/6/40/3; phosphorus 30/20/8/40; silver x2
   cupel 40/25/6/40/1; iodine 30/20/6/40/2; white arsenic 30/20/6/40/4; aqua fortis 30/20/6/40/4. Cupellation: 4 lead +
   1 bone ash → 2 silver nuggets + 3 litharge. First isolation of an element 50 XP once. Fog patch radius 2.5. 14 of
-  the Chart's 32 elements can be made by hand. Skill draft: +40% recovery at 99; unlocks at 1, 10, 15, 30, 45, 60, 99.
-- **Progression:** tub and hearth Act 0; retort Act 1 (glass, copper); cupel Act 2 (fireclay). An item named for an
-  element needs that element made in the chemistry. Open: shard bath #1123 (needs #948, #736), real reagents #1127,
-  mordants #985.
+  the Chart's 32 elements can be made by hand. A complete lab can run a separation at Chemistry 1.
+  Training improves recovery, up to a 40% chance of one extra unit of the first product at 99.
+- **Progression:** tub and hearth Act 0; retort Act 1 (glass, copper); cupel Act 2 (fireclay). The Shard Bath
+  stamps a shard with the element and school named in the recipe.
 
 ## 11. Alchemy (Potion Craft-style)
 
@@ -191,10 +190,12 @@ drain and keg recipes. Keg by hand #1097, #498.
 ## 15. Gemcutting and jewelry
 
 `docs/gemcutting-and-jewelry.md`, `docs/gemstones.md`, `gems.json`; `ET/bridge/GemSetting.java`. CI `check_gems.py`;
-`GemSettingGameTest`, `AccessoryCategoryGameTest`. Step and rose cuts need Gemcutting 45; prying whole needs 20 (below,
-it cracks to dust); a parcel is 4 bulk stones or 1 specimen; jewels: ring (1 setting, Act 1), pendant (1, Act 2),
-circlet (3, Act 4); wheel Act 1, Gemcutting 1. **The lapidary wheel is not built** (#683): every gem counts as cut
-(`GemSetting.java:63`). Jewels #684; finds #1512-#1514; bonuses #1511; ruby rod #1516; umbrella #1517.
+`GemSettingGameTest`, `AccessoryCategoryGameTest`. At the lapidary wheel, check step, rose and brilliant
+cuts at Gemcutting 1. Grinding the waste precisely can finish each cut. Practice steadies the wheel near the
+edge. Grinding into the heart still ruins a stone. At the vise, pry the last gem out whole and use a Sigil
+of Withdrawal for all of them. Fit three sockets with three sigils, then repeat with Socketwright and two sigils.
+A parcel holds four bulk stones or one specimen. The Act 1 ring and Act 2 pendant each have one setting.
+The Act 4 circlet has three. Jewels #684; finds #1512-#1514; bonuses #1511; ruby rod #1516; umbrella #1517.
 
 ## 16. Dyes, paint, textiles
 
@@ -209,13 +210,13 @@ spinning wheel, mordants, sewing or drying line (#1188, #985, #1809, #2135).
 `CORE/explosive/`, `COREDATA/explosives/charges.json`, `tools/explosives/{gen.py,sprites.py}` (`--check`, not in CI),
 `docs/explosives.md`, `ledger/explosives.csv`; `ExplosivesGameTest` (10). Fuse ticks / size: clay grenade 60/2.5;
 powder 60/3.0; dynamite 100/4.5; bore 60/12; fill 60/2.5; wet, honey, beenade 40/4; magma 40/1.5; dry 60/4; smoke 30/4;
-popper 30/0; bomb fish 60/3. Snuffing pays 8 Bomb Squad XP; Siegecraft gates 10, 15, 22; +30% strength at 99. Art
+popper 30/0; bomb fish 60/3. Snuffing pays 8 Bomb Squad XP. Siegecraft practice ratings are 10, 15 and 22. Strength rises to +30% at 99. Art
 #1960.
 
 ## 18. Factory buildings
 
 `CORE/multiblock/factory/`, `RULES/factory/FactoryLayout`, `docs/factory-buildings.md`. A 7x7 shell opens on a
-32x12x32 room; air vents every 10 s; Act 9, controller at the engineering bench, Engineering 65. Only
+32x12x32 room; air vents every 10 s; Act 9, controller at the engineering bench, Engineering practice rating 65. Only
 `FactoryLayoutTest`; **no GameTest** (#714, #2147); never checked in game (#712).
 
 ## 19. Energy wires
@@ -247,17 +248,17 @@ stroke, stops after 120 a day; lessons 25 XP for 2 copper per teacher level; cra
 
 `CORE/storage/`, `COREDATA/stockpiles/sizes.json`, `RULES/Stockpiles`; `StockpileGameTest` (6), `CrateGameTest`,
 `CreateStoresGameTest`, `GearRackGameTest`, `AmmoStoreGameTest`, `PackAnimalGameTest`, `StorehouseGameTest` (9),
-`StorageRulesTest`. 8 blocks per cell; one cordage per 4 rope blocks; size by Construction 0 → 8 wide 2 high, 5 → 12/2,
-15 → 16/3, 30 → 24/3; each post takes 2 ropes. **Discrepancy:** `RULES/Stockpiles.java` L23-30 still holds the old
-staked sizes (5x5x2 to 11x11x4). Crates and baskets stand a tray up over themselves, no chest screen (`BoxTray`, #167); tally board look #1737; roping guide
+`StorageRulesTest`. Allow eight blocks per cell. Lay four posts on the same level and join them with cordage,
+one per four blocks of each edge, rounded up. Give each post two ropes. Test the full 24×24×3 envelope at
+Construction 1 and check that occupied cells and oversize spans still fail. Crates and baskets stand a tray up over themselves, no chest screen (`BoxTray`, #167); tally board look #1737; roping guide
 5acbf062.
 
 ## 23. Automation mods
 
 Ledger `create-core.csv`, `factory-sim.csv` (324 MineTorio rows, 172 cut or without an act; 18 Satiscraftory),
 `late-tech.csv`, `storage.csv`; `design-calls-factory-games.md`; forks `mods/oritech`, `mods/satiscraftory`,
-`mods/manifold`. Create millstone and andesite casing Act 0; mechanical press Act 1 at Engineering 5; AE2 controller
-and Oritech pulverizer Act 7 at Engineering 46. Checks: CI `check.py`; `MachineXpGameTest`, `MachineBoostGameTest`,
+`mods/manifold`. Create millstone and andesite casing Act 0; mechanical press Act 1, AE2 controller
+and Oritech pulverizer Act 7. Their Engineering practice ratings are 5 and 46 respectively. Checks: CI `check.py`; `MachineXpGameTest`, `MachineBoostGameTest`,
 `CreateBoostGameTest`, `Ae2BeamGameTest`, `MachineWrenchGameTest` (10), `ElectricHeaterGameTest` (7). Research packs,
 production stats, drive shards, echo cores designed only (#22). Per-part detail: [../mods/](../mods/README.md).
 

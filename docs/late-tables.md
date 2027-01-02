@@ -30,6 +30,9 @@ Eating and Cooking perks that share or keep table effects (Spread, Feastmaker, C
 
 ## Built (uncompiled)
 
+The dish list gives Cooking practice ratings. A cook with the ingredients, equipment and learned pattern
+can make the dish from their first level.
+
 | Act | Table | Verb | What it does | Dishes |
 | --- | --- | --- | --- | --- |
 | 6 | The Deep Table (the Otherside) | Jaw Walk (`jaw_walk`) | The Otherside's sculk jaws don't close on you. Geysers and tendrils still act, so the floor is still read | Lamplit Chowder (cooked angler fish, bloom berries, potato, spice mix; pot and fire; Cooking 45), Bloom Berry Tart (3 bloom berries, dough, sugar; oven; Cooking 48) |

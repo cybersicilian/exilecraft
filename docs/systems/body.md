@@ -55,7 +55,7 @@ Crouch and use the plant in your main hand on the station. A lit campfire dries 
 
 Hold Use for two seconds or use on a crouching ally. Flickerroot can reach a downed ally directly. Bottled doses return the glass. First preparations train the skill shown above. A prepared tea and its matching field herb share the same once-per-bout relief.
 
-Hover over the bottle on the Body page to see active preparations and medicine load. Each dose adds one point, concentrates add two, and toxic draughts add four. One point clears every 30 seconds online. At five points you suffer weakness. Doses above six, repeat doses and conflicting preparations are refused without consuming anything. Keep warming and cooling remedies apart. Use only one stimulant or sedative at a time. Foxglove, henbane and deadly nightshade require Alchemy 10 to brew.
+Hover over the bottle on the Body page to see active preparations and medicine load. Each dose adds one point, concentrates add two, and toxic draughts add four. One point clears every 30 seconds online. At five points you suffer weakness. Doses above six, repeat doses and conflicting preparations are refused without consuming anything. Keep warming and cooling remedies apart. Use only one stimulant or sedative at a time. You can prepare foxglove, henbane and deadly nightshade at any Alchemy level. Check your medicine load before taking a dose.
 
 | Plant | Preparation | Effect in play |
 | --- | --- | --- |

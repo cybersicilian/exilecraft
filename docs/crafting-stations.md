@@ -15,7 +15,7 @@ and real carpentry under the carpenter's shop, #1187) get no grid: a parts tray 
    2026-12-03), and the general benches keep their grids, a ring wider per tier. Every artisan process works its own
    way: a **parts tray** worked with strokes, appliances for the workshops, hands-on tools for the smithy. A pattern's
    shape doesn't matter at a tray, but its size still sets the tier it needs.
-2. **Every family has three to five tiers**, in a typed ladder. Each tier names its act, its skill and level, its
+2. **Every family has three to five tiers**, in a typed ladder. Each tier names its act, trade, practice rating and
    places (how many kinds of ingredient a tray holds) or its ring (the grid side a bench works to), the biggest pattern
    it takes, the best grade it turns
    out, how much one stroke works, and the parts and workroom it needs.
@@ -626,7 +626,8 @@ schema. The npc-economy lane writes both readers: Rust `econ::steps`, and Java i
 
 - **Verbs, not numbers (rule 2).** Each tier adds a verb, a part or a room: the joinery, the grindstone, the engineering
   bench, the press and arm. A wider ring and grade alone would be a stat tier, so no tier is only those.
-- **Soft gates (rule 12).** Missing parts, workroom, act or skill lower the tier or the grade, never lock.
+- **Production and Practice (Rule 12).** The room, fittings and act determine the working tier.
+  The operator’s level affects grade and spare output. A new operator can use every fitted cell the station supports.
 - **Consistency (rule 3).** One ladder per family, every wood's stump and every bench on the same grid rule, every
   artisan station on the same tray and step rule.
 - **Material roles (rule 11).** Tiers use the materials the stations' recipes already name, each in its role.
