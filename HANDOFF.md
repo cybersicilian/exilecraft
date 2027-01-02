@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-02 04:38 MST, by codex-mcp-client: Open Production #3856 through 460cbe4092. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-02 07:54 MST, by codex-mcp-client: 801d59d3e1 updates the .11 Syllabary editor with Dusk styling, symbolic stroke actions, inline ink and replacement feedback. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -507,6 +507,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3884](https://github.com/cybersicilian/exilecraft/issues/3884) — A binding owns the drawing and pays upkeep at its desk. The physical Runes run the signal so their targets and memory persist. The first platform accepts one Fork and a common Join.
 
+- **2027-01-02 07:54 MST** · codex-mcp-client · `h-898694` — 801d59d3e1 updates the .11 Syllabary editor with Dusk styling, symbolic stroke actions, inline ink and replacement feedback. **Next:** Check the redesigned editor in the isolated client when the shared game slot opens.
 - **Atom Machines (#3883).** Reuse MakeupData for identities and explicit game units for quantities. A complete bill settles in one tick, so no partial reservation survives a restart. Revalidate the connected route before each payment.
 
 - #3874 and #3877. Two challenges pay three ingots. Full operation uses ten ring ingots, seven suppliers and a second Seam endpoint. Keep each machine's stock and sockets recoverable. The tool's single catalyst selects its ability. Omniform takes custody of the other tools.
