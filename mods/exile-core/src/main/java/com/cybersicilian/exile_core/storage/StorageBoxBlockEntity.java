@@ -55,9 +55,10 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
     @Override
     public PartState parts() { return parts; }
 
-    /** An ammo crate's lid lifts while someone stands near (on the client, which draws it). */
+    /** Wooden chests follow the server latch. Ammo crates lift when someone stands near. */
     @Override
     public float want(int part) {
+        if (getBlockState().getBlock() instanceof PackChestBlock) return getBlockState().getValue(PackChestBlock.OPEN) ? 1 : 0;
         return level != null && level.getNearestPlayer(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
                 worldPosition.getZ() + 0.5, NEAR, false) != null ? 1 : 0;
     }
@@ -236,7 +237,8 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
                 : Container.super.getMaxStackSize();
     }
 
-    private boolean seen() { return getBlockState().getBlock() instanceof StorageBoxBlock b && (b.shown() || faced()); }
+    private boolean seen() { return getBlockState().getBlock() instanceof StorageBoxBlock b && (b.shown() || faced()
+            || b instanceof PackChestBlock && getBlockState().getValue(PackChestBlock.OPEN)); }
 
     /** A rack or shelf shows what it holds, so its changes reach the clients that draw it. */
     @Override

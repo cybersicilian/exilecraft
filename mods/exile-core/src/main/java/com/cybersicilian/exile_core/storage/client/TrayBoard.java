@@ -53,7 +53,7 @@ public final class TrayBoard extends WorldBoard {
 
     @Override
     protected void head(BoardPainter p) {
-        p.text(Component.literal(view.entries().size() + "/" + view.open()), 5, 5.5f, 0.4f, 20, 6, 0, INK);
+        p.nameplate(Component.literal(view.entries().size() + " / " + view.open()), INK);
     }
 
     @Override

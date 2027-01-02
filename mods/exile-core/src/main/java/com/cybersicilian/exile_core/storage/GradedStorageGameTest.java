@@ -7,6 +7,9 @@ import com.cybersicilian.exile_core.world.Hearths;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
@@ -28,6 +31,27 @@ public final class GradedStorageGameTest {
     private static final BlockPos AT = new BlockPos(1, 1, 1);
 
     private GradedStorageGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void chestPicksMatchContents(GameTestHelper helper) {
+        List<String> faults = new ArrayList<>();
+        var chest = StorageRegistry.CHESTS.get("oak").get();
+        for (ForgeQuality grade : ForgeQuality.values()) {
+            ChestLayout layout = new ChestLayout(chest.slots(grade));
+            for (Direction face : Direction.Plane.HORIZONTAL) {
+                var state = chest.defaultBlockState().setValue(PackChestBlock.FACING, face).setValue(PackChestBlock.OPEN, true);
+                for (int i = 0; i < layout.slots(); i++) {
+                    Vec3 point = layout.center(i).subtract(8, 8, 8).scale(1.0 / 16)
+                            .yRot((float) Math.toRadians(180 - face.toYRot())).add(Vec3.atCenterOf(AT));
+                    if (layout.slot(state, new BlockHitResult(point, Direction.UP, AT, false)) != i)
+                        faults.add(grade + " " + face + " wrong chest slot " + i);
+                    if (layout.slot(state, new BlockHitResult(point, face, AT, false)) != -1)
+                        faults.add("side hit took a stack");
+                }
+            }
+        }
+        report(helper, faults);
+    }
 
     @GameTest(template = "empty")
     public static void gradesOpenSlotsAndTraits(GameTestHelper helper) {

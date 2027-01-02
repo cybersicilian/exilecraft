@@ -172,7 +172,11 @@ FRAME_COL = [0, 6, 2, 16]  # the side texture's left frame column, its lower ten
 def chest_body(grade: int) -> dict:
     """The chest's body (Ian 2026-12-14: the new chests should have 3D models), facing north: boards set a pixel in
     between four corner posts on a plinth rail; the lid is its own model (pack_chest_lid), hinged at the back."""
-    els = [vbox((2, 0, 2), (14, 10, 14), every("#boards"))]
+    # Recess the item bed one texel below the rim (ChestLayout).
+    els = [vbox((2, 0, 2), (14, 9, 14), every("#boards"))]
+    for edge in (2, 13):
+        els.append(vbox((3, 9, edge), (13, 10, edge + 1), every("#boards")))
+        els.append(vbox((edge, 9, 3), (edge + 1, 10, 13), every("#boards")))
     for x in (1, 13):
         for z in (1, 13):
             els.append(vbox((x, 0, z), (x + 2, 10, z + 2), {**{fc: ("#side", FRAME_COL) for fc in SIDES},

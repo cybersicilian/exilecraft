@@ -116,7 +116,7 @@ final class BoardDrawing {
         WorldBoard b = u.board;
         int side = WorldBoard.SIDE;
         if (u.entry >= 0 && u.entry < b.size()) {
-            read.text(b.name(u.entry), PLATE_IN, 5.5f, 0.4f, side - 2 * PLATE_IN, 7, 0.5f, b.look.ink);
+            read.nameplate(b.name(u.entry), b.look.ink);
             return;
         }
         boolean head = u.headShown();

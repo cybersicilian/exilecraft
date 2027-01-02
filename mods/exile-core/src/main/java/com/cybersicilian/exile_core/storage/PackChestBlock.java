@@ -36,7 +36,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * model"): {@code <wood>_chest} for every wood, in place of {@code minecraft:chest}. Act 1 at the carpentry bench.
  * Items only, as every store; graded (#3436): Rough 9 slots to Masterwork 17, and its fittings show its grade
  * ({@link #GRADE}: cordage lashing, pegged, copper corners, iron bands, brass fittings). Its lid is a moving part that
- * stays up while anyone reads the tray (part/client CoreWorks).
+ * stays up while someone is within reach (part/client CoreWorks).
  *
  * <p><b>Rigged</b> (in place of the trapped chest): a tripwire hook sneak-used on it rigs it, and opening it then sends
  * a short signal. One chest, one more verb, no second block.
@@ -46,6 +46,8 @@ public class PackChestBlock extends GradedBoxBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     /** A rigged chest's signal, while it was just opened. */
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+    public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
+    private static final VoxelShape BED = box(1, 0, 1, 15, ChestLayout.BED, 15);
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 14, 15);
     /** Plain size: Rough 9, two more a grade. */
     public static final int PLAIN_SLOTS = 11;
@@ -54,7 +56,7 @@ public class PackChestBlock extends GradedBoxBlock {
     public PackChestBlock(Properties props) {
         super(2, PLAIN_SLOTS, props);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
-                .setValue(GRADE, StorageGrade.DEFAULT.ordinal()).setValue(POWERED, false));
+                .setValue(GRADE, StorageGrade.DEFAULT.ordinal()).setValue(POWERED, false).setValue(OPEN, false));
     }
 
     @Override
@@ -63,7 +65,7 @@ public class PackChestBlock extends GradedBoxBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
         super.createBlockStateDefinition(b);
-        b.add(FACING, POWERED);
+        b.add(FACING, POWERED, OPEN);
     }
 
     @Override
@@ -78,9 +80,9 @@ public class PackChestBlock extends GradedBoxBlock {
     protected BlockState mirror(BlockState state, Mirror mirror) { return state.rotate(mirror.getRotation(state.getValue(FACING))); }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return state.getValue(OPEN) ? BED : SHAPE; }
 
-    /** A tripwire hook, sneak-used, rigs it; anything else goes in as in any store. */
+    /** Sneak-use a hook to rig. Take from the open bed, deposit through the sides or shut lid. */
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
@@ -92,27 +94,60 @@ public class PackChestBlock extends GradedBoxBlock {
             level.playSound(null, pos, SoundEvents.TRIPWIRE_ATTACH, SoundSource.BLOCKS, 1f, 1f);
             return ItemInteractionResult.CONSUME;
         }
+        // Taking the first piece can fill the selected hand. Keep the next click on the same pile a take.
+        if (!held.isEmpty() && state.getValue(OPEN) && level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box) {
+            int slot = new ChestLayout(box.openSlots()).slot(state, hit);
+            if (slot >= 0) {
+                // Consume repeats on the emptied place so holding use cannot put the stack right back.
+                if (!box.getItem(slot).isEmpty() && player instanceof ServerPlayer sp && !sp.isSpectator())
+                    BoxTray.withdraw(sp, box, slot, player.isShiftKeyDown());
+                return level.isClientSide() ? ItemInteractionResult.SUCCESS : ItemInteractionResult.CONSUME;
+            }
+        }
         return super.useItemOn(held, state, level, pos, player, hand, hit);
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        InteractionResult r = super.useWithoutItem(state, level, pos, player, hit);
-        if (!level.isClientSide() && player instanceof ServerPlayer
-                && level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box && box.rigged() && !state.getValue(POWERED)) {
-            level.setBlock(pos, state.setValue(POWERED, true), Block.UPDATE_ALL);
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (!(player instanceof ServerPlayer sp) || sp.isSpectator()
+                || !(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box)) return InteractionResult.PASS;
+        if (state.getValue(OPEN)) {
+            int slot = new ChestLayout(box.openSlots()).slot(state, hit);
+            if (slot >= 0) BoxTray.withdraw(sp, box, slot, player.isShiftKeyDown());
+            else close(level, pos, state);
+            return InteractionResult.CONSUME;
+        }
+
+        BoxTray.returnOverflow(sp, box);
+        boolean trip = box.rigged() && !state.getValue(POWERED);
+        BlockState opened = state.setValue(OPEN, true);
+        level.setBlock(pos, trip ? opened.setValue(POWERED, true) : opened, Block.UPDATE_ALL);
+        level.playSound(null, pos, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 0.6f, 1f);
+        if (trip) {
             level.playSound(null, pos, SoundEvents.TRIPWIRE_CLICK_ON, SoundSource.BLOCKS, 0.6f, 1f);
             level.updateNeighborsAt(pos.below(), this);
-            level.scheduleTick(pos, this, PULSE);
         }
-        return r;
+        level.scheduleTick(pos, this, PULSE);
+        return InteractionResult.CONSUME;
+    }
+
+    private void close(Level level, BlockPos pos, BlockState state) {
+        level.setBlock(pos, state.setValue(OPEN, false), Block.UPDATE_ALL);
+        level.playSound(null, pos, SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 0.6f, 1f);
     }
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(POWERED)) return;
-        level.setBlock(pos, state.setValue(POWERED, false), Block.UPDATE_ALL);
-        level.updateNeighborsAt(pos.below(), this);
+        if (state.getValue(POWERED)) {
+            state = state.setValue(POWERED, false);
+            level.setBlock(pos, state, Block.UPDATE_ALL);
+            level.updateNeighborsAt(pos.below(), this);
+        }
+        if (!state.getValue(OPEN)) return;
+        if (level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4.5, false) == null)
+            close(level, pos, state);
+        else level.scheduleTick(pos, this, PULSE);
     }
 
     @Override

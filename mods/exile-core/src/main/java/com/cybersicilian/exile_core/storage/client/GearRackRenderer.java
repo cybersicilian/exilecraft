@@ -2,6 +2,9 @@ package com.cybersicilian.exile_core.storage.client;
 
 import com.cybersicilian.exile_core.part.client.Arrivals;
 import com.cybersicilian.exile_core.storage.AmmoStoreBlock;
+import com.cybersicilian.exile_core.storage.ChestLayout;
+import com.cybersicilian.exile_core.storage.PackChestBlock;
+import net.minecraft.world.phys.BlockHitResult;
 import com.cybersicilian.exile_core.part.client.PartRenderer;
 import com.cybersicilian.exile_core.part.client.CoreWorks;
 import com.cybersicilian.exile_core.alchemy.client.BrewBottles;
@@ -11,6 +14,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.cybersicilian.exile_core.homecraft.ServingBlock;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -40,14 +44,18 @@ public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlo
     @Override
     public boolean shouldRender(StorageBoxBlockEntity box, Vec3 camera) {
         Block block = box.getBlockState().getBlock();
-        return (block instanceof ServingBlock || block instanceof GearRackBlock || block instanceof AmmoStoreBlock || block instanceof com.cybersicilian.exile_core.storage.PackChestBlock || box.faced())
+        return (block instanceof ServingBlock || block instanceof GearRackBlock || block instanceof AmmoStoreBlock || block instanceof PackChestBlock || box.faced())
                 && BlockEntityRenderer.super.shouldRender(box, camera);
     }
 
     @Override
     public void render(StorageBoxBlockEntity box, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockState state = box.getBlockState();
-        if (state.getBlock() instanceof AmmoStoreBlock || state.getBlock() instanceof com.cybersicilian.exile_core.storage.PackChestBlock || box.faced()) stores.render(box, partial, pose, buffers, light, overlay);
+        if (state.getBlock() instanceof AmmoStoreBlock || state.getBlock() instanceof PackChestBlock || box.faced()) stores.render(box, partial, pose, buffers, light, overlay);
+        if (state.getBlock() instanceof PackChestBlock && state.getValue(PackChestBlock.OPEN)) {
+            contents(box, state, pose, buffers, light);
+            return;
+        }
         if (state.getBlock() instanceof ServingBlock serving) {
             for (int index = 0; index < box.openSlots(); index++) {
                 ItemStack held = box.getItem(index);
@@ -109,6 +117,38 @@ public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlo
                     pose.scale(size, size, size);
                     BrewBottles.bottle(stack, 1.0, pose, buffers, light, box.getLevel(), seed + i);
                 }
+            }
+            pose.popPose();
+        }
+        pose.popPose();
+    }
+
+    private static void contents(StorageBoxBlockEntity box, BlockState state, PoseStack pose, MultiBufferSource buffers, int light) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(box.getBlockPos().getCenter()) > 12 * 12) return;
+        ChestLayout layout = new ChestLayout(box.openSlots());
+        int aimed = mc.hitResult instanceof BlockHitResult hit && hit.getBlockPos().equals(box.getBlockPos())
+                ? layout.slot(state, hit) : -1;
+        pose.pushPose();
+        pose.translate(0.5, 0, 0.5);
+        pose.mulPose(Axis.YP.rotationDegrees(180 - state.getValue(PackChestBlock.FACING).toYRot()));
+        pose.translate(-0.5, 0, -0.5);
+        for (int i = 0; i < box.openSlots(); i++) {
+            ItemStack stack = box.getItem(i);
+            if (stack.isEmpty()) continue;
+            Vec3 at = layout.center(i).scale(1.0 / 16);
+            pose.pushPose();
+            pose.translate(at.x, at.y + (aimed == i ? 0.025 : 0), at.z);
+            pose.mulPose(Axis.XP.rotationDegrees(90));
+            float size = layout.size() * (aimed == i ? 1.08f : 0.9f);
+            pose.scale(size, size, size);
+            item(box, stack, pose, buffers, light, i);
+            if (aimed == i && stack.getCount() > 1) {
+                String count = Integer.toString(stack.getCount());
+                pose.translate(-0.45, -0.15, -0.16);
+                pose.scale(-0.035f, -0.035f, 0.035f);
+                mc.font.drawInBatch(count, -mc.font.width(count), 0, 0xFFFFF2CF, true,
+                        pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, light);
             }
             pose.popPose();
         }

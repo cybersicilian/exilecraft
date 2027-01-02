@@ -80,23 +80,27 @@ public final class BoxTray {
 
     /** Empty-hand use: hand back what a smaller box no longer has room for, then stand the tray up (or say it's empty). */
     static void open(ServerPlayer player, StorageBoxBlockEntity box) {
+        returnOverflow(player, box);
+        show(player, box);
+    }
+
+    static void returnOverflow(ServerPlayer player, StorageBoxBlockEntity box) {
         if (!box.overflow().isEmpty()) {
             box.overflow().forEach(player.getInventory()::placeItemBackInInventory);
             box.overflow().clear();
             box.setChanged();
         }
+    }
+
+    private static void show(ServerPlayer player, StorageBoxBlockEntity box) {
         BlockPos pos = box.getBlockPos();
-        boolean chest = box.getBlockState().getBlock() instanceof PackChestBlock;
         if (box.isEmpty()) {
-            if (chest) box.jog();
             Cue.no(player, pos, Why.EMPTY);
             return;
         }
         send(player, box, true);
-        var sound = chest ? SoundEvents.CHEST_OPEN
-                : box.getBlockState().getBlock() instanceof StorageBoxBlock b && b.crate()
-                ? SoundEvents.BARREL_OPEN : SoundEvents.BUNDLE_INSERT;
-        player.level().playSound(null, pos, sound, SoundSource.BLOCKS, 0.6f, 1f);
+        player.level().playSound(null, pos, box.getBlockState().getBlock() instanceof StorageBoxBlock b && b.crate()
+                ? SoundEvents.BARREL_OPEN : SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 0.6f, 1f);
         box.jog();
     }
 
@@ -126,21 +130,29 @@ public final class BoxTray {
         BlockPos pos = msg.pos();
         if (player.isSpectator() || !level.isLoaded(pos) || player.distanceToSqr(pos.getCenter()) > REACH_SQR) return;
         if (!(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box)) return;
-        if (msg.slot() < 0 || msg.slot() >= box.openSlots()) return;
-        ItemStack there = box.getItem(msg.slot());
-        if (there.isEmpty()) {
-            Cue.no(player, pos, Why.EMPTY);
-        } else {
-            ItemStack got = box.removeItem(msg.slot(), msg.stack() ? there.getCount() : 1);
-            if (!player.getInventory().add(got) && !got.isEmpty()) player.drop(got, false);
-            InventoryLock.evict(player);
-            level.playSound(null, pos, SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.BLOCKS, 0.6f, 1f);
-            box.jog();
-        }
+        if (box.getBlockState().getBlock() instanceof PackChestBlock) return;
+        withdraw(player, box, msg.slot(), msg.stack());
         send(player, box, false);
     }
 
+    static void withdraw(ServerPlayer player, StorageBoxBlockEntity box, int slot, boolean stack) {
+        BlockPos pos = box.getBlockPos();
+        if (slot < 0 || slot >= box.openSlots()) return;
+        ItemStack there = box.getItem(slot);
+        if (there.isEmpty()) {
+            Cue.no(player, pos, Why.EMPTY);
+        } else {
+            ItemStack got = box.removeItem(slot, stack ? there.getCount() : 1);
+            player.getInventory().add(got);
+            if (!got.isEmpty()) player.drop(got, false);
+            InventoryLock.evict(player);
+            player.level().playSound(null, pos, SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.BLOCKS, 0.6f, 1f);
+            box.jog();
+        }
+    }
+
     private static void send(ServerPlayer player, StorageBoxBlockEntity box, boolean show) {
+        if (box.getBlockState().getBlock() instanceof PackChestBlock) return;
         List<Entry> entries = new ArrayList<>();
         for (int i = 0; i < box.openSlots(); i++) {
             ItemStack s = box.getItem(i);

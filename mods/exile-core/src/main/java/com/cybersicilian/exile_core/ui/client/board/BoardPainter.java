@@ -103,6 +103,31 @@ public final class BoardPainter {
         pose.popPose();
     }
 
+    /** Keep long stack names legible between the two tacks. Preserve item styling and localised line breaks. */
+    public void nameplate(Component name, int ink) {
+        Font font = Minecraft.getInstance().font;
+        int width = WorldBoard.SIDE - 26;
+        int pixels = font.width(name);
+        if (pixels > width * 3) {
+            var lines = font.split(name, Math.max(width * 3, (pixels + 1) / 2 + 24));
+            if (lines.size() == 2) {
+                float scale = Math.min(3.4f / font.lineHeight, (float) width / Math.max(1,
+                        Math.max(font.width(lines.get(0)), font.width(lines.get(1)))));
+                pose.pushPose();
+                pose.translate(WorldBoard.SIDE / 2f, WorldBoard.SIDE - 8.8f, 0.4f);
+                pose.scale(scale, -scale, scale);
+                for (int i = 0; i < 2; i++) {
+                    var line = lines.get(i);
+                    font.drawInBatch(line, -font.width(line) / 2f, (i - 1) * font.lineHeight, ink, false,
+                            pose.last().pose(), buffers, Font.DisplayMode.POLYGON_OFFSET, 0, light);
+                }
+                pose.popPose();
+                return;
+            }
+        }
+        text(name, 13, 5.5f, 0.4f, width, 7, 0.5f, ink);
+    }
+
     /** Words in a box, shrunk to fit it, from its left edge ({@code align} 0), middle (0.5) or right (1). */
     public void text(Component words, float x, float y, float z, float w, float h, float align, int colour) {
         Font font = Minecraft.getInstance().font;
