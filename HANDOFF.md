@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 — [Gunnery](https://github.com/cybersicilian/exilecraft/issues/3838). All 11 gun plans match the firearm tags. Shooter-only NTGL damage and delayed rounds train Gunnery. Verified against pinned jars, uncompiled. Run gunDamageAfterSwappingToBow in the next approved combined GameTest pass.
+
 2027-01-02 · Held tools now follow 25 work verbs in both hand views. Bellows compress at 0.45 s. Work clips, motion samples, Java syntax and render targets checked. No build or client run. See docs/animation.md and [#3838](https://github.com/cybersicilian/exilecraft/issues/3838) for the client pass.
 
 2027-01-02 · Item Chemistry [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) targets 0.10.2 at e04fe99f5. Check the full registry and tabs with #3838. Main retains .11 integrations for #3883.
@@ -579,6 +581,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 10:34 MST** · me · `h-d5b982` — Gunnery covers 11 gun plans and shooter-only damage (#3838). **Next:** Run gunDamageAfterSwappingToBow at the next approved combined GameTest pass.
 - **2027-01-02 10:07 MST** · me · `h-a7b73b` — Animated held tools across 25 work verbs **Next:** Check first and third person in the next approved client pass (#3838).
 
 - **2027-01-02 10:03 MST** · me · `h-f58f6f` — Item Chemistry (#3889) landed on 0.10.2 at e04fe99f5. **Next:** Verify the live registry and tabs with #3838 and repeat with #3883.

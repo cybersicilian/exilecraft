@@ -1,0 +1,8 @@
+{
+  "values": [
+    { "id": "irons_artifice:bullet", "required": false },
+    { "id": "ntgl:bullet", "required": false },
+    { "id": "ntgl:fire", "required": false },
+    { "id": "ntgl:explosive", "required": false }
+  ]
+}

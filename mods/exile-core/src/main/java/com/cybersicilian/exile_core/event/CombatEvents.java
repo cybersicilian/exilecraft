@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -43,6 +44,9 @@ public final class CombatEvents {
     static final TagKey<EntityType<?>> THROWN = projectiles("thrown");
     /** A gun's rounds, for a shot that lands after the gun has left the hand. */
     static final TagKey<EntityType<?>> ROUNDS = projectiles("guns");
+
+    private static final TagKey<DamageType> GUNSHOTS = TagKey.create(Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "gunshots"));
 
     private static TagKey<Item> tag(String name) {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "weapons/" + name));
@@ -103,6 +107,8 @@ public final class CombatEvents {
 
     /** Entity-wide weapon/shot skill classification for any living attacker. */
     public static Skill skillFor(DamageSource source, net.minecraft.world.entity.LivingEntity attacker) {
+        // NTGL 3.2 can supply only the shooter. The held item may have changed since firing.
+        if (source.is(GUNSHOTS)) return Skill.GUNNERY;
         Entity direct = source.getDirectEntity();
         if (direct instanceof Projectile shot) return shotSkill(shot, attacker);
         // NTGL's rounds are plain entities, not vanilla projectiles: the tag still says they are a gun's shot

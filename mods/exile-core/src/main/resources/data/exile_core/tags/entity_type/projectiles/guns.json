@@ -1,5 +1,12 @@
 {
   "values": [
+    { "id": "irons_artifice:bullet", "required": false },
+    { "id": "cgs:nail", "required": false },
+    { "id": "cgs:fireball", "required": false },
+    { "id": "cgs:rocket", "required": false },
+    { "id": "cgs:small_rocket", "required": false },
+    { "id": "cgs:spear", "required": false },
+    { "id": "cgs:incendiary", "required": false },
     { "id": "ntgl:projectile", "required": false },
     { "id": "ntgl:flame_projectile", "required": false }
   ]

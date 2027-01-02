@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_tinkers.assembly;
 
+import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.event.CombatEvents;
+import com.cybersicilian.exile_tinkers.gunsmith.GunPlans;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
 import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
@@ -14,7 +18,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Items;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -84,6 +94,54 @@ public final class CgsGunGameTest {
             return;
         }
         helper.succeed();
+    }
+
+    /** Cover every loaded plan and the shooter-only source used by NTGL after a slot change. */
+    @GameTest(template = "empty")
+    public static void gunDamageAfterSwappingToBow(GameTestHelper helper) {
+        boolean irons = ModList.get().isLoaded("irons_artifice");
+        boolean cgs = ModList.get().isLoaded("cgs");
+        if (!irons && !cgs) {
+            helper.succeed();
+            return;
+        }
+        var plans = GunPlans.INSTANCE.specs();
+        helper.assertTrue(!plans.isEmpty(), "No gun plans loaded");
+        for (var plan : plans) {
+            helper.assertTrue(CombatEvents.isGun(new ItemStack(plan.output())), "Missing gun tag for " + plan.id());
+        }
+        ServerPlayer shooter = com.cybersicilian.exile_core.api.MockPlayers.join(helper, "gun_swap");
+        try {
+            shooter.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOW));
+            if (irons) checkGunDamage(helper, shooter, "irons_artifice:bullet");
+            if (cgs) {
+                for (String id : List.of("ntgl:bullet", "ntgl:fire", "ntgl:explosive")) {
+                    checkGunDamage(helper, shooter, id);
+                }
+            }
+            var arrow = new net.minecraft.world.entity.projectile.Arrow(helper.getLevel(), shooter,
+                    new ItemStack(Items.ARROW), shooter.getMainHandItem());
+            helper.assertTrue(CombatEvents.skillFor(shooter.damageSources().arrow(arrow, shooter), shooter)
+                    == Skill.ARCHERY, "Bow shot lost Archery");
+            helper.succeed();
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(shooter);
+        }
+    }
+
+    private static void checkGunDamage(GameTestHelper helper, ServerPlayer shooter, String id) {
+        var types = helper.getLevel().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
+        var key = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.parse(id));
+        var source = new DamageSource(types.getHolderOrThrow(key), shooter);
+        var target = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+        target.setNoAi(true);
+        var xp = ExileXp.of(shooter);
+        var before = xp.xp(Skill.GUNNERY);
+        var archery = xp.xp(Skill.ARCHERY);
+        target.hurt(source, 4);
+        target.discard();
+        helper.assertTrue(ExileXp.of(shooter).xp(Skill.GUNNERY) > before, id + " paid no Gunnery XP");
+        helper.assertTrue(ExileXp.of(shooter).xp(Skill.ARCHERY) == archery, id + " paid Archery XP");
     }
 
     /** A shot landed with a gun in hand trains Gunnery, not Archery (#548). */
