@@ -6,6 +6,7 @@ from pathlib import Path
 from balance import vector
 from pottery import pottery
 from timber import add_timber
+from hardware import alloys, extend as add_hardware
 from storage_stock import extend as add_storage
 from bases import extend as add_bases
 from minerals import extend as add_minerals
@@ -33,6 +34,7 @@ def compile_stock(assets):
             metals[name[:-6]].append(bills[key])
     # Units from manufacturing/conservation.py. Unproven shapes stay unresolved.
     extend_metals(metals, table["items"])
+    alloys(metals, bills)
     forms = {"plate": 90, "sheet": 90, "rod": 45, "wire": 45, "dust": 90, "ingot": 90, "nugget": 10, "block": 810, "metal_block": 810}
     for key, row in table["items"].items():
         name = key.split(":")[1]
@@ -83,6 +85,7 @@ def compile_stock(assets):
     add_bases(bills)
     add_ordinary(bills)
     add_storage(bills, table["items"])
+    add_hardware(bills, table["items"], metals)
     # A blank shell contains four brick faces. Each vanilla sherd
     # substitutes one face. Other providers need their own stock.
     brick = bills["minecraft:brick"]

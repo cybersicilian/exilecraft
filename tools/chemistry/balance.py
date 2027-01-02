@@ -129,7 +129,7 @@ def outputs(rows):
         yield [stack(row)]
 
 
-GRID = {"minecraft:crafting_shaped", "minecraft:crafting_shapeless", "exile_core:shaped"}
+GRID = {"minecraft:crafting_shaped", "minecraft:crafting_shapeless", "exile_core:shaped", "exile_core:tool_shapeless"}
 COOK = {"minecraft:smelting", "minecraft:blasting", "minecraft:smoking",
         "minecraft:campfire_cooking", "minecraft:stonecutting"}
 CREATE = {"create:" + k for k in ("crushing", "mixing", "compacting", "splashing",
@@ -242,6 +242,11 @@ def expand(row, tags, remainders, *, audit_bills=None):
     elif kind in COOK:
         fields(row, common + "ingredient result experience cookingtime")
         raw, results = [row["ingredient"]], [row["result"]]
+    elif kind in ("createaddition:rolling", "oritech:foundry"):
+        fields(row, "type ingredients results" + (" time" if kind == "oritech:foundry" else ""))
+        raw, results = row["ingredients"], row["results"]
+        if kind == "createaddition:rolling" and len(raw) != 1:
+            raise Unsupported("unexpected rolling input")
     elif kind in CREATE:
         fields(row, "type ingredients results heat_requirement processing_time keep_held_item")
         raw, results = row["ingredients"], row["results"]
@@ -262,6 +267,15 @@ def expand(row, tags, remainders, *, audit_bills=None):
         results = processing_results(results)
     else:
         slots = [options(x, tags) for x in raw]
+    if kind == "exile_core:tool_shapeless":
+        # ToolShapelessRecipe replaces the normal remainder with a worn
+        # copy. Assume it survives. Breaking on this use can only lose stock.
+        tools = tags.get("exile_core:tools")
+        if not isinstance(tools, list) or not tools:
+            raise Unsupported("missing tool membership")
+        remainders = dict(remainders)
+        for key in tools:
+            remainders[key] = key
     drops = list(outputs(results))
     if kind == "create:emptying":
         # The drain returns the shell explicitly. Require that output on

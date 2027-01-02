@@ -125,6 +125,22 @@
   "alexscaves:uranium_rod": {
     "U": "512"
   },
+  "alloyed:bronze_block": {
+    "Cu": "6912",
+    "Sn": "2304"
+  },
+  "alloyed:bronze_ingot": {
+    "Cu": "768",
+    "Sn": "256"
+  },
+  "alloyed:bronze_nugget": {
+    "Cu": "256/3",
+    "Sn": "256/9"
+  },
+  "alloyed:bronze_sheet": {
+    "Cu": "768",
+    "Sn": "256"
+  },
   "alloyed:steel_block": {
     "Fe": "9216",
     "C": "9216"
@@ -3581,8 +3597,8 @@
     "O": "2"
   },
   "chemlib:tin_oxide_dust": {
-    "Sn": "1",
-    "O": "2"
+    "Sn": "1024",
+    "O": "2048"
   },
   "chemlib:tin_plate": {
     "Sn": "1024"
@@ -43409,6 +43425,22 @@
   "chipped:zippered_iron_bars": {
     "Fe": "1024/3"
   },
+  "create:brass_block": {
+    "Cu": "6144",
+    "Zn": "3072"
+  },
+  "create:brass_ingot": {
+    "Cu": "2048/3",
+    "Zn": "1024/3"
+  },
+  "create:brass_nugget": {
+    "Cu": "2048/27",
+    "Zn": "1024/27"
+  },
+  "create:brass_sheet": {
+    "Cu": "2048/3",
+    "Zn": "1024/3"
+  },
   "create:copper_nugget": {
     "Cu": "1024/9"
   },
@@ -43493,11 +43525,43 @@
   "create_stats:copper_wire": {
     "Cu": "512"
   },
+  "createaddition:brass_rod": {
+    "Cu": "1024/3",
+    "Zn": "512/3"
+  },
+  "createaddition:bronze_rod": {
+    "Cu": "384",
+    "Sn": "128"
+  },
   "createaddition:copper_rod": {
     "Cu": "512"
   },
   "createaddition:copper_wire": {
     "Cu": "512"
+  },
+  "createaddition:electrum_block": {
+    "Au": "36864",
+    "Ag": "9216"
+  },
+  "createaddition:electrum_ingot": {
+    "Au": "4096",
+    "Ag": "1024"
+  },
+  "createaddition:electrum_nugget": {
+    "Au": "4096/9",
+    "Ag": "1024/9"
+  },
+  "createaddition:electrum_rod": {
+    "Au": "2048",
+    "Ag": "512"
+  },
+  "createaddition:electrum_sheet": {
+    "Au": "4096",
+    "Ag": "1024"
+  },
+  "createaddition:electrum_wire": {
+    "Au": "2048",
+    "Ag": "512"
   },
   "createaddition:gold_rod": {
     "Au": "4096"
@@ -43514,6 +43578,26 @@
   "createaddition:zinc_sheet": {
     "Zn": "1024"
   },
+  "createbigcannons:bronze_block": {
+    "Cu": "6912",
+    "Sn": "2304"
+  },
+  "createbigcannons:bronze_ingot": {
+    "Cu": "768",
+    "Sn": "256"
+  },
+  "createbigcannons:cast_iron_block": {
+    "Fe": "9216",
+    "C": "9216"
+  },
+  "createbigcannons:cast_iron_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "createbigcannons:cast_iron_nugget": {
+    "Fe": "1024/9",
+    "C": "1024/9"
+  },
   "createbigcannons:steel_block": {
     "Fe": "9216",
     "C": "9216"
@@ -43527,6 +43611,11 @@
   },
   "createchromaticreturn:polonium_nugget": {
     "Po": "1024/9"
+  },
+  "createdeco:netherite_nugget": {
+    "W": "4096/9",
+    "Py": "256/9",
+    "Au": "32768/9"
   },
   "createdeco:zinc_sheet": {
     "Zn": "1024"
@@ -69800,6 +69889,12 @@
     "N": "64",
     "S": "224"
   },
+  "exile_core:aluminum_foil": {
+    "Al": "4096"
+  },
+  "exile_core:aluminum_spring": {
+    "Al": "8192"
+  },
   "exile_core:ancient_barrel": {
     "C": "2304",
     "H": "3840",
@@ -70168,6 +70263,110 @@
     "N": "72",
     "S": "224"
   },
+  "exile_core:brass_chain": {
+    "Cu": "22528/27",
+    "Zn": "11264/27"
+  },
+  "exile_core:brass_dust": {
+    "Cu": "2048/3",
+    "Zn": "1024/3"
+  },
+  "exile_core:brass_foil": {
+    "Cu": "512/3",
+    "Zn": "256/3"
+  },
+  "exile_core:brass_grate": {
+    "Cu": "1536",
+    "Zn": "768"
+  },
+  "exile_core:brass_lantern": {
+    "Si": "512",
+    "O": "1064",
+    "C": "304",
+    "H": "80",
+    "Cu": "4096/9",
+    "Zn": "2048/9"
+  },
+  "exile_core:brass_pillar": {
+    "Cu": "1536",
+    "Zn": "768"
+  },
+  "exile_core:brass_screw": {
+    "Cu": "256/3",
+    "Zn": "128/3"
+  },
+  "exile_core:brass_spring": {
+    "Cu": "1024/3",
+    "Zn": "512/3"
+  },
+  "exile_core:brass_wire": {
+    "Cu": "1024/3",
+    "Zn": "512/3"
+  },
+  "exile_core:bronze_bars": {
+    "Cu": "288",
+    "Sn": "96"
+  },
+  "exile_core:bronze_bricks": {
+    "Cu": "1728",
+    "Sn": "576"
+  },
+  "exile_core:bronze_chain": {
+    "Cu": "2816/3",
+    "Sn": "2816/9"
+  },
+  "exile_core:bronze_door": {
+    "Cu": "1536",
+    "Sn": "512"
+  },
+  "exile_core:bronze_dust": {
+    "Cu": "768",
+    "Sn": "256"
+  },
+  "exile_core:bronze_foil": {
+    "Cu": "192",
+    "Sn": "64"
+  },
+  "exile_core:bronze_gear": {
+    "Cu": "3072",
+    "Sn": "1024"
+  },
+  "exile_core:bronze_grate": {
+    "Cu": "1728",
+    "Sn": "576"
+  },
+  "exile_core:bronze_lantern": {
+    "Si": "512",
+    "O": "1064",
+    "C": "304",
+    "H": "80",
+    "Cu": "512",
+    "Sn": "512/3"
+  },
+  "exile_core:bronze_rod": {
+    "Cu": "384",
+    "Sn": "128"
+  },
+  "exile_core:bronze_screw": {
+    "Cu": "96",
+    "Sn": "32"
+  },
+  "exile_core:bronze_spring": {
+    "Cu": "384",
+    "Sn": "128"
+  },
+  "exile_core:bronze_tiles": {
+    "Cu": "1728",
+    "Sn": "576"
+  },
+  "exile_core:bronze_trapdoor": {
+    "Cu": "2304",
+    "Sn": "768"
+  },
+  "exile_core:bronze_wire": {
+    "Cu": "384",
+    "Sn": "128"
+  },
   "exile_core:cactus_barrel": {
     "C": "2304",
     "H": "3840",
@@ -70228,6 +70427,57 @@
     "H": "3008",
     "N": "64",
     "S": "224"
+  },
+  "exile_core:cast_iron_bricks": {
+    "Fe": "2304",
+    "C": "2304"
+  },
+  "exile_core:cast_iron_chain": {
+    "Fe": "11264/9",
+    "C": "11264/9"
+  },
+  "exile_core:cast_iron_door": {
+    "Fe": "2048",
+    "C": "2048"
+  },
+  "exile_core:cast_iron_dust": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "exile_core:cast_iron_gear": {
+    "Fe": "4096",
+    "C": "4096"
+  },
+  "exile_core:cast_iron_grate": {
+    "Fe": "2304",
+    "C": "2304"
+  },
+  "exile_core:cast_iron_lantern": {
+    "Si": "512",
+    "O": "1064",
+    "C": "2960/3",
+    "H": "80",
+    "Fe": "2048/3"
+  },
+  "exile_core:cast_iron_pillar": {
+    "Fe": "2304",
+    "C": "2304"
+  },
+  "exile_core:cast_iron_rod": {
+    "Fe": "512",
+    "C": "512"
+  },
+  "exile_core:cast_iron_tiles": {
+    "Fe": "2304",
+    "C": "2304"
+  },
+  "exile_core:cast_iron_trapdoor": {
+    "Fe": "3072",
+    "C": "3072"
+  },
+  "exile_core:cast_iron_wire": {
+    "Fe": "512",
+    "C": "512"
   },
   "exile_core:charred_barrel": {
     "C": "2304",
@@ -70410,6 +70660,9 @@
   "exile_core:cobalt_rod": {
     "Co": "4096"
   },
+  "exile_core:cobalt_screw": {
+    "Co": "1024"
+  },
   "exile_core:coconut_barrel": {
     "C": "2304",
     "H": "3840",
@@ -70441,6 +70694,28 @@
     "H": "3008",
     "N": "64",
     "S": "224"
+  },
+  "exile_core:copper_bricks": {
+    "Cu": "2304"
+  },
+  "exile_core:copper_foil": {
+    "Cu": "256"
+  },
+  "exile_core:copper_gear": {
+    "Cu": "4096"
+  },
+  "exile_core:copper_lantern": {
+    "Si": "512",
+    "O": "1064",
+    "C": "304",
+    "H": "80",
+    "Cu": "2048/3"
+  },
+  "exile_core:copper_pillar": {
+    "Cu": "2304"
+  },
+  "exile_core:copper_spring": {
+    "Cu": "512"
   },
   "exile_core:corrupt_chorus_barrel": {
     "C": "2304",
@@ -70615,6 +70890,33 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "exile_core:cut_brass": {
+    "Cu": "1536",
+    "Zn": "768"
+  },
+  "exile_core:cut_cast_iron": {
+    "Fe": "2304",
+    "C": "2304"
+  },
+  "exile_core:cut_gold": {
+    "Au": "18432"
+  },
+  "exile_core:cut_lead": {
+    "Pb": "2304"
+  },
+  "exile_core:cut_silver": {
+    "Ag": "4608"
+  },
+  "exile_core:cut_steel": {
+    "Fe": "2304",
+    "C": "2304"
+  },
+  "exile_core:cut_tin": {
+    "Sn": "2304"
+  },
+  "exile_core:cut_zinc": {
+    "Zn": "2304"
   },
   "exile_core:cypress_barrel": {
     "C": "2304",
@@ -70808,6 +71110,24 @@
     "N": "64",
     "S": "224"
   },
+  "exile_core:duratium_plate": {
+    "Pt": "16384",
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768"
+  },
+  "exile_core:duratium_rod": {
+    "Pt": "8192",
+    "W": "2048",
+    "Py": "128",
+    "Au": "16384"
+  },
+  "exile_core:duratium_screw": {
+    "Pt": "2048",
+    "W": "512",
+    "Py": "32",
+    "Au": "4096"
+  },
   "exile_core:durian_barrel": {
     "C": "2304",
     "H": "3840",
@@ -70908,6 +71228,14 @@
     "Rs": "16",
     "N": "64",
     "S": "224"
+  },
+  "exile_core:electrum_foil": {
+    "Au": "1024",
+    "Ag": "256"
+  },
+  "exile_core:electrum_spring": {
+    "Au": "2048",
+    "Ag": "512"
   },
   "exile_core:enderbark_barrel": {
     "C": "2304",
@@ -71079,8 +71407,33 @@
     "N": "64",
     "S": "224"
   },
+  "exile_core:gold_bricks": {
+    "Au": "18432"
+  },
+  "exile_core:gold_chain": {
+    "Au": "90112/9"
+  },
   "exile_core:gold_dust": {
     "Au": "8192"
+  },
+  "exile_core:gold_foil": {
+    "Au": "2048"
+  },
+  "exile_core:gold_gear": {
+    "Au": "32768"
+  },
+  "exile_core:gold_lantern": {
+    "Si": "512",
+    "O": "1064",
+    "C": "304",
+    "H": "80",
+    "Au": "16384/3"
+  },
+  "exile_core:gold_pillar": {
+    "Au": "18432"
+  },
+  "exile_core:gold_tiles": {
+    "Au": "18432"
   },
   "exile_core:greenheart_barrel": {
     "C": "2304",
@@ -71247,6 +71600,24 @@
     "Si": "1920",
     "O": "7680"
   },
+  "exile_core:iron_bricks": {
+    "Fe": "2304"
+  },
+  "exile_core:iron_foil": {
+    "Fe": "256"
+  },
+  "exile_core:iron_gear": {
+    "Fe": "4096"
+  },
+  "exile_core:iron_grate": {
+    "Fe": "2304"
+  },
+  "exile_core:iron_spring": {
+    "Fe": "512"
+  },
+  "exile_core:iron_tiles": {
+    "Fe": "2304"
+  },
   "exile_core:jewel_band_mould": {
     "Al": "1664",
     "Si": "1664",
@@ -71322,8 +71693,42 @@
     "N": "64",
     "S": "224"
   },
+  "exile_core:lead_bricks": {
+    "Pb": "2304"
+  },
+  "exile_core:lead_chain": {
+    "Pb": "11264/9"
+  },
+  "exile_core:lead_door": {
+    "Pb": "2048"
+  },
+  "exile_core:lead_foil": {
+    "Pb": "256"
+  },
+  "exile_core:lead_gear": {
+    "Pb": "4096"
+  },
+  "exile_core:lead_grate": {
+    "Pb": "2304"
+  },
+  "exile_core:lead_lantern": {
+    "Si": "512",
+    "O": "1064",
+    "C": "304",
+    "H": "80",
+    "Pb": "2048/3"
+  },
+  "exile_core:lead_pillar": {
+    "Pb": "2304"
+  },
   "exile_core:lead_rod": {
     "Pb": "512"
+  },
+  "exile_core:lead_tiles": {
+    "Pb": "2304"
+  },
+  "exile_core:lead_trapdoor": {
+    "Pb": "3072"
   },
   "exile_core:lead_wire": {
     "Pb": "512"
@@ -71622,6 +72027,12 @@
     "N": "64",
     "S": "224"
   },
+  "exile_core:nickel_foil": {
+    "Ni": "1024"
+  },
+  "exile_core:nickel_spring": {
+    "Ni": "2048"
+  },
   "exile_core:nickel_wire": {
     "Ni": "2048"
   },
@@ -71887,8 +72298,15 @@
     "Si": "1856",
     "O": "7424"
   },
+  "exile_core:platinum_foil": {
+    "Pt": "4096"
+  },
   "exile_core:platinum_wire": {
     "Pt": "8192"
+  },
+  "exile_core:raw_tin_block": {
+    "Sn": "9216",
+    "O": "18432"
   },
   "exile_core:redwood_barrel": {
     "C": "2304",
@@ -71959,8 +72377,45 @@
     "N": "64",
     "S": "224"
   },
+  "exile_core:silver_bars": {
+    "Ag": "768"
+  },
+  "exile_core:silver_bricks": {
+    "Ag": "4608"
+  },
+  "exile_core:silver_chain": {
+    "Ag": "22528/9"
+  },
+  "exile_core:silver_door": {
+    "Ag": "4096"
+  },
+  "exile_core:silver_foil": {
+    "Ag": "512"
+  },
+  "exile_core:silver_gear": {
+    "Ag": "8192"
+  },
+  "exile_core:silver_grate": {
+    "Ag": "4608"
+  },
+  "exile_core:silver_lantern": {
+    "Si": "512",
+    "O": "1064",
+    "C": "304",
+    "H": "80",
+    "Ag": "4096/3"
+  },
+  "exile_core:silver_pillar": {
+    "Ag": "4608"
+  },
   "exile_core:silver_rod": {
     "Ag": "1024"
+  },
+  "exile_core:silver_tiles": {
+    "Ag": "4608"
+  },
+  "exile_core:silver_trapdoor": {
+    "Ag": "6144"
   },
   "exile_core:silver_wire": {
     "Ag": "1024"
@@ -72133,13 +72588,56 @@
     "N": "64",
     "S": "224"
   },
+  "exile_core:steel_bricks": {
+    "Fe": "2304",
+    "C": "2304"
+  },
+  "exile_core:steel_chain": {
+    "Fe": "11264/9",
+    "C": "11264/9"
+  },
   "exile_core:steel_dust": {
     "Fe": "1024",
     "C": "1024"
   },
+  "exile_core:steel_foil": {
+    "Fe": "256",
+    "C": "256"
+  },
+  "exile_core:steel_gear": {
+    "Fe": "4096",
+    "C": "4096"
+  },
+  "exile_core:steel_grate": {
+    "Fe": "2304",
+    "C": "2304"
+  },
+  "exile_core:steel_lantern": {
+    "Si": "512",
+    "O": "1064",
+    "C": "2960/3",
+    "H": "80",
+    "Fe": "2048/3"
+  },
+  "exile_core:steel_pillar": {
+    "Fe": "2304",
+    "C": "2304"
+  },
   "exile_core:steel_rod": {
     "Fe": "512",
     "C": "512"
+  },
+  "exile_core:steel_screw": {
+    "Fe": "128",
+    "C": "128"
+  },
+  "exile_core:steel_spring": {
+    "Fe": "512",
+    "C": "512"
+  },
+  "exile_core:steel_tiles": {
+    "Fe": "2304",
+    "C": "2304"
   },
   "exile_core:storage_jar": {
     "Al": "2240",
@@ -72306,11 +72804,48 @@
     "N": "64",
     "S": "224"
   },
+  "exile_core:tin_bars": {
+    "Sn": "384"
+  },
+  "exile_core:tin_bricks": {
+    "Sn": "2304"
+  },
+  "exile_core:tin_chain": {
+    "Sn": "11264/9"
+  },
+  "exile_core:tin_door": {
+    "Sn": "2048"
+  },
   "exile_core:tin_dust": {
     "Sn": "1024"
   },
+  "exile_core:tin_foil": {
+    "Sn": "256"
+  },
+  "exile_core:tin_gear": {
+    "Sn": "4096"
+  },
+  "exile_core:tin_grate": {
+    "Sn": "2304"
+  },
+  "exile_core:tin_lantern": {
+    "Si": "512",
+    "O": "1064",
+    "C": "304",
+    "H": "80",
+    "Sn": "2048/3"
+  },
+  "exile_core:tin_pillar": {
+    "Sn": "2304"
+  },
   "exile_core:tin_rod": {
     "Sn": "512"
+  },
+  "exile_core:tin_tiles": {
+    "Sn": "2304"
+  },
+  "exile_core:tin_trapdoor": {
+    "Sn": "3072"
   },
   "exile_core:tin_wire": {
     "Sn": "512"
@@ -72640,11 +73175,41 @@
     "N": "64",
     "S": "224"
   },
+  "exile_core:wooden_peg": {
+    "C": "96",
+    "H": "160",
+    "O": "80"
+  },
+  "exile_core:zinc_chain": {
+    "Zn": "11264/9"
+  },
   "exile_core:zinc_dust": {
     "Zn": "1024"
   },
+  "exile_core:zinc_foil": {
+    "Zn": "256"
+  },
+  "exile_core:zinc_gear": {
+    "Zn": "4096"
+  },
+  "exile_core:zinc_grate": {
+    "Zn": "2304"
+  },
+  "exile_core:zinc_lantern": {
+    "Si": "512",
+    "O": "1064",
+    "C": "304",
+    "H": "80",
+    "Zn": "2048/3"
+  },
+  "exile_core:zinc_pillar": {
+    "Zn": "2304"
+  },
   "exile_core:zinc_rod": {
     "Zn": "512"
+  },
+  "exile_core:zinc_tiles": {
+    "Zn": "2304"
   },
   "exile_core:zinc_wire": {
     "Zn": "512"
@@ -73489,6 +74054,14 @@
   "fluid/tconstruct:molten_aluminum": {
     "Al": "8192/45"
   },
+  "fluid/tconstruct:molten_brass": {
+    "Cu": "1024/135",
+    "Zn": "512/135"
+  },
+  "fluid/tconstruct:molten_bronze": {
+    "Cu": "128/15",
+    "Sn": "128/45"
+  },
   "fluid/tconstruct:molten_cadmium": {
     "Cd": "512/45"
   },
@@ -73501,6 +74074,10 @@
   "fluid/tconstruct:molten_copper": {
     "Cu": "512/45"
   },
+  "fluid/tconstruct:molten_electrum": {
+    "Au": "2048/45",
+    "Ag": "512/45"
+  },
   "fluid/tconstruct:molten_gold": {
     "Au": "4096/45"
   },
@@ -73509,6 +74086,11 @@
   },
   "fluid/tconstruct:molten_lead": {
     "Pb": "512/45"
+  },
+  "fluid/tconstruct:molten_netherite": {
+    "W": "2048/45",
+    "Py": "128/45",
+    "Au": "16384/45"
   },
   "fluid/tconstruct:molten_nickel": {
     "Ni": "2048/45"
@@ -74086,6 +74668,23 @@
     "C": "48",
     "H": "80",
     "O": "40"
+  },
+  "immersiveengineering:wire_aluminum": {
+    "Al": "8192"
+  },
+  "immersiveengineering:wire_copper": {
+    "Cu": "512"
+  },
+  "immersiveengineering:wire_electrum": {
+    "Au": "2048",
+    "Ag": "512"
+  },
+  "immersiveengineering:wire_lead": {
+    "Pb": "512"
+  },
+  "immersiveengineering:wire_steel": {
+    "Fe": "512",
+    "C": "512"
   },
   "mcwfurnitures:cabinet_door": {
     "C": "4416",
@@ -80578,6 +81177,22 @@
     "Fe": "1024",
     "C": "1024"
   },
+  "mobs_of_mythology:bronze_block": {
+    "Cu": "6912",
+    "Sn": "2304"
+  },
+  "mobs_of_mythology:bronze_ingot": {
+    "Cu": "768",
+    "Sn": "256"
+  },
+  "molten_metals:bronze_ingot": {
+    "Cu": "768",
+    "Sn": "256"
+  },
+  "molten_metals:electrum_ingot": {
+    "Au": "4096",
+    "Ag": "1024"
+  },
   "molten_metals:lead_ingot": {
     "Pb": "1024"
   },
@@ -80600,11 +81215,53 @@
   "neovitae:iron_dust": {
     "Fe": "1024"
   },
+  "oritech:adamant_block": {
+    "Ni": "36864",
+    "C": "589824"
+  },
+  "oritech:adamant_dust": {
+    "Ni": "4096",
+    "C": "65536"
+  },
+  "oritech:adamant_ingot": {
+    "Ni": "4096",
+    "C": "65536"
+  },
   "oritech:copper_dust": {
     "Cu": "1024"
   },
   "oritech:copper_nugget": {
     "Cu": "1024/9"
+  },
+  "oritech:duratium_block": {
+    "Pt": "147456",
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
+  "oritech:duratium_dust": {
+    "Pt": "16384",
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768"
+  },
+  "oritech:duratium_ingot": {
+    "Pt": "16384",
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768"
+  },
+  "oritech:electrum_block": {
+    "Au": "36864",
+    "Ag": "9216"
+  },
+  "oritech:electrum_dust": {
+    "Au": "4096",
+    "Ag": "1024"
+  },
+  "oritech:electrum_ingot": {
+    "Au": "4096",
+    "Ag": "1024"
   },
   "oritech:gold_dust": {
     "Au": "8192"
@@ -80960,6 +81617,16 @@
     "Fe": "3072",
     "Al": "1638400/9"
   },
+  "tconstruct:molten_brass_bucket": {
+    "Fe": "3072",
+    "Cu": "204800/27",
+    "Zn": "102400/27"
+  },
+  "tconstruct:molten_bronze_bucket": {
+    "Fe": "3072",
+    "Cu": "25600/3",
+    "Sn": "25600/9"
+  },
   "tconstruct:molten_cadmium_bucket": {
     "Fe": "3072",
     "Cd": "102400/9"
@@ -80976,6 +81643,11 @@
     "Fe": "3072",
     "Cu": "102400/9"
   },
+  "tconstruct:molten_electrum_bucket": {
+    "Fe": "3072",
+    "Au": "409600/9",
+    "Ag": "102400/9"
+  },
   "tconstruct:molten_gold_bucket": {
     "Fe": "3072",
     "Au": "819200/9"
@@ -80986,6 +81658,12 @@
   "tconstruct:molten_lead_bucket": {
     "Fe": "3072",
     "Pb": "102400/9"
+  },
+  "tconstruct:molten_netherite_bucket": {
+    "Fe": "3072",
+    "W": "409600/9",
+    "Py": "25600/9",
+    "Au": "3276800/9"
   },
   "tconstruct:molten_nickel_bucket": {
     "Fe": "3072",
@@ -81022,6 +81700,11 @@
   "tconstruct:molten_zinc_bucket": {
     "Fe": "3072",
     "Zn": "102400/9"
+  },
+  "tconstruct:netherite_nugget": {
+    "W": "4096/9",
+    "Py": "256/9",
+    "Au": "32768/9"
   },
   "tconstruct:skyroot_fence": {
     "C": "384",
@@ -81111,6 +81794,22 @@
   },
   "tfmg:aluminum_wire": {
     "Al": "8192"
+  },
+  "tfmg:cast_iron_block": {
+    "Fe": "9216",
+    "C": "9216"
+  },
+  "tfmg:cast_iron_ingot": {
+    "Fe": "1024",
+    "C": "1024"
+  },
+  "tfmg:cast_iron_nugget": {
+    "Fe": "1024/9",
+    "C": "1024/9"
+  },
+  "tfmg:cast_iron_sheet": {
+    "Fe": "1024",
+    "C": "1024"
   },
   "tfmg:copper_wire": {
     "Cu": "512"

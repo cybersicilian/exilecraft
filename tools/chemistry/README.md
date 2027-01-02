@@ -92,3 +92,9 @@ Ore quantities include rock and the maximum mineral yield. The modeled raw conce
 Run `python3 -B tools/chemistry/capture_storage.py SERVER-UNPACKED.jar` with the 1.21.1 server to check source patterns and block tags. Use `--write` only after reviewing changed families. The 82 wood families share four storage patterns. An oak specimen case has no species prefix. Retained quantities include copper fittings, the common cordage contribution or glass and wool. Reference tags cover the Create Addition copper rod, vanilla strings and wool, and three-fibre cordage. The registry audit must check all actual substitutions.
 
 A log can supply one stump and a bark strip. Source calculations reserve a strip on unstripped logs and use the least net contribution across each tag. Stripped Archwood blocks without catalog items count as block inputs only. Echo and End woods carry eight units per board of Rs and Nl respectively. Nutrient-bearing boards use the cherry stock. Confirm actual stripping behavior and tag overrides at runtime.
+
+## Alloy and Hardware Stock
+
+Alloy inputs follow the progression brass and bronze mixes, cast iron with a consumed coal or charcoal, and the Oritech foundry for adamant and duratium. Check alternate provider routes and live recipe removals before approval. A wire or spring costs half an ingot, a foil one quarter and a screw one eighth. A gear retains four ingots. Smaller hand yields discard the excess.
+
+The 167 source recipes in the metal family and frame stock test exercise conditional routes with reference tags and a synthetic tool. The live audit requires actual tool membership and quantities. A worn tool can return intact in material terms and cannot supply metal to the product. Breakage may discard the tool. Recheck component-specific tools and all live tag alternatives in the candidate.

@@ -62,7 +62,11 @@ def substances(bills, items, metals):
             put(key, formula)
         dust = key + "_dust"
         if dust in items:
-            put(dust, metals[name][0] if name in metals else formula)
+            if name == "tin_oxide":
+                # Cassiterite dust smelts to one tin ingot, retaining SnO2 stoichiometry.
+                put(dust, {s: n * metals["tin"][0]["Sn"] for s, n in formula.items()})
+            else:
+                put(dust, metals[name][0] if name in metals else formula)
         if name in data["compounds"] and key + "_plate" in items:
             put(key + "_plate", formula)
         bucket = key + "_bucket"

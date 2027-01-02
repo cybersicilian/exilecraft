@@ -2,15 +2,25 @@
  "_about": "Ordered element profiles. Fixed rows correct ambiguous names. Estimates from materials, recipes and item families fill gaps only. Neither grants an atom yield.",
  "fixed": {
   "Ag": [
+   "exile_core:cut_silver",
+   "exile_core:silver_bars",
+   "exile_core:silver_bricks",
+   "exile_core:silver_chain",
+   "exile_core:silver_door",
    "exile_core:silver_foil",
    "exile_core:silver_gear",
+   "exile_core:silver_grate",
+   "exile_core:silver_pillar",
    "exile_core:silver_rod",
+   "exile_core:silver_tiles",
+   "exile_core:silver_trapdoor",
    "exile_core:silver_wire"
   ],
   "Al": [
    "exile_core:aluminum_foil",
    "exile_core:aluminum_spring",
-   "immersiveengineering:stick_aluminum"
+   "immersiveengineering:stick_aluminum",
+   "immersiveengineering:wire_aluminum"
   ],
   "Al Si O": [
    "chipped:angry_borderless_bricks",
@@ -701,18 +711,19 @@
    "chipped:sheet_gold_block",
    "chipped:shuttered_gold_block",
    "chipped:stacked_gold_block",
+   "exile_core:cut_gold",
+   "exile_core:gold_bricks",
+   "exile_core:gold_chain",
    "exile_core:gold_foil",
    "exile_core:gold_gear",
+   "exile_core:gold_pillar",
+   "exile_core:gold_tiles",
    "minecraft:golden_boots",
    "minecraft:golden_chestplate",
    "minecraft:golden_helmet",
    "minecraft:golden_horse_armor",
    "minecraft:golden_leggings",
    "minecraft:light_weighted_pressure_plate"
-  ],
-  "Au Ag": [
-   "exile_core:electrum_foil",
-   "exile_core:electrum_spring"
   ],
   "Au Ag Cu": [
    "exile_core:clothes/bangles",
@@ -1617,6 +1628,7 @@
    "exile_core:willow_crafting_stump",
    "exile_core:windspar_crafting_stump",
    "exile_core:windswept_crafting_stump",
+   "exile_core:wooden_peg",
    "exile_tinkers:bark_strip",
    "exile_wilderness:redwood_heartwood",
    "garnished:sepia_hyphae",
@@ -2832,9 +2844,12 @@
    "exile_tinkers:molten_cinderite_fluid"
   ],
   "Cu": [
+   "exile_core:copper_bricks",
    "exile_core:copper_foil",
    "exile_core:copper_gear",
+   "exile_core:copper_pillar",
    "exile_core:copper_spring",
+   "immersiveengineering:wire_copper",
    "minecraft:chiseled_copper",
    "minecraft:copper_door",
    "minecraft:copper_grate",
@@ -2890,20 +2905,6 @@
    "minecraft:spyglass",
    "minecraft:spyglass_in_hand"
   ],
-  "Cu Sn": [
-   "exile_core:bronze_foil",
-   "exile_core:bronze_gear",
-   "exile_core:bronze_rod",
-   "exile_core:bronze_screw",
-   "exile_core:bronze_spring",
-   "exile_core:bronze_wire"
-  ],
-  "Cu Zn": [
-   "exile_core:brass_foil",
-   "exile_core:brass_screw",
-   "exile_core:brass_spring",
-   "exile_core:brass_wire"
-  ],
   "Fe": [
    "chipped:ancient_iron_block",
    "chipped:barbed_iron_bars",
@@ -2939,9 +2940,12 @@
    "chipped:woven_iron_bars",
    "chipped:zippered_iron_bars",
    "createbigcannons:molten_nethersteel",
+   "exile_core:iron_bricks",
    "exile_core:iron_foil",
    "exile_core:iron_gear",
+   "exile_core:iron_grate",
    "exile_core:iron_spring",
+   "exile_core:iron_tiles",
    "exile_tinkers:molten_cloggrum",
    "exile_tinkers:molten_cloggrum_fluid",
    "exile_tinkers:molten_elementium",
@@ -2976,22 +2980,45 @@
   ],
   "Fe C": [
    "celestech:placa_acero",
+   "createbigcannons:cast_iron_block",
+   "createbigcannons:cast_iron_ingot",
+   "createbigcannons:cast_iron_nugget",
+   "exile_core:cast_iron_bricks",
+   "exile_core:cast_iron_chain",
+   "exile_core:cast_iron_door",
+   "exile_core:cast_iron_dust",
    "exile_core:cast_iron_gear",
+   "exile_core:cast_iron_grate",
+   "exile_core:cast_iron_pillar",
    "exile_core:cast_iron_rod",
+   "exile_core:cast_iron_tiles",
+   "exile_core:cast_iron_trapdoor",
    "exile_core:cast_iron_wire",
    "exile_core:clothes/bracers",
    "exile_core:clothes/chain",
    "exile_core:clothes/chain_belt",
    "exile_core:clothes/key_ring",
+   "exile_core:cut_cast_iron",
+   "exile_core:cut_steel",
+   "exile_core:steel_bricks",
+   "exile_core:steel_chain",
    "exile_core:steel_foil",
    "exile_core:steel_gear",
+   "exile_core:steel_grate",
+   "exile_core:steel_pillar",
    "exile_core:steel_rod",
    "exile_core:steel_screw",
    "exile_core:steel_spring",
+   "exile_core:steel_tiles",
    "immersiveengineering:stick_steel",
+   "immersiveengineering:wire_steel",
    "oritech:biosteel_block",
    "oritech:biosteel_dust",
-   "oritech:still_molten_biosteel_bucket"
+   "oritech:still_molten_biosteel_bucket",
+   "tfmg:cast_iron_block",
+   "tfmg:cast_iron_ingot",
+   "tfmg:cast_iron_nugget",
+   "tfmg:cast_iron_sheet"
   ],
   "Fe C H O": [
    "chipped:big_lantern",
@@ -3223,19 +3250,23 @@
    "exile_core:folded_space"
   ],
   "Pb": [
+   "exile_core:cut_lead",
+   "exile_core:lead_bricks",
+   "exile_core:lead_chain",
+   "exile_core:lead_door",
    "exile_core:lead_foil",
    "exile_core:lead_gear",
+   "exile_core:lead_grate",
+   "exile_core:lead_pillar",
    "exile_core:lead_rod",
-   "exile_core:lead_wire"
+   "exile_core:lead_tiles",
+   "exile_core:lead_trapdoor",
+   "exile_core:lead_wire",
+   "immersiveengineering:wire_lead"
   ],
   "Pt": [
    "exile_core:platinum_foil",
    "exile_core:platinum_wire"
-  ],
-  "Pt W Au Py": [
-   "exile_core:duratium_plate",
-   "exile_core:duratium_rod",
-   "exile_core:duratium_screw"
   ],
   "Rs": [
    "botania:crystal_bow_pulling_1",
@@ -3866,9 +3897,18 @@
    "exile_core:thaumatic_lens"
   ],
   "Sn": [
+   "exile_core:cut_tin",
+   "exile_core:tin_bars",
+   "exile_core:tin_bricks",
+   "exile_core:tin_chain",
+   "exile_core:tin_door",
    "exile_core:tin_foil",
    "exile_core:tin_gear",
+   "exile_core:tin_grate",
+   "exile_core:tin_pillar",
    "exile_core:tin_rod",
+   "exile_core:tin_tiles",
+   "exile_core:tin_trapdoor",
    "exile_core:tin_wire"
   ],
   "W C Co": [
@@ -3877,9 +3917,14 @@
    "superbwarfare:cemented_carbide_spring"
   ],
   "Zn": [
+   "exile_core:cut_zinc",
+   "exile_core:zinc_chain",
    "exile_core:zinc_foil",
    "exile_core:zinc_gear",
+   "exile_core:zinc_grate",
+   "exile_core:zinc_pillar",
    "exile_core:zinc_rod",
+   "exile_core:zinc_tiles",
    "exile_core:zinc_wire"
   ],
   "C Rs": [
@@ -3913,9 +3958,11 @@
    "chipped:sheet_netherite_block",
    "chipped:shuttered_netherite_block",
    "chipped:stacked_netherite_block",
+   "createdeco:netherite_nugget",
    "immersiveengineering:stick_netherite",
    "minecraft:netherite_block",
-   "minecraft:netherite_ingot"
+   "minecraft:netherite_ingot",
+   "tconstruct:netherite_nugget"
   ],
   "Al Si O H": [
    "chipped:angry_clay",
@@ -8946,6 +8993,108 @@
    "tconstruct:enderbark_wood",
    "tconstruct:stripped_enderbark_log",
    "tconstruct:stripped_enderbark_wood"
+  ],
+  "Cu Sn": [
+   "alloyed:bronze_block",
+   "alloyed:bronze_ingot",
+   "alloyed:bronze_nugget",
+   "alloyed:bronze_sheet",
+   "createaddition:bronze_rod",
+   "createbigcannons:bronze_block",
+   "createbigcannons:bronze_ingot",
+   "exile_core:bronze_bars",
+   "exile_core:bronze_bricks",
+   "exile_core:bronze_chain",
+   "exile_core:bronze_door",
+   "exile_core:bronze_dust",
+   "exile_core:bronze_foil",
+   "exile_core:bronze_gear",
+   "exile_core:bronze_grate",
+   "exile_core:bronze_rod",
+   "exile_core:bronze_screw",
+   "exile_core:bronze_spring",
+   "exile_core:bronze_tiles",
+   "exile_core:bronze_trapdoor",
+   "exile_core:bronze_wire",
+   "mobs_of_mythology:bronze_block",
+   "mobs_of_mythology:bronze_ingot",
+   "molten_metals:bronze_ingot"
+  ],
+  "Sn O": [
+   "chemlib:tin_oxide_dust",
+   "exile_core:raw_tin_block"
+  ],
+  "Cu Zn": [
+   "create:brass_block",
+   "create:brass_ingot",
+   "create:brass_nugget",
+   "create:brass_sheet",
+   "createaddition:brass_rod",
+   "exile_core:brass_chain",
+   "exile_core:brass_dust",
+   "exile_core:brass_foil",
+   "exile_core:brass_grate",
+   "exile_core:brass_pillar",
+   "exile_core:brass_screw",
+   "exile_core:brass_spring",
+   "exile_core:brass_wire",
+   "exile_core:cut_brass"
+  ],
+  "Au Ag": [
+   "createaddition:electrum_block",
+   "createaddition:electrum_ingot",
+   "createaddition:electrum_nugget",
+   "createaddition:electrum_rod",
+   "createaddition:electrum_sheet",
+   "createaddition:electrum_wire",
+   "exile_core:electrum_foil",
+   "exile_core:electrum_spring",
+   "immersiveengineering:wire_electrum",
+   "molten_metals:electrum_ingot",
+   "oritech:electrum_block",
+   "oritech:electrum_dust",
+   "oritech:electrum_ingot"
+  ],
+  "Si O C H Cu Zn": [
+   "exile_core:brass_lantern"
+  ],
+  "Si O C H Cu Sn": [
+   "exile_core:bronze_lantern"
+  ],
+  "Si O C H Fe": [
+   "exile_core:cast_iron_lantern",
+   "exile_core:steel_lantern"
+  ],
+  "Si O C H Cu": [
+   "exile_core:copper_lantern"
+  ],
+  "Pt W Au Py": [
+   "exile_core:duratium_plate",
+   "exile_core:duratium_rod",
+   "exile_core:duratium_screw",
+   "oritech:duratium_block",
+   "oritech:duratium_dust",
+   "oritech:duratium_ingot"
+  ],
+  "Si O C H Au": [
+   "exile_core:gold_lantern"
+  ],
+  "Si O C H Pb": [
+   "exile_core:lead_lantern"
+  ],
+  "Si O C H Ag": [
+   "exile_core:silver_lantern"
+  ],
+  "Si O C H Sn": [
+   "exile_core:tin_lantern"
+  ],
+  "Si O C H Zn": [
+   "exile_core:zinc_lantern"
+  ],
+  "Ni C": [
+   "oritech:adamant_block",
+   "oritech:adamant_dust",
+   "oritech:adamant_ingot"
   ]
  },
  "estimates": {
@@ -8978,15 +9127,6 @@
    "exile_compat:silver_bogie_steps",
    "exile_compat:silver_grab_rails",
    "exile_compat:silver_pilot",
-   "exile_core:cut_silver",
-   "exile_core:silver_bars",
-   "exile_core:silver_chain",
-   "exile_core:silver_door",
-   "exile_core:silver_grate",
-   "exile_core:silver_lantern",
-   "exile_core:silver_pillar",
-   "exile_core:silver_tiles",
-   "exile_core:silver_trapdoor",
    "exile_tinkers:silver_reaping_scythe",
    "exile_tinkers:silver_round",
    "iceandfire:armor_silver_boots",
@@ -9041,7 +9181,6 @@
    "werewolves:silver_sword"
   ],
   "Ag Al Si O": [
-   "exile_core:silver_bricks",
    "molten_metals:molten_silver_ceramic_ingot_mold"
   ],
   "Ag Au": [
@@ -9186,7 +9325,6 @@
    "immersiveengineering:slab_storage_aluminum",
    "immersiveengineering:stairs_alu_scaffolding_grate_top",
    "immersiveengineering:storage_aluminum",
-   "immersiveengineering:wire_aluminum",
    "tconstruct:molten_aluminum"
   ],
   "Al C H O": [
@@ -10109,11 +10247,6 @@
    "exile_compat:gold_bogie_steps",
    "exile_compat:gold_grab_rails",
    "exile_compat:gold_pilot",
-   "exile_core:cut_gold",
-   "exile_core:gold_chain",
-   "exile_core:gold_lantern",
-   "exile_core:gold_pillar",
-   "exile_core:gold_tiles",
    "exile_frontier:gilded_critter_frame",
    "exile_tinkers:bearing_race_cast",
    "exile_tinkers:billet_cast",
@@ -10221,10 +10354,8 @@
    "immersiveengineering:slab_sheetmetal_electrum",
    "immersiveengineering:slab_storage_electrum",
    "immersiveengineering:storage_electrum",
-   "immersiveengineering:wire_electrum",
    "immersiveengineering:wirecoil_electrum",
    "immersiveengineering:wirecoil_electrum_ins",
-   "molten_metals:electrum_ingot",
    "molten_metals:molten_electrum_bucket",
    "molten_metals:molten_electrum_ingot_mold",
    "tconstruct:electrum",
@@ -10274,7 +10405,6 @@
    "exile_tinkers:brain_storm"
   ],
   "Au Al Si O": [
-   "exile_core:gold_bricks",
    "molten_metals:molten_gold_ceramic_ingot_mold"
   ],
   "Au Al Si O Mg Fe Co": [
@@ -11552,7 +11682,6 @@
    "exile_core:wooden_input_hatch",
    "exile_core:wooden_operator_panel",
    "exile_core:wooden_output_hatch",
-   "exile_core:wooden_peg",
    "exile_core:xnor_gate",
    "exile_core:xor_gate",
    "exile_frontier:amberwax",
@@ -19499,8 +19628,6 @@
    "electrodynamics:wiresilver",
    "electrodynamics:wiresuperconductive",
    "electrodynamics:wiretin",
-   "exile_core:copper_lantern",
-   "exile_core:copper_pillar",
    "exile_core:copper_sifter_mesh",
    "exile_core:loose_copper",
    "exile_tinkers:coil_sling",
@@ -19547,7 +19674,6 @@
    "immersiveengineering:sheetmetal_copper",
    "immersiveengineering:slab_sheetmetal_copper",
    "immersiveengineering:tesla_coil",
-   "immersiveengineering:wire_copper",
    "immersiveengineering:wirecoil_copper",
    "immersiveengineering:wirecoil_copper_ins",
    "minetorio:copper_cable",
@@ -19566,7 +19692,6 @@
    "the_sift:siftite_leggings_copper_trim"
   ],
   "Cu Al Si O": [
-   "exile_core:copper_bricks",
    "light_bulb_addon_create_crafts_and__addions:fuse_16a",
    "light_bulb_addon_create_crafts_and__addions:fuse_32a",
    "molten_metals:molten_copper_ceramic_ingot_mold"
@@ -20202,7 +20327,6 @@
    "aether:phoenix_bow_pulling_0",
    "aether:phoenix_bow_pulling_1",
    "aether:phoenix_bow_pulling_2",
-   "createaddition:bronze_rod",
    "electrodynamics:dustbronze",
    "electrodynamics:gearbronze",
    "electrodynamics:ingotbronze",
@@ -20213,21 +20337,15 @@
    "exile_compat:bronze_grab_rails",
    "exile_compat:bronze_pilot",
    "exile_core:bronze_alternator_module",
-   "exile_core:bronze_bars",
    "exile_core:bronze_capacity_upgrade",
-   "exile_core:bronze_chain",
    "exile_core:bronze_charge_meter",
    "exile_core:bronze_charge_relay",
-   "exile_core:bronze_door",
    "exile_core:bronze_drain_hatch",
-   "exile_core:bronze_dust",
    "exile_core:bronze_efficiency_upgrade",
    "exile_core:bronze_fluid_hatch",
    "exile_core:bronze_generator_module",
-   "exile_core:bronze_grate",
    "exile_core:bronze_hand_crank",
    "exile_core:bronze_input_hatch",
-   "exile_core:bronze_lantern",
    "exile_core:bronze_machine_core",
    "exile_core:bronze_machine_frame",
    "exile_core:bronze_mechanical_power_receiver",
@@ -20237,8 +20355,6 @@
    "exile_core:bronze_processing_upgrade",
    "exile_core:bronze_signal_interface",
    "exile_core:bronze_speed_upgrade",
-   "exile_core:bronze_tiles",
-   "exile_core:bronze_trapdoor",
    "exile_core:bronze_yield_upgrade",
    "exile_core:installation_injector_bell",
    "exile_frontier:bell_jack",
@@ -20263,7 +20379,6 @@
    "iceandfire:tide_bronze_chestplate",
    "iceandfire:tide_bronze_helmet",
    "iceandfire:tide_bronze_leggings",
-   "molten_metals:bronze_ingot",
    "molten_metals:molten_bronze_bucket",
    "molten_metals:molten_bronze_ingot_mold",
    "tconstruct:bronze",
@@ -20273,7 +20388,6 @@
    "exile_core:bronze_optical_power_receiver"
   ],
   "Cu Sn Al Si O": [
-   "exile_core:bronze_bricks",
    "exile_core:lehr_damper",
    "exile_core:tuned_lehr_damper",
    "molten_metals:molten_bronze_ceramic_ingot_mold"
@@ -20452,29 +20566,23 @@
    "decocraft:sconce_1_brass_on",
    "decocraft:sconce_2_brass_on",
    "exile_core:brass_capacity_upgrade",
-   "exile_core:brass_chain",
    "exile_core:brass_drain_hatch",
-   "exile_core:brass_dust",
    "exile_core:brass_efficiency_upgrade",
    "exile_core:brass_fluid_hatch",
    "exile_core:brass_generator_module",
-   "exile_core:brass_grate",
    "exile_core:brass_hand_crank",
    "exile_core:brass_input_hatch",
    "exile_core:brass_kit",
-   "exile_core:brass_lantern",
    "exile_core:brass_lock",
    "exile_core:brass_machine_core",
    "exile_core:brass_machine_frame",
    "exile_core:brass_mounted_installation_resistance_bank",
    "exile_core:brass_mounted_yard_rbmk",
    "exile_core:brass_output_hatch",
-   "exile_core:brass_pillar",
    "exile_core:brass_power_receiver",
    "exile_core:brass_processing_upgrade",
    "exile_core:brass_speed_upgrade",
    "exile_core:brass_yield_upgrade",
-   "exile_core:cut_brass",
    "exile_frontier:charons_obol",
    "exile_legends:kazoo",
    "fossilslegacy:overworld_coin",
@@ -20909,10 +21017,8 @@
    "exile_core:drawsteel_plate",
    "exile_core:formed_part",
    "exile_core:installation_chaos_cage",
-   "exile_core:iron_grate",
    "exile_core:iron_lock",
    "exile_core:iron_sifter_mesh",
-   "exile_core:iron_tiles",
    "exile_core:loose_iron",
    "exile_frontier:archon_key",
    "exile_frontier:chiavellite_ingot",
@@ -21421,7 +21527,6 @@
    "mowziesmobs:test_structure"
   ],
   "Fe Al Si O": [
-   "exile_core:iron_bricks",
    "molten_metals:molten_iron_ceramic_ingot_mold"
   ],
   "Fe Al Si O C Cu": [
@@ -21560,38 +21665,23 @@
    "exile_compat:steel_grab_rails",
    "exile_compat:steel_pilot",
    "exile_core:barbed_coping",
-   "exile_core:cast_iron_chain",
-   "exile_core:cast_iron_door",
-   "exile_core:cast_iron_dust",
-   "exile_core:cast_iron_grate",
-   "exile_core:cast_iron_lantern",
-   "exile_core:cast_iron_pillar",
-   "exile_core:cast_iron_tiles",
-   "exile_core:cast_iron_trapdoor",
-   "exile_core:cut_cast_iron",
-   "exile_core:cut_steel",
    "exile_core:dart_trap",
    "exile_core:steel_alternator_module",
-   "exile_core:steel_chain",
    "exile_core:steel_charge_meter",
    "exile_core:steel_charge_relay",
    "exile_core:steel_drain_hatch",
    "exile_core:steel_dust",
    "exile_core:steel_fluid_hatch",
    "exile_core:steel_generator_module",
-   "exile_core:steel_grate",
    "exile_core:steel_hand_crank",
    "exile_core:steel_input_hatch",
-   "exile_core:steel_lantern",
    "exile_core:steel_lock",
    "exile_core:steel_machine_frame",
    "exile_core:steel_mechanical_power_receiver",
    "exile_core:steel_operator_panel",
    "exile_core:steel_output_hatch",
-   "exile_core:steel_pillar",
    "exile_core:steel_power_receiver",
    "exile_core:steel_signal_interface",
-   "exile_core:steel_tiles",
    "exile_frontier:casting_ladle",
    "exile_frontier:feed_chute",
    "exile_frontier:tithe_grate",
@@ -21692,7 +21782,6 @@
    "immersiveengineering:steel_window",
    "immersiveengineering:storage_steel",
    "immersiveengineering:sword_steel",
-   "immersiveengineering:wire_steel",
    "immersiveengineering:wirecoil_steel",
    "immersiveengineering:wirecoil_structure_steel",
    "legendary_monsters:blastproof_metal_scrap",
@@ -21774,8 +21863,6 @@
    "exile_core:steel_optical_power_receiver"
   ],
   "Fe C Al Si O": [
-   "exile_core:cast_iron_bricks",
-   "exile_core:steel_bricks",
    "molten_metals:molten_steel_ceramic_ingot_mold"
   ],
   "Fe C Al Si O Ca Na Zn": [
@@ -25719,14 +25806,6 @@
    "exile_compat:lead_bogie_steps",
    "exile_compat:lead_grab_rails",
    "exile_compat:lead_pilot",
-   "exile_core:cut_lead",
-   "exile_core:lead_chain",
-   "exile_core:lead_door",
-   "exile_core:lead_grate",
-   "exile_core:lead_lantern",
-   "exile_core:lead_pillar",
-   "exile_core:lead_tiles",
-   "exile_core:lead_trapdoor",
    "immersiveengineering:dust_lead",
    "immersiveengineering:ingot_lead",
    "immersiveengineering:nugget_lead",
@@ -25737,7 +25816,6 @@
    "immersiveengineering:slab_sheetmetal_lead",
    "immersiveengineering:slab_storage_lead",
    "immersiveengineering:storage_lead",
-   "immersiveengineering:wire_lead",
    "molten_metals:lead_ingot",
    "molten_metals:molten_lead_bucket",
    "molten_metals:molten_lead_ingot_mold",
@@ -25745,7 +25823,6 @@
    "tconstruct:molten_lead"
   ],
   "Pb Al Si O": [
-   "exile_core:lead_bricks",
    "molten_metals:molten_lead_ceramic_ingot_mold",
    "nuclearscience:radiationshieldingbase",
    "nuclearscience:radiationshieldingdoor",
@@ -30128,17 +30205,8 @@
    "exile_compat:tin_bogie_steps",
    "exile_compat:tin_grab_rails",
    "exile_compat:tin_pilot",
-   "exile_core:cut_tin",
    "exile_core:loose_tin",
-   "exile_core:tin_bars",
-   "exile_core:tin_chain",
-   "exile_core:tin_door",
    "exile_core:tin_dust",
-   "exile_core:tin_grate",
-   "exile_core:tin_lantern",
-   "exile_core:tin_pillar",
-   "exile_core:tin_tiles",
-   "exile_core:tin_trapdoor",
    "exile_tinkers:rough_tin_gear",
    "molten_metals:molten_tin_bucket",
    "molten_metals:molten_tin_ingot_mold",
@@ -30146,7 +30214,6 @@
    "tconstruct:molten_tin"
   ],
   "Sn Al Si O": [
-   "exile_core:tin_bricks",
    "molten_metals:molten_tin_ceramic_ingot_mold"
   ],
   "Sn Cu Fe C H O Si Al Ca Pb S Ag N Rs Hg Fg": [
@@ -30432,14 +30499,8 @@
    "exile_compat:zinc_bogie_steps",
    "exile_compat:zinc_grab_rails",
    "exile_compat:zinc_pilot",
-   "exile_core:cut_zinc",
    "exile_core:loose_zinc",
-   "exile_core:zinc_chain",
    "exile_core:zinc_dust",
-   "exile_core:zinc_grate",
-   "exile_core:zinc_lantern",
-   "exile_core:zinc_pillar",
-   "exile_core:zinc_tiles",
    "exile_tinkers:rough_zinc_gear",
    "molten_metals:molten_zinc_bucket",
    "molten_metals:molten_zinc_ingot_mold",
