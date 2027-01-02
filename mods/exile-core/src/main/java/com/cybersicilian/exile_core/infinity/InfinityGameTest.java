@@ -98,6 +98,11 @@ public final class InfinityGameTest {
             source.data().put("infinity", item(INGOT).save(level.registryAccess()));
             source.data().put("relic", carapace.save(level.registryAccess()));
             source.data().putInt(SupplyNetwork.POWER, 2_000);
+            var silenceStock = ServiceMedia.of(source);
+            var shard = new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD);
+            h.assertTrue(silenceStock.insertItem(0, shard, true).isEmpty() && silenceStock.units() == 0,
+                    "simulated stock is free of side effects");
+            silenceStock.insertItem(0, shard, false);
             BlockPos from = port(source, "service");
             BlockPos to = engine.worldPos(engine.layout().cellsOf("service").stream()
                     .filter(cell -> cell.dx() == 4 && cell.dz() == -3).findFirst().orElseThrow());
@@ -132,7 +137,13 @@ public final class InfinityGameTest {
                 route.add(pos);
             }
             SupplyNetwork.invalidate(engine);
+            h.assertTrue(!SupplyNetwork.serve(engine, required, true), "a dry atmosphere port stalls the ring");
+            h.assertTrue(silenceStock.units() == 20 && Charge.stored(source, SupplyNetwork.POWER) == 2_000,
+                    "the first service is not charged for an incomplete pulse");
+            var airStock = ServiceMedia.of(atmosphere);
+            airStock.insertItem(0, new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE), false);
             h.assertTrue(SupplyNetwork.serve(engine, required, true), "both services paid");
+            h.assertTrue(silenceStock.units() == 19 && airStock.units() == 18, "each service pays its own flow");
             h.assertTrue(Charge.stored(source, SupplyNetwork.POWER) == 0
                     && Charge.stored(atmosphere, SupplyNetwork.POWER) == 0, "exactly one pulse paid");
             h.assertTrue(!SupplyNetwork.serve(engine, required, true), "depletion interrupts operation");

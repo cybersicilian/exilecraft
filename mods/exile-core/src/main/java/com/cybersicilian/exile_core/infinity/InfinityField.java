@@ -54,7 +54,8 @@ public final class InfinityField implements FormedBehaviour {
         for (var service : com.cybersicilian.exile.rules.infinity.SupplyPlan.Service.values()) {
             var field = FormBehaviours.of(id(service.machine)).orElseThrow();
             com.cybersicilian.exile_core.multiblock.form.FormedItemFaces.register(field,
-                    (m, level, part) -> EngineProduction.face(m, part), "delivery");
+                    (m, level, part) -> part.equals("service") ? new ServiceMedia(m, service)
+                            : EngineProduction.face(m, part), "delivery");
             com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces.register(field, (m, level, part) ->
                     part.equals("power") ? new com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces.Charge(
                             m, SupplyNetwork.POWER, 128_000, 8_000) : null);
@@ -167,9 +168,16 @@ public final class InfinityField implements FormedBehaviour {
         boolean weatherControl = machine.definition().equals(id("atmospheric_engine"))
                 && (port.equals("direction") || port.equals("strength") || port.equals("rain"));
         if (port.equals("service") || port.equals("power")) {
-            if (!stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            var media = ServiceMedia.of(machine);
+            if (!stack.isEmpty()) {
+                if (!port.equals("service") || !media.isItemValid(0, stack))
+                    return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                stack.setCount(media.insertItem(0, stack, false).getCount());
+                return ItemInteractionResult.CONSUME;
+            }
             operator.displayClientMessage(Component.translatable("exile_core.infinity.service",
                     com.cybersicilian.exile_core.multiblock.form.FormedEnergyFaces.Charge.stored(machine, SupplyNetwork.POWER),
+                    media.required().getHoverName(), media.units(),
                     Component.translatable(powered(machine) ? "exile_core.infinity.connected" : "exile_core.infinity.stopped")), true);
             return ItemInteractionResult.CONSUME;
         }
@@ -264,6 +272,7 @@ public final class InfinityField implements FormedBehaviour {
     @Override public void unforming(FormedMachine machine) {
         remove(machine);
         EngineProduction.release(machine);
+        ServiceMedia.of(machine).release();
         for (String port : new String[]{RELIC, INGOT}) {
             ItemStack item = held(machine, port);
             machine.data().remove(port);

@@ -119,7 +119,8 @@ final class SupplyNetwork {
         var payments = new EnumMap<Service, FormedMasterBlockEntity>(Service.class);
         for (var service : SupplyPlan.required(wings)) {
             var source = lookup(level, routes.paths().get(service), service);
-            if (source == null || pay && Charge.stored(source, POWER) < SupplyPlan.cost(service, wings)
+            if (source == null || pay && (Charge.stored(source, POWER) < SupplyPlan.cost(service, wings)
+                    || !new ServiceMedia(source, service).canSupply(SupplyPlan.flow(service, wings)))
                     || service == Service.RECORD && wings.contains(Wing.RESTORATION)
                     && !source.data().contains("Structure")) {
                 if (!engine.data().getString("serviceFault").equals(service.machine)) {
@@ -130,7 +131,10 @@ final class SupplyNetwork {
             }
             payments.put(service, source);
         }
-        if (pay) payments.forEach((service, source) -> Charge.spend(source, POWER, SupplyPlan.cost(service, wings)));
+        if (pay) payments.forEach((service, source) -> {
+            Charge.spend(source, POWER, SupplyPlan.cost(service, wings));
+            new ServiceMedia(source, service).consume(SupplyPlan.flow(service, wings));
+        });
         if (engine.data().contains("serviceFault")) {
             engine.data().remove("serviceFault");
             engine.changed();

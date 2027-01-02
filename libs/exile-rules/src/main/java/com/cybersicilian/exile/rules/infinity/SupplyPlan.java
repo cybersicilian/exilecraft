@@ -6,12 +6,21 @@ import java.util.Set;
 /** A wing draws the services of its own process plus containment. Every service is paid once per pulse. */
 public final class SupplyPlan {
     public enum Service {
-        CONTAINMENT("deep_silence"), ROTATION("infinite_coupling"), COOLING("winterheart"),
-        AIR("atmospheric_engine"), HEAT("eternal_hearth"), SEAM("world_seam"), RECORD("iteration_engine");
+        CONTAINMENT("deep_silence", "minecraft:amethyst_shard"),
+        ROTATION("infinite_coupling", "createaddition:copper_spool"),
+        COOLING("winterheart", "minecraft:blue_ice"),
+        AIR("atmospheric_engine", "minecraft:glass_bottle"),
+        HEAT("eternal_hearth", "minecraft:charcoal"),
+        SEAM("world_seam", "minecraft:ender_pearl"),
+        RECORD("iteration_engine", "minecraft:paper");
 
         public final String machine;
+        public final String medium;
 
-        Service(String machine) { this.machine = machine; }
+        Service(String machine, String medium) {
+            this.machine = machine;
+            this.medium = medium;
+        }
     }
 
     public enum Wing {
@@ -32,6 +41,11 @@ public final class SupplyPlan {
         if (wings.contains(Wing.DAYLIGHT) && wings.contains(Wing.WEATHER)) result.add(Service.COOLING);
         if (wings.contains(Wing.GRAVITY) && wings.contains(Wing.SEAM)) result.add(Service.ROTATION);
         return result;
+    }
+
+    /** One cartridge supplies twenty units. Additional wings and cross-loads spend it faster. */
+    public static int flow(Service service, Set<Wing> wings) {
+        return cost(service, wings) / 1_000 - 1;
     }
 
     public static int cost(Service service, Set<Wing> wings) {
