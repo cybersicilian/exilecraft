@@ -25,6 +25,21 @@ assert "result" in world.OUT_KEYS and "ingredients" in world.IN_KEYS
 """
         subprocess.run([sys.executable, "-IB", "-c", probe], cwd=build.ROOT, check=True)
 
+    def test_server_heat_routes_use_selected_ingredients(self):
+        import server_registry
+        rid = "exile_core:thermal/demo/ore"
+        registry = {"absent": ["demo:removed"], "heat": [
+            [rid, "exile_core:firing", "demo:ore", "demo:ingot", 2, "Blast Furnace Hearth", 200],
+            [rid, "exile_core:firing", "demo:cut", "demo:ingot", 2, "Blast Furnace Hearth", 200],
+        ]}
+        rows = [{"id": "demo:stale", "ty": "minecraft:blasting"},
+                {"id": "demo:removed", "ty": "minecraft:crafting_shaped"}]
+        row, = server_registry.project(rows, registry, {"demo:cut"})
+        self.assertEqual(row["id"], rid)
+        self.assertEqual(row["in"], [{"o": ["demo:ore"]}])
+        self.assertEqual(row["out"], [{"o": ["demo:ingot"], "n": 2}])
+        self.assertEqual(row["st"], "Blast Furnace Hearth")
+
     def test_tag_operations_and_optional_references(self):
         tag = {"other:removed"}
         recipe_inputs.merge_tag(tag, {"replace": True, "values": [

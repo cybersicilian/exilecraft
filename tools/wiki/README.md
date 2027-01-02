@@ -38,6 +38,11 @@ Trial totals, backup and restore always cover every walkthrough, including the o
 
 ## Recipe Chains
 
+The public build reads `server_routes.json` for the heat routes observed on the first tick and the
+previously published recipe IDs absent from the server. The heat list includes only public ingredients and results. Each heat row records the chosen recipe ID, type, input, output, quantity,
+station and ticks. Refresh the snapshot with the matching pack when recipes change. Check all inputs
+through the hearth and kiln before replacing it. Station and kitchen bills come from their own data tables.
+
 The build applies the pack's recipe rules and the progression ledger before creating recipe links.
 Cut, hidden and merged items are excluded from ingredient options, outputs, tags and intermediate recipes.
 For heat processing, the blast table takes priority over firing. Explicit pottery recipes take priority
