@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.anim.Beats;
+import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
@@ -273,6 +275,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (b != null) return b;
         AlchemyCauldron c = steer(player);
         AlchemyCauldron.StirOutcome out = c.stir();
+        if (out == AlchemyCauldron.StirOutcome.MOVED || out == AlchemyCauldron.StirOutcome.SLUDGE)
+            Beats.beat(player, WorkBeat.STIR, "apothecary");
         changed();
         return switch (out) {
             case NO_PATH -> Component.translatable("exile_core.alchemy.no_path");
@@ -288,6 +292,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (b != null) return b;
         AlchemyCauldron c = steer(player);
         AlchemyCauldron.StirOutcome out = c.counterStir();
+        if (out == AlchemyCauldron.StirOutcome.MOVED || out == AlchemyCauldron.StirOutcome.SLUDGE)
+            Beats.beat(player, WorkBeat.STIR, "apothecary");
         changed();
         return switch (out) {
             case NO_PATH -> Component.translatable("exile_core.alchemy.no_path");
@@ -301,6 +307,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         Component b = blocked();
         if (b != null) return b;
         AlchemyCauldron.StirOutcome out = steer(player).ladle();
+        if (out == AlchemyCauldron.StirOutcome.MOVED || out == AlchemyCauldron.StirOutcome.SLUDGE)
+            Beats.beat(player, WorkBeat.POUR, "apothecary");
         changed();
         return out == AlchemyCauldron.StirOutcome.SLUDGE ? Component.translatable("exile_core.alchemy.curdled") : null;
     }
@@ -318,6 +326,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsSt
         if (b != null) return b;
         if (level == null || !AlchemistCauldronBlock.heated(level, worldPosition)) return Component.translatable("exile_core.alchemy.no_fire");
         AlchemyCauldron.HeatResult r = steer(player).heat();
+        if (r.outcome() == AlchemyCauldron.HeatOutcome.HEATING || r.outcome() == AlchemyCauldron.HeatOutcome.BREWED)
+            Beats.beat(player, WorkBeat.PUMP, "apothecary");
         changed();
         return switch (r.outcome()) {
             case NOTHING -> Component.translatable("exile_core.alchemy.heat_nothing");
