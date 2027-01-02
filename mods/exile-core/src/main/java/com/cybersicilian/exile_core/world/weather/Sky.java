@@ -110,13 +110,15 @@ public final class Sky {
      * re-entrant call.
      */
     public static Boolean vanillaRainingAt(Level level, BlockPos pos) {
-        if (!local(level) || level.isClientSide() || ANSWERING.get()) return null;
+        if (level.isClientSide() || ANSWERING.get()) return null;
+        if (!local(level) && com.cybersicilian.exile_core.infinity.InfinityField.weather(level, pos) == null)
+            return null;
         ANSWERING.set(true);
         try {
             // Every entity asks this each tick (Entity.isInRain), so the cheap storm test goes first and the zoomed
             // biome lookup runs once, last, only under a storm: getPrecipitationAt is NONE where hasPrecipitation is
             // false, so the one biome test covers precipitating()'s too.
-            return source(level).precipitating(level, pos) && level.canSeeSky(pos)
+            return precipitation(level, pos) && level.canSeeSky(pos)
                     && level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos).getY() <= pos.getY()
                     && level.getBiome(pos).value().getPrecipitationAt(pos) == Biome.Precipitation.RAIN;
         } finally {
@@ -174,7 +176,12 @@ public final class Sky {
      * one (eight hashed cell distances), so clear skies cost no biome lookup at all.
      */
     public static boolean precipitating(Level level, BlockPos pos) {
-        return source(level).precipitating(level, pos) && level.getBiome(pos).value().hasPrecipitation();
+        return precipitation(level, pos) && level.getBiome(pos).value().hasPrecipitation();
+    }
+
+    private static boolean precipitation(Level level, BlockPos pos) {
+        Boolean controlled = com.cybersicilian.exile_core.infinity.InfinityField.weather(level, pos);
+        return controlled != null ? controlled : source(level).precipitating(level, pos);
     }
 
     /** Rain or snow is falling on this very block: it is precipitating and nothing is overhead. */
@@ -186,7 +193,10 @@ public final class Sky {
     public static double breeze(Level level, BlockPos pos) { return source(level).breeze(level, pos); }
 
     /** The wind's push at {@code pos}. */
-    public static Vec3 wind(Level level, BlockPos pos) { return source(level).wind(level, pos); }
+    public static Vec3 wind(Level level, BlockPos pos) {
+        Vec3 controlled = com.cybersicilian.exile_core.infinity.InfinityField.wind(level, pos);
+        return controlled != null ? controlled : source(level).wind(level, pos);
+    }
 
     /** Weather systems within {@code radius} blocks of {@code pos}. */
     public static List<Storm> storms(Level level, BlockPos pos, double radius) { return source(level).storms(level, pos, radius); }

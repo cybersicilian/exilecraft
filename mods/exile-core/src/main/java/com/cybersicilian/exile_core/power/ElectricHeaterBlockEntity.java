@@ -71,6 +71,10 @@ public class ElectricHeaterBlockEntity extends BlockEntity implements Moves {
             lookIn = ElectricHeat.LOOK_EVERY;
             used = used(level, worldPosition);
         }
+        if (used && com.cybersicilian.exile_core.infinity.InfinityField.contains(level, worldPosition, "eternal_hearth")) {
+            show(level, HeatLevel.SEETHING);
+            return;
+        }
         Heat heat = ElectricHeat.heat(used, stored, BeamCharge.get(this));
         stored -= ElectricHeat.draw(heat);
         BeamCharge.drain(this, ElectricHeat.beamDraw(heat));

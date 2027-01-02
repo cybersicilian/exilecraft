@@ -1,0 +1,71 @@
+{
+  "controller": "C",
+  "layers": [
+    [
+      "SSSSS",
+      "S   S",
+      "S C S",
+      "S   S",
+      "SSISS"
+    ],
+    [
+      "B   B",
+      "     ",
+      "  T  ",
+      "     ",
+      "B   B"
+    ],
+    [
+      "B   B",
+      "  R  ",
+      " R R ",
+      "  R  ",
+      "B   B"
+    ],
+    [
+      "B   B",
+      "  R  ",
+      " R R ",
+      "  R  ",
+      "B   B"
+    ],
+    [
+      "B   B",
+      "  R  ",
+      " R R ",
+      "  R  ",
+      "B   B"
+    ],
+    [
+      "SSSSS",
+      "S   S",
+      "S   S",
+      "S   S",
+      "SSSSS"
+    ]
+  ],
+  "keys": {
+    "C": "minecraft:lodestone",
+    "T": "exile_core:blast_furnace",
+    "I": "exile_frontier:prismium_block",
+    "S": "exile_core:starsteel_block",
+    "R": "minecraft:bricks",
+    "B": "minecraft:crying_obsidian"
+  },
+  "form": {
+    "parts": {
+      "C": "base",
+      "T": "hearth",
+      "I": "infinity"
+    },
+    "keep": [
+      "T",
+      "R"
+    ]
+  },
+  "properties": {
+    "plan": {
+      "act": 10
+    }
+  }
+}

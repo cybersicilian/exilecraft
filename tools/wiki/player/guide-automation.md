@@ -99,6 +99,55 @@ One stick and one coal make four torches. Leave the torches in the output chest 
 
 If nothing arrives, check the jar, the two wand links and the sample. A powered pedestal pauses its recipe. Look for loose goods at the cauldron or in the courier’s paws. Keep other workshops away from the pickup area. A pedestal on an ordinary building block runs continuously while supplies last.
 
+## Seat a Boss Relic
+
+Build the five-wide frame, then strike it with a forming hammer. Face the lodestone. Fit the relic into the amethyst block on the left and an Infinity Ingot into the Prismium block on the right. Touch the lodestone with an empty hand to step the radius from 8 to 64 blocks in increments of 8.
+
+| Machine | Relic | Effect |
+| --- | --- | --- |
+| Infinite Coupling | Drawsteel Ingot | Lets a train plan a route across its own occupied junction. Other trains and forced stops still block the route. |
+| Winterheart | Frostmaw Core | Sets the outdoor climate to −12°C. |
+| Deep Silence | Warden Carapace | Dampens vibrations from blocks. A player's steps can still give them away. |
+| Atmospheric Engine | Orrery Gimbal | Set wind direction on gold, strength on iron and rain on lapis. |
+| Eternal Hearth | Keeper's Crucible | Keeps working Electric Heaters at seething heat. |
+
+Use an empty hand on either socket to take its contents back. Removing either part stops the effect.
+
+## Open a World Seam
+
+Build an arch in each dimension. Fit a Dragon Membrane and an Infinity Ingot at each end. Leave the middle open and put a solid landing two blocks out from the lodestone. Use an empty hand on both lodestones in turn while both arches are loaded. Walk through the middle to cross. Either end can take you back while both are loaded.
+
+## Restore a Structure
+
+Fit a Wakesteel Ingot and an Infinity Ingot to the Iteration Engine. Put a barrel above the gold block and stock it with matching building blocks. Stand at the lodestone and use it with an empty hand. The survey covers an eight-block cube behind the frame. It starts five blocks behind the lodestone at the same height and extends four blocks to your left and three to your right.
+
+The engine replaces one missing solid block every half second while its operator is in the dimension. It draws a matching block from the barrel for each repair. Occupied cells, containers and blocks with changing states stay outside the survey.
+
+## Run the World Engine
+
+Build the nine-wide ring. Fit a Singularity in the lodestone and supply FE to the copper coil. Each wing runs outward from its socket. Use a three-by-three bed at socket height, with three Sea Lanterns along its middle, one block above the bed. At the corners extend the beds sideways, parallel to the weather and daylight wings.
+
+| Wing | Bed | Control |
+| --- | --- | --- |
+| Weather | Blue Ice | Touch amethyst inside the ring to switch between rain and clear weather. |
+| Daylight | Prismium | Hold the local sky at daylight for day checks. |
+| Gravity | Obsidian | Crouch and touch the socket to switch between half and one-and-a-half gravity. |
+| Time | Gold | Double local random block ticks, including crops. |
+| Minerals | Iron | Place an ore on a solid floor five blocks diagonally beyond the socket. Crouch and touch the socket to register it. A vacant bed refills once a minute. |
+| Ecology | Grass | Reclaim exposed dirt within 32 blocks of the engine, one column per second. |
+| Restoration | Crying Obsidian | Put a barrel above the gold input. Crouch and touch the socket to record the cube ten blocks behind the lodestone. |
+| Seam | Amethyst | Crouch and touch the socket, then pair with a loaded arch in another dimension. Walk through the opening above the socket. |
+
+Each wing takes one Infinity Ingot and draws 4 stability. Running both wings of a pair adds 2. The pairs are Weather and Daylight, Gravity and Time, Minerals and Ecology, Restoration and Seam. The engine draws 4,000 FE per second for each point of load.
+
+Start with 6 stability. Add 2 per Beacon above a diamond corner and another 2 per Diamond Block stacked above that Beacon, up to four additional blocks per corner. The ring holds 30 stability until you put an Infinity Ingot in each emerald coil. Each coil raises the limit by 5. Running all eight wings takes ten ingots, 40 stability and 160,000 FE per second. Withdraw an ingot with an empty hand. If a wing loses a block or the load exceeds stability, the engine stops.
+
+## Hold Rotation and Heat
+
+Fit one Infinity Ingot into the Prismium socket of an Infinity Flywheel. Point the Flywheel Output away from the lodestone. Spin the input shaft at 32 RPM or faster. The output then sustains 32 RPM on a separate network. Pull the ingot to stop and reset the wheel.
+
+At a Perpetual Crucible, fit one Infinity Ingot and fire the blast furnace normally. The furnace holds the hottest temperature it reaches while the ingot is in place. Feed ore through the open top. Withdraw the ingot to release the heat.
+
 ## When the Line Stops
 
 | Symptom | Check |

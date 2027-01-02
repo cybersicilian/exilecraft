@@ -151,6 +151,8 @@ public final class RoomClimates {
         if (humidity < .3 && level instanceof ServerLevel server && server.getServer().isSameThread()
                 && com.cybersicilian.exile_core.skills.FieldMarks.oasis(server, pos)) humidity = .45;
         double smog = ExileServices.pollution().pressure(level, pos, SMOG_CHUNKS);
+        if (com.cybersicilian.exile_core.infinity.InfinityField.contains(level, pos, "winterheart"))
+            return new RoomClimate.Outdoor(-12, Math.min(1.0, humidity));
         double celsius = RoomClimate.polluted(thermometer.celsius(level, pos), smog);
         return new RoomClimate.Outdoor(WarmSprings.warm(level, pos, celsius), Math.min(1.0, humidity));
     }

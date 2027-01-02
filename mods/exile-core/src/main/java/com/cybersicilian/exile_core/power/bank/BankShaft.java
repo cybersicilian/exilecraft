@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.power.bank;
 
 import com.cybersicilian.exile.rules.units.RotaryDrive;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.infinity.IndustrialInfinity;
 import com.cybersicilian.exile_core.multiblock.form.FormedParts;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
@@ -74,13 +75,15 @@ public final class BankShaft extends DirectionalKineticBlock implements IBE<Bank
             if (level == null || level.isClientSide) return;
             Direction out = getBlockState().getValue(FACING);
             var master = FormedParts.loadedMaster(level, worldPosition.relative(out.getOpposite())).orElse(null);
-            boolean enabled = master != null && Banks.FLYWHEEL.id.equals(master.definition())
+            boolean enabled = master != null && (Banks.FLYWHEEL.id.equals(master.definition())
+                    || IndustrialInfinity.FLYWHEEL.equals(master.definition()))
                     && master.knownLayout().isPresent()
                     && master.layout().cellsOf("outlet").stream().anyMatch(cell -> master.worldPos(cell).equals(worldPosition))
                     && level.shouldTickBlocksAt(master.controllerPos())
                     && level.isLoaded(worldPosition.relative(out))
                     && level.getBlockEntity(worldPosition.relative(out)) instanceof com.simibubi.create.content.kinetics.base.KineticBlockEntity
-                    && !hasSource() && Banks.drive(master);
+                    && !hasSource() && (IndustrialInfinity.spinning(master)
+                    || Banks.FLYWHEEL.id.equals(master.definition()) && Banks.drive(master));
             if (enabled != paid || !enabled && !hasSource() && getTheoreticalSpeed() != 0) {
                 paid = enabled;
                 updateGeneratedRotation();

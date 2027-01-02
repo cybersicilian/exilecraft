@@ -1,0 +1,55 @@
+{
+  "controller": "C",
+  "layers": [
+    [
+      "SSSSS",
+      "S   S",
+      "S F S",
+      "S O S",
+      "S C I"
+    ],
+    [
+      "  F  ",
+      " F F ",
+      "F   F",
+      " F F ",
+      "  F  "
+    ],
+    [
+      "  F  ",
+      " F F ",
+      "F   F",
+      " F F ",
+      "  F  "
+    ],
+    [
+      "SSSSS",
+      "S   S",
+      "S F S",
+      "S   S",
+      "SSSSS"
+    ]
+  ],
+  "keys": {
+    "C": "minecraft:lodestone",
+    "O": "exile_core:flywheel_output",
+    "I": "exile_frontier:prismium_block",
+    "F": "create:flywheel",
+    "S": "exile_core:starsteel_block"
+  },
+  "form": {
+    "parts": {
+      "C": "drive",
+      "O": "outlet",
+      "I": "infinity"
+    },
+    "keep": [
+      "O"
+    ]
+  },
+  "properties": {
+    "plan": {
+      "act": 10
+    }
+  }
+}

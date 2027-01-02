@@ -1,0 +1,53 @@
+{
+  "controller": "C",
+  "layers": [
+    [
+      "SSSSS",
+      "S   S",
+      "SSSSS",
+      "S   S",
+      "SSSSS"
+    ],
+    [
+      "B   B",
+      "B   B",
+      "S   S",
+      "B   B",
+      "R C I"
+    ],
+    [
+      "B   B",
+      "B   B",
+      "S   S",
+      "B   B",
+      "B   B"
+    ],
+    [
+      "S   S",
+      " S S ",
+      "  S  ",
+      " S S ",
+      "SSLSS"
+    ]
+  ],
+  "keys": {
+    "S": "exile_core:starsteel_block",
+    "B": "minecraft:obsidian",
+    "C": "minecraft:lodestone",
+    "R": "minecraft:amethyst_block",
+    "I": "exile_frontier:prismium_block",
+    "L": "minecraft:sea_lantern"
+  },
+  "form": {
+    "parts": {
+      "C": "link",
+      "R": "relic",
+      "I": "infinity"
+    }
+  },
+  "properties": {
+    "plan": {
+      "act": 10
+    }
+  }
+}

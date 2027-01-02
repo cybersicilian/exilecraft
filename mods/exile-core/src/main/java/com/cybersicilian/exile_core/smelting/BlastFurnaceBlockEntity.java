@@ -381,6 +381,9 @@ public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Sta
         else if (be.fuel > 0 && be.celsius > BlastRules.AMBIENT && t % 4 == 0) be.fuel--;
         if (be.fuel == 0) be.fed.clear();
         be.celsius = BlastRules.step(be.celsius, blowing, be.fuel > 0);
+        if (be.formed()) {
+            be.celsius = com.cybersicilian.exile_core.infinity.IndustrialInfinity.heat(level, pos, be.celsius);
+        }
         if (BlastRules.smelting(be.celsius) && !be.charge.isEmpty()) {
             be.work += BlastRules.parallel(be.height);
             int smelt = be.upgrades().ticks(BlastRules.SMELT_TICKS);

@@ -19,6 +19,8 @@
     "TentPegMixin",
     "RoofRunnerMixin",
     "QuietLooseMixin",
+    "DeepSilenceMixin",
+    "EngineTimeMixin",
     "SpellImpactAccess",
     "IllagerCastAccess",
     "PatrolAccess",

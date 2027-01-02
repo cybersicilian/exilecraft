@@ -243,6 +243,8 @@ public final class LocalSky {
 
     /** Vanilla's sky darkness (0 to 11) over a block column, in the level's weather; -1 when not local. */
     public static int darkenAt(Level level, int blockX, int blockZ) {
+        if (com.cybersicilian.exile_core.infinity.InfinityField.contains(level,
+                new BlockPos(blockX, level.getSeaLevel(), blockZ), "daylight")) return 0;
         double t = coarseTimeOfDayAt(level, blockX, blockZ);
         if (Double.isNaN(t)) return -1;
         double altitude = Math.cos(t * Math.PI * 2);

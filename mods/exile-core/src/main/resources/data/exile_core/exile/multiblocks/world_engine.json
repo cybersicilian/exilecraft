@@ -1,0 +1,106 @@
+{
+  "controller": "C",
+  "layers": [
+    [
+      "SSSSSSSSS",
+      "S       S",
+      "S SSSSS S",
+      "S S   S S",
+      "S S S S S",
+      "S S   S S",
+      "S SSSSS S",
+      "S       S",
+      "SSSSSSSSS"
+    ],
+    [
+      "G   P   N",
+      "   S S   ",
+      "  S   S  ",
+      " S     S ",
+      "W   C   D",
+      " S     S ",
+      "  S   S  ",
+      "   STS   ",
+      "M   Q   E"
+    ],
+    [
+      "B   R   B",
+      "   L L   ",
+      "  L   L  ",
+      " L     L ",
+      "    A    ",
+      " L     L ",
+      "  L   L  ",
+      "   L L   ",
+      "B   L   B"
+    ],
+    [
+      "B   K   B",
+      "   S X   ",
+      "  S   S  ",
+      " S     S ",
+      "    I    ",
+      " S     S ",
+      "  S   S  ",
+      "   Y S   ",
+      "B       B"
+    ],
+    [
+      "H       H",
+      " S     S ",
+      "  S   S  ",
+      "   S S   ",
+      "    A    ",
+      "   S S   ",
+      "  S   S  ",
+      " S     S ",
+      "H       H"
+    ]
+  ],
+  "keys": {
+    "S": "exile_core:starsteel_block",
+    "B": "minecraft:obsidian",
+    "P": "immersiveengineering:coil_lv",
+    "W": "minecraft:blue_ice",
+    "D": "exile_frontier:prismium_block",
+    "C": "minecraft:lodestone",
+    "T": "minecraft:amethyst_block",
+    "A": "minecraft:crying_obsidian",
+    "I": "exile_frontier:prismium_block",
+    "L": "minecraft:sea_lantern",
+    "H": "minecraft:diamond_block",
+    "G": "minecraft:obsidian",
+    "N": "minecraft:gold_block",
+    "M": "minecraft:iron_block",
+    "E": "minecraft:grass_block",
+    "Q": "minecraft:amethyst_block",
+    "R": "minecraft:crying_obsidian",
+    "K": "minecraft:gold_block",
+    "X": "minecraft:emerald_block",
+    "Y": "minecraft:emerald_block"
+  },
+  "form": {
+    "parts": {
+      "C": "singularity",
+      "W": "weather",
+      "D": "daylight",
+      "P": "power",
+      "T": "dial",
+      "H": "brace",
+      "G": "gravity",
+      "N": "time",
+      "M": "minerals",
+      "E": "ecology",
+      "Q": "seam",
+      "R": "restoration",
+      "K": "stock",
+      "X": "northCoil",
+      "Y": "southCoil"
+    }
+  },
+  "properties": {
+    "plan": {
+      "act": 10
+    }
+  }
+}

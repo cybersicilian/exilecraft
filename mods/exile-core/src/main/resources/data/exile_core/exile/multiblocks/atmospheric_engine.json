@@ -1,0 +1,60 @@
+{
+  "controller": "C",
+  "layers": [
+    [
+      "SSSSS",
+      "S   S",
+      "S S S",
+      "S   S",
+      "SSSSS"
+    ],
+    [
+      "B   B",
+      " W W ",
+      "  W  ",
+      " W W ",
+      "R C I"
+    ],
+    [
+      "B   B",
+      " W W ",
+      "  W  ",
+      " W W ",
+      "D P F"
+    ],
+    [
+      "S   S",
+      " S S ",
+      "  L  ",
+      " S S ",
+      "S   S"
+    ]
+  ],
+  "keys": {
+    "S": "exile_core:starsteel_block",
+    "B": "minecraft:lightning_rod",
+    "W": "minecraft:lapis_block",
+    "C": "minecraft:lodestone",
+    "R": "minecraft:amethyst_block",
+    "I": "exile_frontier:prismium_block",
+    "L": "minecraft:sea_lantern",
+    "D": "minecraft:gold_block",
+    "P": "minecraft:lapis_block",
+    "F": "minecraft:iron_block"
+  },
+  "form": {
+    "parts": {
+      "C": "range",
+      "R": "relic",
+      "I": "infinity",
+      "D": "direction",
+      "P": "rain",
+      "F": "strength"
+    }
+  },
+  "properties": {
+    "plan": {
+      "act": 10
+    }
+  }
+}
