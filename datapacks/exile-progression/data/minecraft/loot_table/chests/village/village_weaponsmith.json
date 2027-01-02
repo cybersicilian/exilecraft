@@ -366,7 +366,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "supplementaries:flint_shard",
+          "name": "minecraft:flint",
           "type": "minecraft:item",
           "weight": 5
         },

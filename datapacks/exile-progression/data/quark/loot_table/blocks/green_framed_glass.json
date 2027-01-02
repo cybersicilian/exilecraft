@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createframed:green_stained_framed_glass"
+          "name": "quark:green_framed_glass"
         }
       ],
       "rolls": 1.0

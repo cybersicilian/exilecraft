@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createcasing:industrial_iron_encased_shaft"
+          "name": "create:shaft"
         }
       ],
       "conditions": [

@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createframed:cyan_stained_framed_glass"
+          "name": "quark:cyan_framed_glass"
         }
       ],
       "rolls": 1.0

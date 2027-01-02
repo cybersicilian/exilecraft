@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createcasing:andesite_cogwheel"
+          "name": "gnkinetics:andesite_cogwheel"
         }
       ],
       "rolls": 1.0

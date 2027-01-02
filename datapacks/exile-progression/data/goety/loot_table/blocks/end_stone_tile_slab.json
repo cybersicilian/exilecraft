@@ -23,7 +23,7 @@
               "function": "minecraft:explosion_decay"
             }
           ],
-          "name": "stoneworks:end_stone_tile_slab",
+          "name": "goety:end_stone_tile_slab",
           "type": "minecraft:item"
         }
       ],

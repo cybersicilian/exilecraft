@@ -23,7 +23,7 @@
               "function": "minecraft:explosion_decay"
             }
           ],
-          "name": "stoneworks:cobbled_end_stone_slab",
+          "name": "goety:cobbled_end_stone_slab",
           "type": "minecraft:item"
         }
       ],

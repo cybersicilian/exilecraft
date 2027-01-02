@@ -225,7 +225,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "supplementaries:flint_shard",
+          "name": "minecraft:flint",
           "functions": [
             {
               "function": "minecraft:set_count",

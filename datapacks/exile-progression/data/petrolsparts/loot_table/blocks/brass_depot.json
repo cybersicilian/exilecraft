@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "createcasing:brass_depot"
+          "name": "petrolsparts:brass_depot"
         }
       ],
       "rolls": 1.0
