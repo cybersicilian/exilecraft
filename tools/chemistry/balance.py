@@ -45,7 +45,7 @@ class Outcome:
             for key, count in side.items():
                 for symbol, amount in bills[key].items():
                     totals[symbol] += sign * amount * positive(count)
-        return {k: str(v) for k, v in totals.items() if v}
+        return {k: str(v) for k, v in totals.items() if v > 0}
 
 
 def fields(row, allowed):
@@ -56,6 +56,9 @@ def fields(row, allowed):
 def stack(row):
     if isinstance(row, str):
         row = {"id": row}
+    if isinstance(row, dict) and row.get("type") == "neoforge:single" and "fluid" in row:
+        row = row.copy()
+        del row["type"]
     fields(row, "id item count fluid amount")
     if len(row.keys() & {"id", "item", "fluid"}) != 1:
         raise Unsupported("ambiguous stack")
@@ -123,6 +126,9 @@ def expand(row, tags, remainders):
             fields(row, common + "pattern key result accept_mirrored")
             raw = [row["key"][c] for line in row["pattern"] for c in line if c != " "]
         results = [row["result"]]
+    elif kind == "kaleidoscope_cookery:millstone":
+        fields(row, "type ingredient result")
+        raw, results = [row["ingredient"]], [row["result"]]
     elif kind in COOK:
         fields(row, common + "ingredient result experience cookingtime")
         raw, results = [row["ingredient"]], [row["result"]]

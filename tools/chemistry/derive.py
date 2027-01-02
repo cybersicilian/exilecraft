@@ -1,4 +1,4 @@
-"""Propose only forced, positive bills. Never write a solution over conflicting evidence."""
+"""Exploratory zero-loss proposals only. Lossy routes cannot establish an equality."""
 from collections import Counter, defaultdict
 from fractions import Fraction
 from balance import expand
@@ -38,7 +38,7 @@ def solve(snapshot, anchors):
                     for symbol, n in known[key].items():
                         residual[symbol] += Fraction(n) * coefficient
             if not missing:
-                if any(residual.values()):
+                if any(n > 0 for n in residual.values()):
                     conflicts.append(source)
                 continue
             key = next(iter(missing))

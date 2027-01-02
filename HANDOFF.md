@@ -90,7 +90,7 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
 
-2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — The e6e47829c524 private archive predates quantitative chemistry. Stock counts, tooltip support, snapshot and exact audit are partial. Do not sign off from symbol checks. See tools/chemistry/README.md.
+2027-01-02 · 0.10.2 release hold [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Private archive 30184dc15fbe excludes quantitative chemistry and failed publisher and SSH preflight as required. Stock counts, tooltip support, snapshot and exact audit are partial. Do not sign off from symbol checks. See tools/chemistry/README.md. Publication guards added in source only. Deployment still on hold. No archive approved. Raw scan covered 57,151 resources. Implicit losses allowed. Require no per-element surplus after all recoverable outputs.
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -317,7 +317,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 - [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) — Verify the Creative cleanup with modded variants and Creative-only items after reload.
 
-- [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Require positive quantities for every stack, every recipe and outcome balanced, no unsupported paths, and client checks. Preserve .11 compatibility (#3883).
+- [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Require positive quantities for every stack, no element surplus in any recipe outcome, no unsupported paths, and client checks. Preserve .11 compatibility (#3883).
 
 - [#3887](https://github.com/cybersicilian/exilecraft/issues/3887) — Playtest Skip History on new worlds with the rule on and off, including reload and pending history retry.
 
@@ -608,6 +608,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 11:48 MST** · me · `h-9cfa7b` — 0.10.2 source bd2f1978c guards publication and permits implicit losses (#3889 #3838). **Next:** Complete count coverage and surplus remediation.
 
 - **2027-01-02 11:41 MST** · me · `h-3a371f` — Expanded #3889 release hold. **Next:** Use tools/chemistry/README.md.
 

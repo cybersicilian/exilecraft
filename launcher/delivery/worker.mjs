@@ -86,7 +86,15 @@ async function upload(request, bucket) {
 async function setChannel(request, bucket, key, paired, publishedSite) {
   const {manifest, expected, host, expectedHost, versionId, publicNotes, buildTag} = await parse(request);
   if (!HASH.test(manifest) || !(expected === null || HASH.test(expected))) return response(400);
-  if (!await bucket.head("manifests/" + manifest)) return response(404);
+  const stored = await bucket.get("manifests/" + manifest);
+  if (!stored) return response(404);
+  const actual = (await stored.json()).versionId;
+  // #3889. Never accept a caller-supplied version in place of the stored manifest.
+  // Only add reviewed [manifest, paired archive] pins after the quantitative checks pass.
+  const approvedChemistry = [];
+  const protectedPack = /^(?:0\.10\.2|0\.1\.0-alpha\.[0-9]{8}\.10\.2)(?:[-.]|$)/;
+  if ((protectedPack.test(actual) || protectedPack.test(versionId)) &&
+      !approvedChemistry.some(([m, a]) => m === manifest && (!paired || a === host?.sha256))) return response(422);
   const current = await bucket.get(key);
   const old=current ? await current.json() : {};
   if ((old.manifest ?? null)!==expected) return response(409);

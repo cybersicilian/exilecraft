@@ -49,7 +49,10 @@ class Conservation(unittest.TestCase):
         for change in ({"type": "unknown:decomposition"}, {"residue": "a:n"},
                        {"result": {"id": "a:i", "components": {}}}, {"ingredients": []}):
             self.assertEqual(self.errors(dict(self.row, **change))[0][2], "unsupported")
-        self.assertEqual(self.errors(dict(self.row, result="a:n"))[0][-1], {"Fe": "-8/9"})
+        self.assertFalse(self.errors(dict(self.row, result="a:n")))
+        self.assertEqual(self.errors(dict(self.row, result="a:cup"))[0][-1], {"Cu": "3"})
+        self.assertFalse(Outcome({"a:i": 1}, {"a:n": 1}, {}, {}, {"a:n": 3}).delta(self.bills))
+        self.assertEqual(Outcome({"a:i": 1}, {"a:n": 7}, {}, {}, {"a:n": 3}).delta(self.bills), {"Fe": "1/9"})
         for value in (0, True, -1, 0.1, "0/9"):
             with self.assertRaises(ValueError):
                 vector({"Fe": value}, {"Fe"})

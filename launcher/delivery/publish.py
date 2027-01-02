@@ -12,7 +12,7 @@ import struct
 from urllib.parse import urlsplit
 from zipfile import ZipFile
 
-from pack_version import NIGHTLY_9, release_version
+from pack_version import NIGHTLY_9, release_version, require_chemistry
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -191,6 +191,8 @@ class Publisher:
         # Derive from the target on every switch, including promotion and rollback.
         target=json.loads(raw)
         version=target.get("versionId")
+        if version is not None:
+            require_chemistry(version, manifest=digest, checksum=host.get("sha256") if host else None)
         change["publicNotes"]=list(self.public_notes)
         if self.build_tag:
             change["buildTag"]=self.build_tag
@@ -218,6 +220,10 @@ class Publisher:
         return current["previous"]
 
     def publish(self, z, build, channel, paired=False):
+        version = json.loads(z.read("modrinth.index.json"))["versionId"]
+        if json.loads(build.body)["versionId"] != version:
+            raise ValueError("Mismatched publication version")
+        require_chemistry(version, archive=z, manifest=build.digest)
         old = self.pointer(channel)
         if paired and channel!="nightly":
             raise ValueError("Only Nightly supplies the dedicated server")

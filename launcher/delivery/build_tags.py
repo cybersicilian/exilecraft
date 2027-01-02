@@ -2,7 +2,7 @@
 import re
 import subprocess
 
-from pack_version import pack_version
+from pack_version import pack_version, require_chemistry
 from release_notes import check_notes
 
 REMOTE = "https://github.com/cybersicilian/exilecraft.git"
@@ -24,6 +24,8 @@ def git(*args):
 def ensure_tag(version, archive, items, *, build=None, manifest=None, source=None):
     """Check a public tag, optionally creating it from an explicitly selected build commit."""
     tag = name(version, build)
+    if build is None:
+        require_chemistry(version, checksum=archive, manifest=manifest)
     # Both share and publish (including explicit --note overrides) pass here.
     # Existing tags can be checked without supplying new notes.
     if items:

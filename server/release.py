@@ -239,6 +239,11 @@ def manifest(pack):
         plan(archive)
         label = json.loads(archive.read("modrinth.index.json"))["versionId"]
     sha = digest(pack)
+    # The standalone SSH receiver is deployed without the launcher modules.
+    # Pin the exact archive only after the same reviewed #3889 evidence as the publisher.
+    approved_chemistry = frozenset()
+    if re.fullmatch(r"(?:0\.10\.2|0\.1\.0-alpha\.[0-9]{8}\.10\.2)(?:[-.].*)?", label) and sha not in approved_chemistry:
+        raise ValueError("0.10.2 blocked by #3889: no matching quantitative chemistry approval")
     return dict(release=label, file=f"Exilecraft-{sha[:12]}.mrpack", sha256=sha)
 
 

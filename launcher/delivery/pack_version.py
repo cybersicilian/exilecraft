@@ -122,9 +122,47 @@ def verify_compact(archive):
         raise ValueError(error) from exc
 
 
+def quantitative_release(version):
+    return bool(re.fullmatch(r"(?:0\.10\.2|0\.1\.0-alpha\.[0-9]{8}\.10\.2)(?:[-.].*)?", version))
+
+
+# Reviewed pins only. No candidate has passed #3889. Never trust a report supplied by the archive.
+CHEMISTRY_APPROVALS = ()
+
+
+def require_chemistry(version, *, archive=None, checksum=None, manifest=None):
+    if not quantitative_release(version):
+        return
+    if archive is not None:
+        stream = archive.fp
+        pos = stream.tell()
+        try:
+            stream.seek(0)
+            h = sha256()
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                h.update(block)
+            checksum = h.hexdigest()
+        finally:
+            stream.seek(pos)
+    for report in CHEMISTRY_APPROVALS:
+        if report.get("version") != version or not (checksum or manifest):
+            continue
+        if any(not re.fullmatch("[0-9a-f]{64}", report.get(k, "")) for k in ("archive", "manifest", "evidence")):
+            continue
+        if checksum is not None and report["archive"] != checksum:
+            continue
+        if manifest is not None and report["manifest"] != manifest:
+            continue
+        required = ("registry", "generated", "components", "tooltips", "recipes", "providers", "noSurplus")
+        if all(report.get(k) is True for k in required):
+            return
+    raise ValueError("0.10.2 blocked by #3889: missing, stale or failing quantitative chemistry evidence")
+
+
 def release_version(index, archive):
     """Only completed packs have mod layers. packwiz stages the version label before adding them."""
     version = archive_version(index, archive)
+    require_chemistry(version, archive=archive)
     verify_inventory(version, archive)
     if NIGHTLY_10.fullmatch(version):
         verify_compact(archive)
