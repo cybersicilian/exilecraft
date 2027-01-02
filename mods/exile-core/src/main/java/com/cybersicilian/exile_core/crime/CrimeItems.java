@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crime;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -59,7 +60,7 @@ public final class CrimeItems {
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent e) {
-        if (e.getTabKey() == CreativeModeTabs.COMBAT) e.accept(FIREBOMB.get());
-        if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(PLUNDER_SACK.get());
+        if (e.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) e.accept(FIREBOMB.get());
+        if (e.getTabKey() == CreativeSections.STORAGE) e.accept(PLUNDER_SACK.get());
     }
 }

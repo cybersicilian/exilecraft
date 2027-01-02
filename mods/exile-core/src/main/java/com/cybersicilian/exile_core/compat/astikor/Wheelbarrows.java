@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.astikor;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.vehicle.Vehicles;
 import com.jusipat.astikorcartsredux.AstikorCartsRedux;
@@ -9,7 +10,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -69,7 +69,7 @@ public final class Wheelbarrows {
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
+        if (event.getTabKey() != CreativeSections.TRAVEL) return;
         for (WoodType wood : AstikorCartsRedux.VANILLA_WOOD_TYPES) event.accept(stack(wood));
     }
 }

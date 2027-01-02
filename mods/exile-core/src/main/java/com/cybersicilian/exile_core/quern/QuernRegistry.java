@@ -1,10 +1,10 @@
 package com.cybersicilian.exile_core.quern;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -43,7 +43,7 @@ public final class QuernRegistry {
         modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
                 QUERN_BE.get(), (quern, side) -> quern.access()));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(QUERN_ITEM);
+            if (e.getTabKey() == CreativeSections.WORKSHOPS) e.accept(QUERN_ITEM);
         });
     }
 }

@@ -1,11 +1,11 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -107,7 +107,7 @@ public final class MachineFrame extends FrameSocket {
             FRAMES.add(block);
             var item = items.registerSimpleBlockItem(block);
             bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-                if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(item.get());
+                if (e.getTabKey() == CreativeSections.MACHINERY) e.accept(item.get());
             });
         }
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(FrameSignals::sample);

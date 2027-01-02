@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.stock;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.work.HandStationBlockEntity;
 import com.cybersicilian.exile_core.work.Workables;
@@ -60,7 +61,7 @@ public final class StockRegistry {
                 DRAWING_BENCH_BE.get(), (bench, side) -> bench.access()));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) FRAME_STOCK.forEach(i->e.accept(i.get()));
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            if (e.getTabKey() == CreativeSections.WORKSHOPS) {
                 e.accept(BENCH_VISE_ITEM);
                 e.accept(DRAWING_BENCH_ITEM);
             }

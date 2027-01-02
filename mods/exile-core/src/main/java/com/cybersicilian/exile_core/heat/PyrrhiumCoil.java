@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.heat;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.Shell;
 import com.cybersicilian.exile_core.ExileCore;
@@ -13,7 +14,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -68,7 +68,7 @@ public final class PyrrhiumCoil extends Block implements Heat.Source {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(ITEM);
+            if (e.getTabKey() == CreativeSections.POWER) e.accept(ITEM);
         });
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(PyrrhiumCoilGameTest.class));
     }

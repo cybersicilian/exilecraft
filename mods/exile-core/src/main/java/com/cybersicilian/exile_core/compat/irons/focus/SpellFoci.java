@@ -1,8 +1,8 @@
 package com.cybersicilian.exile_core.compat.irons.focus;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
@@ -44,7 +44,7 @@ public final class SpellFoci {
     public static void init(IEventBus modBus) {
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.COMBAT) FOCI.forEach(f -> e.accept(f.get()));
+            if (e.getTabKey() == CreativeSections.APPAREL) FOCI.forEach(f -> e.accept(f.get()));
         });
     }
 }

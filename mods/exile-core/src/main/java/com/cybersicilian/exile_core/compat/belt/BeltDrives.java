@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.belt;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile.rules.belt.BeltDrive;
@@ -27,7 +28,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -107,7 +107,7 @@ public final class BeltDrives {
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, AllBlockEntityTypes.BELT.get(), BeltDrives::face));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
+            if (e.getTabKey() != CreativeSections.MACHINERY) return;
             e.accept(DRIVE_PULLEY);
             e.accept(BEAM_FACE);
         });

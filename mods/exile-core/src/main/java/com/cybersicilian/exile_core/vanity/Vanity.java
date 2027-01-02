@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.vanity;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.character.BareBody;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
@@ -25,7 +26,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -94,7 +94,7 @@ public final class Vanity {
         WarmthSync.init(modBus);
         Clothes.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
+            if (e.getTabKey() != CreativeSections.APPAREL) return;
             for (DyeColor c : DyeColor.values()) e.accept(CloakItem.of(c));
         });
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")

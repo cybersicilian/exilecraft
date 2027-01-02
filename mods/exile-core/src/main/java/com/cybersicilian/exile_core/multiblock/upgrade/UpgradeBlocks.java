@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.upgrade;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.service.ServiceCore;
 import com.cybersicilian.exile_core.multiblock.service.ServicePorts;
@@ -7,7 +8,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -99,7 +99,7 @@ public final class UpgradeBlocks {
         modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
                 ServicePorts.register(e, CORES.stream().map(core -> core.get()).toArray(Block[]::new)));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
+            if (e.getTabKey() != CreativeSections.MACHINERY) return;
             for (DeferredItem<BlockItem> item : TAB) e.accept(item);
         });
     }

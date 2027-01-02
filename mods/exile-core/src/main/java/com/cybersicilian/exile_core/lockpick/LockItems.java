@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.lockpick;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.lockpick.LockTier;
 import com.cybersicilian.exile_core.ExileCore;
@@ -9,7 +10,6 @@ import java.util.Map;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -45,7 +45,7 @@ public final class LockItems {
                 LockItems::isPick);
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
+            if (e.getTabKey() != CreativeSections.TRAVEL) return;
             for (DeferredItem<LockItem> lock : LOCKS.values()) e.accept(lock);
             e.accept(LOCKPICK);
         });

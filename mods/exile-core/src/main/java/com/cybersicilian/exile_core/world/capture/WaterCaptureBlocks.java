@@ -1,12 +1,12 @@
 package com.cybersicilian.exile_core.world.capture;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -64,7 +64,7 @@ public final class WaterCaptureBlocks {
         modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BE.get(),
                 (be, side) -> be.handler()));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) ITEM.values().forEach(e::accept);
+            if (e.getTabKey() == CreativeSections.FARMING) ITEM.values().forEach(e::accept);
         });
     }
 }

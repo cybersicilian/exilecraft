@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.ExileCore;
@@ -213,7 +214,7 @@ public final class PotteryRegistry {
             e.accept(UNFIRED_GUARD);
             e.accept(FIRED_GUARD);
             e.accept(CHARCOAL_PILE_ITEM);
-        } else if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+        } else if (e.getTabKey() == CreativeSections.WORKSHOPS) {
             e.accept(CRUCIBLE_ITEM);
             e.accept(KILN_HATCH_ITEM);
             e.accept(CROCK_ITEM);

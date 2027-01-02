@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.survey;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.survey.Readings.Instrument;
 import com.cybersicilian.exile.rules.survey.SurveyRules;
@@ -29,7 +30,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -181,7 +181,7 @@ public final class Survey {
         SurveySync.init(modBus);
         InstrumentReadings.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            if (e.getTabKey() == CreativeSections.TRAVEL) {
                 for (DeferredItem<Item> i : List.of(BRASS_COMPASS, SURVEY_CHAIN, SEXTANT, THEODOLITE, STAR_CHART)) e.accept(i.get());
             }
         });

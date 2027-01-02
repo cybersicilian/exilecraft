@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import static com.cybersicilian.exile_core.multiblock.form.FrameSocket.Role;
 import java.util.ArrayList;
 import java.util.List;
@@ -8,7 +9,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -99,7 +99,7 @@ public sealed interface FacadeItem {
         for (var role:List.of(Role.INPUT,Role.OUTPUT,Role.PANEL))
             Parts.TYPES.add(items.register("wooden_"+role.id,()->new Part(role,PanelGrade.PRIMITIVE,true)));
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey()==CreativeModeTabs.FUNCTIONAL_BLOCKS) Parts.TYPES.forEach(type->{
+            if (e.getTabKey()==CreativeSections.MACHINERY) Parts.TYPES.forEach(type->{
                 if (!((FacadeItem)type.get()).role().legacy()) e.accept(type.get());
             });
         });

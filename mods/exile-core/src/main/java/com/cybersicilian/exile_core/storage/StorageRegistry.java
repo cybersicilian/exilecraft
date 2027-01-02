@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.storage.client.StorageClient;
@@ -15,7 +16,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -246,7 +246,7 @@ public final class StorageRegistry {
     }
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent e) {
-        if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+        if (e.getTabKey() == CreativeSections.STORAGE) {
             e.accept(BASKET_ITEM);
             e.accept(HIDE_SACK_ITEM);
             for (DeferredItem<BlockItem> crate : CRATE_ITEMS.values()) e.accept(crate);
@@ -260,7 +260,7 @@ public final class StorageRegistry {
             e.accept(BREW_SHELF_ITEM);
             e.accept(BOUND_CHEST_ITEM);
             e.accept(LISTENING_SHELF_ITEM);
+            e.accept(PARTS_POUCH);
         }
-        if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(PARTS_POUCH);
     }
 }

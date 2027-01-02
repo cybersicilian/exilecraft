@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.spellcraft;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.chemistry.ElementChart;
@@ -20,7 +21,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
@@ -64,7 +64,7 @@ public final class Scan {
     static void init(IEventBus modBus) {
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(FOCUS_LENS);
+            if (e.getTabKey() == CreativeSections.TRAVEL) e.accept(FOCUS_LENS);
         });
         NeoForge.EVENT_BUS.addListener(Scan::onUse);
     }

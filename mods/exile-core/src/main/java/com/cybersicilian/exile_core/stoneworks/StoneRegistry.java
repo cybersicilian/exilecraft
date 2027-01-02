@@ -1,10 +1,10 @@
 package com.cybersicilian.exile_core.stoneworks;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -58,8 +58,8 @@ public final class StoneRegistry {
         modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
                 CRANK_STONE_SAW_BE.get(), (saw, side) -> saw.trough()));   // pipes fill the trough (#2681)
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(CRANK_STONE_SAW_ITEM);
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SHRINE_ALTAR_ITEM);
+            if (e.getTabKey() == CreativeSections.WORKSHOPS) e.accept(CRANK_STONE_SAW_ITEM);
+            if (e.getTabKey() == CreativeSections.WORKSHOPS) e.accept(SHRINE_ALTAR_ITEM);
         });
     }
 }

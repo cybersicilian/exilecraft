@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.quantum;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlock;
 import com.cybersicilian.exile_core.multiblock.MultiblockControllerBlockEntity;
@@ -13,7 +14,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -48,7 +48,7 @@ public final class QuantumIlluminator extends MultiblockControllerBlock {
         QuantumGrid.init();
         bus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(QuantumGrid::hook));
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(ITEM.get());
+            if (event.getTabKey() == CreativeSections.POWER) event.accept(ITEM.get());
         });
         bus.addListener((RegisterGameTestsEvent event) -> event.register(IlluminatorGameTest.class));
     }

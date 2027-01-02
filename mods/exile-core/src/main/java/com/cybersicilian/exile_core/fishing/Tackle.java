@@ -1,11 +1,11 @@
 package com.cybersicilian.exile_core.fishing;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -69,7 +69,7 @@ public final class Tackle {
         AnglerGear.init();
         com.cybersicilian.exile_core.fishing.trap.Traps.init(modBus);   // the fish pot and the box trap
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            if (e.getTabKey() == CreativeSections.FARMING) {
                 e.accept(LURE);
                 e.accept(FISH_MEAL);
                 MADE_BAIT.forEach(e::accept);

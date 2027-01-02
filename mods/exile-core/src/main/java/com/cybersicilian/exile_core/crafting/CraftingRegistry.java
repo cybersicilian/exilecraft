@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.crafting.client.CraftingClient;
 import com.mojang.serialization.Codec;
@@ -12,7 +13,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.block.Block;
@@ -168,7 +168,7 @@ public final class CraftingRegistry {
                 net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, STUMP_BE.get(),
                 (be, side) -> be.shelf() == null ? null : new net.neoforged.neoforge.items.wrapper.InvWrapper(be.shelf())));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
+            if (e.getTabKey() != CreativeSections.WORKSHOPS) return;
             for (DeferredItem<BlockItem> item : STUMP_ITEMS.values()) e.accept(item.get());
             for (DeferredItem<BlockItem> item : STATION_ITEMS.values()) e.accept(item.get());
             e.accept(PREP_TABLE_ITEM.get());

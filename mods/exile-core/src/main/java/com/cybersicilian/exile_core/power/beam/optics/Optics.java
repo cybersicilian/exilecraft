@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.beam.optics;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.resonance.ResonanceFluidHandler;
 import java.util.EnumMap;
@@ -53,7 +54,7 @@ public final class Optics {
         ITEMS.register(bus);
         TYPES.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS)
+            if (e.getTabKey() == CreativeSections.POWER)
                 DEVICES.values().forEach(b -> e.accept(b.get()));
             if (e.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
                 e.accept(SILVERED_GLASS.get());

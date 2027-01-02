@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.vanity;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.vanity.VanityItems.Place;
 import com.cybersicilian.exile_core.workshop.BottledLeatherRecipe;
@@ -18,7 +19,6 @@ import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -87,7 +87,7 @@ public final class Clothes {
         SERIALIZERS.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) ALL.forEach(i -> e.accept(new ItemStack(i.get())));
+            if (e.getTabKey() == CreativeSections.APPAREL) ALL.forEach(i -> e.accept(new ItemStack(i.get())));
         });
     }
 

@@ -1,12 +1,12 @@
 package com.cybersicilian.exile_core.implant;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
 import com.cybersicilian.exile.rules.implant.LimbState;
 import com.cybersicilian.exile.rules.implant.Appendages;
 import com.mojang.serialization.Codec;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
@@ -74,7 +74,7 @@ public final class ImplantInit {
         container.registerConfig(ModConfig.Type.COMMON, ImplantSettings.SPEC, "exile_core-implants.toml");
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(ImplantGameTest.class));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() != CreativeModeTabs.COMBAT) return;
+            if (e.getTabKey() != CreativeSections.APPAREL) return;
             e.accept(IMPLANT_FRAME.get());
             e.accept(MIRROR_ITEM.get());
         });

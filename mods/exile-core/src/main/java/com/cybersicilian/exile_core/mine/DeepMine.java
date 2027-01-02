@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.mine;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.mine.client.DeepMineClient;
 import net.minecraft.core.component.DataComponentType;
@@ -8,7 +9,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
@@ -64,7 +64,7 @@ public final class DeepMine {
         ITEMS.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(DAVY_LAMP);
+            if (e.getTabKey() == CreativeSections.TRAVEL) e.accept(DAVY_LAMP);
         });
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(DeepMineGameTest.class));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(MineAirData.INSTANCE));

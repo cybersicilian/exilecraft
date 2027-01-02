@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.vitae;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.breakinblocks.neovitae.api.registry.NeoVitaeRegistries;
 import com.breakinblocks.neovitae.api.sigil.ISigilEffect;
 import com.breakinblocks.neovitae.common.item.sigil.SigilItem;
@@ -7,7 +8,6 @@ import com.breakinblocks.neovitae.registry.SigilTypeRegistry;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -48,7 +48,7 @@ public final class HeldSigils {
         EFFECTS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            if (e.getTabKey() == CreativeSections.APPAREL) {
                 e.accept(CLEANSING.get());
                 e.accept(MENDING.get());
             }

@@ -58,7 +58,7 @@ public final class Paints {
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) for (PaintKind k : PaintKind.values()) e.accept(PaintItem.of(k));
+            if (e.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) for (PaintKind k : PaintKind.values()) e.accept(PaintItem.of(k));
         });
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(PaintGameTest.class));
         NeoForge.EVENT_BUS.register(PaintUse.class);

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeSearch;
 import com.cybersicilian.exile.rules.multiblock.upgrade.UpgradeStats;
 import com.cybersicilian.exile_core.ExileCore;
@@ -12,7 +13,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -61,7 +61,7 @@ public final class FrameComponent extends Block {
         blocks.register(bus);
         items.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) stock.forEach(i -> event.accept(i.get()));
+            if (event.getTabKey() == CreativeSections.MACHINERY) stock.forEach(i -> event.accept(i.get()));
         });
     }
 

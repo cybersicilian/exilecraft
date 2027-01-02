@@ -104,7 +104,7 @@ public final class DefenseRegistry {
                 e.accept(RUMBLE_SAC);
                 e.accept(CINDER_PITCH);
             }
-            if (e.getTabKey() == CreativeModeTabs.COMBAT) e.accept(PITCH_ARROW);
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(PITCH_ARROW);
         });
         EntityTicks.server(LivingEntity.class, BarbedCopingBlock::onTick);
         com.cybersicilian.exile_core.world.structure.PieceStages.register(

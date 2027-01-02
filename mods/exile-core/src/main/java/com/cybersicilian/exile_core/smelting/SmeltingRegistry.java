@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.smelting;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.multiblock.form.KeptStores;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
@@ -7,7 +8,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -63,7 +63,7 @@ public final class SmeltingRegistry {
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLAST_FURNACE_BE.get(), (be, side) -> KeptStores.exposed(be,be.handler())));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(BLAST_FURNACE_ITEM);
+            if (e.getTabKey() == CreativeSections.WORKSHOPS) e.accept(BLAST_FURNACE_ITEM);
         });
     }
 }

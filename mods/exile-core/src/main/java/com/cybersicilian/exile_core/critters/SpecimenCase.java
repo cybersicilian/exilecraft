@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.critters;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile.rules.bestiary.Systema;
 import com.cybersicilian.exile.rules.bestiary.Taxon;
@@ -31,7 +32,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -116,7 +116,7 @@ public final class SpecimenCase {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) for (DeferredItem<BlockItem> item : CASE_ITEMS.values()) e.accept(item);
+            if (e.getTabKey() == CreativeSections.STORAGE) for (DeferredItem<BlockItem> item : CASE_ITEMS.values()) e.accept(item);
         });
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(SpecimenCaseGameTest.class));
     }

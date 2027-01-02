@@ -1,12 +1,12 @@
 package com.cybersicilian.exile_core.fishing.trap;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -65,7 +65,7 @@ public final class Traps {
         BLOCK_ENTITIES.register(modBus);
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(TrapsGameTest.class));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            if (e.getTabKey() == CreativeSections.FARMING) {
                 e.accept(FISH_POT_ITEM);
                 e.accept(BOX_TRAP_ITEM);
             }

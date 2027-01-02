@@ -1,10 +1,10 @@
 package com.cybersicilian.exile_core.multiblock.form;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -40,7 +40,7 @@ final class WorkingParts {
         }
         items.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) stock.forEach(i -> e.accept(i.get()));
+            if (e.getTabKey() == CreativeSections.MACHINERY) stock.forEach(i -> e.accept(i.get()));
         });
     }
 

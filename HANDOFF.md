@@ -64,23 +64,19 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+[January 2 Workshop and Interface Checks](docs/handoff/january-2-workshop-checks.md)
+
+[January 2 Gun Checks](docs/handoff/january-2-gun-checks.md) — fitting, reloads and balance. Client and GameTest checks pending under #3838.
+
+2027-01-02 — [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) Creative filters retired entries and groups stock in eight themed tabs. Verify the combined client.
+
 2027-01-02 — Grand Assembly uses native Hydraulic Press and Robotic Arm blocks. Supply FE to the press or frame receiver. Manual Tier 3 remains. Run BenchTierGameTest.theGrandTableIsAMultiblock at the next build.
 
 Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify tooltips next build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
-2027-01-02 — [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Native output diagrams now precede ingredient and station indexing. Isolated Java index probe passed. Verify Storehouse Controller with JEI held and check complete methods after warmup in the shared build.
-
 2027-01-02 — J opens Journal and H controls World Cues. For older profiles use `python3 pack/tools/keybinds/keybinds.py --apply INSTANCE --reserved-only` with Minecraft closed. Verified 12 moves and four Python tests. Java unbuilt.
 
-2027-01-02 — [#3862](https://github.com/cybersicilian/exilecraft/issues/3862) — Ledger component clicks now leave JEI held. Check Storehouse Controller on a fresh connection for a native shaped method, then test explicit JEI loading and Back. Source checks only, awaiting shared build.
-
-2027-01-02 — [Gunnery](https://github.com/cybersicilian/exilecraft/issues/3838). All 11 gun plans match the firearm tags. Shooter-only NTGL damage and delayed rounds train Gunnery. Verified against pinned jars, uncompiled. Run gunDamageAfterSwappingToBow in the next approved combined GameTest pass.
-
-2027-01-02 · Held tools follow 25 verbs. Tongs, shears, cutters and bellows articulate by section. See docs/animation.md. Client pass pending [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).
-
 2027-01-02 · Item Chemistry [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) targets 0.10.2 at e04fe99f5. Check the full registry and tabs with #3838. Main retains .11 integrations for #3883.
-
-2027-01-02 — [Gun Fitting and Reloads](https://github.com/cybersicilian/exilecraft/issues/3838). All 11 plans trim the barrel, lock and stock to individual tolerances from their manufacturing grade. Rough and unstamped allow ±1, Plain ±2, Fine or better ±3, final fittings ±2. The first-person model uses the native hand transform with material layers. PackAmmo syncs worn storage by ammo type every five ticks on changes, displayed separately from ready reserves. Isolated Java checks passed for 30 tolerance boundaries and pack filtering, removal and depletion. Next requested build should run both gun assembly GameTests and check sights, reloads and pack sync in multiplayer.
 
 2027-01-02 — Assembly treats an outstanding fitting as stock before striking. Empty-hand and premature strike cues show a missing item for compatible gun and Tinkers layouts. With Iron's Arms enabled, run gunPlanBuildsAMusket and verify the flint ghost at the stump in the next combined build ([#3838](https://github.com/cybersicilian/exilecraft/issues/3838)).
 
@@ -181,6 +177,8 @@ Offhand Field Notes audit in Checks. Run `offhandNotesFollowTools` and verify to
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Agents, S, [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) — Check Creative pages and search in the next combined client with the new progression tag.
 
 - Blocked, M, [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Run the 0.10.2 (#3838) and .11 registry tests and tooltip checks with #3883. Require zero missing item IDs after reload.
 
@@ -296,6 +294,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3891](https://github.com/cybersicilian/exilecraft/issues/3891) — Verify the Creative cleanup with modded variants and Creative-only items after reload.
 
 - [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) — Verify the full item registry, estimated material profiles, assay visibility, cut gems, tool swaps and accepted atom bills on the .11 build.
 
@@ -586,6 +586,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-02 10:49 MST** · me · `main` `52703db`→`a5d9fb0` (13 commits) · `h-331dab` — Organized Creative into eight themed groups. Retired entries removed from category and search lists. Standalone and datapack checks passed. **Next:** Check full client tabs and search under #3891. **Decided:** Keep explicit Creative-only supplies, variant stacks and item owners. Use the shared progression tag. **Issues:** opened #3891.
 
 - **2027-01-02 10:45 MST** · me · `h-3f8d72` — 7a8218be1 powers formed Grand Assembly with native heads. **Next:** Run BenchTierGameTest at next build.
 - **2027-01-02 10:44 MST** · me · `h-add5fb` — Added offhand Field Notes CI audit and missing notes (#3838). **Next:** Verify offhand tooltips next build (#3838).

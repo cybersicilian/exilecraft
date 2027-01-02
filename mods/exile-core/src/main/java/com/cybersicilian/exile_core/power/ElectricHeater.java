@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -18,7 +19,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -86,7 +86,7 @@ public final class ElectricHeater extends BaseEntityBlock {
         modBus.addListener((RegisterCapabilitiesEvent e) ->
                 e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BE.get(), ElectricHeaterBlockEntity::energyFace));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(ITEM);
+            if (e.getTabKey() == CreativeSections.POWER) e.accept(ITEM);
         });
     }
 

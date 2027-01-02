@@ -1,10 +1,10 @@
 package com.cybersicilian.exile_core.work;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -44,7 +44,7 @@ public final class WorkRegistry {
         modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
                 WORK_CRATE_BE.get(), (crate, side) -> WorkCrates.sided(crate, new SidedInvWrapper(crate, side))));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(WORK_CRATE_ITEM);
+            if (e.getTabKey() == CreativeSections.STORAGE) e.accept(WORK_CRATE_ITEM);
         });
     }
 }

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world.irrigation;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile.rules.Irrigation;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.soil.SoilTable;
@@ -14,7 +15,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -81,7 +81,7 @@ public final class Irrigators {
         modBus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BE.get(),
                 (be, side) -> be.handler()));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            if (e.getTabKey() == CreativeSections.FARMING) {
                 e.accept(OLLA_ITEM);
                 e.accept(DRIP_LINE_ITEM);
             }

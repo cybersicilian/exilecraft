@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.resonance.grid;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile.rules.spellcraft.ResonanceSources.Kind;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.progress.Acts;
@@ -40,7 +41,7 @@ public final class ResonanceWorks {
         }
         BLOCKS.register(bus);ITEMS.register(bus);TYPES.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent e)->{
-            if(e.getTabKey()!=CreativeModeTabs.FUNCTIONAL_BLOCKS)return;
+            if(e.getTabKey()!=CreativeSections.POWER)return;
             for(var block:MACHINES.values())e.accept(block.get());
             e.accept(PHIAL.get());
         });

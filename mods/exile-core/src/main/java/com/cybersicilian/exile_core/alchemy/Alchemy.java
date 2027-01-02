@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.alchemy.client.AlchemyClient;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
@@ -52,11 +53,10 @@ public final class Alchemy {
     }
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent e) {
-        if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+        if (e.getTabKey() == CreativeSections.WORKSHOPS) {
             e.accept(AlchemyRegistry.CLAY_CAULDRON_ITEM);
             e.accept(AlchemyRegistry.CAULDRON_ITEM);
             e.accept(AlchemyRegistry.BENCH_ITEM);
-        } else if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             e.accept(AlchemyRegistry.PADDLE);
             e.accept(AlchemyRegistry.LADLE);
             e.accept(AlchemyRegistry.BELLOWS);

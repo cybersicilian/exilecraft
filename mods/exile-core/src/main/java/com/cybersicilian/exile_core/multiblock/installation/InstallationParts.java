@@ -1,12 +1,12 @@
 package com.cybersicilian.exile_core.multiblock.installation;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -39,7 +39,7 @@ public final class InstallationParts {
         blocks.register(bus);
         items.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
-            if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) parts.forEach(p -> event.accept(p.get()));
+            if (event.getTabKey() == CreativeSections.MACHINERY) parts.forEach(p -> event.accept(p.get()));
         });
     }
 }

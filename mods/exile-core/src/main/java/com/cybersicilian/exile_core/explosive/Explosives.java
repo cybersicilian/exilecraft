@@ -90,7 +90,7 @@ public final class Explosives {
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() != CreativeModeTabs.COMBAT) return;
+        if (event.getTabKey() != CreativeModeTabs.REDSTONE_BLOCKS) return;
         event.accept(SLOW_MATCH);
         for (ChargeKind k : ChargeKind.values()) {
             for (Casing c : Casing.values()) event.accept(stack(k, c));

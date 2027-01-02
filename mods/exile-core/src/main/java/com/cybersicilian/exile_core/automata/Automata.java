@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.automata;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.event.EntityTicks;
 import net.minecraft.world.entity.Mob;
 import com.cybersicilian.exile.rules.automata.Automaton;
@@ -17,7 +18,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -111,7 +111,7 @@ public final class Automata {
         ITEMS.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(RESONANCE_CELL.get());
+            if (e.getTabKey() == CreativeSections.POWER) e.accept(RESONANCE_CELL.get());
         });
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(AutomataGameTest.class));
         IEventBus game = NeoForge.EVENT_BUS;

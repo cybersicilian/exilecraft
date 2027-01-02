@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.rockhound;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -88,7 +89,7 @@ public final class Specimens {
                 e.accept(ROUGH_CITRINE.get());
                 e.accept(ROCK_FLOUR.get());
             }
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(Assay.KIT.get());
+            if (e.getTabKey() == CreativeSections.TRAVEL) e.accept(Assay.KIT.get());
         });
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(SpecimenTable.INSTANCE));
     }

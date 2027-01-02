@@ -1,10 +1,10 @@
 package com.cybersicilian.exile_core.bestiary;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.function.Supplier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -53,7 +53,7 @@ public final class BestiaryInit {
         SketchCue.init(modBus);
         BestiaryLectern.init(modBus);   // the book on a lectern opens the Bestiary (#242)
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            if (e.getTabKey() == CreativeSections.TRAVEL) {
                 e.accept(SKETCHING_KIT.get());
                 e.accept(ARTIFICERS_BESTIARY.get());
             }

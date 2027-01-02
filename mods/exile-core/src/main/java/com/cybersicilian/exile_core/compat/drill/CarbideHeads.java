@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.compat.drill;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.anim.Beats;
 import com.cybersicilian.exile_core.anim.WorkBeat;
 import com.cybersicilian.exile_core.ExileCore;
@@ -16,7 +17,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -56,7 +56,7 @@ public final class CarbideHeads {
     public static void init(IEventBus modBus, IEventBus game) {
         ITEMS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(HEAD);
+            if (e.getTabKey() == CreativeSections.MACHINERY) e.accept(HEAD);
         });
         game.addListener(CarbideHeads::onUse);
         game.addListener(CarbideHeads::onBreak);

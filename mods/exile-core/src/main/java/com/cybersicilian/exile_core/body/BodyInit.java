@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.body;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile.rules.body.Treatments.Treatment;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.client.BodyClient;
@@ -53,14 +54,14 @@ public final class BodyInit {
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(BodySync.TYPE, BodySync.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> BodyClientState.set(msg))));
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.COMBAT) {
+            if (e.getTabKey() == CreativeSections.TRAVEL) {
                 e.accept(BANDAGE.get());
                 e.accept(SPLINT.get());
+                e.accept(GEIGER_COUNTER.get());
             }
             if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
                 HerbalMedicine.creative(e);
             }
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(GEIGER_COUNTER.get());
         });
         if (ModList.get().isLoaded(FirstAidBackend.MODID)) {
             ExileBody.backend = FirstAidBackend.create();

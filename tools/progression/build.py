@@ -323,6 +323,14 @@ def main(argv):
         tag = os.path.join(DP, "data/c/tags/item/hidden_from_recipe_viewers.json")
         write_json(tag, {"replace": False, "values": keep_absent(
             idx, per_id, tag, "values", [{"id": i, "required": False} for i in hidden], lambda v: v["id"])})
+        # Survival's recipe viewer also hides working Creative supplies. Only explicit Creative
+        # gates qualify, never cuts, merged duplicates or incidental mentions in design notes.
+        creative = sorted(i for i in hidden if per_id[i]["change"] == "hide"
+                          and per_id[i]["gate"].strip().lower() in
+                          {"creative", "creative only", "creative or admin only", "creative only (no recipe)"})
+        allowed = os.path.join(DP, "data/exile_core/tags/item/creative_only.json")
+        write_json(allowed, {"replace": False, "values": keep_absent(
+            idx, per_id, allowed, "values", [{"id": i, "required": False} for i in creative], lambda v: v["id"])})
         # A cut item loses every recipe that makes it, by output (#607): survives a mod renaming its recipe ids and
         # catches the second routes no per-id removal named. Only `cut`: a `merge` item's recipes are rewritten to its
         # owner by Almost Unified at runtime, and a `hide` item is kept (creative-only, unreachable, an intermediate).

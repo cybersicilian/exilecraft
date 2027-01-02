@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.multiblock.factory;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.List;
 import java.util.function.Supplier;
@@ -10,7 +11,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -71,7 +71,7 @@ public final class FactoryRegistry {
         modBus.addListener((RegisterTicketControllersEvent e) -> e.register(FactoryChunks.TICKETS));
         modBus.addListener(FactoryRegistry::capabilities);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            if (e.getTabKey() == CreativeSections.MACHINERY) {
                 e.accept(CONTROLLER_ITEM);
                 e.accept(PORT_ITEM);
             }

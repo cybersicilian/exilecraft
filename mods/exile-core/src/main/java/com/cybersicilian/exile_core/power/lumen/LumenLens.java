@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power.lumen;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.compat.ae2.BeamCharge;
 import com.cybersicilian.exile_core.power.lumen.client.LumenClient;
@@ -9,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -77,7 +77,7 @@ public final class LumenLens extends BaseEntityBlock {
             e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BE.get(), LumenLensBlockEntity::fluids);
         });
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(ITEM);
+            if (e.getTabKey() == CreativeSections.POWER) e.accept(ITEM);
         });
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> BeamCharge.registerSink(BLOCK.get(), LumenLens::beam)));
         if (FMLEnvironment.dist == Dist.CLIENT) LumenClient.init(modBus);

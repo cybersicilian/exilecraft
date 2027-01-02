@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.work.HandStationBlockEntity;
 import java.util.ArrayList;
@@ -134,7 +135,7 @@ public final class Workshops {
             e.addListener(WorkshopRecipes.WORKSHOPS);
         });
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
+            if (e.getTabKey() != CreativeSections.WORKSHOPS) return;
             TABLE_ITEMS.values().forEach(i -> e.accept(i.get()));
             APPLIANCE_ITEMS.values().forEach(i -> e.accept(i.get()));
             e.accept(SPINNING_WHEEL_ITEM.get());

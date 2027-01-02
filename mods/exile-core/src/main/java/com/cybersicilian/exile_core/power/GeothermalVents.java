@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.core.registries.Registries;
 import java.util.function.Supplier;
@@ -57,7 +58,7 @@ public final class GeothermalVents {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(CAP_ITEM);
+            if (e.getTabKey() == CreativeSections.POWER) e.accept(CAP_ITEM);
             if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) e.accept(VENT_ITEM);
         });
     }

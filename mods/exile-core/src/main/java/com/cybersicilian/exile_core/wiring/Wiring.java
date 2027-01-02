@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.wiring;
 
+import com.cybersicilian.exile_core.progress.CreativeSections;
 import com.cybersicilian.exile_core.api.OffhandUse;
 import com.cybersicilian.exile.rules.wiring.WireColour;
 import com.cybersicilian.exile_core.ExileCore;
@@ -212,7 +213,7 @@ public final class Wiring {
     }
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent e) {
-        if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+        if (e.getTabKey() == CreativeSections.POWER) {
             WIRES.values().forEach(e::accept);
             SIGNAL_WIRES.values().forEach(e::accept);
             FACADES.values().forEach(e::accept);
