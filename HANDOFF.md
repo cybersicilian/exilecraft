@@ -72,8 +72,6 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Combined private candidate ~/Documents/Codex/2027-01-02/goal-exilecraft-guns-should-be-harder/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 346ddeda98a08efd687389b43a3f7356a652b50c26c16401d5089e8436d9cf2b. All 16 changed Java sources from 05db29f73 to ff01c849f compiled together on Java 21. Source snapshot e2d293ad3 includes a12f6fe66 resolved-count export and sand and gravel fixes. Gun workshop, material models, backpack counts, reloads, 85 px welcomes and quantitative Chemistry included. Verified 176 stock entries, ten offline tests and 378 external mod hashes. [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) still holds release. Pre-fix raw audit flagged four Create outcomes. Targeted sediment checks now pass. Unresolved inputs and three malformed resources still require review. Raw recipes are incomplete evidence. Run quantifiedRegistry and check.py, check both tooltip modes and paired play before signoff. Seattle .10.1 remains held under [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
 
-**Last updated:** 2027-01-02 12:54 MST, by me: Two-handed tool grips and camera framing verified in 35 paired dev scenarios (#3838) Earlier hand-offs are under Deltas and in `ej handoff log`.
-
 2027-01-02 · Nightly .11.1 only · [Regional Kitchens](docs/economy.md#regional-kitchens--nightly-111) [#3895](https://github.com/cybersicilian/exilecraft/issues/3895). Four kitchen orders share cooks and seats. Market audits and 24 focused tests passed against cached classes. No Gradle or pack launch.
 
 2027-01-02 · Station Progression (#3838). Wooden Frames lead into benches and graded machine frames. All working parts and installation fittings use earlier Exilecraft ingredients. Layout and supply checks passed for 112 active plans and three optional plans modeled locally. Unbuilt. Existing structures may need replacement parts.
@@ -678,11 +676,6 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - **2027-01-02 09:59 MST** · me · `h-6e19dc` — Added offhand instructions to shared item Field Notes for seven tool categories (#3838). **Next:** Verify tool notes in the next combined client build (#3838).
 
 - **2027-01-02 09:36 MST** · me · `h-a5ffcc` — Added two-handed work beats, consumable visuals, anvil and assembly base loading, station hints and supported steel kits (#3838). **Next:** On next requested build run StationGameTest.loadPartsThroughBenchSide and tools/diegetics/README.md Offhand checks in both views. Check the final additive and bucket return. **Decided:** Reuse server work beats and real stock acceptance. Keep ambiguous assembly starts on sneak. The client retains only a short-lived picture of a spent item.
-
-
-
-
-
 
 [January 1–2 Work Deltas](docs/handoff/january-1-2-work-deltas.md)
 
