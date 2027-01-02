@@ -69,10 +69,10 @@
         {
           "id": "patterns",
           "name": "Patterns",
-          "text": "patterned cloth that counts as a new decor style",
+          "text": "pattern a stack of cloth using a single dye",
           "level": 15,
           "needs": "wool or carpet, dye and a loom",
-          "how": "Crouch and use the cloth at a loom with dye in your other hand. Hang it in an item frame."
+          "how": "Sneak and use wool or carpet on a loom with dye off hand. One dye patterns a single piece, or the whole stack with this perk. Hang it in a frame for decor."
         },
         {
           "id": "upholstery",
@@ -101,10 +101,10 @@
         {
           "id": "resonant_weave",
           "name": "Resonant Weave",
-          "text": "cloth woven with Resonium thread holds a rune or a coating",
+          "text": "save one measure of Resonium dust in four when making thread",
           "level": 90,
           "needs": "Resonium dust, string and cloth gear",
-          "how": "Right-click one string with Resonium dust. Apply the thread to cloth gear, then add a compatible enchanted book or a brew."
+          "how": "Right-click one string with Resonium dust. Apply the thread to cloth gear, then add a compatible enchanted book or a brew. This perk can save dust."
         }
       ]
     },
@@ -131,18 +131,18 @@
         {
           "id": "tanning_pits",
           "name": "Tanning Pits",
-          "text": "tan hides for stronger gear, with a bigger gain from scraped hides",
+          "text": "save the bark one time in four when tanning a hide",
           "level": 15,
           "needs": "a hide, tanning bark and a water cauldron",
-          "how": "Use a hide on a water cauldron with bark off hand. Scraping raises grade I to II, or III at level 65. The first tanned hide sewn into gear adds 10% durability per grade."
+          "how": "Use a hide on a water cauldron with bark off hand. Scrape the hide first for stronger leather. The perk can save the bark."
         },
         {
           "id": "tooling",
           "name": "Tooling",
-          "text": "tool leather for room decor and help worn leather armour last longer",
+          "text": "decorate leather or armour without dulling your blade",
           "level": 25,
           "needs": "leather and shears or a knife",
-          "how": "Right-click leather gear or leather with shears or a knife. Hang it in a frame for decor or wear the tooled armour for a one-in-four chance to recover a point of wear after a hit."
+          "how": "Right-click leather or leather gear with shears or a knife. This perk saves wear. Hang the result in a frame or wear it for a chance to soften damage to the armour."
         },
         {
           "id": "quivers",
@@ -155,18 +155,18 @@
         {
           "id": "saddler",
           "name": "Saddler",
-          "text": "saddles, packs and harness for mounts and pack animals",
+          "text": "save one leather when making a saddle, pack or harness",
           "level": 65,
           "needs": "leather and a loom",
-          "how": "Crouch at the loom. Pair three hides with iron for a saddle, two with a chest for a pack or seven with a lead for a harness. Lead a pack animal and crouch-use the harnessed horse empty-handed."
+          "how": "Sneak and use leather on a loom. Hold an iron ingot with three leather for a saddle, a chest with two for a pack or a lead with seven for a harness. This perk reduces each count by one."
         },
         {
           "id": "hidebound",
           "name": "Hidebound",
-          "text": "leather tooled from a studied beast's hide carries one of that beast's traits",
+          "text": "bind a studied beast’s trait while tooling armour made from its hide",
           "level": 90,
           "needs": "tooled leather armour and tanned leather",
-          "how": "Study the beast first. Tool armour made from its tanned hide or right-click tooled armour with its leather."
+          "how": "Study the beast first. Right-click tooled armour with tanned leather from that beast. With this perk, tooling armour already made from its hide binds the trait directly."
         }
       ]
     },

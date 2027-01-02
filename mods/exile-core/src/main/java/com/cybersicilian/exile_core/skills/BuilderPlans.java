@@ -22,7 +22,7 @@ public final class BuilderPlans {
         return PerkAction.allowed(p,b) && !Locks.keepsOut(p.serverLevel(),b,p);
     }
 
-    static ItemStack furniture(ItemStack boards,ItemStack part) {
+    static ItemStack furniture(ItemStack boards, ItemStack part, boolean master) {
         if(!(boards.getItem() instanceof BlockItem material) || !boards.is(ItemTags.PLANKS))return ItemStack.EMPTY;
         String piece=part.is(Items.STICK)?"chair":part.is(ItemTags.WOOL)?"couch":
                 part.is(ItemTags.WOODEN_SLABS)?"table":part.is(ItemTags.WOODEN_STAIRS)?"bench":
@@ -34,7 +34,7 @@ public final class BuilderPlans {
         if(frame.isEmpty() || frame.get().asItem()==Items.AIR)return ItemStack.EMPTY;
         var out=new ItemStack(frame.get());
         Joinery.finish(out,List.of(boards,part));
-        return ConstructionCraftPerks.masterwork(out);
+        return master ? ConstructionCraftPerks.masterwork(out) : out;
     }
 
     static boolean stone(BlockState state) {

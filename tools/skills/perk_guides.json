@@ -85,11 +85,11 @@
  },
  "alchemy.cask_ageing": {
   "needs": "a draught or flask and a wooden barrel",
-  "how": "Use the brew on a wooden barrel, cask or keg. Use it again to cycle the extra effect. Only the first ageing extends the duration."
+  "how": "Use a draught or flask on a wooden barrel, cask or keg. Use it again to cycle the side effect. Only the first ageing extends the duration."
  },
  "alchemy.compound_lore": {
   "needs": "a cauldron",
-  "how": "Works by itself: each brew you steer can carry four effects instead of three."
+  "how": "Catch up to four effects in a fresh brew. Compound Lore rewards every additional one."
  },
  "alchemy.counter_stir": {
   "needs": "a paddle and a cauldron",
@@ -105,11 +105,11 @@
  },
  "alchemy.essences": {
   "needs": "a glass bottle and a non-food brewing ingredient",
-  "how": "In your pack, right-click a non-food ingredient with a glass bottle. Use the essence in a cauldron for a straight path."
+  "how": "Distil a non-food ingredient with an empty bottle. The essence moves the marker without side drift."
  },
  "alchemy.fourth_finish": {
   "needs": "an alchemy bench",
-  "how": "Use the alchemy bench to add a fourth finish to a brew with three compatible finishes."
+  "how": "Bring the matching reagent for each finish. A fresh brew has four slots. The fourth returns its reagent and each earlier finish gains 25 percentage points of savings."
  },
  "alchemy.fumigation": {
   "needs": "a lingering brew",
@@ -121,7 +121,7 @@
  },
  "alchemy.infusion": {
   "needs": "a finished brew and food or a weapon",
-  "how": "Sneak and use a dish or a single weapon on a finished cauldron to infuse one portion or coat the weapon."
+  "how": "Use food or a single weapon on a finished cauldron to infuse one portion or coat the weapon."
  },
  "alchemy.mother_liquor": {
   "needs": "a glass bottle and a finished brew",
@@ -180,24 +180,24 @@
   "how": "Works by itself: while you're poisoned, your bare hands poison."
  },
  "arcana.bichrome": {
-  "needs": "two chips of different schools",
-  "how": "Sneak and use a differently tuned chip on your growing bud. Casting the harvested focus banks marks in both schools."
+  "needs": "a growing crystal you planted and a chip of another school",
+  "how": "Sneak and use the chip while the bud is small or medium. With this perk you can also work on a large bud. Its casts bank marks in both schools."
  },
  "arcana.charged_strike": {
   "needs": "a melee weapon and a Resonance Coil with power in it",
   "how": "Right-click a Resonance Coil holding a melee weapon. The weapon glints while charged; your next hit with it deals 6 more damage and spends the charge."
  },
  "arcana.copyist": {
-  "needs": "blank paper or a book, plus ordinary ink for a spell",
-  "how": "In your pack, right-click a written book or spell scroll with blank paper or a book. A scroll also costs one uncharged ink."
+  "needs": "a written book or spell scroll, blank paper or a book, and ink for scrolls",
+  "how": "Right-click a written book with a blank book, or use paper with this perk. For scrolls, right-click with paper and carry charged ink. This perk uses plain ink first."
  },
  "arcana.flaw_reading": {
   "needs": "a growing focus",
   "how": "Sneak and use an empty hand on the bud. Fractured two-slot crystals alternate their cards."
  },
  "arcana.focus_cutting": {
-  "needs": "a grown focus and a grindstone",
-  "how": "Sneak and use the focus on a grindstone to cycle through bolt, cone and ring. Use the focus to cast its cards."
+  "needs": "a grown focus and a grindstone or Arcana bench",
+  "how": "Sneak and use the focus on a grindstone to cycle bolt, cone and ring. With this perk an Arcana bench works too."
  },
  "arcana.grounding": {
   "needs": "a lightning rod",
@@ -212,12 +212,12 @@
   "how": "Works by itself: within 5 m of a Resonance Coil, a gauge over it shows how full its power store is."
  },
  "arcana.illumination": {
-  "needs": "a gold nugget or ingot and a book on a lectern",
-  "how": "Sneak and use gold on the occupied lectern. Leave the space above it clear for the light."
+  "needs": "a lectern holding a book, space above it and gold",
+  "how": "Sneak and use a gold ingot on the lectern to light it. With this perk a gold nugget works too."
  },
  "arcana.ink_charging": {
   "needs": "ink and a powered Resonance machine",
-  "how": "Sneak and use ink on the machine. With charged ink in your pack and a spell card in your off hand, sneak and use paper on a lectern to copy the spell."
+  "how": "Sneak and use ink on the machine. Each ink costs 25 kJ, or 20 kJ with this perk. Carry it when writing a spell scroll."
  },
  "arcana.living_tome": {
   "needs": "a spellbook in your hand",
@@ -240,16 +240,16 @@
   "how": "Works by itself: within 5 m of a Resonance machine (an Arcana bench, an inscription table, a Resonance Coil and the like) you regain 2% of your mana each second."
  },
  "arcana.scrolls": {
-  "needs": "blank paper and an off-hand spell card",
-  "how": "Sneak and use paper at a lectern to bind the card. Charged ink preserves the original. Anyone can use the scroll once, subject to normal casting requirements."
+  "needs": "paper, a spell card in your off hand and a lectern",
+  "how": "Sneak and use paper on the lectern. A charged ink in your pack preserves the original. Without ink this perk spends the card itself."
  },
  "arcana.second_fusion": {
-  "needs": "a growing focus and two spell cards",
-  "how": "Sneak and use each card on your bud before it matures. Harvest and use the grown focus to cast."
+  "needs": "two spell cards and a growing crystal you planted",
+  "how": "Sneak and use each card on the small or medium bud. This perk gives you until the end of the large bud stage. A fracture makes the cards cast in turns."
  },
  "arcana.seed_shard": {
-  "needs": "a chip, 10 Resonance and amethyst or calcite",
-  "how": "Sneak and use an amethyst, echo or tuned shard on the bed. Add a spell card to the bud while it grows. Harvest the full cluster."
+  "needs": "a crystal chip and a clear bed of amethyst or calcite",
+  "how": "Sneak and use the chip on the bed. Planting costs 10 Resonance, or 8 with this perk. Add cards or a second colour while the bud is small or medium."
  },
  "arcana.shard_shot": {
   "needs": "an unfused crystal chip",
@@ -868,8 +868,8 @@
   "how": "Works by itself: each glazed window in your home counts twice when a room's light is read."
  },
  "construction.master_builder": {
-  "needs": "four planks and one part at a workbench",
-  "how": "Crouch and use planks with a stick for a chair, wool for a couch, stairs for a bench, a slab for a table, a book for a desk, a trapdoor for a cupboard, a button for a drawer or a glass pane for a shelf."
+  "needs": "three planks with this perk, otherwise four, and one part at a workbench",
+  "how": "Sneak and use planks on the side of a workbench. Hold a stick for a chair, wool for a couch, stairs for a bench, a slab for a table, a book for a desk, a trapdoor for a cupboard, a button for a drawer or a glass pane for a shelf."
  },
  "construction.mouldings": {
   "needs": "an axe and planks with matching stairs",
@@ -881,7 +881,7 @@
  },
  "construction.one_way_pane": {
   "needs": "a glass pane and a silver or iron nugget",
-  "how": "Right-click the pane with the nugget. Place it from indoors facing out."
+  "how": "Right-click a glass pane with a silver or iron nugget. One nugget treats one pane, or up to four with this perk. Place from indoors facing out."
  },
  "construction.rubble_fill": {
   "needs": "gravel and two stone faces",
@@ -893,7 +893,7 @@
  },
  "construction.stained_glass": {
   "needs": "dye and clear or stained glass",
-  "how": "Right-click clear or stained glass with a different dye. The new colour keeps the same number of panes or blocks."
+  "how": "Right-click glass or panes with a new dye. One dye changes one piece, or up to eight with this perk. The shape stays the same."
  },
  "cooking.banquet": {
   "needs": "other diners within 6 m",
@@ -905,11 +905,11 @@
  },
  "cooking.butchery": {
   "needs": "a knife and fresh game",
-  "how": "Hunt with a knife in your off hand. Use Whole Game on the ground with the knife still there. You can also right-click raw chicken, beef, pork or mutton with the knife."
+  "how": "Right-click raw chicken, beef, pork or mutton with a knife. This perk saves the edge. Hunt with an off-hand knife and use Whole Game on the ground to dress it."
  },
  "cooking.canner": {
   "needs": "a glass bottle and a perishable dish",
-  "how": "In your pack, right-click a Fresh or Good dish with a glass bottle. One bottle preserves one portion with its grade and table effects."
+  "how": "Right-click a Fresh or Good dish with a plain glass bottle. A bottle preserves one portion, or two with this perk. Table effects last a quarter longer."
  },
  "cooking.clamp_storage": {
   "needs": "raw roots and outdoor soil or hay",
@@ -929,7 +929,7 @@
  },
  "cooking.live_cultures": {
   "needs": "a storage jar and yeast, bread or vinegar",
-  "how": "Right-click the starter with a jar. Right-click sugar, flour or apple cider with the matching mother. Use it after one minute to pour."
+  "how": "Right-click the starter with an empty jar. Use the mother on sugar, flour or apple cider. Pour after a minute, or 30 seconds with the perk. Reuse the mother."
  },
  "cooking.master_chef": {
   "needs": "a kitchen",
@@ -941,7 +941,7 @@
  },
  "cooking.seasoning": {
   "needs": "a dish and spice mix",
-  "how": "Crouch and use the dish on a diner with spice in your other hand. For yourself, right-click the dish with spice in inventory."
+  "how": "Right-click food with spice mix to season your own portion. For a guest, hold the spice off hand and sneak-use the food on them. The perk sometimes saves the spice."
  },
  "cooking.signature_dish": {
   "needs": "a kitchen and a book and quill",
@@ -953,7 +953,7 @@
  },
  "cooking.trail_rations": {
   "needs": "blank paper and a perishable non-complex dish",
-  "how": "In your pack, right-click Fresh or Good campfire or cooked food with blank paper. Use a glass bottle and Canner for complex dishes."
+  "how": "Right-click Fresh or Good campfire or cooked food with plain paper. A sheet wraps one portion, or up to four with this perk. Use a bottle for complex dishes."
  },
  "corrosion.etch": {
   "needs": "a vial or bucket of acid",
@@ -1659,8 +1659,8 @@
   "how": "Reel in a crate to recover extra shipwreck loot."
  },
  "foraging.bark_tan": {
-  "needs": "a tanning rack",
-  "how": "Strip bark with an axe. Use a raw hide on an empty drying rack with the bark in your other hand."
+  "needs": "an axe, a log and a drying rack",
+  "how": "Sneak and strip a log to collect bark. With this perk you can stand. Use a hide on an empty dry rack with bark off hand."
  },
  "foraging.collector": {
   "needs": "four insect species in one specimen case",
@@ -1783,16 +1783,16 @@
   "how": "Your socketed gems return when you respawn. The dropped gear keeps its empty sockets."
  },
  "gemcutting.cleave_rough": {
-  "needs": "a rough gem and a pickaxe or knife",
-  "how": "Right-click a rough gem with a pickaxe or knife in your inventory. Each half drops one purity grade. Cracked gems cannot split."
+  "needs": "a pickaxe or knife and an unsplit rough gem above cracked purity",
+  "how": "Right-click the stone with the tool. Each half drops one purity and can be cut separately. This perk saves the tool wear."
  },
  "gemcutting.crack_geode": {
   "needs": "a hammer and a geode",
   "how": "Break a geode nodule or wild amethyst growth with a forging or forming hammer to recover a whole crystal."
  },
  "gemcutting.facet_choice": {
-  "needs": "a rough gem and a wheel, grindstone or stonecutter",
-  "how": "Crouch and use a rough gem at a lapidary wheel or grindstone to cycle its bonus. Cut it and set it to activate the bonus."
+  "needs": "a loose gem and a lapidary wheel, grindstone or stonecutter",
+  "how": "Sneak and use a loose stone on the wheel to cycle its bonus. This perk lets a grindstone or stonecutter do the same job."
  },
  "gemcutting.fossil_hunter": {
   "needs": "a brush",
@@ -1819,12 +1819,12 @@
   "how": "Crouch and use socketed gear at a grindstone or lapidary wheel to change the last gem’s bonus."
  },
  "gemcutting.resonant_cut": {
-  "needs": "a cut gem, a crystal chip and a growing crystal of that school",
-  "how": "Right-click one cut gem with a crystal chip. Use it on a growing crystal of the same school to fuse a shard spell."
+  "needs": "one cut gem and a crystal chip",
+  "how": "Right-click the gem with a chip to give it the same pitch. Fuse it into a crystal of that school. The perk sometimes saves the chip."
  },
  "gemcutting.socketwright": {
-  "needs": "an item, a Sigil of Socketing and the gunsmith's vise",
-  "how": "Strike a Sigil of Socketing into an item at the vise past the usual two sockets: one more, once per item."
+  "needs": "an item without sockets, a Sigil of Socketing and a hammer at a vise",
+  "how": "Clamp the item, lay a sigil and strike it. Each sigil opens one socket up to three. With this perk the first strike on an unsocketed item opens two."
  },
  "gemcutting.specimen_case": {
   "needs": "a display case and a cut stone",
@@ -4203,11 +4203,11 @@
  },
  "tailoring.hidebound": {
   "needs": "tooled leather armour and tanned leather",
-  "how": "Study the beast first. Tool armour made from its tanned hide or right-click tooled armour with its leather."
+  "how": "Study the beast first. Right-click tooled armour with tanned leather from that beast. With this perk, tooling armour already made from its hide binds the trait directly."
  },
  "tailoring.patterns": {
   "needs": "wool or carpet, dye and a loom",
-  "how": "Crouch and use the cloth at a loom with dye in your other hand. Hang it in an item frame."
+  "how": "Sneak and use wool or carpet on a loom with dye off hand. One dye patterns a single piece, or the whole stack with this perk. Hang it in a frame for decor."
  },
  "tailoring.pouches": {
   "needs": "",
@@ -4219,15 +4219,15 @@
  },
  "tailoring.resonant_weave": {
   "needs": "Resonium dust, string and cloth gear",
-  "how": "Right-click one string with Resonium dust. Apply the thread to cloth gear, then add a compatible enchanted book or a brew."
+  "how": "Right-click one string with Resonium dust. Apply the thread to cloth gear, then add a compatible enchanted book or a brew. This perk can save dust."
  },
  "tailoring.saddler": {
   "needs": "leather and a loom",
-  "how": "Crouch at the loom. Pair three hides with iron for a saddle, two with a chest for a pack or seven with a lead for a harness. Lead a pack animal and crouch-use the harnessed horse empty-handed."
+  "how": "Sneak and use leather on a loom. Hold an iron ingot with three leather for a saddle, a chest with two for a pack or a lead with seven for a harness. This perk reduces each count by one."
  },
  "tailoring.tanning_pits": {
   "needs": "a hide, tanning bark and a water cauldron",
-  "how": "Use a hide on a water cauldron with bark off hand. Scraping raises grade I to II, or III at level 65. The first tanned hide sewn into gear adds 10% durability per grade."
+  "how": "Use a hide on a water cauldron with bark off hand. Scrape the hide first for stronger leather. The perk can save the bark."
  },
  "tailoring.tapestry": {
   "needs": "decor in a room",
@@ -4239,7 +4239,7 @@
  },
  "tailoring.tooling": {
   "needs": "leather and shears or a knife",
-  "how": "Right-click leather gear or leather with shears or a knife. Hang it in a frame for decor or wear the tooled armour for a one-in-four chance to recover a point of wear after a hit."
+  "how": "Right-click leather or leather gear with shears or a knife. This perk saves wear. Hang the result in a frame or wear it for a chance to soften damage to the armour."
  },
  "tailoring.upholstery": {
   "needs": "coloured wool or carpet and a block of another colour",
@@ -4279,7 +4279,7 @@
  },
  "teaching.patience": {
   "needs": "a friend",
-  "how": "Stand near a party member to save ingredients when a recipe fails. Lift the stockpot lid to retry."
+  "how": "Stand within 12 blocks of a party member. Their first bench craft above their current training earns 8 bonus XP every 30 seconds."
  },
  "teaching.pop_quiz": {
   "needs": "a friend",
@@ -5410,7 +5410,7 @@
  },
  "gemcutting.test_fit": {
   "needs": "a cut gem and off-hand gear",
-  "how": "Alt + Use · Preview the socket effect without spending the stone. Right-click a cut gem with a gold nugget to make a setting instead. Hold the setting off hand for luck."
+  "how": "Hold a cut gem with gear in your off hand and use the action picker to preview the fit. For a loose setting, right-click a single cut gem with a gold nugget."
  },
  "gemcutting.streak_test": {
   "needs": "a vein or gem-bearing rock and off-hand clay or unfired pottery",
@@ -6158,7 +6158,7 @@
  },
  "teaching.show_me": {
   "needs": "a friend at work",
-  "how": "Alt + Use · Review a friend's latest failed recipe."
+  "how": "Alt + Use · Review a friend’s last rated craft within 30 seconds."
  },
  "teaching.chalkboard": {
   "needs": "named paper",

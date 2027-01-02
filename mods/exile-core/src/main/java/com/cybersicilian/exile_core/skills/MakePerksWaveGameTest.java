@@ -143,9 +143,9 @@ public final class MakePerksWaveGameTest {
         h.assertTrue(ArcanaCraftPerks.flawGrade(Blocks.AMETHYST_CLUSTER.defaultBlockState()) == 4, "Cluster reads flaw grade 4");
         if (net.neoforged.fml.ModList.get().isLoaded("handcrafted")) {
             var oak = new ItemStack(Items.OAK_PLANKS,4);
-            var seat = BuilderPlans.furniture(oak,new ItemStack(Items.STICK));
-            var desk = BuilderPlans.furniture(oak,new ItemStack(Items.BOOK));
-            h.assertTrue(ConstructionCraftPerks.isMasterwork(seat) && ConstructionCraftPerks.isMasterwork(desk)
+            var seat = BuilderPlans.furniture(oak, new ItemStack(Items.STICK), false);
+            var desk = BuilderPlans.furniture(oak, new ItemStack(Items.BOOK), true);
+            h.assertTrue(!seat.isEmpty() && !ConstructionCraftPerks.isMasterwork(seat) && ConstructionCraftPerks.isMasterwork(desk)
                     && seat.getItem()!=desk.getItem(), "Parts change the actual furniture");
         }
         h.assertTrue(ConstructionCraftPerks.isOneWayPane(ConstructionCraftPerks.makeOneWayPane(2)), "One-Way Pane carries marker");

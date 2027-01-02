@@ -5,11 +5,10 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.gear.BrokenGear;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.ListTag;
 import com.cybersicilian.exile_core.bestiary.GemStacks;
-import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -26,7 +25,6 @@ import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -124,37 +122,45 @@ public final class GemcuttingPerks {
                 || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
         ItemStack gem = e.getStackedOnItem();
         ItemStack carried = e.getCarriedItem();
+        if (!HandCosts.stock(gem) || !HandCosts.stock(carried)) return;
 
         // An actual gold setting is a separate inventory operation. A preview never spends either item.
-        if (gem.getCount() == 1 && cut(gem) && carried.is(Items.GOLD_NUGGET) && ExileSkills.has(p,"gemcutting.test_fit")) {
+        if (gem.getCount() == 1 && cut(gem) && carried.is(Items.GOLD_NUGGET)
+                && !carried.has(DataComponents.CUSTOM_DATA)) {
             var ring = PerkAction.named(Items.GOLD_NUGGET, PerkAction.label(gem) + " setting");
             PerkAction.mark(ring, "setting", BuiltInRegistries.ITEM.getKey(gem.getItem()).toString());
             CustomData.update(DataComponents.CUSTOM_DATA, ring, t -> t.put("stone", gem.save(p.registryAccess())));
+            if (!e.getSlot().mayPlace(ring)) return;
             e.setCanceled(true);
-            if (!p.getAbilities().instabuild) carried.shrink(1);
+            carried.consume(1, p);
             e.getSlot().set(ring);
             return;
         }
 
         // Resonant Cut: tune a gem to a crystal's pitch so it can serve as that crystal's fused card
         if (gem.getCount() == 1 && cut(gem) && CrystalGrowth.chip(carried)
-                && !PerkAction.tag(carried).contains(CrystalGrowth.CORE) && ExileSkills.has(p, RESONANT_CUT)) {
+                && !PerkAction.tag(carried).contains(CrystalGrowth.CORE)) {
             e.setCanceled(true);
             String pitch = CrystalGrowth.school(carried).id();
+            if (pitch.equals(resonantPitch(gem))) {
+                Cue.no(p, Why.DONE);
+                return;
+            }
             p.displayClientMessage(Component.literal("Resonant Cut · " + pitch), true);
             CustomData.update(DataComponents.CUSTOM_DATA, gem, tag -> tag.putString(RESONANT_CUT_KEY, pitch));
-            if (!p.getAbilities().instabuild) carried.shrink(1);
+            HandCosts.reagent(p, carried, RESONANT_CUT);
             e.getSlot().setChanged();
             ExileXp.awardFirst(p, Skill.named("gemcutting"), 5.0, "resonant_cut:" + pitch);
             p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8F, 1.35F);
             return;
         }
 
-        if (!ExileSkills.has(p, CLEAVE_ROUGH)) return;
-        if (sockets == null || GemStacks.gem(gem).isEmpty() || !(carried.canPerformAction(ItemAbilities.PICKAXE_DIG) || carried.is(HuntingPerks.KNIVES))) return;
-        e.setCanceled(true);
+        if (sockets == null || GemStacks.gem(gem).isEmpty() || cut(gem) || BrokenGear.isBroken(carried)
+                || !(carried.canPerformAction(ItemAbilities.PICKAXE_DIG) || carried.is(HuntingPerks.KNIVES))) return;
         ItemStack half = sockets.smaller(gem);
-        if (isCleaved(gem) || half.isEmpty()) {
+        if (half.isEmpty() || !e.getSlot().mayPlace(half)) return;
+        e.setCanceled(true);
+        if (isCleaved(gem)) {
             Cue.no(p, Why.DONE);
             return;
         }
@@ -168,10 +174,7 @@ public final class GemcuttingPerks {
         if (gem.isEmpty()) e.getSlot().set(half.copy());
         else PerkAction.give(p, half.copy());
         PerkAction.give(p, half.copy());
-        if (carried.isDamageableItem() && !p.getAbilities().instabuild) {
-            carried.setDamageValue(carried.getDamageValue() + 1);
-            if (carried.getDamageValue() >= carried.getMaxDamage()) carried.shrink(1);
-        }
+        HandCosts.wear(p, carried, CLEAVE_ROUGH);
         e.getSlot().setChanged();
         ExileXp.awardFirst(p, Skill.named("gemcutting"), 4.0, "cleave:" + original);
         p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 0.7F, 1.3F);
@@ -216,13 +219,15 @@ public final class GemcuttingPerks {
         if (e.getHand() != InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer p)
                 || !p.isSecondaryUseActive() || !NicheActs.real(p)) return;
         ItemStack held = p.getMainHandItem();
-        if (held.isEmpty()) return;
+        if (!HandCosts.stock(held)) return;
         BlockPos pos = e.getPos();
         ServerLevel level = p.serverLevel();
         BlockState state = level.getBlockState(pos);
 
-        // 1. Facet Choice: sneak-use a gem on a lapidary wheel / grindstone / stonecutter to pick its favoured affix facet
-        if (GemStacks.gem(held).isPresent() && !cut(held) && isLapidaryStation(state) && ExileSkills.has(p, FACET_CHOICE)) {
+        // Work a loose stone at the wheel. Facet Choice lets a cutter substitute ordinary grinding tools.
+        if (!BuilderPlans.mayEdit(p, pos)) return;
+        if (GemStacks.gem(held).isPresent() && (sockets != null && sockets.atWheel(state)
+                || isLapidaryStation(state) && ExileSkills.has(p, FACET_CHOICE))) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             String facet = cycleFacet(held);

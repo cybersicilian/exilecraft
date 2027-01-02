@@ -137,7 +137,7 @@ public final class BridgeGameTest {
         ApothBridge.sync(rolled);
         h.assertTrue(!AffixHelper.getAffixes(rolled).isEmpty(), "rare sword has affixes");
         h.assertTrue(SocketHelper.getSockets(rolled) >= 1, "Masterwork gives a socket floor");
-        SocketHelper.setSockets(rolled, 3); // fixture at the Socketwright limit
+        SocketHelper.setSockets(rolled, 3); // fixture at the socket limit
         ItemStack sapphire = cut(h, "core/guardian");
         h.assertTrue(GemSetting.INSTANCE.fits(rolled, sapphire), "Sapphire fits the sword");
         ItemStack set = SocketHelper.socketGemInItem(rolled, sapphire);

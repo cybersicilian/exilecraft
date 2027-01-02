@@ -33,7 +33,7 @@ import slimeknights.tconstruct.library.tools.nbt.MaterialNBT;
 
 /**
  * Gem setting at the vise (#685, {@link GemSetting}): a socketed Tinkers sword is clamped, a gem is set and pried out
- * at any level, the Sigil of Socketing adds a socket up to Apotheosis's cap,
+ * at any level, the Sigil of Socketing adds up to three sockets,
  * the Sigil of Withdrawal lifts every gem whole, and the smithing table no longer sockets.
  */
 @GameTestHolder(ExileTinkers.MODID)
@@ -92,12 +92,11 @@ public final class GemSettingGameTest {
 
         ItemStack socketing = new ItemStack(Apoth.Items.SIGIL_OF_SOCKETING);
         helper.assertTrue(vise.lay(smith, socketing.copy()) && vise.strike(smith), "a Sigil of Socketing is struck in");
-        helper.assertTrue(SocketHelper.getSockets(vise.clamped()) == GemSetting.SIGIL_SOCKETS, "the sigil adds a socket");
-        // Past Apotheosis's cap a sigil still lays (Gemcutting's Socketwright strikes in one more, #2421), but without
-        // the perk the blow is refused and the sigil comes back whole.
-        helper.assertTrue(vise.lay(smith, socketing.copy()) && !vise.strike(smith)
-                && SocketHelper.getSockets(vise.clamped()) == GemSetting.SIGIL_SOCKETS, "no sigil socket past Apotheosis's cap");
-        helper.assertTrue(vise.takeLast(smith).is(Apoth.Items.SIGIL_OF_SOCKETING), "the refused sigil comes back");
+        helper.assertTrue(SocketHelper.getSockets(vise.clamped()) == 2, "the sigil adds a socket");
+        helper.assertTrue(vise.lay(smith, socketing.copy()) && vise.strike(smith)
+                && SocketHelper.getSockets(vise.clamped()) == GemSetting.SIGIL_SOCKETS, "any smith can add the third socket");
+        ItemStack excess = socketing.copy();
+        helper.assertTrue(!vise.lay(smith, excess) && excess.getCount() == 1, "no fourth socket or wasted sigil");
 
         set(helper, vise, smith, gem);
         set(helper, vise, smith, gemFor(helper, vise.clamped())); // a different gem: Apotheosis takes each once
@@ -110,11 +109,13 @@ public final class GemSettingGameTest {
 
         var adapter = GemSetting.INSTANCE;
         var test = sword.copy();
-        SocketHelper.setSockets(test, GemSetting.SIGIL_SOCKETS);
+        SocketHelper.setSockets(test, 0);
         var sigil = new ItemStack(Apoth.Items.SIGIL_OF_SOCKETING);
         ExileXp.of(smith).progress().restorePerk(GemSetting.SOCKETWRIGHT);
+        helper.assertTrue(adapter.seat(test, sigil, smith) && SocketHelper.getSockets(test) == 2,
+                "Socketwright opens the first two with one sigil");
         helper.assertTrue(adapter.seat(test, sigil, smith) && SocketHelper.getSockets(test) == 3
-                && !adapter.fits(test, sigil), "Socketwright adds one past the normal cap");
+                && !adapter.fits(test, sigil), "Socketwright works to the same physical limit");
         SocketHelper.setSockets(test, 1);
         var first = gemFor(helper, test);
         var copy = test.copy();

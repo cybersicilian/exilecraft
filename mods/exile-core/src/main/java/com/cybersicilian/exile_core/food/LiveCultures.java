@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.contamination.LandContamination;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -50,6 +51,8 @@ final class LiveCultures {
         String id=BuiltInRegistries.ITEM.getKey(input.getItem()).toString();
         if(FoodStacks.stage(input,FoodStacks.today(p.level()))==Spoilage.Stage.ROTTEN)return false;
         if(!isLiveCulture(jar)){
+            if (jar.has(DataComponents.BLOCK_ENTITY_DATA) || jar.has(DataComponents.CONTAINER)
+                    || jar.has(DataComponents.CUSTOM_DATA) || jar.has(DataComponents.CUSTOM_NAME)) return false;
             for(var s:Starter.values())if(s.sources.contains(id) && !s.product().isEmpty()){
                 var mother=new ItemStack(PotteryRegistry.STORAGE_JAR_ITEM.get());
                 mother.set(DataComponents.ITEM_NAME,Component.literal(s.title+" Mother"));
@@ -70,7 +73,7 @@ final class LiveCultures {
         CustomData.update(DataComponents.CUSTOM_DATA,jar,t->{
             t.putString(CULTURE_KEY,s.name());
             t.put(FEED,feed.save(p.registryAccess()));
-            t.putLong(READY,p.level().getGameTime()+1200);
+            t.putLong(READY, p.level().getGameTime() + (ExileSkills.has(p, LIVE_CULTURES) ? 600 : 1200));
         });
         jar.set(DataComponents.ITEM_NAME,Component.literal(s.title+" · Fermenting"));
         p.level().playSound(null,p.blockPosition(),SoundEvents.BREWING_STAND_BREW,SoundSource.PLAYERS,.6f,1.2f);

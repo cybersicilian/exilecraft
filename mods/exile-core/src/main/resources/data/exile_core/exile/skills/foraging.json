@@ -193,10 +193,10 @@
         {
           "id": "bark_tan",
           "name": "Bark Tan",
-          "text": "strip bark from wild trees to tan hides at the tanning rack, without alum",
+          "text": "keep the tanning bark even when stripping logs standing up",
           "level": 15,
-          "needs": "a tanning rack",
-          "how": "Strip bark with an axe. Use a raw hide on an empty drying rack with the bark in your other hand."
+          "needs": "an axe, a log and a drying rack",
+          "how": "Sneak and strip a log to collect bark. With this perk you can stand. Use a hide on an empty dry rack with bark off hand."
         },
         {
           "id": "wild_fibre",

@@ -114,10 +114,10 @@
         {
           "id": "master_builder",
           "name": "Master Builder",
-          "text": "design your own furniture pieces from parts",
+          "text": "assemble a masterwork piece using one fewer plank",
           "level": 90,
-          "needs": "four planks and one part at a workbench",
-          "how": "Crouch and use planks with a stick for a chair, wool for a couch, stairs for a bench, a slab for a table, a book for a desk, a trapdoor for a cupboard, a button for a drawer or a glass pane for a shelf."
+          "needs": "three planks with this perk, otherwise four, and one part at a workbench",
+          "how": "Sneak and use planks on the side of a workbench. Hold a stick for a chair, wool for a couch, stairs for a bench, a slab for a table, a book for a desk, a trapdoor for a cupboard, a button for a drawer or a glass pane for a shelf."
         }
       ]
     },
@@ -204,10 +204,10 @@
         {
           "id": "one_way_pane",
           "name": "One-Way Pane",
-          "text": "a pane you silver lets you see out while nobody sees in",
+          "text": "silver up to four one-way glass panes with one nugget",
           "level": 10,
           "needs": "a glass pane and a silver or iron nugget",
-          "how": "Right-click the pane with the nugget. Place it from indoors facing out."
+          "how": "Right-click a glass pane with a silver or iron nugget. One nugget treats one pane, or up to four with this perk. Place from indoors facing out."
         },
         {
           "id": "leaded_lights",
@@ -223,7 +223,7 @@
           "text": "dye or recolour up to eight glass blocks or panes with one dye in your pack",
           "level": 25,
           "needs": "dye and clear or stained glass",
-          "how": "Right-click clear or stained glass with a different dye. The new colour keeps the same number of panes or blocks."
+          "how": "Right-click glass or panes with a new dye. One dye changes one piece, or up to eight with this perk. The shape stays the same."
         },
         {
           "id": "skylights",

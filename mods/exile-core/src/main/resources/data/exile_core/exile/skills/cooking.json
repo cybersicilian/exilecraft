@@ -65,18 +65,18 @@
         {
           "id": "butchery",
           "name": "Butchery",
-          "text": "break a carcass into cuts, each its own ingredient",
+          "text": "cut raw meat without dulling the knife and dress whole game in the field",
           "level": 15,
           "needs": "a knife and fresh game",
-          "how": "Hunt with a knife in your off hand. Use Whole Game on the ground with the knife still there. You can also right-click raw chicken, beef, pork or mutton with the knife."
+          "how": "Right-click raw chicken, beef, pork or mutton with a knife. This perk saves the edge. Hunt with an off-hand knife and use Whole Game on the ground to dress it."
         },
         {
           "id": "seasoning",
           "name": "Seasoning",
-          "text": "season a dish to suit one diner's favourite foods",
+          "text": "save one spice mix in four when seasoning a portion for a diner",
           "level": 25,
           "needs": "a dish and spice mix",
-          "how": "Crouch and use the dish on a diner with spice in your other hand. For yourself, right-click the dish with spice in inventory."
+          "how": "Right-click food with spice mix to season your own portion. For a guest, hold the spice off hand and sneak-use the food on them. The perk sometimes saves the spice."
         },
         {
           "id": "signature_dish",
@@ -143,18 +143,18 @@
         {
           "id": "live_cultures",
           "name": "Live Cultures",
-          "text": "keep yeast, sourdough and vinegar mothers that make new ferments",
+          "text": "halve the time it takes a mother to ferment a batch",
           "level": 40,
           "needs": "a storage jar and yeast, bread or vinegar",
-          "how": "Right-click the starter with a jar. Right-click sugar, flour or apple cider with the matching mother. Use it after one minute to pour."
+          "how": "Right-click the starter with an empty jar. Use the mother on sugar, flour or apple cider. Pour after a minute, or 30 seconds with the perk. Reuse the mother."
         },
         {
           "id": "canner",
           "name": "Canner",
-          "text": "can a whole dish, including complex meals, to stop spoilage and extend table effects by a quarter",
+          "text": "seal up to two portions of a dish with one bottle, including complex dishes",
           "level": 65,
           "needs": "a glass bottle and a perishable dish",
-          "how": "In your pack, right-click a Fresh or Good dish with a glass bottle. One bottle preserves one portion with its grade and table effects."
+          "how": "Right-click a Fresh or Good dish with a plain glass bottle. A bottle preserves one portion, or two with this perk. Table effects last a quarter longer."
         },
         {
           "id": "larder_lord",
@@ -192,7 +192,7 @@
           "text": "wrap up to four simple meals per sheet of paper so they keep in any bag",
           "level": 15,
           "needs": "blank paper and a perishable non-complex dish",
-          "how": "In your pack, right-click Fresh or Good campfire or cooked food with blank paper. Use a glass bottle and Canner for complex dishes."
+          "how": "Right-click Fresh or Good campfire or cooked food with plain paper. A sheet wraps one portion, or up to four with this perk. Use a bottle for complex dishes."
         },
         {
           "id": "big_pot",

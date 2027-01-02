@@ -156,7 +156,7 @@ public final class ForagePerks {
         BlockState state = level.getBlockState(pos);
 
         if (state.is(DryingRacks.RACKS) && isRawHide(held) && isTanBark(p.getOffhandItem())
-                && ExileSkills.has(p, BARK_TAN)) {
+                && HandCosts.stock(held) && HandCosts.stock(p.getOffhandItem())) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             if (!PerkAction.allowed(p, pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level, pos, p)) return;
@@ -345,11 +345,11 @@ public final class ForagePerks {
         return path.contains("bait") && (path.contains("bottle") || path.contains("jar"));
     }
 
-    /** Bark Tan: stripping any log yields a bundle of Tan Bark for alum-free hide tanning. */
+    /** Keep the bark by crouching while stripping a log. Bark Tan keeps it on an ordinary strip too. */
     private static void onStripBark(BlockEvent.BlockToolModificationEvent e) {
         if (e.isSimulated() || e.isCanceled() || !e.getState().is(BlockTags.LOGS) || e.getItemAbility() != ItemAbilities.AXE_STRIP
                 || !(e.getPlayer() instanceof ServerPlayer p) || !NicheActs.real(p)
-                || !ExileSkills.has(p, BARK_TAN)) return;
+                || !(p.isSecondaryUseActive() || ExileSkills.has(p, BARK_TAN))) return;
         Block.popResource(p.serverLevel(), e.getPos(), makeTanBark());
         ExileXp.awardFirst(p, Skill.FORAGING, 3.0, "bark_strip:" + BuiltInRegistries.BLOCK.getKey(e.getState().getBlock()));
     }

@@ -129,25 +129,33 @@ public final class ArcanaCraftPerks {
 
         if (!p.isSecondaryUseActive()) return;
 
-        if (flawGrade(state) > 0 && CrystalGrowth.work(p, pos, held)) {
-            e.setCanceled(true);
-            e.setCancellationResult(InteractionResult.SUCCESS);
-            Cue.burst(level, pos.getCenter(), SoundEvents.AMETHYST_BLOCK_RESONATE, 0.6F, 1.2F, ParticleTypes.END_ROD, 5);
-            return;
+        if (flawGrade(state) > 0) {
+            var result = CrystalGrowth.work(p, pos, held);
+            if (result != CrystalGrowth.Work.PASS) {
+                e.setCanceled(true);
+                if (result == CrystalGrowth.Work.LATE) {
+                    e.setCancellationResult(InteractionResult.FAIL);
+                    p.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                            "Add the second card or colour before the bud grows large."), true);
+                } else {
+                    e.setCancellationResult(InteractionResult.SUCCESS);
+                    Cue.burst(level, pos.getCenter(), SoundEvents.AMETHYST_BLOCK_RESONATE, 0.6F, 1.2F, ParticleTypes.END_ROD, 5);
+                }
+                return;
+            }
         }
 
-        if (held.isEmpty()) return;
+        if (!HandCosts.stock(held) || !BuilderPlans.mayEdit(p, pos)) return;
 
         String act;
-        if (isInk(held) && ExileSkills.has(p, INK_CHARGING) && ArcanePages.charge(p, pos, held)) {
+        if (isInk(held) && ArcanePages.charge(p, pos, held)) {
             act = "ink_charge";
         } else if (state.is(Blocks.LECTERN) && ExileSkills.has(p, PALIMPSEST) && ArcanePages.erase(p, held)) {
             act = "palimpsest";
-        } else if (state.is(Blocks.LECTERN) && (held.is(Tags.Items.NUGGETS_GOLD) || held.is(Tags.Items.INGOTS_GOLD))
-                && ExileSkills.has(p, ILLUMINATION) && ArcanePages.gild(p, pos, held)) {
+        } else if (state.is(Blocks.LECTERN) && (held.is(Tags.Items.INGOTS_GOLD)
+                || held.is(Tags.Items.NUGGETS_GOLD) && ExileSkills.has(p, ILLUMINATION)) && ArcanePages.gild(p, pos, held)) {
             act = "illumination";
-        } else if (isArcanaBench(state) && (ExileSkills.has(p, SCROLLS) || ExileSkills.has(p, INK_CHARGING))
-                && ArcanePages.write(p, held)) {
+        } else if (isArcanaBench(state) && ArcanePages.write(p, held)) {
             act = "scrolls";
         } else act = null;
         if (act != null) {
@@ -158,8 +166,9 @@ public final class ArcanaCraftPerks {
             return;
         }
 
-        // 7. Focus Cutting: sneak-use a crystal/gem on an Arcana bench or grindstone to recut into bolt/cone/ring
-        if (PerkAction.tag(held).contains(CrystalGrowth.CORE) && isArcanaBench(state) && ExileSkills.has(p, FOCUS_CUTTING)) {
+        // The grindstone cuts any grown focus. Focus Cutting also works on other Arcana benches.
+        if (PerkAction.tag(held).contains(CrystalGrowth.CORE)
+                && (state.is(Blocks.GRINDSTONE) || isArcanaBench(state) && ExileSkills.has(p, FOCUS_CUTTING))) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             String shape = cycleFocusShape(held);
@@ -173,7 +182,7 @@ public final class ArcanaCraftPerks {
             return;
         }
 
-        if (CrystalGrowth.bed(state) && ExileSkills.has(p, SEED_SHARD) && CrystalGrowth.plant(p, pos, held)) {
+        if (CrystalGrowth.bed(state) && CrystalGrowth.plant(p, pos, held)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             Cue.burst(level, pos.above().getCenter(), SoundEvents.AMETHYST_CLUSTER_PLACE, 0.8F, 1.2F, ParticleTypes.END_ROD, 6);
@@ -209,7 +218,7 @@ public final class ArcanaCraftPerks {
         ItemStack carried = e.getCarriedItem();
         if (base.isEmpty() || carried.isEmpty()) return;
 
-        if (ExileSkills.has(p, COPYIST) && ArcanePages.copy(p, base, carried)) {
+        if (ArcanePages.copy(p, base, carried)) {
             e.setCanceled(true);
             p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.2F);
             ExileXp.awardFirst(p, Skill.ARCANA, 4.0, "copyist");

@@ -50,10 +50,10 @@
         {
           "id": "ink_charging",
           "name": "Ink Charging",
-          "text": "charge ink in a Resonance machine to write spell pages",
+          "text": "charge ink using a fifth less power",
           "level": 5,
           "needs": "ink and a powered Resonance machine",
-          "how": "Sneak and use ink on the machine. With charged ink in your pack and a spell card in your off hand, sneak and use paper on a lectern to copy the spell."
+          "how": "Sneak and use ink on the machine. Each ink costs 25 kJ, or 20 kJ with this perk. Carry it when writing a spell scroll."
         },
         {
           "id": "palimpsest",
@@ -66,34 +66,34 @@
         {
           "id": "illumination",
           "name": "Illumination",
-          "text": "a gilded page set on a lectern counts as decor and lights the room",
+          "text": "gild a lectern with a gold nugget in place of an ingot",
           "level": 15,
-          "needs": "a gold nugget or ingot and a book on a lectern",
-          "how": "Sneak and use gold on the occupied lectern. Leave the space above it clear for the light."
+          "needs": "a lectern holding a book, space above it and gold",
+          "how": "Sneak and use a gold ingot on the lectern to light it. With this perk a gold nugget works too."
         },
         {
           "id": "copyist",
           "name": "Copyist",
-          "text": "copy a written book or make an ink impression of a spell scroll in the field",
+          "text": "copy a book onto paper or a spell scroll with ordinary ink",
           "level": 25,
-          "needs": "blank paper or a book, plus ordinary ink for a spell",
-          "how": "In your pack, right-click a written book or spell scroll with blank paper or a book. A scroll also costs one uncharged ink."
+          "needs": "a written book or spell scroll, blank paper or a book, and ink for scrolls",
+          "how": "Right-click a written book with a blank book, or use paper with this perk. For scrolls, right-click with paper and carry charged ink. This perk uses plain ink first."
         },
         {
           "id": "scrolls",
           "name": "Scrolls",
-          "text": "write a page as a one-use scroll anyone can read",
+          "text": "bind an original spell card into a scroll when out of charged ink",
           "level": 40,
-          "needs": "blank paper and an off-hand spell card",
-          "how": "Sneak and use paper at a lectern to bind the card. Charged ink preserves the original. Anyone can use the scroll once, subject to normal casting requirements."
+          "needs": "paper, a spell card in your off hand and a lectern",
+          "how": "Sneak and use paper on the lectern. A charged ink in your pack preserves the original. Without ink this perk spends the card itself."
         },
         {
           "id": "focus_cutting",
           "name": "Focus Cutting",
-          "text": "recut a focus crystal to change its spell's shape (bolt, cone or ring)",
+          "text": "reshape a grown focus at any Arcana bench",
           "level": 65,
-          "needs": "a grown focus and a grindstone",
-          "how": "Sneak and use the focus on a grindstone to cycle through bolt, cone and ring. Use the focus to cast its cards."
+          "needs": "a grown focus and a grindstone or Arcana bench",
+          "how": "Sneak and use the focus on a grindstone to cycle bolt, cone and ring. With this perk an Arcana bench works too."
         },
         {
           "id": "living_tome",
@@ -190,18 +190,18 @@
         {
           "id": "seed_shard",
           "name": "Seed Shard",
-          "text": "grow a new crystal from a chip of one you own",
+          "text": "start crystal growth for two less Resonance",
           "level": 15,
-          "needs": "a chip, 10 Resonance and amethyst or calcite",
-          "how": "Sneak and use an amethyst, echo or tuned shard on the bed. Add a spell card to the bud while it grows. Harvest the full cluster."
+          "needs": "a crystal chip and a clear bed of amethyst or calcite",
+          "how": "Sneak and use the chip on the bed. Planting costs 10 Resonance, or 8 with this perk. Add cards or a second colour while the bud is small or medium."
         },
         {
           "id": "second_fusion",
           "name": "Second Fusion",
-          "text": "a crystal you grow takes two fused cards",
+          "text": "fit the second spell card even when a crystal bud is large",
           "level": 25,
-          "needs": "a growing focus and two spell cards",
-          "how": "Sneak and use each card on your bud before it matures. Harvest and use the grown focus to cast."
+          "needs": "two spell cards and a growing crystal you planted",
+          "how": "Sneak and use each card on the small or medium bud. This perk gives you until the end of the large bud stage. A fracture makes the cards cast in turns."
         },
         {
           "id": "twinned_growth",
@@ -222,10 +222,10 @@
         {
           "id": "bichrome",
           "name": "Bichrome",
-          "text": "grow a crystal of two schools; its casts bank marks in both",
+          "text": "add a second school to a crystal through the large bud stage",
           "level": 90,
-          "needs": "two chips of different schools",
-          "how": "Sneak and use a differently tuned chip on your growing bud. Casting the harvested focus banks marks in both schools."
+          "needs": "a growing crystal you planted and a chip of another school",
+          "how": "Sneak and use the chip while the bud is small or medium. With this perk you can also work on a large bud. Its casts bank marks in both schools."
         }
       ]
     }

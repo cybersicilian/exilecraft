@@ -36,7 +36,8 @@ final class ArcanePages {
         if (!(state.is(ArcanaPerks.MACHINES) || state.is(ResonanceCoil.BLOCK.get()))
                 || tag(held).getBoolean(CHARGED_INK_KEY) || !allowed(p, pos)) return false;
         var store = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, null);
-        if (store == null || store.extractEnergy(COST, true) < COST || store.extractEnergy(COST, false) < COST) return false;
+        int cost = ExileSkills.has(p, INK_CHARGING) ? COST * 4 / 5 : COST;
+        if (store == null || store.extractEnergy(cost, true) < cost || store.extractEnergy(cost, false) < cost) return false;
         ItemStack ink = held.copyWithCount(1);
         CustomData.update(DataComponents.CUSTOM_DATA, ink, t -> t.putBoolean(CHARGED_INK_KEY, true));
         held.consume(1, p);
@@ -46,22 +47,28 @@ final class ArcanePages {
 
     static boolean write(ServerPlayer p, ItemStack paper) {
         ItemStack card = p.getOffhandItem();
-        if (!paper.is(Items.PAPER) || !Tomes.takes(card) || tag(card).contains(PAGE)
+        if (!paper.is(Items.PAPER) || !Tomes.takes(card) || ShopPrice.marked(card) || tag(card).contains(PAGE)
                 || !paper.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).isEmpty()) return false;
-        ItemStack ink = ItemStack.EMPTY;
-        for (ItemStack candidate : p.getInventory().items) {
-            if (isInk(candidate) && tag(candidate).getBoolean(CHARGED_INK_KEY)) {
-                ink = candidate;
-                break;
-            }
-        }
-        // A charged impression preserves the original. With no ink the writer binds the card itself.
+        ItemStack ink = ink(p, false);
+        // Prefer a paid impression. Only a scribe with Scrolls can bind the original directly.
         if (ink.isEmpty() && !ExileSkills.has(p, SCROLLS)) return false;
         ItemStack scroll = inscribe(p, card);
         (ink.isEmpty() ? card : ink).consume(1, p);
         paper.consume(1, p);
         give(p, scroll);
         return true;
+    }
+
+    /** A Copyist can substitute ordinary ink. Never spend charged stock on a copy when plain ink suffices. */
+    private static ItemStack ink(ServerPlayer p, boolean allowPlain) {
+        ItemStack charged = ItemStack.EMPTY;
+        for (ItemStack candidate : p.getInventory().items) {
+            if (!isInk(candidate) || ShopPrice.marked(candidate)) continue;
+            if (tag(candidate).getBoolean(CHARGED_INK_KEY)) {
+                if (charged.isEmpty()) charged = candidate;
+            } else if (allowPlain) return candidate;
+        }
+        return charged;
     }
 
     private static ItemStack inscribe(ServerPlayer p, ItemStack card) {
@@ -78,21 +85,17 @@ final class ArcanePages {
         if ((!blank.is(Items.PAPER) && !blank.is(Items.BOOK)) || blank.has(DataComponents.CUSTOM_DATA)
                 || ShopPrice.marked(base) || ShopPrice.marked(blank)) return false;
         ItemStack out;
+        boolean copyist = ExileSkills.has(p, COPYIST);
         if (base.is(Items.WRITTEN_BOOK)) {
+            if (!copyist && !blank.is(Items.BOOK)) return false;
             var book = base.get(DataComponents.WRITTEN_BOOK_CONTENT);
             if (book == null) return false;
             out = new ItemStack(Items.WRITTEN_BOOK);
             out.set(DataComponents.WRITTEN_BOOK_CONTENT, book);
         } else if (isScroll(base)) {
             ItemStack card = payload(p, base);
-            if (!Tomes.takes(card) || tag(card).contains(PAGE)) return false;
-            ItemStack ink = ItemStack.EMPTY;
-            for (ItemStack stack : p.getInventory().items) {
-                if (isInk(stack) && !ShopPrice.marked(stack) && !tag(stack).getBoolean(CHARGED_INK_KEY)) {
-                    ink = stack;
-                    break;
-                }
-            }
+            if (!Tomes.takes(card) || ShopPrice.marked(card) || tag(card).contains(PAGE)) return false;
+            ItemStack ink = ink(p, copyist);
             if (ink.isEmpty()) return false;
             out = inscribe(p, card);
             ink.consume(1, p);

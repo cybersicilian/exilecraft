@@ -18,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -28,8 +29,7 @@ import net.minecraft.world.item.ItemStack;
  * <ul>
  *   <li>a cut gem goes into the first open socket; with every socket full, a Swap Setting holder ("One-step swap",
  *       #2421) sets it in place of the last gem, which comes out whole into their inventory;</li>
- *   <li>a Sigil of Socketing adds a socket, up to {@link #SIGIL_SOCKETS}; a Socketwright (#2421) strikes in one
- *       more past that cap, once per item;</li>
+ *   <li>a Sigil of Socketing adds one of three sockets. Socketwright opens the first two in one blow.</li>
  *   <li>a Sigil of Withdrawal lifts every gem out whole, at any skill level, into the smith's inventory.</li>
  * </ul>
  * Prying with an empty hand returns the actual gem. The withdrawal sigil empties all sockets at once.
@@ -38,9 +38,9 @@ public final class GemSetting implements ItemFitter, GemSockets {
     public static final GemSetting INSTANCE = new GemSetting();
     /** The skill setting and prying train and read (Socketwright moved to Gemcutting, #548). */
     public static final Skill GEMCUTTING = Skill.GEMCUTTING;
-    /** Sockets a Sigil of Socketing can bring an item to: Apotheosis's own cap (its {@code sigil_add_sockets}). */
-    public static final int SIGIL_SOCKETS = 2;
-    /** Gemcutting's Socketwright: one socket past {@link #SIGIL_SOCKETS}. */
+    /** All smiths work to the same physical limit. */
+    public static final int SIGIL_SOCKETS = 3;
+    /** Socketwright saves the second sigil when starting with an unsocketed piece. */
     public static final String SOCKETWRIGHT = "gemcutting.socketwright";
     /** Gemcutting's Swap Setting: a gem struck onto a full item takes the last gem's place, the old one out whole. */
     public static final String SWAP_SETTING = "gemcutting.swap_setting";
@@ -50,6 +50,9 @@ public final class GemSetting implements ItemFitter, GemSockets {
     private GemSetting() {
         GemcuttingPerks.sockets(this);
     }
+
+    @Override
+    public boolean atWheel(BlockState station) { return station.is(Lapidary.WHEEL.get()); }
 
     @Override
     public boolean cutStone(ItemStack gem) { return cut(gem); }
@@ -139,7 +142,7 @@ public final class GemSetting implements ItemFitter, GemSockets {
             return false;
         }
         if (fitting.is(Apoth.Items.SIGIL_OF_SOCKETING)) {
-            return !Hollowing.isHollowed(held) && SocketHelper.getSockets(held) < SIGIL_SOCKETS + 1;   // the last one only for a Socketwright (seat)
+            return !Hollowing.isHollowed(held) && SocketHelper.getSockets(held) < SIGIL_SOCKETS;
         }
         if (fitting.is(Apoth.Items.SIGIL_OF_WITHDRAWAL)) {
             return !Hollowing.isHollowed(held) && SocketHelper.getGems(held).streamValidGems().findAny().isPresent();
@@ -186,10 +189,8 @@ public final class GemSetting implements ItemFitter, GemSockets {
             return false;
         }
         if (fitting.is(Apoth.Items.SIGIL_OF_SOCKETING)) {
-            if (SocketHelper.getSockets(held) >= SIGIL_SOCKETS && !ExileSkills.has(smith, SOCKETWRIGHT)) {
-                return false;
-            }
-            SocketHelper.setSockets(held, SocketHelper.getSockets(held) + 1);
+            int sockets = SocketHelper.getSockets(held);
+            SocketHelper.setSockets(held, sockets == 0 && ExileSkills.has(smith, SOCKETWRIGHT) ? 2 : sockets + 1);
         } else if (fitting.is(Apoth.Items.SIGIL_OF_WITHDRAWAL)) {
             SocketHelper.getGems(held).streamValidGems().map(g -> g.gemStack().copy()).toList()
                     .forEach(gem -> give(smith, gem));

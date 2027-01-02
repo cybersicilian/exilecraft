@@ -57,7 +57,9 @@ the Arcana bench).
   powders of its colour, each staining eight glass (`lapidary/GemPowder`, `gem_powder_gen.py`).
 - **Sneak-use with an empty hand** lifts the stone back off, with its work kept on it.
 
-A first-time cutter can follow the step or rose pattern. Aim for the waste outside the chalk line.
+Every cutter can follow the full pattern, including a brilliant. Sneak-use a loose stone on the wheel to
+choose the bonus. Facet Choice also works at a grindstone or stonecutter. Use a normal click to lay the
+stone. Aim for the waste outside the chalk line.
 Gemcutting steadily widens the margin for a near miss, up to a third of a cell at 99. An exact hit
 still wins, the heart always shatters, and the wheel ignores empty space.
 
@@ -121,19 +123,19 @@ metals have one today:
 Any other metal makes a plain band: its grade counts and it has no verb. A metal gains a worn verb only through the
 material-roles table (#404), never by a number alone.
 
-## Setting and prying at the vise
+## Setting and Prying at the Vise
 
 Socketing (Apotheosis's smithing-table route) moves to the gunsmith's vise, as one `ItemFitter` for any item with
 Apotheosis sockets: Tinkers gear, guns, accessories and jewels.
 
 - **Clamp** the item, use a cut gem on it to lay the gem in an open socket, and strike it with a hammer to set it.
 - **Pry.** Sneak-use the gap with an empty hand to lift the last gem out whole.
-- **Sigils are fittings.** The Sigil of Socketing (and the Socketwright perk, Setter 15) adds a socket. The Sigil of
-  Withdrawal lifts every gem whole at any skill level, so prying stays free and the sigil is the paid route.
-- The smithing table refuses gems. The Vials of Extraction and Expulsion are cut: prying does both jobs, and the skill
-  decides whether the gem survives. The Vial of Unnaming stays.
-- Built in `mods/exile-tinkers/.../bridge/GemSetting.java` (#685). Until the lapidary wheel (#683) marks gems cut,
-  every Apotheosis gem can be set, and Arcana stands in for Gemcutting until #548. A cracked gem leaves one gem dust.
+- **Sigils are fittings.** Strike in one Sigil of Socketing per socket, up to three. Socketwright opens
+  the first two on an unsocketed item with one sigil. A Sigil of Withdrawal lifts every gem whole.
+- **Replace a gem.** Pry first, then lay and strike the replacement. Swap Setting does both in one blow.
+- **Make a loose setting.** Right-click a single cut gem with a gold nugget to keep the stone inside a
+  setting. Test Fit previews a compatible socket on a separate piece of gear without consuming either.
+- The vise uses `GemSetting` for both fitting and removal. The smithing table refuses gems.
 
 ## Left as they are
 

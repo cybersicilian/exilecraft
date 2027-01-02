@@ -61,18 +61,18 @@
         {
           "id": "cleave_rough",
           "name": "Cleave Rough",
-          "text": "split a raw gem into two smaller ones",
+          "text": "split rough gems without wearing your tool",
           "level": 15,
-          "needs": "a rough gem and a pickaxe or knife",
-          "how": "Right-click a rough gem with a pickaxe or knife in your inventory. Each half drops one purity grade. Cracked gems cannot split."
+          "needs": "a pickaxe or knife and an unsplit rough gem above cracked purity",
+          "how": "Right-click the stone with the tool. Each half drops one purity and can be cut separately. This perk saves the tool wear."
         },
         {
           "id": "facet_choice",
           "name": "Facet Choice",
-          "text": "choose which affix a cut favours",
+          "text": "choose a facet at a grindstone or stonecutter too",
           "level": 25,
-          "needs": "a rough gem and a wheel, grindstone or stonecutter",
-          "how": "Crouch and use a rough gem at a lapidary wheel or grindstone to cycle its bonus. Cut it and set it to activate the bonus."
+          "needs": "a loose gem and a lapidary wheel, grindstone or stonecutter",
+          "how": "Sneak and use a loose stone on the wheel to cycle its bonus. This perk lets a grindstone or stonecutter do the same job."
         },
         {
           "id": "recut",
@@ -93,10 +93,10 @@
         {
           "id": "resonant_cut",
           "name": "Resonant Cut",
-          "text": "a gem cut to a Resonance pitch also serves as a crystal's fused card",
+          "text": "save the tuning chip one time in four",
           "level": 90,
-          "needs": "a cut gem, a crystal chip and a growing crystal of that school",
-          "how": "Right-click one cut gem with a crystal chip. Use it on a growing crystal of the same school to fuse a shard spell."
+          "needs": "one cut gem and a crystal chip",
+          "how": "Right-click the gem with a chip to give it the same pitch. Fuse it into a crystal of that school. The perk sometimes saves the chip."
         }
       ]
     },
@@ -118,15 +118,15 @@
           "text": "hold a gem against an item to see what it would do there before you set it",
           "level": 10,
           "needs": "a cut gem and off-hand gear",
-          "how": "Alt + Use · Preview the socket effect without spending the stone. Right-click a cut gem with a gold nugget to make a setting instead. Hold the setting off hand for luck."
+          "how": "Hold a cut gem with gear in your off hand and use the action picker to preview the fit. For a loose setting, right-click a single cut gem with a gold nugget."
         },
         {
           "id": "socketwright",
           "name": "Socketwright",
-          "text": "add one gem socket to an item, once",
+          "text": "open the first two sockets with one sigil",
           "level": 15,
-          "needs": "an item, a Sigil of Socketing and the gunsmith's vise",
-          "how": "Strike a Sigil of Socketing into an item at the vise past the usual two sockets: one more, once per item."
+          "needs": "an item without sockets, a Sigil of Socketing and a hammer at a vise",
+          "how": "Clamp the item, lay a sigil and strike it. Each sigil opens one socket up to three. With this perk the first strike on an unsocketed item opens two."
         },
         {
           "id": "swap_setting",

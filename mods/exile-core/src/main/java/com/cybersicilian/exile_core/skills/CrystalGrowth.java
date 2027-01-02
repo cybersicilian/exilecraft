@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.skills;
 import com.cybersicilian.exile.rules.spellcraft.School;
 import com.cybersicilian.exile.rules.spellcraft.Vessel;
 import com.cybersicilian.exile_core.chemistry.ShardBath;
+import com.cybersicilian.exile_core.shop.ShopPrice;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import com.cybersicilian.exile_core.spellcraft.deck.Tomes;
 import java.util.EnumSet;
@@ -53,7 +54,8 @@ final class CrystalGrowth {
     }
 
     static boolean plant(ServerPlayer p, BlockPos base, ItemStack seed) {
-        if (!chip(seed) || tag(seed).contains(CORE) || Spellcraft.body().mana(p) < MANA) return false;
+        int cost = ExileSkills.has(p, SEED_SHARD) ? MANA - 2 : MANA;
+        if (!chip(seed) || tag(seed).contains(CORE) || ShopPrice.marked(seed) || Spellcraft.body().mana(p) < cost) return false;
         ServerLevel l = p.serverLevel();
         if (!start(p, base, seed)) return false;
         if (ExileSkills.has(p, TWINNED_GROWTH)) {
@@ -62,8 +64,9 @@ final class CrystalGrowth {
                 if (l.hasChunkAt(next) && start(p, next, seed)) break;
             }
         }
-        Spellcraft.body().addMana(p, -MANA);
+        Spellcraft.body().addMana(p, -cost);
         seed.consume(1, p);
+        p.displayClientMessage(Component.literal("Add cards and a second colour while the bud is small or medium."), true);
         return true;
     }
 
@@ -85,7 +88,8 @@ final class CrystalGrowth {
         site.putLong("start", l.getGameTime());
         var core = new CompoundTag();
         core.putString("school", school(seed).id());
-        core.putBoolean(FUSION_2_KEY, ExileSkills.has(p, SECOND_FUSION));
+        // Every new crystal holds two cards. The perks extend the working window through the large bud.
+        core.putBoolean(FUSION_2_KEY, true);
         core.putBoolean("fracture", l.random.nextInt(5) == 0);
         site.put(CORE, core);
         return true;
@@ -106,9 +110,11 @@ final class CrystalGrowth {
         return true;
     }
 
-    static boolean work(ServerPlayer p, BlockPos pos, ItemStack held) {
+    enum Work { PASS, DONE, LATE }
+
+    static Work work(ServerPlayer p, BlockPos pos, ItemStack held) {
         ServerLevel l = p.serverLevel();
-        if (!FieldMarks.markedAt(l, pos, SITE) || !allowed(p, pos)) return false;
+        if (!FieldMarks.markedAt(l, pos, SITE) || !allowed(p, pos)) return Work.PASS;
         var map = FieldMarks.get(l);
         var site = map.sites.get(pos.asLong());
         var core = site.getCompound(CORE);
@@ -116,23 +122,30 @@ final class CrystalGrowth {
         if (held.isEmpty() && ExileSkills.has(p, FLAW_READING)) {
             p.displayClientMessage(Component.literal("Slots " + stats.capacity() + "  ·  Draw " + stats.draw()
                     + (core.getBoolean("fracture") ? "  ·  Fractured" : "  ·  Flawless")), true);
-            return true;
+            return Work.DONE;
         }
+        int stage = flawGrade(l.getBlockState(pos));
         if (!site.hasUUID("owner") || !site.getUUID("owner").equals(com.cybersicilian.exile_core.character.Characters.id(p))
-                || flawGrade(l.getBlockState(pos)) >= 4) return false;
+                || stage < 1 || stage >= 4 || ShopPrice.marked(held)) return Work.PASS;
         if (Tomes.takes(held) && !tag(held).contains(CORE)) {
             String pitch = GemcuttingPerks.resonantPitch(held);
-            if (!pitch.isEmpty() && stats.schools().stream().noneMatch(s -> s.id().equals(pitch))) return false;
+            if (!pitch.isEmpty() && stats.schools().stream().noneMatch(s -> s.id().equals(pitch))) return Work.PASS;
             boolean second = core.contains(ONE);
-            if (second && (stats.capacity() < 2 || core.contains(TWO))) return false;
+            if (second) {
+                if (core.contains(TWO)) return Work.PASS;
+                if (stage == 3 && !ExileSkills.has(p, SECOND_FUSION)) return Work.LATE;
+                // Beds planted before both slots were standard grow the same way.
+                core.putBoolean(FUSION_2_KEY, true);
+            }
             core.put(second ? TWO : ONE, held.copyWithCount(1).save(l.registryAccess()));
-        } else if (chip(held) && !tag(held).contains(CORE) && ExileSkills.has(p, BICHROME)
+        } else if (chip(held) && !tag(held).contains(CORE)
                 && stats.schools().size() == 1 && !stats.schools().contains(school(held))) {
+            if (stage == 3 && !ExileSkills.has(p, BICHROME)) return Work.LATE;
             core.putString(BICHROME_KEY, school(held).id());
-        } else return false;
+        } else return Work.PASS;
         held.consume(1, p);
         map.setDirty();
-        return true;
+        return Work.DONE;
     }
 
     static void harvest(ServerLevel l, BlockDropsEvent e) {

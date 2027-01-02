@@ -35,6 +35,8 @@ import net.minecraft.world.level.block.StainedGlassBlock;
 import net.minecraft.world.level.block.StainedGlassPaneBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Half;
+import com.cybersicilian.exile_core.crafting.CraftingStumpBlock;
+import com.cybersicilian.exile_core.crafting.StationKind;
 import com.cybersicilian.exile_core.gear.BrokenGear;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -178,25 +180,24 @@ public final class ConstructionCraftPerks {
             return;
         }
 
-        // 3. Master Builder: sneak-use planks on a crafting table / carpentry bench to assemble a Masterwork Piece
+        // The boards choose the wood and the off-hand part chooses the piece.
         if (held.is(ItemTags.PLANKS) && (state.is(Blocks.CRAFTING_TABLE)
-                || BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("carpentry"))
-                && ExileSkills.has(p, MASTER_BUILDER)) {
-            if (held.getCount() >= 4) {
-                var part=p.getOffhandItem();
-                var piece=BuilderPlans.furniture(held,part);
-                if(piece.isEmpty())return;
-                e.setCanceled(true);
-                e.setCancellationResult(InteractionResult.SUCCESS);
-                if (!p.getAbilities().instabuild) {
-                    held.shrink(4);
-                    part.shrink(1);
-                }
-                if (!p.getInventory().add(piece)) p.drop(piece, false);
-                Cue.done(level, pos);
-                ExileXp.awardFirst(p, Skill.CONSTRUCTION, 6.0, "master_builder");
-                return;
-            }
+                || (e.getFace().getAxis().isHorizontal() && CraftingStumpBlock.kind(state) == StationKind.WORKBENCH)
+                || BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("carpentry"))) {
+            var part = p.getOffhandItem();
+            boolean master = ExileSkills.has(p, MASTER_BUILDER);
+            int boards = master ? 3 : 4;
+            if (held.getCount() < boards || !HandCosts.stock(held) || !HandCosts.stock(part)) return;
+            var piece = BuilderPlans.furniture(held, part, master);
+            if (piece.isEmpty()) return;
+            e.setCanceled(true);
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            held.consume(boards, p);
+            part.consume(1, p);
+            PerkAction.give(p, piece);
+            Cue.done(level, pos);
+            ExileXp.awardFirst(p, Skill.CONSTRUCTION, 6.0, "master_builder");
+            return;
         }
 
         if (BuilderPlans.stone(state) && ExileSkills.has(p, ARCHES) && BuilderPlans.span(p,pos,e.getFace(),held)) {
@@ -251,14 +252,13 @@ public final class ConstructionCraftPerks {
                 || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
         ItemStack base = e.getStackedOnItem();
         ItemStack carried = e.getCarriedItem();
-        if (base.isEmpty() || carried.isEmpty()) return;
+        if (!HandCosts.stock(base) || !HandCosts.stock(carried) || base.has(DataComponents.BLOCK_ENTITY_DATA)) return;
 
         // 1. One-Way Pane: silver/iron nugget onto glass pane -> silvered one-way pane
         if (base.is(Items.GLASS_PANE) && (carried.is(Tags.Items.NUGGETS_IRON)
-                || BuiltInRegistries.ITEM.getKey(carried.getItem()).getPath().matches("silver_(nugget|ingot|dust|foil)"))
-                && ExileSkills.has(p, ONE_WAY_PANE)) {
+                || BuiltInRegistries.ITEM.getKey(carried.getItem()).getPath().matches("silver_(nugget|ingot|dust|foil)"))) {
             e.setCanceled(true);
-            int n = Math.min(4, base.getCount());
+            int n = HandCosts.batch(p, base, ONE_WAY_PANE, 4);
             base.shrink(n);
             if (!p.getAbilities().instabuild) carried.shrink(1);
             ItemStack out = makeOneWayPane(n);
@@ -272,13 +272,11 @@ public final class ConstructionCraftPerks {
         // 2. Stained Glass: dye onto glass or glass pane -> direct stained glass
         boolean pane = base.is(Items.GLASS_PANE) || Block.byItem(base.getItem()) instanceof StainedGlassPaneBlock;
         if ((pane || base.is(Items.GLASS) || Block.byItem(base.getItem()) instanceof StainedGlassBlock)
-                && !base.has(DataComponents.BLOCK_ENTITY_DATA) && !com.cybersicilian.exile_core.shop.ShopPrice.marked(base)
-                && carried.getItem() instanceof DyeItem dye
-                && ExileSkills.has(p, STAINED_GLASS)) {
+                && carried.getItem() instanceof DyeItem dye) {
             Item colour = stainedGlassFor(dye.getDyeColor(), pane);
             if (base.is(colour)) return;
             e.setCanceled(true);
-            int n = Math.min(8, base.getCount());
+            int n = HandCosts.batch(p, base, STAINED_GLASS, 8);
             base.shrink(n);
             if (!p.getAbilities().instabuild) carried.shrink(1);
             ItemStack tinted = new ItemStack(colour, n);

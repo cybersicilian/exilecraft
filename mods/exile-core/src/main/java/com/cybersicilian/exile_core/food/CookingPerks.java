@@ -12,9 +12,11 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.cue.Why;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
+import com.cybersicilian.exile_core.gear.BrokenGear;
 import com.cybersicilian.exile_core.house.RoomUses;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.skills.HandCosts;
 import com.cybersicilian.exile_core.skills.HuntingPerks;
 import java.util.List;
 import com.cybersicilian.exile_core.character.Characters;
@@ -49,14 +51,14 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  *   <li><b>Big Pot</b>: a cooking pot meal its cook holds the perk for serves four ({@link #bigPot}).</li>
  *   <li><b>Remedy Cook</b>: a dish the holder cooks at the kitchen is a remedy ({@link #REMEDY_KEY}).</li>
  *   <li><b>Banquet</b> shares variety with other diners.</li>
- *   <li><b>Butchery</b> turns one cut of meat into its distinct cooking ingredients.</li>
- *   <li><b>Seasoning</b> binds one portion to a diner.</li>
+ *   <li><b>Butchery</b> saves knife wear when making cuts.</li>
+ *   <li><b>Seasoning</b> can spare the spice mix used to suit a diner.</li>
  *   <li><b>Trail Rations</b> ({@code cooking.trail_rations}): right-click paper onto a perishable meal to wrap it into
  *       non-spoiling rations that keep in any pack.</li>
  *   <li><b>Canner</b> ({@code cooking.canner}): right-click a glass bottle onto a cooked dish to can it permanently,
  *       keeping its table effects (+25% duration).</li>
  *   <li><b>Clamp Storage</b> keeps a pile of roots in outdoor soil or straw.</li>
- *   <li><b>Live Cultures</b> keeps a starter in a reusable jar.</li>
+ *   <li><b>Live Cultures</b> speeds fermentation in a reusable jar.</li>
  *   <li><b>Tavern Keeper</b> hosts townsfolk in a tavern.</li>
  *   <li><b>Feastmaker</b> offers diners a choice of table effects.</li>
  * </ul>
@@ -99,12 +101,12 @@ public final class CookingPerks {
         }
     }
 
-    /** Whether {@code dish} was seasoned under {@link #SEASONING} for a particular diner. */
+    /** Whether this dish was seasoned for a particular diner. */
     public static boolean seasoned(ItemStack dish) {
         return !dish.isEmpty() && dish.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(SEASONED_KEY);
     }
 
-    /** Whether {@code dish} was canned under {@link #CANNER} (keeps and extends its table effects). */
+    /** A bottled dish keeps and extends its table effects. */
     public static boolean canned(ItemStack dish) {
         return !dish.isEmpty() && dish.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CANNED_KEY);
     }
@@ -114,7 +116,7 @@ public final class CookingPerks {
         return !roots.isEmpty() && roots.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CLAMPED_KEY);
     }
 
-    /** Whether {@code jar} holds a Live Culture mother under {@link #LIVE_CULTURES}. */
+    /** Whether this jar holds a starter. */
     public static boolean isLiveCulture(ItemStack jar) {
         return !jar.isEmpty() && jar.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(CULTURE_KEY);
     }
@@ -171,9 +173,9 @@ public final class CookingPerks {
                 || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
         ItemStack target = e.getStackedOnItem();
         ItemStack carried = e.getCarriedItem();
-        if (target.isEmpty() || carried.isEmpty()) return;
+        if (!HandCosts.stock(target) || !HandCosts.stock(carried)) return;
 
-        if (isKnife(carried) && ExileSkills.has(p,BUTCHERY)) {
+        if (isKnife(carried) && !BrokenGear.isBroken(carried)) {
             ItemStack result = cuts(target);
             if (!result.isEmpty()) {
                 e.setCanceled(true);
@@ -181,8 +183,7 @@ public final class CookingPerks {
                 boolean bone=target.is(Items.CHICKEN);
                 target.shrink(1);
                 e.getSlot().setChanged();
-                if(carried.isDamageableItem() && !p.getAbilities().instabuild)
-                    carried.hurtAndBreak(1,p.serverLevel(),p,item -> {});
+                HandCosts.wear(p, carried, BUTCHERY);
                 p.getInventory().placeItemBackInInventory(result);
                 if(bone)p.getInventory().placeItemBackInInventory(new ItemStack(Items.BONE_MEAL));
                 p.playSound(SoundEvents.SHEEP_SHEAR,0.7f,1.2f);
@@ -190,7 +191,7 @@ public final class CookingPerks {
             }
         }
 
-        if (carried.is(ExileFood.SPICE_MIX.get()) && FoodStacks.food(target)!=null && ExileSkills.has(p,SEASONING)) {
+        if (carried.is(ExileFood.SPICE_MIX.get()) && FoodStacks.food(target)!=null) {
             e.setCanceled(true);
             season(p,p,target,carried);
             e.getSlot().setChanged();
@@ -199,13 +200,14 @@ public final class CookingPerks {
 
         boolean bottle = carried.is(Items.GLASS_BOTTLE);
         if ((bottle || carried.is(Items.PAPER)) && !carried.has(DataComponents.CUSTOM_DATA)
-                && !carried.has(DataComponents.CUSTOM_NAME) && ExileSkills.has(p, bottle ? CANNER : TRAIL_RATIONS)) {
+                && !carried.has(DataComponents.CUSTOM_NAME) && !carried.has(DataComponents.ITEM_NAME)) {
             var food = FoodStacks.food(target);
             if (food == null || !food.tier().isDish()) return;
             long day = FoodStacks.today(p.level());
             if (!packable(target, food, day, bottle)) return;
             e.setCanceled(true);
-            ItemStack portion = target.split(bottle ? 1 : Math.min(4, target.getCount()));
+            int servings = bottle ? HandCosts.batch(p, target, CANNER, 2) : HandCosts.batch(p, target, TRAIL_RATIONS, 4);
+            ItemStack portion = target.split(servings);
             pack(portion, day, bottle);
             carried.consume(1, p);
             e.getSlot().setChanged();
@@ -217,7 +219,7 @@ public final class CookingPerks {
             return;
         }
 
-        if (carried.is(PotteryRegistry.STORAGE_JAR_ITEM.get()) && ExileSkills.has(p,LIVE_CULTURES)
+        if (carried.is(PotteryRegistry.STORAGE_JAR_ITEM.get())
                 && LiveCultures.prepare(p,carried,target)) {
             e.setCanceled(true);
             e.getSlot().setChanged();
@@ -297,7 +299,7 @@ public final class CookingPerks {
         if(e.getHand()!=InteractionHand.MAIN_HAND || !(e.getEntity() instanceof ServerPlayer cook)
                 || !(e.getTarget() instanceof ServerPlayer guest) || !cook.isShiftKeyDown() || !NicheActs.real(cook)
                 || !cook.getOffhandItem().is(ExileFood.SPICE_MIX.get()) || FoodStacks.food(cook.getMainHandItem())==null
-                || !ExileSkills.has(cook,SEASONING))return;
+                || !HandCosts.stock(cook.getMainHandItem()) || !HandCosts.stock(cook.getOffhandItem()))return;
         season(cook,guest,cook.getMainHandItem(),cook.getOffhandItem());
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
@@ -308,7 +310,7 @@ public final class CookingPerks {
         var serving=food.split(1);
         serving.set(ExileFood.SPICED.get(),Unit.INSTANCE);
         CustomData.update(DataComponents.CUSTOM_DATA,serving,t->t.putUUID(SEASONED_KEY,Characters.id(guest)));
-        if(!cook.getAbilities().instabuild)spice.shrink(1);
+        HandCosts.reagent(cook, spice, SEASONING);
         ExileXp.awardFirst(cook,Skill.COOKING,4.0,"seasoning:"+BuiltInRegistries.ITEM.getKey(serving.getItem()));
         cook.getInventory().placeItemBackInInventory(serving);
         cook.level().playSound(null,cook.blockPosition(),SoundEvents.SAND_PLACE,SoundSource.PLAYERS,.6f,1.4f);

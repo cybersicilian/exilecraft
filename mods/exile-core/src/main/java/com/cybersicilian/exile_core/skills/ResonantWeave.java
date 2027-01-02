@@ -20,10 +20,11 @@ final class ResonantWeave {
     private static final TagKey<Item> DUST=TagKey.create(Registries.ITEM,ResourceLocation.parse("c:dusts/resonium"));
 
     static boolean stack(ServerPlayer p,ItemStackedOnOtherEvent event,ItemStack target,ItemStack source) {
-        if (target.getCount()!=1 || !has(p,TailoringPerks.RESONANT_WEAVE))return false;
+        if (target.getCount()!=1) return false;
         if (target.is(Items.STRING) && source.is(DUST) && !marked(target,"thread")) {
             mark(target,"thread","resonium");
             sign(target,"Resonium Thread");
+            HandCosts.reagent(p, source, TailoringPerks.RESONANT_WEAVE);
         } else {
             if (!TextileWork.clothGear(target))return false;
             String weave=read(target,"weave");
@@ -37,8 +38,8 @@ final class ResonantWeave {
             } else if (weave.equals("open") && source.is(Items.ENCHANTED_BOOK) && threadRune(p,event,target,source)) {
                 mark(target,"weave","rune");
             } else return false;
+            if (!source.is(Items.ENCHANTED_BOOK)) source.consume(1, p);
         }
-        if (!p.getAbilities().instabuild && !source.is(Items.ENCHANTED_BOOK))source.shrink(1);
         event.getSlot().setChanged();
         event.setCanceled(true);
         sound(p,SoundEvents.AMETHYST_BLOCK_CHIME,1.25f);
