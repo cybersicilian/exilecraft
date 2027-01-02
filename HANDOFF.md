@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2027-01-01 23:03 MST, by codex-mcp-client: Added biotic spear and coat cultivation and repair. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2027-01-01 23:24 MST, by codex-mcp-client: Landed 2472bb3fa9 for Nightly .11 laser optics, paired with 70a96fd943 spell adapters. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 - `tools/wiki/`: the Starfall Wiki, static pages (one HTML file per page, PNG icons, search index loaded on first search) built by `build.py` → `sitegen.py`, deployed to https://cybersicilian.github.io/exilecraft/ from `main` by `.github/workflows/wiki.yml`; see its README.
 
 ## Current state
+
+**2027-01-02 · [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) · Nightly .11 Laser Optics.** Silvered Glass, Runeglass, five devices, per-face spell snapshots and arrival redstone are in source. Focused Java checks, pulse arithmetic and recipe checks passed. The combined pack still needs the [optics checks](docs/handoff/nightly-11-agenda.md#laser-power).
 
 **2027-01-02 · [#3880](https://github.com/cybersicilian/exilecraft/issues/3880) · Thaumatic Lenses.** 70a96fd943 adds the spell readers and scoped sentry casting in power/thaumic and compat. The #3879 optics own the injector, routing and bench. Isolated Java 21 compilation with the optics sources succeeded. Recipe and progression entries checked. In-game checks await the combined candidate.
 
@@ -133,6 +135,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Blocked, M, [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) — Verify the .11 optical route, six-face lens and full-receiver clock on the next combined build.
 
 - Blocked, M, [#3880](https://github.com/cybersicilian/exilecraft/issues/3880) — On the combined .11 candidate verify engraved pages and last-lens payment across a mirror.
 
@@ -235,6 +239,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3879](https://github.com/cybersicilian/exilecraft/issues/3879) — Run the full-receiver GameTest and verify the [optics sequence](docs/handoff/nightly-11-agenda.md#laser-power) in a disposable .11 world.
 
 - [#3880](https://github.com/cybersicilian/exilecraft/issues/3880) — Run LensSpellGameTest and verify spell families, reloading, author presence, override and handheld/hunter coverage in the pack.
 
@@ -459,6 +465,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
+- #3879. Silver foil and crystal glass supply the optical base. A marked combiner input selects one spell. Sample arrival on the following tick for ticker-order independence.
+
 - #3880. Snapshot a selected spell at engraving, reserve a forged flight's maximum cost for its own delayed effects and restore sentry mana after each prepaid resolution.
 
 - #3878. Grow in the house and repair the original with matching tissue pairs and names.
@@ -491,6 +499,8 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [Earlier decisions](docs/handoff/decisions-and-deltas-2026-12-29-am.md).
 
 ## Deltas
+
+- **2027-01-01 23:24 MST** · codex-mcp-client · `h-f1d696` — Landed 2472bb3fa9 for Nightly .11 laser optics, paired with 70a96fd943 spell adapters. **Next:** Run the #3879 .11 agenda alongside #3880. **Issues:** opened #3879.
 
 - **2027-01-01 22:12 MST** · codex-mcp-client · `h-0e84af` — #3870: Drivable Asphalt Paver, six in-world emplacement conversions and Wayfarer Piloting. **Next:** Shared build only.
 - **2027-01-01 21:46 MST** · codex-mcp-client · `h-162f64` — Superb Warfare roster production and Asphalt Paver #3870. **Next:** Use the next shared candidate to test menu gates, placement and firing, and asphalt with limited stock and obstacles. **Issues:** opened #3870.
