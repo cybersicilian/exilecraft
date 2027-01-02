@@ -2,6 +2,20 @@
 
 January 2, 2027. Ian added laser power, genetics and the Act 7 Gene Lab to the .11 agenda alongside [Material Discovery](../materials/README.md) ([#3859](https://github.com/cybersicilian/exilecraft/issues/3859)). Verify the combined client and server on a disposable .11 world.
 
+## Material Discovery
+
+Use the [Lab Bench](../materials/lab-bench.md) for experiments, Veil Series discovery and private observations. Verify specimen processing, crate batches, material properties, spell contacts and Tinkers facings under [#3859](https://github.com/cybersicilian/exilecraft/issues/3859). Check that each character sees only their own notes after reload.
+
+## Resonant Tally
+
+[#3882](https://github.com/cybersicilian/exilecraft/issues/3882) · Enable `-Dexile.storage11=true` on both sides of the disposable .11 world. The switch defaults to off. The [storage design](http://exo/office/o-36e8b59aedac) starts with physical stores and builds on AE2.
+
+- [ ] **Barrel Measure.** Sneak-use eight wooden pegs on the top of a barrel. Tap the top with three to take five. Use a side to deposit. Sneak-use the top empty-handed to clear the measure. Check a short supply, named stacks, reload, hopper access and a .10 world with the switch off.
+- [ ] **Drawers.** Verify the bronze screw and Resonium on the full and half drawers in the live recipe book, including Every Compat woods. Try the early and Act 3 crafting routes. Check that the Nether woods still need Act 4 materials.
+- [ ] **Storehouse.** Enclose a stocked 5 × 3 floor. Count 240 ordinary blocks in a two-layer yard, 480 under the roof and 540 after fitting one rack. Check ownership, loaded cells, a storage bus on the counter with its order rack, and the drawer controller before adding a drive.
+- [ ] **Project Order.** In Act 7, sneak-use a storehouse controller on a powered ME terminal to see the required, carried, available and missing blocks. With paper in the off hand, repeat to collect the balance in open inventory slots. The controller counts toward the 108 blocks. Test spruce and oak, a missing part, locked rows, a full inventory, loss of power and two builders ordering from the same supply. Check that a second request draws only the outstanding quantity.
+- [ ] **Further Work.** Add the Listening Shelf, visible channel limits, single-meter cells and Teach and Make. Extend orders to protected stock, incoming freight, destination routing, saved kits and Cyberspace. The first order takes available blocks directly from the network into the builder's inventory. It has no reservations or freight tracking.
+
 ## Laser Power
 
 The private Oritech 1.2.15 fork is staged. Both builds and 19 staging tests passed. The [Quantum Link fixture](../../tools/multiblocks/gametest/quantum/QuantumLinkTest.java) delivered 96 FE to each receiver across three dimensions and checked readdressing, breakage and obstruction.

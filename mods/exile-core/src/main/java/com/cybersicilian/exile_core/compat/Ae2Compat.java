@@ -29,5 +29,8 @@ final class Ae2Compat {
         com.cybersicilian.exile_core.compat.ae2.WirelessResupply.init(game);
         com.cybersicilian.exile_core.compat.ae2.CyberStores.init(game);
         com.cybersicilian.exile_core.compat.ae2.CyberJack.init(game);
+        if (com.cybersicilian.exile_core.storage.StorageConfig.STORAGE_11) {
+            com.cybersicilian.exile_core.compat.ae2.ProjectTally.init(game);
+        }
     }
 }

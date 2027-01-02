@@ -52,13 +52,22 @@ public final class EveryCompDrawersGameTest {
         for (RecipeHolder<CraftingRecipe> holder : h.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
             ItemStack result = holder.value().getResultItem(access);
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(result.getItem());
-            if (!id.getNamespace().equals("everycomp") || !id.getPath().contains("_drawers_")) continue;
+            boolean generated = id.getNamespace().equals("everycomp") && id.getPath().contains("_drawers_");
+            boolean fitted = com.cybersicilian.exile_core.storage.StorageConfig.STORAGE_11
+                    && (generated || id.getNamespace().equals("storagedrawers"))
+                    && id.getPath().matches(".*_(full|half)_drawers_[124]");
+            if (!generated && !fitted) continue;
             seen++;
-            if (!takesResonium(holder.value().getIngredients())) plain.add(holder.id().toString());
+            var ingredients = holder.value().getIngredients();
+            if (!takesResonium(ingredients)) plain.add(holder.id() + " missing Resonium");
+            if (fitted && ingredients.stream().flatMap(i -> java.util.Arrays.stream(i.getItems()))
+                    .noneMatch(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals("exile_core:bronze_screw"))) {
+                plain.add(holder.id() + " missing bronze screw");
+            }
         }
-        ExileCore.LOGGER.info("Every Compat drawers: {} recipes checked, {} without Resonium", seen, plain.size());
+        ExileCore.LOGGER.info("Drawer recipes: {} checked, {} missing fittings", seen, plain.size());
         if (plain.isEmpty()) h.succeed();
-        else h.fail(plain.size() + " Every Compat drawer recipes skip Resonium, e.g. " + String.join(", ", plain.stream().limit(8).toList()));
+        else h.fail(plain.size() + " drawer recipes lack required fittings, e.g. " + String.join(", ", plain.stream().limit(8).toList()));
     }
 
     private static boolean takesResonium(List<Ingredient> ingredients) {

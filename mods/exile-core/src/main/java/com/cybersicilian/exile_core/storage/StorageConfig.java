@@ -4,6 +4,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** {@code config/exile_core-storage.toml}: switches for the storage rules (design bible: Storage, Inventory). */
 public final class StorageConfig {
+    /** Opt in on both sides of a Nightly .11 world. */
+    public static final boolean STORAGE_11 = Boolean.getBoolean("exile.storage11");
     private static final ModConfigSpec.BooleanValue ITEMS_ONLY;
     private static final ModConfigSpec.BooleanValue INVENTORY_LOCK;
     static final ModConfigSpec SPEC;

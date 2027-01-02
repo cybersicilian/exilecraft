@@ -75,6 +75,9 @@ public final class WorkshopRecipes {
         }
         machines.forEach(recipes::putIfAbsent);
         recipes.replaceAll((ignored, recipe) -> GeneratedTimber.complete(recipe, present));
+        if (com.cybersicilian.exile_core.storage.StorageConfig.STORAGE_11 && present.test("exile_core:bronze_screw")) {
+            recipes.replaceAll((ignored, recipe) -> DrawerFittings.fit(recipe));
+        }
     }
 
     /** Price extra output against the actual powered inputs. This includes the full grid

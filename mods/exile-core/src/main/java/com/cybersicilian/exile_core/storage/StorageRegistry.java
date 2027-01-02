@@ -231,12 +231,14 @@ public final class StorageRegistry {
         modBus.addListener(StorageRegistry::creativeTabs);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
             e.register(BookcaseGameTest.class);
+            if (StorageConfig.STORAGE_11) e.register(BarrelMeasureGameTest.class);
             e.register(GearRackGameTest.class);
             e.register(com.cybersicilian.exile_core.storage.pouch.PouchGameTest.class);
         });
 
         NeoForge.EVENT_BUS.register(new StorageEvents());
         NeoForge.EVENT_BUS.addListener(SetDown::onRightClickBlock);
+        if (StorageConfig.STORAGE_11) NeoForge.EVENT_BUS.addListener(BarrelMeasure::use);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StockpileSizeTable.INSTANCE));
         ExileServices.install(null, StockpileService.INSTANCE);
 

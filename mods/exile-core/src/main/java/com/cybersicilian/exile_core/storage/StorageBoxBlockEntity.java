@@ -115,6 +115,19 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
         return getBlockState().getBlock() instanceof StorageBoxBlock b && (b.carried() || b.graded() && StorageGrade.carried(grade));
     }
 
+    private ItemStack measure = ItemStack.EMPTY;
+
+    void setMeasure(ItemStack sample) {
+        measure = sample.copy();
+        setChanged();
+    }
+
+    boolean matchesMeasure(ItemStack held) {
+        return !held.isEmpty() && ItemStack.isSameItemSameComponents(measure, held);
+    }
+
+    int measureCount() { return measure.getCount(); }
+
     private boolean rigged;
 
     /** A pack chest rigged with a tripwire hook: opening it sends a signal (#3437, in place of the trapped chest). */
@@ -293,6 +306,7 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
         tag.put("Items", list);
         if (graded() && grade != StorageGrade.DEFAULT) tag.putInt(StorageGrade.KEY, grade.ordinal());
         if (rigged) tag.putBoolean("Rigged", true);
+        if (!measure.isEmpty()) tag.put("BarrelMeasure", measure.save(registries));
         if (!overflow.isEmpty()) {
             ListTag extra = new ListTag();
             for (ItemStack s : overflow) extra.add(s.save(registries));
@@ -305,6 +319,11 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
         super.loadAdditional(tag, registries);
         grade = tag.contains(StorageGrade.KEY) ? StorageGrade.at(tag.getInt(StorageGrade.KEY)) : StorageGrade.DEFAULT;
         rigged = tag.getBoolean("Rigged");
+        measure = ItemStack.EMPTY;
+        if (getBlockState().getBlock() instanceof PackBarrelBlock && tag.contains("BarrelMeasure", Tag.TAG_COMPOUND)) {
+            ItemStack sample = ItemStack.parse(registries, tag.getCompound("BarrelMeasure")).orElse(ItemStack.EMPTY);
+            if (sample.isStackable() && sample.getCount() <= sample.getMaxStackSize()) measure = sample;
+        }
         if (getBlockState().getBlock() instanceof StorageBoxBlock b && b.graded()) open = Math.min(b.slots(grade), items.size());
         for (int i = 0; i < items.size(); i++) items.set(i, ItemStack.EMPTY);
         ListTag list = tag.getList("Items", Tag.TAG_COMPOUND);

@@ -86,7 +86,7 @@ public final class CyberJack {
     }
 
     /** The terminal a click landed on, if the block is a cable bus and the part under the click is a terminal. */
-    private static Optional<IPart> terminal(Level level, PlayerInteractEvent.RightClickBlock event) {
+    static Optional<IPart> terminal(Level level, PlayerInteractEvent.RightClickBlock event) {
         BlockEntity be = level.getBlockEntity(event.getPos());
         if (!(be instanceof IPartHost host)) return Optional.empty();
         SelectedPart hit = host.selectPartWorld(event.getHitVec().getLocation());
