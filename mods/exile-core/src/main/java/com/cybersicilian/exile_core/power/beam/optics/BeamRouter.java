@@ -211,7 +211,7 @@ final class BeamRouter {
         int cost = pattern.spell.cost();
         if (cost <= 0) return;
         for (var feed : ray.funds.entrySet()) {
-            int take = Math.min(cost - charge.units, Math.min(feed.getValue(), unused.getOrDefault(feed.getKey(), 0)));
+            int take = ChargeDebit.take(cost, charge.units, feed.getValue(), unused.getOrDefault(feed.getKey(), 0));
             charge.units += take;
             unused.merge(feed.getKey(), -take, Integer::sum);
         }
