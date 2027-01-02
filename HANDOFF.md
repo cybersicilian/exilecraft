@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2027-01-02 · Skip History.** New worlds can skip the pre-Wake survey and simulation via More → Game Rules → Miscellaneous. The default keeps history enabled. Source checks passed for the creation and retry guards. Uncompiled under the shared build policy.
+**2027-01-02 · Skip History · [#3887](https://github.com/cybersicilian/exilecraft/issues/3887).** New worlds can skip the pre-Wake survey and simulation via More → Game Rules → Miscellaneous. The default keeps history enabled. Source checks passed for the creation and retry guards. Uncompiled under the shared build policy.
 
 **2027-01-02 · Nightly .10 Loot · [#3838](https://github.com/cybersicilian/exilecraft/issues/3838).** The private .10 server went from 82 loot parse errors to 20 after restoring 52 block drops and 10 flint entries, then to zero after guarding the 20 optional Seamless Ores drops. F01-16 passed the provider guard. Seattle still has the published .10 package. Continue the private gameplay checks under the single release queue and keep .11 separate.
 
@@ -262,6 +262,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3887](https://github.com/cybersicilian/exilecraft/issues/3887) — Playtest Skip History on new worlds with the rule on and off, including reload and pending history retry.
 
 - [#3856](https://github.com/cybersicilian/exilecraft/issues/3856) — Run GameTests and paired checks on disposable copies with #3838 and #3883. Compare hand, pack, terminal, Alt + Use, shared 6×6, powered work, precision cuts, quench, lab and atom bills. Check costs, credit and missing inputs.
 
