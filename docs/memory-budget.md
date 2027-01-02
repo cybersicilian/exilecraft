@@ -1,5 +1,7 @@
 # Memory budgets
 
+See [Shared Variant Data](variant-data.md) for the pack-wide lookup, furniture and tag comparisons. The process budget still needs verification in play.
+
 The target in [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) is a computer with **8 GB total
 system RAM**. Heap, native allocations, graphics, the operating system and other processes must fit together.
 The older tests below use an 8 GiB Java heap on larger machines. Multiplayer and singleplayer need separate

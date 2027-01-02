@@ -4,6 +4,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -34,12 +35,13 @@ public final class MachineXpTable extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         byBlock.clear();
+        var profiles = new ObjectOpenHashSet<Machine>();
         files.forEach((file, json) -> {
             try {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
                     JsonObject o = e.getValue().getAsJsonObject();
-                    byBlock.put(ResourceLocation.parse(e.getKey()), new Machine(
-                            GsonHelper.getAsDouble(o, "build", 0), GsonHelper.getAsDouble(o, "first_run", 0)));
+                    byBlock.put(ResourceLocation.parse(e.getKey()), profiles.addOrGet(new Machine(
+                            GsonHelper.getAsDouble(o, "build", 0), GsonHelper.getAsDouble(o, "first_run", 0))));
                 }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad machine XP file {}: {}", file, ex.getMessage());

@@ -377,6 +377,7 @@
     "perf.PressureParticlesMixin",
     "perf.ExactVariantMixin",
     "perf.FurnitureLeavesMixin",
+    "perf.VariantListMixin",
     "perf.TextureOwnershipMixin",
     "perf.CompactGeometryMixin",
     "perf.CompactModelPathsMixin",

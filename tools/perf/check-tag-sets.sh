@@ -35,4 +35,10 @@ cd "$out"
 jvm=(java -XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -XX:MarkSweepAlwaysCompactCount=1 -Xmx224m -ea)
 "${jvm[@]}" -cp "$out:$cp" WeaveTagSets "$out/woven"
 "${jvm[@]}" -cp "$out:$cp" CheckTagSets stock memberships
+# A packaged baseline must expose the same TagBindings API as this checkout.
+if [[ -n ${EXILE_TAG_BASELINE:-} ]]; then
+    echo "Packaged tag pools"
+    "${jvm[@]}" -cp "$out/woven:$EXILE_TAG_BASELINE:$out:$cp" CheckTagSets prior memberships
+fi
+echo "Checkout tag pools"
 "${jvm[@]}" -cp "$out/woven:$out:$cp" CheckTagSets shared memberships

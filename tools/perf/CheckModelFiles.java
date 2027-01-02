@@ -27,6 +27,7 @@ public final class CheckModelFiles {
     }
 
     private static void list(Path assets, String name, Map<ResourceLocation, Resource> out) throws Exception {
+        if (!Files.isDirectory(assets)) return;
         var pack = pack(assets.getParent(), name);
         try (var dirs = Files.list(assets)) {
             for (Path dir : dirs.sorted().toList()) {
@@ -39,12 +40,18 @@ public final class CheckModelFiles {
         }
     }
 
-    private static void load(List<FileSystem> jars, Path generated, boolean compact) throws Exception {
+    private static void load(List<FileSystem> jars, List<Path> generated, boolean compact, boolean full) throws Exception {
         var source = new HashMap<ResourceLocation, Resource>();
         int i = 0;
-        for (var jar : jars) list(jar.getPath("/assets"), "jar-" + i++, source);
+        // NeoForge ResourcePackLoader uses SecureJar.getRootPath(), the relative "" root.
+        // UnionPath walks return relative entries even for "/assets". The latter spelling
+        // bypasses the exact-path supplier check. Keep the small legacy replay unchanged.
+        for (var jar : jars) {
+            Path assets = full ? jar.getPath("").resolve("assets") : jar.getPath("/assets");
+            list(assets, "jar-" + i++, source);
+        }
         int n = source.size();
-        list(generated, "generated", source);
+        for (Path path : generated) list(path, "generated-" + i++, source);
         if (n < 5000 || source.size() - n < 5000) throw new AssertionError("missing fixtures");
         var frozen = Map.copyOf(source);
         long t = System.nanoTime();
@@ -79,16 +86,30 @@ public final class CheckModelFiles {
         var game = Path.of(args[0]);
         var provider = new UnionFileSystemProvider();
         var jars = new ArrayList<FileSystem>();
-        try (var files = Files.list(game.resolve("mods"))) {
-            for (var jar : files.sorted().toList()) {
-                if (!jar.getFileName().toString().matches("(chipped-.*|mcw-.*|exile_core)\\.jar")) continue;
-                jars.add(provider.newFileSystem(null, new Path[]{jar}));
-            }
-        }
+        boolean full = args.length > 3 && args[3].equals("full");
         try {
-            var generated = game.resolve("dynamic-resource-pack-cache/everycomp-dynamic_resources/assets");
+            // Deterministic provider order for both arms, independent of enabled pack priorities.
+            if (full) {
+                var vanilla = game.getParent().getParent().getParent().resolve("versions/1.21.1/1.21.1.jar");
+                jars.add(provider.newFileSystem(null, new Path[]{vanilla}));
+            }
+            try (var files = Files.list(game.resolve("mods"))) {
+                String pattern = full ? ".*\\.jar" : "(chipped-.*|mcw-.*|exile_core)\\.jar";
+                for (var jar : files.sorted().toList()) {
+                    if (jar.getFileName().toString().matches(pattern))
+                        jars.add(provider.newFileSystem(null, new Path[]{jar}));
+                }
+            }
+            var cache = game.resolve("dynamic-resource-pack-cache");
+            var generated = new ArrayList<Path>();
+            if (full) {
+                try (var dirs = Files.list(cache)) {
+                    dirs.sorted().map(dir -> dir.resolve("assets")).filter(Files::isDirectory).forEach(generated::add);
+                }
+                System.out.printf("providers=%d generatedRoots=%d%n", jars.size(), generated.size());
+            } else generated.add(cache.resolve("everycomp-dynamic_resources/assets"));
             long start = used();
-            load(jars, generated, Boolean.parseBoolean(args[1]));
+            load(jars, generated, Boolean.parseBoolean(args[1]), full);
             long end = used();
             System.out.printf("start=%d end=%d retained=%d%n", start, end, end - start);
             if (args.length > 2) verify();

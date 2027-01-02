@@ -38,10 +38,18 @@ public final class TagBindings<K, T> extends IdentityHashMap<K, List<T>> {
             int hash = size;
             for (int i = 0; i < size; i++) hash = 31 * hash + System.identityHashCode(get(i));
             int slot = (hash ^ (hash >>> 16)) & (pool.length - 1);
-            var other = pool[slot];
-            // Match references and input order, including duplicates. Preserve Set.copyOf's
-            // chosen representative and iteration order even for equal but distinct keys.
-            if (other != null && other.size() == size) {
+            // Keep colliding variant families in the same bounded scratch array.
+            // A full probe replaces only the home slot. No holder or tags survive a rebind here.
+            for (int probe = 0; probe < 4; probe++) {
+                int index = (slot + probe) & (pool.length - 1);
+                var other = pool[index];
+                if (other == null) {
+                    slot = index;
+                    break;
+                }
+                // Match references and input order, including duplicates. Preserve Set.copyOf's
+                // chosen representative and iteration order even for equal but distinct keys.
+                if (other.size() != size) continue;
                 int i = 0;
                 while (i < size && get(i) == other.get(i)) i++;
                 if (i == size) return (Set<T>) other.frozen;

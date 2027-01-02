@@ -1,5 +1,7 @@
 # Compact model names, translations and chemistry
 
+For the current model index, see [Shared Variant Data](variant-data.md). Set `-Dexilecraft.optimize.variantPaths=false` to isolate the original directory-prefix experiment below.
+
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Nightly .8 #3750](https://github.com/cybersicilian/exilecraft/issues/3750)
 
 Three independent opt-in trials run only with `-Dexilecraft.compact=true`. Add one JVM property before startup. Remove it and restart to restore the normal profile. None changes the heap cap, server protocol, saves, item IDs or graphics settings.

@@ -5,7 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import java.util.HashMap;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -35,25 +35,27 @@ public final class ActXpTable extends SimpleJsonResourceReloadListener {
         public double at(int level) { return xp + perLevel * Math.max(0, level); }
     }
 
-    private volatile Map<ResourceLocation, Act> acts = Map.of();
+    private volatile VariantTable<Act> acts = new VariantTable<>();
 
     private ActXpTable() { super(new Gson(), "exile/act_xp"); }
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
-        Map<ResourceLocation, Act> out = new HashMap<>();
+        var out = new VariantTable<Act>();
+        var profiles = new ObjectOpenHashSet<Act>();
         files.forEach((file, json) -> {
             try {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
                     if (e.getKey().startsWith("_")) continue;
                     JsonObject o = e.getValue().getAsJsonObject();
-                    out.put(ResourceLocation.parse(e.getKey()), new Act(JsonTables.skills(o, null), JsonTables.num(o, "xp", 0), JsonTables.num(o, "per_level", 0)));
+                    out.put(ResourceLocation.parse(e.getKey()), profiles.addOrGet(new Act(JsonTables.skills(o, null),
+                            JsonTables.num(o, "xp", 0), JsonTables.num(o, "per_level", 0))));
                 }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad act XP file {}: {}", file, ex.getMessage());
             }
         });
-        acts = Map.copyOf(out);
+        acts = out;
     }
 
     /** The row for this act and subject: the subject's own, else the act's, else null. */

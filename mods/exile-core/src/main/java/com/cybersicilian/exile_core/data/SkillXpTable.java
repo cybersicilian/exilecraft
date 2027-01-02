@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -73,7 +74,7 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
         }
     }
 
-    private final Map<ResourceLocation, Award> byBlock = new HashMap<>();
+    private final VariantTable<Award> byBlock = new VariantTable<>();
     private final List<Map.Entry<TagKey<Block>, Award>> byTag = new ArrayList<>();
     private final List<Map.Entry<TagKey<Block>, Award>> fallbackTags = new ArrayList<>();
     private final Map<ResourceLocation, List<Use>> byUse = new HashMap<>();
@@ -86,6 +87,7 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
         byTag.clear();
         fallbackTags.clear();
         byUse.clear();
+        var awards = new ObjectOpenHashSet<Award>();
         files.forEach((file, json) -> {
             try {
                 JsonObject root = json.getAsJsonObject();
@@ -93,7 +95,8 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
                 for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("entries").entrySet()) {
                     JsonObject o = e.getValue().getAsJsonObject();
                     List<Skill> skills = o.has("skill") ? JsonTables.skills(o, null) : fileSkills;
-                    Award a = new Award(skills, JsonTables.num(o, "xp", 0), JsonTables.num(o, "calories", BASE_WORK_CALORIES));
+                    Award a = awards.addOrGet(new Award(skills, JsonTables.num(o, "xp", 0),
+                            JsonTables.num(o, "calories", BASE_WORK_CALORIES)));
                     if (o.has("use")) {   // a picking award, by block id only
                         Map<String, String> state = new HashMap<>();
                         o.getAsJsonObject("use").entrySet().forEach(u -> state.put(u.getKey(), u.getValue().getAsString()));

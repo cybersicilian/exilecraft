@@ -47,7 +47,7 @@ for name, ids in [('states', states), ('items', items)]:
     print(name, len(ids), hashlib.sha256(data).hexdigest())
 PY
 javac -J-XX:ActiveProcessorCount=1 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
-    "$core"/client/{optional/PunchyExportSnapshot,perf/{PackedMap,ModelFile,ModelFiles}}.java \
+    "$core"/client/{optional/PunchyExportSnapshot,perf/{PackedMap,ModelFile,ModelFiles,VariantNames}}.java \
     "$core"/mixin/compat/{modernfix/ResourceAccess,punchy/CompactTuningMixin}.java tools/perf/CheckPathHeap.java
 cd "$out"
 java -ea -Xmx512m -XX:ActiveProcessorCount=1 -XX:+UseG1GC -XX:+UseStringDeduplication -cp "$out:$cp" CheckPathHeap

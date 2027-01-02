@@ -1,5 +1,7 @@
 # Standard and Compact consolidation for .8
 
+[Shared Variant Data](variant-data.md) supersedes the furniture experiment below. The current client shares eligible leaves in all namespaces, with `-Dexilecraft.optimize.variantData=false` as the control.
+
 [#3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [paired release checks](https://github.com/cybersicilian/exilecraft/issues/3750)
 
 Build exile_core and exile_compat together. Verify the client mixin list, pack index and identical

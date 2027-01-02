@@ -5,6 +5,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -31,7 +32,28 @@ import net.minecraft.world.level.block.state.properties.Property;
 public final class FurnitureTable extends SimpleJsonResourceReloadListener {
     public static final FurnitureTable INSTANCE = new FurnitureTable();
 
-    private final Map<ResourceLocation, FurnitureSpec> byBlock = new HashMap<>();
+    // A row's exact ID matters for scoring. Share only the values, materializing
+    // that ID on resolution (then cached in found), even for data pack shorthand.
+    private record Profile(String category, double value, String room, int act, String shorthand) {
+        FurnitureSpec forId(String id) {
+            return new FurnitureSpec(shorthand == null ? id : shorthand, category, value, room, act);
+        }
+    }
+
+    private static final class Variant {
+        private final Profile profile;
+        private volatile FurnitureSpec cached;
+
+        Variant(Profile profile) { this.profile = profile; }
+
+        FurnitureSpec resolve(ResourceLocation key) {
+            FurnitureSpec spec = cached;
+            if (spec == null) cached = spec = profile.forId(key.toString());
+            return spec;
+        }
+    }
+
+    private final VariantTable<Variant> byBlock = new VariantTable<>();
     private final Map<ResourceLocation, List<Map.Entry<Map<String, String>, FurnitureSpec>>> byState = new HashMap<>();
     private final List<Map.Entry<TagKey<Block>, FurnitureSpec>> byTag = new ArrayList<>();
     private final Map<String, FurnitureSpec> byNamespace = new HashMap<>();
@@ -54,16 +76,17 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
         byTag.clear();
         byNamespace.clear();
         found.clear();
+        var profiles = new ObjectOpenHashSet<Profile>();
         files.forEach((file, json) -> {
             try {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
                     if (e.getKey().startsWith("_")) continue;
                     JsonObject o = e.getValue().getAsJsonObject();
-                    FurnitureSpec spec = new FurnitureSpec(e.getKey(), o.get("category").getAsString(),
-                            JsonTables.num(o, "value", 1), o.has("room") ? o.get("room").getAsString() : "any",
-                            (int) JsonTables.num(o, "act", 0));
+                    Profile profile = new Profile(o.get("category").getAsString(), JsonTables.num(o, "value", 1),
+                            o.has("room") ? o.get("room").getAsString() : "any", (int) JsonTables.num(o, "act", 0),
+                            e.getKey().indexOf(':') <= 0 ? e.getKey() : null);
                     if (e.getKey().endsWith(":*")) {
-                        byNamespace.put(e.getKey().substring(0, e.getKey().length() - 2), spec);
+                        byNamespace.put(e.getKey().substring(0, e.getKey().length() - 2), profile.forId(e.getKey()));
                     } else if (e.getKey().endsWith("]") && e.getKey().indexOf('[') > 0) {
                         String key = e.getKey();
                         int open = key.indexOf('[');
@@ -73,11 +96,12 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
                             if (kv.length == 2) props.put(kv[0].trim(), kv[1].trim());
                         }
                         byState.computeIfAbsent(ResourceLocation.parse(key.substring(0, open)), k -> new ArrayList<>())
-                                .add(Map.entry(Map.copyOf(props), spec));
+                                .add(Map.entry(Map.copyOf(props), profile.forId(key)));
                     } else if (JsonTables.isTag(e.getKey())) {
-                        byTag.add(Map.entry(TagKey.create(Registries.BLOCK, ResourceLocation.parse(e.getKey().substring(1))), spec));
+                        byTag.add(Map.entry(TagKey.create(Registries.BLOCK, ResourceLocation.parse(e.getKey().substring(1))),
+                                profile.forId(e.getKey())));
                     } else {
-                        byBlock.put(ResourceLocation.parse(e.getKey()), spec);
+                        byBlock.put(ResourceLocation.parse(e.getKey()), new Variant(profiles.addOrGet(profile)));
                     }
                 }
             } catch (RuntimeException ex) {
@@ -93,7 +117,8 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
      * carrying a component, and scores as {@code exile_core:hunt_trophy} (#299).
      */
     public FurnitureSpec forKey(ResourceLocation key) {
-        return byBlock.get(key);
+        Variant variant = byBlock.get(key);
+        return variant == null ? null : variant.resolve(key);
     }
 
     /** Block tags were bound anew (they are after this table loads): resolve block fallbacks again. */
@@ -112,7 +137,7 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
     private Rows resolve(Block block) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
         var rules = byState.get(id);
-        FurnitureSpec fallback = byBlock.get(id);
+        FurnitureSpec fallback = forKey(id);
         if (fallback == null) {
             for (var tag : byTag) {
                 if (block.builtInRegistryHolder().is(tag.getKey())) {

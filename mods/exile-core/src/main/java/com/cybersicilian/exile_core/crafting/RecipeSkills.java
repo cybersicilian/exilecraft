@@ -61,7 +61,7 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
         }
     }
 
-    private final List<Rule> rules = new ArrayList<>();
+    private volatile IdPatterns.Index<Rule> current = new IdPatterns.Index<>(List.of(), Rule::recipes);
 
     /**
      * A levelled rule as the Ledger's skill page draws it (Ian, 2026-12-04): its level, whether it is a hard lock, and
@@ -77,8 +77,7 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
-        rules.clear();
-        shownFor = null;
+        List<Rule> rules = new ArrayList<>();
         files.forEach((file, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
@@ -92,15 +91,15 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Bad recipe skill file {}: {}", file, ex.getMessage());
             }
         });
+        current = new IdPatterns.Index<>(rules, Rule::recipes);
+        shownFor = null;
         ExileCore.LOGGER.info("Exile Core: {} recipe skill rules", rules.size());
     }
 
     /** The rule naming this recipe, or null. */
     @Nullable
     public Rule rule(ResourceLocation recipe) {
-        String id = recipe.toString();
-        for (Rule r : rules) if (r.recipes().matches(id)) return r;
-        return null;
+        return current.match(recipe.getNamespace(), recipe.getPath());
     }
 
     /** The skill's levelled rules that make something, in level order; worked out once per recipe set. */
@@ -116,20 +115,17 @@ public final class RecipeSkills extends SimpleJsonResourceReloadListener {
 
     /** Each recipe goes to the first rule naming it (as {@link #rule} does); a rule with no level or no items is left out. */
     private List<Shown> resolve(RecipeManager recipes, HolderLookup.Provider registries) {
+        var snapshot = current;
+        List<Rule> rules = snapshot.rows();
         List<LinkedHashSet<ResourceLocation>> made = new ArrayList<>();
         for (int i = 0; i < rules.size(); i++) made.add(new LinkedHashSet<>());
         List<RecipeHolder<?>> all = new ArrayList<>(recipes.getRecipes());
         all.sort((a, b) -> a.id().toString().compareTo(b.id().toString()));
         for (RecipeHolder<?> h : all) {
-            String id = h.id().toString();
-            for (int i = 0; i < rules.size(); i++) {
-                if (!rules.get(i).recipes().matches(id)) continue;
-                if (rules.get(i).level() > 0) {
-                    ItemStack out = result(h, registries);
-                    if (!out.isEmpty()) made.get(i).add(BuiltInRegistries.ITEM.getKey(out.getItem()));
-                }
-                break;
-            }
+            int i = snapshot.first(h.id().getNamespace(), h.id().getPath());
+            if (i < 0 || rules.get(i).level() <= 0) continue;
+            ItemStack out = result(h, registries);
+            if (!out.isEmpty()) made.get(i).add(BuiltInRegistries.ITEM.getKey(out.getItem()));
         }
         List<Shown> out = new ArrayList<>();
         for (int i = 0; i < rules.size(); i++) {

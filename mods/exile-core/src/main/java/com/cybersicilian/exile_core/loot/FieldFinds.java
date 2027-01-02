@@ -15,6 +15,7 @@ import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -132,8 +133,9 @@ public final class FieldFinds extends LootModifier {
         @Override
         protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager resources, ProfilerFiller profiler) {
             Map<ResourceLocation, FieldFind<ResourceLocation>> rules = new HashMap<>();
+            var profiles = new ObjectOpenHashSet<FieldFind<ResourceLocation>>();
             files.forEach((file, json) -> CODEC.parse(JsonOps.INSTANCE, json).getOrThrow().forEach((mob, rule) -> {
-                if (rules.put(mob.withPrefix("entities/"), rule) != null)
+                if (rules.put(mob.withPrefix("entities/"), profiles.addOrGet(rule)) != null)
                     throw new IllegalArgumentException(file + " repeats a field find for " + mob);
             }));
             byTable = Map.copyOf(rules);

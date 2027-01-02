@@ -1,5 +1,7 @@
 # Model file paths in Nightly .8
 
+[Shared Variant Data](variant-data.md) covers the current representation of repeated material names and tails. The resource eligibility checks below still apply.
+
 [Memory work #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · 28 December 2026
 
 ## Which paths are safe to shrink

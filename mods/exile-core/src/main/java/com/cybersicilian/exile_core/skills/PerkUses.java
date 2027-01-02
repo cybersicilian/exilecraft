@@ -4,6 +4,8 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Locale;
@@ -62,6 +64,7 @@ public final class PerkUses extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         byItem.clear();
+        var profiles = new ObjectOpenHashSet<Gate>();
         files.forEach((file, json) -> {
             try {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
@@ -70,8 +73,9 @@ public final class PerkUses extends SimpleJsonResourceReloadListener {
                     String on = GsonHelper.getAsString(o, "on", "any");
                     Set<Target> targets = on.equals("any") ? EnumSet.of(Target.ENTITY, Target.USE, Target.BLOCK)
                             : EnumSet.of(Target.valueOf(on.toUpperCase(Locale.ROOT)));
-                    byItem.put(ResourceLocation.parse(e.getKey()), new Gate(GsonHelper.getAsString(o, "perk"), targets,
-                            GsonHelper.getAsBoolean(o, "sneaking", false)));
+                    var gate = new Gate(GsonHelper.getAsString(o, "perk"), Collections.unmodifiableSet(targets),
+                            GsonHelper.getAsBoolean(o, "sneaking", false));
+                    byItem.put(ResourceLocation.parse(e.getKey()), profiles.addOrGet(gate));
                 }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad perk_uses file {}: {}", file, ex.getMessage());

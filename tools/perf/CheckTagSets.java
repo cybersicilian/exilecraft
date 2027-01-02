@@ -1,3 +1,4 @@
+import com.cybersicilian.exile_core.client.perf.TagBindings;
 import com.mojang.serialization.Lifecycle;
 import com.sun.management.ThreadMXBean;
 import java.lang.management.ManagementFactory;
@@ -124,8 +125,36 @@ public final class CheckTagSets {
         assert a.is(y);
     }
 
+    /** Force a home-slot collision without treating equal but distinct references as identical. */
+    private static void collisions() {
+        var batch = new TagBindings<Object, Object>(16);
+        var first = new Object[16];
+        for (int i = 0; i < 17; i++) {
+            Object x = new Object();
+            int hash = 31 + System.identityHashCode(x);
+            int slot = (hash ^ (hash >>> 16)) & 15;
+            if (first[slot] == null) {
+                first[slot] = x;
+                continue;
+            }
+            Object y = first[slot];
+            var xs = TagBindings.row(batch);
+            var ys = TagBindings.row(batch);
+            var more = TagBindings.row(batch);
+            xs.add(x);
+            ys.add(y);
+            more.add(x);
+            var saved = TagBindings.snapshot(xs);
+            assert TagBindings.snapshot(ys).contains(y) && !saved.contains(y);
+            assert TagBindings.snapshot(more) == saved;
+            return;
+        }
+        throw new AssertionError("missing collision");
+    }
+
     public static void main(String... args) throws Exception {
-        boolean shared = args[0].equals("shared");
+        boolean shared = !args[0].equals("stock");
+        if (args[0].equals("shared")) collisions();
         new CheckTagSets("guards").guards(shared);
         for (String kind : List.of("item", "block")) {
             var fixture = new CheckTagSets(kind);

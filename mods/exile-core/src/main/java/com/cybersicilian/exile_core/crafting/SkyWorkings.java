@@ -55,13 +55,13 @@ public final class SkyWorkings extends SimpleJsonResourceReloadListener {
         }
     }
 
-    private final List<Rule> rules = new ArrayList<>();
+    private volatile IdPatterns.Index<Rule> current = new IdPatterns.Index<>(List.of(), Rule::recipes);
 
     private SkyWorkings() { super(new Gson(), "exile/sky_workings"); }
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
-        rules.clear();
+        List<Rule> rules = new ArrayList<>();
         files.forEach((file, json) -> {
             try {
                 JsonObject o = json.getAsJsonObject();
@@ -75,15 +75,14 @@ public final class SkyWorkings extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Bad sky working file {}: {}", file, ex.getMessage());
             }
         });
+        current = new IdPatterns.Index<>(rules, Rule::recipes);
         ExileCore.LOGGER.info("Exile Core: {} sky working rules", rules.size());
     }
 
     /** The rule naming this recipe, or null. */
     @Nullable
     public Rule rule(ResourceLocation recipe) {
-        String id = recipe.toString();
-        for (Rule r : rules) if (r.recipes().matches(id)) return r;
-        return null;
+        return current.match(recipe.getNamespace(), recipe.getPath());
     }
 
     /** Whether {@code recipe} may come off at {@code pos} now: true when no rule names it. */

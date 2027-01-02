@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.critters.vat;
 import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -54,7 +55,8 @@ public final class GenomeStrips extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Bad genome-strip file {}: {}", file, ex.getMessage());
             }
         });
-        out.replaceAll((k, v) -> List.copyOf(v));
+        var profiles = new ObjectOpenHashSet<List<String>>();
+        out.replaceAll((k, v) -> profiles.addOrGet(List.copyOf(v)));
         keys = Map.copyOf(out);
     }
 

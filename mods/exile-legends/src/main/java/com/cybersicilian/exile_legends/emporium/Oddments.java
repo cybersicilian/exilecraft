@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_legends.emporium;
 
 import com.cybersicilian.exile.rules.recipes.IdPatterns;
+import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.RandomAccess;
 import java.util.Set;
 
 /**
@@ -22,7 +24,28 @@ public final class Oddments {
     /** Filter before the draw so excluded items never waste a slot or consume the next-act chance. */
     static List<PoolItem> stock(List<PoolItem> ledger, List<String> exclusions) {
         IdPatterns skip = new IdPatterns(exclusions);
-        return ledger.stream().filter(item -> !skip.matches(item.id())).toList();
+        var filtered = ledger.stream().filter(item -> !skip.matches(item.id())).toList();
+        // For a tiny custom pool, two arrays cost more than keeping the records.
+        return filtered.size() < 4 ? filtered : new Stock(filtered);
+    }
+
+    /** Preserve order, multiplicity and exact IDs. Materialize only the records selected for a visit. */
+    private static final class Stock extends AbstractList<PoolItem> implements RandomAccess {
+        private final String[] ids;
+        private final int[] acts;
+
+        Stock(List<PoolItem> source) {
+            ids = new String[source.size()];
+            acts = new int[source.size()];
+            for (int i = 0; i < ids.length; i++) {
+                PoolItem item = source.get(i);
+                ids[i] = item.id();
+                acts[i] = item.act();
+            }
+        }
+
+        @Override public PoolItem get(int i) { return new PoolItem(ids[i], acts[i]); }
+        @Override public int size() { return ids.length; }
     }
 
     /** An obtainable item and the act it belongs to. */
@@ -67,22 +90,31 @@ public final class Oddments {
 
     /** A visit's lots for a shopper in {@code act}: distinct items, at most one from the act after theirs. */
     public static List<Lot> roll(Random r, List<PoolItem> pool, Tables t, int act) {
-        List<PoolItem> now = new ArrayList<>(), next = new ArrayList<>();
-        for (PoolItem p : pool) {
-            if (p.act() <= act) now.add(p);
-            else if (p.act() == act + 1) next.add(p);
+        // Current entries grow from the left and next-act entries from the right.
+        // Read from the same end we filled, so each seeded draw still hits the original row.
+        if (!(pool instanceof RandomAccess)) pool = new ArrayList<>(pool);
+        int[] order = new int[pool.size()];
+        int now = 0, next = 0;
+        for (int i = 0; i < order.length; i++) {
+            int tier = pool instanceof Stock stock ? stock.acts[i] : pool.get(i).act();
+            if (tier <= act) order[now++] = i;
+            else if (tier == act + 1) {
+                next++;
+                order[order.length - next] = i;
+            }
         }
         List<Lot> lots = new ArrayList<>();
         Set<String> taken = new HashSet<>();
-        if (!next.isEmpty() && r.nextDouble() < t.nextActChance()) {
-            PoolItem p = next.get(r.nextInt(next.size()));
+        if (next != 0 && r.nextDouble() < t.nextActChance()) {
+            PoolItem p = pool.get(order[order.length - 1 - r.nextInt(next)]);
             taken.add(p.id());
             lots.add(lot(r, p, t));
         }
         int tries = 0;
-        while (lots.size() < t.lots() && !now.isEmpty() && tries++ < t.lots() * 8) {
-            PoolItem p = now.get(r.nextInt(now.size()));
-            if (taken.add(p.id())) lots.add(lot(r, p, t));
+        while (lots.size() < t.lots() && now != 0 && tries++ < t.lots() * 8) {
+            int index = order[r.nextInt(now)];
+            String id = pool instanceof Stock stock ? stock.ids[index] : pool.get(index).id();
+            if (taken.add(id)) lots.add(lot(r, pool.get(index), t));
         }
         return lots;
     }

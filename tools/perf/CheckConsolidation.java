@@ -92,8 +92,7 @@ public final class CheckConsolidation {
     static void models(Path directory) throws Exception {
         String model = "{\"model\":\"everycomp:block/hc/test/bench\"}";
         String both = "{\"variants\":{\"waterlogged=true\":" + model + ",\"waterlogged=false\":" + model + "}}";
-        for (String json : List.of(both.replace("everycomp", "test"), both.replace(model, "[" + model + "," + model + "]"),
-                both.replaceFirst("bench", "other"), both.replaceFirst("bench\"", "bench\",\"uvlock\":true"),
+        for (String json : List.of(both.replaceFirst("bench", "other"), both.replaceFirst("bench\"", "bench\",\"uvlock\":true"),
                 both.replaceFirst("bench\"", "bench\",\"weight\":2"), both.replaceFirst("bench\"", "bench\",\"y\":90"))) {
             var def = parse(json);
             assert def.getVariant("waterlogged=true").getVariants().getFirst()
@@ -103,7 +102,13 @@ public final class CheckConsolidation {
         var b = parse(both);
         var wet = a.getVariant("waterlogged=true").getVariants();
         var dry = a.getVariant("waterlogged=false").getVariants();
-        boolean enabled = Boolean.getBoolean("exilecraft.experiment.furnitureLeaves");
+        boolean enabled = FurnitureLeaves.ENABLED;
+        for (String json : List.of(both.replace("everycomp", "test"), both.replace(model, "[" + model + "," + model + "]"))) {
+            var def = parse(json);
+            var left = def.getVariant("waterlogged=true").getVariants();
+            var right = def.getVariant("waterlogged=false").getVariants();
+            assert left != right && (left.getFirst() == right.getFirst()) == enabled;
+        }
         assert (wet.getFirst() == dry.getFirst()) == enabled;
         assert wet.getFirst() != b.getVariant("waterlogged=true").getVariants().getFirst();
         wet.clear();

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Offline Java 21 and the pinned .7 asset sample. No client or game boot.
+# Offline Java 21. No client or game boot. Use --variants with the output of variants/scan.py.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 game=$(cd "${1:?Pass the managed .minecraft directory}" && pwd)
+if [[ ${2:-} == --variants ]]; then inputs=$(cd "${3:?Pass the scan.py output}" && pwd); fi
 core=mods/exile-core/src/main/java/com/cybersicilian/exile_core
 dev="$PWD/mods/exile-core/build/moddev"
 deps="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/modules-2/files-2.1"
@@ -39,11 +40,11 @@ cat > "$out/modern.json" <<'JSON'
 {"minVersion":"0.8","required":true,"compatibilityLevel":"JAVA_21",
  "package":"org.embeddedt.modernfix.common.mixin.perf.dynamic_resources","mixins":["ModelManagerMixin"]}
 JSON
-javac -J-XX:ActiveProcessorCount=1 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
-    "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews}.java \
+javac -J-XX:ActiveProcessorCount=1 -J-Xmx256m -J-XX:TieredStopAtLevel=1 -proc:none --release 21 -sourcepath '' -cp "$cp" -d "$out" \
+    "$core"/compat/{DeferredScreens,MeasuredLabels,MonitorCaptions,RegistrySuppliers,StateTraitLayout,StateViews,MixinAudit,MixinAuditExtension}.java \
     "$core/mixin/compat/CompatMixinPlugin.java" "$core"/mixin/compat/modernfix/{ModelIndexMixin,ResourceAccess}.java "$core/mixin/perf/CompactModelPathsMixin.java" \
-    "$core"/client/perf/{ModelFile,ModelFiles}.java tools/perf/frames/OfflineMixin.java \
-    tools/perf/{CheckModelFiles,CheckModelTransform,CheckModelLookup}.java
+    "$core"/client/perf/{ModelFile,ModelFiles,VariantNames}.java tools/perf/frames/OfflineMixin.java \
+    tools/perf/{CheckModelFiles,CheckModelTransform,CheckModelLookup,CheckVariantNames,state-memory/Sizes}.java
 cd "$out"
 jvm=(java -ea -Xmx768m -XX:ActiveProcessorCount=1 -XX:+UseG1GC -XX:+UseStringDeduplication)
 for dynamic in false true; do
@@ -54,6 +55,17 @@ for enabled in false true; do
 done
 "${jvm[@]}" -Dexilecraft.compact=true -Dexilecraft.experiment.modelPrefixes=true \
     -cp "transformed:$out:$cp" CheckModelLookup true
+if [[ ${2:-} == --variants ]]; then
+    python3 -B - <<'PY'
+import zipfile
+with zipfile.ZipFile("probe.jar", "w") as z:
+    z.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\nPremain-Class: Sizes\n\n")
+    z.write("Sizes.class")
+PY
+    "${jvm[@]}" -javaagent:probe.jar --add-opens java.base/java.lang=ALL-UNNAMED \
+        -cp "transformed:$out:$cp" com.cybersicilian.exile_core.client.perf.CheckVariantNames \
+        "$inputs/release" "$inputs/source" "$inputs/extra"
+fi
 if [[ ${2:-} == --measure ]]; then
     for index in true false; do
         "${jvm[@]}" --add-opens java.base/java.lang.invoke=ALL-UNNAMED -cp "transformed:$out:$cp" \
@@ -61,12 +73,25 @@ if [[ ${2:-} == --measure ]]; then
     done
     diff <(grep '^entries=' true.log) <(grep '^entries=' false.log)
 fi
-if [[ ${2:-} == --prefixes ]]; then
-    for prefixes in false true true false; do
-        printf 'modelPrefixes=%s\n' "$prefixes"
-        "${jvm[@]}" -Dexilecraft.compact=true -Dexilecraft.experiment.modelPrefixes="$prefixes" \
+if [[ ${2:-} == --prefixes || ${2:-} == --variants ]]; then
+    scope=small
+    if [[ $2 == --variants ]]; then
+        scope=full
+        "${jvm[@]}" --add-opens java.base/java.lang.invoke=ALL-UNNAMED -cp "transformed:$out:$cp" \
+            CheckModelFiles "$game" false verify full | tee raw.log
+        grep '^entries=' raw.log > baseline.digest
+    fi
+    for trial in 'false false' 'false true' 'true true' 'true false'; do
+        read -r compact enabled <<< "$trial"
+        if [[ $2 == --variants ]]; then
+            options=("-Dexilecraft.compact=$compact" "-Dexilecraft.optimize.variantPaths=$enabled")
+        else
+            options=(-Dexilecraft.optimize.variantPaths=false -Dexilecraft.compact=true "-Dexilecraft.experiment.modelPrefixes=$enabled")
+        fi
+        echo "${options[@]}"
+        "${jvm[@]}" "${options[@]}" \
             --add-opens java.base/java.lang.invoke=ALL-UNNAMED -cp "transformed:$out:$cp" \
-            CheckModelFiles "$game" true verify | tee sample.log
+            CheckModelFiles "$game" true verify "$scope" | tee sample.log
         grep '^entries=' sample.log > current.digest
         if [[ -e baseline.digest ]]; then diff baseline.digest current.digest
         else cp current.digest baseline.digest; fi

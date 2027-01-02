@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline Java 21. Supply the managed .7 game directory.
+# Offline Java 21. Pass --variants after the game directory for the optional stack comparison.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 game=$(cd "${1:?Pass the managed .minecraft directory}" && pwd)
@@ -44,8 +44,8 @@ PYTHON
 compile=(javac -J-Xmx160m -J-XX:ActiveProcessorCount=1 -J-XX:TieredStopAtLevel=1 -proc:none -sourcepath '' --release 21 -cp "$cp")
 "${compile[@]}" -d "$out" "$core"/mixin/compat/{ferritecore/CompactEmptyPatchMixin,owo/DerivedComponentsMixin}.java
 "${compile[@]}" -d "$out" tools/perf/frames/OfflineMixin.java tools/perf/components/*.java
-"${compile[@]}" -d "$out/options" "$core"/compat/{DeferredScreens,RegistrySuppliers,StateTraitLayout,StateViews,MixinAudit,MixinAuditExtension}.java \
-    "$core"/mixin/compat/CompatMixinPlugin.java tools/perf/options/*.java
+"${compile[@]}" -d "$out/options" "$core"/compat/{DeferredScreens,MeasuredLabels,MonitorCaptions,RegistrySuppliers,StateTraitLayout,StateViews,MixinAudit,MixinAuditExtension}.java \
+    "$core"/mixin/compat/CompatMixinPlugin.java tools/perf/options/{ModFileInfo,LoadingModList,CheckOptimizationOptions}.java
 cd "$out"
 jvm=(java -ea -XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Xmx164m)
 "${jvm[@]}" -cp "$out/options:$cp" CheckOptimizationOptions
@@ -57,3 +57,18 @@ for pair in "false baseline" "false lazy" "true lazy" "true baseline"; do
     read -r compact mode <<< "$pair"
     "${jvm[@]}" -Dexilecraft.compact="$compact" -cp "$out/$mode:$out:$cp" CheckComponents "$mode"
 done
+
+if [[ ${2:-} == --variants ]]; then
+    # Separate VMs for each treatment. Keep the same patched component implementation in each pair.
+    vm=(java -ea -XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1 -XX:+UseG1GC -XX:-UseTLAB
+        -Xms384m -Xmx384m -cp "$out/lazy:$out:$cp")
+    for compact in false true; do
+        for trial in '4000 8 false' '4000 8 true' '16384 64 false'; do
+            read -r count width extra <<< "$trial"
+            for patch in false true; do
+                "${vm[@]}" "-Dexilecraft.compact=$compact" "-Dvariants=$count" "-Dwidth=$width" \
+                    CheckVariantStacks "$patch" "$extra"
+            done
+        done
+    done
+fi

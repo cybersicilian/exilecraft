@@ -1,5 +1,7 @@
 # Every Compat model ownership
 
+See [Shared Variant Data](variant-data.md) for the later implementation and bounded cache measurements. The original census and in-game verification method follow.
+
 [Memory #3709](https://github.com/cybersicilian/exilecraft/issues/3709) · [Release #3750](https://github.com/cybersicilian/exilecraft/issues/3750) · 28 December 2026
 
 **Keep the full sets.** The .7 parser creates equal descriptions separately. How many stay
