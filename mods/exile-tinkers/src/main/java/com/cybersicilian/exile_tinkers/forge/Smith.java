@@ -90,8 +90,9 @@ public final class Smith {
                 && player.getRandom().nextDouble() < MASTERWORK_CHANCE;
     }
 
-    /** Smithing XP for a finished part; the first of each part and metal counts five times (Core's rule). */
-    static void train(ServerPlayer player, String key, int ingots, int grade) {
-        ExileXp.awardFirst(player, Skill.SMITHING, XP_PER_INGOT * ingots * (1.0 + 0.25 * grade), "forge:" + key);
+    /** Trade XP for a finished part; the first of each part and metal counts five times (Core's rule). */
+    static void train(ServerPlayer player, net.minecraft.world.item.Item result, String key, int ingots, int grade) {
+        Skill trade = com.cybersicilian.exile_tinkers.gunsmith.GunBuild.metalPart(result) ? Skill.GUNSMITHING : Skill.SMITHING;
+        ExileXp.awardFirst(player, trade, XP_PER_INGOT * ingots * (1.0 + 0.25 * grade), "forge:" + key);
     }
 }

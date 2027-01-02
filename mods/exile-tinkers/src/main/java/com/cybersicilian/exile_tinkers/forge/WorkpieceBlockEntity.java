@@ -431,7 +431,7 @@ public class WorkpieceBlockEntity extends BlockEntity implements Tell, ScenePose
                 give(player, rest);
             }
         }
-        Smith.train(player, part.id() + "/" + metal.id(), part.ingots(), grade.ordinal());
+        Smith.train(player, part.result(), part.id() + "/" + metal.id(), part.ingots(), grade.ordinal());
         PressedParts.learn(player, part, metal);   // forged by hand once: their press may make it (#303)
         level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.9F, 1.4F);
         Cue.done((ServerLevel) level, worldPosition);

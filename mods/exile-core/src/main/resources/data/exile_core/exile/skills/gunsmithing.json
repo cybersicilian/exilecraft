@@ -3,8 +3,8 @@
   "area": "make",
   "importance": 2,
   "foundation": "smithing",
-  "trained_by": "drawing gun plans, fitting parts, casting barrels, making rounds and repairing guns",
-  "stations": "Assembly bench, gunsmith's vise",
+  "trained_by": "forging barrels and locks, carving stocks, assembling and fitting guns, making rounds and repairing guns",
+  "stations": "Anvil, carving block, assembly bench, gunsmith’s vise",
   "root": {
     "name": "Gunsmithing",
     "text": "Free: names Gunsmithing as a skill you're working at and opens its three branches"
@@ -57,8 +57,8 @@
           "name": "Choke Bore",
           "text": "switch a scattergun between a tight pattern and a wide spread",
           "level": 15,
-          "needs": "a shotgun and an anvil or gun bench",
-          "how": "Crouch-use the shotgun on an anvil or gun bench. Choose tight for distant targets or wide for groups."
+          "needs": "a blunderbuss or shotgun and an anvil or gun bench",
+          "how": "Crouch-use the scattergun on an anvil or gun bench. Choose tight for distant targets or wide for groups."
         },
         {
           "id": "swivel_mount",
@@ -81,8 +81,8 @@
           "name": "Suppressor",
           "text": "sometimes save wool when fitting a baffle to quiet a gun",
           "level": 65,
-          "needs": "wool and a gun other than a launcher",
-          "how": "Right-click a gun with wool in your pack. The baffle keeps shots from drawing nearby mobs by sound. This perk saves the wool one time in four."
+          "needs": "wool and a gun",
+          "how": "Right-click a gun with wool in your pack. The baffle quiets the muzzle report. Explosions still make noise. This perk saves the wool one time in four."
         },
         {
           "id": "hand_cannon",
@@ -197,7 +197,7 @@
           "name": "Loads",
           "text": "sometimes save powder when adjusting a load",
           "level": 40,
-          "needs": "gunpowder and a gun that fires ordinary rounds",
+          "needs": "gunpowder and a gun",
           "how": "Right-click the gun with gunpowder to cycle light, heavy and standard loads. Light shots travel slower and hit softer. Heavy shots hit harder and add barrel wear. This perk saves powder one time in four."
         },
         {

@@ -29,7 +29,7 @@ import net.neoforged.neoforge.event.ItemStackedOnOtherEvent;
  * Gunsmithing's perks on Create: Gunsmithing's NTGL guns (#2421). NTGL is compile-only: call {@link #init} only when
  * {@code ntgl} is loaded.
  * <ul>
- *   <li><b>Suppressor</b>: right-click wool onto a gun (not a launcher) in the inventory and a gunsmith with the perk
+ *   <li><b>Suppressor</b>: right-click wool onto a gun in the inventory and a gunsmith with the perk
  *       packs its muzzle with felt baffles. The gun is silenced for good, in NTGL's own per-stack override (component
  *       {@code ntgl:weapon_component}, compound {@code Gun}, the one {@code NtglGuns.built} writes): {@code General}
  *       {@code silenced}, which NTGL reads to stop the shot angering mobs and to drop the muzzle flash, and a
@@ -76,7 +76,7 @@ public final class NtglGunsmithing {
         if (!(e.getPlayer() instanceof ServerPlayer p) || e.getClickAction() != ClickAction.SECONDARY || !NicheActs.real(p)
                 || !e.getSlot().allowModification(p)) return;
         ItemStack gun = e.getStackedOnItem(), wool = e.getCarriedItem();
-        if (!wool.is(ItemTags.WOOL) || !(gun.getItem() instanceof WeaponItem weapon) || gun.is(NtglPerks.LAUNCHERS)
+        if (!wool.is(ItemTags.WOOL) || !(gun.getItem() instanceof WeaponItem weapon) || !Firearms.supported(gun)
                 || gun.getCount() != 1 || !HandCosts.stock(gun) || !HandCosts.stock(wool)) return;
         e.setCanceled(true);
         if (silenced(gun)) {
@@ -109,11 +109,7 @@ public final class NtglGunsmithing {
 
     /** The empty lock test and the actual pull must agree, including cover, a slow match and priming. */
     public static boolean wetRisk(LivingEntity shooter, ItemStack gun) {
-        if (!FLINTLOCK.equals(BuiltInRegistries.ITEM.getKey(gun.getItem()))
-                || !com.cybersicilian.exile_core.skills.FeatKit.wetGear(shooter)) return false;
-        if (shooter instanceof ServerPlayer p && NicheActs.real(p) && ExileSkills.has(p, PERCUSSION_LOCK)) return false;
-        if (shooter.getOffhandItem().is(com.cybersicilian.exile_core.explosive.Explosives.SLOW_MATCH.get())) return false;
-        return !com.cybersicilian.exile_core.skills.FieldShots.primed(gun);
+        return Firearms.wetRisk(shooter,gun);
     }
 
     private static void onPull(GunFireEvent.Pre e) {

@@ -104,9 +104,14 @@ public final class ArmsPerks {
                 for (Mob m : FieldOrders.units(p)) if (m != foe && m.canAttack(foe)) m.setTarget(foe);
             }
         }
+        // NTGL's custom explosion damages entities without posting ExplosionEvent.Detonate.
+        if (e.getNewDamage()>0 && e.getSource().is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION)) {
+            var owner = launcherOwner(e.getSource().getDirectEntity());
+            if (owner != null && has(owner,SHELL_SHOCK)) shock(owner,foe);
+        }
         ServerPlayer gunner = gunner(e.getSource().getDirectEntity());
         if (gunner == null && e.getSource().getEntity() instanceof ServerPlayer shooter && e.getSource().getDirectEntity() != null
-                && e.getSource().getDirectEntity() != shooter && CombatEvents.skillFor(e.getSource(), shooter) == Skill.GUNNERY) {
+                && CombatEvents.skillFor(e.getSource(), shooter) == Skill.GUNNERY) {
             gunner = shooter;   // NTGL rounds are plain entities, not projectiles
         }
         if (gunner == null || e.getNewDamage() <= 0 || foe == gunner || foe.isAlliedTo(gunner) || SentinelPerks.ally(gunner,foe)
@@ -166,25 +171,29 @@ public final class ArmsPerks {
     /** Shell Shock and Counter Battery. */
     private static void onBlast(ExplosionEvent.Detonate e) {
         Entity source = e.getExplosion().getDirectSourceEntity();
-        ServerPlayer gunner = gunner(source);
-        if (gunner == null && source != null && source.getPersistentData().hasUUID("exile_launcher_owner")
-                && source.level().getPlayerByUUID(source.getPersistentData().getUUID("exile_launcher_owner")) instanceof ServerPlayer shooter)
-            gunner = shooter;
-        if (gunner != null && has(gunner, SHELL_SHOCK)) {
-            for (Entity hit : e.getAffectedEntities()) {
-                if (!(hit instanceof Mob m) || m.getType().is(Tags.EntityTypes.BOSSES) || m.isAlliedTo(gunner)
-                        || SentinelPerks.ally(gunner,m) || !(m instanceof net.minecraft.world.entity.monster.Enemy) && m.getTarget()!=gunner) continue;
-                if (m.getTarget() == gunner) {
-                    m.setTarget(null);
-                    m.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
-                    m.getNavigation().stop();
-                }
-                SHAKEN.put(m,new Shock(gunner.getUUID(),m.level().getGameTime()+SHOCKED));
-                m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SHOCKED, 2), gunner);
-                m.addEffect(new MobEffectInstance(MobEffects.CONFUSION, SHOCKED, 0), gunner);
-            }
-        }
+        var gunner = launcherOwner(source);
+        if (gunner != null && has(gunner,SHELL_SHOCK))
+            for (Entity target : e.getAffectedEntities()) shock(gunner,target);
         if (source instanceof Projectile shot && e.getLevel() instanceof ServerLevel level) counter(level, shot, e.getExplosion().center());
+    }
+
+    private static ServerPlayer launcherOwner(Entity source) {
+        if (source == null || !source.getPersistentData().hasUUID("exile_launcher_owner")) return null;
+        var owner = source.getPersistentData().getUUID("exile_launcher_owner");
+        return source.level().getPlayerByUUID(owner) instanceof ServerPlayer p ? p : null;
+    }
+
+    private static void shock(ServerPlayer gunner, Entity target) {
+        if (!(target instanceof Mob m) || m.getType().is(Tags.EntityTypes.BOSSES) || m.isAlliedTo(gunner)
+                || SentinelPerks.ally(gunner,m) || !(m instanceof net.minecraft.world.entity.monster.Enemy) && m.getTarget()!=gunner) return;
+        if (m.getTarget()==gunner) {
+            m.setTarget(null);
+            m.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
+            m.getNavigation().stop();
+        }
+        SHAKEN.put(m,new Shock(gunner.getUUID(),m.level().getGameTime()+SHOCKED));
+        m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SHOCKED, 2), gunner);
+        m.addEffect(new MobEffectInstance(MobEffects.CONFUSION, SHOCKED, 0), gunner);
     }
 
     static void counter(ServerLevel level, Projectile shot, Vec3 impact) {

@@ -96,7 +96,7 @@ public final class GunForms extends SimpleJsonResourceReloadListener {
 
     /** Bonus grades for hand-made gun parts only. The maker still faces the ordinary quality caps. */
     public static double grades(net.minecraft.server.level.ServerPlayer maker, ItemStack part) {
-        return of(part).isEmpty() ? 0 : ExileSkills.bonus(maker, "gunsmithing.quality");
+        return GunBuild.parts().contains(part.getItem()) ? ExileSkills.bonus(maker, "gunsmithing.quality") : 0;
     }
 
     /** Marks a part just made by a row ({@code "forging"} or {@code "carving"}) with that row's form, if it has one. */

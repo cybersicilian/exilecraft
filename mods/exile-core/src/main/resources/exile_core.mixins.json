@@ -164,6 +164,7 @@
     "AmmoPickupMixin",
     "guns.IronsArmsBulletSlotMixin",
     "guns.NtglBulletSlotMixin",
+    "guns.NtglRoundMixin",
     "power.PoweredBlockMixin",
     "power.SignalNeedsPowerMixin",
     "vanity.InventoryMenuVanityMixin",

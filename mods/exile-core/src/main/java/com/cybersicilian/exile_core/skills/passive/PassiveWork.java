@@ -105,7 +105,12 @@ public final class PassiveWork {
     public static void onLaunch(EntityJoinLevelEvent e) {
         if (e.getLevel().isClientSide() || e.loadedFromDisk() || !(e.getEntity() instanceof Projectile shot)) return;
         if (!NicheActs.real(shot.getOwner())) return;
-        double faster = Passives.own((ServerPlayer) shot.getOwner(), Kind.LAUNCH, pv -> PassiveHits.is(pv, shot), Cue.Hit.NONE);
+        launch((ServerPlayer)shot.getOwner(),shot);
+    }
+
+    /** Also used for firearm rounds that do not subclass Projectile. */
+    public static void launch(ServerPlayer shooter, net.minecraft.world.entity.Entity shot) {
+        double faster = Passives.own(shooter, Kind.LAUNCH, pv -> PassiveHits.is(pv, shot), Cue.Hit.NONE);
         if (faster > 0) shot.setDeltaMovement(shot.getDeltaMovement().scale(1 + faster));
     }
 

@@ -77,10 +77,10 @@
         {
           "id": "two_guns",
           "name": "Two Guns",
-          "text": "fire a gun in each hand; without this, the off-hand gun won't fire beside another",
+          "text": "fire a second gun in your off hand without the extra stamina cost",
           "level": 40,
           "needs": "a gun in each hand",
-          "how": "Hold a gun in each hand and fire; both fire. Without the perk, the off-hand gun refuses while the main hand holds a gun."
+          "how": "Hold a loaded gun in each hand. Two Guns saves four stamina when the second gun fires."
         },
         {
           "id": "point_blank",
@@ -155,10 +155,10 @@
         {
           "id": "one_shot",
           "name": "One Shot",
-          "text": "a rested, fully aimed shot kills an unaware foe below your level outright (never a boss)",
+          "text": "steady a rested headshot in one second instead of two against an unaware enemy",
           "level": 90,
           "needs": "a gun",
-          "how": "Rest your gun on a block and stay still for one second. Fire before a lower-level foe acquires a target. Bosses resist."
+          "how": "Crouch behind chest-high cover. Hold still for one second and aim at the head before the enemy spots you. Bosses resist."
         }
       ]
     },

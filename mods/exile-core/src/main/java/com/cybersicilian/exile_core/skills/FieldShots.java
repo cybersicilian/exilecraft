@@ -28,11 +28,12 @@ import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import com.cybersicilian.exile_core.compat.guns.NtglPerks;
+import com.cybersicilian.exile_core.compat.guns.Firearms;
 
 public final class FieldShots {
     static boolean ntgl() { return net.neoforged.fml.ModList.get().isLoaded("ntgl"); }
-    static boolean gun(ItemStack s) { return GunsmithingPerks.isFirearm(s) && s.isDamageableItem() || ntgl() && NtglPerks.weapon(s); }
-    static boolean loaded(ServerPlayer p,ItemStack s) { return CrossbowItem.isCharged(s) || ntgl() && NtglPerks.loaded(s,p); }
+    static boolean gun(ItemStack s) { return s.is(Items.CROSSBOW) || Firearms.supported(s); }
+    static boolean loaded(ServerPlayer p,ItemStack s) { return CrossbowItem.isCharged(s) || Firearms.loaded(p,s); }
     public static void jam(ItemStack gun) { mark(gun,"jam","1"); }
     public static boolean primed(ItemStack gun) { return marked(gun,"grains") || marked(gun,"clean") || marked(gun,"wadding"); }
     public static boolean safety(ServerPlayer p,ItemStack gun) {
@@ -74,9 +75,9 @@ public final class FieldShots {
                 c -> c.h.is(ItemTags.ARROWS) && c.o.is(Items.SUGAR_CANE), c -> tie(c,"whistle"));
         recipe("archery.line_arrow", "arrow and off-hand string, then bow", "Tie the arrow or pull a struck creature or item.",
                 c -> c.h.is(ItemTags.ARROWS) && c.o.is(Items.STRING) || c.h.getItem() instanceof BowItem && active(c.p,"hook"), c -> c.h.is(ItemTags.ARROWS)?tie(c,"line"):pull(c));
-        add("gunnery.fan_the_hammer", "a loaded revolver and empty off hand",
+        recipe("gunnery.fan_the_hammer", "a loaded revolver and empty off hand",
             "Prime the cylinder. Crouch and shoot within five seconds to fire every round.",
-            c -> ntgl() && c.o.isEmpty() && NtglPerks.canFan(c.p, c.h) && !has(c.p, NtglPerks.FAN), c -> {
+            c -> c.o.isEmpty() && Firearms.canFan(c.p, c.h) && !has(c.p, NtglPerks.FAN), c -> {
                 FAN.put(c.p, c.h);
                 start(c.p,"fanCylinder",100);
                 return c.say("Crouch and shoot to empty the cylinder");
@@ -133,7 +134,7 @@ public final class FieldShots {
     }
     static boolean unload(PerkAction c) {
         if(!CrossbowItem.isCharged(c.h)) {
-            if(!ntgl() || !NtglPerks.unload(c.h,c.p))return false;
+            if(!Firearms.unload(c.p,c.h))return false;
             if(marked(c.h,"grains")){
                 var powder=named(Items.GUNPOWDER,"Corned powder");
                 mark(powder,"corned","1");
@@ -154,7 +155,7 @@ public final class FieldShots {
         var inv = p.getInventory().items;
         for (int i=9;i<inv.size();i++) {
             var item = inv.get(i);
-            if (gun(item) && (!ntgl() || !NtglPerks.sidearm(item))) return i;
+            if (Firearms.supported(item) && !Firearms.sidearm(item)) return i;
         }
         return -1;
     }
@@ -278,8 +279,7 @@ public final class FieldShots {
     static void launch(EntityJoinLevelEvent e) {
         if(e.loadedFromDisk() || !(e.getEntity() instanceof AbstractArrow a) || !(a.getOwner() instanceof ServerPlayer p)) return;
         if (!(a instanceof ThrownTrident)) warningShot(p,a);
-        if(gun(p.getMainHandItem()) && com.cybersicilian.exile_core.event.CombatEvents.isGun(p.getMainHandItem()))
-            round(p,a,p.getMainHandItem());
+        if(a.getWeaponItem()!=null && Firearms.supported(a.getWeaponItem())) round(p,a,a.getWeaponItem());
         var arrow=a.getPickupItemStackOrigin();
         if (marked(arrow, "whistle")) a.addTag(WHISTLE);
         if (marked(arrow, "line")) a.addTag(LINE);
@@ -307,8 +307,8 @@ public final class FieldShots {
         if (e.getNewDamage() > 0 && e.getSource().getDirectEntity() instanceof AbstractArrow arrow
                 && arrow.getOwner() instanceof ServerPlayer archer && e.getEntity() instanceof Mob mob)
             embed(arrow, archer, mob);
-        if(e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity()==p
-                && e.getNewDamage()>0 && (p.isShiftKeyDown() || has(p,"gunnery.pistol_whip")) && ntgl() && NtglPerks.sidearm(p.getMainHandItem()) && !loaded(p,p.getMainHandItem()))
+        if(e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
+                && e.getNewDamage()>0 && (p.isShiftKeyDown() || has(p,"gunnery.pistol_whip")) && Firearms.sidearm(p.getMainHandItem()) && !loaded(p,p.getMainHandItem()))
             e.getEntity().knockback(.65,p.getX()-e.getEntity().getX(),p.getZ()-e.getEntity().getZ());
     }
     private static final String WHISTLE = "exile_whistler";

@@ -51,7 +51,7 @@ public final class GunsmithShots {
     }
 
     static boolean canBrace(PerkAction c) {
-        return ordinary(c.h) && !com.cybersicilian.exile_core.compat.guns.NtglPerks.sidearm(c.h)
+        return supported(c.h) && !com.cybersicilian.exile_core.compat.guns.Firearms.sidearm(c.h)
                 && (tag(c.h).contains(BRACE) || vehicle(c.p) || c.edit() && c.p.distanceToSqr(c.b.getCenter())<=9
                 && (c.s.is(BlockTags.WALLS) || c.s.is(BlockTags.FENCES)));
     }
@@ -88,7 +88,7 @@ public final class GunsmithShots {
     }
 
     static boolean canTip(PerkAction c) {
-        return ordinary(c.h) && FieldShots.loaded(c.p,c.h) && !metalTraitOf(c.o).isEmpty() && !tag(c.h).contains(METAL_KEY);
+        return supported(c.h) && FieldShots.loaded(c.p,c.h) && !metalTraitOf(c.o).isEmpty() && !tag(c.h).contains(METAL_KEY);
     }
 
     static boolean tip(PerkAction c) {
@@ -99,7 +99,7 @@ public final class GunsmithShots {
     }
 
     static boolean canCoat(PerkAction c) {
-        if (!ordinary(c.h) || !FieldShots.loaded(c.p,c.h) || tag(c.h).contains(COATED_KEY)
+        if (!supported(c.h) || !FieldShots.loaded(c.p,c.h) || tag(c.h).contains(COATED_KEY)
                 || !(c.o.is(Items.POTION) || c.o.is(Items.SPLASH_POTION) || c.o.is(Items.LINGERING_POTION))) return false;
         var potion = c.o.get(DataComponents.POTION_CONTENTS);
         return potion!=null && potion.hasEffects();
@@ -117,7 +117,7 @@ public final class GunsmithShots {
     }
 
     static boolean canTune(PerkAction c) {
-        return c.edit() && isResonanceBench(c.s) && ordinary(c.h) && FieldShots.loaded(c.p,c.h)
+        return c.edit() && isResonanceBench(c.s) && supported(c.h) && FieldShots.loaded(c.p,c.h)
                 && CrystalGrowth.chip(c.o) && !tag(c.o).contains(CrystalGrowth.CORE) && !tag(c.h).contains(RESONANT_KEY);
     }
 
@@ -152,7 +152,7 @@ public final class GunsmithShots {
         });
     }
 
-    /** Called before the first NTGL tick, including paired rounds, either hand and Fan the Hammer. */
+    /** Called before the first projectile tick, including paired rounds, either hand and Fan the Hammer. */
     public static boolean fire(ServerPlayer p,Entity shot,ItemStack gun) {
         var data = tag(gun);
         boolean mount = data.contains(BRACE) && braced(p,data.getCompound(BRACE));

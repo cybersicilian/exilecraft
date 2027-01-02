@@ -129,7 +129,9 @@ public final class CombatEvents {
     /** Entity-wide ranged skill classification for any living shooter. */
     public static Skill shotSkill(Projectile shot, net.minecraft.world.entity.LivingEntity shooter) {
         if (shot.getType().is(THROWN)) return Skill.THROWING;
-        if (shot.getType().is(ROUNDS)) return Skill.GUNNERY;
+        if (shot.getType().is(ROUNDS) || shot instanceof net.minecraft.world.entity.projectile.Snowball
+                && shot.getPersistentData().getBoolean(com.cybersicilian.exile_core.skills.GunsmithingPerks.HAND_CANNON_KEY))
+            return Skill.GUNNERY;
         // An arrow carries its own launcher. An off-hand bow or a later slot change must not turn it into a round.
         if (shot instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow && arrow.getWeaponItem() != null)
             return isGun(arrow.getWeaponItem()) ? Skill.GUNNERY : Skill.ARCHERY;

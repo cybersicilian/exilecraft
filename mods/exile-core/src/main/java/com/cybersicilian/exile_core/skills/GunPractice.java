@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_core.skills;
 
-import com.cybersicilian.exile_core.compat.guns.NtglPerks;
+import com.cybersicilian.exile_core.compat.guns.Firearms;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -65,10 +65,10 @@ public final class GunPractice {
     }
 
     static void sight(ServerPlayer p) {
-        if (!p.isShiftKeyDown() || !FieldShots.ntgl()
+        if (!p.isShiftKeyDown()
                 || !(has(p,"gunnery.windage") || Stance.crouchingFor(p) >= 20)) return;
         var gun = p.getMainHandItem();
-        if (!NtglPerks.weapon(gun)) return;
+        if (!Firearms.supported(gun)) return;
         var eye = p.getEyePosition();
         var aim = p.getLookAngle();
         var area = p.getBoundingBox().expandTowards(aim.scale(64)).inflate(4);
@@ -77,7 +77,7 @@ public final class GunPractice {
                 && m.getEyePosition().subtract(eye).normalize().dot(aim) > .995 && p.hasLineOfSight(m));
         var foe = targets.stream().min(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(p))).orElse(null);
         if (foe == null) return;
-        double speed = NtglPerks.shotSpeed(p,gun);
+        double speed = Firearms.shotSpeed(p,gun);
         if (speed <= .01) return;
         var centre = foe.getBoundingBox().getCenter();
         var marker = centre.add(foe.getDeltaMovement().multiply(1,0,1).scale(Math.min(20,eye.distanceTo(centre)/speed)));

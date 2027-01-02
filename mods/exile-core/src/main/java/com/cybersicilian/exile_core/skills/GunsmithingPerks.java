@@ -1,8 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
 import com.cybersicilian.exile_core.compat.guns.NtglPerks;
-import com.cybersicilian.exile_core.compat.guns.NtglChamber;
-import com.cybersicilian.exile_core.compat.guns.NtglGunsmithing;
+import com.cybersicilian.exile_core.compat.guns.Firearms;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import java.util.function.Predicate;
 import java.util.function.Consumer;
@@ -73,11 +72,7 @@ public final class GunsmithingPerks {
     public static boolean checked(ItemStack gun) { return marked(gun,"tested"); }
 
     static boolean supported(ItemStack gun) {
-        return FieldShots.ntgl() && CombatEvents.isGun(gun) && NtglPerks.weapon(gun);
-    }
-
-    static boolean ordinary(ItemStack gun) {
-        return supported(gun) && NtglChamber.ordinary(gun);
+        return Firearms.supported(gun);
     }
 
     static boolean inspect(PerkAction c) {
@@ -90,20 +85,22 @@ public final class GunsmithingPerks {
         if (FieldShots.primed(gun)) info.add("Primed");
         var settings = tag(gun);
         if (settings.getBoolean(CLOCKWORK_KEY)) info.add(settings.getInt(WIND)+" turns");
-        if (settings.getBoolean(TWIN_KEY)) info.add("Volley");
+        if (settings.contains(TWIN_KEY)) info.add(settings.getBoolean(TWIN_KEY) ? "Volley" : "Single");
+        if (settings.getBoolean(MANY_LOCK_KEY)) info.add("Many Lock");
+        if (settings.getBoolean(AlongsidePerks.SAFETY)) info.add("Safety Catch");
         if (settings.contains(CHOKE_KEY)) info.add(settings.getString(CHOKE_KEY));
         if (settings.contains(LOAD_KEY)) info.add(settings.getString(LOAD_KEY));
         if (settings.contains(METAL_KEY)) info.add(settings.getString(METAL_KEY));
         if (settings.contains(COATED_KEY)) info.add("Coated");
         if (settings.contains(RESONANT_KEY)) info.add(settings.getString(RESONANT_KEY));
-        info.add(NtglChamber.contents(c.p,gun));
+        info.add(Firearms.contents(c.p,gun));
         return c.say(info.toString());
     }
 
     static boolean dryFire(PerkAction c) {
         var gun = c.h;
         boolean worn = gun.isDamageableItem() && gun.getDamageValue() >= gun.getMaxDamage();
-        boolean wet = NtglGunsmithing.wetRisk(c.p,gun);
+        boolean wet = Firearms.wetRisk(c.p,gun);
         boolean rough = roughLock.test(gun);
         boolean dirty = marked(gun,"jam");
         if (!worn && rough) mark(gun,"tested","1");
@@ -178,7 +175,7 @@ public final class GunsmithingPerks {
 
         // 1. Choke Bore: sneak-use a firearm on an anvil/bench to toggle tight vs wide choke
         if (!allowed(p,pos) || com.cybersicilian.exile_core.lockpick.Locks.keepsOut(level,pos,p)) return;
-        if (ordinary(held) && name(held).equals("shotgun") && isGunBench(state) && ExileSkills.has(p, CHOKE_BORE)) {
+        if (supported(held) && (name(held).equals("shotgun") || name(held).equals("blunderbuss")) && isGunBench(state) && ExileSkills.has(p, CHOKE_BORE)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.SUCCESS);
             String mode = toggleChoke(held);
@@ -232,17 +229,17 @@ public final class GunsmithingPerks {
                 || !NicheActs.real(p) || !e.getSlot().allowModification(p)) return;
         var gun = e.getStackedOnItem();
         var mat = e.getCarriedItem();
-        if (!HandCosts.stock(mat) || !HandCosts.stock(gun) || !ordinary(gun) || gun.getCount() != 1
+        if (!HandCosts.stock(mat) || !HandCosts.stock(gun) || !supported(gun) || gun.getCount() != 1
                 || com.cybersicilian.exile_core.gear.BrokenGear.isBroken(gun)) return;
         var settings = tag(gun);
         String key;
         if ((mat.is(Tags.Items.INGOTS_IRON) || name(mat).equals("gun_barrel"))
-                && !settings.contains(TWIN_KEY) && NtglChamber.canTwin(p,gun)) {
+                && !settings.contains(TWIN_KEY) && Firearms.canTwin(p,gun)) {
             key = TWIN_KEY;
         } else if (isClockworkPart(mat) && !settings.contains(CLOCKWORK_KEY)) {
             key = CLOCKWORK_KEY;
         } else if (mat.is(Items.FLINT_AND_STEEL) && !com.cybersicilian.exile_core.gear.BrokenGear.isBroken(mat)
-                && !settings.contains(MANY_LOCK_KEY) && NtglChamber.multiple(p,gun)) {
+                && !settings.contains(MANY_LOCK_KEY) && Firearms.multiple(p,gun)) {
             key = MANY_LOCK_KEY;
         } else if (mat.is(Items.GUNPOWDER) && !marked(mat,"corned")) {
             var load = cycleLoad(gun);
@@ -257,6 +254,7 @@ public final class GunsmithingPerks {
         if (LOAD_KEY.equals(key)) HandCosts.reagent(p, mat, LOADS);
         else mat.consume(1, p);
         e.getSlot().setChanged();
+        if (!LOAD_KEY.equals(key)) ExileXp.awardFirst(p,Skill.GUNSMITHING,6,"fit:"+key+":"+name(gun));
         sound(p,SoundEvents.ANVIL_USE,1.1f);
     }
 
@@ -269,22 +267,22 @@ public final class GunsmithingPerks {
         add("gunsmithing.swivel_mount", "a long gun and a wall, fence, boat or cart", "Brace the gun on the support. Stay within three blocks or ride the same vehicle for steadier shots. Repeat to release.",
                 GunsmithShots::canBrace,GunsmithShots::brace);
         recipe("gunsmithing.twin_barrel", "a repeating gun and an iron ingot or spare barrel", "Right-click the gun with the fitting in your pack. Switch between singles and pairs. A pair spends two rounds.",
-                c -> ordinary(c.h) && tag(c.h).contains(TWIN_KEY), c -> {
+                c -> supported(c.h) && tag(c.h).contains(TWIN_KEY), c -> {
                     boolean paired = !tag(c.h).getBoolean(TWIN_KEY);
                     CustomData.update(DataComponents.CUSTOM_DATA,c.h,t -> t.putBoolean(TWIN_KEY,paired));
                     return c.say(paired ? "Volley" : "Single");
                 });
         recipe("gunsmithing.clockwork_feed", "a gun fitted with a clock and matching ammunition", "Right-click the gun with a clock in your pack. Each turn stores one top-up, up to three. With practice one turn fills the spring.",
-                c -> ordinary(c.h) && tag(c.h).getBoolean(CLOCKWORK_KEY) && tag(c.h).getInt(WIND) < 3, c -> {
+                c -> supported(c.h) && tag(c.h).getBoolean(CLOCKWORK_KEY) && tag(c.h).getInt(WIND) < 3, c -> {
                     int turns = turns(tag(c.h).getInt(WIND), has(c.p, CLOCKWORK_FEED));
                     CustomData.update(DataComponents.CUSTOM_DATA, c.h, t -> t.putInt(WIND, turns));
                     return c.say("Wound · " + turns);
                 });
         recipe("gunsmithing.many_lock", "a two-ammo gun, flint and steel and a different round off hand", "Right-click the gun with flint and steel in your pack. With at most one round loaded, exchange it for the other type in your off hand.",
-                c -> ordinary(c.h) && tag(c.h).getBoolean(MANY_LOCK_KEY) && NtglChamber.canSwap(c.p,c.h,c.o),
-                c -> NtglChamber.swap(c.p,c.h,c.o));
+                c -> supported(c.h) && tag(c.h).getBoolean(MANY_LOCK_KEY) && Firearms.canSwap(c.p,c.h,c.o),
+                c -> Firearms.swap(c.p,c.h,c.o));
         recipe("gunsmithing.paper_cartridges", "a gun, a matching round off hand and paper in your pack", "Spend one paper to chamber the round immediately. A wrapped cartridge needs no extra paper.",
-                c -> ordinary(c.h) && NtglChamber.canWrap(c.p,c.h,c.o), c -> NtglChamber.wrap(c.p,c.h,c.o));
+                c -> supported(c.h) && Firearms.canWrap(c.p,c.h,c.o), c -> Firearms.wrap(c.p,c.h,c.o));
         recipe("gunsmithing.metal_rounds", "a loaded gun and an iron, copper, gold, silver, lead or steel ingot", "Tip the next shot with the off-hand ingot. Iron slows, copper adds damage, gold reveals, silver hurts undead, lead pushes and steel weakens.",
                 GunsmithShots::canTip,GunsmithShots::tip);
         recipe("gunsmithing.coated_rounds", "a loaded gun and a potion off hand", "Dose your next projectile with one potion. The first enemy hit receives its effects. You keep the empty bottle.",

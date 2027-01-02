@@ -243,7 +243,7 @@
       "rows": [
         {"family": "guns", "from": [1], "mod": "^irons_artifice$", "item": "(_mod|_modifier)$"}
       ],
-      "keys": {"skill": "smithing", "from_rows": true}
+      "keys": {"skill": "gunsmithing", "from_rows": true}
     },
     {
       "id": "copycats",

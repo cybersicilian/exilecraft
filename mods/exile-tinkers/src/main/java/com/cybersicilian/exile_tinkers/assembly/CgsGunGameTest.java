@@ -2,6 +2,8 @@ package com.cybersicilian.exile_tinkers.assembly;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile_core.compat.guns.Firearms;
+import com.cybersicilian.exile_core.crafting.RecipeSkills;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.CombatEvents;
 import com.cybersicilian.exile_tinkers.gunsmith.GunPlans;
@@ -94,6 +96,48 @@ public final class CgsGunGameTest {
             return;
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void gunTradeAndChambers(GameTestHelper helper) {
+        for (String recipe : List.of("cgs:sequenced_assembly/round_gatling", "irons_artifice:bullet_from_lead",
+                "irons_artifice:bayonet_attachment_modifier", "exile_tinkers:gun_perk/silver_round")) {
+            var rule = RecipeSkills.INSTANCE.rule(ResourceLocation.parse(recipe));
+            helper.assertTrue(rule!=null && rule.skill()==Skill.GUNSMITHING, "Wrong trade for "+recipe);
+        }
+        helper.assertTrue(!Firearms.supported(new ItemStack(Items.BOW)), "Bow treated as a firearm");
+        if (!ModList.get().isLoaded("irons_artifice") && !ModList.get().isLoaded("cgs")) {
+            helper.succeed();
+            return;
+        }
+        var smith = com.cybersicilian.exile_core.api.MockPlayers.join(helper,"gun_trade");
+        try {
+            var plans = GunPlans.INSTANCE.specs();
+            helper.assertTrue(!plans.isEmpty(), "No gun plans loaded");
+            for (var plan : plans) {
+                var gun = new ItemStack(plan.output());
+                var id = BuiltInRegistries.ITEM.getKey(plan.output());
+                helper.assertTrue(Firearms.supported(gun), "No firearm adapter for "+id);
+                helper.assertTrue(!Firearms.contents(smith,gun).isEmpty(), "Inspection missing for "+id);
+                helper.assertFalse(Firearms.canWrap(smith,gun,new ItemStack(Items.DIRT)), "Invalid ammo for "+id);
+                if (!id.getNamespace().equals("irons_artifice")) continue;
+                boolean revolver = List.of("six_shooter","blackpowder_revolver").contains(id.getPath());
+                helper.assertTrue(Firearms.sidearm(gun)==(revolver || id.getPath().equals("flintlock")), "Sidearm: "+id);
+                var round = new ItemStack(item("irons_artifice:bullet"),2);
+                net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                        round,t -> t.putBoolean(com.cybersicilian.exile_core.skills.GunsmithingPerks.PAPER_KEY,true));
+                helper.assertTrue(Firearms.wrap(smith,gun,round) && Firearms.loaded(smith,gun), "Chamber: "+id);
+                if (revolver) {
+                    helper.assertTrue(Firearms.wrap(smith,gun,round) && Firearms.canFan(smith,gun), "Fan: "+id);
+                    helper.assertTrue(Firearms.unload(smith,gun), "Second round: "+id);
+                }
+                helper.assertTrue(Firearms.unload(smith,gun) && !Firearms.loaded(smith,gun), "Unload: "+id);
+                helper.assertFalse(Firearms.unload(smith,gun), "Empty chamber returned ammunition: "+id);
+            }
+            helper.succeed();
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(smith);
+        }
     }
 
     /** Cover every loaded plan and the shooter-only source used by NTGL after a slot change. */

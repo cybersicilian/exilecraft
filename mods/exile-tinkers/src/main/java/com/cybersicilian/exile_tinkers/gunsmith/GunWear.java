@@ -64,6 +64,7 @@ public final class GunWear {
                 shots, shooter.getRandom().nextDouble())) {
             return false;
         }
+        if (gun.getDamageValue() < shots) com.cybersicilian.exile_core.skills.FieldShots.jam(gun);
         level.playSound(null, shooter.getX(), shooter.getY(), shooter.getZ(), SoundEvents.DISPENSER_FAIL,
                 SoundSource.PLAYERS, 0.8F, 1.6F);
         level.sendParticles(ParticleTypes.SMOKE, shooter.getX(), shooter.getEyeY() - 0.3, shooter.getZ(), 4,

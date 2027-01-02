@@ -64,6 +64,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2027-01-02 — [Gunnery and Gunsmithing](https://github.com/cybersicilian/exilecraft/issues/3838). Both gun families use shared perk and chamber checks. NTGL retains the round on player damage. Forge, carving, gun recipes and repairs train Gunsmithing. Seven focused checks and 27-source type analysis passed. Unbuilt. Next approved combined run should exercise gunTradeAndChambers, gunDamageAfterSwappingToBow, paired fire, fan, launcher splash and paid rounds on both adapters.
+
 2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Combined private candidate ~/Documents/Codex/2027-01-02/goal-exilecraft-guns-should-be-harder/outputs/Exilecraft-0.1.0-alpha.20270101.10.2.mrpack SHA-256 278bbbf53b5bfad8de6384d45fa5b6f568339f04b1e4ecdcf3a869e97c879233. All 16 changed Java sources from 05db29f73 to ff01c849f compiled together on Java 21. Gun workshop, material models, backpack counts, reloads, 85 px welcomes and quantitative Chemistry included. Verified 173 stock entries, seven offline tests and 378 external mod hashes. [#3889](https://github.com/cybersicilian/exilecraft/issues/3889) still holds release. Raw audit bd2f1978c found four unbalanced Create outcomes, three invalid JSON resources and unresolved or unsupported inputs. Raw recipes are incomplete evidence. Run quantifiedRegistry and check.py, check both tooltip modes and paired play before signoff. Seattle .10.1 remains held under [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
 
 2027-01-02 · [Nightly .10.2 #3838](https://github.com/cybersicilian/exilecraft/issues/3838) — Prior private candidate includes the gun workshop changes from f85547893, first-person material models, pack counts, reload clips and 85 px welcomes. Forge barrel and lock on the anvil, carve the stock, any grade. Bench lean affects grade only. Incremental Java 21 repack of 05db29f73, excluding the later separate chemistry work (851540747), only exile_core.jar and exile_tinkers.jar changed. Archive checked. Client and GameTests pending. ~/Documents/Codex/2027-01-02/goal-exilecraft-guns-should-be-harder/work/rollback-30184dc15.mrpack SHA-256 30184dc15fbebcc99cae23ff38505746fd28e9a22247c1845f2a47b1a0094bed. Seattle .10.1 held [#3894](https://github.com/cybersicilian/exilecraft/issues/3894).
@@ -611,6 +613,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Deltas
 
+- **2027-01-02 11:44 MST** · me · `h-2b04e2` — Gunnery and Gunsmithing across both firearm families (#3838). **Next:** Next approved pack run: gunTradeAndChambers and gunDamageAfterSwappingToBow, paired shots, fan, coatings, safety and splash.
 - **2027-01-02 11:48 MST** · me · `h-9cfa7b` — 0.10.2 source bd2f1978c guards publication and permits implicit losses (#3889 #3838). **Next:** Complete count coverage and surplus remediation.
 
 - **2027-01-02 11:41 MST** · me · `h-3a371f` — Expanded #3889 release hold. **Next:** Use tools/chemistry/README.md.

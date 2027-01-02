@@ -192,6 +192,8 @@ public class ViseBlockEntity extends BlockEntity implements com.cybersicilian.ex
     public boolean strike(ServerPlayer player) {
         if (GunWear.mends(clamped, laid)) {   // a worn gun and its barrel's metal: the bore is dressed (#491)
             GunWear.mend(clamped);
+            ExileXp.awardFirst(player, Skill.GUNSMITHING, XP_PER_SEAT,
+                    "mend:" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(clamped.getItem()));
             Beats.beat(player, WorkBeat.STRIKE, "smithy");   // the body's beat (#2884)
             laid = ItemStack.EMPTY;
             level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.0F);

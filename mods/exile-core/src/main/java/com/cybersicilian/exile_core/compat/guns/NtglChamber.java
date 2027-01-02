@@ -34,10 +34,7 @@ public final class NtglChamber {
     }
 
     public static boolean ordinary(ItemStack gun) {
-        return !gun.is(NtglPerks.LAUNCHERS) && switch (BuiltInRegistries.ITEM.getKey(gun.getItem()).getPath()) {
-            case "flintlock","revolver","gatling","shotgun","nailgun" -> true;
-            default -> false;
-        };
+        return com.cybersicilian.exile_core.event.CombatEvents.isGun(gun) && NtglPerks.weapon(gun);
     }
 
     private static boolean single(AmmoHolder holder, ItemStack round) {
@@ -97,20 +94,15 @@ public final class NtglChamber {
                 && WeaponStateHelper.getAmmoCount(d)>=0;
     }
 
-    private static boolean wrapped(ItemStack round) {
-        return round.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag()
-                .getBoolean(GunsmithingPerks.PAPER_KEY) || BuiltInRegistries.ITEM.getKey(round.getItem()).getPath().startsWith("paper_");
-    }
-
     public static boolean canWrap(ServerPlayer p,ItemStack gun,ItemStack round) {
         var d = data(p,gun);
         return room(d) && single(WeaponStateHelper.getCurrentAmmo(d),round)
-                && (wrapped(round) || p.getInventory().items.stream().anyMatch(RoleMaterials::blankSheet));
+                && (Firearms.wrapped(round) || p.getInventory().items.stream().anyMatch(RoleMaterials::blankSheet));
     }
 
     public static boolean wrap(ServerPlayer p,ItemStack gun,ItemStack round) {
         if (!canWrap(p,gun,round)) return false;
-        if (!wrapped(round)) {
+        if (!Firearms.wrapped(round)) {
             var paper=p.getInventory().items.stream().filter(RoleMaterials::blankSheet).findFirst().orElse(ItemStack.EMPTY);
             if (paper.isEmpty()) return false;
             paper.consume(1,p);

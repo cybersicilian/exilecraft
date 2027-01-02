@@ -227,7 +227,9 @@ public class CarvingBlockEntity extends BlockEntity implements ScenePose, WorkPr
         if (!player.getInventory().add(part)) {
             player.drop(part, false);
         }
-        ExileXp.awardFirst(player, medium.skill(), XP_PER_CARVING,
+        var trade = chosen.result() == Gunsmith.STOCK.get()
+                ? com.cybersicilian.exile.rules.Skill.GUNSMITHING : medium.skill();
+        ExileXp.awardFirst(player, trade, XP_PER_CARVING,
                 medium.id() + ":" + BuiltInRegistries.ITEM.getKey(chosen.result()));
     }
 

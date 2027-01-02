@@ -22,7 +22,6 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
  *       for a moment.</li>
  *   <li><b>Crippling Shot</b>: a round that strikes the lowest {@link #LEG_SHARE} of the body drops it to a crawl.</li>
  * </ul>
- * The rest of the skill (launchers, sights, rests, ammo) waits in perk_status/deferred.json.
  */
 public final class GunneryPerks {
     public static final String POINT_BLANK = "gunnery.point_blank", CRIPPLING_SHOT = "gunnery.crippling_shot";
@@ -43,7 +42,7 @@ public final class GunneryPerks {
 
     /** The player behind a Gunnery shot, or null. */
     private static ServerPlayer gunner(DamageSource source) {
-        if (source.getDirectEntity() == null || !(source.getEntity() instanceof ServerPlayer p) || source.getDirectEntity() == p
+        if (!(source.getEntity() instanceof ServerPlayer p)
                 || !NicheActs.real(p)) return null;   // NTGL rounds are plain entities: skillFor reads their tag
         return CombatEvents.skillFor(source, p) == Skill.GUNNERY ? p : null;
     }
@@ -51,7 +50,7 @@ public final class GunneryPerks {
     private static void onHurt(LivingDamageEvent.Post e) {
         ServerPlayer p = gunner(e.getSource());
         LivingEntity target = e.getEntity();
-        if (p == null || target == p || e.getNewDamage() <= 0) return;
+        if (p == null || target == p || e.getNewDamage() <= 0 || p.isAlliedTo(target) || SentinelPerks.ally(p,target)) return;
         if (ExileSkills.has(p, POINT_BLANK) && p.distanceTo(target) <= ARM) {
             target.knockback(STAGGER_PUSH, p.getX() - target.getX(), p.getZ() - target.getZ());
             target.hurtMarked = true;
@@ -60,7 +59,8 @@ public final class GunneryPerks {
             if (target.level() instanceof ServerLevel level)
                 level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY(0.6), target.getZ(), 1, 0, 0, 0, 0);
         }
-        if (ExileSkills.has(p, CRIPPLING_SHOT) && e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.Entity shot
+        var shot = e.getSource().getDirectEntity();
+        if (ExileSkills.has(p, CRIPPLING_SHOT) && shot != null && shot != p
                 && shot.getY() <= target.getY() + LEG_SHARE * target.getBbHeight()) {
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, CRAWL_TICKS, CRAWL_LEVEL), p);
         }
