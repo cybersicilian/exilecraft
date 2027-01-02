@@ -42,3 +42,9 @@ Quantities are game units. Weathering preserves the copper substrate, wax splits
 For more than 256 combinations the audit checks the greatest possible surplus separately for each element. The cost of an ingredient is its full bill minus the container returned by that choice. Each slot can independently minimize this cost. Taking every possible drop gives the largest output since quantities are positive. This covers elements found only in returns. The reported indices identify distinct worst cases, not positions in the exhaustive list.
 
 Only use this reduction for independent choices with fixed results. Correlated inputs or mutually exclusive rolls need provider-specific handling. Every choice needs a nonempty bill, even if it never minimizes cost. Proposal generation still requires exhaustive branches and retains its size limit.
+
+## Mixed Fibre Stock
+
+Each vanilla plank retains the same cellulose budget. Cherry and bamboo retain four units of nitrogen per board. Crimson and warped tissue retain eight nitrogen and two sulfur. These are modeled game quantities. Species-specific products keep these additions in proportion to their wood content. Generic sticks, tools and workstations retain only the common fibre from the plank input. Other components contribute separately.
+
+Two bamboo stalks can supply one stick. Nine stalks form a block, which can supply two planks after stripping and trimming. The full registry still needs to verify modded cuts, recycling and plank alternatives.

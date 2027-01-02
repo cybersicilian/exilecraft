@@ -3868,6 +3868,13 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:airy_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
+  },
   "chipped:airy_dark_oak_trapdoor": {
     "C": "1152",
     "H": "1920",
@@ -3892,6 +3899,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:airy_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:amethyst_block_bricks": {
     "Si": "4096",
@@ -4458,6 +4472,24 @@
     "H": "4480",
     "O": "2240"
   },
+  "chipped:bamboo_planks_fine_mosaic": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:bamboo_planks_panel": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:bamboo_planks_shavings": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:barbed_iron_bars": {
     "Fe": "1024/3"
   },
@@ -4690,6 +4722,18 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:barred_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:barred_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:barred_birch_door": {
     "C": "768",
     "H": "1280",
@@ -4699,6 +4743,32 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:barred_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:barred_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:barred_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "chipped:barred_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:barred_dark_oak_door": {
     "C": "768",
@@ -4750,6 +4820,20 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:barred_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "chipped:barred_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
+  },
   "chipped:basalt_bricks": {
     "Si": "1280",
     "O": "4096",
@@ -4800,10 +4884,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:basket_woven_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:basket_woven_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:basket_woven_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:basket_woven_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:basket_woven_dark_oak_planks": {
     "C": "384",
@@ -4830,15 +4933,41 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:basket_woven_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:beach_acacia_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
   },
+  "chipped:beach_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:beach_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:beach_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:beach_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:beach_dark_oak_door": {
     "C": "768",
@@ -4859,6 +4988,13 @@
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:beach_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:big_lantern": {
     "Fe": "8192/9",
@@ -5568,10 +5704,29 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:boarded_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:boarded_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:boarded_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:boarded_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:boarded_dark_oak_door": {
     "C": "768",
@@ -5592,6 +5747,13 @@
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:boarded_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:bolted_black_concrete": {
     "Si": "1152",
@@ -5983,10 +6145,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:boxed_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:boxed_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:boxed_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:boxed_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:boxed_dark_oak_planks": {
     "C": "384",
@@ -6013,15 +6194,41 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:boxed_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:brick_bond_acacia_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
   },
+  "chipped:brick_bond_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:brick_bond_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:brick_bond_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:brick_bond_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:brick_bond_dark_oak_planks": {
     "C": "384",
@@ -6047,6 +6254,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:brick_bond_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:brick_bordered_amethyst_block": {
     "Si": "4096",
@@ -6344,10 +6558,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:bricky_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:bricky_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:bricky_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:bricky_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:bricky_dark_oak_planks": {
     "C": "384",
@@ -6373,6 +6606,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:bricky_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:broken_cobweb": {
     "N": "144",
@@ -6511,6 +6751,19 @@
     "C": "960",
     "O": "1088",
     "S": "224"
+  },
+  "chipped:bundled_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "chipped:bundled_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:bundled_cyan_carpet": {
     "N": "128/3",
@@ -6690,6 +6943,13 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "chipped:bundled_warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:bundled_white_carpet": {
     "N": "128/3",
@@ -7075,6 +7335,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:carved_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:carved_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:carved_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -7100,6 +7373,13 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:carved_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:carved_tuff": {
     "Si": "1280",
     "O": "3584",
@@ -7115,6 +7395,19 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "chipped:center_cut_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "chipped:center_cut_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:center_cut_dark_oak_log": {
     "C": "2400",
@@ -7140,6 +7433,13 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "chipped:center_cut_warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:centered_mud": {
     "Si": "128",
@@ -7187,6 +7487,12 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:checkered_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:checkered_basalt_tiles": {
     "Si": "1280",
     "O": "4096",
@@ -7227,6 +7533,12 @@
     "C": "1024",
     "O": "3072"
   },
+  "chipped:checkered_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:checkered_clay_tiles": {
     "Al": "1024",
     "Si": "1024",
@@ -7242,6 +7554,13 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:checkered_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:checkered_crying_obsidian_tiles": {
     "Si": "2048",
@@ -7439,6 +7758,31 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:checkered_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
+  },
+  "chipped:cherry_planks_mosaic": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:cherry_planks_panel": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:cherry_planks_shavings": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:chipped_diamond_block": {
     "C": "589824"
   },
@@ -7464,6 +7808,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:chipped_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:chipped_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:chipped_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -7488,6 +7845,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:chipped_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:chipped_waxed_copper_block": {
     "C": "736",
@@ -7861,10 +8225,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:classic_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:classic_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:classic_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:classic_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:classic_dark_oak_trapdoor": {
     "C": "1152",
@@ -7886,15 +8269,41 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:classic_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
+  },
   "chipped:classic_windowed_acacia_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
   },
+  "chipped:classic_windowed_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:classic_windowed_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:classic_windowed_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:classic_windowed_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:classic_windowed_dark_oak_trapdoor": {
     "C": "1152",
@@ -7920,6 +8329,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:classic_windowed_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:clay_bricks": {
     "Al": "1024",
@@ -8256,10 +8672,29 @@
     "O": "2448",
     "S": "504"
   },
+  "chipped:cobweb_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:cobweb_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:cobweb_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:cobweb_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:cobweb_dark_oak_trapdoor": {
     "C": "1152",
@@ -8293,6 +8728,13 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:cobweb_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
+  },
   "chipped:copper_barrel": {
     "C": "2688",
     "H": "4480",
@@ -8302,6 +8744,12 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:cornered_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
   },
   "chipped:cornered_birch_planks": {
     "C": "384",
@@ -8349,6 +8797,19 @@
     "C": "960",
     "O": "1088",
     "S": "224"
+  },
+  "chipped:cornered_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:cornered_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:cornered_cyan_carpet": {
     "N": "128/3",
@@ -8528,6 +8989,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:cornered_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:cornered_white_carpet": {
     "N": "128/3",
@@ -9498,10 +9966,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:crated_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:crated_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:crated_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:crated_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:crated_dark_oak_planks": {
     "C": "384",
@@ -9527,6 +10014,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:crated_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:creeper_amethyst_block_carving": {
     "Si": "4096",
@@ -9895,6 +10389,27 @@
     "H": "4480",
     "O": "2240"
   },
+  "chipped:crimson_planks_mosaic": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "chipped:crimson_planks_panel": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "chipped:crimson_planks_shavings": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:crimson_redstone_torch": {
     "Hg": "128",
     "S": "128",
@@ -10152,10 +10667,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:cross_laced_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:cross_laced_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:cross_laced_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:cross_laced_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:cross_laced_dark_oak_planks": {
     "C": "384",
@@ -10182,6 +10716,13 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:cross_laced_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:crossbolted_iron_bars": {
     "Fe": "1024/3"
   },
@@ -10189,6 +10730,12 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:crossed_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
   },
   "chipped:crossed_birch_planks": {
     "C": "384",
@@ -10209,6 +10756,19 @@
     "Al": "1024",
     "Si": "1024",
     "O": "4096"
+  },
+  "chipped:crossed_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:crossed_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:crossed_cyan_terracotta": {
     "Al": "1024",
@@ -10297,6 +10857,13 @@
     "Al": "1024",
     "Si": "1024",
     "O": "4096"
+  },
+  "chipped:crossed_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:crossed_white_terracotta": {
     "Al": "1024",
@@ -10404,6 +10971,13 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:crying_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:crying_crying_obsidian": {
     "Si": "2048",
@@ -11868,6 +12442,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:d_sign_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:d_sign_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:d_sign_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -11893,6 +12480,13 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:d_sign_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:damaged_acacia_log": {
     "C": "2400",
     "H": "4000",
@@ -11902,6 +12496,19 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "chipped:damaged_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "chipped:damaged_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:damaged_dark_oak_log": {
     "C": "2400",
@@ -11927,6 +12534,13 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "chipped:damaged_warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:dark_blue_paper_lantern": {
     "Fe": "8192/9",
@@ -12205,10 +12819,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:detailed_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:detailed_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:detailed_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:detailed_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:detailed_dark_oak_planks": {
     "C": "384",
@@ -12235,15 +12868,41 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:detailed_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:diagonal_acacia_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
   },
+  "chipped:diagonal_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:diagonal_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:diagonal_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:diagonal_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:diagonal_dark_oak_planks": {
     "C": "384",
@@ -12270,10 +12929,23 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:diagonal_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:diamond_acacia_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:diamond_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
   },
   "chipped:diamond_birch_planks": {
     "C": "384",
@@ -12282,6 +12954,19 @@
   },
   "chipped:diamond_block_panels": {
     "C": "589824"
+  },
+  "chipped:diamond_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:diamond_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:diamond_dark_oak_planks": {
     "C": "384",
@@ -12334,6 +13019,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:diamond_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:diorite_bricks": {
     "Si": "2304",
@@ -12426,10 +13118,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:distorted_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:distorted_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:distorted_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:distorted_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:distorted_dark_oak_trapdoor": {
     "C": "1152",
@@ -12462,10 +13173,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:double_herringbone_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:double_herringbone_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:double_herringbone_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:double_herringbone_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:double_herringbone_dark_oak_planks": {
     "C": "384",
@@ -12491,6 +13221,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:double_herringbone_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:double_inlayed_glowstone": {
     "Ca": "640",
@@ -12562,10 +13299,29 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:dual_paneled_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:dual_paneled_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:dual_paneled_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:dual_paneled_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:dual_paneled_dark_oak_door": {
     "C": "768",
@@ -12591,6 +13347,13 @@
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:dual_paneled_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:duh_amethyst_block": {
     "Si": "4096",
@@ -12869,6 +13632,19 @@
     "H": "4000",
     "O": "2000"
   },
+  "chipped:edge_cut_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "chipped:edge_cut_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
   "chipped:edge_cut_dark_oak_log": {
     "C": "2400",
     "H": "4000",
@@ -12893,6 +13669,13 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "chipped:edge_cut_warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:edged_amethyst_block_bricks": {
     "Si": "4096",
@@ -13172,6 +13955,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:edged_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:edged_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:edged_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -13196,6 +13992,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:edged_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:edged_tuff_bricks": {
     "Si": "1280",
@@ -13258,10 +14061,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:enclosed_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:enclosed_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:enclosed_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:enclosed_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:enclosed_dark_oak_planks": {
     "C": "384",
@@ -13287,6 +14109,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:enclosed_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:end_stone_bricks": {
     "Si": "1280",
@@ -14154,6 +14983,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:f_sign_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:f_sign_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:f_sign_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -14179,10 +15021,23 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:f_sign_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:fancy_acacia_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:fancy_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
   },
   "chipped:fancy_birch_trapdoor": {
     "C": "1152",
@@ -14213,6 +15068,12 @@
     "Si": "256",
     "O": "512"
   },
+  "chipped:fancy_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:fancy_chiseled_mud": {
     "Si": "128",
     "O": "512",
@@ -14239,6 +15100,13 @@
     "N": "32",
     "P": "16",
     "K": "16"
+  },
+  "chipped:fancy_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:fancy_cyan_stained_glass": {
     "Si": "1024",
@@ -14458,6 +15326,12 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:fine_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:fine_basalt_pillar": {
     "Si": "1280",
     "O": "4096",
@@ -14498,6 +15372,12 @@
     "C": "1024",
     "O": "3072"
   },
+  "chipped:fine_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:fine_clay_pillar": {
     "Al": "1024",
     "Si": "1024",
@@ -14513,6 +15393,13 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:fine_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:fine_crying_obsidian_pillar": {
     "Si": "2048",
@@ -14743,10 +15630,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:fine_vertical_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:fine_vertical_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:fine_vertical_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:fine_vertical_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:fine_vertical_dark_oak_planks": {
     "C": "384",
@@ -14773,6 +15679,20 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:fine_vertical_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "chipped:fine_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:firewood_acacia_log": {
     "C": "2400",
     "H": "4000",
@@ -14782,6 +15702,19 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "chipped:firewood_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "chipped:firewood_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:firewood_dark_oak_log": {
     "C": "2400",
@@ -14807,6 +15740,13 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "chipped:firewood_warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:fish_barrel": {
     "C": "2688",
@@ -15052,6 +15992,12 @@
     "H": "4000",
     "O": "2000"
   },
+  "chipped:flowering_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
   "chipped:flowering_dark_oak_log": {
     "C": "2400",
     "H": "4000",
@@ -15082,10 +16028,29 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:fortified_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:fortified_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:fortified_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:fortified_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:fortified_dark_oak_door": {
     "C": "768",
@@ -15112,6 +16077,13 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:fortified_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
   "chipped:fractured_bone_block": {
     "Ca": "1440",
     "P": "864",
@@ -15125,10 +16097,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:framed_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:framed_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:framed_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:framed_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:framed_dark_oak_planks": {
     "C": "384",
@@ -15160,6 +16151,13 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:framed_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:fruit_barrel": {
     "C": "2688",
     "H": "4480",
@@ -15170,10 +16168,29 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:gated_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:gated_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:gated_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:gated_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:gated_dark_oak_door": {
     "C": "768",
@@ -15199,6 +16216,13 @@
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:gated_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:gilded_barrel": {
     "C": "2688",
@@ -15479,10 +16503,29 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:glass_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:glass_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:glass_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:glass_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:glass_dark_oak_door": {
     "C": "768",
@@ -15509,10 +16552,31 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:glass_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "chipped:glittering_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
   "chipped:glow_torch": {
     "C": "304",
     "H": "80",
     "O": "40"
+  },
+  "chipped:glowing_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:glowing_lodestone_side": {
     "Ca": "640",
@@ -15537,10 +16601,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:golden_barred_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:golden_barred_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:golden_barred_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:golden_barred_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:golden_barred_dark_oak_trapdoor": {
     "C": "1152",
@@ -15566,6 +16649,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:golden_barred_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:granite_bricks": {
     "Si": "3328",
@@ -16352,6 +17442,18 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:heavy_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:heavy_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:heavy_birch_door": {
     "C": "768",
     "H": "1280",
@@ -16361,6 +17463,32 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:heavy_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:heavy_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:heavy_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "chipped:heavy_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:heavy_dark_oak_door": {
     "C": "768",
@@ -16407,15 +17535,48 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:heavy_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "chipped:heavy_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
+  },
   "chipped:herringbone_acacia_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
   },
+  "chipped:herringbone_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:herringbone_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:herringbone_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:herringbone_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:herringbone_dark_oak_planks": {
     "C": "384",
@@ -16442,15 +17603,41 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:herringbone_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:hewn_acacia_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
   },
+  "chipped:hewn_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:hewn_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:hewn_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:hewn_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:hewn_dark_oak_planks": {
     "C": "384",
@@ -16476,6 +17663,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:hewn_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:hexagonical_black_glazed_terracotta": {
     "Al": "1024",
@@ -16700,6 +17894,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:i_sign_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:i_sign_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:i_sign_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -16724,6 +17931,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:i_sign_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:ice_bricks": {
     "H": "2000",
@@ -17359,10 +18573,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:iron_barred_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:iron_barred_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:iron_barred_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:iron_barred_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:iron_barred_dark_oak_trapdoor": {
     "C": "1152",
@@ -17388,6 +18621,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:iron_barred_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:iron_barrel": {
     "C": "2688",
@@ -17446,6 +18686,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:k_sign_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:k_sign_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:k_sign_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -17470,6 +18723,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:k_sign_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:kelp_sand": {
     "Si": "1024",
@@ -17736,6 +18996,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:knotted_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:knotted_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:knotted_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -17761,6 +19034,13 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:knotted_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:l_sign_stripped_acacia_log": {
     "C": "2352",
     "H": "3920",
@@ -17770,6 +19050,19 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:l_sign_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:l_sign_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:l_sign_stripped_dark_oak_log": {
     "C": "2352",
@@ -17796,15 +19089,41 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:l_sign_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:laced_acacia_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
   },
+  "chipped:laced_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:laced_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:laced_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:laced_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:laced_dark_oak_planks": {
     "C": "384",
@@ -17830,6 +19149,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:laced_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:lapis_block_bricks": {
     "Na": "3456",
@@ -18372,6 +19698,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:layered_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:layered_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:layered_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -18391,6 +19730,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:layered_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:layered_terracotta": {
     "Al": "1024",
@@ -18444,10 +19790,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:leafy_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:leafy_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:leafy_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:leafy_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:leafy_dark_oak_trapdoor": {
     "C": "1152",
@@ -18473,6 +19838,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:leafy_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:leaning_mud": {
     "Si": "128",
@@ -18993,6 +20365,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:lumpy_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:lumpy_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:lumpy_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -19018,6 +20403,13 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:lumpy_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:lush_red_sand": {
     "Si": "1024",
     "O": "2048"
@@ -19031,6 +20423,19 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:m_sign_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:m_sign_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:m_sign_stripped_dark_oak_log": {
     "C": "2352",
@@ -19056,6 +20461,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:m_sign_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:magenta_concrete_bricks": {
     "Si": "1152",
@@ -19422,10 +20834,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:meshed_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:meshed_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:meshed_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:meshed_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:meshed_dark_oak_trapdoor": {
     "C": "1152",
@@ -19451,6 +20882,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:meshed_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:metal_barrel": {
     "C": "2688",
@@ -19578,6 +21016,19 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "chipped:mixed_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "chipped:mixed_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:mixed_dark_oak_log": {
     "C": "2400",
@@ -19856,6 +21307,32 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:nailed_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "chipped:nailed_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:nailed_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "chipped:nailed_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
   "chipped:nailed_dark_oak_log": {
     "C": "2400",
     "H": "4000",
@@ -19906,15 +21383,48 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:nailed_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "chipped:nailed_warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
   "chipped:natural_acacia_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
   },
+  "chipped:natural_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:natural_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:natural_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:natural_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:natural_dark_oak_planks": {
     "C": "384",
@@ -19940,6 +21450,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:natural_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:nether_bricks_bricks": {
     "Si": "3072",
@@ -20916,6 +22433,18 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:overgrown_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:overgrown_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:overgrown_birch_door": {
     "C": "768",
     "H": "1280",
@@ -20930,6 +22459,38 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:overgrown_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:overgrown_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "chipped:overgrown_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:overgrown_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "chipped:overgrown_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:overgrown_dark_oak_door": {
     "C": "768",
@@ -21009,6 +22570,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:overgrown_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:overlapping_amethyst_block_tiles": {
     "Si": "4096",
@@ -21364,10 +22932,29 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:paneled_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:paneled_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:paneled_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:paneled_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:paneled_jungle_door": {
     "C": "768",
@@ -21388,6 +22975,13 @@
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:paneled_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:panelled_mud": {
     "Si": "128",
@@ -21421,6 +23015,25 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:paper_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:paper_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:paper_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
   "chipped:paper_dark_oak_door": {
     "C": "768",
     "H": "1280",
@@ -21445,6 +23058,13 @@
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:paper_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:patched_black_carpet": {
     "N": "128/3",
@@ -21680,6 +23300,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:patient_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:patient_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:patient_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -21704,6 +23337,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:patient_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:patterned_glowstone": {
     "Ca": "640",
@@ -21822,6 +23462,19 @@
     "Al": "128",
     "Ca": "128"
   },
+  "chipped:pegged_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:pegged_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:pegged_cyan_concrete": {
     "Si": "1152",
     "O": "2816",
@@ -21912,6 +23565,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:pegged_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:pegged_white_concrete": {
     "Si": "1152",
@@ -22273,6 +23933,19 @@
     "H": "4000",
     "O": "2000"
   },
+  "chipped:planked_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "chipped:planked_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
   "chipped:planked_dark_oak_log": {
     "C": "2400",
     "H": "4000",
@@ -22297,6 +23970,13 @@
     "C": "2400",
     "H": "4000",
     "O": "2000"
+  },
+  "chipped:planked_warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:plated_diamond_block": {
     "C": "589824"
@@ -22342,10 +24022,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:pointless_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:pointless_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:pointless_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:pointless_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:pointless_dark_oak_trapdoor": {
     "C": "1152",
@@ -22372,6 +24071,13 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:pointless_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
+  },
   "chipped:polished_acacia_planks": {
     "C": "384",
     "H": "640",
@@ -22387,6 +24093,12 @@
     "O": "4608",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:polished_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
   },
   "chipped:polished_basalt": {
     "Si": "1280",
@@ -22428,6 +24140,12 @@
     "C": "1024",
     "O": "3072"
   },
+  "chipped:polished_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:polished_clay": {
     "Al": "1024",
     "Si": "1024",
@@ -22443,6 +24161,13 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:polished_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:polished_crying_obsidian": {
     "Si": "2048",
@@ -22682,15 +24407,41 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:polished_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:pressed_acacia_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
   },
+  "chipped:pressed_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:pressed_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:pressed_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:pressed_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:pressed_dark_oak_door": {
     "C": "768",
@@ -22725,6 +24476,13 @@
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:pressed_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:pressed_waxed_copper_block": {
     "C": "736",
@@ -23189,6 +24947,12 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:railed_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:railed_birch_planks": {
     "C": "384",
     "H": "640",
@@ -23211,6 +24975,19 @@
     "O": "2816",
     "Al": "128",
     "Ca": "128"
+  },
+  "chipped:railed_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:railed_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:railed_cyan_concrete": {
     "Si": "1152",
@@ -23310,6 +25087,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:railed_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:railed_white_concrete": {
     "Si": "1152",
@@ -23928,6 +25712,12 @@
     "H": "4000",
     "O": "2000"
   },
+  "chipped:reinforced_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:reinforced_birch_crate": {
     "C": "2688",
     "H": "4480",
@@ -23963,6 +25753,12 @@
     "O": "2816",
     "Al": "128",
     "Ca": "128"
+  },
+  "chipped:reinforced_cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
   },
   "chipped:reinforced_crimson_crate": {
     "C": "2688",
@@ -24118,6 +25914,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:reinforced_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:reinforced_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:reinforced_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -24142,6 +25951,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:reinforced_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:reinforced_warped_crate": {
     "C": "2688",
@@ -24438,6 +26254,20 @@
     "C": "448",
     "H": "2240/3",
     "O": "1120/3"
+  },
+  "chipped:rotted_warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
+  "chipped:rotten_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:rough_amethyst_block": {
     "Si": "4096",
@@ -26092,10 +27922,29 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:screen_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:screen_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:screen_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:screen_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:screen_dark_oak_door": {
     "C": "768",
@@ -26117,15 +27966,41 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:screen_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
   "chipped:secret_acacia_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
   },
+  "chipped:secret_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:secret_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:secret_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:secret_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:secret_dark_oak_door": {
     "C": "768",
@@ -26152,15 +28027,41 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:secret_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
   "chipped:shack_acacia_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
   },
+  "chipped:shack_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:shack_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:shack_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:shack_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:shack_dark_oak_door": {
     "C": "768",
@@ -26181,6 +28082,13 @@
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:shack_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:sheet_diamond_block": {
     "C": "589824"
@@ -26231,10 +28139,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:shifted_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:shifted_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:shifted_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:shifted_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:shifted_dark_oak_planks": {
     "C": "384",
@@ -26261,10 +28188,31 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:shifted_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:shimmering_glowstone": {
     "Ca": "640",
     "P": "384",
     "Px": "128"
+  },
+  "chipped:shrooming_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
+  "chipped:shrooming_warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:shrunken_black_glazed_terracotta": {
     "Al": "1024",
@@ -26436,6 +28384,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:sign_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:sign_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:sign_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -26460,6 +28421,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:sign_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:simple_amethyst_block_pillar": {
     "Si": "4096",
@@ -26727,10 +28695,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:slanted_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:slanted_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:slanted_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:slanted_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:slanted_dark_oak_planks": {
     "C": "384",
@@ -26757,15 +28744,41 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:slanted_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:sliding_acacia_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
   },
+  "chipped:sliding_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:sliding_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:sliding_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:sliding_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:sliding_dark_oak_door": {
     "C": "768",
@@ -26797,10 +28810,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:slotted_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:slotted_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:slotted_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:slotted_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:slotted_dark_oak_trapdoor": {
     "C": "1152",
@@ -26826,6 +28858,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:slotted_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:small_amethyst_block_bricks": {
     "Si": "4096",
@@ -27331,6 +29370,12 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:smooth_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:smooth_basalt_column": {
     "Si": "1280",
     "O": "4096",
@@ -27402,6 +29447,12 @@
     "C": "1024",
     "O": "3072"
   },
+  "chipped:smooth_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:smooth_clay_column": {
     "Al": "1024",
     "Si": "1024",
@@ -27417,6 +29468,20 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:smooth_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "chipped:smooth_crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
   },
   "chipped:smooth_crying_obsidian_column": {
     "Si": "2048",
@@ -28240,6 +30305,20 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:smooth_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "chipped:smooth_warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
   "chipped:smooth_white_concrete": {
     "Si": "1152",
     "O": "2816",
@@ -28774,10 +30853,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:solid_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:solid_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:solid_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:solid_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:solid_dark_oak_trapdoor": {
     "C": "1152",
@@ -28803,6 +30901,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:solid_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:spider_amethyst_block_carving": {
     "Si": "4096",
@@ -29512,6 +31617,12 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:stacked_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:stacked_basalt_bricks": {
     "Si": "1280",
     "O": "4096",
@@ -29570,6 +31681,12 @@
     "C": "1024",
     "O": "3072"
   },
+  "chipped:stacked_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:stacked_clay_bricks": {
     "Al": "1024",
     "Si": "1024",
@@ -29585,6 +31702,13 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:stacked_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:stacked_crying_obsidian_bricks": {
     "Si": "2048",
@@ -29891,6 +32015,13 @@
     "Al": "256",
     "Ca": "256"
   },
+  "chipped:stacked_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:stacked_waxed_copper_block": {
     "C": "736",
     "H": "1472",
@@ -30132,6 +32263,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:stern_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:stern_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:stern_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -30156,6 +32300,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:stern_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:stone_mini_tiles": {
     "Si": "1280",
@@ -30629,10 +32780,22 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:supported_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:supported_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:supported_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
   },
   "chipped:supported_dark_oak_door": {
     "C": "768",
@@ -30662,15 +32825,34 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:supported_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
   "chipped:suspicious_acacia_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
   },
+  "chipped:suspicious_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:suspicious_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:suspicious_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
   },
   "chipped:suspicious_dark_oak_trapdoor": {
     "C": "1152",
@@ -30696,6 +32878,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:suspicious_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:symbol_mud": {
     "Si": "128",
@@ -31080,10 +33269,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:thin_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:thin_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:thin_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:thin_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:thin_dark_oak_planks": {
     "C": "384",
@@ -31110,18 +33318,50 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:thin_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:thorned_iron_bars": {
     "Fe": "1024/3"
+  },
+  "chipped:tied_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
   },
   "chipped:tile_windowed_acacia_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
   },
+  "chipped:tile_windowed_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
   "chipped:tile_windowed_birch_door": {
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:tile_windowed_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:tile_windowed_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:tile_windowed_dark_oak_door": {
     "C": "768",
@@ -31147,6 +33387,13 @@
     "C": "768",
     "H": "1280",
     "O": "640"
+  },
+  "chipped:tile_windowed_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
   },
   "chipped:tiled_acacia_door": {
     "C": "768",
@@ -31179,6 +33426,18 @@
     "O": "4608",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:tiled_bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:tiled_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
   },
   "chipped:tiled_basalt": {
     "Si": "1280",
@@ -31595,6 +33854,18 @@
     "C": "1024",
     "O": "3072"
   },
+  "chipped:tiled_cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "chipped:tiled_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:tiled_clay": {
     "Al": "1024",
     "Si": "1024",
@@ -31626,6 +33897,20 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:tiled_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "chipped:tiled_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:tiled_crying_obsidian": {
     "Si": "2048",
@@ -32316,6 +34601,20 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "chipped:tiled_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "chipped:tiled_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:tiled_white_carpet": {
     "N": "128/3",
@@ -33926,10 +36225,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:twisted_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:twisted_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:twisted_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:twisted_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:twisted_dark_oak_trapdoor": {
     "C": "1152",
@@ -33955,6 +36273,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:twisted_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:unamused_amethyst_block": {
     "Si": "4096",
@@ -34227,10 +36552,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:versailles_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:versailles_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:versailles_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:versailles_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:versailles_dark_oak_planks": {
     "C": "384",
@@ -34257,15 +36601,41 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:versailles_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:vertical_acacia_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
   },
+  "chipped:vertical_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:vertical_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:vertical_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:vertical_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:vertical_cut_amethyst_block": {
     "Si": "4096",
@@ -34955,15 +37325,41 @@
     "Si": "256",
     "O": "512"
   },
+  "chipped:vertical_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:vertically_railed_acacia_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
   },
+  "chipped:vertically_railed_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:vertically_railed_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:vertically_railed_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:vertically_railed_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:vertically_railed_dark_oak_planks": {
     "C": "384",
@@ -34990,6 +37386,13 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:vertically_railed_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:victorian_iron_bars_pikes": {
     "Fe": "1024/3"
   },
@@ -34998,10 +37401,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:vined_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:vined_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:vined_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:vined_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:vined_dark_oak_trapdoor": {
     "C": "1152",
@@ -35030,6 +37452,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:vined_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:warning_black_concrete": {
     "Si": "1152",
@@ -35132,6 +37561,27 @@
     "H": "4480",
     "O": "2240"
   },
+  "chipped:warped_planks_mosaic": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "chipped:warped_planks_panel": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "chipped:warped_planks_shavings": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
   "chipped:warped_torch": {
     "C": "304",
     "H": "80",
@@ -35142,10 +37592,29 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:warted_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:warted_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:warted_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:warted_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:warted_dark_oak_trapdoor": {
     "C": "1152",
@@ -35171,6 +37640,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:warted_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:waved_black_glazed_terracotta": {
     "Al": "1024",
@@ -35499,10 +37975,29 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:whirlwind_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:whirlwind_birch_planks": {
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:whirlwind_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:whirlwind_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:whirlwind_dark_oak_planks": {
     "C": "384",
@@ -35523,6 +38018,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:whirlwind_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:white_concrete_bricks": {
     "Si": "1152",
@@ -35608,6 +38110,12 @@
     "H": "640",
     "O": "320"
   },
+  "chipped:wickered_bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
   "chipped:wickered_birch_planks": {
     "C": "384",
     "H": "640",
@@ -35654,6 +38162,19 @@
     "C": "960",
     "O": "1088",
     "S": "224"
+  },
+  "chipped:wickered_cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "chipped:wickered_crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:wickered_cyan_carpet": {
     "N": "128/3",
@@ -35828,6 +38349,13 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "chipped:wickered_warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
   },
   "chipped:wickered_white_carpet": {
     "N": "128/3",
@@ -36097,6 +38625,12 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:windowed_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:windowed_birch_door": {
     "C": "768",
     "H": "1280",
@@ -36106,6 +38640,26 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:windowed_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:windowed_crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "chipped:windowed_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:windowed_dark_oak_door": {
     "C": "768",
@@ -36156,6 +38710,20 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:windowed_warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "chipped:windowed_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:wired_black_concrete": {
     "Si": "1152",
@@ -36263,6 +38831,19 @@
     "H": "3920",
     "O": "1960"
   },
+  "chipped:wise_stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "chipped:wise_stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
   "chipped:wise_stripped_dark_oak_log": {
     "C": "2352",
     "H": "3920",
@@ -36287,6 +38868,13 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "chipped:wise_stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "chipped:wither_engraved_glowstone": {
     "Ca": "640",
@@ -36528,6 +39116,12 @@
     "H": "1920",
     "O": "960"
   },
+  "chipped:woven_bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "chipped:woven_birch_trapdoor": {
     "C": "1152",
     "H": "1920",
@@ -36556,6 +39150,19 @@
   "chipped:woven_brown_stained_glass_pane": {
     "Si": "256",
     "O": "512"
+  },
+  "chipped:woven_cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "chipped:woven_crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:woven_cyan_stained_glass": {
     "Si": "1024",
@@ -36672,6 +39279,13 @@
     "C": "1152",
     "H": "1920",
     "O": "960"
+  },
+  "chipped:woven_warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "chipped:woven_white_stained_glass": {
     "Si": "1024",
@@ -64505,6 +67119,21 @@
     "H": "3920",
     "O": "1960"
   },
+  "minecraft:acacia_boat": {
+    "C": "1920",
+    "H": "3200",
+    "O": "1600"
+  },
+  "minecraft:acacia_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:acacia_chest_boat": {
+    "C": "4992",
+    "H": "8320",
+    "O": "4160"
+  },
   "minecraft:acacia_door": {
     "C": "768",
     "H": "1280",
@@ -64515,6 +67144,17 @@
     "H": "640",
     "O": "320"
   },
+  "minecraft:acacia_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
+  },
+  "minecraft:acacia_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
   "minecraft:acacia_log": {
     "C": "2400",
     "H": "4000",
@@ -64524,6 +67164,16 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "minecraft:acacia_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640"
+  },
+  "minecraft:acacia_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3"
   },
   "minecraft:acacia_slab": {
     "C": "192",
@@ -64579,6 +67229,115 @@
     "Al": "256",
     "Ca": "256"
   },
+  "minecraft:bamboo": {
+    "C": "96",
+    "H": "160",
+    "O": "80",
+    "N": "1"
+  },
+  "minecraft:bamboo_block": {
+    "C": "864",
+    "H": "1440",
+    "O": "720",
+    "N": "9"
+  },
+  "minecraft:bamboo_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "minecraft:bamboo_chest_raft": {
+    "C": "4992",
+    "H": "8320",
+    "O": "4160",
+    "N": "20"
+  },
+  "minecraft:bamboo_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "minecraft:bamboo_fence": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "minecraft:bamboo_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280",
+    "N": "8"
+  },
+  "minecraft:bamboo_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "816",
+    "H": "1360",
+    "O": "680",
+    "N": "17/2"
+  },
+  "minecraft:bamboo_mosaic": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "minecraft:bamboo_mosaic_slab": {
+    "C": "192",
+    "H": "320",
+    "O": "160",
+    "N": "2"
+  },
+  "minecraft:bamboo_mosaic_stairs": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "minecraft:bamboo_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "minecraft:bamboo_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "minecraft:bamboo_raft": {
+    "C": "1920",
+    "H": "3200",
+    "O": "1600",
+    "N": "20"
+  },
+  "minecraft:bamboo_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3",
+    "N": "8"
+  },
+  "minecraft:bamboo_slab": {
+    "C": "192",
+    "H": "320",
+    "O": "160",
+    "N": "2"
+  },
+  "minecraft:bamboo_stairs": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "minecraft:bamboo_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
   "minecraft:barrel": {
     "C": "2688",
     "H": "4480",
@@ -64592,6 +67351,21 @@
     "Fe": "256",
     "Mg": "256"
   },
+  "minecraft:birch_boat": {
+    "C": "1920",
+    "H": "3200",
+    "O": "1600"
+  },
+  "minecraft:birch_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:birch_chest_boat": {
+    "C": "4992",
+    "H": "8320",
+    "O": "4160"
+  },
   "minecraft:birch_door": {
     "C": "768",
     "H": "1280",
@@ -64602,6 +67376,17 @@
     "H": "640",
     "O": "320"
   },
+  "minecraft:birch_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
+  },
+  "minecraft:birch_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
   "minecraft:birch_log": {
     "C": "2400",
     "H": "4000",
@@ -64611,6 +67396,16 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "minecraft:birch_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640"
+  },
+  "minecraft:birch_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3"
   },
   "minecraft:birch_slab": {
     "C": "192",
@@ -64780,6 +67575,11 @@
     "C": "16",
     "N": "8"
   },
+  "minecraft:bowl": {
+    "C": "288",
+    "H": "480",
+    "O": "240"
+  },
   "minecraft:brick": {
     "Al": "256",
     "Si": "256",
@@ -64865,6 +67665,97 @@
   },
   "minecraft:charcoal": {
     "C": "1024"
+  },
+  "minecraft:cherry_boat": {
+    "C": "1920",
+    "H": "3200",
+    "O": "1600",
+    "N": "20"
+  },
+  "minecraft:cherry_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "minecraft:cherry_chest_boat": {
+    "C": "4992",
+    "H": "8320",
+    "O": "4160",
+    "N": "20"
+  },
+  "minecraft:cherry_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "minecraft:cherry_fence": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "minecraft:cherry_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280",
+    "N": "8"
+  },
+  "minecraft:cherry_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "minecraft:cherry_log": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
+  },
+  "minecraft:cherry_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "minecraft:cherry_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "8"
+  },
+  "minecraft:cherry_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3",
+    "N": "8"
+  },
+  "minecraft:cherry_slab": {
+    "C": "192",
+    "H": "320",
+    "O": "160",
+    "N": "2"
+  },
+  "minecraft:cherry_stairs": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "4"
+  },
+  "minecraft:cherry_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "12"
+  },
+  "minecraft:cherry_wood": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "25"
   },
   "minecraft:chest": {
     "C": "3072",
@@ -65017,6 +67908,11 @@
     "O": "2448",
     "S": "504"
   },
+  "minecraft:composter": {
+    "C": "1344",
+    "H": "2240",
+    "O": "1120"
+  },
   "minecraft:copper_block": {
     "Cu": "9216"
   },
@@ -65025,6 +67921,103 @@
   },
   "minecraft:copper_ingot": {
     "Cu": "1024"
+  },
+  "minecraft:crafting_table": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
+  },
+  "minecraft:crimson_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "minecraft:crimson_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "minecraft:crimson_fence": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "minecraft:crimson_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280",
+    "N": "16",
+    "S": "4"
+  },
+  "minecraft:crimson_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
+  "minecraft:crimson_hyphae": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
+  "minecraft:crimson_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "minecraft:crimson_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "minecraft:crimson_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3",
+    "N": "16",
+    "S": "4"
+  },
+  "minecraft:crimson_slab": {
+    "C": "192",
+    "H": "320",
+    "O": "160",
+    "N": "4",
+    "S": "1"
+  },
+  "minecraft:crimson_stairs": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "minecraft:crimson_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
+  "minecraft:crimson_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "minecraft:crying_obsidian": {
     "Si": "2048",
@@ -65103,6 +68096,21 @@
     "O": "1088",
     "S": "224"
   },
+  "minecraft:dark_oak_boat": {
+    "C": "1920",
+    "H": "3200",
+    "O": "1600"
+  },
+  "minecraft:dark_oak_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:dark_oak_chest_boat": {
+    "C": "4992",
+    "H": "8320",
+    "O": "4160"
+  },
   "minecraft:dark_oak_door": {
     "C": "768",
     "H": "1280",
@@ -65113,6 +68121,17 @@
     "H": "640",
     "O": "320"
   },
+  "minecraft:dark_oak_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
+  },
+  "minecraft:dark_oak_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
   "minecraft:dark_oak_log": {
     "C": "2400",
     "H": "4000",
@@ -65122,6 +68141,16 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "minecraft:dark_oak_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640"
+  },
+  "minecraft:dark_oak_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3"
   },
   "minecraft:dark_oak_slab": {
     "C": "192",
@@ -65497,6 +68526,14 @@
     "O": "1088",
     "S": "224"
   },
+  "minecraft:grindstone": {
+    "C": "1152",
+    "H": "1920",
+    "O": "2752",
+    "Si": "640",
+    "Al": "128",
+    "Ca": "128"
+  },
   "minecraft:honeycomb": {
     "C": "736",
     "H": "1472",
@@ -65518,6 +68555,21 @@
   "minecraft:iron_nugget": {
     "Fe": "1024/9"
   },
+  "minecraft:jungle_boat": {
+    "C": "1920",
+    "H": "3200",
+    "O": "1600"
+  },
+  "minecraft:jungle_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:jungle_chest_boat": {
+    "C": "4992",
+    "H": "8320",
+    "O": "4160"
+  },
   "minecraft:jungle_door": {
     "C": "768",
     "H": "1280",
@@ -65528,6 +68580,17 @@
     "H": "640",
     "O": "320"
   },
+  "minecraft:jungle_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
+  },
+  "minecraft:jungle_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
   "minecraft:jungle_log": {
     "C": "2400",
     "H": "4000",
@@ -65537,6 +68600,16 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "minecraft:jungle_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640"
+  },
+  "minecraft:jungle_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3"
   },
   "minecraft:jungle_slab": {
     "C": "192",
@@ -65717,6 +68790,13 @@
     "O": "1088",
     "S": "224"
   },
+  "minecraft:loom": {
+    "C": "1248",
+    "H": "2144",
+    "O": "1184",
+    "N": "32",
+    "S": "112"
+  },
   "minecraft:magenta_carpet": {
     "N": "128/3",
     "H": "1152",
@@ -65761,6 +68841,21 @@
     "O": "1088",
     "S": "224"
   },
+  "minecraft:mangrove_boat": {
+    "C": "1920",
+    "H": "3200",
+    "O": "1600"
+  },
+  "minecraft:mangrove_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:mangrove_chest_boat": {
+    "C": "4992",
+    "H": "8320",
+    "O": "4160"
+  },
   "minecraft:mangrove_door": {
     "C": "768",
     "H": "1280",
@@ -65771,6 +68866,17 @@
     "H": "640",
     "O": "320"
   },
+  "minecraft:mangrove_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
+  },
+  "minecraft:mangrove_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
   "minecraft:mangrove_log": {
     "C": "2400",
     "H": "4000",
@@ -65780,6 +68886,16 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "minecraft:mangrove_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640"
+  },
+  "minecraft:mangrove_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3"
   },
   "minecraft:mangrove_slab": {
     "C": "192",
@@ -65940,6 +69056,21 @@
     "Fe": "128",
     "S": "128"
   },
+  "minecraft:oak_boat": {
+    "C": "1920",
+    "H": "3200",
+    "O": "1600"
+  },
+  "minecraft:oak_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:oak_chest_boat": {
+    "C": "4992",
+    "H": "8320",
+    "O": "4160"
+  },
   "minecraft:oak_door": {
     "C": "768",
     "H": "1280",
@@ -65950,6 +69081,17 @@
     "H": "640",
     "O": "320"
   },
+  "minecraft:oak_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
+  },
+  "minecraft:oak_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
   "minecraft:oak_log": {
     "C": "2400",
     "H": "4000",
@@ -65959,6 +69101,16 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "minecraft:oak_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640"
+  },
+  "minecraft:oak_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3"
   },
   "minecraft:oak_slab": {
     "C": "192",
@@ -66617,6 +69769,13 @@
     "Si": "4096",
     "O": "8192"
   },
+  "minecraft:scaffolding": {
+    "C": "136",
+    "H": "232",
+    "O": "376/3",
+    "N": "11/3",
+    "S": "28/3"
+  },
   "minecraft:smooth_basalt": {
     "Si": "1280",
     "O": "4096",
@@ -66684,6 +69843,21 @@
     "H": "500",
     "O": "250"
   },
+  "minecraft:spruce_boat": {
+    "C": "1920",
+    "H": "3200",
+    "O": "1600"
+  },
+  "minecraft:spruce_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:spruce_chest_boat": {
+    "C": "4992",
+    "H": "8320",
+    "O": "4160"
+  },
   "minecraft:spruce_door": {
     "C": "768",
     "H": "1280",
@@ -66694,6 +69868,17 @@
     "H": "640",
     "O": "320"
   },
+  "minecraft:spruce_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
+  },
+  "minecraft:spruce_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "2352",
+    "H": "3920",
+    "O": "1960"
+  },
   "minecraft:spruce_log": {
     "C": "2400",
     "H": "4000",
@@ -66703,6 +69888,16 @@
     "C": "384",
     "H": "640",
     "O": "320"
+  },
+  "minecraft:spruce_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640"
+  },
+  "minecraft:spruce_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3"
   },
   "minecraft:spruce_slab": {
     "C": "192",
@@ -66788,6 +69983,12 @@
     "H": "3920",
     "O": "1960"
   },
+  "minecraft:stripped_bamboo_block": {
+    "C": "816",
+    "H": "1360",
+    "O": "680",
+    "N": "17/2"
+  },
   "minecraft:stripped_birch_log": {
     "C": "2352",
     "H": "3920",
@@ -66797,6 +69998,32 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "minecraft:stripped_cherry_log": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "minecraft:stripped_cherry_wood": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49/2"
+  },
+  "minecraft:stripped_crimson_hyphae": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
+  "minecraft:stripped_crimson_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "minecraft:stripped_dark_oak_log": {
     "C": "2352",
@@ -66847,6 +70074,20 @@
     "C": "2352",
     "H": "3920",
     "O": "1960"
+  },
+  "minecraft:stripped_warped_hyphae": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
+  "minecraft:stripped_warped_stem": {
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
   },
   "minecraft:terracotta": {
     "Al": "1024",
@@ -66905,6 +70146,98 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "minecraft:warped_button": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "minecraft:warped_door": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "minecraft:warped_fence": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "minecraft:warped_fence_gate": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280",
+    "N": "16",
+    "S": "4"
+  },
+  "minecraft:warped_hanging_sign": {
+    "Fe": "11264/27",
+    "C": "2352",
+    "H": "3920",
+    "O": "1960",
+    "N": "49",
+    "S": "49/4"
+  },
+  "minecraft:warped_hyphae": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
+  "minecraft:warped_planks": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "minecraft:warped_pressure_plate": {
+    "C": "768",
+    "H": "1280",
+    "O": "640",
+    "N": "16",
+    "S": "4"
+  },
+  "minecraft:warped_sign": {
+    "C": "832",
+    "H": "4160/3",
+    "O": "2080/3",
+    "N": "16",
+    "S": "4"
+  },
+  "minecraft:warped_slab": {
+    "C": "192",
+    "H": "320",
+    "O": "160",
+    "N": "4",
+    "S": "1"
+  },
+  "minecraft:warped_stairs": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "N": "8",
+    "S": "2"
+  },
+  "minecraft:warped_stem": {
+    "C": "2400",
+    "H": "4000",
+    "O": "2000",
+    "N": "50",
+    "S": "25/2"
+  },
+  "minecraft:warped_trapdoor": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960",
+    "N": "24",
+    "S": "6"
   },
   "minecraft:water_bucket": {
     "Fe": "3072",
@@ -67116,6 +70449,31 @@
     "C": "960",
     "O": "1088",
     "S": "224"
+  },
+  "minecraft:wooden_axe": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
+  },
+  "minecraft:wooden_hoe": {
+    "C": "1152",
+    "H": "1920",
+    "O": "960"
+  },
+  "minecraft:wooden_pickaxe": {
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
+  },
+  "minecraft:wooden_shovel": {
+    "C": "768",
+    "H": "1280",
+    "O": "640"
+  },
+  "minecraft:wooden_sword": {
+    "C": "960",
+    "H": "1600",
+    "O": "800"
   },
   "minecraft:yellow_carpet": {
     "N": "128/3",
