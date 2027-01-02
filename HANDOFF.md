@@ -64,7 +64,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-**2027-01-01 · [#3864](https://github.com/cybersicilian/exilecraft/issues/3864) · Thermal Recipes.** The game moves surviving furnace recipes to Exile Core heat tables after recipe rules. The wiki filters removed content before indexing and routes iron through the hearth. Removed the obsolete lithium mixer recipe. Java 21 compiled the changed classes. The snapshot planner passed four iron checks across 21,980 recipes. GameTest and published Pages verification are pending.
+**2027-01-01 · [#3864](https://github.com/cybersicilian/exilecraft/issues/3864) · Thermal Recipes.** Pages run 53233500137 published the furnace fix. The full server audit used N10-3838-F01-04 with all 363 manifest server jars, current datapacks and the updated Core classes. At first tick all 62,238 unique recipes passed 244 rule files and exact ledger cuts. Seven late bulb recipes were removed. Both fossil ID cuts held, the four iron inputs and glass passed, and the server shut down cleanly. Keep [#3866](https://github.com/cybersicilian/exilecraft/issues/3866) for 50 unmatched wiki heat recipe IDs.
 
 **2027-01-01 · [Starfall Wiki](tools/wiki/wiki.json).** The eleven acts use distinct pack sprites across their infoboxes, index, progression table and home page. The offline player test checks rendered PNG uniqueness and image links. Local main.
 
@@ -137,6 +137,8 @@ Run FatalHitGameTest (741fa3a5f2) and the short and duplicate sigil tests (6004a
 [December 29–31 construction, manufacturing, hand tools, machine controls, guides and earlier checks](docs/handoff/december-workshops-and-guides.md)
 
 ## Triage
+
+- Agent, M, #3866 — Verify the 50 unmatched heat recipe IDs against the server.
 
 - Agent, M, #3864 — Verify heat migration and the generated planner against the next integrated pack.
 
@@ -294,6 +296,8 @@ Some batches of a mod's GameTests only: `EXILE_GAMETEST_BATCHES=<prefix>,<prefix
 the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods and the Tide fork, rebuilds the shader zip, and bundles the jars packwiz can't pin as `overrides/mods`; `SKIP_BUILD=1` reuses built jars) writes `dist/Exilecraft-BC27-<version>.mrpack`. `cd pack && packwiz modrinth export` alone leaves out every Exile mod. Server boot test: `pack/tools/boot-test.sh` (Mac; needs packwiz and network). Client: import the `.mrpack` from `pack/tools/export.sh` into Prism Launcher, or point a Prism instance's pre-launch command at packwiz-installer-bootstrap with `pack/pack.toml`. Private Linux hosting is documented in [server/README.md](server/README.md). No host has been provisioned.
 
 ## Open work
+
+- [#3866](https://github.com/cybersicilian/exilecraft/issues/3866) — Compare projected wiki heat recipe IDs with the final server registry.
 
 - [#3864](https://github.com/cybersicilian/exilecraft/issues/3864) — Run SmeltingGameTest.retiredFurnacesHaveNoRecipes and verify the managed wiki build and published recipe index for iron, glass and cut items.
 
@@ -502,7 +506,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 
 ## Decisions
 
-- [#3864](https://github.com/cybersicilian/exilecraft/issues/3864) — Preserve heat inputs for the kiln, hearth and beam under pack-owned IDs. The ledger's broad recipe descriptions defer to the pack's precise rule files so specific kept recipes survive.
+- [#3864](https://github.com/cybersicilian/exilecraft/issues/3864) — Reapply the same removal rules after startup and reload. Cut indirect fossil outputs by ID. Preserve heat inputs for the kiln, hearth and beam under pack-owned IDs. The ledger's broad recipe descriptions defer to the pack's precise rule files so specific kept recipes survive.
 
 - #3860 — Keep forging primary and Tinkers in charge of piped pours. The vise and shop share cuts so material, temper and GTNH yields agree.
 

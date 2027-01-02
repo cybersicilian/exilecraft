@@ -1,0 +1,8 @@
+{
+  "_comment": "Dodo and moa analysis uses separate result tables. Cut those recipes by ID even before the tables load. The copper bulb family is retired, including generated polishing recipes.",
+  "remove": [
+    "fossilslegacy:raw_dodo_outputs",
+    "fossilslegacy:raw_moa_outputs",
+    "create_dragons_plus:sandpaper_polishing/minecraft/*copper_bulb"
+  ]
+}

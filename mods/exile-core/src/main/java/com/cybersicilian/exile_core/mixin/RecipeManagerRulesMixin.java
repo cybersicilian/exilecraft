@@ -13,8 +13,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import org.spongepowered.asm.mixin.Final;
@@ -28,8 +26,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * The pack's recipe rules ({@link RecipeRuleFiles}) applied inside the recipe load. Before parsing, every recipe whose
  * id a {@code remove} rule names is dropped from the loaded JSON, which is what a {@code neoforge:false} override of
- * that id did. After parsing, type and output rules drop what they match. Both happen before the load returns, so no
- * other mod's reload listener or the client sync sees a removed recipe.
+ * that id did. After parsing, type and output rules drop what they match. The rule loader also checks recipes
+ * contributed by later listeners at server startup and datapack reload.
  */
 @Mixin(RecipeManager.class)
 abstract class RecipeManagerRulesMixin {
@@ -82,10 +80,7 @@ abstract class RecipeManagerRulesMixin {
         int removed = 0;
         boolean migrated = false;
         for (RecipeHolder<?> holder : self.getRecipes()) {
-            Recipe<?> recipe = holder.value();
-            ResourceLocation type = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
-            if (rules.hasParsedRules() && rules.removesParsed(holder.id().toString(),
-                    type == null ? null : type.toString(), exile$output(recipe))) {
+            if (RecipeRuleFiles.removed(rules, holder, registries)) {
                 removed++;
                 continue;
             }
@@ -95,15 +90,5 @@ abstract class RecipeManagerRulesMixin {
         }
         if (removed > 0 || migrated) self.replaceRecipes(kept);
         RecipeRuleFiles.removedParsed(removed);
-    }
-
-    /** The recipe's result item id, or null when it reports none (or can't say without a level). */
-    private String exile$output(Recipe<?> recipe) {
-        try {
-            ItemStack out = recipe.getResultItem(registries);
-            return out.isEmpty() ? null : BuiltInRegistries.ITEM.getKey(out.getItem()).toString();
-        } catch (RuntimeException e) {
-            return null;
-        }
     }
 }

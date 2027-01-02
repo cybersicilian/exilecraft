@@ -10,7 +10,16 @@ import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.neoforged.fml.ModList;
@@ -22,6 +31,7 @@ import org.slf4j.Logger;
  * recipe manager reads them at the start of every recipe load (see {@code mixin.RecipeManagerRulesMixin}); the last
  * load's rules and counts stay readable for tests and commands.
  */
+@EventBusSubscriber(modid = "exile_core")
 public final class RecipeRuleFiles {
     public static final String DIR = "exile/recipe_rules";
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -67,6 +77,47 @@ public final class RecipeRuleFiles {
         last = new Stats(s.rules(), s.files(), s.removedById(), removed);
         LOGGER.info("Exile recipe rules: {} files ({}); removed {} recipes by id and {} by type or output",
                 s.files(), s.rules().describe(), s.removedById(), removed);
+    }
+
+    /** Recipe listeners can generate new entries after RecipeManager.apply, including on reload. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onStarted(ServerStartedEvent event) {
+        enforce(event.getServer());
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onReload(OnDatapackSyncEvent event) {
+        if (event.getPlayer() == null) enforce(event.getPlayerList().getServer());
+    }
+
+    private static void enforce(MinecraftServer server) {
+        var manager = server.getRecipeManager();
+        var recipes = manager.getRecipes();
+        var kept = new ArrayList<RecipeHolder<?>>(recipes.size());
+        var rules = last.rules();
+        for (var holder : recipes) {
+            if (!removed(rules, holder, server.registryAccess())) kept.add(holder);
+        }
+        if (kept.size() != recipes.size()) {
+            LOGGER.info("Exile recipe rules: removed {} late recipes", recipes.size() - kept.size());
+            manager.replaceRecipes(kept);
+        }
+    }
+
+    public static boolean removed(RecipeRules rules, RecipeHolder<?> holder, HolderLookup.Provider registries) {
+        String id = holder.id().toString();
+        if (rules.removesById(id)) return true;
+        if (!rules.hasParsedRules()) return false;
+        var recipe = holder.value();
+        var type = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+        String output = null;
+        try {
+            var stack = recipe.getResultItem(registries);
+            if (!stack.isEmpty()) output = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        } catch (RuntimeException ignored) {
+            // Dynamic recipes can lack a result until a real input is supplied.
+        }
+        return rules.removesParsed(id, type == null ? null : type.toString(), output);
     }
 
     static RecipeRules.Spec spec(JsonObject o) {
