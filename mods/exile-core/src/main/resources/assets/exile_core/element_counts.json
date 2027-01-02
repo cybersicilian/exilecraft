@@ -3932,6 +3932,26 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
+  },
+  "chipped:ancient_debris_mini_tiles": {
+    "W": "1024",
+    "Py": "64"
+  },
+  "chipped:ancient_debris_pillar": {
+    "W": "1024",
+    "Py": "64"
+  },
+  "chipped:ancient_debris_pillar_top": {
+    "W": "1024",
+    "Py": "64"
+  },
+  "chipped:ancient_debris_scales": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:ancient_diamond_block": {
     "C": "589824"
   },
@@ -4043,6 +4063,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:angry_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:angry_andesite": {
     "Si": "1792",
@@ -5143,6 +5167,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:blank_ancient_debris_carving": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:blank_andesite_carving": {
     "Si": "1792",
     "O": "4608",
@@ -5859,6 +5887,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:bordered_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:bordered_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -6266,6 +6298,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:brick_bordered_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:brick_bordered_andesite": {
     "Si": "1792",
@@ -7047,6 +7083,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:carved_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:carved_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -7481,6 +7521,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:checkered_ancient_debris_tiles": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:checkered_andesite_tiles": {
     "Si": "1792",
     "O": "4608",
@@ -7797,6 +7841,11 @@
   },
   "chipped:chipped_iron_block": {
     "Fe": "9216"
+  },
+  "chipped:chipped_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
   },
   "chipped:chipped_stripped_acacia_log": {
     "C": "2352",
@@ -8408,6 +8457,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:cobbled_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:cobbled_andesite": {
     "Si": "1792",
@@ -9030,6 +9083,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:cracked_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:cracked_andesite_bricks": {
     "Si": "1792",
     "O": "4608",
@@ -9117,6 +9174,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:cracked_disordered_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:cracked_disordered_andesite_bricks": {
     "Si": "1792",
@@ -9363,6 +9424,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:cracked_flat_ancient_debris_tiles": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:cracked_flat_andesite_tiles": {
     "Si": "1792",
@@ -10026,6 +10091,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:creeper_ancient_debris_carving": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:creeper_andesite_carving": {
     "Si": "1792",
@@ -10915,6 +10984,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:crying_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:crying_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -11522,6 +11595,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:curly_ancient_debris_pillar": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:curly_andesite_pillar": {
     "Si": "1792",
     "O": "4608",
@@ -11783,6 +11860,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:cut_ancient_debris_column": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:cut_andesite_column": {
     "Si": "1792",
     "O": "4608",
@@ -11814,6 +11895,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:cut_blank_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:cut_blank_andesite": {
     "Si": "1792",
@@ -13360,6 +13445,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:duh_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:duh_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -13681,6 +13770,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:edged_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:edged_andesite_bricks": {
     "Si": "1792",
@@ -14026,6 +14119,11 @@
   "chipped:embossed_gold_block": {
     "Au": "73728"
   },
+  "chipped:embossed_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
   "chipped:embossed_waxed_copper_block": {
     "C": "736",
     "H": "1472",
@@ -14167,6 +14265,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:engraved_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:engraved_andesite": {
     "Si": "1792",
@@ -14340,6 +14442,11 @@
     "Fe": "512",
     "S": "512"
   },
+  "chipped:engraved_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
   "chipped:engraved_netherrack": {
     "Si": "768",
     "O": "1728",
@@ -14467,6 +14574,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:eroded_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:eroded_andesite": {
     "Si": "1792",
@@ -14689,6 +14800,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:etched_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:etched_andesite_bricks": {
     "Si": "1792",
@@ -15320,6 +15435,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:fine_ancient_debris_pillar": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:fine_andesite_pillar": {
     "Si": "1792",
     "O": "4608",
@@ -15757,6 +15876,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:flat_ancient_debris_tiles": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:flat_andesite_tiles": {
     "Si": "1792",
@@ -16241,6 +16364,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:glad_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:glad_andesite": {
     "Si": "1792",
@@ -17964,6 +18091,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:inlayed_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:inlayed_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -18245,6 +18376,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:inscribed_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:inscribed_andesite": {
     "Si": "1792",
@@ -19392,6 +19527,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:layed_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:layed_andesite_bricks": {
     "Si": "1792",
     "O": "4608",
@@ -19667,6 +19806,11 @@
     "Al": "1024",
     "Si": "1024",
     "O": "4096"
+  },
+  "chipped:layered_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
   },
   "chipped:layered_orange_terracotta": {
     "Al": "1024",
@@ -20095,6 +20239,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:loded_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:loded_andesite": {
     "Si": "1792",
@@ -20572,6 +20720,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:massive_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:massive_andesite_bricks": {
     "Si": "1792",
@@ -21493,6 +21645,11 @@
     "P": "384",
     "Px": "128"
   },
+  "chipped:netherite_block_panels": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
   "chipped:netherite_safe": {
     "C": "2688",
     "H": "4480",
@@ -21680,6 +21837,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:offset_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:offset_andesite_bricks": {
     "Si": "1792",
@@ -22004,6 +22165,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:ornate_ancient_debris_pillar": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:ornate_andesite_pillar": {
     "Si": "1792",
@@ -22582,6 +22747,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:overlapping_ancient_debris_tiles": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:overlapping_andesite_tiles": {
     "Si": "1792",
@@ -23593,6 +23762,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:pillar_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:pillar_andesite_bricks": {
     "Si": "1792",
     "O": "4608",
@@ -23993,6 +24166,11 @@
   "chipped:plated_iron_block": {
     "Fe": "9216"
   },
+  "chipped:plated_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
   "chipped:plated_waxed_copper_block": {
     "C": "736",
     "H": "1472",
@@ -24087,6 +24265,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:polished_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:polished_andesite": {
     "Si": "1792",
@@ -24298,6 +24480,11 @@
     "Fe": "512",
     "S": "512"
   },
+  "chipped:polished_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
   "chipped:polished_netherrack": {
     "Si": "768",
     "O": "1728",
@@ -24467,6 +24654,11 @@
     "H": "1280",
     "O": "640"
   },
+  "chipped:pressed_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
   "chipped:pressed_oak_door": {
     "C": "768",
     "H": "1280",
@@ -24512,6 +24704,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:prismal_ancient_debris_remnants": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:prismal_andesite_remnants": {
     "Si": "1792",
@@ -25852,6 +26048,11 @@
     "H": "4000",
     "O": "2000"
   },
+  "chipped:reinforced_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
   "chipped:reinforced_oak_crate": {
     "C": "2688",
     "H": "4480",
@@ -26274,6 +26475,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:rough_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:rough_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -26552,6 +26757,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:rounded_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:rounded_andesite_bricks": {
     "Si": "1792",
     "O": "4608",
@@ -26812,6 +27021,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:runic_carved_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:runic_carved_andesite": {
     "Si": "1792",
@@ -27143,6 +27356,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:sad_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:sad_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -27403,6 +27620,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:sanded_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:sanded_andesite": {
     "Si": "1792",
@@ -28105,6 +28326,11 @@
   "chipped:sheet_iron_block": {
     "Fe": "9216"
   },
+  "chipped:sheet_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
   "chipped:sheet_waxed_copper_block": {
     "C": "736",
     "H": "1472",
@@ -28309,6 +28535,11 @@
   "chipped:shuttered_iron_block": {
     "Fe": "9216"
   },
+  "chipped:shuttered_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
   "chipped:shuttered_waxed_copper_block": {
     "C": "736",
     "H": "1472",
@@ -28433,6 +28664,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:simple_ancient_debris_pillar": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:simple_andesite_pillar": {
     "Si": "1792",
@@ -28870,6 +29105,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:small_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:small_andesite_bricks": {
     "Si": "1792",
@@ -29364,6 +29603,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:smooth_ancient_debris_column": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:smooth_andesite_column": {
     "Si": "1792",
     "O": "4608",
@@ -29571,6 +29814,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:smooth_inlayed_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:smooth_inlayed_andesite": {
     "Si": "1792",
@@ -29994,6 +30241,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:smooth_ringed_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:smooth_ringed_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -30343,6 +30594,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:smoothed_double_inlayed_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:smoothed_double_inlayed_andesite": {
     "Si": "1792",
@@ -30914,6 +31169,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:spider_ancient_debris_carving": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:spider_andesite_carving": {
     "Si": "1792",
     "O": "4608",
@@ -31201,6 +31460,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:spiraled_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:spiraled_andesite": {
     "Si": "1792",
@@ -31611,6 +31874,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:stacked_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:stacked_andesite_bricks": {
     "Si": "1792",
     "O": "4608",
@@ -31881,6 +32148,11 @@
     "O": "6912",
     "Fe": "512",
     "S": "512"
+  },
+  "chipped:stacked_netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
   },
   "chipped:stacked_netherrack_bricks": {
     "Si": "768",
@@ -32987,6 +33259,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:thick_inlayed_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:thick_inlayed_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -33415,6 +33691,14 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:tiled_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
+  "chipped:tiled_ancient_debris_column": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:tiled_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -33545,6 +33829,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:tiled_bordered_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:tiled_bordered_andesite": {
     "Si": "1792",
@@ -34665,6 +34953,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:tiny_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:tiny_andesite_bricks": {
     "Si": "1792",
     "O": "4608",
@@ -34700,6 +34992,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:tiny_brick_bordered_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:tiny_brick_bordered_andesite": {
     "Si": "1792",
@@ -35029,6 +35325,14 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:tiny_layered_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
+  },
+  "chipped:tiny_layered_ancient_debris_slabs": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:tiny_layered_andesite_bricks": {
     "Si": "1792",
@@ -35964,6 +36268,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:trodden_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:trodden_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -36285,6 +36593,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:unamused_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:unamused_andesite": {
     "Si": "1792",
@@ -36642,6 +36954,10 @@
     "O": "8192",
     "Fe": "256"
   },
+  "chipped:vertical_cut_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "chipped:vertical_cut_andesite": {
     "Si": "1792",
     "O": "4608",
@@ -36907,6 +37223,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:vertical_disordered_ancient_debris_bricks": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:vertical_disordered_andesite_bricks": {
     "Si": "1792",
@@ -37732,6 +38052,10 @@
     "Si": "4096",
     "O": "8192",
     "Fe": "256"
+  },
+  "chipped:weathered_ancient_debris": {
+    "W": "1024",
+    "Py": "64"
   },
   "chipped:weathered_andesite": {
     "Si": "1792",
@@ -67217,6 +67541,10 @@
     "O": "2048",
     "Fe": "64"
   },
+  "minecraft:ancient_debris": {
+    "W": "1024",
+    "Py": "64"
+  },
   "minecraft:andesite": {
     "Si": "1792",
     "O": "4608",
@@ -67240,6 +67568,9 @@
     "O": "4608",
     "Al": "256",
     "Ca": "256"
+  },
+  "minecraft:anvil": {
+    "Fe": "31744"
   },
   "minecraft:azure_bluet": {
     "C": "384",
@@ -67563,6 +67894,21 @@
     "Fe": "256",
     "Mg": "256"
   },
+  "minecraft:blast_furnace": {
+    "Fe": "5120",
+    "Si": "14080",
+    "O": "39424",
+    "Al": "2816",
+    "Ca": "2816"
+  },
+  "minecraft:blaze_powder": {
+    "S": "128",
+    "Py": "16"
+  },
+  "minecraft:blaze_rod": {
+    "S": "768",
+    "Py": "96"
+  },
   "minecraft:blue_banner": {
     "C": "5952",
     "H": "10688",
@@ -67652,6 +67998,10 @@
     "O": "1088",
     "S": "224"
   },
+  "minecraft:bolt_armor_trim_smithing_template": {
+    "C": "458752",
+    "Cu": "9216"
+  },
   "minecraft:bone": {
     "Ca": "1120",
     "P": "672",
@@ -67676,10 +68026,30 @@
     "C": "16",
     "N": "8"
   },
+  "minecraft:bow": {
+    "C": "1296",
+    "H": "2256",
+    "O": "1296",
+    "N": "48",
+    "S": "168"
+  },
   "minecraft:bowl": {
     "C": "288",
     "H": "480",
     "O": "240"
+  },
+  "minecraft:breeze_rod": {
+    "Rs": "64",
+    "N": "512",
+    "O": "128"
+  },
+  "minecraft:brewing_stand": {
+    "S": "768",
+    "Py": "96",
+    "Si": "3840",
+    "O": "10752",
+    "Al": "768",
+    "Ca": "768"
   },
   "minecraft:brick": {
     "Al": "256",
@@ -67804,6 +68174,18 @@
   },
   "minecraft:chain": {
     "Fe": "11264/9"
+  },
+  "minecraft:chainmail_boots": {
+    "Fe": "4096/3"
+  },
+  "minecraft:chainmail_chestplate": {
+    "Fe": "8192/3"
+  },
+  "minecraft:chainmail_helmet": {
+    "Fe": "5120/3"
+  },
+  "minecraft:chainmail_leggings": {
+    "Fe": "7168/3"
   },
   "minecraft:charcoal": {
     "C": "1024"
@@ -67986,6 +68368,13 @@
   "minecraft:coal_block": {
     "C": "9216",
     "S": "144"
+  },
+  "minecraft:coast_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "1280",
+    "O": "3584",
+    "Al": "256",
+    "Ca": "256"
   },
   "minecraft:cobbled_deepslate": {
     "Si": "1280",
@@ -68180,6 +68569,14 @@
     "O": "960",
     "N": "24",
     "S": "6"
+  },
+  "minecraft:crossbow": {
+    "C": "1344",
+    "H": "2304",
+    "O": "1264",
+    "Fe": "1536",
+    "N": "32",
+    "S": "112"
   },
   "minecraft:crying_obsidian": {
     "Si": "2048",
@@ -68465,8 +68862,48 @@
   "minecraft:diamond": {
     "C": "65536"
   },
+  "minecraft:diamond_axe": {
+    "C": "196992",
+    "H": "640",
+    "O": "320"
+  },
   "minecraft:diamond_block": {
     "C": "589824"
+  },
+  "minecraft:diamond_boots": {
+    "C": "262144"
+  },
+  "minecraft:diamond_chestplate": {
+    "C": "524288"
+  },
+  "minecraft:diamond_helmet": {
+    "C": "327680"
+  },
+  "minecraft:diamond_hoe": {
+    "C": "131456",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:diamond_horse_armor": {
+    "C": "458752"
+  },
+  "minecraft:diamond_leggings": {
+    "C": "458752"
+  },
+  "minecraft:diamond_pickaxe": {
+    "C": "196992",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:diamond_shovel": {
+    "C": "65920",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:diamond_sword": {
+    "C": "131264",
+    "H": "320",
+    "O": "160"
   },
   "minecraft:diorite": {
     "Si": "2304",
@@ -68505,6 +68942,11 @@
     "Ca": "1024",
     "C": "1024",
     "O": "3072"
+  },
+  "minecraft:dune_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "4096",
+    "O": "8192"
   },
   "minecraft:emerald": {
     "Be": "768",
@@ -68571,6 +69013,14 @@
   "minecraft:exposed_cut_copper_stairs": {
     "Cu": "2304"
   },
+  "minecraft:eye_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "1280",
+    "O": "3584",
+    "Al": "256",
+    "Ca": "256",
+    "Nl": "64"
+  },
   "minecraft:fern": {
     "C": "384",
     "H": "640",
@@ -68580,14 +69030,33 @@
     "Ca": "24",
     "S": "4"
   },
+  "minecraft:fishing_rod": {
+    "C": "1056",
+    "H": "1824",
+    "O": "1024",
+    "N": "32",
+    "S": "112"
+  },
   "minecraft:flint": {
     "Si": "256",
     "O": "512"
+  },
+  "minecraft:flow_armor_trim_smithing_template": {
+    "C": "458752",
+    "Rs": "64",
+    "N": "512",
+    "O": "128"
   },
   "minecraft:flower_pot": {
     "Al": "640",
     "Si": "640",
     "O": "2560"
+  },
+  "minecraft:furnace": {
+    "Si": "10240",
+    "O": "28672",
+    "Al": "2048",
+    "Ca": "2048"
   },
   "minecraft:glass": {
     "Si": "1024",
@@ -68619,6 +69088,51 @@
   },
   "minecraft:gold_nugget": {
     "Au": "8192/9"
+  },
+  "minecraft:golden_axe": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Au": "24576"
+  },
+  "minecraft:golden_boots": {
+    "Au": "32768"
+  },
+  "minecraft:golden_chestplate": {
+    "Au": "65536"
+  },
+  "minecraft:golden_helmet": {
+    "Au": "40960"
+  },
+  "minecraft:golden_hoe": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Au": "16384"
+  },
+  "minecraft:golden_horse_armor": {
+    "Au": "57344"
+  },
+  "minecraft:golden_leggings": {
+    "Au": "57344"
+  },
+  "minecraft:golden_pickaxe": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Au": "24576"
+  },
+  "minecraft:golden_shovel": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Au": "8192"
+  },
+  "minecraft:golden_sword": {
+    "C": "192",
+    "H": "320",
+    "O": "160",
+    "Au": "16384"
   },
   "minecraft:granite": {
     "Si": "3328",
@@ -68798,10 +69312,27 @@
     "Al": "128",
     "Ca": "128"
   },
+  "minecraft:heavy_core": {
+    "Fe": "8192",
+    "W": "1024",
+    "Nl": "128"
+  },
   "minecraft:honeycomb": {
     "C": "736",
     "H": "1472",
     "O": "32"
+  },
+  "minecraft:hopper": {
+    "C": "3072",
+    "H": "5120",
+    "O": "2560",
+    "Fe": "5120"
+  },
+  "minecraft:host_armor_trim_smithing_template": {
+    "C": "458752",
+    "Al": "1024",
+    "Si": "1024",
+    "O": "4096"
   },
   "minecraft:ice": {
     "H": "2000",
@@ -68813,17 +69344,75 @@
     "O": "112",
     "N": "16"
   },
+  "minecraft:iron_axe": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Fe": "3072"
+  },
   "minecraft:iron_bars": {
     "Fe": "1024/3"
   },
   "minecraft:iron_block": {
     "Fe": "9216"
   },
+  "minecraft:iron_boots": {
+    "Fe": "4096"
+  },
+  "minecraft:iron_chestplate": {
+    "Fe": "8192"
+  },
+  "minecraft:iron_door": {
+    "Fe": "2048"
+  },
+  "minecraft:iron_helmet": {
+    "Fe": "5120"
+  },
+  "minecraft:iron_hoe": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Fe": "2048"
+  },
+  "minecraft:iron_horse_armor": {
+    "Fe": "7168"
+  },
   "minecraft:iron_ingot": {
     "Fe": "1024"
   },
+  "minecraft:iron_leggings": {
+    "Fe": "7168"
+  },
   "minecraft:iron_nugget": {
     "Fe": "1024/9"
+  },
+  "minecraft:iron_pickaxe": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Fe": "3072"
+  },
+  "minecraft:iron_shovel": {
+    "C": "384",
+    "H": "640",
+    "O": "320",
+    "Fe": "1024"
+  },
+  "minecraft:iron_sword": {
+    "C": "192",
+    "H": "320",
+    "O": "160",
+    "Fe": "2048"
+  },
+  "minecraft:iron_trapdoor": {
+    "Fe": "4096"
+  },
+  "minecraft:item_frame": {
+    "C": "2048",
+    "H": "3328",
+    "O": "1472",
+    "N": "128",
+    "S": "8"
   },
   "minecraft:jungle_boat": {
     "C": "1920",
@@ -68936,6 +69525,48 @@
     "Mg": "8",
     "Ca": "48",
     "S": "8"
+  },
+  "minecraft:leather": {
+    "C": "512",
+    "H": "768",
+    "O": "192",
+    "N": "128",
+    "S": "8"
+  },
+  "minecraft:leather_boots": {
+    "C": "2048",
+    "H": "3072",
+    "O": "768",
+    "N": "512",
+    "S": "32"
+  },
+  "minecraft:leather_chestplate": {
+    "C": "4096",
+    "H": "6144",
+    "O": "1536",
+    "N": "1024",
+    "S": "64"
+  },
+  "minecraft:leather_helmet": {
+    "C": "2560",
+    "H": "3840",
+    "O": "960",
+    "N": "640",
+    "S": "40"
+  },
+  "minecraft:leather_horse_armor": {
+    "C": "3584",
+    "H": "5376",
+    "O": "1344",
+    "N": "896",
+    "S": "56"
+  },
+  "minecraft:leather_leggings": {
+    "C": "3584",
+    "H": "5376",
+    "O": "1344",
+    "N": "896",
+    "S": "56"
   },
   "minecraft:light_blue_banner": {
     "C": "5952",
@@ -69180,6 +69811,14 @@
     "O": "1184",
     "N": "32",
     "S": "112"
+  },
+  "minecraft:mace": {
+    "Fe": "8192",
+    "W": "1024",
+    "Nl": "128",
+    "Rs": "64",
+    "N": "512",
+    "O": "128"
   },
   "minecraft:magenta_banner": {
     "C": "5952",
@@ -69465,6 +70104,91 @@
     "N": "16",
     "S": "8"
   },
+  "minecraft:netherite_axe": {
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768",
+    "C": "196992",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:netherite_block": {
+    "W": "36864",
+    "Py": "2304",
+    "Au": "294912"
+  },
+  "minecraft:netherite_boots": {
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768",
+    "C": "262144"
+  },
+  "minecraft:netherite_chestplate": {
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768",
+    "C": "524288"
+  },
+  "minecraft:netherite_helmet": {
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768",
+    "C": "327680"
+  },
+  "minecraft:netherite_hoe": {
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768",
+    "C": "131456",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:netherite_ingot": {
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768"
+  },
+  "minecraft:netherite_leggings": {
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768",
+    "C": "458752"
+  },
+  "minecraft:netherite_pickaxe": {
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768",
+    "C": "196992",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:netherite_scrap": {
+    "W": "1024",
+    "Py": "64"
+  },
+  "minecraft:netherite_shovel": {
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768",
+    "C": "65920",
+    "H": "640",
+    "O": "320"
+  },
+  "minecraft:netherite_sword": {
+    "W": "4096",
+    "Py": "256",
+    "Au": "32768",
+    "C": "131264",
+    "H": "320",
+    "O": "160"
+  },
+  "minecraft:netherite_upgrade_smithing_template": {
+    "C": "458752",
+    "Si": "768",
+    "O": "1728",
+    "Fe": "128",
+    "S": "128"
+  },
   "minecraft:netherrack": {
     "Si": "768",
     "O": "1728",
@@ -69670,6 +70394,13 @@
     "P": "16",
     "K": "16"
   },
+  "minecraft:painting": {
+    "C": "2496",
+    "H": "4288",
+    "O": "2368",
+    "N": "64",
+    "S": "224"
+  },
   "minecraft:paper": {
     "C": "6",
     "H": "10",
@@ -69773,6 +70504,18 @@
     "C": "960",
     "O": "1088",
     "S": "224"
+  },
+  "minecraft:piston": {
+    "Hg": "128",
+    "S": "128",
+    "Fg": "32",
+    "Si": "5120",
+    "O": "15296",
+    "Al": "1024",
+    "Ca": "1024",
+    "Fe": "1024",
+    "C": "1152",
+    "H": "1920"
   },
   "minecraft:pitcher_plant": {
     "C": "768",
@@ -70155,6 +70898,19 @@
     "Si": "4096",
     "O": "8192"
   },
+  "minecraft:rabbit_hide": {
+    "C": "128",
+    "H": "192",
+    "O": "48",
+    "N": "32",
+    "S": "2"
+  },
+  "minecraft:raiser_armor_trim_smithing_template": {
+    "C": "458752",
+    "Al": "1024",
+    "Si": "1024",
+    "O": "4096"
+  },
   "minecraft:raw_copper": {
     "Cu": "1024",
     "Fe": "1024",
@@ -70346,6 +71102,13 @@
     "H": "320",
     "O": "160"
   },
+  "minecraft:rib_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "768",
+    "O": "1728",
+    "Fe": "128",
+    "S": "128"
+  },
   "minecraft:rose_bush": {
     "C": "768",
     "H": "1280",
@@ -70389,6 +71152,43 @@
     "Mg": "4",
     "Ca": "24",
     "P": "8"
+  },
+  "minecraft:sentry_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "1280",
+    "O": "3584",
+    "Al": "256",
+    "Ca": "256"
+  },
+  "minecraft:shaper_armor_trim_smithing_template": {
+    "C": "458752",
+    "Al": "1024",
+    "Si": "1024",
+    "O": "4096"
+  },
+  "minecraft:shears": {
+    "Fe": "2048"
+  },
+  "minecraft:shield": {
+    "C": "2304",
+    "H": "3840",
+    "O": "1920",
+    "Fe": "1024"
+  },
+  "minecraft:silence_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "1280",
+    "O": "3840",
+    "Al": "256",
+    "Ca": "256",
+    "Fe": "128",
+    "Mg": "128"
+  },
+  "minecraft:smithing_table": {
+    "Fe": "2048",
+    "C": "1536",
+    "H": "2560",
+    "O": "1280"
   },
   "minecraft:smooth_basalt": {
     "Si": "1280",
@@ -70449,6 +71249,15 @@
     "Al": "128",
     "Ca": "128"
   },
+  "minecraft:snout_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "1280",
+    "O": "4096",
+    "Al": "256",
+    "Ca": "256",
+    "Fe": "256",
+    "Mg": "256"
+  },
   "minecraft:snow_block": {
     "H": "2000",
     "O": "1000"
@@ -70456,6 +71265,13 @@
   "minecraft:snowball": {
     "H": "500",
     "O": "250"
+  },
+  "minecraft:spire_armor_trim_smithing_template": {
+    "C": "459136",
+    "Nl": "32",
+    "H": "640",
+    "O": "320",
+    "N": "8"
   },
   "minecraft:spruce_boat": {
     "C": "1920",
@@ -70544,6 +71360,14 @@
     "Al": "256",
     "Ca": "256"
   },
+  "minecraft:stone_axe": {
+    "C": "384",
+    "H": "640",
+    "O": "11072",
+    "Si": "3840",
+    "Al": "768",
+    "Ca": "768"
+  },
   "minecraft:stone_brick_slab": {
     "Si": "640",
     "O": "1792",
@@ -70568,6 +71392,30 @@
     "Al": "256",
     "Ca": "256"
   },
+  "minecraft:stone_hoe": {
+    "C": "384",
+    "H": "640",
+    "O": "7488",
+    "Si": "2560",
+    "Al": "512",
+    "Ca": "512"
+  },
+  "minecraft:stone_pickaxe": {
+    "C": "384",
+    "H": "640",
+    "O": "11072",
+    "Si": "3840",
+    "Al": "768",
+    "Ca": "768"
+  },
+  "minecraft:stone_shovel": {
+    "C": "384",
+    "H": "640",
+    "O": "3904",
+    "Si": "1280",
+    "Al": "256",
+    "Ca": "256"
+  },
   "minecraft:stone_slab": {
     "Si": "640",
     "O": "1792",
@@ -70579,6 +71427,14 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "minecraft:stone_sword": {
+    "C": "192",
+    "H": "320",
+    "O": "7328",
+    "Si": "2560",
+    "Al": "512",
+    "Ca": "512"
   },
   "minecraft:string": {
     "N": "16",
@@ -70716,6 +71572,12 @@
     "Si": "1024",
     "O": "4096"
   },
+  "minecraft:tide_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "1024",
+    "O": "2048",
+    "Px": "32"
+  },
   "minecraft:torch": {
     "C": "304",
     "H": "80",
@@ -70730,6 +71592,12 @@
     "Ca": "24",
     "P": "8",
     "S": "4"
+  },
+  "minecraft:tripwire_hook": {
+    "Fe": "512",
+    "C": "288",
+    "H": "480",
+    "O": "240"
   },
   "minecraft:tuff": {
     "Si": "1280",
@@ -70778,6 +71646,38 @@
     "O": "3584",
     "Al": "256",
     "Ca": "256"
+  },
+  "minecraft:turtle_helmet": {
+    "C": "640",
+    "H": "960",
+    "O": "720",
+    "N": "160",
+    "S": "10",
+    "Ca": "160"
+  },
+  "minecraft:turtle_scute": {
+    "C": "128",
+    "H": "192",
+    "O": "144",
+    "N": "32",
+    "S": "2",
+    "Ca": "32"
+  },
+  "minecraft:vex_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "1280",
+    "O": "3584",
+    "Al": "256",
+    "Ca": "256"
+  },
+  "minecraft:ward_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "1280",
+    "O": "3840",
+    "Al": "256",
+    "Ca": "256",
+    "Fe": "128",
+    "Mg": "128"
   },
   "minecraft:warped_button": {
     "C": "384",
@@ -71020,6 +71920,12 @@
     "O": "8",
     "Cu": "2304"
   },
+  "minecraft:wayfinder_armor_trim_smithing_template": {
+    "C": "458752",
+    "Al": "1024",
+    "Si": "1024",
+    "O": "4096"
+  },
   "minecraft:weathered_chiseled_copper": {
     "Cu": "2304"
   },
@@ -71122,6 +72028,18 @@
     "C": "960",
     "O": "1088",
     "S": "224"
+  },
+  "minecraft:wild_armor_trim_smithing_template": {
+    "C": "458752",
+    "Si": "1280",
+    "O": "3584",
+    "Al": "256",
+    "Ca": "256"
+  },
+  "minecraft:wind_charge": {
+    "Rs": "16",
+    "N": "128",
+    "O": "32"
   },
   "minecraft:wither_rose": {
     "C": "384",

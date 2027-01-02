@@ -206,6 +206,17 @@ def expand(row, tags, remainders, *, audit_bills=None):
     elif kind == "kaleidoscope_cookery:millstone":
         fields(row, "type ingredient result")
         raw, results = [row["ingredient"]], [row["result"]]
+    elif kind == "minecraft:smithing_transform":
+        # Only the fixed substrate changes. Copied base components cancel
+        # on both sides. Reject result patches and custom ingredients.
+        fields(row, "type template base addition result")
+        raw = [row[k] for k in ("template", "base", "addition")]
+        for ingredient in raw:
+            fields(ingredient, "item tag")
+        fields(row["result"], "id count")
+        if row["result"].get("count", 1) != 1:
+            raise Unsupported("smithing would duplicate base components")
+        results = [row["result"]]
     elif kind in COOK:
         fields(row, common + "ingredient result experience cookingtime")
         raw, results = [row["ingredient"]], [row["result"]]

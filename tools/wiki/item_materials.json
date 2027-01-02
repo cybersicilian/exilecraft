@@ -678,7 +678,12 @@
    "chipped:shuttered_gold_block",
    "chipped:stacked_gold_block",
    "exile_core:gold_foil",
-   "exile_core:gold_gear"
+   "exile_core:gold_gear",
+   "minecraft:golden_boots",
+   "minecraft:golden_chestplate",
+   "minecraft:golden_helmet",
+   "minecraft:golden_horse_armor",
+   "minecraft:golden_leggings"
   ],
   "Au Ag": [
    "chipped:angry_raw_gold_block",
@@ -762,13 +767,6 @@
    "exile_core:clothes/pendant",
    "exile_core:clothes/rings",
    "exile_core:clothes/torc"
-  ],
-  "Au C H O": [
-   "minecraft:golden_axe",
-   "minecraft:golden_hoe",
-   "minecraft:golden_pickaxe",
-   "minecraft:golden_shovel",
-   "minecraft:golden_sword"
   ],
   "Au Cu": [
    "tconstruct:molten_rose_gold",
@@ -1677,7 +1675,8 @@
   "C H O Fe": [
    "exile_scp:composer_organ",
    "minecraft:shield",
-   "minecraft:shield_blocking"
+   "minecraft:shield_blocking",
+   "minecraft:smithing_table"
   ],
   "C H O N": [
    "chipped:bamboo_planks_fine_mosaic",
@@ -2288,6 +2287,13 @@
    "minecraft:green_bed",
    "minecraft:green_candle",
    "minecraft:hay_block",
+   "minecraft:item_frame",
+   "minecraft:leather",
+   "minecraft:leather_boots",
+   "minecraft:leather_chestplate",
+   "minecraft:leather_helmet",
+   "minecraft:leather_horse_armor",
+   "minecraft:leather_leggings",
    "minecraft:light_blue_banner",
    "minecraft:light_blue_bed",
    "minecraft:light_blue_candle",
@@ -2305,12 +2311,14 @@
    "minecraft:orange_banner",
    "minecraft:orange_bed",
    "minecraft:orange_candle",
+   "minecraft:painting",
    "minecraft:pink_banner",
    "minecraft:pink_bed",
    "minecraft:pink_candle",
    "minecraft:purple_banner",
    "minecraft:purple_bed",
    "minecraft:purple_candle",
+   "minecraft:rabbit_hide",
    "minecraft:red_banner",
    "minecraft:red_bed",
    "minecraft:red_candle",
@@ -2568,7 +2576,20 @@
    "exile_tinkers:molten_terrasteel",
    "exile_tinkers:molten_terrasteel_fluid",
    "immersiveengineering:stick_iron",
+   "minecraft:anvil",
    "minecraft:cauldron",
+   "minecraft:chainmail_boots",
+   "minecraft:chainmail_chestplate",
+   "minecraft:chainmail_helmet",
+   "minecraft:chainmail_leggings",
+   "minecraft:iron_boots",
+   "minecraft:iron_chestplate",
+   "minecraft:iron_door",
+   "minecraft:iron_helmet",
+   "minecraft:iron_horse_armor",
+   "minecraft:iron_leggings",
+   "minecraft:iron_trapdoor",
+   "minecraft:shears",
    "minetorio:iron_stick",
    "tconstruct:molten_cinderslime"
   ],
@@ -2613,6 +2634,7 @@
    "minecraft:acacia_hanging_sign",
    "minecraft:birch_hanging_sign",
    "minecraft:dark_oak_hanging_sign",
+   "minecraft:hopper",
    "minecraft:iron_axe",
    "minecraft:iron_hoe",
    "minecraft:iron_pickaxe",
@@ -2622,7 +2644,8 @@
    "minecraft:lantern",
    "minecraft:mangrove_hanging_sign",
    "minecraft:oak_hanging_sign",
-   "minecraft:spruce_hanging_sign"
+   "minecraft:spruce_hanging_sign",
+   "minecraft:tripwire_hook"
   ],
   "Fe C H O N Tn": [
    "tconstruct:molten_slimesteel",
@@ -3427,13 +3450,6 @@
    "minecraft:yellow_stained_glass",
    "minecraft:yellow_stained_glass_pane"
   ],
-  "Si O Al Ca C H": [
-   "minecraft:stone_axe",
-   "minecraft:stone_hoe",
-   "minecraft:stone_pickaxe",
-   "minecraft:stone_shovel",
-   "minecraft:stone_sword"
-  ],
   "Si O Al Fe Mg": [
    "minecraft:bedrock"
   ],
@@ -3465,13 +3481,6 @@
    "exile_core:tin_rod",
    "exile_core:tin_wire"
   ],
-  "W Au Py C H O": [
-   "minecraft:netherite_axe",
-   "minecraft:netherite_hoe",
-   "minecraft:netherite_pickaxe",
-   "minecraft:netherite_shovel",
-   "minecraft:netherite_sword"
-  ],
   "W C Co": [
    "superbwarfare:cemented_carbide_block",
    "superbwarfare:cemented_carbide_ingot",
@@ -3502,7 +3511,21 @@
    "exile_tinkers:molten_refined_radiance_fluid"
   ],
   "W Au Py": [
-   "immersiveengineering:stick_netherite"
+   "chipped:chipped_netherite_block",
+   "chipped:embossed_netherite_block",
+   "chipped:engraved_netherite_block",
+   "chipped:layered_netherite_block",
+   "chipped:netherite_block_panels",
+   "chipped:plated_netherite_block",
+   "chipped:polished_netherite_block",
+   "chipped:pressed_netherite_block",
+   "chipped:reinforced_netherite_block",
+   "chipped:sheet_netherite_block",
+   "chipped:shuttered_netherite_block",
+   "chipped:stacked_netherite_block",
+   "immersiveengineering:stick_netherite",
+   "minecraft:netherite_block",
+   "minecraft:netherite_ingot"
   ],
   "Al Si O H": [
    "chipped:angry_clay",
@@ -3746,6 +3769,11 @@
    "chipped:shuttered_diamond_block",
    "chipped:stacked_diamond_block",
    "minecraft:black_dye",
+   "minecraft:diamond_boots",
+   "minecraft:diamond_chestplate",
+   "minecraft:diamond_helmet",
+   "minecraft:diamond_horse_armor",
+   "minecraft:diamond_leggings",
    "minecraft:gray_dye"
   ],
   "Si O Al Ca": [
@@ -4687,6 +4715,7 @@
    "minecraft:diorite_slab",
    "minecraft:diorite_stairs",
    "minecraft:diorite_wall",
+   "minecraft:furnace",
    "minecraft:granite",
    "minecraft:granite_slab",
    "minecraft:granite_stairs",
@@ -7461,6 +7490,172 @@
   ],
   "C H O N Mg Ca Rs": [
    "minecraft:wither_rose"
+  ],
+  "W Py": [
+   "chipped:ancient_debris_bricks",
+   "chipped:ancient_debris_mini_tiles",
+   "chipped:ancient_debris_pillar",
+   "chipped:ancient_debris_pillar_top",
+   "chipped:ancient_debris_scales",
+   "chipped:angry_ancient_debris",
+   "chipped:blank_ancient_debris_carving",
+   "chipped:bordered_ancient_debris",
+   "chipped:brick_bordered_ancient_debris",
+   "chipped:carved_ancient_debris",
+   "chipped:checkered_ancient_debris_tiles",
+   "chipped:cobbled_ancient_debris",
+   "chipped:cracked_ancient_debris_bricks",
+   "chipped:cracked_disordered_ancient_debris_bricks",
+   "chipped:cracked_flat_ancient_debris_tiles",
+   "chipped:creeper_ancient_debris_carving",
+   "chipped:crying_ancient_debris",
+   "chipped:curly_ancient_debris_pillar",
+   "chipped:cut_ancient_debris_column",
+   "chipped:cut_blank_ancient_debris",
+   "chipped:duh_ancient_debris",
+   "chipped:edged_ancient_debris_bricks",
+   "chipped:engraved_ancient_debris",
+   "chipped:eroded_ancient_debris",
+   "chipped:etched_ancient_debris_bricks",
+   "chipped:fine_ancient_debris_pillar",
+   "chipped:flat_ancient_debris_tiles",
+   "chipped:glad_ancient_debris",
+   "chipped:inlayed_ancient_debris",
+   "chipped:inscribed_ancient_debris",
+   "chipped:layed_ancient_debris_bricks",
+   "chipped:loded_ancient_debris",
+   "chipped:massive_ancient_debris_bricks",
+   "chipped:offset_ancient_debris_bricks",
+   "chipped:ornate_ancient_debris_pillar",
+   "chipped:overlapping_ancient_debris_tiles",
+   "chipped:pillar_ancient_debris_bricks",
+   "chipped:polished_ancient_debris",
+   "chipped:prismal_ancient_debris_remnants",
+   "chipped:rough_ancient_debris",
+   "chipped:rounded_ancient_debris_bricks",
+   "chipped:runic_carved_ancient_debris",
+   "chipped:sad_ancient_debris",
+   "chipped:sanded_ancient_debris",
+   "chipped:simple_ancient_debris_pillar",
+   "chipped:small_ancient_debris_bricks",
+   "chipped:smooth_ancient_debris_column",
+   "chipped:smooth_inlayed_ancient_debris",
+   "chipped:smooth_ringed_ancient_debris",
+   "chipped:smoothed_double_inlayed_ancient_debris",
+   "chipped:spider_ancient_debris_carving",
+   "chipped:spiraled_ancient_debris",
+   "chipped:stacked_ancient_debris_bricks",
+   "chipped:thick_inlayed_ancient_debris",
+   "chipped:tiled_ancient_debris",
+   "chipped:tiled_ancient_debris_column",
+   "chipped:tiled_bordered_ancient_debris",
+   "chipped:tiny_ancient_debris_bricks",
+   "chipped:tiny_brick_bordered_ancient_debris",
+   "chipped:tiny_layered_ancient_debris_bricks",
+   "chipped:tiny_layered_ancient_debris_slabs",
+   "chipped:trodden_ancient_debris",
+   "chipped:unamused_ancient_debris",
+   "chipped:vertical_cut_ancient_debris",
+   "chipped:vertical_disordered_ancient_debris_bricks",
+   "chipped:weathered_ancient_debris",
+   "minecraft:netherite_scrap"
+  ],
+  "Fe Si O Al Ca": [
+   "minecraft:blast_furnace"
+  ],
+  "S Py": [
+   "minecraft:blaze_powder",
+   "minecraft:blaze_rod"
+  ],
+  "C Cu": [
+   "minecraft:bolt_armor_trim_smithing_template"
+  ],
+  "Rs N O": [
+   "minecraft:breeze_rod",
+   "minecraft:wind_charge"
+  ],
+  "S Py Si O Al Ca": [
+   "minecraft:brewing_stand"
+  ],
+  "C Si O Al Ca": [
+   "minecraft:coast_armor_trim_smithing_template",
+   "minecraft:sentry_armor_trim_smithing_template",
+   "minecraft:vex_armor_trim_smithing_template",
+   "minecraft:wild_armor_trim_smithing_template"
+  ],
+  "C Si O": [
+   "minecraft:dune_armor_trim_smithing_template"
+  ],
+  "C Nl Si O Al Ca": [
+   "minecraft:eye_armor_trim_smithing_template"
+  ],
+  "C Rs N O": [
+   "minecraft:flow_armor_trim_smithing_template"
+  ],
+  "Au C H O": [
+   "minecraft:golden_axe",
+   "minecraft:golden_hoe",
+   "minecraft:golden_pickaxe",
+   "minecraft:golden_shovel",
+   "minecraft:golden_sword"
+  ],
+  "Fe W Nl": [
+   "minecraft:heavy_core"
+  ],
+  "C Al Si O": [
+   "minecraft:host_armor_trim_smithing_template",
+   "minecraft:raiser_armor_trim_smithing_template",
+   "minecraft:shaper_armor_trim_smithing_template",
+   "minecraft:wayfinder_armor_trim_smithing_template"
+  ],
+  "Fe W Nl Rs N O": [
+   "minecraft:mace"
+  ],
+  "W Au Py C H O": [
+   "minecraft:netherite_axe",
+   "minecraft:netherite_hoe",
+   "minecraft:netherite_pickaxe",
+   "minecraft:netherite_shovel",
+   "minecraft:netherite_sword"
+  ],
+  "W Py Au C": [
+   "minecraft:netherite_boots",
+   "minecraft:netherite_chestplate",
+   "minecraft:netherite_helmet",
+   "minecraft:netherite_leggings"
+  ],
+  "C Si O Fe S": [
+   "minecraft:netherite_upgrade_smithing_template"
+  ],
+  "C H O Si Al Ca Fe Hg S Fg": [
+   "minecraft:piston"
+  ],
+  "C Si O S Fe": [
+   "minecraft:rib_armor_trim_smithing_template"
+  ],
+  "C Si O Al Fe Mg Ca": [
+   "minecraft:silence_armor_trim_smithing_template"
+  ],
+  "C Si O Al Ca Fe Mg": [
+   "minecraft:snout_armor_trim_smithing_template",
+   "minecraft:ward_armor_trim_smithing_template"
+  ],
+  "C Nl H O N": [
+   "minecraft:spire_armor_trim_smithing_template"
+  ],
+  "Si O Al Ca C H": [
+   "minecraft:stone_axe",
+   "minecraft:stone_hoe",
+   "minecraft:stone_pickaxe",
+   "minecraft:stone_shovel",
+   "minecraft:stone_sword"
+  ],
+  "C Si O Px": [
+   "minecraft:tide_armor_trim_smithing_template"
+  ],
+  "C H O N S Ca": [
+   "minecraft:turtle_helmet",
+   "minecraft:turtle_scute"
   ]
  },
  "estimates": {

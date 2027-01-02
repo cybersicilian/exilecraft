@@ -54,3 +54,9 @@ Two bamboo stalks can supply one stick. Nine stalks form a block, which can supp
 Check `python3 -B tools/chemistry/capture_pigments.py SERVER-UNPACKED.jar CREATE.jar` against Minecraft 1.21.1 and Create 6.0.10. Use `--write` to refresh reviewed recipes. The fixture covers vanilla dyes and Create dye milling from vanilla items. Live tag, override and other provider routes still require audit.
 
 Game pigments model carbon black, calcite, mineral blue and organic colors. Flowers yielding mineral tints carry the corresponding minerals. Mixtures retain the amounts shared by every route. Recoloring can discard spent pigment. One bone holds seven meal equivalents to cover six meal and white pigment together. Vanilla crafting recovers three meal and loses the rest.
+
+## Equipment and Smithing
+
+Stone tools retain the shared cobblestone substrate. Chainmail uses one iron bar per armor position and horse armor uses seven units of its material. Each upgrade retains the diamond base and the netherite ingot. Template duplication pays seven diamonds and a backing per additional copy. The upgrade consumes its template. The template need not survive in the item.
+
+Only fixed single-result smithing transformations with ordinary item or tag inputs are modeled here. Unchanged components on the base cancel. Result component patches, multi-output transformations and trim recipes still require separate validation. Dynamic stack coverage remains mandatory.

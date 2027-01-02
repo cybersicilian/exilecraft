@@ -6,6 +6,7 @@ from pathlib import Path
 from balance import vector
 from pottery import pottery
 from timber import add_timber
+from equipment import extend as add_equipment
 from pigments import extend as add_pigments
 from joinery import extend as add_joinery
 from masonry import extend as add_masonry
@@ -71,6 +72,7 @@ def compile_stock(assets):
     add_masonry(bills)
     add_joinery(bills)
     add_pigments(bills)
+    add_equipment(bills)
     add_finishes(bills)
     return {k: {s: str(v) for s, v in row.items()} for k, row in sorted(bills.items())}
 
